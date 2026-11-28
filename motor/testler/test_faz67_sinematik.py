@@ -489,7 +489,7 @@ def test_parcalar_ve_uretim_ozeti(tmp_path):
 def test_planla_sinematik_kitsiz_konu_uctan_uca(tmp_path, monkeypatch):
     from motor.uretim import anlati, sahne_bolucu
     monkeypatch.setattr(sozlesme, "senaryo_denetle", lambda s, a: [])
-    monkeypatch.setattr(anlati, "shorts_denetle", lambda s, sr: ([], {}))
+    monkeypatch.setattr(anlati, "shorts_denetle", lambda s, sr, **_: ([], {}))
     monkeypatch.setattr(ou, "EN_AZ_GORSEL", {"shorts": 3, "uzun": 3})
     monkeypatch.setattr(sahne_bolucu, "zaman_cizelgesi", lambda s, sr: None)
     monkeypatch.setattr(sahne_bolucu, "toplam_sure", lambda c: 50.0)

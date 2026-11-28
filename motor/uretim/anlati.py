@@ -22,8 +22,10 @@ def kanca_merak_isareti(metin: str) -> list[str]:
     return bulunan
 
 
-def shorts_denetle(senaryo: dict, sureler: dict) -> tuple[list[str], dict]:
-    """sureler: seslendirme.olc() çıktısı. Dönüş: (hatalar, ölçümler)."""
+def shorts_denetle(senaryo: dict, sureler: dict, sinematik: bool = False) -> tuple[list[str], dict]:
+    """sureler: seslendirme.olc() çıktısı. Dönüş: (hatalar, ölçümler).
+    Faz-67c: sinematik=True (yalnız AI dönem sahnesi + harita üretimi) cümle sayısı ve cümle başına kelime sınırlarını
+    uygulamaz — doğal belgesel anlatımı; süre üst sınırı (60 sn) çağıranın süre kapısındadır. Varsayılan davranış aynı."""
     k = veri.kural("shorts")
     h, o = [], {}
     if senaryo["format"] != "shorts":
@@ -31,7 +33,7 @@ def shorts_denetle(senaryo: dict, sureler: dict) -> tuple[list[str], dict]:
     if not senaryo.get("ana_fikir"):
         h.append("Shorts senaryosunun tek bir 'ana_fikir' cümlesi olmalı")
     cs = senaryo["cumleler"]
-    if len(cs) > k["cumle"]["en_cok"]:
+    if not sinematik and len(cs) > k["cumle"]["en_cok"]:
         h.append(f"{len(cs)} cümle; Shorts için en çok {k['cumle']['en_cok']}")
     sira = k["amac_sirasi"]
     onceki = -1
@@ -44,7 +46,7 @@ def shorts_denetle(senaryo: dict, sureler: dict) -> tuple[list[str], dict]:
             h.append(f"{c['id']}: '{c['amac']}' amacı anlatı sırasını bozuyor")
         onceki = max(onceki, i)
         n = len(re.findall(r"\w+", c["metin"]))
-        if n > k["cumle"]["en_cok_kelime"]:
+        if not sinematik and n > k["cumle"]["en_cok_kelime"]:
             h.append(f"{c['id']}: {n} kelime; en çok {k['cumle']['en_cok_kelime']}")
     if cs[0]["id"] != senaryo["kanca"] or cs[0].get("amac") != "kanca":
         h.append("kanca ilk cümle olmalı ve amacı 'kanca' olmalı")
@@ -181,8 +183,9 @@ def uzun_denetle(senaryo: dict, sureler: dict) -> tuple[list[str], dict]:
     return h, o
 
 
-def denetle(senaryo: dict, sureler: dict) -> tuple[list[str], dict]:
-    """Biçime göre anlatı denetimi: 'uzun' → uzun_denetle, diğerleri → shorts_denetle (değişmemiş Shorts davranışı)."""
+def denetle(senaryo: dict, sureler: dict, sinematik: bool = False) -> tuple[list[str], dict]:
+    """Biçime göre anlatı denetimi: 'uzun' → uzun_denetle, diğerleri → shorts_denetle (değişmemiş Shorts davranışı).
+    sinematik yalnız Shorts'a geçer (Faz-67c); uzun denetim değişmez."""
     if senaryo.get("format") == "uzun":
         return uzun_denetle(senaryo, sureler)
-    return shorts_denetle(senaryo, sureler)
+    return shorts_denetle(senaryo, sureler, sinematik=True) if sinematik else shorts_denetle(senaryo, sureler)
