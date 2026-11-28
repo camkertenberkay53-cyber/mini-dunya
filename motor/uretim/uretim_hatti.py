@@ -47,7 +47,10 @@ def planla(klasor: Path, tohum: int = 7) -> dict:
     sureler = seslendirme.olc(sen["cumleler"])
     rapor["seslendirme"] = {k: {"sure_sn": v["sure_sn"], "harf_sn": v["harf_sn"], "motor": v["motor"], "okunus": v["metin"]}
                             for k, v in sureler.items()}
-    rapor["hatalar"]["anlati"], rapor["anlati_olcum"] = anlati.denetle(sen, sureler)   # Faz-62c: biçime göre
+    ayar_yolu = klasor / "uretim_ayari.json"   # Faz-67: otonom üretimin görsel motoru (sinematik | blender3d)
+    gmotor = (json.loads(ayar_yolu.read_text()).get("gorsel_motoru") if ayar_yolu.exists() else None) or "blender3d"
+    rapor["hatalar"]["anlati"], rapor["anlati_olcum"] = (   # Faz-62c: biçime göre; Faz-67c: sinematik serbest anlatım
+        anlati.denetle(sen, sureler, sinematik=True) if gmotor == "sinematik" else anlati.denetle(sen, sureler))
     cizelge = sahne_bolucu.zaman_cizelgesi(sen, sureler)
     toplam = sahne_bolucu.toplam_sure(cizelge)
     rapor["toplam_sure_sn"] = toplam
@@ -85,8 +88,6 @@ def planla(klasor: Path, tohum: int = 7) -> dict:
     rapor["hatalar"]["plan_denetimi"] = den["hatalar"]
     rapor["uyarilar"] += den["uyarilar"]
     rapor["hatalar"]["ortu"] = sozlesme.plan_ortusu(plan, sen)
-    ayar_yolu = klasor / "uretim_ayari.json"   # Faz-67: otonom üretimin görsel motoru (sinematik | blender3d)
-    gmotor = (json.loads(ayar_yolu.read_text()).get("gorsel_motoru") if ayar_yolu.exists() else None) or "blender3d"
     rapor["gorsel_motoru"] = gmotor
     uc_d_var = any(c["tur"] == "3d" for c in plan["cekimler"])
     if gmotor == "sinematik" and not uc_d_var:   # 3D kamera çeşitliliği kuralları 3D çekim olmayan planda uygulanmaz

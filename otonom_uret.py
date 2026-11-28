@@ -554,6 +554,27 @@ def ana_fikir_geri_beslemesi(onceki) -> str:
                                          if say["cumleler"] else "") + "; başka hiçbir cümleyi değiştirme.")
 
 
+# Faz-67c: sinematik Shorts'ta yapay alt süre (45 sn), cümle sayısı (10) ve cümle başına kelime (14) sınırı yok.
+# Tek teknik sınır YouTube Shorts'un 60 sn üst sınırı; 20 sn altı yalnızca boş/yarım anlatıyı yakalar.
+SINEMATIK_SHORTS_SURE = (20.0, 60.0)
+SINEMATIK_SURE_KURALI = ("ANLATIM (sinematik Shorts): akıcı, vurucu, doğal bir belgesel anlatımı yaz. Cümle sayısı ve "
+                         "cümle uzunluğu SERBEST; anlatımı yapay olarak uzatma ya da doldurma. Tek teknik sınır: ölçülen "
+                         f"seslendirme toplamı en çok {SINEMATIK_SHORTS_SURE[1]:.0f} sn (YouTube Shorts üst sınırı); "
+                         "30–45 sn'lik sıkı bir anlatım idealdir.")
+
+
+def sinematik_istem(temel: str) -> str:
+    """Faz-67c: ortak Shorts isteminin (senaryo_uretici.istem — blender3d ile ortak, değişmez) cümle/kelime satırını
+    sinematik serbest anlatım satırıyla değiştirir; satır bulunamazsa geçersiz kılma notu eklenir."""
+    from motor.uretim import veri
+    k = veri.kural("shorts")["cumle"]
+    eski = f"- En çok {k['en_cok']} cümle, cümle başına en çok {k['en_cok_kelime']} kelime."
+    yeni = "- Cümle sayısı ve uzunluğu serbest (doğal belgesel üslubu); yalnız toplam seslendirme 60 sn'yi aşmasın."
+    if eski in temel:
+        return temel.replace(eski, yeni)
+    return temel + "\n" + yeni + " (Bu kural önceki cümle/kelime sınırlarının yerine geçer.)"
+
+
 def sinematik_kurallari(konu: dict, gorseller: list[dict]) -> str:
     """Faz-67 sinematik Shorts istemi: yalnız 'harita' ve 'gorsel25d' (AI dönem sahnesi); 3D yok."""
     evreler = (konu.get("harita") or {}).get("evreler") or []
@@ -572,9 +593,7 @@ def sinematik_kurallari(konu: dict, gorseller: list[dict]) -> str:
                  "<çekim tarifi>} — " + ACIKLAMA_KURALI + " Kamera hareketini YAZMA (motor anlatıya göre atar). Yalnızca "
                  f"şu dönem sahneleri (cümleyle ilgili olanı seç; HER GÖRSEL EN ÇOK BİR KEZ; en az {EN_AZ_GORSEL['shorts']} "
                  "farklı görsel kullan): " + "; ".join(f"{g['gorsel_id']} = {g['aciklama']}" for g in gorseller))
-    a, b = konu["hedef_sure_sn"]
-    satir.append(f"SÜRE: ölçülen seslendirme toplamı {a}–{b} sn olmalı; bunun için 9–10 cümle, cümle başına 10–14 kelime yaz "
-                 f"(kanca hariç).")
+    satir.append(SINEMATIK_SURE_KURALI)   # Faz-67c: alt süre / cümle / kelime baskısı yok, yalnız 60 sn üst sınırı
     satir.append(kanca_kurali())
     satir.append(ANA_FIKIR_KURALI)   # Faz-67b
     return "\n".join(satir)
@@ -921,12 +940,21 @@ def _sure_ve_anlati(s: dict, konu: dict, olc=None, sinematik: bool = False) -> l
     """Ölçülen TTS ile anlatı (kanca) ve toplam süre kapısı (her iki görsel motorunda aynı)."""
     from motor.uretim import anlati, sahne_bolucu, seslendirme
     sureler = (olc or seslendirme.olc)(s["cumleler"])
-    hatalar, _ = anlati.shorts_denetle(s, sureler)
+    hatalar, _ = anlati.shorts_denetle(s, sureler, sinematik=True) if sinematik else anlati.shorts_denetle(s, sureler)
     if hatalar:
         if any("kanca seslendirmesi" in x for x in hatalar):   # Faz-64c: geri beslemede somut kısaltma yönü
             hatalar = hatalar + [f"kancayı kısalt: en fazla 4–5 kelime, hedef {KANCA_HEDEF_SN} sn altı"]
         return hatalar
     toplam = sahne_bolucu.toplam_sure(sahne_bolucu.zaman_cizelgesi(s, sureler))
+    if sinematik:   # Faz-67c: yalnız Shorts teknik üst sınırı (60 sn); alt sınır yalnız boş/yarım anlatı için
+        a, b = SINEMATIK_SHORTS_SURE
+        if toplam > b:
+            return [f"ölçülen toplam süre {toplam:.1f} sn; YouTube Shorts üst sınırı {b:.0f} sn aşıldı: anlatımı biraz "
+                    "kısalt (bir cümleyi sadeleştir ya da en az gerekli cümleyi çıkar; kanca ve finali koru)"]
+        if toplam < a:
+            return [f"ölçülen toplam süre {toplam:.1f} sn; anlatım çok kısa (en az {a:.0f} sn): olayı bir-iki doğal "
+                    "cümleyle derinleştir"]
+        return []
     a, b = konu["hedef_sure_sn"]
     if not a <= toplam <= b:
         yon = "cümleleri uzat ya da cümle ekle (en çok 10 cümle, cümle başına en çok 14 kelime)" if toplam < a else \
@@ -1121,8 +1149,9 @@ def senaryo_uret(saglayici, konu: dict, ara: dict, gorseller: list[dict], deneme
     son_ana_fikir = (onceki.get("ana_fikir").strip() if motor == "sinematik" and isinstance(onceki, dict)
                      and ana_fikir_sayimi(onceki)["kok"] == "gecerli" else None)
     for d in range(1, deneme + 1):
-        istem = (senaryo_uretici.istem(konu, ara, hatalar) + "\n" + gorsel_kurallari(konu, gorseller, *ek) + "\n"
-                 + kaynak_ihtiyati_kurali(ara, "shorts"))
+        temel = senaryo_uretici.istem(konu, ara, hatalar)
+        istem = ((sinematik_istem(temel) if motor == "sinematik" else temel) + "\n"
+                 + gorsel_kurallari(konu, gorseller, *ek) + "\n" + kaynak_ihtiyati_kurali(ara, "shorts"))
         gb = geri_besleme_kurali(hatalar, onceki, *ek)   # Faz-66b: düzeltme turunda 3D koruma + yerel düzeltme
         if gb:
             istem += "\n" + gb
@@ -1455,6 +1484,8 @@ def planla(konu: str, mod: str, is_kok: Path, anahtar: str | None, parca_sayisi:
                              "tartismali": sum(c["guven"] == "tartismali" for c in ara_tam["kartlar"])}, "isler": []}
     for bicim in bicimler:
         k = konu_kur(sablon, konu, bicim)
+        if sinematik and bicim == "shorts":   # Faz-67c: plan süre kapısı da (uretim_hatti) yalnız 60 sn üst sınırını uygular
+            k["hedef_sure_sn"] = list(SINEMATIK_SHORTS_SURE)
         is_ = is_kok / k["kimlik"]
         shutil.rmtree(is_, ignore_errors=True)
         is_.mkdir(parents=True)
