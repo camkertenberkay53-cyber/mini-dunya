@@ -29,6 +29,15 @@ IZINLI_LISANSLAR = ("CC0-1.0", "PD-Old", "PD-Art")
 # ANCAK yalnızca 'atif' alanı (yazar, lisans, kaynak) doluysa — yayında açıklamaya yazılmak üzere. Atıfsız CC-BY reddedilir.
 ATIFLI_LISANS_ONEKLERI = ("CC-BY",)
 ATIFLI_DESEN = re.compile(r"CC-BY(-SA)?(-[\d.]+)?")
+# Faz-67: sinematik modda belgesel için yapay zekâ ile ÜRETİLEN temsilî sahne (kaynak eser değil). Yalnız
+# onay.kaynak_edinimi == "ai_uretim" + insan_onayi false + üretim modeli kayıtlıysa geçer; insan onayı gibi gösterilmez.
+AI_LISANS = "AI-URETIM"
+
+
+def ai_kaydi_mi(g: dict) -> bool:
+    o = g.get("onay") or {}
+    return (str(g.get("lisans_turu") or "") == AI_LISANS and o.get("kaynak_edinimi") == "ai_uretim"
+            and o.get("insan_onayi") is False and bool(o.get("tarih")) and bool((g.get("uretim") or {}).get("model")))
 ZORUNLU_ALANLAR = ("gorsel_id", "kaynak_url", "kaynak_kurum", "eser_adi", "tarih", "bolge", "donem", "kultur",
                    "taraf_faction", "gorsel_turu", "uygun_sahne_turleri", "cozunurluk", "ozne_bilgisi",
                    "derinlik_uygunlugu", "lisans_turu", "kamu_mali_gerekcesi", "lisans_dogrulandi", "sha256")
@@ -75,15 +84,16 @@ def denetle(g: dict, dosya_kontrol: bool = True) -> list[str]:
     atif = g.get("atif") or {}
     # Faz-62d: yalnız CC-BY ve CC-BY-SA (sürümlü ya da değil); CC-BY-NC / CC-BY-ND önekle geçemez
     atifli = bool(ATIFLI_DESEN.fullmatch(lis.upper())) and all(atif.get(a) for a in ("yazar", "lisans", "kaynak"))
-    if lis not in IZINLI_LISANSLAR and not atifli:
+    ai = ai_kaydi_mi(g)
+    if lis not in IZINLI_LISANSLAR and not atifli and not ai:
         h.append(f"izin verilmeyen lisans {g.get('lisans_turu')!r} (izinli: {', '.join(IZINLI_LISANSLAR)}; "
-                 f"CC-BY* yalnızca 'atif' alanıyla)")
+                 f"CC-BY* yalnızca 'atif' alanıyla; {AI_LISANS} yalnızca ai_uretim kaydıyla)")
     onay = g.get("onay") or {}
     insan = bool(onay.get("onaylayan")) and bool(onay.get("tarih"))
     # Kullanıcı kararı (2026-11-26): otomatik toplayıcının kayıtları da kabul edilir, ancak insan onayı gibi
     # gösterilmez — onay.kaynak_edinimi == "otomatik_toplayici" ve onay.insan_onayi == false açıkça yazılı olmalı.
     otomatik = onay.get("kaynak_edinimi") == "otomatik_toplayici" and onay.get("insan_onayi") is False and bool(onay.get("tarih"))
-    if g.get("lisans_dogrulandi") is not True or not (insan or otomatik):
+    if g.get("lisans_dogrulandi") is not True or not (insan or otomatik or ai):
         h.append("lisans insan tarafından doğrulanmamış (lisans_dogrulandi + onay.onaylayan + onay.tarih; "
                  "ya da onay.kaynak_edinimi=otomatik_toplayici + insan_onayi=false + tarih)")
     if g.get("durum") == "red":
@@ -129,6 +139,7 @@ def kayit_denetle(yol: Path | None = None) -> list[str]:
             h.append(f"{i}: tekrar eden kimlik")
         gorulen.add(i)
         lis = str(g.get("lisans_turu") or "")
-        if lis not in IZINLI_LISANSLAR and not ATIFLI_DESEN.fullmatch(lis.upper()) and g.get("durum") != "red":
+        if lis not in IZINLI_LISANSLAR and not ATIFLI_DESEN.fullmatch(lis.upper()) and not ai_kaydi_mi(g) \
+                and g.get("durum") != "red":
             h.append(f"{i}: izinli olmayan lisans ama 'red' işaretli değil")
     return h

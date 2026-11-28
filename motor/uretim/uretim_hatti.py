@@ -85,7 +85,14 @@ def planla(klasor: Path, tohum: int = 7) -> dict:
     rapor["hatalar"]["plan_denetimi"] = den["hatalar"]
     rapor["uyarilar"] += den["uyarilar"]
     rapor["hatalar"]["ortu"] = sozlesme.plan_ortusu(plan, sen)
-    rapor["hatalar"]["cesitlilik"], rapor["cesitlilik"] = cesitlilik.denetle(plan, den)
+    ayar_yolu = klasor / "uretim_ayari.json"   # Faz-67: otonom üretimin görsel motoru (sinematik | blender3d)
+    gmotor = (json.loads(ayar_yolu.read_text()).get("gorsel_motoru") if ayar_yolu.exists() else None) or "blender3d"
+    rapor["gorsel_motoru"] = gmotor
+    uc_d_var = any(c["tur"] == "3d" for c in plan["cekimler"])
+    if gmotor == "sinematik" and not uc_d_var:   # 3D kamera çeşitliliği kuralları 3D çekim olmayan planda uygulanmaz
+        rapor["hatalar"]["cesitlilik"], rapor["cesitlilik"] = [], {"atlandi": "sinematik: 3D çekim yok"}
+    else:
+        rapor["hatalar"]["cesitlilik"], rapor["cesitlilik"] = cesitlilik.denetle(plan, den)
     rapor["hatalar"]["uyum"], rapor["uyum"] = uyum.denetle(sen, plan, den)
     rapor["kaynak_izi"] = arastirma.kaynak_izi(sen, ara)
     rapor["kullanilmayan_kartlar"] = arastirma.kullanilmayan_kartlar(sen, ara)

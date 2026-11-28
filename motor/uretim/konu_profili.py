@@ -24,6 +24,7 @@ from motor.uretim import veri
 
 SURUM = "konu-profili-1"
 GUVEN = ("dogrulanmis", "tartismali")
+GORSEL_MOTORLARI = ("sinematik", "blender3d")   # Faz-67: sinematik = AI dönem görseli + harita (3D yok)
 HARITA_TURLERI = ("piyade", "suvari", "top", "karargah")
 OK_TURLERI = ("saldiri", "geri_cekilme", "kacis")
 _UNVAN = {"sultan", "pasa", "pasha", "bey", "han", "khan", "sah", "shah", "mirza", "padisah", "hukumdar", "emir",
@@ -343,8 +344,11 @@ def uc_boyut_katalogu(taraflar: list[dict], oyuncu_sec=None) -> list[dict]:
 
 # ------------------------------------------------------------------ profil
 
-def olustur(konu: str, havuz: dict, oyuncu_sec=None) -> tuple[dict, dict, list[dict]]:
-    """(konu.json, profil_meta, 3D katalog). Yeterli girdi yoksa ProfilHatasi (eksik alanlar açıkça)."""
+def olustur(konu: str, havuz: dict, oyuncu_sec=None, gorsel_motoru: str = "blender3d") -> tuple[dict, dict, list[dict]]:
+    """(konu.json, profil_meta, 3D katalog). Yeterli girdi yoksa ProfilHatasi (eksik alanlar açıkça).
+    Faz-67 sinematik: 3D katalog kurulmaz; hiçbir tarafın kiti yoksa dönem 'evrensel' (3D'siz sanal dönem)."""
+    if gorsel_motoru not in GORSEL_MOTORLARI:
+        raise ProfilHatasi(f"bilinmeyen görsel motoru {gorsel_motoru!r} (geçerli: {', '.join(GORSEL_MOTORLARI)})")
     k = kurallar()
     ks = kartlar(havuz)
     if len(ks) < k["kart_en_az"]:
@@ -361,6 +365,9 @@ def olustur(konu: str, havuz: dict, oyuncu_sec=None) -> tuple[dict, dict, list[d
     sonuc = sonuc_bul(ks, taraflar)
     olay = olay_turu(ks)
     kitler = list(dict.fromkeys(t["kit"] for t in taraflar if t["kit"]))
+    sinematik = gorsel_motoru == "sinematik"
+    if sinematik and not kitler:
+        kitler = [veri.EVRENSEL]
     kart_ids = sorted({i for t in taraflar for i in t["kartlar"]} | set(tarih["kartlar"]))
     belirsiz = []
     if tarih["kesinlik"] != "kesin":
@@ -378,7 +385,12 @@ def olustur(konu: str, havuz: dict, oyuncu_sec=None) -> tuple[dict, dict, list[d
             belirsiz.append({"alan": f"kisi:{x['ad']}", "aciklama": "kişi yalnız tartışmalı kayıtlarda", "kartlar": x["kartlar"]})
     notlar = [f"Faz-66 otomatik konu profili ({SURUM}); kaynak: araştırma kayıtları {', '.join(kart_ids)}.",
               "Harita konumları şematiktir; arazi ve kesin birlik yerleri kaynaklarda yoktur."]
+    if sinematik:
+        notlar.append("Sinematik görsel motoru: 3D karakter kullanılmaz; sahneler dönem görseli (stil kilitli AI üretimi) "
+                      "ve taktik harekât haritasıyla kurulur.")
     for t in taraflar:
+        if sinematik:
+            continue
         if not t["kit"]:
             notlar.append(f"{t['ad']} için 3D dönem kiti yok: 3D'de gösterilmez, harita ve tarihî görsellerle anlatılır.")
         elif t["kit_uygunlugu"] == "yakin":
@@ -398,8 +410,9 @@ def olustur(konu: str, havuz: dict, oyuncu_sec=None) -> tuple[dict, dict, list[d
                  "notlar": notlar}
     if len(taraflar) >= 2 and tarih["yil"] is not None:
         konu_json["harita"] = harita_kur(yer, tarih, taraflar, sonuc, kart_ids)
-    katalog = uc_boyut_katalogu(taraflar, oyuncu_sec) if kitler else []
+    katalog = uc_boyut_katalogu(taraflar, oyuncu_sec) if kitler and not sinematik else []
     meta = {"surum": SURUM, "uretici": "motor.uretim.konu_profili", "girdi_ozeti": girdi_ozeti(konu, havuz),
+            **({"gorsel_motoru": gorsel_motoru} if sinematik else {}),   # blender3d profili bayt bayt aynı kalır
             "konu_basligi": konu, "yer": yer, "konum": havuz.get("konum"), "tarih": tarih, "olay_turu": olay,
             "taraflar": [{x: t[x] for x in ("anahtar", "sozluk", "ad", "kit", "kit_uygunlugu", "kit_farki_yil",
                                              "kesinlik", "kartlar", "birlikler")} for t in taraflar],
@@ -466,8 +479,12 @@ def harita_denetle(h: dict) -> list[str]:
 
 
 def profil_denetle(konu: dict, meta: dict, katalog: list[dict], bicimler: tuple = ("shorts",),
-                   oyuncu_sec=None, cekim_kur=None) -> dict:
-    """Üretim hazırlık kapısı. Dönüş: {'gecti', 'hatalar', 'uyarilar'}. Hata varsa profil üretime ALINMAZ."""
+                   oyuncu_sec=None, cekim_kur=None, gorsel_motoru: str = "blender3d") -> dict:
+    """Üretim hazırlık kapısı. Dönüş: {'gecti', 'hatalar', 'uyarilar'}. Hata varsa profil üretime ALINMAZ.
+    Faz-67 sinematik: 3D'ye bağlı denetimler (kit uygunluğu, deniz, 3D katalog/planlayıcı) uygulanmaz; şema, tarih,
+    taraf, harita ve koordinat denetimleri aynen uygulanır."""
+    if gorsel_motoru == "sinematik":
+        return _sinematik_denetle(konu, meta)
     from motor.uretim import planlayici, sozlesme
     oyuncu_sec = oyuncu_sec or planlayici.oyuncu_sec
     cekim_kur = cekim_kur or planlayici.cekim_kur
@@ -539,4 +556,35 @@ def profil_denetle(konu: dict, meta: dict, katalog: list[dict], bicimler: tuple 
         h.append("planlayıcı: konunun kitlerinde oyuncuya dönüşen 3D rol/eylem yok; Shorts 3D kuralı karşılanamaz")
     if "uzun" in bicimler and not katalog:
         u.append("uzun: 3D katalog boş; uzun belgesel harita ve tarihî görsellerle anlatılır")
+    return {"gecti": not h, "hatalar": h, "uyarilar": u}
+
+
+def _sinematik_denetle(konu: dict, meta: dict) -> dict:
+    from motor.uretim import sozlesme
+    h, u = [f"şema/kit: {x}" for x in sozlesme.konu_denetle(konu)], []
+    t = meta.get("tarih") or {}
+    yil = t.get("yil")
+    if not isinstance(yil, int) or not -3500 <= yil <= 2100:
+        h.append(f"tarih: geçerli yıl yok ({yil!r})")
+    elif t.get("kesinlik") != "kesin":
+        u.append(f"tarih tartışmalı: {t.get('metin')} (kayıtlar {t.get('kartlar')}); anlatıda ihtiyatlı dil zorunlu")
+    taraflar = meta.get("taraflar") or []
+    if len(taraflar) < 2:
+        h.append(f"taraf: en az 2 taraf tespit edilmeli ({len(taraflar)} tespit edildi; taraf sözlüğü "
+                 "kurallar/konu_profili.yaml)")
+    beklenen = list(dict.fromkeys(tr["kit"] for tr in taraflar if tr.get("kit"))) or [veri.EVRENSEL]
+    if list(konu.get("donemler") or []) != beklenen:
+        h.append(f"dönem: sinematik profilde dönemler {beklenen} olmalı ({konu.get('donemler')})")
+    if "harita" not in konu:
+        h.append("harita: profil haritası yok (taraf ya da tarih eksik)")
+    else:
+        h += harita_denetle(konu["harita"])
+    konum = meta.get("konum")
+    if konum is None:
+        u.append("coğrafi koordinat yok: harita şematik (konumlar temsilî)")
+    elif not (isinstance(konum, dict) and isinstance(konum.get("enlem"), (int, float)) and isinstance(konum.get("boylam"), (int, float))
+              and -90 <= konum["enlem"] <= 90 and -180 <= konum["boylam"] <= 180):
+        h.append(f"koordinat: geçersiz {konum!r} (enlem −90…90, boylam −180…180)")
+    if (meta.get("olay_turu") or {}).get("tur") == "deniz":
+        u.append("olay türü deniz: sahneler deniz muharebesi görselleriyle kurulmalı (stil kilidinde deniz paleti)")
     return {"gecti": not h, "hatalar": h, "uyarilar": u}
