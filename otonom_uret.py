@@ -524,6 +524,36 @@ def gorsel_kapisi(bicim: str, gorseller: list[dict], senaryo: dict | None = None
 
 # ------------------------------------------------------------------ 4) senaryo
 
+ANA_FIKIR_HATASI = "Shorts senaryosunun tek bir 'ana_fikir' cümlesi olmalı"   # anlati.shorts_denetle (değişmez)
+ANA_FIKIR_KURALI = ("ANA FİKİR (zorunlu): senaryo JSON'unun KÖKÜNDE tam olarak BİR 'ana_fikir' alanı olmalı — videonun "
+                    "tek ana fikrini özetleyen TEK bir Türkçe cümle (metin, en az 10 karakter; liste ya da cümle kimliği "
+                    "değil). Ne 0 ne 2: 'ana_fikir' alanı hiç eksik olamaz ve ikinci bir ana fikir yazılmaz. Hiçbir "
+                    "cümlenin 'amac'ı, niyet türü ya da rolü 'ana_fikir' DEĞİLDİR (amaçlar yalnız amaç sırasındakiler).")
+
+
+def ana_fikir_sayimi(s) -> dict:
+    """Faz-67b: senaryodaki ana fikir işaretleri — kök alanın durumu ve 'ana_fikir' olarak işaretlenmiş cümleler."""
+    if not isinstance(s, dict):
+        return {"kok": "yok", "cumleler": []}
+    k = s.get("ana_fikir")
+    kok = ("gecerli" if isinstance(k, str) and len(k.strip()) >= 10 else
+           "yok" if k in (None, "") else f"gecersiz ({type(k).__name__})")
+    isaretli = [c.get("id") or "?" for c in (s.get("cumleler") or []) if isinstance(c, dict) and (
+        "ana_fikir" in (c.get("amac"), c.get("tur"), c.get("rol"), (c.get("niyet") or {}).get("tur")) or c.get("ana_fikir"))]
+    return {"kok": kok, "cumleler": isaretli}
+
+
+def ana_fikir_geri_beslemesi(onceki) -> str:
+    """Faz-67b: ana_fikir hatasında önceki senaryodaki sayımı söyleyen yerel düzeltme yönü."""
+    say = ana_fikir_sayimi(onceki)
+    n = (1 if say["kok"] == "gecerli" else 0) + len(say["cumleler"])
+    return (f"- ANA FİKİR DÜZELTMESİ: önceki senaryoda {n} ana fikir işareti var (kök 'ana_fikir' alanı: {say['kok']}; "
+            f"'ana_fikir' olarak işaretlenmiş cümle sayısı: {len(say['cumleler'])}"
+            + (f" — {', '.join(say['cumleler'])}" if say["cumleler"] else "") + "). TAM OLARAK 1 olmalı: kökte tek bir "
+            "'ana_fikir' cümlesi yaz" + (", bu cümlelerdeki 'ana_fikir' işaretini kaldırıp amaç sırasındaki uygun amacı ver"
+                                         if say["cumleler"] else "") + "; başka hiçbir cümleyi değiştirme.")
+
+
 def sinematik_kurallari(konu: dict, gorseller: list[dict]) -> str:
     """Faz-67 sinematik Shorts istemi: yalnız 'harita' ve 'gorsel25d' (AI dönem sahnesi); 3D yok."""
     evreler = (konu.get("harita") or {}).get("evreler") or []
@@ -546,6 +576,7 @@ def sinematik_kurallari(konu: dict, gorseller: list[dict]) -> str:
     satir.append(f"SÜRE: ölçülen seslendirme toplamı {a}–{b} sn olmalı; bunun için 9–10 cümle, cümle başına 10–14 kelime yaz "
                  f"(kanca hariç).")
     satir.append(kanca_kurali())
+    satir.append(ANA_FIKIR_KURALI)   # Faz-67b
     return "\n".join(satir)
 
 
@@ -1036,6 +1067,7 @@ GERI_BESLEME_SINEMATIK = [
     "Bu tur bir DÜZELTME turudur: hatayı en az değişiklikle gider; senaryoyu baştan yazma.",
     "Sinematik modda '3d' niyeti yoktur; yalnız 'harita' ve listedeki 'gorsel25d' dönem sahneleri.",
     "Hata mesajında adı geçmeyen cümleleri (metin, niyet, görsel) AYNEN koru; görsel ve harita uydurma.",
+    "Kökteki 'baslik', 'kanca', 'final' ve TEK 'ana_fikir' alanlarını yanıtta mutlaka tekrar yaz (ana_fikir tam olarak 1).",
 ]
 
 
@@ -1061,11 +1093,19 @@ def geri_besleme_kurali(hatalar: list[str], onceki: dict | None, motor: str = "b
         if hatali:
             satir.append(f"- DÜZELTİLECEK cümleler: {', '.join(hatali)}. KORUNACAK cümleler (aynen): "
                          f"{', '.join(x for x in kimlik if x not in hatali) or '-'}.")
+        if motor == "sinematik" and ANA_FIKIR_HATASI in hatalar:   # Faz-67b
+            satir.append(ana_fikir_geri_beslemesi(onceki))
         satir.append("ÖNCEKİ SENARYO (temel al; yalnız düzeltilecek cümleleri değiştir):")
-        satir.append(json.dumps({"cumleler": [{a: c.get(a) for a in ("id", "metin", "amac", "kartlar", "niyet") if a in c}
-                                              for c in cs if isinstance(c, dict)]}, ensure_ascii=False))
-    elif hatali:
-        satir.append(f"- DÜZELTİLECEK cümleler: {', '.join(hatali)}.")
+        govde = {"cumleler": [{a: c.get(a) for a in ("id", "metin", "amac", "kartlar", "niyet") if a in c}
+                              for c in cs if isinstance(c, dict)]}
+        if motor == "sinematik":   # Faz-67b: kök alanlar düşmesin (kök 'ana_fikir' eksik kalınca anlatı kapısı durur)
+            govde = {**{a: onceki[a] for a in ("baslik", "ana_fikir", "kanca", "final") if onceki.get(a)}, **govde}
+        satir.append(json.dumps(govde, ensure_ascii=False))
+    else:
+        if motor == "sinematik" and ANA_FIKIR_HATASI in hatalar:
+            satir.append(ana_fikir_geri_beslemesi(onceki))
+        if hatali:
+            satir.append(f"- DÜZELTİLECEK cümleler: {', '.join(hatali)}.")
     return "\n".join(satir)
 
 
@@ -1078,6 +1118,8 @@ def senaryo_uret(saglayici, konu: dict, ara: dict, gorseller: list[dict], deneme
     hatalar: list[str] = list(ilk_hatalar or [])   # Faz-64: önceki planın kapı hataları geri beslenebilir
     gecmis = []
     ek = () if motor == "blender3d" else (motor,)   # blender3d çağrı imzası Faz-66c ile aynı kalır
+    son_ana_fikir = (onceki.get("ana_fikir").strip() if motor == "sinematik" and isinstance(onceki, dict)
+                     and ana_fikir_sayimi(onceki)["kok"] == "gecerli" else None)
     for d in range(1, deneme + 1):
         istem = (senaryo_uretici.istem(konu, ara, hatalar) + "\n" + gorsel_kurallari(konu, gorseller, *ek) + "\n"
                  + kaynak_ihtiyati_kurali(ara, "shorts"))
@@ -1100,6 +1142,13 @@ def senaryo_uret(saglayici, konu: dict, ara: dict, gorseller: list[dict], deneme
             s.setdefault("surum", 1)
             s["konu"] = konu["kimlik"]
             s.setdefault("format", konu["format"])
+            if motor == "sinematik":   # Faz-67b: düzeltme turunda düşen kök ana fikir, bu çağrının önceki turundan
+                say = ana_fikir_sayimi(s)   # (aynı Gemini yanıtı) yalnız hiçbir işaret yoksa ve tek adaysa korunur
+                if say["kok"] == "yok" and not say["cumleler"] and son_ana_fikir:
+                    s["ana_fikir"] = son_ana_fikir
+                    log("senaryo", f"deneme {d}: kök 'ana_fikir' yanıtta yoktu; önceki turun ana fikri korundu")
+                elif say["kok"] == "gecerli":
+                    son_ana_fikir = s["ana_fikir"].strip()
         hatalar = senaryo_denetle(s, ara, konu, gorseller, olc, *ek) if isinstance(s, dict) else ["yanıt nesne değil"]
         if isinstance(s, dict) and isinstance(s.get("cumleler"), list) and _uc_d_sayisi(s) >= _uc_d_sayisi(onceki):
             onceki = s   # Faz-66b: sonraki düzeltme turu bunu temel alır; 3D'si azalan senaryo referans olmaz
