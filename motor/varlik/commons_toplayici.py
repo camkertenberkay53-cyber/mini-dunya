@@ -186,13 +186,29 @@ def puan(a: dict, sorgu: str, tercih: str | None = None) -> tuple:
     return (on, round(ortusme, 3), serbest, a.get("gen", 0) * a.get("yuk", 0))
 
 
-def _uygun(a: dict, sorgu: str, en_az: int = EN_AZ_PX) -> bool:
-    return not elenme_nedeni(a, en_az) and not ilgisizlik(a, sorgu)
+def baglam_disi(a: dict, zorunlu: list[str] | tuple = ()) -> str | None:
+    """Faz-67: sinematik moddaki AI yedeği için — aday, sahnenin/konunun zorunlu kelimelerinden (yer, taraf, olay)
+    en az birini başlık, ObjectName ya da açıklamada TAŞIMALI; yoksa farklı döneme/olaya ait olabilir: elenir."""
+    if not zorunlu:
+        return None
+    m = a.get("meta", {})
+    metin = " " + " ".join(re.sub(r"[_\-.,()]+", " ", _duz(x)) for x in (
+        a.get("baslik", ""), m.get("ObjectName", ""), m.get("ImageDescription", ""))) + " "
+    kel = [k for k in (re.sub(r"[_\-.,()]+", " ", _duz(z)).strip() for z in zorunlu) if len(k) >= 3]
+    if kel and not any(_kelime_var(metin, (k,)) for k in kel):
+        return f"sahneyle ilgisiz (zorunlu kelimelerden hiçbiri yok: {', '.join(kel[:6])})"
+    return None
 
 
-def sec(adaylar: list[dict], sorgu: str, tercih: str | None = None, en_az: int = EN_AZ_PX) -> tuple[dict | None, list]:
-    elenen = [(a["baslik"], n) for a in adaylar if (n := elenme_nedeni(a, en_az) or ilgisizlik(a, sorgu))]
-    kalan = [a for a in adaylar if _uygun(a, sorgu, en_az)]
+def _uygun(a: dict, sorgu: str, en_az: int = EN_AZ_PX, zorunlu: list[str] | tuple = ()) -> bool:
+    return not elenme_nedeni(a, en_az) and not ilgisizlik(a, sorgu) and not baglam_disi(a, zorunlu)
+
+
+def sec(adaylar: list[dict], sorgu: str, tercih: str | None = None, en_az: int = EN_AZ_PX,
+        zorunlu: list[str] | tuple = ()) -> tuple[dict | None, list]:
+    elenen = [(a["baslik"], n) for a in adaylar
+              if (n := elenme_nedeni(a, en_az) or ilgisizlik(a, sorgu) or baglam_disi(a, zorunlu))]
+    kalan = [a for a in adaylar if _uygun(a, sorgu, en_az, zorunlu)]
     if not kalan:
         return None, elenen
     return max(kalan, key=lambda a: puan(a, sorgu, tercih)), elenen
@@ -239,18 +255,19 @@ def topla(s: dict, hedef: Path = HEDEF) -> dict:
     adaylar, sorgu_kullanilan = [], None
     if s.get("dosya"):   # belirli dosya başlığı (kaynak belirtilmiş seçim); süzgeçten geçemezse aramaya düşer
         adaylar, sorgu_kullanilan = ara(dosya=s["dosya"]), s["dosya"]
-    for q in ([] if any(_uygun(a, sorgu_kullanilan or "", s.get("en_az_px", EN_AZ_PX)) for a in adaylar) else
+    zr = tuple(s.get("zorunlu_kelimeler") or ())   # Faz-67
+    for q in ([] if any(_uygun(a, sorgu_kullanilan or "", s.get("en_az_px", EN_AZ_PX), zr) for a in adaylar) else
               [s.get("sorgu")] + list(s.get("yedek_sorgular", []))):
         if q:
             adaylar = ara(sorgu=q)
             sorgu_kullanilan = q
-            if any(_uygun(a, q, s.get("en_az_px", EN_AZ_PX)) for a in adaylar):   # Faz-65: ilgisizler sayılmaz
+            if any(_uygun(a, q, s.get("en_az_px", EN_AZ_PX), zr) for a in adaylar):   # Faz-65: ilgisizler sayılmaz
                 break
-    if s.get("kategori") and not any(_uygun(a, sorgu_kullanilan or "") for a in adaylar):
+    if s.get("kategori") and not any(_uygun(a, sorgu_kullanilan or "", EN_AZ_PX, zr) for a in adaylar):
         adaylar, sorgu_kullanilan = ara(kategori=s["kategori"]), s["kategori"]
     haric = set(s.get("haric") or [])   # Faz-62d: aynı videoda daha önce seçilmiş Commons dosyaları (tekrar yasağı)
     adaylar = [a for a in adaylar if a.get("baslik") not in haric]
-    secilen, elenen = sec(adaylar, sorgu_kullanilan or "", s.get("tercih") or s.get("dosya"), s.get("en_az_px", EN_AZ_PX))
+    secilen, elenen = sec(adaylar, sorgu_kullanilan or "", s.get("tercih") or s.get("dosya"), s.get("en_az_px", EN_AZ_PX), zr)
     if secilen is None:
         raise ToplayiciHatasi(f"{gid}: uygun aday yok ({len(adaylar)} aday; elenenler: {elenen[:8]})")
     uz = MIME[secilen["mime"]]

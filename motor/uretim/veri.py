@@ -31,9 +31,19 @@ def animasyon_olcum() -> dict:
     return json.loads((KURALLAR / "animasyon_olcum.json").read_text())["animasyonlar"]
 
 
+# Faz-67: sinematik (3D'siz) üretim için sanal dönem. Karakteri/takımı yoktur (Blender derlemesi motor/kit/faz3
+# dosyalarını okur; bu girdi oraya yazılmaz). Yalnız konu/plan doğrulamasında 'dönem kiti olmayan konu' etiketidir;
+# 3D niyet bu dönemde oyuncuya dönüşmez (takım yok), dolayısıyla 3D çekim kurulamaz.
+EVRENSEL = "evrensel"
+
+
 @lru_cache(None)
 def kitler() -> dict[str, dict]:
-    return {p.stem: _yaml(p) for p in sorted((ayar.MOTOR / "kit" / "faz3").glob("*.yaml"))}
+    k = {p.stem: _yaml(p) for p in sorted((ayar.MOTOR / "kit" / "faz3").glob("*.yaml"))}
+    if k:   # gerçek kit yoksa (eksik kurulum) sanal dönem de eklenmez
+        k["_evrensel"] = {"ad": "Evrensel (3D'siz sinematik üretim)", "etiket": EVRENSEL, "kabul_edilen_donemler": [EVRENSEL],
+                          "sanal": True}
+    return k
 
 
 def kit_donemi(kit: str) -> str:

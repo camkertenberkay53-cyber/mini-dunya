@@ -24,6 +24,11 @@ on:
         type: choice
         options: [shorts, uzun, her_ikisi]
         default: shorts
+      gorsel_motoru:
+        description: "Görsel motoru: sinematik (AI dönem sahnesi + taktik harita, 3D yok) | blender3d (low-poly 3D, eski)"
+        type: choice
+        options: [sinematik, blender3d]
+        default: sinematik
       parca_sayisi:
         description: "Paralel render iş sayısı (Shorts; uzun en az 8 kullanır)"
         required: false
@@ -113,6 +118,13 @@ jobs:
       - uses: actions/checkout@v4
       - uses: ./.github/actions/motor-ortami
         with: {bpy: "true", ses: "true", varlik: gerekli}   # bpy: plan denetimi binek GLB'lerini istek üzerine üretir
+      - name: AI sahne görseli önbelleği (Faz-67; başarılı sahneler yeniden üretilmez)
+        if: ${{ github.event_name == 'workflow_dispatch' }}
+        uses: actions/cache@v4
+        with:
+          path: assets/tarihi_gorsel
+          key: ai-gorsel-${{ inputs.konu }}-${{ github.run_id }}
+          restore-keys: ai-gorsel-${{ inputs.konu }}-
       - name: Plan
         id: plan
         env:
@@ -121,13 +133,14 @@ jobs:
           KONU: ${{ inputs.konu || 'Otlukbeli Savaşı' }}
           PARCA: ${{ inputs.parca_sayisi || '3' }}
           MOD: ${{ inputs.mod || 'shorts' }}
+          GORSEL_MOTORU: ${{ inputs.gorsel_motoru || 'sinematik' }}
         run: |
           if [ "$DOGRULAMA" = "true" ]; then
             python3 -u otonom_uret.py dogrula --fikstur deneyler/faz62b/dogrulama.json \
               --is "$IS" --cikti "$CIKTI" --parca-sayisi "$PARCA"
           else
             python3 -u otonom_uret.py planla --konu "$KONU" --mod "$MOD" \
-              --is "$IS" --cikti "$CIKTI" --parca-sayisi "$PARCA"
+              --is "$IS" --cikti "$CIKTI" --parca-sayisi "$PARCA" --gorsel-motoru "$GORSEL_MOTORU"
           fi
       - name: Plan artifact'ı
         if: always()
@@ -173,6 +186,7 @@ jobs:
   render:
     name: Render (${{ matrix.kimlik }} · parça ${{ matrix.parca }})
     needs: plan
+    if: ${{ needs.plan.outputs.matris != '[]' }}   # Faz-67: sinematik Shorts'ta 3D parça yok → render atlanır
     runs-on: ubuntu-24.04
     timeout-minutes: 180
     strategy:
@@ -206,6 +220,7 @@ jobs:
   kurgu:
     name: Kurgu (${{ matrix.kimlik }})
     needs: [plan, render]
+    if: ${{ always() && needs.plan.result == 'success' && (needs.render.result == 'success' || needs.render.result == 'skipped') }}
     runs-on: ubuntu-24.04
     timeout-minutes: 180
     strategy:
@@ -230,6 +245,7 @@ jobs:
         continue-on-error: true   # yoksa kurgu planın motoruyla yeniden üretir; süre plandan saparsa açık hata verir
         with: {name: seslendirme, path: /tmp/motor_onbellek/seslendirme}
       - uses: actions/download-artifact@v4
+        continue-on-error: true   # sinematik Shorts: render parçası yok (kurgu her çekimi kendisi üretir)
         with:
           pattern: render-${{ matrix.kimlik }}-*
           merge-multiple: true
@@ -266,6 +282,17 @@ jobs:
               print(f"- altyazı: `{pathlib.Path(r['srt_dosyasi']).name}` (gömülü: {r.get('altyazi_gomulu')})")
           for b in r.get("bolumler") or []:
               print(f"  - {b['id']} {b['baslik']}: {b['bas']:.0f}–{b['son']:.0f} sn")
+          o = r.get("uretim_ozeti") or {}
+          if o:
+              print(f"- görsel motoru: {o.get('gorsel_motoru')} · üretim {o.get('uretim_sn')} sn · özet geçti: "
+                    f"{'✅' if o.get('gecti') else '❌'}")
+              if o.get("sahne"):
+                  print(f"- sahneler: {json.dumps(o['sahne'], ensure_ascii=False)} · API çağrısı {o.get('api_cagri')}, "
+                        f"retry {o.get('retry')}, modeller {o.get('modeller')}")
+              for h in o.get("basarisiz_sahneler") or []:
+                  print(f"  - ❌ {h['gorsel_id']}: {h.get('hata')}")
+              for h in o.get("hatalar") or []:
+                  print(f"- ❌ {h}")
           kk = r.get("kalite_kontrol") or {}
           if kk:
               print(f"- kalite kapıları: {json.dumps(kk, ensure_ascii=False)[:900]}")
