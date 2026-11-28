@@ -280,6 +280,27 @@
        "donum",
        "final"
       ]
+     },
+     "alinti": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+       "metin",
+       "kaynak"
+      ],
+      "description": "Faz-68: cümle birincil kaynaktan doğrudan alıntı (ferman, kitabe, söz). Alıntı kartı ve farklı ses tonu.",
+      "properties": {
+       "metin": {
+        "type": "string",
+        "minLength": 3,
+        "maxLength": 220
+       },
+       "kaynak": {
+        "type": "string",
+        "minLength": 2,
+        "maxLength": 120
+       }
+      }
      }
     }
    }

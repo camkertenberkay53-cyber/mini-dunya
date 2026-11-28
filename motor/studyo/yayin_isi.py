@@ -1,0 +1,112 @@
+"""Faz-68 — 'yayin' işi (GitHub Actions): kurgu sonucunu kuyruk durumuna işler, kalite kapısından geçen videoyu
+youtube_yukle ile yükler (yayın kapalıysa/kimlik yoksa 'atlandi' — durum 'uretilen' kalır) ve durum dosyasını
+'yayin-durumu' dalına yazar (main'e otomatik commit yok).
+
+Girdi: --gorev-dosyasi (belgesel_uret 'yayin-gorevi' artifact'ı: {gorev, kimlik, yayin_tarihi_saati}) ya da ortam
+GOREV/KIMLIK/YAYIN_TARIHI; ayrıca KURGU_SONUCU (workflow_run sonucu), CIKTI, IS (+ youtube_yukle ortamı).
+python3 -m motor.studyo.yayin_isi --gorev-dosyasi gorev.json   → yükle + durum güncelle
+python3 -m motor.studyo.yayin_isi --durum-yaz → yayin/*.json → origin/yayin-durumu
+"""
+from __future__ import annotations
+
+import json
+import os
+import shutil
+import subprocess
+import sys
+import tempfile
+from pathlib import Path
+
+from motor.studyo import kuyruk_yoneticisi as kq
+from motor.studyo import youtube_yukle as yt
+
+DAL = "yayin-durumu"
+DURUM = Path("yayin/durum.json")
+
+
+def isle(gorev: str, kimlik: str, kurgu_sonucu: str, cikti: Path, is_kok: Path, yayin_tarihi: str | None,
+         durum_yolu: Path = DURUM, yukle=None) -> dict:
+    yukle = yukle or yt.yukle
+    rapor_yolu = cikti / f"otonom_kurgu_{kimlik}.json"
+    if kurgu_sonucu != "success" or not rapor_yolu.exists():
+        k = kq.guncelle(durum_yolu, gorev, "hata", {"neden": f"kurgu: {kurgu_sonucu}; rapor {'var' if rapor_yolu.exists() else 'yok'}",
+                                                     "kimlik": kimlik})
+        return {"durum": "hata", "kuyruk": k}
+    k = json.loads(rapor_yolu.read_text())
+    if not k.get("gecti"):
+        return {"durum": "hata", "kuyruk": kq.guncelle(durum_yolu, gorev, "hata", {"neden": "kalite kapısı", "kimlik": kimlik})}
+    mp4 = (k.get("mp4") or {}).get("yol")
+    is_ = is_kok / kimlik
+    sen = json.loads((is_ / "senaryo.json").read_text()) if (is_ / "senaryo.json").exists() else None
+    kanca = next((c["metin"] for c in (sen or {}).get("cumleler", []) if c.get("id") == (sen or {}).get("kanca")), None)
+    kq.guncelle(durum_yolu, gorev, "uretilen", {"kimlik": kimlik, "video": Path(mp4).name if mp4 else None, "kanca": kanca})
+    konu = json.loads((is_ / "konu.json").read_text()) if (is_ / "konu.json").exists() else {}
+    kapak = next((p for p in (cikti / "video" / f"{kimlik}_thumbnail.jpg", cikti / "video" / f"{kimlik}_thumbnail.png")
+                  if p.exists() and p.stat().st_size <= yt.KAPAK_EN_COK_BAYT), None)
+    g = None
+    if os.environ.get("GEMINI_API_KEY"):
+        try:
+            import otonom_uret
+            g = otonom_uret.gemini(os.environ["GEMINI_API_KEY"], 120.0)
+        except Exception:   # noqa: BLE001 — meta önerisi yoksa belirlenimci meta
+            g = None
+    y = yukle(Path(mp4 or ""), konu.get("baslik") or kimlik, k.get("format", "shorts"), sen, k.get("bolumler"), kapak,
+              yayin_tarihi or None, True, g)
+    (cikti / "youtube_yukleme.json").write_text(json.dumps(y, ensure_ascii=False, indent=1))
+    if y["durum"] == "yuklendi":
+        kq.guncelle(durum_yolu, gorev, "yuklendi", {x: y.get(x) for x in ("video_id", "url", "publishAt", "gizlilik")})
+    elif y["durum"] == "hata":
+        kq.guncelle(durum_yolu, gorev, "hata", {"neden": f"yükleme: {y.get('neden')}"})
+    else:   # atlandi: üretildi ama yüklenmedi (yayın kapalı / kimlik yok) — tekrar üretilmez
+        kq.guncelle(durum_yolu, gorev, "uretilen", {"yukleme": f"atlandi: {y.get('neden')}"})
+    return y
+
+
+def _git(*a, cwd=None, kontrol=True):
+    return subprocess.run(["git", *a], cwd=cwd, capture_output=True, text=True, check=kontrol)
+
+
+def durum_yaz(kaynak: Path = Path("yayin"), mesaj: str = "yayın durumu güncellendi") -> str:
+    if not kaynak.is_dir() or not any(kaynak.glob("*.json")):
+        return "yazılacak durum yok"
+    gecici = Path(tempfile.mkdtemp())
+    var = _git("ls-remote", "--exit-code", "origin", DAL, kontrol=False).returncode == 0
+    try:
+        if var:
+            _git("fetch", "-q", "origin", DAL)
+            _git("worktree", "add", "-B", DAL, str(gecici), f"origin/{DAL}")
+        else:
+            _git("worktree", "add", "--detach", str(gecici))
+            _git("checkout", "--orphan", DAL, cwd=gecici)
+            _git("rm", "-rfq", ".", cwd=gecici)
+        (gecici / "yayin").mkdir(exist_ok=True)
+        for f in kaynak.glob("*.json"):
+            shutil.copy2(f, gecici / "yayin" / f.name)
+        _git("add", "yayin", cwd=gecici)
+        if _git("diff", "--cached", "--quiet", cwd=gecici, kontrol=False).returncode == 0:
+            return "değişiklik yok"
+        _git("-c", "user.name=mini-dunya-bot", "-c", "user.email=actions@users.noreply.github.com",
+             "commit", "-qm", f"{mesaj} [skip ci]", cwd=gecici)
+        _git("push", "-q", "origin", f"HEAD:{DAL}", cwd=gecici)
+        return f"{DAL} güncellendi"
+    finally:
+        _git("worktree", "remove", "--force", str(gecici), kontrol=False)
+
+
+def main(argv=None) -> int:
+    argv = sys.argv[1:] if argv is None else argv
+    if "--durum-yaz" in argv:
+        print(durum_yaz())
+        return 0
+    e = dict(os.environ)
+    if "--gorev-dosyasi" in argv:
+        g = json.loads(Path(argv[argv.index("--gorev-dosyasi") + 1]).read_text())
+        e.update(GOREV=g["gorev"], KIMLIK=g.get("kimlik") or "", YAYIN_TARIHI=g.get("yayin_tarihi_saati") or "")
+    r = isle(e["GOREV"], e.get("KIMLIK", ""), e.get("KURGU_SONUCU", ""), Path(e.get("CIKTI", "/tmp/otonom_cikti")),
+             Path(e.get("IS", "/tmp/otonom_is")), e.get("YAYIN_TARIHI") or None)
+    print(json.dumps({x: r.get(x) for x in ("durum", "neden", "url", "publishAt")}, ensure_ascii=False))
+    return 0 if r["durum"] in ("yuklendi", "atlandi") else 1
+
+
+if __name__ == "__main__":
+    sys.exit(main())

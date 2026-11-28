@@ -106,7 +106,16 @@ def _eylem_sesleri(alt: np.ndarray, plan: dict, ks: dict, amac: dict) -> None:
                     t += kus["aralik_sn"] * float(rng.uniform(0.8, 1.3))
 
 
-def _ses_karisimi(plan: dict, senaryo: dict, sureler: dict, cikti: Path) -> dict:
+def sinematik_mi(klasor: Path) -> bool:
+    """Faz-68: iş klasörünün görsel motoru (otonom_uret 'uretim_ayari.json' yazar; yoksa blender3d)."""
+    p = Path(klasor) / "uretim_ayari.json"
+    try:
+        return json.loads(p.read_text()).get("gorsel_motoru") == "sinematik" if p.exists() else False
+    except ValueError:
+        return False
+
+
+def _ses_karisimi(plan: dict, senaryo: dict, sureler: dict, cikti: Path, sinematik: bool = False) -> dict:
     from kaos.sinema import motor as sinema
     k = veri.kural("kurgu")
     cz = plan["ses"]["cizelge"]
@@ -138,28 +147,48 @@ def _ses_karisimi(plan: dict, senaryo: dict, sureler: dict, cikti: Path) -> dict
             b, s = int(z["goruntu_bas_sn"] * SR), z["goruntu_son_sn"] - z["goruntu_bas_sn"]
             y = sentez("davul", s, 11)
             alt[b:b + len(y)] += y[: max(0, n - b)] * k["davul_duzeyi"]
+    efektler = []
+    if sinematik:   # Faz-68: 3D eylem sesi olmayan sinematik üretimde anahtar kelimeli SFX (-24 dB, ducking altında)
+        from motor.studyo import sfx
+        efektler = sfx.ekle(alt, plan, senaryo, SR)
     aktif = np.convolve((np.abs(anlatim) > 0.02).astype(np.float32), np.ones(int(0.25 * SR)), "same") > 0
     zarf = np.convolve(aktif.astype(np.float32), np.hanning(int(0.8 * SR)) / np.hanning(int(0.8 * SR)).sum(), "same")
     alt *= 1 - k["konusmada_kisma"] * np.clip(zarf, 0, 1)
+    from motor.studyo import cok_dilli
+    if cok_dilli.istenen_diller():   # Faz-68: dublaj için anlatımsız alt katman (müzik/ambiyans/SFX)
+        sf.write(cikti / "alt_katman.flac", alt, SR)
     mix = anlatim + alt
     tepe = float(np.abs(mix).max())
     if tepe > 0.95:
         mix *= 0.95 / tepe
     wav = cikti / "karisim.wav"
     sf.write(wav, mix, SR)
-    return {"wav": str(wav), "tepe": round(min(tepe, 0.95), 3), "sure_sn": round(n / SR, 3)}
+    return {"wav": str(wav), "tepe": round(min(tepe, 0.95), 3), "sure_sn": round(n / SR, 3),
+            **({"sfx": efektler} if sinematik else {})}
 
 
-ALTYAZI_DIKEY_ALT_PAY = 0.22   # Faz-65: Shorts altyazısı alt %20–24 bandında, YouTube arayüz öğelerinin hemen üstünde
+ALTYAZI_DIKEY_ALT_PAY = 0.135   # Faz-68: Shorts altyazısı alt %12–15 boşlukla, YouTube alt arayüz butonlarının hemen üstünde
+ALTYAZI_KUTU_OPAKLIK = 0.60     # Faz-68: yarı saydam koyu kutu (0.55–0.65); görseli kapatmaz
+ALTYAZI_GOLGE = 1               # Faz-68: ince gölge
 
 
-def _alt_banda_tasi(ass: Path, H: int, pay: float) -> None:
-    """kaos ass_yaz'ın 'Ana' stilini (o modül değiştirilmez) alta hizalı + MarginV = pay·H yapar."""
+def _ass_alfa(opaklik: float) -> str:
+    """ASS renk alfası saydamlıktır (00 opak, FF tam saydam): opaklık → &HAA000000 (siyah)."""
+    return f"&H{int(round((1 - opaklik) * 255)):02X}000000"
+
+
+def _alt_banda_tasi(ass: Path, H: int, pay: float, opaklik: float | None = None, golge: int | None = None) -> None:
+    """kaos ass_yaz'ın 'Ana' stilini (o modül değiştirilmez) alta hizalı + MarginV = pay·H yapar. Faz-68: opaklik
+    verilirse kutu (OutlineColour/BackColour, BorderStyle 3) yarı saydam koyu, golge verilirse gölge kalınlığı."""
     satirlar = ass.read_text(encoding="utf-8").split("\n")
     for i, x in enumerate(satirlar):
         if x.startswith("Style: Ana,"):
             alan = x.split(",")
             alan[18], alan[21] = "2", str(int(round(H * pay)))   # Alignment, MarginV (V4+ Styles biçimi)
+            if opaklik is not None:
+                alan[5] = alan[6] = _ass_alfa(opaklik)           # OutlineColour, BackColour (kutu rengi)
+            if golge is not None:
+                alan[17] = str(golge)                            # Shadow
             satirlar[i] = ",".join(alan)
     ass.write_text("\n".join(satirlar), encoding="utf-8")
 
@@ -169,18 +198,23 @@ def _altyazi(plan: dict, senaryo: dict, cikti: Path) -> Path:
     W, H = plan["cozunurluk"]
     metin = {c["id"]: c["metin"] for c in senaryo["cumleler"]}
     # kanca cümlesi ilk çekim boyunca büyük harfle üstte de durur (ilk 2 saniyenin merak unsuru görsel olarak da taşınır)
-    kanca = metin[senaryo["kanca"]]
+    dikey = H > W
+    # Faz-68: dikey (Shorts) — kanca üstte ayrı başlık olarak DEĞİL, diğer cümlelerle aynı alt bantta ve aynı stilde
+    # (bir kez) gösterilir. Yatay: eski davranış (kanca ilk çekim boyunca üstte; altyazıda tekrar basılmaz).
+    kanca = None if dikey else metin[senaryo["kanca"]]
     kanca_sure = plan["cekimler"][0]["sure_sn"] - 0.1
     satirlar = []
     for z in plan["ses"]["cizelge"]:
         p = sinema.altyazi_parcala(metin[z["cumle"]], z["ses_bas_sn"], z["ses_sure_sn"])
-        if z["cumle"] == senaryo["kanca"]:   # Faz-65: üst başlık görünürken aynı metin altyazı olarak tekrar basılmaz
+        if kanca and z["cumle"] == senaryo["kanca"]:   # Faz-65: üst başlık görünürken aynı metin altyazıda basılmaz
             p = [x for x in p if x[0] >= kanca_sure]
         satirlar += p
     ass = cikti / "altyazi.ass"
     sinema.ass_yaz(satirlar, str(ass), W, H, kanca=kanca, kanca_sure=kanca_sure)
-    if H > W:   # Faz-65: dikey (Shorts) — ortadan alt güvenli banda
-        _alt_banda_tasi(ass, H, float(veri.kural("kurgu").get("altyazi_dikey_alt_pay", ALTYAZI_DIKEY_ALT_PAY)))
+    if dikey:   # Faz-65/68: dikey (Shorts) — alt güvenli bant, yarı saydam kutu, ince gölge
+        k = veri.kural("kurgu")
+        _alt_banda_tasi(ass, H, float(k.get("altyazi_dikey_alt_pay", ALTYAZI_DIKEY_ALT_PAY)),
+                        float(k.get("altyazi_kutu_opaklik", ALTYAZI_KUTU_OPAKLIK)), int(k.get("altyazi_golge", ALTYAZI_GOLGE)))
     # ekran yazıları (tarih, yer): çekim boyunca üstte, eski botun "Kanca" biçemiyle
     t = 0.0
     with open(ass, "a", encoding="utf-8") as f:
@@ -238,6 +272,8 @@ def uret(klasor: Path) -> dict:
         klipler.append(r["video"])
         print(f"ÇEKİM {c['id']}: {o['kare']} kare, {o['render_sn']} sn, {o['render_tepe_bellek_gb']} GB", flush=True)
     t_render = time.time() - t0
+    from motor.studyo import ai_klip   # Faz-68: planlamada üretilmiş AI video klipleri (yoksa 2.5D çekim kalır)
+    klipler, ai_klipler = ai_klip.yerlestir(klasor, plan, klipler, cikti)
     t2 = time.time()
     liste = cikti / "klipler.txt"
     liste.write_text("".join(f"file '{k}'\n" for k in klipler))
@@ -248,7 +284,7 @@ def uret(klasor: Path) -> dict:
     uyusmaz = seslendirme.plana_uygun(sureler, plan["ses"]["cizelge"])
     if uyusmaz:
         return {"durum": "HATA", "neden": "seslendirme planla uyuşmuyor", "hatalar": uyusmaz}
-    ses = _ses_karisimi(plan, senaryo, sureler, cikti)
+    ses = _ses_karisimi(plan, senaryo, sureler, cikti, **({"sinematik": True} if sinematik_mi(klasor) else {}))
     ass = _altyazi(plan, senaryo, cikti)
     from kaos import paths
     final = cikti / f"{plan['konu']}.mp4"
@@ -284,6 +320,7 @@ def uret(klasor: Path) -> dict:
         "kalite_kontrol": kk,
         "dinleme": dinleme,
         "seslendirme_motoru": next(iter(sureler.values()))["motor"],
+        "ai_klipler": ai_klipler,
     }
     (cikti / "uretim_raporu.json").write_text(json.dumps(sonuc, ensure_ascii=False, indent=1))
     return sonuc

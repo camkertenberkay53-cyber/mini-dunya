@@ -1,0 +1,19 @@
+# Faz-68 — haftalık yayın kuyruğu (haftada 7 Shorts + 2 Uzun Belgesel).
+# Bu dosyayı SİZ düzenlersiniz (konu ekle/çıkar, saat değiştir). Üretim/yükleme durumunu bot ayrı tutar:
+# 'yayin-durumu' dalındaki yayin/durum.json ('bekliyor' | 'uretilen' | 'yuklendi' | 'hata'); buradaki 'durum'
+# yalnız başlangıç değeridir. Kuyruk yöneticisi: python3 -m motor.studyo.kuyruk_yoneticisi denetle
+#
+# Alanlar: kimlik (benzersiz), konu, mod (shorts | uzun), yayin_tarihi_saati (ISO 8601, saat dilimiyle),
+#          diller (varsayılan [tr]; isteğe bağlı en, es, ar), durum (bekliyor), gorsel_motoru (varsayılan sinematik)
+hafta_plani: {shorts: 7, uzun: 2}
+uretim_on_suresi_saat: 30      # yayından en çok bu kadar saat önce üretime alınır (zamanlanmış yayın olarak yüklenir)
+gorevler:
+  - {kimlik: s-2026-11-30-kades, konu: "Kadeş Muharebesi", mod: shorts, yayin_tarihi_saati: "2026-11-30T19:00:00+03:00", diller: [tr], durum: bekliyor}
+  - {kimlik: s-2026-12-01-malazgirt, konu: "Malazgirt Meydan Muharebesi", mod: shorts, yayin_tarihi_saati: "2026-12-01T19:00:00+03:00", diller: [tr], durum: bekliyor}
+  - {kimlik: s-2026-12-02-mohac, konu: "Mohaç Meydan Muharebesi", mod: shorts, yayin_tarihi_saati: "2026-12-02T19:00:00+03:00", diller: [tr], durum: bekliyor}
+  - {kimlik: s-2026-12-03-preveze, konu: "Preveze Deniz Muharebesi", mod: shorts, yayin_tarihi_saati: "2026-12-03T19:00:00+03:00", diller: [tr], durum: bekliyor}
+  - {kimlik: s-2026-12-04-otlukbeli, konu: "Otlukbeli Savaşı", mod: shorts, yayin_tarihi_saati: "2026-12-04T19:00:00+03:00", diller: [tr], durum: bekliyor}
+  - {kimlik: u-2026-12-05-malazgirt, konu: "Malazgirt Meydan Muharebesi", mod: uzun, yayin_tarihi_saati: "2026-12-05T20:00:00+03:00", diller: [tr], durum: bekliyor}
+  - {kimlik: s-2026-12-05-caldiran, konu: "Çaldıran Savaşı", mod: shorts, yayin_tarihi_saati: "2026-12-05T13:00:00+03:00", diller: [tr], durum: bekliyor}
+  - {kimlik: s-2026-12-06-ankara, konu: "Ankara Savaşı", mod: shorts, yayin_tarihi_saati: "2026-12-06T13:00:00+03:00", diller: [tr], durum: bekliyor}
+  - {kimlik: u-2026-12-06-mohac, konu: "Mohaç Meydan Muharebesi", mod: uzun, yayin_tarihi_saati: "2026-12-06T20:00:00+03:00", diller: [tr], durum: bekliyor}

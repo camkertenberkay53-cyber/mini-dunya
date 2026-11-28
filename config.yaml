@@ -33,6 +33,13 @@ voices:
     style: "Belgesel anlatıcısı gibi; derin, sakin, etkileyici ve gerilimli; cümle sonlarında kısa duraklarla, tane tane anlat."
     edge: {voice: tr-TR-AhmetNeural, rate: "-4%", pitch: "-6Hz"}
     piper: {voice: fahrettin-medium, speed: 0.92, pitch: 0.97}
+    chirp3hd: {voice: tr-TR-Chirp3-HD-Charon, dil: tr-TR}   # Faz-68: uzun belgesel HD ses (GOOGLE_TTS_API_KEY)
+    elevenlabs: {model: eleven_multilingual_v2}           # Faz-68: ses kimliği ELEVENLABS_VOICE_ID ortam değişkeninden
+  alinti:     # Faz-68: birincil kaynak alıntısı (ferman/kitabe/söz) — anlatıcıdan farklı, ağır ve pes ton
+    edge: {voice: tr-TR-AhmetNeural, rate: "-14%", pitch: "-20Hz"}
+    piper: {voice: fahrettin-medium, speed: 0.84, pitch: 0.88}
+    chirp3hd: {voice: tr-TR-Chirp3-HD-Orus, dil: tr-TR}
+    elevenlabs: {model: eleven_multilingual_v2}
   tuna:
     gemini: Puck
     style: "Cesur, enerjik ve kendinden emin genç bir maceracı gibi; hevesli, hızlı ve gülümseyerek konuş."

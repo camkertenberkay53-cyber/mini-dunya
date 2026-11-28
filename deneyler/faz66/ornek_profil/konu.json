@@ -64,7 +64,7 @@
      {
       "id": "macar_suvari1",
       "taraf": "macar-16yy",
-      "ad": "Süvari (sol kanat)",
+      "ad": "Macar Krallığı Süvarisi (sol kanat)",
       "tur": "suvari",
       "konum": [
        2.2,
@@ -75,7 +75,7 @@
      {
       "id": "macar_suvari2",
       "taraf": "macar-16yy",
-      "ad": "Süvari (sağ kanat)",
+      "ad": "Macar Krallığı Süvarisi (sağ kanat)",
       "tur": "suvari",
       "konum": [
        7.8,
@@ -86,7 +86,7 @@
      {
       "id": "macar_piyade1",
       "taraf": "macar-16yy",
-      "ad": "Piyade",
+      "ad": "Macar Krallığı Piyadesi",
       "tur": "piyade",
       "konum": [
        5.0,
@@ -108,7 +108,7 @@
      {
       "id": "osmanli_suvari1",
       "taraf": "osmanli-15yy",
-      "ad": "Süvari (sol kanat)",
+      "ad": "Osmanlı Süvarisi (sol kanat)",
       "tur": "suvari",
       "konum": [
        2.2,
@@ -119,7 +119,7 @@
      {
       "id": "osmanli_suvari2",
       "taraf": "osmanli-15yy",
-      "ad": "Süvari (sağ kanat)",
+      "ad": "Osmanlı Süvarisi (sağ kanat)",
       "tur": "suvari",
       "konum": [
        7.8,
@@ -130,7 +130,7 @@
      {
       "id": "osmanli_piyade1",
       "taraf": "osmanli-15yy",
-      "ad": "Piyade",
+      "ad": "Osmanlı Piyadesi",
       "tur": "piyade",
       "konum": [
        5.0,
@@ -141,7 +141,7 @@
      {
       "id": "osmanli_top1",
       "taraf": "osmanli-15yy",
-      "ad": "Toplar",
+      "ad": "Osmanlı Topları",
       "tur": "top",
       "konum": [
        6.4,
@@ -176,7 +176,7 @@
      {
       "id": "macar_suvari1",
       "taraf": "macar-16yy",
-      "ad": "Süvari (sol kanat)",
+      "ad": "Macar Krallığı Süvarisi (sol kanat)",
       "tur": "suvari",
       "konum": [
        2.2,
@@ -187,7 +187,7 @@
      {
       "id": "macar_suvari2",
       "taraf": "macar-16yy",
-      "ad": "Süvari (sağ kanat)",
+      "ad": "Macar Krallığı Süvarisi (sağ kanat)",
       "tur": "suvari",
       "konum": [
        7.8,
@@ -198,7 +198,7 @@
      {
       "id": "macar_piyade1",
       "taraf": "macar-16yy",
-      "ad": "Piyade",
+      "ad": "Macar Krallığı Piyadesi",
       "tur": "piyade",
       "konum": [
        5.0,
@@ -220,7 +220,7 @@
      {
       "id": "osmanli_suvari1",
       "taraf": "osmanli-15yy",
-      "ad": "Süvari (sol kanat)",
+      "ad": "Osmanlı Süvarisi (sol kanat)",
       "tur": "suvari",
       "konum": [
        2.2,
@@ -231,7 +231,7 @@
      {
       "id": "osmanli_suvari2",
       "taraf": "osmanli-15yy",
-      "ad": "Süvari (sağ kanat)",
+      "ad": "Osmanlı Süvarisi (sağ kanat)",
       "tur": "suvari",
       "konum": [
        7.8,
@@ -242,7 +242,7 @@
      {
       "id": "osmanli_piyade1",
       "taraf": "osmanli-15yy",
-      "ad": "Piyade",
+      "ad": "Osmanlı Piyadesi",
       "tur": "piyade",
       "konum": [
        5.0,
@@ -253,7 +253,7 @@
      {
       "id": "osmanli_top1",
       "taraf": "osmanli-15yy",
-      "ad": "Toplar",
+      "ad": "Osmanlı Topları",
       "tur": "top",
       "konum": [
        6.4,
@@ -326,7 +326,7 @@
      {
       "id": "macar_suvari1",
       "taraf": "macar-16yy",
-      "ad": "Süvari (sol kanat)",
+      "ad": "Macar Krallığı Süvarisi (sol kanat)",
       "tur": "suvari",
       "konum": [
        2.2,
@@ -338,7 +338,7 @@
      {
       "id": "macar_suvari2",
       "taraf": "macar-16yy",
-      "ad": "Süvari (sağ kanat)",
+      "ad": "Macar Krallığı Süvarisi (sağ kanat)",
       "tur": "suvari",
       "konum": [
        7.8,
@@ -350,7 +350,7 @@
      {
       "id": "macar_piyade1",
       "taraf": "macar-16yy",
-      "ad": "Piyade",
+      "ad": "Macar Krallığı Piyadesi",
       "tur": "piyade",
       "konum": [
        5.0,
@@ -373,7 +373,7 @@
      {
       "id": "osmanli_suvari1",
       "taraf": "osmanli-15yy",
-      "ad": "Süvari (sol kanat)",
+      "ad": "Osmanlı Süvarisi (sol kanat)",
       "tur": "suvari",
       "konum": [
        2.2,
@@ -384,7 +384,7 @@
      {
       "id": "osmanli_suvari2",
       "taraf": "osmanli-15yy",
-      "ad": "Süvari (sağ kanat)",
+      "ad": "Osmanlı Süvarisi (sağ kanat)",
       "tur": "suvari",
       "konum": [
        7.8,
@@ -395,7 +395,7 @@
      {
       "id": "osmanli_piyade1",
       "taraf": "osmanli-15yy",
-      "ad": "Piyade",
+      "ad": "Osmanlı Piyadesi",
       "tur": "piyade",
       "konum": [
        5.0,
@@ -406,7 +406,7 @@
      {
       "id": "osmanli_top1",
       "taraf": "osmanli-15yy",
-      "ad": "Toplar",
+      "ad": "Osmanlı Topları",
       "tur": "top",
       "konum": [
        6.4,

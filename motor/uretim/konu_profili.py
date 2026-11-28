@@ -269,6 +269,22 @@ def olay_turu(ks: list[dict]) -> dict:
 _YAN = {0: {"cephe": 3.2, "arka": 1.9, "yon": 0, "isaret": 1}, 1: {"cephe": 6.8, "arka": 8.1, "yon": 180, "isaret": -1}}
 
 
+_UNLU = "aeıioöuü"
+
+
+def iyelik(ad: str) -> str:
+    """Faz-68: Türkçe 3. tekil iyelik eki (büyük ünlü uyumu): Ordu → Ordusu, Piyade → Piyadesi, Süvari → Süvarisi,
+    Toplar → Topları, Okçular → Okçuları. Son kelimeye eklenir."""
+    son = next((h for h in reversed(ad.lower()) if h in _UNLU), "a")
+    ek = {"a": "ı", "ı": "ı", "e": "i", "i": "i", "o": "u", "u": "u", "ö": "ü", "ü": "ü"}[son]
+    return ad + ("s" + ek if ad[-1].lower() in _UNLU else ek)
+
+
+def birlik_etiketi(taraf_ad: str, birlik_ad: str) -> str:
+    """Faz-68: harita birlik etiketi taraf adını taşır ('Ordu' → 'Mısır Ordusu', 'Piyade' → 'Hitit Piyadesi')."""
+    return f"{taraf_ad} {iyelik(birlik_ad)}"
+
+
 def _birlik_dizisi(taraf: dict, i: int) -> list[dict]:
     y = _YAN[min(i, 1)]
     x_ofset = 0.0 if i < 2 else 1.5   # üçüncü taraf (müttefik) ikinci tarafın yanında
@@ -277,7 +293,8 @@ def _birlik_dizisi(taraf: dict, i: int) -> list[dict]:
     yerler = {"suvari": [2.2, 7.8], "piyade": [5.0], "okcu": [3.6], "top": [6.4]}
     for b in taraf["birlikler"]:
         for j, x in enumerate(yerler[b["tur"]]):
-            ad = b["ad"] if len(yerler[b["tur"]]) == 1 else f"{b['ad']} ({'sol' if j == 0 else 'sağ'} kanat)"
+            etiket = birlik_etiketi(taraf["ad"], b["ad"])
+            ad = etiket if len(yerler[b["tur"]]) == 1 else f"{etiket} ({'sol' if j == 0 else 'sağ'} kanat)"
             out.append({"id": f"{kisa_ad(taraf['sozluk'])}_{b['tur']}{j + 1}", "taraf": taraf["anahtar"], "ad": ad,
                         "tur": b["harita"], "konum": [round(min(9.6, x + x_ofset), 2), y["cephe"]], "yon_derece": y["yon"],
                         **({"buyukluk": 0.8} if b["tur"] == "top" else {})})

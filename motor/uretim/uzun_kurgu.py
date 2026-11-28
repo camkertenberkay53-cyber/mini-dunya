@@ -246,7 +246,7 @@ def _zarf(anlatim: np.ndarray) -> np.ndarray:
     return np.interp(np.arange(len(anlatim)) / adim, np.arange(m), np.clip(yum, 0, 1)).astype(np.float32)
 
 
-def ses_karisimi(plan: dict, senaryo: dict, sureler: dict, cikti: Path) -> dict:
+def ses_karisimi(plan: dict, senaryo: dict, sureler: dict, cikti: Path, sinematik: bool = False) -> dict:
     k = veri.kural("uzun")["kurgu"]
     cz = plan["ses"]["cizelge"]
     toplam = plan["ses"]["toplam_sn"]
@@ -273,7 +273,14 @@ def ses_karisimi(plan: dict, senaryo: dict, sureler: dict, cikti: Path) -> dict:
                 y = resample_poly(y, SR, sinema.SR).astype(np.float32) if sinema.SR != SR else y
                 a = int(b["bas"] * SR)
                 alt[a:a + len(y)] += y[: max(0, n - a)] * davul["duzey"]
+    efektler = []
+    if sinematik:   # Faz-68: anahtar kelimeli SFX (-24 dB; aşağıdaki konuşma kısması kapsar)
+        from motor.studyo import sfx
+        efektler = sfx.ekle(alt, plan, senaryo, SR)
     alt *= 1 - k["konusmada_kisma"] * _zarf(anlatim)
+    from motor.studyo import cok_dilli
+    if cok_dilli.istenen_diller():   # Faz-68: dublaj için anlatımsız alt katman
+        sf.write(cikti / "alt_katman.flac", alt, SR)
     mix = anlatim + alt
     tepe = float(np.abs(mix).max())
     if tepe > 0.95:
@@ -282,7 +289,8 @@ def ses_karisimi(plan: dict, senaryo: dict, sureler: dict, cikti: Path) -> dict:
     sf.write(ham, mix, SR)
     del anlatim, alt, mix
     norm = loudnorm(ham, cikti / "karisim.wav", k["ses"]["loudnorm"])
-    return {"wav": str(cikti / "karisim.wav"), "sure_sn": round(n / SR, 3), "loudnorm": norm, "bolum_sayisi": len(sinirlar)}
+    return {"wav": str(cikti / "karisim.wav"), "sure_sn": round(n / SR, 3), "loudnorm": norm, "bolum_sayisi": len(sinirlar),
+            **({"sfx": efektler} if sinematik else {})}
 
 
 def loudnorm(girdi: Path, cikti: Path, hedef: dict) -> dict:
@@ -431,6 +439,9 @@ def uret(klasor: Path, gom: bool | None = None) -> dict:
                          "onbellekten": r.get("onbellekten", False)})
         klipler.append(r["video"])
     t_render = time.time() - t0
+    from motor.studyo import ai_klip   # Faz-68: zirve sahnelerde AI video klibi (yoksa 2.5D)
+    from motor.uretim.kurgu import sinematik_mi
+    klipler, ai_klipler = ai_klip.yerlestir(klasor, plan, klipler, cikti)
     # 2) gerçek TTS: her cümlenin ses dosyası var mı
     sureler = seslendirme.olc(senaryo["cumleler"], motor=plan["ses"].get("motor", "piper"), yedek=False)   # Faz-65
     eksik_ses = [z["cumle"] for z in plan["ses"]["cizelge"]
@@ -449,7 +460,7 @@ def uret(klasor: Path, gom: bool | None = None) -> dict:
     if r.returncode:
         return {"durum": "HATA", "neden": "FFmpeg birleştirme başarısız", "ffmpeg": r.stderr[-400:]}
     try:
-        ses = ses_karisimi(plan, senaryo, sureler, cikti)
+        ses = ses_karisimi(plan, senaryo, sureler, cikti, **({"sinematik": True} if sinematik_mi(klasor) else {}))
     except UretimHatasi as e:
         return {"durum": "HATA", "neden": str(e)}
     ipuclari = srt_ipuclari(plan, senaryo)
@@ -498,6 +509,7 @@ def uret(klasor: Path, gom: bool | None = None) -> dict:
         "dinleme": dinleme,
         "cekimler": cekimler,
         "seslendirme_motoru": next(iter(sureler.values()))["motor"],
+        "ai_klipler": ai_klipler,
     }
     (cikti / "uretim_raporu.json").write_text(json.dumps(sonuc, ensure_ascii=False, indent=1))
     return sonuc

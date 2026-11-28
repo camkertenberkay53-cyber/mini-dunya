@@ -1,0 +1,87 @@
+# Faz-68 — tam otonom yayın zamanlayıcısı (haftada 7 Shorts + 2 Uzun Belgesel; yayin_takvimi.yaml).
+#
+# Her gün (cron) ve elle: yayin_takvimi.yaml + 'yayin-durumu' dalındaki yayin/durum.json → sıradaki 'bekliyor' görev
+# (yayın saati üretim ön süresi içinde) → "Belgesel üret" iş akışı o görevle tetiklenir (üret → kalite kapısı →
+# yayin işi: YouTube'a yükle → durum). Aynı anda çalışan bir üretim varsa yeni görev başlatılmaz.
+# Pazartesi koşusunda ayrıca kanal performans özeti (YouTube Analytics) güncellenir.
+#
+# YÜKLEME KAPALIDIR, ta ki depo değişkeni YOUTUBE_YAYIN = 1 yapılana ve YOUTUBE_* secret'ları eklenene kadar
+# (Settings → Secrets and variables → Actions). Kurulum: docs/YAYIN_KURULUMU.md
+name: Otonom yayın
+
+on:
+  schedule:
+    - cron: "23 5 * * *"   # her gün 08:23 (TR) — günün yayınından yeterince önce
+  workflow_dispatch:
+    inputs:
+      simdi:
+        description: "Test için 'şimdi' (ISO 8601); boşsa gerçek saat"
+        required: false
+        default: ""
+      sadece_analitik:
+        description: "Yalnız kanal performans özetini güncelle"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: yayin-durumu
+  cancel-in-progress: false
+
+jobs:
+  sec-ve-tetikle:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.13"}
+      - run: pip install pyyaml
+      - name: Durum dosyası
+        run: |
+          mkdir -p yayin
+          git fetch -q origin yayin-durumu 2>/dev/null && git show origin/yayin-durumu:yayin/durum.json > yayin/durum.json 2>/dev/null || echo '{}' > yayin/durum.json
+          git show origin/yayin-durumu:yayin/kanal_performans_ozeti.json > yayin/kanal_performans_ozeti.json 2>/dev/null || true
+      - name: Takvim denetimi
+        run: python3 -m motor.studyo.kuyruk_yoneticisi denetle | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: Kanal performans özeti (Pazartesi ya da elle)
+        if: ${{ inputs.sadece_analitik || github.event_name == 'schedule' }}
+        continue-on-error: true
+        env:
+          YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
+          YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
+          YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
+        run: |
+          if [ "${{ inputs.sadece_analitik }}" = "true" ] || [ "$(date -u +%u)" = "1" ]; then
+            python3 -m motor.studyo.analitik_geri_besleme --durum yayin/durum.json --cikti yayin/kanal_performans_ozeti.json
+            python3 -m motor.studyo.yayin_isi --durum-yaz
+          fi
+      - name: Çalışan üretim var mı
+        id: mesgul
+        if: ${{ !inputs.sadece_analitik }}
+        env: {GH_TOKEN: "${{ github.token }}"}
+        run: |
+          n=$(gh run list --workflow belgesel_uret.yml --json status -q '[.[] | select(.status=="in_progress" or .status=="queued")] | length')
+          echo "n=$n" >> "$GITHUB_OUTPUT"
+      - name: Sıradaki görev
+        id: gorev
+        if: ${{ !inputs.sadece_analitik && steps.mesgul.outputs.n == '0' }}
+        run: python3 -m motor.studyo.kuyruk_yoneticisi siradaki ${{ inputs.simdi && format('--simdi {0}', inputs.simdi) || '' }}
+      - name: Belgesel üretimini tetikle
+        if: ${{ steps.gorev.outputs.var == 'true' }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh workflow run belgesel_uret.yml --ref "${{ github.ref_name }}" \
+            -f konu="${{ steps.gorev.outputs.konu }}" -f mod="${{ steps.gorev.outputs.mod }}" \
+            -f gorsel_motoru="${{ steps.gorev.outputs.gorsel_motoru }}" -f diller="${{ steps.gorev.outputs.diller }}" \
+            -f yayin_kimligi="${{ steps.gorev.outputs.kimlik }}" \
+            -f yayin_tarihi_saati="${{ steps.gorev.outputs.yayin_tarihi_saati }}"
+          echo "Tetiklendi: ${{ steps.gorev.outputs.kimlik }} (${{ steps.gorev.outputs.mod }}) — ${{ steps.gorev.outputs.konu }}" >> "$GITHUB_STEP_SUMMARY"
+      - name: Özet
+        if: always()
+        run: |
+          echo "- çalışan üretim: ${{ steps.mesgul.outputs.n || '-' }}; sıradaki görev: ${{ steps.gorev.outputs.var || 'yok' }}" >> "$GITHUB_STEP_SUMMARY"
