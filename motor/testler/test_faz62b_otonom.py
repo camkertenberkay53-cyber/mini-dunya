@@ -340,7 +340,10 @@ def test_is_akisi_yukleme_yapmaz_gemini_yalniz_elle():
     wf = _yaml(WF)
     adim = next(a for a in wf["jobs"]["plan"]["steps"] if a.get("id") == "plan")
     assert adim["env"]["GEMINI_API_KEY"] == "${{ github.event_name == 'workflow_dispatch' && secrets.GEMINI_API_KEY || '' }}"
-    assert WF.read_text().count("secrets.") == 2                               # yalnız GEMINI + OPENALEX, yalnız plan işinde
+    # Faz-68: + GOOGLE_TTS_API_KEY / ELEVENLABS_API_KEY (uzun HD ses) — hepsi yalnız plan işinde, yalnız elle tetiklemede
+    assert WF.read_text().count("secrets.") == 4
+    assert sum(json.dumps(adim["env"]).count(f"secrets.{k}") for k in ("GEMINI_API_KEY", "OPENALEX_API_KEY",
+                                                                        "GOOGLE_TTS_API_KEY", "ELEVENLABS_API_KEY")) == 4
 
 
 def test_is_akisi_paralel_render_ve_artifactlar():

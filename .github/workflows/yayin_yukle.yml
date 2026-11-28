@@ -1,0 +1,81 @@
+# Faz-68 — "Belgesel üret" bittiğinde (workflow_run) YouTube'a yükleme + yayın kuyruğu durumu.
+#
+# Yalnız otonom_yayin.yml'nin başlattığı koşularda çalışır ('yayin-gorevi' artifact'ı yoksa hiçbir şey yapmaz).
+# Yükleme ancak depo değişkeni YOUTUBE_YAYIN = 1 ve YOUTUBE_CLIENT_ID / YOUTUBE_CLIENT_SECRET / YOUTUBE_REFRESH_TOKEN
+# secret'ları tanımlıysa yapılır; aksi hâlde youtube_yukle 'atlandi' yazar ve görev 'uretilen' kalır.
+# Durum (bekliyor → uretilen → yuklendi | hata) 'yayin-durumu' dalındaki yayin/durum.json'a yazılır (main'e commit yok).
+name: Yayın yükle
+
+on:
+  workflow_run:
+    workflows: ["Belgesel üret"]
+    types: [completed]
+
+permissions:
+  contents: write
+  actions: read
+
+concurrency:
+  group: yayin-durumu
+  cancel-in-progress: false
+
+env:
+  IS: /tmp/otonom_is
+  CIKTI: /tmp/otonom_cikti
+
+jobs:
+  yukle:
+    if: ${{ github.event.workflow_run.event == 'workflow_dispatch' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - name: Yayın görevi
+        id: gorev
+        uses: actions/download-artifact@v4
+        continue-on-error: true
+        with:
+          name: yayin-gorevi
+          path: /tmp/yayin_gorevi
+          run-id: ${{ github.event.workflow_run.id }}
+          github-token: ${{ github.token }}
+      - name: Görev var mı
+        id: var
+        run: |
+          if [ -f /tmp/yayin_gorevi/gorev.json ]; then echo "var=true" >> "$GITHUB_OUTPUT"; else echo "var=false" >> "$GITHUB_OUTPUT"; echo "Yayın görevi yok (elle üretim): yükleme yapılmaz." >> "$GITHUB_STEP_SUMMARY"; fi
+      - uses: actions/setup-python@v5
+        if: ${{ steps.var.outputs.var == 'true' }}
+        with: {python-version: "3.13"}
+      - if: ${{ steps.var.outputs.var == 'true' }}
+        run: pip install pyyaml numpy pillow soundfile
+      - uses: actions/download-artifact@v4
+        if: ${{ steps.var.outputs.var == 'true' }}
+        continue-on-error: true
+        with: {name: plan, path: "${{ env.IS }}", run-id: "${{ github.event.workflow_run.id }}", github-token: "${{ github.token }}"}
+      - uses: actions/download-artifact@v4
+        if: ${{ steps.var.outputs.var == 'true' }}
+        continue-on-error: true
+        with: {pattern: "video-*", merge-multiple: true, path: "${{ env.CIKTI }}", run-id: "${{ github.event.workflow_run.id }}",
+               github-token: "${{ github.token }}"}
+      - name: Durum dosyası (yayin-durumu dalı)
+        if: ${{ steps.var.outputs.var == 'true' }}
+        run: |
+          mkdir -p yayin
+          git fetch -q origin yayin-durumu 2>/dev/null && git show origin/yayin-durumu:yayin/durum.json > yayin/durum.json 2>/dev/null || echo '{}' > yayin/durum.json
+      - name: Yükle ve durumu güncelle
+        if: ${{ steps.var.outputs.var == 'true' }}
+        env:
+          YOUTUBE_YAYIN: ${{ vars.YOUTUBE_YAYIN || '0' }}
+          YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
+          YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
+          YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          KURGU_SONUCU: ${{ github.event.workflow_run.conclusion }}
+        run: python3 -u -m motor.studyo.yayin_isi --gorev-dosyasi /tmp/yayin_gorevi/gorev.json
+      - name: Durumu yayin-durumu dalına yaz
+        if: ${{ always() && steps.var.outputs.var == 'true' }}
+        run: python3 -m motor.studyo.yayin_isi --durum-yaz
+      - name: Yayın özeti
+        if: ${{ always() && steps.var.outputs.var == 'true' }}
+        run: |
+          { echo '```json'; cat "$CIKTI/youtube_yukleme.json" 2>/dev/null || echo '{"durum": "rapor yok"}'; echo '```'; } >> "$GITHUB_STEP_SUMMARY"

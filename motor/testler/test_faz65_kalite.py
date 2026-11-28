@@ -1,7 +1,8 @@
 """Faz-65 — Shorts görsel, altyazı, kalabalık sahne ve seslendirme kalitesi (offline).
 
-1. Altyazı: dikey (Shorts) çıktıda 'Ana' altyazı alt güvenli bantta (H·0.22; alt %20–24); üst kanca başlığı görünürken
-   kanca cümlesi altyazı olarak tekrar basılmaz. Yatay (uzun) biçim değişmez.
+1. Altyazı: dikey (Shorts) çıktıda 'Ana' altyazı alt güvenli bantta (Faz-68 ile H·0.135; alt %12–15; önce 0.22). Faz-68:
+   dikeyde kanca üst başlık DEĞİL, aynı alt bantta bir kez. Yatay biçimde üst kanca başlığı görünürken kanca cümlesi
+   altyazı olarak tekrar basılmaz (değişmedi).
 2. 2.5D: titreşim/açı salınımı, yörünge ve nefes kapalı; zoom 1.0–1.08 (yön korunur), kaydırma görüntü içinde, eğri
    ease in-out. kaos sahne_render'a eklenen 'titresimsiz' anahtarı isteğe bağlıdır: verilmezse eski davranış aynen.
    Commons: sorgu istemiyorsa gemi/belge/harita sayfaları elenir.
@@ -57,9 +58,9 @@ def test_dikey_altyazi_alt_guvenli_bantta(tmp_path):
     from motor.uretim import kurgu
     stil, _, _ = _ass(tmp_path, *_altyazi_plan())
     pay = veri.kural("kurgu")["altyazi_dikey_alt_pay"]
-    assert pay == kurgu.ALTYAZI_DIKEY_ALT_PAY == 0.22 and 0.20 <= pay <= 0.24
-    assert stil["Ana"][18] == "2" and stil["Ana"][21] == str(round(1920 * 0.22))        # alta hizalı, MarginV
-    assert stil["Kanca"][18] == "8" and stil["Kanca"][21] == str(int(1920 * 0.13))      # üst başlık yerinde kaldı
+    assert pay == kurgu.ALTYAZI_DIKEY_ALT_PAY == 0.135 and 0.12 <= pay <= 0.15        # Faz-68 (önce 0.22)
+    assert stil["Ana"][18] == "2" and stil["Ana"][21] == str(round(1920 * 0.135))       # alta hizalı, MarginV
+    assert stil["Kanca"][18] == "8" and stil["Kanca"][21] == str(int(1920 * 0.13))      # stil tanımı yerinde (kullanılmaz)
     assert len(stil["Ana"]) == len(stil["Kanca"]) == 23                                 # V4+ biçimi bozulmadı
 
 
@@ -69,7 +70,7 @@ def test_yatay_altyazi_degismez(tmp_path):
 
 
 def test_kanca_ust_basliktayken_altyazida_tekrar_basilmaz(tmp_path):
-    plan, sen = _altyazi_plan()
+    plan, sen = _altyazi_plan(W=1920, H=1080)   # Faz-68: üst kanca başlığı yalnız yatay biçimde
     _, diyalog, js = _ass(tmp_path, plan, sen)
     kanca = sen["cumleler"][0]["metin"]
     ana = [d[9] for d in diyalog if d[3] == "Ana"]
@@ -82,7 +83,7 @@ def test_kanca_ust_basliktayken_altyazida_tekrar_basilmaz(tmp_path):
 
 def test_kanca_sesi_baslik_suresini_asarsa_kalan_parca_altyazida_kalir(tmp_path):
     from kaos.sinema import motor as sinema
-    plan, sen = _altyazi_plan(kanca_ses=3.4, ilk_cekim=1.6)                              # başlık 1.5 sn'de kalkar
+    plan, sen = _altyazi_plan(W=1920, H=1080, kanca_ses=3.4, ilk_cekim=1.6)              # başlık 1.5 sn'de kalkar
     _, diyalog, js = _ass(tmp_path, plan, sen)
     parca = sinema.altyazi_parcala(sen["cumleler"][0]["metin"], 0.3, 3.4)
     beklenen = [p for p in parca if p[0] >= 1.5]
@@ -394,7 +395,8 @@ def test_piper_onbellek_anahtari_faz65_oncesiyle_ayni(tts):
     cfg = yaml.safe_load((KOK / "config.yaml").read_text())
     r = seslendirme.olc(CUMLELER[:1])
     metin = seslendirme.okunus(CUMLELER[0])
-    eski = hashlib.sha1(json.dumps([metin, "anlatici", cfg["voices"]["anlatici"], "piper"], ensure_ascii=False)
+    ses = {k: v for k, v in cfg["voices"]["anlatici"].items() if k not in ("chirp3hd", "elevenlabs")}   # Faz-68 HD alanları
+    eski = hashlib.sha1(json.dumps([metin, "anlatici", ses, "piper"], ensure_ascii=False)
                         .encode()).hexdigest()[:16]
     assert Path(r["S1"]["wav"]).name == f"{eski}.wav"
     assert list(r["S1"]) == ["metin", "wav", "sure_sn", "harf_sn", "motor"]

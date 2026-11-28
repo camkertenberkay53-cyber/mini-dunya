@@ -1,4 +1,6 @@
-# Faz-62b/62c — otonom belgesel üretimi (YouTube'a ya da başka bir yere YÜKLEME YAPMAZ).
+# Faz-62b/62c — otonom belgesel üretimi. Bu iş akışı HİÇBİR YERE YÜKLEME YAPMAZ. Faz-68: yayin_kimligi girdisi doluysa
+# (otonom_yayin.yml verir) yalnız 'yayin-gorevi' artifact'ı bırakır; yükleme ayrı iş akışındadır (yayin_yukle.yml,
+# workflow_run) ve orada da depo değişkeni + secret'lar olmadan yapılmaz.
 #
 # Akış: varlik (Faz-62a önbelleği; yoksa Blender ile derlenir) → plan (araştırma havuzu + Commons CC0/PD 2.5D görselleri
 # + Gemini senaryo → çekim planı → paralel parçalar) → render (PARALEL matris: biçim × parça) → kurgu (biçim başına:
@@ -37,6 +39,22 @@ on:
         description: "Uzun: altyazıyı videoya göm (SRT her durumda ayrı dosya olarak da verilir)"
         type: boolean
         default: false
+      ai_klip:
+        description: "Faz-68: kritik sahnelerde Veo görselden video klibi (Shorts 1, uzun en çok 3; ücretli; olmazsa 2.5D)"
+        type: boolean
+        default: true
+      diller:
+        description: "Faz-68: dublaj dilleri (virgüllü; tr zorunlu; en, es, ar isteğe bağlı)"
+        required: false
+        default: "tr"
+      yayin_kimligi:
+        description: "Faz-68: yayin_takvimi.yaml görev kimliği (otonom_yayin.yml doldurur; boşsa yayın görevi yok)"
+        required: false
+        default: ""
+      yayin_tarihi_saati:
+        description: "Faz-68: yayın saati (ISO 8601; gelecekteyse zamanlanmış yayın)"
+        required: false
+        default: ""
   push:
     branches: [faz62b-otonom-uretim, faz62c-long-documentary-engine, faz62d-gorsel-cesitliligi]
     paths:
@@ -125,9 +143,22 @@ jobs:
           path: assets/tarihi_gorsel
           key: ai-gorsel-${{ inputs.konu }}-${{ github.run_id }}
           restore-keys: ai-gorsel-${{ inputs.konu }}-
+      - name: Kanal performans özeti (Faz-68; yayin-durumu dalında varsa senaryo istemine)
+        if: ${{ github.event_name == 'workflow_dispatch' }}
+        continue-on-error: true
+        run: |
+          mkdir -p /tmp/yayin
+          git fetch -q origin yayin-durumu 2>/dev/null && \
+            git show origin/yayin-durumu:yayin/kanal_performans_ozeti.json > /tmp/yayin/kanal_performans_ozeti.json 2>/dev/null || true
       - name: Plan
         id: plan
         env:
+          AI_KLIP: ${{ github.event_name == 'workflow_dispatch' && inputs.ai_klip && '1' || '0' }}
+          KANAL_PERFORMANS_OZETI: /tmp/yayin/kanal_performans_ozeti.json
+          GOOGLE_TTS_API_KEY: ${{ github.event_name == 'workflow_dispatch' && secrets.GOOGLE_TTS_API_KEY || '' }}
+          ELEVENLABS_API_KEY: ${{ github.event_name == 'workflow_dispatch' && secrets.ELEVENLABS_API_KEY || '' }}
+          ELEVENLABS_VOICE_ID: ${{ vars.ELEVENLABS_VOICE_ID || '' }}
+          DILLER: ${{ inputs.diller || 'tr' }}
           GEMINI_API_KEY: ${{ github.event_name == 'workflow_dispatch' && secrets.GEMINI_API_KEY || '' }}
           OPENALEX_API_KEY: ${{ github.event_name == 'workflow_dispatch' && secrets.OPENALEX_API_KEY || '' }}
           KONU: ${{ inputs.konu || 'Otlukbeli Savaşı' }}
@@ -142,6 +173,22 @@ jobs:
             python3 -u otonom_uret.py planla --konu "$KONU" --mod "$MOD" \
               --is "$IS" --cikti "$CIKTI" --parca-sayisi "$PARCA" --gorsel-motoru "$GORSEL_MOTORU"
           fi
+      - name: Yayın görevi kaydı (Faz-68; yalnız otonom yayın tetiklemesinde)
+        if: ${{ always() && github.event_name == 'workflow_dispatch' && inputs.yayin_kimligi != '' }}
+        env:
+          GOREV: ${{ inputs.yayin_kimligi }}
+          YAYIN_TARIHI: ${{ inputs.yayin_tarihi_saati }}
+          KIMLIK: ${{ steps.plan.outputs.kimlik }}
+        run: |
+          mkdir -p /tmp/yayin_gorevi
+          python3 -c "import json,os; json.dump({'gorev': os.environ['GOREV'], 'kimlik': os.environ.get('KIMLIK', ''), 'yayin_tarihi_saati': os.environ.get('YAYIN_TARIHI', '')}, open('/tmp/yayin_gorevi/gorev.json', 'w'))"
+      - name: Yayın görevi artifact'ı
+        if: ${{ always() && github.event_name == 'workflow_dispatch' && inputs.yayin_kimligi != '' }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: yayin-gorevi
+          path: /tmp/yayin_gorevi/gorev.json
+          retention-days: 14
       - name: Plan artifact'ı
         if: always()
         uses: actions/upload-artifact@v4
@@ -229,6 +276,8 @@ jobs:
         kimlik: ${{ fromJSON(needs.plan.outputs.kimlikler) }}
     env:
       ALTYAZI_GOM: ${{ inputs.altyazi_gom && '1' || '0' }}
+      DILLER: ${{ inputs.diller || 'tr' }}   # Faz-68: dublaj karışımı (çeviri + ses plan işinde hazırlanır; burada anahtar yok)
+      ELEVENLABS_VOICE_ID: ${{ vars.ELEVENLABS_VOICE_ID || '' }}
     steps:
       - uses: actions/checkout@v4
       - uses: ./.github/actions/motor-ortami
@@ -307,6 +356,8 @@ jobs:
             ${{ env.CIKTI }}/video/*.srt
             ${{ env.CIKTI }}/video/*.txt
             ${{ env.CIKTI }}/video/*.json
+            ${{ env.CIKTI }}/video/*.png
+            ${{ env.CIKTI }}/video/*.jpg
             ${{ env.CIKTI }}/*.json
           retention-days: 14
           if-no-files-found: warn

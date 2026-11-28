@@ -33,7 +33,14 @@ def okunus(c: dict) -> str:
     return rakam_yazi(c.get("okunus") or c["metin"])
 
 
-MOTORLAR = ("edge", "piper")
+MOTORLAR = ("edge", "piper", "chirp3hd", "elevenlabs")
+# Faz-68: yedek zinciri — HD motor (anahtar/kota/ağ hatası) → edge → piper. Bir videoda iki ses karışmaz: düşülen
+# motorla senaryonun TAMAMI yeniden üretilir.
+YEDEK = {"chirp3hd": ["edge", "piper"], "elevenlabs": ["edge", "piper"], "edge": ["piper"], "piper": []}
+CHIRP_API = "https://texttospeech.googleapis.com/v1/text:synthesize"
+ELEVEN_API = "https://api.elevenlabs.io/v1/text-to-speech/{ses}?output_format=pcm_24000"
+HD_SR = 24000
+_HTTP = None   # testte taklit edilir: (url, govde: dict, basliklar: dict) -> bytes
 # Faz-65: süreç içinde yapışkan yedek — edge bir kez düştüyse aynı süreçteki sonraki ölçümler de Piper'la yapılır
 # (senaryo kapısı, yeniden denemeler ve çekim planı aynı sesle ölçülür; düşen ağa her çağrıda yeniden gidilmez).
 _DUSEN: dict[str, str] = {}
@@ -47,24 +54,93 @@ def tercih() -> str:
     return m
 
 
+def uzun_tercihi() -> str:
+    """Faz-68: uzun belgesel seslendirme motoru. MOTOR_TTS_UZUN açıkça verilmişse o; yoksa ElevenLabs (ELEVENLABS_API_KEY +
+    ELEVENLABS_VOICE_ID), yoksa Chirp 3 HD (GOOGLE_TTS_API_KEY), yoksa MOTOR_TTS (Edge/Piper). Shorts etkilenmez."""
+    m = (os.environ.get("MOTOR_TTS_UZUN") or "").strip().lower()
+    if m:
+        if m not in MOTORLAR:
+            raise SystemExit(f"MOTOR_TTS_UZUN='{m}' tanınmıyor (geçerli: {', '.join(MOTORLAR)})")
+        return m
+    if os.environ.get("ELEVENLABS_API_KEY") and os.environ.get("ELEVENLABS_VOICE_ID"):
+        return "elevenlabs"
+    if os.environ.get("GOOGLE_TTS_API_KEY"):
+        return "chirp3hd"
+    return tercih()
+
+
+def konusan_sec(c: dict, konusan: str, cfg: dict) -> str:
+    """Faz-68: birincil kaynak alıntısı cümlesi ('alinti') ayrı ses tonuyla (config voices.alinti) okunur."""
+    return "alinti" if c.get("alinti") and "alinti" in cfg["voices"] and konusan == "anlatici" else konusan
+
+
 def _hedefler(cumleler: list[dict], konusan: str, cfg: dict, motor: str) -> dict:
     """{cumle_id: (okunuş metni, wav yolu)}. Anahtar Faz-65 öncesiyle aynı (piper önbelleği geçerli kalır)."""
     h = {}
     for c in cumleler:
         metin = okunus(c)
-        anahtar = hashlib.sha1(json.dumps([metin, konusan, cfg["voices"][konusan], motor], ensure_ascii=False).encode()).hexdigest()[:16]
-        h[c["id"]] = (metin, ONBELLEK / f"{anahtar}.wav")
+        kon = konusan_sec(c, konusan, cfg)
+        ses = {x: v for x, v in cfg["voices"][kon].items() if x not in ("chirp3hd", "elevenlabs")}   # Faz-65 anahtarı aynen
+        if motor in ("chirp3hd", "elevenlabs"):   # Faz-68: HD motorun anahtarı kendi ses ayarını (+ ses kimliğini) taşır
+            ses = {motor: cfg["voices"][kon].get(motor), "ses_kimligi": os.environ.get("ELEVENLABS_VOICE_ID")}
+        anahtar = hashlib.sha1(json.dumps([metin, kon, ses, motor], ensure_ascii=False).encode()).hexdigest()[:16]
+        h[c["id"]] = (metin, ONBELLEK / f"{anahtar}.wav", kon)
     return h
+
+
+def _http(url: str, govde: dict, basliklar: dict, zaman_asimi: float = 120) -> bytes:
+    if _HTTP is not None:
+        return _HTTP(url, govde, basliklar)
+    import urllib.request
+    req = urllib.request.Request(url, data=json.dumps(govde).encode(), method="POST",
+                                 headers={"Content-Type": "application/json", **basliklar})
+    with urllib.request.urlopen(req, timeout=zaman_asimi) as r:
+        return r.read()
+
+
+def _hd_uret(motor: str, metin: str, ses: dict, wav: Path) -> None:
+    """Chirp 3 HD (texttospeech v1 text:synthesize, API anahtarı) ya da ElevenLabs (PCM 24 kHz) → mono WAV.
+    Anahtar yoksa açık hata (yedek zinciri edge'e düşer); anahtar mesaja yazılmaz."""
+    import base64
+    import numpy as np
+    if motor == "chirp3hd":
+        k = os.environ.get("GOOGLE_TTS_API_KEY")
+        if not k:
+            raise RuntimeError("GOOGLE_TTS_API_KEY yok")
+        y = json.loads(_http(CHIRP_API, {"input": {"text": metin},
+                                         "voice": {"languageCode": ses.get("dil", "tr-TR"), "name": ses["voice"]},
+                                         "audioConfig": {"audioEncoding": "LINEAR16", "sampleRateHertz": HD_SR}},
+                             {"x-goog-api-key": k}))
+        ham = base64.b64decode(y["audioContent"])
+        if ham[:4] == b"RIFF":   # LINEAR16 yanıtı WAV başlığı taşır
+            ham = ham[44:]
+    else:
+        k, sid = os.environ.get("ELEVENLABS_API_KEY"), os.environ.get("ELEVENLABS_VOICE_ID")
+        if not (k and sid):
+            raise RuntimeError("ELEVENLABS_API_KEY / ELEVENLABS_VOICE_ID yok")
+        ham = _http(ELEVEN_API.format(ses=sid), {"text": metin, "model_id": ses.get("model", "eleven_multilingual_v2")},
+                    {"xi-api-key": k})
+    x = np.frombuffer(ham[: len(ham) // 2 * 2], dtype="<i2").astype("float32") / 32768.0
+    if len(x) < HD_SR // 10:
+        raise RuntimeError(f"{motor}: ses boş/çok kısa ({len(x)} örnek)")
+    sf.write(str(wav), x, HD_SR)
 
 
 def _uret(motor: str, eksik: list[tuple], cfg: dict, konusan: str) -> None:
     from kaos.audio import tts
-    satirlar = [((i, 0), konusan, m, "normal") for i, (_, m, _) in enumerate(eksik)]
+    if motor in ("chirp3hd", "elevenlabs"):
+        for cid, m, wav, kon in eksik:
+            ses = cfg["voices"][kon].get(motor)
+            if not ses:
+                raise RuntimeError(f"config.yaml voices.{kon}.{motor} yok")
+            _hd_uret(motor, m, ses, wav)
+        return
+    satirlar = [((i, 0), kon, m, "normal") for i, (_, m, _, kon) in enumerate(eksik)]
     if motor == "piper":
         cikti = tts.piper_tts(satirlar, cfg, str(ONBELLEK), str(ayar.REPO / "models"))
     else:
         cikti = tts.edge_tts(satirlar, cfg, str(ONBELLEK))
-    for i, (_, _, wav) in enumerate(eksik):
+    for i, (_, _, wav, _k) in enumerate(eksik):
         Path(cikti[(i, 0)]).replace(wav)
         Path(cikti[(i, 0)]).with_suffix(".mp3").unlink(missing_ok=True)   # edge ara dosyası
 
@@ -77,13 +153,14 @@ def olc(cumleler: list[dict], konusan: str = "anlatici", motor: str | None = Non
         raise SystemExit(f"'{motor}' seslendirme motoru tanınmıyor (geçerli: {', '.join(MOTORLAR)})")
     cfg = yaml.safe_load((ayar.REPO / "config.yaml").read_text())
     ONBELLEK.mkdir(parents=True, exist_ok=True)
-    sira = [motor] + (["piper"] if yedek and motor != "piper" else [])
+    sira = [motor] + (list(YEDEK[motor]) if yedek else [])
     neden = None
-    if yedek and motor in _DUSEN:
-        sira, neden = sira[1:], _DUSEN[motor]
+    while yedek and len(sira) > 1 and sira[0] in _DUSEN:
+        neden = _DUSEN[sira[0]]
+        sira = sira[1:]
     for m in sira:
         hedef = _hedefler(cumleler, konusan, cfg, m)
-        eksik = [(cid, metin, wav) for cid, (metin, wav) in hedef.items() if not wav.exists()]
+        eksik = [(cid, metin, wav, kon) for cid, (metin, wav, kon) in hedef.items() if not wav.exists()]
         if eksik:
             try:
                 _uret(m, eksik, cfg, konusan)
@@ -94,7 +171,7 @@ def olc(cumleler: list[dict], konusan: str = "anlatici", motor: str | None = Non
                 print(f"seslendirme: {neden} — senaryonun tamamı {sira[-1]} ile üretiliyor", file=sys.stderr, flush=True)
                 continue
         sonuc = {}
-        for cid, (metin, wav) in hedef.items():
+        for cid, (metin, wav, _kon) in hedef.items():
             x, sr = sf.read(str(wav))
             r = {"metin": metin, "wav": str(wav), "sure_sn": round(len(x) / sr, 3)}
             r["harf_sn"] = round(len(metin.replace(" ", "")) / max(r["sure_sn"], 0.1), 1)
