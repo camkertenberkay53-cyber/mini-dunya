@@ -115,7 +115,7 @@ def sinematik_mi(klasor: Path) -> bool:
         return False
 
 
-def _ses_karisimi(plan: dict, senaryo: dict, sureler: dict, cikti: Path, sinematik: bool = False) -> dict:
+def _ses_karisimi(plan: dict, senaryo: dict, sureler: dict, cikti: Path, sinematik: bool = False, secici=None) -> dict:
     from kaos.sinema import motor as sinema
     k = veri.kural("kurgu")
     cz = plan["ses"]["cizelge"]
@@ -155,10 +155,40 @@ def _ses_karisimi(plan: dict, senaryo: dict, sureler: dict, cikti: Path, sinemat
             y = sentez("davul", s, 11)
             alt[b:b + len(y)] += y[: max(0, n - b)] * k["davul_duzeyi"]
     efektler = []
+    katalog_sesi, kirilma = None, None
     if sinematik:   # Faz-68: 3D eylem sesi olmayan sinematik üretimde anahtar kelimeli SFX (-24 dB, ducking altında)
         from motor.studyo import sfx
-        efektler = sfx.ekle(alt, plan, senaryo, SR)
-    sessizlik = ses_yonetmeni.dramatik_sessizlik(alt, plan, senaryo, SR) if yonetmen else []
+        atla, yon = set(), None
+        if yonetmen:   # Faz-72: Cinematic Audio Director — katalogdaki yerel SFX (yoksa yerleşik sesler aynen)
+            from motor.studyo import varlik_motoru
+            ses_ayar = varlik_motoru.bolum("ses")
+            kendi = secici is None and ses_ayar is not None
+            sec = varlik_motoru.secici(plan.get("konu") or "kurgu") if kendi else (secici if ses_ayar is not None else None)
+            if sec is not None:
+                deneme = alt.copy()
+                try:
+                    from motor.studyo import sinematik_ses
+                    yon = sinematik_ses.Yonetmen(plan, senaryo, SR, sec, ses_ayar)
+                    atla = yon.uygula(deneme, anlatim)
+                    alt[:] = deneme
+                except Exception as e:   # noqa: BLE001 — ses motoru hatası kurguyu düşürmez: yerleşik sesler
+                    yon, atla = None, set()
+                    katalog_sesi = {"hata": f"{type(e).__name__}: {str(e)[:200]}"}
+                if kendi:
+                    sec.kaydet()
+        efektler = sfx.ekle(alt, plan, senaryo, SR, atla=atla)
+        if yon is not None:
+            deneme = alt.copy()
+            try:
+                kirilma = yon.kirilma(deneme)
+                alt[:] = deneme
+            except Exception as e:   # noqa: BLE001
+                kirilma = None
+                yon.yedek.append({"kategori": "break_hit", "neden": f"{type(e).__name__}: {str(e)[:160]}"})
+            katalog_sesi = {"efektler": yon.rapor, "kirilma": kirilma, "yedek": yon.yedek,
+                            "yerlesik_atlanan": sorted(atla)}
+    # Faz-72: katalogdan kırılma darbesi uygulandıysa onun hassas duck'ı geçerli; yoksa Voice Director'ın sessizliği
+    sessizlik = ses_yonetmeni.dramatik_sessizlik(alt, plan, senaryo, SR) if yonetmen and not kirilma else []
     aktif = np.convolve((np.abs(anlatim) > 0.02).astype(np.float32), np.ones(int(0.25 * SR)), "same") > 0
     zarf = np.convolve(aktif.astype(np.float32), np.hanning(int(0.8 * SR)) / np.hanning(int(0.8 * SR)).sum(), "same")
     alt *= 1 - k["konusmada_kisma"] * np.clip(zarf, 0, 1)
@@ -169,10 +199,12 @@ def _ses_karisimi(plan: dict, senaryo: dict, sureler: dict, cikti: Path, sinemat
     tepe = float(np.abs(mix).max())
     if tepe > 0.95:
         mix *= 0.95 / tepe
+    kirpma = int(np.count_nonzero(np.abs(mix) >= 0.999))   # Faz-72: clipping denetimi (0 olmalı)
     wav = cikti / "karisim.wav"
     sf.write(wav, mix, SR)
-    return {"wav": str(wav), "tepe": round(min(tepe, 0.95), 3), "sure_sn": round(n / SR, 3),
+    return {"wav": str(wav), "tepe": round(min(tepe, 0.95), 3), "sure_sn": round(n / SR, 3), "kirpilan_ornek": kirpma,
             **({"sfx": efektler} if sinematik else {}),
+            **({"varlik_sesleri": katalog_sesi} if katalog_sesi else {}),
             **({"anlatim": {x: v for x, v in anlatim_raporu.items() if x != "yerlesim"}, "dramatik_sessizlik": sessizlik}
                if yonetmen else {})}
 
@@ -287,6 +319,22 @@ def uret(klasor: Path) -> dict:
     t_render = time.time() - t0
     from motor.studyo import ai_klip   # Faz-68: planlamada üretilmiş AI video klipleri (yoksa 2.5D çekim kalır)
     klipler, ai_klipler = ai_klip.yerlestir(klasor, plan, klipler, cikti)
+    sinematik = sinematik_mi(klasor)
+    secici, gorsel_efekt_r, t_efekt = None, None, time.time()
+    if sinematik:   # Faz-72: Mini Dünya renk profili + sahne overlay'i (harita/kart çekimine dokunulmaz)
+        from motor.studyo import varlik_motoru
+        secici = varlik_motoru.secici(plan["konu"])
+        ov, lt = varlik_motoru.bolum("overlay"), varlik_motoru.bolum("lut")
+        if secici is not None and (ov or lt):
+            try:
+                from motor.studyo import gorsel_efekt
+                klipler, gorsel_efekt_r = gorsel_efekt.uygula(
+                    klasor, plan, senaryo, klipler,
+                    {"overlay": ov or {"acik": False}, "lut": lt or {"acik": False},
+                     "kalite_korumasi": varlik_motoru.ayarlar().get("kalite_korumasi") or {}}, secici)
+            except Exception as e:   # noqa: BLE001 — efekt motoru kurguyu düşürmez: özgün çekimler
+                gorsel_efekt_r = [{"durum": "yedek_ozgun", "neden": f"{type(e).__name__}: {str(e)[:200]}"}]
+    t_efekt = time.time() - t_efekt
     t2 = time.time()
     liste = cikti / "klipler.txt"
     liste.write_text("".join(f"file '{k}'\n" for k in klipler))
@@ -297,7 +345,9 @@ def uret(klasor: Path) -> dict:
     uyusmaz = seslendirme.plana_uygun(sureler, plan["ses"]["cizelge"])
     if uyusmaz:
         return {"durum": "HATA", "neden": "seslendirme planla uyuşmuyor", "hatalar": uyusmaz}
-    ses = _ses_karisimi(plan, senaryo, sureler, cikti, **({"sinematik": True} if sinematik_mi(klasor) else {}))
+    ses = _ses_karisimi(plan, senaryo, sureler, cikti, **({"sinematik": True, "secici": secici} if sinematik else {}))
+    if secici is not None:
+        secici.kaydet()
     ass = _altyazi(plan, senaryo, cikti)
     from kaos import paths
     final = cikti / f"{plan['konu']}.mp4"
@@ -327,6 +377,7 @@ def uret(klasor: Path) -> dict:
             "fps": akis.get("r_frame_rate"),
             "tepe_bellek_gb": max(c["tepe_bellek_gb"] for c in cekimler),
             "video_mb": round(final.stat().st_size / 1e6, 2),
+            **({"gorsel_efekt_sn": round(t_efekt, 1)} if sinematik else {}),
         },
         "cekimler": cekimler,
         "ses": ses,
@@ -334,6 +385,7 @@ def uret(klasor: Path) -> dict:
         "dinleme": dinleme,
         "seslendirme_motoru": next(iter(sureler.values()))["motor"],
         "ai_klipler": ai_klipler,
+        **({"gorsel_efekt": gorsel_efekt_r} if gorsel_efekt_r is not None else {}),
     }
     (cikti / "uretim_raporu.json").write_text(json.dumps(sonuc, ensure_ascii=False, indent=1))
     return sonuc

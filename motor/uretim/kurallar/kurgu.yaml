@@ -19,3 +19,29 @@ kayit_sesleri:
 altyazi_dikey_alt_pay: 0.135
 altyazi_kutu_opaklik: 0.60   # Faz-68: yarı saydam koyu kutu (0.55–0.65)
 altyazi_golge: 1             # Faz-68: ince gölge
+# Faz-72: sinematik varlık motoru (yalnız sinematik Shorts kurgusu). Yerel dosyalar + FFmpeg; API/abonelik yok.
+# Her parça ayrı kapatılabilir; VARLIK_MOTORU=0 ortam değişkeni hepsini kapatır (Faz-71 davranışı aynen).
+# Katalog: motor/studyo/sfx_kutuphanesi · overlays · luts (+ varlik_indeksi.json). Boşsa yerleşik sesler/renk kullanılır.
+varlik_motoru:
+  acik: true
+  ses:
+    acik: true
+    duzey_db: {hook_impact: -16, riser: -24, tension_drone: -30, battle_clash: -19, march_ambient: -30,
+               break_hit: -14, outro_ambient: -31, general_whoosh: -25}
+    fade_sn: 0.12              # her efektte yumuşak giriş/çıkış (ambiyanslarda 4×)
+    kirilma_duck_ms: 450       # 350–500: kırılma anında alt katman (müzik/ambiyans/SFX) kısılır, sonra geri gelir
+    kirilma_duck_kazanc: 0.06  # kısılma düzeyi (≈ -24 dB); anlatım hiç etkilenmez
+    final_alt_kazanc: 0.75     # sonuç sahnesinde alt katman sadeleşir
+    sfx_anlatim_payi_db: 12    # anlatımla çakışan katalog SFX'i anlatımın en az bu kadar altında tutulur
+  overlay:
+    acik: true
+    yogunluk: 1.0              # genel çarpan (0 = kapalı)
+    opaklik: {savas: 0.18, gerilim: 0.15, komutan: 0.06}
+    final_carpani: 0.5
+  lut:
+    acik: true
+    guc: {historical_bronze: 0.7, cold_tension: 0.6, neutral_cinematic: 0.5}
+    final_carpani: 0.5
+  kalite_korumasi:             # efektli kare özgünden bu kadar saparsa ya da ayrıntı kaybederse efekt geri alınır
+    en_cok_ortalama_fark: 22.0
+    en_az_ayrinti_orani: 0.80

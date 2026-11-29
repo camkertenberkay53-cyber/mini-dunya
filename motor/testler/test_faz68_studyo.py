@@ -215,7 +215,7 @@ def test_sfx_yalniz_sinematikte(tmp_path):
     (tmp_path / "uretim_ayari.json").write_text(json.dumps({"gorsel_motoru": "blender3d"}))
     assert not kurgu.sinematik_mi(tmp_path) and not kurgu.sinematik_mi(tmp_path / "yok")
     src = (KOK / "motor/uretim/kurgu.py").read_text()
-    assert "if sinematik:   # Faz-68" in src and "sfx.ekle(alt, plan, senaryo, SR)" in src
+    assert "if sinematik:   # Faz-68" in src and "sfx.ekle(alt, plan, senaryo, SR, atla=atla)" in src   # Faz-72: atla
 
 
 # ================================================================== 5) alıntı kartı

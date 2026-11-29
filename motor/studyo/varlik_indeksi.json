@@ -1,0 +1,31 @@
+{
+ "surum": "varlik-katalogu-1",
+ "sesler": [],
+ "overlays": [],
+ "luts": [
+  {
+   "ad": "mini_dunya_cold_tension.cube",
+   "yol": "luts/mini_dunya_cold_tension.cube",
+   "ozet": "4670f5d990f8efba",
+   "boyut": 17,
+   "gecerli": true,
+   "profil": "cold_tension"
+  },
+  {
+   "ad": "mini_dunya_historical_bronze.cube",
+   "yol": "luts/mini_dunya_historical_bronze.cube",
+   "ozet": "9d21dadf7897bac9",
+   "boyut": 17,
+   "gecerli": true,
+   "profil": "historical_bronze"
+  },
+  {
+   "ad": "mini_dunya_neutral_cinematic.cube",
+   "yol": "luts/mini_dunya_neutral_cinematic.cube",
+   "ozet": "d29e55409722a437",
+   "boyut": 17,
+   "gecerli": true,
+   "profil": "neutral_cinematic"
+  }
+ ]
+}

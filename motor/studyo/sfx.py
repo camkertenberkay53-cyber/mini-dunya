@@ -89,7 +89,7 @@ def sentez(tur: str, sure: float, sr: int, tohum: int = 0) -> np.ndarray:
 FADE_SN = 0.25
 
 
-def ekle(alt: np.ndarray, plan: dict, senaryo: dict, sr: int, duzey_db: float = DUZEY_DB) -> list[dict]:
+def ekle(alt: np.ndarray, plan: dict, senaryo: dict, sr: int, duzey_db: float = DUZEY_DB, atla=()) -> list[dict]:
     """alt katmana (yerinde) efektleri ekler; dönen liste rapor içindir. Cümle başına en çok 2 tür, harita niyetli
     cümlenin başında kısa whoosh.
     Faz-70: cümlede ses yönetmenliği ('ses') varsa düzey sahneye göre: aksiyon (savaş/hücum, gerilim) -18 dB + yumuşak
@@ -100,7 +100,7 @@ def ekle(alt: np.ndarray, plan: dict, senaryo: dict, sr: int, duzey_db: float = 
     rapor = []
     for i, c in enumerate(senaryo["cumleler"]):
         z = cz.get(c["id"])
-        if not z:
+        if not z or c["id"] in atla:   # Faz-72: katalog sesiyle karşılanan cümlede yerleşik efekt yok
             continue
         bas, son = float(z["goruntu_bas_sn"]), float(z["goruntu_son_sn"])
         tip = ses_yonetmeni.sahne_tipi(c) if isinstance(c.get("ses"), dict) else None
