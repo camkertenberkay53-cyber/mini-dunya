@@ -121,12 +121,19 @@ def _ses_karisimi(plan: dict, senaryo: dict, sureler: dict, cikti: Path, sinemat
     cz = plan["ses"]["cizelge"]
     toplam = plan["ses"]["toplam_sn"]
     n = int(math.ceil(toplam * SR))
-    anlatim = np.zeros(n, np.float32)
-    for z in cz:
-        x = _wav(sureler[z["cumle"]]["wav"])
-        x = x / (np.abs(x).max() + 1e-6) * 0.89
-        b = int(z["ses_bas_sn"] * SR)
-        anlatim[b:b + len(x)] += x[: max(0, n - b)]
+    from motor.uretim import ses_yonetmeni
+    yonetmen = ses_yonetmeni.yonetmen_var(senaryo)
+    anlatim_raporu = None
+    if yonetmen:   # Faz-70: normalizesiz segmentler + gerçek sessizlik → FFmpeg concat → tek seferde loudnorm
+        anlatim, anlatim_raporu = ses_yonetmeni.anlatim_izi(cz, {c: v["wav"] for c, v in sureler.items()}, n / SR, SR, cikti,
+                                                            ANLATIM_LOUDNORM)
+    else:
+        anlatim = np.zeros(n, np.float32)
+        for z in cz:
+            x = _wav(sureler[z["cumle"]]["wav"])
+            x = x / (np.abs(x).max() + 1e-6) * 0.89
+            b = int(z["ses_bas_sn"] * SR)
+            anlatim[b:b + len(x)] += x[: max(0, n - b)]
     # alt katman: kodla üretilmiş ses (eski botun _sentez'i 24 kHz üretir; 48 kHz'e çevrilir)
     alt = np.zeros(n, np.float32)
     from scipy.signal import resample_poly
@@ -151,6 +158,7 @@ def _ses_karisimi(plan: dict, senaryo: dict, sureler: dict, cikti: Path, sinemat
     if sinematik:   # Faz-68: 3D eylem sesi olmayan sinematik üretimde anahtar kelimeli SFX (-24 dB, ducking altında)
         from motor.studyo import sfx
         efektler = sfx.ekle(alt, plan, senaryo, SR)
+    sessizlik = ses_yonetmeni.dramatik_sessizlik(alt, plan, senaryo, SR) if yonetmen else []
     aktif = np.convolve((np.abs(anlatim) > 0.02).astype(np.float32), np.ones(int(0.25 * SR)), "same") > 0
     zarf = np.convolve(aktif.astype(np.float32), np.hanning(int(0.8 * SR)) / np.hanning(int(0.8 * SR)).sum(), "same")
     alt *= 1 - k["konusmada_kisma"] * np.clip(zarf, 0, 1)
@@ -164,7 +172,12 @@ def _ses_karisimi(plan: dict, senaryo: dict, sureler: dict, cikti: Path, sinemat
     wav = cikti / "karisim.wav"
     sf.write(wav, mix, SR)
     return {"wav": str(wav), "tepe": round(min(tepe, 0.95), 3), "sure_sn": round(n / SR, 3),
-            **({"sfx": efektler} if sinematik else {})}
+            **({"sfx": efektler} if sinematik else {}),
+            **({"anlatim": {x: v for x, v in anlatim_raporu.items() if x != "yerlesim"}, "dramatik_sessizlik": sessizlik}
+               if yonetmen else {})}
+
+
+ANLATIM_LOUDNORM = {"I": -16, "TP": -1.5, "LRA": 11}   # Faz-70: Shorts anlatım izi (tek seferde, iki geçişli doğrusal)
 
 
 ALTYAZI_DIKEY_ALT_PAY = 0.135   # Faz-68: Shorts altyazısı alt %12–15 boşlukla, YouTube alt arayüz butonlarının hemen üstünde

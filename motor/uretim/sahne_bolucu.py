@@ -61,6 +61,12 @@ def _tempo_uygula(senaryo: dict, sureler: dict, aralar: list[float]) -> list[flo
     return [round(y + e * oran, 3) for y, e in zip(yeni, ek)]
 
 
+def _yonetmen_aralari(senaryo: dict, aralar: list[float], uzun: bool) -> list[float]:
+    """Faz-70: ses yönetmeni duraklamaları (önce/sonra ms) gerçek sessizlik olarak; yönetmen yoksa aynen."""
+    from motor.uretim import ses_yonetmeni
+    return ses_yonetmeni.duraklama_aralari(senaryo, aralar, uzun) if ses_yonetmeni.yonetmen_var(senaryo) else aralar
+
+
 def zaman_cizelgesi(senaryo: dict, sureler: dict) -> list[dict]:
     if senaryo.get("format") == "uzun":
         return _uzun_cizelge(senaryo, sureler)
@@ -78,6 +84,7 @@ def zaman_cizelgesi(senaryo: dict, sureler: dict) -> list[dict]:
             aralar.append(d["final_oncesi"])
         else:
             aralar.append(d["cumle_arasi"])
+    aralar = _yonetmen_aralari(senaryo, aralar, uzun=False)
     if dinamik(senaryo):
         aralar = _tempo_uygula(senaryo, sureler, aralar)
     for i, c in enumerate(cs):
@@ -173,6 +180,7 @@ def _uzun_cizelge(senaryo: dict, sureler: dict) -> list[dict]:
             aralar.append(d["bolum_arasi"])
         else:
             aralar.append(d["cumle_arasi"])
+    aralar = _yonetmen_aralari(senaryo, aralar, uzun=True)
     if dinamik(senaryo):
         aralar = _tempo_uygula(senaryo, sureler, aralar)
     for i, c in enumerate(cs):
