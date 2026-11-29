@@ -679,6 +679,33 @@ HIKAYE_UZUN = (
     "dolgu ifadesi kullanma; kesin olmayan sayıyı \"kaynaklara göre…\" ya da \"tahminen…\" ile ver.")
 
 
+KONUSMA_DILI = (
+    "KONUŞMA DİLİ (zorunlu): metin OKUNMAK için değil DİNLENMEK için yazılır. Ansiklopedi dili yok: uzun, çok yan cümleli "
+    "ve virgül zinciriyle uzayan cümleleri kısa, ritmik, nefes alan cümlelere böl (bir cümlede tek düşünce; uzunluk "
+    "serbest ama dinleyici tek nefeste izleyebilsin). Edilgen ve resmî kalıplar yerine canlı, somut anlatım. Ton sürekli bağıran fragman tonu DEĞİL: sakin "
+    "akışla başla, gerilime ve kırılma anına doğal biçimde yüksel, sonra sükûnetle bitir. Ünlemi abartma.")
+
+
+# Faz-70: yumuşak (üslup/süre) kapı hataları — 3 deneme + hedefli onarım sonrasında yalnız bunlar kaldıysa üretim
+# durmaz: en az hatalı deneme seçilir, uyarılar kalite raporuna yazılır. Yapısal hatalar (şema, görsel/evre kimliği,
+# ana fikir, JSON, 60 sn Shorts sınırı, boş senaryo) her zaman durdurur.
+YUMUSAK_HATALAR = (
+    re.compile(r"^kanca seslendirmesi [\d.]+ sn sürüyor \(ölçülen\); en çok [\d.]+ sn$"),
+    re.compile(r"^kancayı kısalt: "),
+    re.compile(r"^açılış kancası [\d.]+ sn sürüyor \(ölçülen\); en çok [\d.]+ sn$"),
+    re.compile(r"^\S+: '(?:tartismali|belirsiz)' karta \(\S+\) dayanıyor ama kesin dille anlatılmış$"),
+    re.compile(r"^kancada merak işareti yok"),
+    re.compile(r"^\S+: kancada sayı/yıl yığını"),
+    re.compile(r"^\S+: final yalnız özetliyor"),
+    re.compile(r"^\S+: cümlede \d+ sayı/yıl — kuru sayı yığını"),
+    re.compile(r"^\S+–\S+: ardışık cümleler yıl/sayı listesi"),
+)
+
+
+def yumusak_mi(hata: str) -> bool:
+    return any(p.match(hata) for p in YUMUSAK_HATALAR)
+
+
 def _sayilar(metin: str) -> list[str]:
     return re.findall(r"\d+(?:[.,]\d+)*", metin or "")
 
@@ -1290,6 +1317,8 @@ def senaryo_uret(saglayici, konu: dict, ara: dict, gorseller: list[dict], deneme
     hatalar: list[str] = list(ilk_hatalar or [])   # Faz-64: önceki planın kapı hataları geri beslenebilir
     gecmis = []
     ek = () if motor == "blender3d" else (motor,)   # blender3d çağrı imzası Faz-66c ile aynı kalır
+    adaylar: list[tuple] = []                       # Faz-70: (hata sayısı, deneme, senaryo, hatalar)
+    tolerans = motor == "sinematik"
     son_ana_fikir = (onceki.get("ana_fikir").strip() if motor == "sinematik" and isinstance(onceki, dict)
                      and ana_fikir_sayimi(onceki)["kok"] == "gecerli" else None)
     for d in range(1, deneme + 1):
@@ -1297,7 +1326,7 @@ def senaryo_uret(saglayici, konu: dict, ara: dict, gorseller: list[dict], deneme
         istem = ((sinematik_istem(temel) if motor == "sinematik" else temel) + "\n"
                  + gorsel_kurallari(konu, gorseller, *ek, **({"ara": ara} if ek else {})) + "\n"
                  + kaynak_ihtiyati_kurali(ara, "shorts")
-                 + ("\n" + HIKAYE_SHORTS if motor == "sinematik" else "")   # Faz-69 (blender3d istemi Faz-66b ile aynı)
+                 + ("\n" + HIKAYE_SHORTS + "\n" + KONUSMA_DILI if motor == "sinematik" else "")   # Faz-69/70
                  + analitik_kurali())
         gb = geri_besleme_kurali(hatalar, onceki, *ek)   # Faz-66b: düzeltme turunda 3D koruma + yerel düzeltme
         if gb:
@@ -1320,6 +1349,9 @@ def senaryo_uret(saglayici, konu: dict, ara: dict, gorseller: list[dict], deneme
             s.setdefault("format", konu["format"])
             if motor == "sinematik":   # Faz-69: dinamik tempo süre kapısında da hesaba katılır (60 sn tavanı korunur)
                 s["tempo"] = "dinamik"
+                if isinstance(s.get("cumleler"), list) and all(isinstance(c, dict) for c in s["cumleler"]):
+                    from motor.uretim import ses_yonetmeni   # Faz-70: prozodi ölçülen süreye (kapıya) yansısın
+                    s = ses_yonetmeni.yonet(s)
             if motor == "sinematik":   # Faz-67b: düzeltme turunda düşen kök ana fikir, bu çağrının önceki turundan
                 say = ana_fikir_sayimi(s)   # (aynı Gemini yanıtı) yalnız hiçbir işaret yoksa ve tek adaysa korunur
                 if say["kok"] == "yok" and not say["cumleler"] and son_ana_fikir:
@@ -1334,6 +1366,8 @@ def senaryo_uret(saglayici, konu: dict, ara: dict, gorseller: list[dict], deneme
         log("senaryo", f"deneme {d}: {len(hatalar)} hata" + (f" — {hatalar[:3]}" if hatalar else ""))
         if not hatalar:
             return s, gecmis
+        if isinstance(s, dict) and s.get("cumleler"):
+            adaylar.append((len(hatalar), d, s, list(hatalar)))
         hedef = temkin_hatali_cumleler(hatalar)   # Faz-64d: yalnız 1–2 cümle ihtiyat diline takıldıysa hedefli onarım
         if hedef and len(hedef) <= HEDEFLI_ONARIM_EN_COK:
             onarilan, neden = hedefli_onar(saglayici, s, hedef, ara, d)
@@ -1342,6 +1376,8 @@ def senaryo_uret(saglayici, konu: dict, ara: dict, gorseller: list[dict], deneme
             log("senaryo", f"deneme {d} hedefli onarım ({', '.join(sorted(hedef))}): {len(h2)} hata")
             if onarilan is not None and not h2:
                 return onarilan, gecmis
+            if onarilan is not None:
+                adaylar.append((len(h2), d, onarilan, list(h2)))
         elif isinstance(s, dict) and s.get("kanca") and yalniz_kanca_suresi(hatalar):   # Faz-69c: yalnız kanca uzun
             onarilan, neden = kanca_onar(saglayici, s, d)
             h2 = senaryo_denetle(onarilan, ara, konu, gorseller, olc, *ek) if onarilan is not None else neden
@@ -1349,6 +1385,15 @@ def senaryo_uret(saglayici, konu: dict, ara: dict, gorseller: list[dict], deneme
             log("senaryo", f"deneme {d} kanca onarımı ({s['kanca']}): {len(h2)} hata")
             if onarilan is not None and not h2:
                 return onarilan, gecmis
+            if onarilan is not None:
+                adaylar.append((len(h2), d, onarilan, list(h2)))
+    if tolerans:   # Faz-70: yalnız yumuşak hatalar kaldıysa en az hatalı deneme (uyarıyla) — yapısal hatada durur
+        yumusak = sorted((a for a in adaylar if a[3] and all(yumusak_mi(x) for x in a[3])), key=lambda a: (a[0], a[1]))
+        if yumusak:
+            n, d_, s_, h_ = yumusak[0]
+            gecmis.append({"tolere": True, "deneme": d_, "uyarilar": h_[:20]})
+            log("senaryo", f"yalnız üslup/süre uyarıları kaldı; deneme {d_} ({n} uyarı) seçildi — üretim sürüyor")
+            return s_, gecmis
     raise UretimHatasi("senaryo", f"{deneme} denemede kapıdan geçen senaryo üretilemedi: {hatalar[:8]}")
 
 
@@ -1806,7 +1851,7 @@ def planla(konu: str, mod: str, is_kok: Path, anahtar: str | None, parca_sayisi:
                 try:
                     if bicim == "uzun":
                         sen, gecmis = uzun_senaryo_uret(g, k, ara, gorseller, [] if sinematik else _sablon_katalog(sablon),
-                                                        olc=olc, taslak=taslak)
+                                                        olc=olc, taslak=taslak, **({"tolerans": True} if sinematik else {}))
                         gecmis = taslak_gecmis + gecmis
                     else:
                         sen, gecmis = senaryo_uret(g, k, ara, gorseller, olc=olc, ilk_hatalar=plan_hatalari,
@@ -1818,6 +1863,8 @@ def planla(konu: str, mod: str, is_kok: Path, anahtar: str | None, parca_sayisi:
                         sen = harita_olcekleri(sen, k)   # Faz-69: üç harita ölçeği
                         sen["tempo"] = "dinamik"          # Faz-69: dinamik tempo (Shorts'ta senaryo kapısında da)
                         sen = kamera_ata(sen, gorseller, benzer_gorseller(sen))
+                        from motor.uretim import ses_yonetmeni   # Faz-70: Voice Director (Shorts + uzun)
+                        sen = ses_yonetmeni.yonet(sen)
                 except Exception as e:
                     if isinstance(e, UretimHatasi):
                         raise
@@ -1830,7 +1877,13 @@ def planla(konu: str, mod: str, is_kok: Path, anahtar: str | None, parca_sayisi:
                 kapi = gorsel_kapisi(bicim, gorseller, sen)
                 if kapi:
                     raise UretimHatasi("gorsel", "; ".join(kapi), 5)
+                tol_ = [u for x in gecmis if isinstance(x, dict) and x.get("tolere") for u in x.get("uyarilar", [])]   # Faz-70
+                tol = {"uyarilar": tol_} if tol_ else None
+                if tol:
+                    ri["senaryo"]["tolere_uyarilar"] = tol_
                 for ad, v in (("konu.json", k), ("arastirma.json", ara), ("senaryo.json", sen), ("kart_eslemesi.json", esleme),
+                              ("senaryo_uyarilari.json", {"uyarilar": (tol or {}).get("uyarilar", []),
+                                                          "not": "üslup/süre uyarıları; üretimi durdurmadı (Faz-70)"}),
                               # Faz-64: planlayıcı uzun 2.5D cümlenin ikinci çekimini yalnız bu havuzdaki kullanılmamış,
                               # ilgili görselle açar (yoksa tek çekim)
                               ("gorsel_havuzu.json", [{x: g_.get(x) for x in ("gorsel_id", "aciklama", "sahne")} for g_ in gorseller])):
@@ -1914,6 +1967,7 @@ KURALLAR:
 - Her bölüm için hedef_sn ver; toplam ≈ {UZUN_PLAN_SN}. Bilgi az olan bölüme yapay süre verme.
 - Aynı bilgiyi iki bölüme koyma; her bölümün kendi kartları olsun.
 - {HIKAYE_UZUN} Bölüm özetinde bölümün sorusunu ve kırılma anını belirt.
+- {KONUSMA_DILI}
 {"ÖNCEKİ DENEMENİN HATALARI (düzelt): " + "; ".join(hatalar) if hatalar else ""}
 Yanıt YALNIZCA JSON: {{"baslik": "...", "bolumler": [{{"id": "B1", "baslik": "kısa bölüm başlığı", "roller": ["kanca", "baglam"],
 "ozet": "2 cümle", "kartlar": ["C1"], "hedef_sn": 150}}]}}"""
@@ -2004,6 +2058,7 @@ def bolum_istemi(konu: dict, ara: dict, taslak: dict, b: dict, onceki: list[dict
     else:
         ek.append("Bölümün SON cümlesi bir sonraki bölüme merak köprüsü kurar (soru ya da açık uç; yeni olgu uydurmaz).")
     ek.append(HIKAYE_UZUN)
+    ek.append(KONUSMA_DILI)
     if en_az_yeni:
         ek.append(f"Bu bölümde EN AZ {en_az_yeni} farklı, daha önce kullanılmamış tarihî görsel (gorsel25d) kullan; "
                   "her biri anlatılan cümleyle ilgili olsun.")
@@ -2154,7 +2209,8 @@ def uzun_taslak_uret(saglayici, konu: dict, ara: dict, deneme: int = 3) -> tuple
 
 
 def uzun_senaryo_uret(saglayici, konu: dict, ara: dict, gorseller: list[dict], katalog: list[dict],
-                      olc=None, deneme: int = 3, onarim: int = 2, taslak: dict | None = None) -> tuple[dict, list[dict]]:
+                      olc=None, deneme: int = 3, onarim: int = 2, taslak: dict | None = None,
+                      tolerans: bool = False) -> tuple[dict, list[dict]]:
     """Taslak (6–8 bölüm) → bölüm bölüm yazım (her bölüm yerel kapılar + gerçek TTS süresi) → bütün senaryo kapıları
     (sozlesme, anlati.uzun_denetle, 15–20 dk zaman çizelgesi). Süre tutmazsa en sapan bölüm yeniden yazılır (en çok
     `onarim` kez); yine tutmazsa AÇIK HATA. Çağrı tavanı: EN_COK_GEMINI_CAGRI."""
@@ -2189,6 +2245,7 @@ def uzun_senaryo_uret(saglayici, konu: dict, ara: dict, gorseller: list[dict], k
                   ilk_hatalar: list[str] | None = None) -> tuple[list[dict], float]:
         b = bs[bi]
         en_iyi, en_iyi_fark, en_iyi_sure, en_iyi_kul = None, None, 0.0, None
+        yumusak_adaylar: list[tuple] = []
         hh: list[str] = list(ilk_hatalar or [])
         bas_no = 1 + max((int(c["id"][1:]) for c in onceki), default=0)   # geçici kimlikler çakışmaz
         hedef_konusma = hedef_sn * 0.9    # ≈%10 duraklama payı (zaman çizelgesi)
@@ -2208,6 +2265,8 @@ def uzun_senaryo_uret(saglayici, konu: dict, ara: dict, gorseller: list[dict], k
                 hh = [f"yanıt JSON değil: {e}"]
                 continue
             cs, hh = bolum_cumleleri(y, ara, konu, gorseller, katalog, kul, b["id"], bas_no, onceki, en_az_yeni)
+            if hh and tolerans and cs and all(yumusak_mi(x) for x in hh):   # Faz-70: yalnız üslup/süre uyarısı
+                yumusak_adaylar.append((len(hh), d, cs, kul, list(hh)))
             if hh:
                 gecmis.append({"adim": b["id"], "deneme": d, "hatalar": hh[:10]})
                 log("senaryo", f"{b['id']} deneme {d}: {len(hh)} hata — {hh[:3]}")
@@ -2227,6 +2286,12 @@ def uzun_senaryo_uret(saglayici, konu: dict, ara: dict, gorseller: list[dict], k
             hh = [f"ölçülen konuşma {sure:.0f} sn, hedef {hedef_konusma:.0f} sn: " +
                   (f"yaklaşık {eksik} kelime daha yaz (yeni doğrulanmış bilgiyle, tekrar etmeden)" if eksik > 0 else
                    f"yaklaşık {-eksik} kelime kısalt")]
+        if en_iyi is None and yumusak_adaylar:   # Faz-70: en az uyarılı deneme; uyarılar kalite raporuna
+            n_, d_, cs_, kul_, h_ = sorted(yumusak_adaylar, key=lambda a: (a[0], a[1]))[0]
+            en_iyi, en_iyi_kul = cs_, kul_
+            en_iyi_sure = sum(v["sure_sn"] for v in olc(cs_).values())
+            gecmis.append({"adim": b["id"], "tolere": True, "deneme": d_, "uyarilar": h_[:20]})
+            log("senaryo", f"{b['id']}: yalnız üslup/süre uyarıları kaldı; deneme {d_} seçildi — üretim sürüyor")
         if en_iyi is None:
             raise UretimHatasi("senaryo", f"{b['id']} bölümü kapıdan geçmedi: {hh[:6]}")
         kullanim.clear()
@@ -2290,6 +2355,10 @@ def uzun_senaryo_uret(saglayici, konu: dict, ara: dict, gorseller: list[dict], k
         kullanim.update({x["katalog"]: 1 for x in katalog if any(c["niyet"] == x["niyet"] for c in onceki)})
         log("senaryo", f"onarım: {bs[bi]['id']} yeniden yazılıyor (hedef {hedef:.0f} sn; {len(geri)} hata geri beslendi)")
         bolum_cs[bi], _ = bolum_yaz(bi, onceki, kullanim, hedef, geri)
+    if tolerans and h and all(yumusak_mi(x) for x in h):   # Faz-70: bütün senaryoda yalnız üslup/süre uyarısı kaldı
+        gecmis.append({"adim": "butun", "tolere": True, "uyarilar": h[:20]})
+        log("senaryo", f"uzun senaryo: yalnız üslup/süre uyarıları kaldı ({len(h)}) — üretim sürüyor")
+        return s, gecmis
     raise UretimHatasi("senaryo", f"uzun senaryo kapılardan geçmedi: {h[:8]}")
 
 

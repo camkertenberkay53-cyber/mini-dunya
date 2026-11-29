@@ -412,6 +412,15 @@ def uret(is_: Path, video: Path, kurgu_dizini: Path, cikti: Path, ara: dict | No
         r = {"surum": SURUM, "not": NOT, "gecti": False, "kritik_hatalar": [f"kalite ölçümü yapılamadı: {type(e).__name__}: {e}"[:300]],
              "uyarilar": [], "puanlar": {}, "toplam": 0, "metrikler": {}, "bicim": None, "konu": Path(is_).name,
              "tarih": datetime.now(timezone.utc).isoformat(timespec="seconds")}
+    su = Path(is_) / "senaryo_uyarilari.json"   # Faz-70: tolere edilen üslup/süre uyarıları
+    if su.is_file():
+        try:
+            tol = json.loads(su.read_text()).get("uyarilar") or []
+        except ValueError:
+            tol = []
+        if tol:
+            r["senaryo_uyarilari"] = tol
+            r["uyarilar"] = r.get("uyarilar", []) + [f"senaryo (tolere edildi): {x}" for x in tol]
     if anlati:   # senaryo anlatı denetimi (otonom_uret.anlati_kontrolu): rapor uyarısı, puan değil
         r["anlati"] = anlati
         r["uyarilar"] = r.get("uyarilar", []) + [f"anlatı: {x}" for x in anlati.get("hatalar", []) + anlati.get("uyarilar", [])]

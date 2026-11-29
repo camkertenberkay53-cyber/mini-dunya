@@ -57,7 +57,7 @@ def test_hikaye_kurallari_istemlerde():
     ara = {"kartlar": [{"id": "C1", "guven": "kesin", "iddia": "a"}]}
     assert ou.HIKAYE_UZUN in ou.taslak_istemi(konu, ara, [])
     src = (KOK / "otonom_uret.py").read_text()
-    assert '("\\n" + HIKAYE_SHORTS if motor == "sinematik" else "")' in src            # sinematik Shorts istemi
+    assert '("\\n" + HIKAYE_SHORTS + "\\n" + KONUSMA_DILI if motor == "sinematik" else "")' in src   # Faz-70
     assert "Bölümün SON cümlesi bir sonraki bölüme merak köprüsü kurar" in src and "tarihî ironi (yeni bilgi" in src
 
 

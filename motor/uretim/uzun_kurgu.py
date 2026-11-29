@@ -251,12 +251,18 @@ def ses_karisimi(plan: dict, senaryo: dict, sureler: dict, cikti: Path, sinemati
     cz = plan["ses"]["cizelge"]
     toplam = plan["ses"]["toplam_sn"]
     n = int(math.ceil(toplam * SR))
-    anlatim = np.zeros(n, np.float32)
-    for z in cz:
-        x = _wav(sureler[z["cumle"]]["wav"])
-        x = x / (np.abs(x).max() + 1e-6) * 0.89
-        b = int(z["ses_bas_sn"] * SR)
-        anlatim[b:b + len(x)] += x[: max(0, n - b)]
+    from motor.uretim import ses_yonetmeni
+    yonetmen = ses_yonetmeni.yonetmen_var(senaryo)
+    if yonetmen:   # Faz-70: normalizesiz segmentler + gerçek sessizlik (normalizasyon aşağıda karışımda TEK sefer)
+        anlatim, _ = ses_yonetmeni.anlatim_izi(cz, {c: v["wav"] for c, v in sureler.items()}, n / SR, SR, cikti, None)
+        anlatim *= 0.89 / (float(np.abs(anlatim).max()) + 1e-6)   # tüm iz tek kazançla (segment karakteri korunur)
+    else:
+        anlatim = np.zeros(n, np.float32)
+        for z in cz:
+            x = _wav(sureler[z["cumle"]]["wav"])
+            x = x / (np.abs(x).max() + 1e-6) * 0.89
+            b = int(z["ses_bas_sn"] * SR)
+            anlatim[b:b + len(x)] += x[: max(0, n - b)]
     sinirlar = bolum_sinirlari(plan, senaryo)
     alt = muzik_yatagi(sinirlar, toplam) * k["muzik"]["duzey"]
     p = ayar.REPO / "motor" / k["ambiyans"]["dosya"]
@@ -277,6 +283,7 @@ def ses_karisimi(plan: dict, senaryo: dict, sureler: dict, cikti: Path, sinemati
     if sinematik:   # Faz-68: anahtar kelimeli SFX (-24 dB; aşağıdaki konuşma kısması kapsar)
         from motor.studyo import sfx
         efektler = sfx.ekle(alt, plan, senaryo, SR)
+    sessizlik = ses_yonetmeni.dramatik_sessizlik(alt, plan, senaryo, SR) if yonetmen else []
     alt *= 1 - k["konusmada_kisma"] * _zarf(anlatim)
     from motor.studyo import cok_dilli
     if cok_dilli.istenen_diller():   # Faz-68: dublaj için anlatımsız alt katman
@@ -290,7 +297,7 @@ def ses_karisimi(plan: dict, senaryo: dict, sureler: dict, cikti: Path, sinemati
     del anlatim, alt, mix
     norm = loudnorm(ham, cikti / "karisim.wav", k["ses"]["loudnorm"])
     return {"wav": str(cikti / "karisim.wav"), "sure_sn": round(n / SR, 3), "loudnorm": norm, "bolum_sayisi": len(sinirlar),
-            **({"sfx": efektler} if sinematik else {})}
+            **({"sfx": efektler} if sinematik else {}), **({"dramatik_sessizlik": sessizlik} if yonetmen else {})}
 
 
 def loudnorm(girdi: Path, cikti: Path, hedef: dict) -> dict:

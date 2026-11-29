@@ -309,6 +309,64 @@
         "maxLength": 120
        }
       }
+     },
+     "ses": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "Faz-70: ses yönetmeni (motor/uretim/ses_yonetmeni.py). Edge-TTS'e yalnız hiz/perde (rate/pitch) aktarılır; duraklamalar zaman çizelgesinde gerçek sessizlik; duygu ve vurgu yönetmenlik notudur.",
+      "required": [
+       "rol",
+       "duygu",
+       "hiz",
+       "perde",
+       "duraklama_once_ms",
+       "duraklama_sonra_ms"
+      ],
+      "properties": {
+       "rol": {
+        "enum": [
+         "hook",
+         "bilgi",
+         "gerilim",
+         "kirilma",
+         "final"
+        ]
+       },
+       "duygu": {
+        "enum": [
+         "ciddi",
+         "merakli",
+         "gerilimli",
+         "guclu",
+         "huzunlu"
+        ]
+       },
+       "hiz": {
+        "type": "string",
+        "pattern": "^[+-]\\d+%$"
+       },
+       "perde": {
+        "type": "string",
+        "pattern": "^[+-]\\d+Hz$"
+       },
+       "vurgu_kelimeler": {
+        "type": "array",
+        "maxItems": 2,
+        "items": {
+         "type": "string"
+        }
+       },
+       "duraklama_once_ms": {
+        "type": "integer",
+        "minimum": 120,
+        "maximum": 450
+       },
+       "duraklama_sonra_ms": {
+        "type": "integer",
+        "minimum": 120,
+        "maximum": 450
+       }
+      }
      }
     }
    }

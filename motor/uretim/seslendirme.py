@@ -83,9 +83,51 @@ def _hedefler(cumleler: list[dict], konusan: str, cfg: dict, motor: str) -> dict
         ses = {x: v for x, v in cfg["voices"][kon].items() if x not in ("chirp3hd", "elevenlabs")}   # Faz-65 anahtarı aynen
         if motor in ("chirp3hd", "elevenlabs"):   # Faz-68: HD motorun anahtarı kendi ses ayarını (+ ses kimliğini) taşır
             ses = {motor: cfg["voices"][kon].get(motor), "ses_kimligi": os.environ.get("ELEVENLABS_VOICE_ID")}
-        anahtar = hashlib.sha1(json.dumps([metin, kon, ses, motor], ensure_ascii=False).encode()).hexdigest()[:16]
-        h[c["id"]] = (metin, ONBELLEK / f"{anahtar}.wav", kon)
+        proz = None
+        anahtar_ = [metin, kon, ses, motor]
+        if motor == "edge" and isinstance(c.get("ses"), dict):   # Faz-70: ses yönetmeni (rate/pitch, normalizesiz segment)
+            from motor.uretim import ses_yonetmeni
+            proz = ses_yonetmeni.edge_prozodisi(cfg["voices"][kon]["edge"], c["ses"])
+            anahtar_ += ["yonetmen-1", proz]
+        anahtar = hashlib.sha1(json.dumps(anahtar_, ensure_ascii=False).encode()).hexdigest()[:16]
+        h[c["id"]] = (metin, ONBELLEK / f"{anahtar}.wav", kon, proz)
     return h
+
+
+_EDGE = None   # testte taklit edilir: (metin, voice, rate, pitch, mp3 yolu) -> None
+
+
+def _edge_yonetmen(metin: str, voice: str, proz: dict, wav: Path) -> None:
+    """Faz-70: edge_tts.Communicate(metin, voice, rate=, pitch=) — SSML gömülmez; çıktı yalnız baş/son sessizliği
+    kırpılır, NORMALİZE EDİLMEZ (ana ses normalizasyonu kurguda tek seferde)."""
+    import asyncio
+    import subprocess
+    import numpy as np
+    from kaos.audio import tts
+    mp3 = wav.with_suffix(".yon.mp3")
+    if _EDGE is not None:
+        _EDGE(metin, voice, proz["rate"], proz["pitch"], mp3)
+    else:
+        import edge_tts as et
+
+        async def bir():
+            await et.Communicate(tts._clean(metin), voice, rate=proz["rate"], pitch=proz["pitch"]).save(str(mp3))
+        son = None
+        for _ in range(3):
+            try:
+                asyncio.run(bir())
+                son = None
+                break
+            except Exception as e:   # noqa: BLE001
+                son = e
+        if son is not None:
+            raise RuntimeError(f"Edge TTS başarısız: {son}")
+    ara = wav.with_suffix(".yon.wav")
+    subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-i", str(mp3), "-ar", str(tts.SR), "-ac", "1", str(ara)], check=True)
+    x, sr = sf.read(str(ara), dtype="float32")
+    sf.write(str(wav), np.clip(tts._trim(x, sr=sr), -1, 1), sr)
+    ara.unlink(missing_ok=True)
+    mp3.unlink(missing_ok=True)
 
 
 def _http(url: str, govde: dict, basliklar: dict, zaman_asimi: float = 120) -> bytes:
@@ -129,18 +171,24 @@ def _hd_uret(motor: str, metin: str, ses: dict, wav: Path) -> None:
 def _uret(motor: str, eksik: list[tuple], cfg: dict, konusan: str) -> None:
     from kaos.audio import tts
     if motor in ("chirp3hd", "elevenlabs"):
-        for cid, m, wav, kon in eksik:
+        for cid, m, wav, kon, _p in eksik:
             ses = cfg["voices"][kon].get(motor)
             if not ses:
                 raise RuntimeError(f"config.yaml voices.{kon}.{motor} yok")
             _hd_uret(motor, m, ses, wav)
         return
-    satirlar = [((i, 0), kon, m, "normal") for i, (_, m, _, kon) in enumerate(eksik)]
+    if motor == "edge":   # Faz-70: yönetmenli cümleler kendi rate/pitch'iyle, normalizesiz
+        for cid, m, wav, kon, p in [x for x in eksik if x[4]]:
+            _edge_yonetmen(m, cfg["voices"][kon]["edge"]["voice"], p, wav)
+        eksik = [x for x in eksik if not x[4]]
+        if not eksik:
+            return
+    satirlar = [((i, 0), kon, m, "normal") for i, (_, m, _, kon, _p) in enumerate(eksik)]
     if motor == "piper":
         cikti = tts.piper_tts(satirlar, cfg, str(ONBELLEK), str(ayar.REPO / "models"))
     else:
         cikti = tts.edge_tts(satirlar, cfg, str(ONBELLEK))
-    for i, (_, _, wav, _k) in enumerate(eksik):
+    for i, (_, _, wav, _k, _p) in enumerate(eksik):
         Path(cikti[(i, 0)]).replace(wav)
         Path(cikti[(i, 0)]).with_suffix(".mp3").unlink(missing_ok=True)   # edge ara dosyası
 
@@ -160,7 +208,7 @@ def olc(cumleler: list[dict], konusan: str = "anlatici", motor: str | None = Non
         sira = sira[1:]
     for m in sira:
         hedef = _hedefler(cumleler, konusan, cfg, m)
-        eksik = [(cid, metin, wav, kon) for cid, (metin, wav, kon) in hedef.items() if not wav.exists()]
+        eksik = [(cid, metin, wav, kon, p) for cid, (metin, wav, kon, p) in hedef.items() if not wav.exists()]
         if eksik:
             try:
                 _uret(m, eksik, cfg, konusan)
@@ -171,9 +219,13 @@ def olc(cumleler: list[dict], konusan: str = "anlatici", motor: str | None = Non
                 print(f"seslendirme: {neden} — senaryonun tamamı {sira[-1]} ile üretiliyor", file=sys.stderr, flush=True)
                 continue
         sonuc = {}
-        for cid, (metin, wav, _kon) in hedef.items():
+        ses_ = {c["id"]: c.get("ses") for c in cumleler}
+        for cid, (metin, wav, _kon, proz) in hedef.items():
             x, sr = sf.read(str(wav))
             r = {"metin": metin, "wav": str(wav), "sure_sn": round(len(x) / sr, 3)}
+            if isinstance(ses_.get(cid), dict):   # Faz-70: gerçekte aktarılan prozodi (dürüst rapor)
+                from motor.uretim import ses_yonetmeni
+                r["prozodi"] = ses_yonetmeni.uygulama_raporu(m, ses_[cid], proz)
             r["harf_sn"] = round(len(metin.replace(" ", "")) / max(r["sure_sn"], 0.1), 1)
             r["motor"] = m
             if neden:

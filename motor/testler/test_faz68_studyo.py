@@ -158,7 +158,8 @@ def test_hd_motor_duserse_edgee_sonra_pipera(monkeypatch, tmp_path):
         sirayla.append(motor)
         if motor in ("chirp3hd", "edge"):
             raise RuntimeError(f"{motor} yok")
-        for _, _, wav, _ in eksik:
+        for x in eksik:   # Faz-70: (cid, metin, wav, konuşan, prozodi)
+            wav = x[2]
             sf.write(str(wav), np.zeros(24000, np.float32) + 0.1, 24000)
     monkeypatch.setattr(seslendirme, "_uret", uret)
     r = seslendirme.olc([{"id": "S1", "metin": "bir"}], motor="chirp3hd")

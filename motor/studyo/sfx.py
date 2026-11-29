@@ -86,10 +86,16 @@ def sentez(tur: str, sure: float, sr: int, tohum: int = 0) -> np.ndarray:
     return y / (np.abs(y).max() + 1e-9)
 
 
+FADE_SN = 0.25
+
+
 def ekle(alt: np.ndarray, plan: dict, senaryo: dict, sr: int, duzey_db: float = DUZEY_DB) -> list[dict]:
     """alt katmana (yerinde) efektleri ekler; dönen liste rapor içindir. Cümle başına en çok 2 tür, harita niyetli
-    cümlenin başında kısa whoosh."""
-    olcek = 10 ** (duzey_db / 20)
+    cümlenin başında kısa whoosh.
+    Faz-70: cümlede ses yönetmenliği ('ses') varsa düzey sahneye göre: aksiyon (savaş/hücum, gerilim) -18 dB + yumuşak
+    fade-in/out; sakin bilgi/harita -26 dB; kırılma cümlesinde SFX yok (dramatik sessizlik). Yoksa sabit duzey_db."""
+    from motor.uretim import ses_yonetmeni
+    olcek0 = 10 ** (duzey_db / 20)
     cz = {z["cumle"]: z for z in plan["ses"]["cizelge"]}
     rapor = []
     for i, c in enumerate(senaryo["cumleler"]):
@@ -97,16 +103,27 @@ def ekle(alt: np.ndarray, plan: dict, senaryo: dict, sr: int, duzey_db: float = 
         if not z:
             continue
         bas, son = float(z["goruntu_bas_sn"]), float(z["goruntu_son_sn"])
+        tip = ses_yonetmeni.sahne_tipi(c) if isinstance(c.get("ses"), dict) else None
+        if tip == "kirilma":
+            continue
+        db = ses_yonetmeni.SFX_DUZEYI_DB[tip] if tip else duzey_db
+        olcek = 10 ** (db / 20) if tip else olcek0
         isler = [(t, bas + 0.1) for t in turler(c.get("metin", ""))[:2]]
         if (c.get("niyet") or {}).get("tur") == "harita":
             isler.insert(0, ("harita", max(0.0, bas - 0.15)))
         for j, (t, a) in enumerate(isler):
             sure = min(SURE_SN[t], max(0.3, son - a))
             y = sentez(t, sure, sr, tohum=int(plan.get("tohum", 1)) * 101 + i * 7 + j)
+            if tip == "aksiyon":   # yumuşak giriş/çıkış
+                f = min(int(FADE_SN * sr), len(y) // 2)
+                if f:
+                    y = y.copy()
+                    y[:f] *= np.linspace(0, 1, f)
+                    y[-f:] *= np.linspace(1, 0, f)
             b = int(a * sr)
             m = max(0, min(len(y), len(alt) - b))
             if m:
                 alt[b:b + m] += y[:m] * olcek
                 rapor.append({"cumle": c["id"], "tur": t, "bas_sn": round(a, 2), "sure_sn": round(m / sr, 2),
-                              "duzey_db": duzey_db})
+                              "duzey_db": db, **({"sahne": tip} if tip else {})})
     return rapor
