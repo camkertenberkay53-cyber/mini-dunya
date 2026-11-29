@@ -338,6 +338,13 @@
      }
     }
    }
+  },
+  "tempo": {
+   "type": "string",
+   "enum": [
+    "dinamik"
+   ],
+   "description": "Faz-69: dinamik tempo (ağır sahneler 5–8 sn, kurulum/geçiş seri). Yoksa eski sabit duraklamalar."
   }
  }
 }

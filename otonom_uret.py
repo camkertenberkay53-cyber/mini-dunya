@@ -254,7 +254,8 @@ BOLUM_API_SEMASI = _nesne({"cumleler": {"type": "array", "minItems": 1, "items":
     "metin": _S, "kartlar": {"type": "array", "items": _S}, "olgusal": {"type": "boolean"}, "okunus": _S,
     "niyet": _nesne({"tur": {"type": "string", "enum": ["harita", "gorsel25d", "3d"]}, "evre": _S, "metin": _S,
                      "metin_katmani": _S, "gorsel_id": _S, "aciklama": _S,
-                     "hareket": {"type": "string", "enum": list(HAREKETLER)}, "katalog": _S}, ["tur"])},
+                     "hareket": {"type": "string", "enum": list(HAREKETLER)}, "katalog": _S,
+                     "olcek": {"type": "string", "enum": ["stratejik_genel", "ordu_hareketi", "taktik_detay"]}}, ["tur"])},
     ["metin", "kartlar", "olgusal", "niyet"])}}, ["cumleler"])
 
 SARMALAYICI = "senaryo"
@@ -580,20 +581,27 @@ def sinematik_istem(temel: str) -> str:
     return temel + "\n" + yeni + " (Bu kural önceki cümle/kelime sınırlarının yerine geçer.)"
 
 
-def sinematik_kurallari(konu: dict, gorseller: list[dict]) -> str:
-    """Faz-67 sinematik Shorts istemi: yalnız 'harita' ve 'gorsel25d' (AI dönem sahnesi); 3D yok."""
+def sinematik_kurallari(konu: dict, gorseller: list[dict], ara: dict | None = None) -> str:
+    """Faz-67 sinematik Shorts istemi: yalnız 'harita' ve 'gorsel25d' (AI dönem sahnesi); 3D yok.
+    Faz-69: harita yalnız coğrafya/ordu hareketi/kuşatma anlatıya katkı sağlıyorsa (kalite.harita_gerekli); ölçek zorunlu."""
+    from motor.studyo import kalite
     evreler = (konu.get("harita") or {}).get("evreler") or []
+    if (ara or {}).get("kartlar") and evreler and not kalite.harita_gerekli(konu, ara):
+        evreler = []   # biyografi / antlaşma / iç siyaset / tek mekân: gereksiz harita yok
     satir = ["GÖRSEL TÜR KURALLARI (zorunlu; SİNEMATİK MOD): niyet.tur yalnızca 'harita' ya da 'gorsel25d' olabilir. "
              "'3d' niyeti YASAK (bu üretimde 3D karakter yoktur).",
-             "Hedef karışım: " + ", ".join(f"{t} ≈%{int(v * 100)}" for t, v in SINEMATIK_KARISIM.items())
-             + ". Savaş, kuşatma, ilerleyiş, cephe değişimi anlatan cümlelerde ÖNCE 'harita' kullan; kişi, ordu, mekân, "
-               "atmosfer ve sonuç cümlelerinde 'gorsel25d' dönem sahnesi."]
+             ("Hedef karışım: " + ", ".join(f"{t} ≈%{int(v * 100)}" for t, v in SINEMATIK_KARISIM.items())
+              + ". Savaş, kuşatma, ilerleyiş, cephe değişimi anlatan cümlelerde ÖNCE 'harita' kullan; kişi, ordu, mekân, "
+                "atmosfer ve sonuç cümlelerinde 'gorsel25d' dönem sahnesi.") if evreler else
+             "Bütün cümlelerde 'gorsel25d' dönem sahnesi kullan."]
     if evreler:
-        satir.append("harita niyeti: {\"tur\": \"harita\", \"evre\": <evre kimliği>, \"metin\": <BENZERSİZ harita başlığı>} — "
-                     "aynı evre ikinci kez ancak FARKLI 'metin' ile; evreler: "
+        satir.append("harita niyeti: {\"tur\": \"harita\", \"evre\": <evre kimliği>, \"metin\": <BENZERSİZ harita başlığı>, "
+                     "\"olcek\": <ölçek>} — yalnız coğrafi konum, sınır değişimi, kuşatma ya da ordu hareketi anlatan "
+                     "cümlede; aynı evre ikinci kez ancak FARKLI 'metin' ile; evreler: "
                      + "; ".join(f"{e['id']} = {e.get('baslik', '')}" for e in evreler))
+        satir.append(HARITA_OLCEK_KURALI)
     else:
-        satir.append("Bu konuda harita evresi yok: 'harita' niyeti KULLANMA.")
+        satir.append("Bu konuda harita anlatıya katkı sağlamıyor (ya da evre yok): 'harita' niyeti KULLANMA.")
     satir.append("gorsel25d niyeti: {\"tur\": \"gorsel25d\", \"gorsel25d\": {\"gorsel_id\": <kimlik>}, \"aciklama\": "
                  "<çekim tarifi>} — " + ACIKLAMA_KURALI + " Kamera hareketini YAZMA (motor anlatıya göre atar). Yalnızca "
                  f"şu dönem sahneleri (cümleyle ilgili olanı seç; HER GÖRSEL EN ÇOK BİR KEZ; en az {EN_AZ_GORSEL['shorts']} "
@@ -605,9 +613,9 @@ def sinematik_kurallari(konu: dict, gorseller: list[dict]) -> str:
     return "\n".join(satir)
 
 
-def gorsel_kurallari(konu: dict, gorseller: list[dict], motor: str = "blender3d") -> str:
+def gorsel_kurallari(konu: dict, gorseller: list[dict], motor: str = "blender3d", ara: dict | None = None) -> str:
     if motor == "sinematik":
-        return sinematik_kurallari(konu, gorseller)
+        return sinematik_kurallari(konu, gorseller, ara)
     evreler = (konu.get("harita") or {}).get("evreler") or []
     satir = ["GÖRSEL TÜR KURALLARI (zorunlu): niyet.tur yalnızca '3d', 'harita' ya da 'gorsel25d' olabilir."]
     hedef = ", ".join(f"{t} ≈%{int(v * 100)}" for t, v in HEDEF_KARISIM.items())
@@ -649,6 +657,78 @@ ROL_KURALI = ("3D ROL (zorunlu): 'tur': '3d' olan HER cümlede 'roller' boş ola
               "o cümle için 'harita' ya da 'gorsel25d' seç.")
 # Faz-64c: kanca üst sınırı (kurallar/shorts.yaml, 2.0 sn) korunur; prompt 1.7 sn payla daha kısa kanca ister.
 KANCA_HEDEF_SN = 1.7
+
+
+# ------------------------------------------------------------------ Faz-69 hikâye anlatımı (Shorts + uzun)
+
+DOLGU_IFADELERI = ("aslında", "kısacası", "işte", "bu noktada", "o dönemde", "bir anlamda", "şunu söylemek gerekir",
+                   "gerçekten de", "tabii ki", "elbette")
+OZET_ACILISLARI = ("kısacası", "özetle", "sonuç olarak", "toparlarsak", "özetlemek gerekirse")
+HIKAYE_SHORTS = (
+    "HİKÂYE (zorunlu): İLK cümle (ilk 2 sn) izleyiciyi durduran bir SORU, ÇELİŞKİ ya da ŞAŞIRTICI OLGU olsun; kancada en "
+    "çok bir sayı/yıl. Peş peşe yıl, tarih ya da kuru ansiklopedik sayı YIĞMA (bir cümlede en çok iki sayı; iki ardışık "
+    "cümle sayı listesi olmasın). Akış merak → gerilim → kırılma anı → sonuç. FİNAL yalnız özet DEĞİL: akılda kalacak vurucu "
+    "bir sonuç ya da tarihî ironi bırak (\"kısacası/özetle\" ile başlama). Ardışık cümleler aynı kalıpla başlamasın; "
+    "dolgu ifadesi (" + ", ".join(DOLGU_IFADELERI[:6]) + ") kullanma. Kesin olmayan sayı/iddiayı \"kaynaklara göre…\" ya "
+    "da \"tahminen…\" ile dengeli söyle.")
+HIKAYE_UZUN = (
+    "BÖLÜM HİKÂYE YAPISI (zorunlu): her bölüm SORU/GİZEM ile açılır → GELİŞME/KRİZ → KIRILMA ANI → son cümle bir sonraki "
+    "bölüme MERAK KÖPRÜSÜ kurar (son bölüm hariç). Peş peşe yıl/sayı yığma; ardışık cümleler aynı kalıpla başlamasın; "
+    "dolgu ifadesi kullanma; kesin olmayan sayıyı \"kaynaklara göre…\" ya da \"tahminen…\" ile ver.")
+
+
+def _sayilar(metin: str) -> list[str]:
+    return re.findall(r"\d+(?:[.,]\d+)*", metin or "")
+
+
+def anlati_kontrolu(s: dict) -> dict:
+    """Faz-69: belirlenimci anlatı denetimi → {'hatalar': [...], 'uyarilar': [...]}. Hatalar: kancada sayı/yıl yığını,
+    yalnız özetleyen final açılışı, sayı listesine dönen cümle/ardışık cümleler. Uyarılar: aynı kalıpla başlayan
+    ardışık cümleler, dolgu ifadeleri. (Sinematikte hatalar senaryo kapısında geri beslenir; diğer yollarda raporlanır.)"""
+    h, u = [], []
+    cs = [c for c in s.get("cumleler") or [] if isinstance(c, dict)]
+    if not cs:
+        return {"hatalar": h, "uyarilar": u}
+    kanca = next((c for c in cs if c.get("id") == s.get("kanca")), cs[0])
+    if len(_sayilar(kanca.get("metin"))) >= 2:
+        h.append(f"{kanca.get('id')}: kancada sayı/yıl yığını ({', '.join(_sayilar(kanca.get('metin')))}); soru, çelişki ya da "
+                 "şaşırtıcı tek bir olguyla başla")
+    final = next((c for c in cs if c.get("id") == s.get("final")), cs[-1])
+    if str(final.get("metin", "")).strip().lower().startswith(OZET_ACILISLARI):
+        h.append(f"{final.get('id')}: final yalnız özetliyor; vurucu bir sonuç ya da tarihî ironiyle bitir")
+    for i, c in enumerate(cs):
+        n = len(_sayilar(c.get("metin")))
+        if n >= 3:
+            h.append(f"{c.get('id')}: cümlede {n} sayı/yıl — kuru sayı yığını; en çok ikisini bırak")
+        elif i and n >= 2 and len(_sayilar(cs[i - 1].get("metin"))) >= 2:
+            h.append(f"{cs[i - 1].get('id')}–{c.get('id')}: ardışık cümleler yıl/sayı listesi; birini anlatıya çevir")
+        bas = [w.lower() for w in re.findall(r"\w+", c.get("metin", ""))[:2]]
+        if i and len(bas) == 2 and bas == [w.lower() for w in re.findall(r"\w+", cs[i - 1].get("metin", ""))[:2]]:
+            u.append(f"{cs[i - 1].get('id')}–{c.get('id')}: aynı kalıpla başlıyor ('{' '.join(bas)}')")
+        dol = [d for d in DOLGU_IFADELERI if re.search(r"(^|\W)" + re.escape(d) + r"(\W|$)", c.get("metin", "").lower())]
+        if dol:
+            u.append(f"{c.get('id')}: dolgu ifadesi ({', '.join(dol)})")
+    return {"hatalar": h, "uyarilar": u}
+
+
+HARITA_OLCEK_KURALI = ("Harita ölçeği ('olcek' alanı, zorunlu): stratejik_genel (geniş coğrafi bağlam, sınırlar, sefer "
+                       "yolu) | ordu_hareketi (orduların yer değiştirmesi, ilerleme/çekilme) | taktik_detay (savaş alanında "
+                       "kanat/merkez çatışması, kuşatma hattı).")
+
+
+def harita_olcekleri(sen: dict, konu: dict) -> dict:
+    """Faz-69: harita niyetlerinde geçersiz/eksik 'olcek' belirlenimci doldurulur: ilk evre → stratejik_genel, son evre →
+    taktik_detay, diğerleri → ordu_hareketi. Senaryo kopyası döner."""
+    from motor.uretim.planlayici import HARITA_OLCEKLERI
+    ids = [e["id"] for e in (konu.get("harita") or {}).get("evreler") or []]
+    o = json.loads(json.dumps(sen))
+    for c in o.get("cumleler") or []:
+        n = c.get("niyet") or {}
+        if n.get("tur") == "harita" and n.get("olcek") not in HARITA_OLCEKLERI:
+            e = n.get("evre")
+            n["olcek"] = ("stratejik_genel" if ids and e == ids[0] and len(ids) > 1 else
+                          "taktik_detay" if ids and e == ids[-1] else "ordu_hareketi")
+    return o
 
 
 def kanca_kurali() -> str:
@@ -913,6 +993,11 @@ def senaryo_denetle(s: dict, ara: dict, konu: dict, gorseller: list[dict], olc=N
         h += [f"{c['id']}: sinematik modda '3d' niyeti kullanılamaz; 'gorsel25d' dönem sahnesi ya da 'harita' seç"
               for c in s["cumleler"] if c["niyet"]["tur"] == "3d"]
         h += [x for x in gorsel_kapisi(s.get("format") or "shorts", gorseller, s) if "indirildi" not in x]
+        from motor.studyo import kalite   # Faz-69: gereksiz harita ve anlatı (kanca/final/sayı yığını) kapıları
+        if evreler and (ara or {}).get("kartlar") and not kalite.harita_gerekli(konu, ara):
+            h += [f"{c['id']}: harita bu konunun anlatısına katkı sağlamıyor (coğrafi/ordu hareketi dili yok); "
+                  "'gorsel25d' dönem sahnesi kullan" for c in s["cumleler"] if c["niyet"]["tur"] == "harita"]
+        h += anlati_kontrolu(s)["hatalar"]
         if h:
             return h
         return _sure_ve_anlati(s, konu, olc, sinematik=True)
@@ -1157,7 +1242,9 @@ def senaryo_uret(saglayici, konu: dict, ara: dict, gorseller: list[dict], deneme
     for d in range(1, deneme + 1):
         temel = senaryo_uretici.istem(konu, ara, hatalar)
         istem = ((sinematik_istem(temel) if motor == "sinematik" else temel) + "\n"
-                 + gorsel_kurallari(konu, gorseller, *ek) + "\n" + kaynak_ihtiyati_kurali(ara, "shorts")
+                 + gorsel_kurallari(konu, gorseller, *ek, **({"ara": ara} if ek else {})) + "\n"
+                 + kaynak_ihtiyati_kurali(ara, "shorts")
+                 + ("\n" + HIKAYE_SHORTS if motor == "sinematik" else "")   # Faz-69 (blender3d istemi Faz-66b ile aynı)
                  + analitik_kurali())
         gb = geri_besleme_kurali(hatalar, onceki, *ek)   # Faz-66b: düzeltme turunda 3D koruma + yerel düzeltme
         if gb:
@@ -1178,6 +1265,8 @@ def senaryo_uret(saglayici, konu: dict, ara: dict, gorseller: list[dict], deneme
             s.setdefault("surum", 1)
             s["konu"] = konu["kimlik"]
             s.setdefault("format", konu["format"])
+            if motor == "sinematik":   # Faz-69: dinamik tempo süre kapısında da hesaba katılır (60 sn tavanı korunur)
+                s["tempo"] = "dinamik"
             if motor == "sinematik":   # Faz-67b: düzeltme turunda düşen kök ana fikir, bu çağrının önceki turundan
                 say = ana_fikir_sayimi(s)   # (aynı Gemini yanıtı) yalnız hiçbir işaret yoksa ve tek adaysa korunur
                 if say["kok"] == "yok" and not say["cumleler"] and son_ana_fikir:
@@ -1266,14 +1355,48 @@ Yalnızca bu doğrulanmış/tartışmalı bilgilere dayan (tartışmalı bilgiyi
 {kartlar}
 Kurallar: her sahne farklı bir an/mekân/ölçek; yaşayan kişi, yazı, harita, gemi (olay deniz değilse) yok; yer, taraf ve
 dönem doğru; belirli tarihî kişiler temsilî, yüzü ayrıntısız. 'olcek': genis | orta | yakin (en az biri her biri).
+YÖNETMENLİK (Faz-69): her sahneye 'kamera_acisi' ({", ".join(KAMERA_ACILARI)}), 'isik_atmosfer' (kısa İngilizce
+hava/atmosfer: ör. "dawn mist", "dust and smoke"; stil kilidinin ışığını DEĞİŞTİRMEZ) ve 'anlati_amaci' (Türkçe, bu
+sahne anlatıda ne işe yarar) ver. Dramatik devamlılık için iki ardışık sahne aynı açıda olabilir; üç ardışık aynı açı
+KULLANMA.
 Yanıt YALNIZCA JSON listesi: [{{"gorsel_id": "sahne-01", "aciklama": "<Türkçe kısa sahne tarifi>",
 "istem_en": "<İngilizce, ayrıntılı görsel tarifi: kim/ne, nerede, ne yapıyor, kostüm/silah/mimari>",
 "olcek": "genis|orta|yakin", "sahne": "baglam|olay|gerilim|final|komutan_tanitimi|kusatma",
+"kamera_acisi": "<yukarıdakilerden biri>", "isik_atmosfer": "<kısa>", "anlati_amaci": "<kısa>",
 "commons_sorgu": "<İngilizce Commons arama sorgusu (yedek)>"}}]"""
 
 
+KAMERA_ACILARI = ("extreme_close_up", "close_up", "medium_shot", "wide_shot", "extreme_wide", "over_the_shoulder",
+                  "low_angle", "high_angle", "character_focus")
+ACI_OLCEK = {"extreme_close_up": "yakin", "close_up": "yakin", "character_focus": "yakin", "medium_shot": "orta",
+             "over_the_shoulder": "orta", "low_angle": "orta", "high_angle": "orta", "wide_shot": "genis",
+             "extreme_wide": "genis"}
+ACI_METNI = {"extreme_close_up": "extreme close-up", "close_up": "close-up", "medium_shot": "medium shot",
+             "wide_shot": "wide shot", "extreme_wide": "extreme wide establishing shot",
+             "over_the_shoulder": "over-the-shoulder shot", "low_angle": "low-angle shot", "high_angle": "high-angle shot",
+             "character_focus": "character-focused portrait composition"}
+# 3+ ardışık aynı açıda üçüncü sahneye önerilen karşıt açı (ölçek de değişir: yakın ↔ geniş)
+ACI_ALTERNATIF = {"yakin": ("wide_shot", "medium_shot"), "orta": ("wide_shot", "close_up"), "genis": ("medium_shot", "close_up")}
+
+
+def yonetmenlik_duzelt(sahneler: list[dict]) -> list[dict]:
+    """Faz-69: 3+ ardışık aynı kamera açısında üçüncüye (ve sonrakine) karşıt açı önerir; kayda 'aci_onerisi'
+    yazar. İki ardışık aynı açıya izin verilir (dramatik devamlılık). Yerinde değiştirir, değişiklik listesini döner."""
+    degisen = []
+    for i in range(2, len(sahneler)):
+        a = [sahneler[j].get("kamera_acisi") for j in (i - 2, i - 1, i)]
+        if a[0] and a[0] == a[1] == a[2]:
+            olcek = ACI_OLCEK[a[2]]
+            yeni = next(x for x in ACI_ALTERNATIF[olcek] if x != a[1])
+            sahneler[i].update(kamera_acisi=yeni, olcek=ACI_OLCEK[yeni], aci_onerisi=f"{a[2]} → {yeni} (3 ardışık aynı açı)")
+            degisen.append({"gorsel_id": sahneler[i]["gorsel_id"], "eski": a[2], "yeni": yeni})
+    return degisen
+
+
 def sahneleri_normalle(ham, on: str, adet: int) -> list[dict]:
-    """Gemini sahne listesini doğrular: zorunlu alanlar, benzersiz kimlik (<önek>-sahne-NN), ölçek sözlüğü."""
+    """Gemini sahne listesini doğrular: zorunlu alanlar, benzersiz kimlik (<önek>-sahne-NN), ölçek sözlüğü.
+    Faz-69: kamera_acisi (bilinmiyorsa yok sayılır), isik_atmosfer, anlati_amaci; açı verilmişse ölçek açıdan türetilir,
+    3+ ardışık aynı açı düzeltilir ve açı + atmosfer görsel istemine (istem_en) eklenir."""
     out, gor = [], set()
     for i, x in enumerate(ham if isinstance(ham, list) else [], 1):
         if not isinstance(x, dict) or not str(x.get("istem_en") or "").strip() or not str(x.get("aciklama") or "").strip():
@@ -1282,11 +1405,21 @@ def sahneleri_normalle(ham, on: str, adet: int) -> list[dict]:
         if gid in gor:
             continue
         gor.add(gid)
+        aci = x.get("kamera_acisi") if x.get("kamera_acisi") in KAMERA_ACILARI else None
         out.append({"gorsel_id": gid, "aciklama": str(x["aciklama"]).strip()[:200], "istem_en": str(x["istem_en"]).strip()[:900],
-                    "olcek": x.get("olcek") if x.get("olcek") in ("genis", "orta", "yakin") else "orta",
-                    "sahne": str(x.get("sahne") or "baglam"), "commons_sorgu": str(x.get("commons_sorgu") or "").strip()[:150]})
+                    "olcek": ACI_OLCEK[aci] if aci else (x.get("olcek") if x.get("olcek") in ("genis", "orta", "yakin") else "orta"),
+                    "sahne": str(x.get("sahne") or "baglam"), "commons_sorgu": str(x.get("commons_sorgu") or "").strip()[:150],
+                    **({"kamera_acisi": aci} if aci else {}),
+                    **({"isik_atmosfer": str(x["isik_atmosfer"]).strip()[:80]} if x.get("isik_atmosfer") else {}),
+                    **({"anlati_amaci": str(x["anlati_amaci"]).strip()[:120]} if x.get("anlati_amaci") else {})})
         if len(out) >= adet:
             break
+    yonetmenlik_duzelt(out)
+    for x in out:   # açı ve atmosfer görsel istemine (stil kilidi ışığı değişmez)
+        ek = ([f"Camera: {ACI_METNI[x['kamera_acisi']]}."] if x.get("kamera_acisi") else []) + \
+             ([f"Atmosphere: {x['isik_atmosfer']}."] if x.get("isik_atmosfer") else [])
+        if ek:
+            x["istem_en"] = (x["istem_en"] + " " + " ".join(ek))[:1000]
     return out
 
 
@@ -1349,11 +1482,17 @@ def sinematik_gorseller(g, konu: dict, ara: dict, bicim: str, stil: dict, bilgi:
     return gorseller, rapor
 
 
-def kamera_ata(sen: dict, gorseller: list[dict]) -> dict:
+ZOOM_HAREKETLERI = ("push_in", "zoom_in", "zoom_out")
+
+
+def kamera_ata(sen: dict, gorseller: list[dict], benzer: set | None = None) -> dict:
     """Faz-67: 2.5D dönem sahnelerine anlatıya göre deterministik kamera hareketi (senaryo kopyası döner).
     Yakın plan görselde zoom yok (sabit kadraj); ardışık iki sahnede aynı hareket yok; harita kendi kamerasını kullanır.
-    Hareket genliği render'da gorsel25d.yumusat ile 1.00–1.08 aralığında, titreşimsiz ve kenar taşmasız kalır."""
+    Hareket genliği render'da gorsel25d.yumusat ile 1.00–1.08 aralığında, titreşimsiz ve kenar taşmasız kalır.
+    Faz-69: 'benzer' = görseli bir öncekine aşırı benzeyen (dHash/pHash/histogram > %90) gorsel_id'ler — bu sahnede
+    kompozisyonu ayırmak için öncekinin TERSİ türde hareket (zoom ↔ pan) seçilir."""
     olcek = {g["gorsel_id"]: g.get("olcek") for g in gorseller}
+    benzer = benzer or set()
     tercih = {"kanca": "push_in", "olay": "push_in", "gerilim": "zoom_in", "final": "zoom_out", "baglam": "pan_sag"}
     o = json.loads(json.dumps(sen))
     onceki, sira = None, 0
@@ -1367,6 +1506,9 @@ def kamera_ata(sen: dict, gorseller: list[dict]) -> dict:
             n["gorsel25d"]["hareket"] = {"bas": [0.5, 0.5, 1.0], "son": [0.5, 0.5, 1.0], "ease": "inout"}
         else:
             h = tercih.get(c.get("amac"), SINEMATIK_HAREKETLER[sira % len(SINEMATIK_HAREKETLER)])
+            if n["gorsel25d"].get("gorsel_id") in benzer and onceki:
+                zoom = onceki in ZOOM_HAREKETLERI or onceki == "sabit_kadraj"
+                h = next(x for x in SINEMATIK_HAREKETLER if (x in ZOOM_HAREKETLERI) != zoom and x != onceki)
             if h == onceki:
                 h = next(x for x in SINEMATIK_HAREKETLER if x != onceki)
             n["gorsel25d"]["hareket"] = h
@@ -1434,6 +1576,29 @@ def studyo_dublaj(is_: Path, saglayici) -> dict:
     except cok_dilli.DublajHatasi as e:
         return {"durum": "hata", "neden": str(e)}
     return cok_dilli.hazirla(is_, diller, saglayici) if diller else {}
+
+
+def benzer_gorseller(sen: dict, esik: float | None = None) -> set:
+    """Faz-69: senaryo sırasında ardışık 2.5D görselleri bir öncekine aşırı benzeyen (> %90; dHash + pHash + renk
+    histogramı, yerel) gorsel_id'ler — kamera_ata bunlarda karşıt hareketle kompozisyonu ayırır."""
+    from motor.studyo import kalite
+    esik = kalite.BENZER_ESIK if esik is None else esik
+    out, onceki = set(), None
+    for c in sen.get("cumleler") or []:
+        n = c.get("niyet") or {}
+        if n.get("tur") != "gorsel25d":
+            onceki = None
+            continue
+        gid = (n.get("gorsel25d") or {}).get("gorsel_id")
+        yol = GORSEL_KOK / f"{gid}.png"
+        try:
+            im = kalite.dosya_imzasi(yol) if yol.is_file() else None
+        except OSError:
+            im = None
+        if im is not None and onceki is not None and kalite.benzerlik(onceki, im) > esik:
+            out.add(gid)
+        onceki = im
+    return out
 
 
 def analitik_kurali() -> str:
@@ -1569,6 +1734,9 @@ def planla(konu: str, mod: str, is_kok: Path, anahtar: str | None, parca_sayisi:
             taban, kart_gorselleri = havuzlar[bicim], []
             gorseller = taban
             (is_ / "uretim_ayari.json").write_text(json.dumps({"gorsel_motoru": gorsel_motoru}, ensure_ascii=False))
+            (is_ / "arastirma_kartlari.json").write_text(json.dumps(   # Faz-69: kalite karnesi (harita gerekliliği)
+                {"kartlar": [{x: c.get(x) for x in ("id", "iddia", "guven")} for c in ara_tam.get("kartlar", [])]},
+                ensure_ascii=False))
             if sinematik:
                 (is_ / "gorsel_raporu.json").write_text(json.dumps(gorsel_raporu[bicim], ensure_ascii=False, indent=1))
             # Shorts: Faz-62b ile aynı (ilk 30 kart; sıralama belirlenimci olduğundan aynı kartlar)
@@ -1587,7 +1755,9 @@ def planla(konu: str, mod: str, is_kok: Path, anahtar: str | None, parca_sayisi:
                     if sinematik:   # Faz-68: doğrulanmış birincil kaynak alıntıları kart çekimine; sonra kamera
                         sen, kart_gorselleri = alinti_kartlari(sen, ara, k, bicim)
                         gorseller = taban + kart_gorselleri
-                        sen = kamera_ata(sen, gorseller)
+                        sen = harita_olcekleri(sen, k)   # Faz-69: üç harita ölçeği
+                        sen["tempo"] = "dinamik"          # Faz-69: dinamik tempo (Shorts'ta senaryo kapısında da)
+                        sen = kamera_ata(sen, gorseller, benzer_gorseller(sen))
                 except Exception as e:
                     if isinstance(e, UretimHatasi):
                         raise
@@ -1683,6 +1853,7 @@ KURALLAR:
   {', '.join(k['roller'])}. Bir bölüm ardışık birkaç rol taşıyabilir. İlk bölüm 'kanca' ile başlar, son bölüm 'kapanis' içerir.
 - Her bölüm için hedef_sn ver; toplam ≈ {UZUN_PLAN_SN}. Bilgi az olan bölüme yapay süre verme.
 - Aynı bilgiyi iki bölüme koyma; her bölümün kendi kartları olsun.
+- {HIKAYE_UZUN} Bölüm özetinde bölümün sorusunu ve kırılma anını belirt.
 {"ÖNCEKİ DENEMENİN HATALARI (düzelt): " + "; ".join(hatalar) if hatalar else ""}
 Yanıt YALNIZCA JSON: {{"baslik": "...", "bolumler": [{{"id": "B1", "baslik": "kısa bölüm başlığı", "roller": ["kanca", "baglam"],
 "ozet": "2 cümle", "kartlar": ["C1"], "hedef_sn": 150}}]}}"""
@@ -1730,9 +1901,11 @@ def niyet_kurallari_uzun(konu: dict, gorseller: list[dict], katalog: list[dict],
              "tarihî görsel (2.5D), en son ve az sayıda 3D."]
     if evreler:
         satir.append('harita: {"tur": "harita", "evre": <evre>, "metin": "<haritanın üstüne yazılacak BENZERSİZ kısa başlık>", '
-                     '"metin_katmani": "<isteğe bağlı tarih/yer>"} — evreler: '
+                     '"metin_katmani": "<isteğe bağlı tarih/yer>", "olcek": <ölçek>} — evreler: '
                      + "; ".join(f"{e['id']} = {e.get('baslik', '')}" for e in evreler)
-                     + ". Aynı evre başka cümlede ancak FARKLI 'metin' ile kullanılabilir.")
+                     + ". Aynı evre başka cümlede ancak FARKLI 'metin' ile kullanılabilir. Haritayı YALNIZ coğrafi konum, "
+                       "sınır değişimi, kuşatma ya da ordu hareketi anlatan cümlede kullan (biyografi, antlaşma, iç siyaset "
+                       "cümlesinde harita koyma). " + HARITA_OLCEK_KURALI)
     bos = [g for g in gorseller if kullanim.get(g["gorsel_id"], 0) < GORSEL_EN_COK_KULLANIM]
     if bos:
         satir.append('gorsel25d: {"tur": "gorsel25d", "gorsel_id": <kimlik>, "aciklama": "<çekim tarifi, BENZERSİZ>", '
@@ -1766,7 +1939,11 @@ def bolum_istemi(konu: dict, ara: dict, taslak: dict, b: dict, onceki: list[dict
     if ilk:
         ek.append("İLK CÜMLE açılış kancasıdır: en çok 12 sn (≈20 kelime), bir sayı, soru ya da şaşırtıcı bir karşıtlık içerir.")
     if son:
-        ek.append("SON CÜMLE belgeseli kapatır (anlamını özetler, yeni bilgi eklemez).")
+        ek.append("SON CÜMLE belgeseli kapatır: yalnız özet DEĞİL — izleyicinin aklında kalacak vurucu bir sonuç ya da "
+                  "tarihî ironi (yeni bilgi eklemez; \"kısacası/özetle\" ile başlamaz).")
+    else:
+        ek.append("Bölümün SON cümlesi bir sonraki bölüme merak köprüsü kurar (soru ya da açık uç; yeni olgu uydurmaz).")
+    ek.append(HIKAYE_UZUN)
     if en_az_yeni:
         ek.append(f"Bu bölümde EN AZ {en_az_yeni} farklı, daha önce kullanılmamış tarihî görsel (gorsel25d) kullan; "
                   "her biri anlatılan cümleyle ilgili olsun.")
@@ -1799,8 +1976,10 @@ def niyet_normalle(n, gorseller: list[dict], katalog: list[dict], konu: dict) ->
         evreler = {e["id"] for e in (konu.get("harita") or {}).get("evreler") or []}
         if n.get("evre") not in evreler or not str(n.get("metin") or "").strip():
             return None, f"harita: geçerli evre ({sorted(evreler)}) ve benzersiz 'metin' gerekli"
+        from motor.uretim.planlayici import HARITA_OLCEKLERI
         return {"tur": "harita", "evre": n["evre"], "metin": str(n["metin"]).strip()[:80],
-                **({"metin_katmani": str(n["metin_katmani"])[:60]} if n.get("metin_katmani") else {})}, None
+                **({"metin_katmani": str(n["metin_katmani"])[:60]} if n.get("metin_katmani") else {}),
+                **({"olcek": n["olcek"]} if n.get("olcek") in HARITA_OLCEKLERI else {})}, None
     if tur == "gorsel25d":
         gid = n.get("gorsel_id") or (n.get("gorsel25d") or {}).get("gorsel_id")
         if gid not in {g["gorsel_id"] for g in gorseller}:
@@ -2262,8 +2441,30 @@ def kurgu_yap(is_: Path, cikti: Path) -> dict:
     r["gecti"] = r["gecti"] and r["uretim_ozeti"]["gecti"]
     cikti.mkdir(parents=True, exist_ok=True)
     r.update(studyo_sonrasi(is_, cikti, konu, r, mp4.parent))   # Faz-68: kapak, uzundan Shorts kesitleri, dublaj
+    kalite_kapisi_uygula(r, kalite_karnesi(is_, cikti, r, mp4))   # Faz-69: ölçülebilir karne + kritik kapı
     (cikti / f"{konu}_uretim_ozeti.json").write_text(json.dumps(r["uretim_ozeti"], ensure_ascii=False, indent=1))
     return r
+
+
+def kalite_kapisi_uygula(r: dict, k: dict) -> dict:
+    """Kritik kalite hatası üretimi başarısız yapar (rapor ve üretim özeti); başarı asla uydurulmaz."""
+    r["kalite"] = k
+    if not k.get("gecti"):
+        r["gecti"] = False
+        oz = r.setdefault("uretim_ozeti", {})
+        oz["gecti"] = False
+        oz.setdefault("hatalar", []).extend(f"kalite: {x}" for x in k.get("kritik_hatalar") or ["kalite raporu yok"])
+    return r
+
+
+def kalite_karnesi(is_: Path, cikti: Path, r: dict, mp4: Path) -> dict:
+    """Faz-69: kalite_raporu.json + kalite_gecmisi.json (motor.studyo.kalite). Dönüş: özet (ayrıntı dosyada)."""
+    from motor.studyo import kalite
+    kp = is_ / "arastirma_kartlari.json"
+    ara = json.loads(kp.read_text()) if kp.exists() else None
+    sen = json.loads((is_ / "senaryo.json").read_text()) if (is_ / "senaryo.json").exists() else {}
+    k = kalite.uret(is_, mp4, mp4.parent, cikti, ara, anlati=anlati_kontrolu(sen))
+    return {x: k.get(x) for x in ("gecti", "kritik_hatalar", "uyarilar", "puanlar", "toplam", "not", "gecmis")}
 
 
 def studyo_sonrasi(is_: Path, cikti: Path, konu: str, r: dict, kurgu_dizini: Path) -> dict:

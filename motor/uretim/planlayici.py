@@ -433,6 +433,43 @@ def insan_olcegi(c: dict, donem: str) -> dict:
     return c
 
 
+# Faz-69: üç harita ölçeği — veri dönüşümüyle (harita.py değişmez). Evrenin odağı merkeze alınır, km koordinatları
+# s katsayısıyla ölçeklenir: stratejik_genel geniş bağlam (uzaklaşır), ordu_hareketi özgün, taktik_detay yakın çatışma.
+# Birlik simgeleri ve etiketler piksel boyutunu korur (taktik detayda birbirinden ayrılır, okunur kalır).
+HARITA_OLCEKLERI = {"stratejik_genel": 0.72, "ordu_hareketi": 1.0, "taktik_detay": 1.6}
+
+
+def harita_olcegi(harita: dict, evre: str, olcek: str | None) -> dict:
+    """olcek yoksa ya da ordu_hareketi ise veri aynen (eski planlar bayt bayt aynı)."""
+    s = HARITA_OLCEKLERI.get(olcek or "ordu_hareketi", 1.0)
+    if s == 1.0:
+        return harita
+    import copy
+    h = copy.deepcopy(harita)
+    W, H = h.get("alan_km", [10.0, 10.0])
+    e = next(x for x in h["evreler"] if x["id"] == evre)
+    ox, oy = e.get("odak_km", [W / 2, H / 2])
+
+    def p(q):
+        return [round(W / 2 + (q[0] - ox) * s, 3), round(H / 2 + (q[1] - oy) * s, 3)]
+    ar = h.get("arazi") or {}
+    for t in ar.get("tepeler", []):
+        t["merkez"], t["yaricap_km"] = p(t["merkez"]), round(t["yaricap_km"] * s, 3)
+    for d in ar.get("dereler", []):
+        d["noktalar"] = [p(q) for q in d["noktalar"]]
+    for y in ar.get("yerler", []):
+        y["konum"] = p(y["konum"])
+    for x in h["evreler"]:
+        for b in x.get("birlikler", []):
+            b["konum"] = p(b["konum"])
+        for o in x.get("oklar", []):
+            o["yol"] = [p(q) for q in o["yol"]]
+        if "odak_km" in x:
+            x["odak_km"] = p(x["odak_km"])
+    h["olcek_adi"] = olcek
+    return h
+
+
 def cekim_kur(taslak: dict, donem: str, en_boy: float, gecmis: list[dict], tohum: int,
               ayrilmis: set | None = None, karsi_donemler: list[str] | None = None,
               harita: dict | None = None, cesitlilik_hedefi: dict | None = None) -> tuple[dict, list[str], dict]:
@@ -444,7 +481,7 @@ def cekim_kur(taslak: dict, donem: str, en_boy: float, gecmis: list[dict], tohum
     if n["tur"] == "harita":   # taktik harita: konu verisindeki evre (harita.py); veri yoksa uydurulmaz
         evre = n.get("evre")
         if harita and evre and any(e["id"] == evre for e in harita.get("evreler", [])):
-            c["harita"] = {"evre": evre, "veri": harita}
+            c["harita"] = {"evre": evre, "veri": harita_olcegi(harita, evre, n.get("olcek"))}
             c["metin"] = n.get("metin") or next(e.get("baslik", evre) for e in harita["evreler"] if e["id"] == evre)
             return c, [], {}
         c["metin"] = n.get("metin") or n.get("aciklama", "")

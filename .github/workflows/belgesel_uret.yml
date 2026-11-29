@@ -299,7 +299,15 @@ jobs:
           pattern: render-${{ matrix.kimlik }}-*
           merge-multiple: true
           path: /tmp/motor_onbellek/uretim/${{ matrix.kimlik }}
+      - name: Kalite geçmişi (Faz-69; yayin-durumu dalında varsa, salt okunur)
+        continue-on-error: true
+        run: |
+          mkdir -p /tmp/yayin
+          git fetch -q origin yayin-durumu 2>/dev/null && \
+            git show origin/yayin-durumu:yayin/kalite_gecmisi.json > /tmp/yayin/kalite_gecmisi.json 2>/dev/null || true
       - name: Kurgu
+        env:
+          KALITE_GECMISI: /tmp/yayin/kalite_gecmisi.json
         run: |
           python3 -u otonom_uret.py kurgu --is "$IS" --kimlik "${{ matrix.kimlik }}" --cikti "$CIKTI"
       - name: Özet
