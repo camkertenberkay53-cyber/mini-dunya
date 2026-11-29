@@ -2,8 +2,8 @@
 
 - Rolsüz 3D niyeti (boş/eksik 'roller', boş 'rol') planda oyuncusuz → kamerasız 3D çekime dönüşüyordu; artık Shorts
   senaryo kapısında, TTS ölçümünden ÖNCE yakalanır ve geri beslenir.
-- Shorts promptu 3D cümlelerinde rolü açıkça ister; kanca için en fazla 4–5 kelime ve 1.7 sn altı hedef verir.
-  Üst sınır (kurallar/shorts.yaml, 2.0 sn) ve korunan anlatı/kurgu/şema kuralları DEĞİŞMEZ."""
+- Shorts promptu 3D cümlelerinde rolü açıkça ister; kanca için en fazla 3–4 kelime ve 2.3 sn altı hedef verir
+  (Faz-69c; önce 4–5 kelime / 1.7 sn). Üst sınır kurallar/shorts.yaml'dan (Faz-69c: 2.8 sn; önce 2.0 sn)."""
 from __future__ import annotations
 
 import importlib.util
@@ -138,11 +138,11 @@ def test_ornek_roller_pilotun_gercek_rol_ve_donem_sozlugunden():
     assert ("okcu", "akkoyunlu-15yy") in {(r["rol"], r.get("donem")) for r in roller}
 
 
-def test_prompt_kanca_kurali_4_5_kelime_ve_1_7_sn():
+def test_prompt_kanca_kurali_3_4_kelime_ve_2_3_sn():
     ust = float(veri.kural("shorts")["kanca"]["en_cok_sure_sn"])
-    assert ust == 2.0 and ou.KANCA_HEDEF_SN == 1.7 < ust                  # korunan üst sınır değişmedi
+    assert ust == 2.8 and ou.KANCA_HEDEF_SN == 2.3 < ust                  # Faz-69c: üst sınır 2.8, hedef 2.3
     kural = ou.kanca_kurali()
-    for parca in ("KANCA (ilk cümle)", "EN FAZLA 4–5 kelime", "1.7 saniyenin ALTINDA", "üst sınır 2.0 sn"):
+    for parca in ("KANCA (ilk cümle)", "EN FAZLA 3–4 kelime", "2.3 saniyenin ALTINDA", "üst sınır 2.8 sn"):
         assert parca in kural, parca
     p = ou.gorsel_kurallari(ou.konu_kur(PILOT, "Otlukbeli Savaşı", "shorts"), [])
     assert kural in p and "4–6 kelime" not in p                           # eski gevşek ipucu kaldırıldı
@@ -161,10 +161,10 @@ def test_kanca_hedefi_ust_sinirdan_buyuk_olamaz(monkeypatch):
 
 def test_kanca_suresi_asilinca_somut_kisaltma_yonu_geri_beslenir(kapilar, monkeypatch):
     from motor.uretim import anlati
-    msj = "kanca seslendirmesi 2.03 sn sürüyor (ölçülen); en çok 2.0 sn"
+    msj = "kanca seslendirmesi 2.93 sn sürüyor (ölçülen); en çok 2.8 sn"
     monkeypatch.setattr(anlati, "shorts_denetle", lambda s, sr: ([msj], {}))
     h = ou.senaryo_denetle(_gecerli(), {}, kapilar, [], _olc)
-    assert h[0] == msj and any("4–5 kelime" in x and "1.7 sn" in x for x in h[1:])
+    assert h[0] == msj and any("3–4 kelime" in x and "2.3 sn" in x for x in h[1:])
     monkeypatch.setattr(anlati, "shorts_denetle", lambda s, sr: (["başka anlatı hatası"], {}))
     assert ou.senaryo_denetle(_gecerli(), {}, kapilar, [], _olc) == ["başka anlatı hatası"]
 

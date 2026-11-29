@@ -461,3 +461,74 @@ def test_sema_gecersiz_olcegi_reddeder_ve_olceksiz_gecer():
 def test_gemini_yanit_semalari_olcegi_tasir():
     assert "taktik_detay" in json.dumps(ou.shorts_api_semasi(), ensure_ascii=False)
     assert "taktik_detay" in json.dumps(ou.BOLUM_API_SEMASI, ensure_ascii=False)        # uzun bölüm yanıtı
+
+
+# ================================================================== Faz-69c: kanca süresi 2.8 sn + hedefli kanca onarımı
+
+def test_kanca_ust_siniri_2_8_hedef_2_3():
+    from motor.uretim import anlati, veri
+    assert veri.kural("shorts")["kanca"]["en_cok_sure_sn"] == 2.8 and ou.KANCA_HEDEF_SN == 2.3
+    s = {"format": "shorts", "kanca": "S1", "final": "S2", "ana_fikir": "Tek bir gün her şeyi değiştirdi.",
+         "cumleler": [{"id": "S1", "metin": "Neden kimse kazanmadı?", "amac": "kanca"}, {"id": "S2", "metin": "x", "amac": "final"}]}
+    h, _ = anlati.shorts_denetle(s, {"S1": {"sure_sn": 2.4}, "S2": {"sure_sn": 2.0}})
+    assert not [x for x in h if "kanca seslendirmesi" in x]                          # canlı koşudaki 2.40 sn artık geçer
+    h, _ = anlati.shorts_denetle(s, {"S1": {"sure_sn": 2.9}, "S2": {"sure_sn": 2.0}})
+    assert "kanca seslendirmesi 2.90 sn sürüyor (ölçülen); en çok 2.8 sn" in h
+
+
+def test_yalniz_kanca_suresi_tespiti():
+    m = "kanca seslendirmesi 2.93 sn sürüyor (ölçülen); en çok 2.8 sn"
+    assert ou.yalniz_kanca_suresi([m, ou.KANCA_KISALT]) and ou.yalniz_kanca_suresi([m])
+    assert not ou.yalniz_kanca_suresi([m, "S3: başka hata"]) and not ou.yalniz_kanca_suresi([ou.KANCA_KISALT])
+
+
+def _kanca_sen():
+    return {"format": "shorts", "kanca": "S1", "final": "S3", "cumleler": [
+        {"id": "S1", "metin": "Bir imparatorluğun kaderini değiştiren o gün neden hâlâ tartışılıyor?", "amac": "kanca",
+         "okunus": "eski"},
+        {"id": "S2", "metin": "Ordular karşılaştı.", "amac": "olay"}, {"id": "S3", "metin": "İroni kaldı.", "amac": "final"}]}
+
+
+def test_kanca_onarim_istemi_3_4_kelime():
+    ist = ou.kanca_onarim_istemi(_kanca_sen())
+    assert "3–4 KELİMEYE kısalt" in ist and "2.3 saniyenin altında" in ist and "üst sınır 2.8 sn" in ist
+    assert "YALNIZCA kanca cümlesi (S1)" in ist and '"id": "S1"' in ist
+
+
+def test_kanca_onarimi_yalniz_kancayi_degistirir():
+    class G:
+        def __init__(self, y):
+            self.y, self.baglam = y, None
+
+        def tamamla(self, istem, adim, b):
+            self.baglam = b
+            return json.dumps(self.y)
+    g = G({"cumleler": [{"id": "S1", "metin": "Kim kazandı?"}]})
+    o, h = ou.kanca_onar(g, _kanca_sen(), 2)
+    assert h == [] and o["cumleler"][0]["metin"] == "Kim kazandı?" and "okunus" not in o["cumleler"][0]
+    assert o["cumleler"][1:] == _kanca_sen()["cumleler"][1:] and g.baglam["bolum"] == "deneme2-onarim"
+    assert ou.kanca_onar(G({"cumleler": [{"id": "S1", "metin": "bir iki üç dört beş"}]}), _kanca_sen(), 1)[1][0].endswith("(en çok 4)")
+    assert "yalnız S1" in ou.kanca_onar(G({"cumleler": [{"id": "S2", "metin": "x"}]}), _kanca_sen(), 1)[1][0]
+
+
+def test_senaryo_uret_kanca_hatasinda_hedefli_onarim(monkeypatch):
+    from motor.uretim import senaryo_uretici
+    monkeypatch.setattr(senaryo_uretici, "istem", lambda k, a, h: "TEMEL")
+    monkeypatch.setattr(ou, "kaynak_ihtiyati_kurali", lambda a, b: "")
+    monkeypatch.setattr(ou, "rol_adlarini_esle", lambda s, k: [])
+    monkeypatch.setattr(ou, "gorsel_kurallari", lambda k, g: "")
+    m = "kanca seslendirmesi 2.93 sn sürüyor (ölçülen); en çok 2.8 sn"
+    monkeypatch.setattr(ou, "senaryo_denetle", lambda s, *a, **k: [] if len(s["cumleler"][0]["metin"].split()) <= 4
+                        else [m, ou.KANCA_KISALT])
+    adimlar = []
+
+    class G:
+        def tamamla(self, istem, adim, b):
+            adimlar.append(b.get("bolum") if isinstance(b, dict) else None)
+            if "Kısaltılacak kanca" in istem:
+                return json.dumps({"cumleler": [{"id": "S1", "metin": "Kim kazandı?"}]})
+            return json.dumps(_kanca_sen())
+    s, gecmis = ou.senaryo_uret(G(), {"kimlik": "k-oto", "format": "shorts"}, {}, [])
+    assert s["cumleler"][0]["metin"] == "Kim kazandı?" and len(gecmis) == 1
+    assert gecmis[0]["hedefli_onarim"] == {"cumleler": ["S1"], "tur": "kanca", "hatalar": []}
+    assert "deneme1-onarim" in adimlar
