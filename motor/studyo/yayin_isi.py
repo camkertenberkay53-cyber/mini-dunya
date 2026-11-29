@@ -28,6 +28,10 @@ def isle(gorev: str, kimlik: str, kurgu_sonucu: str, cikti: Path, is_kok: Path, 
          durum_yolu: Path = DURUM, yukle=None) -> dict:
     yukle = yukle or yt.yukle
     rapor_yolu = cikti / f"otonom_kurgu_{kimlik}.json"
+    kg = next((p for p in (cikti / "video" / "kalite_gecmisi.json", cikti / "kalite_gecmisi.json") if p.is_file()), None)
+    if kg:   # Faz-69: teknik kalite geçmişi de durum dalına (durum_yaz yayin/*.json yazar)
+        Path(durum_yolu).parent.mkdir(parents=True, exist_ok=True)
+        shutil.copy2(kg, Path(durum_yolu).parent / "kalite_gecmisi.json")
     if kurgu_sonucu != "success" or not rapor_yolu.exists():
         k = kq.guncelle(durum_yolu, gorev, "hata", {"neden": f"kurgu: {kurgu_sonucu}; rapor {'var' if rapor_yolu.exists() else 'yok'}",
                                                      "kimlik": kimlik})

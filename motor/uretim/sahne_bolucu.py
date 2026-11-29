@@ -10,6 +10,57 @@ from __future__ import annotations
 from motor.uretim import veri
 
 
+# Faz-69: dinamik tempo (yalnız senaryo 'tempo': 'dinamik' ise; pilotlar ve eski senaryolar bayt bayt aynı kalır).
+# Ağır sahneler (kırılma/gerilim, alıntı kartı, savaş zirvesi) 5–8 sn'ye kadar nefes alır; kurulum ve geçiş sahneleri
+# seri akar (duraklama kısalır). Ek süre bütçeli: Shorts toplamı 59 sn'yi, uzun belgeselde toplamın %3'ünü aşmaz.
+TEMPO = {"agir_hedef_sn": 5.0, "agir_en_cok_sn": 8.0, "hafif_duraklama_sn": 0.2,
+         "shorts_tavan_sn": 59.0, "uzun_ek_pay": 0.03}
+AGIR_AMACLAR = ("gerilim", "donum")
+HAFIF_AMACLAR = ("baglam",)
+
+
+def dinamik(senaryo: dict) -> bool:
+    return senaryo.get("tempo") == "dinamik"
+
+
+def agirlik(senaryo: dict, i: int) -> str:
+    """'agir' | 'hafif' | 'normal' — anlatı ağırlığı (belirlenimci)."""
+    cs = senaryo["cumleler"]
+    c = cs[i]
+    if c.get("alinti") or c.get("amac") in AGIR_AMACLAR:
+        return "agir"
+    if senaryo.get("format") == "uzun":
+        roller = {b["id"]: b.get("roller") or [] for b in senaryo.get("bolumler") or []}
+        son_bolum_cumlesi = i + 1 < len(cs) and cs[i + 1].get("bolum") != c.get("bolum")
+        if son_bolum_cumlesi and set(roller.get(c.get("bolum"), [])) & {"savas", "sonuc"}:
+            return "agir"   # bölümün kırılma anı
+        if set(roller.get(c.get("bolum"), [])) <= {"baglam", "taraflar"} and roller.get(c.get("bolum")):
+            return "hafif"
+        return "normal"
+    return "hafif" if c.get("amac") in HAFIF_AMACLAR else "normal"
+
+
+def _tempo_uygula(senaryo: dict, sureler: dict, aralar: list[float]) -> list[float]:
+    cs = senaryo["cumleler"]
+    yeni = list(aralar)
+    ek = [0.0] * len(cs)
+    for i, c in enumerate(cs):
+        if i == len(cs) - 1:
+            continue
+        a = agirlik(senaryo, i)
+        s = sureler[c["id"]]["sure_sn"]
+        if a == "agir" and s + aralar[i] < TEMPO["agir_hedef_sn"]:
+            ek[i] = min(TEMPO["agir_hedef_sn"], TEMPO["agir_en_cok_sn"]) - s - aralar[i]
+        elif a == "hafif" and c.get("amac") != "kanca" and i > 0:
+            yeni[i] = min(aralar[i], TEMPO["hafif_duraklama_sn"])
+    temel = sum(sureler[c["id"]]["sure_sn"] for c in cs) + sum(yeni)
+    butce = (max(0.0, TEMPO["shorts_tavan_sn"] - temel) if senaryo.get("format") != "uzun"
+             else temel * TEMPO["uzun_ek_pay"])
+    toplam_ek = sum(ek)
+    oran = min(1.0, butce / toplam_ek) if toplam_ek > 0 else 0.0
+    return [round(y + e * oran, 3) for y, e in zip(yeni, ek)]
+
+
 def zaman_cizelgesi(senaryo: dict, sureler: dict) -> list[dict]:
     if senaryo.get("format") == "uzun":
         return _uzun_cizelge(senaryo, sureler)
@@ -17,16 +68,21 @@ def zaman_cizelgesi(senaryo: dict, sureler: dict) -> list[dict]:
     cs = senaryo["cumleler"]
     t = d["baslangic"]
     satirlar = []
+    aralar = []
+    for i, c in enumerate(cs):
+        if c.get("amac") == "kanca":
+            aralar.append(d["kanca_sonrasi"])
+        elif i == len(cs) - 1:
+            aralar.append(d["kapanis"])
+        elif cs[i + 1].get("amac") == "final":
+            aralar.append(d["final_oncesi"])
+        else:
+            aralar.append(d["cumle_arasi"])
+    if dinamik(senaryo):
+        aralar = _tempo_uygula(senaryo, sureler, aralar)
     for i, c in enumerate(cs):
         s = sureler[c["id"]]["sure_sn"]
-        if c.get("amac") == "kanca":
-            ara = d["kanca_sonrasi"]
-        elif i == len(cs) - 1:
-            ara = d["kapanis"]
-        elif cs[i + 1].get("amac") == "final":
-            ara = d["final_oncesi"]
-        else:
-            ara = d["cumle_arasi"]
+        ara = aralar[i]
         bas = 0.0 if i == 0 else t
         ses_bas = t
         t += s + ara
@@ -75,6 +131,8 @@ def cekimlere_bol(senaryo: dict, cizelge: list[dict], havuz: list[dict] | None =
         sure = z["goruntu_son_sn"] - z["goruntu_bas_sn"]
         c = niyet[z["cumle"]]
         uzun = sure > k["en_cok_sure_sn"] and sure / 2 >= k["en_az_sure_sn"]
+        if uzun and dinamik(senaryo) and agirlik(senaryo, senaryo["cumleler"].index(c)) == "agir":
+            uzun = False   # Faz-69: ağır sahne sindirilmek için tek, uzun çekim kalır
         tur = c["niyet"].get("tur")
         niyetler = [c["niyet"]]
         if uzun and tur == "3d":
@@ -105,16 +163,21 @@ def _uzun_cizelge(senaryo: dict, sureler: dict) -> list[dict]:
     cs = senaryo["cumleler"]
     t = d["baslangic"]
     satirlar = []
+    aralar = []
+    for i, c in enumerate(cs):
+        if i == len(cs) - 1:
+            aralar.append(d["kapanis"])
+        elif i == 0:
+            aralar.append(d["kanca_sonrasi"])
+        elif cs[i + 1].get("bolum") != c.get("bolum"):
+            aralar.append(d["bolum_arasi"])
+        else:
+            aralar.append(d["cumle_arasi"])
+    if dinamik(senaryo):
+        aralar = _tempo_uygula(senaryo, sureler, aralar)
     for i, c in enumerate(cs):
         s = sureler[c["id"]]["sure_sn"]
-        if i == len(cs) - 1:
-            ara = d["kapanis"]
-        elif i == 0:
-            ara = d["kanca_sonrasi"]
-        elif cs[i + 1].get("bolum") != c.get("bolum"):
-            ara = d["bolum_arasi"]
-        else:
-            ara = d["cumle_arasi"]
+        ara = aralar[i]
         bas = 0.0 if i == 0 else t
         ses_bas = t
         t += s + ara
