@@ -345,6 +345,12 @@ class GeminiLLMProvider(LLMProvider):
                 if kod == 200:
                     try:
                         d = json.loads(metin)
+                    except (json.JSONDecodeError, TypeError):
+                        d = None
+                    if isinstance(d, dict):   # maliyet fişi: faturalanan her 200 yanıtı (token usageMetadata'dan)
+                        from motor.orkestrasyon import maliyet
+                        maliyet.aktif().llm(adim, model, d.get("usageMetadata"), d.get("modelVersion"))
+                    try:
                         parcalar = d["candidates"][0]["content"]["parts"]
                         yanit = "".join(p.get("text", "") for p in parcalar)
                     except (KeyError, IndexError, json.JSONDecodeError, TypeError):

@@ -2625,6 +2625,62 @@ def studyo_sonrasi(is_: Path, cikti: Path, konu: str, r: dict, kurgu_dizini: Pat
     return ek
 
 
+# ------------------------------------------------------------------ maliyet fişi
+
+def maliyet_fisi_yaz(komut: str, r: dict, cikti: Path, is_kok: Path, kimlik: str | None = None) -> dict:
+    """Koşu sonu (başarı ya da hata): aşama bazlı + toplam tahmini USD/TL fişi → rapor, maliyet_fisi.json,
+    uretim_raporu.json, log ve GitHub Actions özeti. Planda ham kayıtlar iş klasörlerine yazılır (kurgu devralır)."""
+    from motor.orkestrasyon import maliyet
+    fis = maliyet.aktif()
+    oz = fis.ozet()
+    r["maliyet"] = oz
+    paket = {"komut": komut, "ozet": oz, "kayitlar": fis.kayitlar}
+    cikti.mkdir(parents=True, exist_ok=True)
+    (cikti / "maliyet_fisi.json").write_text(json.dumps(paket, ensure_ascii=False, indent=1))
+    if komut == "planla":
+        dizinler = [is_kok] + [Path(i["is"]) for i in r.get("isler") or [] if i.get("is")]
+        for d in dizinler:
+            if d.is_dir():
+                (d / "maliyet_fisi.json").write_text(json.dumps(paket, ensure_ascii=False, indent=1))
+        if not r.get("gecti", True):   # durduysa kurgu hiç çalışmaz: fiş yine uretim_raporu.json'a
+            (cikti / "uretim_raporu.json").write_text(json.dumps(
+                {"gecti": False, "asama": r.get("asama"), "hata": r.get("hata"), "maliyet": oz}, ensure_ascii=False, indent=1))
+    elif komut == "kurgu":
+        yollar = sorted((cikti / "video").glob(f"{kimlik}_uretim_raporu.json")) if kimlik else []
+        if not yollar:
+            yollar = [cikti / "video" / f"{kimlik or 'kosu'}_uretim_raporu.json"]
+        for y in yollar:
+            try:
+                ur = json.loads(y.read_text()) if y.exists() else {"gecti": False, "asama": r.get("asama"),
+                                                                     "hata": r.get("hata")}
+            except ValueError:
+                ur = {}
+            ur["maliyet"] = oz
+            y.parent.mkdir(parents=True, exist_ok=True)
+            y.write_text(json.dumps(ur, ensure_ascii=False, indent=1))
+    md = maliyet.markdown(oz, f"Maliyet fişi (tahmini) — {komut}{f' · {kimlik}' if kimlik else ''}")
+    log("maliyet", f"toplam ${oz['toplam']['usd']:.4f} ≈ {oz['toplam']['tl']:.2f} TL; "
+                   + "; ".join(f"{k}: ${v['usd']:.4f}" for k, v in oz["asamalar"].items()))
+    print(md, file=sys.stderr, flush=True)
+    ozet_yolu = os.environ.get("GITHUB_STEP_SUMMARY")
+    if ozet_yolu:
+        try:
+            with open(ozet_yolu, "a", encoding="utf-8") as f:
+                f.write(md + "\n")
+        except OSError:
+            pass
+    return oz
+
+
+def _fis_guvenli(a, r: dict, cikti: Path) -> None:
+    if a.komut not in ("planla", "kurgu"):
+        return
+    try:
+        maliyet_fisi_yaz(a.komut, r, cikti, Path(a.is_kok), a.kimlik)
+    except Exception as e:   # noqa: BLE001 — fiş yazılamaması üretim sonucunu değiştirmez
+        log("maliyet", f"fiş yazılamadı: {type(e).__name__}: {str(e)[:200]}")
+
+
 # ------------------------------------------------------------------ CLI
 
 def main(argv=None) -> int:
@@ -2649,6 +2705,15 @@ def main(argv=None) -> int:
     cikti.mkdir(parents=True, exist_ok=True)
     ek = (f"_{a.kimlik}" if a.kimlik else "") + (f"_{a.parca}" if a.komut == "render" else "")
     rapor_yolu = cikti / f"otonom_{a.komut}{ek if a.komut in ('render', 'kurgu') else ''}.json"
+    from motor.orkestrasyon import maliyet
+    onceki = []
+    if a.komut == "kurgu" and a.kimlik:   # planın fişi devralınır (kurgudaki olası çağrılar üstüne eklenir)
+        mf = Path(a.is_kok) / a.kimlik / "maliyet_fisi.json"
+        try:
+            onceki = json.loads(mf.read_text()).get("kayitlar") or [] if mf.exists() else []
+        except ValueError:
+            onceki = []
+    maliyet.baslat(onceki)
     try:
         if a.komut in ("planla", "dogrula"):
             if a.komut == "planla":
@@ -2672,6 +2737,10 @@ def main(argv=None) -> int:
     except UretimHatasi as e:
         r, kod = {"gecti": False, "asama": e.asama, "hata": str(e)}, e.kod
         log(e.asama, f"DURDU: {e}")
+    except BaseException as e:   # beklenmeyen çöküş: fiş yine yazılır, hata aynen yükseltilir
+        _fis_guvenli(a, {"gecti": False, "asama": "beklenmeyen", "hata": f"{type(e).__name__}: {str(e)[:300]}"}, cikti)
+        raise
+    _fis_guvenli(a, r, cikti)
     rapor_yolu.write_text(json.dumps(r, ensure_ascii=False, indent=1))
     print(json.dumps(r, ensure_ascii=False, indent=1)[:8000])
     return kod

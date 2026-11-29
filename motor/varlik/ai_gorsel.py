@@ -131,7 +131,10 @@ class Uretici:
                     with self._sema:
                         self._say("cagri")
                         y = self.gonder(API.format(model=model), govde(istem, oran, model), self.anahtar, self.zaman_asimi)
-                    return {"veri": gorsel_ayikla(y), "model": model, "deneme": len(hatalar) + 1, "retry": retry,
+                    veri = gorsel_ayikla(y)
+                    from motor.orkestrasyon import maliyet   # maliyet fişi: dönen (faturalanan) her görsel
+                    maliyet.aktif().gorsel("gorsel", model, "ai")
+                    return {"veri": veri, "model": model, "deneme": len(hatalar) + 1, "retry": retry,
                             "hatalar": hatalar}
                 except GorselHatasi as e:
                     hatalar.append({"model": model, "sinif": e.sinif, "http": e.http})
@@ -154,13 +157,64 @@ def _oran_sayi(oran: str) -> float:
     return float(a) / float(b)
 
 
+HEDEF_BOYUT = {"9:16": (1080, 1920), "16:9": (1920, 1080)}   # yönelim düzeltmesinde yeniden ölçekleme hedefi
+OKUMA = cv2.IMREAD_COLOR | cv2.IMREAD_IGNORE_ORIENTATION      # EXIF yönü de uygulanmaz: görsel ASLA döndürülmez
+
+
+def yonelim_uyumsuz(w: int, h: int, oran: str) -> bool:
+    """Dikey hedefte yatay görsel ya da yatay hedefte dikey görsel."""
+    hedef = _oran_sayi(oran)
+    return (hedef < 1 and w > h) or (hedef > 1 and h > w)
+
+
+def merkez_kirp(img: np.ndarray, oran: str) -> tuple[np.ndarray, list[int] | None]:
+    """Hedef en-boy oranına merkezden kırpma (döndürme yok). Dönüş: (görsel, [x0, y0, w, h] ya da None)."""
+    h, w = img.shape[:2]
+    hedef = _oran_sayi(oran)
+    if abs(w / h - hedef) / hedef <= 0.01:
+        return img, None
+    if w / h > hedef:
+        nw = int(round(h * hedef))
+        x0 = (w - nw) // 2
+        return img[:, x0:x0 + nw], [x0, 0, nw, h]
+    nh = int(round(w / hedef))
+    y0 = (h - nh) // 2
+    return img[y0:y0 + nh, :], [0, y0, w, nh]
+
+
+def yonelim_duzelt(img: np.ndarray, oran: str) -> tuple[np.ndarray, dict | None]:
+    """Yönelim uyumsuzsa: 90° döndürme YOK — merkezden kırp + hedef boyuta yeniden ölçekle. Uyumluysa (img, None)."""
+    h, w = img.shape[:2]
+    if not yonelim_uyumsuz(w, h, oran):
+        return img, None
+    k, kirpma = merkez_kirp(img, oran)
+    tw, th = HEDEF_BOYUT.get(oran) or (k.shape[1], k.shape[0])
+    o = cv2.resize(k, (tw, th), interpolation=cv2.INTER_AREA if k.shape[1] >= tw else cv2.INTER_CUBIC)
+    return o, {"ozgun": [w, h], "hedef_oran": oran, "kirpma": kirpma, "kirpilan": [k.shape[1], k.shape[0]],
+               "olceklenen": [tw, th], "duzeltme": "merkez_kirpma+olcekleme", "donduruldu": False}
+
+
 def kalite(veri: bytes, oran: str, en_az: int = EN_AZ_KISA_KENAR) -> tuple[bytes, dict]:
-    """Çözülebilir mi, hedef orana merkezden kayıpsız kırpma (büyütme yok), kısa kenar, boş/tek renk değil.
-    Dönüş: (PNG baytları, ölçüm). Geçmezse GorselHatasi('kalite')."""
-    img = cv2.imdecode(np.frombuffer(veri, np.uint8), cv2.IMREAD_COLOR)
+    """Çözülebilir mi, hedef orana merkezden kırpma, kısa kenar, boş/tek renk değil. Aynı yönelimde büyütme yok;
+    yönelim uyumsuzsa (dikey videoya yatay görsel ya da tersi) asla döndürülmez: merkezden kırpılıp hedef boyuta
+    ölçeklenir (kırpılan kısa kenar yine en_az kuralına tabidir). Dönüş: (PNG baytları, ölçüm). Geçmezse
+    GorselHatasi('kalite')."""
+    img = cv2.imdecode(np.frombuffer(veri, np.uint8), OKUMA)
     if img is None:
         raise GorselHatasi("kalite", "görsel çözülemedi")
     h, w = img.shape[:2]
+    if yonelim_uyumsuz(w, h, oran):
+        k, _ = merkez_kirp(img, oran)
+        if min(k.shape[:2]) < en_az:
+            raise GorselHatasi("kalite", f"yönelim uyumsuz ({w}x{h}, hedef {oran}); merkezden kırpınca kısa kenar "
+                                         f"{min(k.shape[:2])} < {en_az}")
+        img, yon = yonelim_duzelt(img, oran)
+        std = float(img.std())
+        if std < 12.0:
+            raise GorselHatasi("kalite", f"görsel boş ya da tek renk (std {std:.1f})")
+        ok, png = cv2.imencode(".png", img)
+        return png.tobytes(), {"ozgun": [w, h], "cozunurluk": [img.shape[1], img.shape[0]], "kirpma": yon["kirpma"],
+                               "std": round(std, 1), "yonelim": yon}
     hedef = _oran_sayi(oran)
     kirpma = None
     if abs(w / h - hedef) / hedef > 0.01:
@@ -269,6 +323,27 @@ def kayit_yaz(hedef: Path, gid: str, png: bytes, olcum: dict, sahne: dict, stil:
     return k
 
 
+def onbellek_yonelimi(j: Path, k: dict, oran: str) -> dict:
+    """Önbellekten okunan görselin boyutları hedef yönelimle uyumsuzsa: döndürmeden merkezden kırpıp ölçekle, dosyayı
+    ve kaydı (sha256, çözünürlük, fark özeti) güncelle. Uyumluysa kayıt aynen döner."""
+    p = Path(k["yerel_yol"])
+    img = cv2.imread(str(p), OKUMA)
+    if img is None:
+        raise ValueError("önbellek görseli okunamadı")
+    img2, yon = yonelim_duzelt(img, oran)
+    if yon is None:
+        return k
+    ok, png = cv2.imencode(".png", img2)
+    p.write_bytes(png.tobytes())
+    k = dict(k, sha256=_sha(p), cozunurluk=[img2.shape[1], img2.shape[0]])
+    u = dict(k.get("uretim") or {})
+    u["fark_ozeti"] = fark_ozeti(png.tobytes())
+    u["kalite"] = dict(u.get("kalite") or {}, cozunurluk=k["cozunurluk"], yonelim=yon)
+    k["uretim"] = u
+    j.write_text(json.dumps(k, ensure_ascii=False, indent=1) + "\n")
+    return k
+
+
 def onbellekten(hedef: Path, gid: str, istem: str, oran: str) -> dict | None:
     j = hedef / f"{gid}.json"
     if not j.exists():
@@ -277,7 +352,7 @@ def onbellekten(hedef: Path, gid: str, istem: str, oran: str) -> dict | None:
         k = json.loads(j.read_text())
         p = Path(k["yerel_yol"])
         if (k.get("uretim") or {}).get("istem_ozeti") == istem_ozeti(istem, oran) and p.is_file() and _sha(p) == k["sha256"]:
-            return k
+            return onbellek_yonelimi(j, k, oran)
     except (KeyError, ValueError, OSError):
         return None
     return None
@@ -294,6 +369,10 @@ def sahne_uret(sahne: dict, stil: dict, oran: str, uretici: Uretici | None, hede
     k = onbellekten(hedef, gid, istem, oran)
     if k:
         r.update(durum="tamam", kaynak="cache", model=k["uretim"]["model"])
+        if (k["uretim"].get("kalite") or {}).get("yonelim"):
+            r["yonelim"] = k["uretim"]["kalite"]["yonelim"]
+        from motor.orkestrasyon import maliyet   # önbellekten: 0 USD
+        maliyet.aktif().gorsel("gorsel", k["uretim"]["model"], "cache")
         return k, r
     if uretici is not None:
         try:
@@ -302,6 +381,8 @@ def sahne_uret(sahne: dict, stil: dict, oran: str, uretici: Uretici | None, hede
             png, olcum = kalite(u["veri"], oran)
             k = kayit_yaz(hedef, gid, png, olcum, sahne, stil, istem, oran, u["model"], konu_bilgi)
             r.update(durum="tamam", kaynak="ai", sure_sn=round(saat() - t0, 2))
+            if olcum.get("yonelim"):
+                r["yonelim"] = olcum["yonelim"]
             return k, r
         except GorselHatasi as e:
             r["hata"] = str(e)
