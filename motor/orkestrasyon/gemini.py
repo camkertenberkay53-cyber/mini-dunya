@@ -291,6 +291,10 @@ class GeminiLLMProvider(LLMProvider):
                     zaman = min(zaman, self.zaman_asimi_yuk)   # aşırı yük bağlamında kısa zaman aşımı
                 if kalan is not None:   # rezerv varken birincil isteği yedeğin payına taşamaz
                     zaman = min(zaman, kalan - rez) if rez else max(5.0, min(zaman, kalan))
+                # Faz-71: çağrı öncesi sert bütçe kilidi (aşılacaksa istek GÖNDERİLMEZ; ButceKilidiAsildi yükselir)
+                from motor.orkestrasyon import butce, maliyet
+                tahmin_usd = maliyet.llm_cagri_tahmini(model, len(istem), butce.CAGRI_CIKTI_TOKEN)
+                tahmin_tl = butce.cagri_oncesi("llm", adim, tahmin_usd)
                 with self._kilit:   # istek aralığı: paralel çağrılar da sıraya girer
                     if self.en_az_aralik and self._son_istek is not None:
                         bekle = self.en_az_aralik - (self.saat() - self._son_istek)
@@ -309,6 +313,7 @@ class GeminiLLMProvider(LLMProvider):
                     yanit_basliklari = yanit_ham[2] if len(yanit_ham) > 2 else {}
                 except Exception as e:   # zaman aşımı / ağ hatası: mesaj maskelenir
                     son_sinif = hata_sinifi(None, e)
+                    maliyet.aktif().basarisiz(adim, "llm", model, tahmin_usd, son_sinif, tahmin_tl)
                     yuk_bag = son_sinif == "zaman_asimi" and (yuk or yedek_mi)
                     self._hata(model, son_sinif, asiri_yuk_baglami=yuk_bag)
                     sorunlar.append(f"{model}: {son_sinif}{' (aşırı yük bağlamında)' if yuk_bag else ''} "
@@ -330,6 +335,8 @@ class GeminiLLMProvider(LLMProvider):
                         continue
                     break
                 self._log(f"← {etiket} model={model} HTTP {kod} ({self.saat() - t0:.1f}s, {len(metin)} kr)")
+                if kod != 200:   # Faz-71: başarısız deneme/tekrar da haftalık harcamaya (tahminle) eklenir
+                    maliyet.aktif().basarisiz(adim, "llm", model, tahmin_usd, f"HTTP {kod}", tahmin_tl)
                 if kod == 400 and "thinking" in metin.lower() and model not in self._dusunmesiz:
                     self._dusunmesiz.add(model)   # bu model thinking yapılandırmasını desteklemiyor: onsuz tekrar
                     continue
@@ -348,8 +355,9 @@ class GeminiLLMProvider(LLMProvider):
                     except (json.JSONDecodeError, TypeError):
                         d = None
                     if isinstance(d, dict):   # maliyet fişi: faturalanan her 200 yanıtı (token usageMetadata'dan)
-                        from motor.orkestrasyon import maliyet
-                        maliyet.aktif().llm(adim, model, d.get("usageMetadata"), d.get("modelVersion"))
+                        maliyet.aktif().llm(adim, model, d.get("usageMetadata"), d.get("modelVersion"), tahmin_tl)
+                    else:
+                        maliyet.aktif().basarisiz(adim, "llm", model, tahmin_usd, "yanit_bicimi", tahmin_tl)
                     try:
                         parcalar = d["candidates"][0]["content"]["parts"]
                         yanit = "".join(p.get("text", "") for p in parcalar)

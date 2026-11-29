@@ -77,30 +77,49 @@ def klip_uret(gorsel: Path, istem: str, hedef: Path, oran: str, sure: int = SURE
     mime = "image/png" if gorsel.suffix.lower() == ".png" else "image/jpeg"
     son = None
     for m in ms:
+        from motor.orkestrasyon import butce, maliyet
+        tahmin_usd = sure * maliyet.klip_fiyati()
+        try:   # Faz-71: çağrı öncesi bütçe kilidi; engellenirse istek gönderilmez (cümle 2.5D'de kalır)
+            tahmin_tl = butce.cagri_oncesi("klip", "ai_klip", tahmin_usd)
+        except butce.ButceKilidiAsildi as e:
+            raise KlipHatasi(f"bütçe kilidi: {e}") from None
         try:
-            op = istek("POST", f"{BASE}/models/{m}:predictLongRunning",
-                       {"instances": [{"prompt": istem, "image": {"bytesBase64Encoded": veri, "mimeType": mime}}],
-                        "parameters": {"aspectRatio": oran, "durationSeconds": sure, "resolution": "720p"}})
-        except KlipHatasi as e:
-            son = f"{m}: {e}"
-            continue
-        t0, gecen = time.time(), 0.0
-        while gecen < zaman_asimi:
-            uyku(bekleme)
-            gecen = max(time.time() - t0, gecen + bekleme)
-            st = istek("GET", f"{BASE}/{op.get('name')}")
-            if not st.get("done"):
+            sonuc = _klip_dene(m, istem, veri, mime, oran, sure, hedef, istek, uyku, zaman_asimi, bekleme)
+        except Exception as e:   # başarısız deneme: tahminle harcamaya
+            maliyet.aktif().basarisiz("ai_klip", "klip", m, tahmin_usd, str(e)[:60], tahmin_tl)
+            if isinstance(e, KlipHatasi) and getattr(e, "kabul_edilmedi", False):
+                son = f"{m}: {e}"
                 continue
-            if st.get("error"):
-                raise KlipHatasi(f"{m}: işlem hatası {str(st['error'])[:200]}")
-            smp = ((st.get("response") or {}).get("generateVideoResponse") or {}).get("generatedSamples") or []
-            if not smp:
-                raise KlipHatasi(f"{m}: video dönmedi (güvenlik filtresi olabilir)")
-            hedef.parent.mkdir(parents=True, exist_ok=True)
-            hedef.write_bytes(istek("GET", smp[0]["video"]["uri"], ham=True))
-            return {"model": m, "sure_sn": sure, "bekleme_sn": round(gecen, 1)}
-        raise KlipHatasi(f"{m}: zaman aşımı ({zaman_asimi:.0f} sn)")
+            raise
+        maliyet.aktif().klip("ai_klip", m, sure, tahmin_tl)
+        return sonuc
     raise KlipHatasi(f"Veo isteği kabul edilmedi: {son}")
+
+
+def _klip_dene(m, istem, veri, mime, oran, sure, hedef, istek, uyku, zaman_asimi, bekleme) -> dict:
+    try:
+        op = istek("POST", f"{BASE}/models/{m}:predictLongRunning",
+                   {"instances": [{"prompt": istem, "image": {"bytesBase64Encoded": veri, "mimeType": mime}}],
+                    "parameters": {"aspectRatio": oran, "durationSeconds": sure, "resolution": "720p"}})
+    except KlipHatasi as e:
+        e.kabul_edilmedi = True
+        raise
+    t0, gecen = time.time(), 0.0
+    while gecen < zaman_asimi:
+        uyku(bekleme)
+        gecen = max(time.time() - t0, gecen + bekleme)
+        st = istek("GET", f"{BASE}/{op.get('name')}")
+        if not st.get("done"):
+            continue
+        if st.get("error"):
+            raise KlipHatasi(f"{m}: işlem hatası {str(st['error'])[:200]}")
+        smp = ((st.get("response") or {}).get("generateVideoResponse") or {}).get("generatedSamples") or []
+        if not smp:
+            raise KlipHatasi(f"{m}: video dönmedi (güvenlik filtresi olabilir)")
+        hedef.parent.mkdir(parents=True, exist_ok=True)
+        hedef.write_bytes(istek("GET", smp[0]["video"]["uri"], ham=True))
+        return {"model": m, "sure_sn": sure, "bekleme_sn": round(gecen, 1)}
+    raise KlipHatasi(f"{m}: zaman aşımı ({zaman_asimi:.0f} sn)")
 
 
 def hedef_cumleler(sen: dict, bicim: str) -> list[dict]:

@@ -145,6 +145,23 @@ def _hd_uret(motor: str, metin: str, ses: dict, wav: Path) -> None:
     Anahtar yoksa açık hata (yedek zinciri edge'e düşer); anahtar mesaja yazılmaz."""
     import base64
     import numpy as np
+    from motor.orkestrasyon import butce, maliyet
+    tahmin_usd = len(metin) * maliyet.ses_fiyati(motor)
+    try:   # Faz-71: çağrı öncesi bütçe kilidi; engellenirse HD çağrısı yapılmaz, zincir ücretsiz edge'e düşer
+        tahmin_tl = butce.cagri_oncesi("ses", motor, tahmin_usd)
+    except butce.ButceKilidiAsildi as e:
+        raise RuntimeError(f"bütçe kilidi: {motor} çağrısı engellendi ({e})") from None
+    try:
+        _hd_istek(motor, metin, ses, wav)
+    except Exception as e:
+        maliyet.aktif().basarisiz("ses", "ses", motor, tahmin_usd, type(e).__name__, tahmin_tl)
+        raise
+    maliyet.aktif().ses("ses", motor, len(metin), tahmin_tl)
+
+
+def _hd_istek(motor: str, metin: str, ses: dict, wav: Path) -> None:
+    import base64
+    import numpy as np
     if motor == "chirp3hd":
         k = os.environ.get("GOOGLE_TTS_API_KEY")
         if not k:
