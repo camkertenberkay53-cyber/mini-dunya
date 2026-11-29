@@ -127,13 +127,21 @@ class Uretici:
             if model in self.yok_modeller:
                 continue
             for d in range(self.deneme):
+                from motor.orkestrasyon import butce, maliyet
+                tahmin_usd = maliyet.gorsel_fiyati(model) or max(maliyet.GORSEL_FIYAT.values())
+                tahmin_tl = butce.cagri_oncesi("gorsel", "gorsel", tahmin_usd)   # Faz-71: aşılacaksa gönderilmez
                 try:
-                    with self._sema:
-                        self._say("cagri")
-                        y = self.gonder(API.format(model=model), govde(istem, oran, model), self.anahtar, self.zaman_asimi)
-                    veri = gorsel_ayikla(y)
-                    from motor.orkestrasyon import maliyet   # maliyet fişi: dönen (faturalanan) her görsel
-                    maliyet.aktif().gorsel("gorsel", model, "ai")
+                    try:
+                        with self._sema:
+                            self._say("cagri")
+                            y = self.gonder(API.format(model=model), govde(istem, oran, model), self.anahtar,
+                                            self.zaman_asimi)
+                        veri = gorsel_ayikla(y)
+                    except Exception as e:   # başarısız deneme/tekrar: tahminle harcamaya
+                        maliyet.aktif().basarisiz("gorsel", "gorsel", model, tahmin_usd,
+                                                  getattr(e, "sinif", type(e).__name__), tahmin_tl)
+                        raise
+                    maliyet.aktif().gorsel("gorsel", model, "ai", tahmin_tl)   # dönen (faturalanan) her görsel
                     return {"veri": veri, "model": model, "deneme": len(hatalar) + 1, "retry": retry,
                             "hatalar": hatalar}
                 except GorselHatasi as e:

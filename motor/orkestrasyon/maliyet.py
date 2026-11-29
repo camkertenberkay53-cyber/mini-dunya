@@ -30,6 +30,11 @@ METIN_FIYAT = {
 }
 # Görsel: USD / görsel (çözünürlük ai_gorsel.BOYUT ile sabit: flash 2K, lite 1K)
 GORSEL_FIYAT = {"gemini-3.1-flash-image": 0.101, "gemini-3.1-flash-lite-image": 0.034}
+# Ücretli ses: USD / karakter. Chirp 3 HD: $30 / 1M karakter (Google Cloud TTS fiyat sayfası). ElevenLabs abonelik
+# kredisiyle çalışır; liste fiyatı yok → muhafazakâr tahmin $0.30 / 1K karakter (MALIYET_FIYATLARI ile düzeltin).
+SES_FIYAT = {"chirp3hd": 30.0 / 1e6, "elevenlabs": 0.30 / 1e3}
+# AI klip (Veo, image-to-video, 720p): USD / saniye — doğrulanmamış muhafazakâr tahmin (MALIYET_FIYATLARI "klip")
+KLIP_FIYAT_SN = 0.40
 
 
 def _ek_fiyatlar() -> dict:
@@ -64,24 +69,95 @@ def gorsel_fiyati(model: str) -> float | None:
     return float(f) if f is not None else GORSEL_FIYAT.get(model)
 
 
+def ses_fiyati(motor: str) -> float:
+    f = _ek_fiyatlar().get("ses", {}).get(motor)
+    return float(f) if f is not None else SES_FIYAT.get(motor, max(SES_FIYAT.values()))
+
+
+def klip_fiyati() -> float:
+    f = _ek_fiyatlar().get("klip")
+    return float(f) if f is not None else KLIP_FIYAT_SN
+
+
+def llm_cagri_tahmini(model: str, istem_karakter: int, cikti_token: int = 6000) -> float:
+    """Çağrı öncesi kilit için tek LLM çağrısının USD tahmini (fiyatı bilinmeyen modelde en pahalı Flash fiyatı)."""
+    f = metin_fiyati(model) or metin_fiyati("gemini-3.7-flash")
+    return istem_karakter / 3.5 / 1e6 * f["girdi"] + cikti_token / 1e6 * f["cikti"]
+
+
+_BAGLAM = threading.local()
+
+
+class bicim_baglami:
+    """Bu blokta (ve açtığı iş parçacıklarında değil, yalnız bu iş parçacığında) yapılan kayıtlar biçim etiketlidir."""
+    _ortak: str | None = None   # iş parçacığı havuzları için süreç geneli yedek
+
+    def __init__(self, bicim: str | None):
+        self.bicim = bicim
+
+    def __enter__(self):
+        self._onceki = (getattr(_BAGLAM, "bicim", None), bicim_baglami._ortak)
+        _BAGLAM.bicim = self.bicim
+        bicim_baglami._ortak = self.bicim
+        return self
+
+    def __exit__(self, *a):
+        _BAGLAM.bicim, bicim_baglami._ortak = self._onceki
+
+
+def bicim_ayarla(bicim: str | None) -> None:
+    """Bundan sonraki kayıtlar bu biçimle etiketlenir (None: ortak)."""
+    _BAGLAM.bicim = bicim
+    bicim_baglami._ortak = bicim
+
+
+def _bicim() -> str | None:
+    return getattr(_BAGLAM, "bicim", None) or bicim_baglami._ortak
+
+
 class Fis:
     """İş parçacığı güvenli sayaç. Kayıtlar ham tutulur (planla → kurgu arasında JSON ile taşınır ve yeniden toplanır)."""
 
     def __init__(self, kayitlar: list[dict] | None = None):
-        self._kilit = threading.Lock()
+        self._kilit = threading.RLock()
         self.kayitlar: list[dict] = list(kayitlar or [])
+        self.dinleyici = None   # Faz-71: bütçe kilidi (her kayıttan sonra; kayıt içindeki 'tahmini_tl' serbest bırakılır)
 
-    def llm(self, asama: str, model: str, kullanim: dict | None, model_surumu: str | None = None) -> None:
+    def _ekle(self, r: dict, tahmini_tl: float = 0.0) -> None:
+        b = _bicim()
+        if b:
+            r["bicim"] = b
+        if tahmini_tl:
+            r["tahmini_tl"] = round(tahmini_tl, 6)
+        with self._kilit:
+            self.kayitlar.append(r)
+            d = self.dinleyici
+            if d is not None:
+                d(self, r)
+
+    def llm(self, asama: str, model: str, kullanim: dict | None, model_surumu: str | None = None,
+            tahmini_tl: float = 0.0) -> None:
         k = kullanim if isinstance(kullanim, dict) else None
         girdi = int((k or {}).get("promptTokenCount") or 0)
         cikti = int((k or {}).get("candidatesTokenCount") or 0) + int((k or {}).get("thoughtsTokenCount") or 0)
-        with self._kilit:
-            self.kayitlar.append({"tur": "llm", "asama": asama, "model": model, "model_surumu": model_surumu,
-                                  "girdi_token": girdi, "cikti_token": cikti, "token_bilinmiyor": k is None})
+        self._ekle({"tur": "llm", "asama": asama, "model": model, "model_surumu": model_surumu,
+                    "girdi_token": girdi, "cikti_token": cikti, "token_bilinmiyor": k is None}, tahmini_tl)
 
-    def gorsel(self, asama: str, model: str | None, kaynak: str) -> None:
-        with self._kilit:
-            self.kayitlar.append({"tur": "gorsel", "asama": asama, "model": model, "kaynak": kaynak})
+    def gorsel(self, asama: str, model: str | None, kaynak: str, tahmini_tl: float = 0.0) -> None:
+        self._ekle({"tur": "gorsel", "asama": asama, "model": model, "kaynak": kaynak}, tahmini_tl)
+
+    def ses(self, asama: str, motor: str, karakter: int, tahmini_tl: float = 0.0) -> None:
+        self._ekle({"tur": "ses", "asama": asama, "model": motor, "karakter": int(karakter)}, tahmini_tl)
+
+    def klip(self, asama: str, model: str, sure_sn: float, tahmini_tl: float = 0.0) -> None:
+        self._ekle({"tur": "klip", "asama": asama, "model": model, "sure_sn": float(sure_sn)}, tahmini_tl)
+
+    def basarisiz(self, asama: str, tur: str, model: str | None, tahmini_usd: float, neden: str,
+                  tahmini_tl: float = 0.0) -> None:
+        """Başarısız deneme / tekrar: faturalanıp faturalanmadığı bilinemez → çağrı tahmini harcamaya eklenir
+        (muhafazakâr, 'tahmini' etiketli)."""
+        self._ekle({"tur": "basarisiz", "cagri_turu": tur, "asama": asama, "model": model,
+                    "usd_tahmini": round(float(tahmini_usd), 6), "neden": str(neden)[:80]}, tahmini_tl)
 
     def ozet(self, gun: date | None = None) -> dict:
         with self._kilit:
@@ -89,7 +165,17 @@ class Fis:
         return ozetle(kayitlar, gun)
 
 
+def kayit_usd(r: dict, gun: date | None = None) -> float | None:
+    return _usd(r, gun)
+
+
 def _usd(r: dict, gun: date | None) -> float | None:
+    if r["tur"] == "basarisiz":
+        return float(r.get("usd_tahmini") or 0.0)
+    if r["tur"] == "ses":
+        return r["karakter"] * ses_fiyati(r.get("model") or "")
+    if r["tur"] == "klip":
+        return r["sure_sn"] * klip_fiyati()
     if r["tur"] == "llm":
         f = metin_fiyati(r.get("model_surumu") or "", gun) or metin_fiyati(r["model"], gun)
         if f is None or r.get("token_bilinmiyor"):
@@ -104,12 +190,24 @@ def ozetle(kayitlar: list[dict], gun: date | None = None) -> dict:
     tl_kur = kur()
     asamalar: dict[str, dict] = {}
     bilinmeyen: set[str] = set()
-    toplam = {"llm_cagri": 0, "girdi_token": 0, "cikti_token": 0, "gorsel_ai": 0, "gorsel_cache": 0, "usd": 0.0}
+    toplam = {"llm_cagri": 0, "girdi_token": 0, "cikti_token": 0, "gorsel_ai": 0, "gorsel_cache": 0,
+              "ses_karakter": 0, "klip_sn": 0.0, "basarisiz_deneme": 0, "basarisiz_usd": 0.0, "usd": 0.0}
     for r in kayitlar:
         a = asamalar.setdefault(r["asama"], {"llm_cagri": 0, "girdi_token": 0, "cikti_token": 0, "gorsel_ai": 0,
-                                             "gorsel_cache": 0, "usd": 0.0, "modeller": set()})
+                                             "gorsel_cache": 0, "ses_karakter": 0, "klip_sn": 0.0,
+                                             "basarisiz_deneme": 0, "usd": 0.0, "modeller": set()})
         usd = _usd(r, gun)
-        if r["tur"] == "llm":
+        if r["tur"] == "basarisiz":
+            for d in (a, toplam):
+                d["basarisiz_deneme"] += 1
+            toplam["basarisiz_usd"] += usd
+        elif r["tur"] == "ses":
+            for d in (a, toplam):
+                d["ses_karakter"] += r["karakter"]
+        elif r["tur"] == "klip":
+            for d in (a, toplam):
+                d["klip_sn"] += r["sure_sn"]
+        elif r["tur"] == "llm":
             for d in (a, toplam):
                 d["llm_cagri"] += 1
                 d["girdi_token"] += r["girdi_token"]
@@ -131,10 +229,12 @@ def ozetle(kayitlar: list[dict], gun: date | None = None) -> dict:
         a["usd"] = round(a["usd"], 4)
         a["tl"] = round(a["usd"] * tl_kur, 2)
     toplam["usd"] = round(toplam["usd"], 4)
+    toplam["basarisiz_usd"] = round(toplam["basarisiz_usd"], 4)
     toplam["tl"] = round(toplam["usd"] * tl_kur, 2)
     return {"asamalar": asamalar, "toplam": toplam, "usd_try": tl_kur, "fiyat_tarihi": FIYAT_TARIHI,
             "fiyat_kaynagi": FIYAT_KAYNAGI, "fiyat_bilinmiyor": sorted(bilinmeyen),
-            "not": "Tahmini liste fiyatı (ücretli katman). Ücretsiz katmanda fatura 0 olabilir; önbellekten gelen görsel 0 TL."}
+            "not": "Tahmini liste fiyatı (ücretli katman). Ücretsiz katmanda fatura 0 olabilir; önbellekten gelen görsel 0 TL; "
+                   "başarısız deneme/tekrarlar çağrı tahminiyle (muhafazakâr) eklenir."}
 
 
 def markdown(o: dict, baslik: str = "Maliyet fişi (tahmini)") -> str:
@@ -142,7 +242,8 @@ def markdown(o: dict, baslik: str = "Maliyet fişi (tahmini)") -> str:
     s = [f"### {baslik}", "",
          f"**Toplam: ${t['usd']:.4f} ≈ {t['tl']:.2f} TL** (kur {o['usd_try']}) · {t['llm_cagri']} Gemini çağrısı "
          f"({t['girdi_token']} girdi / {t['cikti_token']} çıktı token) · {t['gorsel_ai']} AI görsel, "
-         f"{t['gorsel_cache']} önbellek görseli", "",
+         f"{t['gorsel_cache']} önbellek görseli · {t['basarisiz_deneme']} başarısız deneme/tekrar "
+         f"(${t['basarisiz_usd']:.4f})", "",
          "| aşama | çağrı | girdi tok. | çıktı tok. | AI görsel | önbellek | USD | TL |",
          "|---|---:|---:|---:|---:|---:|---:|---:|"]
     for ad, a in sorted(o["asamalar"].items(), key=lambda x: -x[1]["usd"]):

@@ -142,7 +142,8 @@ def test_ai_uretiminde_yan_gorsel_ve_fis(tmp_path):
     assert r["kaynak"] == "ai" and r["yonelim"]["olceklenen"] == [1080, 1920]
     assert cv2.imread(k["yerel_yol"]).shape[:2] == (1920, 1080)
     t = maliyet.aktif().ozet()["toplam"]
-    assert t["gorsel_ai"] == 1 and t["usd"] == pytest.approx(0.101)
+    # Faz-71: 503 alan deneme de (tahminle) harcamaya eklenir → 1 başarılı + 1 başarısız görsel
+    assert t["gorsel_ai"] == 1 and t["basarisiz_deneme"] == 1 and t["usd"] == pytest.approx(0.202)
 
 
 # ================================================================== 3) maliyet fişi
@@ -193,8 +194,10 @@ def test_gemini_cagri_tokenlari_sayilir():
     p = GeminiLLMProvider(modeller=("gemini-flash-latest", "gemini-3.7-flash"), tasiyici=lambda *a: yanitlar.pop(0),
                           anahtar="gizli-anahtar", uyku=lambda s: None)
     assert p.tamamla("istem", "senaryo", {}) == "{}"
-    k = maliyet.aktif().kayitlar
-    assert len(k) == 1 and k[0]["asama"] == "senaryo" and k[0]["model"] == "gemini-3.7-flash"
+    k = maliyet.aktif().kayitlar   # Faz-71: 400 alan deneme 'basarisiz' (tahminle) + başarılı çağrı
+    assert [x["tur"] for x in k] == ["basarisiz", "llm"] and k[0]["model"] == "gemini-flash-latest"
+    k = k[1:]
+    assert k[0]["asama"] == "senaryo" and k[0]["model"] == "gemini-3.7-flash"
     assert k[0]["girdi_token"] == 1200 and k[0]["cikti_token"] == 350 and "gizli" not in json.dumps(k)
 
 

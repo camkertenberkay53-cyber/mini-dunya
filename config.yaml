@@ -4,6 +4,11 @@ ucretsiz_mod: true
 # Yeni sinematik motor onaylanana kadar otomatik yayın durdu (hatalı video yayınlanmasın)
 uretim_duraklat: true
 
+# Faz-71: ortak haftalık bütçe havuzu (Shorts + uzun + araştırma + senaryo/onarım + AI görsel + ücretli ses/klip +
+# retry). Hafta Europe/Istanbul Pazartesi 00:00'da sıfırlanır. MINI_DUNYA_WEEKLY_BUDGET_TL ortam değişkeni önceliklidir.
+butce:
+  haftalik_limit_tl: 300.0
+
 # MİNİ DÜNYA bot ayarları
 
 kanal:

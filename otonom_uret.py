@@ -75,7 +75,15 @@ GORSEL_EN_COK_KULLANIM = 1          # Faz-62d: bir görsel dosyası bir videoda 
 GORSEL_MOTORLARI = ("sinematik", "blender3d")
 VARSAYILAN_GORSEL_MOTORU = "sinematik"
 SINEMATIK_KARISIM = {"harita": 0.35, "gorsel25d": 0.65}
-SINEMATIK_SAHNE = {"shorts": 8, "uzun": 30}       # üretilecek aday sahne görseli (senaryo bunlardan seçer)
+SINEMATIK_SAHNE = {"shorts": 5, "uzun": 30}       # üretilecek aday sahne görseli (senaryo bunlardan seçer)
+# Faz-71: Shorts = 5 dramatik sahne (haftalık bütçe: tek Shorts'un görsel maliyeti ~%40 düşer). Sıra anlatı yayıdır.
+SHORTS_DRAMATIK_SAHNELER = (
+    ("kanca", "Hook — the single most striking, curiosity-raising moment of the event", "olay"),
+    ("dugum", "Knot / map-like setting — wide establishing view of the terrain, positions and the stakes", "baglam"),
+    ("gerilim", "Tension — armies or rivals closing in, the moment just before the clash", "gerilim"),
+    ("kirilma", "Clash / turning point — the decisive collision or break that changes the outcome", "olay"),
+    ("sonuc", "Outcome — aftermath and consequence, quiet and resonant", "final"),
+)
 SINEMATIK_HAREKETLER = ("push_in", "pan_sag", "zoom_out", "pan_sol", "zoom_in", "pan_yukari")
 
 
@@ -1451,7 +1459,17 @@ def stil_bilgisi(k: dict, meta: dict | None = None) -> dict:
             "donem": f"{yil}" if yil is not None else "bilinmiyor"}
 
 
-def sahne_plani_istemi(konu: dict, ara: dict, adet: int, stil: dict) -> str:
+def shorts_dramatik_kurali(adet: int) -> str:
+    """Faz-71: Shorts'ta 5 sahnelik dramatik yay (Hook, Düğüm/Harita, Gerilim, Çatışma/Kırılma, Sonuç)."""
+    if adet != len(SHORTS_DRAMATIK_SAHNELER):
+        return ""
+    s = "; ".join(f"{i}) {ad}: {tarif} ('sahne': {sahne})" for i, (ad, tarif, sahne) in
+                  enumerate(SHORTS_DRAMATIK_SAHNELER, 1))
+    return ("\nSHORTS DRAMATİK YAPI (Faz-71): tam olarak bu 5 sahne, bu sırayla — " + s +
+            ". Düğüm sahnesi gerçek harita ÇİZMEZ (harita ayrı motorla eklenir): araziyi ve konumları geniş planda gösterir.")
+
+
+def sahne_plani_istemi(konu: dict, ara: dict, adet: int, stil: dict, bicim: str | None = None) -> str:
     kartlar = "\n".join(f"- {c['iddia']} [{c['guven']}]" for c in ara["kartlar"][:20])
     return f"""Konu: "{konu['baslik']}". Bu tarih belgeselinin SAHNE GÖRSELLERİNİ planla: tam olarak {adet} farklı dönem
 sahnesi. Görseller bir yapay zekâ görsel modeliyle üretilecek; aşağıdaki STİL KİLİDİ her sahneye aynen eklenecek.
@@ -1463,7 +1481,7 @@ dönem doğru; belirli tarihî kişiler temsilî, yüzü ayrıntısız. 'olcek':
 YÖNETMENLİK (Faz-69): her sahneye 'kamera_acisi' ({", ".join(KAMERA_ACILARI)}), 'isik_atmosfer' (kısa İngilizce
 hava/atmosfer: ör. "dawn mist", "dust and smoke"; stil kilidinin ışığını DEĞİŞTİRMEZ) ve 'anlati_amaci' (Türkçe, bu
 sahne anlatıda ne işe yarar) ver. Dramatik devamlılık için iki ardışık sahne aynı açıda olabilir; üç ardışık aynı açı
-KULLANMA.
+KULLANMA.{shorts_dramatik_kurali(adet) if bicim == "shorts" else ""}
 Yanıt YALNIZCA JSON listesi: [{{"gorsel_id": "sahne-01", "aciklama": "<Türkçe kısa sahne tarifi>",
 "istem_en": "<İngilizce, ayrıntılı görsel tarifi: kim/ne, nerede, ne yapıyor, kostüm/silah/mimari>",
 "olcek": "genis|orta|yakin", "sahne": "baglam|olay|gerilim|final|komutan_tanitimi|kusatma",
@@ -1559,7 +1577,7 @@ def sinematik_gorseller(g, konu: dict, ara: dict, bicim: str, stil: dict, bilgi:
     hedef = hedef or GORSEL_KOK
     adet = adet or SINEMATIK_SAHNE[bicim]
     try:
-        ham = json_ayikla(g.tamamla(sahne_plani_istemi(konu, ara, adet, stil), "sahne_plani", {}))
+        ham = json_ayikla(g.tamamla(sahne_plani_istemi(konu, ara, adet, stil, bicim), "sahne_plani", {}))
     except Exception as e:   # noqa: BLE001
         if getattr(e, "sinif", None) == "kota":
             raise UretimHatasi("gemini", f"kota (429): {e}", 4) from e
@@ -1734,6 +1752,41 @@ def dinamik_sablon(konu: str, havuz: dict, is_kok: Path, bicimler: tuple, motor:
     return d, rapor
 
 
+def maliyet_bicimi(bicim: str | None) -> None:
+    from motor.orkestrasyon import maliyet
+    maliyet.bicim_ayarla(bicim)
+
+
+def butce_rezervasyonu(bicimler: list[str], gorsel_motoru: str) -> dict | None:
+    """Faz-71 ön rezervasyon: araştırma + senaryo + planlanan yeni görseller (+ ücretli ses / AI klip açıksa) tahmini.
+    Haftalık harcanan + tahmin > limit → ButceKilidiAsildi (üretime hiç başlanmaz). Bütçe oturumu yoksa (doğrudan
+    planla çağrısı, testler) atlanır."""
+    from motor.orkestrasyon import butce
+    k = butce.aktif()
+    if k is None:
+        return None
+    from motor.studyo import ai_klip
+    from motor.uretim import seslendirme
+    hd = {}
+    for b in bicimler:
+        try:
+            m = seslendirme.uzun_tercihi() if b == "uzun" else seslendirme.tercih()
+        except SystemExit:
+            m = None
+        hd[b] = m if m in ("chirp3hd", "elevenlabs") else None
+    try:
+        from motor.studyo import cok_dilli
+        dil = 1 + len(cok_dilli.istenen_diller())
+    except Exception:   # noqa: BLE001
+        dil = 1
+    klip = {b: ai_klip.EN_COK[b] for b in bicimler} if ai_klip.acik() else None
+    toplam, kalem, bic = butce.on_tahmin(bicimler, gorsel_motoru, SINEMATIK_SAHNE, hd, klip, dil)
+    log("butce", f"ön rezervasyon {toplam:.2f} TL ({', '.join(f'{x}: {v:.2f}' for x, v in kalem.items())}); haftalık "
+                 f"harcanan {k.harcanan():.2f} / {k.limit:.2f} TL")
+    k.rezerve(toplam, kalem, bic)
+    return {"tahmini_tl": toplam, "kalemler": kalem}
+
+
 def planla(konu: str, mod: str, is_kok: Path, anahtar: str | None, parca_sayisi: int = 4,
            havuz_fn=None, saglayici_fn=None, topla=None, planla_fn=None, olc=None,
            gorsel_motoru: str = "blender3d", gorsel_uretici_fn=None) -> dict:
@@ -1748,6 +1801,7 @@ def planla(konu: str, mod: str, is_kok: Path, anahtar: str | None, parca_sayisi:
     sinematik = gorsel_motoru == "sinematik"
     t0 = time.time()
     bicimler = MODLAR[mod]
+    butce_rezervasyonu(bicimler, gorsel_motoru)   # Faz-71: sığmıyorsa hiçbir ücretli çağrı yapılmadan durur
     try:
         sablon, profil = sablon_bul(konu), None
     except UretimHatasi as e:   # Faz-66: pilot yok → araştırmadan sonra dinamik profil (kapıdan geçmezse kod 2)
@@ -1777,6 +1831,7 @@ def planla(konu: str, mod: str, is_kok: Path, anahtar: str | None, parca_sayisi:
         except Exception as e:   # noqa: BLE001
             raise UretimHatasi("gorsel", f"görsel üretici kurulamadı: {type(e).__name__}: {str(e)[:200]}", 5) from e
         for bicim in bicimler:
+            maliyet_bicimi(bicim)
             kb = konu_kur(sablon, konu, bicim)
             gl, rp = sinematik_gorseller(g, kb, ara_tam, bicim, stil, bilgi, uretici, topla=topla)
             havuzlar[bicim], gorsel_raporu[bicim] = gl, rp
@@ -1784,7 +1839,9 @@ def planla(konu: str, mod: str, is_kok: Path, anahtar: str | None, parca_sayisi:
             if eksik:
                 raise UretimHatasi("gorsel", "; ".join(eksik) + f" — sinematik: {rp['basarisiz']} sahne başarısız "
                                              f"({rp['api_cagri']} API çağrısı, {rp['retry']} retry)", 5)
+        maliyet_bicimi(None)
         if uzun_var:
+            maliyet_bicimi("uzun")
             try:
                 taslak, taslak_gecmis = uzun_taslak_uret(g, konu_kur(sablon, konu, "uzun"), ara_tam)
             except Exception as e:
@@ -1829,6 +1886,7 @@ def planla(konu: str, mod: str, is_kok: Path, anahtar: str | None, parca_sayisi:
     tts_onceki = os.environ.get("MOTOR_TTS")
     try:
         for bicim in bicimler:
+            maliyet_bicimi(bicim)
             k = konu_kur(sablon, konu, bicim)
             _tts_bicim(bicim, tts_onceki)
             if sinematik and bicim == "shorts":   # Faz-67c: plan süre kapısı da (uretim_hatti) yalnız 60 sn üst sınırını uygular
@@ -1925,6 +1983,7 @@ def planla(konu: str, mod: str, is_kok: Path, anahtar: str | None, parca_sayisi:
                                        ("sahne", "ai", "cache", "commons", "basarisiz", "tekrar_denenen", "api_cagri", "retry", "modeller")}
             r["isler"].append(ri)
     finally:   # Faz-68: uzun biçimin HD ses motoru yalnız o biçim için
+        maliyet_bicimi(None)
         if tts_onceki is None:
             os.environ.pop("MOTOR_TTS", None)
         else:
@@ -2627,14 +2686,40 @@ def studyo_sonrasi(is_: Path, cikti: Path, konu: str, r: dict, kurgu_dizini: Pat
 
 # ------------------------------------------------------------------ maliyet fişi
 
-def maliyet_fisi_yaz(komut: str, r: dict, cikti: Path, is_kok: Path, kimlik: str | None = None) -> dict:
+def butce_bilgisi(komut: str, plan_butce: dict | None = None) -> dict | None:
+    """Faz-71: haftalık bütçe özeti + bu koşunun tahmini/gerçekleşen maliyeti. Planda etkin oturumdan; kurguda
+    (bütçe oturumu yok) Actions Cache'ten gelen defterden salt okunur, koşu kısmı planın fişinden."""
+    from motor.orkestrasyon import butce
+    k = butce.aktif()
+    if k is not None:
+        return k.ozet()
+    try:
+        o = butce.haftalik_ozet(butce.defter_oku())
+    except Exception:   # noqa: BLE001
+        return plan_butce
+    if plan_butce and plan_butce.get("hafta") == o["hafta"] and o["kosu_sayisi"] == 0:
+        o = dict(plan_butce)   # defter bu işe taşınmadıysa planın anlık görüntüsü
+    if plan_butce:
+        o["kosu"] = plan_butce.get("kosu")
+    return o
+
+
+def maliyet_fisi_yaz(komut: str, r: dict, cikti: Path, is_kok: Path, kimlik: str | None = None,
+                     plan_butce: dict | None = None) -> dict:
     """Koşu sonu (başarı ya da hata): aşama bazlı + toplam tahmini USD/TL fişi → rapor, maliyet_fisi.json,
-    uretim_raporu.json, log ve GitHub Actions özeti. Planda ham kayıtlar iş klasörlerine yazılır (kurgu devralır)."""
-    from motor.orkestrasyon import maliyet
+    uretim_raporu.json, log ve GitHub Actions özeti. Planda ham kayıtlar iş klasörlerine yazılır (kurgu devralır).
+    Faz-71: haftalık bütçe özeti (limit, sıfırlanma, tahmini/gerçek, kalan, Shorts/uzun toplam ve adet) eklenir."""
+    from motor.orkestrasyon import butce, maliyet
     fis = maliyet.aktif()
     oz = fis.ozet()
+    bo = butce_bilgisi(komut, plan_butce)
+    kosu = (bo or {}).get("kosu") or {}
+    oz["tahmini_tl"] = kosu.get("tahmini_tl")             # ön rezervasyon (koşu başı tahmin)
+    oz["gerceklesen_tl"] = oz["toplam"]["tl"]            # fişten (başarısız denemeler dahil)
     r["maliyet"] = oz
-    paket = {"komut": komut, "ozet": oz, "kayitlar": fis.kayitlar}
+    if bo:
+        r["butce"] = bo
+    paket = {"komut": komut, "ozet": oz, "kayitlar": fis.kayitlar, "butce": bo}
     cikti.mkdir(parents=True, exist_ok=True)
     (cikti / "maliyet_fisi.json").write_text(json.dumps(paket, ensure_ascii=False, indent=1))
     if komut == "planla":
@@ -2644,7 +2729,8 @@ def maliyet_fisi_yaz(komut: str, r: dict, cikti: Path, is_kok: Path, kimlik: str
                 (d / "maliyet_fisi.json").write_text(json.dumps(paket, ensure_ascii=False, indent=1))
         if not r.get("gecti", True):   # durduysa kurgu hiç çalışmaz: fiş yine uretim_raporu.json'a
             (cikti / "uretim_raporu.json").write_text(json.dumps(
-                {"gecti": False, "asama": r.get("asama"), "hata": r.get("hata"), "maliyet": oz}, ensure_ascii=False, indent=1))
+                {"gecti": False, "durum": r.get("durum"), "asama": r.get("asama"), "hata": r.get("hata"), "maliyet": oz,
+                 "butce": bo}, ensure_ascii=False, indent=1))
     elif komut == "kurgu":
         yollar = sorted((cikti / "video").glob(f"{kimlik}_uretim_raporu.json")) if kimlik else []
         if not yollar:
@@ -2656,9 +2742,15 @@ def maliyet_fisi_yaz(komut: str, r: dict, cikti: Path, is_kok: Path, kimlik: str
             except ValueError:
                 ur = {}
             ur["maliyet"] = oz
+            if bo:
+                ur["butce"] = bo
             y.parent.mkdir(parents=True, exist_ok=True)
             y.write_text(json.dumps(ur, ensure_ascii=False, indent=1))
     md = maliyet.markdown(oz, f"Maliyet fişi (tahmini) — {komut}{f' · {kimlik}' if kimlik else ''}")
+    if bo:
+        md += ("\n" + (f"**Bu koşu — tahmini (rezervasyon): {kosu.get('tahmini_tl') or 0:.2f} TL · gerçekleşen: "
+                       f"{oz['gerceklesen_tl']:.2f} TL** · durum: {kosu.get('durum') or '-'}\n\n" if kosu else "")
+               + butce.markdown(bo))
     log("maliyet", f"toplam ${oz['toplam']['usd']:.4f} ≈ {oz['toplam']['tl']:.2f} TL; "
                    + "; ".join(f"{k}: ${v['usd']:.4f}" for k, v in oz["asamalar"].items()))
     print(md, file=sys.stderr, flush=True)
@@ -2672,11 +2764,11 @@ def maliyet_fisi_yaz(komut: str, r: dict, cikti: Path, is_kok: Path, kimlik: str
     return oz
 
 
-def _fis_guvenli(a, r: dict, cikti: Path) -> None:
+def _fis_guvenli(a, r: dict, cikti: Path, plan_butce: dict | None = None) -> None:
     if a.komut not in ("planla", "kurgu"):
         return
     try:
-        maliyet_fisi_yaz(a.komut, r, cikti, Path(a.is_kok), a.kimlik)
+        maliyet_fisi_yaz(a.komut, r, cikti, Path(a.is_kok), a.kimlik, plan_butce)
     except Exception as e:   # noqa: BLE001 — fiş yazılamaması üretim sonucunu değiştirmez
         log("maliyet", f"fiş yazılamadı: {type(e).__name__}: {str(e)[:200]}")
 
@@ -2714,6 +2806,19 @@ def main(argv=None) -> int:
         except ValueError:
             onceki = []
     maliyet.baslat(onceki)
+    from motor.orkestrasyon import butce
+    plan_butce = None
+    if a.komut == "kurgu" and a.kimlik:
+        try:
+            plan_butce = json.loads((Path(a.is_kok) / a.kimlik / "maliyet_fisi.json").read_text()).get("butce")
+        except (OSError, ValueError):
+            plan_butce = None
+    kilit = None
+    if a.komut == "planla":   # Faz-71: koşunun haftalık bütçe oturumu (ortak havuz; defter Actions Cache'te)
+        Path(a.is_kok).mkdir(parents=True, exist_ok=True)
+        kosu_id = (f"{os.environ['GITHUB_RUN_ID']}-{os.environ.get('GITHUB_RUN_ATTEMPT', '1')}"
+                   if os.environ.get("GITHUB_RUN_ID") else f"yerel-{int(time.time())}")
+        kilit = butce.baslat(kosu_id, a.mod, list(MODLAR.get(a.mod, ())))
     try:
         if a.komut in ("planla", "dogrula"):
             if a.komut == "planla":
@@ -2728,7 +2833,7 @@ def main(argv=None) -> int:
                 matris = [{"kimlik": p["kimlik"], "parca": p["parca"]} for p in r["parcalar"]]
                 with open(gh, "a") as f:
                     f.write(f"kimlik={r['kimlik']}\nkimlikler={json.dumps([i['kimlik'] for i in r['isler']])}\n"
-                            f"matris={json.dumps(matris)}\n")
+                            f"matris={json.dumps(matris)}\nbutce_kilidi=false\n")
         elif a.komut == "render":
             r = parca_render(Path(a.is_kok) / a.kimlik, a.parca)
         else:
@@ -2737,10 +2842,26 @@ def main(argv=None) -> int:
     except UretimHatasi as e:
         r, kod = {"gecti": False, "asama": e.asama, "hata": str(e)}, e.kod
         log(e.asama, f"DURDU: {e}")
+    except butce.ButceKilidiAsildi as e:   # Faz-71: temiz çıkış (kod 0); render/kurgu işleri atlanır, yarım video yok
+        r, kod = {"gecti": False, "durum": butce.DURUM, "asama": e.asama, "hata": str(e),
+                  "harcanan_tl": round(e.harcanan_tl, 2), "istenen_tl": round(e.istenen_tl, 2),
+                  "limit_tl": e.limit_tl}, 0
+        log("butce", f"DURDU ({butce.DURUM}): {e}")
+        gh = os.environ.get("GITHUB_OUTPUT")
+        if gh:
+            with open(gh, "a") as f:
+                f.write("butce_kilidi=true\nkimlik=\nkimlikler=[]\nmatris=[]\n")
     except BaseException as e:   # beklenmeyen çöküş: fiş yine yazılır, hata aynen yükseltilir
+        if kilit is not None:
+            kilit.bitir("hata")
         _fis_guvenli(a, {"gecti": False, "asama": "beklenmeyen", "hata": f"{type(e).__name__}: {str(e)[:300]}"}, cikti)
+        butce.kapat()
         raise
-    _fis_guvenli(a, r, cikti)
+    if kilit is not None:
+        kilit.bitir(r.get("durum") or ("tamam" if r.get("gecti", True) else "hata"))
+    _fis_guvenli(a, r, cikti, plan_butce)
+    if kilit is not None:
+        butce.kapat()
     rapor_yolu.write_text(json.dumps(r, ensure_ascii=False, indent=1))
     print(json.dumps(r, ensure_ascii=False, indent=1)[:8000])
     return kod
