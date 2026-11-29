@@ -125,6 +125,14 @@
      "type": "string",
      "description": "Harita niyeti: konu.harita.evreler içindeki evre kimliği."
     },
+    "olcek": {
+     "enum": [
+      "stratejik_genel",
+      "ordu_hareketi",
+      "taktik_detay"
+     ],
+     "description": "Faz-69: harita ölçeği (yalnız harita niyeti): stratejik_genel, ordu_hareketi, taktik_detay."
+    },
     "gorsel25d": {
      "type": "object",
      "additionalProperties": false,

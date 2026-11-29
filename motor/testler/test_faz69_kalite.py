@@ -430,3 +430,34 @@ def test_sinematik_shorts_isteminde_hikaye_tempo_ve_blender3d_aynen(monkeypatch)
     monkeypatch.setattr(ou, "gorsel_kurallari", lambda k, g: "")
     ou.senaryo_uret(G(), konu, {}, [])
     assert ou.HIKAYE_SHORTS not in istemler[1] and "tempo" not in denetlenen[1]
+
+
+# ================================================================== Faz-69b: 'olcek' senaryo şemasında (canlı koşu hatası)
+
+def _harita_senaryosu(fmt: str, olcek):
+    s = json.loads((KOK / "motor/uretim/pilotlar/otlukbeli-1473/senaryo.json").read_text())
+    s["format"] = fmt
+    n = {"tur": "harita", "evre": OTLUKBELI["harita"]["evreler"][0]["id"], "metin": "Dizilış"}
+    if olcek is not None:
+        n["olcek"] = olcek
+    s["cumleler"][2]["niyet"] = n
+    return s
+
+
+@pytest.mark.parametrize("fmt", ["shorts", "uzun"])
+@pytest.mark.parametrize("olcek", list(planlayici.HARITA_OLCEKLERI))
+def test_sema_harita_olcegini_kabul_eder(fmt, olcek):
+    h = sozlesme.sema_hatalari("senaryo", _harita_senaryosu(fmt, olcek))
+    assert not [x for x in h if "niyet" in x], h                                       # canlı koşu: 'olcek' was unexpected
+
+
+def test_sema_gecersiz_olcegi_reddeder_ve_olceksiz_gecer():
+    assert any("cumleler/2/niyet/olcek" in x for x in sozlesme.sema_hatalari("senaryo", _harita_senaryosu("shorts", "dev_olcek")))
+    assert not [x for x in sozlesme.sema_hatalari("senaryo", _harita_senaryosu("shorts", None)) if "niyet" in x]
+    n = sozlesme.sema("senaryo")["$defs"]["niyet"]["properties"]["olcek"]
+    assert n["enum"] == list(planlayici.HARITA_OLCEKLERI)
+
+
+def test_gemini_yanit_semalari_olcegi_tasir():
+    assert "taktik_detay" in json.dumps(ou.shorts_api_semasi(), ensure_ascii=False)
+    assert "taktik_detay" in json.dumps(ou.BOLUM_API_SEMASI, ensure_ascii=False)        # uzun bölüm yanıtı
