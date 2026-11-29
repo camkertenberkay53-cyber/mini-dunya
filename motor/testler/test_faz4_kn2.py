@@ -81,10 +81,12 @@ def _sureler(s, kanca=1.5):
     return {c["id"]: {"sure_sn": kanca if i == 0 else 2.5} for i, c in enumerate(s["cumleler"])}
 
 
-def test_kanca_iki_saniyeyi_asamaz_ve_merak_tasimali():
+def test_kanca_ust_siniri_asamaz_ve_merak_tasimali():
     s = _y("senaryo")
     assert anlati.shorts_denetle(s, _sureler(s))[0] == []
-    assert any("kanca seslendirmesi" in h for h in anlati.shorts_denetle(s, _sureler(s, 2.4))[0])
+    # Faz-69c: üst sınır 2.0 → 2.8 sn (kurallar/shorts.yaml); 2.4 sn artık geçer, 2.9 sn reddedilir
+    assert not any("kanca seslendirmesi" in h for h in anlati.shorts_denetle(s, _sureler(s, 2.4))[0])
+    assert any("kanca seslendirmesi" in h for h in anlati.shorts_denetle(s, _sureler(s, 2.9))[0])
     s2 = copy.deepcopy(s)
     s2["cumleler"][0]["metin"] = "Bu bir lejyon hikâyesi."
     assert any("merak" in h for h in anlati.shorts_denetle(s2, _sureler(s2))[0])

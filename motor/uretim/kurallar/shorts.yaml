@@ -1,7 +1,7 @@
 # Shorts anlatı yapısı (konudan bağımsız). Uzun video ayrı bir kural dosyası kullanacak.
 amac_sirasi: [kanca, baglam, olay, gerilim, donum, final]   # cümle amaçları bu sırayı bozamaz (aynı amaç ardışık olabilir)
 kanca:
-  en_cok_sure_sn: 2.0          # ÖLÇÜLEN seslendirme süresi; kanca ilk 2 saniyede bitmeli
+  en_cok_sure_sn: 2.8          # ÖLÇÜLEN seslendirme süresi (Faz-69c: 2.0 → 2.8; soru/çelişki kancası Edge-TTS ile 2.2–2.6 sn); istem hedefi 2.3 sn
   merak_isaretleri:            # kanca bunlardan en az birini içermeli: sayı, soru, çelişki/sıradışılık
     rakam: true
     soru: true

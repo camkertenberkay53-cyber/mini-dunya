@@ -655,8 +655,10 @@ ROL_KURALI = ("3D ROL (zorunlu): 'tur': '3d' olan HER cümlede 'roller' boş ola
               "yazılır (ör. Osmanlı süvarileri = {\"rol\": \"suvari\", \"donem\": \"osmanli-15yy\", \"adet\": 6}; "
               "Akkoyunlu okçuları = {\"rol\": \"okcu\", \"donem\": \"akkoyunlu-15yy\", \"adet\": 4}). Rol yazamıyorsan "
               "o cümle için 'harita' ya da 'gorsel25d' seç.")
-# Faz-64c: kanca üst sınırı (kurallar/shorts.yaml, 2.0 sn) korunur; prompt 1.7 sn payla daha kısa kanca ister.
-KANCA_HEDEF_SN = 1.7
+# Faz-64c/69c: kanca üst sınırı kurallar/shorts.yaml'dan (Faz-69c: 2.8 sn — soru/çelişki kancaları Türkçe Edge-TTS ile
+# 2.2–2.6 sn sürebiliyor); istem 2.3 sn hedefle ve 3–4 kelimeyle daha kısa kanca ister.
+KANCA_HEDEF_SN = 2.3
+KANCA_KELIME = "3–4"
 
 
 # ------------------------------------------------------------------ Faz-69 hikâye anlatımı (Shorts + uzun)
@@ -665,7 +667,7 @@ DOLGU_IFADELERI = ("aslında", "kısacası", "işte", "bu noktada", "o dönemde"
                    "gerçekten de", "tabii ki", "elbette")
 OZET_ACILISLARI = ("kısacası", "özetle", "sonuç olarak", "toparlarsak", "özetlemek gerekirse")
 HIKAYE_SHORTS = (
-    "HİKÂYE (zorunlu): İLK cümle (ilk 2 sn) izleyiciyi durduran bir SORU, ÇELİŞKİ ya da ŞAŞIRTICI OLGU olsun; kancada en "
+    "HİKÂYE (zorunlu): İLK cümle (ilk 2–3 sn) izleyiciyi durduran bir SORU, ÇELİŞKİ ya da ŞAŞIRTICI OLGU olsun; kancada en "
     "çok bir sayı/yıl. Peş peşe yıl, tarih ya da kuru ansiklopedik sayı YIĞMA (bir cümlede en çok iki sayı; iki ardışık "
     "cümle sayı listesi olmasın). Akış merak → gerilim → kırılma anı → sonuç. FİNAL yalnız özet DEĞİL: akılda kalacak vurucu "
     "bir sonuç ya da tarihî ironi bırak (\"kısacası/özetle\" ile başlama). Ardışık cümleler aynı kalıpla başlamasın; "
@@ -736,7 +738,7 @@ def kanca_kurali() -> str:
     from motor.uretim import veri
     ust = float(veri.kural("shorts")["kanca"]["en_cok_sure_sn"])
     hedef = min(KANCA_HEDEF_SN, ust)
-    return (f"KANCA (ilk cümle): EN FAZLA 4–5 kelime; ölçülen seslendirmesi {hedef:.1f} saniyenin ALTINDA olmalı "
+    return (f"KANCA (ilk cümle): EN FAZLA {KANCA_KELIME} kelime; ölçülen seslendirmesi {hedef:.1f} saniyenin ALTINDA olmalı "
             f"(üst sınır {ust:.1f} sn, aşılırsa senaryo reddedilir). Uzun sayı/yıl ve çok heceli sözcük yerine kısa bir soru "
             "ya da çarpıcı tek bir ifade kullan.")
 
@@ -1034,7 +1036,7 @@ def _sure_ve_anlati(s: dict, konu: dict, olc=None, sinematik: bool = False) -> l
     hatalar, _ = anlati.shorts_denetle(s, sureler, sinematik=True) if sinematik else anlati.shorts_denetle(s, sureler)
     if hatalar:
         if any("kanca seslendirmesi" in x for x in hatalar):   # Faz-64c: geri beslemede somut kısaltma yönü
-            hatalar = hatalar + [f"kancayı kısalt: en fazla 4–5 kelime, hedef {KANCA_HEDEF_SN} sn altı"]
+            hatalar = hatalar + [KANCA_KISALT]
         return hatalar
     toplam = sahne_bolucu.toplam_sure(sahne_bolucu.zaman_cizelgesi(s, sureler))
     if sinematik:   # Faz-67c: yalnız Shorts teknik üst sınırı (60 sn); alt sınır yalnız boş/yarım anlatı için
@@ -1110,6 +1112,57 @@ Senaryonun tamamı (bağlam; değiştirme):
 Yeniden yazılacak cümle(ler):
 {chr(10).join(yaz)}
 Yanıt YALNIZCA JSON: {{"cumleler": [{{"id": "<cümle kimliği>", "metin": "<yeni metin>"}}]}}"""
+
+
+KANCA_KISALT = f"kancayı kısalt: {KANCA_KELIME} kelimeye indir, hedef {KANCA_HEDEF_SN} sn altı"
+_KANCA_SURE_HATASI = re.compile(r"^kanca seslendirmesi [\d.]+ sn sürüyor \(ölçülen\); en çok [\d.]+ sn$")
+
+
+def yalniz_kanca_suresi(hatalar: list[str]) -> bool:
+    """Faz-69c: hataların tamamı kanca süresi (+ kısaltma yönü) ise hedefli kanca onarımı yapılır."""
+    return any(_KANCA_SURE_HATASI.match(x) for x in hatalar) and all(
+        _KANCA_SURE_HATASI.match(x) or x == KANCA_KISALT for x in hatalar)
+
+
+def kanca_onarim_istemi(s: dict) -> str:
+    from motor.uretim import veri
+    ust = float(veri.kural("shorts")["kanca"]["en_cok_sure_sn"])
+    k = next(c for c in s["cumleler"] if c["id"] == s["kanca"])
+    baglam = "\n".join(f"{c['id']}: {c['metin']}" for c in s["cumleler"])
+    return f"""Aşağıdaki Türkçe Shorts senaryosunda YALNIZCA kanca cümlesi ({k['id']}) seslendirmede çok uzun sürüyor
+(üst sınır {ust:.1f} sn). Yalnız bu cümleyi KISALTARAK yeniden yaz; diğer cümlelere dokunma.
+Kurallar:
+- Kancayı {KANCA_KELIME} KELİMEYE kısalt (zorunlu); ölçülen seslendirmesi {KANCA_HEDEF_SN} saniyenin altında olsun.
+- Soru, çelişki ya da şaşırtıcı olgu korunur (merak işareti: soru, sayı ya da 'ama/bile/yalnızca/neden/nasıl' gibi).
+- Uzun sayı/yıl ve çok heceli sözcük kullanma; yeni bilgi ekleme, olguyu değiştirme.
+Senaryonun tamamı (bağlam; değiştirme):
+{baglam}
+Kısaltılacak kanca:
+- {k['id']}: "{k['metin']}"
+Yanıt YALNIZCA JSON: {{"cumleler": [{{"id": "{k['id']}", "metin": "<{KANCA_KELIME} kelimelik yeni kanca>"}}]}}"""
+
+
+def kanca_onar(saglayici, s: dict, d: int) -> tuple[dict | None, list[str]]:
+    """Faz-69c: hedefli kanca onarımı ('deneme<d>-onarim'). Yalnız kanca metni değişir; en çok 4 kelime."""
+    ham = saglayici.tamamla(kanca_onarim_istemi(s), "senaryo",
+                            {"bolum": f"deneme{d}-onarim", "yanit_semasi": ONARIM_API_SEMASI})
+    try:
+        veri_ = json_ayikla(ham)
+    except (json.JSONDecodeError, TypeError) as e:
+        return None, [f"kanca onarımı yanıtı JSON değil: {e}"]
+    yeni = [x for x in (veri_.get("cumleler") if isinstance(veri_, dict) else None) or []
+            if isinstance(x, dict) and x.get("id") == s["kanca"] and str(x.get("metin") or "").strip()]
+    if len(yeni) != 1:
+        return None, [f"kanca onarımı yalnız {s['kanca']} cümlesini döndürmeli"]
+    m = str(yeni[0]["metin"]).strip()
+    if len(m.split()) > 4:
+        return None, [f"{s['kanca']}: onarılan kanca {len(m.split())} kelime (en çok 4)"]
+    o = json.loads(json.dumps(s))
+    for c in o["cumleler"]:
+        if c["id"] == s["kanca"]:
+            c["metin"] = m
+            c.pop("okunus", None)
+    return o, []
 
 
 def hedefli_onar(saglayici, s: dict, hedef: dict[str, list[str]], ara: dict, d: int) -> tuple[dict | None, list[str]]:
@@ -1287,6 +1340,13 @@ def senaryo_uret(saglayici, konu: dict, ara: dict, gorseller: list[dict], deneme
             h2 = senaryo_denetle(onarilan, ara, konu, gorseller, olc, *ek) if onarilan is not None else neden
             gecmis[-1]["hedefli_onarim"] = {"cumleler": sorted(hedef), "hatalar": h2[:20]}
             log("senaryo", f"deneme {d} hedefli onarım ({', '.join(sorted(hedef))}): {len(h2)} hata")
+            if onarilan is not None and not h2:
+                return onarilan, gecmis
+        elif isinstance(s, dict) and s.get("kanca") and yalniz_kanca_suresi(hatalar):   # Faz-69c: yalnız kanca uzun
+            onarilan, neden = kanca_onar(saglayici, s, d)
+            h2 = senaryo_denetle(onarilan, ara, konu, gorseller, olc, *ek) if onarilan is not None else neden
+            gecmis[-1]["hedefli_onarim"] = {"cumleler": [s["kanca"]], "tur": "kanca", "hatalar": h2[:20]}
+            log("senaryo", f"deneme {d} kanca onarımı ({s['kanca']}): {len(h2)} hata")
             if onarilan is not None and not h2:
                 return onarilan, gecmis
     raise UretimHatasi("senaryo", f"{deneme} denemede kapıdan geçen senaryo üretilemedi: {hatalar[:8]}")
