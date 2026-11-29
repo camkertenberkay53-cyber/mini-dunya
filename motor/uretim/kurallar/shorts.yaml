@@ -18,3 +18,10 @@ duraklama_sn:                  # seslendirme sonrasında bırakılan boşluk (ç
 cekim:
   en_cok_sure_sn: 5.0          # daha uzun cümle iki çekime bölünür (Shorts kurgu temposu)
   en_az_sure_sn: 1.2
+# Faz-73: Shorts ritim koruması — taktik harita yalnız ilk harita cümlesinde ("Düğüm") ve en çok bu kadar ekranda;
+# fazlası ile sonraki harita cümleleri bir sonraki sinematik (2.5D/AI) sahneye aktarılır. Alıcı 2.5D sahne yoksa
+# (ör. yalnız 3D/harita planı) dokunulmaz. Son 2.5D çekimin kamerası doğrusal: hareket videonun son karesine dek sürer.
+harita:
+  en_cok_sure_sn: 5.5
+  tek_harita: true
+final_hareket_dogrusal: true

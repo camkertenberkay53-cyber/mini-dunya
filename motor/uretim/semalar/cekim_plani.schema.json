@@ -380,6 +380,10 @@
         ],
         "description": "kaos/sinema/kamera.HAREKETLER adı ya da {bas, son, ease}"
        },
+       "ease": {
+        "enum": ["inout", "lin", "in", "out"],
+        "description": "Faz-73: kamera eğrisi (Shorts son çekimi 'lin': hareket son kareye dek sürer)"
+       },
        "guc": {
         "type": "number"
        },

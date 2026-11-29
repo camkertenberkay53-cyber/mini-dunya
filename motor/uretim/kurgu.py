@@ -70,8 +70,9 @@ def _doldur(x: np.ndarray, n: int) -> np.ndarray:
     return y[:n]
 
 
-def _eylem_sesleri(alt: np.ndarray, plan: dict, ks: dict, amac: dict) -> None:
-    """Çekimdeki karakterlerin animasyon eylemlerine göre kayıt sesleri; tohumlu (aynı plan → aynı ses)."""
+def _eylem_sesleri(alt: np.ndarray, plan: dict, ks: dict, amac: dict, sinematik: bool = False) -> None:
+    """Çekimdeki karakterlerin animasyon eylemlerine göre kayıt sesleri; tohumlu (aynı plan → aynı ses).
+    Faz-73: sinematik (savaş/tarih belgeseli) finalinde kuş cıvıltısı yok — kapanışı düşük frekanslı rüzgâr ambiyansı taşır."""
     import glob
     an = veri.kural("animasyon")["animasyonlar"]
     rng = np.random.default_rng(int(plan.get("tohum", 1)))
@@ -95,7 +96,7 @@ def _eylem_sesleri(alt: np.ndarray, plan: dict, ks: dict, amac: dict) -> None:
                 alt[b:b + len(parca)] += parca * kural["duzey"] * float(rng.uniform(0.7, 1.0))
                 t += kural["aralik_sn"] * float(rng.uniform(0.7, 1.4))
         kus = ks.get("kus")
-        if kus and amac.get(c["cumleler"][0]) in kus.get("amaclar", []):
+        if kus and amac.get(c["cumleler"][0]) in kus.get("amaclar", []) and not (sinematik and amac.get(c["cumleler"][0]) == "final"):
             x = _kayit(kus["dosya"])
             if x is not None:
                 t = bas + 0.3
@@ -148,7 +149,7 @@ def _ses_karisimi(plan: dict, senaryo: dict, sureler: dict, cikti: Path, sinemat
         alt += sentez("ruzgar", toplam, 7)[:n] * k["ruzgar_duzeyi"]
     amac = {c["id"]: c.get("amac") for c in senaryo["cumleler"]}
     if ks.get("acik"):
-        _eylem_sesleri(alt, plan, ks, amac)
+        _eylem_sesleri(alt, plan, ks, amac, sinematik)
     for z in cz:
         if amac.get(z["cumle"]) in k["davul_amaclari"]:
             b, s = int(z["goruntu_bas_sn"] * SR), z["goruntu_son_sn"] - z["goruntu_bas_sn"]

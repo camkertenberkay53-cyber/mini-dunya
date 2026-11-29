@@ -300,27 +300,30 @@ class Secici:
         self.kullanilan: list[str] = []
         self.son: dict[str, str] = {}
 
-    def _sec(self, adaylar: list[dict], anahtar: str, grup: str, sure: float | None = None) -> dict | None:
-        adaylar = [a for a in adaylar if a.get("gecerli")]
+    def _sec(self, adaylar: list[dict], anahtar: str, grup: str, sure: float | None = None,
+             haric: tuple = (), tercih: tuple = ()) -> dict | None:
+        adaylar = [a for a in adaylar if a.get("gecerli") and not (set(kelimeler(a["ad"])) & set(haric))]
         if not adaylar:
             return None
         yeni = [a for a in adaylar if a["yol"] not in self.kullanilan] or \
                [a for a in adaylar if a["yol"] != self.son.get(grup)] or adaylar
         def ol(a):
             uyum = abs((a.get("sure_sn") or 0) - sure) if sure else 0.0
-            return (self.dis_kullanim.get(a["yol"], 0), -float(a.get("guven", 1.0)), round(uyum, 1), a["yol"])
+            t = 0 if not tercih or set(kelimeler(a["ad"])) & set(tercih) else 1   # Faz-73: tercih edilen ton önce
+            return (t, self.dis_kullanim.get(a["yol"], 0), -float(a.get("guven", 1.0)), round(uyum, 1), a["yol"])
         yeni.sort(key=ol)
-        en_az = ol(yeni[0])[:2]
-        kume = [a for a in yeni if ol(a)[:2] == en_az]
+        en_az = ol(yeni[0])[:3]
+        kume = [a for a in yeni if ol(a)[:3] == en_az]
         i = int(hashlib.sha1(f"{self.uretim}|{anahtar}".encode()).hexdigest(), 16) % len(kume)
         s = kume[i]
         self.kullanilan.append(s["yol"])
         self.son[grup] = s["yol"]
         return s
 
-    def ses(self, kategori: str, anahtar: str, sure: float | None = None) -> dict | None:
+    def ses(self, kategori: str, anahtar: str, sure: float | None = None, haric: tuple = (),
+            tercih: tuple = ()) -> dict | None:
         return self._sec([x for x in self.indeks.get("sesler") or [] if x.get("kategori") == kategori],
-                         anahtar, "ses:" + kategori, sure)
+                         anahtar, "ses:" + kategori, sure, haric, tercih)
 
     def overlay(self, kategoriler: tuple, anahtar: str) -> dict | None:
         return self._sec([x for x in self.indeks.get("overlays") or [] if x.get("kategori") in kategoriler],

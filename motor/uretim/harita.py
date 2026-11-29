@@ -6,6 +6,9 @@ evreler) senaryonun 'harita' niyetli cümlesine animasyonlu harita çekimi üret
   yerine kayar; 'durum: dagildi' birlik solar ve üstü çizilir.
 - Oklar: saldırı (dolu), geri çekilme/kaçış (kesikli); çekim boyunca uçtan uca çizilerek ilerler.
 - Kamera: evrenin odak noktasına yavaş yaklaşma (çekim sonunda sinematik sahneye geçişe hazır).
+- Etiketler (Faz-73): birlik ve tepe adları evrenin son dizilişine göre bir kez yerleştirilir (aday konumlar: kutunun
+  altı/üstü/yanları, artan boşlukla); başka bir kutunun, okun, etiketin, sabit yer adının ya da görünür alan dışının
+  üstüne binmeyen ilk/en iyi aday seçilir. Etiket birlikle birlikte kayar (titreşmez), oklardan sonra çizilir.
 - Ölçek temsilîdir (km ızgarası şematik): kaynakta verilen diziliş ve hareket yönleri gösterilir, uydurulmaz.
 
 Çıktı: plan çözünürlüğünde (1080x1920, 30 fps) H.264 mp4. CPU; ~0,1 sn/kare.
@@ -24,6 +27,21 @@ FONT_I = "/usr/share/fonts/truetype/dejavu/DejaVuSerif-Italic.ttf"
 FONT_N = "/usr/share/fonts/truetype/dejavu/DejaVuSerif.ttf"
 YATAY_TUVAL = 1.5   # Faz-62c: 16:9 haritanın çizim tuvali çarpanı
 S = 2   # iç çizim çarpanı (kenar yumuşatma için 2x çizilip küçültülür)
+ETIKET_BOY = 24
+ETIKET_BOSLUK = 12   # kutu kenarı ile etiket arasındaki en az boşluk (1x piksel)
+_OLCUM = ImageDraw.Draw(Image.new("RGBA", (8, 8)))
+
+
+def _kesisim(a, b) -> float:
+    w = min(a[2], b[2]) - max(a[0], b[0])
+    h = min(a[3], b[3]) - max(a[1], b[1])
+    return w * h if w > 0 and h > 0 else 0.0
+
+
+def _nokta_kutu_uzaklik(p, r) -> float:
+    dx = max(r[0] - p[0], 0, p[0] - r[2])
+    dy = max(r[1] - p[1], 0, p[1] - r[3])
+    return math.hypot(dx, dy)
 
 
 def _goruntu(a: np.ndarray) -> Image.Image:
@@ -61,6 +79,9 @@ class Harita:
             self.olcek = olcek
             self.x0 = (self.W - self.alan[0] * olcek) / 2
             self.y0 = bas + ((son - bas) - self.alan[1] * olcek) / 2
+        self._sabit_engeller: list[tuple] = []   # taban üzerindeki yazı/işaretlerin kutuları (etiketler kaçınır)
+        self._kayit = False
+        self._yerlesim: dict = {}
         self.taban = self._taban()
 
     def p(self, xy) -> tuple[float, float]:
@@ -96,6 +117,7 @@ class Harita:
         renk *= np.clip(0.72 + kk[..., None] * 3.2, 0, 1)
         im = _goruntu(np.clip(renk, 0, 255).astype(np.uint8))
         d = ImageDraw.Draw(im, "RGBA")
+        self._kayit = True
         # dereler / nehirler, yollar
         for s in self.v.get("arazi", {}).get("dereler", []):
             pts = [self.p(q) for q in s["noktalar"]]
@@ -106,12 +128,11 @@ class Harita:
             pts = [self.p(q) for q in s["noktalar"]]
             for i in range(len(pts) - 1):
                 self._kesikli(d, pts[i], pts[i + 1], (120, 92, 60, 200), 3 * S, 14 * S)
-        for t in self.v.get("arazi", {}).get("tepeler", []):
-            if t.get("ad"):
-                self._yazi(d, self.p(t["merkez"]), t["ad"], 28, (92, 68, 44, 255), FONT_I, ofset=(0, -t["yaricap_km"] * self.olcek * 0.35))
+        # tepe adları tabana çizilmez: evreye göre birlik etiketleriyle birlikte yerleştirilir (Faz-73)
         for y in self.v.get("arazi", {}).get("yerler", []):
             px, py = self.p(y["konum"])
             d.ellipse([px - 7 * S, py - 7 * S, px + 7 * S, py + 7 * S], fill=(70, 50, 34, 255))
+            self._sabit_engeller.append((px - 7 * S, py - 7 * S, px + 7 * S, py + 7 * S))
             self._yazi(d, (px, py), y["ad"], 30, (60, 42, 28, 255), FONT, ofset=(0, 26 * S))
         # şematik km ızgarası (tüm tuval)
         for i in range(-3, int(self.alan[0]) + 4):
@@ -124,12 +145,21 @@ class Harita:
         nx, ny = self.W - 80 * S, self.H * 0.2
         d.polygon([(nx, ny - 40 * S), (nx - 16 * S, ny + 14 * S), (nx, ny + 4 * S), (nx + 16 * S, ny + 14 * S)], fill=(70, 50, 34, 230))
         self._yazi(d, (nx, ny + 34 * S), "K", 30, (70, 50, 34, 255), FONT)
+        self._sabit_engeller.append((nx - 20 * S, ny - 40 * S, nx + 20 * S, ny + 50 * S))
+        self._kayit = False
         return im
 
     # ---------------------------------------------------------------- çizim yardımcıları
+    def metin_kutusu(self, xy, metin, boy, font=FONT) -> tuple:
+        """Yazının (gölge kenarı dahil) piksel kutusu, merkez xy."""
+        f = ImageFont.truetype(font, int(boy * S))
+        return _OLCUM.textbbox(xy, metin, font=f, anchor="mm", stroke_width=3 * S)
+
     def _yazi(self, d, xy, metin, boy, renk, font=FONT, ofset=(0, 0), golge=True):
         f = ImageFont.truetype(font, int(boy * S))
         x, y = xy[0] + ofset[0], xy[1] + ofset[1]
+        if self._kayit:
+            self._sabit_engeller.append(self.metin_kutusu((x, y), metin, boy, font))
         if golge:
             d.text((x, y), metin, font=f, fill=(240, 230, 205, 170), anchor="mm", stroke_width=3 * S, stroke_fill=(240, 230, 205, 150))
         d.text((x, y), metin, font=f, fill=renk, anchor="mm")
@@ -146,9 +176,19 @@ class Harita:
         r = self.v["taraflar"][taraf]["renk"]
         return (int(r[0] * 255), int(r[1] * 255), int(r[2] * 255), a)
 
-    def birlik(self, d, b, konum, gorunur=1.0):
+    def kutu_boyu(self, b) -> tuple[float, float]:
+        return 104 * S * b.get("buyukluk", 1.0), 56 * S * b.get("buyukluk", 1.0)
+
+    def birlik_kutusu(self, b, konum) -> tuple:
+        """Simge kutusu (karargâh bayrağı ve cephe noktası dahil)."""
         px, py = self.p(konum)
-        w, h = 104 * S * b.get("buyukluk", 1.0), 56 * S * b.get("buyukluk", 1.0)
+        w, h = self.kutu_boyu(b)
+        ust = 24 * S if b.get("tur") == "karargah" else 8 * S
+        return (px - w / 2 - 4 * S, py - h / 2 - ust, px + w / 2 + 4 * S, py + h / 2 + 8 * S)
+
+    def birlik(self, d, b, konum, gorunur=1.0, etiket=True):
+        px, py = self.p(konum)
+        w, h = self.kutu_boyu(b)
         a = int(255 * gorunur)
         dolgu = self._renk(b["taraf"], int(215 * gorunur))
         kenar = (40, 28, 20, a)
@@ -172,8 +212,101 @@ class Harita:
         d.ellipse([cx - 6 * S, cy - 6 * S, cx + 6 * S, cy + 6 * S], fill=kenar)
         if b.get("dagildi") and gorunur < 1.0:
             d.line([(px - w * 0.7, py - h * 0.9), (px + w * 0.7, py + h * 0.9)], fill=(140, 20, 16, int(255 * (1 - gorunur) + 120)), width=6 * S)
-        if b.get("ad"):
-            self._yazi(d, (px, py + h / 2 + 24 * S), b["ad"], 24, (40, 28, 20, a), FONT)
+        if b.get("ad") and etiket:   # eski yerleşim (yalnız doğrudan çağrılarda); kare() etiket_yerlesimi kullanır
+            self._yazi(d, (px, py + h / 2 + 24 * S), b["ad"], ETIKET_BOY, (40, 28, 20, a), FONT)
+
+    def ok_noktalari(self, o) -> tuple[list, float]:
+        """Okun tam gövdesi (piksel noktaları) ve gövde yarıçapı (kenar çizgisi dahil)."""
+        gen = 22 * S if o.get("tur", "saldiri") == "saldiri" else 12 * S
+        return _catmull([self.p(q) for q in o["yol"]], 24), gen / 2 + 4 * S
+
+    def gorunur_alan(self, evre) -> tuple:
+        """Son karedeki görünür harita alanı (kamera yaklaşması), başlık bandı ve lejant bandı hariç."""
+        z = 1.10
+        odak = self.p(evre.get("odak_km", [self.alan[0] / 2, self.alan[1] / 2]))
+        cx = self.W / 2 + (odak[0] - self.W / 2) * 0.35
+        cy = self.H / 2 + (odak[1] - self.H / 2) * 0.35
+        w, hh = self.W / z, self.H / z
+        x0 = min(max(cx - w / 2, 0), self.W - w)
+        y0 = min(max(cy - hh / 2, 0), self.H - hh)
+        return (x0 + 8 * S, y0 + hh * 0.18, x0 + w - 8 * S, y0 + hh * 0.85)
+
+    def etiket_yerlesimi(self, evre: dict) -> dict:
+        """Evrenin son dizilişine göre etiket yerleşimi: {'birlik': {id: (dx, dy)}, 'tepe': [(xy, ad)], 'kutular': [...]}.
+        Aday sırası: alt, üst, alt-uzak, üst-uzak, sağ, sol, alt-sağ, alt-sol, üst-sağ, üst-sol. Puan: başka kutu, ok
+        gövdesi, yerleşmiş etiket ve sabit yazı ile çakışma + görünür alan dışı; ilk sıfır puanlı aday alınır, yoksa en
+        düşük puanlı. Belirlenimci (aynı evre → aynı yerleşim)."""
+        anahtar = evre.get("id")
+        if anahtar in self._yerlesim:
+            return self._yerlesim[anahtar]
+        birlikler = [b for b in evre.get("birlikler", [])]
+        kutular = {b["id"]: self.birlik_kutusu(b, b["konum"]) for b in birlikler}
+        oklar = [self.ok_noktalari(o) for o in evre.get("oklar", [])]
+        alan = self.gorunur_alan(evre)
+        yerlesen: list[tuple] = []
+        g = ETIKET_BOSLUK * S
+
+        def puan(r, kendi=None):
+            p = 0.0
+            ra = max(1.0, (r[2] - r[0]) * (r[3] - r[1]))
+            for k, kb in kutular.items():
+                if k != kendi:
+                    p += 10 * _kesisim(r, kb) / ra
+                elif _kesisim(r, kb) > 0:
+                    p += 10 * _kesisim(r, kb) / ra
+            for nokta, yar in oklar:
+                p += 3 * sum(1 for q in nokta if _nokta_kutu_uzaklik(q, r) < yar) / max(1, len(nokta)) * 4
+                uc = nokta[-1]
+                if _nokta_kutu_uzaklik(uc, r) < yar * 3.2:   # ok başı daha geniş
+                    p += 3
+            for e in yerlesen:
+                p += 10 * _kesisim(r, e) / ra
+            for e in self._sabit_engeller:
+                p += 5 * _kesisim(r, e) / ra
+            disari = ra - _kesisim(r, alan)
+            p += 20 * disari / ra
+            return p
+
+        def yerlestir(merkez, metin, boy, font, adaylar, kendi=None):
+            en, en_p = None, None
+            for i, (dx, dy) in enumerate(adaylar):
+                r = self.metin_kutusu((merkez[0] + dx, merkez[1] + dy), metin, boy, font)
+                p = puan(r, kendi) + 0.001 * i
+                if en_p is None or p < en_p:
+                    en, en_p = ((dx, dy), r), p
+                if p < 0.01:
+                    break
+            yerlesen.append(en[1])
+            return en[0], en[1], en_p
+
+        sonuc = {"birlik": {}, "tepe": [], "kutular": {}, "puan": {}}
+        for b in sorted((b for b in birlikler if b.get("ad")), key=lambda b: (self.p(b["konum"])[1], b["id"])):
+            px, py = self.p(b["konum"])
+            kb = kutular[b["id"]]
+            tw, th = (lambda r: (r[2] - r[0], r[3] - r[1]))(self.metin_kutusu((0, 0), b["ad"], ETIKET_BOY))
+            alt_, ust_ = kb[3] - py + g + th / 2, py - kb[1] + g + th / 2
+            yan = (kb[2] - kb[0]) / 2 + g + tw / 2
+            adaylar = [(0, alt_), (0, -ust_), (0, alt_ + th + g), (0, -ust_ - th - g), (yan, 0), (-yan, 0),
+                       (yan * 0.75, alt_), (-yan * 0.75, alt_), (yan * 0.75, -ust_), (-yan * 0.75, -ust_),
+                       (0, alt_ + 2 * (th + g)), (0, -ust_ - 2 * (th + g))]
+            ofs, r, p = yerlestir((px, py), b["ad"], ETIKET_BOY, FONT, adaylar, b["id"])
+            sonuc["birlik"][b["id"]] = ofs
+            sonuc["kutular"][b["id"]] = r
+            sonuc["puan"][b["id"]] = round(p, 3)
+        for t in self.v.get("arazi", {}).get("tepeler", []):
+            if not t.get("ad"):
+                continue
+            c = self.p(t["merkez"])
+            rr = t["yaricap_km"] * self.olcek
+            adaylar = [(0, -rr * 0.35)] + [(rr * fx, rr * fy) for k in (0.45, 0.7, 0.95)
+                                          for fx, fy in ((0, k), (-k, 0), (k, 0), (0, -k), (-k, -k * 0.7),
+                                                         (k, -k * 0.7), (-k, k * 0.7), (k, k * 0.7))]
+            ofs, r, p = yerlestir(c, t["ad"], 28, FONT_I, adaylar)
+            sonuc["tepe"].append(((c[0] + ofs[0], c[1] + ofs[1]), t["ad"]))
+            sonuc["kutular"]["tepe:" + t["ad"]] = r
+            sonuc["puan"]["tepe:" + t["ad"]] = round(p, 3)
+        self._yerlesim[anahtar] = sonuc
+        return sonuc
 
     def ok(self, d, o, ilerleme):
         pts = [self.p(q) for q in o["yol"]]
@@ -258,6 +391,8 @@ def kare(h: Harita, evre: dict, onceki: dict | None, u: float, baslik: str | Non
     d = ImageDraw.Draw(im, "RGBA")
     eski = {b["id"]: b for b in (onceki or {}).get("birlikler", [])}
     hareket = _yumusak((u - 0.05) / 0.55)
+    yer = h.etiket_yerlesimi(evre)
+    etiketler = []
     for b in evre["birlikler"]:
         e = eski.get(b["id"])
         k0 = e["konum"] if e else b["konum"]
@@ -267,10 +402,18 @@ def kare(h: Harita, evre: dict, onceki: dict | None, u: float, baslik: str | Non
             gor = 1.0 - 0.65 * _yumusak((u - 0.45) / 0.4)
         elif not e and onceki is not None:
             gor = _yumusak(u / 0.25)
-        h.birlik(d, b, konum, gor)
+        h.birlik(d, b, konum, gor, etiket=False)
+        if b.get("ad") and b["id"] in yer["birlik"]:
+            px, py = h.p(konum)
+            dx, dy = yer["birlik"][b["id"]]
+            etiketler.append(((px + dx, py + dy), b["ad"], int(255 * gor)))
     for i, o in enumerate(evre.get("oklar", [])):
         bas = 0.12 + 0.1 * i
         h.ok(d, o, _yumusak((u - bas) / 0.55))
+    for xy, ad in yer["tepe"]:   # Faz-73: tepe ve birlik adları oklardan sonra, çakışmasız konumlarında
+        h._yazi(d, xy, ad, 28, (92, 68, 44, 255), FONT_I)
+    for xy, ad, a in etiketler:
+        h._yazi(d, xy, ad, ETIKET_BOY, (40, 28, 20, a), FONT)
     # kamera: evre odağına yavaş yaklaşma
     z = 1.0 + 0.10 * _yumusak(u)
     odak = h.p(evre.get("odak_km", [h.alan[0] / 2, h.alan[1] / 2]))
