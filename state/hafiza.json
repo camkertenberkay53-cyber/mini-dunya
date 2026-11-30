@@ -27,12 +27,12 @@
    "ozet": "Haritacılar süpürgelik çıkışındaki dev süpürge rüzgârını Bulut'un ağır düğme botlarıyla aştı ancak botlardaki mıknatıslı ataçlar yüzünden kapı menteşesine yapışıp kaldılar.",
    "video_id": "NBDUSR-J9AE",
    "ses": "gemini",
-   "izlenme": 1218,
+   "izlenme": 1222,
    "begeni": 4,
    "yorum": 1,
    "kuruldu": true,
-   "izleme_yuzdesi": 30.3,
-   "ort_sure_sn": 14,
+   "izleme_yuzdesi": 32.9,
+   "ort_sure_sn": 15,
    "abone_kazanci": 0,
    "paylasim": 0
   },
@@ -50,12 +50,12 @@
    "mekan": "zemin",
    "ana_karakter": "bulut",
    "final": "Harika, hem ipimizi kurtardık hem de halı zemin menteşeden çok daha yumuşakmış!",
-   "izlenme": 1217,
+   "izlenme": 1219,
    "begeni": 3,
    "yorum": 1,
    "kuruldu": true,
-   "izleme_yuzdesi": 85.2,
-   "ort_sure_sn": 32,
+   "izleme_yuzdesi": 84.1,
+   "ort_sure_sn": 31,
    "abone_kazanci": 1,
    "paylasim": 0
   },
@@ -73,12 +73,12 @@
    "mekan": "tezgah",
    "ana_karakter": "tuna",
    "final": "Haritaya not: Tezgâh Ovası lezzetli ama son derece yapışkan.",
-   "izlenme": 1128,
+   "izlenme": 1129,
    "begeni": 4,
    "yorum": 1,
    "kuruldu": true,
-   "izleme_yuzdesi": 33.0,
-   "ort_sure_sn": 13,
+   "izleme_yuzdesi": 44.0,
+   "ort_sure_sn": 18,
    "abone_kazanci": 0,
    "paylasim": 0
   },
@@ -96,10 +96,14 @@
    "mekan": "tezgah",
    "ana_karakter": "nil",
    "final": "Harita kurtuldu evet... ama artık çilek kokulu ve tam üç metre daha uzun görünüyor!",
-   "izlenme": 1214,
+   "izlenme": 1223,
    "begeni": 5,
    "yorum": 1,
-   "kuruldu": true
+   "kuruldu": true,
+   "izleme_yuzdesi": 45.5,
+   "ort_sure_sn": 18,
+   "abone_kazanci": 1,
+   "paylasim": 0
   },
   {
    "no": 5,
@@ -115,10 +119,14 @@
    "mekan": "tezgah",
    "ana_karakter": "pire",
    "final": "Hapşuuu! Şeker değil dev tuz kayasıymış, gözlerim yandı!",
-   "izlenme": 1259,
+   "izlenme": 1273,
    "begeni": 4,
    "yorum": 1,
-   "kuruldu": true
+   "kuruldu": true,
+   "izleme_yuzdesi": 48.4,
+   "ort_sure_sn": 17,
+   "abone_kazanci": 0,
+   "paylasim": 1
   },
   {
    "no": 6,
@@ -134,10 +142,14 @@
    "mekan": "tezgah",
    "ana_karakter": "bulut",
    "final": "Haritaya not düş: Çatal fırlatıcı harika çalışıyor, ama freni yok!",
-   "izlenme": 1166,
+   "izlenme": 1205,
    "begeni": 5,
    "yorum": 1,
-   "kuruldu": true
+   "kuruldu": true,
+   "izleme_yuzdesi": 59.5,
+   "ort_sure_sn": 24,
+   "abone_kazanci": 0,
+   "paylasim": 0
   },
   {
    "no": 7,
@@ -153,10 +165,14 @@
    "mekan": "lavabo",
    "ana_karakter": "nil",
    "final": "Haritaya not yazın: Tatlı kayalıklara en köpüklü iniş yapıldı!",
-   "izlenme": 1154,
+   "izlenme": 1196,
    "begeni": 4,
    "yorum": 1,
-   "kuruldu": true
+   "kuruldu": true,
+   "izleme_yuzdesi": 36.6,
+   "ort_sure_sn": 15,
+   "abone_kazanci": 0,
+   "paylasim": 0
   },
   {
    "no": 8,
@@ -192,10 +208,14 @@
    "mekan": "lavabo",
    "ana_karakter": "pire",
    "final": "Fırça kılından seken bilye tam şapkamın içine gol oldu!",
-   "izlenme": 1326,
+   "izlenme": 1408,
    "begeni": 3,
    "yorum": 1,
-   "kuruldu": true
+   "kuruldu": true,
+   "izleme_yuzdesi": 44.2,
+   "ort_sure_sn": 16,
+   "abone_kazanci": 2,
+   "paylasim": 0
   },
   {
    "no": 10,
@@ -212,9 +232,13 @@
    "ana_karakter": "nil",
    "final": "Harita harika ama bir dakika... Başımın üzerine tam bir sabun köpüğü düştü, şapkam oldu!",
    "kuruldu": true,
-   "izlenme": 4,
+   "izlenme": 8,
    "begeni": 0,
-   "yorum": 1
+   "yorum": 1,
+   "izleme_yuzdesi": 36.1,
+   "ort_sure_sn": 17,
+   "abone_kazanci": 0,
+   "paylasim": 0
   },
   {
    "no": 11,
@@ -242,10 +266,14 @@
    "mekan": "lavabo",
    "ana_karakter": "bulut",
    "final": "Harika! Peki ben neden hâlâ uçan dev bir sabun balonunun içindeyim?",
-   "izlenme": 1091,
-   "begeni": 7,
+   "izlenme": 1185,
+   "begeni": 6,
    "yorum": 2,
-   "kuruldu": true
+   "kuruldu": true,
+   "izleme_yuzdesi": 39.4,
+   "ort_sure_sn": 16,
+   "abone_kazanci": 1,
+   "paylasim": 0
   },
   {
    "no": 12,
@@ -274,9 +302,13 @@
    "ana_karakter": "tuna",
    "final": "Yarın o koli yığınına iniyoruz, maceraya hazır olun!",
    "kuruldu": true,
-   "izlenme": 466,
-   "begeni": 4,
-   "yorum": 2
+   "izlenme": 1118,
+   "begeni": 6,
+   "yorum": 1,
+   "izleme_yuzdesi": 41.1,
+   "ort_sure_sn": 21,
+   "abone_kazanci": 0,
+   "paylasim": 0
   },
   {
    "no": 13,
@@ -323,9 +355,13 @@
    "mekan": "tezgah",
    "ana_karakter": "nil",
    "final": "Harika! Ama umarım dönüş yolunda haritamızı sinekler yemez!",
-   "izlenme": 351,
-   "begeni": 3,
-   "yorum": 0
+   "izlenme": 916,
+   "begeni": 7,
+   "yorum": 0,
+   "izleme_yuzdesi": 33.0,
+   "ort_sure_sn": 14,
+   "abone_kazanci": 1,
+   "paylasim": 0
   },
   {
    "no": 14,
@@ -357,9 +393,13 @@
    "mekan": "buzdolabi",
    "ana_karakter": "bulut",
    "final": "Buzul Geçidi haritaya işlendi! Sıradaki macera bizi bekler!",
-   "izlenme": 0,
+   "izlenme": 2,
    "begeni": 0,
-   "yorum": 1
+   "yorum": 1,
+   "izleme_yuzdesi": 26.2,
+   "ort_sure_sn": 63,
+   "abone_kazanci": 0,
+   "paylasim": 0
   },
   {
    "no": 15,
@@ -495,9 +535,13 @@
    "mekan": "baharat",
    "ana_karakter": "tuna",
    "final": "Harika manzara! Şimdi tek sorun, bu kapağın altından bizi kim çıkaracak?",
-   "izlenme": 312,
-   "begeni": 3,
-   "yorum": 1
+   "izlenme": 1020,
+   "begeni": 5,
+   "yorum": 1,
+   "izleme_yuzdesi": 50.9,
+   "ort_sure_sn": 23,
+   "abone_kazanci": 0,
+   "paylasim": 0
   },
   {
    "no": 17,
@@ -547,9 +591,13 @@
    "mekan": "zemin",
    "ana_karakter": "tuna",
    "final": "Anadolu'da artık Osmanlı'nın sözü geçecek. Haritacılar, ileri!",
-   "izlenme": 2,
-   "begeni": 0,
-   "yorum": 1
+   "izlenme": 717,
+   "begeni": 7,
+   "yorum": 1,
+   "izleme_yuzdesi": 48.8,
+   "ort_sure_sn": 22,
+   "abone_kazanci": 1,
+   "paylasim": 0
   },
   {
    "no": 18,
@@ -598,7 +646,14 @@
    "fikir": null,
    "mekan": "zemin",
    "ana_karakter": "tuna",
-   "final": "Bugünden sonra Anadolu'da Osmanlı'nın sözü geçecek. Haritacılar, ileri!"
+   "final": "Bugünden sonra Anadolu'da Osmanlı'nın sözü geçecek. Haritacılar, ileri!",
+   "izleme_yuzdesi": 43.3,
+   "ort_sure_sn": 24,
+   "abone_kazanci": 0,
+   "paylasim": 0,
+   "izlenme": 6,
+   "begeni": 0,
+   "yorum": 0
   }
  ],
  "acik_meseleler": [
@@ -607,11 +662,11 @@
   "Gazoz kapağının altından çıkış yolu açmak"
  ],
  "en_cok_izlenen": [
-  "Menteşe Çıkmazı (1217 izlenme, izleme %85.2, +1 abone; kategori problem cozme, mekân zemin, odak bulut): Menteşede yapışıp kalan ekip, Bulut'un mancınığı kapı koluna takılınca Pire'nin kapı koluna zıplamasıyla kapıyı açıp ipi kurtardı.",
-  "Sabun Kaydırağı Yarışı (1326 izlenme; kategori yaris, mekân lavabo, odak pire): Pire, lavabo giderine kayan mavi bilyeyi düğme kayaklarıyla kurtarmaya çalışırken fırçaya çarptı ama bilyeyi şapkasıyla yakaladı.",
-  "Şeker Küpü Kayalıkları (1259 izlenme; kategori dogal guc, mekân tezgah, odak pire): Pire ve Bulut, Şeker Küpü Kayalıkları'na ulaşmak için ekmek kırıntısı çölünü aşmaya çalıştı ancak şeker sanıp tırmandıkları tepe dev bir tuz kayası çıktı.",
-  "Sünger Ormanı Kurtarması (1214 izlenme; kategori kurtarma, mekân tezgah, odak nil): Nil bulaşık süngerinin altındaki haritasını kurtarmak isterken Pire'nin kaşık kaldıracı reçel dalgası yarattı; harita kurtuldu ama reçele bulandı.",
-  "Çatal Mancınık Testi (1166 izlenme; kategori mucit ani, mekân tezgah, odak bulut): Bulut tezgâhtaki dev bir çatalı mancınığa dönüştürür. Tuna sabırsızlanıp zembereği çalıştırınca ikili peçete dağına savrulur."
+  "Menteşe Çıkmazı (1219 izlenme, izleme %84.1, +1 abone; kategori problem cozme, mekân zemin, odak bulut): Menteşede yapışıp kalan ekip, Bulut'un mancınığı kapı koluna takılınca Pire'nin kapı koluna zıplamasıyla kapıyı açıp ipi kurtardı.",
+  "Sabun Kaydırağı Yarışı (1408 izlenme, izleme %44.2, +2 abone; kategori yaris, mekân lavabo, odak pire): Pire, lavabo giderine kayan mavi bilyeyi düğme kayaklarıyla kurtarmaya çalışırken fırçaya çarptı ama bilyeyi şapkasıyla yakaladı.",
+  "Sünger Ormanı Kurtarması (1223 izlenme, izleme %45.5, +1 abone; kategori kurtarma, mekân tezgah, odak nil): Nil bulaşık süngerinin altındaki haritasını kurtarmak isterken Pire'nin kaşık kaldıracı reçel dalgası yarattı; harita kurtuldu ama reçele bulandı.",
+  "Köpük Gölü Kurtarması (1185 izlenme, izleme %39.4, +1 abone; kategori kurtarma, mekân lavabo, odak bulut): Bulut'un köpükle gidere kayan vida anahtarını Tuna'nın yardımı ve ataş kancasıyla kurtardılar; çekilen kanca lavabo tıpasını açınca tüm su boşaldı ama Bulut dev bir sabun balonunun içinde havada kaldı.",
+  "Çatal Mancınık Testi (1205 izlenme, izleme %59.5; kategori mucit ani, mekân tezgah, odak bulut): Bulut tezgâhtaki dev bir çatalı mancınığa dönüştürür. Tuna sabırsızlanıp zembereği çalıştırınca ikili peçete dağına savrulur."
  ],
  "yapilan": {
   "2026-11-20": [
@@ -671,9 +726,13 @@
    "slot": "sabah",
    "baslik": "Exploring Countertop Plains",
    "video_id": "XfDx0t4RXzc",
-   "izlenme": 1,
+   "izlenme": 2,
    "begeni": 0,
-   "yorum": 0
+   "yorum": 0,
+   "izleme_yuzdesi": 9.3,
+   "ort_sure_sn": 4,
+   "abone_kazanci": 0,
+   "paylasim": 0
   },
   {
    "no": 4,
@@ -681,10 +740,14 @@
    "slot": "oglen",
    "baslik": "Sponge Mountain Mission",
    "video_id": "g1FlC-ZbV78",
-   "izlenme": 2,
+   "izlenme": 4,
    "begeni": 0,
    "yorum": 1,
-   "kuruldu": true
+   "kuruldu": true,
+   "izleme_yuzdesi": 39.2,
+   "ort_sure_sn": 16,
+   "abone_kazanci": 0,
+   "paylasim": 0
   },
   {
    "no": 5,
@@ -692,10 +755,14 @@
    "slot": "aksam",
    "baslik": "Sugar Cube Cliffs",
    "video_id": "wsPRpSSbOfc",
-   "izlenme": 1,
+   "izlenme": 2,
    "begeni": 0,
    "yorum": 1,
-   "kuruldu": true
+   "kuruldu": true,
+   "izleme_yuzdesi": 11.1,
+   "ort_sure_sn": 4,
+   "abone_kazanci": 0,
+   "paylasim": 0
   },
   {
    "no": 7,
@@ -703,10 +770,14 @@
    "slot": "sabah",
    "baslik": "Sink Lake Foam Raft",
    "video_id": "Qe4bBKwH3Yw",
-   "izlenme": 0,
+   "izlenme": 2,
    "begeni": 0,
    "yorum": 1,
-   "kuruldu": true
+   "kuruldu": true,
+   "izleme_yuzdesi": 37.3,
+   "ort_sure_sn": 11,
+   "abone_kazanci": 0,
+   "paylasim": 0
   },
   {
    "no": 8,
@@ -717,7 +788,11 @@
    "izlenme": 0,
    "begeni": 0,
    "yorum": 1,
-   "kuruldu": true
+   "kuruldu": true,
+   "izleme_yuzdesi": 0.0,
+   "ort_sure_sn": 0,
+   "abone_kazanci": 0,
+   "paylasim": 0
   },
   {
    "no": 9,
@@ -728,7 +803,11 @@
    "izlenme": 0,
    "begeni": 0,
    "yorum": 1,
-   "kuruldu": true
+   "kuruldu": true,
+   "izleme_yuzdesi": 0.0,
+   "ort_sure_sn": 0,
+   "abone_kazanci": 0,
+   "paylasim": 0
   },
   {
    "no": 10,
@@ -736,10 +815,14 @@
    "slot": "aksam",
    "baslik": "Mystery of Faucet Falls",
    "video_id": "8HFHWW1453M",
-   "izlenme": 1,
+   "izlenme": 3,
    "begeni": 0,
    "yorum": 1,
-   "kuruldu": true
+   "kuruldu": true,
+   "izleme_yuzdesi": 28.1,
+   "ort_sure_sn": 12,
+   "abone_kazanci": 0,
+   "paylasim": 0
   },
   {
    "no": 11,
@@ -757,7 +840,11 @@
    "izlenme": 0,
    "begeni": 0,
    "yorum": 1,
-   "kuruldu": true
+   "kuruldu": true,
+   "izleme_yuzdesi": 0.0,
+   "ort_sure_sn": 0,
+   "abone_kazanci": 0,
+   "paylasim": 0
   },
   {
    "no": 13,
@@ -1279,9 +1366,9 @@
   ]
  },
  "en_zayif": [
-  "Tezgâh Ovası Keşfi (1128 izlenme, izleme %33.0; kategori yeni bolge, mekân tezgah, odak tuna): Ekip Tezgâh Ovası'na adım attı. Tuna çilek reçeline saplandı ancak Pire'nin kürdan kaldıracı sayesinde şeker küplerine doğru fırlayarak kurtuldu.",
-  "Buzdolabından Büyük Kaçış (11 izlenme; kategori basarisiz plan, mekân tezgah, odak tuna): Ekip buz gibi buzdolabında mahsur kaldı, Benek dışarı kaçarak kapağın sensörünü çalıştırdı ve haritacılar son anda tezgâha kurtuldu.",
-  "Musluk Şelalesi Gizemi (4 izlenme; kategori gizem, mekân lavabo, odak nil): Ekip, damlayan musluğun yarattığı dalgaları atlatıp Pire'nin yüksek zıplayışı sayesinde musluğun arkasındaki gizli boru geçidine sığındı ve burayı haritaladı."
+  "Otlukbeli Savaşı 1473 (6 izlenme, izleme %43.3; kategori tarih, mekân zemin, odak tuna): ",
+  "Buzulun Gizli İzi (2 izlenme, izleme %26.2; kategori eski izler, mekân buzdolabi, odak bulut): Buzdolabında mahsur kalan ekip, Nil'in doğaçlama hava akımı taktiği ve Bulut'un kavanoz lastiği mancınığıyla fan kapağından tezgâha kaçtı; buzun içine kazınmış yüz yıllık bir haritacı oku buldular.",
+  "Zirvedeki Dev Kavanoz (1 izlenme; kategori devlerin gunu, mekân baharat, odak tuna): Ekip Baharat Rafı Zirvesi'nde harita çıkarırken dev elin kavanoz bırakmasıyla sıkıştı; kenardan kaçamayınca gazoz kapağını zırh yaparak korundular."
  ],
  "karakter_hafiza": {
   "tuna": [
@@ -1333,13 +1420,18 @@
  ],
  "son_yukleme": "2026-11-23T21:05:26.177779+03:00",
  "donusum_dersleri": {
-  "tarih": "2026-11-23",
-  "genel": 0.28,
+  "tarih": "2026-11-30",
+  "genel": 0.47,
   "iyi": [
-   "Menteşe Çıkmazı (odak bulut, problem cozme, final )"
+   "Sabun Kaydırağı Yarışı (odak pire, yaris, final )",
+   "Menteşe Çıkmazı (odak bulut, problem cozme, final )",
+   "Sünger Ormanı Kurtarması (odak nil, kurtarma, final )",
+   "Otlukbeli Savaşı 1473 (odak tuna, tarih, final )"
   ],
   "kotu": [
-   "Tezgâh Ovası Keşfi (odak tuna, yeni bolge, final )"
+   "Tezgâh Ovası Keşfi (odak tuna, yeni bolge, final )",
+   "Baharat Rafı Fırtınası (odak tuna, yeni bolge, final merak)",
+   "Zirvedeki Dev Kavanoz (odak tuna, devlerin gunu, final komik)"
   ]
  }
 }
