@@ -167,3 +167,83 @@ profiller:
     hareket_bulanikligi: true
     deklansor: 0.5
     isin_izleme: true
+
+# ------------------------------------------------------------------ Faz-76C: coğrafya / iklim / dönem çeşitliliği
+# motor.sahne3d.cesitlilik: her video tohumla (ya da senaryo ipucuyla) bir atmosfer profili seçer; aralıklar tohumla
+# örneklenir. Işık her profilde ters ışık kuralına uyar (güneş/ay aksiyonun gittiği yönde, kameraya karşı).
+cesitlilik:
+  profiller:
+    bozkir_safak:
+      aciklama: bozkırda şafak — altın tozlu pus
+      anahtar: {tur: gunes, yukseklik_derece: [4, 10], sapma_derece: [-8, 8], enerji: [6.5, 8.0], renk: [1.0, 0.66, 0.38]}
+      gok: {tur: gunduz, guc: 0.08, hava: 1.4, toz: 3.5, ozon: 1.0}
+      sis: {yogunluk: [0.003, 0.0045], renk: [0.98, 0.84, 0.64], anizotropi: 0.5}
+      pozlama_ev: -0.9
+      doku: {zemin: [bozkir_topragi], tas: [kale_tasi], ahsap: [koyu_ahsap]}
+      zemin_donusum: null
+      tas_renk: [1.0, 1.0, 1.0]
+      parcacik: {toz_renk: [0.68, 0.53, 0.36], yagis: null}
+      ruzgar_carpan: 1.0
+      sancak_paleti: [[0.55, 0.06, 0.04], [0.78, 0.56, 0.12], [0.12, 0.18, 0.42]]
+      ipucu: [bozkır, step, şafak, sabah, malazgirt, otlukbeli, anadolu, ova]
+    kusatma_firtina:
+      aciklama: kuşatmada fırtına — ıslak çamur, koyu bulut, yağmur
+      anahtar: {tur: gunes, yukseklik_derece: [12, 20], sapma_derece: [-6, 6], enerji: [2.6, 3.4], renk: [0.8, 0.83, 0.88]}
+      gok: {tur: gunduz, guc: 0.05, hava: 3.0, toz: 8.0, ozon: 2.0}
+      sis: {yogunluk: [0.006, 0.009], renk: [0.55, 0.58, 0.62], anizotropi: 0.35}
+      pozlama_ev: -0.5
+      doku: {zemin: [islak_camur, bozkir_topragi], tas: [kale_tasi], ahsap: [koyu_ahsap]}
+      zemin_donusum: islaklik
+      tas_renk: [0.78, 0.78, 0.8]
+      parcacik: {toz_renk: [0.32, 0.28, 0.24], yagis: yagmur}
+      ruzgar_carpan: 1.8
+      sancak_paleti: [[0.35, 0.05, 0.05], [0.18, 0.2, 0.24], [0.42, 0.32, 0.12]]
+      ipucu: [kuşatma, muhasara, fırtına, yağmur, sağanak, çamur]
+    kis_seferi:
+      aciklama: kış seferi — karlı zemin, soğuk mavi sis, kar yağışı
+      anahtar: {tur: gunes, yukseklik_derece: [6, 14], sapma_derece: [-8, 8], enerji: [3.2, 4.0], renk: [0.95, 0.92, 1.0]}
+      gok: {tur: gunduz, guc: 0.05, hava: 1.0, toz: 1.0, ozon: 3.0}
+      sis: {yogunluk: [0.004, 0.006], renk: [0.72, 0.8, 0.95], anizotropi: 0.4}
+      pozlama_ev: -1.5
+      doku: {zemin: [kar, bozkir_topragi], tas: [kale_tasi], ahsap: [koyu_ahsap]}
+      zemin_donusum: kar_ortusu
+      tas_renk: [0.92, 0.94, 1.0]
+      parcacik: {toz_renk: [0.9, 0.92, 0.98], yagis: kar}
+      ruzgar_carpan: 1.3
+      sancak_paleti: [[0.5, 0.04, 0.05], [0.1, 0.12, 0.3], [0.9, 0.88, 0.82]]
+      ipucu: [kış, kar, karlı, ocak, şubat, sarıkamış, buz, soğuk]
+    col_seferi:
+      aciklama: çöl seferi — kızıl ışık, kumtaşı
+      anahtar: {tur: gunes, yukseklik_derece: [5, 12], sapma_derece: [-8, 8], enerji: [7.0, 9.0], renk: [1.0, 0.46, 0.22]}
+      gok: {tur: gunduz, guc: 0.08, hava: 1.6, toz: 6.0, ozon: 0.6}
+      sis: {yogunluk: [0.003, 0.004], renk: [1.0, 0.62, 0.42], anizotropi: 0.55}
+      pozlama_ev: -1.0
+      doku: {zemin: [col_kumu, bozkir_topragi], tas: [kale_tasi], ahsap: [koyu_ahsap]}
+      zemin_donusum: null
+      tas_renk: [1.0, 0.8, 0.6]
+      parcacik: {toz_renk: [0.82, 0.55, 0.34], yagis: null}
+      ruzgar_carpan: 1.2
+      sancak_paleti: [[0.08, 0.32, 0.12], [0.85, 0.75, 0.55], [0.55, 0.08, 0.05]]
+      ipucu: [çöl, kum, mısır, ridaniye, mercidabık, arabistan, suriye, hicaz, kızıldeniz]
+    gece_baskini:
+      aciklama: gece baskını — ay ışığı ve meşaleler
+      anahtar: {tur: ay, yukseklik_derece: [16, 28], sapma_derece: [-8, 8], enerji: [0.35, 0.5], renk: [0.55, 0.66, 1.0]}
+      gok: {tur: gece, guc: 0.004, renk: [0.02, 0.03, 0.06]}
+      sis: {yogunluk: [0.004, 0.006], renk: [0.32, 0.4, 0.58], anizotropi: 0.45}
+      pozlama_ev: 0.3
+      doku: {zemin: [bozkir_topragi], tas: [kale_tasi], ahsap: [koyu_ahsap]}
+      zemin_donusum: null
+      tas_renk: [0.9, 0.92, 1.0]
+      parcacik: {toz_renk: [0.35, 0.33, 0.32], yagis: null}
+      ruzgar_carpan: 0.8
+      mesale: {oran: 0.3, enerji: 260.0, renk: [1.0, 0.5, 0.18]}
+      sancak_paleti: [[0.45, 0.05, 0.04], [0.12, 0.14, 0.2], [0.6, 0.45, 0.1]]
+      ipucu: [gece, baskın, karanlık, ay ışığı, şafaktan önce, gece yarısı]
+  at_tuy_renkleri:        # Object Info → Random ile at başına seçilir (yağız, kır, doru, al)
+    yagiz: [0.022, 0.018, 0.016]
+    kir: [0.6, 0.6, 0.58]
+    doru: [0.3, 0.13, 0.055]
+    al: [0.55, 0.2, 0.07]
+  zirh_yipranma: [0.15, 0.75]   # Object Info → Random: zırh/metal pas-kir oranı
+  kumas_ton_kaymasi: 0.07       # Object Info → Random: pelerin/giysi ton kayması (± hue)
+  kumas_parlaklik: [0.75, 1.15]

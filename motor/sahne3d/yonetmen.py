@@ -155,18 +155,28 @@ def kalabalik_denetle(yer: list[dict]) -> list[str]:
 
 
 # ------------------------------------------------------------------ sahne tarifi
-def _set_isiklari(set_adi: str, s: dict) -> dict:
+def _set_isiklari(set_adi: str, s: dict, v: dict) -> dict:
+    """Anahtar ışık geometrisi + profil (v: cesitlilik.sahne_varyasyonu). Güneş/ay aksiyonun gittiği yönde (+Y),
+    kameraya karşı; yükseklik ve küçük sapma profilin tohumla örneklenmiş değerinden."""
+    an = v["anahtar"]
     if set_adi == "saray_salonu":
-        # yüksek pencerelerden giren güneş: +Y duvarındaki pencereler, ışık -Y ve aşağı (35°)
-        return {"anahtar": {"tur": "gunes_pencere", "yon": gunes_yonu(35.0, 6.0), "enerji": 10.0},
-                "dolgu": {"tur": "alan", "enerji": 0.9}, "mesale": {"adet": 4, "enerji": 1.2}}
-    e0, e1 = s["isik"]["gunes_yukseklik_derece"]
-    return {"anahtar": {"tur": "gunes", "yon": gunes_yonu(round((e0 + e1) / 2, 1)), "enerji": 7.0},
-            "dolgu": {"tur": "gok", "enerji": 1.0}}
+        # yüksek pencerelerden giren güneş/ay: +Y duvarındaki pencereler, ışık -Y ve aşağı (35°)
+        oran = min(1.3, max(0.3, an["enerji"] / 7.0))
+        return {"anahtar": {"tur": "pencere_" + an["tur"], "yon": gunes_yonu(35.0, 6.0), "enerji": round(10.0 * oran, 2),
+                            "renk": an["renk"]},
+                "dolgu": {"tur": "alan", "enerji": round(0.9 * max(0.5, oran), 2)},
+                "mesale": {"adet": 4, "enerji": 1.2 if an["tur"] != "ay" else 2.2}}
+    return {"anahtar": {"tur": an["tur"], "yon": gunes_yonu(an["yukseklik_derece"], an["sapma_derece"]),
+                        "enerji": an["enerji"], "renk": an["renk"]},
+            "dolgu": {"tur": "gok", "enerji": round(an["enerji"] * 0.14, 3)}}
 
 
 def sahne_tarifi(set_adi: str, aksiyon: str | None = None, sure_sn: float = 6.0, fps: int = 24,
-                 tohum: int = 76) -> dict:
+                 tohum: int = 76, profil: str | None = None, ipucu: str = "", gecmis: list | tuple = ()) -> dict:
+    """profil verilmezse cesitlilik.profil_sec(tohum, ipucu, gecmis) seçer (Faz-76C)."""
+    from motor.sahne3d import cesitlilik
+    profil = profil or cesitlilik.profil_sec(tohum, ipucu, gecmis)
+    cv = cesitlilik.sahne_varyasyonu(profil, tohum)
     k = ayar()
     if set_adi not in k["setler"]:
         raise ValueError(f"set '{set_adi}' tanımsız")
@@ -195,14 +205,17 @@ def sahne_tarifi(set_adi: str, aksiyon: str | None = None, sure_sn: float = 6.0,
     kes_kare = sorted(set(kes_kare))
     sinirlar = [1, *kes_kare, ol["toplam_kare"] + 1]
     turler = cekim_dizisi(len(sinirlar) - 1)
-    isiklar = _set_isiklari(set_adi, s)
+    isiklar = _set_isiklari(set_adi, s, cv)
     el = ky["el_kamerasi"]
     aw = k["anti_warband"]
     render = {"view_transform": k["motor"]["view_transform"], "look": k["motor"]["look"],
-              "pozlama_ev": {"saray_salonu": -0.3, "kale_surlari": -1.1}.get(set_adi, -0.9),
+              "pozlama_ev": (-0.3 + (0.5 if cv["anahtar"]["tur"] == "ay" else 0.0)) if set_adi == "saray_salonu"
+              else cv["pozlama_ev"],
               "motion_blur": True, "deklansor": 0.5}
-    atmosfer = {"hacim": s["atmosfer"]["hacim"], "hacim_yogunluk": s["atmosfer"]["yogunluk"],
-                "anizotropi": 0.45 if set_adi != "saray_salonu" else 0.7}
+    ic = set_adi == "saray_salonu"
+    atmosfer = {"hacim": s["atmosfer"]["hacim"],
+                "hacim_yogunluk": s["atmosfer"]["yogunluk"] if ic else cv["sis"]["yogunluk"],
+                "anizotropi": 0.7 if ic else cv["sis"]["anizotropi"], "renk": cv["sis"]["renk"]}
     cekimler = []
     for i, tur in enumerate(turler):
         ct = {**ky["cekim_turleri"][tur], **((s.get("kamera_ayar") or {}).get(tur) or {})}
@@ -232,10 +245,11 @@ def sahne_tarifi(set_adi: str, aksiyon: str | None = None, sure_sn: float = 6.0,
         c["hatalar"] = kurallar.cekim_denetle(c["denetim_tarifi"])
         cekimler.append(c)
     return {"surum": 1, "set": set_adi, "aksiyon": aksiyon, "sure_sn": sure_sn, "fps": fps, "tohum": tohum,
+            "cesitlilik": cv,
             "kamera_sinir": s.get("kamera_sinir"), "olaylar": ol, "ozne": {"tur": ak["ozne"], "hiz_m_sn": ak["hiz_m_sn"], "boy_m": ak["ozne_boy_m"]},
             "cekimler": cekimler, "isiklar": isiklar, "atmosfer": atmosfer, "render": render,
             "fizik": {"set": list(s["fizik"]), **k["fizik"]},
-            "hatalar": [f"çekim {c['no']}: {h}" for c in cekimler for h in c["hatalar"]]}
+            "hatalar": [f"çekim {c['no']}: {h}" for c in cekimler for h in c["hatalar"]] + cesitlilik.denetle(cv)}
 
 
 def anahtar_kareler(tarif: dict, n: int) -> list[int]:

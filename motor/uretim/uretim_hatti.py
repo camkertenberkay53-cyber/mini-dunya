@@ -104,6 +104,11 @@ def planla(klasor: Path, tohum: int = 7) -> dict:
     rapor["olcum"] = {k: v["olcum"] for k, v in den["cekimler"].items()}
     rapor["planlama_sn"] = round(time.time() - t0, 2)
     rapor["gecti"] = not any(rapor["hatalar"].values())
+    try:   # Faz-76C: savaş/kuşatma/saray çekimlerinin 3D sahne yönetmeni yönlendirmesi (planı değiştirmez)
+        from motor.sahne3d import yonlendirme
+        rapor["sahne3d"] = yonlendirme.yaz(klasor, plan, sen, konu)
+    except Exception as e:   # noqa: BLE001 — yönlendirme planlamayı düşürmez; rapora yazılır
+        rapor["uyarilar"].append(f"sahne3d yönlendirmesi kurulamadı: {type(e).__name__}: {str(e)[:120]}")
     (klasor / "cekim_plani.json").write_text(json.dumps(plan, ensure_ascii=False, indent=1))
     (klasor / "plan_raporu.json").write_text(json.dumps(rapor, ensure_ascii=False, indent=1))
     return rapor

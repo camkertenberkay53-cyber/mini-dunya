@@ -8,7 +8,7 @@ kabul edilir (`lisans` alanı yalnız bilgi amaçlı tutulabilir).
 ## Hızlı başlangıç
 
 ```bash
-python3 scripts/otomatik_varlik_indir.py            # Poly Haven 2K PBR (mud/stone_wall/wood) + açık GLB modeller
+python3 scripts/otomatik_varlik_indir.py            # Poly Haven 2K PBR (6 coğrafya rolü) + tarihî CC0 GLB paketi (Faz-76C)
 python3 -m motor.sahne3d.varlik_ekle ~/İndirilenler/sovalye.glb --kategori insan   # elle indirilen modeli ekle
 python3 -m motor.sahne3d.render_blender acik_arazi --kare 6                         # önizleme animatiği
 ```
