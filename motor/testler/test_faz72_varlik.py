@@ -166,7 +166,8 @@ def test_depodaki_klasorler_ve_hazir_lutlar():
         y = KOK / "motor/studyo/luts" / f"mini_dunya_{p}.cube"
         assert vk.lut_bilgisi(y)["boyut"] == 17 and vk._etiket(y.name, vk.LUT_PROFILLERI) == p
     ind = json.loads((KOK / "motor/studyo/varlik_indeksi.json").read_text())
-    assert ind["surum"] == vk.SURUM and {x["profil"] for x in ind["luts"]} == set(ge.PROFILLER)
+    # Faz-75: depoda üç Faz-75 profili (33³) de var; Faz-72 profilleri aynen korunur
+    assert ind["surum"] == vk.SURUM and {x["profil"] for x in ind["luts"]} == set(ge.PROFILLER) | set(ge.FAZ75_PROFILLER)
 
 
 # ================================================================== 2) seçim: tekrar, belirlenimcilik, kullanım

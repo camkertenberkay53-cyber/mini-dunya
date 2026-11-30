@@ -78,3 +78,17 @@ def senaryo_hatalari(s: dict, konu: dict) -> list[str]:
                 h.append(f"{c['id']}: '{d.get('ad', t)}' {k['ad']}'nin tarafı değildir (taraflar: "
                          f"{', '.join(taraf_adlari(k))}) — kaldır")
     return h
+
+
+TAKTIK_TURLERI = ("hilal", "kiskac", "kusatma")
+
+
+def taktik(k: dict | None) -> dict | None:
+    """Faz-75: muharebenin DOĞRULANMIŞ taktiği (hilal / kıskaç / kuşatma) ya da None. Künyede bulunmak taktiğin
+    doğrulandığı anlamına gelmez: 'dogrulandi: true', bilinen tür, kazanan taraf (künye taraflarından) ve kaynak şart."""
+    t = (k or {}).get("taktik")
+    if not isinstance(t, dict) or t.get("dogrulandi") is not True or t.get("tur") not in TAKTIK_TURLERI:
+        return None
+    if not str(t.get("kaynak") or "").strip() or t.get("kazanan") not in (k.get("taraflar") or []):
+        return None
+    return dict(t)

@@ -173,8 +173,14 @@ def test_anlatim_izi_sessizlik_yerlesim_ve_tek_normalizasyon(tmp_path):
 
 
 @ffmpeg_gerekli
-def test_kurgu_karisimi_yonetmenli(tmp_path):
+def test_kurgu_karisimi_yonetmenli(tmp_path, monkeypatch):
     from motor.uretim import kurgu
+    # Faz-75: hermetik — depodaki gerçek SFX kütüphanesinde 'break_hit' varsa Faz-72 kırılma darbesi Voice Director'ın
+    # dramatik sessizliğinin yerine geçer (tasarım gereği); bu test yerleşik davranışı boş kütüphaneyle sınar.
+    (tmp_path / "kutuphane").mkdir()
+    monkeypatch.setenv("VARLIK_KUTUPHANESI", str(tmp_path / "kutuphane"))
+    monkeypatch.setenv("VARLIK_INDEKSI", str(tmp_path / "kutuphane" / "varlik_indeksi.json"))
+    monkeypatch.setenv("VARLIK_KULLANIMI", str(tmp_path / "kullanim.json"))
     o = sy.yonet(_sen())
     sureler = {c["id"]: {"wav": _seg(tmp_path / f"{c['id']}.wav", 0.3, 1.2), "sure_sn": 1.2} for c in o["cumleler"]}
     z = sahne_bolucu.zaman_cizelgesi(o, sureler)

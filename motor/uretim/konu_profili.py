@@ -26,7 +26,7 @@ SURUM = "konu-profili-1"
 GUVEN = ("dogrulanmis", "tartismali")
 GORSEL_MOTORLARI = ("sinematik", "blender3d")   # Faz-67: sinematik = AI dönem görseli + harita (3D yok)
 HARITA_TURLERI = ("piyade", "suvari", "top", "karargah")
-OK_TURLERI = ("saldiri", "geri_cekilme", "kacis")
+OK_TURLERI = ("saldiri", "geri_cekilme", "kacis", "hilal", "kiskac", "kusatma")   # Faz-75: taktik yayları yalnız doğrulanmış künyede
 _UNVAN = {"sultan", "pasa", "pasha", "bey", "han", "khan", "sah", "shah", "mirza", "padisah", "hukumdar", "emir",
           "kral", "king", "kralice", "queen", "imparator", "emperor", "hakan", "kanuni", "vezir", "duke", "dukasi",
           "lord", "general", "komutan", "serasker", "beylerbeyi", "firavun", "pharaoh", "consul", "konsul", "caesar"}
@@ -328,7 +328,33 @@ def _ilerlet(birlikler: list[dict], taraflar: list[dict], km: float) -> list[dic
             if b["tur"] != "karargah" and b["taraf"] in yon else dict(b) for b in birlikler]
 
 
-def harita_kur(yer: str, tarih: dict, taraflar: list[dict], sonuc: dict, kart_ids: list[str]) -> dict:
+def taktik_oklari(birlikler: list[dict], kazanan: str, kaybeden: str, tur: str) -> list[dict]:
+    """Faz-75: DOĞRULANMIŞ kuşatma taktiğinin (hilal / kıskaç) kanat yayları — yalnız evredeki gerçek birlik
+    konumlarından: kazananın kanat birlikleri kaybedenin cephe kanatlarının dışından dolanıp arkasına (karargâhına)
+    yönelir. Konum uydurulmaz; gereken birlik yoksa yay da yoktur."""
+    kz = [b for b in birlikler if b["taraf"] == kazanan and b.get("tur") != "karargah"]
+    kb = [b for b in birlikler if b["taraf"] == kaybeden and b.get("tur") != "karargah"]
+    kb_kar = next((b for b in birlikler if b["taraf"] == kaybeden and b.get("tur") == "karargah"), None)
+    if len(kz) < 2 or not kb:
+        return []
+    sol, sag = min(kz, key=lambda b: b["konum"][0]), max(kz, key=lambda b: b["konum"][0])
+    xs = [b["konum"][0] for b in kb]
+    cephe_y = sum(b["konum"][1] for b in kb) / len(kb)
+    hedef_y = kb_kar["konum"][1] if kb_kar else cephe_y + (cephe_y - sol["konum"][1]) * 0.6
+    hedef_x = sum(xs) / len(xs)
+    out = []
+    for kanat, dis_x in ((sol, max(0.3, min(xs) - 1.0)), (sag, min(9.7, max(xs) + 1.0))):
+        x0, y0 = kanat["konum"]
+        out.append({"taraf": kazanan, "tur": tur, "yol": [[round(x0, 2), round(y0, 2)],
+                                                          [round(dis_x, 2), round(cephe_y, 2)],
+                                                          [round((dis_x + hedef_x) / 2, 2), round(hedef_y, 2)]]})
+    return out
+
+
+def harita_kur(yer: str, tarih: dict, taraflar: list[dict], sonuc: dict, kart_ids: list[str],
+               taktik_: dict | None = None) -> dict:
+    """Faz-75: taktik_ (kunye.taktik) yalnız DOĞRULANMIŞ taktikte verilir; kazanan taraf sonuçla aynıysa sonuç evresine
+    kanat yayları eklenir. Yoksa yalnız genel ilerleme / karşılaşma / çekilme okları."""
     tr = {t["anahtar"]: {"ad": t["ad"], "renk": t["renk"]} for t in taraflar}
     dizi = [b for i, t in enumerate(taraflar) for b in _birlik_dizisi(t, i)]
     a, b = taraflar[0]["anahtar"], taraflar[1]["anahtar"]
@@ -350,11 +376,15 @@ def harita_kur(yer: str, tarih: dict, taraflar: list[dict], sonuc: dict, kart_id
                         "birlikler": e3,
                         "oklar": [{"taraf": kz, "yol": [[5.0, y0 - isaret * 0.8], [5.0, y0], [5.0, y0 + isaret * 1.0]], "tur": "saldiri"},
                                   {"taraf": kb, "yol": [[5.0, y0 + isaret * 1.4], [5.0, y0 + isaret * 2.2], [5.0, y0 + isaret * 3.0]],
-                                   "tur": "kacis"}],
+                                   "tur": "kacis"}]
+                                 + (taktik_oklari(e2, kz, kb, taktik_["tur"]) if taktik_ and taktik_.get("kazanan") == kz
+                                    else []),
                         "odak_km": [5.0, y0]})
     return {"kaynak": f"Otomatik konu profili ({SURUM}) — araştırma kayıtları {', '.join(kart_ids)}; konumlar ve "
                       "diziliş şematik (kaynak birlik konumu vermez), arazi gösterilmez",
-            "alan_km": [10, 10], "taraflar": tr, "arazi": {}, "evreler": evreler}
+            "alan_km": [10, 10], "taraflar": tr, "arazi": {}, "evreler": evreler,
+            **({"taktik": {x: taktik_[x] for x in ("tur", "dogrulandi", "kazanan", "kaynak") if x in taktik_}}
+               if taktik_ else {})}
 
 
 # ------------------------------------------------------------------ 3D katalog (planlayıcının kurabildiği niyetler)
@@ -454,7 +484,7 @@ def olustur(konu: str, havuz: dict, oyuncu_sec=None, gorsel_motoru: str = "blend
                          "Otomatik profil; ayrıntılar ve kaynaklar araştırma kartlarındadır.",
                  "notlar": notlar}
     if len(taraflar) >= 2 and tarih["yil"] is not None:
-        konu_json["harita"] = harita_kur(yer, tarih, taraflar, sonuc, kart_ids)
+        konu_json["harita"] = harita_kur(yer, tarih, taraflar, sonuc, kart_ids, kunye.taktik(kun))
     katalog = uc_boyut_katalogu(taraflar, oyuncu_sec) if kitler and not sinematik else []
     meta = {"surum": SURUM, "uretici": "motor.uretim.konu_profili", "girdi_ozeti": girdi_ozeti(konu, havuz),
             **({"gorsel_motoru": gorsel_motoru} if sinematik else {}),   # blender3d profili bayt bayt aynı kalır

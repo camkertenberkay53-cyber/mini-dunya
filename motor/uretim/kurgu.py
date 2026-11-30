@@ -116,6 +116,12 @@ def sinematik_mi(klasor: Path) -> bool:
         return False
 
 
+def _atmosfer(plan: dict) -> dict:
+    """Faz-75: planın formatına göre atmosfer ayarı (atmosfer.yaml; ATMOSFER=0 → {})."""
+    from motor.studyo import atmosfer
+    return atmosfer.ayar(plan)
+
+
 def _ses_karisimi(plan: dict, senaryo: dict, sureler: dict, cikti: Path, sinematik: bool = False, secici=None) -> dict:
     from kaos.sinema import motor as sinema
     k = veri.kural("kurgu")
@@ -142,11 +148,20 @@ def _ses_karisimi(plan: dict, senaryo: dict, sureler: dict, cikti: Path, sinemat
         y = sinema._sentez(tip, sure, tohum)
         return resample_poly(y, 2, 1).astype(np.float32) if sinema.SR * 2 == SR else y
     ks = k.get("kayit_sesleri") or {}
-    amb = _kayit(ks["ambiyans"]["dosya"]) if ks.get("acik") and ks.get("ambiyans") else None
-    if amb is not None:   # CC0 saha kaydı rüzgâr ambiyansı (döngü: uçlar 1 sn çapraz geçişle eklenir)
-        alt += _doldur(amb, n) * ks["ambiyans"]["duzey"]
-    else:
-        alt += sentez("ruzgar", toplam, 7)[:n] * k["ruzgar_duzeyi"]
+    atm = _atmosfer(plan) if sinematik else {}   # Faz-75: format bazlı atmosfer (yalnız sinematik)
+    amb75, amb75_r = None, None
+    if atm.get("ambiyans") and atm["ambiyans"].get("acik", True):
+        try:
+            from motor.studyo import ambiyans
+            amb75, amb75_r = ambiyans.katman(plan, senaryo, anlatim, SR, atm["ambiyans"])
+        except Exception as e:   # noqa: BLE001 — ambiyans katmanı kurguyu düşürmez
+            amb75, amb75_r = None, {"durum": "hata", "neden": f"{type(e).__name__}: {str(e)[:160]}"}
+    if amb75 is None or not atm["ambiyans"].get("eski_ruzgari_birak", True):
+        amb = _kayit(ks["ambiyans"]["dosya"]) if ks.get("acik") and ks.get("ambiyans") else None
+        if amb is not None:   # CC0 saha kaydı rüzgâr ambiyansı (döngü: uçlar 1 sn çapraz geçişle eklenir)
+            alt += _doldur(amb, n) * ks["ambiyans"]["duzey"]
+        else:
+            alt += sentez("ruzgar", toplam, 7)[:n] * k["ruzgar_duzeyi"]
     amac = {c["id"]: c.get("amac") for c in senaryo["cumleler"]}
     if ks.get("acik"):
         _eylem_sesleri(alt, plan, ks, amac, sinematik)
@@ -193,19 +208,31 @@ def _ses_karisimi(plan: dict, senaryo: dict, sureler: dict, cikti: Path, sinemat
     aktif = np.convolve((np.abs(anlatim) > 0.02).astype(np.float32), np.ones(int(0.25 * SR)), "same") > 0
     zarf = np.convolve(aktif.astype(np.float32), np.hanning(int(0.8 * SR)) / np.hanning(int(0.8 * SR)).sum(), "same")
     alt *= 1 - k["konusmada_kisma"] * np.clip(zarf, 0, 1)
+    if amb75 is not None:   # Faz-75: kendi ducking'i ve orta bant bastırması uygulanmış ambiyans
+        alt += amb75
     from motor.studyo import cok_dilli
     if cok_dilli.istenen_diller():   # Faz-68: dublaj için anlatımsız alt katman (müzik/ambiyans/SFX)
         sf.write(cikti / "alt_katman.flac", alt, SR)
     mix = anlatim + alt
-    tepe = float(np.abs(mix).max())
-    if tepe > 0.95:
-        mix *= 0.95 / tepe
+    tp_r = None
+    if atm.get("ses"):   # Faz-75: true peak tavanı (AAC payıyla) — limiter en çok N dB kısar, gerisi sabit kazanç
+        from motor.studyo import ses_standardi
+        a_ = atm["ses"]
+        mix, tp_r = ses_standardi.tp_sinirla(mix, SR, float(a_.get("true_peak_dbtp", -1.0)) - float(a_.get("kodek_payi_db", 0.5)),
+                                             float(a_.get("en_cok_gain_reduction_db", 3.0)), float(a_.get("atak_ms", 1.5)),
+                                             float(a_.get("birakma_ms", 60)))
+        tepe = float(np.abs(mix).max())
+    else:
+        tepe = float(np.abs(mix).max())
+        if tepe > 0.95:
+            mix *= 0.95 / tepe
     kirpma = int(np.count_nonzero(np.abs(mix) >= 0.999))   # Faz-72: clipping denetimi (0 olmalı)
     wav = cikti / "karisim.wav"
     sf.write(wav, mix, SR)
     return {"wav": str(wav), "tepe": round(min(tepe, 0.95), 3), "sure_sn": round(n / SR, 3), "kirpilan_ornek": kirpma,
             **({"sfx": efektler} if sinematik else {}),
             **({"varlik_sesleri": katalog_sesi} if katalog_sesi else {}),
+            **({"ambiyans": amb75_r} if amb75_r else {}), **({"true_peak": tp_r} if tp_r else {}),
             **({"anlatim": {x: v for x, v in anlatim_raporu.items() if x != "yerlesim"}, "dramatik_sessizlik": sessizlik}
                if yonetmen else {})}
 
@@ -239,7 +266,20 @@ def _alt_banda_tasi(ass: Path, H: int, pay: float, opaklik: float | None = None,
     ass.write_text("\n".join(satirlar), encoding="utf-8")
 
 
-def _altyazi(plan: dict, senaryo: dict, cikti: Path) -> Path:
+def _konu(klasor: Path, plan: dict) -> dict:
+    try:
+        return json.loads((Path(klasor) / "konu.json").read_text())
+    except (OSError, ValueError):
+        return {"kimlik": plan.get("konu", "")}
+
+
+_ASS_ETIKET = __import__("re").compile(r"\{[^}]*\}")
+
+
+def _altyazi(plan: dict, senaryo: dict, cikti: Path, atm: dict | None = None, sureler: dict | None = None,
+             konu: dict | None = None) -> Path:
+    """Faz-75 (atm verilirse): gerçek TTS kelime zamanı olan cümlede kelime karaokesi; olmayan cümlede satır zamanları
+    AYNEN kalır ve yalnız tarihî anahtar kelimeler statik altın renkle vurgulanır (sahte/yaklaşık karaoke yok)."""
     from kaos.sinema import motor as sinema
     W, H = plan["cozunurluk"]
     metin = {c["id"]: c["metin"] for c in senaryo["cumleler"]}
@@ -249,14 +289,38 @@ def _altyazi(plan: dict, senaryo: dict, cikti: Path) -> Path:
     # (bir kez) gösterilir. Yatay: eski davranış (kanca ilk çekim boyunca üstte; altyazıda tekrar basılmaz).
     kanca = None if dikey else metin[senaryo["kanca"]]
     kanca_sure = plan["cekimler"][0]["sure_sn"] - 0.1
-    satirlar = []
+    av = (atm or {}).get("altyazi") or {}
+    vurgu = bool(av) and av.get("vurgu", True) and av.get("acik", True)
+    if vurgu:
+        from motor.studyo import altyazi_vurgu
+        turler = tuple(av.get("turler") or ("yil", "savas", "komutan"))
+        anahtar = altyazi_vurgu.anahtarlar(konu or {"kimlik": plan.get("konu", "")}, turler)
+        renk = av.get("vurgu_rengi", "#FFD166")
+    satirlar, karaoke, vurgu_raporu = [], [], {"karaoke_cumle": [], "statik_vurgu_cumle": []}
     for z in plan["ses"]["cizelge"]:
         p = sinema.altyazi_parcala(metin[z["cumle"]], z["ses_bas_sn"], z["ses_sure_sn"])
         if kanca and z["cumle"] == senaryo["kanca"]:   # Faz-65: üst başlık görünürken aynı metin altyazıda basılmaz
             p = [x for x in p if x[0] >= kanca_sure]
+        if vurgu:
+            kel = altyazi_vurgu.gercek_kelime_zamanlari((sureler or {}).get(z["cumle"]), metin[z["cumle"]],
+                                                         z["ses_sure_sn"]) if av.get("karaoke", True) else None
+            if kel and not (kanca and z["cumle"] == senaryo["kanca"]):
+                karaoke += altyazi_vurgu.karaoke_olaylari(kel, metin[z["cumle"]], z["ses_bas_sn"], anahtar, turler, renk)
+                vurgu_raporu["karaoke_cumle"].append(z["cumle"])
+                continue
+            p2 = [(a, b, altyazi_vurgu.vurgula(m, anahtar, turler, renk)) for a, b, m in p]
+            if any(x[2] != y[2] for x, y in zip(p, p2)):
+                vurgu_raporu["statik_vurgu_cumle"].append(z["cumle"])
+            p = p2
         satirlar += p
     ass = cikti / "altyazi.ass"
     sinema.ass_yaz(satirlar, str(ass), W, H, kanca=kanca, kanca_sure=kanca_sure)
+    if karaoke:   # gerçek kelime zamanlı olaylar (solma yok: kelimeler arası titreme olmasın)
+        with open(ass, "a", encoding="utf-8") as f:
+            for a, b, m in karaoke:
+                f.write(f"Dialogue: 0,{sinema._ass_zaman(a)},{sinema._ass_zaman(b)},Ana,,0,0,0,,{m}\n")
+    if vurgu:
+        (cikti / "altyazi_vurgu.json").write_text(json.dumps(vurgu_raporu, ensure_ascii=False, indent=1))
     if dikey:   # Faz-65/68: dikey (Shorts) — alt güvenli bant, yarı saydam kutu, ince gölge
         k = veri.kural("kurgu")
         _alt_banda_tasi(ass, H, float(k.get("altyazi_dikey_alt_pay", ALTYAZI_DIKEY_ALT_PAY)),
@@ -269,7 +333,14 @@ def _altyazi(plan: dict, senaryo: dict, cikti: Path) -> Path:
                 f.write(f"Dialogue: 1,{sinema._ass_zaman(t + 0.1)},{sinema._ass_zaman(t + c['sure_sn'] - 0.05)},Kanca,,0,0,0,,"
                         f"{{\\fad(150,150)}}{c['metin_katmani']}\n")
             t += c["sure_sn"]
-    (cikti / "altyazi.json").write_text(json.dumps([{"bas": round(a, 2), "son": round(b, 2), "metin": m} for a, b, m in satirlar],
+    duz = []   # karaoke kelime olayları aynı satır metninde birleşir (altyazı.json satır düzeyinde kalır)
+    for a, b, m in sorted(satirlar + karaoke):
+        m = _ASS_ETIKET.sub("", m)
+        if duz and duz[-1][2] == m and abs(duz[-1][1] - a) < 0.02:
+            duz[-1] = (duz[-1][0], b, m)
+        else:
+            duz.append((a, b, m))
+    (cikti / "altyazi.json").write_text(json.dumps([{"bas": round(a, 2), "son": round(b, 2), "metin": m} for a, b, m in duz],
                                                    ensure_ascii=False, indent=1))
     return ass
 
@@ -332,7 +403,8 @@ def uret(klasor: Path) -> dict:
                 klipler, gorsel_efekt_r = gorsel_efekt.uygula(
                     klasor, plan, senaryo, klipler,
                     {"overlay": ov or {"acik": False}, "lut": lt or {"acik": False},
-                     "kalite_korumasi": varlik_motoru.ayarlar().get("kalite_korumasi") or {}}, secici)
+                     "kalite_korumasi": varlik_motoru.ayarlar().get("kalite_korumasi") or {},
+                     "atmosfer": _atmosfer(plan)}, secici)
             except Exception as e:   # noqa: BLE001 — efekt motoru kurguyu düşürmez: özgün çekimler
                 gorsel_efekt_r = [{"durum": "yedek_ozgun", "neden": f"{type(e).__name__}: {str(e)[:200]}"}]
     t_efekt = time.time() - t_efekt
@@ -349,7 +421,8 @@ def uret(klasor: Path) -> dict:
     ses = _ses_karisimi(plan, senaryo, sureler, cikti, **({"sinematik": True, "secici": secici} if sinematik else {}))
     if secici is not None:
         secici.kaydet()
-    ass = _altyazi(plan, senaryo, cikti)
+    atm = _atmosfer(plan) if sinematik else {}
+    ass = _altyazi(plan, senaryo, cikti, **({"atm": atm, "sureler": sureler, "konu": _konu(klasor, plan)} if atm else {}))
     from kaos import paths
     final = cikti / f"{plan['konu']}.mp4"
     subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-i", str(goruntu), "-i", ses["wav"],
@@ -357,6 +430,12 @@ def uret(klasor: Path) -> dict:
                     "-vf", f"ass={ass}:fontsdir={os.path.dirname(paths.FONT)}", "-c:v", "libx264", "-preset", "medium",
                     "-crf", "19", "-maxrate", "12M", "-bufsize", "24M", "-profile:v", "high", "-pix_fmt", "yuv420p",
                     "-movflags", "+faststart", "-c:a", "aac", "-b:a", "160k", "-ar", "48000", "-ac", "2", "-shortest", str(final)], check=True)
+    if atm.get("ses"):   # Faz-75: AAC kodlamasından SONRA gerçek dosyada true peak (≤ tavan; aşarsa yalnız ses yeniden)
+        from motor.studyo import ses_standardi
+        try:
+            ses["nihai_true_peak"] = ses_standardi.nihai_dogrula(final, float(atm["ses"].get("true_peak_dbtp", -1.0)), "160k")
+        except Exception as e:   # noqa: BLE001
+            ses["nihai_true_peak"] = {"gecti": False, "hata": f"{type(e).__name__}: {str(e)[:160]}"}
     t_kurgu = time.time() - t2
     from kaos.sinema import motor as sinema
     kk = sinema.kalite_kontrol(str(final), plan["cozunurluk"][0], plan["cozunurluk"][1], plan["fps"], plan["ses"]["toplam_sn"])
