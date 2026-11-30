@@ -16,6 +16,7 @@ evreler) senaryonun 'harita' niyetli cümlesine animasyonlu harita çekimi üret
 from __future__ import annotations
 
 import math
+import re
 import subprocess
 from pathlib import Path
 
@@ -30,6 +31,18 @@ S = 2   # iç çizim çarpanı (kenar yumuşatma için 2x çizilip küçültül�
 ETIKET_BOY = 24
 ETIKET_BOSLUK = 12   # kutu kenarı ile etiket arasındaki en az boşluk (1x piksel)
 _OLCUM = ImageDraw.Draw(Image.new("RGBA", (8, 8)))
+
+
+# Faz-74: başlıkta ham sistem/kaynak doğrulama notu gösterilmez ("(tarih tartışmalı)", "(yaklaşık)", "(kaynak: …)")
+_SISTEM_NOTU = re.compile(r"\s*[\(\[][^\)\]]*(tart[ıi][sş]mal|yakla[sş][ıi]k|belirsiz|kaynak|do[gğ]rula|kesin de[gğ]il|"
+                          r"tahmin|approx|uncertain|disputed|verify|ca\.)[^\)\]]*[\)\]]", re.IGNORECASE)
+
+
+def temiz_baslik(metin: str | None) -> str:
+    """Harita başlığı yalnız temiz yer ve tarih gösterir: parantez içi sistem/kaynak notları atılır."""
+    if not metin:
+        return ""
+    return re.sub(r"\s{2,}", " ", _SISTEM_NOTU.sub("", metin)).strip(" ·-—")
 
 
 def _kesisim(a, b) -> float:
@@ -423,7 +436,8 @@ def kare(h: Harita, evre: dict, onceki: dict | None, u: float, baslik: str | Non
     x0 = min(max(cx - w / 2, 0), h.W - w)
     y0 = min(max(cy - hh / 2, 0), h.H - hh)
     cikis = im.crop((int(x0), int(y0), int(x0 + w), int(y0 + hh))).resize((h.W // S, h.H // S), Image.LANCZOS).convert("RGBA")
-    h.ust_bilgi(cikis, baslik or evre.get("baslik", ""), evre.get("alt_baslik"), _yumusak(u / 0.15))
+    h.ust_bilgi(cikis, temiz_baslik(baslik or evre.get("baslik", "")), temiz_baslik(evre.get("alt_baslik")) or None,
+                _yumusak(u / 0.15))
     return cikis
 
 

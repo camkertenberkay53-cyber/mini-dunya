@@ -389,6 +389,12 @@ def normalize_senaryo(veri, kanca_final: bool = True, gorseller: list[dict] | No
     return v
 
 
+def kunye_kurali(konu: dict) -> str:
+    """Faz-74: iyi bilinen muharebenin kesin yılı/günü ve gerçek tarafları (künyesi yoksa '')."""
+    from motor.uretim import kunye
+    return kunye.kural_metni(konu)
+
+
 def kaynak_ihtiyati_kurali(ara: dict, bicim: str | None = None) -> str:
     """Faz-63c: tartışmalı kartlara dayanan iddialar için anlatım disiplini. İfade listesi doğrulayıcının kullandığı
     kurallar/dil_tr.yaml temkin_ifadeleri'nden gelir (orada olmayan bir ifade sozlesme kapısından geçmez)."""
@@ -1002,10 +1008,11 @@ def rol_hatalari(s: dict) -> list[str]:
 
 
 def senaryo_denetle(s: dict, ara: dict, konu: dict, gorseller: list[dict], olc=None, motor: str = "blender3d") -> list[str]:
-    from motor.uretim import anlati, seslendirme, sozlesme
+    from motor.uretim import anlati, kunye, seslendirme, sozlesme
     h = sozlesme.senaryo_denetle(s, ara)
     if h:
         return h
+    h += kunye.senaryo_hatalari(s, konu)   # Faz-74: muharebenin kesin yılı ve gerçek tarafları
     sinematik = motor == "sinematik"
     gecerli = {g["gorsel_id"] for g in gorseller}
     evreler = {e["id"] for e in (konu.get("harita") or {}).get("evreler") or []}
@@ -1334,6 +1341,7 @@ def senaryo_uret(saglayici, konu: dict, ara: dict, gorseller: list[dict], deneme
         istem = ((sinematik_istem(temel) if motor == "sinematik" else temel) + "\n"
                  + gorsel_kurallari(konu, gorseller, *ek, **({"ara": ara} if ek else {})) + "\n"
                  + kaynak_ihtiyati_kurali(ara, "shorts")
+                 + (("\n" + kunye_kurali(konu)) if motor == "sinematik" and kunye_kurali(konu) else "")   # Faz-74
                  + ("\n" + HIKAYE_SHORTS + "\n" + KONUSMA_DILI if motor == "sinematik" else "")   # Faz-69/70
                  + analitik_kurali())
         gb = geri_besleme_kurali(hatalar, onceki, *ek)   # Faz-66b: düzeltme turunda 3D koruma + yerel düzeltme
@@ -2026,7 +2034,7 @@ KURALLAR:
 - Her bölüm için hedef_sn ver; toplam ≈ {UZUN_PLAN_SN}. Bilgi az olan bölüme yapay süre verme.
 - Aynı bilgiyi iki bölüme koyma; her bölümün kendi kartları olsun.
 - {HIKAYE_UZUN} Bölüm özetinde bölümün sorusunu ve kırılma anını belirt.
-- {KONUSMA_DILI}
+- {KONUSMA_DILI}{chr(10) + '- ' + kunye_kurali(konu) if kunye_kurali(konu) else ''}
 {"ÖNCEKİ DENEMENİN HATALARI (düzelt): " + "; ".join(hatalar) if hatalar else ""}
 Yanıt YALNIZCA JSON: {{"baslik": "...", "bolumler": [{{"id": "B1", "baslik": "kısa bölüm başlığı", "roller": ["kanca", "baglam"],
 "ozet": "2 cümle", "kartlar": ["C1"], "hedef_sn": 150}}]}}"""
@@ -2130,7 +2138,7 @@ DOĞRULANMIŞ KARTLAR (yalnızca bunlardaki bilgiler anlatılır; tarih, kişi, 
 {kartlar}
 KURALLAR:
 - Her olgusal cümle dayandığı kart kimliklerini 'kartlar' alanında verir. Kartta olmayan bilgi kesin gerçek gibi anlatılmaz.
-{kaynak_ihtiyati_kurali(ara)}
+{kaynak_ihtiyati_kurali(ara)}{chr(10) + kunye_kurali(konu) if kunye_kurali(konu) else ""}
 - Geçiş/yorum cümlesi (yeni bilgi içermeyen) "olgusal": false ile işaretlenir; bunlar bölümün %20'sini aşmaz.
 - Daha önce anlatılanları TEKRAR ETME (aynı bilgiyi başka sözcüklerle söylemek de yasak). Önceki bölümlerde anlatılanlar:
 {anlatilan}

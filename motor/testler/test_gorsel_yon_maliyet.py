@@ -67,8 +67,11 @@ def test_yan_yonelimli_gorsel_dondurulmeden_merkezden_kirpilir(w, h, oran, bekle
 
 
 def test_kirpinca_cozunurluk_yetmezse_reddedilir_ve_ayni_yonelim_eskisi_gibi():
+    # Faz-74: tam ekran doldurma — kırpılan kısa kenar ≥ 400 px ise 1080x1920'ye ölçeklenir (bulanık dolgu yok)
+    _, o = ag.kalite(_png(_desen(1376, 768)), "9:16")                                # kırpınca 432 px → doldurulur
+    assert o["cozunurluk"] == [1080, 1920] and o["yonelim"]["donduruldu"] is False
     with pytest.raises(ag.GorselHatasi, match="yönelim uyumsuz"):
-        ag.kalite(_png(_desen(1376, 768)), "9:16")                                    # kırpınca 432 px
+        ag.kalite(_png(_desen(640, 360)), "9:16")                                     # kırpınca 202 px: reddedilir
     _, o = ag.kalite(_png(_desen(1600, 1600)), "9:16")                               # kare: yönelim kuralı yok
     assert "yonelim" not in o and o["cozunurluk"] == [900, 1600]
     _, o = ag.kalite(_png(_desen(864, 1536)), "9:16")

@@ -1,0 +1,49 @@
+# Faz-74: tarihî muharebe künyesi — iyi bilinen muharebelerin KESİN yılı/günü ve GERÇEK tarafları.
+# Konu bu muharebelerden biriyse araştırma kayıtlarından çıkan yıl/taraf künyeyle değiştirilir; künyede olmayan taraf
+# (ör. Malazgirt'te 'Haçlılar') profile, haritaya ve senaryoya giremez. Taraf anahtarları konu_profili.yaml 'taraflar'.
+# Mohaç bilerek yok: Faz-66 istatistiksel profil yolu (ve örnek profil) onunla sınanır.
+# eslesme: konu başlığında geçen (Türkçe katlanmış, küçük harf) sözcük kökleri.
+savaslar:
+  malazgirt:
+    ad: Malazgirt Meydan Muharebesi
+    eslesme: [malazgirt, manzikert, malazgird]
+    yil: 1071
+    gun_ay: [26, 8]
+    taraflar: [selcuklu, bizans]
+    yasak_taraflar: [hacli, osmanli]
+  otlukbeli:
+    ad: Otlukbeli Muharebesi
+    eslesme: [otlukbeli]
+    yil: 1473
+    gun_ay: [11, 8]
+    taraflar: [osmanli, akkoyunlu]
+    yasak_taraflar: [hacli, selcuklu]
+  caldiran:
+    ad: Çaldıran Muharebesi
+    eslesme: [caldiran, chaldiran]
+    yil: 1514
+    gun_ay: [23, 8]
+    taraflar: [osmanli, safevi]
+    yasak_taraflar: [hacli, selcuklu]
+  mercidabik:
+    ad: Mercidabık Muharebesi
+    eslesme: [mercidabik, marj]
+    yil: 1516
+    gun_ay: [24, 8]
+    taraflar: [osmanli, memluk]
+    yasak_taraflar: [hacli, selcuklu]
+  ankara:
+    ad: Ankara Muharebesi
+    eslesme: [ankara]
+    zorunlu: [muharebe, savas, battle]   # 'Ankara' tek başına şehir: yalnız muharebe sözcüğüyle birlikte
+    yil: 1402
+    gun_ay: [28, 7]
+    taraflar: [osmanli, timurlu]
+    yasak_taraflar: [hacli, selcuklu]
+  nigbolu:
+    ad: Niğbolu Muharebesi
+    eslesme: [nigbolu, nicopolis, nikopol]
+    yil: 1396
+    gun_ay: [25, 9]
+    taraflar: [osmanli, hacli]
+    yasak_taraflar: [selcuklu]

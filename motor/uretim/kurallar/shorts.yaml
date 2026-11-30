@@ -25,3 +25,4 @@ harita:
   en_cok_sure_sn: 5.5
   tek_harita: true
 final_hareket_dogrusal: true
+final_tek_gorsel: true         # Faz-74: sonuç cümlesi uzun olsa da ikinci görsele bölünmez (tek görsel, kesintisiz hareket)
