@@ -1,0 +1,106 @@
+# Faz-76A — Çok Modlu 3D Sahne Yönetmeni (Multi-Mode 3D Scene Orchestrator): kurallar ve profiller.
+# Hedef motor: Blender (bpy 5.3, Python modülü olarak kurulu). EEVEE + Cycles(CPU) bu ortamda çalışır; GPU yok.
+# Mevcut blender3d (Godot gl_compatibility) yolu DEĞİŞMEZ; bu dosya yalnız yeni yönetmenin sözleşmesidir.
+# Ayrıntılı gerekçe: docs/faz76a_sahne_yonetmeni_mimarisi.md
+surum: 1
+
+# ------------------------------------------------------------------ Anti-Warband kuralları (hepsi zorunlu)
+# motor.sahne3d.kurallar.cekim_denetle() bir çekim tarifinde bunların her birini arar; biri eksikse çekim render'a girmez.
+anti_warband:
+  renk_yonetimi:
+    view_transform: AgX                 # Filmic/Standard yasak: düz, oyun gibi tonlama
+    look_izinli: ["None", "AgX - Base Contrast", "AgX - Medium High Contrast", "AgX - Medium Low Contrast"]
+    pozlama_ev: [-1.5, 0.5]             # yüksek anahtar (high-key) "parlak oyun ekranı" yasak
+  lens:
+    en_az_mm: 85                        # 85 mm telefoto zorunlu (sıkıştırma, arka plan ayrışması)
+    varsayilan_mm: 85
+    izinli_mm: [85, 100, 135, 200]
+    sensor_mm: 36
+  alan_derinligi:
+    zorunlu: true
+    f_stop_en_cok: 4.0                  # f/1.4–f/4: özne net, zemin/arka plan yumuşar
+    odak_nesnesi_zorunlu: true          # odak bir öznede (ya da metre olarak) kilitli
+  hareket_bulanikligi:
+    zorunlu: true
+    deklansor: [0.35, 0.6]              # 180° ≈ 0.5
+  hacimsel_atmosfer:
+    zorunlu: true
+    yogunluk: [0.003, 0.06]             # dünya/kutu hacmi (Principled Volume)
+    anizotropi: [0.3, 0.85]             # ileri saçılma: ters ışıkta ışık huzmesi / pus
+  isik:
+    ters_isik_zorunlu: true             # rim/silüet: anahtar ya da ayrı ters ışık kameranın arkasında DEĞİL, karşısında
+    ters_isik_en_az_aci_derece: 120     # ışık yönü ile kamera bakış yönü arasındaki açı (180 = tam karşıdan)
+    dolgu_orani_en_cok: 0.35            # dolgu / anahtar enerji oranı (düz aydınlatma yasak)
+    tek_duz_gunes_yasak: true
+  fizik:
+    ruzgar_zorunlu: true                # en az bir rüzgâr kuvvet alanı (kumaş, sancak, toz, ot)
+    toz_ya_da_parcacik_zorunlu: true    # açık arazi ve kale setinde toz/duman parçacığı; saray setinde ışık huzmesinde toz
+  kadraj:
+    yakin_yuz_yasak: true               # yakın yüz planı yok (yüz animasyonu/ten kalitesi sinema düzeyinde değil)
+    yasak_plan_turleri: [ekstrem_yakin, yakin, yuz]
+    insan_ozne_en_cok_kadraj_orani: 0.45    # öznenin dikey kadraj payı (0.45 ≈ bel üstü sınırı; yüz dolduramaz)
+    en_az_kamera_ozne_mesafesi_m: 6.0       # 85 mm'de ~6 m = boy çekimi; daha yakını yüz planına kayar
+  varlik:
+    prosedurel_insan_at_yasak: true     # Python ile geometrik insan/at çizmek yasak (motor/sahne3d/varlik_deposu.py)
+    rig_zorunlu: [insan, at]
+    pbr_zorunlu_haritalar: [albedo, normal, roughness]
+    ayni_model_ayni_poz_kalabalik_yasak: true   # kalabalıkta en az 3 model varyantı + animasyon zaman kaydırma
+
+# ------------------------------------------------------------------ 3 ana set
+setler:
+  acik_arazi:
+    aciklama: Bozkır/ova; koşan süvari, yürüyen ordu, rüzgârda sancak
+    aksiyonlar: [kosan_suvari, yuruyen_ordu, sancak_dalgalanma]
+    zorunlu_varlik_kategorileri: [insan, at, sancak_kumas, dogal, hdri]
+    isik: {tur: altin_saat_ters, gunes_yukseklik_derece: [4, 14], gok: hdri}
+    atmosfer: {hacim: dunya, yogunluk: 0.008, toz: at_toynak_tozu}
+    fizik: [ruzgar, toz, kumas_sancak, ot_salinimi]
+    kamera_ornek: {lens_mm: 135, f_stop: 2.8, hareket: yan_takip, mesafe_m: 18}
+  kale_surlari:
+    aciklama: Sur ve hendek; mancınık atışı, sura yaklaşan kol
+    aksiyonlar: [mancinik_atisi, sura_yaklasma]
+    zorunlu_varlik_kategorileri: [insan, yapi, kusatma_aleti, dogal, hdri]
+    isik: {tur: bulutlu_ters, gunes_yukseklik_derece: [8, 25], gok: hdri}
+    atmosfer: {hacim: dunya, yogunluk: 0.015, toz: duman_ve_toz}
+    fizik: [ruzgar, duman, mermi_yorungesi, kumas_sancak]
+    kamera_ornek: {lens_mm: 100, f_stop: 4.0, hareket: alcak_yaklasma, mesafe_m: 25}
+  saray_salonu:
+    aciklama: Taht salonu; yürüyüş, pencereden ışık huzmeleri, karar anı
+    aksiyonlar: [taht, yuruyus, isik_huzmeleri, karar_ani]
+    zorunlu_varlik_kategorileri: [insan, yapi_ic, mobilya, kumas]
+    isik: {tur: pencere_huzmesi, ana_isik: alan_isigi_pencere, dolgu_orani: 0.2}
+    atmosfer: {hacim: kutu_ic_mekan, yogunluk: 0.03, toz: havada_asili_toz}
+    fizik: [toz_huzmede, perde_ruzgari, mum_alevi]
+    kamera_ornek: {lens_mm: 85, f_stop: 2.0, hareket: yavas_ittirme, mesafe_m: 8}
+
+# ------------------------------------------------------------------ render profilleri
+# Ölçümler (bu ortam: 2 çekirdek Xeon 2.1 GHz, GPU yok, EEVEE Mesa llvmpipe üzerinden):
+#   EEVEE 540x960 4 örnek ≈ 5,1 sn/kare (ilk kare gölgelendirici derlemesi dahil); 360x640 1 örnek + sis + DOF + MB
+#   ≈ 1,75 sn/kare; tek kare (ısınmış) ≈ 3,5 sn; Cycles CPU 540x960 4 örnek + OIDN ≈ 5,4 sn/kare.
+profiller:
+  onizleme_gpu:       # GPU'lu makinede 5–6 sn'lik test sahnesi < 30 sn (tam hareket)
+    motor: BLENDER_EEVEE
+    cozunurluk: [540, 960]
+    fps: 24
+    ornek: 8
+    hacim_karo: 16
+    hacim_ornek: 32
+    golge_isini: 1
+    hedef_toplam_sn: 30
+  onizleme_cpu:       # BU ORTAM: tam hareketli önizleme 30 sn'ye sığmaz → anahtar kare önizlemesi (animatik)
+    motor: BLENDER_EEVEE
+    cozunurluk: [360, 640]
+    ornek: 1
+    hacim_karo: 16
+    hacim_ornek: 16
+    hedef_toplam_sn: 30
+    kare_sn_olcum: 1.75         # ölçülen; onizleme.kare_plani() bütçeyi bununla böler
+    derleme_sn: 3.5             # ilk karede gölgelendirici derleme payı
+    birlestirme: ffmpeg_capraz_gecis   # anahtar kareler 5–6 sn'lik animatiğe yumuşak geçişle dizilir
+  final:
+    motor: CYCLES
+    cozunurluk: [1080, 1920]
+    fps: 24
+    ornek: 128
+    gurultu_giderici: OPENIMAGEDENOISE
+    not: CPU'da ≈ dakikalar/kare; final render GPU'lu çalıştırıcıya ya da gece kuyruğuna bırakılır
