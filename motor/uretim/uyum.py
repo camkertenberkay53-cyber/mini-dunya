@@ -15,6 +15,28 @@ def nesne_tepesi(ad: str, nesne: str) -> float | None:
     return None
 
 
+def harita_ritim_aktarimi(senaryo: dict, s: dict, c: dict, cs: list[dict]) -> str | None:
+    """Faz-73 Shorts harita ritmi (sahne_bolucu.harita_ritmi): harita cümlesinin fazla süresi ya da ikinci harita
+    cümlesi bir sonraki 2.5D/AI çekime aktarılır; o çekim cümleyi 'cumleler' listesinde EK olarak taşır (birincil
+    cümlesi kendi 2.5D cümlesidir). Bu beklenen bölünme ise açıklamasını döndürür, değilse None.
+    Koşullar: Shorts; kural açık; cümle niyeti harita; çekim 2.5D ve cümle o çekimin birincil cümlesi değil; cümlenin
+    haritada kalan süresi sınırı aşmıyor ve harita yalnız bir cümlede (Düğüm) çekiliyor."""
+    if senaryo.get("format", "shorts") != "shorts" or s["niyet"].get("tur") != "harita" or c.get("tur") != "gorsel25d":
+        return None
+    k = veri.kural("shorts").get("harita") or {}
+    sinir = k.get("en_cok_sure_sn")
+    if not sinir or not c.get("cumleler") or c["cumleler"][0] == s["id"] or s["id"] not in c["cumleler"][1:]:
+        return None
+    haritada = [x for x in cs if x.get("tur") == "harita"]
+    if any(float(x.get("sure_sn", 0)) > float(sinir) + 1e-6 for x in haritada):
+        return None
+    if haritada:
+        return f"harita ritmi: {sum(float(x['sure_sn']) for x in haritada):.2f} sn haritada (≤ {sinir} sn), devamı {c['id']} sinematik sahnesinde"
+    if k.get("tek_harita", True):
+        return f"harita ritmi: Shorts'ta tek taktik harita (Düğüm); bu harita cümlesi {c['id']} sinematik sahnesinde"
+    return None
+
+
 def denetle(senaryo: dict, plan: dict, denetim: dict) -> tuple[list[str], list[dict]]:
     en_boy = plan["cozunurluk"][0] / plan["cozunurluk"][1]
     cekimler = {}
@@ -32,6 +54,10 @@ def denetle(senaryo: dict, plan: dict, denetim: dict) -> tuple[list[str], list[d
                 h.append(f"{s['id']}: {ad} — {ayrinti}")
         ekle("çekim var", bool(cs), f"{len(cs)} çekim")
         for c in cs:
+            aktarim = harita_ritim_aktarimi(senaryo, s, c, cs) if c["tur"] != n["tur"] else None
+            if aktarim:   # Faz-73: beklenen Shorts harita ritim bölünmesi — uyum hatası değil (kontrol kaydı geçti)
+                ekle(f"{c['id']} harita ritim aktarımı", True, aktarim)
+                continue
             ekle(f"{c['id']} görsel türü", c["tur"] == n["tur"], f"istenen {n['tur']}, planlanan {c['tur']}")
             if n.get("metin_katmani"):
                 ekle(f"{c['id']} ekran yazısı", c.get("metin_katmani") == n["metin_katmani"], n["metin_katmani"])
