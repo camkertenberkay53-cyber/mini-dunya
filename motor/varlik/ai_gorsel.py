@@ -39,6 +39,9 @@ MODELLER = ("gemini-3.1-flash-image", "gemini-3.1-flash-lite-image")
 BOYUT = {"gemini-3.1-flash-image": "2K", "gemini-3.1-flash-lite-image": "1K"}   # Lite yalnız 1K destekler
 ORAN = {"shorts": "9:16", "uzun": "16:9"}
 EN_AZ_KISA_KENAR = 720          # 1K 9:16 ≈ 768 px kısa kenar; altı reddedilir
+EN_AZ_DOLGU = 400               # Faz-74: tam ekran doldurma (yatay/şeritli görsel → 9:16 kırp+ölçekle) için en az kısa kenar
+SERIT_ESIGI = 0.22              # satır/sütun ayrıntısı merkez medyanının bu oranının altındaysa şerit (bulanık/düz bant)
+SERIT_EN_AZ = 0.03              # şerit en az kenarın %3'ü; iki karşı kenarda birden (simetrik letterbox/pillarbox)
 LISANS = "AI-URETIM"
 TEKRARLI = ("kota", "sunucu", "zaman_asimi", "ag")      # aynı modelde sınırlı tekrar
 MODEL_DEGISTIR = ("model_yok", "istek_gecersiz", "yetki", "icerik_yok", "engellendi")
@@ -202,6 +205,69 @@ def yonelim_duzelt(img: np.ndarray, oran: str) -> tuple[np.ndarray, dict | None]
                "olceklenen": [tw, th], "duzeltme": "merkez_kirpma+olcekleme", "donduruldu": False}
 
 
+def _bant(detay: np.ndarray, esik: float) -> int:
+    n = 0
+    for v in detay:
+        if v >= esik:
+            break
+        n += 1
+    return n
+
+
+def serit_bul(img: np.ndarray) -> dict | None:
+    """Görselin İÇİNE gömülü bulanık/düz şeritleri (letterbox üst-alt ya da pillarbox sol-sağ) bulur. Yalnız iki karşı
+    kenarda birden ve benzer kalınlıkta (simetrik) ise şerit sayılır — yalnız üstte duran sade gökyüzü şerit değildir.
+    Dönüş: {'ust','alt','sol','sag'} piksel ya da None."""
+    import cv2 as _cv2
+    g = _cv2.cvtColor(img, _cv2.COLOR_BGR2GRAY) if img.ndim == 3 else img
+    lap = np.abs(_cv2.Laplacian(g.astype(np.float32), _cv2.CV_32F, ksize=3))
+    h, w = g.shape
+    out = {"ust": 0, "alt": 0, "sol": 0, "sag": 0}
+    for eksen, (a, b) in ((1, ("ust", "alt")), (0, ("sol", "sag"))):
+        d = lap.mean(axis=eksen)
+        n = len(d)
+        ref = float(np.percentile(d, 90))   # içerik dar bir bant olsa da (aşırı letterbox) ayrıntı referansı
+        if ref <= 1e-3:
+            continue
+        esik = ref * SERIT_ESIGI
+        x, y = _bant(d, esik), _bant(d[::-1], esik)
+        en_az = SERIT_EN_AZ * n
+        keskin = (x < n and float(d[x:x + 8].mean()) >= 0.5 * ref) and (y < n and float(d[n - y - 8:n - y].mean()) >= 0.5 * ref)
+        # şerit sınırı keskin olmalı (gömülü bant); doğal gökyüzü/zemin geçişi kademelidir → şerit sayılmaz
+        if x >= en_az and y >= en_az and min(x, y) / max(x, y) >= 0.6 and x + y < n * 0.9 and keskin:
+            out[a], out[b] = x, y
+    return out if any(out.values()) else None
+
+
+def doluluk(img: np.ndarray, oran: str = "9:16") -> float:
+    """Kadraj doluluk oranı (0–1): gömülü şerit dışındaki alan × hedef orana uyum. Tam ekran 9:16 = 1.0."""
+    h, w = img.shape[:2]
+    s = serit_bul(img) or {"ust": 0, "alt": 0, "sol": 0, "sag": 0}
+    alan = (h - s["ust"] - s["alt"]) * (w - s["sol"] - s["sag"]) / (h * w)
+    hedef = _oran_sayi(oran)
+    uyum = min(w / h, hedef) / max(w / h, hedef)
+    return round(alan * uyum, 4)
+
+
+def tam_ekran(img: np.ndarray, oran: str, en_az: int = EN_AZ_DOLGU) -> tuple[np.ndarray, dict | None]:
+    """Faz-74 tam ekran kadraj: gömülü şerit varsa içerik bölgesine kırpılır; içerik hedef orandan farklıysa merkezden
+    kırpılıp hedef boyuta (9:16 → 1080×1920) ölçeklenir. Döndürme ve bulanık dolgu YOK. Gerek yoksa (img, None).
+    Kırpılan kısa kenar en_az altındaysa GorselHatasi('kalite')."""
+    h, w = img.shape[:2]
+    s = serit_bul(img)
+    if s is None:
+        return img, None
+    icerik = img[s["ust"]: h - s["alt"], s["sol"]: w - s["sag"]]
+    k, kirpma = merkez_kirp(icerik, oran)
+    if min(k.shape[:2]) < en_az:
+        raise GorselHatasi("kalite", f"gömülü şerit kırpılınca içerik {k.shape[1]}x{k.shape[0]}; kısa kenar < {en_az}")
+    tw, th = HEDEF_BOYUT.get(oran) or (k.shape[1], k.shape[0])
+    import cv2 as _cv2
+    o = _cv2.resize(k, (tw, th), interpolation=_cv2.INTER_AREA if k.shape[1] >= tw else _cv2.INTER_CUBIC)
+    return o, {"serit": s, "icerik": [icerik.shape[1], icerik.shape[0]], "kirpilan": [k.shape[1], k.shape[0]],
+               "olceklenen": [tw, th], "duzeltme": "serit_kirpma+tam_ekran", "bulanik_dolgu": False}
+
+
 def kalite(veri: bytes, oran: str, en_az: int = EN_AZ_KISA_KENAR) -> tuple[bytes, dict]:
     """Çözülebilir mi, hedef orana merkezden kırpma, kısa kenar, boş/tek renk değil. Aynı yönelimde büyütme yok;
     yönelim uyumsuzsa (dikey videoya yatay görsel ya da tersi) asla döndürülmez: merkezden kırpılıp hedef boyuta
@@ -211,9 +277,17 @@ def kalite(veri: bytes, oran: str, en_az: int = EN_AZ_KISA_KENAR) -> tuple[bytes
     if img is None:
         raise GorselHatasi("kalite", "görsel çözülemedi")
     h, w = img.shape[:2]
+    img, serit = tam_ekran(img, oran)   # Faz-74: modelin gömdüğü bulanık üst/alt (ya da sol/sağ) şerit → tam ekran
+    if serit:
+        std = float(img.std())
+        if std < 12.0:
+            raise GorselHatasi("kalite", f"görsel boş ya da tek renk (std {std:.1f})")
+        ok, png = cv2.imencode(".png", img)
+        return png.tobytes(), {"ozgun": [w, h], "cozunurluk": [img.shape[1], img.shape[0]], "kirpma": None,
+                               "std": round(std, 1), "tam_ekran": serit}
     if yonelim_uyumsuz(w, h, oran):
         k, _ = merkez_kirp(img, oran)
-        if min(k.shape[:2]) < en_az:
+        if min(k.shape[:2]) < min(en_az, EN_AZ_DOLGU):   # Faz-74: tam ekran doldurma için 400 px yeter
             raise GorselHatasi("kalite", f"yönelim uyumsuz ({w}x{h}, hedef {oran}); merkezden kırpınca kısa kenar "
                                          f"{min(k.shape[:2])} < {en_az}")
         img, yon = yonelim_duzelt(img, oran)
@@ -340,6 +414,8 @@ def onbellek_yonelimi(j: Path, k: dict, oran: str) -> dict:
         raise ValueError("önbellek görseli okunamadı")
     img2, yon = yonelim_duzelt(img, oran)
     if yon is None:
+        img2, yon = tam_ekran(img, oran)   # Faz-74: önbellekteki gömülü şeritli görsel de tam ekrana
+    if yon is None:
         return k
     ok, png = cv2.imencode(".png", img2)
     p.write_bytes(png.tobytes())
@@ -361,7 +437,7 @@ def onbellekten(hedef: Path, gid: str, istem: str, oran: str) -> dict | None:
         p = Path(k["yerel_yol"])
         if (k.get("uretim") or {}).get("istem_ozeti") == istem_ozeti(istem, oran) and p.is_file() and _sha(p) == k["sha256"]:
             return onbellek_yonelimi(j, k, oran)
-    except (KeyError, ValueError, OSError):
+    except (KeyError, ValueError, OSError, GorselHatasi):   # Faz-74: tam ekrana getirilemeyen şeritli önbellek → yeniden
         return None
     return None
 

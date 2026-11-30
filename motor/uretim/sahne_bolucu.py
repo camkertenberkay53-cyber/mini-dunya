@@ -141,6 +141,8 @@ def cekimlere_bol(senaryo: dict, cizelge: list[dict], havuz: list[dict] | None =
         if uzun and dinamik(senaryo) and agirlik(senaryo, senaryo["cumleler"].index(c)) == "agir":
             uzun = False   # Faz-69: ağır sahne sindirilmek için tek, uzun çekim kalır
         tur = c["niyet"].get("tur")
+        if uzun and tur == "gorsel25d" and c["id"] == senaryo.get("final") and veri.kural("shorts").get("final_tek_gorsel", True):
+            uzun = False   # Faz-74: sonuç cümlesi tek final görseli üzerinde kesintisiz Ken Burns (ekstra görsele atlama yok)
         niyetler = [c["niyet"]]
         if uzun and tur == "3d":
             niyetler = [c["niyet"], c["niyet"]]

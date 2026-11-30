@@ -117,22 +117,43 @@ def tarih_bul(ks: list[dict]) -> dict:
             "alternatifler": [{"yil": y, "kayit_sayisi": c} for y, c in diger]}
 
 
-def taraflar_bul(ks: list[dict], yil: int | None) -> list[dict]:
+def _taraf_kaydi(ad: str, t: dict, kart: list[str], ks: list[dict], yil: int | None, kunye_: bool = False) -> dict:
+    kit, uyg, fark = kit_sec(t.get("kitler") or [], yil)
+    durumlar = {c["durum"] for c in ks if c["id"] in kart}
+    return {"anahtar": kit or f"{ad}-{donem_etiketi(yil) if yil else 'donem'}", "sozluk": ad, "ad": t["ad"],
+            "renk": list(t["renk"]), "kit": kit, "kit_uygunlugu": uyg, "kit_farki_yil": fark,
+            "kesinlik": "kesin" if ("dogrulanmis" in durumlar or kunye_) else "tartismali", "kartlar": kart,
+            **({"kaynak": "kunye"} if kunye_ else {})}
+
+
+def taraflar_bul(ks: list[dict], yil: int | None, kunye_: dict | None = None) -> list[dict]:
+    """Kayıtlardan taraflar. Faz-74: konu künyedeyse taraflar TAM OLARAK künyedekilerdir; kayıtlarda bulunanlar kendi
+    sıralarıyla, bulunmayan künye tarafı sona eklenir; künyede olmayan taraf atılır."""
     k = kurallar()
     out = []
     for ad, t in k["taraflar"].items():
         kart = [c["id"] for c in ks if _eslesir(sozcukler(c["iddia"]), t["kok"], t["tam"]) is not None]
-        if len(kart) >= k["taraf_en_az_kart"]:
+        if kunye_ is not None:
+            if ad in kunye_["taraflar"]:
+                out.append((ad, t, kart))
+        elif len(kart) >= k["taraf_en_az_kart"]:
             out.append((ad, t, kart))
+    if kunye_ is not None:
+        out.sort(key=lambda x: (not x[2], -len(x[2]), x[0]))
+        return [_taraf_kaydi(ad, t, kart, ks, yil, True) for ad, t, kart in out]
     out.sort(key=lambda x: (-len(x[2]), x[0]))
-    secili = []
-    for ad, t, kart in out[: k["en_cok_taraf"]]:
-        kit, uyg, fark = kit_sec(t.get("kitler") or [], yil)
-        durumlar = {c["durum"] for c in ks if c["id"] in kart}
-        secili.append({"anahtar": kit or f"{ad}-{donem_etiketi(yil) if yil else 'donem'}", "sozluk": ad, "ad": t["ad"],
-                       "renk": list(t["renk"]), "kit": kit, "kit_uygunlugu": uyg, "kit_farki_yil": fark,
-                       "kesinlik": "kesin" if "dogrulanmis" in durumlar else "tartismali", "kartlar": kart})
-    return secili
+    return [_taraf_kaydi(ad, t, kart, ks, yil) for ad, t, kart in out[: k["en_cok_taraf"]]]
+
+
+def kunye_tarihi(kunye_: dict, tarih: dict) -> dict:
+    """Faz-74: künyedeki kesin yıl/gün; kayıtların farklı yılı 'alternatif' olarak meta'da kalır (anlatılmaz)."""
+    from motor.uretim import kunye
+    alt = [a for a in tarih.get("alternatifler") or [] if a["yil"] != kunye_["yil"]]
+    if tarih.get("yil") not in (None, kunye_["yil"]):
+        alt = [{"yil": tarih["yil"], "kayit_sayisi": len(tarih.get("kartlar") or [])}] + alt
+    return {"yil": kunye_["yil"], "gun_ay": list(kunye_["gun_ay"]) if kunye_.get("gun_ay") else None,
+            "metin": kunye.tarih_metni(kunye_), "kesinlik": "kesin", "kaynak": "kunye",
+            "kartlar": tarih.get("kartlar") if tarih.get("yil") == kunye_["yil"] else [], "alternatifler": alt}
 
 
 def kit_sec(adaylar: list[str], yil: int | None) -> tuple[str | None, str, int | None]:
@@ -311,7 +332,7 @@ def harita_kur(yer: str, tarih: dict, taraflar: list[dict], sonuc: dict, kart_id
     tr = {t["anahtar"]: {"ad": t["ad"], "renk": t["renk"]} for t in taraflar}
     dizi = [b for i, t in enumerate(taraflar) for b in _birlik_dizisi(t, i)]
     a, b = taraflar[0]["anahtar"], taraflar[1]["anahtar"]
-    baslik = f"{yer} · {tarih['metin']}" + ("" if tarih.get("kesinlik") == "kesin" else " (tarih tartışmalı)")
+    baslik = f"{yer} · {tarih['metin']}"   # Faz-74: başlıkta sistem notu yok (kesinlik profil_meta'da kalır)
     evreler = [{"id": "E1", "baslik": baslik, "alt_baslik": "Ordular karşı karşıya", "birlikler": dizi, "oklar": [],
                 "odak_km": [5.0, 5.0]}]
     e2 = _ilerlet(dizi, taraflar, 0.9)
@@ -370,9 +391,13 @@ def olustur(konu: str, havuz: dict, oyuncu_sec=None, gorsel_motoru: str = "blend
     ks = kartlar(havuz)
     if len(ks) < k["kart_en_az"]:
         raise ProfilHatasi(f"profil için en az {k['kart_en_az']} doğrulanmış/tartışmalı kayıt gerekir ({len(ks)} var)")
+    from motor.uretim import kunye
+    kun = kunye.bul(konu)   # Faz-74: iyi bilinen muharebe → kesin yıl ve gerçek taraflar
     tarih = tarih_bul(ks)
+    if kun:
+        tarih = kunye_tarihi(kun, tarih)
     yer = yer_adi(konu)
-    taraflar = taraflar_bul(ks, tarih["yil"])
+    taraflar = taraflar_bul(ks, tarih["yil"], kun)
     bl = birlikler_bul(ks, taraflar)
     for t in taraflar:
         t["birlikler"] = bl[t["anahtar"]]
@@ -402,6 +427,9 @@ def olustur(konu: str, havuz: dict, oyuncu_sec=None, gorsel_motoru: str = "blend
             belirsiz.append({"alan": f"kisi:{x['ad']}", "aciklama": "kişi yalnız tartışmalı kayıtlarda", "kartlar": x["kartlar"]})
     notlar = [f"Faz-66 otomatik konu profili ({SURUM}); kaynak: araştırma kayıtları {', '.join(kart_ids)}.",
               "Harita konumları şematiktir; arazi ve kesin birlik yerleri kaynaklarda yoktur."]
+    if kun:
+        notlar.append(f"Tarihî künye: {kun['ad']} — {tarih['metin']}; taraflar {', '.join(t['ad'] for t in taraflar)} "
+                      "(kayıt istatistiği yerine künye).")
     if sinematik:
         notlar.append("Sinematik görsel motoru: 3D karakter kullanılmaz; sahneler dönem görseli (stil kilitli AI üretimi) "
                       "ve taktik harekât haritasıyla kurulur.")

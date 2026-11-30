@@ -136,7 +136,8 @@ def test_tarih_yalniz_tartismali_kayitlardaysa_kesinlesmez():
             x["yil"] = None
     k, m, kat = _profil(h)
     assert m["tarih"]["kesinlik"] == "tartismali" and m["tarih"]["yil"] == 1526
-    assert k["harita"]["evreler"][0]["baslik"].endswith("(tarih tartışmalı)")
+    # Faz-74: başlıkta sistem notu yok — yalnız temiz yer · tarih; kesinlik meta/belirsizliklerde kalır
+    assert k["harita"]["evreler"][0]["baslik"] == "Mohaç · 1526" and "(" not in k["harita"]["evreler"][0]["baslik"]
     assert any(b["alan"] == "tarih" for b in m["belirsizlikler"])
     r = kp.profil_denetle(k, m, kat, oyuncu_sec=_sahte_oyuncu, cekim_kur=_sahte_cekim)
     assert any(x.startswith("tarih tartışmalı") for x in r["uyarilar"])
