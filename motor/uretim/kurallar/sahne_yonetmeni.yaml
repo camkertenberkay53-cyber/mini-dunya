@@ -41,8 +41,10 @@ anti_warband:
     insan_ozne_en_cok_kadraj_orani: 0.45    # öznenin dikey kadraj payı (0.45 ≈ bel üstü sınırı; yüz dolduramaz)
     en_az_kamera_ozne_mesafesi_m: 6.0       # 85 mm'de ~6 m = boy çekimi; daha yakını yüz planına kayar
   varlik:
+    # Kullanıcı kararı (2026-11-30): lisans türü ayrımı zorunlu değil; klasöre konan her geçerli model/doku kabul edilir.
+    lisans_denetimi: false
     prosedurel_insan_at_yasak: true     # Python ile geometrik insan/at çizmek yasak (motor/sahne3d/varlik_deposu.py)
-    rig_zorunlu: [insan, at]
+    rig_zorunlu: [insan, at]            # iskelet/rig ya da en az bir animasyon (hareketli)
     pbr_zorunlu_haritalar: [albedo, normal, roughness]
     ayni_model_ayni_poz_kalabalik_yasak: true   # kalabalıkta en az 3 model varyantı + animasyon zaman kaydırma
 
@@ -51,56 +53,117 @@ setler:
   acik_arazi:
     aciklama: Bozkır/ova; koşan süvari, yürüyen ordu, rüzgârda sancak
     aksiyonlar: [kosan_suvari, yuruyen_ordu, sancak_dalgalanma]
-    zorunlu_varlik_kategorileri: [insan, at, sancak_kumas, dogal, hdri]
+    zorunlu_varlik_kategorileri: [insan, at, dokular_pbr]      # kütüphaneden gelmek ZORUNDA (yoksa render yok)
+    istege_bagli_varlik_kategorileri: [sancak_kumas, dogal, hdri]   # varsa kullanılır; yoksa set kurucu kumaş simülasyonu/gök dokusu kurar
     isik: {tur: altin_saat_ters, gunes_yukseklik_derece: [4, 14], gok: hdri}
-    atmosfer: {hacim: dunya, yogunluk: 0.008, toz: at_toynak_tozu}
+    atmosfer: {hacim: dunya, yogunluk: 0.0035, toz: at_toynak_tozu}
     fizik: [ruzgar, toz, kumas_sancak, ot_salinimi]
     kamera_ornek: {lens_mm: 135, f_stop: 2.8, hareket: yan_takip, mesafe_m: 18}
   kale_surlari:
     aciklama: Sur ve hendek; mancınık atışı, sura yaklaşan kol
     aksiyonlar: [mancinik_atisi, sura_yaklasma]
-    zorunlu_varlik_kategorileri: [insan, yapi, kusatma_aleti, dogal, hdri]
+    zorunlu_varlik_kategorileri: [insan, dokular_pbr]
+    istege_bagli_varlik_kategorileri: [yapi, kusatma_aleti, dogal, hdri]   # sur/kule/mancınık yoksa PBR dokulu set geometrisi
     isik: {tur: bulutlu_ters, gunes_yukseklik_derece: [8, 25], gok: hdri}
-    atmosfer: {hacim: dunya, yogunluk: 0.015, toz: duman_ve_toz}
+    atmosfer: {hacim: dunya, yogunluk: 0.0032, toz: duman_ve_toz}
     fizik: [ruzgar, duman, mermi_yorungesi, kumas_sancak]
     kamera_ornek: {lens_mm: 100, f_stop: 4.0, hareket: alcak_yaklasma, mesafe_m: 25}
   saray_salonu:
     aciklama: Taht salonu; yürüyüş, pencereden ışık huzmeleri, karar anı
     aksiyonlar: [taht, yuruyus, isik_huzmeleri, karar_ani]
-    zorunlu_varlik_kategorileri: [insan, yapi_ic, mobilya, kumas]
+    zorunlu_varlik_kategorileri: [insan, dokular_pbr]
+    istege_bagli_varlik_kategorileri: [yapi_ic, mobilya, sancak_kumas]
     isik: {tur: pencere_huzmesi, ana_isik: alan_isigi_pencere, dolgu_orani: 0.2}
-    atmosfer: {hacim: kutu_ic_mekan, yogunluk: 0.03, toz: havada_asili_toz}
+    atmosfer: {hacim: kutu_ic_mekan, yogunluk: 0.012, toz: havada_asili_toz}
     fizik: [toz_huzmede, perde_ruzgari, mum_alevi]
     kamera_ornek: {lens_mm: 85, f_stop: 2.0, hareket: yavas_ittirme, mesafe_m: 8}
+    # iç mekân: kamera salonun içinde kalmalı (duvar dışına çıkan kamera = duvarın dış yüzü). Çekim türü ayarları
+    # set için daralır; Blender tarafı ayrıca kamera_sinir kutusuna kırpar (mesafe kısalırsa QA kadrajı yeniden ölçer).
+    kamera_ayar:
+      genis: {aci_derece: 8, mesafe_m: 30, yukseklik_m: 4.2}
+      omuz_ustu: {aci_derece: 8}
+      capraz_takip: {aci_derece: 14, mesafe_m: 16, yukseklik_m: 2.8}
+      kirilma_genis: {aci_derece: 10, mesafe_m: 24, yukseklik_m: 3.8}
+    kamera_sinir: {x: [-7.0, 7.0], y: [-13.0, 31.0], z: [0.6, 14.0]}
 
-# ------------------------------------------------------------------ render profilleri
-# Ölçümler (bu ortam: 2 çekirdek Xeon 2.1 GHz, GPU yok, EEVEE Mesa llvmpipe üzerinden):
-#   EEVEE 540x960 4 örnek ≈ 5,1 sn/kare (ilk kare gölgelendirici derlemesi dahil); 360x640 1 örnek + sis + DOF + MB
-#   ≈ 1,75 sn/kare; tek kare (ısınmış) ≈ 3,5 sn; Cycles CPU 540x960 4 örnek + OIDN ≈ 5,4 sn/kare.
+# ------------------------------------------------------------------ Faz-76B: motor, kamera yönetmeni, fizik, kalabalık
+motor:
+  ad: BLENDER_EEVEE                     # Blender 5.3 bpy (alt süreçte başsız)
+  view_transform: AgX
+  look: "AgX - Medium High Contrast"
+  godot_uyumluluk_hatti: kapali         # eski Godot gl_compatibility 3D yolu devre dışı (GODOT_UYUMLULUK=1 ile açılır)
+
+kamera_yonetmeni:
+  el_kamerasi: {genlik_derece: 0.35, frekans_hz: 0.6, takipte_kat: 1.8}   # hafif salınım (gürültü)
+  ritim:                                # kırılmaya yaklaştıkça çekim süresi kısalır (sıklaşan kurgu)
+    ilk_cekim_sn: 2.2
+    en_kisa_cekim_sn: 0.7
+    daralma: 0.68
+  match_on_action: true                 # kesme, aksiyonun ortasında (adım/darbe karesi) yapılır; hareket kesmeden sürer
+  esleme_toleransi_kare: 5              # ritim kesmesi en yakın aksiyon olayına en çok bu kadar kaydırılır
+  # Çekim dizisi: geniş → (match-on-action) omuz üstü → çapraz takip → omuz üstü … → kırılmada geniş.
+  # aci_derece: kamera bakışının özne hareket yönünden sapması (0 = tam arkadan). Ters ışık kuralı için ≤ 55°.
+  cekim_turleri:
+    genis:     {lens_mm: 135, f_stop: 4.0, mesafe_m: 34, yukseklik_m: 3.2, aci_derece: 35, el_kat: 1.0, takip: false}
+    omuz_ustu: {lens_mm: 85,  f_stop: 2.8, mesafe_m: 10, yukseklik_m: 2.1, aci_derece: 12, el_kat: 1.8, takip: true}
+    capraz_takip: {lens_mm: 100, f_stop: 2.8, mesafe_m: 16, yukseklik_m: 1.6, aci_derece: 48, el_kat: 1.4, takip: true}
+    kirilma_genis: {lens_mm: 135, f_stop: 4.0, mesafe_m: 26, yukseklik_m: 2.4, aci_derece: 28, el_kat: 1.2, takip: false}
+  aksiyonlar:                           # olay karesi ritmi (sn) ve kırılma anı (sürenin oranı)
+    kosan_suvari:   {adim_sn: 0.42, kirilma_oran: 0.8, hiz_m_sn: 11.0, ozne: at, ozne_boy_m: 2.5}
+    yuruyen_ordu:   {adim_sn: 0.55, kirilma_oran: 0.8, hiz_m_sn: 1.5, ozne: insan, ozne_boy_m: 1.8}
+    mancinik_atisi: {adim_sn: 0.55, kirilma_oran: 0.78, atis_oran: 0.3, hiz_m_sn: 1.4, ozne: insan, ozne_boy_m: 1.8}
+    yuruyus:        {adim_sn: 0.55, kirilma_oran: 0.8, hiz_m_sn: 1.2, ozne: insan, ozne_boy_m: 1.8}
+  varsayilan_aksiyon: {acik_arazi: kosan_suvari, kale_surlari: mancinik_atisi, saray_salonu: yuruyus}
+
+fizik:
+  ruzgar: {guc: 9.0, akis: 0.3, gurultu: 1.6, yon_derece: 245}   # Blender rüzgâr alanı (kumaş/toz/kıvılcım etkilenir)
+  sancak: {cozunurluk: [24, 12], boyut_m: [1.4, 0.9], kutle_kg: 0.3, katilik: 15.0}
+  toz: {adet: 260, omur_kare: 40, boyut_m: 0.35, yukselme_m_sn: 1.1}   # toynak/ayak tozu (yarı saydam puf)
+  kivilcim: {adet: 90, omur_kare: 12, boyut_m: 0.025, hiz_m_sn: 6.0, isik_gucu: 400.0}   # darbe kıvılcımı + ışık çakması
+  kirpinti: {adet: 40, boyut_m: 0.16, hiz_m_sn: 5.0}   # sur darbesinde taş kırpıntısı
+  hava_tozu: {adet: 500, boyut_m: 0.012}   # saray: ışık huzmesinde asılı toz
+
+kalabalik:
+  en_az_varyant: 3
+  aralik_m: [1.4, 2.2]
+  satir_aralik_m: [1.8, 2.6]
+  sapma_m: 0.35
+  zaman_kaydirma_kare: [0, 18]
+  yukseklik_olcek: [0.94, 1.07]
+
+# ------------------------------------------------------------------ render profilleri (Faz-76B)
+# Ölçümler (Faz-76B, bu ortam: 2 çekirdek Xeon, GPU yok, EEVEE Mesa llvmpipe, 288x512, 1 örnek):
+#   boş sahne (yalnız ışık+gök) ≈ 1,75 sn/kare taban; test-proxy setleri ≈ 3,5–4,4 sn/kare (+ ilk kare gölgelendirici
+#   derlemesi ≈ 5–7 sn); gerçek GLB kalabalık (28 kişi, 11k üçgenli asker) ≈ 8–10 sn/kare. Çözünürlük süreyi
+#   değiştirmiyor (taban maliyet sabit) → bu CPU'da 30 sn bütçeye ≈ 6 anahtar kare sığar; 12–15 anahtar kare
+#   ≈ 50–60 sn sürer. GPU'da (Colab T4 vb.) aynı animatik < 30 sn. Plan 'butce_icinde' alanıyla bunu açıkça söyler.
 profiller:
-  onizleme_gpu:       # GPU'lu makinede 5–6 sn'lik test sahnesi < 30 sn (tam hareket)
+  onizleme:           # bu ortamda (CPU) < 30 sn: 12–15 anahtar karelik animatik (ışık/sis/lens/DOF/kompozisyon)
     motor: BLENDER_EEVEE
-    cozunurluk: [540, 960]
-    fps: 24
-    ornek: 8
-    hacim_karo: 16
-    hacim_ornek: 32
-    golge_isini: 1
-    hedef_toplam_sn: 30
-  onizleme_cpu:       # BU ORTAM: tam hareketli önizleme 30 sn'ye sığmaz → anahtar kare önizlemesi (animatik)
-    motor: BLENDER_EEVEE
-    cozunurluk: [360, 640]
+    cozunurluk: [288, 512]
     ornek: 1
-    hacim_karo: 16
-    hacim_ornek: 16
+    hacim_karo: 8
+    hacim_ornek: 8
+    hacim_golge: true                 # ışık huzmesi (god rays) önizlemede de görünür
+    golge_olcek: 0.5                  # gölge haritası çözünürlük ölçeği (önizleme hızı)
+    golge_isini: 1
+    hareket_bulanikligi: false        # anahtar kare animatiğinde anlamsız; final'de zorunlu
+    anahtar_kare: [12, 15]
     hedef_toplam_sn: 30
-    kare_sn_olcum: 1.75         # ölçülen; onizleme.kare_plani() bütçeyi bununla böler
-    derleme_sn: 3.5             # ilk karede gölgelendirici derleme payı
-    birlestirme: ffmpeg_capraz_gecis   # anahtar kareler 5–6 sn'lik animatiğe yumuşak geçişle dizilir
-  final:
-    motor: CYCLES
+    kare_sn_olcum: 3.8               # Faz-76B ölçümü (test-proxy setleri, bu CPU)
+    derleme_sn: 6.0                  # sahne kurulumu + simülasyon + ilk kare gölgelendirici derlemesi
+    birlestirme: ffmpeg_capraz_gecis
+    fps_cikis: 24
+  final:              # GPU / Colab: tam 24 fps akıcı render, motion blur, tam hacimsel ışık
+    motor: BLENDER_EEVEE
     cozunurluk: [1080, 1920]
     fps: 24
-    ornek: 128
-    gurultu_giderici: OPENIMAGEDENOISE
-    not: CPU'da ≈ dakikalar/kare; final render GPU'lu çalıştırıcıya ya da gece kuyruğuna bırakılır
+    ornek: 64
+    hacim_karo: 4
+    hacim_ornek: 96
+    hacim_golge: true
+    golge_olcek: 1.0
+    golge_isini: 3
+    hareket_bulanikligi: true
+    deklansor: 0.5
+    isin_izleme: true

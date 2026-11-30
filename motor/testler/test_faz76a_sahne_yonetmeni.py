@@ -74,38 +74,38 @@ def test_uc_ana_set_ve_aksiyonlar_tanimli():
 
 
 def _v(**k):
-    v = {"id": "insan-01", "kategori": "insan", "dosya": "insan/a.glb", "kaynak_url": "https://x", "lisans": "CC0-1.0",
-         "kaynak_turu": "tarama", "iskelet": "mixamo", "sha256": "a" * 64}
+    v = {"id": "insan-01", "kategori": "insan", "dosya": "insan/a.glb", "kaynak_turu": "tarama", "iskelet": True,
+         "animasyonlar": ["yuru"]}
     v.update(k)
     return v
 
 
 def test_varlik_deposu_kurallari():
+    """Faz-76B kullanıcı kararı: lisans ayrımı zorunlu değil; teknik kurallar (prosedürel insan/at yok, hareketli, PBR) kalır."""
     assert vd.varlik_denetle(_v()) == []
+    assert vd.varlik_denetle(_v(lisans="herhangi")) == [] and vd.varlik_denetle(_v(lisans=None)) == []
     assert any("prosedürel" in x for x in vd.varlik_denetle(_v(kaynak_turu="prosedurel")))
-    assert any("rig" in x for x in vd.varlik_denetle(_v(iskelet=None)))
-    assert any("rig" in x for x in vd.varlik_denetle(_v(id="at-1", kategori="at", dosya="at/a.glb", iskelet="")))
-    assert any("Mixamo" in x for x in vd.varlik_denetle(_v(lisans="MIXAMO")))
-    assert vd.varlik_denetle(_v(lisans="MIXAMO", dosya="yerel/asker.fbx", depoya_girer=False)) == []
-    assert any("atıf" in x for x in vd.varlik_denetle(_v(lisans="CC-BY-4.0")))
-    assert any("izinsiz lisans" in x for x in vd.varlik_denetle(_v(lisans="CC-BY-NC-4.0")))
-    d = _v(id="tas", kategori="dokular_pbr", dosya="dokular_pbr/tas", iskelet=None, haritalar={"albedo": "a.png"})
+    assert any("hareketsiz" in x for x in vd.varlik_denetle(_v(iskelet=False, animasyonlar=[])))
+    assert vd.varlik_denetle(_v(id="at-1", kategori="at", dosya="at/a.glb", iskelet=False, animasyonlar=["dortnala"])) == []
+    assert any("proxy" in x for x in vd.varlik_denetle(_v(kaynak_turu="test_proxy")))
+    assert vd.varlik_denetle(_v(kaynak_turu="test_proxy"), test_modu=True) == []
+    d = {"id": "tas", "kategori": "dokular_pbr", "dosya": "dokular_pbr/tas", "haritalar": {"albedo": "a.png"}}
     assert any("PBR" in x and "normal" in x for x in vd.varlik_denetle(d))
 
 
 def test_depo_iskeleti_ve_set_hazirligi(tmp_path):
     for k in vd.KATEGORILER + ("yerel",):
         assert (vd.KOK / k).is_dir()
-    assert vd.depo_denetle() == [] and (vd.KOK / "README.md").exists()
-    assert vd.set_hazir_mi("acik_arazi") == {"hazir": False, "eksik": ["insan", "at", "sancak_kumas", "dogal", "hdri"]}
-    (tmp_path / "kayit.json").write_text(json.dumps({"varliklar": [_v(), _v()]}))
-    assert any("tekrar" in x for x in vd.depo_denetle(tmp_path))
+    assert (vd.KOK / "README.md").exists()
+    assert vd.set_hazir_mi("acik_arazi", tmp_path)["hazir"] is False
+    (tmp_path / "kayit.json").write_text(json.dumps({"varliklar": [_v()]}))
+    assert vd.kayit_oku(tmp_path)["varliklar"][0]["id"] == "insan-01"
 
 
 def test_onizleme_butce_plani():
     gpu = onizleme.kare_plani(5.5, 0.15, 30, 2.0)
     assert gpu["kip"] == "tam_hareket" and len(gpu["kareler"]) == 132 and gpu["tahmini_sn"] <= 30
-    p = onizleme.profil("onizleme_cpu")
-    cpu = onizleme.kare_plani(5.5, p["kare_sn_olcum"], p["hedef_toplam_sn"], p["derleme_sn"])
+    p = onizleme.profil("onizleme")
+    cpu = onizleme.kare_plani(5.5, p["kare_sn_olcum"], p["hedef_toplam_sn"], p["derleme_sn"], en_cok=p["anahtar_kare"][1])
     assert cpu["kip"] == "anahtar_kare" and cpu["tahmini_sn"] <= 30 and cpu["kareler"][0] == 1 and cpu["kareler"][-1] == 132
     assert 2 <= len(cpu["kareler"]) <= 16

@@ -1,7 +1,20 @@
-# assets/3d_library — Sahne Yönetmeni yerel 3D varlık deposu (Faz-76A)
+# assets/3d_library — Sahne Yönetmeni yerel 3D varlık deposu (Faz-76A/76B)
 
-Bu depo yalnız **harici, gerçekçi ve lisansı kayıtlı** varlıklar içindir. İnsan ve at Python ile geometrik olarak
-çizilmez (`motor/sahne3d/varlik_deposu.py` reddeder).
+Bu depo **harici, gerçekçi** varlıklar içindir. İnsan ve at Python ile geometrik olarak çizilmez
+(`motor/sahne3d/varlik_deposu.py` reddeder). **Faz-76B (kullanıcı kararı): lisans türü denetimi yok** — klasöre konan
+her geçerli `.glb` / `.gltf` / `.fbx` (/ `.blend`) rig'li model ve albedo+normal+roughness PBR doku seti doğrudan
+kabul edilir (`lisans` alanı yalnız bilgi amaçlı tutulabilir).
+
+## Hızlı başlangıç
+
+```bash
+python3 scripts/otomatik_varlik_indir.py            # Poly Haven 2K PBR (mud/stone_wall/wood) + açık GLB modeller
+python3 -m motor.sahne3d.varlik_ekle ~/İndirilenler/sovalye.glb --kategori insan   # elle indirilen modeli ekle
+python3 -m motor.sahne3d.render_blender acik_arazi --kare 6                         # önizleme animatiği
+```
+
+Bulut ortamında Poly Haven API'si kapalı olduğundan bu PR'daki dokular depodaki Poly Haven önbelleğinden (1K)
+geldi; kendi makinende betik 2K sürümleri API'den indirir. `indirme_raporu.json` her adımın kaynağını yazar.
 
 ## Klasörler
 
@@ -29,10 +42,12 @@ Her dosya bir kayıtla girer:
  "donem": "evrensel", "poligon": 48000, "sha256": "…"}
 ```
 
-- `lisans`: `CC0-1.0`, `CC-BY-4.0` (`atif: {yazar, kaynak}` zorunlu) ya da `MIXAMO`.
-  - **Mixamo** (Adobe) dosyaları yeniden dağıtılamaz: dosya `yerel/` altında, `depoya_girer: false`.
-  - Her makinede kullanıcı kendi hesabıyla indirir.
-- `kaynak_turu`: `tarama` | `fotogrametri` | `modelleme` | `prosedurel`. İnsan ve at için `prosedurel` yasak.
+- `lisans`: isteğe bağlı bilgi (Faz-76B'den beri denetlenmez). Yeniden dağıtımı istenmeyen dosyalar `yerel/`
+  altına konur (`.gitignore`'da; yalnız kaydı depoda kalabilir).
+- `kaynak_turu`: `tarama` | `fotogrametri` | `modelleme` | `prosedurel` | `test_proxy` | `bilinmiyor`.
+  İnsan ve at için `prosedurel` yasak; `test_proxy` yalnız testlerde (`test_modu`), final render'da her zaman red.
+- İnsan/at: iskelet (rig) **ya da** en az bir animasyon klibi (ör. three.js Horse.glb şekil-anahtarı animasyonlu).
+- İsteğe bağlı `on_yonu: "+Y" | "-Y" | "+X" | "-X"` — modelin baktığı yön (yoksa ayak kemiğinden/glTF sözleşmesinden).
 - `dokular_pbr` kaydında `haritalar: {albedo, normal, roughness, …}` zorunlu.
 - Denetim: `python3 -c "from motor.sahne3d import varlik_deposu as v; print(v.depo_denetle(dosya_kontrol=True))"`
 
