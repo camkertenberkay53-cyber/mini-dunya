@@ -229,7 +229,7 @@ def is_klasoru() -> Path:
                             {"id": "B2", "baslik": "Muharebe", "roller": ["savas_oncesi", "savas"]},
                             {"id": "B3", "baslik": "Sonuç ve Etkiler", "roller": ["sonuc", "etkiler", "kapanis"]}],
                "cumleler": [
-                   g(1, "f75u-kanca", "Bir Bizans imparatoru, binlerce askerinin önünde nasıl esir düştü?", "B1", "kanca",
+                   g(1, "f75u-kanca", "Neden bir imparator, binlerce askerinin önünde esir düştü?", "B1", "kanca",
                      ["C3"], "esir düşen imparator (temsilî)"),
                    hr(2, "E1", "26 Ağustos 1071'de Malazgirt ovasında iki büyük ordu karşı karşıya geldi.", "B1", "baglam",
                       ["C1"]),

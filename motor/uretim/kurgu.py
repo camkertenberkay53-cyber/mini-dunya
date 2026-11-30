@@ -418,6 +418,15 @@ def uret(klasor: Path) -> dict:
     uyusmaz = seslendirme.plana_uygun(sureler, plan["ses"]["cizelge"])
     if uyusmaz:
         return {"durum": "HATA", "neden": "seslendirme planla uyuşmuyor", "hatalar": uyusmaz}
+    from motor.varlik import goruntu_yonu   # Faz-75b Hard QA: yan/ters ya da yanlış en-boylu çekim kurguya girmez
+    yon_h = [x for k_ in klipler for x in goruntu_yonu.yon_denetle(Path(k_), plan["cozunurluk"])]
+    if yon_h:
+        return {"durum": "KALİTE KONTROLDEN KALDI", "neden": "görüntü yönü / en-boy bozuk (Hard QA)", "hatalar": yon_h}
+    if sinematik and plan.get("format", "shorts") == "shorts":   # Faz-75b: savaş konusunda taktik harita zorunlu
+        from motor.uretim import harita
+        hz = harita.harita_zorunlulugu(plan, _konu(klasor, plan))
+        if hz:
+            return {"durum": "KALİTE KONTROLDEN KALDI", "neden": "taktik harita zorunluluğu (Hard QA)", "hatalar": hz}
     ses = _ses_karisimi(plan, senaryo, sureler, cikti, **({"sinematik": True, "secici": secici} if sinematik else {}))
     if secici is not None:
         secici.kaydet()
@@ -439,6 +448,10 @@ def uret(klasor: Path) -> dict:
     t_kurgu = time.time() - t2
     from kaos.sinema import motor as sinema
     kk = sinema.kalite_kontrol(str(final), plan["cozunurluk"][0], plan["cozunurluk"][1], plan["fps"], plan["ses"]["toplam_sn"])
+    from motor.varlik import goruntu_yonu
+    yon_f = goruntu_yonu.yon_denetle(final, plan["cozunurluk"])   # Faz-75b: final videoda da yön/en-boy
+    if yon_f:
+        kk = dict(kk, kritik=list(kk.get("kritik", [])) + yon_f, gecti=False)
     pr = subprocess.run(["ffprobe", "-v", "error", "-select_streams", "v:0", "-count_frames", "-show_entries",
                          "stream=nb_read_frames,r_frame_rate", "-of", "json", str(final)], capture_output=True, text=True)
     akis = json.loads(pr.stdout)["streams"][0]

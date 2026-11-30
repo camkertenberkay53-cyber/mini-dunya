@@ -447,7 +447,7 @@ def _harita_render(plan: dict, c: dict, onbellek: bool) -> dict:
     shutil.rmtree(klasor, ignore_errors=True)
     klasor.mkdir(parents=True)
     t0 = time.time()
-    r = harita.render(c["harita"]["veri"], c["harita"]["evre"], c["sure_sn"], mp4, plan["fps"], tuple(plan["cozunurluk"]),
+    r = harita.render(c["harita"]["veri"], c["harita"].get("evreler") or c["harita"]["evre"], c["sure_sn"], mp4, plan["fps"], tuple(plan["cozunurluk"]),
                       c.get("metin_katmani"), renk_profili_ffmpeg("harita"))
     sn = time.time() - t0
     sonuc = {"durum": "TAMAM", "konu": plan["konu"], "cekim": c["id"], "karma": karma, "video": str(mp4),
@@ -473,11 +473,18 @@ def _g25_kaynak(yol: Path, klasor: Path) -> tuple[Path, dict]:
     Özgün dosyaya dokunulmaz; dönüşüm gerekirse klasör içine kopya yazılır."""
     import cv2
     import numpy as np
-    img = cv2.imread(str(yol), cv2.IMREAD_UNCHANGED)
+    from motor.varlik import goruntu_yonu
+    yol, exif = goruntu_yonu.dosya_normalize(Path(yol), klasor)   # Faz-75b: EXIF yönü dik konuma (özgüne dokunulmaz)
+    img = cv2.imread(str(yol), cv2.IMREAD_UNCHANGED | cv2.IMREAD_IGNORE_ORIENTATION)
     if img is None:
         raise ValueError(f"görsel okunamadı: {yol}")
     bilgi = {"kaynak_boyut": [int(img.shape[1]), int(img.shape[0])], "kanal": 1 if img.ndim == 2 else int(img.shape[2]),
              "bit": 16 if img.dtype == np.uint16 else 8, "donusum": []}
+    if exif.get("duzeltildi"):
+        bilgi["exif_yonu"] = exif["exif_yonu"]
+        bilgi["donusum"].append(f"EXIF yönü {exif['exif_yonu']} → dik")
+        if not ((img.ndim == 3 and img.shape[2] == 4) or img.dtype == np.uint16):
+            return yol, bilgi
     if img.dtype == np.uint16:
         img = (img / 257).astype(np.uint8)
         bilgi["donusum"].append("16->8 bit")

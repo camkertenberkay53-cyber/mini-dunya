@@ -236,7 +236,9 @@ def filtre(profil: str | None, lut: Path | None, guc: float, overlay: dict | Non
                      f"colorchannelmixer=aa={opaklik:.3f}[ov];[{son}][ov]overlay=0:0:shortest=1:format=auto[o]")
         else:                     # alfasız: koyu zeminli efekt → screen (yalnız aydınlatır, görüntüyü örtmez)
             kip = "overlay" if overlay.get("kategori") == "grain" else "screen"
-            z.append(f"[1:v]scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H},format=gbrp[ov];"
+            # Faz-75b: gri tabanlı overlay'in siyah noktası sıfıra çekilir (+ soluk parçacıkta kontrast germe)
+            duz = _seviye(float(overlay.get("siyah_nokta") or 0), float(overlay.get("ust_nokta") or 1.0))
+            z.append(f"[1:v]scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H},{duz}format=gbrp[ov];"
                      f"[{son}]format=gbrp[bz];[bz][ov]blend=all_mode={kip}:all_opacity={opaklik:.3f}:shortest=1[o]")
         son = "o"
     if grain_yedek > 0:
@@ -315,7 +317,7 @@ def kalite_olc(ozgun: Path, yeni: Path, W: int, H: int, sure: float) -> dict:
     return {"ortalama_fark": round(fark, 2), "ayrinti_orani": round(float(lb / la) if la > 1e-6 else 1.0, 3)}
 
 
-def screen_taban_olc(yol: Path, hiz: float = 2.0, W: int = 270, H: int = 480) -> dict:
+def screen_taban_olc(yol: Path, hiz: float = 2.0, W: int = 270, H: int = 480, on_filtre: str = "") -> dict:
     """Faz-75: alfasız overlay'i SAF SİYAH zemin üzerine kurgudaki aynı FFmpeg screen blend ile (opaklık 1, en kötü durum)
     uygular ve sonucun karanlık bölgesini ölçer. Kirli gri perde (siyah seviyesi sıfırdan yüksek) varsa değerler büyür.
     Dönüş: {'medyan': en kötü karenin medyan parlaklığı, 'koyu_ortalama': en kötü karenin karanlık yarısının ortalaması
@@ -323,7 +325,8 @@ def screen_taban_olc(yol: Path, hiz: float = 2.0, W: int = 270, H: int = 480) ->
     from motor import ayar
     from motor.studyo import varlik_katalogu
     yol = Path(yol)
-    onb = Path(ayar.ONBELLEK) / "gorsel_efekt" / f"screen_{varlik_katalogu._ozet(yol)}_{hiz}_{W}x{H}.json"
+    onb = Path(ayar.ONBELLEK) / "gorsel_efekt" / \
+        f"screen3_{varlik_katalogu._ozet(yol)}_{hiz}_{W}x{H}_{hashlib.sha1(on_filtre.encode()).hexdigest()[:8]}.json"
     if onb.is_file():
         try:
             return json.loads(onb.read_text())
@@ -331,7 +334,7 @@ def screen_taban_olc(yol: Path, hiz: float = 2.0, W: int = 270, H: int = 480) ->
             pass
     sure = float(varlik_katalogu.overlay_bilgisi(yol)["sure_sn"] or 1.0)
     hiz = max(float(hiz), min(12.0, 8.0 / max(sure, 0.1)))   # kısa geçiş efektinde de tepe karesi örneklenir
-    fg = (f"[1:v]fps={hiz},scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H},format=gbrp[ov];"
+    fg = (f"[1:v]fps={hiz},scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H},{on_filtre}format=gbrp[ov];"
           f"[0:v]fps={hiz},format=gbrp[bz];[bz][ov]blend=all_mode=screen:all_opacity=1:shortest=1,format=gray[v]")
     p = subprocess.run(["ffmpeg", "-loglevel", "error", "-f", "lavfi", "-i", f"color=c=black:s={W}x{H}:d={sure:.3f}:r=30",
                         "-i", str(yol), "-filter_complex", fg, "-map", "[v]", "-f", "rawvideo", "-"],
@@ -340,19 +343,60 @@ def screen_taban_olc(yol: Path, hiz: float = 2.0, W: int = 270, H: int = 480) ->
         raise ValueError("screen ölçümü yapılamadı: " + p.stderr.decode(errors="replace").strip()[-160:])
     kareler = np.frombuffer(p.stdout[: len(p.stdout) // (W * H) * W * H], np.uint8).reshape(-1, H * W).astype(np.float64)
     kareler.sort(axis=1)
-    sonuc = {"medyan": round(float(kareler[:, kareler.shape[1] // 2].max()), 3),
-             "koyu_ortalama": round(float(kareler[:, : kareler.shape[1] // 2].mean(axis=1).max()), 3),
+    n_ = kareler.shape[1]
+    sonuc = {"medyan": round(float(kareler[:, n_ // 2].max()), 3),
+             "koyu_ortalama": round(float(kareler[:, : n_ // 2].mean(axis=1).max()), 3),
+             "p70": round(float(kareler[:, int(n_ * 0.70)].max()), 3),
+             "tepe": round(float(kareler[:, int(n_ * 0.999)].max()), 3),   # en parlak %0,1: efektin görünen gücü
              "kare": int(kareler.shape[0])}
     onb.parent.mkdir(parents=True, exist_ok=True)
     onb.write_text(json.dumps(sonuc))
     return sonuc
 
 
-def screen_uygun(yol: Path, k: dict | None, W: int = 1080, H: int = 1920) -> tuple[bool, dict]:
+def _seviye(sn: float, ust: float = 1.0) -> str:
+    if sn <= 0 and ust >= 1.0:
+        return ""
+    return f"colorlevels=rimin={sn:.4f}:gimin={sn:.4f}:bimin={sn:.4f}:rimax={ust:.4f}:gimax={ust:.4f}:bimax={ust:.4f},"
+
+
+KONTRAST_HEDEF = 60.0    # düzeltilmiş overlay'in en parlak %0,1'i en az bu düzeyde görünsün (0–255)
+KONTRAST_EN_COK = 4.0
+GORUNMEZ_TEPE = 8.0       # düzeltme sonrası en parlak %0,1 bunun altındaysa overlay yalnız gri perdeydi
+
+
+def screen_hazirla(yol: Path, k: dict | None, W: int = 1080, H: int = 1920) -> tuple[bool, dict]:
+    """Faz-75b: önce ham ölçüm; gri tabanlıysa siyah nokta (en kötü karenin %70 parlaklığı + pay) sıfıra çekilir.
+    Taban temizlenince efekt çok sönük kalırsa (soluk toz) parçacık kontrastı en çok 4× gerilir. Her adım AYNI FFmpeg
+    screen ölçümüyle yeniden doğrulanır. Dönüş: (kullanılabilir mi, ölçüm + 'siyah_nokta' + 'ust_nokta')."""
+    ok, o = screen_uygun(yol, k, W, H)
+    sn, ham = 0.0, None
+    if not ok:
+        ham = o
+        sn = round(min(0.6, (o["p70"] + 4.0) / 255.0), 4)
+        ok, o = screen_uygun(yol, k, W, H, _seviye(sn))
+        if not ok:
+            return False, dict(o, siyah_nokta=sn, ust_nokta=1.0, ham=ham)
+    if o["tepe"] < GORUNMEZ_TEPE:   # taban temizlenince geriye efekt kalmıyor: düz gri perde (işe yaramaz)
+        return False, dict(o, siyah_nokta=sn, ust_nokta=1.0, gorunmez=True, **({"ham": ham} if ham else {}))
+    ust = 1.0
+    if 0 < o["tepe"] < KONTRAST_HEDEF:
+        g = min(KONTRAST_EN_COK, KONTRAST_HEDEF / o["tepe"])
+        ust = round(sn + (1.0 - sn) / g, 4)
+        ok2, o2 = screen_uygun(yol, k, W, H, _seviye(sn, ust))
+        if ok2:
+            o = dict(o2, kontrast_kazanci=round(g, 2))
+        else:
+            ust = 1.0
+    return True, dict(o, siyah_nokta=sn, ust_nokta=ust, **({"ham": ham} if ham else {}))
+
+
+def screen_uygun(yol: Path, k: dict | None, W: int = 1080, H: int = 1920, on_filtre: str = "") -> tuple[bool, dict]:
     """Alfasız overlay screen blend'de siyahı temiz kaldırıyor mu (gri taban / perde yok)? Ölçüm, kullanılacağı
-    kadrajın en-boy oranıyla (Shorts dikey / uzun yatay kırpım) yapılır."""
+    kadrajın en-boy oranıyla (Shorts dikey / uzun yatay kırpım: scale + crop, sıkıştırma yok) yapılır."""
     k = k or {}
-    o = screen_taban_olc(yol, float(k.get("ornek_kare_hizi", 2)), max(2, W // 4 // 2 * 2), max(2, H // 4 // 2 * 2))
+    o = screen_taban_olc(yol, float(k.get("ornek_kare_hizi", 2)), max(2, W // 2 // 2 * 2), max(2, H // 2 // 2 * 2),
+                         on_filtre)
     ok = o["medyan"] <= float(k.get("en_cok_taban_medyan", 2.0)) and \
         o["koyu_ortalama"] <= float(k.get("en_cok_koyu_ortalama", 3.0))
     return ok, o
@@ -378,11 +422,19 @@ def uygula_klip(klip: Path, hedef_klasor: Path, profil: str | None, lut: Path | 
             bilgi = varlik_katalogu.overlay_bilgisi(Path(overlay_yolu))
             overlay = dict(overlay or {}, alfa=bilgi["alfa"])
             if overlay_koruma is not None and not bilgi["alfa"] and overlay.get("kategori") != "grain":
-                uygun, olcum = screen_uygun(Path(overlay_yolu), overlay_koruma, W, H)
+                uygun, olcum = screen_hazirla(Path(overlay_yolu), overlay_koruma, W, H)
                 ek["overlay_siyah_taban"] = olcum
                 if not uygun:
-                    raise ValueError(f"screen sonrası siyah taban temiz değil (medyan {olcum['medyan']}, "
+                    raise ValueError("gri perde: taban temizlenince efekt kalmıyor" if olcum.get("gorunmez") else
+                                     f"screen sonrası siyah taban temiz değil (medyan {olcum['medyan']}, "
                                      f"koyu ortalama {olcum['koyu_ortalama']})")
+                if olcum.get("siyah_nokta") or olcum.get("ust_nokta", 1.0) < 1.0:
+                    overlay = dict(overlay, siyah_nokta=olcum["siyah_nokta"], ust_nokta=olcum.get("ust_nokta", 1.0))
+                hedef = float(overlay_koruma.get("gorunurluk_en_az", 0) or 0)
+                if hedef and olcum["tepe"] > 0 and olcum["tepe"] * opaklik < hedef:   # gözle seçilir düzey
+                    opaklik = min(float(overlay_koruma.get("en_cok_opaklik", 0.45)), hedef / olcum["tepe"])
+                ek["overlay_opaklik"] = round(opaklik, 3)
+                ek["overlay_gorunurluk"] = round(olcum["tepe"] * opaklik, 1)   # en parlak efekt pikselinin katkısı
         except Exception as e:   # noqa: BLE001
             ov_neden = f"overlay atlandı ({type(e).__name__}: {str(e)[:100]})"
             overlay, overlay_yolu = None, None
@@ -476,7 +528,9 @@ def uygula(klasor: Path, plan: dict, senaryo: dict, klipler: list[str], ayar_: d
         if a_lut.get("acik") is False:
             lut_ayar = dict(lut_ayar, acik=False)
     lut_koruma = atm.get("lut_guvenligi") if atm else None
-    ov_koruma = atm.get("overlay_dogrulama") if atm else None
+    ov_koruma = dict(atm.get("overlay_dogrulama") or {}, gorunurluk_en_az=a_ov.get("gorunurluk_en_az", 0),
+                     en_cok_opaklik=a_ov.get("en_cok_opaklik", 0.22)) if atm else None
+    ust_opak = float(a_ov.get("en_cok_opaklik", 0.22)) if atm else 0.22
     isik = (a_ov.get("isik_sizma") or {}) if atm else {}
     gorseller = {}
     try:
@@ -513,7 +567,7 @@ def uygula(klasor: Path, plan: dict, senaryo: dict, klipler: list[str], ayar_: d
         yog = float(ov_ayar.get("yogunluk", 1.0)) if ov_ayar.get("acik", True) else 0.0
         kats = SAHNE_OVERLAY.get(temel)
         if kats and yog > 0 and tur != "final":   # finalde overlay yok (yalnız hafif renk) — sadeleşme
-            opak = min(0.22, float((ov_ayar.get("opaklik") or {}).get(temel, 0.15)) * yog * carpan)
+            opak = min(ust_opak, float((ov_ayar.get("opaklik") or {}).get(temel, 0.15)) * yog * carpan)
             overlay = secici.overlay(kats, f"{c['id']}:{temel}") if opak > 0 else None
             if overlay and overlay["yol"] == onceki_overlay:   # arka arkaya aynı overlay yok
                 overlay = secici.overlay(kats, f"{c['id']}:{temel}:2")
@@ -543,6 +597,6 @@ def uygula(klasor: Path, plan: dict, senaryo: dict, klipler: list[str], ayar_: d
         rapor.append(dict(satir, **r, profil=profil if gercek_guc > 0 else None,
                           lut=((lut_k or {}).get("ad") or ("ffmpeg_yedek" if profil else None)) if gercek_guc > 0 else None,
                           guc=round(gercek_guc, 3), overlay=(overlay or {}).get("ad"),
-                          opaklik=round(opak, 3) if overlay else 0.0, grain_yedek=grain,
+                          opaklik=round(r.get("overlay_opaklik", opak), 3) if overlay else 0.0, grain_yedek=grain,
                           **({"overlay_turu": "gecis"} if (overlay or {}).get("gecis") else {})))
     return yeni, rapor

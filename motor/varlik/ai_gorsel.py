@@ -273,6 +273,8 @@ def kalite(veri: bytes, oran: str, en_az: int = EN_AZ_KISA_KENAR) -> tuple[bytes
     yönelim uyumsuzsa (dikey videoya yatay görsel ya da tersi) asla döndürülmez: merkezden kırpılıp hedef boyuta
     ölçeklenir (kırpılan kısa kenar yine en_az kuralına tabidir). Dönüş: (PNG baytları, ölçüm). Geçmezse
     GorselHatasi('kalite')."""
+    from motor.varlik import goruntu_yonu
+    veri, exif = goruntu_yonu.bayt_normalize(veri)   # Faz-75b: EXIF yönü açıkça dik konuma (kadraj için döndürme değil)
     img = cv2.imdecode(np.frombuffer(veri, np.uint8), OKUMA)
     if img is None:
         raise GorselHatasi("kalite", "görsel çözülemedi")
@@ -284,7 +286,7 @@ def kalite(veri: bytes, oran: str, en_az: int = EN_AZ_KISA_KENAR) -> tuple[bytes
             raise GorselHatasi("kalite", f"görsel boş ya da tek renk (std {std:.1f})")
         ok, png = cv2.imencode(".png", img)
         return png.tobytes(), {"ozgun": [w, h], "cozunurluk": [img.shape[1], img.shape[0]], "kirpma": None,
-                               "std": round(std, 1), "tam_ekran": serit}
+                               "std": round(std, 1), "tam_ekran": serit, **({"exif": exif} if exif.get("duzeltildi") else {})}
     if yonelim_uyumsuz(w, h, oran):
         k, _ = merkez_kirp(img, oran)
         if min(k.shape[:2]) < min(en_az, EN_AZ_DOLGU):   # Faz-74: tam ekran doldurma için 400 px yeter
@@ -296,7 +298,7 @@ def kalite(veri: bytes, oran: str, en_az: int = EN_AZ_KISA_KENAR) -> tuple[bytes
             raise GorselHatasi("kalite", f"görsel boş ya da tek renk (std {std:.1f})")
         ok, png = cv2.imencode(".png", img)
         return png.tobytes(), {"ozgun": [w, h], "cozunurluk": [img.shape[1], img.shape[0]], "kirpma": yon["kirpma"],
-                               "std": round(std, 1), "yonelim": yon}
+                               "std": round(std, 1), "yonelim": yon, **({"exif": exif} if exif.get("duzeltildi") else {})}
     hedef = _oran_sayi(oran)
     kirpma = None
     if abs(w / h - hedef) / hedef > 0.01:
@@ -315,7 +317,8 @@ def kalite(veri: bytes, oran: str, en_az: int = EN_AZ_KISA_KENAR) -> tuple[bytes
     if std < 12.0:
         raise GorselHatasi("kalite", f"görsel boş ya da tek renk (std {std:.1f})")
     ok, png = cv2.imencode(".png", img)
-    return png.tobytes(), {"ozgun": [w, h], "cozunurluk": [w2, h2], "kirpma": kirpma, "std": round(std, 1)}
+    return png.tobytes(), {"ozgun": [w, h], "cozunurluk": [w2, h2], "kirpma": kirpma, "std": round(std, 1),
+                           **({"exif": exif} if exif.get("duzeltildi") else {})}
 
 
 def fark_ozeti(png: bytes) -> str:
@@ -409,13 +412,21 @@ def onbellek_yonelimi(j: Path, k: dict, oran: str) -> dict:
     """Önbellekten okunan görselin boyutları hedef yönelimle uyumsuzsa: döndürmeden merkezden kırpıp ölçekle, dosyayı
     ve kaydı (sha256, çözünürlük, fark özeti) güncelle. Uyumluysa kayıt aynen döner."""
     p = Path(k["yerel_yol"])
-    img = cv2.imread(str(p), OKUMA)
+    from motor.varlik import goruntu_yonu
+    veri, exif = goruntu_yonu.bayt_normalize(p.read_bytes())   # Faz-75b: EXIF yönü dik konuma
+    img = cv2.imdecode(np.frombuffer(veri, np.uint8), OKUMA)
     if img is None:
         raise ValueError("önbellek görseli okunamadı")
+    if exif.get("duzeltildi"):   # dik hâli dosyaya yazılır (etiket kalkar); sonra yönelim/tam ekran kuralları
+        ok, png0 = cv2.imencode(".png", img)
+        p.write_bytes(png0.tobytes())
+        k = dict(k, sha256=_sha(p), cozunurluk=[img.shape[1], img.shape[0]])
     img2, yon = yonelim_duzelt(img, oran)
     if yon is None:
         img2, yon = tam_ekran(img, oran)   # Faz-74: önbellekteki gömülü şeritli görsel de tam ekrana
     if yon is None:
+        if exif.get("duzeltildi"):
+            j.write_text(json.dumps(k, ensure_ascii=False, indent=1) + "\n")
         return k
     ok, png = cv2.imencode(".png", img2)
     p.write_bytes(png.tobytes())

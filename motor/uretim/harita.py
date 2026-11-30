@@ -89,6 +89,60 @@ def carpisma_noktasi(evre: dict) -> list[float] | None:
     return [round(en[0], 3), round(en[1], 3)] if en else None
 
 
+def taktik_evresi(veri: dict) -> str | None:
+    """Doğrulanmış taktiğin (ör. hilal) yaylarının çizildiği ilk evre; doğrulanmış taktik yoksa None."""
+    if not taktik_dogrulandi(veri):
+        return None
+    t = veri["taktik"]["tur"]
+    return next((e["id"] for e in veri.get("evreler") or [] if any(o.get("tur") == t for o in e.get("oklar") or [])), None)
+
+
+def evre_dizisi(veri: dict, evre: str) -> list[str]:
+    """Faz-75b: tek harita çekiminde gösterilecek evre dizisi. Doğrulanmış çok evreli taktikte (çarpışma → kuşatma)
+    harita tek kareyle yetinmez: istenen evre taktik evresinden önceyse dizi [evre, taktik evresi]; istenen evre taktik
+    evresiyse önüne son çarpışma evresi eklenir. Doğrulanmış taktik yoksa yalnız [evre]."""
+    ids = [e["id"] for e in veri.get("evreler") or []]
+    t = taktik_evresi(veri)
+    if not t or evre not in ids:
+        return [evre]
+    if ids.index(evre) < ids.index(t):
+        dizi = [evre, t]
+        if carpisma_noktasi(evre_bul(veri, evre)[0]) is None:   # istenen evrede çarpışma yoksa araya çarpışma evresi
+            c = next((i for i in ids[ids.index(evre) + 1: ids.index(t)]
+                      if carpisma_noktasi(evre_bul(veri, i)[0]) is not None), None)
+            dizi = [evre, c, t] if c else dizi
+        return dizi
+    if evre == t:
+        c = next((i for i in reversed(ids[: ids.index(t)]) if carpisma_noktasi(evre_bul(veri, i)[0]) is not None), None)
+        return [c, t] if c else [t]
+    return [evre]
+
+
+def harita_zorunlulugu(plan: dict, konu: dict) -> list[str]:
+    """Faz-75b Hard QA (sinematik Shorts): savaş konusunda en az bir taktik harita çekimi şart; konu haritasında
+    doğrulanmış çok evreli taktik varsa bir harita çekimi hem çarpışma evresini hem taktik (ör. hilal) evresini içermeli."""
+    from motor.uretim import kunye
+    if not kunye.savas_konusu_mu(konu):
+        return []
+    v = konu.get("harita")
+    if not v or not v.get("evreler"):
+        return ["savaş konusu: taktik harita verisi yok — harita sahnesi üretilemez (harita zorunlu)"]
+    hc = [c for c in plan.get("cekimler") or [] if c.get("tur") == "harita" and c.get("harita")]
+    if not hc:
+        return ["savaş konusu: planda taktik harita sahnesi yok (harita zorunlu)"]
+    t = taktik_evresi(v)
+    if t:
+        ok = False
+        for c in hc:
+            dizi = c["harita"].get("evreler") or [c["harita"]["evre"]]
+            if t in dizi and any(carpisma_noktasi(evre_bul(v, e)[0]) is not None for e in dizi):
+                ok = True
+        if not ok:
+            return [f"doğrulanmış {v['taktik']['tur']} taktiği: harita çekimi çarpışma + taktik evresini ({t}) birlikte "
+                    "göstermiyor (tek kare yetmez)"]
+    return []
+
+
 def temiz_baslik(metin: str | None) -> str:
     """Harita başlığı yalnız temiz yer ve tarih gösterir: parantez içi sistem/kaynak notları atılır."""
     if not metin:
@@ -462,8 +516,10 @@ def pulse_cemberleri(t_sn: float, bas_sn: float, r0: float, r1: float, adet: int
     return out
 
 
-def kare(h: Harita, evre: dict, onceki: dict | None, u: float, baslik: str | None, sure_sn: float | None = None) -> Image.Image:
-    """u ∈ [0,1]: çekim içindeki ilerleme. Faz-75: sure_sn verilirse çarpışma noktasında titreşimli halka."""
+def kare(h: Harita, evre: dict, onceki: dict | None, u: float, baslik: str | None, sure_sn: float | None = None,
+         kamera: tuple[float, dict] | None = None) -> Image.Image:
+    """u ∈ [0,1]: çekim içindeki ilerleme. Faz-75: sure_sn verilirse çarpışma noktasında titreşimli halka.
+    Faz-75b: kamera=(çekim geneli ilerleme, odak evresi) verilirse kamera evre değişiminde sıçramaz (çok evreli çekim)."""
     im = h.taban.copy()
     d = ImageDraw.Draw(im, "RGBA")
     eski = {b["id"]: b for b in (onceki or {}).get("birlikler", [])}
@@ -499,10 +555,11 @@ def kare(h: Harita, evre: dict, onceki: dict | None, u: float, baslik: str | Non
     for xy, ad, a in etiketler:
         h._yazi(d, xy, ad, ETIKET_BOY, (40, 28, 20, a), FONT)
     # kamera: evre odağına yavaş yaklaşma
-    z = 1.0 + 0.10 * _yumusak(u)
-    odak = h.p(evre.get("odak_km", [h.alan[0] / 2, h.alan[1] / 2]))
-    cx = h.W / 2 + (odak[0] - h.W / 2) * 0.35 * _yumusak(u)
-    cy = h.H / 2 + (odak[1] - h.H / 2) * 0.35 * _yumusak(u)
+    ku, kev = kamera if kamera else (u, evre)
+    z = 1.0 + 0.10 * _yumusak(ku)
+    odak = h.p(kev.get("odak_km", [h.alan[0] / 2, h.alan[1] / 2]))
+    cx = h.W / 2 + (odak[0] - h.W / 2) * 0.35 * _yumusak(ku)
+    cy = h.H / 2 + (odak[1] - h.H / 2) * 0.35 * _yumusak(ku)
     w, hh = h.W / z, h.H / z
     x0 = min(max(cx - w / 2, 0), h.W - w)
     y0 = min(max(cy - hh / 2, 0), h.H - hh)
@@ -519,15 +576,27 @@ def render(veri: dict, evre_id: str, sure_sn: float, cikti: Path, fps: int = 30,
         cizim = (round(boyut[0] * YATAY_TUVAL) // 2 * 2, round(boyut[1] * YATAY_TUVAL) // 2 * 2)
         vf = ",".join(x for x in (f"scale={boyut[0]}:{boyut[1]}:flags=lanczos", vf) if x)
     h = Harita(veri, cizim)
-    evre, onceki = evre_bul(veri, evre_id)
+    dizi = [evre_id] if isinstance(evre_id, str) else [e for e in evre_id if e]
     n = round(sure_sn * fps)
+    # Faz-75b çok evreli çekim: kare payları (ilk evre %45, kalan eşit); sonraki evre birlikleri öncekinin yerinden kayar
+    paylar = [1.0] if len(dizi) == 1 else [0.45] + [0.55 / (len(dizi) - 1)] * (len(dizi) - 1)
+    sinir = [round(n * sum(paylar[:i])) for i in range(len(dizi) + 1)]
+    sinir[-1] = n
+    ilk_evre = evre_bul(veri, dizi[0])[0]
     p = subprocess.Popen(["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{cizim[0]}x{cizim[1]}",
                           "-r", str(fps), "-i", "-", *(["-vf", vf] if vf else []), "-c:v", "libx264", "-preset", "veryfast", "-crf", "18", "-pix_fmt", "yuv420p",
                           "-an", str(cikti)], stdin=subprocess.PIPE)
-    for i in range(n):
-        im = kare(h, evre, onceki, i / max(1, n - 1), baslik, sure_sn)
-        p.stdin.write(np.asarray(im.convert("RGB")).tobytes())
+    for k_, eid in enumerate(dizi):
+        evre, onceki = evre_bul(veri, eid)
+        if k_ > 0:
+            onceki = evre_bul(veri, dizi[k_ - 1])[0]
+        m = sinir[k_ + 1] - sinir[k_]
+        for j in range(m):
+            i = sinir[k_] + j
+            kam = (i / max(1, n - 1), ilk_evre) if len(dizi) > 1 else None
+            im = kare(h, evre, onceki, j / max(1, m - 1), baslik if k_ == 0 else None, m / fps, kam)
+            p.stdin.write(np.asarray(im.convert("RGB")).tobytes())
     p.stdin.close()
     if p.wait() != 0:
         raise RuntimeError("harita kodlama hatası")
-    return {"kare": n, "evre": evre_id}
+    return {"kare": n, "evre": dizi[0] if len(dizi) == 1 else dizi}

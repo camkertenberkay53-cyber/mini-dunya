@@ -483,6 +483,10 @@ def cekim_kur(taslak: dict, donem: str, en_boy: float, gecmis: list[dict], tohum
         evre = n.get("evre")
         if harita and evre and any(e["id"] == evre for e in harita.get("evreler", [])):
             c["harita"] = {"evre": evre, "veri": harita_olcegi(harita, evre, n.get("olcek"))}
+            from motor.uretim import harita as harita_m
+            dizi = harita_m.evre_dizisi(harita, evre)   # Faz-75b: doğrulanmış çok evreli taktik → çarpışma + kuşatma
+            if len(dizi) > 1:
+                c["harita"]["evreler"] = dizi
             c["metin"] = n.get("metin") or next(e.get("baslik", evre) for e in harita["evreler"] if e["id"] == evre)
             return c, [], {}
         c["metin"] = n.get("metin") or n.get("aciklama", "")

@@ -72,7 +72,8 @@
    "'tek'"
   ]
  },
- "toplam_sure_sn": 32.0,
+ "toplam_sure_sn": 31.81,
+ "gorsel_motoru": "blender3d",
  "cesitlilik": {
   "cekim_sayisi": 10,
   "dagilim": {
@@ -1754,6 +1755,6 @@
    "kamera_plani_olculen": "uzak"
   }
  },
- "planlama_sn": 0.62,
+ "planlama_sn": 0.92,
  "gecti": true
 }

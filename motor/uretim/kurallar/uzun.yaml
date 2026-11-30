@@ -21,6 +21,10 @@ duraklama_sn:
   cumle_arasi: 0.45
   bolum_arasi: 1.8               # bölüm geçişi (görüntüde karartma geçişi buraya denk gelir)
   kapanis: 3.0
+olu_bosluk:                     # Faz-75b: cümle arası gerçek sessizlik (kayıt uçları + ara) tavanı; kapanış ve bölüm geçişi hariç
+  en_cok_sn: 0.45
+  dramatik_en_cok_sn: 0.9        # ağır (kırılma/gerilim/alıntı) cümle sonrası kısa kasıtlı nefes
+  en_az_ara_sn: 0.05
 cekim:
   en_cok_sure_sn: 9.0            # daha uzun cümle eşit parçalara bölünür
   en_az_sure_sn: 2.5

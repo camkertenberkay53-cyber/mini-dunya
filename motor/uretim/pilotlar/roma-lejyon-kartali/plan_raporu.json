@@ -74,7 +74,8 @@
    "rakam"
   ]
  },
- "toplam_sure_sn": 35.04,
+ "toplam_sure_sn": 34.78,
+ "gorsel_motoru": "blender3d",
  "cesitlilik": {
   "cekim_sayisi": 11,
   "dagilim": {
@@ -1545,25 +1546,25 @@
     "0": {
      "takim": "rom_aquilifer",
      "gorunur": true,
-     "ekran_orani": 0.76,
+     "ekran_orani": 0.758,
      "mesafe": "orta"
     },
     "1": {
      "takim": "rom_lejyoner_gladius",
      "gorunur": true,
-     "ekran_orani": 0.398,
+     "ekran_orani": 0.397,
      "mesafe": "orta"
     },
     "2": {
      "takim": "rom_lejyoner_pilum",
      "gorunur": true,
-     "ekran_orani": 0.432,
+     "ekran_orani": 0.431,
      "mesafe": "orta"
     },
     "3": {
      "takim": "rom_lejyoner_gladius",
      "gorunur": true,
-     "ekran_orani": 0.483,
+     "ekran_orani": 0.482,
      "mesafe": "orta"
     },
     "4": {
@@ -1575,7 +1576,7 @@
     "5": {
      "takim": "rom_lejyoner_gladius",
      "gorunur": true,
-     "ekran_orani": 0.398,
+     "ekran_orani": 0.397,
      "mesafe": "orta"
     },
     "6": {
@@ -1587,13 +1588,13 @@
     "7": {
      "takim": "rom_lejyoner_gladius",
      "gorunur": true,
-     "ekran_orani": 0.307,
+     "ekran_orani": 0.306,
      "mesafe": "orta"
     },
     "8": {
      "takim": "rom_lejyoner_pilum",
      "gorunur": true,
-     "ekran_orani": 0.285,
+     "ekran_orani": 0.284,
      "mesafe": "uzak"
     },
     "9": {
@@ -2007,6 +2008,6 @@
    "kamera_plani_olculen": "uzak"
   }
  },
- "planlama_sn": 0.44,
+ "planlama_sn": 0.59,
  "gecti": true
 }

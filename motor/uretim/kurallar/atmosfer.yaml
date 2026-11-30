@@ -50,7 +50,10 @@ shorts:
     yogunluk: {savas_sicak_celik: 0.45, antik_parsomen: 0.35, puslu_destan: 0.40}
   overlay:
     yogunluk: 1.0
-    opaklik: {savas: 0.20, gerilim: 0.15, komutan: 0.06}
+    # Faz-75b: 9:16 tam ekran (scale + crop, sıkıştırma yok); siyah taban temiz olduğundan opaklık gözle seçilir düzeyde
+    opaklik: {savas: 0.38, gerilim: 0.30, komutan: 0.08}
+    en_cok_opaklik: 0.45
+    gorunurluk_en_az: 24      # efektin en parlak %0,5'inin katkısı (0–255); altındaysa opaklık tavana dek yükselir
     isik_sizma: {acik: true, opaklik: 0.30, sahneler: [anlatim, komutan]}
   altyazi:
     stil: kutu                # Faz-68 yarı saydam kutu korunur (Shorts arayüz standardı)
@@ -66,7 +69,9 @@ uzun:
     yogunluk: {savas_sicak_celik: 0.30, antik_parsomen: 0.25, puslu_destan: 0.28}
   overlay:
     yogunluk: 0.6
-    opaklik: {savas: 0.12, gerilim: 0.09, komutan: 0.0}
+    opaklik: {savas: 0.36, gerilim: 0.26, komutan: 0.0}   # × yoğunluk 0,6 → ≈ 0,22 / 0,16 (sade)
+    en_cok_opaklik: 0.30
+    gorunurluk_en_az: 16
     isik_sizma: {acik: false, opaklik: 0.18, sahneler: [anlatim]}
   altyazi:
     stil: kontur              # sade: kutu yok, ince koyu kontur

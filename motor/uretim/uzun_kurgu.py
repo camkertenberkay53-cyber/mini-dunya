@@ -381,9 +381,27 @@ def gecis_filtresi(plan: dict, sinirlar: list[dict], ass: Path, k: dict) -> str:
 
 def _ffprobe(yol: Path) -> dict:
     r = subprocess.run(["ffprobe", "-v", "error", "-show_entries",
-                        "format=format_name,duration:stream=codec_type,codec_name,width,height,r_frame_rate,duration,pix_fmt",
+                        "format=format_name,duration:stream=codec_type,codec_name,width,height,r_frame_rate,duration,pix_fmt"
+                        ":stream_tags=rotate:stream_side_data=rotation",
                         "-of", "json", str(yol)], capture_output=True, text=True)
     return json.loads(r.stdout or "{}")
+
+
+def siyah_bolumler(final: Path, sure: float, k: dict | None = None) -> tuple[list[tuple[float, float]], list[tuple[float, float]]]:
+    """Faz-75b: kalite_kontrol ile AYNI blackdetect ölçütü (d=0.25, pix_th=0.06). Dönüş: (gövdedeki siyah bölümler,
+    kasıtlı fade penceresindekiler). Yalnız TAMAMEN açılış fade-in [0, giris+0.1] ya da kapanış fade-out
+    [süre − çıkış − 0.1, süre] penceresinde kalan bölüm kasıtlı sayılır; içerik gövdesine taşan siyah yakalanır."""
+    k = k or veri.kural("uzun")["kurgu"]
+    bd = subprocess.run(["ffmpeg", "-hide_banner", "-i", str(final), "-vf", "blackdetect=d=0.25:pix_th=0.06", "-an",
+                         "-f", "null", "-"], capture_output=True, text=True).stderr
+    govde, kasitli = [], []
+    for m in re.finditer(r"black_start:\s*([\d.]+)\s+black_end:\s*([\d.]+)", bd):
+        a, b = float(m.group(1)), float(m.group(2))
+        if b <= float(k["giris_sn"]) + 0.1 or a >= sure - float(k["cikis_sn"]) - 0.1:
+            kasitli.append((a, b))
+        else:
+            govde.append((a, b))
+    return govde, kasitli
 
 
 def qa(final: Path, srt: Path, plan: dict, hedef: list | None, sinema_kk: dict | None = None,
@@ -431,9 +449,20 @@ def qa(final: Path, srt: Path, plan: dict, hedef: list | None, sinema_kk: dict |
     sh = srt_denetle(srt, sure) if srt.exists() else ["SRT dosyası yok"]
     r["srt_hatalari"] = sh[:20]
     r["kritik"] += [f"SRT: {x}" for x in sh[:5]]
+    if v:   # Faz-75b: döndürme etiketi (yan/ters gösterim) — çözünürlük üstte zaten denetlendi
+        from motor.varlik import goruntu_yonu
+        rot = goruntu_yonu.akis_rotasyonu(v[0])
+        if rot:
+            r["kritik"].append(f"video döndürme etiketi {rot}° (yan/ters gösterim riski)")
     if sinema_kk is not None:
         r["teknik"] = {x: sinema_kk.get(x) for x in ("cozunurluk", "fps", "ses_ortalama_db", "ses_tepe_db", "siyah_bolum", "donuk_bolum")}
-        r["kritik"] += [f"teknik: {x}" for x in sinema_kk.get("kritik", [])]
+        kritik = list(sinema_kk.get("kritik", []))
+        if sinema_kk.get("siyah_bolum"):   # Faz-75b: kasıtlı açılış/kapanış fade penceresi siyah sayılmaz; gövde sayılır
+            govde, kasitli = siyah_bolumler(final, sure)
+            kritik = [x for x in kritik if "siyah bölüm" not in x] + ([f"{len(govde)} siyah bölüm"] if govde else [])
+            r["teknik"]["siyah_bolum"] = len(govde)
+            r["teknik"]["kasitli_fade_siyah"] = len(kasitli)
+        r["kritik"] += [f"teknik: {x}" for x in kritik]
         r["uyari"] += sinema_kk.get("uyari", [])
     if dinleme:
         ort = sum(x["benzerlik"] for x in dinleme.values()) / len(dinleme)
@@ -545,6 +574,12 @@ def uret(klasor: Path, gom: bool | None = None) -> dict:
     if r.returncode or not gecici.exists():
         return {"durum": "HATA", "neden": "FFmpeg kurgu başarısız", "ffmpeg": r.stderr[-600:]}
     gecici.replace(final)   # yarım dosya asla son ad altında kalmaz
+    from motor.varlik import goruntu_yonu   # Faz-75b Hard QA: yan/ters ya da yanlış en-boylu çekim kurguda kalmaz (final silinir)
+    yon_h = [x for k_ in dict.fromkeys(klipler) for x in goruntu_yonu.yon_denetle(Path(k_), plan["cozunurluk"])]
+    if yon_h:
+        final.unlink(missing_ok=True)
+        return {"durum": "KALİTE KONTROLDEN KALDI", "neden": "görüntü yönü / en-boy bozuk (Hard QA)", "hatalar": yon_h}
+
     if atm.get("ses"):   # Faz-75: AAC sonrası gerçek dosyada true peak
         from motor.studyo import ses_standardi
         try:

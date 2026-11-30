@@ -88,6 +88,9 @@ def planla(klasor: Path, tohum: int = 7) -> dict:
     rapor["hatalar"]["plan_denetimi"] = den["hatalar"]
     rapor["uyarilar"] += den["uyarilar"]
     rapor["hatalar"]["ortu"] = sozlesme.plan_ortusu(plan, sen)
+    if gmotor == "sinematik" and fmt == "shorts":   # Faz-75b: savaş konusunda taktik harita zorunlu (çok evreli taktik)
+        from motor.uretim import harita
+        rapor["hatalar"]["harita_zorunlu"] = harita.harita_zorunlulugu(plan, konu)
     rapor["gorsel_motoru"] = gmotor
     uc_d_var = any(c["tur"] == "3d" for c in plan["cekimler"])
     if gmotor == "sinematik" and not uc_d_var:   # 3D kamera çeşitliliği kuralları 3D çekim olmayan planda uygulanmaz

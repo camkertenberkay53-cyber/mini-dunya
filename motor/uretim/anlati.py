@@ -22,6 +22,59 @@ def kanca_merak_isareti(metin: str) -> list[str]:
     return bulunan
 
 
+# Faz-75b: "İlk 2.5 saniye gerilim/karar kancası" — açılış kuru tarih/ansiklopedi tanımı olamaz
+KANCA_ILK_SN = 2.5
+_KURU = [re.compile(x) for x in (
+    r"^\s*(m\.?\s?ö\.?|milattan önce)?\s*(\d{1,2}\s+\w+\s+)?\d{3,4}(\s*yılında|\s*senesinde|['’]?\s*(de|da|te|ta)\b)",
+    r"^\s*\d{1,2}\s+(ocak|şubat|mart|nisan|mayıs|haziran|temmuz|ağustos|eylül|ekim|kasım|aralık)\b",
+    r"\b(yılında|tarihinde)\s+doğ",
+    r"^(\S+\s+){0,5}\S*\s*\d{3,4}\s+(yılında|tarihinde)\s+(doğdu|yapıldı|kuruldu|başladı|gerçekleşti|yaşandı)",
+    r"\b(savaştır|savaşıdır|muharebedir|muharebesidir|olarak bilinir|olarak bilinen|bir imparatordur|bir hükümdardır)\b",
+    r"^\s*(bugün size|bu videoda|merhaba|hoş geldiniz)\b")]
+
+
+def _kucuk(metin: str) -> str:
+    return (metin or "").replace("I", "ı").replace("İ", "i").lower()
+
+
+def kuru_acilis(metin: str) -> str | None:
+    """Kanca kuru bir tarih/ansiklopedi tanımıyla mı açılıyor ('1071 yılında...', 'X tarihinde doğdu', '... bir
+    savaştır')? Eşleşen kalıp ya da None. Kırılma anı, ikilem ya da çarpıcı sonuçla açılan kanca geçer."""
+    m = _kucuk(metin)
+    for r in _KURU:
+        if r.search(m):
+            return r.pattern
+    return None
+
+
+def merak_zamani(metin: str, sure_sn: float) -> float | None:
+    """Kancadaki ilk merak işaretinin (soru, çelişki/sıradışılık kelimesi, yıl dışı sayı) seslendirmede tahmini anı (sn):
+    kelime sırası × ölçülen süre / kelime sayısı. Kuru tarih açılışındaki yıl merak sayılmaz. Yoksa None."""
+    k = veri.kural("shorts")["kanca"]["merak_isaretleri"]
+    sozcuk = (metin or "").split()
+    if not sozcuk:
+        return None
+    kelime = {w for w in k.get("kelimeler", [])}
+    for i, w in enumerate(sozcuk):
+        a = re.findall(r"\w+", _kucuk(w))
+        if (k.get("soru") and "?" in w) or set(a) & kelime or \
+                (k.get("rakam") and re.search(r"\d", w) and not re.fullmatch(r"\d{3,4}\w*", "".join(a))):
+            return round(sure_sn * (i + 1) / len(sozcuk), 2)
+    return None
+
+
+def kanca_ilk_saniye(metin: str, sure_sn: float) -> list[str]:
+    h = []
+    kuru = kuru_acilis(metin)
+    if kuru:
+        h.append("kanca kuru tarih/ansiklopedi tanımıyla açılıyor; ilk 2.5 sn kırılma anı, ikilem ya da çarpıcı "
+                 "sonuçla başlamalı")
+    t = merak_zamani(metin, sure_sn)
+    if t is not None and t > KANCA_ILK_SN + 1e-6:
+        h.append(f"kancanın merak/gerilim anı {t:.1f} sn'de; ilk {KANCA_ILK_SN} sn içinde olmalı")
+    return h
+
+
 def shorts_denetle(senaryo: dict, sureler: dict, sinematik: bool = False) -> tuple[list[str], dict]:
     """sureler: seslendirme.olc() çıktısı. Dönüş: (hatalar, ölçümler).
     Faz-67c: sinematik=True (yalnız AI dönem sahnesi + harita üretimi) cümle sayısı ve cümle başına kelime sınırlarını
@@ -60,6 +113,7 @@ def shorts_denetle(senaryo: dict, sureler: dict, sinematik: bool = False) -> tup
         h.append(f"kanca seslendirmesi {ks:.2f} sn sürüyor (ölçülen); en çok {k['kanca']['en_cok_sure_sn']} sn")
     if not o["kanca_merak_isaretleri"]:
         h.append("kancada merak işareti yok (sayı, soru ya da sıradışılık bildiren kelime)")
+    h += kanca_ilk_saniye(kanca["metin"], ks)   # Faz-75b
     return h, o
 
 
@@ -170,6 +224,7 @@ def uzun_denetle(senaryo: dict, sureler: dict) -> tuple[list[str], dict]:
             h.append(f"açılış kancası {ks:.2f} sn sürüyor (ölçülen); en çok {k['kanca']['en_cok_sure_sn']} sn")
         if not o["kanca_merak_isaretleri"]:
             h.append("açılış kancasında merak işareti yok (sayı, soru ya da sıradışılık bildiren kelime)")
+        h += kanca_ilk_saniye(cs[0]["metin"], ks)   # Faz-75b
     h += tekrar_denetle(cs, k["tekrar"])
     uc = [c for c in cs if c["niyet"]["tur"] == "3d"]
     kg = k["gorsel"]

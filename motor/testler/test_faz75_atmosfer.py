@@ -375,17 +375,22 @@ def test_isik_sizmasi_basi_ve_sonu_tam_siyah():
 
 
 @ffmpeg_gerekli
-def test_gri_tabanli_overlay_reddedilir(kutuphane, tmp_path):
+def test_gri_tabanli_overlay_tabani_temizlenir_duz_gri_perde_reddedilir(kutuphane, tmp_path):
+    k = {"en_cok_taban_medyan": 2.0, "en_cok_koyu_ortalama": 3.0}
     gri = kutuphane / "overlays" / "dust_gri.mp4"
     subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-f", "lavfi", "-i",
-                    "color=c=0x303030:s=320x180:d=2,geq=lum='48+40*gt(random(1),0.995)':cb=128:cr=128",
+                    "color=c=0x303030:s=320x180:d=2,geq=lum='48+150*gt(random(1),0.995)':cb=128:cr=128",
                     "-c:v", "libx264", "-pix_fmt", "yuv420p", str(gri)], check=True)
-    ok, o = ge.screen_uygun(gri, {"en_cok_taban_medyan": 2.0, "en_cok_koyu_ortalama": 3.0})
-    assert not ok and o["medyan"] > 20
-    k = _klip(tmp_path / "k.mp4")
-    y, r = ge.uygula_klip(k, tmp_path, None, None, 0.0, {"kategori": "toz"}, gri, 0.2, 0.0, {}, None,
-                          {"en_cok_taban_medyan": 2.0, "en_cok_koyu_ortalama": 3.0})
-    assert y == k and "siyah taban" in r["overlay_hatasi"] and r["overlay_siyah_taban"]["medyan"] > 20
+    ok, o = ge.screen_uygun(gri, k)
+    assert not ok and o["medyan"] > 20                                                  # ham hâli gri perde
+    ok2, o2 = ge.screen_hazirla(gri, k)
+    assert ok2 and o2["siyah_nokta"] > 0.15 and o2["medyan"] <= 2                       # Faz-75b: taban sıfıra çekilir
+    duz = kutuphane / "overlays" / "dust_duz.mp4"
+    subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-f", "lavfi", "-i", "color=c=0x606060:s=320x180:d=2",
+                    "-c:v", "libx264", "-pix_fmt", "yuv420p", str(duz)], check=True)
+    k_ = _klip(tmp_path / "k.mp4")
+    y, r = ge.uygula_klip(k_, tmp_path, None, None, 0.0, {"kategori": "toz"}, duz, 0.2, 0.0, {}, None, k)
+    assert y == k_ and "gri perde" in r["overlay_hatasi"]                              # efektsiz düz perde reddedilir
 
 
 @ffmpeg_gerekli
