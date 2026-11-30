@@ -1,4 +1,186 @@
 {
  "surum": 1,
- "varliklar": []
+ "varliklar": [
+  {
+   "id": "at-horse_threejs",
+   "kategori": "at",
+   "dosya": "at/horse_threejs.glb",
+   "kaynak_turu": "modelleme",
+   "iskelet": false,
+   "kemik": 0,
+   "animasyonlar": [
+    "horse_A_"
+   ],
+   "haritalar": {},
+   "ozet_kaynagi": "gltf",
+   "kaynak_url": "https://raw.githubusercontent.com/mrdoob/three.js/dev/examples/models/gltf/Horse.glb",
+   "not": "dörtnala animasyonlu at (morph animasyon, iskeletsiz) — three.js örnekleri",
+   "sha256": "bebaa4a60ba373317e25bf20f049f26ad0f5c86d4731ab67d46eb8c93c920947"
+  },
+  {
+   "id": "dogal-fox_khronos",
+   "kategori": "dogal",
+   "dosya": "dogal/fox_khronos.glb",
+   "kaynak_turu": "modelleme",
+   "iskelet": true,
+   "kemik": 24,
+   "animasyonlar": [
+    "Survey",
+    "Walk",
+    "Run"
+   ],
+   "haritalar": {
+    "albedo": true
+   },
+   "ozet_kaynagi": "gltf",
+   "kaynak_url": "https://raw.githubusercontent.com/KhronosGroup/glTF-Sample-Assets/main/Models/Fox/glTF-Binary/Fox.glb",
+   "not": "rig'li dört ayaklı (koşu animasyonu) — Khronos; at iskeleti/yürüyüş testi için",
+   "sha256": "d97044e701822bac5a62696459b27d7b375aada5de8574ed4362edbba94771f7"
+  },
+  {
+   "id": "dokular_pbr-castle_wall_slates",
+   "kategori": "dokular_pbr",
+   "dosya": "dokular_pbr/castle_wall_slates",
+   "haritalar": {
+    "arm": "arm.jpg",
+    "albedo": "diff.jpg",
+    "normal": "nor_gl.jpg",
+    "roughness": "arm.jpg#G"
+   },
+   "kaynak_turu": "tarama",
+   "kaynak_url": "https://polyhaven.com/a/castle_wall_slates",
+   "lisans": "CC0 (Poly Haven)",
+   "not": "stone_wall — depodaki Poly Haven önbelleği (1K)"
+  },
+  {
+   "id": "dokular_pbr-rocky_terrain_02",
+   "kategori": "dokular_pbr",
+   "dosya": "dokular_pbr/rocky_terrain_02",
+   "haritalar": {
+    "arm": "arm.jpg",
+    "albedo": "diff.jpg",
+    "normal": "nor_gl.jpg",
+    "roughness": "arm.jpg#G"
+   },
+   "kaynak_turu": "tarama",
+   "kaynak_url": "https://polyhaven.com/a/rocky_terrain_02",
+   "lisans": "CC0 (Poly Haven)",
+   "not": "mud — depodaki Poly Haven önbelleği (1K)"
+  },
+  {
+   "id": "dokular_pbr-weathered_planks",
+   "kategori": "dokular_pbr",
+   "dosya": "dokular_pbr/weathered_planks",
+   "haritalar": {
+    "arm": "arm.jpg",
+    "albedo": "diff.jpg",
+    "normal": "nor_gl.jpg",
+    "roughness": "arm.jpg#G"
+   },
+   "kaynak_turu": "tarama",
+   "kaynak_url": "https://polyhaven.com/a/weathered_planks",
+   "lisans": "CC0 (Poly Haven)",
+   "not": "wood — depodaki Poly Haven önbelleği (1K)"
+  },
+  {
+   "id": "insan-cesium_man",
+   "kategori": "insan",
+   "dosya": "insan/cesium_man.glb",
+   "kaynak_turu": "modelleme",
+   "iskelet": true,
+   "kemik": 19,
+   "animasyonlar": [
+    "anim0"
+   ],
+   "haritalar": {
+    "albedo": true
+   },
+   "ozet_kaynagi": "gltf",
+   "kaynak_url": "https://raw.githubusercontent.com/KhronosGroup/glTF-Sample-Assets/main/Models/CesiumMan/glTF-Binary/CesiumMan.glb",
+   "not": "rig'li yürüyen figür — Khronos glTF Sample Assets",
+   "sha256": "b7001eaeea8254bd44773bcd247e78696d94169388fbb2a1800fc69434e777d9"
+  },
+  {
+   "id": "insan-soldier_threejs",
+   "kategori": "insan",
+   "dosya": "insan/soldier_threejs.glb",
+   "kaynak_turu": "modelleme",
+   "iskelet": true,
+   "kemik": 51,
+   "animasyonlar": [
+    "Idle",
+    "Run",
+    "TPose",
+    "Walk"
+   ],
+   "haritalar": {
+    "albedo": true,
+    "normal": true
+   },
+   "ozet_kaynagi": "gltf",
+   "kaynak_url": "https://raw.githubusercontent.com/mrdoob/three.js/dev/examples/models/gltf/Soldier.glb",
+   "not": "rig'li asker (Idle/Walk/Run animasyonları) — three.js örnekleri",
+   "sha256": "dfb230fc1f942f259dd00281a1186953ad602fc5d69067ce63e24b2aa439736b"
+  },
+  {
+   "id": "insan-xbot_threejs",
+   "kategori": "insan",
+   "dosya": "insan/xbot_threejs.glb",
+   "kaynak_turu": "modelleme",
+   "iskelet": true,
+   "kemik": 67,
+   "animasyonlar": [
+    "agree",
+    "headShake",
+    "idle",
+    "run",
+    "sad_pose",
+    "sneak_pose",
+    "walk"
+   ],
+   "haritalar": {},
+   "ozet_kaynagi": "gltf",
+   "kaynak_url": "https://raw.githubusercontent.com/mrdoob/three.js/dev/examples/models/gltf/Xbot.glb",
+   "not": "rig'li figür (çok animasyon) — three.js örnekleri",
+   "sha256": "002f8d269de68e5dce3d25195caf390d1aa359bbfaae3fcf4c8dc78ec36c3ba5"
+  },
+  {
+   "id": "yapi-large_castle_door",
+   "kategori": "yapi",
+   "dosya": "yapi/large_castle_door.gltf",
+   "kaynak_turu": "tarama",
+   "iskelet": false,
+   "kemik": 0,
+   "animasyonlar": [],
+   "haritalar": {
+    "albedo": true,
+    "normal": true,
+    "roughness": true
+   },
+   "ozet_kaynagi": "gltf",
+   "kaynak_url": "https://polyhaven.com/a/large_castle_door",
+   "lisans": "CC0 (Poly Haven)",
+   "not": "ortaçağ mimarisi — depodaki Poly Haven glTF",
+   "sha256": "e43e0a7bf56cb4f37402a133ae8bed3a010120362ef1a52ff4e59b0d83b2d656"
+  },
+  {
+   "id": "yapi-modular_fort_01",
+   "kategori": "yapi",
+   "dosya": "yapi/modular_fort_01.gltf",
+   "kaynak_turu": "tarama",
+   "iskelet": false,
+   "kemik": 0,
+   "animasyonlar": [],
+   "haritalar": {
+    "albedo": true,
+    "normal": true,
+    "roughness": true
+   },
+   "ozet_kaynagi": "gltf",
+   "kaynak_url": "https://polyhaven.com/a/modular_fort_01",
+   "lisans": "CC0 (Poly Haven)",
+   "not": "ortaçağ mimarisi — depodaki Poly Haven glTF",
+   "sha256": "829ac97d4c5c5672d3055d772e0ef4b545ad93cb4b639296f34e3ddf04cf9faf"
+  }
+ ]
 }

@@ -272,8 +272,10 @@ def test_is_dosyasi_belirlenimci(plan):
     assert render._karma(a) == render._karma(b)
 
 
-def test_uctan_uca_kucuk_render(tmp_path, plan):
-    """Gerçek Godot render'ı (kısa): kare sayısı ve çözünürlük doğrulanır, Godot hatası olmamalı."""
+def test_uctan_uca_kucuk_render(tmp_path, plan, monkeypatch):
+    """Gerçek Godot render'ı (kısa): kare sayısı ve çözünürlük doğrulanır, Godot hatası olmamalı.
+    Faz-76B: Godot hattı varsayılan kapalı; bu eski test yalnız GODOT_UYUMLULUK=1 ile koşar."""
+    monkeypatch.setenv("GODOT_UYUMLULUK", "1")
     c = plan["cekimler"][0]
     c["sure_sn"] = 0.2
     c["karakterler"] = c["karakterler"][:2]

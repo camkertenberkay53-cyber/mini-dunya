@@ -1,0 +1,72 @@
+{
+ "dokular": [
+  {
+   "hedef": "mud",
+   "kaynak": "yerel_onbellek",
+   "id": "rocky_terrain_02",
+   "durum": "EKLENDI",
+   "varlik": {
+    "id": "dokular_pbr-rocky_terrain_02",
+    "kategori": "dokular_pbr",
+    "dosya": "dokular_pbr/rocky_terrain_02",
+    "haritalar": {
+     "arm": "arm.jpg",
+     "albedo": "diff.jpg",
+     "normal": "nor_gl.jpg",
+     "roughness": "arm.jpg#G"
+    },
+    "kaynak_turu": "tarama",
+    "kaynak_url": "https://polyhaven.com/a/rocky_terrain_02",
+    "lisans": "CC0 (Poly Haven)",
+    "not": "mud — depodaki Poly Haven önbelleği (1K)"
+   },
+   "api_hatasi": "RuntimeError: Poly Haven API'de uygun doku bulunamadı"
+  },
+  {
+   "hedef": "stone_wall",
+   "kaynak": "yerel_onbellek",
+   "id": "castle_wall_slates",
+   "durum": "EKLENDI",
+   "varlik": {
+    "id": "dokular_pbr-castle_wall_slates",
+    "kategori": "dokular_pbr",
+    "dosya": "dokular_pbr/castle_wall_slates",
+    "haritalar": {
+     "arm": "arm.jpg",
+     "albedo": "diff.jpg",
+     "normal": "nor_gl.jpg",
+     "roughness": "arm.jpg#G"
+    },
+    "kaynak_turu": "tarama",
+    "kaynak_url": "https://polyhaven.com/a/castle_wall_slates",
+    "lisans": "CC0 (Poly Haven)",
+    "not": "stone_wall — depodaki Poly Haven önbelleği (1K)"
+   },
+   "api_hatasi": "RuntimeError: Poly Haven API'de uygun doku bulunamadı"
+  },
+  {
+   "hedef": "wood",
+   "kaynak": "yerel_onbellek",
+   "id": "weathered_planks",
+   "durum": "EKLENDI",
+   "varlik": {
+    "id": "dokular_pbr-weathered_planks",
+    "kategori": "dokular_pbr",
+    "dosya": "dokular_pbr/weathered_planks",
+    "haritalar": {
+     "arm": "arm.jpg",
+     "albedo": "diff.jpg",
+     "normal": "nor_gl.jpg",
+     "roughness": "arm.jpg#G"
+    },
+    "kaynak_turu": "tarama",
+    "kaynak_url": "https://polyhaven.com/a/weathered_planks",
+    "lisans": "CC0 (Poly Haven)",
+    "not": "wood — depodaki Poly Haven önbelleği (1K)"
+   },
+   "api_hatasi": "RuntimeError: Poly Haven API'de uygun doku bulunamadı"
+  }
+ ],
+ "modeller": [],
+ "sure_sn": 3.9
+}

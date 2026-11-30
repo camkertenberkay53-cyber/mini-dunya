@@ -11,6 +11,7 @@ from __future__ import annotations
 import hashlib
 import json
 import math
+import os
 import shutil
 import subprocess
 import sys
@@ -584,6 +585,17 @@ def _gorsel25d_render(plan: dict, c: dict, onbellek: bool) -> dict:
     return sonuc
 
 
+def godot_uyumluluk_acik() -> bool:
+    """Faz-76B: eski Godot gl_compatibility 3D render hattı varsayılan KAPALI (sahne_yonetmeni.yaml
+    motor.godot_uyumluluk_hatti). Yalnız GODOT_UYUMLULUK=1 (geriye dönük test/karşılaştırma) ile açılır."""
+    if os.environ.get("GODOT_UYUMLULUK") == "1":
+        return True
+    try:
+        return veri.kural("sahne_yonetmeni").get("motor", {}).get("godot_uyumluluk_hatti") != "kapali"
+    except Exception:   # noqa: BLE001 — kural dosyası yoksa eski davranış
+        return True
+
+
 def render(plan_yolu: str, cekim_id: str, cikti: Path | None = None, onbellek: bool = True) -> dict:
     plan = json.loads(Path(plan_yolu).read_text())
     t0 = time.time()
@@ -598,6 +610,10 @@ def render(plan_yolu: str, cekim_id: str, cikti: Path | None = None, onbellek: b
         return _gorsel25d_render(plan, c, onbellek)
     if c["tur"] != "3d":
         return {"durum": "ATLANDI", "neden": f"{c['tur']} çekimi 3D render'a girmez"}
+    if not godot_uyumluluk_acik():   # Faz-76B: eski Godot gl_compatibility 3D hattı kapalı (sahte başarı yok)
+        return {"durum": "REDDEDİLDİ", "neden": "Godot gl_compatibility 3D hattı kapalı (Faz-76B)",
+                "hatalar": ["3D çekim artık Blender sahne yönetmeniyle üretilir: python3 -m motor.sahne3d.render_blender "
+                            "<set> (eski yol yalnız GODOT_UYUMLULUK=1 ile açılır)"]}
     is_ = is_hazirla(plan, c)
     karma = _karma(is_)
     klasor = KOK / plan["konu"] / f"{cekim_id}_{karma}"
