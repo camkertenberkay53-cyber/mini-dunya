@@ -26,6 +26,7 @@ import numpy as np
 
 from motor.uretim import veri
 
+EASE_TURLERI = ("inout", "lin", "in", "out")
 SURUM = "g25-kalite-3"   # Faz-65: yumuşak kamera (titreşimsiz, zoom ≤ 1.08)
 
 
@@ -336,6 +337,8 @@ def yumusat(g: dict, a: dict | None = None) -> dict:
     y["hareket"] = yumusak_kamera(g.get("hareket", "zoom_in"), float(g.get("guc", 1.0)), float(a["zoom_tavani"]),
                                   float(a["pay"]))
     y.update({"guc": 1.0, "sarsinti": 0.0, "yorunge": 0.0})
+    if g.get("ease") in EASE_TURLERI:   # Faz-73: istenen eğri (Shorts finali 'lin')
+        y["hareket"] = dict(y["hareket"], ease=g["ease"])
     return y
 
 
@@ -491,6 +494,9 @@ def hazirla(kaynak: Path, kayit: dict, g: dict, W: int, H: int, klasor: Path, to
         ek.update({"kamera": kam, "guc": 1.0, "odak": None})
         k_ust = (1.0 - 0.8) / 0.35   # özne zoom oranı ≤ 1 (kameranın zoomunu aşmaz)
         hk = dict(hk, tuval_zoom_tavani=tavan)
+    if g.get("ease") in EASE_TURLERI:   # Faz-73: Shorts finali doğrusal (son karede yavaşlayıp donmaz)
+        kam = dict(kam, ease=g["ease"])
+        ek["kamera"] = kam
     rapor = {"surum": SURUM, "tuval": x0 >= 0, "kaynak_px": list(kaynak_boyut), "hareket": kam, **hk,
              "tuval_boyut": [int(img.shape[1]), int(img.shape[0])] if x0 >= 0 else None,
              "zemin_derinlik": derin, "nefes": portre}

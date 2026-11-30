@@ -137,6 +137,7 @@ jobs:
       matris: ${{ steps.plan.outputs.matris }}
       butce_kilidi: ${{ steps.plan.outputs.butce_kilidi }}
       butce_hafta: ${{ steps.hafta.outputs.anahtar }}
+      binek_var: ${{ steps.binek.outputs.var }}
     steps:
       - uses: actions/checkout@v4
       - uses: ./.github/actions/motor-ortami
@@ -219,6 +220,11 @@ jobs:
           path: ${{ env.IS }}
           retention-days: 14
           if-no-files-found: error
+      - name: Binek GLB'si üretildi mi (Faz-73; Blender 3D kapalıyken artifact yok → indirme adımları atlanır)
+        id: binek
+        if: always()
+        run: |
+          if [ -n "$(ls -A /tmp/motor_onbellek/binek 2>/dev/null)" ]; then echo "var=true" >> "$GITHUB_OUTPUT"; else echo "var=false" >> "$GITHUB_OUTPUT"; fi
       - name: Binek artifact'ı (plan sırasında üretilen GLB'ler; render/kurgu aynı dosyaları kullanır)
         if: success()
         uses: actions/upload-artifact@v4
@@ -270,6 +276,7 @@ jobs:
       - uses: actions/download-artifact@v4
         with: {name: plan, path: "${{ env.IS }}"}
       - uses: actions/download-artifact@v4
+        if: ${{ needs.plan.outputs.binek_var == 'true' }}   # Faz-73: artifact yoksa hata anotasyonu düşmesin
         continue-on-error: true
         with: {name: binek, path: /tmp/motor_onbellek/binek}
       - uses: actions/download-artifact@v4
@@ -311,6 +318,7 @@ jobs:
         continue-on-error: true
         with: {name: gorseller, path: assets/tarihi_gorsel}
       - uses: actions/download-artifact@v4
+        if: ${{ needs.plan.outputs.binek_var == 'true' }}   # Faz-73: artifact yoksa hata anotasyonu düşmesin
         continue-on-error: true
         with: {name: binek, path: /tmp/motor_onbellek/binek}
       - uses: actions/download-artifact@v4

@@ -130,8 +130,9 @@ def test_evrensel_sanal_kit_blender_derlemesine_girmez():
 
 
 def test_korunan_moduller_degismedi():
-    d = subprocess.run(["git", "diff", "--stat", "origin/main", "--", "motor/uretim/plan_denetim.py", "kaos/sinema/motor.py",
-                        "motor/uretim/harita.py"], cwd=KOK, capture_output=True, text=True)
+    # Faz-73: harita.py kullanıcı isteğiyle değişti (etiket çakışması); korunan modüller plan_denetim + kaos sinema
+    d = subprocess.run(["git", "diff", "--stat", "origin/main", "--", "motor/uretim/plan_denetim.py", "kaos/sinema/motor.py"],
+                       cwd=KOK, capture_output=True, text=True)
     if d.returncode != 0:
         pytest.skip("origin/main yok")
     assert d.stdout.strip() == ""

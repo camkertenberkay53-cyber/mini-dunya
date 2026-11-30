@@ -158,7 +158,62 @@ def cekimlere_bol(senaryo: dict, cizelge: list[dict], havuz: list[dict] | None =
             cekimler.append({"id": f"{z['cumle']}{'' if parca == 1 else 'abc'[j]}", "cumle": z["cumle"],
                              "parca": j, "parca_sayisi": parca, "sure_sn": round(sure / parca, 3),
                              "bas_sn": round(z["goruntu_bas_sn"] + j * sure / parca, 3), "niyet": n, "amac": c.get("amac")})
-    return cekimler
+    return final_hareketi(harita_ritmi(cekimler))
+
+
+def harita_ritmi(cekimler: list[dict]) -> list[dict]:
+    """Faz-73 (Shorts): taktik harita yalnız ilk harita çekiminde ('Düğüm') ve en çok harita.en_cok_sure_sn kadar.
+    Fazla süre ve sonraki harita çekimleri bir sonraki 2.5D/AI çekime aktarılır (o çekim öne doğru uzar, aktarılan
+    cümle 'ek_cumleler'e yazılır: her cümle yine bir çekimde görünür). Sonrasında 2.5D yoksa bir önceki 2.5D çekim
+    uzar. Planda hiç 2.5D çekim yoksa (blender3d) liste aynen döner. Toplam süre korunur."""
+    k = veri.kural("shorts").get("harita") or {}
+    limit = k.get("en_cok_sure_sn")
+    if not limit or not any(c["niyet"].get("tur") == "gorsel25d" for c in cekimler):
+        return cekimler
+    out, bekleyen, ilk_goruldu = [], [], False
+    for c in cekimler:
+        c = dict(c)
+        if c["niyet"].get("tur") == "harita":
+            if ilk_goruldu and k.get("tek_harita", True):
+                bekleyen.append((c["cumle"], c["sure_sn"]))   # ikinci harita: tamamen sonraki sinematik sahneye
+                continue
+            ilk_goruldu = True
+            if c["sure_sn"] > limit:
+                bekleyen.append((c["cumle"], round(c["sure_sn"] - limit, 3)))
+                c["sure_sn"] = float(limit)
+                c["harita_kirpildi"] = True
+        elif c["niyet"].get("tur") == "gorsel25d" and bekleyen:
+            ek = round(sum(s for _, s in bekleyen), 3)
+            c["sure_sn"] = round(c["sure_sn"] + ek, 3)
+            c["ek_cumleler"] = list(dict.fromkeys(c.get("ek_cumleler", []) + [x for x, _ in bekleyen if x != c["cumle"]]))
+            c["aktarilan_sn"] = round(c.get("aktarilan_sn", 0.0) + ek, 3)
+            bekleyen = []
+        out.append(c)
+    if bekleyen:   # sonrasında 2.5D yok: en yakın önceki 2.5D çekim uzar
+        i = max(i for i, c in enumerate(out) if c["niyet"].get("tur") == "gorsel25d")
+        ek = round(sum(s for _, s in bekleyen), 3)
+        out[i] = dict(out[i], sure_sn=round(out[i]["sure_sn"] + ek, 3), aktarilan_sn=round(out[i].get("aktarilan_sn", 0.0) + ek, 3),
+                      ek_cumleler=list(dict.fromkeys(out[i].get("ek_cumleler", []) + [x for x, _ in bekleyen if x != out[i]["cumle"]])))
+    t = cekimler[0]["bas_sn"] if cekimler else 0.0
+    for c in out:   # başlangıç zamanları ardışık (toplam süre değişmez)
+        c["bas_sn"] = round(t, 3)
+        t += c["sure_sn"]
+    return out
+
+
+def final_hareketi(cekimler: list[dict]) -> list[dict]:
+    """Faz-73 (Shorts): son çekim 2.5D ise kamera eğrisi doğrusal ('lin') — ease-out yavaşlaması kapanış duraklamasında
+    görüntüyü dondurmaz (kalite kapısı 'donuk görüntü'); hareket son kareye kadar kesintisiz sürer."""
+    if not cekimler or not veri.kural("shorts").get("final_hareket_dogrusal", True):
+        return cekimler
+    son = cekimler[-1]
+    if son["niyet"].get("tur") != "gorsel25d" or not isinstance(son["niyet"].get("gorsel25d"), dict):
+        return cekimler
+    g = dict(son["niyet"]["gorsel25d"], ease="lin")
+    if g.get("hareket") == "sabit":   # neredeyse durağan hazır hareket finalde donuk görünür → yavaş yaklaşma
+        g["hareket"] = "zoom_in"
+    n = dict(son["niyet"], gorsel25d=g)
+    return cekimler[:-1] + [dict(son, niyet=n)]
 
 
 def toplam_sure(cizelge: list[dict]) -> float:

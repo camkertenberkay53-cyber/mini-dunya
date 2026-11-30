@@ -24,6 +24,21 @@ import numpy as np
 
 SURUM = "sinematik-ses-1"
 AMBIYANS = ("tension_drone", "march_ambient", "outro_ambient")
+# Faz-73: tarihî/savaş finalinde neşeli doğa sesi yok; düşük frekanslı rüzgâr/atmosfer tercih edilir
+OUTRO_HARIC = ("bird", "birds", "chirp", "chirping", "kus", "kuslar", "civilti", "songbird", "forest", "spring",
+               "summer", "happy", "cheerful", "meadow", "cricket", "crickets")
+OUTRO_TERCIH = ("wind", "ruzgar", "atmosphere", "atmosfer", "drone", "low", "dark", "deep", "rumble", "dusk")
+OUTRO_EN_COK_TIZ = 0.35   # 2 kHz üstü enerji payı bundan fazlaysa (kuş/cırcır) outro olarak kullanılmaz
+
+
+def tiz_payi(y: np.ndarray, sr: int) -> float:
+    """2 kHz üstü enerji payı (0–1): kuş cıvıltısı ~0.99, rüzgâr/atmosfer < 0.05."""
+    x = y[: min(len(y), sr * 20)]
+    if len(x) < 64:
+        return 0.0
+    X = np.abs(np.fft.rfft(x)) ** 2
+    f = np.fft.rfftfreq(len(x), 1 / sr)
+    return float(X[f > 2000].sum() / (X.sum() + 1e-12))
 VARSAYILAN_DUZEY = {"hook_impact": -16, "riser": -24, "tension_drone": -30, "battle_clash": -19, "march_ambient": -30,
                     "break_hit": -14, "outro_ambient": -31, "general_whoosh": -25}
 
@@ -117,17 +132,26 @@ class Yonetmen:
         self.yedek: list[dict] = []
 
     def _sec_yukle(self, kat: str, anahtar: str, sure: float | None = None):
-        """Uygun ilk okunabilir dosya (bozuk olan atlanır, raporlanır)."""
+        """Uygun ilk okunabilir dosya (bozuk olan atlanır, raporlanır). outro_ambient: adı ya da tizliği neşeli doğa
+        sesi olan (kuş/cırcır) aday elenir, rüzgâr/atmosfer adı taşıyan önce gelir."""
         from motor.studyo import varlik_katalogu as vk
+        ek = {"haric": OUTRO_HARIC, "tercih": OUTRO_TERCIH} if kat == "outro_ambient" else {}
         for d in range(4):
-            k = self.secici.ses(kat, f"{anahtar}#{d}", sure)
+            k = self.secici.ses(kat, f"{anahtar}#{d}", sure, **ek)
             if k is None:
                 return None, None
             try:
-                return k, yukle(vk.tam_yol(k), self.sr)
+                y = yukle(vk.tam_yol(k), self.sr)
             except (SesYukleHatasi, OSError, subprocess.SubprocessError) as e:
                 self.yedek.append({"kategori": kat, "dosya": k.get("ad"), "neden": str(e)[:160]})
                 k["gecerli"] = False
+                continue
+            if kat == "outro_ambient" and tiz_payi(y, self.sr) > OUTRO_EN_COK_TIZ:
+                self.yedek.append({"kategori": kat, "dosya": k.get("ad"),
+                                   "neden": f"tiz/neşeli ambiyans (2 kHz üstü %{tiz_payi(y, self.sr) * 100:.0f}) — finale uygun değil"})
+                k["gecerli"] = False
+                continue
+            return k, y
         return None, None
 
     def _yerlestir(self, alt, anlatim, c_id, kat, t, en_cok, ambiyans=False, anahtar=""):

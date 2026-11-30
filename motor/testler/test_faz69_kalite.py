@@ -404,7 +404,7 @@ def test_is_akisi_baglantilari_ve_korunanlar():
     adim = {s.get("name"): s for s in w["jobs"]["kurgu"]["steps"] if s.get("name")}
     assert adim["Kurgu"]["env"]["KALITE_GECMISI"] == "/tmp/yayin/kalite_gecmisi.json"
     assert "git show origin/yayin-durumu:yayin/kalite_gecmisi.json" in adim["Kalite geçmişi (Faz-69; yayin-durumu dalında varsa, salt okunur)"]["run"]
-    d = subprocess.run(["git", "diff", "--stat", "origin/main", "--", ".github/workflows/yayin_yukle.yml", "motor/uretim/harita.py",
+    d = subprocess.run(["git", "diff", "--stat", "origin/main", "--", ".github/workflows/yayin_yukle.yml",   # Faz-73: harita.py hariç
                         "motor/uretim/plan_denetim.py", "kaos", "motor/studyo/youtube_yukle.py"], cwd=KOK,
                        capture_output=True, text=True)
     if d.returncode:

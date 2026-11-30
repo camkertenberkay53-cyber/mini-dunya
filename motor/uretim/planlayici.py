@@ -475,7 +475,8 @@ def cekim_kur(taslak: dict, donem: str, en_boy: float, gecmis: list[dict], tohum
               harita: dict | None = None, cesitlilik_hedefi: dict | None = None) -> tuple[dict, list[str], dict]:
     """taslak: sahne_bolucu.cekimlere_bol çıktısı. Dönüş: (plan çekimi, eksikler, çeşitlilik kaydı)."""
     n = taslak["niyet"]
-    c = {"id": taslak["id"], "cumleler": [taslak["cumle"]], "sure_sn": taslak["sure_sn"], "tur": n["tur"], "amac": taslak.get("amac")}
+    c = {"id": taslak["id"], "cumleler": [taslak["cumle"]] + list(taslak.get("ek_cumleler") or []),   # Faz-73: aktarılan
+         "sure_sn": taslak["sure_sn"], "tur": n["tur"], "amac": taslak.get("amac")}
     if n.get("metin_katmani"):
         c["metin_katmani"] = n["metin_katmani"]
     if n["tur"] == "harita":   # taktik harita: konu verisindeki evre (harita.py); veri yoksa uydurulmaz
