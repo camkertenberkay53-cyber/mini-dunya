@@ -16,6 +16,7 @@ import pytest
 from PIL import Image
 
 from motor.studyo import kalite, yayin_isi
+from motor.uretim import veri
 from motor.uretim import harita, kurgu, planlayici, sahne_bolucu, sozlesme
 
 KOK = Path(__file__).resolve().parents[2]
@@ -148,7 +149,9 @@ def test_gereksiz_harita_sinematik_kapida(monkeypatch):
     s = _s(["Neden barıştılar?", "Elçiler geldi.", "Bir ironi kaldı."], ["kanca", "olay", "final"])
     for c in s["cumleler"]:
         c["niyet"] = {"tur": "harita", "evre": OTLUKBELI["harita"]["evreler"][0]["id"], "metin": c["id"]}
-    h = ou.senaryo_denetle(s, ANTLASMA, dict(OTLUKBELI, hedef_sure_sn=[20, 60]), [], motor="sinematik")
+    baris = dict(OTLUKBELI, hedef_sure_sn=[20, 60], baslik="Kasr-ı Şirin Antlaşması", kimlik="kasr-i-sirin-1639",
+                 ozet="İki devlet arasında barış antlaşması.")   # Faz-75b: savaş konusunda harita zaten zorunlu
+    h = ou.senaryo_denetle(s, ANTLASMA, baris, [], motor="sinematik")
     assert sum("katkı sağlamıyor" in x for x in h) == 3
 
 
@@ -208,7 +211,10 @@ def test_dinamik_tempo_agir_uzun_hafif_seri_eski_aynen():
     yeni = sahne_bolucu.zaman_cizelgesi(s, sr)
     dur = {z["cumle"]: z["goruntu_son_sn"] - z["goruntu_bas_sn"] for z in yeni}
     dur0 = {z["cumle"]: z["goruntu_son_sn"] - z["goruntu_bas_sn"] for z in eski}
-    assert 5.0 - 1e-6 <= dur["S5"] <= 8.0 and 5.0 - 1e-6 <= dur["S6"] <= 8.0          # kırılma + alıntı
+    # Faz-75b: kırılma + alıntı yine eskisinden uzun kalır, ama ölü boşluk tavanı (kısa kasıtlı nefes, 0,9 sn) ile
+    dra = veri.kural("shorts")["olu_bosluk"]["dramatik_en_cok_sn"]
+    assert dur["S5"] > dur0["S5"] and dur["S6"] > dur0["S6"]
+    assert dur["S5"] == pytest.approx(2.0 + dra) and dur["S6"] == pytest.approx(2.0 + dra)
     assert dur["S2"] < dur0["S2"] and abs(dur["S2"] - 2.2) < 1e-6                      # kurulum seri
     assert dur["S4"] == pytest.approx(dur0["S4"]) and dur["S1"] == pytest.approx(dur0["S1"])   # normal ve kanca değişmez
     assert sahne_bolucu.agirlik(s, 4) == "agir" and sahne_bolucu.agirlik(s, 1) == "hafif"

@@ -3,6 +3,9 @@
 # (ör. Malazgirt'te 'Haçlılar') profile, haritaya ve senaryoya giremez. Taraf anahtarları konu_profili.yaml 'taraflar'.
 # Mohaç bilerek yok: Faz-66 istatistiksel profil yolu (ve örnek profil) onunla sınanır.
 # eslesme: konu başlığında geçen (Türkçe katlanmış, küçük harf) sözcük kökleri.
+# Faz-75 komutanlar: altyazıda statik vurgulanan komutan/hükümdar adları (yalnız iyi bilinen, tartışmasız adlar).
+# Faz-75 taktik: KÜNYEDE OLMAK TAKTİĞİN DOĞRULANDIĞI ANLAMINA GELMEZ. Haritada hilal/kıskaç/kuşatma yayı yalnız
+#   'taktik.dogrulandi: true' + kaynak yazılıysa çizilir; diğer muharebelerde yalnız genel ilerleme/karşılaşma okları.
 savaslar:
   malazgirt:
     ad: Malazgirt Meydan Muharebesi
@@ -11,6 +14,13 @@ savaslar:
     gun_ay: [26, 8]
     taraflar: [selcuklu, bizans]
     yasak_taraflar: [hacli, osmanli]
+    komutanlar: [Alp Arslan, Alparslan, Romen Diyojen, Romanos Diogenes]
+    taktik:
+      tur: hilal
+      dogrulandi: true
+      kazanan: selcuklu
+      aciklama: Selçuklu atlı okçularının geri çekilir görünüp Bizans ordusunu kanatlardan sarması (hilal / Turan taktiği)
+      kaynak: Mihail Attaleiates, Historia (çağdaş Bizans tanığı); Türk tarih ders kitaplarındaki Malazgirt anlatısı
   otlukbeli:
     ad: Otlukbeli Muharebesi
     eslesme: [otlukbeli]
@@ -18,6 +28,7 @@ savaslar:
     gun_ay: [11, 8]
     taraflar: [osmanli, akkoyunlu]
     yasak_taraflar: [hacli, selcuklu]
+    komutanlar: [Fatih Sultan Mehmed, Fatih, Uzun Hasan]
   caldiran:
     ad: Çaldıran Muharebesi
     eslesme: [caldiran, chaldiran]
@@ -25,6 +36,7 @@ savaslar:
     gun_ay: [23, 8]
     taraflar: [osmanli, safevi]
     yasak_taraflar: [hacli, selcuklu]
+    komutanlar: [Yavuz Sultan Selim, Yavuz, Şah İsmail]
   mercidabik:
     ad: Mercidabık Muharebesi
     eslesme: [mercidabik, marj]
@@ -32,6 +44,7 @@ savaslar:
     gun_ay: [24, 8]
     taraflar: [osmanli, memluk]
     yasak_taraflar: [hacli, selcuklu]
+    komutanlar: [Yavuz Sultan Selim, Yavuz, Kansu Gavri]
   ankara:
     ad: Ankara Muharebesi
     eslesme: [ankara]
@@ -40,6 +53,7 @@ savaslar:
     gun_ay: [28, 7]
     taraflar: [osmanli, timurlu]
     yasak_taraflar: [hacli, selcuklu]
+    komutanlar: [Yıldırım Bayezid, Timur]
   nigbolu:
     ad: Niğbolu Muharebesi
     eslesme: [nigbolu, nicopolis, nikopol]
@@ -47,3 +61,4 @@ savaslar:
     gun_ay: [25, 9]
     taraflar: [osmanli, hacli]
     yasak_taraflar: [selcuklu]
+    komutanlar: [Yıldırım Bayezid, Sigismund]

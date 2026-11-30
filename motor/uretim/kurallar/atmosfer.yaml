@@ -1,0 +1,83 @@
+# Faz-75 — sinematik atmosfer ayarları, FORMAT BAZLI (Shorts ve uzun belgesel ayrı).
+# Kurgu iskeleti (kurgu.py / uzun_kurgu.py) değişmez; bu katman yalnız 'sinematik' görsel motorunda devreye girer ve
+# her adımı bağımsız olarak kapatılabilir. Ortak varsayılanlar 'ortak' altında; format bölümü yalnız farkı yazar.
+# Shorts: belirgin vurgu, hızlı geçiş. Uzun belgesel: sade altyazı, düşük overlay yoğunluğu, yumuşak atmosfer geçişi.
+
+ortak:
+  lut:
+    acik: true
+    # sahne türü (gorsel_efekt.sahne_turu) → Faz-75 LUT profili. Harita / kart / yazı çekimine LUT ASLA uygulanmaz.
+    sahne_profili: {savas: savas_sicak_celik, gerilim: puslu_destan, komutan: antik_parsomen, anlatim: antik_parsomen}
+    final_carpani: 0.6
+  lut_guvenligi:              # özgün kare ↔ LUT'lu kare (numpy, kodlamadan ÖNCE); ihlalde güç yarıya iner, olmazsa LUT atlanır
+    siyah_esik: 6             # luma ≤ 6 (0–255) piksel "ezilmiş siyah" sayılır
+    beyaz_esik: 250           # herhangi bir kanal ≥ 250 piksel "patlamış" sayılır
+    en_cok_siyah_artisi: 0.015    # ezilmiş siyah piksel oranındaki artış (mutlak)
+    en_cok_beyaz_artisi: 0.015    # patlamış piksel oranındaki artış (mutlak)
+    en_cok_kontrast_orani: 1.20   # luma standart sapması yeni/özgün
+    en_az_golge_ayrinti: 0.80     # en koyu %10 bölgedeki ayrıntı (luma std) yeni/özgün
+    azaltma_carpani: 0.5
+    en_cok_deneme: 3
+    en_az_guc: 0.08           # bunun altına inmek gerekirse LUT tamamen atlanır
+  overlay:
+    acik: true
+    sahne_basina_tek: true    # sahne (çekim) başına tek baskın overlay: ışık sızması yalnız başka overlay yoksa
+  overlay_dogrulama:          # screen blend sonrası siyah taban (0–255): saf siyah zemin üzerinde FFmpeg ile ölçülür
+    en_cok_taban_medyan: 2.0  # karelerin medyan parlaklığı (seyrek parçacık → ~0)
+    en_cok_koyu_ortalama: 3.0 # karanlık yarının ortalaması (gri perde varsa yükselir)
+    ornek_kare_hizi: 2
+  altyazi:
+    vurgu: true
+    vurgu_rengi: "#FFD166"    # kritik tarihî anahtar kelime (yıl, savaş adı, komutan) — statik altın/kehribar
+    karaoke: true             # YALNIZ TTS motorundan gelen gerçek kelime zamanı varsa (yoksa sahte senkron yok)
+  ambiyans:
+    acik: true
+    eski_ruzgari_birak: true  # Faz-75 ambiyansı yüklendiyse eski tek rüzgâr yatağı eklenmez (iki rüzgâr üst üste binmez)
+    sahne_dosyasi: {savas: ambiyans_savas_ugultu.wav, gerilim: ambiyans_derin_gerilim.wav,
+                    varsayilan: ambiyans_ruzgar_bozkir.wav}
+    atak_ms: 120
+    birakma_ms: 650
+    orta_bant_hz: [300, 3400] # anlatım varken bu bant ayrıca kısılır (konuşmanın netlik bandı maskelenmez)
+  ses:
+    true_peak_dbtp: -1.0      # final miks tavanı (narration + SFX + ambiyans), AAC sonrası ölçülür
+    kodek_payi_db: 0.5        # karışım bu kadar daha alçak sınırlanır (AAC kodlaması tepe noktasını hafif yükseltir)
+    en_cok_gain_reduction_db: 3.0   # limiter bundan fazla kısmaz; gerekirse bütün karışım sabit kazançla iner
+    atak_ms: 1.5
+    birakma_ms: 60
+
+shorts:
+  lut:
+    yogunluk: {savas_sicak_celik: 0.45, antik_parsomen: 0.35, puslu_destan: 0.40}
+  overlay:
+    yogunluk: 1.0
+    # Faz-75b: 9:16 tam ekran (scale + crop, sıkıştırma yok); siyah taban temiz olduğundan opaklık gözle seçilir düzeyde
+    opaklik: {savas: 0.38, gerilim: 0.30, komutan: 0.08}
+    en_cok_opaklik: 0.45
+    gorunurluk_en_az: 24      # efektin en parlak %0,5'inin katkısı (0–255); altındaysa opaklık tavana dek yükselir
+    isik_sizma: {acik: true, opaklik: 0.30, sahneler: [anlatim, komutan]}
+  altyazi:
+    stil: kutu                # Faz-68 yarı saydam kutu korunur (Shorts arayüz standardı)
+    turler: [yil, savas, komutan]
+  ambiyans:
+    duzey_db: -27
+    ducking_db: 8
+    orta_kisma_db: 5
+    gecis_sn: 0.6
+
+uzun:
+  lut:
+    yogunluk: {savas_sicak_celik: 0.30, antik_parsomen: 0.25, puslu_destan: 0.28}
+  overlay:
+    yogunluk: 0.6
+    opaklik: {savas: 0.36, gerilim: 0.26, komutan: 0.0}   # × yoğunluk 0,6 → ≈ 0,22 / 0,16 (sade)
+    en_cok_opaklik: 0.30
+    gorunurluk_en_az: 16
+    isik_sizma: {acik: false, opaklik: 0.18, sahneler: [anlatim]}
+  altyazi:
+    stil: kontur              # sade: kutu yok, ince koyu kontur
+    turler: [yil, savas]
+  ambiyans:
+    duzey_db: -30
+    ducking_db: 9
+    orta_kisma_db: 6
+    gecis_sn: 3.0

@@ -64,8 +64,12 @@ SURE_ARALIGI = {"hook_impact": (0.2, 4.0), "general_impact": (0.1, 4.0), "break_
 OVERLAY_KATEGORILERI = {"toz": ("dust", "toz", "smoke", "duman", "particles", "debris"),
                         "kivilcim": ("spark", "sparks", "kivilcim", "ember", "embers", "fire", "ates"),
                         "grain": ("grain", "film", "noise", "gren"),
-                        "sis": ("fog", "sis", "mist", "haze", "pus")}
-LUT_PROFILLERI = {"historical_bronze": ("bronze", "bronz", "warm", "sicak", "historical", "tarihi", "earth"),
+                        "sis": ("fog", "sis", "mist", "haze", "pus"),
+                        "isik": ("isik", "sizma", "leak", "lightleak", "flare")}   # Faz-75: geçiş ışık sızması
+# Faz-75 profilleri önce: ad tam eşleşir ('savas_sicak_celik' içindeki 'sicak' bronza düşmez)
+LUT_PROFILLERI = {"savas_sicak_celik": ("celik", "steel"), "antik_parsomen": ("parsomen", "parchment"),
+                  "puslu_destan": ("puslu", "destan"),
+                  "historical_bronze": ("bronze", "bronz", "warm", "sicak", "historical", "tarihi", "earth"),
                   "cold_tension": ("cold", "soguk", "tension", "gerilim", "night", "gece", "blue", "mavi"),
                   "neutral_cinematic": ("neutral", "notr", "cinematic", "sinematik", "balanced")}
 

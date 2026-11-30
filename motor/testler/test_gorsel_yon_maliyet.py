@@ -78,7 +78,9 @@ def test_kirpinca_cozunurluk_yetmezse_reddedilir_ve_ayni_yonelim_eskisi_gibi():
     assert o["kirpma"] is None and "yonelim" not in o and o["cozunurluk"] == [864, 1536]   # büyütme yok
 
 
-def test_exif_yonu_uygulanmaz_goruntu_asla_donmez():
+def test_exif_yonu_dik_konuma_gelir_kadraj_icin_dondurulmez():
+    """Faz-75b: EXIF yönü artık AÇIKÇA normalize edilir (yan kaydedilmiş fotoğraf dik görünür); kadraja sığdırmak için
+    ise asla 90° döndürülmez: dik hâli yatay olan görsel 9:16'ya merkezden kırpılır."""
     pil = pytest.importorskip("PIL.Image")
     import io
     ozgun = _desen(1080, 1920)
@@ -89,7 +91,8 @@ def test_exif_yonu_uygulanmaz_goruntu_asla_donmez():
     im.save(b, "JPEG", quality=95, exif=ex.tobytes())
     png, o = ag.kalite(b.getvalue(), "9:16")
     img = cv2.imdecode(np.frombuffer(png, np.uint8), cv2.IMREAD_COLOR)
-    assert img.shape[:2] == (1920, 1080) and "yonelim" not in o
+    assert img.shape[:2] == (1920, 1080) and o["exif"]["exif_yonu"] == 6 and o["ozgun"] == [1920, 1080]
+    assert o.get("tam_ekran") or o.get("yonelim")                                       # dik hâli yatay → kırpıldı
 
 
 # ================================================================== 2) yönelim: önbellekten okunan görsel

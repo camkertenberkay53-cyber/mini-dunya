@@ -78,3 +78,37 @@ def senaryo_hatalari(s: dict, konu: dict) -> list[str]:
                 h.append(f"{c['id']}: '{d.get('ad', t)}' {k['ad']}'nin tarafı değildir (taraflar: "
                          f"{', '.join(taraf_adlari(k))}) — kaldır")
     return h
+
+
+TAKTIK_TURLERI = ("hilal", "kiskac", "kusatma")
+
+
+def taktik(k: dict | None) -> dict | None:
+    """Faz-75: muharebenin DOĞRULANMIŞ taktiği (hilal / kıskaç / kuşatma) ya da None. Künyede bulunmak taktiğin
+    doğrulandığı anlamına gelmez: 'dogrulandi: true', bilinen tür, kazanan taraf (künye taraflarından) ve kaynak şart."""
+    t = (k or {}).get("taktik")
+    if not isinstance(t, dict) or t.get("dogrulandi") is not True or t.get("tur") not in TAKTIK_TURLERI:
+        return None
+    if not str(t.get("kaynak") or "").strip() or t.get("kazanan") not in (k.get("taraflar") or []):
+        return None
+    return dict(t)
+
+
+_SAVAS_SOZCUKLERI = ("savas", "muharebe", "kusatma", "battle", "siege", "meydan")
+
+
+def savas_konusu_mu(konu: dict | str) -> bool:
+    """Faz-75b: konu bir savaş/muharebe/kuşatma mı? Künyede olan muharebe ya da başlık/kimlik/özette savaş sözcüğü."""
+    metin = konu if isinstance(konu, str) else " ".join(str(konu.get(x) or "") for x in ("baslik", "kimlik", "ozet"))
+    if bul(metin):
+        return True
+    return any(w.startswith(k) for w in _sozcukler(metin) for k in _SAVAS_SOZCUKLERI)
+
+
+def harita_kurali(konu: dict) -> str:
+    """Senaryo istemi (sinematik Shorts): savaş konusunda taktik harita cümlesi zorunlu; doğrulanmış taktik varsa
+    harita çekimi çarpışma + kuşatma evrelerini birlikte gösterir."""
+    if not savas_konusu_mu(konu):
+        return ""
+    return ("TAKTİK HARİTA ZORUNLU: bu bir savaş konusu; en az bir cümlenin niyeti 'harita' olmalı (ordular karşılaşırken "
+            "ya da kuşatma anında). Harita olmadan senaryo reddedilir.")

@@ -18,7 +18,7 @@
    "cumleler": [
     "S1"
    ],
-   "sure_sn": 2.561,
+   "sure_sn": 2.399,
    "tur": "3d",
    "amac": "kanca",
    "ortam": {
@@ -155,7 +155,7 @@
    "cumleler": [
     "S2"
    ],
-   "sure_sn": 4.498,
+   "sure_sn": 4.469,
    "tur": "3d",
    "amac": "baglam",
    "donem": "akkoyunlu-15yy",
@@ -1737,58 +1737,58 @@
     "ses_bas_sn": 0.15,
     "ses_sure_sn": 1.911,
     "goruntu_bas_sn": 0.0,
-    "goruntu_son_sn": 2.561
+    "goruntu_son_sn": 2.399
    },
    {
     "cumle": "S2",
-    "ses_bas_sn": 2.561,
+    "ses_bas_sn": 2.399,
     "ses_sure_sn": 4.148,
-    "goruntu_bas_sn": 2.561,
-    "goruntu_son_sn": 7.059
+    "goruntu_bas_sn": 2.399,
+    "goruntu_son_sn": 6.868
    },
    {
     "cumle": "S3",
-    "ses_bas_sn": 7.059,
+    "ses_bas_sn": 6.868,
     "ses_sure_sn": 5.261,
-    "goruntu_bas_sn": 7.059,
-    "goruntu_son_sn": 12.67
+    "goruntu_bas_sn": 6.868,
+    "goruntu_son_sn": 12.479
    },
    {
     "cumle": "S4",
-    "ses_bas_sn": 12.67,
+    "ses_bas_sn": 12.479,
     "ses_sure_sn": 3.659,
-    "goruntu_bas_sn": 12.67,
-    "goruntu_son_sn": 16.679
+    "goruntu_bas_sn": 12.479,
+    "goruntu_son_sn": 16.488
    },
    {
     "cumle": "S5",
-    "ses_bas_sn": 16.679,
+    "ses_bas_sn": 16.488,
     "ses_sure_sn": 2.862,
-    "goruntu_bas_sn": 16.679,
-    "goruntu_son_sn": 19.891
+    "goruntu_bas_sn": 16.488,
+    "goruntu_son_sn": 19.7
    },
    {
     "cumle": "S6",
-    "ses_bas_sn": 19.891,
+    "ses_bas_sn": 19.7,
     "ses_sure_sn": 3.059,
-    "goruntu_bas_sn": 19.891,
-    "goruntu_son_sn": 23.3
+    "goruntu_bas_sn": 19.7,
+    "goruntu_son_sn": 23.109
    },
    {
     "cumle": "S7",
-    "ses_bas_sn": 23.3,
+    "ses_bas_sn": 23.109,
     "ses_sure_sn": 2.87,
-    "goruntu_bas_sn": 23.3,
-    "goruntu_son_sn": 26.77
+    "goruntu_bas_sn": 23.109,
+    "goruntu_son_sn": 26.579
    },
    {
     "cumle": "S8",
-    "ses_bas_sn": 26.77,
+    "ses_bas_sn": 26.579,
     "ses_sure_sn": 3.433,
-    "goruntu_bas_sn": 26.77,
-    "goruntu_son_sn": 32.003
+    "goruntu_bas_sn": 26.579,
+    "goruntu_son_sn": 31.812
    }
   ],
-  "toplam_sn": 32.0
+  "toplam_sn": 31.81
  }
 }

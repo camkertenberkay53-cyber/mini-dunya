@@ -17,7 +17,7 @@
    "cumleler": [
     "S1"
    ],
-   "sure_sn": 2.388,
+   "sure_sn": 2.168,
    "tur": "3d",
    "amac": "kanca",
    "ortam": {
@@ -103,7 +103,7 @@
    "cumleler": [
     "S2"
    ],
-   "sure_sn": 4.9,
+   "sure_sn": 4.874,
    "tur": "3d",
    "amac": "baglam",
    "ortam": {
@@ -250,12 +250,12 @@
      "konum": [
       0.907,
       1.55,
-      8.854
+      8.844
      ],
      "hedef": [
       0.0,
       1.615,
-      3.817
+      3.808
      ],
      "fov": 36.0
     },
@@ -263,12 +263,12 @@
      "konum": [
       -0.907,
       1.55,
-      8.854
+      8.844
      ],
      "hedef": [
       0.0,
       1.615,
-      3.817
+      3.808
      ],
      "fov": 36.0
     },
@@ -309,7 +309,7 @@
    "cumleler": [
     "S3"
    ],
-   "sure_sn": 3.421,
+   "sure_sn": 3.4,
    "tur": "3d",
    "amac": "baglam",
    "ortam": {
@@ -558,7 +558,7 @@
    "cumleler": [
     "S4"
    ],
-   "sure_sn": 2.715,
+   "sure_sn": 2.714,
    "tur": "3d",
    "amac": "olay",
    "metin_katmani": "MÖ 53 · Carrhae (bugünkü Harran)",
@@ -628,12 +628,12 @@
      "konum": [
       10.296,
       1.6,
-      5.83
+      5.829
      ],
      "hedef": [
       0.0,
       1.615,
-      4.014
+      4.013
      ],
      "fov": 38.0
     },
@@ -685,7 +685,7 @@
    "cumleler": [
     "S4"
    ],
-   "sure_sn": 2.715,
+   "sure_sn": 2.714,
    "tur": "3d",
    "amac": "olay",
    "metin_katmani": "MÖ 53 · Carrhae (bugünkü Harran)",
@@ -872,7 +872,7 @@
      "konum": [
       4.544,
       1.8,
-      24.385
+      24.384
      ],
      "hedef": [
       0.0,
@@ -885,7 +885,7 @@
      "konum": [
       4.726,
       2.2,
-      25.24
+      25.239
      ],
      "hedef": [
       0.0,
@@ -1764,65 +1764,65 @@
     "ses_bas_sn": 0.15,
     "ses_sure_sn": 1.738,
     "goruntu_bas_sn": 0.0,
-    "goruntu_son_sn": 2.388
+    "goruntu_son_sn": 2.168
    },
    {
     "cumle": "S2",
-    "ses_bas_sn": 2.388,
+    "ses_bas_sn": 2.168,
     "ses_sure_sn": 4.55,
-    "goruntu_bas_sn": 2.388,
-    "goruntu_son_sn": 7.288
+    "goruntu_bas_sn": 2.168,
+    "goruntu_son_sn": 7.042
    },
    {
     "cumle": "S3",
-    "ses_bas_sn": 7.288,
+    "ses_bas_sn": 7.042,
     "ses_sure_sn": 3.071,
-    "goruntu_bas_sn": 7.288,
-    "goruntu_son_sn": 10.709
+    "goruntu_bas_sn": 7.042,
+    "goruntu_son_sn": 10.442
    },
    {
     "cumle": "S4",
-    "ses_bas_sn": 10.709,
+    "ses_bas_sn": 10.442,
     "ses_sure_sn": 5.079,
-    "goruntu_bas_sn": 10.709,
-    "goruntu_son_sn": 16.138
+    "goruntu_bas_sn": 10.442,
+    "goruntu_son_sn": 15.869
    },
    {
     "cumle": "S5",
-    "ses_bas_sn": 16.138,
+    "ses_bas_sn": 15.869,
     "ses_sure_sn": 3.208,
-    "goruntu_bas_sn": 16.138,
-    "goruntu_son_sn": 19.696
+    "goruntu_bas_sn": 15.869,
+    "goruntu_son_sn": 19.427
    },
    {
     "cumle": "S6",
-    "ses_bas_sn": 19.696,
+    "ses_bas_sn": 19.427,
     "ses_sure_sn": 1.843,
-    "goruntu_bas_sn": 19.696,
-    "goruntu_son_sn": 21.889
+    "goruntu_bas_sn": 19.427,
+    "goruntu_son_sn": 21.62
    },
    {
     "cumle": "S7",
-    "ses_bas_sn": 21.889,
+    "ses_bas_sn": 21.62,
     "ses_sure_sn": 4.909,
-    "goruntu_bas_sn": 21.889,
-    "goruntu_son_sn": 27.148
+    "goruntu_bas_sn": 21.62,
+    "goruntu_son_sn": 26.879
    },
    {
     "cumle": "S8",
-    "ses_bas_sn": 27.148,
+    "ses_bas_sn": 26.879,
     "ses_sure_sn": 2.852,
-    "goruntu_bas_sn": 27.148,
-    "goruntu_son_sn": 30.6
+    "goruntu_bas_sn": 26.879,
+    "goruntu_son_sn": 30.331
    },
    {
     "cumle": "S9",
-    "ses_bas_sn": 30.6,
+    "ses_bas_sn": 30.331,
     "ses_sure_sn": 2.644,
-    "goruntu_bas_sn": 30.6,
-    "goruntu_son_sn": 35.044
+    "goruntu_bas_sn": 30.331,
+    "goruntu_son_sn": 34.775
    }
   ],
-  "toplam_sn": 35.04
+  "toplam_sn": 34.78
  }
 }

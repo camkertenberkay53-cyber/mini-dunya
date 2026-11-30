@@ -1,8 +1,689 @@
 {
  "surum": "varlik-katalogu-1",
- "sesler": [],
- "overlays": [],
+ "sesler": [
+  {
+   "ad": "drone_axe_on_fire.wav",
+   "yol": "sfx_kutuphanesi/drone_axe_on_fire.wav",
+   "ozet": "bf5e06a60c2a99e3",
+   "sure_sn": 15.429,
+   "format": "wav",
+   "sample_rate": 44100,
+   "kanal": 2,
+   "gecerli": true,
+   "kategori": "tension_drone",
+   "guven": 1.0,
+   "puanlar": {
+    "tension_drone": 2.0
+   },
+   "kullanim_sayisi": 0
+  },
+  {
+   "ad": "drone_crystal_cave.wav",
+   "yol": "sfx_kutuphanesi/drone_crystal_cave.wav",
+   "ozet": "422bd3045d44d735",
+   "sure_sn": 6.857,
+   "format": "wav",
+   "sample_rate": 44100,
+   "kanal": 2,
+   "gecerli": true,
+   "kategori": "tension_drone",
+   "guven": 1.0,
+   "puanlar": {
+    "tension_drone": 2.0
+   },
+   "kullanim_sayisi": 0
+  },
+  {
+   "ad": "drone_distant_orchestra.wav",
+   "yol": "sfx_kutuphanesi/drone_distant_orchestra.wav",
+   "ozet": "981d4a6690215215",
+   "sure_sn": 7.268,
+   "format": "wav",
+   "sample_rate": 44100,
+   "kanal": 2,
+   "gecerli": true,
+   "kategori": "tension_drone",
+   "guven": 1.0,
+   "puanlar": {
+    "tension_drone": 2.0
+   },
+   "kullanim_sayisi": 0
+  },
+  {
+   "ad": "drone_foreign_signal.wav",
+   "yol": "sfx_kutuphanesi/drone_foreign_signal.wav",
+   "ozet": "96ec11048b77f972",
+   "sure_sn": 17.143,
+   "format": "wav",
+   "sample_rate": 44100,
+   "kanal": 2,
+   "gecerli": true,
+   "kategori": "tension_drone",
+   "guven": 1.0,
+   "puanlar": {
+    "tension_drone": 2.0
+   },
+   "kullanim_sayisi": 0
+  },
+  {
+   "ad": "drone_holy_megalony.wav",
+   "yol": "sfx_kutuphanesi/drone_holy_megalony.wav",
+   "ozet": "17c1135644675c19",
+   "sure_sn": 17.571,
+   "format": "wav",
+   "sample_rate": 44100,
+   "kanal": 2,
+   "gecerli": true,
+   "kategori": "tension_drone",
+   "guven": 1.0,
+   "puanlar": {
+    "tension_drone": 2.0
+   },
+   "kullanim_sayisi": 0
+  },
+  {
+   "ad": "drone_ocean_cave.wav",
+   "yol": "sfx_kutuphanesi/drone_ocean_cave.wav",
+   "ozet": "48b0600bc4097d24",
+   "sure_sn": 10.159,
+   "format": "wav",
+   "sample_rate": 44100,
+   "kanal": 2,
+   "gecerli": true,
+   "kategori": "tension_drone",
+   "guven": 1.0,
+   "puanlar": {
+    "tension_drone": 2.0
+   },
+   "kullanim_sayisi": 0
+  },
+  {
+   "ad": "impact_braam_braamamma.wav",
+   "yol": "sfx_kutuphanesi/impact_braam_braamamma.wav",
+   "ozet": "1e2cfb927e2365b8",
+   "sure_sn": 7.651,
+   "format": "wav",
+   "sample_rate": 44100,
+   "kanal": 2,
+   "gecerli": true,
+   "kategori": "break_hit",
+   "guven": 0.722,
+   "puanlar": {
+    "break_hit": 2.6,
+    "general_impact": 1.0,
+    "hook_impact": 0.6
+   },
+   "kullanim_sayisi": 0
+  },
+  {
+   "ad": "impact_braam_distorted_warps.wav",
+   "yol": "sfx_kutuphanesi/impact_braam_distorted_warps.wav",
+   "ozet": "7b5a45d3426bce82",
+   "sure_sn": 13.375,
+   "format": "wav",
+   "sample_rate": 44100,
+   "kanal": 2,
+   "gecerli": true,
+   "kategori": "unclassified",
+   "guven": 0.506,
+   "puanlar": {
+    "break_hit": 2.6,
+    "general_impact": 1.0,
+    "hook_impact": 0.6
+   },
+   "kullanim_sayisi": 0
+  },
+  {
+   "ad": "impact_braam_intensive_stare.wav",
+   "yol": "sfx_kutuphanesi/impact_braam_intensive_stare.wav",
+   "ozet": "5056b0c5871dfe0f",
+   "sure_sn": 3.785,
+   "format": "wav",
+   "sample_rate": 44100,
+   "kanal": 2,
+   "gecerli": true,
+   "kategori": "break_hit",
+   "guven": 0.722,
+   "puanlar": {
+    "break_hit": 2.6,
+    "general_impact": 1.0,
+    "hook_impact": 0.6
+   },
+   "kullanim_sayisi": 0
+  },
+  {
+   "ad": "impact_braam_melting_pot.wav",
+   "yol": "sfx_kutuphanesi/impact_braam_melting_pot.wav",
+   "ozet": "e8286f37a6852e88",
+   "sure_sn": 6.118,
+   "format": "wav",
+   "sample_rate": 44100,
+   "kanal": 2,
+   "gecerli": true,
+   "kategori": "break_hit",
+   "guven": 0.722,
+   "puanlar": {
+    "break_hit": 2.6,
+    "general_impact": 1.0,
+    "hook_impact": 0.6
+   },
+   "kullanim_sayisi": 0
+  },
+  {
+   "ad": "impact_braam_show_title.wav",
+   "yol": "sfx_kutuphanesi/impact_braam_show_title.wav",
+   "ozet": "2959aba4bd4ec9b3",
+   "sure_sn": 9.6,
+   "format": "wav",
+   "sample_rate": 44100,
+   "kanal": 2,
+   "gecerli": true,
+   "kategori": "break_hit",
+   "guven": 0.722,
+   "puanlar": {
+    "break_hit": 2.6,
+    "general_impact": 1.0,
+    "hook_impact": 0.6
+   },
+   "kullanim_sayisi": 0
+  },
+  {
+   "ad": "impact_braam_sneaky_cello.wav",
+   "yol": "sfx_kutuphanesi/impact_braam_sneaky_cello.wav",
+   "ozet": "54d8287bf4bbe9e0",
+   "sure_sn": 9.6,
+   "format": "wav",
+   "sample_rate": 44100,
+   "kanal": 2,
+   "gecerli": true,
+   "kategori": "break_hit",
+   "guven": 0.722,
+   "puanlar": {
+    "break_hit": 2.6,
+    "general_impact": 1.0,
+    "hook_impact": 0.6
+   },
+   "kullanim_sayisi": 0
+  },
+  {
+   "ad": "impact_braam_zone_end.wav",
+   "yol": "sfx_kutuphanesi/impact_braam_zone_end.wav",
+   "ozet": "27cf8e89773da1f5",
+   "sure_sn": 6.4,
+   "format": "wav",
+   "sample_rate": 44100,
+   "kanal": 2,
+   "gecerli": true,
+   "kategori": "break_hit",
+   "guven": 0.722,
+   "puanlar": {
+    "break_hit": 2.6,
+    "general_impact": 1.0,
+    "hook_impact": 0.6
+   },
+   "kullanim_sayisi": 0
+  },
+  {
+   "ad": "impact_cease_fire.wav",
+   "yol": "sfx_kutuphanesi/impact_cease_fire.wav",
+   "ozet": "7e96de665c70ec2d",
+   "sure_sn": 3.889,
+   "format": "wav",
+   "sample_rate": 44100,
+   "kanal": 2,
+   "gecerli": true,
+   "kategori": "general_impact",
+   "guven": 0.625,
+   "puanlar": {
+    "general_impact": 1.0,
+    "break_hit": 0.6,
+    "hook_impact": 0.6
+   },
+   "kullanim_sayisi": 0
+  },
+  {
+   "ad": "impact_deep_down.wav",
+   "yol": "sfx_kutuphanesi/impact_deep_down.wav",
+   "ozet": "fef3e1f813b06c08",
+   "sure_sn": 7.246,
+   "format": "wav",
+   "sample_rate": 44100,
+   "kanal": 2,
+   "gecerli": true,
+   "kategori": "general_impact",
+   "guven": 0.625,
+   "puanlar": {
+    "general_impact": 1.0,
+    "break_hit": 0.6,
+    "hook_impact": 0.6
+   },
+   "kullanim_sayisi": 0
+  },
+  {
+   "ad": "impact_jaw_breaker.wav",
+   "yol": "sfx_kutuphanesi/impact_jaw_breaker.wav",
+   "ozet": "fd3d8fd4d8d01c4d",
+   "sure_sn": 1.971,
+   "format": "wav",
+   "sample_rate": 44100,
+   "kanal": 2,
+   "gecerli": true,
+   "kategori": "general_impact",
+   "guven": 0.625,
+   "puanlar": {
+    "general_impact": 1.0,
+    "break_hit": 0.6,
+    "hook_impact": 0.6
+   },
+   "kullanim_sayisi": 0
+  },
+  {
+   "ad": "impact_lightweight.wav",
+   "yol": "sfx_kutuphanesi/impact_lightweight.wav",
+   "ozet": "7c3f1c4988c28a33",
+   "sure_sn": 3.8,
+   "format": "wav",
+   "sample_rate": 44100,
+   "kanal": 2,
+   "gecerli": true,
+   "kategori": "general_impact",
+   "guven": 0.625,
+   "puanlar": {
+    "general_impact": 1.0,
+    "break_hit": 0.6,
+    "hook_impact": 0.6
+   },
+   "kullanim_sayisi": 0
+  },
+  {
+   "ad": "impact_low_blow.wav",
+   "yol": "sfx_kutuphanesi/impact_low_blow.wav",
+   "ozet": "f99cfaf90c715083",
+   "sure_sn": 4.0,
+   "format": "wav",
+   "sample_rate": 44100,
+   "kanal": 2,
+   "gecerli": true,
+   "kategori": "general_impact",
+   "guven": 0.625,
+   "puanlar": {
+    "general_impact": 1.0,
+    "break_hit": 0.6,
+    "hook_impact": 0.6
+   },
+   "kullanim_sayisi": 0
+  },
+  {
+   "ad": "impact_million_merits.wav",
+   "yol": "sfx_kutuphanesi/impact_million_merits.wav",
+   "ozet": "cebef6418da90a69",
+   "sure_sn": 13.6,
+   "format": "wav",
+   "sample_rate": 44100,
+   "kanal": 2,
+   "gecerli": true,
+   "kategori": "unclassified",
+   "guven": 0.438,
+   "puanlar": {
+    "general_impact": 1.0,
+    "break_hit": 0.6,
+    "hook_impact": 0.6
+   },
+   "kullanim_sayisi": 0
+  },
+  {
+   "ad": "impact_nuclear_winter.wav",
+   "yol": "sfx_kutuphanesi/impact_nuclear_winter.wav",
+   "ozet": "2514358d27ff607a",
+   "sure_sn": 20.201,
+   "format": "wav",
+   "sample_rate": 44100,
+   "kanal": 2,
+   "gecerli": true,
+   "kategori": "unclassified",
+   "guven": 0.438,
+   "puanlar": {
+    "general_impact": 1.0,
+    "break_hit": 0.6,
+    "hook_impact": 0.6
+   },
+   "kullanim_sayisi": 0
+  },
+  {
+   "ad": "impact_stormy_one.wav",
+   "yol": "sfx_kutuphanesi/impact_stormy_one.wav",
+   "ozet": "7b61a7fd4316eda4",
+   "sure_sn": 5.033,
+   "format": "wav",
+   "sample_rate": 44100,
+   "kanal": 2,
+   "gecerli": true,
+   "kategori": "general_impact",
+   "guven": 0.625,
+   "puanlar": {
+    "general_impact": 1.0,
+    "break_hit": 0.6,
+    "hook_impact": 0.6
+   },
+   "kullanim_sayisi": 0
+  },
+  {
+   "ad": "impact_super_fast.wav",
+   "yol": "sfx_kutuphanesi/impact_super_fast.wav",
+   "ozet": "f031743b3375bd10",
+   "sure_sn": 3.849,
+   "format": "wav",
+   "sample_rate": 44100,
+   "kanal": 2,
+   "gecerli": true,
+   "kategori": "general_impact",
+   "guven": 0.625,
+   "puanlar": {
+    "general_impact": 1.0,
+    "break_hit": 0.6,
+    "hook_impact": 0.6
+   },
+   "kullanim_sayisi": 0
+  },
+  {
+   "ad": "impact_thunder_dome.wav",
+   "yol": "sfx_kutuphanesi/impact_thunder_dome.wav",
+   "ozet": "464e4e07f8ab9a90",
+   "sure_sn": 6.745,
+   "format": "wav",
+   "sample_rate": 44100,
+   "kanal": 2,
+   "gecerli": true,
+   "kategori": "general_impact",
+   "guven": 0.625,
+   "puanlar": {
+    "general_impact": 1.0,
+    "break_hit": 0.6,
+    "hook_impact": 0.6
+   },
+   "kullanim_sayisi": 0
+  },
+  {
+   "ad": "impact_wait_for_it.wav",
+   "yol": "sfx_kutuphanesi/impact_wait_for_it.wav",
+   "ozet": "74994848e2c9f5fc",
+   "sure_sn": 3.895,
+   "format": "wav",
+   "sample_rate": 44100,
+   "kanal": 2,
+   "gecerli": true,
+   "kategori": "general_impact",
+   "guven": 0.625,
+   "puanlar": {
+    "general_impact": 1.0,
+    "break_hit": 0.6,
+    "hook_impact": 0.6
+   },
+   "kullanim_sayisi": 0
+  },
+  {
+   "ad": "riser_abort_takeoff.wav",
+   "yol": "sfx_kutuphanesi/riser_abort_takeoff.wav",
+   "ozet": "8fe47acaa00179db",
+   "sure_sn": 28.625,
+   "format": "wav",
+   "sample_rate": 44100,
+   "kanal": 2,
+   "gecerli": true,
+   "kategori": "riser",
+   "guven": 1.0,
+   "puanlar": {
+    "riser": 9.0
+   },
+   "kullanim_sayisi": 0
+  },
+  {
+   "ad": "riser_gathering_mana.wav",
+   "yol": "sfx_kutuphanesi/riser_gathering_mana.wav",
+   "ozet": "fbf9f33ef3d039de",
+   "sure_sn": 19.0,
+   "format": "wav",
+   "sample_rate": 44100,
+   "kanal": 2,
+   "gecerli": true,
+   "kategori": "riser",
+   "guven": 1.0,
+   "puanlar": {
+    "riser": 9.0
+   },
+   "kullanim_sayisi": 0
+  },
+  {
+   "ad": "riser_stormy_swarmy.wav",
+   "yol": "sfx_kutuphanesi/riser_stormy_swarmy.wav",
+   "ozet": "d27d7a8c9115a107",
+   "sure_sn": 13.235,
+   "format": "wav",
+   "sample_rate": 44100,
+   "kanal": 2,
+   "gecerli": true,
+   "kategori": "riser",
+   "guven": 1.0,
+   "puanlar": {
+    "riser": 9.0
+   },
+   "kullanim_sayisi": 0
+  },
+  {
+   "ad": "sword_metal_big_bell.wav",
+   "yol": "sfx_kutuphanesi/sword_metal_big_bell.wav",
+   "ozet": "7dc265936971dc79",
+   "sure_sn": 24.869,
+   "format": "wav",
+   "sample_rate": 44100,
+   "kanal": 2,
+   "gecerli": true,
+   "kategori": "battle_clash",
+   "guven": 1.0,
+   "puanlar": {
+    "battle_clash": 3.5
+   },
+   "kullanim_sayisi": 0
+  },
+  {
+   "ad": "sword_metal_jump_scare.wav",
+   "yol": "sfx_kutuphanesi/sword_metal_jump_scare.wav",
+   "ozet": "80c63c0bab65c521",
+   "sure_sn": 7.0,
+   "format": "wav",
+   "sample_rate": 44100,
+   "kanal": 2,
+   "gecerli": true,
+   "kategori": "battle_clash",
+   "guven": 1.0,
+   "puanlar": {
+    "battle_clash": 3.5
+   },
+   "kullanim_sayisi": 0
+  },
+  {
+   "ad": "sword_metal_king_gong.wav",
+   "yol": "sfx_kutuphanesi/sword_metal_king_gong.wav",
+   "ozet": "0d43ae963e7fc92c",
+   "sure_sn": 11.143,
+   "format": "wav",
+   "sample_rate": 44100,
+   "kanal": 2,
+   "gecerli": true,
+   "kategori": "battle_clash",
+   "guven": 1.0,
+   "puanlar": {
+    "battle_clash": 3.5
+   },
+   "kullanim_sayisi": 0
+  },
+  {
+   "ad": "sword_metal_kung_boo.wav",
+   "yol": "sfx_kutuphanesi/sword_metal_kung_boo.wav",
+   "ozet": "228a32203d64fddc",
+   "sure_sn": 8.571,
+   "format": "wav",
+   "sample_rate": 44100,
+   "kanal": 2,
+   "gecerli": true,
+   "kategori": "battle_clash",
+   "guven": 1.0,
+   "puanlar": {
+    "battle_clash": 3.5
+   },
+   "kullanim_sayisi": 0
+  },
+  {
+   "ad": "sword_metal_spooky_midnight.wav",
+   "yol": "sfx_kutuphanesi/sword_metal_spooky_midnight.wav",
+   "ozet": "3456aadc202e22ae",
+   "sure_sn": 10.286,
+   "format": "wav",
+   "sample_rate": 44100,
+   "kanal": 2,
+   "gecerli": true,
+   "kategori": "battle_clash",
+   "guven": 1.0,
+   "puanlar": {
+    "battle_clash": 3.5
+   },
+   "kullanim_sayisi": 0
+  },
+  {
+   "ad": "whoosh_nasty_transit.wav",
+   "yol": "sfx_kutuphanesi/whoosh_nasty_transit.wav",
+   "ozet": "bd381dab9b3d073f",
+   "sure_sn": 11.923,
+   "format": "wav",
+   "sample_rate": 44100,
+   "kanal": 2,
+   "gecerli": true,
+   "kategori": "general_whoosh",
+   "guven": 0.7,
+   "puanlar": {
+    "general_whoosh": 2.0
+   },
+   "kullanim_sayisi": 0
+  },
+  {
+   "ad": "whoosh_triple_threat.wav",
+   "yol": "sfx_kutuphanesi/whoosh_triple_threat.wav",
+   "ozet": "88dcc751dc1889ad",
+   "sure_sn": 11.2,
+   "format": "wav",
+   "sample_rate": 44100,
+   "kanal": 2,
+   "gecerli": true,
+   "kategori": "general_whoosh",
+   "guven": 0.7,
+   "puanlar": {
+    "general_whoosh": 2.0
+   },
+   "kullanim_sayisi": 0
+  }
+ ],
+ "overlays": [
+  {
+   "ad": "isik_sizma_01.mp4",
+   "yol": "overlays/isik_sizma_01.mp4",
+   "ozet": "95823200420a5bd9",
+   "genislik": 1920,
+   "yukseklik": 1080,
+   "pix_fmt": "yuv420p",
+   "alfa": false,
+   "sure_sn": 1.6,
+   "hareketli": true,
+   "gecerli": true,
+   "kategori": "isik"
+  },
+  {
+   "ad": "kivilcim_01.mp4",
+   "yol": "overlays/kivilcim_01.mp4",
+   "ozet": "7cb20dcbeb1e69a5",
+   "genislik": 1920,
+   "yukseklik": 1080,
+   "pix_fmt": "yuv420p",
+   "alfa": false,
+   "sure_sn": 6.0,
+   "hareketli": true,
+   "gecerli": true,
+   "kategori": "kivilcim"
+  },
+  {
+   "ad": "sis_katmani_01.mp4",
+   "yol": "overlays/sis_katmani_01.mp4",
+   "ozet": "0e29bb4a31742663",
+   "genislik": 1366,
+   "yukseklik": 720,
+   "pix_fmt": "yuv420p",
+   "alfa": false,
+   "sure_sn": 30.32,
+   "hareketli": true,
+   "gecerli": true,
+   "kategori": "sis"
+  },
+  {
+   "ad": "sis_toz_bulutu_01.mp4",
+   "yol": "overlays/sis_toz_bulutu_01.mp4",
+   "ozet": "b7a8e8cd3336e894",
+   "genislik": 1280,
+   "yukseklik": 588,
+   "pix_fmt": "yuv420p",
+   "alfa": false,
+   "sure_sn": 25.6,
+   "hareketli": true,
+   "gecerli": true,
+   "kategori": "toz"
+  },
+  {
+   "ad": "toz_partikul_01.mp4",
+   "yol": "overlays/toz_partikul_01.mp4",
+   "ozet": "d9ca2c5c612358b1",
+   "genislik": 1280,
+   "yukseklik": 720,
+   "pix_fmt": "yuv420p",
+   "alfa": false,
+   "sure_sn": 29.993,
+   "hareketli": true,
+   "gecerli": true,
+   "kategori": "toz"
+  },
+  {
+   "ad": "toz_partikul_02.mp4",
+   "yol": "overlays/toz_partikul_02.mp4",
+   "ozet": "ed5874613b7042e0",
+   "genislik": 1280,
+   "yukseklik": 720,
+   "pix_fmt": "yuv420p",
+   "alfa": false,
+   "sure_sn": 13.973,
+   "hareketli": true,
+   "gecerli": true,
+   "kategori": "toz"
+  },
+  {
+   "ad": "toz_partikul_03.mp4",
+   "yol": "overlays/toz_partikul_03.mp4",
+   "ozet": "5742ad2a01ef7276",
+   "genislik": 1280,
+   "yukseklik": 720,
+   "pix_fmt": "yuv420p",
+   "alfa": false,
+   "sure_sn": 7.593,
+   "hareketli": true,
+   "gecerli": true,
+   "kategori": "toz"
+  }
+ ],
  "luts": [
+  {
+   "ad": "antik_parsomen.cube",
+   "yol": "luts/antik_parsomen.cube",
+   "ozet": "2ab23a4b7b29c9ed",
+   "boyut": 33,
+   "gecerli": true,
+   "profil": "antik_parsomen"
+  },
   {
    "ad": "mini_dunya_cold_tension.cube",
    "yol": "luts/mini_dunya_cold_tension.cube",
@@ -26,6 +707,22 @@
    "boyut": 17,
    "gecerli": true,
    "profil": "neutral_cinematic"
+  },
+  {
+   "ad": "puslu_destan.cube",
+   "yol": "luts/puslu_destan.cube",
+   "ozet": "c3671151f3816f09",
+   "boyut": 33,
+   "gecerli": true,
+   "profil": "puslu_destan"
+  },
+  {
+   "ad": "savas_sicak_celik.cube",
+   "yol": "luts/savas_sicak_celik.cube",
+   "ozet": "dad9aeafcbe1cf5e",
+   "boyut": 33,
+   "gecerli": true,
+   "profil": "savas_sicak_celik"
   }
  ]
 }

@@ -15,6 +15,10 @@ duraklama_sn:                  # seslendirme sonrasında bırakılan boşluk (ç
   cumle_arasi: 0.35
   final_oncesi: 0.6
   kapanis: 1.8
+olu_bosluk:                     # Faz-75b: cümle arası gerçek sessizlik (kayıt uçları + ara) tavanı; kapanış hariç
+  en_cok_sn: 0.45
+  dramatik_en_cok_sn: 0.9        # ağır (kırılma/gerilim/alıntı) cümle sonrası kısa kasıtlı nefes
+  en_az_ara_sn: 0.05
 cekim:
   en_cok_sure_sn: 5.0          # daha uzun cümle iki çekime bölünür (Shorts kurgu temposu)
   en_az_sure_sn: 1.2

@@ -153,8 +153,9 @@ def test_shorts_cizelge_ve_bolme_regresyon():
     sr = {"S1": {"sure_sn": 1.5}, "S2": {"sure_sn": 6.0}, "S3": {"sure_sn": 3.0}}
     z = sahne_bolucu.zaman_cizelgesi(s, sr)
     assert z[0]["ses_bas_sn"] == d["baslangic"] and z[0]["goruntu_bas_sn"] == 0.0
-    assert z[1]["ses_bas_sn"] == round(d["baslangic"] + 1.5 + d["kanca_sonrasi"], 3)
-    assert z[2]["ses_bas_sn"] == round(z[1]["ses_bas_sn"] + 6.0 + d["final_oncesi"], 3)
+    ob = veri.kural("shorts")["olu_bosluk"]["en_cok_sn"]   # Faz-75b: ölü boşluk tavanı (kapanış hariç)
+    assert z[1]["ses_bas_sn"] == round(d["baslangic"] + 1.5 + min(d["kanca_sonrasi"], ob), 3)
+    assert z[2]["ses_bas_sn"] == round(z[1]["ses_bas_sn"] + 6.0 + min(d["final_oncesi"], ob), 3)
     assert sahne_bolucu.toplam_sure(z) == round(z[2]["ses_bas_sn"] + 3.0 + d["kapanis"], 2)
     c = sahne_bolucu.cekimlere_bol(s, z)
     assert [x["id"] for x in c] == ["S1", "S2a", "S2b", "S3"]

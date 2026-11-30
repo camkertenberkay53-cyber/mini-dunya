@@ -7,6 +7,8 @@ Faz-62c: senaryo biçimi 'uzun' ise kurallar/uzun.yaml (bölüm arası duraklama
 Shorts yolu değişmez."""
 from __future__ import annotations
 
+from pathlib import Path
+
 from motor.uretim import veri
 
 
@@ -67,6 +69,56 @@ def _yonetmen_aralari(senaryo: dict, aralar: list[float], uzun: bool) -> list[fl
     return ses_yonetmeni.duraklama_aralari(senaryo, aralar, uzun) if ses_yonetmeni.yonetmen_var(senaryo) else aralar
 
 
+_UC_ONB: dict = {}
+
+
+def sessiz_uclar(wav: str | None, esik_db: float = -40.0) -> tuple[float, float]:
+    """Seslendirme dosyasının başındaki ve sonundaki sessizlik (sn): tepeye göre esik_db altı. Dosya yoksa (0, 0)."""
+    if not wav or not Path(wav).is_file():
+        return 0.0, 0.0
+    st = Path(wav).stat()
+    a = (str(wav), st.st_size, int(st.st_mtime))
+    if a not in _UC_ONB:
+        import numpy as np
+        import soundfile as sf
+        try:
+            x, sr = sf.read(str(wav), dtype="float32", always_2d=True)
+        except Exception:   # noqa: BLE001
+            return 0.0, 0.0
+        x = np.abs(x).max(axis=1)
+        tepe = float(x.max()) if len(x) else 0.0
+        if tepe <= 0:
+            _UC_ONB[a] = (0.0, 0.0)
+        else:
+            e = np.flatnonzero(x > tepe * 10 ** (esik_db / 20))
+            _UC_ONB[a] = (round(e[0] / sr, 3), round((len(x) - 1 - e[-1]) / sr, 3))
+    return _UC_ONB[a]
+
+
+def olu_bosluk_sikistir(senaryo: dict, sureler: dict, aralar: list[float], uzun: bool) -> list[float]:
+    """Faz-75b: cümleler arası GERÇEK ölü sessizlik (önceki kaydın sonundaki sessizlik + ara + sonraki kaydın başındaki
+    sessizlik) olu_bosluk.en_cok_sn'yi (0,45) aşıyorsa ara kısaltılır. Ağır (kırılma/gerilim/alıntı) cümleden sonra
+    yalnız kısa kasıtlı nefes (dramatik_en_cok_sn, 0,9) kalır. Kapanış duraklaması ve uzun belgeselde bölüm geçişi
+    (görüntüde kasıtlı karartma) dokunulmaz. Kural yoksa aralar aynen döner."""
+    k = veri.kural("uzun" if uzun else "shorts").get("olu_bosluk") or {}
+    if not k.get("en_cok_sn"):
+        return aralar
+    cs = senaryo["cumleler"]
+    out = list(aralar)
+    for i in range(len(cs) - 1):
+        if uzun and cs[i + 1].get("bolum") != cs[i].get("bolum"):
+            continue
+        kuyruk = sessiz_uclar((sureler.get(cs[i]["id"]) or {}).get("wav"))[1]
+        bas = sessiz_uclar((sureler.get(cs[i + 1]["id"]) or {}).get("wav"))[0]
+        tavan = float(k["en_cok_sn"])
+        if agirlik(senaryo, i) == "agir":   # kırılma/gerilim/alıntı sonrası kısa kasıtlı nefes (çok saniyelik boşluk değil)
+            tavan = max(tavan, float(k.get("dramatik_en_cok_sn", tavan)))
+        fazla = kuyruk + out[i] + bas - tavan
+        if fazla > 1e-6:
+            out[i] = round(max(float(k.get("en_az_ara_sn", 0.05)), out[i] - fazla), 3)
+    return out
+
+
 def zaman_cizelgesi(senaryo: dict, sureler: dict) -> list[dict]:
     if senaryo.get("format") == "uzun":
         return _uzun_cizelge(senaryo, sureler)
@@ -87,6 +139,7 @@ def zaman_cizelgesi(senaryo: dict, sureler: dict) -> list[dict]:
     aralar = _yonetmen_aralari(senaryo, aralar, uzun=False)
     if dinamik(senaryo):
         aralar = _tempo_uygula(senaryo, sureler, aralar)
+    aralar = olu_bosluk_sikistir(senaryo, sureler, aralar, uzun=False)   # Faz-75b
     for i, c in enumerate(cs):
         s = sureler[c["id"]]["sure_sn"]
         ara = aralar[i]
@@ -240,6 +293,7 @@ def _uzun_cizelge(senaryo: dict, sureler: dict) -> list[dict]:
     aralar = _yonetmen_aralari(senaryo, aralar, uzun=True)
     if dinamik(senaryo):
         aralar = _tempo_uygula(senaryo, sureler, aralar)
+    aralar = olu_bosluk_sikistir(senaryo, sureler, aralar, uzun=True)   # Faz-75b
     for i, c in enumerate(cs):
         s = sureler[c["id"]]["sure_sn"]
         ara = aralar[i]

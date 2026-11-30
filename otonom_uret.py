@@ -389,6 +389,11 @@ def normalize_senaryo(veri, kanca_final: bool = True, gorseller: list[dict] | No
     return v
 
 
+def harita_kurali(konu: dict) -> str:
+    from motor.uretim import kunye
+    return kunye.harita_kurali(konu)
+
+
 def kunye_kurali(konu: dict) -> str:
     """Faz-74: iyi bilinen muharebenin kesin yılı/günü ve gerçek tarafları (künyesi yoksa '')."""
     from motor.uretim import kunye
@@ -781,7 +786,9 @@ def kanca_kurali() -> str:
     hedef = min(KANCA_HEDEF_SN, ust)
     return (f"KANCA (ilk cümle): EN FAZLA {KANCA_KELIME} kelime; ölçülen seslendirmesi {hedef:.1f} saniyenin ALTINDA olmalı "
             f"(üst sınır {ust:.1f} sn, aşılırsa senaryo reddedilir). Uzun sayı/yıl ve çok heceli sözcük yerine kısa bir soru "
-            "ya da çarpıcı tek bir ifade kullan.")
+            "ya da çarpıcı tek bir ifade kullan. İLK 2.5 SANİYE GERİLİM/KARAR KANCASI: kuru tarih ya da ansiklopedi "
+            "tanımıyla AÇMA ('1071 yılında...', 'X tarihinde doğdu', '... bir savaştır' YASAK); doğrudan bir kırılma anı, "
+            "ikilem ya da çarpıcı sonuçla aç (ör. 'Bir imparator nasıl esir düştü?').")
 
 
 # Faz-64e: rolün ADININ dolu olması yetmez; planlayıcı oyuncuyu secici.sec(rol, dönem, mesafe, eylem, nesne) ile
@@ -1038,9 +1045,12 @@ def senaryo_denetle(s: dict, ara: dict, konu: dict, gorseller: list[dict], olc=N
               for c in s["cumleler"] if c["niyet"]["tur"] == "3d"]
         h += [x for x in gorsel_kapisi(s.get("format") or "shorts", gorseller, s) if "indirildi" not in x]
         from motor.studyo import kalite   # Faz-69: gereksiz harita ve anlatı (kanca/final/sayı yığını) kapıları
-        if evreler and (ara or {}).get("kartlar") and not kalite.harita_gerekli(konu, ara):
+        if evreler and (ara or {}).get("kartlar") and not kalite.harita_gerekli(konu, ara) and not kunye.savas_konusu_mu(konu):
             h += [f"{c['id']}: harita bu konunun anlatısına katkı sağlamıyor (coğrafi/ordu hareketi dili yok); "
                   "'gorsel25d' dönem sahnesi kullan" for c in s["cumleler"] if c["niyet"]["tur"] == "harita"]
+        if (s.get("format") or "shorts") == "shorts" and kunye.savas_konusu_mu(konu) and \
+                not any(c["niyet"]["tur"] == "harita" for c in s["cumleler"]):   # Faz-75b: savaşta harita zorunlu
+            h.append("savaş konusu: en az bir cümlenin niyeti 'harita' olmalı (taktik harita zorunlu)")
         h += anlati_kontrolu(s)["hatalar"]
         if h:
             return h
@@ -1342,6 +1352,7 @@ def senaryo_uret(saglayici, konu: dict, ara: dict, gorseller: list[dict], deneme
                  + gorsel_kurallari(konu, gorseller, *ek, **({"ara": ara} if ek else {})) + "\n"
                  + kaynak_ihtiyati_kurali(ara, "shorts")
                  + (("\n" + kunye_kurali(konu)) if motor == "sinematik" and kunye_kurali(konu) else "")   # Faz-74
+                 + (("\n" + harita_kurali(konu)) if motor == "sinematik" and harita_kurali(konu) else "")   # Faz-75b
                  + ("\n" + HIKAYE_SHORTS + "\n" + KONUSMA_DILI if motor == "sinematik" else "")   # Faz-69/70
                  + analitik_kurali())
         gb = geri_besleme_kurali(hatalar, onceki, *ek)   # Faz-66b: düzeltme turunda 3D koruma + yerel düzeltme
@@ -2118,7 +2129,9 @@ def bolum_istemi(konu: dict, ara: dict, taslak: dict, b: dict, onceki: list[dict
     plan = "\n".join(f"{x['id']} {x['baslik']} ({', '.join(x['roller'])}): {x.get('ozet', '')}" for x in taslak["bolumler"])
     ek = []
     if ilk:
-        ek.append("İLK CÜMLE açılış kancasıdır: en çok 12 sn (≈20 kelime), bir sayı, soru ya da şaşırtıcı bir karşıtlık içerir.")
+        ek.append("İLK CÜMLE açılış kancasıdır: en çok 12 sn (≈20 kelime), bir sayı, soru ya da şaşırtıcı bir karşıtlık içerir. "
+                  "İLK 2.5 SANİYE GERİLİM/KARAR KANCASI: merak anı ilk 2.5 sn'de duyulmalı; kuru tarih/ansiklopedi "
+                  "tanımıyla AÇMA ('1071 yılında...', 'X tarihinde doğdu' YASAK); kırılma anı, ikilem ya da çarpıcı sonuçla aç.")
     if son:
         ek.append("SON CÜMLE belgeseli kapatır: yalnız özet DEĞİL — izleyicinin aklında kalacak vurucu bir sonuç ya da "
                   "tarihî ironi (yeni bilgi eklemez; \"kısacası/özetle\" ile başlamaz).")

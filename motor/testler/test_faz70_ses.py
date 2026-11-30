@@ -127,13 +127,15 @@ def test_cumle_arasi_gercek_duraklamalar():
     sr = {c["id"]: {"sure_sn": 2.0} for c in o["cumleler"]}
     z = sahne_bolucu.zaman_cizelgesi(o, sr)
     aralik = [round(z[i + 1]["ses_bas_sn"] - (z[i]["ses_bas_sn"] + 2.0), 3) for i in range(len(z) - 1)]
-    beklenen = [(o["cumleler"][i]["ses"]["duraklama_sonra_ms"] + o["cumleler"][i + 1]["ses"]["duraklama_once_ms"]) / 1000
+    ob = veri.kural("shorts")["olu_bosluk"]   # Faz-75b: yönetmen nefesi de ölü boşluk tavanına tabi (ağır cümle: 0,9)
+    beklenen = [min((o["cumleler"][i]["ses"]["duraklama_sonra_ms"] + o["cumleler"][i + 1]["ses"]["duraklama_once_ms"]) / 1000,
+                    ob["dramatik_en_cok_sn"] if sahne_bolucu.agirlik(o, i) == "agir" else ob["en_cok_sn"])
                 for i in range(len(z) - 1)]
     assert aralik == pytest.approx(beklenen, abs=1e-3)
     z0 = sahne_bolucu.zaman_cizelgesi(_sen(), sr)                                     # yönetmensiz: eski çizelge
     assert [x["ses_bas_sn"] for x in z0] != [x["ses_bas_sn"] for x in z]
     d = veri.kural("shorts")["duraklama_sn"]
-    assert round(z0[1]["ses_bas_sn"] - z0[0]["ses_bas_sn"] - 2.0, 3) == d["kanca_sonrasi"]
+    assert round(z0[1]["ses_bas_sn"] - z0[0]["ses_bas_sn"] - 2.0, 3) == min(d["kanca_sonrasi"], ob["en_cok_sn"])
 
 
 def test_uzun_bolum_gecisi_varsayilandan_kisa_olmaz():
@@ -173,8 +175,14 @@ def test_anlatim_izi_sessizlik_yerlesim_ve_tek_normalizasyon(tmp_path):
 
 
 @ffmpeg_gerekli
-def test_kurgu_karisimi_yonetmenli(tmp_path):
+def test_kurgu_karisimi_yonetmenli(tmp_path, monkeypatch):
     from motor.uretim import kurgu
+    # Faz-75: hermetik — depodaki gerçek SFX kütüphanesinde 'break_hit' varsa Faz-72 kırılma darbesi Voice Director'ın
+    # dramatik sessizliğinin yerine geçer (tasarım gereği); bu test yerleşik davranışı boş kütüphaneyle sınar.
+    (tmp_path / "kutuphane").mkdir()
+    monkeypatch.setenv("VARLIK_KUTUPHANESI", str(tmp_path / "kutuphane"))
+    monkeypatch.setenv("VARLIK_INDEKSI", str(tmp_path / "kutuphane" / "varlik_indeksi.json"))
+    monkeypatch.setenv("VARLIK_KULLANIMI", str(tmp_path / "kullanim.json"))
     o = sy.yonet(_sen())
     sureler = {c["id"]: {"wav": _seg(tmp_path / f"{c['id']}.wav", 0.3, 1.2), "sure_sn": 1.2} for c in o["cumleler"]}
     z = sahne_bolucu.zaman_cizelgesi(o, sureler)
