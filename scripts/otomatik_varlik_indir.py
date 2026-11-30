@@ -1,18 +1,20 @@
 #!/usr/bin/env python3
-"""Faz-76B — Sahne Yönetmeni varlıklarını OTOMATİK indirir (tarayıcı / giriş yok).
+"""Faz-76B/76C — Sahne Yönetmeni varlıklarını OTOMATİK indirir (tarayıcı / giriş yok).
 
     python scripts/otomatik_varlik_indir.py            # her şey
     python scripts/otomatik_varlik_indir.py --doku     # yalnız PBR dokular
     python scripts/otomatik_varlik_indir.py --model    # yalnız GLB modeller
 
-1) PBR dokular — Poly Haven doğrudan dosya API'si (api.polyhaven.com/files/<id>, dosyalar dl.polyhaven.org), 2K JPG:
-   çamur/toprak (mud), kale taş duvarı (stone_wall), ahşap (wood). Her set: albedo (Diffuse), normal (nor_gl),
-   roughness (Rough) → assets/3d_library/dokular_pbr/<id>/. Aday kimlikler sırayla denenir; olmazsa varlık listesi
-   anahtar kelimeyle aranır. Poly Haven'a ulaşılamazsa depodaki önbellek kopyası (motor/varlik/cc0/polyhaven, 1K)
-   kullanılır ve kayda 'kaynak: yerel_onbellek' yazılır.
-2) Modeller — açık, doğrudan indirilebilir GLB bağlantıları (Khronos glTF Sample Assets, three.js örnekleri; GitHub raw):
-   rig'li/animasyonlu asker, at ve figürler → assets/3d_library/<kategori>/. Ortaçağ mimarisi depodaki Poly Haven
-   glTF modellerinden (modular_fort_01, large_castle_door) kopyalanır.
+1) PBR dokular — Poly Haven doğrudan dosya API'si (api.polyhaven.com/files/<id>, dosyalar dl.polyhaven.org), 2K JPG.
+   Faz-76C coğrafya rolleri: bozkir_topragi, islak_camur, kar, col_kumu, kale_tasi, koyu_ahsap. Her set:
+   albedo (Diffuse), normal (nor_gl), roughness (Rough) → assets/3d_library/dokular_pbr/<rol>/. Aday kimlikler
+   sırayla denenir; olmazsa varlık listesi anahtar kelimeyle aranır. Poly Haven'a ulaşılamazsa depodaki önbellek
+   kopyası (motor/varlik/cc0/polyhaven, 1K) denenir ve kayda 'kaynak: yerel_onbellek' yazılır; önbellekte de
+   karşılığı olmayan rol (ör. kar, ıslak çamur) RED olarak raporlanır (sahte doku yok).
+2) Modeller — açık (CC0), doğrudan indirilebilir GLB'ler (GitHub raw): Quaternius paketleri (rig'li Orta Çağ şövalyesi,
+   maceracı, köylü-asker, kral; rig'li at ×2; kılıç/mızrak/kalkan/miğfer; sur-kule-kapı ve kule mimarisi), Kenney
+   Survival Kit çadırı (otağ). Ortaçağ kapı/kale modülleri depodaki Poly Haven glTF'lerinden kopyalanır.
+   Faz-76C: modern Soldier/Xbot/CesiumMan ve köşeli three.js Horse kütüphaneden çıkarıldı (--eskiyi-temizle).
 Her adım kayit.json'a işlenir (motor.sahne3d.varlik_ekle ile aynı denetim). Yalnız standart kütüphane + depo kodu."""
 from __future__ import annotations
 
@@ -33,29 +35,58 @@ from motor.sahne3d import varlik_ekle  # noqa: E402
 
 UA = {"User-Agent": "mini-dunya-varlik-indirici/1.0"}
 PH_API = "https://api.polyhaven.com"
-DOKULAR = {   # hedef → aday Poly Haven kimlikleri (sırayla) + arama anahtarı
-    "mud": (["brown_mud_leaves_01", "brown_mud_02", "mud_cracked_dry_03", "brown_mud_rocks_01"], "mud"),
-    "stone_wall": (["castle_wall_slates", "stone_wall", "medieval_wall_01", "rustic_stone_wall"], "wall"),
-    "wood": (["weathered_planks", "rough_wood", "wood_planks", "medieval_wood"], "wood"),
+DOKULAR = {   # coğrafya rolü → aday Poly Haven kimlikleri (sırayla) + arama anahtarı
+    "bozkir_topragi": (["dry_ground_01", "dry_ground_rocks", "aerial_grass_rock", "sparse_grass"], "dry"),
+    "islak_camur": (["brown_mud_leaves_01", "brown_mud_02", "brown_mud_rocks_01", "muddy_ground_01"], "mud"),
+    "kar": (["snow_02", "snow_03", "snow_field_aerial", "snow_01"], "snow"),
+    "col_kumu": (["aerial_beach_01", "sand_01", "coast_sand_01", "red_sand"], "sand"),
+    "kale_tasi": (["castle_brick_07", "castle_wall_slates", "defense_wall", "medieval_wall_01"], "castle"),
+    "koyu_ahsap": (["dark_wood", "wood_planks_dark", "medieval_wood", "rough_wood"], "wood"),
 }
-# Poly Haven'a ulaşılamazsa depodaki önbellekten denenecek (yalnız tam albedo+normal+roughness/arm seti olanlar)
-YEREL_YEDEK = {"mud": ["rocky_terrain_02", "aerial_rocks_02"], "stone_wall": ["castle_wall_slates", "medieval_wall_01"],
-               "wood": ["weathered_planks", "rough_wood"]}
+# Poly Haven'a ulaşılamazsa depodaki önbellekten denenecek (yalnız tam albedo+normal+roughness/arm seti olanlar);
+# önbellekte karşılığı olmayan rol (kar, ıslak çamur) boş: RED raporlanır, yönetmen gölgelendiriciyle (kar örtüsü,
+# ıslaklık) temel zemini dönüştürür ve bunu rapora yazar.
+YEREL_YEDEK = {"bozkir_topragi": ["sparse_grass", "rocky_terrain_02"], "islak_camur": [], "kar": [],
+               "col_kumu": ["coast_sand_01"], "kale_tasi": ["castle_brick_07", "castle_wall_slates"],
+               "koyu_ahsap": ["medieval_wood", "rough_wood"]}
 PH_HARITA = {"albedo": ("Diffuse", "diff"), "normal": ("nor_gl",), "roughness": ("Rough", "rough")}
 YEREL_PH = [KOK / "motor/varlik/cc0/polyhaven", KOK / "motor/varlik/polyhaven"]
 GH = "https://raw.githubusercontent.com"
+QT = f"{GH}/trebeljahr/quaternius-showcase/main/public/glb"   # Quaternius (CC0-1.0; LICENSES.md)
+KN = f"{GH}/sobaya-0141/Seedance_Madogiwa/main/04_GAME_ASSETS/models3d/kenney/survival-kit"   # Kenney (CC0)
 MODELLER = [   # (kategori, id, url, not)
-    ("insan", "soldier_threejs", f"{GH}/mrdoob/three.js/dev/examples/models/gltf/Soldier.glb",
-     "rig'li asker (Idle/Walk/Run animasyonları) — three.js örnekleri"),
-    ("insan", "cesium_man", f"{GH}/KhronosGroup/glTF-Sample-Assets/main/Models/CesiumMan/glTF-Binary/CesiumMan.glb",
-     "rig'li yürüyen figür — Khronos glTF Sample Assets"),
-    ("insan", "xbot_threejs", f"{GH}/mrdoob/three.js/dev/examples/models/gltf/Xbot.glb",
-     "rig'li figür (çok animasyon) — three.js örnekleri"),
-    ("at", "horse_threejs", f"{GH}/mrdoob/three.js/dev/examples/models/gltf/Horse.glb",
-     "dörtnala animasyonlu at (morph animasyon, iskeletsiz) — three.js örnekleri"),
-    ("dogal", "fox_khronos", f"{GH}/KhronosGroup/glTF-Sample-Assets/main/Models/Fox/glTF-Binary/Fox.glb",
-     "rig'li dört ayaklı (koşu animasyonu) — Khronos; at iskeleti/yürüyüş testi için"),
+    ("insan", "sovalye_quaternius", f"{QT}/single_knight_pack/KnightCharacter.glb",
+     "rig'li zırhlı Orta Çağ şövalyesi (piyade) — Quaternius Knight Pack, CC0"),
+    ("insan", "maceraci_quaternius", f"{QT}/modular_men/Adventurer.glb",
+     "rig'li pelerinli/kapüşonlu savaşçı — Quaternius Ultimate Modular Men, CC0"),
+    ("insan", "koylu_asker_quaternius", f"{QT}/modular_men/Farmer.glb",
+     "rig'li köylü (sefer piyadesi/levy) — Quaternius Ultimate Modular Men, CC0"),
+    ("insan", "kral_quaternius", f"{QT}/modular_men/King.glb",
+     "rig'li hükümdar (saray sahnesi) — Quaternius Ultimate Modular Men, CC0"),
+    ("insan", "ortacag_kadin_quaternius", f"{QT}/modular_women/Medieval.glb",
+     "rig'li Orta Çağ giyimli figür (saray halkı) — Quaternius Ultimate Modular Women, CC0"),
+    ("at", "at_quaternius", f"{QT}/animals_pack/Horse.glb",
+     "rig'li at (Idle/Walk/Gallop…) — Quaternius Ultimate Animated Animals, CC0"),
+    ("at", "beyaz_at_quaternius", f"{QT}/animals_pack/Horse_White.glb",
+     "rig'li beyaz at — Quaternius Ultimate Animated Animals, CC0"),
+    ("silah_ekipman", "kilic_quaternius", f"{QT}/medieval_weapons_pack/Sword.glb", "kılıç — Quaternius, CC0"),
+    ("silah_ekipman", "mizrak_quaternius", f"{QT}/medieval_weapons_pack/Spear.glb", "mızrak — Quaternius, CC0"),
+    ("silah_ekipman", "yuvarlak_kalkan_quaternius", f"{QT}/medieval_weapons_pack/Shield_Round.glb",
+     "yuvarlak kalkan — Quaternius, CC0"),
+    ("silah_ekipman", "kalkan_heater_quaternius", f"{QT}/medieval_weapons_pack/Shield_Heater.glb",
+     "heater kalkan — Quaternius, CC0"),
+    ("silah_ekipman", "migfer_quaternius", f"{QT}/single_knight_pack/Helmet1.glb", "miğfer — Quaternius, CC0"),
+    ("yapi", "sur_kule_kapi_quaternius", f"{QT}/real_time_strategy_pack/WallTowers_Door_FirstAge.glb",
+     "kuleli sur + kapı — Quaternius RTS, CC0"),
+    ("yapi", "sur_quaternius", f"{QT}/real_time_strategy_pack/Wall_FirstAge.glb", "sur parçası — Quaternius RTS, CC0"),
+    ("yapi", "buyuk_kule_quaternius", f"{QT}/modular_medieval_buildings_pack/LargeTower.glb",
+     "büyük kule — Quaternius Modular Medieval Buildings, CC0"),
+    ("yapi", "otag_cadir_kenney", f"{KN}/tent-canvas.glb",
+     "kanvas çadır (otağ) — Kenney Survival Kit, CC0 (GitHub aynası; doku Textures/colormap.png)"),
 ]
+EKLER = {"otag_cadir_kenney": [(f"{KN}/Textures/colormap.png", "Textures/colormap.png")]}   # GLB'nin dış dokuları
+ESKI_MODELLER = ["insan/soldier_threejs.glb", "insan/xbot_threejs.glb", "insan/cesium_man.glb", "at/horse_threejs.glb"]
+ESKI_DOKULAR = ["dokular_pbr/rocky_terrain_02", "dokular_pbr/castle_wall_slates", "dokular_pbr/weathered_planks"]
 YEREL_MIMARI = [("yapi", "modular_fort_01"), ("yapi", "large_castle_door")]
 
 
@@ -105,8 +136,8 @@ def doku_indir_api(hedef_ad: str, adaylar: list[str], anahtar: str, kok: Path) -
             d = Path(t) / pid
             for h, url in u.items():
                 indir(url, d / f"{h}{Path(url).suffix or '.jpg'}")
-            r = varlik_ekle.ekle(d, "dokular_pbr", kok, pid, f"https://polyhaven.com/a/{pid}", "CC0 (Poly Haven)",
-                                 f"{hedef_ad} — Poly Haven 2K", "tarama")
+            r = varlik_ekle.ekle(d, "dokular_pbr", kok, hedef_ad, f"https://polyhaven.com/a/{pid}", "CC0 (Poly Haven)",
+                                 f"{hedef_ad} ← Poly Haven {pid} (2K)", "tarama")
         return {"hedef": hedef_ad, "kaynak": "polyhaven_api", "id": pid, **r}
     raise RuntimeError("Poly Haven API'de uygun doku bulunamadı")
 
@@ -116,10 +147,10 @@ def doku_yerel(hedef_ad: str, adaylar: list[str], kok: Path) -> dict:
         for k in YEREL_PH:
             d = k / pid
             if d.is_dir() and {"albedo", "normal", "roughness"} <= set(vd.doku_haritalari(d)):
-                r = varlik_ekle.ekle(d, "dokular_pbr", kok, pid, f"https://polyhaven.com/a/{pid}", "CC0 (Poly Haven)",
-                                     f"{hedef_ad} — depodaki Poly Haven önbelleği (1K)", "tarama")
+                r = varlik_ekle.ekle(d, "dokular_pbr", kok, hedef_ad, f"https://polyhaven.com/a/{pid}",
+                                     "CC0 (Poly Haven)", f"{hedef_ad} ← Poly Haven {pid} (depodaki önbellek, 1K)", "tarama")
                 return {"hedef": hedef_ad, "kaynak": "yerel_onbellek", "id": pid, **r}
-    return {"hedef": hedef_ad, "durum": "RED", "hatalar": ["ne API ne yerel önbellek"]}
+    return {"hedef": hedef_ad, "durum": "RED", "hatalar": ["Poly Haven'a ulaşılamadı ve depodaki önbellekte karşılığı yok"]}
 
 
 def dokular(kok: Path) -> list[dict]:
@@ -138,6 +169,8 @@ def modeller(kok: Path) -> list[dict]:
     out = []
     for kat, vid, url, notu in MODELLER:
         try:
+            for ek_url, rel in EKLER.get(vid, []):   # dış doku: GLB'nin yanına (göreli uri çözülsün)
+                indir(ek_url, kok / kat / rel)
             with tempfile.TemporaryDirectory() as t:
                 p = indir(url, Path(t) / f"{vid}.glb")
                 r = varlik_ekle.ekle(p, kat, kok, vid, url, "", notu, "modelleme")
@@ -156,16 +189,36 @@ def modeller(kok: Path) -> list[dict]:
     return out
 
 
+def eskiyi_temizle(kok: Path) -> list[str]:
+    """Faz-76C: modern/köşeli eski varlıkları kütüphaneden ve kayıttan çıkarır."""
+    silinen = []
+    for g in ESKI_MODELLER + ESKI_DOKULAR:
+        p = kok / g
+        if p.is_dir():
+            shutil.rmtree(p)
+        elif p.exists():
+            p.unlink()
+        else:
+            continue
+        silinen.append(g)
+    k = vd.kayit_oku(kok)
+    k["varliklar"] = [v for v in k.get("varliklar", []) if v.get("dosya") not in ESKI_MODELLER + ESKI_DOKULAR]
+    vd.kayit_yolu(kok).write_text(json.dumps(k, ensure_ascii=False, indent=1) + "\n")
+    return silinen
+
+
 def main(argv=None) -> int:
     a = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     a.add_argument("--doku", action="store_true")
     a.add_argument("--model", action="store_true")
     a.add_argument("--kok", default=str(vd.KOK))
+    a.add_argument("--eskiyi-koru", action="store_true", help="eski modern/köşeli varlıkları silme")
     o = a.parse_args(argv)
     kok = Path(o.kok)
     hepsi = not (o.doku or o.model)
     t = time.time()
-    rapor = {"dokular": dokular(kok) if (hepsi or o.doku) else [], "modeller": modeller(kok) if (hepsi or o.model) else []}
+    temiz = [] if o.eskiyi_koru else eskiyi_temizle(kok)
+    rapor = {"temizlenen": temiz, "dokular": dokular(kok) if (hepsi or o.doku) else [], "modeller": modeller(kok) if (hepsi or o.model) else []}
     rapor["sure_sn"] = round(time.time() - t, 1)
     for x in rapor["dokular"] + rapor["modeller"]:
         print(f"{'✓' if x.get('durum') == 'EKLENDI' else '✗'} {x.get('hedef', x.get('id'))}: {x.get('kaynak', '')} "

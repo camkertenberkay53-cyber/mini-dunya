@@ -36,6 +36,8 @@ IS = json.loads(argv_is().read_text())
 TARIF = IS["tarif"]
 PROFIL = IS["profil"]
 FIZ = TARIF["fizik"]
+CV = TARIF["cesitlilik"]   # Faz-76C
+GECE = CV["anahtar"]["tur"] == "ay"   # Faz-76C: atmosfer/coğrafya profili (cesitlilik.sahne_varyasyonu)
 FPS = int(TARIF["fps"])
 N = int(TARIF["olaylar"]["toplam_kare"])
 RND = random.Random(int(TARIF.get("tohum", 76)))
@@ -365,8 +367,9 @@ class Sablon:
         if self.arm is None and self.key_mesh is None:
             raise SystemExit(f"{self.id}: iskelet/rig ya da şekil animasyonu yok (hareketsiz model reddedildi)")
         self.animler = {a: bpy.data.actions[a] for a in anim}
-        if not self.animler:
+        if not self.animler and self.arm is None:
             raise SystemExit(f"{self.id}: animasyon klibi yok")
+        self.aktarim = None   # Faz-76C: animasyonsuz rig'e başka şablondan animasyon aktarımı (sablonlari_yukle)
         self.kok = nesne(f"SABLON_{self.id}", None, sablon_kol)
         for o in objs:
             for k in o.users_collection:
@@ -467,11 +470,15 @@ class Sablon:
         km = harita.get(self.key_mesh)
         return kok, arm, km
 
-    def anim_bul(self, *adaylar):
+    def anim_bul(self, *adaylar, kati=False):
+        """'HumanArmature|Walking' gibi önekli adlarda son parça karşılaştırılır (walk → Walking)."""
         for a in adaylar:
             for ad in self.animler:
-                if ad.lower() == a.lower() or ad.lower().startswith(a.lower()):
+                kisa = ad.split("|")[-1].lower()
+                if kisa == a.lower() or kisa.startswith(a.lower()):
                     return self.animler[ad]
+        if kati:
+            return None
         return next(iter(self.animler.values()))
 
 
@@ -555,7 +562,7 @@ def binici_aksiyonu(s: Sablon):
             if (mw @ ata.head_local).z > 0.7 * boy:
                 ust_ok = False
             ata = ata.parent
-        if ust_ok and 0.35 * boy < h.z < 0.68 * boy and t.z < h.z - 0.12 * boy and abs(h.x) > 0.02 * boy \
+        if ust_ok and 0.28 * boy < h.z < 0.68 * boy and t.z < h.z - 0.12 * boy and abs(h.x) > 0.02 * boy \
                 and abs(t.x - h.x) < 0.15 * boy:
             if not any(abs(uc(u)[0].x - h.x) < 0.01 * boy for u in uyluk):
                 uyluk.append(b)
@@ -629,7 +636,7 @@ def gunes(yon, enerji, renk=(1.0, 0.68, 0.42), aci=0.6):
     return o
 
 
-def dunya(gok: bool, gok_gucu: float, yon, hacim: dict | None, renk=(0.02, 0.02, 0.025)):
+def dunya(gok: bool, gok_gucu: float, yon, hacim: dict | None, renk=(0.02, 0.02, 0.025), gok_ayar: dict | None = None):
     w = bpy.data.worlds.new("dunya")
     SC.world = w
     if hasattr(w, "use_nodes"):
@@ -643,7 +650,9 @@ def dunya(gok: bool, gok_gucu: float, yon, hacim: dict | None, renk=(0.02, 0.02,
         g = -Vector(yon)
         sky.sun_elevation = math.asin(max(0.01, g.z))
         sky.sun_rotation = math.atan2(g.x, g.y) % (2 * math.pi)
-        for a, v in (("air_density", 1.2), ("aerosol_density", 2.5), ("dust_density", 2.5), ("ozone_density", 1.0)):
+        ga = gok_ayar or {}
+        for a, v in (("air_density", ga.get("hava", 1.2)), ("aerosol_density", ga.get("toz", 2.5)),
+                     ("dust_density", ga.get("toz", 2.5)), ("ozone_density", ga.get("ozon", 1.0))):
             if hasattr(sky, a):
                 setattr(sky, a, v)
         nt.links.new(sky.outputs["Color"], bg.inputs["Color"])
@@ -685,7 +694,7 @@ def sancak(ad, ebeveyn, ofset, renk, kol=None, direk_h=4.2):
     fs = [(j * nx + i, j * nx + i + 1, (j + 1) * nx + i + 1, (j + 1) * nx + i) for j in range(ny - 1) for i in range(nx - 1)]
     me = bpy.data.meshes.new(ad)
     me.from_pydata(vs, [], fs)
-    me.materials.append(duz_malzeme(ad + "_kumas", renk, 0.8))
+    me.materials.append(MALZ.get("sancak") or duz_malzeme(ad + "_kumas", renk, 0.8))
     o = nesne(ad, me, kol)
     o.parent = ebeveyn
     o.location = (ofset[0] + 0.04, ofset[1], ofset[2] + direk_h - 0.05)
@@ -799,6 +808,23 @@ def kalabalik_kur(plan, sablonlar: dict, kol, arazi, hareket_fn, eylem=("Walk",)
         if km:
             nla_ata(km.data.shape_keys, act, p["zaman_kaydirma"], hiz, bitis=bitis, sonra=son)
         z0 = arazi.yukseklik(p["x"] + hareket_fn(1)[0], p["y"] + hareket_fn(1)[1])[0] if arazi else 0.0
+        ms = CV.get("mesale")
+        if ms and (i * 7919) % 100 < ms["oran"] * 100:   # gece: kalabalığın bir kısmı meşale taşır (titrek)
+            ld = bpy.data.lights.new(f"mesale_{i:03d}", "POINT")
+            ld.energy, ld.color, ld.shadow_soft_size = ms["enerji"], tuple(ms["renk"]), 0.12
+            ld.use_shadow = PROFIL["ad"] == "final"
+            lo = nesne(ld.name, ld, kol)
+            lo.parent = tasiyici
+            lo.location = (0.35, 0.25, 2.25)
+            alev = silindir(f"mesale_alev_{i:03d}", (0, 0, 0), 0.045, 0.18, MALZ.setdefault(
+                "alev_kucuk", duz_malzeme("alev_kucuk", (1.0, 0.42, 0.1), 1, isima=6)), kol, seg=6, r2=0.0)
+            alev.parent = tasiyici
+            alev.location = (0.35, 0.25, 2.0)
+            ld.keyframe_insert("energy", frame=1)
+            ld.keyframe_insert("energy", frame=N)
+            gurultu_ekle(ld, "energy", ms["enerji"] * 0.4, 3.0)
+            RAPOR.setdefault("mesaleler", 0)
+            RAPOR["mesaleler"] += 1
         out.append({"id": sid, "anim": act.name, "zaman_kaydirma": p["zaman_kaydirma"], "olcek": olc,
                     "x": p["x"], "y": p["y"], "satir": p["satir"], "sutun": p["sutun"],
                     "z": round(z0, 3), "tasiyici": tasiyici.name})
@@ -814,10 +840,70 @@ SABLON_KOL = None
 def malzemeler():
     d = IS["dokular"]
     MALZ["zemin"] = pbr_malzeme("zemin", d["zemin"], 3.0, (0.95, 0.88, 0.78), "FLAT")
-    MALZ["tas"] = pbr_malzeme("tas", d["tas"], 3.5)
-    MALZ["ahsap"] = pbr_malzeme("ahsap", d["ahsap"], 1.6)
-    MALZ["toz"] = puf_malzeme("toz", (0.62, 0.5, 0.36), 0.32)
+    MALZ["tas"] = pbr_malzeme("tas", d["tas"], 3.5, tuple(CV.get("tas_renk", (1, 1, 1))))
+    MALZ["ahsap"] = pbr_malzeme("ahsap", d["ahsap"], 1.6, (0.62, 0.55, 0.5))   # koyu ahşap tonu
+    MALZ["toz"] = puf_malzeme("toz", tuple(CV["parcacik"]["toz_renk"]), 0.32)
+    zemin_donustur(MALZ["zemin"], CV.get("zemin_donusum"), d["zemin"])
+    MALZ["sancak"] = sancak_malzemesi()
     MALZ["koyu"] = duz_malzeme("koyu", (0.06, 0.05, 0.045), 0.9)
+
+
+def zemin_donustur(m, tur, doku):
+    """Tercih edilen coğrafya dokusu kütüphanede yoksa (ör. bulutta kar/çamur indirilemedi) ya da profil istiyorsa:
+    kar örtüsü (yukarı bakan yüzlerde gürültülü beyaz örtü) / ıslaklık (koyulaşma + parlak su birikintisi)."""
+    if not tur:
+        return
+    nt = m.node_tree
+    b = nt.nodes.get("Principled BSDF")
+    renk_src = b.inputs["Base Color"].links[0].from_socket
+    rough_src = b.inputs["Roughness"].links[0].from_socket if b.inputs["Roughness"].links else None
+    nz = nt.nodes.new("ShaderNodeTexNoise")
+    nz.inputs["Scale"].default_value = 0.12
+    nz.inputs["Detail"].default_value = 6.0
+    tc = nt.nodes.new("ShaderNodeTexCoord")
+    nt.links.new(tc.outputs["Object"], nz.inputs["Vector"])
+    esik = nt.nodes.new("ShaderNodeMapRange")
+    nt.links.new(nz.outputs["Fac"], esik.inputs["Value"])
+    mx = nt.nodes.new("ShaderNodeMix")
+    mx.data_type = "RGBA"
+    nt.links.new(renk_src, mx.inputs["A"])
+    nt.links.new(esik.outputs["Result"], mx.inputs["Factor"])
+    rr = nt.nodes.new("ShaderNodeMix")
+    rr.data_type = "FLOAT"
+    nt.links.new(esik.outputs["Result"], rr.inputs["Factor"])
+    if rough_src:
+        nt.links.new(rough_src, rr.inputs["A"])
+    kendi = doku.get("tercih") in (doku.get("id", "").split("-", 1)[-1],)
+    if tur == "kar_ortusu":
+        esik.inputs["From Min"].default_value, esik.inputs["From Max"].default_value = (0.25, 0.45) if not kendi else (0.6, 0.7)
+        mx.inputs["B"].default_value = (0.7, 0.74, 0.82, 1)
+        rr.inputs["B"].default_value = 0.55
+    else:   # ıslaklık
+        esik.inputs["From Min"].default_value, esik.inputs["From Max"].default_value = 0.42, 0.62
+        mx.blend_type = "MULTIPLY"
+        mx.inputs["B"].default_value = (0.38, 0.34, 0.3, 1)
+        rr.inputs["B"].default_value = 0.08
+        mx.inputs["Factor"].default_value = 1.0
+        islak = nt.nodes.new("ShaderNodeMath")
+        islak.operation = "MAXIMUM"
+        islak.inputs[1].default_value = 0.55
+        nt.links.new(esik.outputs["Result"], islak.inputs[0])
+        nt.links.new(islak.outputs[0], mx.inputs["Factor"])
+    nt.links.new(mx.outputs["Result"], b.inputs["Base Color"])
+    nt.links.new(rr.outputs["Result"], b.inputs["Roughness"])
+    RAPOR["zemin_donusum"] = {"tur": tur, "doku": doku.get("id"), "tercih": doku.get("tercih"),
+                              "yedek_doku": bool(doku.get("yedek"))}
+
+
+def sancak_malzemesi():
+    """Tek paylaşılan sancak/perde kumaşı: renk = profil paletinden Object Info Random ile (nesne başına)."""
+    m = bpy.data.materials.new("sancak_kumas")
+    nt = m.node_tree
+    b = nt.nodes.get("Principled BSDF")
+    b.inputs["Roughness"].default_value = 0.85
+    c = _rampa(nt, _rastgele(nt), [tuple(x) for x in CV["sancak_paleti"]])
+    nt.links.new(c, b.inputs["Base Color"])
+    return m
 
 
 def sablonlari_yukle():
@@ -828,7 +914,303 @@ def sablonlari_yukle():
         sab[v["id"]] = Sablon(v, 1.78, SABLON_KOL)
     for v in IS["varliklar"].get("at", []):
         sab[v["id"]] = Sablon(v, 2.3, SABLON_KOL)
+    for s in sab.values():   # animasyonsuz rig'li modeller: aynı adlandırmalı canlı şablondan aktarım
+        if s.animler:
+            continue
+        for k in sorted(sab.values(), key=lambda x: -len(x.animler)):
+            if k is not s and k.animler and k.v["kategori"] == s.v["kategori"]:
+                yeni = animasyon_aktar(s, k)
+                if yeni:
+                    s.animler, s.aktarim = yeni, k.id
+                    break
+        if not s.animler:
+            raise SystemExit(f"{s.id}: animasyon yok ve uyumlu iskeletten aktarılamadı (hareketsiz model)")
+    for s in sab.values():
+        if s.v["kategori"] == "at":   # Faz-76C: pürüzsüz at — yumuşak gölgeleme, metalik olmayan tüy
+            for o in s.mesler:
+                for pg in o.data.polygons:
+                    pg.use_smooth = True
+                for sl in o.material_slots:
+                    b = sl.material and sl.material.node_tree and sl.material.node_tree.nodes.get("Principled BSDF")
+                    if b:
+                        b.inputs["Metallic"].default_value = 0.0
+                        b.inputs["Roughness"].default_value = 0.62
+    RAPOR["animasyon_aktarimi"] = {s.id: s.aktarim for s in sab.values() if s.aktarim}
+    ekipman_tak(sab)
+    cesitlilik_golgelendirici(sab)
     return sab
+
+
+def animasyon_aktar(hedef, kaynak, adlar=("idle", "walk", "run")) -> dict:
+    """Rest-pozu duyarlı aktarım (dünya uzayı delta): kaynak kemiğin dinlenmeden poza dünya dönüşü, aynı adlı hedef
+    kemiğe uygulanır (Quaternius adlandırması ortak: Hips/Torso/UpperArm.L/…; Palm↔Hand). Yerel dönüş:
+    L = R_c⁻¹ · R_p · P_p⁻¹ · P_c. Kök hareketi yok (yerinde döngüler)."""
+    ta, sa = hedef.arm, kaynak.arm
+    if ta is None or sa is None:
+        return {}
+    esle = {b.name: b.name for b in ta.data.bones if b.name in sa.data.bones}
+    for t_, s_ in (("Hand.L", "Palm.L"), ("Hand.R", "Palm.R")):
+        if t_ in ta.data.bones and s_ in sa.data.bones:
+            esle[t_] = s_
+    if len(esle) < 8:
+        return {}
+    bpy.context.view_layer.update()
+    aq_t, aq_s = ta.matrix_world.to_quaternion(), sa.matrix_world.to_quaternion()
+    Rt = {b.name: b.matrix_local.to_quaternion() for b in ta.data.bones}
+    Rs = {b.name: b.matrix_local.to_quaternion() for b in sa.data.bones}
+    gizli = (sa.hide_viewport, kaynak.kok.hide_viewport)
+    sa.hide_viewport = kaynak.kok.hide_viewport = False
+    sad = sa.animation_data or sa.animation_data_create()
+    eski = sad.action
+    ta.animation_data_create()
+    for pb in ta.pose.bones:
+        pb.rotation_mode = "QUATERNION"
+    out = {}
+    for ad in adlar:
+        act_s = kaynak.anim_bul(ad, kati=True)
+        if act_s is None:
+            continue
+        sad.action = act_s
+        sl = _slot(act_s, "OBJECT", sa.name)
+        if sl:
+            sad.action_slot = sl
+        kisa = act_s.name.split("|")[-1]
+        yeni = bpy.data.actions.new(f"{hedef.id}|{kisa}")
+        ta.animation_data.action = yeni
+        f0, f1 = int(act_s.frame_range[0]), int(act_s.frame_range[1])
+        for f in sorted(set(list(range(f0, f1 + 1, 2)) + [f1])):
+            SC.frame_set(f)
+            dg = bpy.context.evaluated_depsgraph_get()
+            ev = sa.evaluated_get(dg)
+            P: dict = {}
+            for b in ta.data.bones:   # ebeveynler önce
+                ebe = b.parent.name if b.parent else None
+                if b.name in esle:
+                    sn = esle[b.name]
+                    D = (aq_s @ ev.pose.bones[sn].matrix.to_quaternion()) @ (aq_s @ Rs[sn]).inverted()
+                    P[b.name] = aq_t.inverted() @ D @ aq_t @ Rt[b.name]
+                    L = (Rt[b.name].inverted() @ Rt[ebe] @ P[ebe].inverted() @ P[b.name]) if ebe \
+                        else Rt[b.name].inverted() @ P[b.name]
+                    pb = ta.pose.bones[b.name]
+                    pb.rotation_quaternion = L
+                    pb.keyframe_insert("rotation_quaternion", frame=f)
+                else:
+                    P[b.name] = (P[ebe] @ Rt[ebe].inverted() @ Rt[b.name]) if ebe else Rt[b.name]
+        out[yeni.name] = yeni
+    sad.action = eski
+    ta.animation_data.action = None
+    for pb in ta.pose.bones:
+        pb.rotation_quaternion = (1, 0, 0, 0)
+    sa.hide_viewport, kaynak.kok.hide_viewport = gizli
+    return out
+
+
+def _ekipman_ice_aktar(v, uzun_m, kol, tur="uzun"):
+    """tur='uzun': en uzun eksen → Z (mızrak/kılıç); tur='yuz': en ince eksen → X (kalkan yüzü ±X)."""
+    objs = [o for o in model_ice_aktar(v["yol"]) if o.type == "MESH"]
+    if not objs:
+        return None
+    for o in objs:
+        for k in o.users_collection:
+            k.objects.unlink(o)
+        kol.objects.link(o)
+    bpy.context.view_layer.update()
+    mn, mx = _dunya_kutusu(objs)
+    bpy.ops.object.select_all(action="DESELECT")
+    for o in objs:
+        o.parent = None
+    ana = objs[0]
+    if len(objs) > 1:   # tek nesneye birleştir
+        with bpy.context.temp_override(active_object=ana, selected_editable_objects=objs, object=ana):
+            bpy.ops.object.join()
+    ana = bpy.data.objects[ana.name]
+    me = ana.data
+    ana.data.transform(ana.matrix_world)
+    ana.matrix_world = Matrix.Identity(4)
+    boy = mx - mn
+    merkez = (mn + mx) / 2
+    me.transform(Matrix.Translation(-merkez))
+    if tur == "uzun":
+        eks = max(range(3), key=lambda i: boy[i])
+        if eks != 2:   # uzun ekseni Z'ye çevir
+            me.transform((Euler((math.pi / 2, 0, 0)) if eks == 1 else Euler((0, -math.pi / 2, 0))).to_matrix().to_4x4())
+    else:
+        ince = min(range(3), key=lambda i: boy[i])
+        if ince != 0:   # ince ekseni X'e çevir
+            me.transform((Euler((0, 0, math.pi / 2)) if ince == 1 else Euler((0, math.pi / 2, 0))).to_matrix().to_4x4())
+        eks = max(range(3), key=lambda i: boy[i])
+    me.transform(Matrix.Scale(uzun_m / max(1e-6, boy[eks]), 4))
+    ana.hide_render = ana.hide_viewport = True
+    return ana
+
+
+def ekipman_tak(sab):
+    """Faz-76C: savaş setlerinde piyadeye mızrak (sağ el) ve kalkan (sol ön kol) — dinlenme pozunda bağlanır,
+    kopyalarla birlikte çoğalır. Kütüphanede yoksa atlanır (rapora yazılır)."""
+    eq = IS["varliklar"].get("silah_ekipman", [])
+    if TARIF["set"] == "saray_salonu" or not eq:
+        RAPOR["ekipman"] = {"takilan": 0, "neden": "saray seti ya da ekipman yok" if eq else "ekipman yok"}
+        return
+    mizrak_v = next((v for v in eq if re.search(r"mizrak|spear|pike|lance", v["id"], re.I)), None)
+    kalkan_v = [v for v in eq if re.search(r"kalkan|shield", v["id"], re.I)]
+    mizrak = _ekipman_ice_aktar(mizrak_v, 2.5, SABLON_KOL) if mizrak_v else None
+    kalkanlar = [x for x in (_ekipman_ice_aktar(v, 0.7, SABLON_KOL, "yuz") for v in kalkan_v) if x]
+    takilan = 0
+    for i, s in enumerate(x for x in sab.values() if x.v["kategori"] == "insan" and x.arm):
+        if re.search(r"kral|king|kadin|woman|medieval", s.id, re.I):
+            continue
+        arm = s.arm
+        gizli = [(o, o.hide_viewport) for o in [s.kok, *s.kok.children_recursive]]
+        for o, _ in gizli:   # gizli şablon değerlendirilmez: poz matrisleri için geçici görünür
+            o.hide_viewport = False
+        bpy.context.view_layer.update()
+        mw = arm.matrix_world
+        # T-pozlu rig'lerde el/ön kol yönü yürüyüşte 90° değişir: mızrak gövdeyle (iskelet nesnesi) dik taşınır,
+        # kalkan göğüs/gövde kemiğine (dinlenmede de yürüyüşte de dik) bağlanır
+        el = next((b for b in ("Hand.R", "Palm.R", "hand_r", "mixamorig:RightHand") if b in arm.data.bones), None)
+        kol_ = next((b for b in ("Chest", "Torso", "spine_03", "Spine2", "mixamorig:Spine2", "Abdomen")
+                     if b in arm.data.bones), None)
+        for parca, kemik, konum_fn in ((mizrak, el, "el"), (kalkanlar[i % len(kalkanlar)] if kalkanlar else None,
+                                                               kol_, "kol")):
+            if parca is None or kemik is None:
+                continue
+            o = parca.copy()
+            SABLON_KOL.objects.link(o)
+            b = arm.data.bones[kemik]
+            uc_ = mw @ b.tail_local
+            bas = mw @ b.head_local
+            boy = s.boy
+            if konum_fn == "el":   # dik mızrak: sağ yanda, el yüksekliğinde tutulur
+                W = Matrix.Translation(Vector((0.32 * boy / 1.78, 0.12, 0.5 * boy + 0.25)))
+            else:                  # kalkan: gövdenin sol yanında, yüzü dışa (-X), hafif öne
+                W = Matrix.Translation(Vector((-0.26 * boy / 1.78, 0.1, bas.z - 0.05)))
+            # Blender'ın ebeveyn matrisini ölç (ebeveyn tersi = birim), sonra yerel = P⁻¹·W
+            o.parent = arm
+            if konum_fn == "el":
+                o.parent_type = "OBJECT"
+            else:
+                o.parent_type = "BONE"
+                o.parent_bone = kemik
+            o.matrix_parent_inverse = Matrix.Identity(4)
+            o.matrix_basis = Matrix.Identity(4)
+            o.hide_viewport = False
+            bpy.context.view_layer.update()
+            Pm = o.evaluated_get(bpy.context.evaluated_depsgraph_get()).matrix_world.copy()
+            o.matrix_basis = Pm.inverted() @ W
+            o.hide_render = o.hide_viewport = True
+            takilan += 1
+        for o, h in gizli:
+            o.hide_viewport = h
+    RAPOR["ekipman"] = {"takilan": takilan, "mizrak": mizrak_v and mizrak_v["id"], "kalkan": [v["id"] for v in kalkan_v]}
+
+
+# ------------------------------------------------------------------ Faz-76C: Object Info → Random çeşitlemesi
+SIVIL_RE = r"kral|king|kadin|woman|queen|medieval"
+METAL = r"armor|metal|steel|iron|chain|helmet|gold|silver|grey|gray|zirh"
+ATLA = r"skin|eye|brow|hair|teeth|mouth|hoove|muzzle|lash|tongue|black"
+
+
+def _rastgele(nt):
+    oi = nt.nodes.new("ShaderNodeObjectInfo")
+    return oi.outputs["Random"]
+
+
+def _rampa(nt, girdi, renkler, sabit=True):
+    r = nt.nodes.new("ShaderNodeValToRGB")
+    cr = r.color_ramp
+    cr.interpolation = "CONSTANT" if sabit else "LINEAR"
+    while len(cr.elements) < len(renkler):
+        cr.elements.new(0.5)
+    for i, (e, c) in enumerate(zip(cr.elements, renkler)):
+        e.position = i / len(renkler)
+        e.color = (*c, 1.0)
+    nt.links.new(girdi, r.inputs["Fac"])
+    return r.outputs["Color"]
+
+
+def cesitlilik_golgelendirici(sab):
+    """At tüyü (yağız/kır/doru/al), giysi/pelerin tonu ve zırh yıpranması — her kopya nesnede farklı (Object Info
+    Random; malzemeler paylaşılır, rastgele değer nesne başınadır)."""
+    cv = TARIF["cesitlilik"]
+    say = {"at_tuyu": 0, "kumas": 0, "zirh": 0}
+    gorulen = set()
+    for s in sab.values():
+        for o in s.mesler:
+            for sl in o.material_slots:
+                m = sl.material
+                if m is None or m.name in gorulen or not m.node_tree:
+                    continue
+                gorulen.add(m.name)
+                nt = m.node_tree
+                b = nt.nodes.get("Principled BSDF")
+                if b is None:
+                    continue
+                ad = m.name.lower()
+                temel = b.inputs["Base Color"]
+                kaynak = temel.links[0].from_socket if temel.links else None
+                if s.v["kategori"] == "at":
+                    if not ad.startswith("main"):
+                        continue
+                    kat = 0.6 if "dark" in ad else 1.35 if "light" in ad else 1.0
+                    tuy = _rampa(nt, _rastgele(nt), list(cv["at_tuy_renkleri"].values()))
+                    mx = nt.nodes.new("ShaderNodeMix")
+                    mx.data_type, mx.blend_type = "RGBA", "MULTIPLY"
+                    mx.inputs["Factor"].default_value = 1.0
+                    nt.links.new(tuy, mx.inputs["A"])
+                    mx.inputs["B"].default_value = (kat, kat, kat, 1)
+                    nt.links.new(mx.outputs["Result"], temel)
+                    say["at_tuyu"] += 1
+                elif re.search(ATLA, ad):
+                    continue
+                elif re.search(METAL, ad):   # zırh yıpranması: pas/kir karışımı + pürüz
+                    w0, w1 = cv["zirh_yipranma"]
+                    rnd = _rastgele(nt)
+                    ml = nt.nodes.new("ShaderNodeMapRange")
+                    ml.inputs["To Min"].default_value, ml.inputs["To Max"].default_value = w0, w1
+                    nt.links.new(rnd, ml.inputs["Value"])
+                    nz = nt.nodes.new("ShaderNodeTexNoise")
+                    nz.inputs["Scale"].default_value = 18.0
+                    carp = nt.nodes.new("ShaderNodeMath")
+                    carp.operation = "MULTIPLY"
+                    nt.links.new(ml.outputs["Result"], carp.inputs[0])
+                    nt.links.new(nz.outputs["Fac"], carp.inputs[1])
+                    mx = nt.nodes.new("ShaderNodeMix")
+                    mx.data_type = "RGBA"
+                    nt.links.new(carp.outputs[0], mx.inputs["Factor"])
+                    if kaynak:
+                        nt.links.new(kaynak, mx.inputs["A"])
+                    else:
+                        mx.inputs["A"].default_value = temel.default_value
+                    mx.inputs["B"].default_value = (0.11, 0.065, 0.035, 1)
+                    nt.links.new(mx.outputs["Result"], temel)
+                    pr = nt.nodes.new("ShaderNodeMapRange")
+                    nt.links.new(carp.outputs[0], pr.inputs["Value"])
+                    pr.inputs["To Min"].default_value, pr.inputs["To Max"].default_value = 0.35, 0.9
+                    nt.links.new(pr.outputs["Result"], b.inputs["Roughness"])
+                    say["zirh"] += 1
+                else:   # kumaş / pelerin: ton kayması + parlaklık (nesne başına)
+                    rnd = _rastgele(nt)
+                    hs = nt.nodes.new("ShaderNodeHueSaturation")
+                    hm = nt.nodes.new("ShaderNodeMapRange")
+                    k_ = cv["kumas_ton_kaymasi"]
+                    hm.inputs["To Min"].default_value, hm.inputs["To Max"].default_value = 0.5 - k_, 0.5 + k_
+                    nt.links.new(rnd, hm.inputs["Value"])
+                    nt.links.new(hm.outputs["Result"], hs.inputs["Hue"])
+                    vm = nt.nodes.new("ShaderNodeMapRange")
+                    vm.inputs["To Min"].default_value, vm.inputs["To Max"].default_value = cv["kumas_parlaklik"]
+                    ters = nt.nodes.new("ShaderNodeMath")
+                    ters.operation = "SUBTRACT"
+                    ters.inputs[0].default_value = 1.0
+                    nt.links.new(rnd, ters.inputs[1])
+                    nt.links.new(ters.outputs[0], vm.inputs["Value"])
+                    nt.links.new(vm.outputs["Result"], hs.inputs["Value"])
+                    if kaynak:
+                        nt.links.new(kaynak, hs.inputs["Color"])
+                    else:
+                        hs.inputs["Color"].default_value = temel.default_value
+                    nt.links.new(hs.outputs["Color"], temel)
+                    say["kumas"] += 1
+    RAPOR["cesitlilik_golgelendirici"] = say
 
 
 def kamera_yonetmeni(ozne: Ozne, arazi):
@@ -928,11 +1310,16 @@ def set_acik_arazi(sab):
             nla_ata(arm, act, kay, 1.0, sa.arm.name)
         if km:
             nla_ata(km.data.shape_keys, act, kay, 1.0)
-        binici_ok = [x for x in insanlar if BINICI.get(x.id)]
+        binici_ok = [x for x in insanlar if BINICI.get(x.id) and not re.search(SIVIL_RE, x.id, re.I)] or \
+            [x for x in insanlar if BINICI.get(x.id)]
         if not binici_ok:
             raise SystemExit("süvari için oturuş pozu uygulanabilen rig'li insan modeli yok")
         bi = binici_ok[(i + 1) % len(binici_ok)]
         rk, rarm, _ = bi.kopya(f"binici_{i}", kol)
+        for o in rk.children_recursive:   # piyade ekipmanı (dik mızrak/kalkan) binicide yok; süvari sancak taşır
+            if o.parent_type == "BONE" or (o.parent and o.parent.type == "ARMATURE" and o.type == "MESH"
+                                            and not o.modifiers):
+                o.hide_render = o.hide_viewport = True
         rk.parent = tas
         rk.location = (0, -0.1 * sa.boy, sa.boy * 0.66 - bi.kalca_z)
         if rarm:
@@ -1090,7 +1477,7 @@ def set_saray_salonu(sab):
         alev = silindir(f"alev_{i}", (x * 1.05, y, 3.6), 0.1, 0.35, duz_malzeme("alev", (1.0, 0.5, 0.15), 1, isima=25),
                         kol, seg=8, r2=0.0)
         d = bpy.data.lights.new(f"mesale_isik_{i}", "POINT")
-        d.energy, d.color, d.shadow_soft_size = 450.0, (1.0, 0.55, 0.25), 0.15
+        d.energy, d.color, d.shadow_soft_size = (650.0 if GECE else 450.0), (1.0, 0.55, 0.25), 0.15
         d.use_shadow = PROFIL["ad"] == "final"   # önizlemede meşale gölgesi kapalı (hız)
         lo = nesne(d.name, d, kol)
         lo.location = (x * 1.05, y, 3.9)
@@ -1108,7 +1495,8 @@ def set_saray_salonu(sab):
              kure("hz", 1.0, duz_malzeme("hava_tozu", (1.0, 0.9, 0.75), 0.5, isima=0.4)), hiz_normal=0.0,
              rastgele=0.05, yercekimi=0.0, surtunme=0.9, brown=0.04)
     hk = kutu("salon_hacmi", (0, (Y0 + Y1) / 2, H / 2), (2 * G - 0.2, Y1 - Y0 - 0.2, H - 0.2),
-              hacim_malzeme("salon_hacmi", TARIF["atmosfer"]["hacim_yogunluk"], TARIF["atmosfer"]["anizotropi"]), kol)
+              hacim_malzeme("salon_hacmi", TARIF["atmosfer"]["hacim_yogunluk"] * (0.45 if GECE else 1.0),
+                            TARIF["atmosfer"]["anizotropi"]), kol)
     RAPOR["hacim_kutusu"] = {"ad": hk.name, "yogunluk": TARIF["atmosfer"]["hacim_yogunluk"]}
     # yürüyen kişi (+Y, tahta doğru) → karar anında durur; iki yanda muhafızlar (kalabalık, Idle)
     v = TARIF["ozne"]["hiz_m_sn"]
@@ -1118,14 +1506,14 @@ def set_saray_salonu(sab):
         t = min((f - 1) / FPS, (kir - 1) / FPS)
         return 0.0, y_bas + v * t
     insan = [s for s in sab.values() if s.v["kategori"] == "insan"]
-    ys = insan[0]
+    ys = next((x for x in insan if re.search(r"kadin|woman|medieval|maceraci", x.id, re.I)), insan[0])
     kok, arm, _ = ys.kopya("yuruyen", kol)
     tas = nesne("yuruyen_tasiyici", None, kol)
     kok.parent = tas
     yol_anahtarla(tas, lambda f: (*yuru_fn(f), 0.0), None, adim=2)
     if arm:
         nla_ata(arm, ys.anim_bul("walk"), 0, 1.0, ys.arm.name, bitis=kir, sonra=ys.anim_bul("idle"))
-    hukumdar = insan[1 % len(insan)]
+    hukumdar = next((x for x in insan if re.search(r"kral|king|sultan", x.id, re.I)), insan[1 % len(insan)])
     hk_kok, harm, _ = hukumdar.kopya("hukumdar", kol)
     hk_kok.location = (0, Y1 - 5.2, 0.8)
     hk_kok.rotation_euler.z += math.pi
@@ -1140,32 +1528,67 @@ def set_saray_salonu(sab):
 def isik_atmosfer():
     i = TARIF["isiklar"]
     a = i["anahtar"]
+    renk = tuple(a.get("renk") or (1.0, 0.68, 0.42))
+    gece = CV["anahtar"]["tur"] == "ay"
     if TARIF["set"] == "saray_salonu":
-        g = gunes(a["yon"], a["enerji"], (1.0, 0.82, 0.62), 0.8)
-        dunya(False, 0.12, a["yon"], None, (0.035, 0.03, 0.03))
+        g = gunes(a["yon"], a["enerji"], renk, 0.8)
+        dunya(False, 0.12, a["yon"], None, (0.035, 0.03, 0.03) if not gece else (0.01, 0.012, 0.02))
         d = bpy.data.lights.new("dolgu", "AREA")   # soğuk, zayıf dolgu (kamera tarafı)
-        d.energy, d.size, d.color = 2500.0 * i["dolgu"]["enerji"], 10.0, (0.55, 0.62, 0.8)
+        d.energy, d.size, d.color = 2500.0 * i["dolgu"]["enerji"] * (0.4 if gece else 1.0), 10.0, (0.55, 0.62, 0.8)
         o = nesne("dolgu", d)
         o.location, o.rotation_euler = (0, -12, 11), (math.radians(70), 0, 0)
         y = bpy.data.lights.new("sekme", "AREA")   # pencere ışığının zeminden sekmesi (ışın izleme kapalıyken)
-        y.energy, y.size, y.color = 1500.0, 7.0, (1.0, 0.78, 0.55)
+        y.energy, y.size = 1500.0 * min(1.0, a["enerji"] / 10.0) * (0.3 if gece else 1.0), 7.0
+        y.color = tuple(0.5 + 0.5 * c for c in renk)
         yo = nesne("sekme", y)
         yo.location, yo.rotation_euler = (0, 17, 0.4), (math.radians(180), 0, 0)
         for f, k in ((1, 1.0), (TARIF["olaylar"]["kirilma"] - 3, 1.0), (TARIF["olaylar"]["kirilma"] + 4, 1.6)):
             g.data.energy = a["enerji"] * k
             g.data.keyframe_insert("energy", frame=f)
     else:
-        g = gunes(a["yon"], a["enerji"])
-        dunya(True, 0.08, a["yon"], None)
+        g = gunes(a["yon"], a["enerji"], renk, 0.6 if not gece else 0.5)
+        gk = CV["gok"]
+        if gk.get("tur") == "gece":
+            dunya(False, gk["guc"] * 60, a["yon"], None, tuple(gk.get("renk", (0.02, 0.03, 0.06))))
+        else:
+            dunya(True, gk["guc"], a["yon"], None, gok_ayar=gk)
         # dış mekân sisi: büyük hacim kutusu (EEVEE'de dünya hacmi güneşi tamamen yutar → kutu kullanılır)
         hk = kutu("atmosfer_hacmi", (0, 30, 22), (280, 300, 60), hacim_malzeme(
             "atmosfer_hacmi", TARIF["atmosfer"]["hacim_yogunluk"], TARIF["atmosfer"]["anizotropi"],
-            (0.95, 0.88, 0.78)))
+            tuple(TARIF["atmosfer"].get("renk") or (0.95, 0.88, 0.78))))
         RAPOR["hacim_kutusu"] = {"ad": hk.name, "yogunluk": TARIF["atmosfer"]["hacim_yogunluk"]}
-    RAPOR["gunes"] = {"yon": list(a["yon"]), "enerji": a["enerji"]}
+    RAPOR["gunes"] = {"yon": list(a["yon"]), "enerji": a["enerji"], "tur": CV["anahtar"]["tur"], "renk": list(renk)}
+    RAPOR["atmosfer_profili"] = {"profil": CV["profil"], "aciklama": CV["aciklama"],
+                                 "zemin_donusum": CV.get("zemin_donusum"), "yagis": CV["parcacik"].get("yagis")}
     r = FIZ["ruzgar"]
-    ruzgar(r["guc"], r["akis"], r["gurultu"], r["yon_derece"])
+    ruzgar(r["guc"] * CV.get("ruzgar_carpan", 1.0), r["akis"], r["gurultu"],
+           r["yon_derece"] + CV.get("ruzgar_sapma_derece", 0.0))
     return g
+
+
+def yagis_kur(merkez_y: float):
+    """Profil yağışı: yağmur (ince uzun, hızlı) ya da kar (yumuşak, yavaş, Brown hareketli). Sahne üstünde yayıcı."""
+    tur = CV["parcacik"].get("yagis")
+    if not tur:
+        return
+    e = yayici("yagis_yayici", (90, 110), konum=(0, merkez_y, 28))
+    e.rotation_euler = (math.pi, 0, 0)   # normal aşağı
+    if tur == "yagmur":
+        me = bpy.data.meshes.new("damla")
+        import bmesh
+        bm = bmesh.new()
+        bmesh.ops.create_cone(bm, cap_ends=True, segments=4, radius1=0.012, radius2=0.004, depth=0.9)
+        bm.to_mesh(me)
+        bm.free()
+        me.materials.append(duz_malzeme("damla", (0.75, 0.8, 0.88), 0.1, alfa=0.35))
+        parcacik("yagmur", e, 2600, -30, N, 40, 1.0, me, hiz_normal=14.0, rastgele=0.6, yercekimi=1.0, surtunme=0.0)
+        ps = e.particle_systems["yagmur"].settings
+        ps.use_rotations, ps.rotation_mode, ps.rotation_factor_random = True, "VEL", 0.0
+        ps.size_random = 0.3
+    else:
+        parcacik("kar", e, 2200, -200, N, 260, 0.035, kure("kar_tanesi", 1.0, duz_malzeme("kar", (0.95, 0.97, 1.0), 0.6)),
+                 hiz_normal=1.2, rastgele=0.4, yercekimi=0.12, surtunme=0.7, brown=0.6)
+    RAPOR.setdefault("yagis", tur)
 
 
 def kamera_ileri(cam):
@@ -1190,6 +1613,7 @@ def calistir():
     isik_atmosfer()
     ozne, ar = {"acik_arazi": set_acik_arazi, "kale_surlari": set_kale_surlari,
                 "saray_salonu": set_saray_salonu}[TARIF["set"]](sab)
+    yagis_kur(ozne.konum(N // 2).y)
     kamera_yonetmeni(ozne, ar)
     RAPOR["kurulum_sn"] = round(time.time() - T0, 2)
     cikti = Path(IS["cikti"])

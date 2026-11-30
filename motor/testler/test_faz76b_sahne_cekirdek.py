@@ -258,9 +258,9 @@ def test_proxy_ile_6_karelik_onizleme_animatigi(tmp_path):
 # ------------------------------------------------------------------ varlık ekleme + otomatik indirici (ağsız)
 def test_varlik_ekle_lisanssiz_kabul_bozuk_dosya_red(tmp_path):
     from motor.sahne3d import gltf_bilgi, varlik_ekle
-    asker = vd.KOK / "insan" / "soldier_threejs.glb"
+    asker = vd.KOK / "insan" / "sovalye_quaternius.glb"   # Faz-76C: tarihî paket
     oz = gltf_bilgi.ozet(asker)
-    assert oz["iskelet"] and {"Walk", "Run", "Idle"} <= set(oz["animasyonlar"])
+    assert oz["iskelet"] and all(any(k in a for a in oz["animasyonlar"]) for k in ("Walking", "Run", "Idle"))
     r = varlik_ekle.ekle(asker, "insan", tmp_path, "asker_test")
     assert r["durum"] == "EKLENDI", r
     v = next(x for x in vd.kayit_oku(tmp_path)["varliklar"] if x["id"] == "insan-asker_test")
@@ -289,7 +289,9 @@ def test_indirici_api_cozumleme_ve_ag_kapaliyken_yerel_onbellek(tmp_path, monkey
     def kapali(*a, **k):
         raise OSError("ağ kapalı")
     monkeypatch.setattr(m, "json_al", kapali)
-    sonuc = m.dokular(tmp_path)
-    assert [r["durum"] for r in sonuc] == ["EKLENDI"] * 3 and all(r["kaynak"] == "yerel_onbellek" for r in sonuc)
+    sonuc = m.dokular(tmp_path)   # Faz-76C: 6 coğrafya rolü; önbellekte karşılığı olmayan (kar, çamur) açık RED
+    ek = [r for r in sonuc if r["durum"] == "EKLENDI"]
+    assert len(ek) == 4 and all(r["kaynak"] == "yerel_onbellek" for r in ek)
+    assert {r["hedef"] for r in sonuc if r["durum"] == "RED"} == {"kar", "islak_camur"}
     assert all("api_hatasi" in r for r in sonuc)                       # sessiz değil: API hatası raporda
     assert set(render_blender.doku_sec(tmp_path, False)) == {"zemin", "tas", "ahsap"}

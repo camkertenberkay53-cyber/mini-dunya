@@ -1,72 +1,402 @@
 {
- "dokular": [
+ "temizlenen": [],
+ "dokular": [],
+ "modeller": [
   {
-   "hedef": "mud",
-   "kaynak": "yerel_onbellek",
-   "id": "rocky_terrain_02",
+   "id": "sovalye_quaternius",
+   "kaynak": "https://raw.githubusercontent.com/trebeljahr/quaternius-showcase/main/public/glb/single_knight_pack/KnightCharacter.glb",
    "durum": "EKLENDI",
    "varlik": {
-    "id": "dokular_pbr-rocky_terrain_02",
-    "kategori": "dokular_pbr",
-    "dosya": "dokular_pbr/rocky_terrain_02",
-    "haritalar": {
-     "arm": "arm.jpg",
-     "albedo": "diff.jpg",
-     "normal": "nor_gl.jpg",
-     "roughness": "arm.jpg#G"
-    },
-    "kaynak_turu": "tarama",
-    "kaynak_url": "https://polyhaven.com/a/rocky_terrain_02",
-    "lisans": "CC0 (Poly Haven)",
-    "not": "mud — depodaki Poly Haven önbelleği (1K)"
-   },
-   "api_hatasi": "RuntimeError: Poly Haven API'de uygun doku bulunamadı"
+    "id": "insan-sovalye_quaternius",
+    "kategori": "insan",
+    "dosya": "insan/sovalye_quaternius.glb",
+    "kaynak_turu": "modelleme",
+    "iskelet": true,
+    "kemik": 31,
+    "animasyonlar": [
+     "HumanArmature|Death",
+     "HumanArmature|Idle",
+     "HumanArmature|Idle_swordLeft",
+     "HumanArmature|Idle_swordRight",
+     "HumanArmature|Jump",
+     "HumanArmature|Roll",
+     "HumanArmature|Roll_sword",
+     "HumanArmature|Run",
+     "HumanArmature|Run_swordAttack",
+     "HumanArmature|Run_swordRight",
+     "HumanArmature|swordAttackJump",
+     "HumanArmature|Walking"
+    ],
+    "haritalar": {},
+    "ozet_kaynagi": "gltf",
+    "kaynak_url": "https://raw.githubusercontent.com/trebeljahr/quaternius-showcase/main/public/glb/single_knight_pack/KnightCharacter.glb",
+    "not": "rig'li zırhlı Orta Çağ şövalyesi (piyade) — Quaternius Knight Pack, CC0",
+    "sha256": "b5da53738f593def15014a1c070d05b517e2145b494147c1d5b10eabcb9ad9c9"
+   }
   },
   {
-   "hedef": "stone_wall",
-   "kaynak": "yerel_onbellek",
-   "id": "castle_wall_slates",
+   "id": "maceraci_quaternius",
+   "kaynak": "https://raw.githubusercontent.com/trebeljahr/quaternius-showcase/main/public/glb/modular_men/Adventurer.glb",
    "durum": "EKLENDI",
    "varlik": {
-    "id": "dokular_pbr-castle_wall_slates",
-    "kategori": "dokular_pbr",
-    "dosya": "dokular_pbr/castle_wall_slates",
-    "haritalar": {
-     "arm": "arm.jpg",
-     "albedo": "diff.jpg",
-     "normal": "nor_gl.jpg",
-     "roughness": "arm.jpg#G"
-    },
-    "kaynak_turu": "tarama",
-    "kaynak_url": "https://polyhaven.com/a/castle_wall_slates",
-    "lisans": "CC0 (Poly Haven)",
-    "not": "stone_wall — depodaki Poly Haven önbelleği (1K)"
-   },
-   "api_hatasi": "RuntimeError: Poly Haven API'de uygun doku bulunamadı"
+    "id": "insan-maceraci_quaternius",
+    "kategori": "insan",
+    "dosya": "insan/maceraci_quaternius.glb",
+    "kaynak_turu": "modelleme",
+    "iskelet": true,
+    "kemik": 245,
+    "animasyonlar": [],
+    "haritalar": {},
+    "ozet_kaynagi": "gltf",
+    "kaynak_url": "https://raw.githubusercontent.com/trebeljahr/quaternius-showcase/main/public/glb/modular_men/Adventurer.glb",
+    "not": "rig'li pelerinli/kapüşonlu savaşçı — Quaternius Ultimate Modular Men, CC0",
+    "sha256": "2cb27a7729954cd463b9e9dd8b3b7e64919f3a41f0613a2075ad910bb14ce324"
+   }
   },
   {
-   "hedef": "wood",
-   "kaynak": "yerel_onbellek",
-   "id": "weathered_planks",
+   "id": "koylu_asker_quaternius",
+   "kaynak": "https://raw.githubusercontent.com/trebeljahr/quaternius-showcase/main/public/glb/modular_men/Farmer.glb",
    "durum": "EKLENDI",
    "varlik": {
-    "id": "dokular_pbr-weathered_planks",
-    "kategori": "dokular_pbr",
-    "dosya": "dokular_pbr/weathered_planks",
+    "id": "insan-koylu_asker_quaternius",
+    "kategori": "insan",
+    "dosya": "insan/koylu_asker_quaternius.glb",
+    "kaynak_turu": "modelleme",
+    "iskelet": true,
+    "kemik": 196,
+    "animasyonlar": [],
+    "haritalar": {},
+    "ozet_kaynagi": "gltf",
+    "kaynak_url": "https://raw.githubusercontent.com/trebeljahr/quaternius-showcase/main/public/glb/modular_men/Farmer.glb",
+    "not": "rig'li köylü (sefer piyadesi/levy) — Quaternius Ultimate Modular Men, CC0",
+    "sha256": "4c7606e3372eb974525ae237f2038376ae72abb9a59e24a5623ba675c6855f18"
+   }
+  },
+  {
+   "id": "kral_quaternius",
+   "kaynak": "https://raw.githubusercontent.com/trebeljahr/quaternius-showcase/main/public/glb/modular_men/King.glb",
+   "durum": "EKLENDI",
+   "varlik": {
+    "id": "insan-kral_quaternius",
+    "kategori": "insan",
+    "dosya": "insan/kral_quaternius.glb",
+    "kaynak_turu": "modelleme",
+    "iskelet": true,
+    "kemik": 196,
+    "animasyonlar": [],
+    "haritalar": {},
+    "ozet_kaynagi": "gltf",
+    "kaynak_url": "https://raw.githubusercontent.com/trebeljahr/quaternius-showcase/main/public/glb/modular_men/King.glb",
+    "not": "rig'li hükümdar (saray sahnesi) — Quaternius Ultimate Modular Men, CC0",
+    "sha256": "2514ebd1927e536a28d2800ef087e12a1e39edde8195c7873cebfd399477c724"
+   }
+  },
+  {
+   "id": "ortacag_kadin_quaternius",
+   "kaynak": "https://raw.githubusercontent.com/trebeljahr/quaternius-showcase/main/public/glb/modular_women/Medieval.glb",
+   "durum": "EKLENDI",
+   "varlik": {
+    "id": "insan-ortacag_kadin_quaternius",
+    "kategori": "insan",
+    "dosya": "insan/ortacag_kadin_quaternius.glb",
+    "kaynak_turu": "modelleme",
+    "iskelet": true,
+    "kemik": 204,
+    "animasyonlar": [],
+    "haritalar": {},
+    "ozet_kaynagi": "gltf",
+    "kaynak_url": "https://raw.githubusercontent.com/trebeljahr/quaternius-showcase/main/public/glb/modular_women/Medieval.glb",
+    "not": "rig'li Orta Çağ giyimli figür (saray halkı) — Quaternius Ultimate Modular Women, CC0",
+    "sha256": "66ea27f811ee04e2d1aef79630b7616fb32589936263954fed598c04e5665e38"
+   }
+  },
+  {
+   "id": "at_quaternius",
+   "kaynak": "https://raw.githubusercontent.com/trebeljahr/quaternius-showcase/main/public/glb/animals_pack/Horse.glb",
+   "durum": "EKLENDI",
+   "varlik": {
+    "id": "at-at_quaternius",
+    "kategori": "at",
+    "dosya": "at/at_quaternius.glb",
+    "kaynak_turu": "modelleme",
+    "iskelet": true,
+    "kemik": 50,
+    "animasyonlar": [
+     "AnimalArmature|Attack_Headbutt",
+     "AnimalArmature|Attack_Kick",
+     "AnimalArmature|Death",
+     "AnimalArmature|Eating",
+     "AnimalArmature|Gallop",
+     "AnimalArmature|Gallop_Jump",
+     "AnimalArmature|Idle",
+     "AnimalArmature|Idle_2",
+     "AnimalArmature|Idle_Headlow",
+     "AnimalArmature|Idle_HitReact_Left",
+     "AnimalArmature|Idle_HitReact_Right",
+     "AnimalArmature|Jump_toIdle",
+     "AnimalArmature|Walk"
+    ],
+    "haritalar": {},
+    "ozet_kaynagi": "gltf",
+    "kaynak_url": "https://raw.githubusercontent.com/trebeljahr/quaternius-showcase/main/public/glb/animals_pack/Horse.glb",
+    "not": "rig'li at (Idle/Walk/Gallop…) — Quaternius Ultimate Animated Animals, CC0",
+    "sha256": "fbddb2c97179eca896ec69c985cd9cc74540484510776c400df64e088e9f2414"
+   }
+  },
+  {
+   "id": "beyaz_at_quaternius",
+   "kaynak": "https://raw.githubusercontent.com/trebeljahr/quaternius-showcase/main/public/glb/animals_pack/Horse_White.glb",
+   "durum": "EKLENDI",
+   "varlik": {
+    "id": "at-beyaz_at_quaternius",
+    "kategori": "at",
+    "dosya": "at/beyaz_at_quaternius.glb",
+    "kaynak_turu": "modelleme",
+    "iskelet": true,
+    "kemik": 50,
+    "animasyonlar": [
+     "AnimalArmature|Attack_Headbutt",
+     "AnimalArmature|Attack_Kick",
+     "AnimalArmature|Death",
+     "AnimalArmature|Eating",
+     "AnimalArmature|Gallop",
+     "AnimalArmature|Gallop_Jump",
+     "AnimalArmature|Idle",
+     "AnimalArmature|Idle_2",
+     "AnimalArmature|Idle_Headlow",
+     "AnimalArmature|Idle_HitReact_Left",
+     "AnimalArmature|Idle_HitReact_Right",
+     "AnimalArmature|Jump_toIdle",
+     "AnimalArmature|Walk"
+    ],
+    "haritalar": {},
+    "ozet_kaynagi": "gltf",
+    "kaynak_url": "https://raw.githubusercontent.com/trebeljahr/quaternius-showcase/main/public/glb/animals_pack/Horse_White.glb",
+    "not": "rig'li beyaz at — Quaternius Ultimate Animated Animals, CC0",
+    "sha256": "ce78f3ba853db89d84081f010b9e22dcf28f4cbbfbd6893dfb5cb86c25b8b450"
+   }
+  },
+  {
+   "id": "kilic_quaternius",
+   "kaynak": "https://raw.githubusercontent.com/trebeljahr/quaternius-showcase/main/public/glb/medieval_weapons_pack/Sword.glb",
+   "durum": "EKLENDI",
+   "varlik": {
+    "id": "silah_ekipman-kilic_quaternius",
+    "kategori": "silah_ekipman",
+    "dosya": "silah_ekipman/kilic_quaternius.glb",
+    "kaynak_turu": "modelleme",
+    "iskelet": false,
+    "kemik": 0,
+    "animasyonlar": [],
+    "haritalar": {},
+    "ozet_kaynagi": "gltf",
+    "kaynak_url": "https://raw.githubusercontent.com/trebeljahr/quaternius-showcase/main/public/glb/medieval_weapons_pack/Sword.glb",
+    "not": "kılıç — Quaternius, CC0",
+    "sha256": "c70d6eb917b8a740727e238e28b8c7d1a87dd1ee47d77faf6e5b78227039f28c"
+   }
+  },
+  {
+   "id": "mizrak_quaternius",
+   "kaynak": "https://raw.githubusercontent.com/trebeljahr/quaternius-showcase/main/public/glb/medieval_weapons_pack/Spear.glb",
+   "durum": "EKLENDI",
+   "varlik": {
+    "id": "silah_ekipman-mizrak_quaternius",
+    "kategori": "silah_ekipman",
+    "dosya": "silah_ekipman/mizrak_quaternius.glb",
+    "kaynak_turu": "modelleme",
+    "iskelet": false,
+    "kemik": 0,
+    "animasyonlar": [],
+    "haritalar": {},
+    "ozet_kaynagi": "gltf",
+    "kaynak_url": "https://raw.githubusercontent.com/trebeljahr/quaternius-showcase/main/public/glb/medieval_weapons_pack/Spear.glb",
+    "not": "mızrak — Quaternius, CC0",
+    "sha256": "782d0df743960a7e5151e646be151272a30d3ed3698af4b7d1b713c41cc445f0"
+   }
+  },
+  {
+   "id": "yuvarlak_kalkan_quaternius",
+   "kaynak": "https://raw.githubusercontent.com/trebeljahr/quaternius-showcase/main/public/glb/medieval_weapons_pack/Shield_Round.glb",
+   "durum": "EKLENDI",
+   "varlik": {
+    "id": "silah_ekipman-yuvarlak_kalkan_quaternius",
+    "kategori": "silah_ekipman",
+    "dosya": "silah_ekipman/yuvarlak_kalkan_quaternius.glb",
+    "kaynak_turu": "modelleme",
+    "iskelet": false,
+    "kemik": 0,
+    "animasyonlar": [],
+    "haritalar": {},
+    "ozet_kaynagi": "gltf",
+    "kaynak_url": "https://raw.githubusercontent.com/trebeljahr/quaternius-showcase/main/public/glb/medieval_weapons_pack/Shield_Round.glb",
+    "not": "yuvarlak kalkan — Quaternius, CC0",
+    "sha256": "562d6101149ff5fe33cbb46e3ea2dd91542421da89ab9a41e9ab9a0dde5fc3ca"
+   }
+  },
+  {
+   "id": "kalkan_heater_quaternius",
+   "kaynak": "https://raw.githubusercontent.com/trebeljahr/quaternius-showcase/main/public/glb/medieval_weapons_pack/Shield_Heater.glb",
+   "durum": "EKLENDI",
+   "varlik": {
+    "id": "silah_ekipman-kalkan_heater_quaternius",
+    "kategori": "silah_ekipman",
+    "dosya": "silah_ekipman/kalkan_heater_quaternius.glb",
+    "kaynak_turu": "modelleme",
+    "iskelet": false,
+    "kemik": 0,
+    "animasyonlar": [],
+    "haritalar": {},
+    "ozet_kaynagi": "gltf",
+    "kaynak_url": "https://raw.githubusercontent.com/trebeljahr/quaternius-showcase/main/public/glb/medieval_weapons_pack/Shield_Heater.glb",
+    "not": "heater kalkan — Quaternius, CC0",
+    "sha256": "457649d10c3e29555814ee796a6aa90f2a8f5bab33240ffd23f327de32c6ebe3"
+   }
+  },
+  {
+   "id": "migfer_quaternius",
+   "kaynak": "https://raw.githubusercontent.com/trebeljahr/quaternius-showcase/main/public/glb/single_knight_pack/Helmet1.glb",
+   "durum": "EKLENDI",
+   "varlik": {
+    "id": "silah_ekipman-migfer_quaternius",
+    "kategori": "silah_ekipman",
+    "dosya": "silah_ekipman/migfer_quaternius.glb",
+    "kaynak_turu": "modelleme",
+    "iskelet": false,
+    "kemik": 0,
+    "animasyonlar": [],
+    "haritalar": {},
+    "ozet_kaynagi": "gltf",
+    "kaynak_url": "https://raw.githubusercontent.com/trebeljahr/quaternius-showcase/main/public/glb/single_knight_pack/Helmet1.glb",
+    "not": "miğfer — Quaternius, CC0",
+    "sha256": "4ced9cee6ac296d6765484d5e652f899678a36d7c0df9d86cd798076b1b86ff7"
+   }
+  },
+  {
+   "id": "sur_kule_kapi_quaternius",
+   "kaynak": "https://raw.githubusercontent.com/trebeljahr/quaternius-showcase/main/public/glb/real_time_strategy_pack/WallTowers_Door_FirstAge.glb",
+   "durum": "EKLENDI",
+   "varlik": {
+    "id": "yapi-sur_kule_kapi_quaternius",
+    "kategori": "yapi",
+    "dosya": "yapi/sur_kule_kapi_quaternius.glb",
+    "kaynak_turu": "modelleme",
+    "iskelet": false,
+    "kemik": 0,
+    "animasyonlar": [],
+    "haritalar": {},
+    "ozet_kaynagi": "gltf",
+    "kaynak_url": "https://raw.githubusercontent.com/trebeljahr/quaternius-showcase/main/public/glb/real_time_strategy_pack/WallTowers_Door_FirstAge.glb",
+    "not": "kuleli sur + kapı — Quaternius RTS, CC0",
+    "sha256": "5042123e2dbd05a1b0afb6506adfbf80a77a2c7ca5d77fab9ad562a57f479215"
+   }
+  },
+  {
+   "id": "sur_quaternius",
+   "kaynak": "https://raw.githubusercontent.com/trebeljahr/quaternius-showcase/main/public/glb/real_time_strategy_pack/Wall_FirstAge.glb",
+   "durum": "EKLENDI",
+   "varlik": {
+    "id": "yapi-sur_quaternius",
+    "kategori": "yapi",
+    "dosya": "yapi/sur_quaternius.glb",
+    "kaynak_turu": "modelleme",
+    "iskelet": false,
+    "kemik": 0,
+    "animasyonlar": [],
+    "haritalar": {},
+    "ozet_kaynagi": "gltf",
+    "kaynak_url": "https://raw.githubusercontent.com/trebeljahr/quaternius-showcase/main/public/glb/real_time_strategy_pack/Wall_FirstAge.glb",
+    "not": "sur parçası — Quaternius RTS, CC0",
+    "sha256": "02412e8f784f197ff8b0693f28d322d8fd9b3543fea25390d0002dfe123b578f"
+   }
+  },
+  {
+   "id": "buyuk_kule_quaternius",
+   "kaynak": "https://raw.githubusercontent.com/trebeljahr/quaternius-showcase/main/public/glb/modular_medieval_buildings_pack/LargeTower.glb",
+   "durum": "EKLENDI",
+   "varlik": {
+    "id": "yapi-buyuk_kule_quaternius",
+    "kategori": "yapi",
+    "dosya": "yapi/buyuk_kule_quaternius.glb",
+    "kaynak_turu": "modelleme",
+    "iskelet": false,
+    "kemik": 0,
+    "animasyonlar": [],
+    "haritalar": {},
+    "ozet_kaynagi": "gltf",
+    "kaynak_url": "https://raw.githubusercontent.com/trebeljahr/quaternius-showcase/main/public/glb/modular_medieval_buildings_pack/LargeTower.glb",
+    "not": "büyük kule — Quaternius Modular Medieval Buildings, CC0",
+    "sha256": "15f9e3d6fc447a5b8352d0029f9235bd6f16d20bbd4c7575cd7ada10ebce46f8"
+   }
+  },
+  {
+   "id": "otag_cadir_kenney",
+   "kaynak": "https://raw.githubusercontent.com/sobaya-0141/Seedance_Madogiwa/main/04_GAME_ASSETS/models3d/kenney/survival-kit/tent-canvas.glb",
+   "durum": "EKLENDI",
+   "varlik": {
+    "id": "yapi-otag_cadir_kenney",
+    "kategori": "yapi",
+    "dosya": "yapi/otag_cadir_kenney.glb",
+    "kaynak_turu": "modelleme",
+    "iskelet": false,
+    "kemik": 0,
+    "animasyonlar": [],
     "haritalar": {
-     "arm": "arm.jpg",
-     "albedo": "diff.jpg",
-     "normal": "nor_gl.jpg",
-     "roughness": "arm.jpg#G"
+     "albedo": true
     },
+    "ozet_kaynagi": "gltf",
+    "kaynak_url": "https://raw.githubusercontent.com/sobaya-0141/Seedance_Madogiwa/main/04_GAME_ASSETS/models3d/kenney/survival-kit/tent-canvas.glb",
+    "not": "kanvas çadır (otağ) — Kenney Survival Kit, CC0 (GitHub aynası; doku Textures/colormap.png)",
+    "sha256": "efc4bca46a22e4cc4fe391aeafba161c24bc39bfa75e192c57eaacaf686f9717"
+   }
+  },
+  {
+   "id": "modular_fort_01",
+   "kaynak": "yerel_onbellek",
+   "durum": "EKLENDI",
+   "varlik": {
+    "id": "yapi-modular_fort_01",
+    "kategori": "yapi",
+    "dosya": "yapi/modular_fort_01.gltf",
     "kaynak_turu": "tarama",
-    "kaynak_url": "https://polyhaven.com/a/weathered_planks",
+    "iskelet": false,
+    "kemik": 0,
+    "animasyonlar": [],
+    "haritalar": {
+     "albedo": true,
+     "normal": true,
+     "roughness": true
+    },
+    "ozet_kaynagi": "gltf",
+    "kaynak_url": "https://polyhaven.com/a/modular_fort_01",
     "lisans": "CC0 (Poly Haven)",
-    "not": "wood — depodaki Poly Haven önbelleği (1K)"
-   },
-   "api_hatasi": "RuntimeError: Poly Haven API'de uygun doku bulunamadı"
+    "not": "ortaçağ mimarisi — depodaki Poly Haven glTF",
+    "sha256": "829ac97d4c5c5672d3055d772e0ef4b545ad93cb4b639296f34e3ddf04cf9faf"
+   }
+  },
+  {
+   "id": "large_castle_door",
+   "kaynak": "yerel_onbellek",
+   "durum": "EKLENDI",
+   "varlik": {
+    "id": "yapi-large_castle_door",
+    "kategori": "yapi",
+    "dosya": "yapi/large_castle_door.gltf",
+    "kaynak_turu": "tarama",
+    "iskelet": false,
+    "kemik": 0,
+    "animasyonlar": [],
+    "haritalar": {
+     "albedo": true,
+     "normal": true,
+     "roughness": true
+    },
+    "ozet_kaynagi": "gltf",
+    "kaynak_url": "https://polyhaven.com/a/large_castle_door",
+    "lisans": "CC0 (Poly Haven)",
+    "not": "ortaçağ mimarisi — depodaki Poly Haven glTF",
+    "sha256": "e43e0a7bf56cb4f37402a133ae8bed3a010120362ef1a52ff4e59b0d83b2d656"
+   }
   }
  ],
- "modeller": [],
- "sure_sn": 3.9
+ "sure_sn": 1.9
 }

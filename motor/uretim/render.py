@@ -604,6 +604,11 @@ def render(plan_yolu: str, cekim_id: str, cikti: Path | None = None, onbellek: b
     if not denetim["gecti"]:
         return {"durum": "REDDEDİLDİ", "neden": "plan denetimi", "hatalar": denetim["hatalar"]}
     c = next(x for x in plan["cekimler"] if x["id"] == cekim_id)
+    # Faz-76C: GPU/final üretimde savaş-kuşatma-saray çekimleri 3D sahne yönetmenine (mod kapalıysa None → eski akış)
+    from motor.sahne3d import yonlendirme
+    s3 = yonlendirme.render_et(plan_yolu, plan, c, onbellek)
+    if s3 is not None:
+        return s3
     if c["tur"] == "harita" and c.get("harita"):
         return _harita_render(plan, c, onbellek)
     if c["tur"] == "gorsel25d" and c.get("gorsel25d") and _g25_acik():   # Faz-53A A1 (anahtar kapalı → eskisi gibi ATLANDI)

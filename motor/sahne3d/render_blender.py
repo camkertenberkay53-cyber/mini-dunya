@@ -23,8 +23,8 @@ from motor.sahne3d import kurallar, onizleme, qa3d, varlik_deposu as vd, yonetme
 
 REPO = Path(__file__).resolve().parents[2]
 BETIK = Path(__file__).with_name("blender_sahne.py")
-DOKU_ROLLERI = {"zemin": r"mud|soil|terrain|dirt|ground|rock", "tas": r"wall|stone|slate|brick|castle",
-                "ahsap": r"wood|plank|timber"}
+DOKU_ROLLERI = {"zemin": r"bozkir|camur|kar$|kum|toprak|mud|soil|terrain|dirt|ground|sand|snow|rock|grass",
+                "tas": r"kale_tasi|tas|wall|stone|slate|brick|castle", "ahsap": r"ahsap|wood|plank|timber"}
 
 
 def blender_komutu(is_yolu: Path) -> list[str]:
@@ -36,19 +36,27 @@ def blender_komutu(is_yolu: Path) -> list[str]:
     return [sys.executable, str(BETIK), str(is_yolu)]
 
 
-def doku_sec(kok: Path | None, test_modu: bool) -> dict:
-    """Rol başına (zemin/taş/ahşap) PBR seti: ada göre eşleşen ilk geçerli set. Eksik rol = hata (yedek YOK)."""
+def doku_sec(kok: Path | None, test_modu: bool, tercih: dict | None = None) -> dict:
+    """Rol başına (zemin/taş/ahşap) PBR seti. Faz-76C: önce profilin tercih sırası (ör. kis_seferi → [kar,
+    bozkir_topragi]); yoksa ada göre ilk eşleşen. Tercihin ilki yoksa 'yedek' işaretlenir (yönetmen gölgelendiriciyle
+    dönüştürür ve rapora yazar). Eksik rol = hata (sahte doku YOK)."""
     kok = Path(kok or vd.KOK)
     setler = vd.gecerli_varliklar("dokular_pbr", kok, test_modu)
+    adlar = {v["id"].split("-", 1)[-1]: v for v in setler}
     out, eksik = {}, []
     for rol, desen in DOKU_ROLLERI.items():
-        v = next((x for x in setler if re.search(desen, x["id"], re.I)), None)
+        sira = list((tercih or {}).get(rol) or [])
+        v = next((adlar[x] for x in sira if x in adlar), None) or \
+            next((x for x in setler if re.search(desen, x["id"].split("-", 1)[-1], re.I)), None)
         if v is None:
             eksik.append(rol)
             continue
         d = kok / v["dosya"]
         out[rol] = {k: str(d / p) for k, p in v["haritalar"].items()}
         out[rol]["id"] = v["id"]
+        if sira:
+            out[rol]["tercih"] = sira[0]
+            out[rol]["yedek"] = v["id"].split("-", 1)[-1] != sira[0]
     if eksik:
         raise ValueError(f"PBR doku seti eksik (rol: {', '.join(eksik)}); assets/3d_library/dokular_pbr/")
     return out
@@ -57,10 +65,21 @@ def doku_sec(kok: Path | None, test_modu: bool) -> dict:
 def varlik_sec(kok: Path | None, test_modu: bool) -> dict:
     kok = Path(kok or vd.KOK)
     out = {}
-    for kat in ("insan", "at", "yapi"):
+    for kat in ("insan", "at", "yapi", "silah_ekipman"):
         out[kat] = [dict(v, yol=str(kok / v["dosya"])) for v in vd.gecerli_varliklar(kat, kok, test_modu)
                     if Path(kok / v["dosya"]).suffix.lower() in vd.MODEL_UZANTILARI]
     return out
+
+
+SIVIL = r"kral|king|kadin|woman|queen|medieval_w|ortacag_kadin"   # savaş kalabalığına girmeyen (saray halkı/hükümdar)
+
+
+def kalabalik_insanlari(set_adi: str, insanlar: list[dict]) -> list[dict]:
+    """Savaş/kuşatma kalabalığı: asker modelleri (hükümdar/saray halkı hariç; yetmezse hepsi). Saray: hepsi."""
+    if set_adi == "saray_salonu":
+        return insanlar
+    asker = [v for v in insanlar if not re.search(SIVIL, v["id"], re.I)]
+    return asker if len(asker) >= 3 else insanlar
 
 
 def kalabalik_plani(set_adi: str, insanlar: list[dict], tohum: int, test_modu: bool) -> list[dict]:
@@ -82,11 +101,17 @@ def kalabalik_plani(set_adi: str, insanlar: list[dict], tohum: int, test_modu: b
 
 def calistir(set_adi: str, profil: str = "onizleme", kare: int | None = None, cikti: Path | None = None,
              kok: Path | None = None, test_modu: bool = False, sure_sn: float = 6.0, aksiyon: str | None = None,
-             tohum: int = 76, motor_zorla: str | None = None, zaman_asimi: int = 3600) -> dict:
+             tohum: int = 76, motor_zorla: str | None = None, zaman_asimi: int = 3600,
+             atmosfer: str | None = None, ipucu: str = "", cozunurluk: list | tuple | None = None,
+             fps: int = 24) -> dict:
+    """atmosfer: cesitlilik profili (bozkir_safak … gece_baskini; None → tohum/ipucu ile seçilir).
+    cozunurluk: profil çözünürlüğünü ezer (ör. uzun video 1920x1080)."""
     t0 = time.time()
-    tarif = yonetmen.sahne_tarifi(set_adi, aksiyon, sure_sn, tohum=tohum)
+    tarif = yonetmen.sahne_tarifi(set_adi, aksiyon, sure_sn, fps=fps, tohum=tohum, profil=atmosfer, ipucu=ipucu)
     p = onizleme.profil(profil)
     p["ad"] = profil
+    if cozunurluk:
+        p["cozunurluk"] = [int(cozunurluk[0]), int(cozunurluk[1])]
     if motor_zorla:
         p["motor_zorla"] = motor_zorla
     varliklar = varlik_sec(kok, test_modu)
@@ -94,10 +119,10 @@ def calistir(set_adi: str, profil: str = "onizleme", kare: int | None = None, ci
     if on:
         return {"durum": "REDDEDİLDİ", "asama": "on_denetim", "hatalar": on}
     try:
-        dokular = doku_sec(kok, test_modu)
+        dokular = doku_sec(kok, test_modu, tarif["cesitlilik"]["doku"])
     except ValueError as e:
         return {"durum": "REDDEDİLDİ", "asama": "varlik", "hatalar": [str(e)]}
-    kalabalik = kalabalik_plani(set_adi, varliklar["insan"], tohum, test_modu)
+    kalabalik = kalabalik_plani(set_adi, kalabalik_insanlari(set_adi, varliklar["insan"]), tohum, test_modu)
     kh = yonetmen.kalabalik_denetle(kalabalik)
     if kh:
         return {"durum": "REDDEDİLDİ", "asama": "kalabalik", "hatalar": kh}
@@ -130,6 +155,7 @@ def calistir(set_adi: str, profil: str = "onizleme", kare: int | None = None, ci
     birlestir(cikti / "kareler", kareler, tarif, profil, video, p)
     son = qa3d.son_denetim(rapor, cikti / "kareler", video, profil, tarif)
     sonuc = {"durum": "TAMAM" if not son["hatalar"] else "QA_RED", "set": set_adi, "profil": profil,
+             "atmosfer": tarif["cesitlilik"]["profil"], "dokular": {r: d["id"] for r, d in dokular.items()},
              "kareler": kareler, "video": str(video), "rapor": str(rapor_yolu), "qa": son,
              "butce": {"hedef_sn": p.get("hedef_toplam_sn"), "kare_sayisi": len(kareler),
                        "plan_tahmini_sn": tahmini, "plan_butce_icinde": None if tahmini is None else
@@ -180,9 +206,13 @@ def main(argv=None):
     a.add_argument("--kok", default=None, help="varlık kütüphanesi (varsayılan assets/3d_library)")
     a.add_argument("--test-proxy", action="store_true", help="YALNIZ TEST: test_proxy kütüphanesi kabul edilir")
     a.add_argument("--cycles-gpu", action="store_true", help="final: EEVEE yerine Cycles GPU (açıkça)")
+    a.add_argument("--atmosfer", default=None, help="bozkir_safak | kusatma_firtina | kis_seferi | col_seferi | gece_baskini")
+    a.add_argument("--ipucu", default="", help="senaryo metni (iklim/yer ipucu → atmosfer)")
+    a.add_argument("--tohum", type=int, default=76)
     g = a.parse_args(argv)
     r = calistir(g.set, g.profil, g.kare, Path(g.cikti) if g.cikti else None, Path(g.kok) if g.kok else None,
-                 g.test_proxy, g.sure, g.aksiyon, motor_zorla="CYCLES" if g.cycles_gpu else None)
+                 g.test_proxy, g.sure, g.aksiyon, tohum=g.tohum, motor_zorla="CYCLES" if g.cycles_gpu else None,
+                 atmosfer=g.atmosfer, ipucu=g.ipucu)
     print(json.dumps(r, ensure_ascii=False, indent=1))
     return 0 if r["durum"] == "TAMAM" else 1
 
