@@ -717,6 +717,9 @@
   ],
   "2026-11-30": [
    "fikir"
+  ],
+  "2026-12-01": [
+   "fikir"
   ]
  },
  "en_bolumler": [
@@ -872,79 +875,9 @@
  "oynatma_en": {
   "Mini World · Season 1": "PLIvGBQws7jrw"
  },
- "_gun": 12,
+ "_gun": 13,
  "fikir_havuzu": {
   "tr": {
-   "2026-11-28": {
-    "sabah": {
-     "slot": "sabah",
-     "ad": "Kürdan Kayalıklarında Panik",
-     "ana_karakter": "nil",
-     "mekan": "cekmece",
-     "nesne": "kürdan",
-     "tehlike": "yiyeceklerin düşmesi",
-     "mekanizma": "yanlış anlaşılma",
-     "ilk_saniye": "Dev kürdanlar birer birer dominolar gibi kameranın önüne devrilir.",
-     "problem": "Yukarıdaki bölmeden dökülen pirinç taneleri kürdan kulesini yıkar; Benek pirinç çığının altında kalıp kaybolur.",
-     "surpriz": "Benek aslında pirinçlerin altında değil, dev bir düğmeyle korunan sığınaktadır.",
-     "cozum": "Nil pirinçlerin ağırlık merkezini hesaplayıp ekibe güvenli kazı alanı gösterir.",
-     "final": "Sığınak boş çıkar ama Benek'in oraya sığındığı kesinleşir.",
-     "final_turu": "sasirtici",
-     "yenilik_puani": 9,
-     "izlenme_potansiyeli": 9
-    },
-    "oglen": {
-     "slot": "oglen",
-     "ad": "24 Saatlik Ataş Dengesi",
-     "ana_karakter": "pire",
-     "mekan": "cekmece",
-     "nesne": "ataş",
-     "tehlike": "büyük bir titreşim",
-     "mekanizma": "yarış",
-     "ilk_saniye": "Pire dev bir ataşın tepesinde tek ayağı üzerinde durmaya çalışırken rüzgâr çığlıkları atar.",
-     "problem": "Pire dev ataşın üzerinde en uzun süre durma iddiasına girer fakat çekmecenin titreşimiyle ataş sallanmaya başlar.",
-     "surpriz": "Ataş sallandıkça altındaki gizli boşluktan tatlı bir bal damlası sızar.",
-     "cozum": "Pire dengesini kaybetmemek için lastik banttan bir emniyet kemeri uydurur.",
-     "final": "Pire iddiayı kazanır ama ataşın üstünde başı dönerek bayılır.",
-     "final_turu": "komik",
-     "yenilik_puani": 9,
-     "izlenme_potansiyeli": 9
-    },
-    "aksam": {
-     "slot": "aksam",
-     "ad": "Düğme Kulesindeki Buluşma",
-     "ana_karakter": "tuna",
-     "mekan": "cekmece",
-     "nesne": "düğme",
-     "tehlike": "büyük bir nesnenin yuvarlanması",
-     "mekanizma": "kurtarma",
-     "ilk_saniye": "Tuna aceleyle ileri atılacakken elini kaldırıp arkadakilere 'Durun ve bekleyin' der.",
-     "problem": "Benek yuvarlanan dev bir bilyenin arkasında mahsur kalmıştır, acele bir hareket bilyeyi kaydırabilir.",
-     "surpriz": "Tuna'nın beklemesi sayesinde Bulut arkadan dolanıp bilyeyi düğmeyle takozlayabilir.",
-     "cozum": "Tuna ekibin düğme takozunu yerleştirmesini sabırla izler ve işareti verince Benek'i çeker.",
-     "final": "Benek kurtulur ve ekibin üzerine neşeyle tırmanır.",
-     "final_turu": "tatmin",
-     "yenilik_puani": 8,
-     "izlenme_potansiyeli": 8
-    },
-    "gece": {
-     "slot": "gece",
-     "ad": "Gölge Tiyatrosu",
-     "ana_karakter": "bulut",
-     "mekan": "cekmece",
-     "nesne": "pil",
-     "tehlike": "işığın kapanması",
-     "mekanizma": "yeni icat",
-     "ilk_saniye": "Çekmece duvarında dev canavar gölgeleri dans eder.",
-     "problem": "Bulut pil ve küçük kabloyla gece lambası yapar ama devasa gölgeler Pire'yi korkutur.",
-     "surpriz": "Canavar gölgesi sadece Benek'in anteninin gölgesidir.",
-     "cozum": "Bulut ışığın açısını değiştirerek gölge oyunu tiyatrosuna çevirir.",
-     "final": "Tüm ekip gece yarısı patlamış ekmek kırıntısı yiyerek gölge oyunu izler.",
-     "final_turu": "komik",
-     "yenilik_puani": 9,
-     "izlenme_potansiyeli": 9
-    }
-   },
    "2026-11-30": {
     "sabah": {
      "slot": "sabah",
@@ -1082,6 +1015,76 @@
      "final": "Ekip yorgun ama neşeli bir şekilde uyku tulumlarına geçer.",
      "final_turu": "komik",
      "yenilik_puani": 8,
+     "izlenme_potansiyeli": 8
+    }
+   },
+   "2026-12-02": {
+    "sabah": {
+     "slot": "sabah",
+     "ad": "Karton Labirentin Kapısı",
+     "ana_karakter": "tuna",
+     "mekan": "zemin",
+     "nesne": "ataş",
+     "tehlike": "kapının kapanması",
+     "mekanizma": "keşif",
+     "ilk_saniye": "Devasa bir karton kapak gıcırtıyla kapanırken ekrana fırlayan toz bulutunun savrulması.",
+     "problem": "Tuna ve ekip Kutu Şehri'ne girmek isterken devrilen koli kapağı tek açık yarığı kapatır ve hava akımı ataş köprüsünü yıkar.",
+     "surpriz": "Kartonun kenarındaki oluklu tünellerin içeriye açılan gizli bir havalandırma labirenti olduğunu fark ederler.",
+     "cozum": "Tuna, ataşı bir tırmanma kancasına dönüştürüp oluklu mukavva tünelinin içine çapa atarak ekibi yukarı çeker.",
+     "final": "Karton kanyonların içindeki devasa koridorlar önlerinde loş ve gizemli bir şekilde uzanır.",
+     "final_turu": "merak",
+     "yenilik_puani": 9,
+     "izlenme_potansiyeli": 9
+    },
+    "oglen": {
+     "slot": "oglen",
+     "ad": "Benek'in Yapışkan Kanadı",
+     "ana_karakter": "pire",
+     "mekan": "zemin",
+     "nesne": "un",
+     "tehlike": "yapışkan bir sıvı",
+     "mekanizma": "kurtarma",
+     "ilk_saniye": "Benek'in koli bandına yanlışlıkla dokunan tek ayağını telaşla çekmeye çalışması.",
+     "problem": "Benek'in sağ ayağı banda yapışır; zorlarsa kanatlarına zarar verme riski doğar.",
+     "surpriz": "Kutunun köşesine dökülmüş bir tutam unun yapışkanı anında etkisiz hale getirdiği fark edilir.",
+     "cozum": "Pire unu avucuyla üfleyerek Benek'in ayağının dibine serper ve yapıştırıcı bağını çözer.",
+     "final": "Benek kurtulur ve sevinçle Pire'nin etrafında minik bir daire çizerek teşekkür eder.",
+     "final_turu": "tatmin",
+     "yenilik_puani": 9,
+     "izlenme_potansiyeli": 9
+    },
+    "aksam": {
+     "slot": "aksam",
+     "ad": "Dipteki Eski Muhafız",
+     "ana_karakter": "bulut",
+     "mekan": "zemin",
+     "nesne": "kibrit kutusu",
+     "tehlike": "evcil hayvanın yaklaşması",
+     "mekanizma": "zamanla yarış",
+     "ilk_saniye": "Koli dışından gelen ağır bir kedi hırıltısı ve kutu aralığına yaklaşan devasa yeşil bir göz.",
+     "problem": "Kibrit kutusunun sızan ışığı dışarıdaki evcil kedinin dikkatini çekmiştir; pati kartonu tırmalamaya başlar.",
+     "surpriz": "Kutunun içindeki ışık kaynağı kedinin gözünü kamaştıracak kadar parlak bir reflektöre sahiptir.",
+     "cozum": "Bulut kutunun kapağını aniden sonuna kadar açıp ışığı doğrudan kedinin baktığı yarığa odaklar.",
+     "final": "Kedi ürkerek geriye sıçrar ve uzaklaşır; kutunun ışığı ekibin en güçlü savunması haline gelir.",
+     "final_turu": "sasirtici",
+     "yenilik_puani": 9,
+     "izlenme_potansiyeli": 10
+    },
+    "gece": {
+     "slot": "gece",
+     "ad": "Nil'in Gece Yarısı Sayımı",
+     "ana_karakter": "nil",
+     "mekan": "zemin",
+     "nesne": "pirinç",
+     "tehlike": "büyük bir nesnenin yuvarlanması",
+     "mekanizma": "başarısız plan",
+     "ilk_saniye": "Nil'in sırt çantasındaki erzak pirinçlerini tek tek sayarken bir tanesini deliğe düşürmesi.",
+     "problem": "Düşen pirinç tanesi koli altındaki boşlukta tıkır tıkır yuvarlanarak tüm kampta yankı yapar.",
+     "surpriz": "Pirinç tanesinin düştüğü yarığın aslında yarın gidecekleri tünelin derinliğini ölçen bir akustik sondaj sunduğu görülür.",
+     "cozum": "Nil yankının süresini hesaplayarak sabahki iniş rotasının ne kadar güvenli olduğunu tam olarak belirler.",
+     "final": "Kayıp bir pirinç tanesi sayesinde sabahın tüm harita koordinatları çözülmüş olur.",
+     "final_turu": "tatmin",
+     "yenilik_puani": 9,
      "izlenme_potansiyeli": 8
     }
    }
