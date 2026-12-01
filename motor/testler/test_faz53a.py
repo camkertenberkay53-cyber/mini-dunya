@@ -37,7 +37,8 @@ def _gorsel(tmp_path, kanal=3, boyut=(300, 400)):
 def test_format_profili_shorts_degismez_uzun_16_9():
     k = veri.kural("format")
     assert k["varsayilan"] == "shorts"
-    assert k["profiller"]["shorts"] == {"cozunurluk": [1080, 1920], "fps": 30, "altyazi": "yak"}
+    # Faz-77 üretim hedefi (kullanıcı kararı): 24 fps (3D sahne yönetmeniyle aynı), ≈45 sn
+    assert k["profiller"]["shorts"] == {"cozunurluk": [1080, 1920], "fps": 24, "altyazi": "yak", "hedef_sure_sn": [40, 50]}
     assert k["profiller"]["uzun"]["cozunurluk"] == [1920, 1080] and k["profiller"]["uzun"]["altyazi"] == "srt"
     assert uretim_hatti.format_profili({})[0] == "shorts"
     assert uretim_hatti.format_profili({"format": "uzun"})[1]["cozunurluk"] == [1920, 1080]

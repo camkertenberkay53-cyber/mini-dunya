@@ -1,0 +1,135 @@
+"""Faz-77 — üretim ölçekleme: 45 sn Shorts / 15 dk belgesel profilleri, 3D çekim yönlendirmesinde tekrar azaltma,
+GPU'suz CPU önizleme 3D çekimi (plan çözünürlüğü/fps'ine ölçekli), kısa çekimde iç kurgu kuralı, kapasite tahmini,
+üretim hattını çağıran 3 hücreli Colab notebook'u. Ağ ve Blender gerektirmez (render taklit edilir)."""
+from __future__ import annotations
+
+import json
+import subprocess
+from pathlib import Path
+
+import pytest
+
+import otonom_uret as ou
+from motor.sahne3d import kapasite, kurallar, qa3d, yonetmen, yonlendirme
+from motor.uretim import uretim_hatti, veri
+
+KOK = Path(__file__).resolve().parents[2]
+PILOT = KOK / "motor" / "uretim" / "pilotlar" / "otlukbeli-1473"
+
+
+def test_format_profilleri_uretim_hedefi():
+    f = veri.kural("format")["profiller"]
+    assert f["shorts"]["cozunurluk"] == [1080, 1920] and f["shorts"]["fps"] == 24
+    assert f["uzun"]["cozunurluk"] == [1920, 1080] and f["uzun"]["fps"] == 24
+    a, b = ou.hedef_sure("shorts")
+    assert a <= 45 <= b and b - a <= 10                                                   # ≈45 sn
+    a, b = ou.hedef_sure("uzun")
+    assert a <= 900 <= b and a >= 840 and abs(ou.UZUN_PLAN_SN - 900) <= 60                 # ≈15 dk
+    assert uretim_hatti.format_profili({"format": "uzun"})[1]["fps"] == 24
+
+
+def _plan_tablo():
+    plan = json.loads((PILOT / "cekim_plani.json").read_text())
+    sen = json.loads((PILOT / "senaryo.json").read_text())
+    return plan, sen, yonlendirme.yonlendirme_plani(plan, sen, json.loads((PILOT / "konu.json").read_text()))
+
+
+def test_tekrar_azaltma_aksiyon_dongusu_ve_tohum():
+    plan, sen, t = _plan_tablo()
+    c = list(t["cekimler"].values())
+    acik = [x for x in c if x["set"] == "acik_arazi"]
+    assert len(acik) >= 4 and len({x["aksiyon"] for x in acik}) == 2                     # tanımlı iki aksiyon dönüşümlü
+    assert len({x["tohum"] for x in c}) == len(c)                                         # her çekim kendi varyasyonu
+    r = t["tekrar"]
+    assert r["birebir_tekrar"] == 0 and r["cekim_3d"] == len(c) and sum(r["dagilim"].values()) == len(c)
+    tanimli = set(kurallar.ayar()["kamera_yonetmeni"]["aksiyonlar"])
+    assert all(x["aksiyon"] in tanimli for x in c)                                        # yalnız zamanlaması olan
+
+
+def test_kisa_uretim_cekimi_tek_plan_kabul():
+    ky = kurallar.ayar()
+    for s, v in ky["setler"].items():
+        for a in [x for x in v["aksiyonlar"] if x in ky["kamera_yonetmeni"]["aksiyonlar"]]:
+            for d in (2.4, 3.4, 4.0, 6.0):
+                h = [x for x in qa3d.on_denetim(yonetmen.sahne_tarifi(s, a, d, fps=24, tohum=7), "final")
+                     if "set varlık" not in x]
+                assert h == [], (s, a, d, h)
+    assert ky["kamera_yonetmeni"]["ritim"]["ic_kurgu_en_az_sn"] == 4.0
+
+
+def test_mod_gpu_yoksa_cpu_onizleme(monkeypatch):
+    monkeypatch.setattr(yonlendirme, "_pytest", lambda: False)
+    monkeypatch.delenv("MINI_DUNYA_SAHNE3D", raising=False)
+    from motor.sahne3d import final_cli
+    monkeypatch.setattr(final_cli, "gpu_var", lambda: {"var": False})
+    monkeypatch.setattr(yonlendirme, "blender_var", lambda: True)
+    assert yonlendirme.mod()["mod"] == "onizleme"
+    monkeypatch.setattr(final_cli, "gpu_var", lambda: {"var": True, "ad": "T4"})
+    assert yonlendirme.mod()["mod"] == "final"
+    monkeypatch.setattr(yonlendirme, "blender_var", lambda: False)
+    monkeypatch.setattr(final_cli, "gpu_var", lambda: {"var": False})
+    assert yonlendirme.mod()["mod"] == "kapali"
+
+
+def test_render_et_cpu_onizleme_olcekli_ve_onbellek(tmp_path, monkeypatch):
+    plan, sen, _ = _plan_tablo()
+    plan = dict(plan, fps=24)
+    (tmp_path / "cekim_plani.json").write_text(json.dumps(plan))
+    yonlendirme.yaz(tmp_path, plan, sen, None)
+    monkeypatch.setenv("MINI_DUNYA_SAHNE3D", "onizleme")
+    monkeypatch.setattr(yonlendirme, "blender_var", lambda: True)
+    from motor import ayar
+    monkeypatch.setattr(ayar, "ONBELLEK", tmp_path / "ob")
+    cagri = []
+
+    def sahte(set_adi, profil, cikti, cozunurluk, sure_sn, fps, **k):
+        cagri.append((profil, tuple(cozunurluk), k.get("aksiyon")))
+        Path(cikti).mkdir(parents=True, exist_ok=True)
+        v = Path(cikti) / "onizleme_cpu.mp4"
+        subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-f", "lavfi", "-i",
+                        f"testsrc=s={cozunurluk[0]}x{cozunurluk[1]}:r=24:d={sure_sn + 0.3}", "-pix_fmt", "yuv420p",
+                        str(v)], check=True)
+        return {"durum": "QA_RED", "video": str(v), "kareler": list(range(12)), "atmosfer": "bozkir_safak"}
+    from motor.sahne3d import render_blender
+    monkeypatch.setattr(render_blender, "calistir", sahte)
+    c = next(x for x in plan["cekimler"] if x["id"] == "S2")
+    r = yonlendirme.render_et(str(tmp_path / "cekim_plani.json"), plan, c)
+    assert r["durum"] == "TAMAM" and r["kalite"].startswith("cpu_onizleme") and cagri[0][:2] == ("cpu_onizleme", (240, 426))
+    out = subprocess.run(["ffprobe", "-v", "error", "-show_entries", "stream=width,height,r_frame_rate:format=duration",
+                          "-of", "json", r["video"]], capture_output=True, text=True).stdout
+    j = json.loads(out)
+    assert (j["streams"][0]["width"], j["streams"][0]["height"]) == (1080, 1920) and j["streams"][0]["r_frame_rate"] == "24/1"
+    assert abs(float(j["format"]["duration"]) - c["sure_sn"]) < 0.1                    # plan süresine kırpılır
+    r2 = yonlendirme.render_et(str(tmp_path / "cekim_plani.json"), plan, c)
+    assert r2["onbellekten"] and len(cagri) == 1                                          # oturumlar arası önbellek
+
+
+def test_kapasite_olcumsuz_tahmin_vermez_ve_kararlar():
+    assert kapasite.tahmin("shorts", None)["karar"] == "OLCUM_GEREKLI"
+    s = kapasite.tahmin("shorts", 3.0, 60, sure_3d_sn=16, cekim_3d=5)
+    assert s["kare_3d"] == 384 and s["karar"] == "TEK_OTURUM" and s["render_3d_dk"] == pytest.approx(24.2, 0.1)
+    u = kapasite.tahmin("uzun", 6.0, 90, sure_3d_sn=135, cekim_3d=20)
+    assert u["kare_3d"] == 3240 and u["karar"] in ("TEK_OTURUM", "COK_OTURUM")
+    assert kapasite.tahmin("uzun", 60.0, 120)["karar"] == "GERCEKCI_DEGIL"
+
+
+def test_kapasite_plandan(tmp_path):
+    plan, sen, _ = _plan_tablo()
+    (tmp_path / "cekim_plani.json").write_text(json.dumps(plan))
+    yonlendirme.yaz(tmp_path, plan, sen, None)
+    p = kapasite.plan_3d(tmp_path / "cekim_plani.json")
+    assert p["cekim"] == 7 and 20 < p["sure_sn"] < 30 and p["tekrar"]["birebir_tekrar"] == 0
+
+
+def test_notebook_uretim_arayuzu():
+    nb = json.loads((KOK / "colab" / "sahne3d_final.ipynb").read_text())
+    kod = [("".join(c["source"])) for c in nb["cells"] if c["cell_type"] == "code"]
+    assert len(kod) == 3
+    h, u, d = kod
+    for k in kod:
+        compile(k, "hucre", "exec")
+    assert 'DAL = "main"' in h and "GEMINI_API_KEY" in h
+    assert 'VIDEO_TURU = "SHORTS"' in u and 'KONU = "Otlukbeli Savaşı"' in u and '"BELGESEL": "uzun"' in u
+    assert "otonom_uret.py" in u and "def planla" not in u and "import bpy" not in u      # motor kopyalanmaz
+    assert "URETIM_ONAYI = False" in u and "GERCEKCI_DEGIL" in u                          # kontrolsüz uzun render yok
+    assert "files.download(mp4)" in d and '"uzun": ((1920, 1080), (840, 1200))' in d

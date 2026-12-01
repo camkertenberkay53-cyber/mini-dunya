@@ -4,8 +4,9 @@ Korunan plan_denetim.py ve çekim planı DEĞİŞMEZ: yönlendirme planın yanı
 (<iş klasörü>/sahne3d_yonlendirme.json) ve render anında okunur.
 
 * sahne_sinifi(metin): savaş/meydan → acik_arazi, kuşatma/sur → kale_surlari, saray/taht/divan → saray_salonu, deniz/donanma/gemi → deniz_savasi (Faz-76E).
-* mod(): 'final' yalnız GPU üretimi etkinken — MINI_DUNYA_SAHNE3D=final ya da (varsayılan 'otomatik' ve GPU + Blender
-  var ve test ortamı değil). CPU önizleme/test ortamında 'kapali' → mevcut hızlı akış (2.5D/harita/…) aynen sürer.
+* mod(): 'final' GPU + Blender varken (MINI_DUNYA_SAHNE3D=final|otomatik); Faz-77: GPU yok ama Blender var →
+  'onizleme' (3D çekimler cpu_onizleme profiliyle, plan çözünürlüğüne ölçekli; rapor "yayın kalitesi değil" der);
+  Blender yok ya da test ortamı → 'kapali' (mevcut hızlı akış).
 * yonlendirme_plani(plan, senaryo, konu): çekim başına set/aksiyon/tohum; atmosfer profili video başına bir kez
   (senaryodaki iklim/yer ipucu → profil; yoksa tohum) — aynı videoda tutarlı, videolar arasında çeşitli.
 * render_et(plan_yolu, plan, cekim): mod 'final' ve çekim yönlendirilmişse sahne yönetmeniyle final render
@@ -61,17 +62,19 @@ def mod() -> dict:
     istek = (os.environ.get("MINI_DUNYA_SAHNE3D") or "otomatik").strip().lower()
     if istek in ("kapali", "kapalı", "0", "hayir"):
         return {"mod": "kapali", "neden": "MINI_DUNYA_SAHNE3D=kapali"}
-    if istek == "final":
+    if istek in ("final", "onizleme"):
         if not blender_var():
-            return {"mod": "kapali", "neden": "final istendi ama Blender yok (MINI_DUNYA_BLENDER / bpy)"}
-        return {"mod": "final", "neden": "MINI_DUNYA_SAHNE3D=final"}
+            return {"mod": "kapali", "neden": f"{istek} istendi ama Blender yok (MINI_DUNYA_BLENDER / bpy)"}
+        return {"mod": istek, "neden": f"MINI_DUNYA_SAHNE3D={istek}"}
     if _pytest():
         return {"mod": "kapali", "neden": "test ortamı (otomatik mod GPU aramaz)"}
     from motor.sahne3d import final_cli
     g = final_cli.gpu_var()
     if g.get("var") and blender_var():
         return {"mod": "final", "neden": f"otomatik: GPU ({g.get('ad', g.get('tur'))}) + Blender"}
-    return {"mod": "kapali", "neden": "otomatik: GPU yok → CPU hızlı akış"}
+    if blender_var():   # Faz-77: GPU yok → 3D çekimler CPU önizleme kalitesinde (üretim durmaz; rapor uyarır)
+        return {"mod": "onizleme", "neden": "otomatik: GPU yok → 3D çekimler CPU önizleme (Workbench, ölçekli)"}
+    return {"mod": "kapali", "neden": "otomatik: GPU ve Blender yok → CPU hızlı akış"}
 
 
 def _metinler(senaryo: dict | None) -> dict:
@@ -86,6 +89,11 @@ def yonlendirme_plani(plan: dict, senaryo: dict | None = None, konu: dict | None
     tum = " ".join([str((konu or {}).get("baslik", "")), str((konu or {}).get("kimlik", plan.get("konu", ""))),
                     *metin.values()])
     atmosfer = cesitlilik.profil_sec(tohum, tum, gecmis)
+    from motor.sahne3d import kurallar
+    ky = kurallar.ayar()
+    tanimli = set(ky["kamera_yonetmeni"]["aksiyonlar"])   # yalnız zamanlaması tanımlı aksiyonlar döndürülür
+    izinli = {s: [a for a in (v.get("aksiyonlar") or []) if a in tanimli] for s, v in ky["setler"].items()}
+    sayac: dict = {}
     out, atlanan = {}, []
     for i, c in enumerate(plan.get("cekimler", [])):
         if c.get("tur") not in UYGUN_TURLER:
@@ -96,10 +104,27 @@ def yonlendirme_plani(plan: dict, senaryo: dict | None = None, konu: dict | None
         if s is None:
             atlanan.append({"cekim": c.get("id"), "neden": "savaş/kuşatma/saray sahnesi değil"})
             continue
-        out[c["id"]] = {"cekim": c["id"], "set": s, "sure_sn": float(c.get("sure_sn", 6.0)), "tohum": tohum + i,
-                        "atmosfer": atmosfer, "ipucu": m[:300]}
+        # Faz-77: aynı set tekrar ettikçe setin izinli aksiyonları sırayla (zamanlama/kamera ritmi değişir) ve
+        # her çekimin kendi tohumu (kalabalık/sancak/renk varyasyonu) — aynı sahnenin birebir tekrarı yok
+        n = sayac.get(s, 0)
+        sayac[s] = n + 1
+        ak = izinli.get(s) or [None]
+        out[c["id"]] = {"cekim": c["id"], "set": s, "aksiyon": ak[n % len(ak)], "sure_sn": float(c.get("sure_sn", 6.0)),
+                        "tohum": tohum + i * 7919, "atmosfer": atmosfer, "ipucu": m[:300]}
     return {"surum": 1, "konu": plan.get("konu"), "atmosfer": atmosfer, "cozunurluk": plan.get("cozunurluk"),
-            "fps": plan.get("fps"), "cekimler": out, "atlanan": atlanan}
+            "fps": plan.get("fps"), "cekimler": out, "atlanan": atlanan, "tekrar": tekrar_raporu(out)}
+
+
+def tekrar_raporu(cekimler: dict) -> dict:
+    """Faz-77: 3D sahne tekrarı — (set, aksiyon) çifti başına çekim sayısı; aynı çift + aynı tohum = birebir tekrar."""
+    ciftler: dict = {}
+    for v in cekimler.values():
+        ciftler.setdefault(f"{v['set']}/{v.get('aksiyon')}", []).append(v["tohum"])
+    birebir = sum(len(t) - len(set(t)) for t in ciftler.values())
+    toplam = len(cekimler)
+    return {"cekim_3d": toplam, "farkli_set_aksiyon": len(ciftler), "birebir_tekrar": birebir,
+            "en_cok_tekrar": max((len(t) for t in ciftler.values()), default=0),
+            "dagilim": {k: len(t) for k, t in sorted(ciftler.items())}}
 
 
 def yaz(klasor: Path, plan: dict, senaryo: dict | None, konu: dict | None) -> dict:
@@ -123,34 +148,57 @@ def _tablo(plan_yolu: str, plan: dict) -> dict:
 def render_et(plan_yolu: str, plan: dict, cekim: dict, onbellek: bool = True) -> dict | None:
     """render.render kancası. None = bu çekim sahne yönetmenine gitmez (mevcut akış)."""
     md = mod()
-    if md["mod"] != "final":
+    if md["mod"] not in ("final", "onizleme"):
         return None
     y = _tablo(plan_yolu, plan).get("cekimler", {}).get(cekim["id"])
     if not y:
         return None
     from motor import ayar
     from motor.sahne3d import render_blender
-    cikti = ayar.ONBELLEK / "sahne3d" / str(plan.get("konu")) / f"{cekim['id']}_{y['set']}_{y['tohum']}"
-    video = cikti / "final.mp4"
+    profil = "final" if md["mod"] == "final" else "cpu_onizleme"
+    ak = y.get("aksiyon")
+    cikti = ayar.ONBELLEK / "sahne3d" / str(plan.get("konu")) / \
+        f"{cekim['id']}_{y['set']}_{ak or 'v'}_{y['tohum']}_{profil}"   # önbellek: oturumlar arası (Drive) devam
+    video = cikti / ("final.mp4" if profil == "final" else "olcekli.mp4")
     sonuc_yolu = cikti / "sonuc.json"
+    W, H = (plan.get("cozunurluk") or [1080, 1920])
+    fps = int(plan.get("fps") or 24)
     if onbellek and video.exists() and sonuc_yolu.exists():
         r = json.loads(sonuc_yolu.read_text())
         if r.get("durum") == "TAMAM":
-            return _render_sozlesmesi(r, y, plan, True, 0.0)
+            r["video"] = str(video)
+            return _render_sozlesmesi(r, y, plan, True, 0.0, profil)
     t0 = time.time()
-    r = render_blender.calistir(y["set"], "final", cikti=cikti, sure_sn=y["sure_sn"], tohum=y["tohum"],
-                                atmosfer=y["atmosfer"], ipucu=y.get("ipucu", ""), cozunurluk=plan.get("cozunurluk"),
-                                fps=int(plan.get("fps") or 24))
-    if r.get("durum") != "TAMAM":
-        return {"durum": "HATA", "neden": "sahne yönetmeni final render başarısız (sessiz geri düşüş yok)",
+    k = dict(cikti=cikti, sure_sn=y["sure_sn"], tohum=y["tohum"], atmosfer=y["atmosfer"], ipucu=y.get("ipucu", ""),
+             fps=fps, aksiyon=ak)
+    if profil == "final":
+        # GPU: Cycles (OptiX/CUDA aygıtı Blender içinde seçilir; 3aaf783 T4 ayarları) — EEVEE'nin başsız EGL riski yok
+        motor = os.environ.get("MINI_DUNYA_SAHNE3D_MOTOR", "CYCLES")
+        r = render_blender.calistir(y["set"], "final", cozunurluk=[W, H], motor_zorla=motor, **k)
+    else:   # CPU önizleme: plan en-boy oranında küçük render → plan çözünürlüğü/fps'ine ölçeklenir (kurgu concat uyumu)
+        kucuk = [240, 426] if H >= W else [426, 240]
+        r = render_blender.calistir(y["set"], "cpu_onizleme", cozunurluk=kucuk, **k)
+    kabul = ("TAMAM",) if profil == "final" else ("TAMAM", "QA_RED")   # final: QA kapısı aynen (sahte başarı yok)
+    if r.get("durum") not in kabul or not r.get("video"):
+        return {"durum": "HATA", "neden": f"sahne yönetmeni {profil} render başarısız (sessiz geri düşüş yok)",
                 "motor": "sahne3d", "sahne3d": {k: r.get(k) for k in ("durum", "asama", "hatalar", "son_satirlar", "qa")}}
-    return _render_sozlesmesi(r, y, plan, False, time.time() - t0)
+    if profil != "final":
+        import subprocess
+        subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", r["video"], "-vf",
+                        f"scale={W}:{H}:flags=lanczos,fps={fps},format=yuv420p", "-t", f"{y['sure_sn']:.3f}",
+                        "-c:v", "libx264", "-crf", "20",
+                        "-preset", "veryfast", "-an", str(video)], check=True, timeout=600)
+        r = dict(r, video=str(video), durum="TAMAM")
+        sonuc_yolu.write_text(json.dumps(r, ensure_ascii=False, indent=1))
+    return _render_sozlesmesi(r, y, plan, False, time.time() - t0, profil)
 
 
-def _render_sozlesmesi(r: dict, y: dict, plan: dict, onbellekten: bool, sn: float) -> dict:
+def _render_sozlesmesi(r: dict, y: dict, plan: dict, onbellekten: bool, sn: float, profil: str = "final") -> dict:
     kare = len(r.get("kareler", []))
     return {"durum": "TAMAM", "video": r["video"], "motor": "sahne3d", "onbellekten": onbellekten,
-            "sahne3d": {"set": y["set"], "atmosfer": r.get("atmosfer"), "rapor": r.get("rapor")},
+            "kalite": "final" if profil == "final" else "cpu_onizleme (yayın kalitesi değil)",
+            "sahne3d": {"set": y["set"], "aksiyon": y.get("aksiyon"), "atmosfer": r.get("atmosfer"),
+                        "rapor": r.get("rapor"), "profil": profil},
             "olculen": {"kare": kare, "uretilen_kare": kare, "render_sn": round(sn, 1),
                         "kare_basina_sn_acilis_dahil": round(sn / max(1, kare), 3), "render_tepe_bellek_gb": None,
                         "karakter": None, "cevre_varligi": None,

@@ -60,7 +60,7 @@ ARA = {"surum": 1, "konu": "t", "kaynaklar": [{"id": "K1", "baslik": "x", "url":
 # ================================================================== format seçimi
 
 def test_format_secimi_profiller():
-    assert uretim_hatti.format_profili({"format": "uzun"}) == ("uzun", {"cozunurluk": [1920, 1080], "fps": 30, "altyazi": "srt"})
+    assert uretim_hatti.format_profili({"format": "uzun"}) == ("uzun", {"cozunurluk": [1920, 1080], "fps": 24, "altyazi": "srt", "hedef_sure_sn": [840, 1200]})  # Faz-77
     assert uretim_hatti.format_profili({"format": "shorts"})[1]["cozunurluk"] == [1080, 1920]
     assert uretim_hatti.format_profili({})[0] == "shorts" and uretim_hatti.format_profili({"format": "x"})[0] == "shorts"
 
@@ -534,7 +534,7 @@ def test_uzun_otonom_bolum_bolum_gercek_kapilarla(tmp_path, gorsel_kapisi):
     i = r["isler"][0]
     sen = json.loads((Path(i["is"]) / "senaryo.json").read_text())
     konu = json.loads((Path(i["is"]) / "konu.json").read_text())
-    assert i["bicim"] == "uzun" and i["kimlik"] == "otlukbeli-1473-oto-uzun" and konu["hedef_sure_sn"] == [900, 1200]
+    assert i["bicim"] == "uzun" and i["kimlik"] == "otlukbeli-1473-oto-uzun" and konu["hedef_sure_sn"] == [840, 1200]
     assert len(sen["bolumler"]) == 7 and len(sen["cumleler"]) == 140 and sen["kanca"] == "S1" and sen["final"] == "S140"
     assert anlati.uzun_denetle(sen, _olc(sen["cumleler"]))[0] == [] and sozlesme.senaryo_denetle(sen, json.loads(
         (Path(i["is"]) / "arastirma.json").read_text())) == []
@@ -577,7 +577,7 @@ def test_uzun_sure_tutmazsa_onarim_sonra_acik_hata(tmp_path, gorsel_kapisi, monk
     with pytest.raises(ou.UretimHatasi) as e:
         ou.planla("Otlukbeli Savaşı", "uzun", tmp_path / "is", "AIza", havuz_fn=lambda k: {"kayitlar": [_kayit(1)]},
                   saglayici_fn=lambda: s, topla=lambda q, h: {}, planla_fn=_sahte_planla, olc=_olc)
-    assert e.value.asama == "senaryo" and "hedef 900–1200 sn" in str(e.value)
+    assert e.value.asama == "senaryo" and "hedef 840–1200 sn" in str(e.value)
     assert s.cagri_sayisi <= ou.EN_COK_GEMINI_CAGRI + 1                               # sınırlı deneme, sonsuz döngü yok
 
 

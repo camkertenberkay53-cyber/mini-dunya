@@ -167,11 +167,9 @@ def test_motor_insansi_dongu_ve_yedek_onceligi():
 
 # ------------------------------------------------------------------ 4. Colab: final.mp4 → GitHub Release
 def test_colab_indir_hucresi_github_release():
-    """Faz-76B.1: indirme doğrudan; GitHub Release yalnız isteğe bağlı (varsayılan kapalı), hatası indirmeyi bozmaz."""
+    """Faz-77: İNDİR doğrudan files.download; süre/çözünürlük denetlenir; GitHub Release/YouTube yok."""
     nb = json.loads((KOK / "colab" / "sahne3d_final.ipynb").read_text())
     son = "".join(nb["cells"][-1]["source"])
-    compile(son, "indir_hucresi", "exec")                                              # sözdizimi geçerli
-    assert "GITHUB_RELEASE = False" in son and 'userdata.get("GITHUB_TOKEN")' in son
-    assert '"camkertenberkay53-cyber/mini-dunya"' in son and "/releases" in son and "video/mp4" in son
-    assert son.index("files.download") < son.index("if GITHUB_RELEASE")              # önce indir
-    assert "youtube" not in son.lower()
+    compile(son, "indir_hucresi", "exec")
+    assert "files.download(mp4)" in son and "ffprobe" in son and "FileNotFoundError" in son
+    assert "/releases" not in son and "youtube" not in son.lower()

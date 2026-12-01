@@ -49,10 +49,9 @@ def test_cpu_zaman_asimi_performans_nedeni(tmp_path, monkeypatch):
     assert "3/12 kare" in oz["hata"]["son_satirlar"][0] and "kare başı" in oz["hata"]["son_satirlar"][0]
 
 
-def test_notebook_cpu_sinirlari():
-    nb = json.loads((KOK / "colab" / "sahne3d_final.ipynb").read_text())
-    u = "".join(nb["cells"][4]["source"])
-    assert "CPU_ZAMAN_ASIMI = 30" in u and '"--cpu-zaman-asimi"' in u and "CPU_SURE = 2" in u
+def test_cli_cpu_sinirlari():   # Faz-77: notebook üretim hattını çağırır; CPU önizleme CLI'da kalır
+    src = (KOK / "motor" / "sahne3d" / "final_cli.py").read_text()
+    assert '"--cpu-zaman-asimi", type=int, default=30' in src and '"--cpu-sure", type=float, default=2.0' in src
 
 
 @pytest.mark.skipif(not (render_blender.vd.KOK / "hayvanlar" / "at_gercekci.glb").exists(),
