@@ -275,3 +275,7 @@ def test_gercek_tarihi_varliklarla_kis_seferi_onizlemesi(tmp_path):
     assert rp["ekipman"]["takilan"] >= 3 and rp["animasyon_aktarimi"]                   # mızrak/kalkan + aktarım
     assert all(c["kaynak_turu"] != "test_proxy" for c in rp["karakterler"])
     assert {c["id"] for c in rp["karakterler"] if c["kategori"] == "at"} == {"at-at_quaternius", "at-beyaz_at_quaternius"}
+    # Faz-76D: key + rim ışığı, yumuşatma, binicide orantılı kafa
+    assert rp["isik_duzeni"]["anahtar"]["enerji"] > 0 and rp["isik_duzeni"]["kenar"]["enerji"] > 0
+    assert rp["yumusatma"] and all(n >= 1 for n in rp["yumusatma"].values())
+    assert 0.55 <= rp["binici_kafa_olcegi"]["insan-sovalye_quaternius"] < 1.0

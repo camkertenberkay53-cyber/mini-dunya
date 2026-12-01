@@ -74,7 +74,7 @@ def sahne_varyasyonu(profil: str, tohum: int) -> dict:
            "gok": dict(p["gok"]),
            "sis": {"yogunluk": _ornek(r, p["sis"]["yogunluk"]), "renk": list(p["sis"]["renk"]),
                    "anizotropi": p["sis"]["anizotropi"]},
-           "pozlama_ev": p["pozlama_ev"], "doku": {a: list(b) for a, b in p["doku"].items()},
+           "pozlama_ev": p["pozlama_ev"], "anahtar_isik_orani": p.get("anahtar_isik_orani", 0.38), "doku": {a: list(b) for a, b in p["doku"].items()},
            "zemin_donusum": p.get("zemin_donusum"), "tas_renk": list(p.get("tas_renk", [1, 1, 1])),
            "parcacik": dict(p["parcacik"]), "ruzgar_carpan": p.get("ruzgar_carpan", 1.0),
            "ruzgar_sapma_derece": round(r.uniform(-25, 25), 1),

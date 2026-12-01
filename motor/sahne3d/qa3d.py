@@ -92,12 +92,16 @@ def _video_bilgi(v: Path) -> dict:
             "sure_sn": round(float((j.get("format") or {}).get("duration", 0)), 2)}
 
 
-def son_denetim(rapor: dict, kare_dizini: Path, video: Path | None, profil: str, tarif: dict) -> dict:
+def son_denetim(rapor: dict, kare_dizini: Path, video: Path | None, profil: str, tarif: dict,
+                cozunurluk: list | None = None) -> dict:
+    """cozunurluk: çağıranın istediği (ör. plan 1920x1080) — verilmezse profil çözünürlüğü."""
     k = kurallar.ayar()
     aw = k["anti_warband"]
     h: list[str] = []
     r = rapor.get("render") or {}
     p = onizleme.profil(profil)
+    if cozunurluk:
+        p["cozunurluk"] = list(cozunurluk)
     if r.get("view_transform") != aw["renk_yonetimi"]["view_transform"]:
         h.append(f"render renk yönetimi {r.get('view_transform')} (AgX değil)")
     if r.get("look") not in aw["renk_yonetimi"]["look_izinli"]:

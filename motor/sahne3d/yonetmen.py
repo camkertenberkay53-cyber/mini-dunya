@@ -246,7 +246,7 @@ def sahne_tarifi(set_adi: str, aksiyon: str | None = None, sure_sn: float = 6.0,
         cekimler.append(c)
     return {"surum": 1, "set": set_adi, "aksiyon": aksiyon, "sure_sn": sure_sn, "fps": fps, "tohum": tohum,
             "cesitlilik": cv,
-            "kamera_sinir": s.get("kamera_sinir"), "olaylar": ol, "ozne": {"tur": ak["ozne"], "hiz_m_sn": ak["hiz_m_sn"], "boy_m": ak["ozne_boy_m"]},
+            "kamera_sinir": s.get("kamera_sinir"), "nisan_yukseklik_orani": ky.get("nisan_yukseklik_orani", 0.72), "olaylar": ol, "ozne": {"tur": ak["ozne"], "hiz_m_sn": ak["hiz_m_sn"], "boy_m": ak["ozne_boy_m"]},
             "cekimler": cekimler, "isiklar": isiklar, "atmosfer": atmosfer, "render": render,
             "fizik": {"set": list(s["fizik"]), **k["fizik"]},
             "hatalar": [f"çekim {c['no']}: {h}" for c in cekimler for h in c["hatalar"]] + cesitlilik.denetle(cv)}

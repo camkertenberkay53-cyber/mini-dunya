@@ -137,7 +137,7 @@ def calistir(set_adi: str, profil: str = "onizleme", kare: int | None = None, ci
     k = kurallar.ayar()
     is_ = {"tarif": tarif, "profil": p, "kareler": kareler, "cikti": str(cikti / "kareler"),
            "motor": {"view_transform": k["motor"]["view_transform"], "look": k["motor"]["look"]},
-           "varliklar": varliklar, "dokular": dokular, "kalabalik": kalabalik}
+           "varliklar": varliklar, "dokular": dokular, "kalabalik": kalabalik, "cycles": k.get("cycles") or {}}
     is_yolu = cikti / "is.json"
     is_yolu.write_text(json.dumps(is_, ensure_ascii=False, indent=1))
     t1 = time.time()
@@ -153,7 +153,7 @@ def calistir(set_adi: str, profil: str = "onizleme", kare: int | None = None, ci
     tahmini = None if profil == "final" else round(p["derleme_sn"] + len(kareler) * p["kare_sn_olcum"], 1)
     video = cikti / ("animatik.mp4" if profil != "final" else "final.mp4")
     birlestir(cikti / "kareler", kareler, tarif, profil, video, p)
-    son = qa3d.son_denetim(rapor, cikti / "kareler", video, profil, tarif)
+    son = qa3d.son_denetim(rapor, cikti / "kareler", video, profil, tarif, p["cozunurluk"])
     sonuc = {"durum": "TAMAM" if not son["hatalar"] else "QA_RED", "set": set_adi, "profil": profil,
              "atmosfer": tarif["cesitlilik"]["profil"], "dokular": {r: d["id"] for r, d in dokular.items()},
              "kareler": kareler, "video": str(video), "rapor": str(rapor_yolu), "qa": son,

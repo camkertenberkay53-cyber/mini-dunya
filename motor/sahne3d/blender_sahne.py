@@ -38,7 +38,8 @@ TARIF = IS["tarif"]
 PROFIL = IS["profil"]
 FIZ = TARIF["fizik"]
 CV = TARIF["cesitlilik"]   # Faz-76C
-GECE = CV["anahtar"]["tur"] == "ay"   # Faz-76C: atmosfer/coğrafya profili (cesitlilik.sahne_varyasyonu)
+GECE = CV["anahtar"]["tur"] == "ay"   # Faz-76C
+NISAN_ORANI = float(TARIF.get("nisan_yukseklik_orani", 0.72))   # Faz-76D: kadraj üstte sancağa yer: atmosfer/coğrafya profili (cesitlilik.sahne_varyasyonu)
 FPS = int(TARIF["fps"])
 N = int(TARIF["olaylar"]["toplam_kare"])
 RND = random.Random(int(TARIF.get("tohum", 76)))
@@ -74,9 +75,16 @@ def sahne_hazirla():
         e.shadow_resolution_scale = float(PROFIL.get("golge_olcek", 1.0))
     SC.render.use_motion_blur = bool(PROFIL.get("hareket_bulanikligi", False))
     SC.render.motion_blur_shutter = float(PROFIL.get("deklansor", TARIF["render"]["deklansor"]))
-    if motor == "CYCLES":   # yalnız açıkça istenirse (final_cli --cycles-gpu): GPU aygıtı
-        SC.cycles.samples = int(PROFIL["ornek"])
-        SC.cycles.use_denoising = True
+    if motor == "CYCLES":   # yalnız açıkça istenirse (final_cli --cycles-gpu): GPU aygıtı + T4 hız ayarı
+        cy, ca = SC.cycles, IS.get("cycles") or {}
+        cy.samples = int(PROFIL.get("cycles_ornek") or PROFIL["ornek"])
+        cy.use_adaptive_sampling = True
+        cy.adaptive_threshold = float(ca.get("adaptive_threshold", 0.05))
+        cy.max_bounces = int(ca.get("max_bounces", 4))
+        cy.diffuse_bounces = int(ca.get("diffuse_bounces", 2))
+        cy.glossy_bounces = int(ca.get("glossy_bounces", 2))
+        cy.volume_bounces = int(ca.get("volume_bounces", 1))
+        cy.transmission_bounces = min(cy.transmission_bounces, cy.max_bounces)
         pr = bpy.context.preferences.addons["cycles"].preferences
         for tur in ("OPTIX", "CUDA", "HIP", "METAL", "ONEAPI"):
             try:
@@ -91,7 +99,20 @@ def sahne_hazirla():
             except TypeError:
                 continue
         else:
-            raise SystemExit("Cycles GPU istendi ama GPU aygıtı bulunamadı (CPU'ya sessizce düşülmez)")
+            if os.environ.get("MINI_DUNYA_CYCLES_CPU") != "1":   # yalnız test/hata ayıklama için açık izin
+                raise SystemExit("Cycles GPU istendi ama GPU aygıtı bulunamadı (CPU'ya sessizce düşülmez)")
+            SC.cycles.device = "CPU"
+            RAPOR["cycles_aygit"] = "CPU (MINI_DUNYA_CYCLES_CPU=1)"
+        # gürültü giderici: OptiX aygıtında OptiX denoiser, değilse OpenImageDenoise (GPU'da)
+        cy.use_denoising = True
+        adaylar = [d for d in ca.get("gurultu_giderici", ["OPTIX", "OPENIMAGEDENOISE"])
+                   if d != "OPTIX" or RAPOR.get("cycles_aygit") == "OPTIX"]
+        gecerli = {e.identifier for e in cy.bl_rna.properties["denoiser"].enum_items}
+        cy.denoiser = next((d for d in adaylar if d in gecerli), "OPENIMAGEDENOISE")
+        if hasattr(cy, "denoising_use_gpu"):
+            cy.denoising_use_gpu = True
+        RAPOR["cycles"] = {"ornek": cy.samples, "adaptif_esik": cy.adaptive_threshold, "denoiser": cy.denoiser,
+                           "sekme": [cy.max_bounces, cy.diffuse_bounces, cy.glossy_bounces, cy.volume_bounces]}
 
 
 def koleksiyon(ad):
@@ -547,7 +568,22 @@ def nla_ata(id_, act, kaydirma=0, hiz=1.0, sablon_ad=None, ust=None, bitis=None,
         st3.extrapolation = "HOLD"
 
 
-def binici_aksiyonu(s: Sablon):
+KAFA_RE = r"(^|[:_.])head$|^head"
+
+
+def kafa_orani(s) -> float | None:
+    """Kafa(+kask) yüksekliğinin boya oranı: (model tepesi − kafa kemiği başı) / boy. Kemik yoksa None."""
+    if not s.arm:
+        return None
+    b = next((b for b in s.arm.data.bones if re.search(KAFA_RE, b.name, re.I)), None)
+    if b is None:
+        return None
+    bpy.context.view_layer.update()
+    z = (s.arm.matrix_world @ b.head_local).z
+    return max(0.05, (s.boy - z) / max(1e-6, s.boy))
+
+
+def binici_aksiyonu(s: Sablon, kafa_olcek: float = 1.0):
     """Süvari oturuş pozu: uyluk ileri-dışa, baldır aşağı (yalnız bacak kemikleri; üst gövde Idle'dan gelir)."""
     if not s.arm:
         return None
@@ -611,6 +647,14 @@ def binici_aksiyonu(s: Sablon):
             yapildi += 1
     # doğrulama (yapısal): iki bacak zinciri (uyluk + baldır) bulunmalı; yoksa model binici olamaz
     gecti = len(uyluk) == 2 and yapildi == 4
+    if gecti and kafa_olcek < 0.98:   # binicide büyük kafa/kask diğer binicilerle orantılı (yalnız binici pozunda)
+        kb = next((b for b in arm.data.bones if re.search(KAFA_RE, b.name, re.I)), None)
+        if kb is not None:
+            pb = arm.pose.bones[kb.name]
+            pb.scale = (kafa_olcek,) * 3
+            pb.keyframe_insert("scale", frame=1)
+            pb.scale = (1, 1, 1)
+            RAPOR.setdefault("binici_kafa_olcegi", {})[s.id] = round(kafa_olcek, 3)
     arm.animation_data.action = eski
     for pb in arm.pose.bones:
         pb.rotation_quaternion = (1, 0, 0, 0)
@@ -946,10 +990,9 @@ def sablonlari_yukle():
         if not s.animler:
             raise SystemExit(f"{s.id}: animasyon yok ve uyumlu iskeletten aktarılamadı (hareketsiz model)")
     for s in sab.values():
-        if s.v["kategori"] == "at":   # Faz-76C: pürüzsüz at — yumuşak gölgeleme, metalik olmayan tüy
+        yumusat(s)
+        if s.v["kategori"] == "at":   # Faz-76C: metalik olmayan tüy
             for o in s.mesler:
-                for pg in o.data.polygons:
-                    pg.use_smooth = True
                 for sl in o.material_slots:
                     b = sl.material and sl.material.node_tree and sl.material.node_tree.nodes.get("Principled BSDF")
                     if b:
@@ -959,6 +1002,25 @@ def sablonlari_yukle():
     ekipman_tak(sab)
     cesitlilik_golgelendirici(sab)
     return sab
+
+
+def yumusat(s, aci_derece: float | None = None):
+    """Faz-76D: at/insan tüm ağ parçaları Shade Smooth; keskin kenarlar açıdan (auto smooth karşılığı:
+    Mesh.set_sharp_from_angle) korunur; Weighted Normal (keep_sharp) büyük yüzlere ağırlık verir."""
+    aci_derece = aci_derece or (60.0 if s.v["kategori"] == "at" else 35.0)   # low-poly at: daha geniş açı
+    n = 0
+    for o in s.mesler:
+        me = o.data
+        for pg in me.polygons:
+            pg.use_smooth = True
+        if hasattr(me, "set_sharp_from_angle"):
+            me.set_sharp_from_angle(angle=math.radians(aci_derece))
+        if not any(m.type == "WEIGHTED_NORMAL" for m in o.modifiers):
+            w = o.modifiers.new("agirlikli_normal", "WEIGHTED_NORMAL")
+            w.keep_sharp, w.weight, w.mode = True, 50, "FACE_AREA"
+            w.show_viewport = False   # yalnız render'da (kare adımlama / simülasyon pişirme hızlı kalır)
+        n += 1
+    RAPOR.setdefault("yumusatma", {})[s.id] = n
 
 
 def animasyon_aktar(hedef, kaynak, adlar=("idle", "walk", "run")) -> dict:
@@ -1240,6 +1302,11 @@ def kamera_yonetmeni(ozne: Ozne, arazi):
     for f in list(range(1, N + 1, 2)) + [N]:
         odak.location = ozne.konum(f) + Vector((0, 0, ozne.boy * 0.6))
         odak.keyframe_insert("location", frame=f)
+    ro = bpy.data.objects.get("kenar_isik")
+    if ro is not None:   # kenar ışığı özneyi izler: arkasında ve yukarıda, özneye (kameraya doğru) bakar
+        ro.parent = odak
+        ro.location = (0.0, 9.0, 5.0)
+        ro.rotation_euler = Vector((0.0, -9.0, -5.0)).to_track_quat("-Z", "Y").to_euler()
     for c in TARIF["cekimler"]:
         cd = bpy.data.cameras.new(f"kamera_{c['no']}")
         cd.lens, cd.sensor_width, cd.sensor_fit = c["lens_mm"], 36.0, "AUTO"
@@ -1269,7 +1336,7 @@ def kamera_yonetmeni(ozne: Ozne, arazi):
             zt = arazi.yukseklik(kp.x, kp.y)[0] if arazi else 0.0
             cam.location = (kp.x, kp.y, max(zt, p.z) + c["yukseklik_m"])
             cam.keyframe_insert("location", frame=f)
-            hedef = ozne.konum(f) + Vector((0, 0, ozne.boy * 0.55))
+            hedef = ozne.konum(f) + Vector((0, 0, ozne.boy * NISAN_ORANI))
             if c["tur"] == "omuz_ustu":
                 hedef += bak * 4.0
             if hedef_k is not None:
@@ -1577,13 +1644,43 @@ def isik_atmosfer():
             "atmosfer_hacmi", TARIF["atmosfer"]["hacim_yogunluk"], TARIF["atmosfer"]["anizotropi"],
             tuple(TARIF["atmosfer"].get("renk") or (0.95, 0.88, 0.78))))
         RAPOR["hacim_kutusu"] = {"ad": hk.name, "yogunluk": TARIF["atmosfer"]["hacim_yogunluk"]}
-    RAPOR["gunes"] = {"yon": list(a["yon"]), "enerji": a["enerji"], "tur": CV["anahtar"]["tur"], "renk": list(renk)}
+    if TARIF["set"] != "saray_salonu":
+        anahtar_ve_kenar_isigi(a, gece)
+    RAPOR["gunes"] = {"yon": list(a["yon"]), "enerji": a["enerji"], "tur": CV["anahtar"]["tur"], "renk": list(renk),
+                      "rol": "kenar (ters) ışık — aksiyonun gittiği yönden kameraya karşı"}
     RAPOR["atmosfer_profili"] = {"profil": CV["profil"], "aciklama": CV["aciklama"],
                                  "zemin_donusum": CV.get("zemin_donusum"), "yagis": CV["parcacik"].get("yagis")}
     r = FIZ["ruzgar"]
     ruzgar(r["guc"] * CV.get("ruzgar_carpan", 1.0), r["akis"], r["gurultu"],
            r["yon_derece"] + CV.get("ruzgar_sapma_derece", 0.0))
     return g
+
+
+def anahtar_ve_kenar_isigi(a, gece: bool):
+    """Faz-76D: karakterleri arka plandan ayırmak için
+    * sıcak ana ışık (key): kamera tarafından 50° yandan, 24° yüksekten; ters güneşin profil oranı kadarı
+      (varsayılan %38; karda %15 — düz/high-key ışık değil),
+    * kenar ışığı (rim): öznenin arkasından (+Y) kameraya doğru vuran geniş alan ışığı; özneyi izler (odak boşluğu).
+    Ters güneş (gunes) ana kenar/kontur ışığı olarak kalır; QA'daki ters ışık açısı onunla ölçülür."""
+    k = bpy.data.lights.new("anahtar_isik", "SUN")
+    k.energy = a["enerji"] * float(CV.get("anahtar_isik_orani", 0.38))
+    k.color = (0.62, 0.7, 1.0) if gece else (1.0, 0.72, 0.48)
+    k.angle = math.radians(2.0)
+    ko = nesne("anahtar_isik", k)
+    az, el = math.radians(50), math.radians(24)
+    yon = Vector((-math.sin(az) * math.cos(el), math.cos(az) * math.cos(el), -math.sin(el)))   # kameradan özneye
+    ko.rotation_euler = yon.to_track_quat("-Z", "Y").to_euler()
+    r = bpy.data.lights.new("kenar_isik", "AREA")
+    r.shape, r.size, r.size_y = "RECTANGLE", 10.0, 4.0
+    r.energy = (2600.0 if not gece else 1400.0) * max(0.5, a["enerji"] / 7.0) \
+        * min(1.0, float(CV.get("anahtar_isik_orani", 0.38)) / 0.38)   # karda zemin yansıması: kenar ışığı da zayıf
+    r.color = (0.72, 0.8, 1.0) if gece else (1.0, 0.82, 0.6)
+    ro = nesne("kenar_isik", r)
+    RAPOR["isik_duzeni"] = {"anahtar": {"enerji": round(k.energy, 2), "azimut": 50, "yukseklik": 24,
+                                        "renk": list(k.color)},
+                            "kenar": {"enerji": round(r.energy, 1), "konum": "öznenin 9 m arkası, 5 m yukarı"},
+                            "ters_gunes": {"enerji": a["enerji"]}}
+    return ro
 
 
 def yagis_kur(merkez_y: float):
@@ -1627,9 +1724,15 @@ def calistir():
     sahne_hazirla()
     malzemeler()
     sab = sablonlari_yukle()
+    oranlar = {s.id: kafa_orani(s) for s in sab.values() if s.v["kategori"] == "insan"}
+    gecerli = sorted(v for v in oranlar.values() if v)
+    hedef_oran = gecerli[len(gecerli) // 2] if gecerli else None   # binicilerin ortanca kafa oranı
+    RAPOR["kafa_orani"] = {k: round(v, 3) for k, v in oranlar.items() if v}
     for s in sab.values():
         if s.v["kategori"] == "insan":
-            BINICI[s.id] = binici_aksiyonu(s)
+            o = oranlar.get(s.id)
+            olc = min(1.0, max(0.55, hedef_oran / o)) if (o and hedef_oran) else 1.0
+            BINICI[s.id] = binici_aksiyonu(s, olc)
     isik_atmosfer()
     ozne, ar = {"acik_arazi": set_acik_arazi, "kale_surlari": set_kale_surlari,
                 "saray_salonu": set_saray_salonu}[TARIF["set"]](sab)

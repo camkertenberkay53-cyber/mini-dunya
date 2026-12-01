@@ -265,6 +265,7 @@ def main(argv=None) -> int:
     a.add_argument("--model", action="store_true")
     a.add_argument("--kok", default=str(vd.KOK))
     a.add_argument("--eskiyi-koru", action="store_true", help="eski modern/köşeli varlıkları silme")
+    a.add_argument("--kati", action="store_true", help="eksik varlıkta çıkış kodu 1 (varsayılan 0: akış durmaz)")
     o = a.parse_args(argv)
     kok = Path(o.kok)
     hepsi = not (o.doku or o.model)
@@ -283,8 +284,12 @@ def main(argv=None) -> int:
         print("✓ sahne yönetmeninin kullandığı tüm dokular_pbr rolleri eksiksiz")
     print(f"süre {rapor['sure_sn']} sn")
     (kok / "indirme_raporu.json").write_text(json.dumps(rapor, ensure_ascii=False, indent=1, default=str) + "\n")
-    return 0 if all(x.get("durum") == "EKLENDI" for x in rapor["dokular"] + rapor["modeller"]) \
-        and not rapor["doku_denetimi"] else 1
+    eksik = not all(x.get("durum") == "EKLENDI" for x in rapor["dokular"] + rapor["modeller"]) \
+        or bool(rapor["doku_denetimi"])
+    if eksik:   # Colab/otomasyon akışı durmasın: varsayılan çıkış 0 (uyarılar yukarıda); --kati ile 1
+        print("UYARI: bazı varlıklar eksik — ayrıntı indirme_raporu.json; sahne eksik roller için yedek/"
+              "dönüştürülmüş doku kullanır" + (" (--kati: çıkış kodu 1)" if o.kati else ""), flush=True)
+    return 1 if (eksik and o.kati) else 0
 
 
 if __name__ == "__main__":
