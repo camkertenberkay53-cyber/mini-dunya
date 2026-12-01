@@ -145,9 +145,10 @@ def calistir(set_adi: str, profil: str = "onizleme", kare: int | None = None, ci
     if kh:
         return {"durum": "REDDEDİLDİ", "asama": "kalabalik", "hatalar": kh}
     plan = onizleme.profil_plani(profil, sure_sn)
-    if profil == "final" and not kare:
+    tam = profil in onizleme.TAM_HAREKET   # final / hizli: her kare
+    if tam and not kare:
         kareler = list(range(1, tarif["olaylar"]["toplam_kare"] + 1))
-    elif profil == "final":   # Faz-76F: final DOĞRULAMA (tam final sahne kurulumu + yalnız birkaç anahtar kare)
+    elif tam:   # Faz-76F: final DOĞRULAMA (tam final sahne kurulumu + yalnız birkaç anahtar kare)
         kareler = yonetmen.anahtar_kareler(tarif, kare)
     else:
         kareler = yonetmen.anahtar_kareler(tarif, kare or len(plan["kareler"]))
@@ -162,7 +163,7 @@ def calistir(set_adi: str, profil: str = "onizleme", kare: int | None = None, ci
     is_yolu = cikti / "is.json"
     is_yolu.write_text(json.dumps(is_, ensure_ascii=False, indent=1))
     t1 = time.time()
-    r = subprocess.run(blender_komutu(is_yolu), capture_output=True, text=True, timeout=zaman_asimi)
+    r = _blender_calistir(blender_komutu(is_yolu), zaman_asimi, cikti / "kareler", len(kareler))
     blender_sn = round(time.time() - t1, 2)
     (cikti / "blender.log").write_text(r.stdout[-20000:] + "\n--- stderr ---\n" + r.stderr[-20000:])
     rapor_yolu = cikti / "kareler" / "rapor.json"
@@ -182,17 +183,20 @@ def calistir(set_adi: str, profil: str = "onizleme", kare: int | None = None, ci
         return {"durum": "KURULUM_TAMAM" if not h else "KURULUM_RED", "set": set_adi, "profil": profil,
                 "atmosfer": tarif["cesitlilik"]["profil"], "hatalar": h, "rapor": str(rapor_yolu),
                 "sure": {"blender_sn": blender_sn, "kurulum_sn": rapor.get("kurulum_sn")}}
-    tahmini = None if profil == "final" else round(p["derleme_sn"] + len(kareler) * p["kare_sn_olcum"], 1)
-    video = cikti / ("animatik.mp4" if profil != "final" else "final.mp4")
-    birlestir(cikti / "kareler", kareler, tarif, profil, video, p)
+    tahmini = None if tam else round(p["derleme_sn"] + len(kareler) * p["kare_sn_olcum"], 1)
+    video = cikti / {"final": "final.mp4", "hizli": "hizli.mp4"}.get(profil, "animatik.mp4")
+    if tam and kare:   # Faz-76B.1: süre ölçüm sondası (birkaç anahtar kare) — video birleştirilmez
+        video = None
+    else:
+        birlestir(cikti / "kareler", kareler, tarif, profil, video, p)
     son = qa3d.son_denetim(rapor, cikti / "kareler", video, profil, tarif, p["cozunurluk"])
     sonuc = {"durum": "TAMAM" if not son["hatalar"] else "QA_RED", "set": set_adi, "profil": profil,
              "atmosfer": tarif["cesitlilik"]["profil"], "dokular": {r: d["id"] for r, d in dokular.items()},
-             "kareler": kareler, "video": str(video), "rapor": str(rapor_yolu), "qa": son,
+             "kareler": kareler, "video": str(video) if video else None, "rapor": str(rapor_yolu), "qa": son,
              "butce": {"hedef_sn": p.get("hedef_toplam_sn"), "kare_sayisi": len(kareler),
                        "plan_tahmini_sn": tahmini, "plan_butce_icinde": None if tahmini is None else
                        tahmini <= p.get("hedef_toplam_sn", 0), "olculen_blender_sn": blender_sn,
-                       "olculen_butce_icinde": None if profil == "final" else blender_sn <= p.get("hedef_toplam_sn", 0),
+                       "olculen_butce_icinde": None if tam else blender_sn <= p.get("hedef_toplam_sn", 0),
                        "olculen_kare_sn": round(sum(x["render_sn"] for x in rapor.get("kareler", [])[1:])
                                                 / max(1, len(rapor.get("kareler", [])) - 1), 2)},
              "sure": {"blender_sn": blender_sn, "kurulum_sn": rapor.get("kurulum_sn"),
@@ -203,11 +207,36 @@ def calistir(set_adi: str, profil: str = "onizleme", kare: int | None = None, ci
     return sonuc
 
 
+def _blender_calistir(komut: list[str], zaman_asimi: int, kare_dizini: Path, toplam: int):
+    """Blender alt süreci. MINI_DUNYA_ILERLEME=1 ise (final_cli / Colab) her ~30 sn'de bir ilerleme satırı basar:
+    uzun render 'donmuş' görünmesin. Zaman aşımında süreç öldürülür ve TimeoutExpired yükselir."""
+    import tempfile
+    with tempfile.TemporaryFile("w+") as o, tempfile.TemporaryFile("w+") as e:
+        p = subprocess.Popen(komut, stdout=o, stderr=e, text=True)
+        t0, son = time.time(), 0.0
+        ilerleme = os.environ.get("MINI_DUNYA_ILERLEME") == "1"
+        while p.poll() is None:
+            time.sleep(2)
+            gecen = time.time() - t0
+            if gecen > zaman_asimi:
+                p.kill()
+                p.wait()
+                raise subprocess.TimeoutExpired(komut, zaman_asimi)
+            if ilerleme and gecen - son >= 30:
+                son = gecen
+                n = len(list(kare_dizini.glob("kare_*.png"))) if kare_dizini.exists() else 0
+                asama = "kurulum/simülasyon" if n == 0 else "render"
+                print(f"    … {int(gecen // 60)} dk {int(gecen % 60)} sn — {asama}: {n}/{toplam} kare", flush=True)
+        o.seek(0)
+        e.seek(0)
+        return subprocess.CompletedProcess(komut, p.returncode, o.read(), e.read())
+
+
 def birlestir(d: Path, kareler: list[int], tarif: dict, profil: str, video: Path, p: dict) -> None:
     """onizleme: anahtar kareler gerçek zaman konumlarında tutulur, aralar ffmpeg 'framerate' ile çapraz geçiş
     (24 fps animatik). final: kare dizisi 24 fps."""
     fps = int(tarif["fps"])
-    if profil == "final":
+    if profil in onizleme.TAM_HAREKET:
         komut = ["ffmpeg", "-y", "-loglevel", "error", "-framerate", str(fps), "-i", str(d / "kare_%04d.png"),
                  "-c:v", "libx264", "-crf", "16", "-preset", "medium", "-pix_fmt", "yuv420p", str(video)]
     else:
@@ -230,7 +259,7 @@ def birlestir(d: Path, kareler: list[int], tarif: dict, profil: str, video: Path
 def main(argv=None):
     a = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     a.add_argument("set", choices=list(kurallar.ayar()["setler"]))
-    a.add_argument("--profil", default="onizleme", choices=["onizleme", "final"])
+    a.add_argument("--profil", default="onizleme", choices=["onizleme", "hizli", "final"])
     a.add_argument("--kare", type=int, default=None, help="önizleme anahtar kare sayısı (varsayılan: profil planı)")
     a.add_argument("--sure", type=float, default=6.0)
     a.add_argument("--aksiyon", default=None)

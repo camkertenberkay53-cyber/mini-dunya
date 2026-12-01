@@ -8,6 +8,9 @@ import math
 from motor.uretim import veri
 
 
+TAM_HAREKET = ("final", "hizli")   # her kare render edilen profiller (gerçek hareket; anahtar kare animatiği değil)
+
+
 def profil(ad: str) -> dict:
     return dict(veri.kural("sahne_yonetmeni")["profiller"][ad])
 
@@ -36,7 +39,7 @@ def profil_plani(ad: str, sure_sn: float, kare_sn: float | None = None) -> dict:
     animatik. 'final': her kare (24 fps, tam hareket)."""
     p = profil(ad)
     fps = int(p.get("fps") or p.get("fps_cikis") or 24)
-    if ad == "final":
+    if ad in TAM_HAREKET:
         n = max(1, int(round(sure_sn * fps)))
         return {"kip": "tam_hareket", "kareler": list(range(1, n + 1)), "toplam_kare": n, "efektif_fps": fps,
                 "tahmini_sn": None, "butce_icinde": None}

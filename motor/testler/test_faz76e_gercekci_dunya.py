@@ -157,9 +157,8 @@ def test_colab_drive_onbellegi():
     kod = "\n".join("".join(c["source"]) for c in nb["cells"] if c["cell_type"] == "code")
     assert "/content/drive/MyDrive/mini-dunya-assets" in kod and "drive.mount" in kod
     assert kod.count("--ignore-existing") >= 2 and "DRIVE_ONBELLEK = False" in kod   # isteğe bağlı, iki yönlü
-    assert "otomatik_varlik_indir.py" in kod and "--cycles-gpu" in kod
-    i_drive = kod.index("drive.mount")
-    assert i_drive < kod.index("otomatik_varlik_indir.py")                      # önce önbellek, sonra indirici
+    assert "otomatik_varlik_indir.py" in kod and "final_cli" in kod
+    assert kod.index("drive.mount") < kod.index("otomatik_varlik_indir.py")         # önce önbellek, sonra indirici
 
 
 # ------------------------------------------------------------------ 3. deniz savaşı seti
