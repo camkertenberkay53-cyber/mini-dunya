@@ -8,7 +8,7 @@ import math
 from motor.uretim import veri
 
 
-TAM_HAREKET = ("final", "hizli")   # her kare render edilen profiller (gerçek hareket; anahtar kare animatiği değil)
+TAM_HAREKET = ("final", "hizli", "cpu_onizleme")   # her kare render edilen profiller (gerçek hareket; anahtar kare animatiği değil)
 
 
 def profil(ad: str) -> dict:

@@ -44,6 +44,11 @@ FPS = int(TARIF["fps"])
 N = int(TARIF["olaylar"]["toplam_kare"])
 RND = random.Random(int(TARIF.get("tohum", 76)))
 SC = None
+
+
+def _md(m: str) -> None:
+    """Colab'a canlı iletilen durum satırı (render_blender '[MD]' ile başlayanları anında basar)."""
+    print(f"[MD] {m}", flush=True)
 RAPOR: dict = {"set": TARIF["set"], "aksiyon": TARIF["aksiyon"], "profil": PROFIL["ad"], "uyarilar": [],
                "kalabalik": [], "parcacik": [], "kumas": [], "ruzgar": [], "karakterler": [], "kameralar": []}
 
@@ -65,6 +70,12 @@ def sahne_hazirla():
     SC.render.image_settings.file_format = "PNG"
     motor = PROFIL.get("motor_zorla") or PROFIL["motor"]
     SC.render.engine = motor
+    _md(f"render motoru: {motor} | {W}x{H} | profil {PROFIL['ad']} | {len(IS['kareler'])} kare")
+    if motor == "BLENDER_WORKBENCH":   # Faz-76B.2: CPU'da saniyeler; gerçek 3D geometri + dokular + gölge
+        sh = SC.display.shading
+        sh.light, sh.color_type = "STUDIO", "TEXTURE"
+        sh.show_shadows, sh.show_cavity = True, False
+        SC.display.render_aa = "FXAA"
     e = SC.eevee
     e.taa_render_samples = int(PROFIL["ornek"])
     e.volumetric_tile_size = str(PROFIL["hacim_karo"])
@@ -90,23 +101,30 @@ def sahne_hazirla():
         cy.volume_bounces = int(ca.get("volume_bounces", 1))
         cy.transmission_bounces = min(cy.transmission_bounces, cy.max_bounces)
         pr = bpy.context.preferences.addons["cycles"].preferences
+        _md("cihaz taraması başlıyor (OPTIX → CUDA → HIP → METAL → ONEAPI)")
         for tur in ("OPTIX", "CUDA", "HIP", "METAL", "ONEAPI"):
             try:
                 pr.compute_device_type = tur
                 pr.get_devices()
-                if any(d.type == tur for d in pr.devices):
+                bulunan = [d.name for d in pr.devices if d.type == tur]
+                _md(f"  {tur}: {', '.join(bulunan) if bulunan else 'yok'}")
+                if bulunan:
                     for d in pr.devices:
                         d.use = d.type == tur
                     SC.cycles.device = "GPU"
                     RAPOR["cycles_aygit"] = tur
                     break
-            except TypeError:
+            except (TypeError, ValueError) as hata:
+                _md(f"  {tur}: desteklenmiyor ({hata})")
                 continue
         else:
-            if os.environ.get("MINI_DUNYA_CYCLES_CPU") != "1":   # yalnız test/hata ayıklama için açık izin
-                raise SystemExit("Cycles GPU istendi ama GPU aygıtı bulunamadı (CPU'ya sessizce düşülmez)")
+            # Faz-76B.1: GPU yoksa CPU'ya AÇIKÇA geçilir (yalnız MINI_DUNYA_GPU_ZORUNLU=1 iken durur)
+            if os.environ.get("MINI_DUNYA_GPU_ZORUNLU") == "1":
+                raise SystemExit("Cycles GPU zorunlu (MINI_DUNYA_GPU_ZORUNLU=1) ama GPU aygıtı bulunamadı")
             SC.cycles.device = "CPU"
-            RAPOR["cycles_aygit"] = "CPU (MINI_DUNYA_CYCLES_CPU=1)"
+            RAPOR["cycles_aygit"] = "CPU (GPU bulunamadı)"
+            RAPOR["uyarilar"].append("Cycles GPU aygıtı bulunamadı → CPU")
+        _md(f"Cycles aygıtı: {RAPOR['cycles_aygit']} | örnek {cy.samples}")
         # gürültü giderici: OptiX aygıtında OptiX denoiser, değilse OpenImageDenoise (GPU'da)
         cy.use_denoising = True
         adaylar = [d for d in ca.get("gurultu_giderici", ["OPTIX", "OPENIMAGEDENOISE"])
@@ -768,6 +786,9 @@ def sancak(ad, ebeveyn, ofset, renk, kol=None, direk_h=4.2):
     o.location = (ofset[0] + 0.04, ofset[1], ofset[2] + direk_h - 0.05)
     vg = o.vertex_groups.new(name="sabit")
     vg.add([j * nx for j in range(ny)], 1.0, "REPLACE")
+    if HAFIF:   # kumaş simülasyonu yok (sancak durağan); sahne ve hareket gerçek kalır
+        RAPOR.setdefault("hafif_kapali", []).append("kumas")
+        return o
     m = o.modifiers.new("kumas", "CLOTH")
     s = m.settings
     s.mass, s.tension_stiffness, s.compression_stiffness = sc["kutle_kg"], sc["katilik"], sc["katilik"]
@@ -851,6 +872,8 @@ def kalabalik_kur(plan, sablonlar: dict, kol, arazi, hareket_fn, eylem=("Walk",)
                   sonra=("Idle",)):
     """plan: render_blender'ın kalabalık yerleşimi (varyant = şablon id[:anim]). Kök arazi ışınıyla oturur."""
     out = []
+    if HAFIF:
+        plan = plan[:6]
     for i, p in enumerate(plan):
         sid, _, anim = p["varyant"].partition(":")
         s = sablonlar[sid]
@@ -978,6 +1001,7 @@ def sancak_malzemesi():
 
 # ================================================================== Faz-76E: gerçekçi varlık çekirdeği
 FINAL = PROFIL.get("ad") == "final"
+HAFIF = bool(PROFIL.get("hafif"))   # Faz-76B.2: GPU'suz ultra-hızlı önizleme — ağır öğeler kapalı
 OLCEK = {   # rol → (ölçü, hedef m, makul aralık) — 1 birim = 1 metre; aralıktaysa model kendi metrik boyunda kalır
     "insan": ("boy", 1.78, (1.5, 2.05)), "at": ("boy", 2.4, (1.9, 2.8)), "hayvan": ("en_buyuk", 1.5, (0.2, 6)),
     "sur": ("en_buyuk", 20.0, (5, 150)), "kule": ("boy", 18.0, (6, 70)), "kapi": ("boy", 6.0, (2.5, 20)),
@@ -1247,6 +1271,9 @@ YESILLIK = {   # profil → grup: (rol, ad deseni, önizleme adedi, final adedi,
 def yesillik_dagit(ar, koridor_x: float = 14.0):
     """Ovalara ve dağ eteklerine gerçek 3D yeşillik: kütüphanedeki doga modelleri saç parçacığıyla (koleksiyon
     örnekleme) araziye dağıtılır. Yoğunluk köşe grubu: eğim (düz → çimen/ağaç, dik → kaya) ve aksiyon koridoru."""
+    if HAFIF:
+        RAPOR.setdefault("hafif_kapali", []).append("yesillik")
+        return
     plan = YESILLIK.get(CV["profil"], YESILLIK["varsayilan"])
     me = ar.o.data
     kurulan, eksik = [], []
@@ -1930,7 +1957,7 @@ def set_acik_arazi(sab):
         k = max(0.0, abs(x) - 30) / 60
         uzak = max(0.0, y - 110) / 80
         return 0.9 * perlin(x, y, 28, 1.0) + 6 * k * k + 10 * uzak * uzak + 3 * k * perlin(x, y, 18, 4.0)
-    ar = Arazi("arazi", 300, 1.0 if FINAL else 2.5, h, MALZ["zemin"])   # final: 1 m alt bölüm
+    ar = Arazi("arazi", 300, 1.0 if FINAL else (6.0 if HAFIF else 2.5), h, MALZ["zemin"])   # final: 1 m alt bölüm
     yesillik_dagit(ar)
     v_at = TARIF["ozne"]["hiz_m_sn"]
     v_ord = 1.5
@@ -2022,7 +2049,7 @@ def set_kale_surlari(sab):
         hendek = -1.6 * math.exp(-((y - 41.0) ** 2) / 3.0)
         k = max(0.0, abs(x) - 40) / 50
         return 0.45 * perlin(x, y, 22, 2.0) + hendek + 6 * k * k
-    ar = Arazi("arazi", 260, 1.0 if FINAL else 2.0, h, MALZ["zemin"])
+    ar = Arazi("arazi", 260, 1.0 if FINAL else (6.0 if HAFIF else 2.0), h, MALZ["zemin"])
     yesillik_dagit(ar, koridor_x=18.0)
     kol = koleksiyon("sur")
     y_sur, sur_h = 46.0, 9.0
@@ -2328,13 +2355,16 @@ def isik_atmosfer():
             dunya(True, gk["guc"], a["yon"], None, gok_ayar=gk)
         # dış mekân sisi: büyük hacim kutusu (EEVEE'de dünya hacmi güneşi tamamen yutar → kutu kullanılır)
         deniz = TARIF["set"] == "deniz_savasi"   # deniz: kameralar 140 m'ye kadar uzakta → büyük sis kutusu
-        hk = kutu("atmosfer_hacmi", (0, 0 if deniz else 30, 30 if deniz else 22),
-                  (700, 800, 80) if deniz else (280, 300, 60), hacim_malzeme(
-            "atmosfer_hacmi", TARIF["atmosfer"]["hacim_yogunluk"] * (0.4 if deniz else 1.0), TARIF["atmosfer"]["anizotropi"],
-            tuple(TARIF["atmosfer"].get("renk") or (0.95, 0.88, 0.78))))
-        # deniz: kamera 80–200 m uzakta; aynı yoğunluk sis duvarı yapar → 0.4×
-        RAPOR["hacim_kutusu"] = {"ad": hk.name,
-                                 "yogunluk": TARIF["atmosfer"]["hacim_yogunluk"] * (0.4 if deniz else 1.0)}
+        if HAFIF:   # Faz-76B.2: hacim sisi yok
+            RAPOR.setdefault("hafif_kapali", []).append("hacim_sisi")
+        else:
+            hk = kutu("atmosfer_hacmi", (0, 0 if deniz else 30, 30 if deniz else 22),
+                      (700, 800, 80) if deniz else (280, 300, 60), hacim_malzeme(
+                "atmosfer_hacmi", TARIF["atmosfer"]["hacim_yogunluk"] * (0.4 if deniz else 1.0),
+                TARIF["atmosfer"]["anizotropi"], tuple(TARIF["atmosfer"].get("renk") or (0.95, 0.88, 0.78))))
+            # deniz: kamera 80–200 m uzakta; aynı yoğunluk sis duvarı yapar → 0.4×
+            RAPOR["hacim_kutusu"] = {"ad": hk.name,
+                                     "yogunluk": TARIF["atmosfer"]["hacim_yogunluk"] * (0.4 if deniz else 1.0)}
     if TARIF["set"] != "saray_salonu":
         anahtar_ve_kenar_isigi(a, gece)
     RAPOR["gunes"] = {"yon": list(a["yon"]), "enerji": a["enerji"], "tur": CV["anahtar"]["tur"], "renk": list(renk),
@@ -2377,7 +2407,7 @@ def anahtar_ve_kenar_isigi(a, gece: bool):
 def yagis_kur(merkez_y: float):
     """Profil yağışı: yağmur (ince uzun, hızlı) ya da kar (yumuşak, yavaş, Brown hareketli). Sahne üstünde yayıcı."""
     tur = CV["parcacik"].get("yagis")
-    if not tur:
+    if not tur or HAFIF:
         return
     e = yayici("yagis_yayici", (90, 110), konum=(0, merkez_y, 28))
     e.rotation_euler = (math.pi, 0, 0)   # normal aşağı
@@ -2411,6 +2441,30 @@ def kadraj_orani(cam, ozne: Ozne, f):
     return round(abs(b.y - a.y), 3), round(a.z, 2)
 
 
+def workbench_hazirla():
+    """Faz-76B.2 (cpu_onizleme): Workbench dokuyu malzemenin AKTİF görüntü düğümünden okur → renk (albedo)
+    dokusu aktif yapılır; dokusuz malzemede görüntü rengi = Base Color. Yarı saydam toz/duman parçacıkları
+    Workbench'te opak küre görünür → simüle edilir ama çizilmez."""
+    for m in bpy.data.materials:
+        if not m.node_tree:
+            continue
+        nt = m.node_tree
+        imgs = [n for n in nt.nodes if n.type == "TEX_IMAGE" and n.image]
+        renk = [n for n in imgs if re.search(r"diff|albedo|col|base|renk", (n.image.name + n.name).lower())
+                and n.image.colorspace_settings.name != "Non-Color"]
+        if renk or imgs:
+            nt.nodes.active = (renk or imgs)[0]
+        b = nt.nodes.get("Principled BSDF")
+        if b is not None and not b.inputs["Base Color"].is_linked:
+            m.diffuse_color = tuple(b.inputs["Base Color"].default_value)
+    for ps in bpy.data.particles:
+        io = ps.instance_object
+        if io is not None and any(ms and ms.material and ms.material.name.startswith(("toz", "duman", "puf"))
+                                  for ms in io.material_slots):
+            ps.render_type = "NONE"
+    _md("Workbench: albedo dokuları etkin, toz/duman parçacıkları çizilmiyor")
+
+
 def calistir():
     sahne_hazirla()
     malzemeler()
@@ -2434,13 +2488,17 @@ def calistir():
         print("RAPOR", cikti / "rapor.json", flush=True)
         return
     kareler = sorted(set(int(k) for k in IS["kareler"]))
+    if SC.render.engine == "BLENDER_WORKBENCH":
+        workbench_hazirla()
     gunes_o = bpy.data.objects["gunes"]
     t1 = time.time()
+    _md(f"sahne kuruldu ({RAPOR['kurulum_sn']} sn) — simülasyon (kumaş/parçacık) hesaplanıyor")
     with bpy.context.temp_override(scene=SC):
         SC.frame_end = max(kareler)
         bpy.ops.ptcache.bake_all(bake=True)   # kumaş + parçacıklar sırayla (anahtar karede doğru durum)
         SC.frame_end = N
     RAPOR["simulasyon_sn"] = round(time.time() - t1, 2)
+    _md(f"simülasyon bitti ({RAPOR['simulasyon_sn']} sn) — {len(kareler)} kare render ediliyor")
     kayit = []
     for f in kareler:
         SC.frame_set(f)

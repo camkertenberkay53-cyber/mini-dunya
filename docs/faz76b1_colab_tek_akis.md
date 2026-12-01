@@ -30,3 +30,14 @@
 Komut satırı:
 - Yalnız hızlı video: `final_cli --mod hizli`
 - Eski doğrudan final davranışı: `final_cli --mod final [--cycles-gpu]`
+
+## Faz-76B.2 — GPU'suz CPU önizleme
+
+`final_cli` GPU'yu en başta tespit eder. GPU yoksa (`--mod otomatik` ya da `hizli`) EEVEE veya Cycles denemez; doğrudan `cpu_onizleme` profiliyle tek bir Blender çalıştırması yapar:
+
+- Workbench motoru, 240x426 çözünürlük.
+- 2 sn'lik zaman çizelgesinde her 4. kare gerçek render edilir: 12 kare (efektif 6 fps, video 24 fps).
+- Ağır öğeler kapalı: yeşillik parçacıkları, hacim sisi, yağış, kumaş simülasyonu. Kalabalık en çok 6 kişi, arazi 6 m ızgara.
+- İşlem sınırı 30 sn (`--cpu-zaman-asimi`). Aşılırsa süreç durdurulur; render edilen kare sayısı ve kare başına süre yazılır.
+
+Bu ortamda (2 çekirdek CPU) uçtan uca süre yaklaşık 23 sn oldu.
