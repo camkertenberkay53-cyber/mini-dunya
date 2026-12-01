@@ -57,8 +57,8 @@ HEDEF_KARISIM = {"harita": 0.3, "gorsel25d": 0.35, "3d": 0.35}   # Faz-64: Short
 PLAN_YENIDEN_DENEME = 2   # Faz-64: Shorts planı tekrar/çeşitlilik kapısına takılırsa senaryo hatalar geri beslenerek
 EN_COK_GORSEL = 12
 # Faz-62c uzun belgesel
-UZUN_HEDEF_SN = [900, 1200]          # 15–20 dk (gerçek TTS zaman çizelgesi)
-UZUN_PLAN_SN = 1050                  # bölüm hedeflerinin toplamı (aralığın ortası)
+UZUN_HEDEF_SN = [840, 1200]          # Faz-77: hedef ≈15 dk (plan 930 sn); kapı 14–20 dk (gerçek TTS)
+UZUN_PLAN_SN = 930                   # Faz-77: bölüm hedeflerinin toplamı ≈15.5 dk
 UZUN_KART = 80                       # uzun anlatı daha çok doğrulanmış bilgi ister (Shorts 30 kartla aynı kalır)
 EN_COK_GORSEL_UZUN = 48
 EN_COK_GEMINI_CAGRI = 32             # uzun senaryo için toplam çağrı tavanı (sonsuz yeniden deneme yok)
@@ -115,13 +115,23 @@ def sablon_bul(konu: str, pilotlar: Path = PILOTLAR) -> Path:
     return adaylar[0]
 
 
+def hedef_sure(bicim: str) -> list:
+    """Faz-77: üretim hedef süresi format.yaml'dan (shorts 40–50 sn ≈ 45; uzun 14–16 dk ≈ 15); yoksa eski sabitler."""
+    from motor.uretim import veri
+    try:
+        h = veri.kural("format")["profiller"][bicim].get("hedef_sure_sn")
+    except (KeyError, TypeError):
+        h = None
+    return list(h) if h else (list(UZUN_HEDEF_SN) if bicim == "uzun" else [45, 60])
+
+
 def konu_kur(sablon: Path, konu: str, mod: str) -> dict:
     k = json.loads((sablon / "konu.json").read_text())
     if mod == "uzun":
-        return dict(k, kimlik=f"{k['kimlik']}-oto-uzun", format="uzun", baslik=konu, hedef_sure_sn=list(UZUN_HEDEF_SN),
+        return dict(k, kimlik=f"{k['kimlik']}-oto-uzun", format="uzun", baslik=konu, hedef_sure_sn=hedef_sure("uzun"),
                     notlar=list(k.get("notlar", [])) + ["Faz-62c otonom uzun belgesel: bölüm bölüm Gemini senaryo, "
                                                         "doğrulanmış havuz, Commons CC0/PD görseller, sınırlı 3D."])
-    k = dict(k, kimlik=f"{k['kimlik']}-oto", format=mod, baslik=konu, hedef_sure_sn=[45, 60])
+    k = dict(k, kimlik=f"{k['kimlik']}-oto", format=mod, baslik=konu, hedef_sure_sn=hedef_sure("shorts"))
     k["notlar"] = list(k.get("notlar", [])) + ["Faz-62b otonom üretim: senaryo Gemini, araştırma doğrulanmış havuz, "
                                                "2.5D görseller Commons (CC0/PD, insan onayı yok)."]
     return k
@@ -2035,7 +2045,7 @@ def _uzun_kural() -> dict:
 def taslak_istemi(konu: dict, ara: dict, hatalar: list[str]) -> str:
     k = _uzun_kural()["bolum"]
     kartlar = "\n".join(f"{c['id']} [{c['guven']}] {c['iddia']}" for c in ara["kartlar"])
-    return f"""Sen titiz bir tarih belgeseli yazarısın. Konu: "{konu['baslik']}". 15–20 dakikalık (yaklaşık {UZUN_PLAN_SN} sn)
+    return f"""Sen titiz bir tarih belgeseli yazarısın. Konu: "{konu['baslik']}". Yaklaşık 15 dakikalık ({UZUN_PLAN_SN} sn)
 yatay bir tarih belgeseli için BÖLÜM TASLAĞI çıkar. Yalnızca aşağıdaki DOĞRULANMIŞ kartlardaki bilgiler kullanılabilir.
 KARTLAR:
 {kartlar}
@@ -2142,7 +2152,7 @@ def bolum_istemi(konu: dict, ara: dict, taslak: dict, b: dict, onceki: list[dict
     if en_az_yeni:
         ek.append(f"Bu bölümde EN AZ {en_az_yeni} farklı, daha önce kullanılmamış tarihî görsel (gorsel25d) kullan; "
                   "her biri anlatılan cümleyle ilgili olsun.")
-    return f"""Sen titiz bir tarih belgeseli anlatıcısısın. Belgesel: "{konu['baslik']}" (Türkçe, 16:9, 15–20 dk).
+    return f"""Sen titiz bir tarih belgeseli anlatıcısısın. Belgesel: "{konu['baslik']}" (Türkçe, 16:9, ≈15 dk).
 BÖLÜM PLANI:
 {plan}
 ŞİMDİ YAZILACAK BÖLÜM: {b['id']} — {b['baslik']} (roller: {', '.join(b['roller'])}). Özet: {b.get('ozet', '')}

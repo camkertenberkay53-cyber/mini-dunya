@@ -35,7 +35,8 @@ def on_denetim(tarif: dict, profil: str, kok=None, test_modu: bool = False) -> l
             h.append(f"çekim {c['no']}: match-on-action kesmesi yok")
     cs = tarif["cekimler"]
     # Faz-76B.2: GPU'suz ultra-hızlı doğrulama (2–3 sn) kurgu ritmi için çok kısa — yalnız o profilde atlanır
-    if onizleme.profil(profil).get("hafif"):
+    kisa = float(tarif.get("sure_sn") or 99) < float(k["kamera_yonetmeni"]["ritim"].get("ic_kurgu_en_az_sn", 0))
+    if onizleme.profil(profil).get("hafif") or kisa:   # Faz-77: kısa üretim çekimi tek plan (dış kurgu keser)
         pass
     elif len(cs) < 2:
         h.append("tek çekim: geniş → aksiyon içi geçiş yok")
@@ -129,7 +130,8 @@ def son_denetim(rapor: dict, kare_dizini: Path, video: Path | None, profil: str,
         if not c["dof"] or c["f_stop"] > aw["alan_derinligi"]["f_stop_en_cok"]:
             h.append(f"{c['ad']}: DOF kapalı ya da f/{c['f_stop']}")
     hafif = bool(p.get("hafif"))   # Faz-76B.2: cpu_onizleme'de bilerek kapalı öğeler hata sayılmaz
-    if len(rapor.get("markerlar", [])) < 2 and not hafif:
+    kisa = float(tarif.get("sure_sn") or 99) < float(k["kamera_yonetmeni"]["ritim"].get("ic_kurgu_en_az_sn", 0))
+    if len(rapor.get("markerlar", [])) < 2 and not hafif and not kisa:
         h.append("kamera kesmesi (marker) yok")
     isk = aw["isik"]["ters_isik_en_az_aci_derece"]
     kd = aw["kadraj"]

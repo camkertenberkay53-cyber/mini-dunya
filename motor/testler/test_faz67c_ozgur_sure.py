@@ -153,4 +153,4 @@ def test_planla_sinematik_shorts_hedef_suresi():
     src = (KOK / "otonom_uret.py").read_text()
     assert 'if sinematik and bicim == "shorts":' in src and 'k["hedef_sure_sn"] = list(SINEMATIK_SHORTS_SURE)' in src
     k = ou.konu_kur(KOK / "motor/uretim/pilotlar/otlukbeli-1473", "Otlukbeli", "shorts")
-    assert k["hedef_sure_sn"] == [45, 60]                                          # blender3d konusu aynı
+    assert k["hedef_sure_sn"] == [40, 50]                                          # blender3d: Faz-77 ≈45 sn

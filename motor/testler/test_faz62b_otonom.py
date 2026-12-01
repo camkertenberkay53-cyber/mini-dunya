@@ -36,7 +36,7 @@ def test_sablon_konunun_ilk_sozcuguyle_bulunur_bilinmeyen_konu_reddedilir(tmp_pa
 def test_konu_kur_kimlik_bicim_ve_hedef_sure():
     k = ou.konu_kur(PILOT, "Otlukbeli Savaşı", "shorts")
     pilot = json.loads((PILOT / "konu.json").read_text())
-    assert k["kimlik"] == pilot["kimlik"] + "-oto" and k["format"] == "shorts" and k["hedef_sure_sn"] == [45, 60]
+    assert k["kimlik"] == pilot["kimlik"] + "-oto" and k["format"] == "shorts" and k["hedef_sure_sn"] == [40, 50]   # Faz-77: ≈45 sn
     assert k["harita"] == pilot["harita"] and k["donemler"] == pilot["donemler"]   # şablonun harita ve kitleri korunur
 
 
@@ -73,7 +73,7 @@ def test_json_ayikla():
 def test_gorsel_kurallari_evre_ve_gorsel_listesi():
     k = ou.konu_kur(PILOT, "Otlukbeli Savaşı", "shorts")
     m = ou.gorsel_kurallari(k, [{"gorsel_id": "g1", "aciklama": "portre"}])
-    assert "E1 = " in m and "g1 = portre" in m and "≈%35" in m and "45–60 sn" in m
+    assert "E1 = " in m and "g1 = portre" in m and "≈%35" in m and "40–50 sn" in m
     bos = ou.gorsel_kurallari(dict(k, harita={}), [])
     assert "'harita' niyeti KULLANMA" in bos and "'gorsel25d' niyeti KULLANMA" in bos
 
@@ -158,7 +158,7 @@ def test_sure_hedef_disinda_geri_bildirim(denetim_yalitik, t, parca):
     g = [{"gorsel_id": "g1", "aciklama": "x"}]
     h = ou.senaryo_denetle({"cumleler": [_cumle(1, "gorsel25d", gorsel25d={"gorsel_id": "g1"}, aciklama="p")]}, {}, k, g,
                            lambda cs: {})
-    assert len(h) == 1 and f"{t:.1f} sn" in h[0] and "45–60" in h[0] and parca in h[0]
+    assert len(h) == 1 and f"{t:.1f} sn" in h[0] and "40–50" in h[0] and parca in h[0]
 
 
 class Sahte:

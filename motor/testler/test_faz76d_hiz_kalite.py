@@ -37,7 +37,7 @@ def test_colab_cycles_gpu_varsayilan():
     from motor.sahne3d import final_cli
     nb = json.loads((REPO / "colab" / "sahne3d_final.ipynb").read_text())
     kod = "\n".join("".join(c["source"]) for c in nb["cells"] if c["cell_type"] == "code")
-    assert '"motor.sahne3d.final_cli", "--set", SET' in kod
+    assert '"otonom_uret.py", "planla"' in kod and "--cycles-gpu" not in kod          # Faz-77: üretim hattı
     assert final_cli.motor_sirasi({"var": True})[0] == "CYCLES"
 
 
@@ -71,7 +71,8 @@ def test_cycles_hiz_ayari_ve_gurultu_giderici_render(tmp_path, monkeypatch):
 def test_gpu_yokken_cycles_sessizce_cpuya_dusmez(tmp_path, monkeypatch):
     if not BPY:
         pytest.skip("bpy yok")
-    monkeypatch.delenv("MINI_DUNYA_CYCLES_CPU", raising=False)
+    # Faz-76B.1: GPU yoksa Cycles CPU'ya AÇIKÇA geçer (rapor uyarısı); yalnız MINI_DUNYA_GPU_ZORUNLU=1 iken durur
+    monkeypatch.setenv("MINI_DUNYA_GPU_ZORUNLU", "1")
     r = render_blender.calistir("saray_salonu", "onizleme", kare=2, cikti=tmp_path / "c", motor_zorla="CYCLES",
                                 cozunurluk=(144, 256))
     assert r["durum"] == "HATA" and any("GPU" in x for x in r["son_satirlar"])

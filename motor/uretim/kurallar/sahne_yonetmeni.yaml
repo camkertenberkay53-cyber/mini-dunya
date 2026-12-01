@@ -119,6 +119,8 @@ kamera_yonetmeni:
     ilk_cekim_sn: 2.2
     en_kisa_cekim_sn: 0.7
     daralma: 0.68
+    ic_kurgu_en_az_sn: 4.0              # Faz-77: bundan kısa çekim (üretim planında tek cümle ≈2–4 sn) tek kamera planıdır;
+                                        # kesmeyi dış kurgu (cümleler arası) yapar → iç ritim/marker kuralı aranmaz
   match_on_action: true                 # kesme, aksiyonun ortasında (adım/darbe karesi) yapılır; hareket kesmeden sürer
   esleme_toleransi_kare: 5              # ritim kesmesi en yakın aksiyon olayına en çok bu kadar kaydırılır
   # Çekim dizisi: geniş → (match-on-action) omuz üstü → çapraz takip → omuz üstü … → kırılmada geniş.

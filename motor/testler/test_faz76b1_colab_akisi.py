@@ -28,17 +28,19 @@ def test_hazirla_tekrar_calistirilabilir_ve_asama_hatasi():
     assert '+refs/heads/{DAL}:refs/remotes/origin/{DAL}' in h                          # tek dallı klonda dal değişimi
     assert "class AsamaHatasi" in h and "[Blender kurulumu]" in h and "[varlık indirme]" in h
     assert "if mevcut:" in h                                                            # Blender bir kez indirilir
-    assert "if eksik:" in h                                                             # pip yalnız eksikse
+    assert "if not os.path.exists(isaret)" in h                                         # pip bir kez (imzalı)
+    assert "vits-piper-tr_TR-fahrettin-medium" in h                                     # TTS modeli bir kez
     assert "otomatik_varlik_indir.py" in h and "set_hazir_mi" in h
     assert "ORTAM HAZIR" in h and "mini_dunya_hazir.json" in h
 
 
-def test_uret_hucresi_final_cli_ve_gercek_hata():
+def test_uret_hucresi_uretim_hattini_cagirir_ve_gercek_hata():
+    """Faz-77: ADIM 2 depodaki üretim hattını (otonom_uret.py planla → render → kurgu) çağırır; kopya motor yok."""
     u = KOD[1]
-    assert '"motor.sahne3d.final_cli", "--set", SET' in u and "--cycles-gpu" not in u    # GPU zorlanmaz
-    assert "--test-zaman-asimi" in u and "SURE = 4" in u
-    assert "raise RuntimeError" in u and "blender.log" in u and "son 40 satır" in u     # sahte başarı yok
-    assert "ADIM 1" in u                                                                # hazırlıksız çalışmaz
+    for k in ('"planla", "--konu", KONU, "--mod", MOD, "--gorsel-motoru", "blender3d"', '"render", "--kimlik"',
+              '"kurgu", "--kimlik"', "motor.sahne3d.kapasite"):
+        assert k in u, k
+    assert "--cycles-gpu" not in u and "raise RuntimeError" in u and "ADIM 1" in u      # GPU zorlanmaz; sahte başarı yok
 
 
 def test_indir_hucresi_dosya_yoksa_anlasilir_hata():
