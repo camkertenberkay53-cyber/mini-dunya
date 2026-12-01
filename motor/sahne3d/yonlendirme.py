@@ -241,8 +241,11 @@ def render_et(plan_yolu: str, plan: dict, cekim: dict, onbellek: bool = True) ->
         r = render_blender.calistir(y["set"], "cpu_onizleme", cozunurluk=kucuk, **k)
     kabul = ("TAMAM",) if profil == "final" else ("TAMAM", "QA_RED")   # final: QA kapısı aynen (sahte başarı yok)
     if r.get("durum") not in kabul or not r.get("video"):
-        return {"durum": "HATA", "neden": f"sahne yönetmeni {profil} render başarısız (sessiz geri düşüş yok)",
-                "motor": "sahne3d", "sahne3d": {k: r.get(k) for k in ("durum", "asama", "hatalar", "son_satirlar", "qa")}}
+        return {"durum": "HATA", "neden": f"sahne yönetmeni {profil} render başarısız (sessiz geri düşüş yok): "
+                                          + hata_ozeti(r, cikti),
+                "motor": "sahne3d", "sahne3d": {k: r.get(k) for k in ("durum", "asama", "hatalar", "son_satirlar", "qa",
+                                                                       "sinif", "denemeler", "bitmis_kare",
+                                                                       "toplam_kare", "log")}}
     if profil != "final":
         import subprocess
         subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", r["video"], "-vf",
@@ -252,6 +255,25 @@ def render_et(plan_yolu: str, plan: dict, cekim: dict, onbellek: bool = True) ->
         r = dict(r, video=str(video), durum="TAMAM")
         sonuc_yolu.write_text(json.dumps(r, ensure_ascii=False, indent=1))
     return _render_sozlesmesi(r, y, plan, False, time.time() - t0, profil)
+
+
+def hata_ozeti(r: dict, cikti: Path) -> str:
+    """Faz-77c: başarısız render'ın GERÇEK nedeni tek satırda (eskiden yalnız 'başarısız' yazılıyordu; ayrıntı
+    kayboluyordu). Bitmiş kare sayısı ve kalıcı klasör de yazılır: aynı komut yeniden çalışınca oradan devam eder."""
+    p = [f"durum={r.get('durum')}", f"aşama={r.get('asama')}"]
+    if r.get("sinif"):
+        p.append(f"sınıf={r['sinif']}")
+    if r.get("toplam_kare"):
+        p.append(f"bitmiş kare {r.get('bitmis_kare')}/{r['toplam_kare']} (korundu)")
+    if r.get("denemeler"):
+        p.append(f"{len(r['denemeler'])} deneme")
+    h = r.get("hatalar") or (r.get("qa") or {}).get("hatalar") or []
+    if h:
+        p.append("hatalar: " + "; ".join(str(x) for x in h[:4]))
+    if r.get("son_satirlar"):
+        p.append("son satırlar: " + " | ".join(str(x) for x in r["son_satirlar"][-3:]))
+    p.append(f"klasör: {cikti}")
+    return " · ".join(p)
 
 
 def _render_sozlesmesi(r: dict, y: dict, plan: dict, onbellekten: bool, sn: float, profil: str = "final") -> dict:

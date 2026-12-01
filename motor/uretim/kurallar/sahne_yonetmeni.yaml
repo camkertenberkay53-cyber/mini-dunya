@@ -317,3 +317,8 @@ cycles:
   glossy_bounces: 2
   volume_bounces: 1
   adaptive_threshold: 0.05
+  # Faz-77c: T4 hız/kararlılık — örnek/eşik/sekme/denoiser değişmedi (görüntü kalitesi aynı)
+  kalici_veri: true          # persistent data: statik geometri/BVH/dokular kareler arası GPU'da kalır (yeniden yükleme yok)
+  volume_step_rate: 2.0      # heterojen hacimlerde (duman) adım 2x; homojen sis zaten adımsız örneklenir
+  volume_max_steps: 256      # 1024 → 256: uzak sınırda (220 m) gereksiz adım yok
+  doku_siniri: "4096"        # 8K doku VRAM'i şişirmesin (1080x1920'de 4K üstü görünmez); güvenli modda 2048

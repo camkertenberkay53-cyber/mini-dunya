@@ -2805,14 +2805,22 @@ def parca_render(is_: Path, parca: int) -> dict:
     render_kapisi(is_)
     parcalar = json.loads((is_ / "parcalar.json").read_text())
     ids = next((p["cekimler"] for p in parcalar if p["parca"] == parca), [])
-    sonuc = {}
-    for cid in ids:
+    sonuc, basarisiz = {}, []
+    for cid in ids:   # Faz-77c: bir çekim düşse de diğerleri render edilir (önbelleğe girer); hata sonda, ayrıntılı
         t = time.time()
         o = render.render(str(is_ / "cekim_plani.json"), cid)
         sonuc[cid] = {"durum": o.get("durum"), "sure_sn": round(time.time() - t, 1), "onbellekten": o.get("onbellekten", False)}
         log("render", f"{cid}: {o.get('durum')} ({sonuc[cid]['sure_sn']} sn)")
         if o.get("durum") != "TAMAM":
-            raise UretimHatasi("render", f"{cid}: {o.get('durum')} {str(o.get('neden') or o.get('hatalar'))[:300]}")
+            neden = f"{cid}: {o.get('durum')} {str(o.get('neden') or o.get('hatalar'))[:1200]}"
+            log("render", f"✗ {neden}")
+            sonuc[cid]["neden"] = neden
+            basarisiz.append(neden)
+    (is_ / f"render_parca_{parca}.json").write_text(json.dumps(sonuc, ensure_ascii=False, indent=1))
+    if basarisiz:
+        raise UretimHatasi("render", f"{len(basarisiz)}/{len(ids)} çekim render edilemedi (bitmiş kareler ve çekimler "
+                                     "önbellekte; aynı hücre yeniden çalışınca kaldığı yerden devam eder): "
+                                     + " ‖ ".join(basarisiz))
     return {"parca": parca, "cekimler": sonuc, "gecti": True}
 
 

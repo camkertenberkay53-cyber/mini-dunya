@@ -100,9 +100,22 @@ def sahne_hazirla():
         cy.glossy_bounces = int(ca.get("glossy_bounces", 2))
         cy.volume_bounces = int(ca.get("volume_bounces", 1))
         cy.transmission_bounces = min(cy.transmission_bounces, cy.max_bounces)
+        # Faz-77c: T4 kararlılık/hız — kaliteyi değiştirmeyen ayarlar (örnek/eşik/sekme/denoiser aynı)
+        gv = IS.get("guvenli") or {}   # yeniden denemede güvenli mod (render_blender seçer; yine Cycles GPU final)
+        SC.render.use_persistent_data = bool(ca.get("kalici_veri", True)) and not gv.get("kalici_veri_kapali")
+        if hasattr(cy, "caustics_reflective"):
+            cy.caustics_reflective = cy.caustics_refractive = False   # kostik: gürültü + süre, sahnede görünmez
+        cy.blur_glossy = float(ca.get("blur_glossy", 1.0))
+        cy.volume_step_rate = float(ca.get("volume_step_rate", 1.0))
+        cy.volume_max_steps = int(ca.get("volume_max_steps", 1024))
+        if hasattr(cy, "texture_limit_render"):
+            cy.texture_limit_render = str(gv.get("doku_siniri") or ca.get("doku_siniri", "OFF"))
+        if gv.get("karo"):
+            cy.use_auto_tile, cy.tile_size = True, int(gv["karo"])
+        aygitlar = tuple(gv.get("aygitlar") or ("OPTIX", "CUDA", "HIP", "METAL", "ONEAPI"))
         pr = bpy.context.preferences.addons["cycles"].preferences
-        _md("cihaz taraması başlıyor (OPTIX → CUDA → HIP → METAL → ONEAPI)")
-        for tur in ("OPTIX", "CUDA", "HIP", "METAL", "ONEAPI"):
+        _md(f"cihaz taraması başlıyor ({' → '.join(aygitlar)})" + (f" | güvenli mod: {gv}" if gv else ""))
+        for tur in aygitlar:
             try:
                 pr.compute_device_type = tur
                 pr.get_devices()
@@ -127,14 +140,16 @@ def sahne_hazirla():
         _md(f"Cycles aygıtı: {RAPOR['cycles_aygit']} | örnek {cy.samples}")
         # gürültü giderici: OptiX aygıtında OptiX denoiser, değilse OpenImageDenoise (GPU'da)
         cy.use_denoising = True
-        adaylar = [d for d in ca.get("gurultu_giderici", ["OPTIX", "OPENIMAGEDENOISE"])
+        adaylar = [d for d in (gv.get("gurultu_giderici") or ca.get("gurultu_giderici", ["OPTIX", "OPENIMAGEDENOISE"]))
                    if d != "OPTIX" or RAPOR.get("cycles_aygit") == "OPTIX"]
         gecerli = {e.identifier for e in cy.bl_rna.properties["denoiser"].enum_items}
         cy.denoiser = next((d for d in adaylar if d in gecerli), "OPENIMAGEDENOISE")
         if hasattr(cy, "denoising_use_gpu"):
             cy.denoising_use_gpu = True
         RAPOR["cycles"] = {"ornek": cy.samples, "adaptif_esik": cy.adaptive_threshold, "denoiser": cy.denoiser,
-                           "sekme": [cy.max_bounces, cy.diffuse_bounces, cy.glossy_bounces, cy.volume_bounces]}
+                           "sekme": [cy.max_bounces, cy.diffuse_bounces, cy.glossy_bounces, cy.volume_bounces],
+                           "kalici_veri": SC.render.use_persistent_data, "hacim_adim": cy.volume_step_rate,
+                           "guvenli_mod": gv or None}
 
 
 def koleksiyon(ad):
@@ -2441,6 +2456,12 @@ def kadraj_orani(cam, ozne: Ozne, f):
     return round(abs(b.y - a.y), 3), round(a.z, 2)
 
 
+def _yaz_atomik(yol: Path, veri) -> None:
+    g = yol.with_name(yol.name + ".tmp")
+    g.write_text(json.dumps(veri, ensure_ascii=False))
+    os.replace(g, yol)
+
+
 def workbench_hazirla():
     """Faz-76B.2 (cpu_onizleme): Workbench dokuyu malzemenin AKTİF görüntü düğümünden okur → renk (albedo)
     dokusu aktif yapılır; dokusuz malzemede görüntü rengi = Base Color. Yarı saydam toz/duman parçacıkları
@@ -2499,23 +2520,48 @@ def calistir():
         SC.frame_end = N
     RAPOR["simulasyon_sn"] = round(time.time() - t1, 2)
     _md(f"simülasyon bitti ({RAPOR['simulasyon_sn']} sn) — {len(kareler)} kare render ediliyor")
-    kayit = []
+    # Faz-77c (1): geometri ön ölçümü — render'dan ÖNCE tüm karelerin ışık/kadraj/derinlik ölçümü (ucuz). Orkestratör
+    # olcum.json'u görür görmez geometri QA'sını uygular: kural ihlali varsa 49 dk render beklenmeden durdurulur.
+    olcum = {}
     for f in kareler:
         SC.frame_set(f)
         cam = SC.camera
         ld = (gunes_o.matrix_world.to_quaternion() @ Vector((0, 0, -1))).normalized()
-        aci = round(math.degrees(ld.angle(kamera_ileri(cam))), 1)
         ko, der = kadraj_orani(cam, ozne, f)
+        olcum[f] = {"kare": f, "kamera": cam.name, "lens_mm": cam.data.lens, "f_stop": cam.data.dof.aperture_fstop,
+                    "gunes_kamera_aci": round(math.degrees(ld.angle(kamera_ileri(cam))), 1),
+                    "ozne_kadraj_orani": ko, "ozne_derinlik_m": der}
+    _yaz_atomik(cikti / "olcum.json", list(olcum.values()))
+    # Faz-77c (2): kare bazlı checkpoint — her kare önce geçici adla yazılır, tamamlanınca yeniden adlandırılır ve
+    # kare_NNNN.json (ölçüm + süre) yazılır. İkisi de varsa kare TAMAM sayılır; yeniden denemede/Colab yeniden
+    # başlatıldığında render edilmez (IS["devam"]).
+    devam = bool(IS.get("devam", True))
+    kayit, atlanan = [], 0
+    for f in kareler:
+        png, js = cikti / f"kare_{f:04d}.png", cikti / f"kare_{f:04d}.json"
+        if devam and png.exists() and png.stat().st_size > 0 and js.exists():
+            try:
+                kayit.append(json.loads(js.read_text()))
+                atlanan += 1
+                continue
+            except (OSError, ValueError):
+                pass
+        SC.frame_set(f)
         dg = bpy.context.evaluated_depsgraph_get()
         par = sum(len(o.evaluated_get(dg).particle_systems[0].particles) if o.particle_systems else 0
                   for o in SC.objects if o.particle_systems)
-        SC.render.filepath = str(cikti / f"kare_{f:04d}.png")
+        gecici = cikti / f"yaziliyor_{f:04d}.png"
+        SC.render.filepath = str(gecici)
         t = time.time()
         bpy.ops.render.render(write_still=True)
-        kayit.append({"kare": f, "kamera": cam.name, "lens_mm": cam.data.lens, "f_stop": cam.data.dof.aperture_fstop,
-                      "gunes_kamera_aci": aci, "ozne_kadraj_orani": ko, "ozne_derinlik_m": der,
-                      "parcacik_canli": par, "render_sn": round(time.time() - t, 2)})
-        print(f"KARE {f} {cam.name} {kayit[-1]['render_sn']} sn", flush=True)
+        os.replace(gecici, png)
+        k = dict(olcum[f], parcacik_canli=par, render_sn=round(time.time() - t, 2))
+        _yaz_atomik(js, k)
+        kayit.append(k)
+        print(f"KARE {f} {k['kamera']} {k['render_sn']} sn", flush=True)
+    if atlanan:
+        RAPOR["devam_edilen_kare"] = atlanan
+        _md(f"{atlanan} kare önceki denemeden alındı (yeniden render edilmedi)")
     RAPOR["kareler"] = kayit
     RAPOR["render"] = {"motor": SC.render.engine, "view_transform": SC.view_settings.view_transform,
                        "look": SC.view_settings.look, "pozlama_ev": SC.view_settings.exposure,

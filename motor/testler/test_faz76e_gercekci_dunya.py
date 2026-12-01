@@ -156,7 +156,7 @@ def test_colab_drive_onbellegi():
     nb = json.loads((KOK / "colab" / "sahne3d_final.ipynb").read_text())
     kod = "\n".join("".join(c["source"]) for c in nb["cells"] if c["cell_type"] == "code")
     assert "/content/drive/MyDrive/mini-dunya-assets" in kod and "drive.mount" in kod
-    assert kod.count("--ignore-existing") >= 2 and "DRIVE_ONBELLEK = False" in kod   # isteğe bağlı, iki yönlü
+    assert kod.count("--ignore-existing") >= 2 and "DRIVE_ONBELLEK = True" in kod   # Faz-77c: varsayılan açık (render devamı), iki yönlü
     assert "otomatik_varlik_indir.py" in kod and "otonom_uret.py" in kod
     assert kod.index("drive.mount") < kod.index("otomatik_varlik_indir.py")         # önce önbellek, sonra indirici
 
