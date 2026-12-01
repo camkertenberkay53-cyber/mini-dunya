@@ -470,6 +470,50 @@ def harita_olcegi(harita: dict, evre: str, olcek: str | None) -> dict:
     return h
 
 
+def sahne3d_cekim_kur(c: dict, taslak: dict, en_boy: float, gecmis: list[dict], tohum: int,
+                      ayrilmis: set | None = None, cesitlilik_hedefi: dict | None = None) -> tuple[dict, list[str], dict]:
+    """Faz-77b: 3D çekimi sahne3d (Blender set + zamanlı aksiyon) için kurar — eski Godot oyuncu kütüphanesi gerekmez.
+    Karakter listesi boş; ortam (arazi/ışık) ve kamera (kurallar/kamera.yaml türü, plan = niyet mesafesi) gerçek ve
+    çekim başına farklıdır (yön/konum tohumla). Set/aksiyon çözülemezse uydurulmaz: eksik raporlanır."""
+    from motor.sahne3d import yonlendirme
+    n = taslak["niyet"]
+    b = dict(n.get("sahne3d") or {})
+    set_, ak, h = yonlendirme.niyet_cozumu(n, taslak.get("metin") or "")
+    if set_ is None:
+        return c, [f"{taslak['id']}: {x}" for x in h], {}
+    o = dict(n.get("ortam") or {})
+    arazi = o.get("arazi") if o.get("arazi") in veri.kural("arazi")["araziler"] else yonlendirme.SET_ARAZI[set_]
+    isiklar = [x for x in yonlendirme.SET_ISIK[set_] if x in veri.kural("arazi")["isiklar"]] or ["aksam_ustu"]
+    sahne_anahtari = b.get("sahne") or taslak.get("cumle") or taslak["id"]   # ışık sahne içinde tutarlı kalır
+    isik = o.get("isik") if o.get("isik") in veri.kural("arazi")["isiklar"] else \
+        isiklar[sum(map(ord, f"{set_}{sahne_anahtari}")) % len(isiklar)]
+    c["ortam"] = {"arazi": arazi, "isik": isik}
+    mesafe = n.get("mesafe") if n.get("mesafe") in ("orta", "uzak") else "orta"   # yakın plan yönetim kararıyla yok
+    tercih = [b.get("kamera") or n.get("kamera")] if (b.get("kamera") or n.get("kamera")) else []
+    odak = f"{set_}/{sahne_anahtari}/{ak or '-'}"   # çekimin öznesi: sahne
+    ayni_sahne = {g["tur"] for g in gecmis if g.get("odak") == odak}   # aynı sahnede aynı kamera türü tekrarlanmaz
+    adaylar = cekim_turu_adaylari(mesafe, True, gecmis, len(gecmis), tercih[0] if tercih else None, ayrilmis,
+                                  tercih, ayni_sahne, cesitlilik_hedefi) or \
+        cekim_turu_adaylari(mesafe, True, gecmis, len(gecmis), None, ayrilmis, [], None, cesitlilik_hedefi)
+    if not adaylar:
+        return c, [f"{taslak['id']}: '{mesafe}' mesafesi için çekim türü yok"], {}
+    tur = adaylar[0]
+    x = veri.kural("kamera")["cekimler"][tur]
+    oran = float(x.get(f"oran_{mesafe}", x.get("oran", veri.kural("kamera")["hedef_oran"][mesafe])))
+    sanal = {"takim": f"sahne3d:{set_}", "konum": [round(((tohum * 7) % 11) - 5.0, 1), round(((tohum * 3) % 7) - 3.0, 1)],
+            "yon_derece": float((tohum * 37) % 360), "animasyon": "", "hiz_m_sn": 0.0}
+    c["karakterler"] = []
+    c["kamera"] = kamera_kur(tur, sanal, c["sure_sn"], oran)   # sahne merkezine bakan sanal özne
+    c["kamera"]["plan"] = mesafe
+    c["sahne3d"] = {"set": set_, **({"aksiyon": ak} if ak else {}),
+                    **{k: str(b[k])[:120] for k in ("sahne", "mekan", "hareket") if b.get(k)}}
+    kayit = {"tur": tur, "hareket": x["hareket"], "yukseklik": _yukseklik_sinifi(x["yukseklik_m"]),
+             "aci_kovasi": _aci_kovasi(x["aci_derece"]), "dizilis": "sahne3d", "odak": odak, "arazi": arazi}
+    c["meta"] = dict(kayit, aciklama=x["aciklama"], planlama="sahne3d", tercih_sirasi=tercih)
+    c["kamera"]["hareket"] = x["hareket"]
+    return c, [f"{taslak['id']}: {e}" for e in h], kayit
+
+
 def cekim_kur(taslak: dict, donem: str, en_boy: float, gecmis: list[dict], tohum: int,
               ayrilmis: set | None = None, karsi_donemler: list[str] | None = None,
               harita: dict | None = None, cesitlilik_hedefi: dict | None = None) -> tuple[dict, list[str], dict]:
@@ -507,6 +551,9 @@ def cekim_kur(taslak: dict, donem: str, en_boy: float, gecmis: list[dict], tohum
     if n["tur"] != "3d":
         c["metin"] = n.get("metin") or n.get("aciklama", "")
         return c, [f"{taslak['id']}: '{n['tur']}' görseli üretecek 2D kart motoru yok"], {}
+    from motor.sahne3d import yonlendirme as _y3
+    if n.get("sahne3d") or _y3.plan_modu()["mod"] == "sahne3d":   # Faz-77b: eski oyuncu kütüphanesi olmadan 3D çekim
+        return sahne3d_cekim_kur(c, taslak, en_boy, gecmis, tohum, ayrilmis, cesitlilik_hedefi)
     n, birlik = birlik_tamamla(n, taslak.get("metin"))   # Faz-65: geniş kadrajda toplu askerî ölçek → birlik
     odak_rol = next((r for r in n.get("roller", []) if r.get("odak")), (n.get("roller") or [{}])[0])
     if odak_rol.get("donem") and odak_rol["donem"] != donem:

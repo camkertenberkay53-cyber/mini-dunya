@@ -84,7 +84,8 @@ def senaryo_denetle(s: dict, a: dict | None) -> list[str]:
             elif kartlar[kid]["guven"] in TEMKINLI_GUVEN and not any(t in c["metin"].lower() for t in temkin):
                 h.append(f"{c['id']}: '{kartlar[kid]['guven']}' karta ({kid}) dayanıyor ama kesin dille anlatılmış")
         n = c["niyet"]
-        if n["tur"] == "3d" and not n.get("roller") and not (n.get("ortam") or {}).get("cevre") and not n.get("aciklama"):
+        if n["tur"] == "3d" and not n.get("roller") and not (n.get("ortam") or {}).get("cevre") and not n.get("aciklama") \
+                and not n.get("sahne3d"):
             h.append(f"{c['id']}: 3D görsel niyetinde ne gösterileceği yok")
         if n["tur"] in ("harita", "bilgi_karti") and not n.get("metin") and not n.get("aciklama") and not n.get("evre"):
             h.append(f"{c['id']}: {n['tur']} niyetinin içeriği yok")

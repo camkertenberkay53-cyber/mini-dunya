@@ -253,8 +253,17 @@ def test_gorsel_sorgusu_basarisizsa_en_az_gorsel_kapisi_durdurur_kota_ise_kod4(t
                   saglayici_fn=lambda: Sahte([TimeoutError("x")]), topla=lambda q, h: {},
                   planla_fn=_sahte_planla, olc=lambda cs: {})
     assert e.value.kod == 5 and e.value.asama == "gorsel" and "0 benzersiz" in str(e.value)
+    # Faz-77b: konunun yerel şablon sorguları varsa 429 görsel sorgusunda üretimi düşürmez (şablon sorguları denenir);
+    # yerel şablon yoksa davranış aynı: kota → kod 4
+    denenen = []
     with pytest.raises(ou.UretimHatasi) as e:
         ou.planla("Otlukbeli Savaşı", "shorts", tmp_path / "b", "AIza", havuz_fn=lambda k: havuz,
+                  saglayici_fn=lambda: Sahte([Kota("429")]), topla=lambda q, h: denenen.append(q) or {},
+                  planla_fn=_sahte_planla)
+    assert e.value.kod == 5 and len(denenen) == len(ou.yedek_gorsel_sorgulari(PILOT)) > 0
+    import unittest.mock as um
+    with um.patch.object(ou, "yedek_gorsel_sorgulari", lambda s: []), pytest.raises(ou.UretimHatasi) as e:
+        ou.planla("Otlukbeli Savaşı", "shorts", tmp_path / "c", "AIza", havuz_fn=lambda k: havuz,
                   saglayici_fn=lambda: Sahte([Kota("429")]), planla_fn=_sahte_planla)
     assert e.value.kod == 4
 

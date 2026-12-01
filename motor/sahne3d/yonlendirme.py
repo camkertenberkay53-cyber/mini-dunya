@@ -49,6 +49,65 @@ def sahne_sinifi(metin: str) -> str | None:
     return max(puan, key=lambda s: (puan[s], _ONCELIK[s]))
 
 
+# Faz-77b: sahne3d planlama modu. Eski Godot oyuncu kütüphanesi (MOTOR_ONBELLEK/takim, karakter glb'leri) Colab'da
+# yok; 3D çekimler Faz-76'dan beri sahne3d (Blender) ile render edildiği için planlama da set/aksiyon/mekân/kamera
+# üzerinden kurulabilir. Mod yalnız 3D niyetlerin nasıl planlandığını seçer; render kalitesi kapıları değişmez.
+SET_ARAZI = {"acik_arazi": "kuru_bozkir", "kale_surlari": "dagli_vadi", "saray_salonu": "ova_cimen",
+             "deniz_savasi": "deniz_kiyisi"}
+SET_ISIK = {"acik_arazi": ("aksam_ustu", "sabah_puslu", "gun_batimi", "kurak_altin"),
+            "kale_surlari": ("kapali_kasvetli", "soguk_safak", "aksam_ustu"),
+            "saray_salonu": ("oglen_acik", "aksam_ustu"),
+            "deniz_savasi": ("sabah_puslu", "gun_batimi", "oglen_acik")}
+
+
+def plan_modu() -> dict:
+    """{'mod': 'sahne3d' | 'eski', 'neden'}. MINI_DUNYA_3D_PLAN=sahne3d|eski zorlar; yoksa eski oyuncu kütüphanesi
+    (derlenmiş takım) BOŞSA sahne3d (Colab), doluysa eski planlayıcı (CI / yerel; mevcut davranış bayt bayt aynı)."""
+    istek = (os.environ.get("MINI_DUNYA_3D_PLAN") or "otomatik").strip().lower()
+    if istek in ("sahne3d", "eski"):
+        return {"mod": istek, "neden": f"MINI_DUNYA_3D_PLAN={istek}"}
+    from motor.uretim import veri
+    try:
+        takim = veri.takimlar()
+    except Exception:   # noqa: BLE001 — kütüphane okunamıyorsa eski planlayıcı da kuramaz
+        takim = {}
+    if takim:
+        return {"mod": "eski", "neden": f"eski oyuncu kütüphanesi var ({len(takim)} takım)"}
+    return {"mod": "sahne3d", "neden": "eski oyuncu kütüphanesi (MOTOR_ONBELLEK/takim) yok → 3D sahneler sahne3d "
+                                       "set/aksiyon/mekân/kamera ile planlanır"}
+
+
+def katalog() -> dict:
+    """sahne3d setleri ve zamanlaması tanımlı aksiyonları (senaryo istemi ve doğrulayıcı için tek kaynak)."""
+    from motor.sahne3d import kurallar
+    ky = kurallar.ayar()
+    tanimli = set(ky["kamera_yonetmeni"]["aksiyonlar"])
+    return {s: {"aciklama": v.get("aciklama", ""), "aksiyonlar": [a for a in (v.get("aksiyonlar") or []) if a in tanimli]}
+            for s, v in ky["setler"].items()}
+
+
+def niyet_cozumu(niyet: dict, metin: str = "", konu_metni: str = "") -> tuple[str | None, str | None, list[str]]:
+    """3D niyetin (set, aksiyon, hatalar). Sıra: niyet.sahne3d.set → cümle metni → konu metni (savaş → açık arazi).
+    Aksiyon setin izinli aksiyonlarından olmalı; verilmezse None (yönlendirme sırayla döndürür)."""
+    kat = katalog()
+    b = (niyet or {}).get("sahne3d") or {}
+    h: list[str] = []
+    s = b.get("set")
+    if s and s not in kat:
+        h.append(f"sahne3d.set '{s}' tanımsız (geçerli: {', '.join(kat)})")
+        s = None
+    s = s or sahne_sinifi(" ".join(str(x) for x in (metin, (niyet or {}).get("aciklama"), b.get("mekan")) if x)) \
+        or sahne_sinifi(konu_metni)
+    if s is None:
+        return None, None, h + ["3D sahne türü çıkarılamadı (savaş/kuşatma/saray/deniz sahnesi değil); "
+                                "sahne3d.set ver ya da bu cümleyi 2.5D/harita yap"]
+    ak = b.get("aksiyon")
+    if ak and ak not in kat[s]["aksiyonlar"]:
+        h.append(f"sahne3d.aksiyon '{ak}' '{s}' setinde yok (geçerli: {', '.join(kat[s]['aksiyonlar'])})")
+        ak = None
+    return s, ak, h
+
+
 def _pytest() -> bool:
     return "PYTEST_CURRENT_TEST" in os.environ
 
@@ -100,7 +159,8 @@ def yonlendirme_plani(plan: dict, senaryo: dict | None = None, konu: dict | None
             atlanan.append({"cekim": c.get("id"), "neden": f"tür {c.get('tur')}"})
             continue
         m = " ".join(metin.get(x, "") for x in c.get("cumleler", [])) or " ".join(str(x) for x in c.get("notlar", []))
-        s = sahne_sinifi(m)
+        b3 = c.get("sahne3d") or {}   # Faz-77b: planlayıcının sahne3d çekimi set/aksiyonu açıkça taşır
+        s = b3.get("set") if b3.get("set") in izinli else sahne_sinifi(m)
         if s is None:
             atlanan.append({"cekim": c.get("id"), "neden": "savaş/kuşatma/saray sahnesi değil"})
             continue
@@ -109,7 +169,8 @@ def yonlendirme_plani(plan: dict, senaryo: dict | None = None, konu: dict | None
         n = sayac.get(s, 0)
         sayac[s] = n + 1
         ak = izinli.get(s) or [None]
-        out[c["id"]] = {"cekim": c["id"], "set": s, "aksiyon": ak[n % len(ak)], "sure_sn": float(c.get("sure_sn", 6.0)),
+        secilen = b3.get("aksiyon") if b3.get("aksiyon") in (izinli.get(s) or []) else ak[n % len(ak)]
+        out[c["id"]] = {"cekim": c["id"], "set": s, "aksiyon": secilen, **({"sahne": b3["sahne"]} if b3.get("sahne") else {}), "sure_sn": float(c.get("sure_sn", 6.0)),
                         "tohum": tohum + i * 7919, "atmosfer": atmosfer, "ipucu": m[:300]}
     return {"surum": 1, "konu": plan.get("konu"), "atmosfer": atmosfer, "cozunurluk": plan.get("cozunurluk"),
             "fps": plan.get("fps"), "cekimler": out, "atlanan": atlanan, "tekrar": tekrar_raporu(out)}
