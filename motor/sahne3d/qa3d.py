@@ -84,6 +84,46 @@ def _goruntu_olcumleri(yollar: list[Path]) -> list[dict]:
     return out
 
 
+def kare_geometri_hatalari(kareler: list[dict], tarif: dict) -> list[str]:
+    """Kare başına geometri kuralları (ters ışık, kadraj, kamera-özne mesafesi, lens). Faz-77c: render'dan ÖNCE de
+    (Blender'ın olcum.json'u) uygulanır — aynı kural, aynı eşik; yalnız ihlal 49 dk sonra değil başta görülür."""
+    aw = kurallar.ayar()["anti_warband"]
+    isk = aw["isik"]["ters_isik_en_az_aci_derece"]
+    kd = aw["kadraj"]
+    oz = (tarif.get("ozne") or {}).get("tur")
+    h = []
+    for f in kareler:
+        if f["gunes_kamera_aci"] < isk:
+            h.append(f"kare {f['kare']}: ters ışık yok (güneş-kamera {f['gunes_kamera_aci']}° < {isk}°)")
+        sinir = kd["insan_ozne_en_cok_kadraj_orani"] if oz == "insan" else 0.75
+        if f["ozne_kadraj_orani"] > sinir:
+            h.append(f"kare {f['kare']}: özne kadrajın %{100 * f['ozne_kadraj_orani']:.0f}'i (yakın plan)")
+        if f["ozne_derinlik_m"] < kd["en_az_kamera_ozne_mesafesi_m"]:
+            h.append(f"kare {f['kare']}: kamera-özne {f['ozne_derinlik_m']} m (yakın yüz riski)")
+        if f["lens_mm"] < aw["lens"]["en_az_mm"]:
+            h.append(f"kare {f['kare']}: lens {f['lens_mm']} mm")
+    return h
+
+
+def kare_goruntu_hatalari(olc: list[dict], tarif: dict, cozunurluk: list) -> list[str]:
+    """Kare başına görüntü kuralları (boyut, parlaklık, kontrast, kırpılma). Faz-77c: render sürerken her yeni kareye
+    de uygulanır (erken durdurma); kareler arası hareket ölçümü yalnız son denetimde."""
+    g = GORUNTU
+    kar = ((tarif.get("cesitlilik") or {}).get("profil") == "kis_seferi")
+    h = []
+    for o in olc:
+        if o["boyut"] != list(cozunurluk):
+            h.append(f"{o['kare']}: boyut {o['boyut']}")
+        ust = g["ort_parlaklik"][1] + (0.05 if kar else 0.0)   # Faz-76E: kar albedosu (~0.8) doğal olarak parlak
+        if not (g["ort_parlaklik"][0] <= o["ort"] <= ust):
+            h.append(f"{o['kare']}: ortalama parlaklık {o['ort']} (high-key ya da kapkara)")
+        if o["std"] < g["std_en_az"]:
+            h.append(f"{o['kare']}: kontrast düşük (std {o['std']}; düz aydınlatma)")
+        if o["kirpilma"] > g["kirpilma_en_cok"]:
+            h.append(f"{o['kare']}: beyaz kırpılma %{100 * o['kirpilma']:.1f}")
+    return h
+
+
 def _video_bilgi(v: Path) -> dict:
     r = subprocess.run(["ffprobe", "-v", "error", "-select_streams", "v:0", "-show_entries",
                         "stream=width,height,r_frame_rate,nb_frames:format=duration", "-of", "json", str(v)],
@@ -133,19 +173,7 @@ def son_denetim(rapor: dict, kare_dizini: Path, video: Path | None, profil: str,
     kisa = float(tarif.get("sure_sn") or 99) < float(k["kamera_yonetmeni"]["ritim"].get("ic_kurgu_en_az_sn", 0))
     if len(rapor.get("markerlar", [])) < 2 and not hafif and not kisa:
         h.append("kamera kesmesi (marker) yok")
-    isk = aw["isik"]["ters_isik_en_az_aci_derece"]
-    kd = aw["kadraj"]
-    oz = (tarif.get("ozne") or {}).get("tur")
-    for f in rapor.get("kareler", []):
-        if f["gunes_kamera_aci"] < isk:
-            h.append(f"kare {f['kare']}: ters ışık yok (güneş-kamera {f['gunes_kamera_aci']}° < {isk}°)")
-        sinir = kd["insan_ozne_en_cok_kadraj_orani"] if oz == "insan" else 0.75
-        if f["ozne_kadraj_orani"] > sinir:
-            h.append(f"kare {f['kare']}: özne kadrajın %{100 * f['ozne_kadraj_orani']:.0f}'i (yakın plan)")
-        if f["ozne_derinlik_m"] < kd["en_az_kamera_ozne_mesafesi_m"]:
-            h.append(f"kare {f['kare']}: kamera-özne {f['ozne_derinlik_m']} m (yakın yüz riski)")
-        if f["lens_mm"] < aw["lens"]["en_az_mm"]:
-            h.append(f"kare {f['kare']}: lens {f['lens_mm']} mm")
+    h += kare_geometri_hatalari(rapor.get("kareler", []), tarif)
     d = rapor.get("dunya") or {}
     if not ((d.get("hacim") or {}).get("yogunluk") or (rapor.get("hacim_kutusu") or {}).get("yogunluk")) and not hafif:
         h.append("hacimsel sis/atmosfer yok")
@@ -188,17 +216,7 @@ def son_denetim(rapor: dict, kare_dizini: Path, video: Path | None, profil: str,
     else:
         olc = _goruntu_olcumleri(yollar)
         g = GORUNTU
-        kar = ((tarif.get("cesitlilik") or {}).get("profil") == "kis_seferi")
-        for o in olc:
-            if o["boyut"] != list(p["cozunurluk"]):
-                h.append(f"{o['kare']}: boyut {o['boyut']}")
-            ust = g["ort_parlaklik"][1] + (0.05 if kar else 0.0)   # Faz-76E: kar albedosu (~0.8) doğal olarak parlak
-            if not (g["ort_parlaklik"][0] <= o["ort"] <= ust):
-                h.append(f"{o['kare']}: ortalama parlaklık {o['ort']} (high-key ya da kapkara)")
-            if o["std"] < g["std_en_az"]:
-                h.append(f"{o['kare']}: kontrast düşük (std {o['std']}; düz aydınlatma)")
-            if o["kirpilma"] > g["kirpilma_en_cok"]:
-                h.append(f"{o['kare']}: beyaz kırpılma %{100 * o['kirpilma']:.1f}")
+        h += kare_goruntu_hatalari(olc, tarif, p["cozunurluk"])
         farklar = [o["fark"] for o in olc if "fark" in o]
         if farklar and max(farklar) < g["hareket_en_az"]:
             h.append("kareler arası hareket yok (donuk sahne)")
