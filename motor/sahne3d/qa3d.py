@@ -111,6 +111,8 @@ def son_denetim(rapor: dict, kare_dizini: Path, video: Path | None, profil: str,
         h.append("final render'da motion blur kapalı")
     if profil == "final" and any(c.get("kaynak_turu") == "test_proxy" for c in rapor.get("karakterler", [])):
         h.append("final render'da test proxy karakter var")
+    if profil == "final" and rapor.get("eksik_dokular"):   # önizlemede yedek doku uyarıdır, finalde yayına çıkmaz
+        h.append(f"final render'da eksik doku yerine yedek kullanıldı: {rapor['eksik_dokular'][:3]}")
     if any(c.get("kaynak_turu") == "prosedurel" for c in rapor.get("karakterler", [])
            if c.get("kategori") in ("insan", "at")):
         h.append("prosedürel insan/at kullanılmış")

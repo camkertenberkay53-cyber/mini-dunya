@@ -105,6 +105,44 @@ def json_al(url: str) -> dict:
         return json.loads(r.read().decode("utf-8"))
 
 
+DOSYA_ADI = {"albedo": "diff", "normal": "nor_gl", "roughness": "rough"}
+JPEG, PNG = b"\xff\xd8\xff", b"\x89PNG"
+
+
+def dosya_dogrula(d: Path) -> list[str]:
+    """İndirilen doku setinde albedo+normal+roughness var mı, her dosya geçerli JPEG/PNG ve boş değil mi?"""
+    h = []
+    haritalar = vd.doku_haritalari(d)
+    for k in ("albedo", "normal", "roughness"):
+        if k not in haritalar:
+            h.append(f"{k} yok")
+            continue
+        f = d / str(haritalar[k]).split("#")[0]
+        if not f.exists() or f.stat().st_size < 1024:
+            h.append(f"{f.name} boş/eksik")
+        elif not f.read_bytes()[:4].startswith((JPEG, PNG)):
+            h.append(f"{f.name} resim değil (HTML/hata sayfası?)")
+    return h
+
+
+def kutuphane_dokulari_denetle(kok: Path) -> list[str]:
+    """Sahne yönetmeninin (blender_sahne.py → render_blender.doku_sec → cesitlilik profilleri) kullandığı her
+    dokular_pbr rolü kütüphanede eksiksiz mi? Eksik/bozuk olanlar için uyarı listesi."""
+    from motor.sahne3d import kurallar
+    roller = set(DOKULAR)
+    for p in kurallar.ayar()["cesitlilik"]["profiller"].values():
+        for liste in p["doku"].values():
+            roller.update(liste)
+    uyari = []
+    for rol in sorted(roller):
+        d = kok / "dokular_pbr" / rol
+        if not d.is_dir():
+            uyari.append(f"dokular_pbr/{rol}: klasör yok")
+            continue
+        uyari += [f"dokular_pbr/{rol}: {x}" for x in dosya_dogrula(d)]
+    return uyari
+
+
 def ph_haritalar(dosyalar: dict, coz: str = "2k") -> dict:
     out = {}
     for h, adlar in PH_HARITA.items():
@@ -125,20 +163,33 @@ def doku_indir_api(hedef_ad: str, adaylar: list[str], anahtar: str, kok: Path) -
         denenen += [k for k in ek if k not in denenen][:6]
     except Exception:   # noqa: BLE001
         pass
+    sorunlar = []
     for pid in denenen:
         try:
             u = ph_haritalar(json_al(f"{PH_API}/files/{pid}"))
-        except Exception:   # noqa: BLE001
+        except Exception as e:   # noqa: BLE001
+            sorunlar.append(f"{pid}: {type(e).__name__}")
             continue
         if len(u) < 3:
+            sorunlar.append(f"{pid}: eksik harita {sorted(set(PH_HARITA) - set(u))}")
             continue
         with tempfile.TemporaryDirectory() as t:
             d = Path(t) / pid
-            for h, url in u.items():
-                indir(url, d / f"{h}{Path(url).suffix or '.jpg'}")
+            try:   # Poly Haven adlandırması: diff.jpg / nor_gl.jpg / rough.jpg (blender_sahne kayıttan okur)
+                for h, url in u.items():
+                    indir(url, d / f"{DOSYA_ADI[h]}{Path(url).suffix or '.jpg'}")
+                hata = dosya_dogrula(d)
+            except Exception as e:   # noqa: BLE001
+                hata = [f"indirme: {type(e).__name__}: {str(e)[:80]}"]
+            if hata:
+                print(f"UYARI: {hedef_ad} ← {pid}: {hata}; sonraki aday deneniyor", flush=True)
+                sorunlar.append(f"{pid}: {hata}")
+                continue
             r = varlik_ekle.ekle(d, "dokular_pbr", kok, hedef_ad, f"https://polyhaven.com/a/{pid}", "CC0 (Poly Haven)",
                                  f"{hedef_ad} ← Poly Haven {pid} (2K)", "tarama")
         return {"hedef": hedef_ad, "kaynak": "polyhaven_api", "id": pid, **r}
+    if sorunlar:
+        print(f"UYARI: {hedef_ad}: Poly Haven adaylarının hiçbiri indirilemedi: {sorunlar[:4]}", flush=True)
     raise RuntimeError("Poly Haven API'de uygun doku bulunamadı")
 
 
@@ -146,10 +197,11 @@ def doku_yerel(hedef_ad: str, adaylar: list[str], kok: Path) -> dict:
     for pid in list(dict.fromkeys(adaylar + YEREL_YEDEK.get(hedef_ad, []))):
         for k in YEREL_PH:
             d = k / pid
-            if d.is_dir() and {"albedo", "normal", "roughness"} <= set(vd.doku_haritalari(d)):
+            if d.is_dir() and not dosya_dogrula(d):
                 r = varlik_ekle.ekle(d, "dokular_pbr", kok, hedef_ad, f"https://polyhaven.com/a/{pid}",
                                      "CC0 (Poly Haven)", f"{hedef_ad} ← Poly Haven {pid} (depodaki önbellek, 1K)", "tarama")
                 return {"hedef": hedef_ad, "kaynak": "yerel_onbellek", "id": pid, **r}
+    print(f"UYARI: {hedef_ad}: Poly Haven'a ulaşılamadı ve depodaki önbellekte karşılığı yok", flush=True)
     return {"hedef": hedef_ad, "durum": "RED", "hatalar": ["Poly Haven'a ulaşılamadı ve depodaki önbellekte karşılığı yok"]}
 
 
@@ -223,9 +275,16 @@ def main(argv=None) -> int:
     for x in rapor["dokular"] + rapor["modeller"]:
         print(f"{'✓' if x.get('durum') == 'EKLENDI' else '✗'} {x.get('hedef', x.get('id'))}: {x.get('kaynak', '')} "
               f"{'' if x.get('durum') == 'EKLENDI' else x.get('hatalar')}")
+    rapor["doku_denetimi"] = kutuphane_dokulari_denetle(kok)
+    for u in rapor["doku_denetimi"]:
+        print(f"UYARI: {u} — sahne bu rol için yedek/dönüştürülmüş doku kullanır; "
+              f"internet açıkken betiği yeniden çalıştırın", flush=True)
+    if not rapor["doku_denetimi"]:
+        print("✓ sahne yönetmeninin kullandığı tüm dokular_pbr rolleri eksiksiz")
     print(f"süre {rapor['sure_sn']} sn")
     (kok / "indirme_raporu.json").write_text(json.dumps(rapor, ensure_ascii=False, indent=1, default=str) + "\n")
-    return 0 if all(x.get("durum") == "EKLENDI" for x in rapor["dokular"] + rapor["modeller"]) else 1
+    return 0 if all(x.get("durum") == "EKLENDI" for x in rapor["dokular"] + rapor["modeller"]) \
+        and not rapor["doku_denetimi"] else 1
 
 
 if __name__ == "__main__":

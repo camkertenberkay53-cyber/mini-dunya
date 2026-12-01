@@ -11,6 +11,7 @@ from __future__ import annotations
 
 import json
 import math
+import os
 import random
 import re
 import sys
@@ -123,7 +124,26 @@ def gurultu_ekle(id_, yol, guc, olcek, faz=None):
 
 # ================================================================== malzeme
 def _img(yol, renk=True):
+    """Doku yükle. Dosya diskte yoksa çökmez: uyarı basar, rapora yazar ve 64x64 düz yedek doku üretir
+    (adında 'nor' geçen → nötr normal [0.5, 0.5, 1.0] Non-Color; diğerleri → taş/toprak tonu)."""
     yol = str(yol).split("#")[0]
+    if not os.path.exists(yol):
+        ad = os.path.basename(yol)
+        normal = "nor" in ad.lower()
+        renk_d = [0.5, 0.5, 1.0, 1.0] if normal else [0.52, 0.50, 0.47, 1.0]
+        mesaj = f"doku dosyası yok: {yol} → 64x64 yedek doku ({'normal' if normal else 'taş/toprak tonu'})"
+        print(f"UYARI: {mesaj}", flush=True)
+        RAPOR.setdefault("uyarilar", []).append(mesaj)
+        RAPOR.setdefault("eksik_dokular", []).append(yol)
+        yedek_ad = f"yedek_{'nor' if normal else 'renk'}_{ad}"
+        im = bpy.data.images.get(yedek_ad)
+        if im is None:
+            im = bpy.data.images.new(yedek_ad, width=64, height=64, alpha=True)
+            im.generated_type = "BLANK"
+            im.generated_color = renk_d
+            im.pixels.foreach_set(renk_d * (64 * 64))
+        im.colorspace_settings.name = "Non-Color" if (normal or not renk) else "sRGB"
+        return im
     im = bpy.data.images.load(yol, check_existing=True)
     if not renk:
         im.colorspace_settings.name = "Non-Color"
