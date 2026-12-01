@@ -10,9 +10,12 @@
   sağlayıcıdır.
 - Hata sınıfları ve davranışlar:
   - `model_bulunamadi` (404): tekrar yok, sıradaki modele geçilir.
-  - `kota` (429): tekrar YOK, diğer modeller denenmez; `GeminiKotaHatasi` ile kontrollü durulur.
+  - `kota` (429): varsayılan tekrar YOK. Faz-77b üretim profili (`URETIM_TEKRAR_PROFILI`): dakika başı sınırda en
+    çok 3 tekrar (5 → 10 → 20 sn ya da Retry-After, tavan 30 sn) AYNI modelde. Günlük kota (yanıtta "PerDay") ya da
+    tekrarlar biterse diğer modeller denenmez, `GeminiKotaHatasi` ile kontrollü durulur.
   - `yetki` (401/403): durulur.
-  - `asiri_yuk` (503): `Retry-After` başlığı varsa ona uyulur, yoksa 15 sn, sonra 30 sn beklenip AYNI model yeniden
+  - `asiri_yuk` (503): `Retry-After` başlığı varsa ona uyulur, yoksa 15 sn, sonra 30 sn (Faz-77b üretim profili:
+    üstel 4 → 8 → 16 sn, tek bekleme tavanı 30 sn) beklenip AYNI model yeniden
     denenir. Bekleme sırası `beklemeler_503` ile verilir. Bekleme süre bütçesini aşacaksa beklenmez, durulur.
   - Faz-57 tek atışlık 503 yedeği: birincil model 503 bütçesini (15 → 30 sn) tükettiğinde, YAPILANDIRILMIŞ model
     sırasında (`MODELLER` / `GEMINI_MODELLER`) ondan sonra gelen, ondan farklı ve 404 vermemiş ilk Flash modele BİR KEZ
@@ -107,6 +110,11 @@ def _urllib_tasiyici(url: str, govde: bytes, basliklar: dict, zaman: float) -> t
 
 BEKLEMELER_503 = (15.0, 30.0)
 BEKLEMELER_503_YEDEK = (15.0,)
+# Faz-77b üretim profili (otonom_uret.gemini): geçici hatalarda kontrollü üstel geri çekilme — en çok 3 tekrar,
+# dakikalarca boş bekleme yok. Sınıf varsayılanları (yukarıdaki eski değerler) diğer çağıranlar için değişmez.
+URETIM_TEKRAR_PROFILI = {"en_cok_tekrar": 3, "beklemeler_503": (4.0, 8.0, 16.0), "beklemeler_503_yedek": (8.0,),
+                         "beklemeler_429": (5.0, 10.0, 20.0), "bekleme_tavani": 30.0}
+_GUNLUK_KOTA = re.compile(r"per\s*day|perday|daily", re.I)
 ZAMAN_ASIMI_YUK = 40.0          # 503 bağlamındaki istekler için kısa zaman aşımı (30–45 sn arasında olmalı)
 YEDEK_REZERV_SN = 60.0          # süre bütçesinden yedek modele ayrılan pay (bütçenin %40'ını aşmaz)
 RETRY_AFTER_TAVANI = 120.0
@@ -138,7 +146,8 @@ class GeminiLLMProvider(LLMProvider):
                  en_az_aralik: float = 0.0, anahtar: str | None = None, anahtar_kaynagi: str = "GEMINI_API_KEY",
                  beklemeler_503: tuple = BEKLEMELER_503, yedek_503: bool = True,
                  beklemeler_503_yedek: tuple = BEKLEMELER_503_YEDEK, zaman_asimi_yuk: float = ZAMAN_ASIMI_YUK,
-                 yedek_rezerv_sn: float | None = None):
+                 yedek_rezerv_sn: float | None = None, beklemeler_429: tuple = (),
+                 bekleme_tavani: float | None = None):
         """zaman_asimi: istek başına en çok bekleme (sn). dusunme_butcesi: thinking token sınırı (None → gönderilmez;
         model desteklemiyorsa 400 sonrası o model için kendiliğinden kapatılır). sure_butcesi: bu sağlayıcının bütün
         çağrıları için toplam duvar saati sınırı (aşılırsa GercekUretimHatasi; asılı kalma yok). en_az_aralik: iki istek
@@ -148,6 +157,8 @@ class GeminiLLMProvider(LLMProvider):
             raise GercekUretimHatasi(f"{anahtar_kaynagi} tanımlı değil: gerçek üretim yapılamaz (mock'a geçilmez)", "anahtar_yok")
         self.__anahtar = anahtar.strip()
         self.anahtar_kaynagi = anahtar_kaynagi   # yalnızca AD (değer değil) raporlanabilir
+        self.beklemeler_429 = tuple(beklemeler_429)   # Faz-77b: boş = 429'da tekrar yok (eski davranış)
+        self.bekleme_tavani = bekleme_tavani          # Faz-77b: tek geçici bekleme üst sınırı (None = yalnız Retry-After tavanı)
         self.hatalar: list[dict] = []
         self.kota_doldu = False   # ilk 429'dan sonra (paralel parçalar dahil) yeni istek GÖNDERİLMEZ
         self.beklemeler_503 = tuple(float(x) for x in beklemeler_503)   # testte (0, 0) verilebilir
@@ -256,7 +267,7 @@ class GeminiLLMProvider(LLMProvider):
             model = kuyruk.pop(0)
             yedek_mi = self.yedek_gecisi is not None and model == self.yedek_gecisi["kime"]
             beklemeler = self.beklemeler_503_yedek if yedek_mi else self.beklemeler_503
-            tekrar, yuk_tekrar = 0, 0
+            tekrar, yuk_tekrar, kota_tekrar = 0, 0, 0
             gecis = None   # aşırı yük bütçesi bitince yedek model adı
 
             def _yuk_bitti(neden: str):
@@ -375,7 +386,22 @@ class GeminiLLMProvider(LLMProvider):
                     self._bulunamayan.add(model)
                 ozet = self._maskele(re.sub(r"\s+", " ", metin))[:400]
                 sorunlar.append(f"{model}: {son_sinif} HTTP {kod} {ozet}")
-                if son_sinif == "kota":   # agresif tekrar YOK; diğer modelleri de zorlamadan kontrollü dur
+                if son_sinif == "kota" and kota_tekrar < len(self.beklemeler_429) and not _GUNLUK_KOTA.search(metin):
+                    # Faz-77b: dakika başı sınır (429) — en çok 3 kez üstel bekleyip AYNI model; günlük kota anında durur
+                    ra = retry_after_sn(yanit_basliklari)
+                    bekle = min(self.bekleme_tavani or RETRY_AFTER_TAVANI,
+                                ra if ra is not None else self.beklemeler_429[kota_tekrar])
+                    kalan = self._kalan()
+                    if kalan is None or bekle < kalan - 1:
+                        kota_tekrar += 1
+                        with self._kilit:
+                            self.tekrar_kaydi.append({"etiket": etiket, "model": model, "tekrar": kota_tekrar,
+                                                      "bekleme_sn": bekle, "kaynak": "429"})
+                        self._log(f"↻ {etiket} model={model} 429 dakika sınırı: {bekle:.0f} sn bekleniyor, "
+                                  f"tekrar {kota_tekrar}/{len(self.beklemeler_429)}")
+                        self.uyku(bekle)
+                        continue
+                if son_sinif == "kota":   # tekrarlar bitti / günlük kota: diğer modelleri zorlamadan kontrollü dur
                     self.kota_doldu = True
                     self._log(f"■ {etiket} model={model} KOTA (429): üretim durduruluyor, tekrar denenmeyecek")
                     self._dur(f"Gemini kotası aşıldı (HTTP 429, model={model}); tekrar denenmedi, üretim durduruldu "
@@ -392,6 +418,8 @@ class GeminiLLMProvider(LLMProvider):
                         break
                     ra = retry_after_sn(yanit_basliklari)
                     bekle = ra if ra is not None else beklemeler[yuk_tekrar]
+                    if self.bekleme_tavani:
+                        bekle = min(self.bekleme_tavani, bekle)
                     kalan = self._kalan()
                     rez = self._rezerv(model)
                     if kalan is not None and bekle >= kalan - rez - 1:

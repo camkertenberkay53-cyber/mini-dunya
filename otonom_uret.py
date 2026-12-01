@@ -54,6 +54,7 @@ IZINLI = ("CC0-1.0", "PD-Old", "PD-Art")            # atıf istemeyen
 EN_AZ_GORSEL = {"shorts": 3, "uzun": 12}         # Faz-62d: render'a geçmeden indirilmiş + kullanılmış benzersiz görsel
 MODLAR = {"shorts": ("shorts",), "uzun": ("uzun",), "her_ikisi": ("shorts", "uzun")}
 HEDEF_KARISIM = {"harita": 0.3, "gorsel25d": 0.35, "3d": 0.35}   # Faz-64: Shorts 3D çeşitlilik eşiği ≥4 3D çekim ister
+HEDEF_KARISIM_SAHNE3D = {"harita": 0.1, "gorsel25d": 0.3, "3d": 0.6}   # Faz-77b: 45 sn'de ≥25 sn 3D
 PLAN_YENIDEN_DENEME = 2   # Faz-64: Shorts planı tekrar/çeşitlilik kapısına takılırsa senaryo hatalar geri beslenerek
 EN_COK_GORSEL = 12
 # Faz-62c uzun belgesel
@@ -196,9 +197,10 @@ def havuz_kur(konu: str) -> dict:
 # ------------------------------------------------------------------ Gemini yardımcıları
 
 def gemini(anahtar: str, sure_butcesi: float):
-    from motor.orkestrasyon.gemini import GeminiLLMProvider
-    return GeminiLLMProvider(zaman_asimi=90.0, en_cok_tekrar=1, sure_butcesi=sure_butcesi, ilerleme=log,
-                             en_az_aralik=1.0, anahtar=anahtar, anahtar_kaynagi="GEMINI_API_KEY")
+    from motor.orkestrasyon.gemini import URETIM_TEKRAR_PROFILI, GeminiLLMProvider
+    # Faz-77b: 503/429/zaman aşımında en çok 3 tekrar, üstel geri çekilme (4→8→16 sn; 429: 5→10→20 sn; tavan 30 sn)
+    return GeminiLLMProvider(zaman_asimi=90.0, sure_butcesi=sure_butcesi, ilerleme=log, en_az_aralik=1.0,
+                             anahtar=anahtar, anahtar_kaynagi="GEMINI_API_KEY", **URETIM_TEKRAR_PROFILI)
 
 
 def json_ayikla(ham: str):
@@ -647,7 +649,7 @@ def gorsel_kurallari(konu: dict, gorseller: list[dict], motor: str = "blender3d"
         return sinematik_kurallari(konu, gorseller, ara)
     evreler = (konu.get("harita") or {}).get("evreler") or []
     satir = ["GÖRSEL TÜR KURALLARI (zorunlu): niyet.tur yalnızca '3d', 'harita' ya da 'gorsel25d' olabilir."]
-    hedef = ", ".join(f"{t} ≈%{int(v * 100)}" for t, v in HEDEF_KARISIM.items())
+    hedef = ", ".join(f"{t} ≈%{int(v * 100)}" for t, v in (HEDEF_KARISIM_SAHNE3D if sahne3d_modu() else HEDEF_KARISIM).items())
     satir.append(f"Hedef karışım (cümle sayısına göre): {hedef}. Aynı tür üç cümleden fazla art arda gelmesin.")
     if evreler:
         satir.append("harita niyeti: {\"tur\": \"harita\", \"evre\": <evre kimliği>, \"metin\": <BENZERSİZ harita başlığı>, "
@@ -663,6 +665,13 @@ def gorsel_kurallari(konu: dict, gorseller: list[dict], motor: str = "blender3d"
                      + "; ".join(f"{g['gorsel_id']} = {g['aciklama']}" for g in gorseller))
     else:
         satir.append("Kullanılabilir tarihî görsel yok: 'gorsel25d' niyeti KULLANMA.")
+    if sahne3d_modu():   # Faz-77b: eski oyuncu kütüphanesi yok → 3D sahneler sahne3d set/aksiyon/mekân/kamera ile
+        satir.append(sahne3d_kurali(konu))
+        a, b = konu["hedef_sure_sn"]
+        satir.append(f"SÜRE: ölçülen seslendirme toplamı {a}–{b} sn olmalı; 10–11 cümle, cümle başına 10–14 kelime "
+                     f"(kanca hariç); '3d' cümleleri 12–16 kelime olsun ki 3D toplamı en az {EN_AZ_3D_SN:.0f} sn tutsun.")
+        satir.append(kanca_kurali())
+        return "\n".join(satir)
     satir.append("3d niyeti yukarıdaki rol/eylem/arazi kurallarına uyar; belirli kişiler temsilî karakterle gösterilir.")
     satir.append(ROL_KURALI)
     kat = rol_katalogu(konu)
@@ -677,6 +686,38 @@ def gorsel_kurallari(konu: dict, gorseller: list[dict], motor: str = "blender3d"
                  f"(kanca hariç).")
     satir.append(kanca_kurali())
     return "\n".join(satir)
+
+
+# ------------------------------------------------------------------ Faz-77b sahne3d planlama modu
+EN_AZ_3D_SN = 25.0              # 45 sn Shorts'ta en az 25 sn gerçek 3D (sahne3d) görüntü
+SAHNE3D_SAHNE = (3, 5)          # Shorts: 3–5 ayrı 3D sahne (her sahne: set + aksiyon + mekân + kamera + hareket)
+
+
+def sahne3d_modu() -> bool:
+    from motor.sahne3d import yonlendirme
+    return yonlendirme.plan_modu()["mod"] == "sahne3d"
+
+
+def sahne3d_kurali(konu: dict) -> str:
+    from motor.sahne3d import yonlendirme
+    from motor.uretim import veri
+    kat = yonlendirme.katalog()
+    kam = veri.kural("kamera")["cekimler"]
+    a, b = SAHNE3D_SAHNE
+    return "\n".join([
+        f"3D SAHNE (zorunlu): '3d' niyeti Blender 3D sahne yönetmeniyle çekilir. Senaryoda {a}–{b} AYRI 3D sahne "
+        f"kur (sahne kimliği 'A','B','C'…); her sahne en az bir '3d' cümlesi, toplam en az {_shorts_3d_esik()[0]} '3d' "
+        f"cümle; '3d' cümlelerinin seslendirme toplamı en az {EN_AZ_3D_SN:.0f} sn (videonun yarısından fazlası 3D).",
+        "3d niyeti biçimi: {\"tur\": \"3d\", \"mesafe\": \"orta\"|\"uzak\", \"aciklama\": <aksiyonun görsel tarifi>, "
+        "\"sahne3d\": {\"sahne\": \"A\", \"set\": <set>, \"aksiyon\": <aksiyon>, \"mekan\": <kısa mekân tarifi>, "
+        "\"kamera\": <kamera türü>, \"hareket\": <kısa hareket tarifi>}}. 'roller' YAZMA (oyuncu kütüphanesi yok).",
+        "Setler ve aksiyonları (YALNIZ bunlar): " + "; ".join(
+            f"{s} = {v['aciklama']} [aksiyon: {', '.join(v['aksiyonlar']) or '-'}]" for s, v in kat.items()),
+        "Kamera türleri (mesafe → tür): " + "; ".join(
+            f"{k} ({'/'.join(m for m in x['mesafeler'] if m != 'yakin')}, {x['hareket']})" for k, x in kam.items()
+            if set(x["mesafeler"]) - {"yakin"}),
+        "3D ÇEŞİTLİLİK: 3D cümlelerde 'mesafe' hem 'orta' hem 'uzak' olsun; ardışık 3D cümleler farklı kamera türü ve "
+        "hareketi kullansın; aynı sahne (set+aksiyon) en çok iki cümlede. Fotoğraf (gorsel25d) 3D sayılmaz."])
 
 
 # Faz-64c: rolsüz 3D niyeti planda oyuncusuz (kamerasız) çekime dönüşür; senaryo kapısında yakalanır.
@@ -1065,8 +1106,12 @@ def senaryo_denetle(s: dict, ara: dict, konu: dict, gorseller: list[dict], olc=N
         if h:
             return h
         return _sure_ve_anlati(s, konu, olc, sinematik=True)
-    h += rol_hatalari(s)
-    h += oyuncu_hatalari(s, konu)   # Faz-64e: rol adı dolu ama planlayıcı kuramıyorsa plan aşamasına geçmez
+    s3 = sahne3d_modu()
+    if s3:   # Faz-77b: oyuncu kütüphanesi yok → rol/oyuncu yerine sahne3d set/aksiyon/sahne kapısı
+        h += sahne3d_hatalari(s, konu)
+    else:
+        h += rol_hatalari(s)
+        h += oyuncu_hatalari(s, konu)   # Faz-64e: rol adı dolu ama planlayıcı kuramıyorsa plan aşamasına geçmez
     h += [x for x in gorsel_kapisi(s.get("format") or "shorts", gorseller, s) if "indirildi" not in x]
     en_az_3d, en_az_mesafe = _shorts_3d_esik()
     mesafeler = {c["niyet"].get("mesafe", "orta") for c in s["cumleler"] if c["niyet"]["tur"] == "3d"}
@@ -1085,10 +1130,47 @@ def senaryo_denetle(s: dict, ara: dict, konu: dict, gorseller: list[dict], olc=N
     from motor.uretim import sahne_bolucu   # planla ile aynı ölçüm: ölçülen seslendirme + duraklamalar
     sureler = (olc or seslendirme.olc)(s["cumleler"])
     uc_d = sum(1 for t in sahne_bolucu.cekimlere_bol(s, sahne_bolucu.zaman_cizelgesi(s, sureler)) if t["niyet"]["tur"] == "3d")
+    if s3:
+        sn3 = uc_d_suresi(s, sureler)
+        if sn3 + 1e-6 < EN_AZ_3D_SN:
+            return [f"3D görüntü toplamı {sn3:.1f} sn; Shorts en az {EN_AZ_3D_SN:.0f} sn 3D ister (fotoğraf/harita "
+                    "sayılmaz): bir 2.5D/harita cümlesini '3d' sahneye çevir ya da 3D cümleleri biraz uzat" + SILME_YASAGI]
     if uc_d < en_az_3d:
         return [f"{uc_d} 3D çekim; Shorts çeşitlilik kapısı (en az {en_az_3d} farklı kamera hareketi) için en az {en_az_3d} "
                 "3D çekim gerekli: 3D cümle ekle (farklı mesafe ve eylemle)" + SILME_YASAGI]
     return []
+
+
+def uc_d_suresi(s: dict, sureler: dict) -> float:
+    """Faz-77b: ölçülen seslendirme zaman çizelgesinde niyeti '3d' olan cümlelerin görüntü süresi toplamı (sn)."""
+    from motor.uretim import sahne_bolucu
+    tur = {c["id"]: c["niyet"]["tur"] for c in s["cumleler"]}
+    return round(sum(z["goruntu_son_sn"] - z["goruntu_bas_sn"] for z in sahne_bolucu.zaman_cizelgesi(s, sureler)
+                     if tur.get(z["cumle"]) == "3d"), 3)
+
+
+def sahne3d_hatalari(s: dict, konu: dict) -> list[str]:
+    """Faz-77b: '3d' cümlelerinin sahne3d karşılığı (set/aksiyon, metinden ya da konudan çözülebilir) ve 3–5 ayrı sahne.
+    Yalnız niyet türü '3d' olan cümleler sayılır (fotoğraf/2.5D 3D yerine geçmez)."""
+    from motor.sahne3d import yonlendirme
+    konu_metni = " ".join(str(konu.get(x, "")) for x in ("baslik", "kimlik", "aciklama"))
+    h, sahneler = [], []
+    for c in s["cumleler"]:
+        n = c["niyet"]
+        if n["tur"] != "3d":
+            continue
+        set_, ak, e = yonlendirme.niyet_cozumu(n, c.get("metin", ""), konu_metni)
+        h += [f"{c['id']}: {x}" for x in e]
+        if set_:
+            sahneler.append((n.get("sahne3d") or {}).get("sahne") or f"{set_}/{ak or c['id']}")
+    a, b = SAHNE3D_SAHNE
+    farkli = len(dict.fromkeys(sahneler))
+    if farkli < a:
+        h.append(f"{farkli} ayrı 3D sahne; Shorts {a}–{b} ayrı 3D sahne ister (her sahneye ayrı 'sahne3d.sahne' kimliği, "
+                 "set/aksiyon ve kamera ver)" + SILME_YASAGI)
+    elif farkli > b:
+        h.append(f"{farkli} ayrı 3D sahne; Shorts en çok {b} (bazı 3D cümleleri aynı sahne kimliğinde birleştir)")
+    return h
 
 
 def _sure_ve_anlati(s: dict, konu: dict, olc=None, sinematik: bool = False) -> list[str]:
@@ -1839,7 +1921,13 @@ def planla(konu: str, mod: str, is_kok: Path, anahtar: str | None, parca_sayisi:
         sablon = profil = None
     log("arastirma", f"şablon {sablon.name if sablon else 'yok (dinamik profil kurulacak)'}; araştırma havuzu "
                      f"kuruluyor (biçimler: {', '.join(bicimler)})")
-    havuz = (havuz_fn or havuz_kur)(konu)
+    devam = Devam(is_kok, konu, mod, gorsel_motoru)   # Faz-77b: kaldığı yerden devam
+    havuz = devam.oku("havuz")
+    if havuz is not None:
+        log("arastirma", f"önceki koşunun araştırma havuzu kullanılıyor ({len(havuz.get('kayitlar', []))} kayıt; "
+                         "yeniden indirilmedi)")
+    else:
+        havuz = devam.yaz("havuz", (havuz_fn or havuz_kur)(konu))
     if sablon is None:
         sablon, profil = dinamik_sablon(konu, havuz, is_kok, bicimler, gorsel_motoru)
     uzun_var = "uzun" in bicimler
@@ -1891,15 +1979,29 @@ def planla(konu: str, mod: str, is_kok: Path, anahtar: str | None, parca_sayisi:
     else:
         sahneler = [c["iddia"] for c in ara_tam["kartlar"][:10]]
     if not sinematik:
-        try:
-            sorgular = json_ayikla(g.tamamla(gorsel_sorgu_istemi(konu, ara_tam, adet, sahneler), "gorsel_sorgu", {}))
-        except Exception as e:   # noqa: BLE001 — görsel önerisi alınamazsa 2.5D'siz devam edilir (raporlanır)
-            if getattr(e, "sinif", None) == "kota":
-                raise UretimHatasi("gemini", f"kota (429): {e}", 4) from e
-            log("gorsel", f"görsel sorgusu alınamadı ({type(e).__name__}); 2.5D çekimsiz devam")
-            sorgular = []
-        gorsel_on = konu_kur(sablon, konu, bicimler[0])["kimlik"].rsplit("-oto", 1)[0] + "-oto"
-        gorseller = gorselleri_topla(gorsel_on, sorgular if isinstance(sorgular, list) else [], topla=topla, en_cok=adet)
+        onceki_g = devam.oku("gorseller")
+        if onceki_g and gorseller_gecerli(onceki_g):   # Faz-77b: aynı görseller yeniden aranmaz/indirilmez
+            gorseller, sorgular = onceki_g, devam.oku("gorsel_sorgulari") or []
+            log("gorsel", f"önceki koşunun {len(gorseller)} doğrulanmış görseli kullanılıyor (yeniden indirilmedi)")
+        else:
+            try:
+                sorgular = json_ayikla(g.tamamla(gorsel_sorgu_istemi(konu, ara_tam, adet, sahneler), "gorsel_sorgu", {}))
+            except Exception as e:   # noqa: BLE001 — görsel önerisi alınamazsa yerel şablon sorguları ya da 2.5D'siz
+                yedek_s = yedek_gorsel_sorgulari(sablon)
+                if yedek_s and _yedeklenebilir(e):   # Faz-77b: Gemini geçici hatası üretimi düşürmez
+                    log("gorsel", f"görsel sorgusu Gemini'den alınamadı ({getattr(e, 'sinif', type(e).__name__)}); "
+                                  f"yerel şablonun {len(yedek_s)} sorgusu kullanılıyor")
+                    sorgular = yedek_s
+                elif getattr(e, "sinif", None) == "kota":
+                    raise UretimHatasi("gemini", f"kota (429): {e}", 4) from e
+                else:
+                    log("gorsel", f"görsel sorgusu alınamadı ({type(e).__name__}); 2.5D çekimsiz devam")
+                    sorgular = []
+            gorsel_on = konu_kur(sablon, konu, bicimler[0])["kimlik"].rsplit("-oto", 1)[0] + "-oto"
+            gorseller = gorselleri_topla(gorsel_on, sorgular if isinstance(sorgular, list) else [], topla=topla, en_cok=adet)
+            if gorseller:
+                devam.yaz("gorsel_sorgulari", sorgular if isinstance(sorgular, list) else [])
+                devam.yaz("gorseller", gorseller)
         eksik = [x for b in bicimler for x in gorsel_kapisi(b, gorseller)]
         if eksik:   # Faz-62d: yeterli benzersiz görsel yoksa senaryo/render'a hiç geçilmez
             raise UretimHatasi("gorsel", "; ".join(eksik) + f" — {len(sorgular) if isinstance(sorgular, list) else 0} "
@@ -1940,10 +2042,20 @@ def planla(konu: str, mod: str, is_kok: Path, anahtar: str | None, parca_sayisi:
                         sen, gecmis = uzun_senaryo_uret(g, k, ara, gorseller, [] if sinematik else _sablon_katalog(sablon),
                                                         olc=olc, taslak=taslak, **({"tolerans": True} if sinematik else {}))
                         gecmis = taslak_gecmis + gecmis
-                    else:
+                    elif sinematik:
                         sen, gecmis = senaryo_uret(g, k, ara, gorseller, olc=olc, ilk_hatalar=plan_hatalari,
                                                    onceki=sen if plan_hatalari else None,   # Faz-66b
-                                                   **({"motor": gorsel_motoru} if sinematik else {}))
+                                                   motor=gorsel_motoru)
+                    else:   # Faz-77b: başarılı senaryo yeniden üretilmez; Gemini düşerse yerel şablon (aynı kapılar)
+                        onceki_s = devam.oku(f"senaryo_{bicim}") if not plan_hatalari else None
+                        if onceki_s and onceki_s.get("gorseller") == [x["gorsel_id"] for x in gorseller]:
+                            sen, ara = onceki_s["senaryo"], onceki_s["arastirma"]
+                            gecmis = [{"kaynak": "devam", "not": "önceki koşuda plan kapısından geçmiş senaryo"}]
+                            log("senaryo", "önceki koşuda plan kapısından geçmiş senaryo kullanılıyor (Gemini çağrılmadı)")
+                        else:
+                            sen, gecmis, ara = senaryo_veya_yedek(g, k, ara, gorseller, sablon, olc=olc,
+                                                                 ilk_hatalar=plan_hatalari,
+                                                                 onceki=sen if plan_hatalari else None)
                     if sinematik:   # Faz-68: doğrulanmış birincil kaynak alıntıları kart çekimine; sonra kamera
                         sen, kart_gorselleri = alinti_kartlari(sen, ara, k, bicim)
                         gorseller = taban + kart_gorselleri
@@ -1979,7 +2091,11 @@ def planla(konu: str, mod: str, is_kok: Path, anahtar: str | None, parca_sayisi:
                 ri["plan"] = {"gecti": p["gecti"], "toplam_sure_sn": p.get("toplam_sure_sn"),
                               "hatalar": {a_: b_ for a_, b_ in p["hatalar"].items() if b_}}
                 if p["gecti"]:
+                    if not sinematik and bicim == "shorts":
+                        devam.yaz(f"senaryo_{bicim}", {"senaryo": sen, "arastirma": ara,
+                                                       "gorseller": [x["gorsel_id"] for x in gorseller]})
                     break
+                devam.sil(f"senaryo_{bicim}")
                 yeniden = set(ri["plan"]["hatalar"]) <= {"plan_denetimi", "cesitlilik", "uyum"}
                 if bicim != "shorts" or not yeniden or tur_no == PLAN_YENIDEN_DENEME:
                     raise UretimHatasi("plan", f"{bicim} çekim planı kapıdan geçmedi: {ri['plan']['hatalar']}")
@@ -2028,6 +2144,122 @@ def planla(konu: str, mod: str, is_kok: Path, anahtar: str | None, parca_sayisi:
         (Path(i["is"]) / "uretim_ayari.json").write_text(json.dumps({"gorsel_motoru": gorsel_motoru,
                                                                      "planlama_sn": r["sure_sn"]}, ensure_ascii=False))
     return r
+
+
+# ------------------------------------------------------------------ Faz-77b: yerel şablon senaryo + kaldığı yerden devam
+
+YEDEK_SENARYO = "yedek_senaryo_shorts.json"
+DEVAM_DIZINI = "_devam"
+
+
+def yedek_gorsel_sorgulari(sablon: Path | None) -> list[dict]:
+    p = Path(sablon) / YEDEK_SENARYO if sablon else None
+    return list(json.loads(p.read_text()).get("gorsel_sorgulari") or []) if p and p.exists() else []
+
+
+def yedek_senaryo(sablon: Path | None, k: dict, gorseller: list[dict]) -> tuple[dict, dict] | None:
+    """(senaryo, araştırma) — pilotun yerel şablon senaryosu ve DOĞRULANMIŞ kartları; yoksa None. '@n' görsel yuvaları
+    bu koşuda indirilmiş n. görselle doldurulur (görsel yetmezse None: uydurma yok)."""
+    p = Path(sablon) / YEDEK_SENARYO if sablon else None
+    if not p or not p.exists() or not (Path(sablon) / "arastirma.json").exists():
+        return None
+    sen = json.loads(p.read_text())["senaryo"]
+    yuvalar = sorted({(c["niyet"].get("gorsel25d") or {}).get("gorsel_id") for c in sen["cumleler"]
+                      if c["niyet"]["tur"] == "gorsel25d"} - {None})
+    if len(gorseller) < len(yuvalar):
+        return None
+    esle = {y: gorseller[i] for i, y in enumerate(yuvalar)}
+    for c in sen["cumleler"]:
+        n = c["niyet"]
+        if n["tur"] == "gorsel25d":
+            g = esle[n["gorsel25d"]["gorsel_id"]]
+            n["gorsel25d"]["gorsel_id"] = g["gorsel_id"]
+            n["aciklama"] = str(g.get("aciklama") or g["gorsel_id"])
+    ara = json.loads((Path(sablon) / "arastirma.json").read_text())
+    sen["konu"] = ara["konu"] = k["kimlik"]
+    return sen, ara
+
+
+def _yedeklenebilir(e: Exception) -> bool:
+    """Gemini geçici/kota/süre hatası ya da senaryo kapısı tükenmesi → yerel şablona geçilebilir. Bütçe kilidi,
+    anahtar/yetki hatası ve görsel/plan hataları geçilmez (dürüst durur)."""
+    if type(e).__name__ == "ButceKilidiAsildi":
+        return False
+    if isinstance(e, UretimHatasi):
+        return e.asama in ("senaryo", "gemini")
+    return getattr(e, "sinif", None) not in ("yetki", "anahtar_yok")
+
+
+def senaryo_veya_yedek(g, k: dict, ara: dict, gorseller: list[dict], sablon: Path | None, olc=None, **kw):
+    """(senaryo, geçmiş, araştırma). Gemini senaryosu; Gemini geçici hatada ya da kapı tükendiğinde yerel şablon
+    senaryo AYNI kapıdan (senaryo_denetle) geçerse o kullanılır ve raporlanır; geçmezse dürüst hata."""
+    try:
+        sen, gecmis = senaryo_uret(g, k, ara, gorseller, olc=olc, **kw)
+        return sen, gecmis, ara
+    except Exception as e:   # noqa: BLE001 — sınıfına göre ya yerel şablon ya da aynen yükselir
+        if not _yedeklenebilir(e):
+            raise
+        neden = f"{getattr(e, 'sinif', None) or getattr(e, 'asama', None) or type(e).__name__}: {str(e)[:160]}"
+        y = yedek_senaryo(sablon, k, gorseller)
+        if y is None:
+            log("senaryo", f"Gemini senaryosu alınamadı ({neden}); bu konu için yerel şablon senaryo yok")
+            raise
+        sen, ara_y = y
+        h = senaryo_denetle(sen, ara_y, k, gorseller, olc=olc)
+        if h:
+            raise UretimHatasi("senaryo", f"Gemini senaryosu alınamadı ({neden}); yerel şablon senaryo da kapıdan "
+                                          f"geçmedi: {'; '.join(h[:4])}") from e
+        log("senaryo", f"Gemini senaryosu alınamadı ({neden}) → yerel şablon senaryo kullanıldı ({YEDEK_SENARYO}; "
+                       "aynı kapılardan geçti)")
+        return sen, [{"kaynak": "yerel_sablon", "neden": neden}], ara_y
+
+
+class Devam:
+    """Faz-77b: planlama yarıda kalırsa baştan başlamamak için <iş kökü>/_devam/ önbelleği — araştırma havuzu, görsel
+    sorguları/indirilen görseller ve başarılı (plan kapısından geçmiş) senaryo. Anahtar: konu + mod + görsel motoru
+    + 3D planlama modu; değişirse önbellek yok sayılır. MINI_DUNYA_DEVAM=0 kapatır."""
+
+    def __init__(self, is_kok: Path, konu: str, mod: str, gorsel_motoru: str):
+        from motor.sahne3d import yonlendirme
+        self.kok = Path(is_kok) / DEVAM_DIZINI
+        self.acik = os.environ.get("MINI_DUNYA_DEVAM", "1") != "0"
+        self.anahtar = {"konu": konu, "mod": mod, "gorsel_motoru": gorsel_motoru,
+                        "plan_3d": yonlendirme.plan_modu()["mod"]}
+        a = self.kok / "anahtar.json"
+        if self.acik and a.exists() and json.loads(a.read_text()) != self.anahtar:
+            shutil.rmtree(self.kok, ignore_errors=True)
+        if self.acik:
+            self.kok.mkdir(parents=True, exist_ok=True)
+            a.write_text(json.dumps(self.anahtar, ensure_ascii=False))
+
+    def oku(self, ad: str):
+        p = self.kok / f"{ad}.json"
+        if not self.acik or not p.exists():
+            return None
+        try:
+            return json.loads(p.read_text())
+        except (OSError, json.JSONDecodeError):
+            return None
+
+    def yaz(self, ad: str, v):
+        if self.acik:
+            t = self.kok / f".{ad}.tmp"
+            t.write_text(json.dumps(v, ensure_ascii=False, indent=1))
+            t.replace(self.kok / f"{ad}.json")
+        return v
+
+    def sil(self, ad: str):
+        (self.kok / f"{ad}.json").unlink(missing_ok=True)
+
+
+def gorseller_gecerli(gorseller: list[dict]) -> bool:
+    from motor.varlik import tarihi_gorsel
+    try:
+        for g in gorseller:
+            tarihi_gorsel.dogrulanmis_dosya(g["gorsel_id"])
+    except Exception:   # noqa: BLE001 — dosya/lisans kaydı yoksa önbellek geçersiz
+        return False
+    return bool(gorseller)
 
 
 def uretim_hatti_planla(is_: Path) -> dict:

@@ -441,6 +441,31 @@
         "maxItems": 4
        }
       }
+     },
+     "sahne3d": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "Faz-77b: sahne3d (Blender) 3D sahnesi: set, zamanlı aksiyon, sahne kimliği, mekân, kamera, hareket.",
+      "properties": {
+       "set": {
+        "type": "string"
+       },
+       "aksiyon": {
+        "type": "string"
+       },
+       "sahne": {
+        "type": "string"
+       },
+       "mekan": {
+        "type": "string"
+       },
+       "kamera": {
+        "type": "string"
+       },
+       "hareket": {
+        "type": "string"
+       }
+      }
      }
     }
    }

@@ -68,6 +68,17 @@ def denetle(senaryo: dict, plan: dict, denetim: dict) -> tuple[list[str], list[d
                 # varsayılanla doldurulmaz, kontrollü hata (KeyError değil); plan_denetim de 'kamera'/'ortam' yok der
                 ekle(f"{c['id']} 3D çekim kuruldu", False, "kamera/ortam yok (niyette oyuncuya dönüşen rol yok)")
                 continue
+            if c.get("sahne3d"):   # Faz-77b: sahne3d çekimi — oyuncu yok; set/aksiyon ve kamera planı denetlenir
+                ekle(f"{c['id']} sahne3d seti", bool(c["sahne3d"].get("set")), str(c["sahne3d"].get("set")))
+                if n.get("mesafe"):
+                    beklenen = n["mesafe"] if n["mesafe"] in ("orta", "uzak") else "orta"
+                    ekle(f"{c['id']} mesafe '{n['mesafe']}'", c["kamera"].get("plan") == beklenen,
+                         f"kamera planı {c['kamera'].get('plan')}")
+                istenen = (n.get("sahne3d") or {}).get("aksiyon")
+                if istenen:
+                    ekle(f"{c['id']} aksiyon '{istenen}'", c["sahne3d"].get("aksiyon") == istenen,
+                         f"planlanan {c['sahne3d'].get('aksiyon')}")
+                continue
             olc = denetim["cekimler"].get(c["id"], {}).get("olcum", {})
             kad = olc.get("karakter", {})
             gorunen = [c["karakterler"][int(i)] for i, x in kad.items() if x["gorunur"]]
