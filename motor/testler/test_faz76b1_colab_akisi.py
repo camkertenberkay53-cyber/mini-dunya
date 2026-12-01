@@ -25,6 +25,7 @@ def test_notebook_uc_adim_ve_sozdizimi():
 def test_hazirla_tekrar_calistirilabilir_ve_asama_hatasi():
     h = KOD[0]
     assert 'os.path.isdir(f"{KOK}/.git")' in h and "git clone" not in h.replace('"clone"', "")  # var ise günceller
+    assert '+refs/heads/{DAL}:refs/remotes/origin/{DAL}' in h                          # tek dallı klonda dal değişimi
     assert "class AsamaHatasi" in h and "[Blender kurulumu]" in h and "[varlık indirme]" in h
     assert "if mevcut:" in h                                                            # Blender bir kez indirilir
     assert "if eksik:" in h                                                             # pip yalnız eksikse
