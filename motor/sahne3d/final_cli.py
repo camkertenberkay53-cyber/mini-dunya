@@ -79,6 +79,40 @@ def kismi_video(kare_dizini: Path, hedef: Path, fps: int = 24, en_az: int = 24) 
     return hedef
 
 
+def cpu_onizleme(set_adi: str, kok: Path, sure: float = 2.0, limit_sn: int = 30) -> dict:
+    """Faz-76B.2: GPU YOK → tek Blender çalıştırması, 'cpu_onizleme' profili (Workbench, 240x426, zaman
+    çizelgesinde her 4. kare = 12 gerçek kare / 2 sn; ağır öğeler kapalı). EEVEE/Cycles denenmez, motor
+    geçişi yok. limit_sn aşılırsa süreç durdurulur ve ölçülen performans (kare/sn) raporlanır."""
+    import time
+    cikti = kok / f"{set_adi}_cpu_onizleme"
+    _log(f"▶ GPU yok → CPU önizleme: {set_adi}, {sure:g} sn, 240x426, Workbench, sınır {limit_sn} sn")
+    t0 = time.time()
+    ozet = {"set": set_adi, "gpu": {"var": False}, "kip": "cpu_onizleme", "motor": "BLENDER_WORKBENCH",
+            "video": None, "durum": "HATA", "adimlar": []}
+    try:
+        r = render_blender.calistir(set_adi, "cpu_onizleme", cikti=cikti, test_modu=False, sure_sn=sure,
+                                    zaman_asimi=limit_sn)
+    except subprocess.TimeoutExpired:
+        gecen = time.time() - t0
+        kd = cikti / "kareler"
+        n = len(list(kd.glob("kare_*.png"))) if kd.exists() else 0
+        toplam = len(range(1, int(round(sure * 24)) + 1, 4))
+        neden = (f"{limit_sn} sn içinde {n}/{toplam} kare render edildi" +
+                 (f" (kare başı ~{(gecen - 5) / n:.1f} sn; tahmini toplam ~{5 + (gecen - 5) / n * toplam:.0f} sn)"
+                  if n else " — Blender sahne kurulumu/ilk kare bu sürede bitmedi (CPU çok yavaş ya da takıldı)"))
+        ozet["hata"] = {"asama": "zaman_asimi", "son_satirlar": [neden]}
+        return ozet
+    ozet["adimlar"].append({"adim": "cpu_onizleme", "durum": r["durum"], "asama": r.get("asama"),
+                            "sure": r.get("sure"), "qa": (r.get("qa") or {}).get("hatalar")})
+    if r["durum"] in ("TAMAM", "QA_RED") and r.get("video") and Path(r["video"]).exists():
+        ozet.update(durum="TAMAM", video=r["video"], qa=(r.get("qa") or {}).get("hatalar") or [],
+                    sure_sn=round(time.time() - t0, 1), kare=len(r["kareler"]))
+    else:
+        ozet["hata"] = {"asama": r.get("asama") or r["durum"],
+                        "son_satirlar": r.get("son_satirlar") or r.get("hatalar") or []}
+    return ozet
+
+
 def _calistir(set_adi, profil, motor, kok_cikti, **k) -> dict:
     """Tek Blender çalıştırması. Zaman aşımında: render edilmiş ≥1 sn kare varsa kısmi MP4 (durum KISMI)."""
     try:
@@ -199,7 +233,10 @@ def main(argv=None) -> int:
     g = a.add_mutually_exclusive_group(required=True)
     g.add_argument("--set", choices=list(kurallar.ayar()["setler"]))
     g.add_argument("--hepsi", action="store_true", help="tüm setleri sırayla (yalnız --mod final)")
-    a.add_argument("--mod", choices=["otomatik", "hizli", "final"], default="otomatik")
+    a.add_argument("--mod", choices=["otomatik", "hizli", "cpu", "final"], default="otomatik",
+                   help="otomatik: GPU varsa hızlı video (+final denemesi), GPU yoksa doğrudan CPU önizleme")
+    a.add_argument("--cpu-sure", type=float, default=2.0, help="CPU önizleme süresi (sn; 2 sn = 12 gerçek kare)")
+    a.add_argument("--cpu-zaman-asimi", type=int, default=30, help="CPU önizleme işlem sınırı (sn)")
     a.add_argument("--sure", type=float, default=15.0, help="hedef video süresi (sn)")
     a.add_argument("--hizli-sure", type=float, default=4.0,
                    help="otomatik kipte ilk doğrulama videosunun süresi (en az ~4 sn: kurgu kuralı ≥ 2 çekim ister)")
@@ -219,9 +256,17 @@ def main(argv=None) -> int:
     kok = Path(x.cikti) if x.cikti else ayar.ONBELLEK / "sahne3d"
     os.environ.setdefault("MINI_DUNYA_ILERLEME", "1")   # uzun render'da her 30 sn ilerleme satırı
     gpu = gpu_var()
+    ozet = None
     _log(f"GPU: {gpu.get('ad') or 'yok'} | Blender: {os.environ.get('MINI_DUNYA_BLENDER') or 'bpy modülü'}")
-    if x.mod in ("otomatik", "hizli") and x.set:
-        if x.mod == "otomatik":
+    if x.mod == "cpu" or (x.mod in ("otomatik", "hizli") and x.set and not gpu["var"] and x.motor == "otomatik"):
+        if not x.set:
+            a.error("--mod cpu yalnız --set ile")
+        # Faz-76B.2: GPU en başta yoksa uzun EEVEE/Cycles denemeleri YOK → doğrudan CPU önizleme
+        ozet = cpu_onizleme(x.set, kok, x.cpu_sure, x.cpu_zaman_asimi)
+    if x.mod in ("otomatik", "hizli", "cpu") and x.set:
+        if ozet is not None:
+            pass
+        elif x.mod == "otomatik":
             ozet = otomatik(x.set, x.sure, min(x.hizli_sure, x.sure), x.butce_dk, kok, x.motor, gpu,
                             test_zaman_asimi=x.test_zaman_asimi)
         else:

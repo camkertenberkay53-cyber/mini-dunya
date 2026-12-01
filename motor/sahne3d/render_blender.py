@@ -145,9 +145,10 @@ def calistir(set_adi: str, profil: str = "onizleme", kare: int | None = None, ci
     if kh:
         return {"durum": "REDDEDİLDİ", "asama": "kalabalik", "hatalar": kh}
     plan = onizleme.profil_plani(profil, sure_sn)
-    tam = profil in onizleme.TAM_HAREKET   # final / hizli: her kare
+    tam = profil in onizleme.TAM_HAREKET   # final / hizli / cpu_onizleme: zaman çizelgesi boyunca gerçek kareler
+    adim = int(p.get("kare_adimi") or 1)   # cpu_onizleme: her N. kare (efektif fps = fps / N)
     if tam and not kare:
-        kareler = list(range(1, tarif["olaylar"]["toplam_kare"] + 1))
+        kareler = list(range(1, tarif["olaylar"]["toplam_kare"] + 1, adim))
     elif tam:   # Faz-76F: final DOĞRULAMA (tam final sahne kurulumu + yalnız birkaç anahtar kare)
         kareler = yonetmen.anahtar_kareler(tarif, kare)
     else:
@@ -184,7 +185,8 @@ def calistir(set_adi: str, profil: str = "onizleme", kare: int | None = None, ci
                 "atmosfer": tarif["cesitlilik"]["profil"], "hatalar": h, "rapor": str(rapor_yolu),
                 "sure": {"blender_sn": blender_sn, "kurulum_sn": rapor.get("kurulum_sn")}}
     tahmini = None if tam else round(p["derleme_sn"] + len(kareler) * p["kare_sn_olcum"], 1)
-    video = cikti / {"final": "final.mp4", "hizli": "hizli.mp4"}.get(profil, "animatik.mp4")
+    video = cikti / {"final": "final.mp4", "hizli": "hizli.mp4", "cpu_onizleme": "onizleme_cpu.mp4"}.get(
+        profil, "animatik.mp4")
     if tam and kare:   # Faz-76B.1: süre ölçüm sondası (birkaç anahtar kare) — video birleştirilmez
         video = None
     else:
@@ -246,7 +248,12 @@ def birlestir(d: Path, kareler: list[int], tarif: dict, profil: str, video: Path
     """onizleme: anahtar kareler gerçek zaman konumlarında tutulur, aralar ffmpeg 'framerate' ile çapraz geçiş
     (24 fps animatik). final: kare dizisi 24 fps."""
     fps = int(tarif["fps"])
-    if profil in onizleme.TAM_HAREKET:
+    adim = int(p.get("kare_adimi") or 1)
+    if profil in onizleme.TAM_HAREKET and adim > 1:   # seyrek gerçek kareler: fps/adım hızında, çıkış fps (tekrarla)
+        komut = ["ffmpeg", "-y", "-loglevel", "error", "-framerate", f"{fps}/{adim}", "-pattern_type", "glob",
+                 "-i", str(d / "kare_*.png"), "-r", str(fps), "-t", f"{tarif['sure_sn']:.3f}", "-c:v", "libx264",
+                 "-crf", "20", "-preset", "veryfast", "-pix_fmt", "yuv420p", str(video)]
+    elif profil in onizleme.TAM_HAREKET:
         komut = ["ffmpeg", "-y", "-loglevel", "error", "-framerate", str(fps), "-i", str(d / "kare_%04d.png"),
                  "-c:v", "libx264", "-crf", "16", "-preset", "medium", "-pix_fmt", "yuv420p", str(video)]
     else:
@@ -269,7 +276,7 @@ def birlestir(d: Path, kareler: list[int], tarif: dict, profil: str, video: Path
 def main(argv=None):
     a = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     a.add_argument("set", choices=list(kurallar.ayar()["setler"]))
-    a.add_argument("--profil", default="onizleme", choices=["onizleme", "hizli", "final"])
+    a.add_argument("--profil", default="onizleme", choices=["onizleme", "cpu_onizleme", "hizli", "final"])
     a.add_argument("--kare", type=int, default=None, help="önizleme anahtar kare sayısı (varsayılan: profil planı)")
     a.add_argument("--sure", type=float, default=6.0)
     a.add_argument("--aksiyon", default=None)

@@ -193,6 +193,24 @@ profiller:
     golge_isini: 1
     hareket_bulanikligi: false
     isin_izleme: false
+  cpu_onizleme:       # Faz-76B.2: GPU YOK — ultra-hızlı doğrulama (≤ 30 sn toplam): 2.5 sn sahne zaman çizelgesi 24 fps,
+                      # her 4. kare gerçek render (15 kare, efektif 6 fps; video 24 fps), 240x426, Workbench; ağır öğeler
+                      # (yeşillik parçacıkları, hacim sisi, kalabalık, yağış, kumaş simülasyonu) kapalı. Görsel kalite
+                      # değil: motorun gerçekten hareketli 3D sahne ürettiğinin kanıtı (slayt/pan-zoom değil).
+    motor: BLENDER_WORKBENCH
+    cozunurluk: [240, 426]
+    fps: 24
+    kare_adimi: 4
+    ornek: 1
+    cycles_ornek: 2
+    hacim_karo: 16
+    hacim_ornek: 4
+    hacim_golge: false
+    golge_olcek: 0.25
+    golge_isini: 1
+    hareket_bulanikligi: false
+    isin_izleme: false
+    hafif: true
   final:              # GPU / Colab: tam 24 fps akıcı render, motion blur, tam hacimsel ışık
     motor: BLENDER_EEVEE
     cozunurluk: [1080, 1920]

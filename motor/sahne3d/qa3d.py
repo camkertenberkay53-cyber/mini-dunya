@@ -34,7 +34,10 @@ def on_denetim(tarif: dict, profil: str, kok=None, test_modu: bool = False) -> l
         if c["no"] > 1 and k["kamera_yonetmeni"]["match_on_action"] and not c["match_on_action"]:
             h.append(f"çekim {c['no']}: match-on-action kesmesi yok")
     cs = tarif["cekimler"]
-    if len(cs) < 2:
+    # Faz-76B.2: GPU'suz ultra-hızlı doğrulama (2–3 sn) kurgu ritmi için çok kısa — yalnız o profilde atlanır
+    if onizleme.profil(profil).get("hafif"):
+        pass
+    elif len(cs) < 2:
         h.append("tek çekim: geniş → aksiyon içi geçiş yok")
     else:
         if cs[0]["tur"] != "genis" or cs[1]["tur"] != "omuz_ustu":
@@ -125,7 +128,8 @@ def son_denetim(rapor: dict, kare_dizini: Path, video: Path | None, profil: str,
             h.append(f"{c['ad']}: lens {c['lens_mm']} mm")
         if not c["dof"] or c["f_stop"] > aw["alan_derinligi"]["f_stop_en_cok"]:
             h.append(f"{c['ad']}: DOF kapalı ya da f/{c['f_stop']}")
-    if len(rapor.get("markerlar", [])) < 2:
+    hafif = bool(p.get("hafif"))   # Faz-76B.2: cpu_onizleme'de bilerek kapalı öğeler hata sayılmaz
+    if len(rapor.get("markerlar", [])) < 2 and not hafif:
         h.append("kamera kesmesi (marker) yok")
     isk = aw["isik"]["ters_isik_en_az_aci_derece"]
     kd = aw["kadraj"]
@@ -141,12 +145,12 @@ def son_denetim(rapor: dict, kare_dizini: Path, video: Path | None, profil: str,
         if f["lens_mm"] < aw["lens"]["en_az_mm"]:
             h.append(f"kare {f['kare']}: lens {f['lens_mm']} mm")
     d = rapor.get("dunya") or {}
-    if not ((d.get("hacim") or {}).get("yogunluk") or (rapor.get("hacim_kutusu") or {}).get("yogunluk")):
+    if not ((d.get("hacim") or {}).get("yogunluk") or (rapor.get("hacim_kutusu") or {}).get("yogunluk")) and not hafif:
         h.append("hacimsel sis/atmosfer yok")
     if not rapor.get("ruzgar"):
         h.append("rüzgâr kuvvet alanı yok")
     deniz = tarif["set"] == "deniz_savasi"
-    if not rapor.get("kumas") and not deniz:
+    if not rapor.get("kumas") and not deniz and not hafif:
         h.append("rüzgârda kumaş (sancak/perde) yok")
     adlar = " ".join(x["ad"] for x in rapor.get("parcacik", []))
     if not deniz and "toz" not in adlar:
