@@ -1,43 +1,46 @@
-# assets/3d_library — Sahne Yönetmeni yerel 3D varlık deposu (Faz-76A/76B)
+# assets/3d_library — Sahne Yönetmeni yerel 3D varlık deposu (Faz-76A/76B/76E)
 
 Bu depo **harici, gerçekçi** varlıklar içindir. İnsan ve at Python ile geometrik olarak çizilmez
 (`motor/sahne3d/varlik_deposu.py` reddeder). **Faz-76B (kullanıcı kararı): lisans türü denetimi yok** — klasöre konan
 her geçerli `.glb` / `.gltf` / `.fbx` (/ `.blend`) rig'li model ve albedo+normal+roughness PBR doku seti doğrudan
 kabul edilir (`lisans` alanı yalnız bilgi amaçlı tutulabilir).
 
-## Hızlı başlangıç
+## Faz-76E — fotogerçekçi dünya (güncel düzen)
 
 ```bash
-python3 scripts/otomatik_varlik_indir.py            # Poly Haven 2K PBR (6 coğrafya rolü) + tarihî CC0 GLB paketi (Faz-76C)
-python3 -m motor.sahne3d.varlik_ekle ~/İndirilenler/sovalye.glb --kategori insan   # elle indirilen modeli ekle
-python3 -m motor.sahne3d.render_blender acik_arazi --kare 6                         # önizleme animatiği
+python3 scripts/otomatik_varlik_indir.py        # gerçekçi modeller + 2K PBR (displacement); zaten var olanı indirmez
+python3 scripts/yerel_varlik_tara.py            # ~/Downloads, ~/İndirilenler, assets/ içindeki .glb'leri kategorilere kopyala
+python3 -m motor.sahne3d.varlik_ekle benim_kadirgam.glb deniz_gemi   # tek dosya ekle
+python3 -m motor.sahne3d.render_blender deniz_savasi --kare 6        # önizleme
 ```
 
-Bulut ortamında Poly Haven API'si kapalı olduğundan bu PR'daki dokular depodaki Poly Haven önbelleğinden (1K)
-geldi; kendi makinende betik 2K sürümleri API'den indirir. `indirme_raporu.json` her adımın kaynağını yazar.
+**Elle eklemek için kayıt gerekmez:** bir `.glb`/`.gltf`/`.fbx` dosyasını aşağıdaki klasörlerden birine bırakman
+yeter; motor dosya adından rolünü bulur (ör. `deniz_gemi/kadirga.glb` → gemi, `silah_kusatma/bronz_cannon.glb` → top,
+`mimari/topkapi_palace.glb` → saray) ve 1 birim = 1 m, taban Z=0, standart yön, Shade Smooth + PBR denetimiyle sahneye alır.
 
-## Klasörler
+| Klasör | Roller (dosya adından) | Not |
+| --- | --- | --- |
+| `karakterler/` | insan (komutan, şövalye, piyade, denizci) | rig + yürü/koş/dur animasyonu zorunlu |
+| `hayvanlar/` | at (horse/at/beygir…), hayvan | rig'siz gerçekçi at kabul: kayıtta `"oto_rig": "dortayakli"` → otomatik iskelet + dörtnala |
+| `mimari/` | saray, sur, kule, kapı, otağ, yapı | çok dosyalı `.gltf` kendi alt klasöründe |
+| `deniz_gemi/` | gemi | uzun eksen otomatik +Y |
+| `silah_kusatma/` | top, mancınık, kılıç, kalkan, mızrak, sancak, miğfer, silah | — |
+| `doga/` | ağaç, çalı, çimen, kaya, bitki | arazide parçacıkla dağıtılır (eğim/koridor yoğunluğu) |
+| `dokular_pbr/` | 9 rol: bozkır toprağı, ıslak çamur, kar, çöl kumu, kale taşı, koyu ahşap, çimen örtüsü, kaya yüzeyi, mermer | albedo + normal + roughness (+ displacement) |
+| `hdri/`, `animasyon/`, `yerel/` | — | `yerel/`: depoya girmeyen kişisel dosyalar |
 
-| Klasör | İçerik | Biçim | Zorunlu |
-| --- | --- | --- | --- |
-| `insan/` | rig'li insan modelleri (asker, komutan, saray halkı) | `.glb` / `.blend` | iskelet (mixamo/ubc/rigify/…) |
-| `at/` | rig'li at modelleri | `.glb` / `.blend` | iskelet + yürüyüş/dörtnala animasyonu |
-| `animasyon/` | iskelete bağlı hareketler (yürü, koş, dörtnala, mancınık kur) | `.glb` / `.fbx` | hangi iskelete ait olduğu |
-| `silah_ekipman/` | kılıç, mızrak, kalkan, miğfer | `.glb` | PBR malzeme |
-| `yapi/`, `yapi_ic/`, `mobilya/` | sur, kule, kapı; salon, sütun, taht | `.glb` / `.blend` | PBR malzeme |
-| `kusatma_aleti/` | mancınık, koçbaşı | `.glb` / `.blend` | eklem/rig (atış animasyonu için) |
-| `sancak_kumas/` | sancak, perde, çadır kumaşı | `.blend` (kumaş simülasyonu) | — |
-| `dogal/` | kaya, ağaç, ot, çalı | `.glb` | PBR + LOD |
-| `dokular_pbr/` | zemin, taş, ahşap, deri, metal | `.png` / `.jpg` (2K–4K) | **albedo + normal + roughness** (+ ao/displacement) |
-| `hdri/` | gök ve aydınlatma ortamları | `.exr` / `.hdr` (2K–4K) | — |
-| `yerel/` | **depoya girmeyen** dosyalar (ör. kullanıcının kendi Mixamo indirmesi) | — | yalnız kaydı depoda |
+**Önizleme / final ayrımı:** kayıtta `"stilize": true` olan (Quaternius/Kenney low-poly) modeller yalnız önizlemede
+yedek olarak kullanılır. **Final modunda** stilize model ve kodla çizilmiş ilkel yer tutucu (kutu/silindir) yasaktır;
+eksik rol (ör. gerçekçi `insan`, `gemi`, `mizrak`) render başlamadan açık hata verir.
+
+Eski klasörler (`insan/`, `at/`, `yapi/`, `silah_ekipman/`, `dogal/` …) ilk çalıştırmada otomatik taşınır.
 
 ## Kayıt (`kayit.json`)
 
-Her dosya bir kayıtla girer:
+Kayıt isteğe bağlıdır (klasördeki dosya kendiliğinden tanınır); ek bilgi vermek için:
 
 ```json
-{"id": "insan-asker-01", "kategori": "insan", "dosya": "insan/asker_01.glb",
+{"id": "karakterler-asker_01", "kategori": "karakterler", "dosya": "karakterler/asker_01.glb",
  "kaynak_url": "https://…", "lisans": "CC0-1.0", "kaynak_turu": "tarama", "iskelet": "mixamo",
  "donem": "evrensel", "poligon": 48000, "sha256": "…"}
 ```

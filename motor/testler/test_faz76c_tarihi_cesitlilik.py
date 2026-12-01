@@ -27,18 +27,21 @@ def _indirici():
 
 # ------------------------------------------------------------------ 1. tarihî varlık paketi + indirici
 def test_indirici_tarihi_liste_ve_cografya_dokulari():
+    """Faz-76E: indirici yalnız gerçekçi (stilize/low-poly olmayan) kaynakları bağlar; kategoriler yeni düzende."""
     m = _indirici()
     ids = {x[1] for x in m.MODELLER}
     assert not ids & {"soldier_threejs", "xbot_threejs", "cesium_man", "horse_threejs"}       # modern/köşeli yok
+    assert not any("quaternius" in i or "kenney" in i for i in ids)                         # stilize yok
     kat = {}
-    for k, i, url, _ in m.MODELLER:
+    for k, i, url, _, ek in m.MODELLER:
+        assert k in vd.KATEGORILER
         kat.setdefault(k, []).append(i)
-        assert url.startswith("https://raw.githubusercontent.com/")
-    assert len(kat["insan"]) >= 3 and any("sovalye" in i for i in kat["insan"]) and len(kat["at"]) >= 2
-    assert {"kilic_quaternius", "mizrak_quaternius"} <= set(kat["silah_ekipman"]) and \
-        any("kalkan" in i for i in kat["silah_ekipman"])
-    assert any("sur" in i or "kule" in i for i in kat["yapi"]) and any("otag" in i for i in kat["yapi"])
-    assert set(m.DOKULAR) == {"bozkir_topragi", "islak_camur", "kar", "col_kumu", "kale_tasi", "koyu_ahsap"}
+        assert url.startswith(("https://media.githubusercontent.com/", "https://raw.githubusercontent.com/"))
+        assert not ek.get("stilize")
+    assert "at_gercekci" in kat["hayvanlar"] and any("saray" in i for i in kat["mimari"])
+    assert {"agac_karli_cam", "agac_palmiye", "cimen_obegi"} <= set(kat["doga"])
+    assert set(m.DOKULAR) == {"bozkir_topragi", "islak_camur", "kar", "col_kumu", "kale_tasi", "koyu_ahsap",
+                              "cimen_ortusu", "kaya_yuzeyi", "mermer"}
     assert set(m.YEREL_YEDEK) == set(m.DOKULAR)
 
 
@@ -52,7 +55,7 @@ def test_indirici_agsiz_yerel_onbellek_ve_durust_red(tmp_path, monkeypatch):
     for rol in ("bozkir_topragi", "col_kumu", "kale_tasi", "koyu_ahsap"):
         assert r[rol]["durum"] == "EKLENDI" and r[rol]["kaynak"] == "yerel_onbellek"
         assert (tmp_path / "dokular_pbr" / rol).is_dir()                       # rol adıyla kayıt
-    for rol in ("kar", "islak_camur"):                                         # sahte doku yok: açık RED
+    for rol in ("kar", "islak_camur", "mermer"):                               # sahte doku yok: açık RED
         assert r[rol]["durum"] == "RED" and "ulaşılamadı" in r[rol]["hatalar"][0]
 
 
@@ -72,15 +75,15 @@ def test_eskiyi_temizle(tmp_path):
 def test_kutuphane_tarihi_ve_gecerli():
     assert vd.depo_denetle(dosya_kontrol=True) == []
     v = {x["id"]: x for x in vd.tara()}
-    assert not any(k in v for k in ("insan-soldier_threejs", "insan-xbot_threejs", "insan-cesium_man", "at-horse_threejs"))
-    s = v["insan-sovalye_quaternius"]
-    assert s["iskelet"] and any("Walking" in a for a in s["animasyonlar"])
-    for at in ("at-at_quaternius", "at-beyaz_at_quaternius"):
+    assert not any(k.endswith(("soldier_threejs", "xbot_threejs", "cesium_man", "horse_threejs")) for k in v)
+    s = v["karakterler-sovalye_quaternius"]   # Faz-76E: kategorize klasörler
+    assert s["iskelet"] and any("Walking" in a for a in s["animasyonlar"]) and s["stilize"]   # önizleme yedeği
+    for at in ("hayvanlar-at_quaternius", "hayvanlar-beyaz_at_quaternius"):
         assert v[at]["iskelet"] and any("Gallop" in a for a in v[at]["animasyonlar"])   # rig'li, dörtnala
-    assert sum(1 for x in v.values() if x["kategori"] == "insan") >= 4
-    assert sum(1 for x in v.values() if x["kategori"] == "silah_ekipman") >= 4
+    assert sum(1 for x in v.values() if x["rol"] == "insan") >= 4
+    assert sum(1 for x in v.values() if x["kategori"] == "silah_kusatma") >= 4
     assert {"dokular_pbr-bozkir_topragi", "dokular_pbr-col_kumu", "dokular_pbr-kale_tasi", "dokular_pbr-koyu_ahsap"} <= set(v)
-    assert (vd.KOK / "yapi" / "Textures" / "colormap.png").exists()                 # otağın dış dokusu
+    assert (vd.KOK / "mimari" / "Textures" / "colormap.png").exists()               # otağın dış dokusu
 
 
 # ------------------------------------------------------------------ 2. çeşitlilik motoru
@@ -271,11 +274,17 @@ def test_gercek_tarihi_varliklarla_kis_seferi_onizlemesi(tmp_path):
     assert rp["atmosfer_profili"]["profil"] == "kis_seferi" and rp["yagis"] == "kar"
     assert rp["zemin_donusum"]["tur"] == "kar_ortusu"
     g = rp["cesitlilik_golgelendirici"]
-    assert g["at_tuyu"] >= 2 and g["kumas"] >= 3 and g["zirh"] >= 1
+    assert g["at_tuyu"] >= 1 and g["kumas"] >= 3 and g["zirh"] >= 1   # Faz-76E: gerçekçi at tek tüy malzemesi olabilir
     assert rp["ekipman"]["takilan"] >= 3 and rp["animasyon_aktarimi"]                   # mızrak/kalkan + aktarım
     assert all(c["kaynak_turu"] != "test_proxy" for c in rp["karakterler"])
-    assert {c["id"] for c in rp["karakterler"] if c["kategori"] == "at"} == {"at-at_quaternius", "at-beyaz_at_quaternius"}
-    # Faz-76D: key + rim ışığı, yumuşatma, binicide orantılı kafa
+    # Faz-76E: gerçekçi at varsa yalnız o kullanılır (stilize atlarla karışık sürü yok); oto rig + eyere oturan binici
+    atlar = [c for c in rp["karakterler"] if c["kategori"] == "at"]
+    if (vd.KOK / "hayvanlar" / "at_gercekci.glb").exists():
+        assert {c["id"] for c in atlar} == {"hayvanlar-at_gercekci"} and atlar[0]["oto_rig"]
+    else:
+        assert {c["id"] for c in atlar} == {"hayvanlar-at_quaternius", "hayvanlar-beyaz_at_quaternius"}
+    # Faz-76D: key + rim ışığı, yumuşatma
     assert rp["isik_duzeni"]["anahtar"]["enerji"] > 0 and rp["isik_duzeni"]["kenar"]["enerji"] > 0
     assert rp["yumusatma"] and all(n >= 1 for n in rp["yumusatma"].values())
-    assert 0.55 <= rp["binici_kafa_olcegi"]["insan-sovalye_quaternius"] < 1.0
+    assert "binici_kafa_olcegi" not in rp                                              # Faz-76E: 0.63 yaması kalktı
+    assert rp["binici_eyer"] and all(abs(b["fark_m"]) <= 0.15 for b in rp["binici_eyer"])  # binici eyerde

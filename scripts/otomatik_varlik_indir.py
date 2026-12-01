@@ -1,102 +1,119 @@
-#!/usr/bin/env python3
-"""Faz-76B/76C — Sahne Yönetmeni varlıklarını OTOMATİK indirir (tarayıcı / giriş yok).
+"""Faz-76E — Sahne Yönetmeni için GERÇEKÇİ varlıkları otomatik indirir (tarayıcı / giriş yok, lisans filtresi yok).
 
-    python scripts/otomatik_varlik_indir.py            # her şey
+    python scripts/otomatik_varlik_indir.py            # her şey (var olanlar atlanır)
     python scripts/otomatik_varlik_indir.py --doku     # yalnız PBR dokular
-    python scripts/otomatik_varlik_indir.py --model    # yalnız GLB modeller
+    python scripts/otomatik_varlik_indir.py --model    # yalnız modeller
+    python scripts/otomatik_varlik_indir.py --stilize-sil   # eski low-poly/stilize dosyaları diskten de sil
 
-1) PBR dokular — Poly Haven doğrudan dosya API'si (api.polyhaven.com/files/<id>, dosyalar dl.polyhaven.org), 2K JPG.
-   Faz-76C coğrafya rolleri: bozkir_topragi, islak_camur, kar, col_kumu, kale_tasi, koyu_ahsap. Her set:
-   albedo (Diffuse), normal (nor_gl), roughness (Rough) → assets/3d_library/dokular_pbr/<rol>/. Aday kimlikler
-   sırayla denenir; olmazsa varlık listesi anahtar kelimeyle aranır. Poly Haven'a ulaşılamazsa depodaki önbellek
-   kopyası (motor/varlik/cc0/polyhaven, 1K) denenir ve kayda 'kaynak: yerel_onbellek' yazılır; önbellekte de
-   karşılığı olmayan rol (ör. kar, ıslak çamur) RED olarak raporlanır (sahte doku yok).
-2) Modeller — açık (CC0), doğrudan indirilebilir GLB'ler (GitHub raw): Quaternius paketleri (rig'li Orta Çağ şövalyesi,
-   maceracı, köylü-asker, kral; rig'li at ×2; kılıç/mızrak/kalkan/miğfer; sur-kule-kapı ve kule mimarisi), Kenney
-   Survival Kit çadırı (otağ). Ortaçağ kapı/kale modülleri depodaki Poly Haven glTF'lerinden kopyalanır.
-   Faz-76C: modern Soldier/Xbot/CesiumMan ve köşeli three.js Horse kütüphaneden çıkarıldı (--eskiyi-temizle).
-Her adım kayit.json'a işlenir (motor.sahne3d.varlik_ekle ile aynı denetim). Yalnız standart kütüphane + depo kodu."""
+1) PBR dokular (2K: albedo + normal + roughness + displacement) — sırayla:
+   Poly Haven doğrudan dosya API'si (api.polyhaven.com/files/<id>; aday kimlikler, yoksa anahtar kelime araması) →
+   AmbientCG doğrudan zip API'si (ambientcg.com/api/v2 + /get?file=…_2K-JPG.zip) → depodaki Poly Haven önbelleği (1K).
+   Roller: bozkir_topragi, islak_camur, kar, col_kumu, kale_tasi, koyu_ahsap, cimen_ortusu, kaya_yuzeyi, mermer.
+2) Gerçekçi modeller (doğrudan HTTP):
+   * Microsoft 3D kitaplığı modelleri (ir-engine-assets-basic, Git LFS): fotogerçekçi at (35k üçgen, 2K doku;
+     iskeletsiz → motor 'oto_rig: dortayakli' ile otomatik iskelet + dörtnala), meşe / köknar / karlı çam / çam /
+     palmiye ağaçları, çimen öbeği.
+   * Khronos glTF-Sample-Assets: Sponza (mermer sütunlu, kemerli saray avlusu; çok dosyalı glTF).
+   * Poly Haven model API'si (çalışma anında anahtar kelimeyle): kaya, çalı, çimen, ağaç, top, kılıç, kalkan, gemi…
+     Ağa ulaşılırsa en çok indirilenlerden rol başına 2 model.
+   Gerçekçi TARİHÎ asker/denizci/komutan için girişsiz doğrudan HTTP veren açık bir kaynak bulunamadı: betik bunu
+   açıkça yazar; elle indirilen .glb/.fbx (ör. Sketchfab, Mixamo, CGTrader) assets/3d_library/karakterler/ altına
+   konunca motor otomatik tanır (scripts/yerel_varlik_tara.py İndirilenler klasörünü de tarar).
+3) Var olan dosyalar yeniden indirilmez (ZATEN_VAR). Eksik/indirilemeyen her şey UYARI basar; varsayılan çıkış 0
+   (Colab akışı durmaz), --kati ile 1. Rapor: assets/3d_library/indirme_raporu.json."""
 from __future__ import annotations
 
 import argparse
+import io
 import json
+import re
 import shutil
 import sys
 import tempfile
 import time
+import urllib.parse
 import urllib.request
+import zipfile
 from pathlib import Path
 
 KOK = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(KOK))
 
-from motor.sahne3d import varlik_deposu as vd  # noqa: E402
-from motor.sahne3d import varlik_ekle  # noqa: E402
+from motor.sahne3d import varlik_deposu as vd, varlik_ekle  # noqa: E402
 
-UA = {"User-Agent": "mini-dunya-varlik-indirici/1.0"}
+UA = {"User-Agent": "mini-dunya-varlik-indirici/2.0"}
 PH_API = "https://api.polyhaven.com"
-DOKULAR = {   # coğrafya rolü → aday Poly Haven kimlikleri (sırayla) + arama anahtarı
-    "bozkir_topragi": (["dry_ground_01", "dry_ground_rocks", "aerial_grass_rock", "sparse_grass"], "dry"),
-    "islak_camur": (["brown_mud_leaves_01", "brown_mud_02", "brown_mud_rocks_01", "muddy_ground_01"], "mud"),
-    "kar": (["snow_02", "snow_03", "snow_field_aerial", "snow_01"], "snow"),
-    "col_kumu": (["aerial_beach_01", "sand_01", "coast_sand_01", "red_sand"], "sand"),
-    "kale_tasi": (["castle_brick_07", "castle_wall_slates", "defense_wall", "medieval_wall_01"], "castle"),
-    "koyu_ahsap": (["dark_wood", "wood_planks_dark", "medieval_wood", "rough_wood"], "wood"),
+ACG_API = "https://ambientcg.com/api/v2/full_json"
+GH = "https://raw.githubusercontent.com"
+LFS = "https://media.githubusercontent.com/media"
+IR = f"{LFS}/ir-engine/ir-engine-assets-basic/main/assets"            # Microsoft 3D kitaplığı modelleri (LFS)
+KH = f"{GH}/KhronosGroup/glTF-Sample-Assets/main/Models"
+
+DOKULAR = {   # rol → (Poly Haven adayları, PH anahtar kelimesi, AmbientCG arama sözcüğü)
+    "bozkir_topragi": (["dry_ground_01", "dry_ground_rocks", "aerial_grass_rock", "sparse_grass"], "dry", "ground dry"),
+    "islak_camur": (["brown_mud_leaves_01", "brown_mud_02", "brown_mud_rocks_01", "muddy_ground_01"], "mud", "mud"),
+    "kar": (["snow_02", "snow_03", "snow_field_aerial", "snow_01"], "snow", "snow"),
+    "col_kumu": (["aerial_beach_01", "sand_01", "coast_sand_01", "red_sand"], "sand", "sand"),
+    "kale_tasi": (["castle_brick_07", "castle_wall_slates", "defense_wall", "medieval_wall_01"], "castle", "castle wall"),
+    "koyu_ahsap": (["dark_wood", "wood_planks_dark", "medieval_wood", "rough_wood"], "wood", "planks"),
+    "cimen_ortusu": (["forest_ground_04", "aerial_grass_rock", "grass_path_2", "sparse_grass"], "grass", "grass"),
+    "kaya_yuzeyi": (["rock_face", "rocky_terrain_02", "aerial_rocks_02", "cliff_side"], "rock", "rock"),
+    "mermer": (["marble_01", "white_marble_03", "marble_tiles"], "marble", "marble"),
 }
-# Poly Haven'a ulaşılamazsa depodaki önbellekten denenecek (yalnız tam albedo+normal+roughness/arm seti olanlar);
-# önbellekte karşılığı olmayan rol (kar, ıslak çamur) boş: RED raporlanır, yönetmen gölgelendiriciyle (kar örtüsü,
-# ıslaklık) temel zemini dönüştürür ve bunu rapora yazar.
 YEREL_YEDEK = {"bozkir_topragi": ["sparse_grass", "rocky_terrain_02"], "islak_camur": [], "kar": [],
                "col_kumu": ["coast_sand_01"], "kale_tasi": ["castle_brick_07", "castle_wall_slates"],
-               "koyu_ahsap": ["medieval_wood", "rough_wood"]}
-PH_HARITA = {"albedo": ("Diffuse", "diff"), "normal": ("nor_gl",), "roughness": ("Rough", "rough")}
+               "koyu_ahsap": ["medieval_wood", "rough_wood"], "cimen_ortusu": ["sparse_grass"],
+               "kaya_yuzeyi": ["rocky_terrain_02", "aerial_rocks_02"], "mermer": []}
+PH_HARITA = {"albedo": ("Diffuse", "diff"), "normal": ("nor_gl",), "roughness": ("Rough", "rough"),
+             "displacement": ("Displacement", "disp")}
+DOSYA_ADI = {"albedo": "diff", "normal": "nor_gl", "roughness": "rough", "displacement": "disp"}
+ACG_HARITA = {"albedo": "_Color", "normal": "_NormalGL", "roughness": "_Roughness", "displacement": "_Displacement"}
 YEREL_PH = [KOK / "motor/varlik/cc0/polyhaven", KOK / "motor/varlik/polyhaven"]
-GH = "https://raw.githubusercontent.com"
-QT = f"{GH}/trebeljahr/quaternius-showcase/main/public/glb"   # Quaternius (CC0-1.0; LICENSES.md)
-KN = f"{GH}/sobaya-0141/Seedance_Madogiwa/main/04_GAME_ASSETS/models3d/kenney/survival-kit"   # Kenney (CC0)
-MODELLER = [   # (kategori, id, url, not)
-    ("insan", "sovalye_quaternius", f"{QT}/single_knight_pack/KnightCharacter.glb",
-     "rig'li zırhlı Orta Çağ şövalyesi (piyade) — Quaternius Knight Pack, CC0"),
-    ("insan", "maceraci_quaternius", f"{QT}/modular_men/Adventurer.glb",
-     "rig'li pelerinli/kapüşonlu savaşçı — Quaternius Ultimate Modular Men, CC0"),
-    ("insan", "koylu_asker_quaternius", f"{QT}/modular_men/Farmer.glb",
-     "rig'li köylü (sefer piyadesi/levy) — Quaternius Ultimate Modular Men, CC0"),
-    ("insan", "kral_quaternius", f"{QT}/modular_men/King.glb",
-     "rig'li hükümdar (saray sahnesi) — Quaternius Ultimate Modular Men, CC0"),
-    ("insan", "ortacag_kadin_quaternius", f"{QT}/modular_women/Medieval.glb",
-     "rig'li Orta Çağ giyimli figür (saray halkı) — Quaternius Ultimate Modular Women, CC0"),
-    ("at", "at_quaternius", f"{QT}/animals_pack/Horse.glb",
-     "rig'li at (Idle/Walk/Gallop…) — Quaternius Ultimate Animated Animals, CC0"),
-    ("at", "beyaz_at_quaternius", f"{QT}/animals_pack/Horse_White.glb",
-     "rig'li beyaz at — Quaternius Ultimate Animated Animals, CC0"),
-    ("silah_ekipman", "kilic_quaternius", f"{QT}/medieval_weapons_pack/Sword.glb", "kılıç — Quaternius, CC0"),
-    ("silah_ekipman", "mizrak_quaternius", f"{QT}/medieval_weapons_pack/Spear.glb", "mızrak — Quaternius, CC0"),
-    ("silah_ekipman", "yuvarlak_kalkan_quaternius", f"{QT}/medieval_weapons_pack/Shield_Round.glb",
-     "yuvarlak kalkan — Quaternius, CC0"),
-    ("silah_ekipman", "kalkan_heater_quaternius", f"{QT}/medieval_weapons_pack/Shield_Heater.glb",
-     "heater kalkan — Quaternius, CC0"),
-    ("silah_ekipman", "migfer_quaternius", f"{QT}/single_knight_pack/Helmet1.glb", "miğfer — Quaternius, CC0"),
-    ("yapi", "sur_kule_kapi_quaternius", f"{QT}/real_time_strategy_pack/WallTowers_Door_FirstAge.glb",
-     "kuleli sur + kapı — Quaternius RTS, CC0"),
-    ("yapi", "sur_quaternius", f"{QT}/real_time_strategy_pack/Wall_FirstAge.glb", "sur parçası — Quaternius RTS, CC0"),
-    ("yapi", "buyuk_kule_quaternius", f"{QT}/modular_medieval_buildings_pack/LargeTower.glb",
-     "büyük kule — Quaternius Modular Medieval Buildings, CC0"),
-    ("yapi", "otag_cadir_kenney", f"{KN}/tent-canvas.glb",
-     "kanvas çadır (otağ) — Kenney Survival Kit, CC0 (GitHub aynası; doku Textures/colormap.png)"),
+
+MODELLER = [   # (kategori, id, url, not, ek alanlar) — gerçekçi, yüksek poligonlu, doğrudan HTTP
+    ("hayvanlar", "at_gercekci", f"{IR}/animals/Horse.glb",
+     "fotogerçekçi at (35k üçgen, 2K PBR) — Microsoft 3D kitaplığı / ir-engine-assets-basic; iskeletsiz → oto_rig",
+     {"oto_rig": "dortayakli", "kaynak_turu": "modelleme"}),
+    ("doga", "agac_mese", f"{IR}/nature/WhiteOakTree.glb", "beyaz meşe ağacı (67k üçgen)", {}),
+    ("doga", "agac_koknar", f"{IR}/nature/SmallDouglasFirTree.glb", "Douglas köknarı", {}),
+    ("doga", "agac_karli_cam", f"{IR}/nature/SnowyPineTree.glb", "karlı çam (kış seferi)", {}),
+    ("doga", "agac_cam", f"{IR}/nature/EvergreenTree.glb", "çam ağacı", {}),
+    ("doga", "agac_palmiye", f"{IR}/nature/PalmTree.glb", "palmiye (çöl seferi)", {}),
+    ("doga", "cimen_obegi", f"{IR}/nature/Tuftofgrass.glb", "çimen öbeği (28k üçgen)", {}),
+    ("mimari", "saray_sponza", f"{KH}/Sponza/glTF/Sponza.gltf",
+     "Sponza — mermer sütunlu, kemerli saray avlusu (Khronos glTF-Sample-Assets; çok dosyalı glTF)", {"rol": "saray"}),
 ]
-EKLER = {"otag_cadir_kenney": [(f"{KN}/Textures/colormap.png", "Textures/colormap.png")]}   # GLB'nin dış dokuları
-ESKI_MODELLER = ["insan/soldier_threejs.glb", "insan/xbot_threejs.glb", "insan/cesium_man.glb", "at/horse_threejs.glb"]
+PH_MODEL_ROLLERI = {   # rol → (kategori, anahtar kelimeler) — Poly Haven model API'sinde çalışma anında aranır
+    "kaya": ("doga", ["boulder", "rock"]), "cali": ("doga", ["shrub", "bush", "fern"]),
+    "cimen": ("doga", ["grass"]), "agac": ("doga", ["tree"]),
+    "top": ("silah_kusatma", ["cannon"]), "kilic": ("silah_kusatma", ["sword", "katana"]),
+    "kalkan": ("silah_kusatma", ["shield"]), "sancak": ("silah_kusatma", ["flag", "banner"]),
+    "gemi": ("deniz_gemi", ["boat", "ship"]),
+}
+ELLE_GEREKEN = {   # otomatik HTTP kaynağı olmayanlar — açık uyarı
+    "karakterler (komutan/şövalye/piyade/denizci)": "assets/3d_library/karakterler/",
+    "tarihî savaş gemisi (kadırga/kalyon)": "assets/3d_library/deniz_gemi/",
+}
+ESKI_MODELLER = ["insan/soldier_threejs.glb", "insan/xbot_threejs.glb", "insan/cesium_man.glb", "at/horse_threejs.glb",
+                 "karakterler/soldier_threejs.glb", "karakterler/xbot_threejs.glb", "karakterler/cesium_man.glb",
+                 "hayvanlar/horse_threejs.glb"]
 ESKI_DOKULAR = ["dokular_pbr/rocky_terrain_02", "dokular_pbr/castle_wall_slates", "dokular_pbr/weathered_planks"]
-YEREL_MIMARI = [("yapi", "modular_fort_01"), ("yapi", "large_castle_door")]
+JPEG, PNG = b"\xff\xd8\xff", b"\x89PNG"
 
 
-def indir(url: str, hedef: Path, zaman: float = 60.0) -> Path:
+def uyar(m: str) -> None:
+    print(f"UYARI: {m}", flush=True)
+
+
+def indir(url: str, hedef: Path, zaman: float = 120.0) -> Path:
     hedef.parent.mkdir(parents=True, exist_ok=True)
-    req = urllib.request.Request(url, headers=UA)
     gecici = hedef.with_suffix(hedef.suffix + ".part")
-    with urllib.request.urlopen(req, timeout=zaman) as r, open(gecici, "wb") as f:
+    with urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=zaman) as r, open(gecici, "wb") as f:
         shutil.copyfileobj(r, f)
     gecici.replace(hedef)
+    if hedef.stat().st_size < 400 and hedef.read_bytes().startswith(b"version https://git-lfs"):
+        hedef.unlink()
+        raise RuntimeError(f"Git LFS işaretçisi indi (gerçek dosya değil): {url}")
     return hedef
 
 
@@ -105,12 +122,9 @@ def json_al(url: str) -> dict:
         return json.loads(r.read().decode("utf-8"))
 
 
-DOSYA_ADI = {"albedo": "diff", "normal": "nor_gl", "roughness": "rough"}
-JPEG, PNG = b"\xff\xd8\xff", b"\x89PNG"
-
-
+# ------------------------------------------------------------------ dokular
 def dosya_dogrula(d: Path) -> list[str]:
-    """İndirilen doku setinde albedo+normal+roughness var mı, her dosya geçerli JPEG/PNG ve boş değil mi?"""
+    """Doku setinde albedo+normal+roughness var mı, her dosya geçerli JPEG/PNG ve boş değil mi?"""
     h = []
     haritalar = vd.doku_haritalari(d)
     for k in ("albedo", "normal", "roughness"):
@@ -125,9 +139,224 @@ def dosya_dogrula(d: Path) -> list[str]:
     return h
 
 
+def ph_haritalar(dosyalar: dict, coz: str = "2k") -> dict:
+    out = {}
+    for h, adlar in PH_HARITA.items():
+        for a in adlar:
+            m = (dosyalar.get(a) or {}).get(coz) or {}
+            u = (m.get("jpg") or m.get("png") or {}).get("url")
+            if u:
+                out[h] = u
+                break
+    return out
+
+
+def _kaydet(d: Path, rol: str, kok: Path, url: str, notu: str) -> dict:
+    return varlik_ekle.ekle(d, "dokular_pbr", kok, rol, url, "", notu, "tarama")
+
+
+def doku_indir_api(rol: str, adaylar: list[str], anahtar: str, kok: Path) -> dict:
+    denenen = list(adaylar)
+    try:
+        liste = json_al(f"{PH_API}/assets?t=textures")
+        ek = sorted((k for k in liste if anahtar in k), key=lambda k: -int(liste[k].get("download_count", 0)))
+        denenen += [k for k in ek if k not in denenen][:6]
+    except Exception:   # noqa: BLE001
+        pass
+    sorunlar = []
+    for pid in denenen:
+        try:
+            u = ph_haritalar(json_al(f"{PH_API}/files/{pid}"))
+        except Exception as e:   # noqa: BLE001
+            sorunlar.append(f"{pid}: {type(e).__name__}")
+            continue
+        if not {"albedo", "normal", "roughness"} <= set(u):
+            sorunlar.append(f"{pid}: eksik harita")
+            continue
+        with tempfile.TemporaryDirectory() as t:
+            d = Path(t) / pid
+            try:
+                for h, url in u.items():
+                    indir(url, d / f"{DOSYA_ADI[h]}{Path(url).suffix or '.jpg'}")
+                hata = dosya_dogrula(d)
+            except Exception as e:   # noqa: BLE001
+                hata = [f"indirme: {type(e).__name__}: {str(e)[:80]}"]
+            if hata:
+                uyar(f"{rol} ← Poly Haven {pid}: {hata}; sonraki aday")
+                sorunlar.append(f"{pid}: {hata}")
+                continue
+            r = _kaydet(d, rol, kok, f"https://polyhaven.com/a/{pid}", f"{rol} ← Poly Haven {pid} (2K)")
+        return {"hedef": rol, "kaynak": "polyhaven_api", "id": pid, **r}
+    raise RuntimeError(f"Poly Haven: uygun doku yok ({sorunlar[:3]})")
+
+
+def doku_indir_ambientcg(rol: str, arama: str, kok: Path) -> dict:
+    q = urllib.parse.urlencode({"type": "Material", "q": arama, "include": "downloadData", "sort": "Popular",
+                                "limit": 6})
+    j = json_al(f"{ACG_API}?{q}")
+    for a in j.get("foundAssets", []):
+        indirmeler = [x for grp in (a.get("downloadFolders") or {}).values()
+                      for c in (grp.get("downloadFiletypeCategories") or {}).values() for x in c.get("downloads", [])]
+        z = next((x for x in indirmeler if x.get("attribute") == "2K-JPG"), None)
+        if not z:
+            continue
+        with urllib.request.urlopen(urllib.request.Request(z["downloadLink"], headers=UA), timeout=120) as r:
+            veri = r.read()
+        with tempfile.TemporaryDirectory() as t, zipfile.ZipFile(io.BytesIO(veri)) as zf:
+            d = Path(t) / a["assetId"]
+            d.mkdir()
+            for ad in zf.namelist():
+                for h, ek in ACG_HARITA.items():
+                    if ek in ad and ad.lower().endswith((".jpg", ".png")):
+                        (d / f"{DOSYA_ADI[h]}{Path(ad).suffix}").write_bytes(zf.read(ad))
+            if dosya_dogrula(d):
+                continue
+            r = _kaydet(d, rol, kok, f"https://ambientcg.com/view?id={a['assetId']}",
+                        f"{rol} ← AmbientCG {a['assetId']} (2K)")
+        return {"hedef": rol, "kaynak": "ambientcg", "id": a["assetId"], **r}
+    raise RuntimeError("AmbientCG: uygun doku yok")
+
+
+def doku_yerel(rol: str, adaylar: list[str], kok: Path) -> dict:
+    for pid in list(dict.fromkeys(adaylar + YEREL_YEDEK.get(rol, []))):
+        for k in YEREL_PH:
+            d = k / pid
+            if d.is_dir() and not dosya_dogrula(d):
+                r = _kaydet(d, rol, kok, f"https://polyhaven.com/a/{pid}",
+                            f"{rol} ← Poly Haven {pid} (depodaki önbellek, 1K)")
+                return {"hedef": rol, "kaynak": "yerel_onbellek", "id": pid, **r}
+    uyar(f"{rol}: Poly Haven/AmbientCG'ye ulaşılamadı ve depodaki önbellekte karşılığı yok")
+    return {"hedef": rol, "durum": "RED", "hatalar": ["Poly Haven'a ulaşılamadı ve depodaki önbellekte karşılığı yok"]}
+
+
+def doku_var_mi(rol: str, kok: Path) -> bool:
+    d = kok / "dokular_pbr" / rol
+    return d.is_dir() and not dosya_dogrula(d)
+
+
+def dokular(kok: Path, zorla: bool = False) -> list[dict]:
+    out = []
+    for rol, (adaylar, anahtar, acg) in DOKULAR.items():
+        if not zorla and doku_var_mi(rol, kok):
+            out.append({"hedef": rol, "durum": "EKLENDI", "kaynak": "ZATEN_VAR"})
+            continue
+        hatalar = []
+        for adim in (lambda: doku_indir_api(rol, adaylar, anahtar, kok), lambda: doku_indir_ambientcg(rol, acg, kok)):
+            try:
+                out.append(adim())
+                break
+            except Exception as e:   # noqa: BLE001 — ağ kapalı ya da kaynakta yok: sıradaki
+                hatalar.append(f"{type(e).__name__}: {str(e)[:100]}")
+        else:
+            r = doku_yerel(rol, adaylar, kok)
+            r["api_hatasi"] = " | ".join(hatalar)
+            out.append(r)
+    return out
+
+
+# ------------------------------------------------------------------ modeller
+def _gltf_coklu_indir(url: str, d: Path) -> Path:
+    """Çok dosyalı .gltf: ana dosya + buffers/images uri'leri (göreli) indirilir."""
+    ana = indir(url, d / Path(urllib.parse.urlparse(url).path).name)
+    j = json.loads(ana.read_text())
+    taban = url.rsplit("/", 1)[0]
+    for x in (j.get("buffers") or []) + (j.get("images") or []):
+        u = x.get("uri")
+        if u and not u.startswith("data:"):
+            indir(f"{taban}/{urllib.parse.quote(u)}", d / urllib.parse.unquote(u))
+    return ana
+
+
+def model_var_mi(kat: str, vid: str, kok: Path) -> bool:
+    d = kok / kat
+    return d.is_dir() and any(p.stem == vid and p.suffix.lower() in vd.MODEL_UZANTILARI for p in d.rglob("*"))
+
+
+def modeller(kok: Path, zorla: bool = False) -> list[dict]:
+    out = []
+    for kat, vid, url, notu, ek in MODELLER:
+        if not zorla and model_var_mi(kat, vid, kok):
+            out.append({"hedef": vid, "durum": "EKLENDI", "kaynak": "ZATEN_VAR"})
+            continue
+        try:
+            with tempfile.TemporaryDirectory() as t:
+                if url.endswith(".gltf"):
+                    tmp = Path(t) / vid
+                    ana = _gltf_coklu_indir(url, tmp)
+                    yeni = tmp / f"{vid}.gltf"
+                    ana.rename(yeni)
+                    r = varlik_ekle.ekle(yeni, kat, kok, vid, url, "", notu, "tarama", ek=ek)
+                else:
+                    p = indir(url, Path(t) / f"{vid}.glb")
+                    r = varlik_ekle.ekle(p, kat, kok, vid, url, "", notu, ek.get("kaynak_turu", "tarama"),
+                                         ek={k: v for k, v in ek.items() if k != "kaynak_turu"})
+            out.append({"hedef": vid, "kaynak": url, **r})
+        except Exception as e:   # noqa: BLE001
+            uyar(f"{vid}: indirilemedi ({type(e).__name__}: {str(e)[:100]})")
+            out.append({"hedef": vid, "durum": "RED", "hatalar": [f"{type(e).__name__}: {str(e)[:160]}"]})
+    out += ph_modeller(kok, zorla)
+    return out
+
+
+def ph_modeller(kok: Path, zorla: bool = False, rol_basina: int = 2) -> list[dict]:
+    """Poly Haven model API'si: rol başına en çok indirilen 2 model (glTF 2K + dokuları)."""
+    try:
+        liste = json_al(f"{PH_API}/assets?t=models")
+    except Exception as e:   # noqa: BLE001
+        uyar(f"Poly Haven model listesi alınamadı ({type(e).__name__}); kaya/çalı/top/kılıç/kalkan/gemi atlandı")
+        return [{"hedef": "polyhaven_modelleri", "durum": "RED", "hatalar": [f"{type(e).__name__}"]}]
+    out = []
+    for rol, (kat, sozcukler) in PH_MODEL_ROLLERI.items():
+        aday = sorted((k for k, v in liste.items() if any(s in k or s in " ".join(v.get("tags", [])) for s in sozcukler)),
+                      key=lambda k: -int(liste[k].get("download_count", 0)))[:rol_basina]
+        if not aday:
+            uyar(f"Poly Haven'da '{rol}' için model yok")
+        for pid in aday:
+            vid = f"{rol}_{pid}"
+            if not zorla and model_var_mi(kat, vid, kok):
+                out.append({"hedef": vid, "durum": "EKLENDI", "kaynak": "ZATEN_VAR"})
+                continue
+            try:
+                g = (json_al(f"{PH_API}/files/{pid}").get("gltf") or {}).get("2k", {}).get("gltf") or {}
+                with tempfile.TemporaryDirectory() as t:
+                    d = Path(t) / vid
+                    ana = indir(g["url"], d / f"{vid}.gltf")
+                    for rel, inf in (g.get("include") or {}).items():
+                        indir(inf["url"], d / rel)
+                    r = varlik_ekle.ekle(ana, kat, kok, vid, f"https://polyhaven.com/a/{pid}", "", f"{rol} ← Poly Haven",
+                                         "tarama", ek={"rol": rol})
+                out.append({"hedef": vid, "kaynak": "polyhaven_model", **r})
+            except Exception as e:   # noqa: BLE001
+                uyar(f"{vid}: indirilemedi ({type(e).__name__})")
+                out.append({"hedef": vid, "durum": "RED", "hatalar": [f"{type(e).__name__}: {str(e)[:120]}"]})
+    return out
+
+
+# ------------------------------------------------------------------ temizlik + denetim
+def eskiyi_temizle(kok: Path, stilize: bool = False) -> list[str]:
+    """Modern eski modelleri (ve --stilize-sil ile stilize/low-poly işaretli olanları) siler, kayıttan çıkarır."""
+    k = vd.kayit_oku(kok)
+    sil = set(ESKI_MODELLER + ESKI_DOKULAR)
+    if stilize:
+        sil |= {v["dosya"] for v in k.get("varliklar", []) if v.get("stilize")}
+    silinen = []
+    for g in sorted(sil):
+        p = kok / g
+        if p.is_dir():
+            shutil.rmtree(p)
+        elif p.exists():
+            p.unlink()
+        else:
+            continue
+        silinen.append(g)
+    k["varliklar"] = [v for v in k.get("varliklar", []) if v.get("dosya") not in sil]
+    vd.kayit_yolu(kok).parent.mkdir(parents=True, exist_ok=True)
+    vd.kayit_yolu(kok).write_text(json.dumps(k, ensure_ascii=False, indent=1) + "\n")
+    return silinen
+
+
 def kutuphane_dokulari_denetle(kok: Path) -> list[str]:
-    """Sahne yönetmeninin (blender_sahne.py → render_blender.doku_sec → cesitlilik profilleri) kullandığı her
-    dokular_pbr rolü kütüphanede eksiksiz mi? Eksik/bozuk olanlar için uyarı listesi."""
+    """Sahne yönetmeninin kullandığı (profil tercihleri + doğa karışımı) her dokular_pbr rolü eksiksiz mi?"""
     from motor.sahne3d import kurallar
     roller = set(DOKULAR)
     for p in kurallar.ayar()["cesitlilik"]["profiller"].values():
@@ -143,152 +372,43 @@ def kutuphane_dokulari_denetle(kok: Path) -> list[str]:
     return uyari
 
 
-def ph_haritalar(dosyalar: dict, coz: str = "2k") -> dict:
-    out = {}
-    for h, adlar in PH_HARITA.items():
-        for a in adlar:
-            m = (dosyalar.get(a) or {}).get(coz) or {}
-            u = (m.get("jpg") or m.get("png") or {}).get("url")
-            if u:
-                out[h] = u
-                break
-    return out
-
-
-def doku_indir_api(hedef_ad: str, adaylar: list[str], anahtar: str, kok: Path) -> dict:
-    denenen = list(adaylar)
-    try:   # aday yoksa listeden anahtar kelimeyle ara (en çok indirilen önce)
-        liste = json_al(f"{PH_API}/assets?t=textures")
-        ek = sorted((k for k in liste if anahtar in k), key=lambda k: -int(liste[k].get("download_count", 0)))
-        denenen += [k for k in ek if k not in denenen][:6]
-    except Exception:   # noqa: BLE001
-        pass
-    sorunlar = []
-    for pid in denenen:
-        try:
-            u = ph_haritalar(json_al(f"{PH_API}/files/{pid}"))
-        except Exception as e:   # noqa: BLE001
-            sorunlar.append(f"{pid}: {type(e).__name__}")
-            continue
-        if len(u) < 3:
-            sorunlar.append(f"{pid}: eksik harita {sorted(set(PH_HARITA) - set(u))}")
-            continue
-        with tempfile.TemporaryDirectory() as t:
-            d = Path(t) / pid
-            try:   # Poly Haven adlandırması: diff.jpg / nor_gl.jpg / rough.jpg (blender_sahne kayıttan okur)
-                for h, url in u.items():
-                    indir(url, d / f"{DOSYA_ADI[h]}{Path(url).suffix or '.jpg'}")
-                hata = dosya_dogrula(d)
-            except Exception as e:   # noqa: BLE001
-                hata = [f"indirme: {type(e).__name__}: {str(e)[:80]}"]
-            if hata:
-                print(f"UYARI: {hedef_ad} ← {pid}: {hata}; sonraki aday deneniyor", flush=True)
-                sorunlar.append(f"{pid}: {hata}")
-                continue
-            r = varlik_ekle.ekle(d, "dokular_pbr", kok, hedef_ad, f"https://polyhaven.com/a/{pid}", "CC0 (Poly Haven)",
-                                 f"{hedef_ad} ← Poly Haven {pid} (2K)", "tarama")
-        return {"hedef": hedef_ad, "kaynak": "polyhaven_api", "id": pid, **r}
-    if sorunlar:
-        print(f"UYARI: {hedef_ad}: Poly Haven adaylarının hiçbiri indirilemedi: {sorunlar[:4]}", flush=True)
-    raise RuntimeError("Poly Haven API'de uygun doku bulunamadı")
-
-
-def doku_yerel(hedef_ad: str, adaylar: list[str], kok: Path) -> dict:
-    for pid in list(dict.fromkeys(adaylar + YEREL_YEDEK.get(hedef_ad, []))):
-        for k in YEREL_PH:
-            d = k / pid
-            if d.is_dir() and not dosya_dogrula(d):
-                r = varlik_ekle.ekle(d, "dokular_pbr", kok, hedef_ad, f"https://polyhaven.com/a/{pid}",
-                                     "CC0 (Poly Haven)", f"{hedef_ad} ← Poly Haven {pid} (depodaki önbellek, 1K)", "tarama")
-                return {"hedef": hedef_ad, "kaynak": "yerel_onbellek", "id": pid, **r}
-    print(f"UYARI: {hedef_ad}: Poly Haven'a ulaşılamadı ve depodaki önbellekte karşılığı yok", flush=True)
-    return {"hedef": hedef_ad, "durum": "RED", "hatalar": ["Poly Haven'a ulaşılamadı ve depodaki önbellekte karşılığı yok"]}
-
-
-def dokular(kok: Path) -> list[dict]:
-    out = []
-    for ad, (adaylar, anahtar) in DOKULAR.items():
-        try:
-            out.append(doku_indir_api(ad, adaylar, anahtar, kok))
-        except Exception as e:   # noqa: BLE001 — ağ kapalı: depodaki önbellek
-            r = doku_yerel(ad, adaylar, kok)
-            r["api_hatasi"] = f"{type(e).__name__}: {str(e)[:100]}"
-            out.append(r)
-    return out
-
-
-def modeller(kok: Path) -> list[dict]:
-    out = []
-    for kat, vid, url, notu in MODELLER:
-        try:
-            for ek_url, rel in EKLER.get(vid, []):   # dış doku: GLB'nin yanına (göreli uri çözülsün)
-                indir(ek_url, kok / kat / rel)
-            with tempfile.TemporaryDirectory() as t:
-                p = indir(url, Path(t) / f"{vid}.glb")
-                r = varlik_ekle.ekle(p, kat, kok, vid, url, "", notu, "modelleme")
-            out.append({"id": vid, "kaynak": url, **r})
-        except Exception as e:   # noqa: BLE001
-            out.append({"id": vid, "durum": "HATA", "hatalar": [f"{type(e).__name__}: {str(e)[:120]}"]})
-    for kat, pid in YEREL_MIMARI:
-        d = KOK / "motor/varlik/cc0/polyhaven" / pid
-        g = next(d.glob("*.gltf"), None) if d.is_dir() else None
-        if g is None:
-            out.append({"id": pid, "durum": "RED", "hatalar": ["depoda yok"]})
-            continue
-        out.append({"id": pid, "kaynak": "yerel_onbellek",
-                    **varlik_ekle.ekle(g, kat, kok, pid, f"https://polyhaven.com/a/{pid}", "CC0 (Poly Haven)",
-                                       "ortaçağ mimarisi — depodaki Poly Haven glTF", "tarama")})
-    return out
-
-
-def eskiyi_temizle(kok: Path) -> list[str]:
-    """Faz-76C: modern/köşeli eski varlıkları kütüphaneden ve kayıttan çıkarır."""
-    silinen = []
-    for g in ESKI_MODELLER + ESKI_DOKULAR:
-        p = kok / g
-        if p.is_dir():
-            shutil.rmtree(p)
-        elif p.exists():
-            p.unlink()
-        else:
-            continue
-        silinen.append(g)
-    k = vd.kayit_oku(kok)
-    k["varliklar"] = [v for v in k.get("varliklar", []) if v.get("dosya") not in ESKI_MODELLER + ESKI_DOKULAR]
-    vd.kayit_yolu(kok).write_text(json.dumps(k, ensure_ascii=False, indent=1) + "\n")
-    return silinen
-
-
 def main(argv=None) -> int:
     a = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     a.add_argument("--doku", action="store_true")
     a.add_argument("--model", action="store_true")
     a.add_argument("--kok", default=str(vd.KOK))
-    a.add_argument("--eskiyi-koru", action="store_true", help="eski modern/köşeli varlıkları silme")
+    a.add_argument("--zorla", action="store_true", help="var olanları da yeniden indir")
+    a.add_argument("--stilize-sil", action="store_true", help="stilize/low-poly işaretli eski dosyaları diskten sil")
+    a.add_argument("--eskiyi-koru", action="store_true", help="eski modern modelleri silme")
     a.add_argument("--kati", action="store_true", help="eksik varlıkta çıkış kodu 1 (varsayılan 0: akış durmaz)")
     o = a.parse_args(argv)
     kok = Path(o.kok)
     hepsi = not (o.doku or o.model)
     t = time.time()
-    temiz = [] if o.eskiyi_koru else eskiyi_temizle(kok)
-    rapor = {"temizlenen": temiz, "dokular": dokular(kok) if (hepsi or o.doku) else [], "modeller": modeller(kok) if (hepsi or o.model) else []}
+    tasinan = vd.eski_yapidan_tasi(kok)
+    temiz = [] if o.eskiyi_koru else eskiyi_temizle(kok, o.stilize_sil)
+    rapor = {"tasinan": tasinan, "temizlenen": temiz,
+             "dokular": dokular(kok, o.zorla) if (hepsi or o.doku) else [],
+             "modeller": modeller(kok, o.zorla) if (hepsi or o.model) else []}
     rapor["sure_sn"] = round(time.time() - t, 1)
     for x in rapor["dokular"] + rapor["modeller"]:
         print(f"{'✓' if x.get('durum') == 'EKLENDI' else '✗'} {x.get('hedef', x.get('id'))}: {x.get('kaynak', '')} "
               f"{'' if x.get('durum') == 'EKLENDI' else x.get('hatalar')}")
     rapor["doku_denetimi"] = kutuphane_dokulari_denetle(kok)
     for u in rapor["doku_denetimi"]:
-        print(f"UYARI: {u} — sahne bu rol için yedek/dönüştürülmüş doku kullanır; "
-              f"internet açıkken betiği yeniden çalıştırın", flush=True)
-    if not rapor["doku_denetimi"]:
-        print("✓ sahne yönetmeninin kullandığı tüm dokular_pbr rolleri eksiksiz")
+        uyar(f"{u} — sahne bu rol için yedek/dönüştürülmüş doku kullanır (final'de doğa karışımı eksik kalır)")
+    rapor["elle_gereken"] = ELLE_GEREKEN
+    for ne, nereye in ELLE_GEREKEN.items():
+        if not any(v.get("rol") in ("insan", "gemi") and not v.get("stilize") for v in vd.tara(kok)
+                   if v["kategori"] == nereye.rstrip("/").split("/")[-1]):
+            uyar(f"{ne}: girişsiz doğrudan HTTP kaynağı yok — gerçekçi .glb/.fbx dosyalarını {nereye} altına koyun "
+                 f"(ya da İndirilenler'deyse: python3 scripts/yerel_varlik_tara.py)")
     print(f"süre {rapor['sure_sn']} sn")
     (kok / "indirme_raporu.json").write_text(json.dumps(rapor, ensure_ascii=False, indent=1, default=str) + "\n")
     eksik = not all(x.get("durum") == "EKLENDI" for x in rapor["dokular"] + rapor["modeller"]) \
         or bool(rapor["doku_denetimi"])
-    if eksik:   # Colab/otomasyon akışı durmasın: varsayılan çıkış 0 (uyarılar yukarıda); --kati ile 1
-        print("UYARI: bazı varlıklar eksik — ayrıntı indirme_raporu.json; sahne eksik roller için yedek/"
-              "dönüştürülmüş doku kullanır" + (" (--kati: çıkış kodu 1)" if o.kati else ""), flush=True)
+    if eksik:
+        uyar("bazı varlıklar eksik — ayrıntı indirme_raporu.json" + (" (--kati: çıkış kodu 1)" if o.kati else ""))
     return 1 if (eksik and o.kati) else 0
 
 

@@ -5,7 +5,8 @@ test_modu=True iken kabul eder, final profili (qa3d) her durumda reddeder. Gerç
 kütüphaneden (assets/3d_library) gelir; Python ile geometrik insan/at çizmek kural gereği yasaktır.
 
     python3 -m motor.sahne3d.test_proxy <hedef_kutuphane_dizini>
-Üretir: insan/proxy_{a,b,c}.glb (Walk/Run/Idle), at/proxy_at.glb (Gallop), kayit.json (test_proxy) ve
+Üretir: karakterler/proxy_{a,b,c}.glb (Walk/Run/Idle), hayvanlar/proxy_at.glb (Gallop), deniz_gemi/proxy_gemi.glb,
+kayit.json (test_proxy) ve
 dokular_pbr/ altına depodaki gerçek PBR doku setlerinin bağlantısı (çevrimdışı)."""
 from __future__ import annotations
 
@@ -143,7 +144,7 @@ def proxy_insan(ad: str, hedef: Path, boy: float, omuz: float, renk) -> Path:
     _dongu(arm, "Run", 16, {"thigh.L": (45, 0), "thigh.R": (45, p), "shin.L": (40, p / 2), "shin.R": (40, -p / 2),
                             "upperarm.L": (35, p), "upperarm.R": (35, 0), "spine": (6, 0)})
     _dongu(arm, "Idle", 48, {"spine": (2, 0), "head": (3, p / 3), "upperarm.L": (2, 0), "upperarm.R": (2, p)})
-    return _disa_aktar(hedef / "insan" / f"{ad}.glb")
+    return _disa_aktar(hedef / "karakterler" / f"{ad}.glb")
 
 
 def proxy_at(hedef: Path) -> Path:
@@ -156,7 +157,30 @@ def proxy_at(hedef: Path) -> Path:
                                "neck": (8, p / 2), "body": (4, 0)})
     _dongu(arm, "Idle", 48, {"neck": (4, 0), "tail": (10, p / 2)})
     del bpy
-    return _disa_aktar(hedef / "at" / "proxy_at.glb")
+    return _disa_aktar(hedef / "hayvanlar" / "proxy_at.glb")
+
+
+def proxy_gemi(hedef: Path) -> Path:
+    """Test gemisi (yalnız deniz seti testi için): gövde + direk + yelken bloğu, 30 m (kaynak_turu=test_proxy)."""
+    bpy = _sifirla()
+    import bmesh
+    me = bpy.data.meshes.new("proxy_gemi")
+    bm = bmesh.new()
+    for (sx, sy, sz), (x, y, z) in (((7, 30, 4), (0, 0, 2)), ((0.6, 0.6, 18), (0, 2, 13)), ((10, 0.3, 9), (0, 2, 14))):
+        geo = bmesh.ops.create_cube(bm, size=1.0)
+        for v in geo["verts"]:
+            v.co = (v.co.x * sx + x, v.co.y * sy + y, v.co.z * sz + z)
+    bm.to_mesh(me)
+    bm.free()
+    o = bpy.data.objects.new("proxy_gemi", me)
+    bpy.context.scene.collection.objects.link(o)
+    m = bpy.data.materials.new("gemi")
+    m.node_tree.nodes["Principled BSDF"].inputs["Base Color"].default_value = (0.25, 0.16, 0.09, 1)
+    me.materials.append(m)
+    yol = hedef / "deniz_gemi" / "proxy_gemi.glb"
+    yol.parent.mkdir(parents=True, exist_ok=True)
+    bpy.ops.export_scene.gltf(filepath=str(yol), export_format="GLB")
+    return yol
 
 
 def _disa_aktar(yol: Path) -> Path:
@@ -175,14 +199,14 @@ def kutuphane_kur(hedef: Path) -> dict:
     uretilen = [proxy_insan("proxy_a", hedef, 1.80, 0.22, (0.35, 0.28, 0.22)),
                 proxy_insan("proxy_b", hedef, 1.72, 0.20, (0.25, 0.27, 0.30)),
                 proxy_insan("proxy_c", hedef, 1.86, 0.24, (0.40, 0.34, 0.26)),
-                proxy_at(hedef)]
+                proxy_at(hedef), proxy_gemi(hedef)]
     (hedef / "dokular_pbr").mkdir(exist_ok=True)
     for d in sorted((vd.KOK / "dokular_pbr").iterdir()) if (vd.KOK / "dokular_pbr").exists() else []:
         if d.is_dir() and not (hedef / "dokular_pbr" / d.name).exists():
             (hedef / "dokular_pbr" / d.name).symlink_to(d.resolve(), target_is_directory=True)
     kayitlar = []
     for v in vd.tara(hedef):
-        if v["kategori"] in ("insan", "at"):
+        if v["kategori"] in ("karakterler", "hayvanlar", "deniz_gemi"):
             v = dict(v, kaynak_turu="test_proxy", kaynak="motor/sahne3d/test_proxy.py")
         kayitlar.append(v)
     (hedef / "kayit.json").write_text(json.dumps({"surum": 1, "varliklar": kayitlar}, ensure_ascii=False, indent=1))

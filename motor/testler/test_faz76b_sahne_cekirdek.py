@@ -118,7 +118,7 @@ def test_saray_muhafizlari_koridora_donuk_iki_sira():
 # ------------------------------------------------------------------ varlık seçimi + QA kapısı
 def test_doku_rolleri_kutuphaneden_ve_eksikse_red(tmp_path):
     d = render_blender.doku_sec(None, False)
-    assert set(d) == {"zemin", "tas", "ahsap"}
+    assert {"zemin", "tas", "ahsap"} <= set(d) <= {"zemin", "tas", "ahsap", "cimen", "kaya"}   # Faz-76E: cimen/kaya isteğe bağlı
     for rol in d.values():
         assert {"albedo", "normal", "roughness"} <= set(rol)
         assert Path(rol["albedo"]).exists() and Path(rol["roughness"].split("#")[0]).exists()
@@ -128,7 +128,10 @@ def test_doku_rolleri_kutuphaneden_ve_eksikse_red(tmp_path):
 
 def test_on_denetim_final_proxy_yasak_ve_kutuphane_hazir():
     t = yonetmen.sahne_tarifi("acik_arazi")
-    assert qa3d.on_denetim(t, "final") == []                       # depodaki gerçek GLB + PBR yeterli
+    assert qa3d.on_denetim(t, "onizleme") == []                    # önizleme: depodaki GLB + PBR yeterli
+    # Faz-76E: final yalnız gerçekçi (stilize olmayan) insan/mızrak kabul eder → eksik açıkça raporlanır
+    fh = qa3d.on_denetim(t, "final")
+    assert fh == [] or any("insan" in h for h in fh)
     assert any("test proxy" in h for h in qa3d.on_denetim(t, "final", test_modu=True))
     t["cekimler"][1]["match_on_action"] = False
     assert any("match-on-action" in h for h in qa3d.on_denetim(t, "onizleme"))
@@ -237,7 +240,7 @@ def test_proxy_ile_6_karelik_onizleme_animatigi(tmp_path):
     test_proxy.kutuphane_kur(kok)
     assert vd.set_hazir_mi("acik_arazi", kok, test_modu=True)["hazir"]
     assert all("test vekili" in " ".join(vd.varlik_denetle(v, kok)) for v in vd.tara(kok)
-               if v["kategori"] in ("insan", "at"))                         # proxy üretimde reddedilir
+               if v["rol"] in ("insan", "at"))                              # proxy üretimde reddedilir
     r = render_blender.calistir("acik_arazi", "onizleme", kare=6, cikti=tmp_path / "cikti", kok=kok, test_modu=True)
     assert r["durum"] == "TAMAM", json.dumps(r, ensure_ascii=False)[:3000]
     assert len(r["kareler"]) == 6 and r["qa"]["hatalar"] == []
@@ -258,17 +261,17 @@ def test_proxy_ile_6_karelik_onizleme_animatigi(tmp_path):
 # ------------------------------------------------------------------ varlık ekleme + otomatik indirici (ağsız)
 def test_varlik_ekle_lisanssiz_kabul_bozuk_dosya_red(tmp_path):
     from motor.sahne3d import gltf_bilgi, varlik_ekle
-    asker = vd.KOK / "insan" / "sovalye_quaternius.glb"   # Faz-76C: tarihî paket
+    asker = vd.KOK / "karakterler" / "sovalye_quaternius.glb"   # Faz-76E: kategorize klasör
     oz = gltf_bilgi.ozet(asker)
     assert oz["iskelet"] and all(any(k in a for a in oz["animasyonlar"]) for k in ("Walking", "Run", "Idle"))
-    r = varlik_ekle.ekle(asker, "insan", tmp_path, "asker_test")
+    r = varlik_ekle.ekle(asker, "karakterler", tmp_path, "asker_test")
     assert r["durum"] == "EKLENDI", r
-    v = next(x for x in vd.kayit_oku(tmp_path)["varliklar"] if x["id"] == "insan-asker_test")
+    v = next(x for x in vd.kayit_oku(tmp_path)["varliklar"] if x["id"] == "karakterler-asker_test")
     assert len(v["sha256"]) == 64 and not v.get("lisans")                 # lisans alanı gerekmez
     bozuk = tmp_path / "bozuk.glb"
     bozuk.write_bytes(b"degil-gltf" * 10)
-    r = varlik_ekle.ekle(bozuk, "insan", tmp_path, "bozuk")
-    assert r["durum"] == "RED" and not (tmp_path / "insan" / "bozuk.glb").exists()
+    r = varlik_ekle.ekle(bozuk, "karakterler", tmp_path, "bozuk")
+    assert r["durum"] == "RED" and not (tmp_path / "karakterler" / "bozuk.glb").exists()
 
 
 def _indirici():
@@ -289,9 +292,9 @@ def test_indirici_api_cozumleme_ve_ag_kapaliyken_yerel_onbellek(tmp_path, monkey
     def kapali(*a, **k):
         raise OSError("ağ kapalı")
     monkeypatch.setattr(m, "json_al", kapali)
-    sonuc = m.dokular(tmp_path)   # Faz-76C: 6 coğrafya rolü; önbellekte karşılığı olmayan (kar, çamur) açık RED
+    sonuc = m.dokular(tmp_path)   # Faz-76E: 9 rol; önbellekte karşılığı olmayan (kar, çamur, mermer) açık RED
     ek = [r for r in sonuc if r["durum"] == "EKLENDI"]
-    assert len(ek) == 4 and all(r["kaynak"] == "yerel_onbellek" for r in ek)
-    assert {r["hedef"] for r in sonuc if r["durum"] == "RED"} == {"kar", "islak_camur"}
+    assert len(ek) == 6 and all(r["kaynak"] == "yerel_onbellek" for r in ek)
+    assert {r["hedef"] for r in sonuc if r["durum"] == "RED"} == {"kar", "islak_camur", "mermer"}
     assert all("api_hatasi" in r for r in sonuc)                       # sessiz değil: API hatası raporda
-    assert set(render_blender.doku_sec(tmp_path, False)) == {"zemin", "tas", "ahsap"}
+    assert {"zemin", "tas", "ahsap"} <= set(render_blender.doku_sec(tmp_path, False))

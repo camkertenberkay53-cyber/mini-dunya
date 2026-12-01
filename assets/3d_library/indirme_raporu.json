@@ -1,27 +1,11 @@
 {
+ "tasinan": [],
  "temizlenen": [],
  "dokular": [
   {
    "hedef": "bozkir_topragi",
-   "kaynak": "yerel_onbellek",
-   "id": "sparse_grass",
    "durum": "EKLENDI",
-   "varlik": {
-    "id": "dokular_pbr-bozkir_topragi",
-    "kategori": "dokular_pbr",
-    "dosya": "dokular_pbr/bozkir_topragi",
-    "haritalar": {
-     "arm": "arm.jpg",
-     "albedo": "diff.jpg",
-     "normal": "nor_gl.jpg",
-     "roughness": "arm.jpg#G"
-    },
-    "kaynak_turu": "tarama",
-    "kaynak_url": "https://polyhaven.com/a/sparse_grass",
-    "lisans": "CC0 (Poly Haven)",
-    "not": "bozkir_topragi ← Poly Haven sparse_grass (depodaki önbellek, 1K)"
-   },
-   "api_hatasi": "RuntimeError: Poly Haven API'de uygun doku bulunamadı"
+   "kaynak": "ZATEN_VAR"
   },
   {
    "hedef": "islak_camur",
@@ -29,7 +13,7 @@
    "hatalar": [
     "Poly Haven'a ulaşılamadı ve depodaki önbellekte karşılığı yok"
    ],
-   "api_hatasi": "RuntimeError: Poly Haven API'de uygun doku bulunamadı"
+   "api_hatasi": "RuntimeError: Poly Haven: uygun doku yok (['brown_mud_leaves_01: URLError', 'brown_mud_02: URLError', 'brown_mud_r | URLError: <urlopen error Tunnel connection failed: 403 Forbidden (agent proxy: no rule or network setting allo"
   },
   {
    "hedef": "kar",
@@ -37,61 +21,32 @@
    "hatalar": [
     "Poly Haven'a ulaşılamadı ve depodaki önbellekte karşılığı yok"
    ],
-   "api_hatasi": "RuntimeError: Poly Haven API'de uygun doku bulunamadı"
+   "api_hatasi": "RuntimeError: Poly Haven: uygun doku yok (['snow_02: URLError', 'snow_03: URLError', 'snow_field_aerial: URLError' | URLError: <urlopen error Tunnel connection failed: 403 Forbidden (agent proxy: no rule or network setting allo"
   },
   {
    "hedef": "col_kumu",
-   "kaynak": "yerel_onbellek",
-   "id": "coast_sand_01",
    "durum": "EKLENDI",
-   "varlik": {
-    "id": "dokular_pbr-col_kumu",
-    "kategori": "dokular_pbr",
-    "dosya": "dokular_pbr/col_kumu",
-    "haritalar": {
-     "arm": "arm.jpg",
-     "albedo": "diff.jpg",
-     "normal": "nor_gl.jpg",
-     "roughness": "arm.jpg#G"
-    },
-    "kaynak_turu": "tarama",
-    "kaynak_url": "https://polyhaven.com/a/coast_sand_01",
-    "lisans": "CC0 (Poly Haven)",
-    "not": "col_kumu ← Poly Haven coast_sand_01 (depodaki önbellek, 1K)"
-   },
-   "api_hatasi": "RuntimeError: Poly Haven API'de uygun doku bulunamadı"
+   "kaynak": "ZATEN_VAR"
   },
   {
    "hedef": "kale_tasi",
-   "kaynak": "yerel_onbellek",
-   "id": "castle_brick_07",
    "durum": "EKLENDI",
-   "varlik": {
-    "id": "dokular_pbr-kale_tasi",
-    "kategori": "dokular_pbr",
-    "dosya": "dokular_pbr/kale_tasi",
-    "haritalar": {
-     "arm": "arm.jpg",
-     "albedo": "diff.jpg",
-     "normal": "nor_gl.jpg",
-     "roughness": "arm.jpg#G"
-    },
-    "kaynak_turu": "tarama",
-    "kaynak_url": "https://polyhaven.com/a/castle_brick_07",
-    "lisans": "CC0 (Poly Haven)",
-    "not": "kale_tasi ← Poly Haven castle_brick_07 (depodaki önbellek, 1K)"
-   },
-   "api_hatasi": "RuntimeError: Poly Haven API'de uygun doku bulunamadı"
+   "kaynak": "ZATEN_VAR"
   },
   {
    "hedef": "koyu_ahsap",
+   "durum": "EKLENDI",
+   "kaynak": "ZATEN_VAR"
+  },
+  {
+   "hedef": "cimen_ortusu",
    "kaynak": "yerel_onbellek",
-   "id": "medieval_wood",
+   "id": "sparse_grass",
    "durum": "EKLENDI",
    "varlik": {
-    "id": "dokular_pbr-koyu_ahsap",
+    "id": "dokular_pbr-cimen_ortusu",
     "kategori": "dokular_pbr",
-    "dosya": "dokular_pbr/koyu_ahsap",
+    "dosya": "dokular_pbr/cimen_ortusu",
     "haritalar": {
      "arm": "arm.jpg",
      "albedo": "diff.jpg",
@@ -99,17 +54,239 @@
      "roughness": "arm.jpg#G"
     },
     "kaynak_turu": "tarama",
-    "kaynak_url": "https://polyhaven.com/a/medieval_wood",
-    "lisans": "CC0 (Poly Haven)",
-    "not": "koyu_ahsap ← Poly Haven medieval_wood (depodaki önbellek, 1K)"
+    "rol": "dokular_pbr",
+    "kaynak_url": "https://polyhaven.com/a/sparse_grass",
+    "not": "cimen_ortusu ← Poly Haven sparse_grass (depodaki önbellek, 1K)"
    },
-   "api_hatasi": "RuntimeError: Poly Haven API'de uygun doku bulunamadı"
+   "api_hatasi": "RuntimeError: Poly Haven: uygun doku yok (['forest_ground_04: URLError', 'aerial_grass_rock: URLError', 'grass_pat | URLError: <urlopen error Tunnel connection failed: 403 Forbidden (agent proxy: no rule or network setting allo"
+  },
+  {
+   "hedef": "kaya_yuzeyi",
+   "kaynak": "yerel_onbellek",
+   "id": "rocky_terrain_02",
+   "durum": "EKLENDI",
+   "varlik": {
+    "id": "dokular_pbr-kaya_yuzeyi",
+    "kategori": "dokular_pbr",
+    "dosya": "dokular_pbr/kaya_yuzeyi",
+    "haritalar": {
+     "arm": "arm.jpg",
+     "albedo": "diff.jpg",
+     "normal": "nor_gl.jpg",
+     "roughness": "arm.jpg#G"
+    },
+    "kaynak_turu": "tarama",
+    "rol": "dokular_pbr",
+    "kaynak_url": "https://polyhaven.com/a/rocky_terrain_02",
+    "not": "kaya_yuzeyi ← Poly Haven rocky_terrain_02 (depodaki önbellek, 1K)"
+   },
+   "api_hatasi": "RuntimeError: Poly Haven: uygun doku yok (['rock_face: URLError', 'rocky_terrain_02: URLError', 'aerial_rocks_02:  | URLError: <urlopen error Tunnel connection failed: 403 Forbidden (agent proxy: no rule or network setting allo"
+  },
+  {
+   "hedef": "mermer",
+   "durum": "RED",
+   "hatalar": [
+    "Poly Haven'a ulaşılamadı ve depodaki önbellekte karşılığı yok"
+   ],
+   "api_hatasi": "RuntimeError: Poly Haven: uygun doku yok (['marble_01: URLError', 'white_marble_03: URLError', 'marble_tiles: URLE | URLError: <urlopen error Tunnel connection failed: 403 Forbidden (agent proxy: no rule or network setting allo"
   }
  ],
- "modeller": [],
- "sure_sn": 10.0,
+ "modeller": [
+  {
+   "hedef": "at_gercekci",
+   "kaynak": "https://media.githubusercontent.com/media/ir-engine/ir-engine-assets-basic/main/assets/animals/Horse.glb",
+   "durum": "EKLENDI",
+   "varlik": {
+    "id": "hayvanlar-at_gercekci",
+    "kategori": "hayvanlar",
+    "dosya": "hayvanlar/at_gercekci.glb",
+    "kaynak_turu": "modelleme",
+    "iskelet": false,
+    "kemik": 0,
+    "animasyonlar": [],
+    "haritalar": {
+     "normal": true
+    },
+    "ozet_kaynagi": "gltf",
+    "rol": "at",
+    "kaynak_url": "https://media.githubusercontent.com/media/ir-engine/ir-engine-assets-basic/main/assets/animals/Horse.glb",
+    "not": "fotogerçekçi at (35k üçgen, 2K PBR) — Microsoft 3D kitaplığı / ir-engine-assets-basic; iskeletsiz → oto_rig",
+    "oto_rig": "dortayakli",
+    "sha256": "cbcc75d130598c283898695121df29c6ff0cc2052d8f7c144f7545ce83f1e76d"
+   }
+  },
+  {
+   "hedef": "agac_mese",
+   "kaynak": "https://media.githubusercontent.com/media/ir-engine/ir-engine-assets-basic/main/assets/nature/WhiteOakTree.glb",
+   "durum": "EKLENDI",
+   "varlik": {
+    "id": "doga-agac_mese",
+    "kategori": "doga",
+    "dosya": "doga/agac_mese.glb",
+    "kaynak_turu": "tarama",
+    "iskelet": false,
+    "kemik": 0,
+    "animasyonlar": [],
+    "haritalar": {
+     "normal": true
+    },
+    "ozet_kaynagi": "gltf",
+    "rol": "agac",
+    "kaynak_url": "https://media.githubusercontent.com/media/ir-engine/ir-engine-assets-basic/main/assets/nature/WhiteOakTree.glb",
+    "not": "beyaz meşe ağacı (67k üçgen)",
+    "sha256": "5fc774584fe1f0a40a5608a5163744e446e49cc0938a4cd2cf005a93e0982e9f"
+   }
+  },
+  {
+   "hedef": "agac_koknar",
+   "kaynak": "https://media.githubusercontent.com/media/ir-engine/ir-engine-assets-basic/main/assets/nature/SmallDouglasFirTree.glb",
+   "durum": "EKLENDI",
+   "varlik": {
+    "id": "doga-agac_koknar",
+    "kategori": "doga",
+    "dosya": "doga/agac_koknar.glb",
+    "kaynak_turu": "tarama",
+    "iskelet": false,
+    "kemik": 0,
+    "animasyonlar": [],
+    "haritalar": {
+     "normal": true
+    },
+    "ozet_kaynagi": "gltf",
+    "rol": "agac",
+    "kaynak_url": "https://media.githubusercontent.com/media/ir-engine/ir-engine-assets-basic/main/assets/nature/SmallDouglasFirTree.glb",
+    "not": "Douglas köknarı",
+    "sha256": "a336601a7f699a0b648371926c550982800857cbab2960400b1be3f579e47428"
+   }
+  },
+  {
+   "hedef": "agac_karli_cam",
+   "kaynak": "https://media.githubusercontent.com/media/ir-engine/ir-engine-assets-basic/main/assets/nature/SnowyPineTree.glb",
+   "durum": "EKLENDI",
+   "varlik": {
+    "id": "doga-agac_karli_cam",
+    "kategori": "doga",
+    "dosya": "doga/agac_karli_cam.glb",
+    "kaynak_turu": "tarama",
+    "iskelet": false,
+    "kemik": 0,
+    "animasyonlar": [],
+    "haritalar": {
+     "normal": true
+    },
+    "ozet_kaynagi": "gltf",
+    "rol": "agac",
+    "kaynak_url": "https://media.githubusercontent.com/media/ir-engine/ir-engine-assets-basic/main/assets/nature/SnowyPineTree.glb",
+    "not": "karlı çam (kış seferi)",
+    "sha256": "e607a1ba0d7bbad4edafa5abcb05d4e9d66c5759e1903c360d1310c0fd6ca3e1"
+   }
+  },
+  {
+   "hedef": "agac_cam",
+   "kaynak": "https://media.githubusercontent.com/media/ir-engine/ir-engine-assets-basic/main/assets/nature/EvergreenTree.glb",
+   "durum": "EKLENDI",
+   "varlik": {
+    "id": "doga-agac_cam",
+    "kategori": "doga",
+    "dosya": "doga/agac_cam.glb",
+    "kaynak_turu": "tarama",
+    "iskelet": false,
+    "kemik": 0,
+    "animasyonlar": [],
+    "haritalar": {
+     "normal": true
+    },
+    "ozet_kaynagi": "gltf",
+    "rol": "agac",
+    "kaynak_url": "https://media.githubusercontent.com/media/ir-engine/ir-engine-assets-basic/main/assets/nature/EvergreenTree.glb",
+    "not": "çam ağacı",
+    "sha256": "2e464006b2fd0bacb8f3549ecc41addbcd6550c18ca2118a1d0e19ec74a3c056"
+   }
+  },
+  {
+   "hedef": "agac_palmiye",
+   "kaynak": "https://media.githubusercontent.com/media/ir-engine/ir-engine-assets-basic/main/assets/nature/PalmTree.glb",
+   "durum": "EKLENDI",
+   "varlik": {
+    "id": "doga-agac_palmiye",
+    "kategori": "doga",
+    "dosya": "doga/agac_palmiye.glb",
+    "kaynak_turu": "tarama",
+    "iskelet": false,
+    "kemik": 0,
+    "animasyonlar": [],
+    "haritalar": {
+     "normal": true
+    },
+    "ozet_kaynagi": "gltf",
+    "rol": "agac",
+    "kaynak_url": "https://media.githubusercontent.com/media/ir-engine/ir-engine-assets-basic/main/assets/nature/PalmTree.glb",
+    "not": "palmiye (çöl seferi)",
+    "sha256": "65636fbda2d5fc942b24d7e08629dc54f4d266a6f2085692f7a678431ec876e5"
+   }
+  },
+  {
+   "hedef": "cimen_obegi",
+   "kaynak": "https://media.githubusercontent.com/media/ir-engine/ir-engine-assets-basic/main/assets/nature/Tuftofgrass.glb",
+   "durum": "EKLENDI",
+   "varlik": {
+    "id": "doga-cimen_obegi",
+    "kategori": "doga",
+    "dosya": "doga/cimen_obegi.glb",
+    "kaynak_turu": "tarama",
+    "iskelet": false,
+    "kemik": 0,
+    "animasyonlar": [],
+    "haritalar": {
+     "normal": true
+    },
+    "ozet_kaynagi": "gltf",
+    "rol": "cimen",
+    "kaynak_url": "https://media.githubusercontent.com/media/ir-engine/ir-engine-assets-basic/main/assets/nature/Tuftofgrass.glb",
+    "not": "çimen öbeği (28k üçgen)",
+    "sha256": "fddcae8a0f4769ad005bee960487a38c1edeb67a5873dad75e6a68796acbc809"
+   }
+  },
+  {
+   "hedef": "saray_sponza",
+   "kaynak": "https://raw.githubusercontent.com/KhronosGroup/glTF-Sample-Assets/main/Models/Sponza/glTF/Sponza.gltf",
+   "durum": "EKLENDI",
+   "varlik": {
+    "id": "mimari-saray_sponza",
+    "kategori": "mimari",
+    "dosya": "mimari/saray_sponza/saray_sponza.gltf",
+    "kaynak_turu": "tarama",
+    "iskelet": false,
+    "kemik": 0,
+    "animasyonlar": [],
+    "haritalar": {
+     "albedo": true,
+     "normal": true,
+     "roughness": true
+    },
+    "ozet_kaynagi": "gltf",
+    "rol": "saray",
+    "kaynak_url": "https://raw.githubusercontent.com/KhronosGroup/glTF-Sample-Assets/main/Models/Sponza/glTF/Sponza.gltf",
+    "not": "Sponza — mermer sütunlu, kemerli saray avlusu (Khronos glTF-Sample-Assets; çok dosyalı glTF)",
+    "sha256": "646c10cbc8fab990ca29f363e90e2d65155f3a3569506852eb1434a9465b9501"
+   }
+  },
+  {
+   "hedef": "polyhaven_modelleri",
+   "durum": "RED",
+   "hatalar": [
+    "URLError"
+   ]
+  }
+ ],
+ "sure_sn": 31.0,
  "doku_denetimi": [
   "dokular_pbr/islak_camur: klasör yok",
-  "dokular_pbr/kar: klasör yok"
- ]
+  "dokular_pbr/kar: klasör yok",
+  "dokular_pbr/mermer: klasör yok"
+ ],
+ "elle_gereken": {
+  "karakterler (komutan/şövalye/piyade/denizci)": "assets/3d_library/karakterler/",
+  "tarihî savaş gemisi (kadırga/kalyon)": "assets/3d_library/deniz_gemi/"
+ }
 }

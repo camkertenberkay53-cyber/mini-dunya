@@ -3,7 +3,7 @@
 Korunan plan_denetim.py ve çekim planı DEĞİŞMEZ: yönlendirme planın yanına ayrı bir tablo olarak yazılır
 (<iş klasörü>/sahne3d_yonlendirme.json) ve render anında okunur.
 
-* sahne_sinifi(metin): savaş/meydan → acik_arazi, kuşatma/sur → kale_surlari, saray/taht/divan → saray_salonu.
+* sahne_sinifi(metin): savaş/meydan → acik_arazi, kuşatma/sur → kale_surlari, saray/taht/divan → saray_salonu, deniz/donanma/gemi → deniz_savasi (Faz-76E).
 * mod(): 'final' yalnız GPU üretimi etkinken — MINI_DUNYA_SAHNE3D=final ya da (varsayılan 'otomatik' ve GPU + Blender
   var ve test ortamı değil). CPU önizleme/test ortamında 'kapali' → mevcut hızlı akış (2.5D/harita/…) aynen sürer.
 * yonlendirme_plani(plan, senaryo, konu): çekim başına set/aksiyon/tohum; atmosfer profili video başına bir kez
@@ -27,10 +27,12 @@ SET_ANAHTARLARI = {
                      "top atış", "lağım", "kapıları"],
     "saray_salonu": ["saray", "taht", "divan", "padişah", "sultan", "hükümdar", "vezir", "huzur", "ferman",
                      "kurultay", "cülus", "tahta çık", "hünkâr", "han'ın", "kağan"],
+    "deniz_savasi": ["deniz savaşı", "deniz muharebesi", "donanma", "gemi", "kadırga", "kalyon", "filo",
+                     "liman", "preveze", "inebahtı", "deniz", "baştarda", "kaptan-ı derya"],
     "acik_arazi": ["savaş", "muharebe", "meydan", "süvari", "akıncı", "hücum", "ordu", "cephe", "çarpış", "sefer",
                    "piyade", "yeniçeri", "sipahi", "atlı", "okçu", "kanat", "pusu", "bozgun", "zafer"],
 }
-_ONCELIK = {"kale_surlari": 2, "saray_salonu": 1, "acik_arazi": 0}
+_ONCELIK = {"deniz_savasi": 3, "kale_surlari": 2, "saray_salonu": 1, "acik_arazi": 0}
 
 
 def sahne_sinifi(metin: str) -> str | None:

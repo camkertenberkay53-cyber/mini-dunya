@@ -19,3 +19,17 @@ assets/tarihi_gorsel/*.TIF
 # Faz-76A: Mixamo vb. yeniden dağıtılamayan dosyalar yalnız yerelde (kayıt depoda)
 assets/3d_library/yerel/*
 !assets/3d_library/yerel/.gitkeep
+
+# Faz-76E: indirilen gerçekçi (yüksek poligonlu) model/doku ikilileri depoya girmez — kayit.json + indirici yeter
+# (önceden izlenen stilize dosyalar izlenmeye devam eder; yeni eklenecekse: git add -f)
+assets/3d_library/**/*.glb
+assets/3d_library/**/*.gltf
+assets/3d_library/**/*.bin
+assets/3d_library/**/*.fbx
+assets/3d_library/**/*.blend
+assets/3d_library/dokular_pbr/**/*.jpg
+assets/3d_library/dokular_pbr/**/*.png
+assets/3d_library/mimari/*/*.jpg
+assets/3d_library/mimari/*/*.png
+assets/3d_library/doga/*/*.jpg
+assets/3d_library/doga/*/*.png

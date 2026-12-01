@@ -48,7 +48,7 @@ def on_denetim(tarif: dict, profil: str, kok=None, test_modu: bool = False) -> l
                 break
         if not any(c["bas_kare"] == kir for c in cs):
             h.append("kırılma anında kesme yok")
-    hz = vd.set_hazir_mi(tarif["set"], kok, test_modu=test_modu and profil != "final")
+    hz = vd.set_hazir_mi(tarif["set"], kok, test_modu=test_modu and profil != "final", final=profil == "final")
     if not hz["hazir"]:
         h.append(f"set varlıkları eksik: {', '.join(hz['eksik'])} (assets/3d_library)")
     p = onizleme.profil(profil)
@@ -145,15 +145,31 @@ def son_denetim(rapor: dict, kare_dizini: Path, video: Path | None, profil: str,
         h.append("hacimsel sis/atmosfer yok")
     if not rapor.get("ruzgar"):
         h.append("rüzgâr kuvvet alanı yok")
-    if not rapor.get("kumas"):
+    deniz = tarif["set"] == "deniz_savasi"
+    if not rapor.get("kumas") and not deniz:
         h.append("rüzgârda kumaş (sancak/perde) yok")
     adlar = " ".join(x["ad"] for x in rapor.get("parcacik", []))
-    if "toz" not in adlar:
+    if not deniz and "toz" not in adlar:
         h.append("toz parçacığı yok")
-    if tarif["set"] in ("acik_arazi", "kale_surlari") and "kivilcim" not in adlar:
+    if deniz and not (rapor.get("deniz") and "duman" in adlar):
+        h.append("deniz: Ocean dalgası ya da top dumanı yok")
+    if tarif["set"] in ("acik_arazi", "kale_surlari", "deniz_savasi") and "kivilcim" not in adlar:
         h.append("darbe kıvılcımı yok")
+    for k in rapor.get("binici_eyer", []):   # Faz-76E: binici eyere oturmalı (ölçülen kalça ↔ eyer)
+        if k.get("fark_m") is None:
+            h.append(f"binici {k['binici']}: eyer oturuşu ölçülemedi")
+        elif abs(k["fark_m"]) > 0.15:
+            h.append(f"binici {k['binici']}: eyerden {k['fark_m']:+.2f} m sapma (oturmuyor)")
+    if profil == "final":   # Faz-76E: finalde ilkel yer tutucu ve stilize varlık yok
+        if rapor.get("ilkel_yer_tutucu"):
+            h.append(f"final render'da ilkel yer tutucu: {rapor['ilkel_yer_tutucu']}")
+        if any(m.get("stilize") for m in rapor.get("statik_modeller", [])) or \
+                any(c.get("stilize") for c in rapor.get("karakterler", [])):
+            h.append("final render'da stilize/low-poly model var")
     kal = [x for x in rapor.get("kalabalik", []) if not x.get("suvari")]
-    if kal:
+    if deniz:
+        pass
+    elif kal:
         h += yonetmen.kalabalik_denetle([{"varyant": f"{x['id']}:{x['anim']}", "satir": x["satir"],
                                          "sutun": x["sutun"], "zaman_kaydirma": x["zaman_kaydirma"]} for x in kal])
     else:
@@ -166,10 +182,12 @@ def son_denetim(rapor: dict, kare_dizini: Path, video: Path | None, profil: str,
     else:
         olc = _goruntu_olcumleri(yollar)
         g = GORUNTU
+        kar = ((tarif.get("cesitlilik") or {}).get("profil") == "kis_seferi")
         for o in olc:
             if o["boyut"] != list(p["cozunurluk"]):
                 h.append(f"{o['kare']}: boyut {o['boyut']}")
-            if not (g["ort_parlaklik"][0] <= o["ort"] <= g["ort_parlaklik"][1]):
+            ust = g["ort_parlaklik"][1] + (0.05 if kar else 0.0)   # Faz-76E: kar albedosu (~0.8) doğal olarak parlak
+            if not (g["ort_parlaklik"][0] <= o["ort"] <= ust):
                 h.append(f"{o['kare']}: ortalama parlaklık {o['ort']} (high-key ya da kapkara)")
             if o["std"] < g["std_en_az"]:
                 h.append(f"{o['kare']}: kontrast düşük (std {o['std']}; düz aydınlatma)")

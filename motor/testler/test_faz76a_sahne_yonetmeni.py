@@ -65,7 +65,7 @@ def test_ruzgar_toz_ve_kalabalik_kurallari():
 
 def test_uc_ana_set_ve_aksiyonlar_tanimli():
     s = veri.kural("sahne_yonetmeni")["setler"]
-    assert set(s) == {"acik_arazi", "kale_surlari", "saray_salonu"}
+    assert set(s) == {"acik_arazi", "kale_surlari", "saray_salonu", "deniz_savasi"}   # Faz-76E: deniz seti
     assert {"kosan_suvari", "yuruyen_ordu", "sancak_dalgalanma"} <= set(s["acik_arazi"]["aksiyonlar"])
     assert {"mancinik_atisi", "sura_yaklasma"} <= set(s["kale_surlari"]["aksiyonlar"])
     assert {"taht", "yuruyus", "isik_huzmeleri", "karar_ani"} <= set(s["saray_salonu"]["aksiyonlar"])

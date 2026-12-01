@@ -80,7 +80,7 @@ plan çekimi (tur: "sahne3d") ─► yonetmen.py ─► sahne tarifi (set, aksiy
 
 ### 3.1 Gerçekçi varlık stratejisi (`assets/3d_library/`) — bu fazda kuruldu
 
-- Klasörler: `insan, at, animasyon, silah_ekipman, yapi, yapi_ic, mobilya, kusatma_aleti, sancak_kumas, dogal,
+- Klasörler (Faz-76E ile yeniden düzenlendi → `karakterler, hayvanlar, mimari, deniz_gemi, silah_kusatma, doga`; eski düzen:) `insan, at, animasyon, silah_ekipman, yapi, yapi_ic, mobilya, kusatma_aleti, sancak_kumas, dogal,
   dokular_pbr, hdri, yerel`. Ayrıntı: `assets/3d_library/README.md`.
 - Kayıt `kayit.json` + denetim `motor/sahne3d/varlik_deposu.py`:
   - lisans yalnız CC0 / atıflı CC-BY / Mixamo;

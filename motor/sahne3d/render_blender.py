@@ -59,15 +59,31 @@ def doku_sec(kok: Path | None, test_modu: bool, tercih: dict | None = None) -> d
             out[rol]["yedek"] = v["id"].split("-", 1)[-1] != sira[0]
     if eksik:
         raise ValueError(f"PBR doku seti eksik (rol: {', '.join(eksik)}); assets/3d_library/dokular_pbr/")
+    for rol, ad in (("cimen", "cimen_ortusu"), ("kaya", "kaya_yuzeyi")):   # Faz-76E: arazi eğim karışımı (isteğe bağlı)
+        if ad in adlar:
+            d = kok / adlar[ad]["dosya"]
+            out[rol] = {k: str(d / p) for k, p in adlar[ad]["haritalar"].items()}
+            out[rol]["id"] = adlar[ad]["id"]
     return out
 
 
-def varlik_sec(kok: Path | None, test_modu: bool) -> dict:
+def varlik_sec(kok: Path | None, test_modu: bool, final: bool = False) -> dict:
+    """Faz-76E: ROL → modeller (insan, at, sur, kule, kapi, saray, gemi, top, mancinik, mizrak, kalkan, agac, cimen,
+    cali, kaya, …). Klasöre elle konan her model otomatik tanınır. final=True: stilize/low-poly hariç."""
     kok = Path(kok or vd.KOK)
-    out = {}
-    for kat in ("insan", "at", "yapi", "silah_ekipman"):
-        out[kat] = [dict(v, yol=str(kok / v["dosya"])) for v in vd.gecerli_varliklar(kat, kok, test_modu)
-                    if Path(kok / v["dosya"]).suffix.lower() in vd.MODEL_UZANTILARI]
+    out: dict = {}
+    for v in vd.tara(kok):
+        if v["kategori"] in ("dokular_pbr", "hdri", "animasyon") or \
+                Path(kok / v["dosya"]).suffix.lower() not in vd.MODEL_UZANTILARI:
+            continue
+        if vd.varlik_denetle(v, kok, test_modu=test_modu, final=final):
+            continue
+        out.setdefault(v["rol"], []).append(dict(v, yol=str(kok / v["dosya"])))
+    for r in ("insan", "at"):
+        out.setdefault(r, [])
+        gercek = [v for v in out[r] if not v.get("stilize")]
+        if gercek:   # gerçekçi model varsa stilize yedekler sahneye hiç yüklenmez (karışık üslup yok)
+            out[r] = gercek
     return out
 
 
@@ -114,7 +130,7 @@ def calistir(set_adi: str, profil: str = "onizleme", kare: int | None = None, ci
         p["cozunurluk"] = [int(cozunurluk[0]), int(cozunurluk[1])]
     if motor_zorla:
         p["motor_zorla"] = motor_zorla
-    varliklar = varlik_sec(kok, test_modu)
+    varliklar = varlik_sec(kok, test_modu, final=profil == "final")
     on = qa3d.on_denetim(tarif, profil, kok, test_modu)
     if on:
         return {"durum": "REDDEDİLDİ", "asama": "on_denetim", "hatalar": on}
@@ -122,8 +138,9 @@ def calistir(set_adi: str, profil: str = "onizleme", kare: int | None = None, ci
         dokular = doku_sec(kok, test_modu, tarif["cesitlilik"]["doku"])
     except ValueError as e:
         return {"durum": "REDDEDİLDİ", "asama": "varlik", "hatalar": [str(e)]}
-    kalabalik = kalabalik_plani(set_adi, kalabalik_insanlari(set_adi, varliklar["insan"]), tohum, test_modu)
-    kh = yonetmen.kalabalik_denetle(kalabalik)
+    kalabalik = [] if set_adi == "deniz_savasi" else \
+        kalabalik_plani(set_adi, kalabalik_insanlari(set_adi, varliklar["insan"]), tohum, test_modu)
+    kh = yonetmen.kalabalik_denetle(kalabalik) if kalabalik else []
     if kh:
         return {"durum": "REDDEDİLDİ", "asama": "kalabalik", "hatalar": kh}
     plan = onizleme.profil_plani(profil, sure_sn)
