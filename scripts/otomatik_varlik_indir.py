@@ -16,9 +16,10 @@
    * Khronos glTF-Sample-Assets: Sponza (mermer sütunlu, kemerli saray avlusu; çok dosyalı glTF).
    * Poly Haven model API'si (çalışma anında anahtar kelimeyle): kaya, çalı, çimen, ağaç, top, kılıç, kalkan, gemi…
      Ağa ulaşılırsa en çok indirilenlerden rol başına 2 model.
-   Gerçekçi TARİHÎ asker/denizci/komutan için girişsiz doğrudan HTTP veren açık bir kaynak bulunamadı: betik bunu
-   açıkça yazar; elle indirilen .glb/.fbx (ör. Sketchfab, Mixamo, CGTrader) assets/3d_library/karakterler/ altına
-   konunca motor otomatik tanır (scripts/yerel_varlik_tara.py İndirilenler klasörünü de tarar).
+   * Faz-76F (GitHub LFS, girişsiz): zırhlı şövalye (mixamo iskeletli), demir uçlu mızrak, Nao Victoria yelkenli
+     kalyonu; Poly Haven top (cannon_01), kaya bloğu, kaya, eğrelti aynaları.
+   * Bir rolün (insan / mızrak / gemi) HİÇBİR kaynağına ulaşılamazsa scripts/varlik_uret_blender.py ile Blender'da
+     yedek model üretilir (2K PBR çelik/ahşap/kumaş; şövalyede iskelet) — kaynak_turu=uretim_yedek. --uretme kapatır.
 3) Var olan dosyalar yeniden indirilmez (ZATEN_VAR). Eksik/indirilemeyen her şey UYARI basar; varsayılan çıkış 0
    (Colab akışı durmaz), --kati ile 1. Rapor: assets/3d_library/indirme_raporu.json."""
 from __future__ import annotations
@@ -48,6 +49,7 @@ GH = "https://raw.githubusercontent.com"
 LFS = "https://media.githubusercontent.com/media"
 IR = f"{LFS}/ir-engine/ir-engine-assets-basic/main/assets"            # Microsoft 3D kitaplığı modelleri (LFS)
 KH = f"{GH}/KhronosGroup/glTF-Sample-Assets/main/Models"
+HUB = f"{LFS}/ConcordDev/concord-cognitive-engine/main/concord-frontend/public/unity-client/StreamingAssets/HubKit"
 
 DOKULAR = {   # rol → (Poly Haven adayları, PH anahtar kelimesi, AmbientCG arama sözcüğü)
     "bozkir_topragi": (["dry_ground_01", "dry_ground_rocks", "aerial_grass_rock", "sparse_grass"], "dry", "ground dry"),
@@ -82,7 +84,27 @@ MODELLER = [   # (kategori, id, url, not, ek alanlar) — gerçekçi, yüksek po
     ("doga", "cimen_obegi", f"{IR}/nature/Tuftofgrass.glb", "çimen öbeği (28k üçgen)", {}),
     ("mimari", "saray_sponza", f"{KH}/Sponza/glTF/Sponza.gltf",
      "Sponza — mermer sütunlu, kemerli saray avlusu (Khronos glTF-Sample-Assets; çok dosyalı glTF)", {"rol": "saray"}),
+    # Faz-76F: eksik üç rol (asker/şövalye, mızrak, tarihî gemi) + kuşatma topu / gülle kayası / çalı — GitHub LFS
+    ("karakterler", "sovalye_zirhli",
+     (f"{LFS}/JeremiasMeister/enigma-3d/main/src/res/models/skinned-mesh/knight.glb",),
+     "zırhlı şövalye (kalkan + kılıç, 15k üçgen, dokulu; mixamo iskeleti 69 kemik) — enigma-3d deposu",
+     {"kaynak_turu": "modelleme", "on_yonu": None}),
+    ("silah_kusatma", "mizrak_demir",
+     (f"{LFS}/ConcordDev/concord-cognitive-engine/main/concord-frontend/public/models/weapon/spear.glb",),
+     "demir uçlu mızrak (2.06 m) — concord-cognitive-engine deposu", {"rol": "mizrak"}),
+    ("deniz_gemi", "kalyon_nao_victoria",
+     (f"{LFS}/umitalgan061-sudo/aapw/main/assets/models/fbx/nao_victoria_galleon_ship.glb",),
+     "Nao Victoria — 16. yy. yelkenli (karaka/kalyon; 21k üçgen, 6 doku) — aapw deposu",
+     {"rol": "gemi", "on_yonu": "-Y"}),
+    ("silah_kusatma", "top_bronz", (f"{HUB}/cannon_01_1k.glb",),
+     "kundaklı bronz/demir top (Poly Haven cannon_01, 41k üçgen, 1K) — HubKit aynası", {"rol": "top"}),
+    ("doga", "kaya_kaya_blogu", (f"{HUB}/boulder_01_1k.glb",),
+     "kaya bloğu (Poly Haven boulder_01, fotogrametri 124k üçgen) — mancınık güllesi / arazi", {"rol": "kaya"}),
+    ("doga", "kaya_07", (f"{HUB}/rock_07_1k.glb",), "kaya (Poly Haven rock_07, fotogrametri)", {"rol": "kaya"}),
+    ("doga", "cali_egrelti", (f"{HUB}/fern_02_1k.glb",), "eğrelti/çalı (Poly Haven fern_02)", {"rol": "cali"}),
 ]
+# Faz-76F: rolün hiçbir kaynağına ulaşılamazsa Blender ile üretilen yedek (Colab akışı durmaz)
+URETIM_YEDEGI = {"insan": "karakterler", "mizrak": "silah_kusatma", "gemi": "deniz_gemi"}
 PH_MODEL_ROLLERI = {   # rol → (kategori, anahtar kelimeler) — Poly Haven model API'sinde çalışma anında aranır
     "kaya": ("doga", ["boulder", "rock"]), "cali": ("doga", ["shrub", "bush", "fern"]),
     "cimen": ("doga", ["grass"]), "agac": ("doga", ["tree"]),
@@ -90,10 +112,7 @@ PH_MODEL_ROLLERI = {   # rol → (kategori, anahtar kelimeler) — Poly Haven mo
     "kalkan": ("silah_kusatma", ["shield"]), "sancak": ("silah_kusatma", ["flag", "banner"]),
     "gemi": ("deniz_gemi", ["boat", "ship"]),
 }
-ELLE_GEREKEN = {   # otomatik HTTP kaynağı olmayanlar — açık uyarı
-    "karakterler (komutan/şövalye/piyade/denizci)": "assets/3d_library/karakterler/",
-    "tarihî savaş gemisi (kadırga/kalyon)": "assets/3d_library/deniz_gemi/",
-}
+ELLE_GEREKEN: dict = {}   # Faz-76F: asker/şövalye, mızrak ve tarihî gemi artık otomatik (indirme ya da üretim yedeği)
 ESKI_MODELLER = ["insan/soldier_threejs.glb", "insan/xbot_threejs.glb", "insan/cesium_man.glb", "at/horse_threejs.glb",
                  "karakterler/soldier_threejs.glb", "karakterler/xbot_threejs.glb", "karakterler/cesium_man.glb",
                  "hayvanlar/horse_threejs.glb"]
@@ -272,29 +291,83 @@ def model_var_mi(kat: str, vid: str, kok: Path) -> bool:
     return d.is_dir() and any(p.stem == vid and p.suffix.lower() in vd.MODEL_UZANTILARI for p in d.rglob("*"))
 
 
-def modeller(kok: Path, zorla: bool = False) -> list[dict]:
+def modeller(kok: Path, zorla: bool = False, uret_yedek: bool = True, uret_doku: int = 2048) -> list[dict]:
     out = []
-    for kat, vid, url, notu, ek in MODELLER:
+    for kat, vid, urller, notu, ek in MODELLER:
         if not zorla and model_var_mi(kat, vid, kok):
             out.append({"hedef": vid, "durum": "EKLENDI", "kaynak": "ZATEN_VAR"})
             continue
+        ek = {k: v for k, v in ek.items() if v is not None}
+        hatalar = []
+        for url in ((urller,) if isinstance(urller, str) else urller):   # aday bağlantılar sırayla
+            try:
+                with tempfile.TemporaryDirectory() as t:
+                    if url.endswith(".gltf"):
+                        tmp = Path(t) / vid
+                        ana = _gltf_coklu_indir(url, tmp)
+                        yeni = tmp / f"{vid}.gltf"
+                        ana.rename(yeni)
+                        r = varlik_ekle.ekle(yeni, kat, kok, vid, url, "", notu, "tarama", ek=ek)
+                    else:
+                        p = indir(url, Path(t) / f"{vid}.glb")
+                        r = varlik_ekle.ekle(p, kat, kok, vid, url, "", notu, ek.get("kaynak_turu", "tarama"),
+                                             ek={k: v for k, v in ek.items() if k != "kaynak_turu"})
+                if r.get("durum") != "EKLENDI":
+                    raise RuntimeError(f"doğrulama: {r.get('hatalar')}")
+                out.append({"hedef": vid, "kaynak": url, **r})
+                break
+            except Exception as e:   # noqa: BLE001
+                hatalar.append(f"{url.split('/')[2]}: {type(e).__name__}: {str(e)[:140]}")
+        else:
+            uyar(f"{vid}: hiçbir kaynağa ulaşılamadı ({'; '.join(hatalar)[:200]})")
+            out.append({"hedef": vid, "durum": "RED", "hatalar": hatalar})
+    out += ph_modeller(kok, zorla)
+    if uret_yedek:
+        out += uretim_yedekleri(kok, uret_doku)
+    return out
+
+
+def _gercekci_var(rol: str, kok: Path) -> bool:
+    return any(v.get("rol") == rol and not v.get("stilize") and v.get("kaynak_turu") != "test_proxy"
+               for v in vd.tara(kok))
+
+
+def _uretici_komutu(rol: str, cikti: Path, doku: int) -> list[str]:
+    """Blender üretim betiği: bpy modülü varsa bu Python ile, yoksa MINI_DUNYA_BLENDER ikilisiyle."""
+    import importlib.util
+    import os
+    betik = str(KOK / "scripts" / "varlik_uret_blender.py")
+    arg = ["--rol", rol, "--cikti", str(cikti), "--doku", str(doku)]
+    if importlib.util.find_spec("bpy") is not None:
+        return [sys.executable, betik, *arg]
+    b = os.environ.get("MINI_DUNYA_BLENDER") or shutil.which("blender")
+    if not b:
+        raise RuntimeError("Blender yok (bpy modülü ya da MINI_DUNYA_BLENDER) — üretim yedeği yapılamadı")
+    return [b, "-b", "--factory-startup", "-noaudio", "-P", betik, "--", *arg]
+
+
+def uretim_yedekleri(kok: Path, doku: int = 2048) -> list[dict]:
+    """Faz-76F: insan / mızrak / gemi rolünde gerçekçi (stilize olmayan) model yoksa Blender ile üret ve kaydet
+    (kaynak_turu=uretim_yedek; rapor ve QA bunu açıkça gösterir)."""
+    import subprocess
+    out = []
+    for rol, kat in URETIM_YEDEGI.items():
+        if _gercekci_var(rol, kok):
+            continue
         try:
             with tempfile.TemporaryDirectory() as t:
-                if url.endswith(".gltf"):
-                    tmp = Path(t) / vid
-                    ana = _gltf_coklu_indir(url, tmp)
-                    yeni = tmp / f"{vid}.gltf"
-                    ana.rename(yeni)
-                    r = varlik_ekle.ekle(yeni, kat, kok, vid, url, "", notu, "tarama", ek=ek)
-                else:
-                    p = indir(url, Path(t) / f"{vid}.glb")
-                    r = varlik_ekle.ekle(p, kat, kok, vid, url, "", notu, ek.get("kaynak_turu", "tarama"),
-                                         ek={k: v for k, v in ek.items() if k != "kaynak_turu"})
-            out.append({"hedef": vid, "kaynak": url, **r})
+                r = subprocess.run(_uretici_komutu(rol, Path(t), doku), capture_output=True, text=True, timeout=1800)
+                yol = next(Path(t).rglob("*.glb"), None)
+                if r.returncode != 0 or yol is None:
+                    raise RuntimeError((r.stderr or r.stdout)[-300:])
+                ek = {"rol": rol}
+                x = varlik_ekle.ekle(yol, kat, kok, yol.stem, "uretim:scripts/varlik_uret_blender.py", "",
+                                     f"{rol} — Blender üretim yedeği (indirilemedi)", "uretim_yedek", ek=ek)
+            uyar(f"{rol}: açık kaynağa ulaşılamadı → Blender ile üretildi ({kat}/{yol.stem}.glb)")
+            out.append({"hedef": f"{rol}_uretim", "kaynak": "blender_uretim", **x})
         except Exception as e:   # noqa: BLE001
-            uyar(f"{vid}: indirilemedi ({type(e).__name__}: {str(e)[:100]})")
-            out.append({"hedef": vid, "durum": "RED", "hatalar": [f"{type(e).__name__}: {str(e)[:160]}"]})
-    out += ph_modeller(kok, zorla)
+            uyar(f"{rol}: üretim yedeği başarısız ({type(e).__name__}: {str(e)[:160]})")
+            out.append({"hedef": f"{rol}_uretim", "durum": "RED", "hatalar": [f"{type(e).__name__}: {str(e)[:200]}"]})
     return out
 
 
@@ -381,6 +454,8 @@ def main(argv=None) -> int:
     a.add_argument("--stilize-sil", action="store_true", help="stilize/low-poly işaretli eski dosyaları diskten sil")
     a.add_argument("--eskiyi-koru", action="store_true", help="eski modern modelleri silme")
     a.add_argument("--kati", action="store_true", help="eksik varlıkta çıkış kodu 1 (varsayılan 0: akış durmaz)")
+    a.add_argument("--uretme", action="store_true", help="indirilemeyen insan/mızrak/gemi için Blender yedeği üretme")
+    a.add_argument("--uretim-doku", type=int, default=2048, help="üretim yedeği doku çözünürlüğü (px)")
     o = a.parse_args(argv)
     kok = Path(o.kok)
     hepsi = not (o.doku or o.model)
@@ -389,7 +464,7 @@ def main(argv=None) -> int:
     temiz = [] if o.eskiyi_koru else eskiyi_temizle(kok, o.stilize_sil)
     rapor = {"tasinan": tasinan, "temizlenen": temiz,
              "dokular": dokular(kok, o.zorla) if (hepsi or o.doku) else [],
-             "modeller": modeller(kok, o.zorla) if (hepsi or o.model) else []}
+             "modeller": modeller(kok, o.zorla, not o.uretme, o.uretim_doku) if (hepsi or o.model) else []}
     rapor["sure_sn"] = round(time.time() - t, 1)
     for x in rapor["dokular"] + rapor["modeller"]:
         print(f"{'✓' if x.get('durum') == 'EKLENDI' else '✗'} {x.get('hedef', x.get('id'))}: {x.get('kaynak', '')} "

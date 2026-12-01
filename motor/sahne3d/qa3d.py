@@ -206,4 +206,8 @@ def son_denetim(rapor: dict, kare_dizini: Path, video: Path | None, profil: str,
                 h.append(f"video süresi {vb['sure_sn']} sn ≠ {tarif['sure_sn']} sn")
             if abs(vb["fps"] - tarif["fps"]) > 0.01:
                 h.append(f"video fps {vb['fps']} ≠ {tarif['fps']}")
-    return {"hatalar": h, "goruntu": olc, "video": vb}
+    # Faz-76F: Blender üretim yedeği hata değildir (kullanıcı kararı) ama yayından önce görülsün diye uyarıdır
+    uyarilar = [f"{x['id']}: Blender üretim yedeği (indirilemedi) — gerçek tarama/model eklenirse o kullanılır"
+                for x in rapor.get("karakterler", []) + rapor.get("statik_modeller", [])
+                if x.get("kaynak_turu") == "uretim_yedek"]
+    return {"hatalar": h, "uyarilar": uyarilar, "goruntu": olc, "video": vb}

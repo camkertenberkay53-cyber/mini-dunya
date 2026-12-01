@@ -58,6 +58,8 @@ def sahne_hazirla():
     SC.view_settings.view_transform = m["view_transform"]
     SC.view_settings.look = m["look"]
     SC.view_settings.exposure = float(TARIF["render"]["pozlama_ev"])
+    if TARIF["set"] == "deniz_savasi":   # Faz-76F: açık deniz = geniş gök + beyaz yelken + su yansıması → −0.4 EV
+        SC.view_settings.exposure = max(-1.5, SC.view_settings.exposure - 0.4)
     W, H = PROFIL["cozunurluk"]
     SC.render.resolution_x, SC.render.resolution_y, SC.render.resolution_percentage = W, H, 100
     SC.render.image_settings.file_format = "PNG"
@@ -1171,6 +1173,8 @@ class StatikSablon:
             self.kok.rotation_euler.z = math.pi / 2
         elif self.rol == "saray" and b.x > b.y:   # saray/avlu boyu +Y (yürüyüş ekseni)
             self.kok.rotation_euler.z = math.pi / 2
+        if v.get("on_yonu") in ("-Y", "-X"):      # Faz-76F: kayıtta pruva ters → 180° (gemi geri geri gitmesin)
+            self.kok.rotation_euler.z += math.pi
         bpy.context.view_layer.update()
         mn2, mx2 = _dunya_kutusu(objs)
         self.boyut = mx2 - mn2
@@ -1178,7 +1182,7 @@ class StatikSablon:
         RAPOR.setdefault("statik_modeller", []).append({
             "id": self.id, "rol": self.rol, "kaynak_birim": self.birim, "olcek": round(olc, 5),
             "boyut_m": [round(x, 2) for x in self.boyut], "taban_z": round(mn2.z, 3), "pbr": pbr_denetle(self.mesler),
-            "stilize": bool(v.get("stilize"))})
+            "stilize": bool(v.get("stilize")), "kaynak_turu": v.get("kaynak_turu")})
         for o in [self.kok, *self.kok.children_recursive]:
             o.hide_render = o.hide_viewport = True
 
@@ -1219,7 +1223,8 @@ STATIK: dict = {}
 def statik(rol: str, kategori: str, zorunlu_final: bool = True, sec: int = 0, desen: str | None = None):
     """Rol için statik şablon (önbellekli). Kütüphanede yoksa None; FINAL'de zorunluysa açık hata."""
     adaylar = sorted((v for v in IS["varliklar"].get(rol, []) if not desen or re.search(desen, v["id"], re.I)),
-                     key=lambda v: (bool(v.get("stilize")), v["id"]))   # gerçekçi (stilize olmayan) önce
+                     key=lambda v: (bool(v.get("stilize")), v.get("kaynak_turu") == "uretim_yedek", v["id"]))
+    # sıra: gerçek indirilen/taranan → Blender üretim yedeği → stilize (yalnız önizleme)
     if not adaylar:
         if FINAL and zorunlu_final:
             ilkel_yasak(rol, kategori)
@@ -1356,7 +1361,7 @@ def deniz_kur(merkez_y: float, dalga: float = 1.0):
     oc.choppiness = 1.1
     oc.wind_velocity = 14.0
     oc.use_normals = True
-    oc.use_foam, oc.foam_layer_name, oc.foam_coverage = True, "kopuk", 0.35
+    oc.use_foam, oc.foam_layer_name, oc.foam_coverage = True, "kopuk", 0.08
     for f in (1, N):
         oc.time = (f - 1) / FPS
         oc.keyframe_insert("time", frame=f)
@@ -1367,7 +1372,7 @@ def deniz_kur(merkez_y: float, dalga: float = 1.0):
     nt = m.node_tree
     b = nt.nodes.get("Principled BSDF")
     b.inputs["Base Color"].default_value = (0.03, 0.11, 0.13, 1)
-    b.inputs["Roughness"].default_value = 0.035
+    b.inputs["Roughness"].default_value = 0.035 if FINAL else 0.09   # EEVEE önizlemede gök yansıması yayılsın
     b.inputs["IOR"].default_value = 1.333
     if "Transmission Weight" in b.inputs:
         # Cycles (final): fiziksel kırılma; EEVEE önizleme: altta ışık yolu olmadığından siyaha düşmesin
@@ -1378,16 +1383,26 @@ def deniz_kur(merkez_y: float, dalga: float = 1.0):
     mx.data_type = "RGBA"
     mx.inputs["A"].default_value = (0.03, 0.11, 0.13, 1)
     mx.inputs["B"].default_value = (0.85, 0.88, 0.9, 1)
-    nt.links.new(at.outputs["Fac"], mx.inputs["Factor"])
+    kr = nt.nodes.new("ShaderNodeMapRange")   # yalnız dalga tepesinde köpük (geniş beyaz lekeler yok)
+    kr.inputs["From Min"].default_value, kr.inputs["From Max"].default_value = 0.45, 1.0
+    nt.links.new(at.outputs["Fac"], kr.inputs["Value"])
+    nt.links.new(kr.outputs["Result"], mx.inputs["Factor"])
     nt.links.new(mx.outputs["Result"], b.inputs["Base Color"])
     ab = nt.nodes.new("ShaderNodeVolumeAbsorption")
     ab.inputs["Color"].default_value = (0.1, 0.45, 0.5, 1)
     ab.inputs["Density"].default_value = 0.15
-    nt.links.new(ab.outputs[0], nt.nodes.get("Material Output").inputs["Volume"])
+    if SC.render.engine == "CYCLES":   # EEVEE nesne hacmini sınır kutusunda uygular → yüzey kararır; yalnız Cycles
+        nt.links.new(ab.outputs[0], nt.nodes.get("Material Output").inputs["Volume"])
     for a, v in (("use_raytrace_refraction", True), ("use_screen_refraction", True)):
         if hasattr(m, a):
             setattr(m, a, v)
     me.materials.append(m)
+    # Faz-76F: ufka kadar uzanan düz deniz (Ocean ağı 360 m'de biter; kenarı kadrajda "duvar" gibi görünmesin)
+    bpy.ops.mesh.primitive_plane_add(size=1, location=(0, merkez_y, -0.15))
+    ufuk = bpy.context.active_object
+    ufuk.name = "ufuk_denizi"
+    ufuk.scale = (6000, 6000, 1)
+    ufuk.data.materials.append(m)
     # deniz tabanı: kırılan ışığın düştüğü koyu kum-yosun zemin (sonsuz siyah yerine)
     bpy.ops.mesh.primitive_plane_add(size=1, location=(0, merkez_y, -9.0))
     taban = bpy.context.active_object
@@ -1402,6 +1417,88 @@ def deniz_kur(merkez_y: float, dalga: float = 1.0):
     return o
 
 
+INSANSI_KEMIK = {   # rol → kemik adı deseni (mixamo, Rigify/UE, genel)
+    "kalca": r"(^|:)hips$|pelvis",
+    "omurga": r"(^|:)spine1?$|spine_0[12]",
+    "gogus": r"(^|:)spine2$|chest|spine_03",
+    "bas": r"(^|:)head$",
+    "uyluk": r"upleg|thigh|upper_?leg",
+    "baldir": r"(?<!up)leg$|calf|shin|lower_?leg|(^|:)(left|right)leg$",
+    "ust_kol": r"(?<!fore)arm$|upper_?arm|upperarm",
+    "on_kol": r"forearm|lower_?arm",
+}
+
+
+def insansi_dongu(s) -> dict:
+    """Faz-76F: iskelet ne olursa olsun (mixamo, üretim yedeği, …) Walk / Run / Idle döngüleri: kemikler addan
+    ve geometriden (taraf = x işareti) bulunur, salınımlar dünya ekseni etrafında verilip kemik yerel uzayına
+    çevrilir (dinlenme pozundan bağımsız). T-pozlu kollar önce yana indirilir."""
+    arm = s.arm
+    bpy.context.view_layer.update()
+    mw = arm.matrix_world
+    aq = mw.to_quaternion()
+
+    def bul(rol):
+        return [b for b in arm.data.bones if re.search(INSANSI_KEMIK[rol], b.name.lower())]
+
+    def taraf(b):
+        return 1.0 if (mw @ b.head_local).x > 0 else -1.0
+    kem = {r: bul(r) for r in INSANSI_KEMIK}
+    if not kem["uyluk"] or not kem["baldir"]:
+        raise SystemExit(f"{s.id}: insansı döngü — bacak kemikleri bulunamadı")
+    for pb in arm.pose.bones:   # içe aktarılan klipten kalan poz (ör. mixamo kalça çökmesi) sıfırlanır
+        pb.rotation_mode = "QUATERNION"
+        pb.location, pb.scale = (0, 0, 0), (1, 1, 1)
+    rest = {b.name: (aq @ b.matrix_local.to_quaternion()) for b in arm.data.bones}
+    X, Y = Vector((1, 0, 0)), Vector((0, 1, 0))   # şablon +Y'ye bakar: X yanal eksen
+
+    def koy(b, q_dunya, f):
+        r = rest[b.name]
+        pb = arm.pose.bones[b.name]
+        pb.rotation_quaternion = r.inverted() @ q_dunya @ r
+        pb.keyframe_insert("rotation_quaternion", frame=f)
+
+    def kol_indir(b):   # T-poz: kol yataysa yana indir (Y ekseni etrafında)
+        d = (mw @ b.tail_local) - (mw @ b.head_local)
+        if d.length < 1e-6 or abs(d.normalized().z) > 0.6:
+            return Quaternion()
+        return Quaternion(Y, math.radians(72) * taraf(b))
+    planlar = (("Walk", 32, 24, 32, 20, 14, 2.0), ("Run", 20, 42, 70, 38, 70, 9.0), ("Idle", 64, 0, 0, 0, 10, 0.0))
+    animler = {}
+    arm.animation_data_create()
+    eski = arm.animation_data.action
+    for ad, uz, bacak, diz, kol, dirsek, egilme in planlar:
+        act = bpy.data.actions.new(f"{s.id}|{ad}")
+        arm.animation_data.action = act
+        for f in range(0, uz + 1):
+            t = 2 * math.pi * f / uz
+            nefes = math.sin(t) if ad == "Idle" else 0.0
+            for b in kem["uyluk"]:
+                koy(b, Quaternion(X, math.radians(bacak) * math.sin(t) * taraf(b)), f + 1)
+            for b in kem["baldir"]:
+                bk = max(0.0, math.sin(t * 1 + (0.0 if taraf(b) > 0 else math.pi) - 1.1)) if bacak else 0.0
+                koy(b, Quaternion(X, -math.radians(diz) * bk), f + 1)
+            for b in kem["ust_kol"]:
+                koy(b, Quaternion(X, -math.radians(kol) * math.sin(t) * taraf(b) + math.radians(1.5) * nefes)
+                    @ kol_indir(b), f + 1)
+            for b in kem["on_kol"]:
+                koy(b, Quaternion(X, math.radians(dirsek) * (1.0 + 0.3 * math.sin(t))), f + 1)
+            for b in kem["omurga"][:1]:
+                koy(b, Quaternion(X, math.radians(egilme + 1.2 * nefes)) @
+                    Quaternion(Vector((0, 0, 1)), math.radians(4 if bacak else 0) * math.sin(t)), f + 1)
+            for b in kem["gogus"][:1]:
+                koy(b, Quaternion(X, math.radians(0.8) * nefes), f + 1)
+            for b in kem["kalca"][:1]:   # kök konumu açıkça sıfır (eski klibin ötelemesi taşınmasın)
+                arm.pose.bones[b.name].location = (0, 0, 0)
+                arm.pose.bones[b.name].keyframe_insert("location", frame=f + 1)
+        animler[act.name] = act
+    arm.animation_data.action = eski
+    for pb in arm.pose.bones:
+        pb.rotation_quaternion = Quaternion()
+    RAPOR.setdefault("insansi_dongu", {})[s.id] = {k: len(v) for k, v in kem.items()}
+    return animler
+
+
 def sablonlari_yukle():
     global SABLON_KOL
     SABLON_KOL = koleksiyon("sablonlar")
@@ -1411,6 +1508,17 @@ def sablonlari_yukle():
     for v in IS["varliklar"].get("at", []):
         sab[v["id"]] = Sablon(v, 2.3, SABLON_KOL)
     for s in sab.values():   # animasyonsuz rig'li modeller: aynı adlandırmalı canlı şablondan aktarım
+        if s.rol == "insan" and s.arm and not s.anim_bul("walk", kati=True):
+            # Faz-76F: yürü/koş/dur döngüsü olmayan insan rig'i (mixamo vb.): aktarım denenir, olmazsa iskelete göre
+            # üretilir (kemik adı + geometri; mevcut klipler korunur)
+            for k in sorted(sab.values(), key=lambda x: -len(x.animler)):
+                if k is not s and k.rol == "insan" and k.anim_bul("walk", kati=True):
+                    yeni = animasyon_aktar(s, k)
+                    if yeni:
+                        s.animler, s.aktarim = {**s.animler, **yeni}, k.id
+                        break
+            if not s.anim_bul("walk", kati=True):
+                s.animler = {**s.animler, **insansi_dongu(s)}
         if s.animler:
             continue
         for k in sorted(sab.values(), key=lambda x: -len(x.animler)):
@@ -2134,7 +2242,12 @@ def set_deniz_savasi(sab):
         raise SystemExit("deniz sahnesi için kütüphanede gemi modeli yok — assets/3d_library/deniz_gemi/")
     kol = koleksiyon("filo")
     L = max(gemi_m.boyut.y, 1.0)
-    taslak = 0.18 * gemi_m.boyut.z   # su çekimi
+    taslak = 0.07 * L   # Faz-76F: su çekimi boydan (direk yüksekliği karene katılmaz; tekne suyun üstünde görünür)
+    k = max(1.0, gemi_m.boyut.z / 22.0)   # gerçek gemi büyükse (direkler 30 m+) kameralar orantılı uzaklaşır
+    for c in TARIF["cekimler"]:
+        c["mesafe_m"] *= k
+        c["yukseklik_m"] *= k
+    RAPOR["deniz_kamera_olcegi"] = round(k, 2)
     filo = [(0.0, 0.0), (-1.6 * L * 0.45, -1.1 * L), (1.7 * L * 0.45, -1.25 * L)]
     lider = None
     for i, (dx, dy) in enumerate(filo):
@@ -2217,9 +2330,11 @@ def isik_atmosfer():
         deniz = TARIF["set"] == "deniz_savasi"   # deniz: kameralar 140 m'ye kadar uzakta → büyük sis kutusu
         hk = kutu("atmosfer_hacmi", (0, 0 if deniz else 30, 30 if deniz else 22),
                   (700, 800, 80) if deniz else (280, 300, 60), hacim_malzeme(
-            "atmosfer_hacmi", TARIF["atmosfer"]["hacim_yogunluk"], TARIF["atmosfer"]["anizotropi"],
+            "atmosfer_hacmi", TARIF["atmosfer"]["hacim_yogunluk"] * (0.4 if deniz else 1.0), TARIF["atmosfer"]["anizotropi"],
             tuple(TARIF["atmosfer"].get("renk") or (0.95, 0.88, 0.78))))
-        RAPOR["hacim_kutusu"] = {"ad": hk.name, "yogunluk": TARIF["atmosfer"]["hacim_yogunluk"]}
+        # deniz: kamera 80–200 m uzakta; aynı yoğunluk sis duvarı yapar → 0.4×
+        RAPOR["hacim_kutusu"] = {"ad": hk.name,
+                                 "yogunluk": TARIF["atmosfer"]["hacim_yogunluk"] * (0.4 if deniz else 1.0)}
     if TARIF["set"] != "saray_salonu":
         anahtar_ve_kenar_isigi(a, gece)
     RAPOR["gunes"] = {"yon": list(a["yon"]), "enerji": a["enerji"], "tur": CV["anahtar"]["tur"], "renk": list(renk),
@@ -2312,6 +2427,12 @@ def calistir():
     RAPOR["kurulum_sn"] = round(time.time() - T0, 2)
     cikti = Path(IS["cikti"])
     cikti.mkdir(parents=True, exist_ok=True)
+    if IS.get("yalniz_kurulum"):   # Faz-76F: final sahne kurulumu doğrulaması (varlık/ilkel/eyer) — render yok
+        RAPOR["yalniz_kurulum"] = True
+        RAPOR["toplam_sn"] = round(time.time() - T0, 2)
+        (cikti / "rapor.json").write_text(json.dumps(RAPOR, ensure_ascii=False, indent=1))
+        print("RAPOR", cikti / "rapor.json", flush=True)
+        return
     kareler = sorted(set(int(k) for k in IS["kareler"]))
     gunes_o = bpy.data.objects["gunes"]
     t1 = time.time()

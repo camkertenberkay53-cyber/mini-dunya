@@ -43,7 +43,7 @@ ROL_DESEN = {   # kategori → [(rol, ad deseni)] — ilk eşleşen; hiçbiri de
              ("cimen", r"cimen|grass|tuft|cayir|ot_"), ("kaya", r"kaya|rock|boulder|stone|cliff"), ("bitki", r".")],
 }
 HAREKETLI_ROLLER = ("insan", "at")
-KAYNAK_TURLERI = ("tarama", "fotogrametri", "modelleme", "prosedurel", "test_proxy", "bilinmiyor")
+KAYNAK_TURLERI = ("tarama", "fotogrametri", "modelleme", "prosedurel", "test_proxy", "bilinmiyor", "uretim_yedek")
 MODEL_UZANTILARI = (".glb", ".gltf", ".fbx", ".blend")
 RESIM_UZANTILARI = (".jpg", ".jpeg", ".png", ".exr", ".tif", ".tiff", ".webp")
 # doku dosya adı → harita (Poly Haven, ambientCG ve yaygın adlandırmalar)

@@ -118,7 +118,7 @@ def test_indirici_gercekci_ve_zaten_var_olani_indirmez(tmp_path, monkeypatch):
     m = _yukle("otomatik_varlik_indir")
     assert all(not e.get("stilize") for *_, e in m.MODELLER)
     assert {"top", "kilic", "kalkan", "sancak", "gemi", "kaya", "cali"} <= set(m.PH_MODEL_ROLLERI)
-    assert any("gemi" in k for k in m.ELLE_GEREKEN) and any("karakter" in k for k in m.ELLE_GEREKEN)
+    assert m.ELLE_GEREKEN == {} and set(m.URETIM_YEDEGI) == {"insan", "mizrak", "gemi"}   # Faz-76F
     assert "displacement" in m.DOSYA_ADI                                        # 2K PBR + displacement
     # var olan model: ağa hiç gidilmez
     kat, vid = m.MODELLER[0][0], m.MODELLER[0][1]

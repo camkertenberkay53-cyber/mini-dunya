@@ -33,10 +33,11 @@ def test_indirici_tarihi_liste_ve_cografya_dokulari():
     assert not ids & {"soldier_threejs", "xbot_threejs", "cesium_man", "horse_threejs"}       # modern/köşeli yok
     assert not any("quaternius" in i or "kenney" in i for i in ids)                         # stilize yok
     kat = {}
-    for k, i, url, _, ek in m.MODELLER:
+    for k, i, urller, _, ek in m.MODELLER:
         assert k in vd.KATEGORILER
         kat.setdefault(k, []).append(i)
-        assert url.startswith(("https://media.githubusercontent.com/", "https://raw.githubusercontent.com/"))
+        for url in ((urller,) if isinstance(urller, str) else urller):   # Faz-76F: aday bağlantı listesi
+            assert url.startswith(("https://media.githubusercontent.com/", "https://raw.githubusercontent.com/"))
         assert not ek.get("stilize")
     assert "at_gercekci" in kat["hayvanlar"] and any("saray" in i for i in kat["mimari"])
     assert {"agac_karli_cam", "agac_palmiye", "cimen_obegi"} <= set(kat["doga"])
@@ -274,8 +275,10 @@ def test_gercek_tarihi_varliklarla_kis_seferi_onizlemesi(tmp_path):
     assert rp["atmosfer_profili"]["profil"] == "kis_seferi" and rp["yagis"] == "kar"
     assert rp["zemin_donusum"]["tur"] == "kar_ortusu"
     g = rp["cesitlilik_golgelendirici"]
-    assert g["at_tuyu"] >= 1 and g["kumas"] >= 3 and g["zirh"] >= 1   # Faz-76E: gerçekçi at tek tüy malzemesi olabilir
-    assert rp["ekipman"]["takilan"] >= 3 and rp["animasyon_aktarimi"]                   # mızrak/kalkan + aktarım
+    # Faz-76F: gerçekçi şövalye tek dokulu malzeme (Paladin_MAT): giysi ya da zırh varyasyonundan biri uygulanır
+    assert g["at_tuyu"] >= 1 and g["kumas"] + g["zirh"] >= 1   # Faz-76E: gerçekçi at tek tüy malzemesi olabilir
+    # mızrak + kalkan takılı; yürü/koş/dur ya aktarıldı ya da (Faz-76F, mixamo şövalye) iskeletten üretildi
+    assert rp["ekipman"]["takilan"] >= 2 and (rp.get("animasyon_aktarimi") or rp.get("insansi_dongu"))
     assert all(c["kaynak_turu"] != "test_proxy" for c in rp["karakterler"])
     # Faz-76E: gerçekçi at varsa yalnız o kullanılır (stilize atlarla karışık sürü yok); oto rig + eyere oturan binici
     atlar = [c for c in rp["karakterler"] if c["kategori"] == "at"]

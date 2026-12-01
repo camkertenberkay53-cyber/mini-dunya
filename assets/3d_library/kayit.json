@@ -2,6 +2,26 @@
  "surum": 1,
  "varliklar": [
   {
+   "id": "deniz_gemi-kalyon_nao_victoria",
+   "kategori": "deniz_gemi",
+   "dosya": "deniz_gemi/kalyon_nao_victoria.glb",
+   "kaynak_turu": "tarama",
+   "iskelet": false,
+   "kemik": 0,
+   "animasyonlar": [],
+   "haritalar": {
+    "albedo": true,
+    "normal": true,
+    "roughness": true
+   },
+   "ozet_kaynagi": "gltf",
+   "rol": "gemi",
+   "kaynak_url": "https://media.githubusercontent.com/media/umitalgan061-sudo/aapw/main/assets/models/fbx/nao_victoria_galleon_ship.glb",
+   "not": "Nao Victoria — 16. yy. yelkenli (karaka/kalyon; 21k üçgen, 6 doku) — aapw deposu",
+   "sha256": "ad1bd13875fbf42c2e7174e20161ee0538978403df03e211d7f6e8b884270667",
+   "on_yonu": "-Y"
+  },
+  {
    "id": "doga-agac_cam",
    "kategori": "doga",
    "dosya": "doga/agac_cam.glb",
@@ -87,6 +107,21 @@
    "sha256": "65636fbda2d5fc942b24d7e08629dc54f4d266a6f2085692f7a678431ec876e5"
   },
   {
+   "id": "doga-cali_egrelti",
+   "kategori": "doga",
+   "dosya": "doga/cali_egrelti.glb",
+   "kaynak_turu": "tarama",
+   "iskelet": false,
+   "kemik": 0,
+   "animasyonlar": [],
+   "haritalar": {},
+   "ozet_kaynagi": "gltf",
+   "rol": "cali",
+   "kaynak_url": "https://media.githubusercontent.com/media/ConcordDev/concord-cognitive-engine/main/concord-frontend/public/unity-client/StreamingAssets/HubKit/fern_02_1k.glb",
+   "not": "eğrelti/çalı (Poly Haven fern_02)",
+   "sha256": "f9bc7b4324568fd154fb7bdfee228d478a1b2189b193b0369c9f48b583088d8e"
+  },
+  {
    "id": "doga-cimen_obegi",
    "kategori": "doga",
    "dosya": "doga/cimen_obegi.glb",
@@ -102,6 +137,42 @@
    "kaynak_url": "https://media.githubusercontent.com/media/ir-engine/ir-engine-assets-basic/main/assets/nature/Tuftofgrass.glb",
    "not": "çimen öbeği (28k üçgen)",
    "sha256": "fddcae8a0f4769ad005bee960487a38c1edeb67a5873dad75e6a68796acbc809"
+  },
+  {
+   "id": "doga-kaya_07",
+   "kategori": "doga",
+   "dosya": "doga/kaya_07.glb",
+   "kaynak_turu": "tarama",
+   "iskelet": false,
+   "kemik": 0,
+   "animasyonlar": [],
+   "haritalar": {
+    "albedo": true,
+    "normal": true
+   },
+   "ozet_kaynagi": "gltf",
+   "rol": "kaya",
+   "kaynak_url": "https://media.githubusercontent.com/media/ConcordDev/concord-cognitive-engine/main/concord-frontend/public/unity-client/StreamingAssets/HubKit/rock_07_1k.glb",
+   "not": "kaya (Poly Haven rock_07, fotogrametri)",
+   "sha256": "bfc7fec6146dc4a5096aa6505403400ebbff6c6d17fb0cb1bd39ac42cd8a154c"
+  },
+  {
+   "id": "doga-kaya_kaya_blogu",
+   "kategori": "doga",
+   "dosya": "doga/kaya_kaya_blogu.glb",
+   "kaynak_turu": "tarama",
+   "iskelet": false,
+   "kemik": 0,
+   "animasyonlar": [],
+   "haritalar": {
+    "albedo": true,
+    "normal": true
+   },
+   "ozet_kaynagi": "gltf",
+   "rol": "kaya",
+   "kaynak_url": "https://media.githubusercontent.com/media/ConcordDev/concord-cognitive-engine/main/concord-frontend/public/unity-client/StreamingAssets/HubKit/boulder_01_1k.glb",
+   "not": "kaya bloğu (Poly Haven boulder_01, fotogrametri 124k üçgen) — mancınık güllesi / arazi",
+   "sha256": "600ac2dcd592a0cf7301d68973bd5785e5a16050a0cc6a110af6cefcfb37f7c2"
   },
   {
    "id": "dokular_pbr-bozkir_topragi",
@@ -379,6 +450,26 @@
    "stilize": true
   },
   {
+   "id": "karakterler-sovalye_zirhli",
+   "kategori": "karakterler",
+   "dosya": "karakterler/sovalye_zirhli.glb",
+   "kaynak_turu": "modelleme",
+   "iskelet": true,
+   "kemik": 69,
+   "animasyonlar": [
+    "Armature|mixamo.com|Layer0"
+   ],
+   "haritalar": {
+    "albedo": true,
+    "normal": true
+   },
+   "ozet_kaynagi": "gltf",
+   "rol": "insan",
+   "kaynak_url": "https://media.githubusercontent.com/media/JeremiasMeister/enigma-3d/main/src/res/models/skinned-mesh/knight.glb",
+   "not": "zırhlı şövalye (kalkan + kılıç, 15k üçgen, dokulu; mixamo iskeleti 69 kemik) — enigma-3d deposu",
+   "sha256": "85e44ab6d5b073d8169226235ef6ce056cad9376229a45b7a0a37a7c13135fda"
+  },
+  {
    "id": "mimari-buyuk_kule_quaternius",
    "kategori": "mimari",
    "dosya": "mimari/buyuk_kule_quaternius.glb",
@@ -544,6 +635,21 @@
    "stilize": true
   },
   {
+   "id": "silah_kusatma-mizrak_demir",
+   "kategori": "silah_kusatma",
+   "dosya": "silah_kusatma/mizrak_demir.glb",
+   "kaynak_turu": "tarama",
+   "iskelet": false,
+   "kemik": 0,
+   "animasyonlar": [],
+   "haritalar": {},
+   "ozet_kaynagi": "gltf",
+   "rol": "mizrak",
+   "kaynak_url": "https://media.githubusercontent.com/media/ConcordDev/concord-cognitive-engine/main/concord-frontend/public/models/weapon/spear.glb",
+   "not": "demir uçlu mızrak (2.06 m) — concord-cognitive-engine deposu",
+   "sha256": "4af7862b60aa099994c2a84b48a7e60866936e157bb6cdcb7cdcf930a9278389"
+  },
+  {
    "id": "silah_kusatma-mizrak_quaternius",
    "kategori": "silah_kusatma",
    "dosya": "silah_kusatma/mizrak_quaternius.glb",
@@ -557,6 +663,24 @@
    "not": "mızrak — Quaternius, CC0",
    "sha256": "782d0df743960a7e5151e646be151272a30d3ed3698af4b7d1b713c41cc445f0",
    "stilize": true
+  },
+  {
+   "id": "silah_kusatma-top_bronz",
+   "kategori": "silah_kusatma",
+   "dosya": "silah_kusatma/top_bronz.glb",
+   "kaynak_turu": "tarama",
+   "iskelet": true,
+   "kemik": 970,
+   "animasyonlar": [],
+   "haritalar": {
+    "albedo": true,
+    "normal": true
+   },
+   "ozet_kaynagi": "gltf",
+   "rol": "top",
+   "kaynak_url": "https://media.githubusercontent.com/media/ConcordDev/concord-cognitive-engine/main/concord-frontend/public/unity-client/StreamingAssets/HubKit/cannon_01_1k.glb",
+   "not": "kundaklı bronz/demir top (Poly Haven cannon_01, 41k üçgen, 1K) — HubKit aynası",
+   "sha256": "7f1056660f956699fbcd0de14a3880a6a905de2b37b68b1813d13f52b0c18831"
   },
   {
    "id": "silah_kusatma-yuvarlak_kalkan_quaternius",

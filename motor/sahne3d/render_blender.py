@@ -82,8 +82,9 @@ def varlik_sec(kok: Path | None, test_modu: bool, final: bool = False) -> dict:
     for r in ("insan", "at"):
         out.setdefault(r, [])
         gercek = [v for v in out[r] if not v.get("stilize")]
-        if gercek:   # gerçekçi model varsa stilize yedekler sahneye hiç yüklenmez (karışık üslup yok)
-            out[r] = gercek
+        indirilen = [v for v in gercek if v.get("kaynak_turu") != "uretim_yedek"]
+        if indirilen or gercek:   # gerçekçi model varsa stilize yedekler (ve gerekmiyorsa üretim yedeği) yüklenmez
+            out[r] = indirilen or gercek
     return out
 
 
@@ -119,7 +120,7 @@ def calistir(set_adi: str, profil: str = "onizleme", kare: int | None = None, ci
              kok: Path | None = None, test_modu: bool = False, sure_sn: float = 6.0, aksiyon: str | None = None,
              tohum: int = 76, motor_zorla: str | None = None, zaman_asimi: int = 3600,
              atmosfer: str | None = None, ipucu: str = "", cozunurluk: list | tuple | None = None,
-             fps: int = 24) -> dict:
+             fps: int = 24, yalniz_kurulum: bool = False) -> dict:
     """atmosfer: cesitlilik profili (bozkir_safak … gece_baskini; None → tohum/ipucu ile seçilir).
     cozunurluk: profil çözünürlüğünü ezer (ör. uzun video 1920x1080)."""
     t0 = time.time()
@@ -144,8 +145,10 @@ def calistir(set_adi: str, profil: str = "onizleme", kare: int | None = None, ci
     if kh:
         return {"durum": "REDDEDİLDİ", "asama": "kalabalik", "hatalar": kh}
     plan = onizleme.profil_plani(profil, sure_sn)
-    if profil == "final":
+    if profil == "final" and not kare:
         kareler = list(range(1, tarif["olaylar"]["toplam_kare"] + 1))
+    elif profil == "final":   # Faz-76F: final DOĞRULAMA (tam final sahne kurulumu + yalnız birkaç anahtar kare)
+        kareler = yonetmen.anahtar_kareler(tarif, kare)
     else:
         kareler = yonetmen.anahtar_kareler(tarif, kare or len(plan["kareler"]))
     cikti = Path(cikti or ayar.ONBELLEK / "sahne3d" / f"{set_adi}_{profil}")
@@ -153,6 +156,7 @@ def calistir(set_adi: str, profil: str = "onizleme", kare: int | None = None, ci
     cikti.mkdir(parents=True)
     k = kurallar.ayar()
     is_ = {"tarif": tarif, "profil": p, "kareler": kareler, "cikti": str(cikti / "kareler"),
+           "yalniz_kurulum": yalniz_kurulum,
            "motor": {"view_transform": k["motor"]["view_transform"], "look": k["motor"]["look"]},
            "varliklar": varliklar, "dokular": dokular, "kalabalik": kalabalik, "cycles": k.get("cycles") or {}}
     is_yolu = cikti / "is.json"
@@ -167,6 +171,17 @@ def calistir(set_adi: str, profil: str = "onizleme", kare: int | None = None, ci
         return {"durum": "HATA", "asama": "blender", "kod": r.returncode, "log": str(cikti / "blender.log"),
                 "son_satirlar": son}
     rapor = json.loads(rapor_yolu.read_text())
+    if yalniz_kurulum:   # Faz-76F: final kurulum doğrulaması — eksik varlık / ilkel yer tutucu / eyer / stilize
+        h = []
+        if rapor.get("ilkel_yer_tutucu"):
+            h.append(f"ilkel yer tutucu: {rapor['ilkel_yer_tutucu']}")
+        h += [f"stilize model: {x['id']}" for x in rapor.get("karakterler", []) + rapor.get("statik_modeller", [])
+              if x.get("stilize")]
+        h += [f"binici eyerde değil: {b['binici']} ({b['fark_m']} m)" for b in rapor.get("binici_eyer", [])
+              if abs(b["fark_m"]) > 0.15]
+        return {"durum": "KURULUM_TAMAM" if not h else "KURULUM_RED", "set": set_adi, "profil": profil,
+                "atmosfer": tarif["cesitlilik"]["profil"], "hatalar": h, "rapor": str(rapor_yolu),
+                "sure": {"blender_sn": blender_sn, "kurulum_sn": rapor.get("kurulum_sn")}}
     tahmini = None if profil == "final" else round(p["derleme_sn"] + len(kareler) * p["kare_sn_olcum"], 1)
     video = cikti / ("animatik.mp4" if profil != "final" else "final.mp4")
     birlestir(cikti / "kareler", kareler, tarif, profil, video, p)
