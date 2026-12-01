@@ -44,6 +44,11 @@ FPS = int(TARIF["fps"])
 N = int(TARIF["olaylar"]["toplam_kare"])
 RND = random.Random(int(TARIF.get("tohum", 76)))
 SC = None
+
+
+def _md(m: str) -> None:
+    """Colab'a canlı iletilen durum satırı (render_blender '[MD]' ile başlayanları anında basar)."""
+    print(f"[MD] {m}", flush=True)
 RAPOR: dict = {"set": TARIF["set"], "aksiyon": TARIF["aksiyon"], "profil": PROFIL["ad"], "uyarilar": [],
                "kalabalik": [], "parcacik": [], "kumas": [], "ruzgar": [], "karakterler": [], "kameralar": []}
 
@@ -65,6 +70,7 @@ def sahne_hazirla():
     SC.render.image_settings.file_format = "PNG"
     motor = PROFIL.get("motor_zorla") or PROFIL["motor"]
     SC.render.engine = motor
+    _md(f"render motoru: {motor} | {W}x{H} | profil {PROFIL['ad']} | {len(IS['kareler'])} kare")
     e = SC.eevee
     e.taa_render_samples = int(PROFIL["ornek"])
     e.volumetric_tile_size = str(PROFIL["hacim_karo"])
@@ -90,23 +96,30 @@ def sahne_hazirla():
         cy.volume_bounces = int(ca.get("volume_bounces", 1))
         cy.transmission_bounces = min(cy.transmission_bounces, cy.max_bounces)
         pr = bpy.context.preferences.addons["cycles"].preferences
+        _md("cihaz taraması başlıyor (OPTIX → CUDA → HIP → METAL → ONEAPI)")
         for tur in ("OPTIX", "CUDA", "HIP", "METAL", "ONEAPI"):
             try:
                 pr.compute_device_type = tur
                 pr.get_devices()
-                if any(d.type == tur for d in pr.devices):
+                bulunan = [d.name for d in pr.devices if d.type == tur]
+                _md(f"  {tur}: {', '.join(bulunan) if bulunan else 'yok'}")
+                if bulunan:
                     for d in pr.devices:
                         d.use = d.type == tur
                     SC.cycles.device = "GPU"
                     RAPOR["cycles_aygit"] = tur
                     break
-            except TypeError:
+            except (TypeError, ValueError) as hata:
+                _md(f"  {tur}: desteklenmiyor ({hata})")
                 continue
         else:
-            if os.environ.get("MINI_DUNYA_CYCLES_CPU") != "1":   # yalnız test/hata ayıklama için açık izin
-                raise SystemExit("Cycles GPU istendi ama GPU aygıtı bulunamadı (CPU'ya sessizce düşülmez)")
+            # Faz-76B.1: GPU yoksa CPU'ya AÇIKÇA geçilir (yalnız MINI_DUNYA_GPU_ZORUNLU=1 iken durur)
+            if os.environ.get("MINI_DUNYA_GPU_ZORUNLU") == "1":
+                raise SystemExit("Cycles GPU zorunlu (MINI_DUNYA_GPU_ZORUNLU=1) ama GPU aygıtı bulunamadı")
             SC.cycles.device = "CPU"
-            RAPOR["cycles_aygit"] = "CPU (MINI_DUNYA_CYCLES_CPU=1)"
+            RAPOR["cycles_aygit"] = "CPU (GPU bulunamadı)"
+            RAPOR["uyarilar"].append("Cycles GPU aygıtı bulunamadı → CPU")
+        _md(f"Cycles aygıtı: {RAPOR['cycles_aygit']} | örnek {cy.samples}")
         # gürültü giderici: OptiX aygıtında OptiX denoiser, değilse OpenImageDenoise (GPU'da)
         cy.use_denoising = True
         adaylar = [d for d in ca.get("gurultu_giderici", ["OPTIX", "OPENIMAGEDENOISE"])
@@ -2436,11 +2449,13 @@ def calistir():
     kareler = sorted(set(int(k) for k in IS["kareler"]))
     gunes_o = bpy.data.objects["gunes"]
     t1 = time.time()
+    _md(f"sahne kuruldu ({RAPOR['kurulum_sn']} sn) — simülasyon (kumaş/parçacık) hesaplanıyor")
     with bpy.context.temp_override(scene=SC):
         SC.frame_end = max(kareler)
         bpy.ops.ptcache.bake_all(bake=True)   # kumaş + parçacıklar sırayla (anahtar karede doğru durum)
         SC.frame_end = N
     RAPOR["simulasyon_sn"] = round(time.time() - t1, 2)
+    _md(f"simülasyon bitti ({RAPOR['simulasyon_sn']} sn) — {len(kareler)} kare render ediliyor")
     kayit = []
     for f in kareler:
         SC.frame_set(f)

@@ -35,6 +35,7 @@ def test_hazirla_tekrar_calistirilabilir_ve_asama_hatasi():
 def test_uret_hucresi_final_cli_ve_gercek_hata():
     u = KOD[1]
     assert '"motor.sahne3d.final_cli", "--set", SET' in u and "--cycles-gpu" not in u    # GPU zorlanmaz
+    assert "--test-zaman-asimi" in u and "SURE = 4" in u
     assert "raise RuntimeError" in u and "blender.log" in u and "son 40 satır" in u     # sahte başarı yok
     assert "ADIM 1" in u                                                                # hazırlıksız çalışmaz
 
@@ -45,9 +46,27 @@ def test_indir_hucresi_dosya_yoksa_anlasilir_hata():
 
 
 def test_motor_sirasi_gpu_zorlamaz():
-    assert final_cli.motor_sirasi({"var": False}) == ["BLENDER_EEVEE", "CYCLES_CPU"]     # GPU yok → GPU denenmez
-    assert final_cli.motor_sirasi({"var": True}) == ["CYCLES", "BLENDER_EEVEE", "CYCLES_CPU"]
-    assert final_cli.motor_sirasi({"var": False}, "cycles") == ["CYCLES_CPU"]
+    assert final_cli.motor_sirasi({"var": False}) == ["BLENDER_EEVEE", "CYCLES"]         # Cycles aygıtı: CPU'ya düşer
+    assert final_cli.motor_sirasi({"var": True}) == ["CYCLES", "BLENDER_EEVEE"]
+    bs = (KOK / "motor" / "sahne3d" / "blender_sahne.py").read_text()
+    assert 'SC.cycles.device = "CPU"' in bs and "MINI_DUNYA_GPU_ZORUNLU" in bs           # GPU yoksa CPU, zorlama yok
+    assert "cihaz taraması" in bs and "[MD]" in bs                                       # tarama canlı yazdırılır
+
+
+def test_zaman_asiminda_kismi_video(tmp_path, monkeypatch):
+    kd = tmp_path / "acik_arazi_hizli" / "kareler"
+    kd.mkdir(parents=True)
+    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-f", "lavfi", "-i", "testsrc=s=360x640:r=24:d=1.5",
+                    str(kd / "kare_%04d.png")], check=True)
+
+    def zaman_asimi(*a, **k):
+        raise subprocess.TimeoutExpired("blender", 120)
+    monkeypatch.setattr(final_cli.render_blender, "calistir", zaman_asimi)
+    oz = final_cli.otomatik("acik_arazi", 4, 4, 20, tmp_path, "otomatik", {"var": True}, finali_dene=False,
+                            test_zaman_asimi=120)
+    assert oz["durum"] == "KISMI" and oz["kip"] == "hizli_kismi" and Path(oz["video"]).name == "kismi.mp4"
+    assert "zaman aşımı" in oz["qa"][0]
+    assert abs(final_cli.video_bilgi(Path(oz["video"]))["sure_sn"] - 1.5) < 0.1
 
 
 def test_hizli_profil_her_kare():
@@ -65,13 +84,13 @@ def test_otomatik_kip_gpu_yokken_finali_atlar_kisa_video_teslim(tmp_path, monkey
 
     def sahte(set_adi, profil, **k):
         cagri.append((profil, k.get("motor_zorla"), k.get("sure_sn")))
-        if k.get("motor_zorla") == "BLENDER_EEVEE":   # EEVEE açılamadı → Cycles CPU'ya düşülmeli
+        if k.get("motor_zorla") == "BLENDER_EEVEE":   # EEVEE açılamadı → Cycles'a (CPU) düşülmeli
             return {"durum": "HATA", "asama": "blender", "son_satirlar": ["Unable to open a display"]}
         return {"durum": "TAMAM", "video": str(video), "kareler": list(range(1, 97)), "qa": {"hatalar": []},
                 "butce": {"olculen_kare_sn": 60.0}, "sure": {"blender_sn": 5800}}
     monkeypatch.setattr(final_cli.render_blender, "calistir", sahte)
     oz = final_cli.otomatik("acik_arazi", 15, 4, 20, tmp_path, "otomatik", {"var": False})
-    assert oz["durum"] == "TAMAM" and oz["kip"] == "hizli" and oz["motor"] == "CYCLES_CPU"
+    assert oz["durum"] == "TAMAM" and oz["kip"] == "hizli" and oz["motor"] == "CYCLES"
     assert [c[0] for c in cagri] == ["hizli", "hizli"]                                  # final yok, döngü yok
     assert any(a.get("atlandi") for a in oz["adimlar"])                                 # uzun video bütçe dışı
     vb = final_cli.video_bilgi(video)

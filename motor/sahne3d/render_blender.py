@@ -211,22 +211,32 @@ def _blender_calistir(komut: list[str], zaman_asimi: int, kare_dizini: Path, top
     """Blender alt süreci. MINI_DUNYA_ILERLEME=1 ise (final_cli / Colab) her ~30 sn'de bir ilerleme satırı basar:
     uzun render 'donmuş' görünmesin. Zaman aşımında süreç öldürülür ve TimeoutExpired yükselir."""
     import tempfile
-    with tempfile.TemporaryFile("w+") as o, tempfile.TemporaryFile("w+") as e:
+    with tempfile.NamedTemporaryFile("w+") as o, tempfile.TemporaryFile("w+") as e:
         p = subprocess.Popen(komut, stdout=o, stderr=e, text=True)
-        t0, son = time.time(), 0.0
+        t0, son, okunan = time.time(), 0.0, 0
         ilerleme = os.environ.get("MINI_DUNYA_ILERLEME") == "1"
+        aralik = float(os.environ.get("MINI_DUNYA_ILERLEME_SN", "15"))
         while p.poll() is None:
-            time.sleep(2)
+            time.sleep(1)
             gecen = time.time() - t0
+            if ilerleme:   # Blender'ın '[MD]' durum satırları (motor, GPU taraması, aşamalar) anında
+                with open(o.name, "rb") as g:
+                    g.seek(okunan)
+                    yeni = g.read()
+                tam = yeni[:yeni.rfind(b"\n") + 1]   # yalnız tamamlanmış satırlar
+                okunan += len(tam)
+                for satir in tam.decode(errors="replace").splitlines():
+                    if satir.startswith("[MD]"):
+                        print("   ", satir[5:], flush=True)
             if gecen > zaman_asimi:
                 p.kill()
                 p.wait()
                 raise subprocess.TimeoutExpired(komut, zaman_asimi)
-            if ilerleme and gecen - son >= 30:
+            if ilerleme and gecen - son >= aralik:
                 son = gecen
                 n = len(list(kare_dizini.glob("kare_*.png"))) if kare_dizini.exists() else 0
-                asama = "kurulum/simülasyon" if n == 0 else "render"
-                print(f"    … {int(gecen // 60)} dk {int(gecen % 60)} sn — {asama}: {n}/{toplam} kare", flush=True)
+                asama = "hazırlık / ilk kare (gölgelendirici derleme)" if n == 0 else "render"
+                print(f"    … {int(gecen // 60)} dk {int(gecen % 60):02d} sn — {asama}: {n}/{toplam} kare", flush=True)
         o.seek(0)
         e.seek(0)
         return subprocess.CompletedProcess(komut, p.returncode, o.read(), e.read())
