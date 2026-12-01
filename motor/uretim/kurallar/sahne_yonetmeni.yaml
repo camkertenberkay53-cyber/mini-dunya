@@ -179,6 +179,20 @@ profiller:
     derleme_sn: 6.0                  # sahne kurulumu + simülasyon + ilk kare gölgelendirici derlemesi
     birlestirme: ffmpeg_capraz_gecis
     fps_cikis: 24
+  hizli:              # Faz-76B.1: Colab hızlı doğrulama videosu — HER kare (gerçek kamera + sahne hareketi; animatik
+                      # ya da slayt değil), düşük çözünürlük/örnek, hafif efektler. final_cli otomatik kipinin ilk adımı.
+    motor: BLENDER_EEVEE
+    cozunurluk: [360, 640]
+    fps: 24
+    ornek: 8
+    cycles_ornek: 16                # GPU varsa Cycles (OptiX/OIDN gürültü giderme) — EEVEE'den güvenli (EGL gerekmez)
+    hacim_karo: 8
+    hacim_ornek: 16
+    hacim_golge: false
+    golge_olcek: 0.5
+    golge_isini: 1
+    hareket_bulanikligi: false
+    isin_izleme: false
   final:              # GPU / Colab: tam 24 fps akıcı render, motion blur, tam hacimsel ışık
     motor: BLENDER_EEVEE
     cozunurluk: [1080, 1920]

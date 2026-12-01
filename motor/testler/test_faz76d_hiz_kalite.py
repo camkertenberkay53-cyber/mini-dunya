@@ -33,9 +33,12 @@ def test_dikey_kadraj_geri_yukari_ve_kurallar_gecer():
 
 
 def test_colab_cycles_gpu_varsayilan():
+    """Faz-76B.1: notebook final_cli'yi otomatik kipte çağırır; GPU varsa ilk motor Cycles (GPU)."""
+    from motor.sahne3d import final_cli
     nb = json.loads((REPO / "colab" / "sahne3d_final.ipynb").read_text())
     kod = "\n".join("".join(c["source"]) for c in nb["cells"] if c["cell_type"] == "code")
-    assert "final_cli --set acik_arazi --cycles-gpu" in kod
+    assert '"motor.sahne3d.final_cli", "--set", SET' in kod
+    assert final_cli.motor_sirasi({"var": True})[0] == "CYCLES"
 
 
 def test_indirici_eksikte_varsayilan_cikis_0_kati_1(tmp_path, monkeypatch):
