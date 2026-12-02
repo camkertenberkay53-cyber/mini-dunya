@@ -76,6 +76,15 @@ def render_episode(episode: dict[str, Any], plan: dict[str, Any], library: Path,
     fmt = plan["format"]
     width, height, fps = int(fmt["width"]), int(fmt["height"]), int(fmt["fps"])
     output.mkdir(parents=True, exist_ok=True)
+    # Validate audio and subtitle inputs before starting expensive Blender renders.
+    cues = [x for x in episode.get("audio_cues", []) if x.get("status") == "verified" and x.get("reference")]
+    if not cues:
+        raise RuntimeError("No verified audio cues; refusing to create a silent master.")
+    for cue in cues:
+        source = ROOT / cue["reference"]
+        if not source.is_file():
+            raise RuntimeError(f"{cue.get('id', 'audio')}: verified audio file not found: {source}")
+    srt_text = narration_srt(episode, plan["timeline_seconds"])
     clips: list[Path] = []
     reports: list[dict[str, Any]] = []
     with tempfile.TemporaryDirectory(prefix="md-episode-") as temp:
@@ -123,15 +132,10 @@ def render_episode(episode: dict[str, Any], plan: dict[str, Any], library: Path,
         subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-f", "concat", "-safe", "0", "-i",
                         str(concat_list), "-c:v", "libx264", "-preset", "veryfast", "-crf", "18",
                         "-pix_fmt", "yuv420p", "-r", str(fps), "-an", str(silent)], check=True, timeout=900)
-        cues = [x for x in episode.get("audio_cues", []) if x.get("status") == "verified" and x.get("reference")]
-        if not cues:
-            raise RuntimeError("No verified audio cues; refusing to create a silent master.")
         cmd = ["ffmpeg", "-y", "-loglevel", "error", "-i", str(silent)]
         filters, labels = [], []
         for i, cue in enumerate(cues, start=1):
             source = ROOT / cue["reference"]
-            if not source.is_file():
-                raise RuntimeError(f"{cue.get('id', 'audio')}: verified audio file not found: {source}")
             if cue.get("kind") == "ambience":
                 cmd += ["-stream_loop", "-1", "-i", str(source)]
                 filters.append(f"[{i}:a]volume=0.24,atrim=duration={plan['timeline_seconds']:.3f}[a{i}]")
@@ -164,7 +168,6 @@ def render_episode(episode: dict[str, Any], plan: dict[str, Any], library: Path,
             raise RuntimeError(f"master audio missing or not AAC: {audio}")
         if abs(duration - plan["timeline_seconds"]) > .35:
             raise RuntimeError(f"master duration mismatch: {duration}")
-    srt_text = narration_srt(episode, plan["timeline_seconds"])
     srt_path = output / "narration.srt"
     if srt_text:
         srt_path.write_text(srt_text, encoding="utf-8")
