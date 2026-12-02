@@ -134,33 +134,34 @@ def test_tekrar_yapay_uzatma_yasak():
     assert anlati.tekrar_denetle([a, {"id": "S4", "metin": "Uzun Hasan Venedik elçilerinden top ve tüfek istedi"}], k) == []
 
 
-def test_uc_d_sinirli():
+def test_3d_cumle_sayisinda_yuzde_ve_adet_kotasi_yok():
     s = _uzun_senaryo()
     for c in s["cumleler"][:25]:
-        c["niyet"] = {"tur": "3d", "aciklama": "x"}
+        c["niyet"] = {"tur": "3d", "aciklama": "Olayla ilişkili gerçek 3D çekim"}
     h, o = anlati.uzun_denetle(s, _olc(s["cumleler"]))
-    assert any("3D cümle" in x for x in h) and o["tur_dagilimi"]["3d"] == 25
+    assert o["tur_dagilimi"]["3d"] == 25
+    assert not any("3D cümle" in x or "3D görüntü süresi" in x for x in h)
 
 
-def test_3d_gercek_goruntu_suresi_180_saniye_ile_sinirli():
+def test_3d_gercek_goruntu_suresinde_180_saniye_tavani_yok():
     s = _uzun_senaryo()
     sr = _olc(s["cumleler"])
     for c in s["cumleler"][:9]:
-        c["niyet"] = {"tur": "3d", "aciklama": "Hareketli savaş sahnesi"}
+        c["niyet"] = {"tur": "3d", "aciklama": "Olayla ilişkili gerçek 3D çekim"}
         sr[c["id"]]["sure_sn"] = 22.0
     h, o = anlati.uzun_denetle(s, sr)
     assert o["3d_goruntu_sn"] > 180.0
-    assert any("3D görüntü süresi" in x and "en çok 180 sn" in x for x in h)
+    assert not any("180 sn" in x or "3D görüntü süresi" in x for x in h)
 
 
-def test_3d_suresi_sifirlanmaz_harita_ve_2_5d_ayri_olculur():
+def test_3d_suresi_harita_ve_2_5d_den_bagimsiz_raporlanir():
     s = _uzun_senaryo()
     sr = _olc(s["cumleler"])
     for c in s["cumleler"][:2]:
-        c["niyet"] = {"tur": "3d", "aciklama": "Hareketli savaş sahnesi"}
+        c["niyet"] = {"tur": "3d", "aciklama": "Olayla ilişkili gerçek 3D çekim"}
     h, o = anlati.uzun_denetle(s, sr)
+    assert o["3d_goruntu_sn"] > 0
     assert not any("3D görüntü süresi" in x for x in h)
-    assert 0 < o["3d_goruntu_sn"] < 180
 
 
 # ================================================================== zaman çizelgesi ve bölme (16:9 / 9:16)
