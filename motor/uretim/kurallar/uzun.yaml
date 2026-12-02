@@ -28,11 +28,9 @@ olu_bosluk:                     # Faz-75b: cümle arası gerçek sessizlik (kay�
 cekim:
   en_cok_sure_sn: 9.0            # daha uzun cümle eşit parçalara bölünür
   en_az_sure_sn: 2.5
-gorsel:                          # görsel önceliği: hareketli harita > tarihî görsel (2.5D) > seçilmiş 3D doruk anları
-  en_cok_3d_payi: 0.15           # 3D cümlelerin oranı; ek olarak gerçek görüntü süresi sınırı uygulanır
-  en_cok_3d_cumle: 12
-  hedef_3d_sure_sn: 150          # senaryo, konu elveriyorsa yaklaşık 2,5 dk gerçek 3D aksiyon hedefler
-  en_cok_3d_sure_sn: 180        # uzun videoda 3D toplamı hiçbir koşulda 3 dakikayı aşamaz
+gorsel:                          # anlatımın ihtiyacına göre hareketli harita + tarihî görsel + sinematik 3D
+  3d_sabit_kota: false           # 3D için dakika, yüzde veya cümle sayısı sınırı yok
+  3d_kalite_kapisi: zorunlu      # finalde gerçekçi varlık, animasyon ve sinematik QA şart
 kurgu:
   video: {preset: veryfast, crf: 20, maxrate: 10M, bufsize: 20M}
   ses: {bitrate: 192k, loudnorm: {I: -16, TP: -1.5, LRA: 11}}
