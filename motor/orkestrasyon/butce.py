@@ -167,14 +167,6 @@ class Kilit:
     def harcanan(self) -> float:
         return self.diger_tl + float(self.kosu["gercek_tl"])
 
-    def _engelle(self, asama: str, istenen: float, neden: str):
-        ek = self.harcanan() + self.ucusta_tl
-        self.engellenen.append({"asama": asama, "istenen_tl": round(istenen, 4), "harcanan_tl": round(ek, 2)})
-        self.kosu["engellenen"] = self.engellenen[-20:]
-        self.kaydet()
-        raise ButceKilidiAsildi(f"{DURUM}: {neden} — üretim limiti devre dışı (hafta {self.defter['hafta']})",
-                                asama, ek, istenen, 0.0)
-
     def rezerve(self, tahmini_tl: float, kalemler: dict, bicim_tahmini: dict | None = None) -> None:
         """Tahmini maliyeti rapora kaydeder; üretimin başlamasını sınırlamaz."""
         with self._kilit:
