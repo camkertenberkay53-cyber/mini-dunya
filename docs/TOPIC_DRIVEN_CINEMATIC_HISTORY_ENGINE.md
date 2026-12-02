@@ -107,3 +107,8 @@ Animasyon yedeği artık istenen eylemin türünü dikkate alır: Walk/Run/Gallo
 Süvari kurulumunda artık boş `BINICI` eşlemesine bağlı kalınmaz. Rig'li ve sivil olmayan karakterler aday olur; mevcut `binici_aksiyonu()` kemik geometrisinden iki bacak zincirini doğrular ve kalça/uyluk/baldır için oturuş pozu üretir. Bu poz Idle taban animasyonunun üzerine NLA katmanı olarak uygulanır. Üretilemeyen poz, sessizce yanlış duruşa dönmek yerine açık hata verir. Rapor, kullanılan oturuş aksiyonunun adını kaydeder.
 
 Saf Python testleri eylem türüne göre fallback önceliklerini ve katı seçim davranışını kapsar. Blender içindeki rig/NLA sonucu gerçek sahne render'ında ayrıca doğrulanmalıdır.
+
+
+## Çarpışma sonrası bireysel darbe klibi
+
+Açık arazi piyade hattında artık yalnızca taşıyıcı kök geri tepmesi yok. Karakterin içe aktarılmış animasyon havuzunda tam olarak Hit / Damage / Stagger / React ailesinden bir klip varsa, NLA sırası Walk → kısa darbe tepkisi → Idle şeklinde kurulur. Tepki klibi bulunmuyorsa sistem yanlış bir saldırı/ölüm animasyonu uydurmaz; kök geri tepmesi korunur ve ardından güvenli bekleme klibine geçer. Tepki süresi kare cinsinden sınırlandırılır ve raporda kullanılan klip adı bulunur. Bu davranış varlık kütüphanesinde uygun klip bulunmasına bağlıdır; klip yoksa bireysel darbe animasyonu gösterilemez.
