@@ -49,6 +49,36 @@ def test_hit_reaction_is_only_selected_when_a_real_hit_clip_exists():
     assert animasyon_adi_sec(names, ("hit", "damage", "stagger", "react"), kati=True) == "HitReact"
     assert animasyon_adi_sec(["Idle", "Walk", "Death"], ("hit", "damage", "stagger", "react"), kati=True) is None
 
+def test_cavalry_motion_decelerates_smoothly_after_impact():
+    from motor.sahne3d.yonetmen import suvari_hucum_mesafesi
+
+    impact, entry_speed, exit_speed, brake = 2.0, 8.0, 2.0, 0.3
+    before = suvari_hucum_mesafesi(impact, impact, entry_speed, exit_speed, brake)
+    at_start = suvari_hucum_mesafesi(impact + 1e-6, impact, entry_speed, exit_speed, brake)
+    at_end = suvari_hucum_mesafesi(impact + brake, impact, entry_speed, exit_speed, brake)
+    after = suvari_hucum_mesafesi(impact + brake + 0.2, impact, entry_speed, exit_speed, brake)
+
+    assert abs((at_start - before) / 1e-6 - entry_speed) < 1e-3
+    assert abs((after - at_end) / 0.2 - exit_speed) < 1e-6
+    assert before < at_start < at_end < after
+
+
+def test_cavalry_blender_scene_uses_smooth_impact_deceleration():
+    import ast
+    from pathlib import Path
+
+    source = Path(__file__).parents[1] / "sahne3d" / "blender_sahne.py"
+    tree = ast.parse(source.read_text(encoding="utf-8"))
+    helper = next(node for node in tree.body if isinstance(node, ast.FunctionDef)
+                  and node.name == "suvari_hucum_mesafesi")
+    scene = next(node for node in tree.body if isinstance(node, ast.FunctionDef)
+                 and node.name == "set_acik_arazi")
+    assert any(isinstance(node, ast.Call) and isinstance(node.func, ast.Name)
+               and node.func.id == "suvari_hucum_mesafesi" for node in ast.walk(scene))
+    assert any(isinstance(node, ast.Call) and isinstance(node.func, ast.Name)
+               and node.func.id == "min" for node in ast.walk(helper))
+
+
 def test_shape_key_channel_never_receives_armature_hit_reaction():
     """Shape-key animation must not reuse the armature-only hit reaction clip."""
     import ast
