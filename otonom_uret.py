@@ -2445,8 +2445,13 @@ def niyet_normalle(n, gorseller: list[dict], katalog: list[dict], konu: dict) ->
         if len(aciklama) < 16:
             return None, "3d: bu cümleye özel, en az 16 karakterlik somut sinematik çekim açıklaması gerekli"
         niyet = json.loads(json.dumps(x["niyet"]))
-        niyet["katalog_id"] = x["katalog"]
         niyet["aciklama"] = aciklama[:240]
+        # Şema ile uyumlu bir alanda katalog kimliğini tut: bu, farklı aksiyonların rotasyonunu
+        # ve aynı aksiyonun yalnız yeni anlatı/kamera tarifiyle tekrar kullanılmasını denetler.
+        niyet.setdefault("sahne3d", {})
+        if isinstance(niyet["sahne3d"], dict):
+            mevcut = niyet["sahne3d"].get("sahne")
+            niyet["sahne3d"]["sahne"] = f"{x['katalog']}|{mevcut}" if mevcut else x["katalog"]
         return niyet, None
     return None, f"niyet türü '{tur}' kullanılamaz (harita, gorsel25d, 3d)"
 
@@ -2500,16 +2505,17 @@ def bolum_cumleleri(yanit, ara: dict, konu: dict, gorseller: list[dict], katalog
             else:
                 onceki_g = None
             if niyet["tur"] == "3d":
-                kat = niyet["katalog_id"]
+                kat = str((niyet.get("sahne3d") or {}).get("sahne") or "3d")
+                kat = kat.split("|", 1)[0]
                 aciklama = niyet["aciklama"].casefold()
-                onceki_3d = [c["niyet"].get("katalog_id") for c in (onceki + cs)
-                             if c["niyet"].get("tur") == "3d"]
+                onceki_3d = [str((c["niyet"].get("sahne3d") or {}).get("sahne") or "").split("|", 1)[0]
+                             for c in (onceki + cs) if c["niyet"].get("tur") == "3d"]
                 onceki_aciklama = {c["niyet"].get("aciklama", "").casefold() for c in (onceki + cs)
                                    if c["niyet"].get("tur") == "3d"}
                 if kat in onceki_3d[-1:]:
                     h.append(f"{cid}: aynı 3D aksiyon kataloğu art arda kullanılamaz; başka aksiyon/plan ekle")
                 if aciklama in onceki_aciklama:
-                    h.append(f"{cid}: aynı 3D çekim açıklaması tekrar edilmiş; yeni aksiyon anı/kamera tarifi yaz")
+                    h.append(f"{cid}: aynı 3D çekim açıklaması tekrar edilmiş; yeni tarihî an/kamera tarifi yaz")
                 kul[kat] = kul.get(kat, 0) + 1
             imza = (niyet["tur"], niyet.get("evre") or (niyet.get("gorsel25d") or {}).get("gorsel_id"),
                     niyet.get("metin") or niyet.get("aciklama"))
@@ -2697,7 +2703,11 @@ def uzun_senaryo_uret(saglayici, konu: dict, ara: dict, gorseller: list[dict], k
             n = c["niyet"]
             if n["tur"] == "gorsel25d":
                 kullanim[n["gorsel25d"]["gorsel_id"]] = kullanim.get(n["gorsel25d"]["gorsel_id"], 0) + 1
-        kullanim.update({x["katalog"]: 1 for x in katalog if any(c["niyet"] == x["niyet"] for c in onceki)})
+        for c in onceki:
+            if c["niyet"]["tur"] == "3d":
+                kat = str((c["niyet"].get("sahne3d") or {}).get("sahne") or "").split("|", 1)[0]
+                if kat:
+                    kullanim[kat] = kullanim.get(kat, 0) + 1
         log("senaryo", f"onarım: {bs[bi]['id']} yeniden yazılıyor (hedef {hedef:.0f} sn; {len(geri)} hata geri beslendi)")
         bolum_cs[bi], _ = bolum_yaz(bi, onceki, kullanim, hedef, geri)
     if tolerans and h and all(yumusak_mi(x) for x in h):   # Faz-70: bütün senaryoda yalnız üslup/süre uyarısı kaldı
