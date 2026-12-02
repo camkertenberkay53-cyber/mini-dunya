@@ -1930,9 +1930,8 @@ def maliyet_bicimi(bicim: str | None) -> None:
 
 
 def butce_rezervasyonu(bicimler: list[str], gorsel_motoru: str) -> dict | None:
-    """Faz-71 ön rezervasyon: araştırma + senaryo + planlanan yeni görseller (+ ücretli ses / AI klip açıksa) tahmini.
-    Haftalık harcanan + tahmin > limit → ButceKilidiAsildi (üretime hiç başlanmaz). Bütçe oturumu yoksa (doğrudan
-    planla çağrısı, testler) atlanır."""
+    """Araştırma + senaryo + planlanan yeni görsellerin tahmini maliyetini hesaplayıp rapora kaydeder.
+    Bu tahmin bir harcama kilidi değildir; haftalık sınır yoktur ve üretim devam eder."""
     from motor.orkestrasyon import butce
     k = butce.aktif()
     if k is None:
@@ -1953,8 +1952,8 @@ def butce_rezervasyonu(bicimler: list[str], gorsel_motoru: str) -> dict | None:
         dil = 1
     klip = {b: ai_klip.EN_COK[b] for b in bicimler} if ai_klip.acik() else None
     toplam, kalem, bic = butce.on_tahmin(bicimler, gorsel_motoru, SINEMATIK_SAHNE, hd, klip, dil)
-    log("butce", f"ön rezervasyon {toplam:.2f} TL ({', '.join(f'{x}: {v:.2f}' for x, v in kalem.items())}); haftalık "
-                 f"harcanan {k.harcanan():.2f} / {k.limit:.2f} TL")
+    log("maliyet", f"tahmini üretim maliyeti {toplam:.2f} TL ({', '.join(f'{x}: {v:.2f}' for x, v in kalem.items())}); "
+                   "haftalık limit yok, üretim engellenmez")
     k.rezerve(toplam, kalem, bic)
     return {"tahmini_tl": toplam, "kalemler": kalem}
 
