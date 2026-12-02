@@ -35,6 +35,34 @@ def aksiyon_olaylari(aksiyon: str, sure_sn: float, fps: int = 24) -> dict:
     return ol
 
 
+# ------------------------------------------------------------------ animasyon seçimi
+def animasyon_adi_sec(adlar, adaylar, kati=False):
+    """İstenen eylem tipine uygun güvenli yedek seç; hareket isteğinde Idle'ı öne alma."""
+    norm = lambda x: str(x).casefold().replace(" ", "").replace("_", "").replace("-", "")
+    sirali = sorted(adlar)
+    for aday in adaylar:
+        hedef = norm(aday)
+        for ad in sirali:
+            kisa = norm(ad.split("|")[-1])
+            if kisa == hedef or kisa.startswith(hedef):
+                return ad
+    if kati:
+        return None
+    istek = " ".join(norm(x) for x in adaylar)
+    if any(x in istek for x in ("gallop", "run", "walk", "charge", "move", "march")):
+        tercihler = ("gallop", "run", "walk", "march", "idle", "stand")
+    elif any(x in istek for x in ("attack", "hit", "strike", "fight", "defend", "block")):
+        tercihler = ("attack", "strike", "hit", "defend", "block", "idle", "stand")
+    else:
+        tercihler = ("idle", "stand", "walk", "run")
+    for tercih in tercihler:
+        for ad in sirali:
+            if norm(ad.split("|")[-1]).startswith(tercih):
+                return ad
+    yasak = ("death", "die", "kick", "fall")
+    return next((ad for ad in sirali if not any(x in norm(ad.split("|")[-1]) for x in yasak)), None)
+
+
 # ------------------------------------------------------------------ kurgu ritmi
 def kurgu_ritmi(sure_sn: float, kirilma_sn: float, ilk: float, en_kisa: float, daralma: float) -> list[float]:
     """Kesme zamanları (sn). Kırılmaya kadar çekim süreleri geometrik daralır (ilk, ilk·d, ilk·d², …, ≥ en_kisa);
@@ -66,6 +94,34 @@ def olaya_kaydir(kesme_kare: int, olaylar: list[int], tolerans: int) -> int:
         return kesme_kare
     en = min(olaylar, key=lambda o: (abs(o - kesme_kare), o))
     return en if abs(en - kesme_kare) <= tolerans else kesme_kare
+
+
+def carpisma_geri_adim(kare: int, darbe_kare: int, mesafe_m: float = 0.65,
+                           sure_kare: int = 12) -> float:
+    """Darbe sonrası kısa geri tepme: 0 → tepe → 0; konum ofseti metre cinsindendir."""
+    if mesafe_m <= 0 or sure_kare < 2 or kare <= darbe_kare or kare >= darbe_kare + sure_kare:
+        return 0.0
+    t = (kare - darbe_kare) / sure_kare
+    # Tepe tepki sürenin üçte birinde; yumuşak giriş/çıkış, toplam konumda sıçrama yok.
+    tepe = 1.0 / 3.0
+    if t <= tepe:
+        u = t / tepe
+        return mesafe_m * (u * u * (3.0 - 2.0 * u))
+    u = (t - tepe) / (1.0 - tepe)
+    return mesafe_m * (1.0 - u * u * (3.0 - 2.0 * u))
+
+def suvari_hucum_mesafesi(t: float, t_kirilma: float, hiz_giris: float, hiz_cikis: float = 2.0,
+                            fren_suresi: float = 0.3) -> float:
+    """Kırılma anından sonra süvariyi ani hız sıçraması olmadan yavaşlat; sonuç metre cinsinden."""
+    if t <= t_kirilma:
+        return hiz_giris * max(0.0, t)
+    if hiz_giris < 0 or hiz_cikis < 0 or fren_suresi <= 0:
+        return 0.0
+    dt = t - t_kirilma
+    fren = min(dt, fren_suresi)
+    fren_mesafesi = hiz_giris * fren + 0.5 * (hiz_cikis - hiz_giris) * fren * fren / fren_suresi
+    return hiz_giris * t_kirilma + fren_mesafesi + hiz_cikis * max(0.0, dt - fren_suresi)
+
 
 
 def cekim_dizisi(n: int) -> list[str]:

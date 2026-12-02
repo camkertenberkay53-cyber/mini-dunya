@@ -1852,14 +1852,15 @@ def studyo_kapak(is_: Path, konu: dict, bicim: str, saglayici, kullanilan: list[
     from motor.studyo import kapak
     kok = GORSEL_KOK
     yedek = None
-    if not stil and kullanilan:
+    stil_aktif = stil if uretici is not None else None
+    if not stil_aktif and kullanilan:
         try:
             from motor.varlik import tarihi_gorsel
             yedek = tarihi_gorsel.dogrulanmis_dosya(kullanilan[0])[0]
         except Exception:   # noqa: BLE001
             yedek = None
-    r = kapak.uret(is_, konu["baslik"], konu.get("ozet", ""), saglayici, uretici if stil else None, stil or None, kok,
-                   log=lambda m: log("kapak", m), yedek=yedek)
+    r = kapak.uret(is_, konu["baslik"], konu.get("ozet", ""), saglayici, uretici if stil_aktif else None,
+                   stil_aktif, kok, log=lambda m: log("kapak", m), yedek=yedek)
     return {x: r.get(x) for x in ("durum", "neden", "baslik", "gorsel_kaynagi", "yukleme_dosyasi")}
 
 
@@ -1960,7 +1961,7 @@ def butce_rezervasyonu(bicimler: list[str], gorsel_motoru: str) -> dict | None:
 
 def planla(konu: str, mod: str, is_kok: Path, anahtar: str | None, parca_sayisi: int = 4,
            havuz_fn=None, saglayici_fn=None, topla=None, planla_fn=None, olc=None,
-           gorsel_motoru: str = "blender3d", gorsel_uretici_fn=None) -> dict:
+           gorsel_motoru: str = "sinematik", gorsel_uretici_fn=None) -> dict:
     """mod: shorts | uzun | her_ikisi. Araştırma ve görseller bir kez; her biçim kendi senaryosu ve planı.
     Dönüş: {'isler': [{biçim raporu}...], 'kimlik'(ilk), 'parcalar' (hepsi, kimlik etiketli)}."""
     if mod not in MODLAR:
@@ -2003,10 +2004,15 @@ def planla(konu: str, mod: str, is_kok: Path, anahtar: str | None, parca_sayisi:
         mj = sablon / "profil_meta.json"
         bilgi = stil_bilgisi(kj, json.loads(mj.read_text()) if mj.exists() else None)
         stil = ai_gorsel.stil_kilidi(bilgi["baslik"], bilgi["yil"], bilgi["yer"], bilgi["taraflar"], bilgi["olay_turu"])
-        try:
-            uretici = (gorsel_uretici_fn or (lambda: ai_gorsel.Uretici(anahtar)))()
-        except Exception as e:   # noqa: BLE001
-            raise UretimHatasi("gorsel", f"görsel üretici kurulamadı: {type(e).__name__}: {str(e)[:200]}", 5) from e
+        ai_gorsel_acik = os.environ.get("AI_GORSEL_URET", "1").strip().lower() in ("1", "true", "evet", "yes")
+        if ai_gorsel_acik:
+            try:
+                uretici = (gorsel_uretici_fn or (lambda: ai_gorsel.Uretici(anahtar)))()
+            except Exception as e:   # noqa: BLE001
+                raise UretimHatasi("gorsel", f"görsel üretici kurulamadı: {type(e).__name__}: {str(e)[:200]}", 5) from e
+        else:
+            uretici = None
+            log("gorsel", "AI görsel üretimi kapalı; yalnız önbellek + lisanslı Wikimedia Commons kullanılacak")
         for bicim in bicimler:
             maliyet_bicimi(bicim)
             kb = konu_kur(sablon, konu, bicim)
@@ -3128,7 +3134,7 @@ def maliyet_fisi_yaz(komut: str, r: dict, cikti: Path, is_kok: Path, kimlik: str
 
 
 def _fis_guvenli(a, r: dict, cikti: Path, plan_butce: dict | None = None) -> None:
-    if a.komut not in ("planla", "kurgu"):
+    if a.komut not in ("planla", "kurgu", "uret"):
         return
     try:
         maliyet_fisi_yaz(a.komut, r, cikti, Path(a.is_kok), a.kimlik, plan_butce)
@@ -3136,14 +3142,73 @@ def _fis_guvenli(a, r: dict, cikti: Path, plan_butce: dict | None = None) -> Non
         log("maliyet", f"fiş yazılamadı: {type(e).__name__}: {str(e)[:200]}")
 
 
+
+def tek_komut_uret(konu: str, mod: str, is_kok: Path, cikti: Path, anahtar: str | None,
+                   parca_sayisi: int = 4, gorsel_motoru: str = "sinematik",
+                   planla_fn=None, render_fn=None, kurgu_fn=None) -> dict:
+    """Tek komutla konu → araştırma/senaryo/plan → bütün render parçaları → final kurgu.
+    Alt aşamalar mevcut doğrulama kapılarını ve devam/önbellek mekanizmasını aynen kullanır.
+    Bir aşama başarısızsa sonraki aşamaya geçmez; kısmi çıktıları ve iş klasörlerini korur.
+    """
+    # One-command mode is free-first: Commons/cache visuals and free/local TTS by default.
+    # Explicit environment values remain opt-ins (e.g. ElevenLabs/Chirp or AI image generation).
+    os.environ.setdefault("AI_GORSEL_URET", "0")
+    os.environ.setdefault("MOTOR_TTS", "piper")
+    os.environ.setdefault("MOTOR_TTS_UZUN", "edge")
+    planla_fn = planla_fn or planla
+    render_fn = render_fn or parca_render
+    kurgu_fn = kurgu_fn or kurgu_yap
+    log("uret", f"tek komut üretimi başladı: {konu!r} ({mod}, {gorsel_motoru})")
+    plan = planla_fn(konu, mod, is_kok, anahtar, parca_sayisi, gorsel_motoru=gorsel_motoru)
+    isler = plan.get("isler") or []
+    if not isler:
+        raise UretimHatasi("plan", "planlama tamamlandı ancak üretilecek iş paketi oluşmadı")
+    tamamlanan = []
+    for is_bilgisi in isler:
+        kimlik = is_bilgisi.get("kimlik")
+        is_yolu = Path(is_bilgisi.get("is") or "")
+        if not kimlik or not is_yolu.is_dir():
+            raise UretimHatasi("plan", f"iş klasörü veya kimliği eksik: {is_bilgisi}")
+        parcalar = is_bilgisi.get("parcalar")
+        if parcalar is None:
+            p = is_yolu / "parcalar.json"
+            if not p.is_file():
+                raise UretimHatasi("render", f"{kimlik}: parcalar.json bulunamadı")
+            parcalar = json.loads(p.read_text(encoding="utf-8"))
+        render_raporlari = []
+        for parca in sorted(parcalar, key=lambda x: int(x.get("parca", 0))):
+            no = int(parca["parca"])
+            log("uret", f"{kimlik}: render parçası {no + 1}/{len(parcalar)}")
+            sonuc = render_fn(is_yolu, no)
+            if not sonuc.get("gecti"):
+                raise UretimHatasi("render", f"{kimlik} parça {no} başarısız; kısmi renderlar korundu")
+            render_raporlari.append(sonuc)
+        hedef = cikti / "video" / kimlik
+        hedef.mkdir(parents=True, exist_ok=True)
+        log("uret", f"{kimlik}: ses, altyazı, kurgu ve kalite kapısı")
+        final = kurgu_fn(is_yolu, hedef)
+        if not final.get("gecti"):
+            raise UretimHatasi("kurgu", f"{kimlik}: final kurgu/kalite kapısı başarısız; rapor: {hedef}")
+        tamamlanan.append({"kimlik": kimlik, "bicim": is_bilgisi.get("bicim"),
+                           "render_parcalari": render_raporlari, "final": final})
+    rapor = {"gecti": len(tamamlanan) == len(isler), "konu": konu, "mod": mod,
+             "gorsel_motoru": gorsel_motoru, "kimlik": plan.get("kimlik"),
+             "isler": tamamlanan, "planlama": {k: plan.get(k) for k in ("arastirma", "profil", "gemini_cagri", "model")},
+             "yayinlama": "YouTube'a otomatik yükleme yapılmadı."}
+    cikti.mkdir(parents=True, exist_ok=True)
+    (cikti / "otonom_uret_raporu.json").write_text(json.dumps(rapor, ensure_ascii=False, indent=1) + "\n",
+                                                    encoding="utf-8")
+    return rapor
+
+
 # ------------------------------------------------------------------ CLI
 
 def main(argv=None) -> int:
-    ap = argparse.ArgumentParser(description="Faz-62b/62c otonom üretim — shorts | uzun | her_ikisi (yükleme yapmaz)")
-    ap.add_argument("komut", choices=("planla", "dogrula", "render", "kurgu"))
+    ap = argparse.ArgumentParser(description="Konu bazlı otonom video üretimi — planla/render/kurgu veya tek komut uret (YouTube yüklemesi yapmaz)")
+    ap.add_argument("komut", choices=("planla", "dogrula", "render", "kurgu", "uret"))
     ap.add_argument("--fikstur", help="dogrula: CI doğrulama fikstürü (Gemini kullanılmaz)")
     ap.add_argument("--konu")
-    ap.add_argument("--mod", default="shorts")
+    ap.add_argument("--mod", choices=tuple(MODLAR), default="shorts", help="shorts | uzun | her_ikisi")
     ap.add_argument("--is", dest="is_kok", default="/tmp/otonom_is")
     ap.add_argument("--kimlik", help="render/kurgu: planla çıktısındaki konu kimliği")
     ap.add_argument("--parca", type=int, default=0)
@@ -3151,9 +3216,13 @@ def main(argv=None) -> int:
     ap.add_argument("--cikti", default="/tmp/otonom_cikti")
     ap.add_argument("--diller", help="kurgu: ek dublaj dilleri (ör. tr,en,es,ar); DILLER ortam değişkenine yazılır")
     ap.add_argument("--gorsel-motoru", choices=GORSEL_MOTORLARI,
-                    default=os.environ.get("GORSEL_MOTORU") or VARSAYILAN_GORSEL_MOTORU,
-                    help="planla: sinematik (AI dönem sahnesi + harita, 3D yok; varsayılan) | blender3d")
+                    default=os.environ.get("GORSEL_MOTORU"),
+                    help="planla/uret: sinematik (AI dönem sahnesi + harita, 3D yok; varsayılan) | blender3d")
     a = ap.parse_args(argv)
+    if not a.gorsel_motoru:
+        a.gorsel_motoru = "sinematik" if a.komut == "uret" else VARSAYILAN_GORSEL_MOTORU
+    if a.komut == "uret":
+        os.environ.setdefault("AI_GORSEL_URET", "0")
     if a.diller:
         os.environ["DILLER"] = a.diller
     cikti = Path(a.cikti)
@@ -3177,7 +3246,7 @@ def main(argv=None) -> int:
         except (OSError, ValueError):
             plan_butce = None
     kilit = None
-    if a.komut == "planla":   # Maliyet takip oturumu; harcama sınırı uygulanmaz
+    if a.komut in ("planla", "uret"):   # Maliyet takip oturumu; harcama sınırı uygulanmaz
         Path(a.is_kok).mkdir(parents=True, exist_ok=True)
         kosu_id = (f"{os.environ['GITHUB_RUN_ID']}-{os.environ.get('GITHUB_RUN_ATTEMPT', '1')}"
                    if os.environ.get("GITHUB_RUN_ID") else f"yerel-{int(time.time())}")
@@ -3199,6 +3268,12 @@ def main(argv=None) -> int:
                             f"matris={json.dumps(matris)}\n")
         elif a.komut == "render":
             r = parca_render(Path(a.is_kok) / a.kimlik, a.parca)
+        elif a.komut == "uret":
+            if not a.konu:
+                raise UretimHatasi("arguman", "--konu gerekli (ör. --konu \"Malazgirt Savaşı\")", 3)
+            r = tek_komut_uret(a.konu, a.mod, Path(a.is_kok), cikti,
+                               (os.environ.get("GEMINI_API_KEY") or "").strip() or None,
+                               a.parca_sayisi, a.gorsel_motoru)
         else:
             r = kurgu_yap(Path(a.is_kok) / a.kimlik, cikti / "video")
         kod = 0 if r.get("gecti", True) else 1

@@ -1,0 +1,55 @@
+name: Episode package validation
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - "motor/studyo/bolumler/**"
+      - "motor/sahne3d/**"
+      - "motor/testler/test_battle_motion.py"
+      - "motor/testler/test_episode_render.py"
+      - "motor/testler/test_episode_narration.py"
+      - "motor/testler/test_asset_audit.py"
+      - "motor/testler/test_episode_director.py"
+      - "motor/testler/test_tek_komut_uret.py"
+      - "otonom_uret.py"
+      - "README.md"
+      - "docs/TOPIC_DRIVEN_CINEMATIC_HISTORY_ENGINE.md"
+      - "docs/FREE_HISTORICAL_ASSET_INTAKE.md"
+      - ".github/workflows/episode-validation.yml"
+  push:
+    branches: [feat/cinematic-history-prototype]
+    paths:
+      - "motor/testler/test_episode_render.py"
+      - "motor/testler/test_episode_narration.py"
+      - "motor/testler/test_asset_audit.py"
+      - "motor/studyo/bolumler/**"
+      - "motor/sahne3d/**"
+      - "motor/testler/test_episode_director.py"
+      - "motor/testler/test_battle_motion.py"
+      - "motor/testler/test_tek_komut_uret.py"
+      - "otonom_uret.py"
+      - "README.md"
+      - "docs/TOPIC_DRIVEN_CINEMATIC_HISTORY_ENGINE.md"
+      - "docs/FREE_HISTORICAL_ASSET_INTAKE.md"
+      - ".github/workflows/episode-validation.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate-episode-data:
+    name: Validate topic-independent episode packages
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Install test dependencies
+        run: python -m pip install --quiet pytest PyYAML jsonschema
+      - name: Validate JSON packages, shot timing and declared assets
+        run: python3 motor/studyo/bolumler/validate_episodes.py
+      - name: Test topic-driven scene planning
+        run: python3 -m pytest -q motor/testler/test_episode_director.py motor/testler/test_battle_motion.py motor/testler/test_episode_render.py motor/testler/test_episode_narration.py motor/testler/test_asset_audit.py motor/testler/test_tek_komut_uret.py

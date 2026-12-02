@@ -21,10 +21,38 @@ from pathlib import Path
 import bpy
 from mathutils import Euler, Matrix, Quaternion, Vector, noise
 
+
 T0 = time.time()
 
 
 # ================================================================== genel
+def animasyon_adi_sec(adlar, adaylar, kati=False):
+    """Blender betiğinin bağımsız çalışması için eylem tipine göre yerel klip seçici."""
+    norm = lambda x: str(x).casefold().replace(" ", "").replace("_", "").replace("-", "")
+    sirali = sorted(adlar)
+    for aday in adaylar:
+        hedef = norm(aday)
+        for ad in sirali:
+            kisa = norm(ad.split("|")[-1])
+            if kisa == hedef or kisa.startswith(hedef):
+                return ad
+    if kati:
+        return None
+    istek = " ".join(norm(x) for x in adaylar)
+    if any(x in istek for x in ("gallop", "run", "walk", "charge", "move", "march")):
+        tercihler = ("gallop", "run", "walk", "march", "idle", "stand")
+    elif any(x in istek for x in ("attack", "hit", "strike", "fight", "defend", "block")):
+        tercihler = ("attack", "strike", "hit", "defend", "block", "idle", "stand")
+    else:
+        tercihler = ("idle", "stand", "walk", "run")
+    for tercih in tercihler:
+        for ad in sirali:
+            if norm(ad.split("|")[-1]).startswith(tercih):
+                return ad
+    yasak = ("death", "die", "kick", "fall")
+    return next((ad for ad in sirali if not any(x in norm(ad.split("|")[-1]) for x in yasak)), None)
+
+
 def argv_is() -> Path:
     a = sys.argv
     a = a[a.index("--") + 1:] if "--" in a else a[1:]
@@ -566,15 +594,9 @@ class Sablon:
         return kok, arm, km
 
     def anim_bul(self, *adaylar, kati=False):
-        """'HumanArmature|Walking' gibi önekli adlarda son parça karşılaştırılır (walk → Walking)."""
-        for a in adaylar:
-            for ad in self.animler:
-                kisa = ad.split("|")[-1].lower()
-                if kisa == a.lower() or kisa.startswith(a.lower()):
-                    return self.animler[ad]
-        if kati:
-            return None
-        return next(iter(self.animler.values()))
+        """İstenen eylem tipine göre deterministik klip seç; hareket isteğini Idle ile maskeleme."""
+        ad = animasyon_adi_sec(self.animler, adaylar, kati=kati)
+        return self.animler.get(ad) if ad else None
 
 
 def _slot(act, tur, ad=None):
@@ -585,8 +607,7 @@ def _slot(act, tur, ad=None):
     return sl[0] if sl else None
 
 
-def nla_ata(id_, act, kaydirma=0, hiz=1.0, sablon_ad=None, ust=None, bitis=None, sonra=None):
-    """Kopya kimliğe döngüsel NLA şeridi: başlangıç -kaydirma (zaman kaydırma), hız ölçeği, isteğe bağlı üst şerit."""
+def nla_ata(id_, act, kaydirma=0, hiz=1.0, sablon_ad=None, ust=None, bitis=None, sonra=None, tepki=None, tepki_sure=12):
     ad = id_.animation_data or id_.animation_data_create()
     ad.action = None
     for t in list(ad.nla_tracks):
@@ -596,21 +617,33 @@ def nla_ata(id_, act, kaydirma=0, hiz=1.0, sablon_ad=None, ust=None, bitis=None,
     f0, f1 = act.frame_range
     L = max(1.0, f1 - f0)
     st = tr.strips.new(act.name, int(1 - kaydirma), act)
-    s = _slot(act, tur, sablon_ad)
-    if s:
-        st.action_slot = s
+    sl = _slot(act, tur, sablon_ad)
+    if sl:
+        st.action_slot = sl
     st.scale = 1.0 / max(0.05, hiz)
-    son = bitis or N
-    st.repeat = max(1.0, math.ceil((son + kaydirma + 4) / (L * st.scale)))
-    if bitis and sonra is not None:   # karar anı: eylem durur, bekleme (Idle) başlar
+    son_kare = bitis or N
+    st.repeat = max(1.0, math.ceil((son_kare + kaydirma + 4) / (L * st.scale)))
+    if bitis:
         st.frame_end = bitis
-        tr2 = ad.nla_tracks.new()
-        f0b, f1b = sonra.frame_range
-        st2 = tr2.strips.new(sonra.name, int(bitis + 1), sonra)
-        s2 = _slot(sonra, tur, sablon_ad)
-        if s2:
-            st2.action_slot = s2
-        st2.repeat = max(1.0, math.ceil((N - bitis + 4) / max(1.0, f1b - f0b)))
+        sonraki = int(bitis + 1)
+        if tepki is not None:
+            tr_hit = ad.nla_tracks.new()
+            hit = tr_hit.strips.new(tepki.name, sonraki, tepki)
+            sh = _slot(tepki, tur, sablon_ad)
+            if sh:
+                hit.action_slot = sh
+            hit.repeat = 1.0
+            hit.frame_end = min(N, sonraki + max(2, int(tepki_sure)) - 1)
+            sonraki = int(hit.frame_end) + 1
+        if sonra is not None and sonraki <= N:
+            tr2 = ad.nla_tracks.new()
+            f0b, f1b = sonra.frame_range
+            st2 = tr2.strips.new(sonra.name, sonraki, sonra)
+            s2 = _slot(sonra, tur, sablon_ad)
+            if s2:
+                st2.action_slot = s2
+            st2.repeat = max(1.0, math.ceil((N - sonraki + 4) / max(1.0, f1b - f0b)))
+
     if ust is not None:
         t3 = ad.nla_tracks.new()
         st3 = t3.strips.new(ust.name, -200, ust)
@@ -883,9 +916,22 @@ def darbe(ad, konum, kare, kivilcim=True, kirpinti=False, toz=True, nor=(0, -1, 
 
 
 # ================================================================== kalabalık
+def carpisma_geri_adim(kare, darbe_kare, mesafe_m=0.65, sure_kare=12):
+    """Darbe sonrası yumuşak geri tepme zarfı; Blender betiği depo içe aktarımına bağımlı değildir."""
+    if mesafe_m <= 0 or sure_kare < 2 or kare <= darbe_kare or kare >= darbe_kare + sure_kare:
+        return 0.0
+    t = (kare - darbe_kare) / sure_kare
+    tepe = 1.0 / 3.0
+    if t <= tepe:
+        u = t / tepe
+        return mesafe_m * (u * u * (3.0 - 2.0 * u))
+    u = (t - tepe) / (1.0 - tepe)
+    return mesafe_m * (1.0 - u * u * (3.0 - 2.0 * u))
+
+
 def kalabalik_kur(plan, sablonlar: dict, kol, arazi, hareket_fn, eylem=("Walk",), yon=1, hiz=1.0, bitis=None,
-                  sonra=("Idle",)):
-    """plan: render_blender'ın kalabalık yerleşimi (varyant = şablon id[:anim]). Kök arazi ışınıyla oturur."""
+                  sonra=("Idle",), tepki_kare=None, tepki_mesafe=0.65, tepki_sure_kare=12):
+    """Kalabalık hareketi; isteğe bağlı çarpışma geri tepmesi kök taşıyıcıya uygulanır."""
     out = []
     if HAFIF:
         plan = plan[:6]
@@ -904,15 +950,22 @@ def kalabalik_kur(plan, sablonlar: dict, kol, arazi, hareket_fn, eylem=("Walk",)
 
         def fn(f, p=p):
             dx, dy = hareket_fn(f)
-            return p["x"] + dx, p["y"] + dy, 0.0 if yon > 0 else math.pi
-        yol_anahtarla(tasiyici, fn, arazi, adim=4)
-        act = s.anim_bul(anim, *eylem) if anim else s.anim_bul(*eylem)
+            geri = carpisma_geri_adim(f, tepki_kare, tepki_mesafe, tepki_sure_kare) if tepki_kare else 0.0
+            return p["x"] + dx, p["y"] + dy - yon * geri, 0.0 if yon > 0 else math.pi
+        yol_anahtarla(tasiyici, fn, arazi, adim=1 if tepki_kare else 4)
+        istenen_eylem = (anim,) + tuple(eylem) if anim else tuple(eylem)
+        act = s.anim_bul(*istenen_eylem)
+        if act is None:
+            raise SystemExit(f"{sid}: kullanılabilir animasyon klibi bulunamadı (istenen: {istenen_eylem})")
         son = s.anim_bul(*sonra) if bitis else None
+        tepki_act = s.anim_bul("hit", "damage", "stagger", "react", kati=True) if tepki_kare else None
         ad_ = s.arm.name if s.arm else None
         if arm:
-            nla_ata(arm, act, p["zaman_kaydirma"], hiz, ad_, bitis=bitis, sonra=son)
+            nla_ata(arm, act, p["zaman_kaydirma"], hiz, ad_, bitis=bitis, sonra=son,
+                    tepki=tepki_act, tepki_sure=tepki_sure_kare)
         if km:
-            nla_ata(km.data.shape_keys, act, p["zaman_kaydirma"], hiz, bitis=bitis, sonra=son)
+            nla_ata(km.data.shape_keys, act, p["zaman_kaydirma"], hiz, ad_, bitis=bitis, sonra=son,
+                    tepki=None, tepki_sure=tepki_sure_kare)
         z0 = arazi.yukseklik(p["x"] + hareket_fn(1)[0], p["y"] + hareket_fn(1)[1])[0] if arazi else 0.0
         ms = CV.get("mesale")
         if ms and (i * 7919) % 100 < ms["oran"] * 100:   # gece: kalabalığın bir kısmı meşale taşır (titrek)
@@ -932,9 +985,16 @@ def kalabalik_kur(plan, sablonlar: dict, kol, arazi, hareket_fn, eylem=("Walk",)
             gurultu_ekle(ld, "energy", ms["enerji"] * 0.4, 3.0)
             RAPOR.setdefault("mesaleler", 0)
             RAPOR["mesaleler"] += 1
-        out.append({"id": sid, "anim": act.name, "zaman_kaydirma": p["zaman_kaydirma"], "olcek": olc,
+        out.append({"id": sid, "anim": act.name, "istenen_anim": list(istenen_eylem),
+                    "anim_yedegi_kullanildi": not any(
+                        act.name.split("|")[-1].casefold().replace(" ", "").replace("_", "").startswith(
+                            x.casefold().replace(" ", "").replace("_", "")) for x in istenen_eylem),
+                    "zaman_kaydirma": p["zaman_kaydirma"], "olcek": olc,
                     "x": p["x"], "y": p["y"], "satir": p["satir"], "sutun": p["sutun"],
-                    "z": round(z0, 3), "tasiyici": tasiyici.name})
+                    "z": round(z0, 3), "tasiyici": tasiyici.name,
+                    "carpisma_tepki_kare": tepki_kare,
+                    "carpisma_geri_adim_m": tepki_mesafe if tepki_kare else 0.0,
+                    "carpisma_animasyonu": tepki_act.name if tepki_act else None})
     RAPOR["kalabalik"] += out
     return out
 
@@ -1963,6 +2023,18 @@ def kamera_yonetmeni(ozne: Ozne, arazi):
                                    "kesme_olayi": c["kesme_olayi"]})
 
 
+def suvari_hucum_mesafesi(t, t_kirilma, hiz_giris, hiz_cikis=2.0, fren_suresi=0.3):
+    """Kırılma sonrası yumuşak frenleme; bağımsız Blender betiği için yerel yardımcı."""
+    if t <= t_kirilma:
+        return hiz_giris * max(0.0, t)
+    if hiz_giris < 0 or hiz_cikis < 0 or fren_suresi <= 0:
+        return 0.0
+    dt = t - t_kirilma
+    fren = min(dt, fren_suresi)
+    fren_mesafesi = hiz_giris * fren + 0.5 * (hiz_cikis - hiz_giris) * fren * fren / fren_suresi
+    return hiz_giris * t_kirilma + fren_mesafesi + hiz_cikis * max(0.0, dt - fren_suresi)
+
+
 def set_acik_arazi(sab):
     ol = TARIF["olaylar"]
     kir = ol["kirilma"]
@@ -1982,10 +2054,12 @@ def set_acik_arazi(sab):
 
     def suv_fn(f):
         t = (f - 1) / FPS
-        return 0.0, y_suv0 + v_at * min(t, t_k + 0.3) + max(0.0, t - t_k - 0.3) * 2.0
+        return 0.0, y_suv0 + suvari_hucum_mesafesi(t, t_k, v_at, 2.0, 0.3)
     atlar = [s for s in sab.values() if s.rol == "at"]
     gercek = [s for s in atlar if not s.v.get("stilize")]
     atlar = gercek or atlar   # Faz-76E: gerçekçi at varsa yalnız o (stilize ile karışık sürü yok)
+    if not atlar:
+        raise SystemExit("süvari hücumu için kullanılabilir at modeli bulunamadı")
     insanlar = [s for s in sab.values() if s.rol == "insan"]
     kol = koleksiyon("suvari")
     kama = [(0, 0), (-2.6, -3.2), (2.6, -3.4), (-5.1, -6.5), (5.3, -6.6)]
@@ -2000,16 +2074,19 @@ def set_acik_arazi(sab):
             x, y = suv_fn(f)
             return x + dx, y + dy, 0.0
         yol_anahtarla(tas, fn, ar, adim=2, egim=True)
-        act = sa.anim_bul("gallop", "run", "horse")
+        istenen_at_eylemi = ("gallop", "run", "horse")
+        act = sa.anim_bul(*istenen_at_eylemi)
+        if act is None:
+            raise SystemExit(f"{sa.id}: süvari hücumu için at animasyonu bulunamadı")
         kay = (i * 5) % 11
         if arm:
             nla_ata(arm, act, kay, 1.0, sa.arm.name)
         if km:
             nla_ata(km.data.shape_keys, act, kay, 1.0)
-        binici_ok = [x for x in insanlar if BINICI.get(x.id) and not re.search(SIVIL_RE, x.id, re.I)] or \
-            [x for x in insanlar if BINICI.get(x.id)]
+        binici_ok = [x for x in insanlar if x.arm and not re.search(SIVIL_RE, x.id, re.I)] or \
+            [x for x in insanlar if x.arm]
         if not binici_ok:
-            raise SystemExit("süvari için oturuş pozu uygulanabilen rig'li insan modeli yok")
+            raise SystemExit("süvari için rig'li binici insan modeli bulunamadı")
         bi = binici_ok[(i + 1) % len(binici_ok)]
         rk, rarm, _ = bi.kopya(f"binici_{i}", kol)
         for o in rk.children_recursive:   # piyade ekipmanı (dik mızrak/kalkan) binicide yok; süvari sancak taşır
@@ -2022,15 +2099,23 @@ def set_acik_arazi(sab):
         RAPOR.setdefault("binici_eyer", []).append({"at": sa.id, "binici": bi.id, "tasiyici": tas.name,
                                                     "rig": rarm.name if rarm else None, "eyer_z": round(sa.eyer.z, 3),
                                                     "kalca_z_hedef": round(sa.eyer.z + 0.04, 3)})
+        binici_idle = bi.anim_bul("idle", "stand")
+        binici_pozu = binici_aksiyonu(bi) if rarm else None
         if rarm:
-            ust = BINICI.get(bi.id)
-            nla_ata(rarm, bi.anim_bul("idle"), (i * 7) % 13, 1.0, bi.arm.name, ust=ust)
+            if binici_idle is None or binici_pozu is None:
+                raise SystemExit(f"{bi.id}: binici için güvenli Idle ve geometriden doğrulanmış oturuş pozu üretilemedi")
+            nla_ata(rarm, binici_idle, (i * 7) % 13, 1.0, bi.arm.name, ust=binici_pozu)
         if i in (1, 2):
             sancak(f"suvari_sancak_{i}", tas, (0.5, -0.2 * sa.boy, sa.boy * 0.6), (0.45, 0.06, 0.04), kol)
         if i == 0:
             lider = tas
-        RAPOR["kalabalik"].append({"id": sa.id, "binici": bi.id, "anim": act.name, "zaman_kaydirma": kay,
-                                   "suvari": True, "tasiyici": tas.name})
+        RAPOR["kalabalik"].append({"id": sa.id, "binici": bi.id, "anim": act.name,
+                                   "istenen_anim": list(istenen_at_eylemi),
+                                   "anim_yedegi_kullanildi": not any(
+                                       act.name.split("|")[-1].casefold().startswith(x) for x in istenen_at_eylemi),
+                                   "binici_anim": binici_idle.name if binici_idle else None,
+                                   "binici_oturus_pozu": binici_pozu.name if binici_pozu else None,
+                                   "zaman_kaydirma": kay, "suvari": True, "tasiyici": tas.name})
     toz_y = yayici("toynak_tozu_yayici", (11, 9), lider, (0, -3.5, 0.05))
     t = FIZ["toz"]
     parcacik("toynak_tozu", toz_y, t["adet"], 1, N, t["omur_kare"], t["boyut_m"], kure("tz", 1.0, MALZ["toz"]),
@@ -2042,7 +2127,8 @@ def set_acik_arazi(sab):
     def ordu_fn(f):
         t = (f - 1) / FPS
         return 0.0, -v_ord * min(t, t_k)
-    kalabalik_kur(plan, sab, kol2, ar, ordu_fn, ("Walk",), yon=-1, bitis=kir + 2, sonra=("Idle", "Run"))
+    kalabalik_kur(plan, sab, kol2, ar, ordu_fn, ("Walk",), yon=-1, bitis=kir - 1,
+                  sonra=("Idle", "Run"), tepki_kare=kir, tepki_mesafe=0.7, tepki_sure_kare=14)
     for j, x in enumerate((-4.5, 3.8)):
         sancak(f"ordu_sancak_{j}", None, (x, y_cephe0 + 3.5, ar.yukseklik(x, y_cephe0 + 3.5)[0]), (0.12, 0.16, 0.32),
                kol2, direk_h=4.8)

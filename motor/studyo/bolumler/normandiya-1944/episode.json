@@ -1,0 +1,206 @@
+{
+  "schema_version": "1.0",
+  "id": "normandiya-1944",
+  "title": "Normandiya Çıkarması",
+  "period": "II. Dünya Savaşı",
+  "date_or_range": "6 Haziran 1944",
+  "region": "Normandiya, Fransa",
+  "language": "tr",
+  "format": {
+    "aspect_ratio": "9:16",
+    "width": 1080,
+    "height": 1920,
+    "fps": 24,
+    "duration_seconds": 45
+  },
+  "style": {
+    "visual_language": "Belgesel gerçekçiliğinde sinematik savaş canlandırması",
+    "palette": [
+      "soğuk deniz mavisi",
+      "ıslak kum",
+      "duman grisi",
+      "mat zeytin"
+    ],
+    "camera_language": [
+      "kıyı establishing",
+      "çıkarma aracı takip",
+      "sahil piyadesi orta plan",
+      "geniş savaş alanı",
+      "tarih başlık kartı"
+    ]
+  },
+  "factions": [
+    {
+      "id": "allied",
+      "name": "Müttefik Kuvvetler",
+      "visual_identity": "1944 dönemi Batı Müttefikleri; ülke ve birlik ayrımı kaynakla doğrulanmalı",
+      "unit_asset_ids": [
+        "ww2_allied_infantry",
+        "ww2_landing_craft"
+      ]
+    },
+    {
+      "id": "german",
+      "name": "Alman Savunma Kuvvetleri",
+      "visual_identity": "1944 dönemi Alman kıyı savunması; birlik ve üniforma kaynakla doğrulanmalı",
+      "unit_asset_ids": [
+        "ww2_german_infantry",
+        "ww2_coastal_defense"
+      ]
+    }
+  ],
+  "environment": {
+    "biome": "Normandiya kıyısı",
+    "weather": "bulutlu, deniz sisi ve dalga serpintisi",
+    "time_of_day": "şafak",
+    "set_dressing": [
+      "sahil engelleri",
+      "çıkarma rampası",
+      "uzak gemiler",
+      "sahil tahkimatı",
+      "duman"
+    ]
+  },
+  "assets": [
+    {
+      "id": "ww2_allied_infantry",
+      "kind": "character",
+      "status": "missing",
+      "reference": null,
+      "notes": "Proje içinde doğrulanmış 1944 Müttefik piyade modeli henüz envanterde değil."
+    },
+    {
+      "id": "ww2_german_infantry",
+      "kind": "character",
+      "status": "missing",
+      "reference": null,
+      "notes": "Proje içinde doğrulanmış 1944 Alman piyade modeli henüz envanterde değil."
+    },
+    {
+      "id": "ww2_landing_craft",
+      "kind": "vehicle",
+      "status": "missing",
+      "reference": null,
+      "notes": "Doğrulanmış LCVP çıkarma aracı modeli henüz envanterde değil."
+    },
+    {
+      "id": "ww2_coastal_defense",
+      "kind": "environment",
+      "status": "missing",
+      "reference": null,
+      "notes": "Döneme uygun kıyı tahkimatı varlıkları doğrulanmalı."
+    },
+    {
+      "id": "normandy_coast",
+      "kind": "environment",
+      "status": "limited",
+      "reference": null,
+      "notes": "Prosedürel kıyı taslağı mümkün; tarihî doğruluk için varlık ve referans araştırması gerekli."
+    }
+  ],
+  "shots": [
+    {
+      "id": "s01",
+      "duration_seconds": 8,
+      "shot_type": "establishing",
+      "description": "Şafakta Normandiya kıyısını ve ufuktaki çıkarma filosunu göster.",
+      "required_asset_ids": [
+        "normandy_coast",
+        "ww2_landing_craft"
+      ],
+      "fallback": "Gerçekçi kıyı silueti ve harita üstü filo yaklaşımı; çıkarma aracı modeli olmadan yakın plan üretme.",
+      "engine": {
+        "kind": "3d",
+        "set": "deniz_savasi",
+        "action": "gemi_seferi"
+      }
+    },
+    {
+      "id": "s02",
+      "duration_seconds": 9,
+      "shot_type": "tracking",
+      "description": "Çıkarma aracının dalgalar arasından sahile ilerleyişini takip et.",
+      "required_asset_ids": [
+        "ww2_landing_craft"
+      ],
+      "fallback": "Araç modeli yoksa harita animasyonu ve uzaktan filo silueti.",
+      "engine": {
+        "kind": "3d",
+        "set": "deniz_savasi",
+        "action": "gemi_seferi"
+      }
+    },
+    {
+      "id": "s03",
+      "duration_seconds": 10,
+      "shot_type": "wide",
+      "description": "Sahile ulaşan birlikleri, engelleri ve savunma hattını geniş planda göster.",
+      "required_asset_ids": [
+        "ww2_allied_infantry",
+        "ww2_german_infantry",
+        "ww2_coastal_defense"
+      ],
+      "fallback": "Döneme uygun doğrulanmış modeller tamamlanana kadar tarihî harita, yön okları ve anlatıcı kullan.",
+      "engine": {
+        "kind": "3d",
+        "set": "acik_arazi",
+        "action": "yuruyen_ordu"
+      }
+    },
+    {
+      "id": "s04",
+      "duration_seconds": 10,
+      "shot_type": "medium",
+      "description": "Sahil başındaki ilerleyişi insan ölçeğinde, tarihî ekipman doğruluğunu koruyarak anlat.",
+      "required_asset_ids": [
+        "ww2_allied_infantry",
+        "ww2_german_infantry"
+      ],
+      "fallback": "Yakın plan karakter göstermeden harita, fotoğraf lisanslı arşiv ve tipografik anlatım.",
+      "engine": {
+        "kind": "3d",
+        "set": "acik_arazi",
+        "action": "yuruyen_ordu"
+      }
+    },
+    {
+      "id": "s05",
+      "duration_seconds": 8,
+      "shot_type": "title",
+      "description": "6 Haziran 1944 tarihini ve Normandiya Çıkarması başlığını göster.",
+      "required_asset_ids": [],
+      "fallback": "Başlık kartı.",
+      "engine": {
+        "kind": "editorial",
+        "template": "title"
+      }
+    }
+  ],
+  "audio_cues": [
+    {
+      "id": "sea_ambience",
+      "kind": "ambience",
+      "reference": null,
+      "status": "missing"
+    },
+    {
+      "id": "landing_craft_engine",
+      "kind": "vehicle",
+      "reference": null,
+      "status": "missing"
+    },
+    {
+      "id": "battlefield_distant",
+      "kind": "battle",
+      "reference": null,
+      "status": "missing"
+    }
+  ],
+  "titles": [
+    {
+      "text": "NORMANDİYA · 6 HAZİRAN 1944",
+      "at_seconds": 37,
+      "duration_seconds": 8
+    }
+  ]
+}
