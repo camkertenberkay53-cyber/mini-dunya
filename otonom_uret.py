@@ -3173,6 +3173,7 @@ def tek_komut_uret(konu: str, mod: str, is_kok: Path, cikti: Path, anahtar: str 
                 raise UretimHatasi("render", f"{kimlik} parça {no} başarısız; kısmi renderlar korundu")
             render_raporlari.append(sonuc)
         hedef = cikti / "video" / kimlik
+        hedef.mkdir(parents=True, exist_ok=True)
         log("uret", f"{kimlik}: ses, altyazı, kurgu ve kalite kapısı")
         final = kurgu_fn(is_yolu, hedef)
         if not final.get("gecti"):
@@ -3192,11 +3193,11 @@ def tek_komut_uret(konu: str, mod: str, is_kok: Path, cikti: Path, anahtar: str 
 # ------------------------------------------------------------------ CLI
 
 def main(argv=None) -> int:
-    ap = argparse.ArgumentParser(description="Faz-62b/62c otonom üretim — shorts | uzun | her_ikisi (yükleme yapmaz)")
+    ap = argparse.ArgumentParser(description="Konu bazlı otonom video üretimi — planla/render/kurgu veya tek komut uret (YouTube yüklemesi yapmaz)")
     ap.add_argument("komut", choices=("planla", "dogrula", "render", "kurgu", "uret"))
     ap.add_argument("--fikstur", help="dogrula: CI doğrulama fikstürü (Gemini kullanılmaz)")
     ap.add_argument("--konu")
-    ap.add_argument("--mod", default="shorts")
+    ap.add_argument("--mod", choices=tuple(MODLAR), default="shorts", help="shorts | uzun | her_ikisi")
     ap.add_argument("--is", dest="is_kok", default="/tmp/otonom_is")
     ap.add_argument("--kimlik", help="render/kurgu: planla çıktısındaki konu kimliği")
     ap.add_argument("--parca", type=int, default=0)
@@ -3205,7 +3206,7 @@ def main(argv=None) -> int:
     ap.add_argument("--diller", help="kurgu: ek dublaj dilleri (ör. tr,en,es,ar); DILLER ortam değişkenine yazılır")
     ap.add_argument("--gorsel-motoru", choices=GORSEL_MOTORLARI,
                     default=os.environ.get("GORSEL_MOTORU") or VARSAYILAN_GORSEL_MOTORU,
-                    help="planla: sinematik (AI dönem sahnesi + harita, 3D yok; varsayılan) | blender3d")
+                    help="planla/uret: sinematik (AI dönem sahnesi + harita, 3D yok; varsayılan) | blender3d")
     a = ap.parse_args(argv)
     if a.diller:
         os.environ["DILLER"] = a.diller
