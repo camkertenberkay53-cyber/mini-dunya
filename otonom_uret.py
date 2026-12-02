@@ -3150,8 +3150,11 @@ def tek_komut_uret(konu: str, mod: str, is_kok: Path, cikti: Path, anahtar: str 
     Alt aşamalar mevcut doğrulama kapılarını ve devam/önbellek mekanizmasını aynen kullanır.
     Bir aşama başarısızsa sonraki aşamaya geçmez; kısmi çıktıları ve iş klasörlerini korur.
     """
-    # One-command mode is free-first: Commons/cache only unless AI image generation is explicitly enabled.
+    # One-command mode is free-first: Commons/cache visuals and free/local TTS by default.
+    # Explicit environment values remain opt-ins (e.g. ElevenLabs/Chirp or AI image generation).
     os.environ.setdefault("AI_GORSEL_URET", "0")
+    os.environ.setdefault("MOTOR_TTS", "piper")
+    os.environ.setdefault("MOTOR_TTS_UZUN", "edge")
     planla_fn = planla_fn or planla
     render_fn = render_fn or parca_render
     kurgu_fn = kurgu_fn or kurgu_yap
