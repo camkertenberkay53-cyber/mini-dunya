@@ -214,6 +214,8 @@ def varlik_denetle(v: dict, kok: Path | None = None, dosya_kontrol: bool = False
         h.append(f"{i}: {rol} prosedürel (Python ile çizilmiş) olamaz — harici model kullan")
     if kt == "test_proxy" and not test_modu:
         h.append(f"{i}: test vekili (proxy) üretimde/final render'da kullanılamaz")
+    if final and kt == "uretim_yedek":
+        h.append(f"{i}: Blender üretim yedeği final 3D için kabul edilmez — gerçek kaynaklı model gerekli")
     if rol in HAREKETLI_ROLLER and v.get("iskelet") is False and not v.get("animasyonlar") \
             and not (rol == "at" and v.get("oto_rig")):
         h.append(f"{i}: {rol} hareketsiz (iskelet/rig, animasyon ya da at için oto_rig yok)")
