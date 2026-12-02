@@ -129,8 +129,11 @@ def test_ulasilamazsa_blender_yedegi_uretilir(uretim):
     assert v["silah_kusatma-mizrak_uretim"]["rol"] == "mizrak"
     assert v["deniz_gemi-kalyon_uretim"]["rol"] == "gemi"
     assert all(x["kaynak_turu"] == "uretim_yedek" for x in v.values())
-    eksik = vd.set_hazir_mi("deniz_savasi", kok, final=True)["eksik"]
-    assert "gemi" not in eksik and "insan" not in vd.set_hazir_mi("acik_arazi", kok, final=True)["eksik"]
+    # Yedek varlıklar önizlemede görünebilir; yayın finalinde gerçek kaynaklı model olmadan set hazır sayılmaz.
+    assert "gemi" not in vd.set_hazir_mi("deniz_savasi", kok, final=False)["eksik"]
+    assert "gemi" in vd.set_hazir_mi("deniz_savasi", kok, final=True)["eksik"]
+    assert "insan" not in vd.set_hazir_mi("acik_arazi", kok, final=False)["eksik"]
+    assert "insan" in vd.set_hazir_mi("acik_arazi", kok, final=True)["eksik"]
     assert not [x for x in sonuc if x["hedef"].endswith("_uretim") and x["durum"] != "EKLENDI"]
 
 
