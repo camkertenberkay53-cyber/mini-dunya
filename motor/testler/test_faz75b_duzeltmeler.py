@@ -162,6 +162,22 @@ def _harita(taktik_=True):
                          kunye.taktik(kunye.bul("Malazgirt")) if taktik_ else None)
 
 
+def test_kunye_taktigi_donemli_profil_taraf_kimligine_eslenir():
+    taraflar = _taraflar()
+    for t in taraflar:
+        t["anahtar"] += "-11yy"  # konu profili gerçek anahtarları dönem eki taşır
+
+    ham = kunye.taktik(kunye.bul("Malazgirt"))
+    assert ham and ham["kazanan"] == "selcuklu"  # künye sözlük anahtarı
+    eslenen = kp.taktik_harita_kimligi(ham, taraflar)
+    assert eslenen and eslenen["kazanan"] == "selcuklu-11yy"
+
+    v = kp.harita_kur("Malazgirt", {"metin": "1071", "kesinlik": "kesin"}, taraflar,
+                      {"kesinlik": "kesin", "kazanan": "selcuklu-11yy"}, ["K"], eslenen)
+    e3 = next(e for e in v["evreler"] if e["id"] == "E3")
+    assert sum(o.get("tur") == "hilal" for o in e3["oklar"]) == 2
+
+
 def test_savas_konusu_tespiti_ve_istem_kurali():
     assert kunye.savas_konusu_mu({"baslik": "Malazgirt Meydan Muharebesi"})
     assert kunye.savas_konusu_mu({"baslik": "İstanbul Kuşatması"}) and kunye.savas_konusu_mu("Battle of Hastings")
