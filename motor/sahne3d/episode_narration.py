@@ -41,14 +41,16 @@ def generate_episode_narration(episode_path: Path, repo_root: Path = ROOT,
                   **({"okunus": x["okunus"]} if x.get("okunus") else {})} for x in cues]
     measured = seslendirme.olc(sentences, konusan="anlatici", motor=motor, yedek=True)
 
+    filenames = [re.sub(r"[^a-zA-Z0-9_-]+", "-", cue_id).strip("-") or "narration" for cue_id in ids]
+    if len(filenames) != len(set(filenames)):
+        raise ValueError("narration cue ids collide after safe filename normalization")
     audio_dir = episode_path.parent / "audio"
     audio_dir.mkdir(parents=True, exist_ok=True)
     updated = json.loads(json.dumps(episode, ensure_ascii=False))
     updated_cues = {str(x["id"]): x for x in updated["audio_cues"] if x.get("kind") == "narration"}
     outputs = []
-    for cue_id in ids:
+    for cue_id, filename in zip(ids, filenames):
         result = measured[cue_id]
-        filename = re.sub(r"[^a-zA-Z0-9_-]+", "-", cue_id).strip("-") or "narration"
         target = audio_dir / f"{filename}.wav"
         shutil.copy2(Path(result["wav"]), target)
         relative = target.relative_to(repo_root).as_posix()
