@@ -3205,15 +3205,11 @@ def main(argv=None) -> int:
     except UretimHatasi as e:
         r, kod = {"gecti": False, "asama": e.asama, "hata": str(e)}, e.kod
         log(e.asama, f"DURDU: {e}")
-    except butce.ButceKilidiAsildi as e:   # Eski sürüm/eklentiyle geriye dönük uyumluluk; yeni kod bu hatayı üretmez
+    except butce.ButceKilidiAsildi as e:   # Eski bir eklenti bu eski tipi yükseltirse hatayı dürüstçe raporla
         r, kod = {"gecti": False, "durum": butce.DURUM, "asama": e.asama, "hata": str(e),
                   "harcanan_tl": round(e.harcanan_tl, 2), "istenen_tl": round(e.istenen_tl, 2),
-                  "limit_tl": e.limit_tl}, 0
-        log("butce", f"DURDU ({butce.DURUM}): {e}")
-        gh = os.environ.get("GITHUB_OUTPUT")
-        if gh:
-            with open(gh, "a") as f:
-                f.write("butce_kilidi=true\nkimlik=\nkimlikler=[]\nmatris=[]\n")
+                  "limit_tl": None}, 1
+        log("maliyet", f"Eski bütçe kilidi istisnası alındı (yeni motor bu istisnayı üretmez): {e}")
     except BaseException as e:   # beklenmeyen çöküş: fiş yine yazılır, hata aynen yükseltilir
         if kilit is not None:
             kilit.bitir("hata")
