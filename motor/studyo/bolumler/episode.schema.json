@@ -372,6 +372,21 @@
               "verified",
               "missing"
             ]
+          },
+          "text": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Narration transcript used to generate the timed SRT sidecar."
+          },
+          "at_seconds": {
+            "type": "number",
+            "minimum": 0,
+            "description": "Narration start offset on the episode timeline."
+          },
+          "duration_seconds": {
+            "type": "number",
+            "exclusiveMinimum": 0,
+            "description": "Narration subtitle duration in seconds."
           }
         },
         "additionalProperties": false
