@@ -2004,7 +2004,7 @@ def planla(konu: str, mod: str, is_kok: Path, anahtar: str | None, parca_sayisi:
         mj = sablon / "profil_meta.json"
         bilgi = stil_bilgisi(kj, json.loads(mj.read_text()) if mj.exists() else None)
         stil = ai_gorsel.stil_kilidi(bilgi["baslik"], bilgi["yil"], bilgi["yer"], bilgi["taraflar"], bilgi["olay_turu"])
-        ai_gorsel_acik = os.environ.get("AI_GORSEL_URET", "0").strip().lower() in ("1", "true", "evet", "yes")
+        ai_gorsel_acik = os.environ.get("AI_GORSEL_URET", "1").strip().lower() in ("1", "true", "evet", "yes")
         if ai_gorsel_acik:
             try:
                 uretici = (gorsel_uretici_fn or (lambda: ai_gorsel.Uretici(anahtar)))()
@@ -3216,6 +3216,8 @@ def main(argv=None) -> int:
     a = ap.parse_args(argv)
     if not a.gorsel_motoru:
         a.gorsel_motoru = "sinematik" if a.komut == "uret" else VARSAYILAN_GORSEL_MOTORU
+    if a.komut == "uret":
+        os.environ.setdefault("AI_GORSEL_URET", "0")
     if a.diller:
         os.environ["DILLER"] = a.diller
     cikti = Path(a.cikti)
