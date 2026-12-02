@@ -165,9 +165,13 @@ def main(argv: list[str] | None = None) -> int:
             if not gpu_var().get("var"):
                 print("RENDER BLOCKED: final profile requires a detected GPU runner.")
                 return 2
-        print("Rendering orchestration is intentionally gated until the episode compositor/audio timeline is configured.")
-        print(json.dumps(plan, ensure_ascii=False, indent=2))
-        return 3
+        try:
+            report = _render_episode(episode, plan, args.library, args.output or (ROOT / "out" / plan["episode_id"]))
+        except Exception as exc:
+            print(f"EPISODE_RENDER_FAILED: {type(exc).__name__}: {exc}")
+            return 1
+        print(json.dumps(report, ensure_ascii=False, indent=2))
+        return 0
     rendered = json.dumps(plan, ensure_ascii=False, indent=2)
     if args.output:
         args.output.parent.mkdir(parents=True, exist_ok=True)
