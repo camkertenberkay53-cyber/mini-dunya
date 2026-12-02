@@ -1,0 +1,34 @@
+{
+  "schema_version": "1.0",
+  "id": "otlukbeli-1473",
+  "title": "Otlukbeli Savaşı",
+  "period": "15. yüzyıl",
+  "date_or_range": "11 Ağustos 1473",
+  "region": "Otlukbeli, Anadolu",
+  "language": "tr",
+  "format": {"aspect_ratio": "9:16", "width": 1080, "height": 1920, "fps": 24, "duration_seconds": 10},
+  "style": {"visual_language": "Tarihî gerçekçi sinematik savaş canlandırması", "palette": ["toprak kahvesi", "bozkır yeşili", "soğuk gölge", "sıcak ters ışık"], "camera_language": ["geniş coğrafi plan", "yan takip", "kontrollü aksiyon", "final karakter planı"]},
+  "factions": [
+    {"id": "ottoman", "name": "Osmanlı", "visual_identity": "15. yüzyıl Osmanlı piyadesi", "unit_asset_ids": ["osm_yeniceri_kilic"]},
+    {"id": "akkoyunlu", "name": "Akkoyunlu", "visual_identity": "15. yüzyıl Akkoyunlu zırhlı piyadesi", "unit_asset_ids": ["akk_zirhli_mizrak"]}
+  ],
+  "environment": {"biome": "yüksek plato ve bozkır", "weather": "kuru, hafif tozlu", "time_of_day": "altın saat", "set_dressing": ["uzak sırtlar", "seyrek savaş sisi", "toprak zemin"]},
+  "assets": [
+    {"id": "osm_yeniceri_kilic", "kind": "character", "status": "verified", "reference": "res://varlik/faz3/takimlar.json#osm_yeniceri_kilic", "notes": "Mevcut takım kataloğunda tanımlı."},
+    {"id": "akk_zirhli_mizrak", "kind": "character", "status": "verified", "reference": "res://varlik/faz3/takimlar.json#akk_zirhli_mizrak", "notes": "Mevcut takım kataloğunda tanımlı."},
+    {"id": "mounted_cavalry", "kind": "character", "status": "missing", "reference": null, "notes": "Bu iki takım için doğrulanmış binekli eşleşme yok; süvari yakın planı kullanılmayacak."}
+  ],
+  "shots": [
+    {"id": "s01", "duration_seconds": 3, "shot_type": "establishing", "description": "İki ordunun yüksek plato üzerindeki konumunu aynı geniş kadrajda göster.", "required_asset_ids": ["osm_yeniceri_kilic", "akk_zirhli_mizrak"], "fallback": "Karakter varlıkları eksikse birlik siluetleri ve harita planı kullan."},
+    {"id": "s02", "duration_seconds": 2.8, "shot_type": "tracking", "description": "İki piyade hattının karşılıklı ilerleyişini yandan takip et.", "required_asset_ids": ["osm_yeniceri_kilic", "akk_zirhli_mizrak"], "fallback": "Hareket animasyonu yoksa yavaş kamera kaydırması ve uzak plan kullan."},
+    {"id": "s03", "duration_seconds": 2.35, "shot_type": "medium", "description": "Çarpışma anını kontrollü orta planda, iki tarafın okunabilirliği korunarak göster.", "required_asset_ids": ["osm_yeniceri_kilic", "akk_zirhli_mizrak"], "fallback": "Saldırı animasyonu yoksa silah teması göstermeden gerilim planına dön."},
+    {"id": "s04", "duration_seconds": 1.85, "shot_type": "title", "description": "Tarih ve savaş adını güvenli başlık alanında göster.", "required_asset_ids": [], "fallback": "Başlık kartı."}
+  ],
+  "audio_cues": [
+    {"id": "battle_ambience", "kind": "ambience", "reference": "motor/studyo/ambiyans/ambiyans_savas_ugultu.wav", "status": "verified"},
+    {"id": "title_impact", "kind": "impact", "reference": "motor/studyo/sfx_kutuphanesi/impact_braam_show_title.wav", "status": "verified"}
+  ],
+  "titles": [
+    {"text": "OTLUKBELİ · 1473", "at_seconds": 8.25, "duration_seconds": 1.75}
+  ]
+}
