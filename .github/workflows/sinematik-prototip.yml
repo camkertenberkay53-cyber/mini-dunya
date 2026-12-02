@@ -1,0 +1,97 @@
+name: Cinematic History 10s prototype
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - "motor/godot/sahneler/sinematik_prototip.gd"
+      - "motor/godot/sahneler/sinematik_prototip.tscn"
+      - "motor/godot/sahneler/donatici.gd"
+      - "motor/godot/varlik/faz3/**"
+      - "motor/studyo/ambiyans/ambiyans_savas_ugultu.wav"
+      - "motor/studyo/sfx_kutuphanesi/impact_braam_show_title.wav"
+      - ".github/workflows/sinematik-prototip.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  cinematic-preview:
+    name: 10s cinematic render (CPU)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - name: Godot ve üretim ortamı
+        uses: ./.github/actions/motor-ortami
+        with:
+          godot: "true"
+          varlik: hayir
+      - name: Dikey test çözünürlüğü
+        run: |
+          set -euo pipefail
+          # Yalnız CI çalışma kopyasını 720x1280 render et; depo project.godot dosyası değişmez.
+          sed -i \
+            -e 's/viewport_width=1080/viewport_width=720/' \
+            -e 's/viewport_height=1920/viewport_height=1280/' \
+            motor/godot/project.godot
+          "$GODOT" --path motor/godot --headless --import > /tmp/godot-import.log 2>&1 || {
+            tail -80 /tmp/godot-import.log
+            exit 1
+          }
+          tail -8 /tmp/godot-import.log
+      - name: 10 saniyelik sinematik sahneyi render et
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/cinematic
+          xvfb-run -a -s "-screen 0 1280x1600x24" "$GODOT" \
+            --path motor/godot \
+            --rendering-driver opengl3 \
+            res://sahneler/sinematik_prototip.tscn \
+            --write-movie /tmp/cinematic/sahne.avi \
+            --fixed-fps 24 \
+            --quit-after 240
+          test -s /tmp/cinematic/sahne.avi
+      - name: Ses ve final MP4
+        run: |
+          set -euo pipefail
+          ffmpeg -y -loglevel error \
+            -i /tmp/cinematic/sahne.avi \
+            -stream_loop -1 -i motor/studyo/ambiyans/ambiyans_savas_ugultu.wav \
+            -i motor/studyo/sfx_kutuphanesi/impact_braam_show_title.wav \
+            -filter_complex \
+            "[1:a]volume=0.27,atrim=duration=10,afade=t=in:st=0:d=1.0,afade=t=out:st=8.8:d=1.2[amb]; \
+             [2:a]volume=0.62,adelay=7700|7700,atrim=duration=2.3[hit]; \
+             [amb][hit]amix=inputs=2:duration=first:dropout_transition=0,alimiter=limit=0.94[a]" \
+            -map 0:v -map "[a]" \
+            -vf "scale=1080:1920:flags=lanczos,format=yuv420p" \
+            -r 24 -c:v libx264 -preset veryfast -crf 19 \
+            -c:a aac -b:a 160k -shortest \
+            /tmp/cinematic/tarih-cinematic-10s.mp4
+          ffprobe -v error -select_streams v:0 -count_frames \
+            -show_entries stream=width,height,r_frame_rate,nb_read_frames \
+            -of json /tmp/cinematic/tarih-cinematic-10s.mp4 \
+            > /tmp/cinematic/rapor.json
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          rapor = json.loads(Path("/tmp/cinematic/rapor.json").read_text())
+          s = rapor["streams"][0]
+          assert (s["width"], s["height"]) == (1080, 1920), s
+          assert s["r_frame_rate"] == "24/1", s
+          assert int(s["nb_read_frames"]) == 240, s
+          print("CINEMATIC_PREVIEW_OK", s)
+          PY
+          ffmpeg -y -loglevel error -ss 1.2 -i /tmp/cinematic/tarih-cinematic-10s.mp4 -frames:v 1 /tmp/cinematic/kare_01.png
+          ffmpeg -y -loglevel error -ss 4.4 -i /tmp/cinematic/tarih-cinematic-10s.mp4 -frames:v 1 /tmp/cinematic/kare_02.png
+          ffmpeg -y -loglevel error -ss 6.8 -i /tmp/cinematic/tarih-cinematic-10s.mp4 -frames:v 1 /tmp/cinematic/kare_03.png
+          ffmpeg -y -loglevel error -ss 9.2 -i /tmp/cinematic/tarih-cinematic-10s.mp4 -frames:v 1 /tmp/cinematic/kare_04.png
+      - uses: actions/upload-artifact@v4
+        with:
+          name: cinematic-history-10s-prototype
+          path: |
+            /tmp/cinematic/tarih-cinematic-10s.mp4
+            /tmp/cinematic/rapor.json
+            /tmp/cinematic/kare_*.png
+          retention-days: 14
