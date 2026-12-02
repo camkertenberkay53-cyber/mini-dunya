@@ -78,7 +78,9 @@ def build_plan(episode: dict[str, Any], profile: str = "final", library: Path | 
     for asset in assets.values():
         if asset.get("status") == "verified":
             ref = str(asset.get("reference") or "")
-            if ref.startswith("res://"):
+            if not ref:
+                blockers.append(f"{asset['id']}: verified asset has no reference")
+            elif ref.startswith("res://"):
                 blockers.append(f"{asset['id']}: Godot res:// asset is not a verified Blender library asset")
             elif ref and not (ROOT / ref.split("#", 1)[0]).exists():
                 blockers.append(f"{asset['id']}: verified Blender asset path does not exist: {ref}")
@@ -119,7 +121,8 @@ def build_plan(episode: dict[str, Any], profile: str = "final", library: Path | 
         set_name, action = route
         known_sets = kurallar.ayar()["setler"]
         known_actions = kurallar.ayar()["kamera_yonetmeni"]["aksiyonlar"]
-        if set_name not in known_sets or action not in known_actions:
+        allowed_actions = set(known_sets.get(set_name, {}).get("aksiyonlar", [])) if set_name in known_sets else set()
+        if set_name not in known_sets or action not in known_actions or action not in allowed_actions:
             blockers.append(f"{shot_id}: director capability not implemented: {set_name}/{action}")
             job.update(kind="3d", set=set_name, action=action, status="unsupported")
         else:
