@@ -1,0 +1,31 @@
+# Free Historical 3D Asset Intake — Candidate Register
+
+This register is a sourcing queue, not an approval list. A model becomes `verified` only after the actual downloadable file is imported into Blender, inspected, checked for rig/material integrity, tested in the production scene, and reviewed for period accuracy. A listing's commercial-use permission does not establish historical accuracy.
+
+## Current candidates
+
+| Need | Candidate | Format / animation | Licence / cost | Decision |
+|---|---|---|---|---|
+| Cavalry horse | [Vinish.Dev rigged horses](https://vinish.dev/free-3d-models/horses) | GLB; 6 clips (idle, walk, trot, gallop, graze, rear); 75,905–129,536 triangles | CC BY 4.0; free; credit required | Import one armoured warhorse and one plain riding horse for technical evaluation. Period tack and Ottoman/Akkoyunlu suitability are **not verified**. |
+| Cavalry horse | [Warhorse Lite](https://literock-studios.itch.io/warhorse-lite) | GLB/FBX; rigged; idle, walk, canter, rear; rider socket; 9,938 triangles; 2K PBR | Free commercial use; credit appreciated | Secondary candidate. Inspect visual fidelity and tack; low polygon count alone is not acceptance. |
+| Bronze cannon | [Vinish.Dev bronze field cannon](https://vinish.dev/free-3d-models/cannons) | GLB/glTF; static; 9,892 triangles for the bronze field cannon | CC BY 4.0; free; credit required | Technical candidate only. Verify barrel, carriage, dimensions and period fit before assigning it to 1473. |
+| Medieval cannon | [Old canon — OpenGameArt listing](https://getassetpack.com/asset/oga-old-canon) | Blender/FBX/OBJ; 3,680 triangles | CC0; free | Low-detail backup/reference candidate, not approved for final close shots. |
+
+## Rejected for this production target
+
+- Generic modern soldier packs: their camouflage and fictional contemporary uniforms do not represent 15th-century Ottoman or Akkoyunlu forces.
+- Paid medieval pikeman pack: excluded because this project is constrained to free assets.
+- Colonial/ship cannons: excluded from Otlukbeli unless historical review confirms a suitable match; a generic cannon is not automatically a 1473 Ottoman bronze cannon.
+
+## Import and approval gate
+
+For every candidate, record:
+1. Original download URL, creator, exact licence and required credit line.
+2. File hash, file size, format, Blender import result and embedded texture status.
+3. Mesh triangle count, scale, orientation, material count and texture resolution.
+4. Armature and animation names; test each required clip in Blender.
+5. Rider attachment, saddle/stirrup alignment and contact test for horses.
+6. Period-specific review of silhouette, tack, armour, weapons and construction.
+7. A production-scene test render and QA report.
+
+Until all gates pass, manifest status remains `candidate` or `missing`; never mark these files `verified` based only on a product page. Do not silently substitute generic assets for named historical units.
