@@ -566,15 +566,27 @@ class Sablon:
         return kok, arm, km
 
     def anim_bul(self, *adaylar, kati=False):
-        """'HumanArmature|Walking' gibi önekli adlarda son parça karşılaştırılır (walk → Walking)."""
+        """Önce istenen klibi bul; yoksa rastgele/ölüm klibi yerine güvenli duruş-hareket yedeği seç."""
         for a in adaylar:
-            for ad in self.animler:
-                kisa = ad.split("|")[-1].lower()
-                if kisa == a.lower() or kisa.startswith(a.lower()):
+            hedef = a.casefold().replace(" ", "").replace("_", "")
+            for ad in sorted(self.animler):
+                kisa = ad.split("|")[-1].casefold().replace(" ", "").replace("_", "")
+                if kisa == hedef or kisa.startswith(hedef):
                     return self.animler[ad]
         if kati:
             return None
-        return next(iter(self.animler.values()))
+        # Bir sahnede istenen klip yoksa ölüm/saldırı gibi alakasız bir aksiyon seçme.
+        # Öncelik: idle/stand → walk → run; son çare olarak saldırı/ölüm dışındaki ilk klip.
+        for tercih in ("idle", "stand", "walk", "run"):
+            for ad in sorted(self.animler):
+                kisa = ad.split("|")[-1].casefold()
+                if kisa.startswith(tercih):
+                    return self.animler[ad]
+        for ad in sorted(self.animler):
+            kisa = ad.split("|")[-1].casefold()
+            if not any(x in kisa for x in ("death", "die", "attack", "hit", "kick")):
+                return self.animler[ad]
+        return self.animler[sorted(self.animler)[0]] if self.animler else None
 
 
 def _slot(act, tur, ad=None):
