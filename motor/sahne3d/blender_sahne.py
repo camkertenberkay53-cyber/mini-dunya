@@ -21,7 +21,6 @@ from pathlib import Path
 import bpy
 from mathutils import Euler, Matrix, Quaternion, Vector, noise
 
-from motor.sahne3d import yonetmen
 
 T0 = time.time()
 
@@ -897,6 +896,19 @@ def darbe(ad, konum, kare, kivilcim=True, kirpinti=False, toz=True, nor=(0, -1, 
 
 
 # ================================================================== kalabalık
+def carpisma_geri_adim(kare, darbe_kare, mesafe_m=0.65, sure_kare=12):
+    """Darbe sonrası yumuşak geri tepme zarfı; Blender betiği depo içe aktarımına bağımlı değildir."""
+    if mesafe_m <= 0 or sure_kare < 2 or kare <= darbe_kare or kare >= darbe_kare + sure_kare:
+        return 0.0
+    t = (kare - darbe_kare) / sure_kare
+    tepe = 1.0 / 3.0
+    if t <= tepe:
+        u = t / tepe
+        return mesafe_m * (u * u * (3.0 - 2.0 * u))
+    u = (t - tepe) / (1.0 - tepe)
+    return mesafe_m * (1.0 - u * u * (3.0 - 2.0 * u))
+
+
 def kalabalik_kur(plan, sablonlar: dict, kol, arazi, hareket_fn, eylem=("Walk",), yon=1, hiz=1.0, bitis=None,
                   sonra=("Idle",), tepki_kare=None, tepki_mesafe=0.65, tepki_sure_kare=12):
     """Kalabalık hareketi; isteğe bağlı çarpışma geri tepmesi kök taşıyıcıya uygulanır."""
@@ -918,7 +930,7 @@ def kalabalik_kur(plan, sablonlar: dict, kol, arazi, hareket_fn, eylem=("Walk",)
 
         def fn(f, p=p):
             dx, dy = hareket_fn(f)
-            geri = yonetmen.carpisma_geri_adim(f, tepki_kare, tepki_mesafe, tepki_sure_kare) if tepki_kare else 0.0
+            geri = carpisma_geri_adim(f, tepki_kare, tepki_mesafe, tepki_sure_kare) if tepki_kare else 0.0
             return p["x"] + dx, p["y"] + dy - yon * geri, 0.0 if yon > 0 else math.pi
         yol_anahtarla(tasiyici, fn, arazi, adim=1 if tepki_kare else 4)
         istenen_eylem = (anim,) + tuple(eylem) if anim else tuple(eylem)
