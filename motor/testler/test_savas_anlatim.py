@@ -39,6 +39,19 @@ def test_harita_karesi_ilerler_ve_kamera_yaklasir():
     assert np.abs(a - b).mean() > 2.0                     # oklar çizilir, birlikler kayar, kamera yaklaşır
 
 
+def test_stratejik_harita_temasi_default_ve_legacy_uyumluluk():
+    h = harita.Harita(_harita(), boyut=(160, 288))
+    assert h.tema == "stratejik"
+    assert h.taban.mode == "RGBA"
+    ust = h.taban.getpixel((h.W // 2, h.H // 4))
+    alt = h.taban.getpixel((h.W // 2, 3 * h.H // 4))
+    assert ust != alt  # iki tarafın kontrol alanları ayrı renkte çizilir
+    eski = harita.Harita(_harita(), boyut=(160, 288), tema="parşömen")
+    assert eski.tema == "parşömen"
+    with pytest.raises(ValueError, match="bilinmeyen harita teması"):
+        harita.Harita(_harita(), boyut=(160, 288), tema="bilinmeyen")
+
+
 def test_harita_cekimi_planlanir_veri_yoksa_uydurulmaz():
     t = {"id": "S1", "cumle": "S1", "sure_sn": 3.0, "niyet": {"tur": "harita", "evre": "E3"}, "amac": "olay"}
     c, eks, _ = planlayici.cekim_kur(t, "osmanli-15yy", 1080 / 1920, [], 1, harita=_harita())
