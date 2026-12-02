@@ -56,3 +56,13 @@ def test_unimplemented_editorial_template_blocks_render():
     plan = build_plan(e, profile="cpu_onizleme", library=None)
     assert not plan["ready_to_render"]
     assert any("director capability not implemented" in x for x in plan["blockers"])
+
+
+def test_unclassified_scene_is_blocked_instead_of_faking_generic_army():
+    e = _episode()
+    e["title"] = "A Scientific Discovery"
+    e["shots"][0]["description"] = "A scholar studies an astronomical instrument"
+    e["shots"][0].pop("engine")
+    plan = build_plan(e, profile="cpu_onizleme", library=None)
+    assert not plan["ready_to_render"]
+    assert any("unclassified_wide" in x for x in plan["blockers"])
