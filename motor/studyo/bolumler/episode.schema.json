@@ -291,7 +291,10 @@
               "action": {
                 "type": "string"
               },
-              "template": {\n                "enum": [\n                  "title"\n                ]
+              "template": {
+                "enum": [
+                  "title"
+                ]
               }
             },
             "oneOf": [
@@ -330,9 +333,7 @@
                   },
                   "template": {
                     "enum": [
-                      "title",
-                      "map",
-                      "lower_third"
+                      "title"
                     ]
                   }
                 }
