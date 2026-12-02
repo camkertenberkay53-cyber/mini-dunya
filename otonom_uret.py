@@ -58,7 +58,7 @@ HEDEF_KARISIM_SAHNE3D = {"harita": 0.1, "gorsel25d": 0.3, "3d": 0.6}   # Faz-77b
 PLAN_YENIDEN_DENEME = 2   # Faz-64: Shorts planı tekrar/çeşitlilik kapısına takılırsa senaryo hatalar geri beslenerek
 EN_COK_GORSEL = 12
 # Faz-62c uzun belgesel
-UZUN_HEDEF_SN = [840, 1200]          # Faz-77: hedef ≈15 dk (plan 930 sn); kapı 14–20 dk (gerçek TTS)
+UZUN_HEDEF_SN = [900, 1200]          # Faz-79: yayın çıktısı 15–20 dk; plan 930 sn (15,5 dk)
 UZUN_PLAN_SN = 930                   # Faz-77: bölüm hedeflerinin toplamı ≈15.5 dk
 UZUN_KART = 80                       # uzun anlatı daha çok doğrulanmış bilgi ister (Shorts 30 kartla aynı kalır)
 EN_COK_GORSEL_UZUN = 48
