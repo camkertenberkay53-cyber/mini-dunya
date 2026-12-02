@@ -146,11 +146,11 @@ func _karakterleri_kur() -> void:
 		get_tree().quit(3)
 		return
 
-	_kahraman = _oyuncu_ekle(le`lejyon, Vector3(0.0, 0.0, -8.0), 0.0, 1.45, "Sprint_Loop", true, 1701)
-	_oyuncu_ekle(le`lejyon, Vector3(-2.4, 0.0, -13.0), -4.0, 1.15, "Sprint_Loop", false, 1702)
-	_oyuncu_ekle(le`lejyon, Vector3(2.5, 0.0, -14.5), 3.0, 1.08, "Sprint_Loop", false, 1703)
-	_oyuncu_ekle(le`lejyon, Vector3(-4.5, 0.0, -19.0), -7.0, 1.0, "Walk_Loop", false, 1704)
-	_oyuncu_ekle(le`lejyon, Vector3(4.5, 0.0, -20.0), 6.0, 1.0, "Walk_Loop", false, 1705)
+	_kahraman = _oyuncu_ekle(lejyon, Vector3(0.0, 0.0, -8.0), 0.0, 1.45, "Sprint_Loop", true, 1701)
+	_oyuncu_ekle(lejyon, Vector3(-2.4, 0.0, -13.0), -4.0, 1.15, "Sprint_Loop", false, 1702)
+	_oyuncu_ekle(lejyon, Vector3(2.5, 0.0, -14.5), 3.0, 1.08, "Sprint_Loop", false, 1703)
+	_oyuncu_ekle(lejyon, Vector3(-4.5, 0.0, -19.0), -7.0, 1.0, "Walk_Loop", false, 1704)
+	_oyuncu_ekle(lejyon, Vector3(4.5, 0.0, -20.0), 6.0, 1.0, "Walk_Loop", false, 1705)
 
 	_oyuncu_ekle(bizans, Vector3(-3.2, 0.0, 10.0), 180.0, 1.08, "Sprint_Loop", false, 1801, -1.0)
 	_oyuncu_ekle(bizans, Vector3(0.0, 0.0, 12.0), 180.0, 1.12, "Sprint_Loop", false, 1802, -1.0)
