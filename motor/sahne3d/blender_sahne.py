@@ -2023,6 +2023,18 @@ def kamera_yonetmeni(ozne: Ozne, arazi):
                                    "kesme_olayi": c["kesme_olayi"]})
 
 
+def suvari_hucum_mesafesi(t, t_kirilma, hiz_giris, hiz_cikis=2.0, fren_suresi=0.3):
+    """Kırılma sonrası yumuşak frenleme; bağımsız Blender betiği için yerel yardımcı."""
+    if t <= t_kirilma:
+        return hiz_giris * max(0.0, t)
+    if hiz_giris < 0 or hiz_cikis < 0 or fren_suresi <= 0:
+        return 0.0
+    dt = t - t_kirilma
+    fren = min(dt, fren_suresi)
+    fren_mesafesi = hiz_giris * fren + 0.5 * (hiz_cikis - hiz_giris) * fren * fren / fren_suresi
+    return hiz_giris * t_kirilma + fren_mesafesi + hiz_cikis * max(0.0, dt - fren_suresi)
+
+
 def set_acik_arazi(sab):
     ol = TARIF["olaylar"]
     kir = ol["kirilma"]
@@ -2042,7 +2054,7 @@ def set_acik_arazi(sab):
 
     def suv_fn(f):
         t = (f - 1) / FPS
-        return 0.0, y_suv0 + v_at * min(t, t_k + 0.3) + max(0.0, t - t_k - 0.3) * 2.0
+        return 0.0, y_suv0 + suvari_hucum_mesafesi(t, t_k, v_at, 2.0, 0.3)
     atlar = [s for s in sab.values() if s.rol == "at"]
     gercek = [s for s in atlar if not s.v.get("stilize")]
     atlar = gercek or atlar   # Faz-76E: gerçekçi at varsa yalnız o (stilize ile karışık sürü yok)
