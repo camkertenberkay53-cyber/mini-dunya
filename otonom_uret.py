@@ -3128,7 +3128,7 @@ def maliyet_fisi_yaz(komut: str, r: dict, cikti: Path, is_kok: Path, kimlik: str
 
 
 def _fis_guvenli(a, r: dict, cikti: Path, plan_butce: dict | None = None) -> None:
-    if a.komut not in ("planla", "kurgu"):
+    if a.komut not in ("planla", "kurgu", "uret"):
         return
     try:
         maliyet_fisi_yaz(a.komut, r, cikti, Path(a.is_kok), a.kimlik, plan_butce)
@@ -3136,11 +3136,64 @@ def _fis_guvenli(a, r: dict, cikti: Path, plan_butce: dict | None = None) -> Non
         log("maliyet", f"fiş yazılamadı: {type(e).__name__}: {str(e)[:200]}")
 
 
+
+def tek_komut_uret(konu: str, mod: str, is_kok: Path, cikti: Path, anahtar: str | None,
+                   parca_sayisi: int = 4, gorsel_motoru: str = VARSAYILAN_GORSEL_MOTORU,
+                   planla_fn=None, render_fn=None, kurgu_fn=None) -> dict:
+    """Tek komutla konu → araştırma/senaryo/plan → bütün render parçaları → final kurgu.
+    Alt aşamalar mevcut doğrulama kapılarını ve devam/önbellek mekanizmasını aynen kullanır.
+    Bir aşama başarısızsa sonraki aşamaya geçmez; kısmi çıktıları ve iş klasörlerini korur.
+    """
+    planla_fn = planla_fn or planla
+    render_fn = render_fn or parca_render
+    kurgu_fn = kurgu_fn or kurgu_yap
+    log("uret", f"tek komut üretimi başladı: {konu!r} ({mod}, {gorsel_motoru})")
+    plan = planla_fn(konu, mod, is_kok, anahtar, parca_sayisi, gorsel_motoru=gorsel_motoru)
+    isler = plan.get("isler") or []
+    if not isler:
+        raise UretimHatasi("plan", "planlama tamamlandı ancak üretilecek iş paketi oluşmadı")
+    tamamlanan = []
+    for is_bilgisi in isler:
+        kimlik = is_bilgisi.get("kimlik")
+        is_yolu = Path(is_bilgisi.get("is") or "")
+        if not kimlik or not is_yolu.is_dir():
+            raise UretimHatasi("plan", f"iş klasörü veya kimliği eksik: {is_bilgisi}")
+        parcalar = is_bilgisi.get("parcalar")
+        if parcalar is None:
+            p = is_yolu / "parcalar.json"
+            if not p.is_file():
+                raise UretimHatasi("render", f"{kimlik}: parcalar.json bulunamadı")
+            parcalar = json.loads(p.read_text(encoding="utf-8"))
+        render_raporlari = []
+        for parca in sorted(parcalar, key=lambda x: int(x.get("parca", 0))):
+            no = int(parca["parca"])
+            log("uret", f"{kimlik}: render parçası {no + 1}/{len(parcalar)}")
+            sonuc = render_fn(is_yolu, no)
+            if not sonuc.get("gecti"):
+                raise UretimHatasi("render", f"{kimlik} parça {no} başarısız; kısmi renderlar korundu")
+            render_raporlari.append(sonuc)
+        hedef = cikti / "video" / kimlik
+        log("uret", f"{kimlik}: ses, altyazı, kurgu ve kalite kapısı")
+        final = kurgu_fn(is_yolu, hedef)
+        if not final.get("gecti"):
+            raise UretimHatasi("kurgu", f"{kimlik}: final kurgu/kalite kapısı başarısız; rapor: {hedef}")
+        tamamlanan.append({"kimlik": kimlik, "bicim": is_bilgisi.get("bicim"),
+                           "render_parcalari": render_raporlari, "final": final})
+    rapor = {"gecti": len(tamamlanan) == len(isler), "konu": konu, "mod": mod,
+             "gorsel_motoru": gorsel_motoru, "kimlik": plan.get("kimlik"),
+             "isler": tamamlanan, "planlama": {k: plan.get(k) for k in ("arastirma", "profil", "gemini_cagri", "model")},
+             "yayinlama": "YouTube'a otomatik yükleme yapılmadı."}
+    cikti.mkdir(parents=True, exist_ok=True)
+    (cikti / "otonom_uret_raporu.json").write_text(json.dumps(rapor, ensure_ascii=False, indent=1) + "\\n",
+                                                    encoding="utf-8")
+    return rapor
+
+
 # ------------------------------------------------------------------ CLI
 
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description="Faz-62b/62c otonom üretim — shorts | uzun | her_ikisi (yükleme yapmaz)")
-    ap.add_argument("komut", choices=("planla", "dogrula", "render", "kurgu"))
+    ap.add_argument("komut", choices=("planla", "dogrula", "render", "kurgu", "uret"))
     ap.add_argument("--fikstur", help="dogrula: CI doğrulama fikstürü (Gemini kullanılmaz)")
     ap.add_argument("--konu")
     ap.add_argument("--mod", default="shorts")
@@ -3177,7 +3230,7 @@ def main(argv=None) -> int:
         except (OSError, ValueError):
             plan_butce = None
     kilit = None
-    if a.komut == "planla":   # Maliyet takip oturumu; harcama sınırı uygulanmaz
+    if a.komut in ("planla", "uret"):   # Maliyet takip oturumu; harcama sınırı uygulanmaz
         Path(a.is_kok).mkdir(parents=True, exist_ok=True)
         kosu_id = (f"{os.environ['GITHUB_RUN_ID']}-{os.environ.get('GITHUB_RUN_ATTEMPT', '1')}"
                    if os.environ.get("GITHUB_RUN_ID") else f"yerel-{int(time.time())}")
@@ -3199,6 +3252,12 @@ def main(argv=None) -> int:
                             f"matris={json.dumps(matris)}\n")
         elif a.komut == "render":
             r = parca_render(Path(a.is_kok) / a.kimlik, a.parca)
+        elif a.komut == "uret":
+            if not a.konu:
+                raise UretimHatasi("arguman", "--konu gerekli (ör. --konu \"Malazgirt Savaşı\")", 3)
+            r = tek_komut_uret(a.konu, a.mod, Path(a.is_kok), cikti,
+                               (os.environ.get("GEMINI_API_KEY") or "").strip() or None,
+                               a.parca_sayisi, a.gorsel_motoru)
         else:
             r = kurgu_yap(Path(a.is_kok) / a.kimlik, cikti / "video")
         kod = 0 if r.get("gecti", True) else 1
