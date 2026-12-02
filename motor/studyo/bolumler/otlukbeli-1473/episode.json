@@ -60,16 +60,16 @@
     {
       "id": "osm_yeniceri_kilic",
       "kind": "character",
-      "status": "verified",
+      "status": "missing",
       "reference": "res://varlik/faz3/takimlar.json#osm_yeniceri_kilic",
-      "notes": "Mevcut takım kataloğunda tanımlı."
+      "notes": "Godot res:// takım kataloğu Blender 3D kütüphanesinde doğrulanmış üretim varlığı değildir; gerçek model Blender'da içe aktarılıp rig, animasyon, malzeme ve dönem uygunluğu denetlenene kadar kullanılamaz."
     },
     {
       "id": "akk_zirhli_mizrak",
       "kind": "character",
-      "status": "verified",
+      "status": "missing",
       "reference": "res://varlik/faz3/takimlar.json#akk_zirhli_mizrak",
-      "notes": "Mevcut takım kataloğunda tanımlı."
+      "notes": "Godot res:// takım kataloğu Blender 3D kütüphanesinde doğrulanmış üretim varlığı değildir; gerçek model Blender'da içe aktarılıp rig, animasyon, malzeme ve dönem uygunluğu denetlenene kadar kullanılamaz."
     },
     {
       "id": "mounted_cavalry",
