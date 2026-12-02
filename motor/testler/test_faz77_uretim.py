@@ -10,7 +10,7 @@ from pathlib import Path
 import pytest
 
 import otonom_uret as ou
-from motor.sahne3d import kapasite, kurallar, qa3d, yonetmen, yonlendirme
+from motor.sahne3d import kapasite, kurallar, qa3d, yonetmen, yonlendirme, varlik_deposu
 from motor.uretim import uretim_hatti, veri
 
 KOK = Path(__file__).resolve().parents[2]
@@ -138,3 +138,58 @@ def test_notebook_uretim_arayuzu():
     assert "URETIM_ONAYI = True" in u and "GERCEKCI_DEGIL" in u and "GPU bulunamadı" in u
     assert 'files.download(v["mp4"])' in d and '"uzun": ((1920, 1080), (900, 1200))' in d
     assert "kalite_gecti" in d and "audio" in d and "SRT altyazısı eksik" in d
+    # Kurgu raporu gerçek sözleşmesi: video / srt / kalite_kontrol.gecti.
+    assert 'mp4 = kr.get("video")' in u and 'srt = kr.get("srt")' in u
+    assert 'kalite = kr.get("kalite_kontrol") or {}' in u
+    assert 'kr.get("durum") != "TAMAM"' in u
+    # Önizleme yedeği final yayın varlığı sayılmaz; Colab ADIM 1 burada durmalı.
+    assert 'if not hazir_final["hazir"]' in h and "düşük kaliteli yedek modelle yayın render'ı başlatılmayacak" in h
+
+
+
+def _faz79_kamera_katalogu():
+    return {
+        "yan_takip": {"mesafeler": ["orta", "uzak"], "hareket": "takip", "aciklama": "Yandan takip"},
+        "capraz_yorunge": {"mesafeler": ["orta", "uzak"], "hareket": "yorunge", "aciklama": "Çapraz yörünge"},
+        "arkadan_uzak": {"mesafeler": ["uzak"], "hareket": "sabit", "aciklama": "Arkadan uzak"},
+        "drone_gecis": {"mesafeler": ["uzak"], "hareket": "drone", "aciklama": "Yüksek drone geçişi"},
+        "tele_kalabalik": {"mesafeler": ["uzak"], "hareket": "sabit_suzulme", "aciklama": "Tele kalabalık"},
+        "kurulus_genis": {"mesafeler": ["uzak"], "hareket": "genis_suzulme", "aciklama": "Kuruluş geniş"},
+        "yuksek_genis": {"mesafeler": ["uzak"], "hareket": "yukselme", "aciklama": "Yüksek geniş"},
+        "alcak_yaklasma": {"mesafeler": ["orta"], "hareket": "yaklasma", "aciklama": "Alçak yaklaşma"},
+        "el_kamerasi": {"mesafeler": ["orta"], "hareket": "el", "aciklama": "El kamerası"},
+        "orta_konusma": {"mesafeler": ["orta"], "hareket": "sabit_suzulme", "aciklama": "Orta konuşma"},
+    }
+
+
+def test_uzun_3d_katalogu_yalniz_final_hazir_setleri_farkli_kameralarla_sunar(monkeypatch):
+    monkeypatch.setattr(yonlendirme, "plan_modu", lambda: {"mod": "sahne3d"})
+    monkeypatch.setattr(yonlendirme, "katalog", lambda: {
+        "acik_arazi": {"aciklama": "Bozkır/ova", "aksiyonlar": ["kosan_suvari", "yuruyen_ordu"]},
+        "kale_surlari": {"aciklama": "Kale ve hendek", "aksiyonlar": ["mancinik_atisi"]},
+    })
+    monkeypatch.setattr(
+        varlik_deposu, "set_hazir_mi",
+        lambda set_id, final=False: {"hazir": bool(final and set_id == "acik_arazi"), "eksik": []},
+    )
+    monkeypatch.setattr(veri, "kural", lambda ad: {"cekimler": _faz79_kamera_katalogu()} if ad == "kamera" else {})
+
+    katalog = ou._sahne3d_katalogu_final()
+    kimlikler = [x["katalog"] for x in katalog]
+    assert len(katalog) == 9  # 5 süvari hücumu + 4 ordu hareketi kamerası
+    assert len(kimlikler) == len(set(kimlikler))
+    assert all(x["niyet"]["sahne3d"]["set"] == "acik_arazi" for x in katalog)
+    assert len({x["niyet"]["sahne3d"]["kamera"] for x in katalog}) >= 5
+    assert not any("kale_surlari" in x["katalog"] for x in katalog)
+
+
+def test_final_icin_hazir_olmayan_set_3d_senaryo_kataloguna_girmez(monkeypatch):
+    monkeypatch.setattr(yonlendirme, "katalog", lambda: {
+        "acik_arazi": {"aciklama": "Bozkır/ova", "aksiyonlar": ["kosan_suvari"]},
+    })
+    monkeypatch.setattr(
+        varlik_deposu, "set_hazir_mi",
+        lambda set_id, final=False: {"hazir": False, "eksik": ["insan", "at"]},
+    )
+    monkeypatch.setattr(veri, "kural", lambda ad: {"cekimler": _faz79_kamera_katalogu()} if ad == "kamera" else {})
+    assert ou._sahne3d_katalogu_final() == []
