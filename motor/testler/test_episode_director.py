@@ -101,3 +101,5 @@ def test_otlukbeli_package_uses_only_supported_scene_actions():
                for job in plan["jobs"] if job["kind"] == "3d")
     assert all(asset.get("status") != "verified" or not str(asset.get("reference", "")).startswith("res://")
                for asset in episode["assets"])
+    title_impact = next(cue for cue in episode["audio_cues"] if cue["id"] == "title_impact")
+    assert title_impact["at_seconds"] == 8.25
