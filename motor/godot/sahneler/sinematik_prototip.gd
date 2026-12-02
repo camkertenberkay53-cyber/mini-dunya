@@ -3,6 +3,7 @@ extends Node3D
 ## 4 plan: geniş yaklaşma -> yan takip -> kılıç aksiyonu -> final kahraman pozu.
 ## Yalnızca repodaki MPFB/ekipman GLB'leri, Godot, yerel parçacıklar ve kamera hareketi kullanır.
 ## Ücretli video API'si, Gemini, Veo veya GPU modeli çağırmaz.
+## CI doğrulaması: ayrı prototip workflow'u; ana üretim hattına bağlı değildir.
 
 const DONATICI := preload("res://sahneler/donatici.gd")
 const TAKIM_DOSYASI := "res://varlik/faz3/takimlar.json"
