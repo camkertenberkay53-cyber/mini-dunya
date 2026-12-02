@@ -14,6 +14,10 @@ on:
     branches: [feat/cinematic-history-prototype]
     paths:
       - "motor/studyo/bolumler/**"
+      - "motor/sahne3d/**"
+      - "motor/testler/test_episode_director.py"
+      - "docs/TOPIC_DRIVEN_CINEMATIC_HISTORY_ENGINE.md"
+      - "docs/FREE_HISTORICAL_ASSET_INTAKE.md"
       - ".github/workflows/episode-validation.yml"
   workflow_dispatch:
 
