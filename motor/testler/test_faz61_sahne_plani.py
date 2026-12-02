@@ -76,6 +76,17 @@ def test_uzun_plan_istemi_dayanak_kurali_var_shorts_sure_kurali_yok():
     ist = sp._istem_plan("Örnekova Muharebesi", "uzun", HAVUZ, dict(ANLATI, mod="uzun"))
     assert "ZORUNLU dayanak_ids KURALI" in ist and "ark_005" in ist
     assert "ZORUNLU SÜRE KURALI" not in ist and "52–58" not in ist
+    assert "dinamik hedef (kota değil)" in ist
+    assert "~%30 harita" in ist and "~%30 gorsel25d" in ist and "~%40 sahne3d" in ist
+    assert "3D payı ~%40 üst sınır değildir" in ist
+
+
+def test_uzun_plan_3d_hedefi_kurallardan_dinamik_uretilir(monkeypatch):
+    hedef = sp.kurallar()["uzun"]["dagilim_hedefi"]
+    monkeypatch.setitem(hedef, "sahne3d", 0.55)
+    ist = sp._istem_plan("Örnekova Muharebesi", "uzun", HAVUZ, dict(ANLATI, mod="uzun"))
+    assert "~%55 sahne3d" in ist
+    assert "3D payı ~%55 üst sınır değildir" in ist
 
 
 def test_dayanak_listesi_yalniz_havuz_kayit_kimlikleri():

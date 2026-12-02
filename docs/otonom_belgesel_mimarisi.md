@@ -78,8 +78,11 @@ konu başlığı
 
 - **Uzun video (15–20 dk):**
   - Sahne süresi **6–12 sn**.
-  - Karışım hedefi: stratejik harita ~%40, 2.5D tarihî görsel ~%40, 3D/Godot ~%20. Bu oranlar dinamiktir; içerik ve
-    kullanılabilir varlık izin verdiği kadar uygulanır ve sapma raporlanır.
+  - Dinamik karışım hedefi: stratejik harita ~%30, 2.5D tarihî görsel ~%30, 3D/Blender ~%40. Bu oranlar kota
+    veya üst sınır değildir; olayın görsel gereksinimi ve final kalite kapısından geçen gerçek 3D varlıklar belirleyicidir.
+    Anlatı gerektiriyorsa ve QA geçiyorsa 3D payı %40'ın üzerine çıkabilir; yetersiz varlık/QA durumunda harita ve 2.5D
+    güvenli yedek olarak kullanılır. Sahne sayısı oran tutturmak için yapay biçimde artırılmaz; her çekim yeni bilgi
+    ya da dramatik katkı sağlamalıdır.
   - Aynı türden sahneler uzun süre art arda gelmez.
 - **Günlük Shorts (50–60 sn):** İlk **3 sn** durağan harita olamaz. Hareketli bir 2.5D karakter ya da aksiyon sahnesi ve
   güçlü bir görsel kanca ile açılır.

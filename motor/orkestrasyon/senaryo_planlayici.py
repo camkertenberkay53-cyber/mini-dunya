@@ -488,12 +488,26 @@ def _shorts_sure_kurali() -> str:
 
 def _istem_plan(konu: str, mod: str, havuz: dict, anlati: dict) -> str:
     R, K = kurallar()[mod], kurallar()["enumlar"]
+    dagilim_hedefleri = R.get("dagilim_hedefi") or {}
+    dagilim_istem = (
+        "dinamik hedef (kota değil): " +
+        ", ".join(f"~%{oran * 100:.0f} {tur}" for tur, oran in dagilim_hedefleri.items())
+        if dagilim_hedefleri else
+        "sabit oran hedefi yok; konuya ve anlatıya en uygun görsel türünü seç"
+    )
+    uc_boyut_orani = float(dagilim_hedefleri.get("sahne3d", 0.0))
+    dagilim_notu = (
+        f" 3D payı ~%{uc_boyut_orani * 100:.0f} üst sınır değildir; tarihsel anlatı gerektiriyorsa "
+        "ve gerçek varlık/kalite kapıları geçiyorsa daha yüksek olabilir."
+        if mod == "uzun" and uc_boyut_orani > 0 else
+        ""
+    )
     return f"""Konu: "{konu}". Mod: {mod} ({R['format']['en_boy']}). Anlatı birimlerinden sahne planı çıkar.
 {_dayanak_kurali(havuz)}
 {_shorts_sure_kurali() if mod == 'shorts' else ''}
 Toplam {R['toplam_sn'][0]}–{R['toplam_sn'][1]} sn. Sahne süresi: {'6–12 sn (6 vurgu, 8 normal, 10–12 atmosfer; <6 yalnızca ritim=vurgu; >12 yalnızca harita+kritik_harita ≤20)' if mod == 'uzun' else '2–10 sn'}.
-Süre doldurmak için sahne çoğaltma; her sahne yeni bilgi ya da dramatik katkı (katki) sunar.
-Görsel türleri {K['gorsel_tur']}: dinamik hedef ~%40 harita, ~%40 gorsel25d, ~%20 sahne3d; aynı tür en fazla 2 sahne üst üste.
+Süre doldurmak veya oran tutturmak için sahne çoğaltma; her sahne yeni tarihsel bilgi ya da dramatik katkı (katki) sunar. Uygun gerçek 3D varlık ve QA varsa, anlatının gerektirdiği kadar farklı 3D çekim kullan; 3D oranını üst sınır gibi yorumlama.
+Görsel türleri {K['gorsel_tur']}: {dagilim_istem}{dagilim_notu} Aynı tür en fazla 2 sahne üst üste.
 harita → cografi_amac zorunlu; sahne3d → uc_boyut_gerekcesi zorunlu; gorsel25d → arama_sorgulari (Wikimedia Commons arama metinleri) boş olamaz.
 Her sahne: ton {K['ton']}, gecis_efekti {K['gecis_efekti']}, ambiyans {K['ambiyans']}, hareketli (bool), kesinlik, dayanak_ids.
 {'Shorts: ilk sahne hook=true ve ilk 3 sn hareketli (gorsel25d/sahne3d); tek ana fikir (ana_fikir, ana_olay_id); kapanış 35–45. sn arasında başlar.' if mod == 'shorts' else 'Bölüm sırası: ' + ' → '.join(R['bolum_sirasi'])}

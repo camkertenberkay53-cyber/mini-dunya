@@ -5,7 +5,8 @@ başlatmadan önce). Tahmin yalnız ÖLÇÜLEN kare süresinden yapılır; ölç
     python3 -m motor.sahne3d.kapasite --bicim uzun --plan <iş>/cekim_plani.json --kare-sn 4.2
 
 3D payı: plan varsa sahne3d yönlendirme tablosundaki çekim süreleri; yoksa biçimin kuralı
-(Shorts: HEDEF_KARISIM 3d 0.35 → ≈16 sn; uzun: uzun.yaml en_cok_3d_payi 0.15 → ≈135 sn).
+(Shorts: varsayılan 3D hedefi %35 → ≈16 sn; uzun belgesel: dinamik hedef %40 → ≈360 sn / 15 dk).
+Bu oranlar kapasite tahmini içindir, süre kotası değildir. Üretimde gerçek 3D süresi çekim planından okunur.
 Harita / 2.5D / TTS / kurgu süresi 3D'den ayrı, kaba bir pay olarak eklenir (ölçülmediği açıkça yazılır)."""
 from __future__ import annotations
 
@@ -15,9 +16,9 @@ import math
 import sys
 from pathlib import Path
 
-BICIM = {   # hedef süre (sn), çözünürlük, 3D payı (kural), 3D dışı iş payı (dk, varsayım)
+BICIM = {   # hedef süre (sn), çözünürlük, yalnız plan yokken kullanılan 3D hedef payı, 3D dışı iş payı (dk, varsayım)
     "shorts": {"sure_sn": 45, "cozunurluk": [1080, 1920], "pay_3d": 0.35, "diger_dk": 6},
-    "uzun": {"sure_sn": 900, "cozunurluk": [1920, 1080], "pay_3d": 0.15, "diger_dk": 45},
+    "uzun": {"sure_sn": 900, "cozunurluk": [1920, 1080], "pay_3d": 0.40, "diger_dk": 45},
 }
 FPS = 24
 COLAB_OTURUM_DK = 180   # ücretsiz Colab GPU: pratikte tek oturumda güvenle ~3 saat (kota değişken)

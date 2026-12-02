@@ -22,7 +22,7 @@ uzun:
     kisa_vurgu: [3, 6]             # < 6 sn yalnızca ritim=vurgu
     kritik_harita_en_cok: 20       # > 12 sn yalnızca harita + ritim=kritik_harita
     atmosfer_en_az: 10
-  dagilim_hedefi: {harita: 0.40, gorsel25d: 0.40, sahne3d: 0.20}
+  dagilim_hedefi: {harita: 0.30, gorsel25d: 0.30, sahne3d: 0.40}  # dinamik hedef; 3D için üst sınır değildir
   dagilim_uyari_sapma: 0.15
 shorts:
   format: {profil: shorts, en_boy: "9:16", cozunurluk: [1080, 1920]}
