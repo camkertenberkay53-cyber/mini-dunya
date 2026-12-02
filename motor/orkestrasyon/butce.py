@@ -34,7 +34,7 @@ CAGRI_CIKTI_TOKEN = 6_000
 
 
 class ButceKilidiAsildi(BaseException):
-    """Haftalık bütçe aşılacaktı: çağrı/üretim engellendi. BaseException → ara katmanlarda yutulmaz."""
+    """Eski sürümlerle uyumluluk tipi; yeni maliyet takip kodu bu istisnayı üretmez."""
     durum = DURUM
 
     def __init__(self, mesaj: str, asama: str, harcanan_tl: float, istenen_tl: float, limit_tl: float):
