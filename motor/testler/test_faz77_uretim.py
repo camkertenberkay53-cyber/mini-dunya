@@ -144,8 +144,8 @@ def test_notebook_uretim_arayuzu():
     # No 180-second total-3D cap: scene timing is read from the plan and output duration is checked at download.
     nb = json.loads((KOK / "colab" / "sahne3d_final.ipynb").read_text())
     aciklama = "".join(nb["cells"][0]["source"])
-    assert "3D için dakika, yüzde veya sahne sayısı kotası yoktur" in aciklama
-    assert "3D hedefi ~%40" in aciklama
+    assert "3D için 180 saniyelik toplam süre sınırı yoktur" in aciklama
+    assert "%40 3D/Blender" in aciklama
     # Kurgu raporu gerçek sözleşmesi: video / srt / kalite_kontrol.gecti.
     assert 'mp4 = kr.get("video")' in u and 'srt = kr.get("srt")' in u
     assert 'kalite = kr.get("kalite_kontrol") or {}' in u
