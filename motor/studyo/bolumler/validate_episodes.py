@@ -4,8 +4,12 @@ import json
 import sys
 from pathlib import Path
 
+from jsonschema import Draft202012Validator
+
 ROOT = Path(__file__).resolve().parents[3]
 BASE = Path(__file__).resolve().parent
+SCHEMA = json.loads((BASE / "episode.schema.json").read_text(encoding="utf-8"))
+SCHEMA_VALIDATOR = Draft202012Validator(SCHEMA)
 REQUIRED = ("schema_version", "id", "title", "period", "date_or_range", "region",
             "language", "format", "style", "factions", "environment", "assets",
             "shots", "audio_cues", "titles")
@@ -20,6 +24,9 @@ def validate(path):
     except Exception as exc:
         fail(path, f"invalid JSON: {exc}")
         return
+    for error in sorted(SCHEMA_VALIDATOR.iter_errors(data), key=lambda e: list(e.path)):
+        location = ".".join(str(x) for x in error.path) or "$"
+        fail(path, f"schema {location}: {error.message}")
     for key in REQUIRED:
         if key not in data:
             fail(path, f"missing required field: {key}")
