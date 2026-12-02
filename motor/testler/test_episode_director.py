@@ -159,3 +159,28 @@ def test_asset_preflight_accepts_models_with_required_scene_clips():
              "kaynak_turu": "modelleme"}
     assert varlik_denetle(human) == []
     assert varlik_denetle(horse) == []
+
+def test_asset_selector_excludes_rigged_but_incompatible_models(tmp_path, monkeypatch):
+    from motor.sahne3d import render_blender
+
+    assets = [
+        {"id": "human-bad", "kategori": "karakterler", "rol": "insan", "dosya": "human_bad.glb",
+         "animasyonlar": ["Armature|mixamo.com|Layer0"], "stilize": False},
+        {"id": "human-good", "kategori": "karakterler", "rol": "insan", "dosya": "human_good.glb",
+         "animasyonlar": ["Human|Idle", "Human|Walking"], "stilize": True},
+        {"id": "horse-bad", "kategori": "hayvanlar", "rol": "at", "dosya": "horse_bad.glb",
+         "animasyonlar": ["Horse|Idle"], "stilize": False},
+        {"id": "horse-good", "kategori": "hayvanlar", "rol": "at", "dosya": "horse_good.glb",
+         "animasyonlar": ["Animal|Idle", "Animal|Gallop"], "stilize": True},
+    ]
+    for asset in assets:
+        (tmp_path / asset["dosya"]).touch()
+
+    monkeypatch.setattr(render_blender.vd, "tara", lambda _root: assets)
+    monkeypatch.setattr(render_blender.vd, "varlik_denetle", lambda *_args, **_kwargs: [])
+
+    selected = render_blender.varlik_sec(tmp_path, test_modu=False)
+
+    assert [item["id"] for item in selected["insan"]] == ["human-good"]
+    assert [item["id"] for item in selected["at"]] == ["horse-good"]
+
