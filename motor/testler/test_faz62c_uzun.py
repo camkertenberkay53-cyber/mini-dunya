@@ -777,6 +777,7 @@ def test_uzun_kurgu_uctan_uca_gercek_ffmpeg(kurgu_ortami, monkeypatch):
     assert r["durum"] == "TAMAM", r.get("kalite_kontrol") or r
     assert r["ses"].get("sfx"), "Blender3D / görsel sinematik kapalı olsa da anlatıma bağlı SFX eklenmeli"
     assert r["ses"].get("ambiyans", {}).get("durum") == "eklendi", "sahne bazlı uzun ambiyansı görsel motorundan bağımsız olmalı"
+    assert r["ses"].get("eski_ambiyans", {}).get("durum") in ("atlandi", "yok"), "yeni sahne ambiyansı varken eski rüzgâr üst üste binmemeli"
     assert r["ses"].get("true_peak"), "uzun format true-peak kontrolü tüm görsel motorlarında çalışmalı"
     mp4, srt = Path(r["video"]), Path(r["srt"])
     assert mp4.stat().st_size > 10_000 and srt.exists() and not (mp4.parent / "goruntu.mp4").exists()
