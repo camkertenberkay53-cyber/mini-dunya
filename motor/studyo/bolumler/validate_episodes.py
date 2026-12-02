@@ -36,6 +36,14 @@ def validate(path):
             if asset_id not in assets:
                 fail(path, f"faction {faction.get('id')} references undeclared asset {asset_id}")
     for shot in data.get("shots", []):
+        engine = shot.get("engine")
+        if engine:
+            if engine.get("kind") == "3d" and not (engine.get("set") and engine.get("action")):
+                fail(path, f"shot {shot.get('id')} has incomplete 3D engine route")
+            elif engine.get("kind") == "editorial" and engine.get("template") not in ("title", "map", "lower_third"):
+                fail(path, f"shot {shot.get('id')} has unsupported editorial template")
+            elif engine.get("kind") not in ("3d", "editorial"):
+                fail(path, f"shot {shot.get('id')} has unknown engine kind")
         for asset_id in shot.get("required_asset_ids", []):
             if asset_id not in assets:
                 fail(path, f"shot {shot.get('id')} references undeclared asset {asset_id}")
