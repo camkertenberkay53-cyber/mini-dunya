@@ -40,6 +40,38 @@ def _title_card(episode: dict[str, Any], path: Path, width: int, height: int,
     image.save(path)
 
 
+
+def _srt_zamani(seconds: float) -> str:
+    ms = max(0, int(round(float(seconds) * 1000)))
+    saat, kalan = divmod(ms, 3_600_000)
+    dakika, kalan = divmod(kalan, 60_000)
+    saniye, milisaniye = divmod(kalan, 1000)
+    return f"{saat:02d}:{dakika:02d}:{saniye:02d},{milisaniye:03d}"
+
+
+def narration_srt(episode: dict[str, Any], timeline_seconds: float) -> str:
+    """Create a sidecar SRT from explicitly timed, verified narration cues."""
+    entries = []
+    for cue in episode.get("audio_cues", []):
+        if cue.get("kind") != "narration":
+            continue
+        if cue.get("status") != "verified" or not cue.get("reference"):
+            raise ValueError(f"{cue.get('id', 'narration')}: narration audio must be verified and have a reference")
+        if not str(cue.get("text") or "").strip():
+            raise ValueError(f"{cue.get('id', 'narration')}: narration subtitle text is required")
+        if cue.get("at_seconds") is None or cue.get("duration_seconds") is None:
+            raise ValueError(f"{cue.get('id', 'narration')}: subtitle start and duration are required")
+        start = float(cue["at_seconds"])
+        end = start + float(cue["duration_seconds"])
+        if start < 0 or end <= start or end > float(timeline_seconds) + 0.05:
+            raise ValueError(f"{cue.get('id', 'narration')}: subtitle timing is outside the episode timeline")
+        entries.append((start, end, str(cue["text"]).strip()))
+    entries.sort(key=lambda x: (x[0], x[1]))
+    blocks = []
+    for index, (start, end, text) in enumerate(entries, 1):
+        blocks.append(f"{index}\n{_srt_zamani(start)} --> {_srt_zamani(end)}\n{text}")
+    return ("\n\n".join(blocks) + "\n") if blocks else ""
+
 def render_episode(episode: dict[str, Any], plan: dict[str, Any], library: Path, output: Path) -> dict[str, Any]:
     fmt = plan["format"]
     width, height, fps = int(fmt["width"]), int(fmt["height"]), int(fmt["fps"])
@@ -98,13 +130,16 @@ def render_episode(episode: dict[str, Any], plan: dict[str, Any], library: Path,
         filters, labels = [], []
         for i, cue in enumerate(cues, start=1):
             source = ROOT / cue["reference"]
+            if not source.is_file():
+                raise RuntimeError(f"{cue.get('id', 'audio')}: verified audio file not found: {source}")
             if cue.get("kind") == "ambience":
                 cmd += ["-stream_loop", "-1", "-i", str(source)]
                 filters.append(f"[{i}:a]volume=0.24,atrim=duration={plan['timeline_seconds']:.3f}[a{i}]")
             else:
                 cmd += ["-i", str(source)]
                 delay = max(0, int(float(cue.get("at_seconds", 0)) * 1000))
-                filters.append(f"[{i}:a]volume=0.55,adelay={delay}|{delay},atrim=duration={plan['timeline_seconds']:.3f}[a{i}]")
+                gain = 1.0 if cue.get("kind") == "narration" else 0.55
+                filters.append(f"[{i}:a]volume={gain:.2f},adelay={delay}|{delay},atrim=duration={plan['timeline_seconds']:.3f}[a{i}]")
             labels.append(f"[a{i}]")
         filters.append("".join(labels) + f"amix=inputs={len(labels)}:duration=longest:dropout_transition=0,alimiter=limit=0.94[aout]")
         master = output / ("final.mp4" if plan["profile"] == "final" else "preview.mp4")
@@ -129,9 +164,15 @@ def render_episode(episode: dict[str, Any], plan: dict[str, Any], library: Path,
             raise RuntimeError(f"master audio missing or not AAC: {audio}")
         if abs(duration - plan["timeline_seconds"]) > .35:
             raise RuntimeError(f"master duration mismatch: {duration}")
+    srt_text = narration_srt(episode, plan["timeline_seconds"])
+    srt_path = output / "narration.srt"
+    if srt_text:
+        srt_path.write_text(srt_text, encoding="utf-8")
     report = {"episode_id": plan["episode_id"], "video": str(master), "duration_seconds": duration,
               "resolution": [width, height], "fps": fps, "video_codec": video.get("codec_name"),
-              "audio_codec": audio.get("codec_name"), "shots": reports, "publication_ready": False,
-              "publication_note": "Narration, subtitles, historical review and full playback review remain mandatory."}
+              "audio_codec": audio.get("codec_name"), "shots": reports,
+              "narration_cues": sum(1 for x in episode.get("audio_cues", []) if x.get("kind") == "narration"),
+              "subtitles": str(srt_path) if srt_text else None, "publication_ready": False,
+              "publication_note": "Narration/subtitle synchronization, historical review and full playback review remain mandatory."}
     (output / "render_report.json").write_text(json.dumps(report, ensure_ascii=False, indent=2) + chr(10), encoding="utf-8")
     return report
