@@ -81,3 +81,8 @@ A topic is publishable only when all of these are true:
 ## Cost strategy
 
 Keep the toolchain self-hosted and open-source: Blender/bpy, FFmpeg, Python, existing repository assets and a GPU runner that the user already controls. Do not add paid generative-video APIs. Use low-cost CPU previews to catch layout problems, then reserve GPU final rendering for the approved edit.
+
+
+## Kalabalık animasyon klibi seçimi
+
+Blender sahne kurucusu artık istenen animasyon klibini önce tam/önek eşleşmesiyle arar. İstenen klip yoksa rastgele ilk klibi (örneğin yanlışlıkla ölüm veya saldırı animasyonunu) seçmek yerine sırasıyla Idle/Stand, Walk ve Run arar; son çare olarak ölüm/saldırı/darbe klipleri dışındaki ilk klibi seçer. Hiç klip yoksa sahne açık hata ile durur. Render raporundaki her kalabalık elemanı `istenen_anim`, `anim` ve `anim_yedegi_kullanildi` alanlarıyla hangi klibin gerçekten oynatıldığını gösterir. Böylece yanlış animasyon sessizce gizlenmez; önizleme raporundan tespit edilebilir.
