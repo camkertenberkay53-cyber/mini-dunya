@@ -2330,19 +2330,21 @@ def taslak_denetle(t, ara: dict) -> list[str]:
 
 def niyet_kurallari_uzun(konu: dict, gorseller: list[dict], katalog: list[dict], kullanim: dict) -> str:
     evreler = (konu.get("harita") or {}).get("evreler") or []
-    kg = _uzun_kural()["gorsel"]
-    satir = ["GÖRSEL NİYET (her cümle bir tane; görsel anlatılan olayla İLGİLİ olmalı, dekor değil). Öncelik: harita, "
-             "tarihî görsel (2.5D), en son ve az sayıda 3D."]
+    satir = [
+        "GÖRSEL NİYET: her cümleye anlatımla tam eşleşen görüntü seç. Harita, tarihî fotoğraf/resim ve 2.5D ana anlatımı "
+        "taşır; gerçek 3D ise hareketin hikâyeyi gerçekten güçlendirdiği sahnelerde kullanılır. 3D için dakika, yüzde, "
+        "cümle sayısı veya sahne sayısı kotası YOK. Kötü 3D yerine harita/görsel kullanmak, düşük kaliteli 3D'yi "
+        "yayına sokmaktan iyidir."
+    ]
     if evreler:
         satir.append('harita: {"tur": "harita", "evre": <evre>, "metin": "<haritanın üstüne yazılacak BENZERSİZ kısa başlık>", '
                      '"metin_katmani": "<isteğe bağlı tarih/yer>", "olcek": <ölçek>} — evreler: '
                      + "; ".join(f"{e['id']} = {e.get('baslik', '')}" for e in evreler)
-                     + ". Aynı evre başka cümlede ancak FARKLI 'metin' ile kullanılabilir. Haritayı YALNIZ coğrafi konum, "
-                       "sınır değişimi, kuşatma ya da ordu hareketi anlatan cümlede kullan (biyografi, antlaşma, iç siyaset "
-                       "cümlesinde harita koyma). " + HARITA_OLCEK_KURALI)
+                     + ". Aynı evre başka cümlede ancak FARKLI 'metin' ile kullanılabilir. Haritayı yalnız coğrafya, "
+                       "sınır değişimi, kuşatma veya ordu hareketi anlatılırken kullan. " + HARITA_OLCEK_KURALI)
     bos = [g for g in gorseller if kullanim.get(g["gorsel_id"], 0) < GORSEL_EN_COK_KULLANIM]
     if bos:
-        satir.append('gorsel25d: {"tur": "gorsel25d", "gorsel_id": <kimlik>, "aciklama": "<çekim tarifi, BENZERSİZ>", '
+        satir.append('gorsel25d: {"tur": "gorsel25d", "gorsel_id": <kimlik>, "aciklama": "<anlatımla eşleşen çekim tarifi>", '
                      '"hareket": <' + "|".join(HAREKETLER) + '>} — ' + ACIKLAMA_KURALI + ' HER GÖRSEL BELGESEL BOYUNCA '
                      'EN ÇOK BİR KEZ; henüz kullanılmamış görseller: '
                      + "; ".join(f"{g['gorsel_id']} = {g['aciklama']}" + (f" [sahne: {g['sahne']}]" if g.get("sahne") else "")
@@ -2351,22 +2353,18 @@ def niyet_kurallari_uzun(konu: dict, gorseller: list[dict], katalog: list[dict],
         satir.append("Kullanılmamış tarihî görsel kalmadı: 'gorsel25d' kullanma.")
     kalan = [x for x in katalog if x["katalog"] not in kullanim]
     if kalan:
-        hedef_3d = int(kg.get("hedef_3d_sure_sn", 150))
-        tavan_3d = int(kg.get("en_cok_3d_sure_sn", 180))
         satir.append(
-            '3d (yalnızca tarihî olayın gerçekten hareket gerektiren savaş doruklarında; belgesel boyunca en çok '
-            + str(kg["en_cok_3d_cumle"]) + ' cümle ve %' + str(int(kg["en_cok_3d_payi"] * 100))
-            + '): {"tur": "3d", "katalog": <kimlik>} — kalan sahneler: '
-            + "; ".join(f"{x['katalog']} = {x['aciklama']}" for x in kalan) + ". Her sahne bir kez."
-            + f" 3D görüntü süresini yaklaşık {hedef_3d // 60}–{tavan_3d // 60} dakika aralığında tut; "
-              f"{tavan_3d} saniyeyi ({tavan_3d // 60} dakika) KESİNLİKLE AŞMA. "
-              "Öncelikle farklı, net aksiyonlu birkaç kısa sinematik 3D sekans kullan: hazırlık/ilerleyiş, "
-              "çatışmanın doruğu ve sonucu — yalnızca konu ve katalog gerçekten destekliyorsa. "
-              "Hareketi fotoğrafa zoom vererek taklit etme; gerçek 3D aksiyon ve kamera hareketi tanımla. "
-              "3D süresini doldurmak için tekrar veya uydurma sahne ekleme; kalan anlatım harita ve tarihî 2.5D görsellerle taşınır."
+            '3d: {"tur": "3d", "katalog": <kimlik>} — mevcut ve doğrulanmış 3D sahne seçenekleri: '
+            + "; ".join(f"{x['katalog']} = {x['aciklama']}" for x in kalan)
+            + ". Konunun gerçekten canlandırılabilen bütün önemli fiziksel aksiyon anlarında uygun 3D seçeneğini kullan; "
+              "sırf görsel çeşitlilik olsun diye ilgisiz savaş sahnesi ekleme. Her katalog sahnesini en fazla bir kez kullan. "
+              "Özellikle hazırlık/ordu hareketi, süvari hücumu, çarpışma, kuşatma, mancınık/top atışı, gemi manevrası gibi "
+              "katalogda karşılığı olan olaylarda 3D'yi gereksiz yere es geçme. Kamera, aksiyon, ışık ve atmosfer planı "
+              "sinematik olmalı; gerçek karakter/at hareketi olmalı. Fotoğrafa zoom vermek, 2.5D pan/zoom veya donuk "
+              "asker dizilişi 3D değildir ve kesinlikle 3D olarak etiketlenmez."
         )
     else:
-        satir.append("3d sahnesi kalmadı: '3d' kullanma.")
+        satir.append("Bu konu için doğrulanmış 3D seçenek yok: 3D uydurma; harita ve tarihî görselleri kullan.")
     satir.append("bilgi_karti KULLANMA.")
     return "\n".join(satir)
 
