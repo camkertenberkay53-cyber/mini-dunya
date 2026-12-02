@@ -965,7 +965,7 @@ def kalabalik_kur(plan, sablonlar: dict, kol, arazi, hareket_fn, eylem=("Walk",)
                     tepki=tepki_act, tepki_sure=tepki_sure_kare)
         if km:
             nla_ata(km.data.shape_keys, act, p["zaman_kaydirma"], hiz, ad_, bitis=bitis, sonra=son,
-                    tepki=tepki_act, tepki_sure=tepki_sure_kare)
+                    tepki=tepki_act if arm else None, tepki_sure=tepki_sure_kare)
         z0 = arazi.yukseklik(p["x"] + hareket_fn(1)[0], p["y"] + hareket_fn(1)[1])[0] if arazi else 0.0
         ms = CV.get("mesale")
         if ms and (i * 7919) % 100 < ms["oran"] * 100:   # gece: kalabalığın bir kısmı meşale taşır (titrek)
