@@ -130,3 +130,10 @@ Süvari hareketi: kırılma karesinden sonra taşıyıcı 0,3 saniyelik yumuşak
 ## Validation versus render readiness
 
 `python3 motor/studyo/bolumler/validate_episodes.py` validates package structure and explicitly reports whether each package passes the Blender final-profile preflight. A structurally valid episode can still be `NOT_RENDER_READY`; that is not a successful render. Use `python3 motor/studyo/bolumler/validate_episodes.py --require-ready` as the release gate when all final assets and scene actions are available. Passing preflight still does not establish publication readiness: the rendered video, audio/subtitles, technical QC and human visual review remain mandatory.
+
+
+## Otlukbeli asset-library audit (2026-12-02)
+
+The repository currently records 40 3D library entries. The checked-in character/horse set is not sufficient to approve Otlukbeli's opposing 15th-century armies: the Quaternius entries are explicitly stylized; the non-stylized armored knight is a generic European-style knight asset, not a reviewed Ottoman or Akkoyunlu unit; and the realistic horse candidate is unrigged and depends on the automatic quadruped rig path. A generic bronze cannon candidate exists, but its exact 1473 Ottoman type, carriage and firing setup have not been historically reviewed. These are candidate building blocks only, not approved historical assets.
+
+Do not relabel these candidates as verified faction assets. The next asset milestone is to source or build two distinct 15th-century Anatolian unit appearances (Ottoman and Akkoyunlu), validate their rig/animation and clothing/armor silhouettes, pair a horse and rider with measured saddle seating, and inspect the cannon/carriage against period references. Until then, the Otlukbeli package must remain blocked for final rendering.
