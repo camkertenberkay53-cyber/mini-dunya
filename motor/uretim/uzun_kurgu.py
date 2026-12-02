@@ -259,7 +259,13 @@ def _zarf(anlatim: np.ndarray) -> np.ndarray:
     return np.interp(np.arange(len(anlatim)) / adim, np.arange(m), np.clip(yum, 0, 1)).astype(np.float32)
 
 
-def ses_karisimi(plan: dict, senaryo: dict, sureler: dict, cikti: Path, sinematik: bool = False) -> dict:
+def _eski_ambiyans_gerekli(ambiyans_ayar: dict, yeni_ambiyans: np.ndarray | None) -> bool:
+    """Yeni sahne ambiyansı yüklüyse yapılandırmanın istediği eski tekil rüzgâr yatağını tekrar ekleme."""
+    return not (yeni_ambiyans is not None and bool(ambiyans_ayar.get("eski_ruzgari_birak", False)))
+
+
+def ses_karisimi(plan: dict, senaryo: dict, sureler: dict, cikti: Path, ses_tasarimi: bool = True) -> dict:
+    """Uzun belgesel ses manzarası; görüntü motorundan bağımsızdır (harita/2.5D/3D aynı miks hattını kullanır)."""
     k = veri.kural("uzun")["kurgu"]
     cz = plan["ses"]["cizelge"]
     toplam = plan["ses"]["toplam_sn"]
@@ -278,10 +284,30 @@ def ses_karisimi(plan: dict, senaryo: dict, sureler: dict, cikti: Path, sinemati
             anlatim[b:b + len(x)] += x[: max(0, n - b)]
     sinirlar = bolum_sinirlari(plan, senaryo)
     alt = muzik_yatagi(sinirlar, toplam) * k["muzik"]["duzey"]
+
+    # Faz-78b: uzun belgesel ses tasarımı görsel motoruna bağlı değildir.
+    # ATMOSFER=0 ile kapatılabilir; yeni ambiyans yüklenemezse eski rüzgâr yatağı güvenli yedektir.
+    from motor.studyo import atmosfer
+    atm = atmosfer.ayar("uzun") if ses_tasarimi else {}
+    amb_cfg = atm.get("ambiyans") or {}
+    amb75, amb75_r = None, None
+    if ses_tasarimi and amb_cfg.get("acik", False):
+        try:
+            from motor.studyo import ambiyans
+            amb75, amb75_r = ambiyans.katman(plan, senaryo, anlatim, SR, amb_cfg)
+        except Exception as e:   # noqa: BLE001 — ambience failure must not break narration/render
+            amb75_r = {"durum": "hata", "neden": f"{type(e).__name__}: {str(e)[:160]}"}
+
     p = ayar.REPO / "motor" / k["ambiyans"]["dosya"]
+    eski_ambiyans_r = {"durum": "yok"}
     if p.exists():
-        amb = _wav(str(p))
-        alt += _doldur(amb / (np.abs(amb).max() + 1e-6), n) * k["ambiyans"]["duzey"]
+        if _eski_ambiyans_gerekli(amb_cfg, amb75):
+            amb = _wav(str(p))
+            alt += _doldur(amb / (np.abs(amb).max() + 1e-6), n) * k["ambiyans"]["duzey"]
+            eski_ambiyans_r = {"durum": "eklendi", "dosya": str(p.name)}
+        else:
+            eski_ambiyans_r = {"durum": "atlandi", "neden": "yeni sahne ambiyansı yüklendi; çift rüzgâr önlendi"}
+
     davul = k.get("davul") or {}
     if davul.get("roller"):
         from kaos.sinema import motor as sinema
@@ -293,23 +319,14 @@ def ses_karisimi(plan: dict, senaryo: dict, sureler: dict, cikti: Path, sinemati
                 a = int(b["bas"] * SR)
                 alt[a:a + len(y)] += y[: max(0, n - a)] * davul["duzey"]
     efektler = []
-    if sinematik:   # Faz-68: anahtar kelimeli SFX (-24 dB; aşağıdaki konuşma kısması kapsar)
+    if ses_tasarimi:   # Faz-78b: olay SFX'i (nal, kılıç, top, deniz, harita geçişi) görsel modundan bağımsız
         from motor.studyo import sfx
         efektler = sfx.ekle(alt, plan, senaryo, SR)
     sessizlik = ses_yonetmeni.dramatik_sessizlik(alt, plan, senaryo, SR) if yonetmen else []
     alt *= 1 - k["konusmada_kisma"] * _zarf(anlatim)
-    atm, amb75_r = {}, None
-    if sinematik:   # Faz-75: uzun belgesel ambiyansı (yumuşak geçiş, kendi ducking'i + orta bant bastırma)
-        from motor.studyo import atmosfer
-        atm = atmosfer.ayar("uzun")
-        if (atm.get("ambiyans") or {}).get("acik", False):
-            try:
-                from motor.studyo import ambiyans
-                amb75, amb75_r = ambiyans.katman(plan, senaryo, anlatim, SR, atm["ambiyans"])
-                if amb75 is not None:
-                    alt += amb75
-            except Exception as e:   # noqa: BLE001
-                amb75_r = {"durum": "hata", "neden": f"{type(e).__name__}: {str(e)[:160]}"}
+    if amb75 is not None:
+        # ambiyans.katman kendi konuşma ducking ve orta bant korumasını uygular; genel ducking'e ikinci kez sokma.
+        alt += amb75
     from motor.studyo import cok_dilli
     if cok_dilli.istenen_diller():   # Faz-68: dublaj için anlatımsız alt katman
         sf.write(cikti / "alt_katman.flac", alt, SR)
@@ -333,8 +350,9 @@ def ses_karisimi(plan: dict, senaryo: dict, sureler: dict, cikti: Path, sinemati
             sf.write(cikti / "karisim.wav", y, sr_)
         del y
     return {"wav": str(cikti / "karisim.wav"), "sure_sn": round(n / SR, 3), "loudnorm": norm, "bolum_sayisi": len(sinirlar),
-            **({"sfx": efektler} if sinematik else {}), **({"dramatik_sessizlik": sessizlik} if yonetmen else {}),
-            **({"ambiyans": amb75_r} if amb75_r else {}), **({"true_peak": tp_r} if tp_r else {})}
+            **({"sfx": efektler} if ses_tasarimi else {}), **({"dramatik_sessizlik": sessizlik} if yonetmen else {}),
+            **({"ambiyans": amb75_r} if amb75_r else {}), **({"eski_ambiyans": eski_ambiyans_r} if ses_tasarimi else {}),
+            **({"true_peak": tp_r} if tp_r else {})}
 
 
 def loudnorm(girdi: Path, cikti: Path, hedef: dict) -> dict:
@@ -517,9 +535,11 @@ def uret(klasor: Path, gom: bool | None = None) -> dict:
     klipler, ai_klipler = ai_klip.yerlestir(klasor, plan, klipler, cikti)
     sinematik = sinematik_mi(klasor)
     from motor.studyo import atmosfer
-    atm = atmosfer.ayar("uzun") if sinematik else {}
+    # Uzun formatın altyazı/atmosfer ayarları görsel motorundan bağımsızdır.
+    # LUT/overlay uygulaması aşağıda yalnızca sinematik görsel motorunda kalır.
+    atm = atmosfer.ayar("uzun")
     gorsel_efekt_r = None
-    if atm:   # Faz-75: uzun belgesel — düşük yoğunluklu LUT/overlay (harita/kart/yazı çekimine dokunulmaz)
+    if sinematik and atm:   # Faz-75: uzun belgesel — düşük yoğunluklu LUT/overlay (harita/kart/yazı çekimine dokunulmaz)
         from motor.studyo import varlik_motoru
         secici = varlik_motoru.secici(plan["konu"])
         ov, lt = varlik_motoru.bolum("overlay"), varlik_motoru.bolum("lut")
@@ -551,7 +571,8 @@ def uret(klasor: Path, gom: bool | None = None) -> dict:
     if r.returncode:
         return {"durum": "HATA", "neden": "FFmpeg birleştirme başarısız", "ffmpeg": r.stderr[-400:]}
     try:
-        ses = ses_karisimi(plan, senaryo, sureler, cikti, **({"sinematik": True} if sinematik else {}))
+        # Faz-78b: ses tasarımı görüntü motorundan bağımsız; harita/2.5D/Blender 3D aynı ses hattını kullanır.
+        ses = ses_karisimi(plan, senaryo, sureler, cikti, ses_tasarimi=True)
     except UretimHatasi as e:
         return {"durum": "HATA", "neden": str(e)}
     ipuclari = srt_ipuclari(plan, senaryo)

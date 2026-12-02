@@ -104,7 +104,9 @@ def test_harita_birlik_etiketi_taraf_adini_tasir():
 def test_uzun_ses_motoru_secimi(monkeypatch):
     for k in ("MOTOR_TTS_UZUN", "ELEVENLABS_API_KEY", "ELEVENLABS_VOICE_ID", "GOOGLE_TTS_API_KEY", "MOTOR_TTS"):
         monkeypatch.delenv(k, raising=False)
-    assert seslendirme.uzun_tercihi() == "piper"
+    assert seslendirme.uzun_tercihi() == "edge"                                    # uzun form: varsayılan ücretsiz Edge Neural
+    monkeypatch.setenv("MOTOR_TTS", "piper")
+    assert seslendirme.uzun_tercihi() == "piper"                                      # açık operatör tercihi korunur
     monkeypatch.setenv("MOTOR_TTS", "edge")
     assert seslendirme.uzun_tercihi() == "edge"
     monkeypatch.setenv("GOOGLE_TTS_API_KEY", "g")

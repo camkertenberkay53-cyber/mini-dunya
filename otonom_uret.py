@@ -58,7 +58,7 @@ HEDEF_KARISIM_SAHNE3D = {"harita": 0.1, "gorsel25d": 0.3, "3d": 0.6}   # Faz-77b
 PLAN_YENIDEN_DENEME = 2   # Faz-64: Shorts planı tekrar/çeşitlilik kapısına takılırsa senaryo hatalar geri beslenerek
 EN_COK_GORSEL = 12
 # Faz-62c uzun belgesel
-UZUN_HEDEF_SN = [840, 1200]          # Faz-77: hedef ≈15 dk (plan 930 sn); kapı 14–20 dk (gerçek TTS)
+UZUN_HEDEF_SN = [900, 1200]          # Faz-79: yayın çıktısı 15–20 dk; plan 930 sn (15,5 dk)
 UZUN_PLAN_SN = 930                   # Faz-77: bölüm hedeflerinin toplamı ≈15.5 dk
 UZUN_KART = 80                       # uzun anlatı daha çok doğrulanmış bilgi ister (Shorts 30 kartla aynı kalır)
 EN_COK_GORSEL_UZUN = 48
@@ -2330,9 +2330,13 @@ def taslak_denetle(t, ara: dict) -> list[str]:
 
 def niyet_kurallari_uzun(konu: dict, gorseller: list[dict], katalog: list[dict], kullanim: dict) -> str:
     evreler = (konu.get("harita") or {}).get("evreler") or []
-    kg = _uzun_kural()["gorsel"]
-    satir = ["GÖRSEL NİYET (her cümle bir tane; görsel anlatılan olayla İLGİLİ olmalı, dekor değil). Öncelik: harita, "
-             "tarihî görsel (2.5D), en son ve az sayıda 3D."]
+    satir = [
+        "GÖRSEL NİYET: her cümleye anlatımla tam eşleşen bir görüntü seç. Sabit 3D dakika, cümle sayısı veya yüzde kotası YOK. "
+        "Coğrafya/ordu hareketi için hareketli harita; dönemin gerçek arşiv/temsili görselleri için 2.5D; fiziksel aksiyonun "
+        "izleyicide güçlü etki yaratacağı anlar için GERÇEK SİNEMATİK 3D kullan. 3D'yi sırf süre doldurmak için ekleme ama "
+        "sahne katalogda destekleniyorsa savaşa hazırlık, yürüyüş, süvari hücumu, çarpışma, kuşatma, top/mancınık atışı, "
+        "deniz manevrası ve sonuç gibi farklı anlatı anlarında 3D'yi cimrilikle sınırlama."
+    ]
     if evreler:
         satir.append('harita: {"tur": "harita", "evre": <evre>, "metin": "<haritanın üstüne yazılacak BENZERSİZ kısa başlık>", '
                      '"metin_katmani": "<isteğe bağlı tarih/yer>", "olcek": <ölçek>} — evreler: '
@@ -2349,13 +2353,19 @@ def niyet_kurallari_uzun(konu: dict, gorseller: list[dict], katalog: list[dict],
                                  for g in bos))
     else:
         satir.append("Kullanılmamış tarihî görsel kalmadı: 'gorsel25d' kullanma.")
-    kalan = [x for x in katalog if x["katalog"] not in kullanim]
-    if kalan:
-        satir.append('3d (yalnızca savaş sahneleri, belgesel boyunca en çok ' + str(kg["en_cok_3d_cumle"]) +
-                     ' ve %' + str(int(kg["en_cok_3d_payi"] * 100)) + '): {"tur": "3d", "katalog": <kimlik>} — kalan sahneler: '
-                     + "; ".join(f"{x['katalog']} = {x['aciklama']}" for x in kalan) + ". Her sahne bir kez.")
+    if katalog:
+        satir.append(
+            '3d: {"tur": "3d", "katalog": <kimlik>, "aciklama": "<bu cümleye özel yeni ve somut sinematik çekim tarifi>"} — '
+            + "; ".join(f"{x['katalog']} = {x['aciklama']} (önceden {kullanim.get(x['katalog'], 0)} kullanım)"
+                        for x in katalog)
+            + ". Katalog öğeleri yeniden kullanılabilir; HER kullanımda farklı tarihî an, aksiyonun devamı, "
+              "kamera ölçeği/açısı ve kompozisyon tanımla. Aynı 3D çekimi kopyalama; aynı katalog öğesini art arda "
+              "seçme. Açıklama, gerçek karakter/at hareketi ve kamera davranışını açıkça tarif etmeli."
+              " Fotoğraf zoom'u, 2.5D pan/zoom'u veya sabit asker dizilişini 3D diye sunma."
+              " Final sahnede gerçek rig'li model/animasyon ve PBR varlıklar kullanılmalı; yedek/ilkel/stilize model kullanma."
+        )
     else:
-        satir.append("3d sahnesi kalmadı: '3d' kullanma.")
+        satir.append("Bu konu için doğrulanmış 3D sahne kataloğu yok; 3D uydurma, harita ve tarihî görsel/2.5D kullan.")
     satir.append("bilgi_karti KULLANMA.")
     return "\n".join(satir)
 
@@ -2431,7 +2441,18 @@ def niyet_normalle(n, gorseller: list[dict], katalog: list[dict], konu: dict) ->
         x = next((x for x in katalog if x["katalog"] == n.get("katalog")), None)
         if not x:
             return None, f"3d: katalog kimliği geçersiz ({n.get('katalog')})"
-        return json.loads(json.dumps(x["niyet"])), None
+        aciklama = " ".join(str(n.get("aciklama") or "").split())
+        if len(aciklama) < 16:
+            return None, "3d: bu cümleye özel, en az 16 karakterlik somut sinematik çekim açıklaması gerekli"
+        niyet = json.loads(json.dumps(x["niyet"]))
+        niyet["aciklama"] = aciklama[:240]
+        # Şema ile uyumlu bir alanda katalog kimliğini tut: bu, farklı aksiyonların rotasyonunu
+        # ve aynı aksiyonun yalnız yeni anlatı/kamera tarifiyle tekrar kullanılmasını denetler.
+        niyet.setdefault("sahne3d", {})
+        if isinstance(niyet["sahne3d"], dict):
+            mevcut = niyet["sahne3d"].get("sahne")
+            niyet["sahne3d"]["sahne"] = f"{x['katalog']}|{mevcut}" if mevcut else x["katalog"]
+        return niyet, None
     return None, f"niyet türü '{tur}' kullanılamaz (harita, gorsel25d, 3d)"
 
 
@@ -2484,10 +2505,18 @@ def bolum_cumleleri(yanit, ara: dict, konu: dict, gorseller: list[dict], katalog
             else:
                 onceki_g = None
             if niyet["tur"] == "3d":
-                kat = x["niyet"]["katalog"]
-                if kat in kul:
-                    h.append(f"{cid}: 3D sahnesi {kat} ikinci kez kullanıldı")
-                kul[kat] = 1
+                kat = str((niyet.get("sahne3d") or {}).get("sahne") or "3d")
+                kat = kat.split("|", 1)[0]
+                aciklama = niyet["aciklama"].casefold()
+                onceki_3d = [str((c["niyet"].get("sahne3d") or {}).get("sahne") or "").split("|", 1)[0]
+                             for c in (onceki + cs) if c["niyet"].get("tur") == "3d"]
+                onceki_aciklama = {c["niyet"].get("aciklama", "").casefold() for c in (onceki + cs)
+                                   if c["niyet"].get("tur") == "3d"}
+                if kat in onceki_3d[-1:]:
+                    h.append(f"{cid}: aynı 3D aksiyon kataloğu art arda kullanılamaz; başka aksiyon/plan ekle")
+                if aciklama in onceki_aciklama:
+                    h.append(f"{cid}: aynı 3D çekim açıklaması tekrar edilmiş; yeni tarihî an/kamera tarifi yaz")
+                kul[kat] = kul.get(kat, 0) + 1
             imza = (niyet["tur"], niyet.get("evre") or (niyet.get("gorsel25d") or {}).get("gorsel_id"),
                     niyet.get("metin") or niyet.get("aciklama"))
             if niyet["tur"] != "3d" and imza in imzalar:
@@ -2674,7 +2703,11 @@ def uzun_senaryo_uret(saglayici, konu: dict, ara: dict, gorseller: list[dict], k
             n = c["niyet"]
             if n["tur"] == "gorsel25d":
                 kullanim[n["gorsel25d"]["gorsel_id"]] = kullanim.get(n["gorsel25d"]["gorsel_id"], 0) + 1
-        kullanim.update({x["katalog"]: 1 for x in katalog if any(c["niyet"] == x["niyet"] for c in onceki)})
+        for c in onceki:
+            if c["niyet"]["tur"] == "3d":
+                kat = str((c["niyet"].get("sahne3d") or {}).get("sahne") or "").split("|", 1)[0]
+                if kat:
+                    kullanim[kat] = kullanim.get(kat, 0) + 1
         log("senaryo", f"onarım: {bs[bi]['id']} yeniden yazılıyor (hedef {hedef:.0f} sn; {len(geri)} hata geri beslendi)")
         bolum_cs[bi], _ = bolum_yaz(bi, onceki, kullanim, hedef, geri)
     if tolerans and h and all(yumusak_mi(x) for x in h):   # Faz-70: bütün senaryoda yalnız üslup/süre uyarısı kaldı

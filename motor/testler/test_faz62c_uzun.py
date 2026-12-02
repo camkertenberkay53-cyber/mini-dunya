@@ -60,7 +60,7 @@ ARA = {"surum": 1, "konu": "t", "kaynaklar": [{"id": "K1", "baslik": "x", "url":
 # ================================================================== format seçimi
 
 def test_format_secimi_profiller():
-    assert uretim_hatti.format_profili({"format": "uzun"}) == ("uzun", {"cozunurluk": [1920, 1080], "fps": 24, "altyazi": "srt", "hedef_sure_sn": [840, 1200]})  # Faz-77
+    assert uretim_hatti.format_profili({"format": "uzun"}) == ("uzun", {"cozunurluk": [1920, 1080], "fps": 24, "altyazi": "srt", "hedef_sure_sn": [900, 1200]})  # Faz-77
     assert uretim_hatti.format_profili({"format": "shorts"})[1]["cozunurluk"] == [1080, 1920]
     assert uretim_hatti.format_profili({})[0] == "shorts" and uretim_hatti.format_profili({"format": "x"})[0] == "shorts"
 
@@ -134,12 +134,46 @@ def test_tekrar_yapay_uzatma_yasak():
     assert anlati.tekrar_denetle([a, {"id": "S4", "metin": "Uzun Hasan Venedik elçilerinden top ve tüfek istedi"}], k) == []
 
 
-def test_uc_d_sinirli():
+def test_uzun_belgeselde_sabit_3d_cumle_kotasi_yok():
     s = _uzun_senaryo()
-    for c in s["cumleler"][:25]:
-        c["niyet"] = {"tur": "3d", "aciklama": "x"}
+    for i, c in enumerate(s["cumleler"][:25], 1):
+        c["niyet"] = {"tur": "3d", "aciklama": f"farkli sinematik aksiyon sahnesi {i}"}
     h, o = anlati.uzun_denetle(s, _olc(s["cumleler"]))
-    assert any("3D cümle" in x for x in h) and o["tur_dagilimi"]["3d"] == 25
+    assert o["tur_dagilimi"]["3d"] == 25
+    assert not any("3D cümle" in x or "3D görüntü süresi" in x for x in h)
+
+
+def test_uzun_belgeselde_3d_goruntu_suresi_180_saniyeyi_gecebilir():
+    s = _uzun_senaryo()
+    sr = _olc(s["cumleler"])
+    for i, c in enumerate(s["cumleler"][:15], 1):
+        c["niyet"] = {"tur": "3d", "aciklama": f"farkli sinematik aksiyon sahnesi {i}"}
+        sr[c["id"]]["sure_sn"] = 22.0
+    h, o = anlati.uzun_denetle(s, sr)
+    assert o["3d_goruntu_sn"] > 180.0
+    assert not any("3D görüntü süresi" in x for x in h)
+
+
+def test_3d_katalog_ayni_aksiyonla_farkli_sahnelerde_tekrar_kullanilabilir():
+    konu = {"harita": {"evreler": []}}
+    katalog = [
+        {"katalog": "3D-suv-1", "niyet": {"tur": "3d", "eylem": "suvari_hucumu"}},
+        {"katalog": "3D-piyade-1", "niyet": {"tur": "3d", "eylem": "yuruyen_ordu"}},
+    ]
+    yanit = {"cumleler": [
+        {"metin": "Süvariler bozkırın doğu kanadından hücuma geçti", "olgusal": False, "kartlar": [],
+         "niyet": {"tur": "3d", "katalog": "3D-suv-1", "aciklama": "Geniş planda süvariler doğu kanadından hızla hücuma geçer"}},
+        {"metin": "Piyadeler merkezde kalkanlarını kaldırarak ilerledi", "olgusal": False, "kartlar": [],
+         "niyet": {"tur": "3d", "katalog": "3D-piyade-1", "aciklama": "Alçak takip kamerası merkez piyadeyi ve kalkan hattını izler"}},
+        {"metin": "İkinci süvari kolu düşmanın arka hattına doğru yöneldi", "olgusal": False, "kartlar": [],
+         "niyet": {"tur": "3d", "katalog": "3D-suv-1", "aciklama": "Yandan telefoto çekiminde ikinci süvari kolu arka hatta doğru döner"}},
+    ]}
+    cs, hatalar = ou.bolum_cumleleri(yanit, {"kartlar": []}, konu, [], katalog, {}, "B1", 1, [])
+    assert not hatalar, hatalar
+    assert [c["niyet"]["sahne3d"]["sahne"].split("|", 1)[0] for c in cs] == [
+        "3D-suv-1", "3D-piyade-1", "3D-suv-1"
+    ]
+    assert len({c["niyet"]["aciklama"] for c in cs}) == 3
 
 
 # ================================================================== zaman çizelgesi ve bölme (16:9 / 9:16)
@@ -299,6 +333,14 @@ def test_muzik_yatagi_belirlenimci_ve_normalize():
     b = [{"bas": 0.0, "son": 4.0}, {"bas": 4.0, "son": 8.0}]
     a, c = uzun_kurgu.muzik_yatagi(b, 8.0), uzun_kurgu.muzik_yatagi(b, 8.0)
     assert len(a) == 8 * uzun_kurgu.SR and abs(float(abs(a).max()) - 1.0) < 1e-3 and (a == c).all()
+
+
+def test_yeni_sahne_ambiyansi_varken_eski_ruzgari_ustuste_eklemez():
+    # Faz-78b: eski yatak yalnız yeni sahne ambiyansı yüklenemediyse güvenli yedek olur.
+    assert not uzun_kurgu._eski_ambiyans_gerekli({"eski_ruzgari_birak": True}, object())
+    assert uzun_kurgu._eski_ambiyans_gerekli({"eski_ruzgari_birak": True}, None)
+    assert uzun_kurgu._eski_ambiyans_gerekli({"eski_ruzgari_birak": False}, object())
+    assert uzun_kurgu._eski_ambiyans_gerekli({}, object())
 
 
 # ================================================================== kurgu: yönlendirme ve hata yolları
@@ -762,8 +804,15 @@ def test_uzun_kurgu_uctan_uca_gercek_ffmpeg(kurgu_ortami, monkeypatch):
     (k / "senaryo.json").write_text(json.dumps(dict(SEN, cumleler=[dict(c, bolum=b) for c, b in
                                                                zip(SEN["cumleler"], ("B1", "B2"))])))
     (k / "konu.json").write_text(json.dumps({"hedef_sure_sn": [10, 30]}))
+    # Bu fixture sinematik görsel motoru seçmez; ses tasarımı artık yine de tam çalışmalıdır.
+    from motor.uretim import kurgu
+    assert not kurgu.sinematik_mi(k)
     r = uzun_kurgu.uret(k)
     assert r["durum"] == "TAMAM", r.get("kalite_kontrol") or r
+    assert r["ses"].get("sfx"), "Blender3D / görsel sinematik kapalı olsa da anlatıma bağlı SFX eklenmeli"
+    assert r["ses"].get("ambiyans", {}).get("durum") == "eklendi", "sahne bazlı uzun ambiyansı görsel motorundan bağımsız olmalı"
+    assert r["ses"].get("eski_ambiyans", {}).get("durum") in ("atlandi", "yok"), "yeni sahne ambiyansı varken eski rüzgâr üst üste binmemeli"
+    assert r["ses"].get("true_peak"), "uzun format true-peak kontrolü tüm görsel motorlarında çalışmalı"
     mp4, srt = Path(r["video"]), Path(r["srt"])
     assert mp4.stat().st_size > 10_000 and srt.exists() and not (mp4.parent / "goruntu.mp4").exists()
     kk = r["kalite_kontrol"]

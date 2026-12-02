@@ -55,8 +55,8 @@ def tercih() -> str:
 
 
 def uzun_tercihi() -> str:
-    """Faz-68: uzun belgesel seslendirme motoru. MOTOR_TTS_UZUN açıkça verilmişse o; yoksa ElevenLabs (ELEVENLABS_API_KEY +
-    ELEVENLABS_VOICE_ID), yoksa Chirp 3 HD (GOOGLE_TTS_API_KEY), yoksa MOTOR_TTS (Edge/Piper). Shorts etkilenmez."""
+    """Uzun belgesel: açık MOTOR_TTS_UZUN → ElevenLabs/Chirp anahtarları → açık MOTOR_TTS → ücretsiz Edge Neural.
+    Edge başarısız olursa mevcut yedek zinciri tüm anlatımı Piper'la üretir. Shorts tercihi değişmez."""
     m = (os.environ.get("MOTOR_TTS_UZUN") or "").strip().lower()
     if m:
         if m not in MOTORLAR:
@@ -66,7 +66,11 @@ def uzun_tercihi() -> str:
         return "elevenlabs"
     if os.environ.get("GOOGLE_TTS_API_KEY"):
         return "chirp3hd"
-    return tercih()
+    # Operatör MOTOR_TTS'yi açıkça seçtiyse (ör. piper) tercihini koru.
+    acik_motor = (os.environ.get("MOTOR_TTS") or "").strip().lower()
+    if acik_motor:
+        return tercih()
+    return "edge"
 
 
 def konusan_sec(c: dict, konusan: str, cfg: dict) -> str:

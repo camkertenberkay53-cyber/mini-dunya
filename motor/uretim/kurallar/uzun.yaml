@@ -28,9 +28,9 @@ olu_bosluk:                     # Faz-75b: cümle arası gerçek sessizlik (kay�
 cekim:
   en_cok_sure_sn: 9.0            # daha uzun cümle eşit parçalara bölünür
   en_az_sure_sn: 2.5
-gorsel:                          # render süresi önceliği: harita > lisanslı tarihî görsel (2.5D) > sınırlı 3D
-  en_cok_3d_payi: 0.15           # 3D cümlelerin oranı
-  en_cok_3d_cumle: 12
+gorsel:                          # anlatıma göre harita + tarihî görsel + güçlü sinematik 3D dengesi
+  3d_sabit_sure_kotasi: false    # 3D için dakika, cümle sayısı veya yüzde üst sınırı yok
+  3d_kalite_kapisi: zorunlu      # finalde yalnız gerçekçi model, gerçek animasyon ve sinematik QA'yı geçen çekimler kullanılır
 kurgu:
   video: {preset: veryfast, crf: 20, maxrate: 10M, bufsize: 20M}
   ses: {bitrate: 192k, loudnorm: {I: -16, TP: -1.5, LRA: 11}}

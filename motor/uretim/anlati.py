@@ -227,10 +227,15 @@ def uzun_denetle(senaryo: dict, sureler: dict) -> tuple[list[str], dict]:
         h += kanca_ilk_saniye(cs[0]["metin"], ks)   # Faz-75b
     h += tekrar_denetle(cs, k["tekrar"])
     uc = [c for c in cs if c["niyet"]["tur"] == "3d"]
-    kg = k["gorsel"]
-    if cs and (len(uc) > kg["en_cok_3d_cumle"] or len(uc) / len(cs) > kg["en_cok_3d_payi"]):
-        h.append(f"{len(uc)} 3D cümle (%{100 * len(uc) / len(cs):.0f}); uzun formatta en çok {kg['en_cok_3d_cumle']} ve "
-                 f"%{100 * kg['en_cok_3d_payi']:.0f} (render önceliği: harita, tarihî görsel, sınırlı 3D)")
+    # 3D kullanımında sabit süre/oran kotası yoktur. Gerçek görüntü süresi yalnızca raporlanır;
+    # final render'da her 3D çekim bağımsız sinematik kalite kapısından geçmek zorundadır.
+    from motor.uretim import sahne_bolucu
+    uc_ids = {c["id"] for c in uc}
+    goruntu_cizelgesi = sahne_bolucu.zaman_cizelgesi(senaryo, sureler)
+    uc_goruntu_sn = round(sum(z["goruntu_son_sn"] - z["goruntu_bas_sn"]
+                              for z in goruntu_cizelgesi if z["cumle"] in uc_ids), 2)
+    o["3d_goruntu_sn"] = uc_goruntu_sn
+    o["3d_goruntu_dakika"] = round(uc_goruntu_sn / 60, 2)
     o["bolum_konusma_sn"] = {b: round(sum(sureler[c["id"]]["sure_sn"] for c in cs if c.get("bolum") == b
                                           and c["id"] in sureler), 2) for b in bids}
     o["cumle_sayisi"] = len(cs)
