@@ -18,7 +18,7 @@ on:
       - "docs/FREE_HISTORICAL_ASSET_INTAKE.md"
       - ".github/workflows/episode-validation.yml"
   push:
-    branches: [main, feat/cinematic-history-prototype]
+    branches: [main, feat/cinematic-history-prototype, test/episode-validation-on-main]
     paths:
       - "motor/testler/test_episode_render.py"
       - "motor/testler/test_episode_narration.py"
