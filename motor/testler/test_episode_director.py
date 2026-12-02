@@ -93,6 +93,8 @@ def test_otlukbeli_package_uses_only_supported_scene_actions():
     plan = build_plan(episode, profile="onizleme", library=root / "assets/3d_library")
 
     assert plan["timeline_seconds"] == 10
+    assert plan["ready_to_render"], plan["blockers"]
+    assert all(job.get("status") == "planned" for job in plan["jobs"] if job["kind"] == "3d")
     assert all(job.get("status") != "unsupported" for job in plan["jobs"])
     assert not any("director capability not implemented" in item for item in plan["blockers"])
     assert all(job.get("action") in ("yuruyen_ordu", "kosan_suvari")
