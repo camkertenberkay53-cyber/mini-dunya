@@ -33,7 +33,7 @@ def test_missing_required_asset_blocks_render():
     e["assets"][0]["status"] = "missing"
     plan = build_plan(e, profile="cpu_onizleme", library=None)
     assert not plan["ready_to_render"]
-    assert any("unavailable" in x for x in plan["blockers"])
+    assert any("not verified" in x for x in plan["blockers"])
 
 def test_duration_mismatch_blocks_render():
     e = _episode()
