@@ -1,0 +1,26 @@
+name: Episode package validation
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - "motor/studyo/bolumler/**"
+      - ".github/workflows/episode-validation.yml"
+  push:
+    branches: [feat/cinematic-history-prototype]
+    paths:
+      - "motor/studyo/bolumler/**"
+      - ".github/workflows/episode-validation.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate-episode-data:
+    name: Validate topic-independent episode packages
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate JSON packages, shot timing and declared assets
+        run: python3 motor/studyo/bolumler/validate_episodes.py
