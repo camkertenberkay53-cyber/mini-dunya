@@ -70,3 +70,23 @@ def test_shape_key_channel_never_receives_armature_hit_reaction():
     for call in shape_key_calls:
         tepki = next((kw.value for kw in call.keywords if kw.arg == "tepki"), None)
         assert isinstance(tepki, ast.Constant) and tepki.value is None
+
+def test_infantry_hit_reaction_starts_on_cavalry_impact_frame():
+    """The walk strip must end immediately before the impact-frame hit strip."""
+    import ast
+    from pathlib import Path
+
+    source = Path(__file__).parents[1] / "sahne3d" / "blender_sahne.py"
+    tree = ast.parse(source.read_text(encoding="utf-8"))
+    calls = [node for node in ast.walk(tree) if isinstance(node, ast.Call)
+             and isinstance(node.func, ast.Name) and node.func.id == "kalabalik_kur"]
+    battle_call = next(
+        node for node in calls
+        if any(kw.arg == "tepki_kare" and isinstance(kw.value, ast.Name) and kw.value.id == "kir"
+               for kw in node.keywords)
+    )
+    bitis = next(kw.value for kw in battle_call.keywords if kw.arg == "bitis")
+    assert isinstance(bitis, ast.BinOp)
+    assert isinstance(bitis.left, ast.Name) and bitis.left.id == "kir"
+    assert isinstance(bitis.op, ast.Sub)
+    assert isinstance(bitis.right, ast.Constant) and bitis.right.value == 1
