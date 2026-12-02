@@ -12,7 +12,7 @@ from motor.sahne3d import render_blender
 ROOT = Path(__file__).resolve().parents[2]
 
 
-def _title_card(episode: dict[str, Any], path: Path, width: int, height: int) -> None:
+def _title_card(episode: dict[str, Any], path: Path, width: int, height: int,\n                title_text: str | None = None, subtitle: str | None = None) -> None:
     from PIL import Image, ImageDraw, ImageFont
     image = Image.new("RGB", (width, height))
     pixels = image.load()
@@ -52,7 +52,7 @@ def render_episode(episode: dict[str, Any], plan: dict[str, Any], library: Path,
             clip.parent.mkdir(parents=True, exist_ok=True)
             if job["kind"] == "editorial":
                 still = work / f"{job['shot_id']}.png"
-                _title_card(episode, still, width, height)
+                title_entry = next((x for x in episode.get("titles", [])\n                                    if float(job["start_seconds"]) - 0.05 <= float(x.get("at_seconds", -1))\n                                    < float(job["start_seconds"]) + float(job["duration_seconds"]) + 0.05), None)\n                _title_card(episode, still, width, height,\n                            title_text=(title_entry or {}).get("text", episode.get("title")),\n                            subtitle=episode.get("date_or_range", ""))
                 subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-loop", "1", "-i", str(still),
                                 "-t", f"{job['duration_seconds']:.3f}", "-r", str(fps), "-vf", "format=yuv420p",
                                 "-c:v", "libx264", "-preset", "veryfast", "-crf", "18", str(clip)],
