@@ -44,7 +44,7 @@ def test_one_command_renders_every_part_in_order_then_assembles(tmp_path):
 
     assert report["gecti"] is True
     assert calls == [
-        ("plan", "Gizli bir tarihî savaş", "blender3d"),
+        ("plan", "Gizli bir tarihî savaş", "sinematik"),
         ("render", 0),
         ("render", 1),
         ("assemble", "topic-shorts"),
