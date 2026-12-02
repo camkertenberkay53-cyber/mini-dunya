@@ -1,0 +1,69 @@
+name: Modern stratejik harita önizleme
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - "motor/uretim/harita.py"
+      - "motor/uretim/pilotlar/otlukbeli-1473/konu.json"
+      - "motor/testler/test_savas_anlatim.py"
+      - ".github/workflows/modern-map-preview.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  preview:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Gerekli araçlar
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg fonts-dejavu-core > /dev/null
+          python -m pip install --upgrade pip
+          pip install numpy pillow
+      - name: Harita motoru derleme ve görsel kontrol
+        run: |
+          python -m py_compile motor/uretim/harita.py
+          python - <<'PY'
+          import gc
+          import json
+          import subprocess
+          from pathlib import Path
+
+          from motor.uretim import harita
+
+          konu = json.loads(Path("motor/uretim/pilotlar/otlukbeli-1473/konu.json").read_text())
+          veri = konu["harita"]
+
+          kucuk = harita.Harita(veri, boyut=(240, 426))
+          assert kucuk.tema == "stratejik"
+          assert kucuk.taban.mode == "RGBA"
+          assert kucuk.taban.getpixel((kucuk.W // 2, kucuk.H // 4)) != \
+                 kucuk.taban.getpixel((kucuk.W // 2, 3 * kucuk.H // 4))
+          del kucuk
+          gc.collect()
+
+          hedef = Path("preview/otlukbeli-stratejik-harita.mp4")
+          hedef.parent.mkdir(parents=True, exist_ok=True)
+          rapor = harita.render(veri, ["E1", "E5"], 4.0, hedef, fps=3, boyut=(1080, 1920))
+          assert rapor["kare"] == 12 and hedef.exists() and hedef.stat().st_size > 10000
+
+          probe = subprocess.run(
+              ["ffprobe", "-v", "error", "-select_streams", "v:0",
+               "-show_entries", "stream=width,height", "-of", "csv=p=0", str(hedef)],
+              check=True, capture_output=True, text=True,
+          )
+          assert probe.stdout.strip() == "1080,1920", probe.stdout
+          print(f"Önizleme hazır: {hedef} ({hedef.stat().st_size} bayt)")
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: otlukbeli-modern-strategy-map-preview
+          path: preview/otlukbeli-stratejik-harita.mp4
+          retention-days: 7
