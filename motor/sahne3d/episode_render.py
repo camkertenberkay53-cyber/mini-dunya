@@ -80,7 +80,7 @@ def render_episode(episode: dict[str, Any], plan: dict[str, Any], library: Path,
                                check=True, timeout=900)
             clips.append(clip)
         concat_list = work / "clips.txt"
-        concat_list.write_text("".join("file \'\' + str(p) + '\' + chr(10) for p in clips), encoding="utf-8")
+        concat_list.write_text("".join("file '" + str(p) + "'" + chr(10) for p in clips), encoding="utf-8")
         silent = work / "picture.mp4"
         subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-f", "concat", "-safe", "0", "-i",
                         str(concat_list), "-c:v", "libx264", "-preset", "veryfast", "-crf", "18",
