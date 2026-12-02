@@ -79,10 +79,7 @@ def klip_uret(gorsel: Path, istem: str, hedef: Path, oran: str, sure: int = SURE
     for m in ms:
         from motor.orkestrasyon import butce, maliyet
         tahmin_usd = sure * maliyet.klip_fiyati()
-        try:   # Faz-71: çağrı öncesi bütçe kilidi; engellenirse istek gönderilmez (cümle 2.5D'de kalır)
-            tahmin_tl = butce.cagri_oncesi("klip", "ai_klip", tahmin_usd)
-        except butce.ButceKilidiAsildi as e:
-            raise KlipHatasi(f"bütçe kilidi: {e}") from None
+        tahmin_tl = butce.cagri_oncesi("klip", "ai_klip", tahmin_usd)  # yalnız maliyet takibi; haftalık kilit yok
         try:
             sonuc = _klip_dene(m, istem, veri, mime, oran, sure, hedef, istek, uyku, zaman_asimi, bekleme)
         except Exception as e:   # başarısız deneme: tahminle harcamaya

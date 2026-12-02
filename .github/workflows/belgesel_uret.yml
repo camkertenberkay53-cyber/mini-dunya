@@ -69,10 +69,7 @@ on:
 permissions:
   contents: read
 
-# Faz-71: global kilit — haftalık bütçe defteri tek havuz; iki koşu aynı anda harcayıp limiti aşamaz (dal fark etmez)
-concurrency:
-  group: mini-dunya-haftalik-butce
-  cancel-in-progress: false
+# Üretim işleri bağımsız çalışabilir; haftalık bütçe/concurrency kilidi yoktur.
 
 env:
   GODOT: /tmp/godot/Godot_v4.7.2-stable_linux.x86_64
@@ -82,8 +79,7 @@ env:
   MPFB_COMMIT: 650c5c53bd6989a8ac264f31fa1d11d4a0c7bd8a
   IS: /tmp/otonom_is
   CIKTI: /tmp/otonom_cikti
-  BUTCE_DEFTERI: /tmp/butce/butce_defteri.json   # Faz-71: haftalık bütçe defteri (Actions Cache, hafta anahtarlı)
-  MINI_DUNYA_WEEKLY_BUDGET_TL: ${{ vars.MINI_DUNYA_WEEKLY_BUDGET_TL || '300' }}
+  # Haftalık harcama sınırı yoktur. Gerçek maliyet, her koşunun maliyet_fisi.json dosyasında tutulur.
   DOGRULAMA: ${{ github.event_name == 'push' }}
   # Faz-65: gerçek üretimde doğal Türkçe sinirsel ses (Edge, tr-TR-AhmetNeural; anahtarsız, ücretsiz); ağ/paket hatasında
   # seslendirme otomatik olarak yerel Piper'a düşer. Push doğrulaması (Gemini'siz fikstür) çevrimdışı Piper'la kalır.
@@ -136,23 +132,11 @@ jobs:
       kimlik: ${{ steps.plan.outputs.kimlik }}
       kimlikler: ${{ steps.plan.outputs.kimlikler }}
       matris: ${{ steps.plan.outputs.matris }}
-      butce_kilidi: ${{ steps.plan.outputs.butce_kilidi }}
-      butce_hafta: ${{ steps.hafta.outputs.anahtar }}
       binek_var: ${{ steps.binek.outputs.var }}
     steps:
       - uses: actions/checkout@v4
       - uses: ./.github/actions/motor-ortami
         with: {bpy: "true", ses: "true", varlik: gerekli}   # bpy: plan denetimi binek GLB'lerini istek üzerine üretir
-      - name: Bütçe haftası (Faz-71; Europe/Istanbul, Pazartesi 00:00)
-        id: hafta
-        run: echo "anahtar=$(python3 -c 'from motor.orkestrasyon.butce import hafta_anahtari; print(hafta_anahtari())')" >> "$GITHUB_OUTPUT"
-      - name: Haftalık bütçe defteri (Faz-71; Actions Cache'ten geri yükle)
-        if: ${{ github.event_name == 'workflow_dispatch' }}
-        uses: actions/cache/restore@v4
-        with:
-          path: /tmp/butce
-          key: butce-defteri-${{ steps.hafta.outputs.anahtar }}-${{ github.run_id }}-${{ github.run_attempt }}
-          restore-keys: butce-defteri-${{ steps.hafta.outputs.anahtar }}-
       - name: AI sahne görseli önbelleği (Faz-67; başarılı sahneler yeniden üretilmez)
         if: ${{ github.event_name == 'workflow_dispatch' }}
         uses: actions/cache@v4
@@ -190,13 +174,6 @@ jobs:
             python3 -u otonom_uret.py planla --konu "$KONU" --mod "$MOD" \
               --is "$IS" --cikti "$CIKTI" --parca-sayisi "$PARCA" --gorsel-motoru "$GORSEL_MOTORU"
           fi
-      - name: Haftalık bütçe defteri (Faz-71; koşu hata alsa da kaydet)
-        if: ${{ always() && github.event_name == 'workflow_dispatch' }}
-        continue-on-error: true   # defter yoksa (ör. bağımlılık kurulumu düştüyse) kaydedilecek bir şey yoktur
-        uses: actions/cache/save@v4
-        with:
-          path: /tmp/butce
-          key: butce-defteri-${{ steps.hafta.outputs.anahtar }}-${{ github.run_id }}-${{ github.run_attempt }}
       - name: Yayın görevi kaydı (Faz-68; yalnız otonom yayın tetiklemesinde)
         if: ${{ always() && github.event_name == 'workflow_dispatch' && inputs.yayin_kimligi != '' }}
         env:
@@ -262,8 +239,8 @@ jobs:
   render:
     name: Render (${{ matrix.kimlik }} · parça ${{ matrix.parca }})
     needs: plan
-    # Faz-67: sinematik Shorts'ta 3D parça yok → render atlanır; Faz-71: bütçe kilidinde de (yarım video yok)
-    if: ${{ needs.plan.outputs.matris != '[]' && needs.plan.outputs.butce_kilidi != 'true' }}
+    # Sinematik Shorts'ta 3D parça yoksa render atlanır; bütçe kaynaklı engel yoktur.
+    if: ${{ needs.plan.outputs.matris != '[]' }}
     runs-on: ubuntu-24.04
     timeout-minutes: 180
     strategy:
@@ -298,7 +275,7 @@ jobs:
   kurgu:
     name: Kurgu (${{ matrix.kimlik }})
     needs: [plan, render]
-    if: ${{ always() && needs.plan.result == 'success' && needs.plan.outputs.butce_kilidi != 'true' && (needs.render.result == 'success' || needs.render.result == 'skipped') }}
+    if: ${{ always() && needs.plan.result == 'success' && (needs.render.result == 'success' || needs.render.result == 'skipped') }}
     runs-on: ubuntu-24.04
     timeout-minutes: 180
     strategy:
@@ -337,14 +314,6 @@ jobs:
           mkdir -p /tmp/yayin
           git fetch -q origin yayin-durumu 2>/dev/null && \
             git show origin/yayin-durumu:yayin/kalite_gecmisi.json > /tmp/yayin/kalite_gecmisi.json 2>/dev/null || true
-      - name: Haftalık bütçe defteri (Faz-71; salt okunur — kurgu ücretli çağrı yapmaz, rapor için)
-        if: ${{ github.event_name == 'workflow_dispatch' }}
-        continue-on-error: true
-        uses: actions/cache/restore@v4
-        with:
-          path: /tmp/butce
-          key: butce-defteri-${{ needs.plan.outputs.butce_hafta }}-${{ github.run_id }}-${{ github.run_attempt }}
-          restore-keys: butce-defteri-${{ needs.plan.outputs.butce_hafta }}-
       - name: Kurgu
         env:
           KALITE_GECMISI: /tmp/yayin/kalite_gecmisi.json

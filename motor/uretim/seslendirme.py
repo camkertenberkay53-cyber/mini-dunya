@@ -151,10 +151,7 @@ def _hd_uret(motor: str, metin: str, ses: dict, wav: Path) -> None:
     import numpy as np
     from motor.orkestrasyon import butce, maliyet
     tahmin_usd = len(metin) * maliyet.ses_fiyati(motor)
-    try:   # Faz-71: çağrı öncesi bütçe kilidi; engellenirse HD çağrısı yapılmaz, zincir ücretsiz edge'e düşer
-        tahmin_tl = butce.cagri_oncesi("ses", motor, tahmin_usd)
-    except butce.ButceKilidiAsildi as e:
-        raise RuntimeError(f"bütçe kilidi: {motor} çağrısı engellendi ({e})") from None
+    tahmin_tl = butce.cagri_oncesi("ses", motor, tahmin_usd)  # yalnız maliyet takibi; haftalık kilit yok
     try:
         _hd_istek(motor, metin, ses, wav)
     except Exception as e:

@@ -77,7 +77,7 @@ GORSEL_MOTORLARI = ("sinematik", "blender3d")
 VARSAYILAN_GORSEL_MOTORU = "sinematik"
 SINEMATIK_KARISIM = {"harita": 0.35, "gorsel25d": 0.65}
 SINEMATIK_SAHNE = {"shorts": 5, "uzun": 30}       # üretilecek aday sahne görseli (senaryo bunlardan seçer)
-# Faz-71: Shorts = 5 dramatik sahne (haftalık bütçe: tek Shorts'un görsel maliyeti ~%40 düşer). Sıra anlatı yayıdır.
+# Faz-71: Shorts = 5 dramatik sahne. Sıra anlatı yayıdır.
 SHORTS_DRAMATIK_SAHNELER = (
     ("kanca", "Hook — the single most striking, curiosity-raising moment of the event", "olay"),
     ("dugum", "Knot / map-like setting — wide establishing view of the terrain, positions and the stakes", "baglam"),
@@ -1930,9 +1930,8 @@ def maliyet_bicimi(bicim: str | None) -> None:
 
 
 def butce_rezervasyonu(bicimler: list[str], gorsel_motoru: str) -> dict | None:
-    """Faz-71 ön rezervasyon: araştırma + senaryo + planlanan yeni görseller (+ ücretli ses / AI klip açıksa) tahmini.
-    Haftalık harcanan + tahmin > limit → ButceKilidiAsildi (üretime hiç başlanmaz). Bütçe oturumu yoksa (doğrudan
-    planla çağrısı, testler) atlanır."""
+    """Araştırma + senaryo + planlanan yeni görsellerin tahmini maliyetini hesaplayıp rapora kaydeder.
+    Bu tahmin bir harcama kilidi değildir; haftalık sınır yoktur ve üretim devam eder."""
     from motor.orkestrasyon import butce
     k = butce.aktif()
     if k is None:
@@ -1953,8 +1952,8 @@ def butce_rezervasyonu(bicimler: list[str], gorsel_motoru: str) -> dict | None:
         dil = 1
     klip = {b: ai_klip.EN_COK[b] for b in bicimler} if ai_klip.acik() else None
     toplam, kalem, bic = butce.on_tahmin(bicimler, gorsel_motoru, SINEMATIK_SAHNE, hd, klip, dil)
-    log("butce", f"ön rezervasyon {toplam:.2f} TL ({', '.join(f'{x}: {v:.2f}' for x, v in kalem.items())}); haftalık "
-                 f"harcanan {k.harcanan():.2f} / {k.limit:.2f} TL")
+    log("maliyet", f"tahmini üretim maliyeti {toplam:.2f} TL ({', '.join(f'{x}: {v:.2f}' for x, v in kalem.items())}); "
+                   "haftalık limit yok, üretim engellenmez")
     k.rezerve(toplam, kalem, bic)
     return {"tahmini_tl": toplam, "kalemler": kalem}
 
@@ -2242,8 +2241,8 @@ def yedek_senaryo(sablon: Path | None, k: dict, gorseller: list[dict]) -> tuple[
 
 
 def _yedeklenebilir(e: Exception) -> bool:
-    """Gemini geçici/kota/süre hatası ya da senaryo kapısı tükenmesi → yerel şablona geçilebilir. Bütçe kilidi,
-    anahtar/yetki hatası ve görsel/plan hataları geçilmez (dürüst durur)."""
+    """Gemini geçici/kota/süre hatası ya da senaryo kapısı tükenmesi → yerel şablona geçilebilir.
+    Eski sürümden gelebilecek ButceKilidiAsildi ve yetki/görsel/plan hataları geçilmez."""
     if type(e).__name__ == "ButceKilidiAsildi":
         return False
     if isinstance(e, UretimHatasi):
@@ -3052,8 +3051,7 @@ def studyo_sonrasi(is_: Path, cikti: Path, konu: str, r: dict, kurgu_dizini: Pat
 # ------------------------------------------------------------------ maliyet fişi
 
 def butce_bilgisi(komut: str, plan_butce: dict | None = None) -> dict | None:
-    """Faz-71: haftalık bütçe özeti + bu koşunun tahmini/gerçekleşen maliyeti. Planda etkin oturumdan; kurguda
-    (bütçe oturumu yok) Actions Cache'ten gelen defterden salt okunur, koşu kısmı planın fişinden."""
+    """Haftalık gerçekleşen/tahmini maliyet özeti; hiçbir limit içermez. Kurgu, planın maliyet fişini devralır."""
     from motor.orkestrasyon import butce
     k = butce.aktif()
     if k is not None:
@@ -3073,7 +3071,7 @@ def maliyet_fisi_yaz(komut: str, r: dict, cikti: Path, is_kok: Path, kimlik: str
                      plan_butce: dict | None = None) -> dict:
     """Koşu sonu (başarı ya da hata): aşama bazlı + toplam tahmini USD/TL fişi → rapor, maliyet_fisi.json,
     uretim_raporu.json, log ve GitHub Actions özeti. Planda ham kayıtlar iş klasörlerine yazılır (kurgu devralır).
-    Faz-71: haftalık bütçe özeti (limit, sıfırlanma, tahmini/gerçek, kalan, Shorts/uzun toplam ve adet) eklenir."""
+    Haftalık maliyet toplamı raporlanır; üretim limiti uygulanmaz."""
     from motor.orkestrasyon import butce, maliyet
     fis = maliyet.aktif()
     oz = fis.ozet()
@@ -3179,7 +3177,7 @@ def main(argv=None) -> int:
         except (OSError, ValueError):
             plan_butce = None
     kilit = None
-    if a.komut == "planla":   # Faz-71: koşunun haftalık bütçe oturumu (ortak havuz; defter Actions Cache'te)
+    if a.komut == "planla":   # Maliyet takip oturumu; harcama sınırı uygulanmaz
         Path(a.is_kok).mkdir(parents=True, exist_ok=True)
         kosu_id = (f"{os.environ['GITHUB_RUN_ID']}-{os.environ.get('GITHUB_RUN_ATTEMPT', '1')}"
                    if os.environ.get("GITHUB_RUN_ID") else f"yerel-{int(time.time())}")
@@ -3198,7 +3196,7 @@ def main(argv=None) -> int:
                 matris = [{"kimlik": p["kimlik"], "parca": p["parca"]} for p in r["parcalar"]]
                 with open(gh, "a") as f:
                     f.write(f"kimlik={r['kimlik']}\nkimlikler={json.dumps([i['kimlik'] for i in r['isler']])}\n"
-                            f"matris={json.dumps(matris)}\nbutce_kilidi=false\n")
+                            f"matris={json.dumps(matris)}\n")
         elif a.komut == "render":
             r = parca_render(Path(a.is_kok) / a.kimlik, a.parca)
         else:
@@ -3207,15 +3205,11 @@ def main(argv=None) -> int:
     except UretimHatasi as e:
         r, kod = {"gecti": False, "asama": e.asama, "hata": str(e)}, e.kod
         log(e.asama, f"DURDU: {e}")
-    except butce.ButceKilidiAsildi as e:   # Faz-71: temiz çıkış (kod 0); render/kurgu işleri atlanır, yarım video yok
+    except butce.ButceKilidiAsildi as e:   # Eski bir eklenti bu eski tipi yükseltirse hatayı dürüstçe raporla
         r, kod = {"gecti": False, "durum": butce.DURUM, "asama": e.asama, "hata": str(e),
                   "harcanan_tl": round(e.harcanan_tl, 2), "istenen_tl": round(e.istenen_tl, 2),
-                  "limit_tl": e.limit_tl}, 0
-        log("butce", f"DURDU ({butce.DURUM}): {e}")
-        gh = os.environ.get("GITHUB_OUTPUT")
-        if gh:
-            with open(gh, "a") as f:
-                f.write("butce_kilidi=true\nkimlik=\nkimlikler=[]\nmatris=[]\n")
+                  "limit_tl": None}, 1
+        log("maliyet", f"Eski bütçe kilidi istisnası alındı (yeni motor bu istisnayı üretmez): {e}")
     except BaseException as e:   # beklenmeyen çöküş: fiş yine yazılır, hata aynen yükseltilir
         if kilit is not None:
             kilit.bitir("hata")

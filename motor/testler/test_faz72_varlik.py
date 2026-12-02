@@ -581,8 +581,8 @@ def test_ag_api_yok_butce_ve_maliyet_degismez(kutuphane, tmp_path, monkeypatch):
     for m in ("varlik_katalogu", "sinematik_ses", "gorsel_efekt", "varlik_motoru"):
         src = (KOK / "motor/studyo" / f"{m}.py").read_text()
         assert not any(x in src for x in ("urllib", "requests", "http://", "https://", "butce.cagri_oncesi"))
-    assert butce.VARSAYILAN_LIMIT_TL == 300.0 and butce.limit_tl() == 300.0
-    assert yaml.safe_load((KOK / "config.yaml").read_text())["butce"]["haftalik_limit_tl"] == 300.0
+    assert butce.VARSAYILAN_LIMIT_TL is None and butce.limit_tl() is None
+    assert "butce" not in yaml.safe_load((KOK / "config.yaml").read_text())
     import importlib.util
     sp = importlib.util.spec_from_file_location("ou72", KOK / "otonom_uret.py")
     ou = importlib.util.module_from_spec(sp)

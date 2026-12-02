@@ -1,0 +1,46 @@
+name: Unlimited production cost-tracking tests
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - "motor/orkestrasyon/butce.py"
+      - "motor/orkestrasyon/gemini.py"
+      - "motor/studyo/ai_klip.py"
+      - "motor/uretim/seslendirme.py"
+      - "motor/testler/test_faz71_butce.py"
+      - "motor/testler/test_faz72_varlik.py"
+      - "otonom_uret.py"
+      - "config.yaml"
+      - ".github/workflows/belgesel_uret.yml"
+      - ".github/workflows/no-weekly-budget-lock-test.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - name: Python bağımlılıkları
+        run: |
+          python -m pip install --upgrade pip
+          pip install pytest -r requirements.txt
+      - name: Derleme kontrolü
+        run: |
+          python -m py_compile \
+            motor/orkestrasyon/butce.py \
+            motor/orkestrasyon/gemini.py \
+            motor/studyo/ai_klip.py \
+            motor/uretim/seslendirme.py \
+            motor/testler/test_faz71_butce.py \
+            otonom_uret.py
+      - name: Limit yok ve maliyet takibi testleri
+        run: |
+          python -m pytest -q motor/testler/test_faz71_butce.py

@@ -302,7 +302,7 @@ class GeminiLLMProvider(LLMProvider):
                     zaman = min(zaman, self.zaman_asimi_yuk)   # aşırı yük bağlamında kısa zaman aşımı
                 if kalan is not None:   # rezerv varken birincil isteği yedeğin payına taşamaz
                     zaman = min(zaman, kalan - rez) if rez else max(5.0, min(zaman, kalan))
-                # Faz-71: çağrı öncesi sert bütçe kilidi (aşılacaksa istek GÖNDERİLMEZ; ButceKilidiAsildi yükselir)
+                # Maliyet tahmini kaydedilir; haftalık limit yoktur ve çağrı engellenmez.
                 from motor.orkestrasyon import butce, maliyet
                 tahmin_usd = maliyet.llm_cagri_tahmini(model, len(istem), butce.CAGRI_CIKTI_TOKEN)
                 tahmin_tl = butce.cagri_oncesi("llm", adim, tahmin_usd)
