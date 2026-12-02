@@ -116,6 +116,17 @@ def sinematik_mi(klasor: Path) -> bool:
         return False
 
 
+def _tepe_bellek_gb(cekimler: list[dict]) -> float | None:
+    """Çekimler arasındaki ölçülmüş en yüksek RAM değerini döndürür.
+
+    Bazı render yolları (özellikle Blender sahne yöneticisi) tepe bellek
+    ölçümü sağlamaz ve None döndürür. Ölçülmeyen değerleri atla; hiçbir
+    çekimde ölçüm yoksa None döndür, 0 GB gibi yanıltıcı bir değer üretme.
+    """
+    olculen = (c.get("tepe_bellek_gb") for c in cekimler if c.get("tepe_bellek_gb") is not None)
+    return max(olculen, default=None)
+
+
 def _atmosfer(plan: dict) -> dict:
     """Faz-75: planın formatına göre atmosfer ayarı (atmosfer.yaml; ATMOSFER=0 → {})."""
     from motor.studyo import atmosfer
@@ -472,12 +483,7 @@ def uret(klasor: Path) -> dict:
             "kare_plan": sum(c["kare"] for c in cekimler),
             "kare_video": int(akis.get("nb_read_frames", 0)),
             "fps": akis.get("r_frame_rate"),
-            # Yalnız ölçümü bulunan çekimler arasından tepe değer alınır.
-            # Hiçbir çekimde bellek ölçülmediyse değer None kalır.
-            "tepe_bellek_gb": max(
-                (c["tepe_bellek_gb"] for c in cekimler if c.get("tepe_bellek_gb") is not None),
-                default=None,
-            ),
+            "tepe_bellek_gb": _tepe_bellek_gb(cekimler),
             "video_mb": round(final.stat().st_size / 1e6, 2),
             **({"gorsel_efekt_sn": round(t_efekt, 1)} if sinematik else {}),
         },
