@@ -2056,10 +2056,10 @@ def set_acik_arazi(sab):
             nla_ata(arm, act, kay, 1.0, sa.arm.name)
         if km:
             nla_ata(km.data.shape_keys, act, kay, 1.0)
-        binici_ok = [x for x in insanlar if BINICI.get(x.id) and not re.search(SIVIL_RE, x.id, re.I)] or \
-            [x for x in insanlar if BINICI.get(x.id)]
+        binici_ok = [x for x in insanlar if x.arm and not re.search(SIVIL_RE, x.id, re.I)] or \
+            [x for x in insanlar if x.arm]
         if not binici_ok:
-            raise SystemExit("süvari için oturuş pozu uygulanabilen rig'li insan modeli yok")
+            raise SystemExit("süvari için rig'li binici insan modeli bulunamadı")
         bi = binici_ok[(i + 1) % len(binici_ok)]
         rk, rarm, _ = bi.kopya(f"binici_{i}", kol)
         for o in rk.children_recursive:   # piyade ekipmanı (dik mızrak/kalkan) binicide yok; süvari sancak taşır
@@ -2073,11 +2073,11 @@ def set_acik_arazi(sab):
                                                     "rig": rarm.name if rarm else None, "eyer_z": round(sa.eyer.z, 3),
                                                     "kalca_z_hedef": round(sa.eyer.z + 0.04, 3)})
         binici_idle = bi.anim_bul("idle", "stand")
+        binici_pozu = binici_aksiyonu(bi) if rarm else None
         if rarm:
-            if binici_idle is None:
-                raise SystemExit(f"{bi.id}: binici için güvenli oturuş/duruş animasyonu bulunamadı")
-            ust = BINICI.get(bi.id)
-            nla_ata(rarm, binici_idle, (i * 7) % 13, 1.0, bi.arm.name, ust=ust)
+            if binici_idle is None or binici_pozu is None:
+                raise SystemExit(f"{bi.id}: binici için güvenli Idle ve geometriden doğrulanmış oturuş pozu üretilemedi")
+            nla_ata(rarm, binici_idle, (i * 7) % 13, 1.0, bi.arm.name, ust=binici_pozu)
         if i in (1, 2):
             sancak(f"suvari_sancak_{i}", tas, (0.5, -0.2 * sa.boy, sa.boy * 0.6), (0.45, 0.06, 0.04), kol)
         if i == 0:
@@ -2087,6 +2087,7 @@ def set_acik_arazi(sab):
                                    "anim_yedegi_kullanildi": not any(
                                        act.name.split("|")[-1].casefold().startswith(x) for x in istenen_at_eylemi),
                                    "binici_anim": binici_idle.name if binici_idle else None,
+                                   "binici_oturus_pozu": binici_pozu.name if binici_pozu else None,
                                    "zaman_kaydirma": kay, "suvari": True, "tasiyici": tas.name})
     toz_y = yayici("toynak_tozu_yayici", (11, 9), lider, (0, -3.5, 0.05))
     t = FIZ["toz"]
