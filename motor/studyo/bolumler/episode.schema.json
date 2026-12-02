@@ -291,12 +291,7 @@
               "action": {
                 "type": "string"
               },
-              "template": {
-                "enum": [
-                  "title",
-                  "map",
-                  "lower_third"
-                ]
+              "template": {\n                "enum": [\n                  "title"\n                ]
               }
             },
             "oneOf": [
