@@ -1,0 +1,156 @@
+name: Cinematic History 10s prototype
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - "motor/godot/sahneler/sinematik_prototip.gd"
+      - "motor/godot/sahneler/sinematik_prototip.tscn"
+      - "motor/godot/sahneler/donatici.gd"
+      - "motor/godot/varlik/faz3/**"
+      - "motor/studyo/ambiyans/ambiyans_savas_ugultu.wav"
+      - "motor/studyo/sfx_kutuphanesi/impact_braam_show_title.wav"
+      - ".github/workflows/sinematik-prototip.yml"
+  push:
+    branches: [feat/cinematic-history-prototype]
+    paths:
+      - "motor/godot/sahneler/sinematik_prototip.gd"
+      - "motor/godot/sahneler/sinematik_prototip.tscn"
+      - "motor/godot/sahneler/donatici.gd"
+      - "motor/godot/varlik/faz3/**"
+      - "motor/studyo/ambiyans/ambiyans_savas_ugultu.wav"
+      - "motor/studyo/sfx_kutuphanesi/impact_braam_show_title.wav"
+      - ".github/workflows/sinematik-prototip.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  GODOT: /tmp/godot/Godot_v4.7.2-stable_linux.x86_64
+
+jobs:
+  cinematic-preview:
+    name: 10s cinematic render (CPU)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - name: Godot ve üretim ortamı
+        uses: ./.github/actions/motor-ortami
+        with:
+          godot: "true"
+          varlik: hayir
+      - name: Dikey test çözünürlüğü
+        run: |
+          set -euo pipefail
+          # Yalnız CI çalışma kopyasını 720x1280 render et; depo project.godot dosyası değişmez.
+          sed -i \
+            -e 's/viewport_width=1080/viewport_width=720/' \
+            -e 's/viewport_height=1920/viewport_height=1280/' \
+            motor/godot/project.godot
+          "$GODOT" --path motor/godot --headless --import > /tmp/godot-import.log 2>&1 || {
+            tail -80 /tmp/godot-import.log
+            exit 1
+          }
+          tail -8 /tmp/godot-import.log
+      - name: 10 saniyelik sinematik sahneyi render et
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/cinematic
+          xvfb-run -a -s "-screen 0 1280x1600x24" "$GODOT" \
+            --path motor/godot \
+            --rendering-driver opengl3 \
+            res://sahneler/sinematik_prototip.tscn \
+            --write-movie /tmp/cinematic/sahne.avi \
+            --fixed-fps 24 \
+            --quit-after 240 > /tmp/cinematic/godot-render.log 2>&1 || {
+              tail -100 /tmp/cinematic/godot-render.log
+              exit 1
+            }
+          if grep -Eq "SCRIPT ERROR|Failed to load script|ERROR:" /tmp/cinematic/godot-render.log; then
+            tail -100 /tmp/cinematic/godot-render.log
+            exit 1
+          fi
+          test -s /tmp/cinematic/sahne.avi
+          ffprobe -v error -select_streams v:0 -count_frames \
+            -show_entries stream=width,height,nb_read_frames -of json /tmp/cinematic/sahne.avi > /tmp/cinematic/avi.json
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          s = json.loads(Path("/tmp/cinematic/avi.json").read_text())["streams"][0]
+          assert (s["width"], s["height"]) == (720, 1280), s
+          assert int(s["nb_read_frames"]) == 240, s
+          PY
+      - name: Ses ve final MP4
+        run: |
+          set -euo pipefail
+          ffmpeg -y -loglevel error \
+            -i /tmp/cinematic/sahne.avi \
+            -stream_loop -1 -i motor/studyo/ambiyans/ambiyans_savas_ugultu.wav \
+            -i motor/studyo/sfx_kutuphanesi/impact_braam_show_title.wav \
+            -filter_complex \
+            "[1:a]volume=0.27,atrim=duration=10,afade=t=in:st=0:d=1.0,afade=t=out:st=8.8:d=1.2[amb]; \
+             [2:a]volume=0.62,adelay=7700|7700,atrim=duration=2.3[hit]; \
+             [amb][hit]amix=inputs=2:duration=first:dropout_transition=0,alimiter=limit=0.94[a]" \
+            -map 0:v -map "[a]" \
+            -vf "scale=1080:1920:flags=lanczos,format=yuv420p" \
+            -r 24 -c:v libx264 -preset veryfast -crf 19 \
+            -c:a aac -b:a 160k -shortest \
+            /tmp/cinematic/tarih-cinematic-10s.mp4
+          ffprobe -v error -select_streams v:0 -count_frames \
+            -show_entries stream=width,height,r_frame_rate,nb_read_frames \
+            -of json /tmp/cinematic/tarih-cinematic-10s.mp4 \
+            > /tmp/cinematic/rapor.json
+          python3 - <<'PY'
+          import cv2
+          import json
+          import numpy as np
+          from pathlib import Path
+          rapor = json.loads(Path("/tmp/cinematic/rapor.json").read_text())
+          s = rapor["streams"][0]
+          assert (s["width"], s["height"]) == (1080, 1920), s
+          assert s["r_frame_rate"] == "24/1", s
+          assert int(s["nb_read_frames"]) == 240, s
+          cap = cv2.VideoCapture("/tmp/cinematic/tarih-cinematic-10s.mp4")
+          samples = []
+          for sec in (1.2, 4.4, 6.8, 9.2):
+              cap.set(cv2.CAP_PROP_POS_MSEC, sec * 1000)
+              ok, frame = cap.read()
+              assert ok and frame is not None, f"frame missing at {sec}s"
+              samples.append(frame)
+          cap.release()
+          stats = []
+          for i, frame in enumerate(samples):
+              std = float(frame.std())
+              mean = float(frame.mean())
+              stats.append({"sample": i, "mean": round(mean, 2), "std": round(std, 2)})
+              assert std > 12.0, f"blank/flat frame at sample {i}: {stats[-1]}"
+          assert max(x["mean"] for x in stats) - min(x["mean"] for x in stats) > 1.0, stats
+          print("CINEMATIC_PREVIEW_OK", s, stats)
+          PY
+          ffprobe -v error -select_streams a:0 -show_entries stream=codec_name,sample_rate,channels -of json /tmp/cinematic/tarih-cinematic-10s.mp4 > /tmp/cinematic/ses_raporu.json
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          streams = json.loads(Path("/tmp/cinematic/ses_raporu.json").read_text()).get("streams", [])
+          assert streams, "MP4 içinde ses kanalı yok"
+          assert streams[0].get("codec_name") == "aac", streams
+          assert int(streams[0].get("sample_rate", 0)) >= 44100, streams
+          print("AUDIO_PREVIEW_OK", streams[0])
+          PY
+          ffmpeg -y -loglevel error -ss 1.2 -i /tmp/cinematic/tarih-cinematic-10s.mp4 -frames:v 1 /tmp/cinematic/kare_01.png
+          ffmpeg -y -loglevel error -ss 4.4 -i /tmp/cinematic/tarih-cinematic-10s.mp4 -frames:v 1 /tmp/cinematic/kare_02.png
+          ffmpeg -y -loglevel error -ss 6.8 -i /tmp/cinematic/tarih-cinematic-10s.mp4 -frames:v 1 /tmp/cinematic/kare_03.png
+          ffmpeg -y -loglevel error -ss 9.2 -i /tmp/cinematic/tarih-cinematic-10s.mp4 -frames:v 1 /tmp/cinematic/kare_04.png
+          ffmpeg -y -loglevel error -i /tmp/cinematic/kare_01.png -i /tmp/cinematic/kare_02.png -i /tmp/cinematic/kare_03.png -i /tmp/cinematic/kare_04.png -filter_complex "xstack=inputs=4:layout=0_0|1080_0|0_1920|1080_1920,scale=1080:1920" -frames:v 1 /tmp/cinematic/kontak_kare.png
+      - uses: actions/upload-artifact@v4
+        with:
+          name: cinematic-history-10s-prototype
+          path: |
+            /tmp/cinematic/tarih-cinematic-10s.mp4
+            /tmp/cinematic/rapor.json
+            /tmp/cinematic/ses_raporu.json
+            /tmp/cinematic/kontak_kare.png
+            /tmp/cinematic/kare_*.png
+          retention-days: 14
