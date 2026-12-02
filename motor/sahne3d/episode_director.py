@@ -82,7 +82,16 @@ def build_plan(episode: dict[str, Any], profile: str = "final", library: Path | 
             blockers.append(f"{shot_id}: undeclared assets: {', '.join(missing_refs)}")
         if unavailable:
             blockers.append(f"{shot_id}: required historical assets unavailable: {', '.join(unavailable)}")
-        route = _route(shot, episode)
+        explicit = shot.get("engine")
+        if explicit:
+            if explicit.get("kind") == "editorial" and explicit.get("template") == "title":
+                route = None
+            elif explicit.get("kind") == "3d":
+                route = (str(explicit.get("set", "")), str(explicit.get("action", "")))
+            else:
+                route = ("__unsupported__", str(explicit.get("template", explicit.get("kind", "unknown"))))
+        else:
+            route = _route(shot, episode)
         job = {"shot_id": shot_id, "start_seconds": round(elapsed, 3),
                "duration_seconds": duration, "shot_type": shot.get("shot_type"),
                "description": shot.get("description", ""),
