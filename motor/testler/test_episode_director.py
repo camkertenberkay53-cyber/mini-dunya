@@ -118,3 +118,15 @@ def test_asset_selection_requires_named_locomotion_and_idle_clips():
         "animasyonlar": ["AnimalArmature|Idle", "AnimalArmature|Gallop"]
     }, "at")
     assert not hareket_klibi_uygun({"animasyonlar": []}, "at")
+
+
+def test_asset_preflight_rejects_unusable_human_and_horse_clips():
+    from motor.sahne3d.varlik_deposu import varlik_denetle
+
+    human = {"id": "human-no-actions", "kategori": "karakterler", "dosya": "human.glb",
+             "iskelet": True, "animasyonlar": ["Armature|mixamo.com|Layer0"],
+             "kaynak_turu": "modelleme"}
+    horse = {"id": "horse-no-gallop", "kategori": "hayvanlar", "dosya": "horse.glb",
+             "iskelet": True, "animasyonlar": ["Horse|Idle"], "kaynak_turu": "modelleme"}
+    assert any("Walk/Run and Idle/Stand" in x for x in varlik_denetle(human))
+    assert any("Gallop/Run" in x for x in varlik_denetle(horse))
