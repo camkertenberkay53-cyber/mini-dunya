@@ -69,10 +69,7 @@ on:
 permissions:
   contents: read
 
-# Faz-71: global kilit — haftalık bütçe defteri tek havuz; iki koşu aynı anda harcayıp limiti aşamaz (dal fark etmez)
-concurrency:
-  group: mini-dunya-haftalik-butce
-  cancel-in-progress: false
+# Üretim işleri bağımsız çalışabilir; haftalık bütçe/concurrency kilidi yoktur.
 
 env:
   GODOT: /tmp/godot/Godot_v4.7.2-stable_linux.x86_64
@@ -82,8 +79,7 @@ env:
   MPFB_COMMIT: 650c5c53bd6989a8ac264f31fa1d11d4a0c7bd8a
   IS: /tmp/otonom_is
   CIKTI: /tmp/otonom_cikti
-  BUTCE_DEFTERI: /tmp/butce/butce_defteri.json   # Faz-71: haftalık bütçe defteri (Actions Cache, hafta anahtarlı)
-  MINI_DUNYA_WEEKLY_BUDGET_TL: ${{ vars.MINI_DUNYA_WEEKLY_BUDGET_TL || '300' }}
+  # Haftalık harcama sınırı yoktur. Gerçek maliyet, her koşunun maliyet_fisi.json dosyasında tutulur.
   DOGRULAMA: ${{ github.event_name == 'push' }}
   # Faz-65: gerçek üretimde doğal Türkçe sinirsel ses (Edge, tr-TR-AhmetNeural; anahtarsız, ücretsiz); ağ/paket hatasında
   # seslendirme otomatik olarak yerel Piper'a düşer. Push doğrulaması (Gemini'siz fikstür) çevrimdışı Piper'la kalır.
