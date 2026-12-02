@@ -48,3 +48,25 @@ def test_hit_reaction_is_only_selected_when_a_real_hit_clip_exists():
     names = ["Idle", "Walk", "Death", "HitReact"]
     assert animasyon_adi_sec(names, ("hit", "damage", "stagger", "react"), kati=True) == "HitReact"
     assert animasyon_adi_sec(["Idle", "Walk", "Death"], ("hit", "damage", "stagger", "react"), kati=True) is None
+
+def test_shape_key_channel_never_receives_armature_hit_reaction():
+    """Shape-key animation must not reuse the armature-only hit reaction clip."""
+    import ast
+    from pathlib import Path
+
+    source = Path(__file__).parents[1] / "sahne3d" / "blender_sahne.py"
+    tree = ast.parse(source.read_text(encoding="utf-8"))
+    kalabalik = next(
+        node for node in tree.body
+        if isinstance(node, ast.FunctionDef) and node.name == "kalabalik_kur"
+    )
+    shape_key_calls = []
+    for node in ast.walk(kalabalik):
+        if not isinstance(node, ast.Call) or not isinstance(node.func, ast.Name) or node.func.id != "nla_ata":
+            continue
+        if node.args and isinstance(node.args[0], ast.Attribute) and node.args[0].attr == "shape_keys":
+            shape_key_calls.append(node)
+    assert shape_key_calls, "shape-key NLA call not found"
+    for call in shape_key_calls:
+        tepki = next((kw.value for kw in call.keywords if kw.arg == "tepki"), None)
+        assert isinstance(tepki, ast.Constant) and tepki.value is None
