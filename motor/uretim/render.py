@@ -438,7 +438,8 @@ def _karma(is_: dict) -> str:
 def _harita_render(plan: dict, c: dict, onbellek: bool) -> dict:
     """Taktik harita çekimi (CPU, PIL + ffmpeg); 3D çekimlerle aynı sonuç sözlüğü (kurgu ayrım yapmaz)."""
     from motor.uretim import harita
-    h = hashlib.sha256(json.dumps([c, plan["fps"], plan["cozunurluk"]], sort_keys=True, ensure_ascii=False).encode())
+    tema = (os.environ.get("HARITA_TEMA") or "stratejik").strip().lower()
+    h = hashlib.sha256(json.dumps([c, plan["fps"], plan["cozunurluk"], tema], sort_keys=True, ensure_ascii=False).encode())
     h.update(Path(harita.__file__).read_bytes())
     karma = h.hexdigest()[:16]
     klasor = KOK / plan["konu"] / f"{c['id']}_{karma}"
@@ -449,7 +450,7 @@ def _harita_render(plan: dict, c: dict, onbellek: bool) -> dict:
     klasor.mkdir(parents=True)
     t0 = time.time()
     r = harita.render(c["harita"]["veri"], c["harita"].get("evreler") or c["harita"]["evre"], c["sure_sn"], mp4, plan["fps"], tuple(plan["cozunurluk"]),
-                      c.get("metin_katmani"), renk_profili_ffmpeg("harita"))
+                      c.get("metin_katmani"), renk_profili_ffmpeg("harita"), tema=tema)
     sn = time.time() - t0
     sonuc = {"durum": "TAMAM", "konu": plan["konu"], "cekim": c["id"], "karma": karma, "video": str(mp4),
              "tarih": time.strftime("%Y-%m-%d %H:%M"),
