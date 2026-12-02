@@ -31,6 +31,10 @@ def validate(path):
     if not data.get("shots"):
         fail(path, "at least one shot is required")
     assets = {a.get("id"): a for a in data.get("assets", [])}
+    for faction in data.get("factions", []):
+        for asset_id in faction.get("unit_asset_ids", []):
+            if asset_id not in assets:
+                fail(path, f"faction {faction.get('id')} references undeclared asset {asset_id}")
     for shot in data.get("shots", []):
         for asset_id in shot.get("required_asset_ids", []):
             if asset_id not in assets:
@@ -43,6 +47,10 @@ def validate(path):
             rel = ref.split("#", 1)[0].replace("res://", "")
             if not (ROOT / "motor/godot" / rel).exists() and rel != "varlik/faz3/takimlar.json":
                 fail(path, f"verified project asset path does not exist: {ref}")
+    for cue in data.get("audio_cues", []):
+        ref = cue.get("reference")
+        if cue.get("status") == "verified" and ref and not (ROOT / ref).exists():
+            fail(path, f"verified audio file does not exist: {ref}")
     total = sum(float(s.get("duration_seconds", 0)) for s in data.get("shots", []))
     target = float(fmt.get("duration_seconds", 0))
     if target and abs(total - target) > max(0.25, target * 0.03):
