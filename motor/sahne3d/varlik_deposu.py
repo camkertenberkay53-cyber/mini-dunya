@@ -219,6 +219,18 @@ def varlik_denetle(v: dict, kok: Path | None = None, dosya_kontrol: bool = False
     if rol in HAREKETLI_ROLLER and v.get("iskelet") is False and not v.get("animasyonlar") \
             and not (rol == "at" and v.get("oto_rig")):
         h.append(f"{i}: {rol} hareketsiz (iskelet/rig, animasyon ya da at için oto_rig yok)")
+    if rol == "insan":
+        clips = [str(x).casefold().replace("_", "").replace(" ", "")
+                 for x in (v.get("animasyonlar") or [])]
+        yuruyus = any(x.split("|")[-1].startswith(("walk", "run", "march")) for x in clips)
+        idle = any(x.split("|")[-1].startswith(("idle", "stand")) for x in clips)
+        if not (yuruyus and idle):
+            h.append(f"{i}: insan modeli sahne için adlandırılmış Walk/Run ve Idle/Stand kliplerine sahip değil")
+    elif rol == "at" and not v.get("oto_rig"):
+        clips = [str(x).casefold().replace("_", "").replace(" ", "")
+                 for x in (v.get("animasyonlar") or [])]
+        if not any(x.split("|")[-1].startswith(("gallop", "run", "horse")) for x in clips):
+            h.append(f"{i}: at modeli sahne için adlandırılmış Gallop/Run klibine sahip değil")
     if final and v.get("stilize"):
         h.append(f"{i}: stilize/low-poly varlık final render'da kullanılamaz (gerçekçi model ekleyin)")
     if kat == "dokular_pbr":

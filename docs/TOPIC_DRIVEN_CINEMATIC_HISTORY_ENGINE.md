@@ -1,7 +1,7 @@
 # Topic-driven cinematic history production engine
 
 
-> CI notu: Savaş hareketi regresyonları hem pull request hem de `feat/cinematic-history-prototype` push olaylarında çalıştırılır. Süvari kırılma sonrası hız eğrisi `suvari_hucum_mesafesi` ile test edilir.
+> CI notu: Bölüm paketi ve savaş hareketi regresyonları pull request, `main` ve `feat/cinematic-history-prototype` push olaylarında çalıştırılır. Süvari kırılma sonrası hız eğrisi `suvari_hucum_mesafesi` ile test edilir.
 ## Architectural decision
 
 Use the existing **Faz-76B Blender scene director** as the visual engine. Do not build a parallel Godot cinematic renderer. Godot Compatibility is deliberately disabled for this production path because the GPU-less OpenGL renderer cannot provide the volumetric lighting, contact shadows and post-processing expected from the target look.
@@ -72,6 +72,10 @@ A topic is publishable only when all of these are true:
 - all clips have consistent frame size, frame rate, colour pipeline and timeline duration;
 - narration/music/SFX/subtitles are mixed and checked;
 - final video is watched from beginning to end and visually reviewed.
+
+## Sahne öncesi animasyon uyumluluğu
+
+Rig bilgisinin tek başına yeterli olduğu varsayılmaz. Açık arazi piyadesi için adlandırılmış Walk/Run/March ve Idle/Stand klipleri; atlı hücumu için Gallop/Run/Horse kliplerinden en az biri gerekir. Bu klipleri taşımayan model, setin genel rol kontrolünü geçse bile varlık deposunun ön denetiminde reddedilir. Önizleme seçiminde yalnızca sahne yönetmeninin gerçekten çağırdığı kliplere sahip modeller kullanılır; final profili ayrıca stilize modelleri dışarıda bırakır. Böylece animasyonsuz gerçekçi bir modelin animasyonlu vekilin önüne geçip render'ı çalışma anında düşürmesi engellenir.
 
 ## Current known blockers
 

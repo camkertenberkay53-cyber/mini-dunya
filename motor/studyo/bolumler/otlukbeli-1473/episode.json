@@ -14,7 +14,7 @@
     "duration_seconds": 10
   },
   "style": {
-    "visual_language": "Tarihî gerçekçi sinematik savaş canlandırması",
+    "visual_language": "Teknik boru hattı önizlemesi; stilize Quaternius vekil modeller. Tarihî final kalite iddiası taşımaz.",
     "palette": [
       "toprak kahvesi",
       "bozkır yeşili",
@@ -60,16 +60,16 @@
     {
       "id": "osm_yeniceri_kilic",
       "kind": "character",
-      "status": "verified",
-      "reference": "res://varlik/faz3/takimlar.json#osm_yeniceri_kilic",
-      "notes": "Mevcut takım kataloğunda tanımlı."
+      "status": "limited",
+      "reference": "assets/3d_library/karakterler/koylu_asker_quaternius.glb",
+      "notes": "Yalnız teknik önizleme vekili; Quaternius stilize köylü modeli 15. yy Osmanlı yeniçeri tarihî doğruluğu sağlamaz. Final çekimde doğrulanmış dönem modeli gerekir."
     },
     {
       "id": "akk_zirhli_mizrak",
       "kind": "character",
-      "status": "verified",
-      "reference": "res://varlik/faz3/takimlar.json#akk_zirhli_mizrak",
-      "notes": "Mevcut takım kataloğunda tanımlı."
+      "status": "limited",
+      "reference": "assets/3d_library/karakterler/sovalye_quaternius.glb",
+      "notes": "Yalnız teknik önizleme vekili; stilize şövalye modeli Akkoyunlu zırhlı piyadesi olarak tarihî doğrulanmış değildir."
     },
     {
       "id": "mounted_cavalry",
@@ -98,12 +98,9 @@
       "id": "s01",
       "duration_seconds": 3,
       "shot_type": "establishing",
-      "description": "İki ordunun yüksek plato üzerindeki konumunu aynı geniş kadrajda göster.",
-      "required_asset_ids": [
-        "osm_yeniceri_kilic",
-        "akk_zirhli_mizrak"
-      ],
-      "fallback": "Karakter varlıkları eksikse birlik siluetleri ve harita planı kullan.",
+      "description": "Bozkır platosunda iki ordunun karşılıklı konumunu, yalnız teknik önizleme için stilize vekil birliklerle geniş planda göster.",
+      "required_asset_ids": [],
+      "fallback": "Final üretimde tarihî doğrulanmış Osmanlı ve Akkoyunlu birlik modelleri gerekir.",
       "engine": {
         "kind": "3d",
         "set": "acik_arazi",
@@ -114,34 +111,26 @@
       "id": "s02",
       "duration_seconds": 2.8,
       "shot_type": "tracking",
-      "description": "İki piyade hattının karşılıklı ilerleyişini yandan takip et.",
-      "required_asset_ids": [
-        "osm_yeniceri_kilic",
-        "akk_zirhli_mizrak",
-        "akkoyunlu_cavalry"
-      ],
-      "fallback": "Hareket animasyonu yoksa yavaş kamera kaydırması ve uzak plan kullan.",
+      "description": "İki piyade hattının karşılıklı ilerleyişini yandan takip et; bu çekim yalnız hareket ve kamera boru hattı önizlemesidir.",
+      "required_asset_ids": [],
+      "fallback": "Final üretimde dönem doğrulanmış zırh, silah ve birlik modelleri gerekir.",
       "engine": {
         "kind": "3d",
         "set": "acik_arazi",
-        "action": "kosan_suvari"
+        "action": "yuruyen_ordu"
       }
     },
     {
       "id": "s03",
       "duration_seconds": 2.35,
       "shot_type": "medium",
-      "description": "Osmanlı bronz toplarının ateşlenmesi, dumanın vadiye yayılması ve süvari hücumunun duraksaması",
-      "required_asset_ids": [
-        "osm_yeniceri_kilic",
-        "akk_zirhli_mizrak",
-        "ottoman_cannon"
-      ],
-      "fallback": "Saldırı animasyonu yoksa silah teması göstermeden gerilim planına dön.",
+      "description": "Süvari hücumunun piyade hattıyla karşılaşmasını geniş aksiyon planında göster; topçu ateşi bu teknik önizlemenin kapsamında değildir.",
+      "required_asset_ids": [],
+      "fallback": "Topçu ateşi ve bronz top yakın planı, ilgili tarihî varlık ve sahne aksiyonu doğrulanana kadar kullanılmaz.",
       "engine": {
         "kind": "3d",
         "set": "acik_arazi",
-        "action": "top_atisi"
+        "action": "kosan_suvari"
       }
     },
     {
@@ -168,7 +157,8 @@
       "id": "title_impact",
       "kind": "impact",
       "reference": "motor/studyo/sfx_kutuphanesi/impact_braam_show_title.wav",
-      "status": "verified"
+      "status": "verified",
+      "at_seconds": 8.25
     }
   ],
   "titles": [
