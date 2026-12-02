@@ -60,7 +60,7 @@ ARA = {"surum": 1, "konu": "t", "kaynaklar": [{"id": "K1", "baslik": "x", "url":
 # ================================================================== format seçimi
 
 def test_format_secimi_profiller():
-    assert uretim_hatti.format_profili({"format": "uzun"}) == ("uzun", {"cozunurluk": [1920, 1080], "fps": 24, "altyazi": "srt", "hedef_sure_sn": [840, 1200]})  # Faz-77
+    assert uretim_hatti.format_profili({"format": "uzun"}) == ("uzun", {"cozunurluk": [1920, 1080], "fps": 24, "altyazi": "srt", "hedef_sure_sn": [900, 1200]})  # Faz-77
     assert uretim_hatti.format_profili({"format": "shorts"})[1]["cozunurluk"] == [1080, 1920]
     assert uretim_hatti.format_profili({})[0] == "shorts" and uretim_hatti.format_profili({"format": "x"})[0] == "shorts"
 
