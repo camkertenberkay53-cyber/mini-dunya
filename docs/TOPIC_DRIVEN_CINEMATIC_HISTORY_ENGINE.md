@@ -116,3 +116,6 @@ Açık arazi piyade hattında artık yalnızca taşıyıcı kök geri tepmesi yo
 ### Çarpışma karesinde tepki senkronu
 
 Piyade yürüyüş şeridi artık çarpışma karesinden bir kare önce (kir - 1) biter; Hit/Damage/Stagger/React şeridi doğrudan çarpışma karesinde (kir) başlar. Taşıyıcı kökün geri tepme eğrisi de aynı kir karesinde başladığından görsel tepki ile konum tepkisi arasında önceki üç karelik gecikme kaldırılmıştır. Bu zamanlama kaynak kodu AST regresyon testiyle korunur; Blender NLA değerlendirmesi ve render çıktısı ayrıca doğrulanmalıdır.
+
+
+Süvari hareketi: kırılma karesinden sonra taşıyıcı 0,3 saniyelik yumuşak frenleme ile hücum hızından çıkış hızına iner; konum eğrisinin hızı iki sınırda da süreklidir. Saf Python regresyon testleri bu sürekliliği ve Blender sahnesinin yardımcıyı kullandığını doğrular.
