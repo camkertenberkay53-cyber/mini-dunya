@@ -73,6 +73,10 @@ A topic is publishable only when all of these are true:
 - narration/music/SFX/subtitles are mixed and checked;
 - final video is watched from beginning to end and visually reviewed.
 
+## Otlukbeli package status
+
+The checked-in `otlukbeli-1473/episode.json` is a 10-second technical prototype, not a publishable episode. Its Ottoman/Akkoyunlu infantry references point to the Godot team catalogue and are not Blender-library assets; they must remain unverified for this render path. The package also requests `acik_arazi/top_atisi`, which is not an implemented director capability. The package is intentionally blocked until real Blender-ready, period-reviewed assets are imported and the land-artillery action is implemented and tested. Do not relabel this demo as a successful final render.
+
 ## Current known blockers
 
 - The repository's 15th-century Ottoman/Akkoyunlu Godot team catalog is not the same as the photorealistic Blender asset library. It must not be treated as a final-ready historical character pack.
