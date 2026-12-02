@@ -7,11 +7,11 @@ Korunan plan_denetim.py ve çekim planı DEĞİŞMEZ: yönlendirme planın yanı
 * mod(): 'final' GPU + Blender varken (MINI_DUNYA_SAHNE3D=final|otomatik); Faz-77: GPU yok ama Blender var →
   'onizleme' (3D çekimler cpu_onizleme profiliyle, plan çözünürlüğüne ölçekli; rapor "yayın kalitesi değil" der);
   Blender yok ya da test ortamı → 'kapali' (mevcut hızlı akış).
-* yonlendirme_plani(plan, senaryo, konu): çekim başına set/aksiyon/tohum; atmosfer profili video başına bir kez
-  (senaryodaki iklim/yer ipucu → profil; yoksa tohum) — aynı videoda tutarlı, videolar arasında çeşitli.
-* render_et(plan_yolu, plan, cekim): mod 'final' ve çekim yönlendirilmişse sahne yönetmeniyle final render
-  (plan çözünürlüğü/fps'i ile) yapar ve render.render sözleşmesinde sonuç döndürür; hata = HATA (sessiz geri düşüş YOK).
-  Mod kapalıysa ya da çekim yönlendirilmemişse None → render.render eski yoldan devam eder."""
+* yonlendirme_plani(plan, senaryo, konu): çekim başına set/aksiyon/tohum; atmosfer profili video başına bir kez.
+* Eksik 3D set varlığı: yalnız geçerli 2.5D kaynak görseli olan çekimde, setin zorunlu varlığı yoksa 3D yönlendirme atlanır;
+  atlama nedeni rapora yazılır ve mevcut 2.5D çekim devam eder. Gerçek 3D çekimlerde sessiz geri düşüş yoktur.
+* render_et(plan_yolu, plan, cekim): mod 'final'/'onizleme' ve çekim yönlendirilmişse sahne yönetmeniyle render yapar;
+  Mod kapalıysa ya da çekim yönlendirilmemişse None → render.render mevcut harita/2.5D akışına devam eder."""
 from __future__ import annotations
 
 import importlib.util
@@ -140,6 +140,12 @@ def _metinler(senaryo: dict | None) -> dict:
     return {c["id"]: c.get("metin", "") for c in (senaryo or {}).get("cumleler", [])}
 
 
+def _gorsel25d_yedegi_acik() -> bool:
+    """2.5D görsel hattı kapalıysa, eksik 3D setini atlama: başka bir görsel yoluna dönüşemez."""
+    from motor.uretim import veri
+    return bool(veri.kural("gorsel").get("gorsel25d", {}).get("acik", False))
+
+
 def yonlendirme_plani(plan: dict, senaryo: dict | None = None, konu: dict | None = None,
                       tohum: int | None = None, gecmis: list | tuple = ()) -> dict:
     from motor.sahne3d import cesitlilik
@@ -154,6 +160,9 @@ def yonlendirme_plani(plan: dict, senaryo: dict | None = None, konu: dict | None
     izinli = {s: [a for a in (v.get("aksiyonlar") or []) if a in tanimli] for s, v in ky["setler"].items()}
     sayac: dict = {}
     out, atlanan = {}, []
+    varlik_hazirligi: dict[str, dict] = {}
+    # Testlerde yönlendirme saf/deterministik kalır; gerçek üretimde mevcut depo kontrol edilir.
+    varlik_kontrolu = not _pytest() and _gorsel25d_yedegi_acik()
     for i, c in enumerate(plan.get("cekimler", [])):
         if c.get("tur") not in UYGUN_TURLER:
             atlanan.append({"cekim": c.get("id"), "neden": f"tür {c.get('tur')}"})
@@ -164,7 +173,22 @@ def yonlendirme_plani(plan: dict, senaryo: dict | None = None, konu: dict | None
         if s is None:
             atlanan.append({"cekim": c.get("id"), "neden": "savaş/kuşatma/saray sahnesi değil"})
             continue
-        # Faz-77: aynı set tekrar ettikçe setin izinli aksiyonları sırayla (zamanlama/kamera ritmi değişir) ve
+        # 2.5D kaynak zaten hazırsa, zorunlu 3D modeli olmayan seti zorlamayız:
+        # mevcut AI görselinden 2.5D hareket üretimi devam eder; tarih dışı/ilkel model uydurulmaz.
+        g25 = c.get("gorsel25d") or {}
+        if varlik_kontrolu and c.get("tur") == "gorsel25d" and g25.get("gorsel_id"):
+            if s not in varlik_hazirligi:
+                from motor.sahne3d import varlik_deposu as vd
+                varlik_hazirligi[s] = vd.set_hazir_mi(s)
+            hazirlik = varlik_hazirligi[s]
+            if not hazirlik.get("hazir"):
+                eksik = ", ".join(hazirlik.get("eksik") or ["bilinmeyen zorunlu varlık"])
+                atlanan.append({
+                    "cekim": c.get("id"),
+                    "neden": f"3D seti '{s}' atlandı; zorunlu varlık eksik: {eksik}; mevcut 2.5D görseli kullanılacak",
+                })
+                continue
+        # Faz-77: aynı set tekrar ettikçe setin zamanlaması tanımlı aksiyonları sırayla kullanılır; çekim tohumu farklıdır.
         # her çekimin kendi tohumu (kalabalık/sancak/renk varyasyonu) — aynı sahnenin birebir tekrarı yok
         n = sayac.get(s, 0)
         sayac[s] = n + 1
@@ -194,7 +218,7 @@ def yaz(klasor: Path, plan: dict, senaryo: dict | None, konu: dict | None) -> di
     y["mod"] = mod()
     (Path(klasor) / DOSYA).write_text(json.dumps(y, ensure_ascii=False, indent=1))
     return {"mod": y["mod"]["mod"], "neden": y["mod"]["neden"], "atmosfer": y["atmosfer"],
-            "yonlendirilen": sorted(y["cekimler"]), "set_sayilari": {
+            "yonlendirilen": sorted(y["cekimler"]), "atlanan": y["atlanan"], "set_sayilari": {
                 s: sum(1 for v in y["cekimler"].values() if v["set"] == s) for s in SET_ANAHTARLARI}}
 
 
