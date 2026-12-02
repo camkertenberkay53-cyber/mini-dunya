@@ -20,10 +20,10 @@ DEFAULT_LIBRARY = ROOT / "assets" / "3d_library"
 # Explicit, conservative mappings to capabilities already implemented by the director.
 # Unsupported shot types (map/title) are handled by the editorial layer, not faked as 3D.
 RULES = (
-    (("deniz", "gemi", "donanma", "çıkarma", "cikarma", "filo", "liman"), "deniz_savasi", "gemi_seferi"),
-    (("kuşatma", "kusatma", "kale", "sur", "mancınık", "mancinik", "topçu", "topcu"), "kale_surlari", "mancinik_atisi"),
-    (("taht", "saray", "divan", "hükümdar", "hukumdar", "taç", "tac"), "saray_salonu", "yuruyus"),
-    (("süvari", "suvari", "atlı", "atli", "hücum", "hucum", "akın", "akin"), "acik_arazi", "kosan_suvari"),
+    (("deniz", "gemi", "donanma", "çıkarma", "cikarma", "filo", "liman", "sea", "ship", "fleet", "landing", "harbor"), "deniz_savasi", "gemi_seferi"),
+    (("kuşatma", "kusatma", "kale", "sur", "mancınık", "mancinik", "topçu", "topcu", "siege", "castle", "wall", "catapult", "cannon"), "kale_surlari", "mancinik_atisi"),
+    (("taht", "saray", "divan", "hükümdar", "hukumdar", "taç", "tac", "palace", "throne", "ruler", "court"), "saray_salonu", "yuruyus"),
+    (("süvari", "suvari", "atlı", "atli", "hücum", "hucum", "akın", "akin", "cavalry", "charge", "mounted"), "acik_arazi", "kosan_suvari"),
 )
 SHOT_OVERRIDES = {
     "aerial": ("acik_arazi", "yuruyen_ordu"),
