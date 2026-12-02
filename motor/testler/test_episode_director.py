@@ -146,3 +146,16 @@ def test_registered_otlukbeli_preview_models_have_required_named_clips():
     assert hareket_klibi_uygun(horse, "at")
     assert not hareket_klibi_uygun(by_id["karakterler-sovalye_zirhli"], "insan")
     assert not hareket_klibi_uygun(by_id["hayvanlar-at_gercekci"], "at")
+
+
+def test_asset_preflight_accepts_models_with_required_scene_clips():
+    from motor.sahne3d.varlik_deposu import varlik_denetle
+
+    human = {"id": "human-ready", "kategori": "karakterler", "dosya": "human.glb",
+             "iskelet": True, "animasyonlar": ["HumanArmature|Idle", "HumanArmature|Walking"],
+             "kaynak_turu": "modelleme"}
+    horse = {"id": "horse-ready", "kategori": "hayvanlar", "dosya": "horse.glb",
+             "iskelet": True, "animasyonlar": ["AnimalArmature|Idle", "AnimalArmature|Gallop"],
+             "kaynak_turu": "modelleme"}
+    assert varlik_denetle(human) == []
+    assert varlik_denetle(horse) == []
