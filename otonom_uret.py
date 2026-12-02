@@ -3185,7 +3185,7 @@ def tek_komut_uret(konu: str, mod: str, is_kok: Path, cikti: Path, anahtar: str 
              "isler": tamamlanan, "planlama": {k: plan.get(k) for k in ("arastirma", "profil", "gemini_cagri", "model")},
              "yayinlama": "YouTube'a otomatik yükleme yapılmadı."}
     cikti.mkdir(parents=True, exist_ok=True)
-    (cikti / "otonom_uret_raporu.json").write_text(json.dumps(rapor, ensure_ascii=False, indent=1) + "\\n",
+    (cikti / "otonom_uret_raporu.json").write_text(json.dumps(rapor, ensure_ascii=False, indent=1) + "\n",
                                                     encoding="utf-8")
     return rapor
 
