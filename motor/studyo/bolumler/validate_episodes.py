@@ -87,7 +87,7 @@ def main(argv=None):
     for path in paths:
         validate(path)
     if ERRORS:
-        print("\\n".join(ERRORS))
+        print("\n".join(ERRORS))
         return 1
 
     not_ready = []
