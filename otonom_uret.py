@@ -1542,9 +1542,72 @@ def parcalara_bol(plan: dict, parca_sayisi: int) -> list[dict]:
     return parcalar
 
 
+def _sahne3d_katalogu_final() -> list[dict]:
+    """Uzun video için yalnız FINAL set QA'sından geçen Blender sahnelerinden kamera/aksiyon varyantları üret."""
+    from motor.sahne3d import yonlendirme, varlik_deposu
+    from motor.uretim import veri
+
+    kamera = veri.kural("kamera")["cekimler"]
+    # Her aksiyon için farklı ölçek ve kamera hareketleri. Birbirinden farklı planlar aynı fiziksel aksiyonu
+    # farklı an/kompozisyon olarak gösterebilir; katalog kimliği set+aksiyon+kamera ile benzersizdir.
+    varyantlar = {
+        "kosan_suvari": [("yan_takip", "orta"), ("capraz_yorunge", "uzak"),
+                         ("arkadan_uzak", "uzak"), ("drone_gecis", "uzak"), ("tele_kalabalik", "uzak")],
+        "yuruyen_ordu": [("kurulus_genis", "uzak"), ("tele_kalabalik", "uzak"),
+                         ("yuksek_genis", "uzak"), ("yan_takip", "uzak")],
+        "mancinik_atisi": [("alcak_yaklasma", "orta"), ("el_kamerasi", "orta"),
+                           ("yuksek_genis", "uzak"), ("drone_gecis", "uzak")],
+        "yuruyus": [("orta_konusma", "orta"), ("alcak_yaklasma", "orta"),
+                    ("capraz_yorunge", "orta"), ("kurulus_genis", "uzak")],
+        "gemi_seferi": [("drone_gecis", "uzak"), ("yuksek_genis", "uzak"),
+                        ("yan_takip", "uzak"), ("capraz_yorunge", "uzak")],
+    }
+    out = []
+    for set_id, bilgi in yonlendirme.katalog().items():
+        # Uydurma/placeholder modelle final üretim yok: yalnız kaynaklı, stilize olmayan ve setin final
+        # zorunlu rollerini karşılayan varlıklar mevcutsa bu sahne türü senaryoya sunulur.
+        hazir = varlik_deposu.set_hazir_mi(set_id, final=True)
+        if not hazir.get("hazir"):
+            continue
+        for aksiyon in bilgi.get("aksiyonlar") or []:
+            for kamera_id, mesafe in varyantlar.get(aksiyon, []):
+                kc = kamera.get(kamera_id)
+                if not kc or mesafe not in (kc.get("mesafeler") or []):
+                    continue
+                kimlik = f"3D-{set_id}-{aksiyon}-{kamera_id}"
+                sahne = f"{set_id}_{aksiyon}_{kamera_id}"
+                hareket = kc.get("hareket")
+                aciklama = (f"{bilgi['aciklama']}; aksiyon: {aksiyon}; "
+                            f"{kamera_id}: {kc.get('aciklama', hareket or '')}")
+                niyet = {
+                    "tur": "3d",
+                    "mesafe": mesafe,
+                    "sahne3d": {
+                        "set": set_id,
+                        "aksiyon": aksiyon,
+                        "sahne": sahne,
+                        "mekan": bilgi["aciklama"],
+                        "kamera": kamera_id,
+                        **({"hareket": hareket} if hareket else {}),
+                    },
+                }
+                out.append({"katalog": kimlik, "aciklama": aciklama, "niyet": niyet})
+    return out
+
+
 def _sablon_katalog(sablon: Path) -> list[dict]:
-    """Uzun formatta 3D yalnızca sınırlı ve DENETLENMİŞ sahnelerle: pilot senaryonun render'da kanıtlanmış 3D niyetleri.
-    Faz-66 dinamik profil: pilot senaryosu yoktur; hazırlık kapısının planlayıcıdan geçirdiği uc_boyut_katalogu.json."""
+    """Uzun format 3D kataloğu.
+
+    Blender sahne3d hattında katalog, final QA'dan geçen gerçek varlık/set kombinasyonlarından genişletilir;
+    bir 3D süre veya sahne sayısı kotası yoktur. Eski planlayıcı yalnız eski modda pilot kataloğunu kullanır.
+    """
+    try:
+        from motor.sahne3d import yonlendirme
+        if yonlendirme.plan_modu().get("mod") == "sahne3d":
+            return _sahne3d_katalogu_final()
+    except Exception as e:  # noqa: BLE001 — katalog kurulamazsa uydurma 3D sunma
+        log("3d", f"Final sahne kataloğu oluşturulamadı; 3D niyeti sunulmayacak: {type(e).__name__}: {str(e)[:160]}")
+        return []
     if not (sablon / "senaryo.json").exists():
         k = sablon / "uc_boyut_katalogu.json"
         return json.loads(k.read_text()) if k.exists() else []
