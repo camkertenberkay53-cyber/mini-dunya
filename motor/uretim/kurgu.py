@@ -382,12 +382,16 @@ def uret(klasor: Path) -> dict:
         if r["durum"] != "TAMAM":
             return {"durum": "HATA", "cekim": c["id"], "render": r}
         o = r["olculen"]
+        # Sahne3D ölçümlerinde tepe bellek değeri desteklenmeyebilir (None).
+        # Ölçülmeyen metriği uydurma 0 ile doldurma; raporda None olarak koru.
+        bellek_gb = o.get("render_tepe_bellek_gb")
         cekimler.append({"cekim": c["id"], "kare": o["kare"], "uretilen_kare": o["uretilen_kare"], "render_sn": o["render_sn"],
-                         "kare_basina_sn": o["kare_basina_sn_acilis_dahil"], "tepe_bellek_gb": o["render_tepe_bellek_gb"],
-                         "karakter": o["karakter"], "cevre": o["cevre_varligi"], "onbellekten": r.get("onbellekten", False),
+                         "kare_basina_sn": o["kare_basina_sn_acilis_dahil"], "tepe_bellek_gb": bellek_gb,
+                         "karakter": o.get("karakter"), "cevre": o.get("cevre_varligi"), "onbellekten": r.get("onbellekten", False),
                          "duvar_sn": round(time.time() - t1, 1)})
         klipler.append(r["video"])
-        print(f"ÇEKİM {c['id']}: {o['kare']} kare, {o['render_sn']} sn, {o['render_tepe_bellek_gb']} GB", flush=True)
+        bellek_metni = f"{bellek_gb} GB" if bellek_gb is not None else "ölçülmedi"
+        print(f"ÇEKİM {c['id']}: {o['kare']} kare, {o['render_sn']} sn, bellek {bellek_metni}", flush=True)
     t_render = time.time() - t0
     from motor.studyo import ai_klip   # Faz-68: planlamada üretilmiş AI video klipleri (yoksa 2.5D çekim kalır)
     klipler, ai_klipler = ai_klip.yerlestir(klasor, plan, klipler, cikti)
@@ -468,7 +472,12 @@ def uret(klasor: Path) -> dict:
             "kare_plan": sum(c["kare"] for c in cekimler),
             "kare_video": int(akis.get("nb_read_frames", 0)),
             "fps": akis.get("r_frame_rate"),
-            "tepe_bellek_gb": max(c["tepe_bellek_gb"] for c in cekimler),
+            # Yalnız ölçümü bulunan çekimler arasından tepe değer alınır.
+            # Hiçbir çekimde bellek ölçülmediyse değer None kalır.
+            "tepe_bellek_gb": max(
+                (c["tepe_bellek_gb"] for c in cekimler if c.get("tepe_bellek_gb") is not None),
+                default=None,
+            ),
             "video_mb": round(final.stat().st_size / 1e6, 2),
             **({"gorsel_efekt_sn": round(t_efekt, 1)} if sinematik else {}),
         },
