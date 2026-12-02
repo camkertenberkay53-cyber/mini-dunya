@@ -209,6 +209,8 @@ def varlik_denetle(v: dict, kok: Path | None = None, dosya_kontrol: bool = False
     kt = v.get("kaynak_turu") or "bilinmiyor"
     if kt not in KAYNAK_TURLERI:
         h.append(f"{i}: bilinmeyen kaynak türü {kt!r}")
+    if final and kt == "uretim_yedek":
+        h.append(f"{i}: final render'da Blender üretim yedeği kullanılamaz; gerçek kaynak model gerekli")
     rol = v.get("rol") or eski_rol or (rol_bul(kat, Path(v.get("dosya") or "").stem) if kat else None)
     if rol in HAREKETLI_ROLLER and aw["prosedurel_insan_at_yasak"] and kt == "prosedurel":
         h.append(f"{i}: {rol} prosedürel (Python ile çizilmiş) olamaz — harici model kullan")
