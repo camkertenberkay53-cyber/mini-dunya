@@ -134,12 +134,46 @@ def test_tekrar_yapay_uzatma_yasak():
     assert anlati.tekrar_denetle([a, {"id": "S4", "metin": "Uzun Hasan Venedik elçilerinden top ve tüfek istedi"}], k) == []
 
 
-def test_uc_d_sinirli():
+def test_uzun_belgeselde_sabit_3d_cumle_kotasi_yok():
     s = _uzun_senaryo()
-    for c in s["cumleler"][:25]:
-        c["niyet"] = {"tur": "3d", "aciklama": "x"}
+    for i, c in enumerate(s["cumleler"][:25], 1):
+        c["niyet"] = {"tur": "3d", "aciklama": f"farkli sinematik aksiyon sahnesi {i}"}
     h, o = anlati.uzun_denetle(s, _olc(s["cumleler"]))
-    assert any("3D cümle" in x for x in h) and o["tur_dagilimi"]["3d"] == 25
+    assert o["tur_dagilimi"]["3d"] == 25
+    assert not any("3D cümle" in x or "3D görüntü süresi" in x for x in h)
+
+
+def test_uzun_belgeselde_3d_goruntu_suresi_180_saniyeyi_gecebilir():
+    s = _uzun_senaryo()
+    sr = _olc(s["cumleler"])
+    for i, c in enumerate(s["cumleler"][:15], 1):
+        c["niyet"] = {"tur": "3d", "aciklama": f"farkli sinematik aksiyon sahnesi {i}"}
+        sr[c["id"]]["sure_sn"] = 22.0
+    h, o = anlati.uzun_denetle(s, sr)
+    assert o["3d_goruntu_sn"] > 180.0
+    assert not any("3D görüntü süresi" in x for x in h)
+
+
+def test_3d_katalog_ayni_aksiyonla_farkli_sahnelerde_tekrar_kullanilabilir():
+    konu = {"harita": {"evreler": []}}
+    katalog = [
+        {"katalog": "3D-suv-1", "niyet": {"tur": "3d", "eylem": "suvari_hucumu"}},
+        {"katalog": "3D-piyade-1", "niyet": {"tur": "3d", "eylem": "yuruyen_ordu"}},
+    ]
+    yanit = {"cumleler": [
+        {"metin": "Süvariler bozkırın doğu kanadından hücuma geçti", "olgusal": False, "kartlar": [],
+         "niyet": {"tur": "3d", "katalog": "3D-suv-1", "aciklama": "Geniş planda süvariler doğu kanadından hızla hücuma geçer"}},
+        {"metin": "Piyadeler merkezde kalkanlarını kaldırarak ilerledi", "olgusal": False, "kartlar": [],
+         "niyet": {"tur": "3d", "katalog": "3D-piyade-1", "aciklama": "Alçak takip kamerası merkez piyadeyi ve kalkan hattını izler"}},
+        {"metin": "İkinci süvari kolu düşmanın arka hattına doğru yöneldi", "olgusal": False, "kartlar": [],
+         "niyet": {"tur": "3d", "katalog": "3D-suv-1", "aciklama": "Yandan telefoto çekiminde ikinci süvari kolu arka hatta doğru döner"}},
+    ]}
+    cs, hatalar = ou.bolum_cumleleri(yanit, {"kartlar": []}, konu, [], katalog, {}, "B1", 1, [])
+    assert not hatalar, hatalar
+    assert [c["niyet"]["sahne3d"]["sahne"].split("|", 1)[0] for c in cs] == [
+        "3D-suv-1", "3D-piyade-1", "3D-suv-1"
+    ]
+    assert len({c["niyet"]["aciklama"] for c in cs}) == 3
 
 
 # ================================================================== zaman çizelgesi ve bölme (16:9 / 9:16)
