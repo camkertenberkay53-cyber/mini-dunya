@@ -194,10 +194,14 @@ def test_uzun_bolum_niyeti_ayni_ortak_kurali_kullanir():
     assert n is None and h == "gorsel25d: 'aciklama' zorunlu"                    # veri yok → açık hata
 
 
-def test_uzun_bolum_istemi_kurali_icerir():
+def test_uzun_bolum_istemi_3d_sure_kotasi_olmadan_sinematik_kalite_ister():
     konu = ou.konu_kur(PILOT, "Otlukbeli Savaşı", "uzun")
-    i = ou.niyet_kurallari_uzun(konu, G, [], {})
+    katalog = [{"katalog": "3D-s1", "aciklama": "Süvari hücumu",
+                "niyet": {"tur": "3d", "sahne3d": {"set": "acik_arazi", "aksiyon": "kosan_suvari"}}}]
+    i = ou.niyet_kurallari_uzun(konu, G, katalog, {})
     assert ou.ACIKLAMA_KURALI in i and "çekim tarifi" in i
+    assert "sabit 3D dakika" in i and "yeniden kullanılabilir" in i
+    assert "Warband" in i and "yedek/ilkel/stilize model kullanma" in i
 
 
 def test_shorts_ve_uzun_sonrasi_ayni_kanonik_bicim():
