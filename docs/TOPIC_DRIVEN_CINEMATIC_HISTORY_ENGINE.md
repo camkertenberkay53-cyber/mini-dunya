@@ -16,7 +16,7 @@ The existing director already owns:
 
 ## New topic adapter
 
-`motor/sahne3d/episode_director.py` is the bpy-free adapter between a topic package and the existing scene director.
+`motor/sahne3d/episode_director.py` is the bpy-free adapter between a topic package and the existing scene director. `motor/sahne3d/episode_render.py` is the separate visual clip/master assembly stage; it intentionally leaves publication approval false until narration/subtitles and review are complete.
 
 Input: `motor/studyo/bolumler/<topic>/episode.json`.
 
@@ -36,7 +36,7 @@ python3 -m motor.sahne3d.episode_director \
   --profile final --output /tmp/otlukbeli-plan.json
 ```
 
-The adapter never substitutes an unavailable historical asset with an invented model. A declared missing cannon, ship, uniform or vehicle blocks the shot that requires it. A map shot is not mislabeled as 3D; it remains blocked until a real map compositor is implemented. Title cards are editorial jobs, not fake 3D scenes.
+The adapter never substitutes an unavailable historical asset with an invented model. A declared missing cannon, ship, uniform or vehicle blocks the shot that requires it. A map shot is not mislabeled as 3D; it remains blocked until a real map compositor is implemented. Title cards are editorial jobs, not fake 3D scenes. Verified Godot `res://` references are explicitly rejected as proof of a Blender-library asset.
 
 ## Topic routing currently implemented
 
@@ -52,7 +52,7 @@ This is an initial deterministic router, not a historical reasoning system. New 
 
 ## Rendering and publication gates
 
-The adapter currently creates a render manifest and runs director preflight. It does not claim publication readiness. The final production runner still needs to:
+The adapter creates a render manifest and runs director preflight. `motor/sahne3d/episode_render.py` can render the approved 3D jobs, generate title cards, concatenate clips and mix declared ambience/SFX into a technical master. It does not claim publication readiness. The full production still needs to:
 1. render each 3D job with the final Blender profile on a supported GPU runner;
 2. build title/map/editorial layers and join all clips in exact timeline order;
 3. synthesize or attach narration, music, effects and subtitles;
