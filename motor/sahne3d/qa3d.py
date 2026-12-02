@@ -230,8 +230,11 @@ def son_denetim(rapor: dict, kare_dizini: Path, video: Path | None, profil: str,
                 h.append(f"video süresi {vb['sure_sn']} sn ≠ {tarif['sure_sn']} sn")
             if abs(vb["fps"] - tarif["fps"]) > 0.01:
                 h.append(f"video fps {vb['fps']} ≠ {tarif['fps']}")
-    # Faz-76F: Blender üretim yedeği hata değildir (kullanıcı kararı) ama yayından önce görülsün diye uyarıdır
-    uyarilar = [f"{x['id']}: Blender üretim yedeği (indirilemedi) — gerçek tarama/model eklenirse o kullanılır"
+    # Final yayın standardı: otomatik Blender yedeği, gerçek kaynaklı/sinematik varlık yerine geçemez.
+    # Varlık deposu bunu render öncesi de reddeder; bu ikinci kapı rapor/önbellek regresyonuna karşı korumadır.
+    uyarilar = [f"{x['id']}: Blender üretim yedeği kullanılmış — finalde kabul edilmez"
                 for x in rapor.get("karakterler", []) + rapor.get("statik_modeller", [])
                 if x.get("kaynak_turu") == "uretim_yedek"]
+    if profil == "final" and uyarilar:
+        h.extend(uyarilar)
     return {"hatalar": h, "uyarilar": uyarilar, "goruntu": olc, "video": vb}
