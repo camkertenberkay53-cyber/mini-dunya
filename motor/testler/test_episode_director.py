@@ -116,3 +116,26 @@ def test_otlukbeli_validator_distinguishes_valid_package_from_render_readiness()
     assert any("osm_yeniceri_kilic=missing" in item for item in plan["blockers"])
     assert any("director capability not implemented: acik_arazi/top_atisi" in item
                for item in plan["blockers"])
+
+ 
+def test_long_form_episode_requires_15_to_20_minutes():
+    e = _episode()
+    e["format"].update(aspect_ratio="16:9", width=1920, height=1080, duration_seconds=960)
+    e["shots"][0]["duration_seconds"] = 480
+    e["shots"][1]["duration_seconds"] = 480
+    plan = build_plan(e, profile="cpu_onizleme", library=None)
+    assert not any("long-form 16:9 episode must be" in item for item in plan["blockers"])
+
+    e["format"]["duration_seconds"] = 600
+    plan = build_plan(e, profile="cpu_onizleme", library=None)
+    assert any("long-form 16:9 episode must be 900-1200 seconds" in item for item in plan["blockers"])
+
+
+def test_independent_vertical_shorts_must_not_exceed_60_seconds():
+    e = _episode()
+    e["format"]["duration_seconds"] = 61
+    e["shots"][0]["duration_seconds"] = 30
+    e["shots"][1]["duration_seconds"] = 31
+    plan = build_plan(e, profile="cpu_onizleme", library=None)
+    assert any("independent vertical Shorts episode must be at most 60 seconds" in item
+               for item in plan["blockers"])
