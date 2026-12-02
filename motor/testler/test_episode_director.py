@@ -66,3 +66,19 @@ def test_unclassified_scene_is_blocked_instead_of_faking_generic_army():
     plan = build_plan(e, profile="cpu_onizleme", library=None)
     assert not plan["ready_to_render"]
     assert any("unclassified_wide" in x for x in plan["blockers"])
+
+
+def test_limited_required_asset_blocks_final_render():
+    e = _episode()
+    e["assets"][0]["status"] = "limited"
+    plan = build_plan(e, profile="cpu_onizleme", library=None)
+    assert not plan["ready_to_render"]
+    assert any("not verified" in x and "infantry=limited" in x for x in plan["blockers"])
+
+
+def test_missing_required_asset_reference_is_not_treated_as_verified():
+    e = _episode()
+    e["assets"][0]["status"] = "missing"
+    plan = build_plan(e, profile="cpu_onizleme", library=None)
+    assert not plan["ready_to_render"]
+    assert any("not verified" in x for x in plan["blockers"])
