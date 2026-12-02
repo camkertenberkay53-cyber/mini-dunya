@@ -1,7 +1,7 @@
 # Topic-driven cinematic history production engine
 
 
-> CI notu: Savaş hareketi regresyonları hem pull request hem de `feat/cinematic-history-prototype` push olaylarında çalıştırılır. Süvari kırılma sonrası hız eğrisi `suvari_hucum_mesafesi` ile test edilir.
+> CI notu: Bölüm doğrulama ve savaş hareketi regresyonları, ilgili dosya yolları değiştiğinde `main` pull request'lerinde, `main` push'larında ve `feat/cinematic-history-prototype` push'larında çalışacak şekilde yapılandırılmıştır. Süvari kırılma sonrası hız eğrisi `suvari_hucum_mesafesi` ile test edilir. GitHub Actions çalışmasının gerçekten tamamlandığı ayrıca kontrol edilmelidir.
 ## Architectural decision
 
 Use the existing **Faz-76B Blender scene director** as the visual engine. Do not build a parallel Godot cinematic renderer. Godot Compatibility is deliberately disabled for this production path because the GPU-less OpenGL renderer cannot provide the volumetric lighting, contact shadows and post-processing expected from the target look.
