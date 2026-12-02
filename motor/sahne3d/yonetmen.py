@@ -35,6 +35,34 @@ def aksiyon_olaylari(aksiyon: str, sure_sn: float, fps: int = 24) -> dict:
     return ol
 
 
+# ------------------------------------------------------------------ animasyon seçimi
+def animasyon_adi_sec(adlar, adaylar, kati=False):
+    """İstenen eylem tipine uygun güvenli yedek seç; hareket isteğinde Idle'ı öne alma."""
+    norm = lambda x: str(x).casefold().replace(" ", "").replace("_", "").replace("-", "")
+    sirali = sorted(adlar)
+    for aday in adaylar:
+        hedef = norm(aday)
+        for ad in sirali:
+            kisa = norm(ad.split("|")[-1])
+            if kisa == hedef or kisa.startswith(hedef):
+                return ad
+    if kati:
+        return None
+    istek = " ".join(norm(x) for x in adaylar)
+    if any(x in istek for x in ("gallop", "run", "walk", "charge", "move", "march")):
+        tercihler = ("gallop", "run", "walk", "march", "idle", "stand")
+    elif any(x in istek for x in ("attack", "hit", "strike", "fight", "defend", "block")):
+        tercihler = ("attack", "strike", "hit", "defend", "block", "idle", "stand")
+    else:
+        tercihler = ("idle", "stand", "walk", "run")
+    for tercih in tercihler:
+        for ad in sirali:
+            if norm(ad.split("|")[-1]).startswith(tercih):
+                return ad
+    yasak = ("death", "die", "kick", "fall")
+    return next((ad for ad in sirali if not any(x in norm(ad.split("|")[-1]) for x in yasak)), None)
+
+
 # ------------------------------------------------------------------ kurgu ritmi
 def kurgu_ritmi(sure_sn: float, kirilma_sn: float, ilk: float, en_kisa: float, daralma: float) -> list[float]:
     """Kesme zamanları (sn). Kırılmaya kadar çekim süreleri geometrik daralır (ilk, ilk·d, ilk·d², …, ≥ en_kisa);
