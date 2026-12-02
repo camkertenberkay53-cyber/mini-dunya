@@ -56,7 +56,9 @@ def _route(shot: dict[str, Any], episode: dict[str, Any]) -> tuple[str, str] | N
             return set_name, action
     if shot_type in SHOT_OVERRIDES:
         return SHOT_OVERRIDES[shot_type]
-    return "acik_arazi", "yuruyen_ordu"
+    # Never silently replace an unclassified historical scene with a generic marching army.
+    # The episode package must explicitly select a supported director set/action instead.
+    return "__unsupported__", f"unclassified_{shot_type or 'unknown'}"
 
 
 def build_plan(episode: dict[str, Any], profile: str = "final", library: Path | None = None) -> dict[str, Any]:
