@@ -387,6 +387,23 @@
             "type": "number",
             "exclusiveMinimum": 0,
             "description": "Narration subtitle duration in seconds."
+          },
+          "okunus": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Optional phonetic reading override for the TTS engine."
+          },
+          "tts_motor": {
+            "type": "string",
+            "enum": [
+              "piper",
+              "edge",
+              "chirp3hd",
+              "elevenlabs"
+            ]
+          },
+          "tts_fallback_reason": {
+            "type": "string"
           }
         },
         "additionalProperties": false
