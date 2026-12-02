@@ -112,15 +112,24 @@ func _dunya_kur() -> void:
 	duzlem.size = Vector2(180.0, 180.0)
 	zemin.mesh = duzlem
 	var zemin_mat := StandardMaterial3D.new()
-	zemin_mat.albedo_color = Color(0.19, 0.145, 0.105)
-	zemin_mat.roughness = 0.98
+	zemin_mat.albedo_color = Color(0.22, 0.17, 0.12)
+	zemin_mat.roughness = 1.0
+	var zemin_noise := FastNoiseLite.new()
+	zemin_noise.noise_type = FastNoiseLite.TYPE_SIMPLEX
+	zemin_noise.frequency = 0.028
+	zemin_noise.fractal_octaves = 4
+	var zemin_doku := NoiseTexture2D.new()
+	zemin_doku.width = 512
+	zemin_doku.height = 512
+	zemin_doku.noise = zemin_noise
+	zemin_mat.albedo_texture = zemin_doku
 	zemin.material_override = zemin_mat
 	zemin.position.y = -0.04
 	add_child(zemin)
 
-	_arka_sirt(Vector3(-28.0, 1.5, -38.0), Vector3(30.0, 7.0, 12.0), Color(0.115, 0.105, 0.095))
-	_arka_sirt(Vector3(25.0, 2.0, -44.0), Vector3(36.0, 10.0, 15.0), Color(0.15, 0.125, 0.11))
-	_arka_sirt(Vector3(0.0, 1.0, -55.0), Vector3(45.0, 8.0, 18.0), Color(0.19, 0.145, 0.12))
+ 	_arka_sirt(Vector3(-28.0, -2.0, -48.0), Vector3(22.0, 4.5, 8.0), Color(0.105, 0.095, 0.085))
+	_arka_sirt(Vector3(24.0, -2.5, -54.0), Vector3(26.0, 5.0, 9.0), Color(0.13, 0.105, 0.09))
+	_arka_sirt(Vector3(0.0, -3.0, -64.0), Vector3(34.0, 5.5, 10.0), Color(0.16, 0.12, 0.095))
 
 
 func _arka_sirt(konum: Vector3, olcek: Vector3, renk: Color) -> void:
@@ -139,22 +148,27 @@ func _arka_sirt(konum: Vector3, olcek: Vector3, renk: Color) -> void:
 
 
 func _karakterleri_kur() -> void:
-	var lejyon: Dictionary = _takimlar.get("rom_lejyoner_gladius", {})
-	var bizans: Dictionary = _takimlar.get("biz_piyade_mizrak", {})
-	if lejyon.is_empty() or bizans.is_empty():
-		push_error("Prototip için rom_lejyoner_gladius / biz_piyade_mizrak takımları bulunamadı.")
+	# Otlukbeli pilotu: yalnız katalogda gerçekten bulunan 15. yy Osmanlı ve Akkoyunlu takımları.
+	var osmanli: Dictionary = _takimlar.get("osm_yeniceri_kilic", {})
+	var akkoyunlu: Dictionary = _takimlar.get("akk_zirhli_mizrak", {})
+	if osmanli.is_empty() or akkoyunlu.is_empty():
+		push_error("Tarihî takımlar eksik: osm_yeniceri_kilic / akk_zirhli_mizrak.")
 		get_tree().quit(3)
 		return
 
-	_kahraman = _oyuncu_ekle(lejyon, Vector3(0.0, 0.0, -8.0), 0.0, 1.45, "Sprint_Loop", true, 1701)
-	_oyuncu_ekle(lejyon, Vector3(-2.4, 0.0, -13.0), -4.0, 1.15, "Sprint_Loop", false, 1702)
-	_oyuncu_ekle(lejyon, Vector3(2.5, 0.0, -14.5), 3.0, 1.08, "Sprint_Loop", false, 1703)
-	_oyuncu_ekle(lejyon, Vector3(-4.5, 0.0, -19.0), -7.0, 1.0, "Walk_Loop", false, 1704)
-	_oyuncu_ekle(lejyon, Vector3(4.5, 0.0, -20.0), 6.0, 1.0, "Walk_Loop", false, 1705)
+	# Ön hat: Yeniçeri kılıçlılar. Arkadaki iki asker ölçek ve tohum farklarıyla aynı rigden çeşitlenir.
+	_kahraman = _oyuncu_ekle(osmanli, Vector3(0.0, 0.0, -8.0), 0.0, 1.38, "Sprint_Loop", true, 2701)
+	_oyuncu_ekle(osmanli, Vector3(-3.2, 0.0, -10.5), 0.0, 1.12, "Sprint_Loop", false, 2702)
+	_oyuncu_ekle(osmanli, Vector3(3.2, 0.0, -10.5), 0.0, 1.10, "Sprint_Loop", false, 2703)
+	_oyuncu_ekle(osmanli, Vector3(-6.0, 0.0, -15.0), 0.0, 0.94, "Walk_Loop", false, 2704)
+	_oyuncu_ekle(osmanli, Vector3(6.0, 0.0, -15.0), 0.0, 0.96, "Walk_Loop", false, 2705)
 
-	_oyuncu_ekle(bizans, Vector3(-3.2, 0.0, 10.0), 180.0, 1.08, "Sprint_Loop", false, 1801, -1.0)
-	_oyuncu_ekle(bizans, Vector3(0.0, 0.0, 12.0), 180.0, 1.12, "Sprint_Loop", false, 1802, -1.0)
-	_oyuncu_ekle(bizans, Vector3(3.3, 0.0, 10.5), 180.0, 1.02, "Walk_Loop", false, 1803, -0.8)
+	# Karşı hat: Akkoyunlu zırhlı mızraklılar; karşılıklı yön ve hareket vektörleri birbirine bakar.
+	_oyuncu_ekle(akkoyunlu, Vector3(-3.2, 0.0, 10.0), 180.0, 1.08, "Sprint_Loop", false, 2801, -1.0)
+	_oyuncu_ekle(akkoyunlu, Vector3(0.0, 0.0, 11.5), 180.0, 1.12, "Sprint_Loop", false, 2802, -1.0)
+	_oyuncu_ekle(akkoyunlu, Vector3(3.2, 0.0, 10.0), 180.0, 1.06, "Sprint_Loop", false, 2803, -1.0)
+	_oyuncu_ekle(akkoyunlu, Vector3(-6.0, 0.0, 15.0), 180.0, 0.92, "Walk_Loop", false, 2804, -1.0)
+	_oyuncu_ekle(akkoyunlu, Vector3(6.0, 0.0, 15.0), 180.0, 0.94, "Walk_Loop", false, 2805, -1.0)
 
 
 func _oyuncu_ekle(takim: Dictionary, baslangic: Vector3, yon: float, hiz: float,
@@ -210,11 +224,11 @@ func _kamerayi_kur() -> void:
 
 
 func _parcaciklari_kur() -> void:
-	_toz = _parcacik_kur(115, Color(0.69, 0.53, 0.37, 0.24), Vector3(8.0, 1.5, 9.0), 0.22, 1.1)
+	_toz = _parcacik_kur(90, Color(0.30, 0.21, 0.13, 0.16), Vector3(9.0, 1.0, 8.0), 0.12, 0.48)
 	_toz.name = "AtTozuVeZeminTozu"
 	_toz.position = Vector3(0.0, 0.25, -5.0)
 
-	_duman = _parcacik_kur(75, Color(0.22, 0.22, 0.23, 0.20), Vector3(13.0, 3.0, 5.0), 0.12, 0.62)
+	_duman = _parcacik_kur(48, Color(0.12, 0.105, 0.09, 0.12), Vector3(15.0, 2.5, 6.0), 0.08, 0.28)
 	_duman.name = "UzakSavasDumani"
 	_duman.position = Vector3(-7.0, 0.5, 3.0)
 	_duman.gravity = Vector3(0.0, -0.12, 0.0)
@@ -266,7 +280,7 @@ func _parcacik_kur(adet: int, renk: Color, alan: Vector3, hiz_min: float, hiz_ma
 	p.damping_max = 1.0
 	p.scale_amount_min = 0.34
 	p.scale_amount_max = 0.78
-	p.color = renk
+	p.color = Color.WHITE
 
 	var kart := QuadMesh.new()
 	kart.size = Vector2(0.42, 0.42)
@@ -275,7 +289,8 @@ func _parcacik_kur(adet: int, renk: Color, alan: Vector3, hiz_min: float, hiz_ma
 	malzeme.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
 	malzeme.billboard_mode = BaseMaterial3D.BILLBOARD_ENABLED
 	malzeme.albedo_texture = _parcacik_dokusu()
-	malzeme.albedo_color = Color(0.94, 0.88, 0.78, 0.66)
+	malzeme.albedo_color = renk
+	malzeme.vertex_color_use_as_albedo = true
 	malzeme.no_depth_test = false
 	kart.material = malzeme
 	p.mesh = kart
@@ -344,28 +359,29 @@ func _guncelle(an: float) -> void:
 
 	var hp: Vector3 = _kahraman["kok"].global_position
 	if an < 3.0:
-		# PLAN 1 — geniş savaş alanı: yaklaşan iki hat, hafif yüksek açı.
-		_kamera.position = hp + Vector3(0.5, 5.3, 16.5)
-		_kamera.fov = lerpf(43.0, 39.0, clampf(an / 3.0, 0.0, 1.0))
-		_kamera.look_at(hp + Vector3(0.0, 1.1, 1.0), Vector3.UP)
+		# PLAN 1 — iki tarihî hattı aynı karede tutan yüksek, çapraz establishing shot.
+		var u := smoothstep(0.0, 1.0, an / 3.0)
+		_kamera.position = Vector3(19.0 - 2.0 * u, 9.0 - 0.8 * u, 25.0 - 1.5 * u)
+		_kamera.fov = lerpf(58.0, 54.0, u)
+		_kamera.look_at(Vector3(0.0, 1.0, 0.0), Vector3.UP)
 	elif an < 5.8:
-		# PLAN 2 — yan takip: hareketi ve zemindeki tozu hissettir.
-		var u := clampf((an - 3.0) / 2.8, 0.0, 1.0)
-		_kamera.position = hp + Vector3(8.4 - 1.2 * u, 2.3, 1.2)
-		_kamera.fov = lerpf(36.0, 32.0, u)
-		_kamera.look_at(hp + Vector3(0.0, 1.1, 0.8), Vector3.UP)
+		# PLAN 2 — yan takip; iki tarafı ve yaklaşan çarpışma hattını kaybetme.
+		var u := smoothstep(0.0, 1.0, (an - 3.0) / 2.8)
+		_kamera.position = Vector3(17.0 - 3.0 * u, 5.0 - 0.5 * u, 17.0 - 2.0 * u)
+		_kamera.fov = lerpf(52.0, 48.0, u)
+		_kamera.look_at(Vector3(0.0, 1.0, 0.0), Vector3.UP)
 	elif an < 8.15:
-		# PLAN 3 — alçak aksiyon planı: kılıç darbesi, parçacıklar ve ters ışık.
-		var u := clampf((an - 5.8) / 2.35, 0.0, 1.0)
-		_kamera.position = hp + Vector3(2.8 - 1.0 * u, 1.8, 6.8 - 1.2 * u)
-		_kamera.fov = lerpf(31.0, 27.0, u)
-		_kamera.look_at(hp + Vector3(0.0, 1.45, 0.0), Vector3.UP)
+		# PLAN 3 — kontrollü orta plan; aksiyonu gösterirken rakip hattı kadrajda tut.
+		var u := smoothstep(0.0, 1.0, (an - 5.8) / 2.35)
+		_kamera.position = Vector3(12.0 - 1.5 * u, 4.0 - 0.4 * u, 12.0 - 1.0 * u)
+		_kamera.fov = lerpf(48.0, 45.0, u)
+		_kamera.look_at(Vector3(0.0, 1.2, 0.0), Vector3.UP)
 	else:
-		# PLAN 4 — final kahraman pozu ve başlık.
-		var u := clampf((an - 8.15) / 1.85, 0.0, 1.0)
-		_kamera.position = hp + Vector3(1.4 - 0.25 * u, 2.0, 5.2 - 0.35 * u)
-		_kamera.fov = lerpf(27.0, 25.0, u)
-		_kamera.look_at(hp + Vector3(0.0, 1.55, 0.0), Vector3.UP)
+		# PLAN 4 — kahraman ve karşı hat aynı kompozisyonda; başlık alt güvenli alanda.
+		var u := smoothstep(0.0, 1.0, (an - 8.15) / 1.85)
+		_kamera.position = hp + Vector3(5.5 - 0.5 * u, 3.2, 9.0 - 0.5 * u)
+		_kamera.fov = lerpf(43.0, 41.0, u)
+		_kamera.look_at(hp + Vector3(0.0, 1.5, 2.0), Vector3.UP)
 
 	if _toz:
 		_toz.global_position = hp + Vector3(0.0, 0.25, -2.0)
