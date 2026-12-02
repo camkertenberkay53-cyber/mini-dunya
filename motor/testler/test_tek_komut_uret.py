@@ -116,3 +116,42 @@ def test_ai_image_generation_can_be_explicitly_enabled(tmp_path, monkeypatch):
         "test-key", planla_fn=plan, render_fn=render, kurgu_fn=assemble,
     )
     assert calls == ["1"]
+
+
+
+def test_one_command_defaults_to_free_tts_engines(tmp_path, monkeypatch):
+    monkeypatch.delenv("MOTOR_TTS", raising=False)
+    monkeypatch.delenv("MOTOR_TTS_UZUN", raising=False)
+    captured = []
+
+    def plan(*args, **kwargs):
+        import os
+        captured.append((os.environ.get("MOTOR_TTS"), os.environ.get("MOTOR_TTS_UZUN")))
+        return _plan(tmp_path)
+
+    tek_komut_uret(
+        "Bir tarihî muharebe", "her_ikisi", tmp_path / "jobs", tmp_path / "out",
+        "test-key", planla_fn=plan,
+        render_fn=lambda work, part: {"gecti": True},
+        kurgu_fn=lambda work, output: {"gecti": True},
+    )
+    assert captured == [("piper", "edge")]
+
+
+def test_one_command_preserves_explicit_tts_choices(tmp_path, monkeypatch):
+    monkeypatch.setenv("MOTOR_TTS", "elevenlabs")
+    monkeypatch.setenv("MOTOR_TTS_UZUN", "chirp3hd")
+    captured = []
+
+    def plan(*args, **kwargs):
+        import os
+        captured.append((os.environ.get("MOTOR_TTS"), os.environ.get("MOTOR_TTS_UZUN")))
+        return _plan(tmp_path)
+
+    tek_komut_uret(
+        "Bir tarihî muharebe", "shorts", tmp_path / "jobs", tmp_path / "out",
+        "test-key", planla_fn=plan,
+        render_fn=lambda work, part: {"gecti": True},
+        kurgu_fn=lambda work, output: {"gecti": True},
+    )
+    assert captured == [("elevenlabs", "chirp3hd")]
