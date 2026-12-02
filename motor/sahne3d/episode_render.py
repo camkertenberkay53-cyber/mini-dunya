@@ -12,7 +12,8 @@ from motor.sahne3d import render_blender
 ROOT = Path(__file__).resolve().parents[2]
 
 
-def _title_card(episode: dict[str, Any], path: Path, width: int, height: int,\n                title_text: str | None = None, subtitle: str | None = None) -> None:
+def _title_card(episode: dict[str, Any], path: Path, width: int, height: int,
+                title_text: str | None = None, subtitle: str | None = None) -> None:
     from PIL import Image, ImageDraw, ImageFont
     image = Image.new("RGB", (width, height))
     pixels = image.load()
@@ -22,8 +23,8 @@ def _title_card(episode: dict[str, Any], path: Path, width: int, height: int,\n 
         for x in range(width):
             pixels[x, y] = color
     draw = ImageDraw.Draw(image)
-    title = str(episode.get("title", "TARİH")).upper()
-    date = str(episode.get("date_or_range", ""))
+    title = str(title_text or episode.get("title", "TARİH")).upper()
+    date = str(subtitle if subtitle is not None else episode.get("date_or_range", ""))
     try:
         title_font = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSerif.ttf", max(28, int(width * .064)))
         date_font = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf", max(18, int(width * .026)))
@@ -52,7 +53,12 @@ def render_episode(episode: dict[str, Any], plan: dict[str, Any], library: Path,
             clip.parent.mkdir(parents=True, exist_ok=True)
             if job["kind"] == "editorial":
                 still = work / f"{job['shot_id']}.png"
-                title_entry = next((x for x in episode.get("titles", [])\n                                    if float(job["start_seconds"]) - 0.05 <= float(x.get("at_seconds", -1))\n                                    < float(job["start_seconds"]) + float(job["duration_seconds"]) + 0.05), None)\n                _title_card(episode, still, width, height,\n                            title_text=(title_entry or {}).get("text", episode.get("title")),\n                            subtitle=episode.get("date_or_range", ""))
+                title_entry = next((x for x in episode.get("titles", [])
+                                    if float(job["start_seconds"]) - 0.05 <= float(x.get("at_seconds", -1))
+                                    < float(job["start_seconds"]) + float(job["duration_seconds"]) + 0.05), None)
+                _title_card(episode, still, width, height,
+                            title_text=(title_entry or {}).get("text", episode.get("title")),
+                            subtitle=episode.get("date_or_range", ""))
                 subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-loop", "1", "-i", str(still),
                                 "-t", f"{job['duration_seconds']:.3f}", "-r", str(fps), "-vf", "format=yuv420p",
                                 "-c:v", "libx264", "-preset", "veryfast", "-crf", "18", str(clip)],
