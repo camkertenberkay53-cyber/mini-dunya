@@ -61,9 +61,9 @@ func _dunya_kur() -> void:
 	var sky := Sky.new()
 	var sky_mat := ProceduralSkyMaterial.new()
 	sky_mat.sky_top_color = Color(0.035, 0.065, 0.115)
-	sky_mat.sky_horizon_color = Color(0.47, 0.30, 0.20)
+	sky_mat.sky_horizon_color = Color(0.43, 0.37, 0.28)
 	sky_mat.ground_bottom_color = Color(0.055, 0.045, 0.04)
-	sky_mat.ground_horizon_color = Color(0.34, 0.22, 0.16)
+	sky_mat.ground_horizon_color = Color(0.25, 0.23, 0.18)
 	sky_mat.sun_angle_max = 18.0
 	sky.sky_material = sky_mat
 	env.background_mode = Environment.BG_SKY
@@ -74,7 +74,7 @@ func _dunya_kur() -> void:
 	env.tonemap_mode = Environment.TONE_MAPPER_AGX
 	env.tonemap_exposure = 1.08
 	env.fog_enabled = true
-	env.fog_light_color = Color(0.46, 0.34, 0.25)
+	env.fog_light_color = Color(0.37, 0.34, 0.27)
 	env.fog_density = 0.012
 	env.fog_sky_affect = 0.34
 	env.fog_height = 1.8
@@ -112,7 +112,7 @@ func _dunya_kur() -> void:
 	duzlem.size = Vector2(180.0, 180.0)
 	zemin.mesh = duzlem
 	var zemin_mat := StandardMaterial3D.new()
-	zemin_mat.albedo_color = Color(0.22, 0.17, 0.12)
+	zemin_mat.albedo_color = Color(0.19, 0.19, 0.14)
 	zemin_mat.roughness = 1.0
 	var zemin_noise := FastNoiseLite.new()
 	zemin_noise.noise_type = FastNoiseLite.TYPE_SIMPLEX
@@ -127,9 +127,9 @@ func _dunya_kur() -> void:
 	zemin.position.y = -0.04
 	add_child(zemin)
 
- 	_arka_sirt(Vector3(-28.0, -2.0, -48.0), Vector3(22.0, 4.5, 8.0), Color(0.105, 0.095, 0.085))
-	_arka_sirt(Vector3(24.0, -2.5, -54.0), Vector3(26.0, 5.0, 9.0), Color(0.13, 0.105, 0.09))
-	_arka_sirt(Vector3(0.0, -3.0, -64.0), Vector3(34.0, 5.5, 10.0), Color(0.16, 0.12, 0.095))
+	_arka_sirt(Vector3(-28.0, -2.0, -48.0), Vector3(22.0, 4.5, 8.0), Color(0.085, 0.105, 0.085))
+	_arka_sirt(Vector3(24.0, -2.5, -54.0), Vector3(26.0, 5.0, 9.0), Color(0.11, 0.13, 0.10))
+	_arka_sirt(Vector3(0.0, -3.0, -64.0), Vector3(34.0, 5.5, 10.0), Color(0.14, 0.15, 0.11))
 
 
 func _arka_sirt(konum: Vector3, olcek: Vector3, renk: Color) -> void:
@@ -310,7 +310,7 @@ func _baslik_kur() -> void:
 	katman.add_child(_baslik_zemin)
 
 	_baslik = Label.new()
-	_baslik.text = "TARİH CANLANIYOR"
+	_baslik.text = "OTLUKBELİ  ·  1473"
 	_baslik.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_baslik.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	_baslik.position = Vector2(25.0, 1000.0)
@@ -320,7 +320,7 @@ func _baslik_kur() -> void:
 	katman.add_child(_baslik)
 
 	_alt_baslik = Label.new()
-	_alt_baslik.text = "SİNEMATİK TARİH MOTORU  ·  TEST ÇEKİMİ"
+	_alt_baslik.text = "OSMANLI  —  AKKOYUNLU  ·  SAVAŞIN EŞİĞİ"
 	_alt_baslik.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_alt_baslik.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	_alt_baslik.position = Vector2(30.0, 1080.0)
