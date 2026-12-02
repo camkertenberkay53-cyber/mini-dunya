@@ -608,7 +608,6 @@ def _slot(act, tur, ad=None):
 
 
 def nla_ata(id_, act, kaydirma=0, hiz=1.0, sablon_ad=None, ust=None, bitis=None, sonra=None):
-    """Kopya kimliğe döngüsel NLA şeridi: başlangıç -kaydirma (zaman kaydırma), hız ölçeği, isteğe bağlı üst şerit."""
     ad = id_.animation_data or id_.animation_data_create()
     ad.action = None
     for t in list(ad.nla_tracks):
@@ -618,21 +617,33 @@ def nla_ata(id_, act, kaydirma=0, hiz=1.0, sablon_ad=None, ust=None, bitis=None,
     f0, f1 = act.frame_range
     L = max(1.0, f1 - f0)
     st = tr.strips.new(act.name, int(1 - kaydirma), act)
-    s = _slot(act, tur, sablon_ad)
-    if s:
-        st.action_slot = s
+    sl = _slot(act, tur, sablon_ad)
+    if sl:
+        st.action_slot = sl
     st.scale = 1.0 / max(0.05, hiz)
-    son = bitis or N
-    st.repeat = max(1.0, math.ceil((son + kaydirma + 4) / (L * st.scale)))
-    if bitis and sonra is not None:   # karar anı: eylem durur, bekleme (Idle) başlar
+    son_kare = bitis or N
+    st.repeat = max(1.0, math.ceil((son_kare + kaydirma + 4) / (L * st.scale)))
+    if bitis:
         st.frame_end = bitis
-        tr2 = ad.nla_tracks.new()
-        f0b, f1b = sonra.frame_range
-        st2 = tr2.strips.new(sonra.name, int(bitis + 1), sonra)
-        s2 = _slot(sonra, tur, sablon_ad)
-        if s2:
-            st2.action_slot = s2
-        st2.repeat = max(1.0, math.ceil((N - bitis + 4) / max(1.0, f1b - f0b)))
+        sonraki = int(bitis + 1)
+        if tepki is not None:
+            tr_hit = ad.nla_tracks.new()
+            hit = tr_hit.strips.new(tepki.name, sonraki, tepki)
+            sh = _slot(tepki, tur, sablon_ad)
+            if sh:
+                hit.action_slot = sh
+            hit.repeat = 1.0
+            hit.frame_end = min(N, sonraki + max(2, int(tepki_sure)) - 1)
+            sonraki = int(hit.frame_end) + 1
+        if sonra is not None and sonraki <= N:
+            tr2 = ad.nla_tracks.new()
+            f0b, f1b = sonra.frame_range
+            st2 = tr2.strips.new(sonra.name, sonraki, sonra)
+            s2 = _slot(sonra, tur, sablon_ad)
+            if s2:
+                st2.action_slot = s2
+            st2.repeat = max(1.0, math.ceil((N - sonraki + 4) / max(1.0, f1b - f0b)))
+
     if ust is not None:
         t3 = ad.nla_tracks.new()
         st3 = t3.strips.new(ust.name, -200, ust)
@@ -947,11 +958,14 @@ def kalabalik_kur(plan, sablonlar: dict, kol, arazi, hareket_fn, eylem=("Walk",)
         if act is None:
             raise SystemExit(f"{sid}: kullanılabilir animasyon klibi bulunamadı (istenen: {istenen_eylem})")
         son = s.anim_bul(*sonra) if bitis else None
+        tepki_act = s.anim_bul("hit", "damage", "stagger", "react", kati=True) if tepki_kare else None
         ad_ = s.arm.name if s.arm else None
         if arm:
-            nla_ata(arm, act, p["zaman_kaydirma"], hiz, ad_, bitis=bitis, sonra=son)
+            nla_ata(arm, act, p["zaman_kaydirma"], hiz, ad_, bitis=bitis, sonra=son,
+                    tepki=tepki_act, tepki_sure=tepki_sure_kare)
         if km:
-            nla_ata(km.data.shape_keys, act, p["zaman_kaydirma"], hiz, bitis=bitis, sonra=son)
+            nla_ata(km.data.shape_keys, act, p["zaman_kaydirma"], hiz, ad_, bitis=bitis, sonra=son,
+                    tepki=tepki_act, tepki_sure=tepki_sure_kare)
         z0 = arazi.yukseklik(p["x"] + hareket_fn(1)[0], p["y"] + hareket_fn(1)[1])[0] if arazi else 0.0
         ms = CV.get("mesale")
         if ms and (i * 7919) % 100 < ms["oran"] * 100:   # gece: kalabalığın bir kısmı meşale taşır (titrek)
@@ -979,7 +993,8 @@ def kalabalik_kur(plan, sablonlar: dict, kol, arazi, hareket_fn, eylem=("Walk",)
                     "x": p["x"], "y": p["y"], "satir": p["satir"], "sutun": p["sutun"],
                     "z": round(z0, 3), "tasiyici": tasiyici.name,
                     "carpisma_tepki_kare": tepki_kare,
-                    "carpisma_geri_adim_m": tepki_mesafe if tepki_kare else 0.0})
+                    "carpisma_geri_adim_m": tepki_mesafe if tepki_kare else 0.0,
+                    "carpisma_animasyonu": tepki_act.name if tepki_act else None})
     RAPOR["kalabalik"] += out
     return out
 
