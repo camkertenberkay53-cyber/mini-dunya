@@ -40,7 +40,7 @@ def validate(path):
         if engine:
             if engine.get("kind") == "3d" and not (engine.get("set") and engine.get("action")):
                 fail(path, f"shot {shot.get('id')} has incomplete 3D engine route")
-            elif engine.get("kind") == "editorial" and engine.get("template") not in ("title", "map", "lower_third"):
+            elif engine.get("kind") == "editorial" and engine.get("template") != "title":
                 fail(path, f"shot {shot.get('id')} has unsupported editorial template")
             elif engine.get("kind") not in ("3d", "editorial"):
                 fail(path, f"shot {shot.get('id')} has unknown engine kind")
