@@ -6,6 +6,7 @@ on:
     paths:
       - "motor/studyo/bolumler/**"
       - "motor/sahne3d/**"
+      - "motor/testler/test_episode_render.py"
       - "motor/testler/test_episode_director.py"
       - "motor/testler/test_tek_komut_uret.py"
       - "otonom_uret.py"
@@ -44,4 +45,4 @@ jobs:
       - name: Validate JSON packages, shot timing and declared assets
         run: python3 motor/studyo/bolumler/validate_episodes.py
       - name: Test topic-driven scene planning
-        run: python3 -m pytest -q motor/testler/test_episode_director.py motor/testler/test_tek_komut_uret.py
+        run: python3 -m pytest -q motor/testler/test_episode_director.py motor/testler/test_episode_render.py motor/testler/test_tek_komut_uret.py
