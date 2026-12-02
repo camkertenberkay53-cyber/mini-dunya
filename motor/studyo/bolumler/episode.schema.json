@@ -298,7 +298,51 @@
                   "lower_third"
                 ]
               }
-            }
+            },
+            "oneOf": [
+              {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "kind",
+                  "set",
+                  "action"
+                ],
+                "properties": {
+                  "kind": {
+                    "const": "3d"
+                  },
+                  "set": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "action": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                }
+              },
+              {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "kind",
+                  "template"
+                ],
+                "properties": {
+                  "kind": {
+                    "const": "editorial"
+                  },
+                  "template": {
+                    "enum": [
+                      "title",
+                      "map",
+                      "lower_third"
+                    ]
+                  }
+                }
+              }
+            ]
           }
         }
       },
