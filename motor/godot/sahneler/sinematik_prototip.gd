@@ -231,6 +231,22 @@ func _parcaciklari_kur() -> void:
 	add_child(_ates_isigi)
 
 
+func _parcacik_dokusu() -> Texture2D:
+	# Yumuşak, gürültülü alfa diski: parçacıkların kare billboard olarak görünmesini engeller.
+	var img := Image.create(128, 128, false, Image.FORMAT_RGBA8)
+	var merkez := Vector2(63.5, 63.5)
+	for y in range(128):
+		for x in range(128):
+			var uv := (Vector2(x, y) - merkez) / 63.5
+			var r := uv.length()
+			var kenar := clampf(1.0 - r, 0.0, 1.0)
+			var damar := 0.76 + 0.14 * sin(float(x) * 0.19 + sin(float(y) * 0.11)) \
+				+ 0.10 * sin(float(y) * 0.23 + float(x) * 0.07)
+			var alfa := pow(kenar, 2.0) * clampf(damar, 0.35, 1.0)
+			img.set_pixel(x, y, Color(1.0, 1.0, 1.0, alfa))
+	return ImageTexture.create_from_image(img)
+
+
 func _parcacik_kur(adet: int, renk: Color, alan: Vector3, hiz_min: float, hiz_max: float) -> CPUParticles3D:
 	var p := CPUParticles3D.new()
 	p.amount = adet
@@ -248,17 +264,18 @@ func _parcacik_kur(adet: int, renk: Color, alan: Vector3, hiz_min: float, hiz_ma
 	p.initial_velocity_max = hiz_max
 	p.damping_min = 0.25
 	p.damping_max = 1.0
-	p.scale_amount_min = 0.22
-	p.scale_amount_max = 0.92
+	p.scale_amount_min = 0.34
+	p.scale_amount_max = 0.78
 	p.color = renk
 
 	var kart := QuadMesh.new()
-	kart.size = Vector2(0.7, 0.7)
+	kart.size = Vector2(0.42, 0.42)
 	var malzeme := StandardMaterial3D.new()
 	malzeme.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
 	malzeme.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
 	malzeme.billboard_mode = BaseMaterial3D.BILLBOARD_ENABLED
-	malzeme.albedo_color = Color(0.9, 0.82, 0.72, 0.45)
+	malzeme.albedo_texture = _parcacik_dokusu()
+	malzeme.albedo_color = Color(0.94, 0.88, 0.78, 0.66)
 	malzeme.no_depth_test = false
 	kart.material = malzeme
 	p.mesh = kart
