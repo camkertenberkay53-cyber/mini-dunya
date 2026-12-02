@@ -77,6 +77,20 @@
       "status": "missing",
       "reference": null,
       "notes": "Bu iki takım için doğrulanmış binekli eşleşme yok; süvari yakın planı kullanılmayacak."
+    },
+    {
+      "id": "akkoyunlu_cavalry",
+      "kind": "character",
+      "status": "missing",
+      "reference": null,
+      "notes": "Döneme uygun, rigli Akkoyunlu atlı birlik modeli henüz doğrulanmadı."
+    },
+    {
+      "id": "ottoman_cannon",
+      "kind": "prop",
+      "status": "missing",
+      "reference": null,
+      "notes": "1473 dönemi Osmanlı bronz topu ve arabası için doğrulanmış model henüz yok."
     }
   ],
   "shots": [
@@ -103,29 +117,31 @@
       "description": "İki piyade hattının karşılıklı ilerleyişini yandan takip et.",
       "required_asset_ids": [
         "osm_yeniceri_kilic",
-        "akk_zirhli_mizrak"
+        "akk_zirhli_mizrak",
+        "akkoyunlu_cavalry"
       ],
       "fallback": "Hareket animasyonu yoksa yavaş kamera kaydırması ve uzak plan kullan.",
       "engine": {
         "kind": "3d",
         "set": "acik_arazi",
-        "action": "yuruyen_ordu"
+        "action": "kosan_suvari"
       }
     },
     {
       "id": "s03",
       "duration_seconds": 2.35,
       "shot_type": "medium",
-      "description": "Çarpışma anını kontrollü orta planda, iki tarafın okunabilirliği korunarak göster.",
+      "description": "Osmanlı bronz toplarının ateşlenmesi, dumanın vadiye yayılması ve süvari hücumunun duraksaması",
       "required_asset_ids": [
         "osm_yeniceri_kilic",
-        "akk_zirhli_mizrak"
+        "akk_zirhli_mizrak",
+        "ottoman_cannon"
       ],
       "fallback": "Saldırı animasyonu yoksa silah teması göstermeden gerilim planına dön.",
       "engine": {
         "kind": "3d",
         "set": "acik_arazi",
-        "action": "yuruyen_ordu"
+        "action": "top_atisi"
       }
     },
     {
