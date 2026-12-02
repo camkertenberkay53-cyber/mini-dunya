@@ -21,6 +21,8 @@ from pathlib import Path
 import bpy
 from mathutils import Euler, Matrix, Quaternion, Vector, noise
 
+from motor.sahne3d import yonetmen
+
 T0 = time.time()
 
 
@@ -896,8 +898,8 @@ def darbe(ad, konum, kare, kivilcim=True, kirpinti=False, toz=True, nor=(0, -1, 
 
 # ================================================================== kalabalık
 def kalabalik_kur(plan, sablonlar: dict, kol, arazi, hareket_fn, eylem=("Walk",), yon=1, hiz=1.0, bitis=None,
-                  sonra=("Idle",)):
-    """plan: render_blender'ın kalabalık yerleşimi (varyant = şablon id[:anim]). Kök arazi ışınıyla oturur."""
+                  sonra=("Idle",), tepki_kare=None, tepki_mesafe=0.65, tepki_sure_kare=12):
+    """Kalabalık hareketi; isteğe bağlı çarpışma geri tepmesi kök taşıyıcıya uygulanır."""
     out = []
     if HAFIF:
         plan = plan[:6]
@@ -916,8 +918,9 @@ def kalabalik_kur(plan, sablonlar: dict, kol, arazi, hareket_fn, eylem=("Walk",)
 
         def fn(f, p=p):
             dx, dy = hareket_fn(f)
-            return p["x"] + dx, p["y"] + dy, 0.0 if yon > 0 else math.pi
-        yol_anahtarla(tasiyici, fn, arazi, adim=4)
+            geri = yonetmen.carpisma_geri_adim(f, tepki_kare, tepki_mesafe, tepki_sure_kare) if tepki_kare else 0.0
+            return p["x"] + dx, p["y"] + dy - yon * geri, 0.0 if yon > 0 else math.pi
+        yol_anahtarla(tasiyici, fn, arazi, adim=1 if tepki_kare else 4)
         istenen_eylem = (anim,) + tuple(eylem) if anim else tuple(eylem)
         act = s.anim_bul(*istenen_eylem)
         if act is None:
@@ -953,7 +956,9 @@ def kalabalik_kur(plan, sablonlar: dict, kol, arazi, hareket_fn, eylem=("Walk",)
                             x.casefold().replace(" ", "").replace("_", "")) for x in istenen_eylem),
                     "zaman_kaydirma": p["zaman_kaydirma"], "olcek": olc,
                     "x": p["x"], "y": p["y"], "satir": p["satir"], "sutun": p["sutun"],
-                    "z": round(z0, 3), "tasiyici": tasiyici.name})
+                    "z": round(z0, 3), "tasiyici": tasiyici.name,
+                    "carpisma_tepki_kare": tepki_kare,
+                    "carpisma_geri_adim_m": tepki_mesafe if tepki_kare else 0.0})
     RAPOR["kalabalik"] += out
     return out
 
@@ -2073,7 +2078,8 @@ def set_acik_arazi(sab):
     def ordu_fn(f):
         t = (f - 1) / FPS
         return 0.0, -v_ord * min(t, t_k)
-    kalabalik_kur(plan, sab, kol2, ar, ordu_fn, ("Walk",), yon=-1, bitis=kir + 2, sonra=("Idle", "Run"))
+    kalabalik_kur(plan, sab, kol2, ar, ordu_fn, ("Walk",), yon=-1, bitis=kir + 2,
+                  sonra=("Idle", "Run"), tepki_kare=kir, tepki_mesafe=0.7, tepki_sure_kare=14)
     for j, x in enumerate((-4.5, 3.8)):
         sancak(f"ordu_sancak_{j}", None, (x, y_cephe0 + 3.5, ar.yukseklik(x, y_cephe0 + 3.5)[0]), (0.12, 0.16, 0.32),
                kol2, direk_h=4.8)
