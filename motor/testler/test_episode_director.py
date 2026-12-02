@@ -130,3 +130,19 @@ def test_asset_preflight_rejects_unusable_human_and_horse_clips():
              "iskelet": True, "animasyonlar": ["Horse|Idle"], "kaynak_turu": "modelleme"}
     assert any("Walk/Run and Idle/Stand" in x for x in varlik_denetle(human))
     assert any("Gallop/Run" in x for x in varlik_denetle(horse))
+
+
+def test_registered_otlukbeli_preview_models_have_required_named_clips():
+    import json
+    from pathlib import Path
+    from motor.sahne3d.render_blender import hareket_klibi_uygun
+
+    root = Path(__file__).resolve().parents[2]
+    registry = json.loads((root / "assets/3d_library/kayit.json").read_text(encoding="utf-8"))
+    by_id = {item["id"]: item for item in registry["varliklar"]}
+    infantry = by_id["karakterler-sovalye_quaternius"]
+    horse = by_id["hayvanlar-at_quaternius"]
+    assert hareket_klibi_uygun(infantry, "insan")
+    assert hareket_klibi_uygun(horse, "at")
+    assert not hareket_klibi_uygun(by_id["karakterler-sovalye_zirhli"], "insan")
+    assert not hareket_klibi_uygun(by_id["hayvanlar-at_gercekci"], "at")
