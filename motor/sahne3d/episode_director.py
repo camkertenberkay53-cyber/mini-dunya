@@ -34,7 +34,7 @@ SHOT_OVERRIDES = {
     "aftermath": ("acik_arazi", "yuruyen_ordu"),
     "closeup": ("acik_arazi", "yuruyen_ordu"),  # Director converts to compliant medium/long framing.
 }
-EDITORIAL_TYPES = {"title", "map"}
+EDITORIAL_TYPES = {"title"}
 
 
 def _norm(value: str) -> str:
