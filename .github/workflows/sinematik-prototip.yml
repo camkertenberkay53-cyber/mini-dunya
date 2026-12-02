@@ -11,6 +11,16 @@ on:
       - "motor/studyo/ambiyans/ambiyans_savas_ugultu.wav"
       - "motor/studyo/sfx_kutuphanesi/impact_braam_show_title.wav"
       - ".github/workflows/sinematik-prototip.yml"
+  push:
+    branches: [feat/cinematic-history-prototype]
+    paths:
+      - "motor/godot/sahneler/sinematik_prototip.gd"
+      - "motor/godot/sahneler/sinematik_prototip.tscn"
+      - "motor/godot/sahneler/donatici.gd"
+      - "motor/godot/varlik/faz3/**"
+      - "motor/studyo/ambiyans/ambiyans_savas_ugultu.wav"
+      - "motor/studyo/sfx_kutuphanesi/impact_braam_show_title.wav"
+      - ".github/workflows/sinematik-prototip.yml"
   workflow_dispatch:
 
 permissions:
