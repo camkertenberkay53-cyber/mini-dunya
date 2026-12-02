@@ -103,3 +103,18 @@ def test_otlukbeli_package_uses_only_supported_scene_actions():
                for asset in episode["assets"])
     title_impact = next(cue for cue in episode["audio_cues"] if cue["id"] == "title_impact")
     assert title_impact["at_seconds"] == 8.25
+
+
+def test_asset_selection_requires_named_locomotion_and_idle_clips():
+    from motor.sahne3d.render_blender import hareket_klibi_uygun
+
+    assert hareket_klibi_uygun({
+        "animasyonlar": ["HumanArmature|Idle", "HumanArmature|Walking", "HumanArmature|Run"]
+    }, "insan")
+    assert not hareket_klibi_uygun({
+        "animasyonlar": ["Armature|mixamo.com|Layer0"]
+    }, "insan")
+    assert hareket_klibi_uygun({
+        "animasyonlar": ["AnimalArmature|Idle", "AnimalArmature|Gallop"]
+    }, "at")
+    assert not hareket_klibi_uygun({"animasyonlar": []}, "at")
