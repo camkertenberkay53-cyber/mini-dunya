@@ -88,6 +88,7 @@ env:
   # Faz-65: gerçek üretimde doğal Türkçe sinirsel ses (Edge, tr-TR-AhmetNeural; anahtarsız, ücretsiz); ağ/paket hatasında
   # seslendirme otomatik olarak yerel Piper'a düşer. Push doğrulaması (Gemini'siz fikstür) çevrimdışı Piper'la kalır.
   MOTOR_TTS: ${{ github.event_name == 'workflow_dispatch' && 'edge' || 'piper' }}
+  HARITA_TEMA: stratejik   # Otlukbeli ve diğer savaş haritalarında modern hareketli HUD
 
 jobs:
   varlik:

@@ -15,6 +15,7 @@ evreler) senaryonun 'harita' niyetli cümlesine animasyonlu harita çekimi üret
 """
 from __future__ import annotations
 
+import colorsys
 import math
 import re
 import subprocess
@@ -30,6 +31,8 @@ YATAY_TUVAL = 1.5   # Faz-62c: 16:9 haritanın çizim tuvali çarpanı
 S = 2   # iç çizim çarpanı (kenar yumuşatma için 2x çizilip küçültülür)
 ETIKET_BOY = 24
 ETIKET_BOSLUK = 12   # kutu kenarı ile etiket arasındaki en az boşluk (1x piksel)
+FONT_UI = "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf"
+FONT_UI_B = "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"
 _OLCUM = ImageDraw.Draw(Image.new("RGBA", (8, 8)))
 
 
@@ -182,8 +185,13 @@ def _fbm(w: int, h: int, tohum: int, oktav: int = 5) -> np.ndarray:
 
 
 class Harita:
-    def __init__(self, veri: dict, boyut=(1080, 1920)):
+    def __init__(self, veri: dict, boyut=(1080, 1920), tema: str = "stratejik"):
         self.v = veri
+        self.tema = str(tema or "stratejik").strip().lower()
+        if self.tema not in ("stratejik", "parşömen", "parsome"):
+            raise ValueError(f"bilinmeyen harita teması: {tema!r} (stratejik/parşömen)")
+        if self.tema == "parsome":
+            self.tema = "parşömen"
         self.W, self.H = boyut[0] * S, boyut[1] * S
         self.alan = veri.get("alan_km", [10.0, 10.0])
         # Tam kadraj harita: genişlik alana oturur, dikeyde alanın üstü/altı da arazi olarak sürer (9:16)
@@ -215,7 +223,129 @@ class Harita:
             z += t.get("yukseklik", 1.0) * np.exp(-(((xx - cx) ** 2 + (yy - cy) ** 2) / (2 * (r * 0.6) ** 2)))
         return z + 0.03 * _fbm(w, h, 11, 4)
 
+
+    def _stratejik_takim_rengi(self, taraf: str) -> tuple[int, int, int]:
+        """Verilen taraf rengini harita katmanında daha okunur, doygun bir HUD rengine taşır."""
+        if taraf in getattr(self, "_stratejik_renkler", {}):
+            return self._stratejik_renkler[taraf]
+        ham = self.v["taraflar"][taraf]["renk"]
+        rgb = tuple(max(0.0, min(1.0, float(x))) for x in ham[:3])
+        hue, light, sat = colorsys.rgb_to_hls(*rgb)
+        light = max(0.38, min(0.52, light * 1.22))
+        sat = max(0.68, min(0.88, sat * 1.12))
+        return tuple(round(255 * x) for x in colorsys.hls_to_rgb(hue, light, sat))
+
+    def _taban_stratejik(self) -> Image.Image:
+        """Koyu modern savaş haritası: iki tarafın kontrol alanı, hareket cephesi ve topoğrafik doku."""
+        w, h = self.W, self.H
+        self._kayit = True
+        self._sabit_engeller = []
+
+        # Büyük diziler yerine düşük çözünürlüklü fraktal doku üretilir ve kare boyutuna büyütülür.
+        kucuk = _fbm(max(32, w // 10), max(32, h // 10), 91, 5)
+        doku = np.asarray(
+            _goruntu((kucuk * 255).astype(np.uint8)).resize((w, h), Image.BICUBIC),
+            dtype=np.float32,
+        ) / 255.0
+
+        taraflar = list(self.v.get("taraflar", {}))
+        baslangic = (self.v.get("evreler") or [{}])[0]
+        ortalamalar = {}
+        for taraf in taraflar:
+            ys = [float(b["konum"][1]) for b in baslangic.get("birlikler", []) if b.get("taraf") == taraf]
+            ortalamalar[taraf] = float(np.mean(ys)) if ys else self.alan[1] / 2
+        sirali = sorted(taraflar, key=lambda t: (ortalamalar[t], t), reverse=True)
+        ust_takim = sirali[0] if sirali else None
+        alt_takim = sirali[-1] if len(sirali) > 1 else ust_takim
+        self._stratejik_renkler = {
+            t: self._stratejik_takim_rengi(t) for t in taraflar
+        }
+
+        # Cephe çizgisi tarafların ilk konumlarının orta noktasından çıkarılır; tarihî olmayan sınır uydurulmaz.
+        orta = (ortalamalar.get(ust_takim, self.alan[1] * 0.7) +
+                ortalamalar.get(alt_takim, self.alan[1] * 0.3)) / 2
+        rng = np.random.default_rng(1473)
+        dalga = rng.uniform(-0.12, 0.12, 81)
+        sinir = []
+        for i in range(81):
+            xkm = self.alan[0] * i / 80
+            ykm = orta + 0.23 * math.sin(xkm * 1.15) + 0.11 * math.sin(xkm * 2.7 + 0.6) + float(dalga[i])
+            sinir.append(self.p((xkm, ykm)))
+        self._stratejik_sinir = sinir
+        # Cephe çizgisi iki yan kenara da uzatılır; kontrol bölgeleri 9:16 kadrajın tamamını doldurur.
+        sinir_x = np.asarray([p[0] for p in sinir], dtype=np.float32)
+        sinir_y = np.asarray([p[1] for p in sinir], dtype=np.float32)
+        ekran_x = np.arange(w, dtype=np.float32)
+        ekran_sinir_y = np.interp(ekran_x, sinir_x, sinir_y,
+                                  left=float(sinir_y[0]), right=float(sinir_y[-1]))
+        ust = np.arange(h, dtype=np.float32)[:, None] < ekran_sinir_y[None, :]
+
+        ust_rgb = np.asarray(self._stratejik_renkler.get(ust_takim, (27, 76, 127)), dtype=np.float32)
+        alt_rgb = np.asarray(self._stratejik_renkler.get(alt_takim, (176, 48, 63)), dtype=np.float32)
+        # Hafif ışık farkı haritayı düz bir renk bloğu olmaktan çıkarır.
+        golge = 0.78 + 0.30 * doku
+        parlak = np.clip(0.95 + (doku - 0.5) * 0.28, 0.82, 1.08)
+        rgb = np.empty((h, w, 3), dtype=np.float32)
+        rgb[ust] = ust_rgb[None, :] * golge[ust, None] * parlak[ust, None]
+        rgb[~ust] = alt_rgb[None, :] * golge[~ust, None] * parlak[~ust, None]
+        # Kıyı/cephe derinliği için çok hafif koyu kenar gölgesi.
+        yy, xx = np.mgrid[0:h, 0:w].astype(np.float32)
+        kenar = np.minimum.reduce((xx / max(1, w), (w - xx) / max(1, w),
+                                   yy / max(1, h), (h - yy) / max(1, h)))
+        rgb *= (0.88 + 0.12 * np.clip(kenar * 5.0, 0, 1))[..., None]
+        im = Image.fromarray(np.clip(rgb, 0, 255).astype(np.uint8), "RGB").convert("RGBA")
+        d = ImageDraw.Draw(im, "RGBA")
+
+        # Cephe sınırının iki ucunu da tuval kenarına uzat: iki kontrol alanı kadrajın tamamını kaplar.
+        sinir_tam = [(0.0, sinir[0][1]), *sinir, (float(w - 1), sinir[-1][1])]
+        ust_renk = tuple(int(x) for x in ust_rgb)
+        alt_renk = tuple(int(x) for x in alt_rgb)
+        d.polygon([(0, 0), (w - 1, 0), *reversed(sinir_tam)], fill=(*ust_renk, 255))
+        d.polygon([*sinir_tam, (w - 1, h - 1), (0, h - 1)], fill=(*alt_renk, 255))
+
+        # Çok düşük kontrastlı koordinat ızgarası ve topoğrafya çizgileri.
+        for i in range(-2, int(self.alan[0]) + 3):
+            x, _ = self.p((i, 0))
+            d.line([(x, 0), (x, h)], fill=(160, 205, 233, 22), width=S)
+        for j in range(-10, int(self.alan[1]) + 11):
+            _, y = self.p((0, j))
+            d.line([(0, y), (w, y)], fill=(160, 205, 233, 22), width=S)
+
+        # Önce karanlık gölge, sonra ince altın cephe çizgisi.
+        d.line(sinir, fill=(5, 12, 29, 235), width=13 * S, joint="curve")
+        d.line(sinir, fill=(246, 205, 92, 225), width=3 * S, joint="curve")
+        for i in range(len(sinir) - 1):
+            if i % 3 == 0:
+                d.line([sinir[i], sinir[i + 1]], fill=(255, 238, 169, 235), width=2 * S)
+
+        # Nehirler ve yer işaretleri mevcut konu verisinden çizilir.
+        for su in self.v.get("arazi", {}).get("dereler", []):
+            pts = [self.p(q) for q in su.get("noktalar", [])]
+            if len(pts) >= 2:
+                d.line(pts, fill=(24, 111, 162, 205), width=max(3 * S, int(su.get("genislik", 5) * S)), joint="curve")
+                d.line(pts, fill=(105, 210, 234, 125), width=2 * S, joint="curve")
+                if su.get("ad"):
+                    self._yazi(d, pts[len(pts) // 2], su["ad"], 22, (225, 240, 252, 255), FONT_UI_B,
+                               ofset=(0, -18 * S))
+        for yer in self.v.get("arazi", {}).get("yerler", []):
+            px, py = self.p(yer["konum"])
+            d.ellipse([px - 9 * S, py - 9 * S, px + 9 * S, py + 9 * S],
+                      fill=(248, 205, 91, 255), outline=(12, 25, 46, 255), width=2 * S)
+            self._sabit_engeller.append((px - 11 * S, py - 11 * S, px + 11 * S, py + 11 * S))
+            self._yazi(d, (px, py), yer["ad"], 22, (238, 245, 255, 255), FONT_UI_B,
+                       ofset=(0, 23 * S))
+
+        # Dört köşede hafif HUD kararması; metinler ve simgeler sonradan çizilir.
+        for y in range(h):
+            a = int(30 * max(0.0, 1.0 - min(y, h - y) / (h * 0.24)))
+            if a:
+                d.line([(0, y), (w, y)], fill=(3, 10, 23, a), width=1)
+        self._kayit = False
+        return im
+
     def _taban(self) -> Image.Image:
+        if self.tema == "stratejik":
+            return self._taban_stratejik()
         w, h = self.W, self.H
         kagit = _fbm(w // 4, h // 4, 3, 6)
         kagit = np.asarray(_goruntu((kagit * 255).astype(np.uint8)).resize((w, h), Image.BICUBIC), np.float32) / 255.0
@@ -270,10 +400,27 @@ class Harita:
     # ---------------------------------------------------------------- çizim yardımcıları
     def metin_kutusu(self, xy, metin, boy, font=FONT) -> tuple:
         """Yazının (gölge kenarı dahil) piksel kutusu, merkez xy."""
+        if self.tema == "stratejik" and font in (FONT, FONT_I):
+            font = FONT_UI_B
         f = ImageFont.truetype(font, int(boy * S))
-        return _OLCUM.textbbox(xy, metin, font=f, anchor="mm", stroke_width=3 * S)
+        return _OLCUM.textbbox(xy, metin, font=f, anchor="mm",
+                               stroke_width=0 if self.tema == "stratejik" else 3 * S)
 
     def _yazi(self, d, xy, metin, boy, renk, font=FONT, ofset=(0, 0), golge=True):
+        if self.tema == "stratejik":
+            if font in (FONT, FONT_I):
+                font = FONT_UI_B
+            f = ImageFont.truetype(font, int(boy * S))
+            x, y = xy[0] + ofset[0], xy[1] + ofset[1]
+            kutu = self.metin_kutusu((x, y), metin, boy, font)
+            if self._kayit:
+                self._sabit_engeller.append(kutu)
+            pad = 9 * S
+            d.rounded_rectangle((kutu[0] - pad, kutu[1] - 5 * S, kutu[2] + pad, kutu[3] + 5 * S),
+                                radius=8 * S, fill=(5, 16, 34, 190),
+                                outline=(202, 218, 237, 110), width=S)
+            d.text((x, y), metin, font=f, fill=(240, 247, 255, renk[3] if len(renk) > 3 else 255), anchor="mm")
+            return
         f = ImageFont.truetype(font, int(boy * S))
         x, y = xy[0] + ofset[0], xy[1] + ofset[1]
         if self._kayit:
@@ -291,11 +438,95 @@ class Harita:
                    fill=renk, width=gen)
 
     def _renk(self, taraf, a=255):
+        if self.tema == "stratejik":
+            r = self._stratejik_takim_rengi(taraf)
+            return (r[0], r[1], r[2], a)
         r = self.v["taraflar"][taraf]["renk"]
         return (int(r[0] * 255), int(r[1] * 255), int(r[2] * 255), a)
 
     def kutu_boyu(self, b) -> tuple[float, float]:
+        if self.tema == "stratejik":
+            boy = 76 if b.get("tur") == "karargah" else 62
+            return boy * S * b.get("buyukluk", 1.0), boy * S * b.get("buyukluk", 1.0)
         return 104 * S * b.get("buyukluk", 1.0), 56 * S * b.get("buyukluk", 1.0)
+
+    def _birlik_stratejik(self, d, b, konum, gorunur=1.0, etiket=True):
+        px, py = self.p(konum)
+        boy = float(b.get("buyukluk", 1.0))
+        komuta = b.get("tur") == "karargah"
+        r = (37 if komuta else 29) * S * boy
+        alfa = max(0, min(255, int(255 * gorunur)))
+        renk = self._renk(b["taraf"], alfa)
+        golge = (2, 8, 20, int(160 * gorunur))
+        d.ellipse((px-r-5*S, py-r-2*S, px+r+5*S, py+r+8*S), fill=golge)
+        if komuta:
+            d.ellipse((px-r-12*S, py-r-12*S, px+r+12*S, py+r+12*S),
+                      outline=(255, 221, 121, int(210 * gorunur)), width=3*S)
+        d.ellipse((px-r, py-r, px+r, py+r), fill=(8, 20, 40, alfa),
+                  outline=(235, 243, 255, alfa), width=4*S)
+        ic = r - 6*S
+        d.ellipse((px-ic, py-ic, px+ic, py+ic), fill=renk,
+                  outline=(7, 16, 32, alfa), width=2*S)
+        tur = b.get("tur", "piyade")
+        beyaz = (246, 249, 255, alfa)
+        if tur == "karargah":
+            # Komuta simgesi: taç ve yıldız, uzaktan da okunur.
+            tac = [(px-r*0.58, py-r*0.10), (px-r*0.48, py-r*0.58),
+                   (px-r*0.12, py-r*0.30), (px, py-r*0.68),
+                   (px+r*0.16, py-r*0.30), (px+r*0.50, py-r*0.58),
+                   (px+r*0.60, py-r*0.10)]
+            d.polygon(tac, fill=(255, 218, 104, alfa), outline=(27, 25, 35, alfa))
+            d.rectangle((px-r*0.58, py-r*0.06, px+r*0.60, py+r*0.15),
+                        fill=(255, 218, 104, alfa), outline=(27, 25, 35, alfa), width=S)
+            d.ellipse((px-8*S, py+4*S, px+8*S, py+20*S), fill=beyaz)
+        elif tur == "suvari":
+            d.polygon([(px, py-r*0.58), (px+r*0.46, py), (px, py+r*0.58), (px-r*0.46, py)],
+                      fill=beyaz, outline=(17, 28, 45, alfa))
+            d.line((px-r*0.28, py, px+r*0.28, py), fill=renk, width=3*S)
+        elif tur == "top":
+            d.ellipse((px-r*0.43, py-r*0.43, px+r*0.43, py+r*0.43),
+                      outline=beyaz, width=5*S)
+            d.ellipse((px-7*S, py-7*S, px+7*S, py+7*S), fill=beyaz)
+        else:
+            kalkan = [(px, py-r*0.55), (px+r*0.44, py-r*0.30),
+                      (px+r*0.36, py+r*0.24), (px, py+r*0.58),
+                      (px-r*0.36, py+r*0.24), (px-r*0.44, py-r*0.30)]
+            d.polygon(kalkan, fill=beyaz, outline=(17, 28, 45, alfa))
+            d.line((px-r*0.23, py-r*0.20, px+r*0.23, py+r*0.20), fill=renk, width=4*S)
+            d.line((px-r*0.23, py+r*0.20, px+r*0.23, py-r*0.20), fill=renk, width=4*S)
+        if b.get("dagildi") and gorunur < 1.0:
+            d.line((px-r*0.75, py-r*0.75, px+r*0.75, py+r*0.75),
+                   fill=(255, 90, 93, int(235 * (1 - gorunur) + 100)), width=5*S)
+        if b.get("ad") and etiket:
+            self._yazi(d, (px, py+r+18*S), b["ad"], ETIKET_BOY, (240, 247, 255, alfa), FONT_UI_B)
+
+    def _ok_stratejik(self, d, o, ilerleme):
+        egri, _ = self.ok_noktalari(o)
+        n = max(2, int(len(egri) * max(0.0, min(1.0, ilerleme))))
+        egri = egri[:n]
+        if len(egri) < 2:
+            return
+        kesik = o.get("tur") in ("geri_cekilme", "kacis")
+        gen = 20 * S if not kesik else 13 * S
+        renk = self._renk(o["taraf"], 242)
+        for i in range(len(egri) - 1):
+            if kesik and (i // 4) % 2:
+                continue
+            d.line((egri[i], egri[i+1]), fill=(2, 9, 22, 225), width=gen+8*S)
+        for i in range(len(egri) - 1):
+            if kesik and (i // 4) % 2:
+                continue
+            t = i / max(1, len(egri)-1)
+            d.line((egri[i], egri[i+1]), fill=renk, width=max(3*S, int(gen*(0.65+0.35*t))))
+        (x1, y1), (x0, y0) = egri[-1], egri[max(0, len(egri)-4)]
+        a = math.atan2(y1-y0, x1-x0)
+        L, B = gen*2.7, gen*1.65
+        uc = [(x1+math.cos(a)*L*.5, y1+math.sin(a)*L*.5),
+              (x1-math.cos(a)*L*.5+math.cos(a+math.pi/2)*B,
+               y1-math.sin(a)*L*.5+math.sin(a+math.pi/2)*B),
+              (x1-math.cos(a)*L*.5-math.cos(a+math.pi/2)*B,
+               y1-math.sin(a)*L*.5-math.sin(a+math.pi/2)*B)]
+        d.polygon(uc, fill=renk, outline=(5, 13, 27, 245), width=3*S)
 
     def birlik_kutusu(self, b, konum) -> tuple:
         """Simge kutusu (karargâh bayrağı ve cephe noktası dahil)."""
@@ -305,6 +536,9 @@ class Harita:
         return (px - w / 2 - 4 * S, py - h / 2 - ust, px + w / 2 + 4 * S, py + h / 2 + 8 * S)
 
     def birlik(self, d, b, konum, gorunur=1.0, etiket=True):
+        if self.tema == "stratejik":
+            self._birlik_stratejik(d, b, konum, gorunur, etiket)
+            return
         px, py = self.p(konum)
         w, h = self.kutu_boyu(b)
         a = int(255 * gorunur)
@@ -427,6 +661,9 @@ class Harita:
         return sonuc
 
     def ok(self, d, o, ilerleme):
+        if self.tema == "stratejik":
+            self._ok_stratejik(d, o, ilerleme)
+            return
         pts = [self.p(q) for q in o["yol"]]
         egri = _catmull(pts, 24)
         n = max(2, int(len(egri) * ilerleme))
@@ -456,7 +693,58 @@ class Harita:
               (x1 - math.cos(a) * L * 0.5 - math.cos(a + math.pi / 2) * B, y1 - math.sin(a) * L * 0.5 - math.sin(a + math.pi / 2) * B)]
         d.polygon(uc, fill=renk, outline=koyu, width=3 * S)
 
+
+    def _ust_bilgi_stratejik(self, im: Image.Image, ust: str, alt: str | None, gorunur: float) -> None:
+        """Modern savaş haritası HUD'u ve sağ üstte küçük konum haritası."""
+        W, H = im.size
+        kat = Image.new("RGBA", im.size, (0, 0, 0, 0))
+        d = ImageDraw.Draw(kat, "RGBA")
+        alfa = int(255 * max(0.0, min(1.0, gorunur)))
+        d.rounded_rectangle((26, 22, W - 270, 142), radius=18,
+                            fill=(4, 14, 31, int(218 * gorunur)),
+                            outline=(218, 190, 120, int(180 * gorunur)), width=2)
+        f1 = ImageFont.truetype(FONT_UI_B, 35)
+        f2 = ImageFont.truetype(FONT_UI, 21)
+        d.text(((W - 270) / 2, 65), ust, font=f1, fill=(246, 249, 255, alfa), anchor="mm")
+        if alt:
+            d.text(((W - 270) / 2, 111), alt, font=f2, fill=(185, 207, 231, alfa), anchor="mm")
+
+        # Sağ üst mini harita: tüm cepheyi ve son odak alanını tek bakışta gösterir.
+        mw, mh = 218, 132
+        mx, my = W - mw - 28, 24
+        mini = self.taban.resize((mw, mh), Image.Resampling.LANCZOS).convert("RGBA")
+        maske = Image.new("L", (mw, mh), 0)
+        ImageDraw.Draw(maske).rounded_rectangle((0, 0, mw-1, mh-1), radius=10, fill=255)
+        kat.paste(mini, (mx, my), maske)
+        d.rounded_rectangle((mx, my, mx+mw, my+mh), radius=10,
+                            outline=(246, 211, 120, alfa), width=3)
+        # Görüş alanı çerçevesi.
+        vx0, vy0, vx1, vy1 = int(mx+mw*.24), int(my+mh*.25), int(mx+mw*.76), int(my+mh*.76)
+        d.rectangle((vx0, vy0, vx1, vy1), outline=(255, 245, 197, alfa), width=2)
+        d.ellipse((mx+mw//2-4, my+mh//2-4, mx+mw//2+4, my+mh//2+4),
+                  fill=(255, 231, 142, alfa))
+
+        # Taraf renkleri alt HUD'da; isim ve renk doğrudan konu verisinden gelir.
+        y0 = H - 76
+        d.rounded_rectangle((28, y0-17, W-28, H-20), radius=16,
+                            fill=(4, 14, 31, int(220 * gorunur)),
+                            outline=(135, 164, 196, int(100 * gorunur)), width=2)
+        x = 54
+        for taraf, bilgi in self.v.get("taraflar", {}).items():
+            col = self._renk(taraf, alfa)
+            d.rounded_rectangle((x, y0-2, x+30, y0+26), radius=6, fill=col,
+                                outline=(243, 247, 255, alfa), width=2)
+            d.text((x+43, y0+12), bilgi.get("ad", taraf), font=f2,
+                   fill=(235, 242, 251, alfa), anchor="lm")
+            x += 200
+        d.text((W-54, y0+12), "TAKTİK HARİTA  •  ŞEMATİK ÖLÇEK", font=ImageFont.truetype(FONT_UI_B, 15),
+               fill=(156, 184, 211, alfa), anchor="rm")
+        im.alpha_composite(kat)
+
     def ust_bilgi(self, im: Image.Image, ust: str, alt: str | None, gorunur: float) -> None:
+        if self.tema == "stratejik":
+            self._ust_bilgi_stratejik(im, ust, alt, gorunur)
+            return
         """Başlık bandı ve lejant (çıktı çözünürlüğünde; harita yakınlaşmasından etkilenmez)."""
         W, H = im.size
         kat = Image.new("RGBA", im.size, (0, 0, 0, 0))
@@ -526,6 +814,7 @@ def kare(h: Harita, evre: dict, onceki: dict | None, u: float, baslik: str | Non
     hareket = _yumusak((u - 0.05) / 0.55)
     yer = h.etiket_yerlesimi(evre)
     etiketler = []
+    komuta_noktalari = []
     for b in evre["birlikler"]:
         e = eski.get(b["id"])
         k0 = e["konum"] if e else b["konum"]
@@ -536,10 +825,19 @@ def kare(h: Harita, evre: dict, onceki: dict | None, u: float, baslik: str | Non
         elif not e and onceki is not None:
             gor = _yumusak(u / 0.25)
         h.birlik(d, b, konum, gor, etiket=False)
+        if b.get("tur") == "karargah":
+            komuta_noktalari.append((konum, b.get("taraf")))
         if b.get("ad") and b["id"] in yer["birlik"]:
             px, py = h.p(konum)
             dx, dy = yer["birlik"][b["id"]]
             etiketler.append(((px + dx, py + dy), b["ad"], int(255 * gor)))
+    if h.tema == "stratejik" and sure_sn:
+        for i, (konum, taraf) in enumerate(komuta_noktalari):
+            px, py = h.p(konum)
+            for r, a in pulse_cemberleri(u * sure_sn, 0.08 + i * 0.16, 22 * S,
+                                          min(0.58 * h.olcek, 78 * S), adet=2):
+                d.ellipse((px-r, py-r, px+r, py+r),
+                          outline=(255, 221, 126, int(a * 0.85)), width=3*S)
     for i, o in enumerate(cizilecek_oklar(h.v, evre)):
         bas = 0.12 + 0.1 * i
         h.ok(d, o, _yumusak((u - bas) / 0.55))
@@ -547,9 +845,17 @@ def kare(h: Harita, evre: dict, onceki: dict | None, u: float, baslik: str | Non
     if cp is not None:   # Faz-75: sade titreşimli halka (oklar karşılaştıktan sonra)
         px, py = h.p(cp)
         for r, a in pulse_cemberleri(u * sure_sn, 0.4 * sure_sn, 10 * S, min(0.55 * h.olcek, 70 * S)):
-            d.ellipse([px - r - S, py - r - S, px + r + S, py + r + S], outline=(244, 232, 205, a // 2), width=7 * S)
-            d.ellipse([px - r, py - r, px + r, py + r], outline=(150, 34, 22, a), width=4 * S)
-        d.ellipse([px - 7 * S, py - 7 * S, px + 7 * S, py + 7 * S], fill=(150, 34, 22, int(220 * _yumusak((u - 0.38) / 0.1))))
+            if h.tema == "stratejik":
+                d.ellipse([px-r-2*S, py-r-2*S, px+r+2*S, py+r+2*S],
+                          outline=(255, 238, 172, a // 2), width=7*S)
+                d.ellipse([px-r, py-r, px+r, py+r],
+                          outline=(255, 190, 74, a), width=4*S)
+            else:
+                d.ellipse([px - r - S, py - r - S, px + r + S, py + r + S], outline=(244, 232, 205, a // 2), width=7 * S)
+                d.ellipse([px - r, py - r, px + r, py + r], outline=(150, 34, 22, a), width=4 * S)
+        merkez_renk = (255, 224, 130) if h.tema == "stratejik" else (150, 34, 22)
+        d.ellipse([px - 7 * S, py - 7 * S, px + 7 * S, py + 7 * S],
+                  fill=(*merkez_renk, int(220 * _yumusak((u - 0.38) / 0.1))))
     for xy, ad in yer["tepe"]:   # Faz-73: tepe ve birlik adları oklardan sonra, çakışmasız konumlarında
         h._yazi(d, xy, ad, 28, (92, 68, 44, 255), FONT_I)
     for xy, ad, a in etiketler:
@@ -570,12 +876,12 @@ def kare(h: Harita, evre: dict, onceki: dict | None, u: float, baslik: str | Non
 
 
 def render(veri: dict, evre_id: str, sure_sn: float, cikti: Path, fps: int = 30, boyut=(1080, 1920),
-           baslik: str | None = None, vf: str = "") -> dict:
+           baslik: str | None = None, vf: str = "", tema: str = "stratejik") -> dict:
     cizim = boyut
     if boyut[0] > boyut[1]:   # Faz-62c yatay: geniş tuvalde çizilip küçültülür (simge/yazı yoğunluğu dikeydekine yakın)
         cizim = (round(boyut[0] * YATAY_TUVAL) // 2 * 2, round(boyut[1] * YATAY_TUVAL) // 2 * 2)
         vf = ",".join(x for x in (f"scale={boyut[0]}:{boyut[1]}:flags=lanczos", vf) if x)
-    h = Harita(veri, cizim)
+    h = Harita(veri, cizim, tema=tema)
     dizi = [evre_id] if isinstance(evre_id, str) else [e for e in evre_id if e]
     n = round(sure_sn * fps)
     # Faz-75b çok evreli çekim: kare payları (ilk evre %45, kalan eşit); sonraki evre birlikleri öncekinin yerinden kayar

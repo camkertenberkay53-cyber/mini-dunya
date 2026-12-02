@@ -80,28 +80,9 @@
    ],
    "amac": "olay",
    "niyet": {
-    "tur": "3d",
-    "roller": [
-     {
-      "rol": "piyade",
-      "donem": "osmanli-15yy",
-      "odak": true
-     },
-     {
-      "rol": "piyade",
-      "donem": "osmanli-15yy",
-      "adet": 11
-     }
-    ],
-    "mesafe": "uzak",
-    "ortam": {
-     "arazi": "ova_cimen",
-     "isik": "oglen_acik",
-     "kalabalik": "ordu"
-    },
-    "eylem": "yuruyus",
-    "aciklama": "İlerleyen Osmanlı kolu",
-    "metin_katmani": "11 Ağustos 1473 · Otlukbeli (Tercan)"
+    "tur": "harita",
+    "evre": "E1",
+    "metin": "Otlukbeli'de iki ordunun ilk dizilişi"
    }
   },
   {
@@ -206,26 +187,9 @@
    ],
    "amac": "donum",
    "niyet": {
-    "tur": "3d",
-    "roller": [
-     {
-      "rol": "piyade",
-      "donem": "akkoyunlu-15yy",
-      "odak": true
-     },
-     {
-      "rol": "piyade",
-      "donem": "akkoyunlu-15yy",
-      "adet": 3
-     }
-    ],
-    "mesafe": "orta",
-    "ortam": {
-     "arazi": "kuru_bozkir",
-     "isik": "aksam_ustu"
-    },
-    "eylem": "olum",
-    "aciklama": "Düşen Akkoyunlu askerleri"
+    "tur": "harita",
+    "evre": "E5",
+    "metin": "Akkoyunlu merkezinin çözülmesi ve geri çekilme"
    }
   },
   {
