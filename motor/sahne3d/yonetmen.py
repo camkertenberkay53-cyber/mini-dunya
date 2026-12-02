@@ -68,6 +68,21 @@ def olaya_kaydir(kesme_kare: int, olaylar: list[int], tolerans: int) -> int:
     return en if abs(en - kesme_kare) <= tolerans else kesme_kare
 
 
+def carpisma_geri_adim(kare: int, darbe_kare: int, mesafe_m: float = 0.65,
+                           sure_kare: int = 12) -> float:
+    """Darbe sonrası kısa geri tepme: 0 → tepe → 0; konum ofseti metre cinsindendir."""
+    if mesafe_m <= 0 or sure_kare < 2 or kare <= darbe_kare or kare >= darbe_kare + sure_kare:
+        return 0.0
+    t = (kare - darbe_kare) / sure_kare
+    # Tepe tepki sürenin üçte birinde; yumuşak giriş/çıkış, toplam konumda sıçrama yok.
+    tepe = 1.0 / 3.0
+    if t <= tepe:
+        u = t / tepe
+        return mesafe_m * (u * u * (3.0 - 2.0 * u))
+    u = (t - tepe) / (1.0 - tepe)
+    return mesafe_m * (1.0 - u * u * (3.0 - 2.0 * u))
+
+
 def cekim_dizisi(n: int) -> list[str]:
     """n çekim: geniş → omuz üstü → çapraz takip → omuz üstü … ; kırılmadan sonraki son çekim geniş kırılma."""
     if n <= 1:
