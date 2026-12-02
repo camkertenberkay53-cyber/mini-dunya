@@ -3144,7 +3144,7 @@ def _fis_guvenli(a, r: dict, cikti: Path, plan_butce: dict | None = None) -> Non
 
 
 def tek_komut_uret(konu: str, mod: str, is_kok: Path, cikti: Path, anahtar: str | None,
-                   parca_sayisi: int = 4, gorsel_motoru: str = "blender3d",
+                   parca_sayisi: int = 4, gorsel_motoru: str = "sinematik",
                    planla_fn=None, render_fn=None, kurgu_fn=None) -> dict:
     """Tek komutla konu → araştırma/senaryo/plan → bütün render parçaları → final kurgu.
     Alt aşamalar mevcut doğrulama kapılarını ve devam/önbellek mekanizmasını aynen kullanır.
