@@ -74,8 +74,34 @@ def main() -> int:
 
     e3 = next(x for x in evreler if x["id"] == "E3")
     taktikler = [o.get("tur") for o in e3.get("oklar", [])]
+    # Künye, sonuc ve birim eşleşmesini birlikte raporla: yalnızca varsayılan oklarla geçmiş sayma.
+    from motor.uretim import kunye
+    tarih_kunye = kunye.bul(konu["baslik"], konu["kimlik"])
+    dogrulanmis_taktik = kunye.taktik(tarih_kunye)
+    profil_taktik = veri.get("taktik")
+    birlik_raporu = {
+        taraf: sorted({b.get("tur") for b in e2.get("birlikler", []) if b.get("taraf") == taraf})
+        for taraf in veri.get("taraflar", {})
+    }
+    if not dogrulanmis_taktik or dogrulanmis_taktik.get("tur") != "hilal":
+        raise RuntimeError(
+            "Malazgirt tarihî künye taktiği yüklenmedi: "
+            + json.dumps({"kunye": tarih_kunye, "taktik": dogrulanmis_taktik}, ensure_ascii=False)
+        )
+    if not profil_taktik or profil_taktik.get("tur") != "hilal":
+        raise RuntimeError(
+            "Doğrulanmış Malazgirt taktiği harita profiline taşınmadı: "
+            + json.dumps({"kunye_taktigi": dogrulanmis_taktik, "profil_taktigi": profil_taktik,
+                          "sonuc": meta.get("sonuc"), "birlikler": birlik_raporu,
+                          "ok_turleri": taktikler}, ensure_ascii=False)
+        )
     if taktikler.count("hilal") < 2:
-        raise RuntimeError(f"Malazgirt hilal taktiği iki kanat oku olarak kurulamadı: {taktikler}")
+        raise RuntimeError(
+            "Malazgirt hilal taktiği iki kanat oku olarak çizilemedi: "
+            + json.dumps({"kunye_taktigi": dogrulanmis_taktik, "profil_taktigi": profil_taktik,
+                          "sonuc": meta.get("sonuc"), "birlikler": birlik_raporu,
+                          "ok_turleri": taktikler}, ensure_ascii=False)
+        )
 
     fps = 24
     sure = 8.0
