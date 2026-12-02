@@ -82,3 +82,22 @@ def test_missing_required_asset_reference_is_not_treated_as_verified():
     plan = build_plan(e, profile="cpu_onizleme", library=None)
     assert not plan["ready_to_render"]
     assert any("not verified" in x for x in plan["blockers"])
+
+
+def test_real_otlukbeli_demo_is_blocked_until_blender_assets_and_actions_are_verified():
+    import json
+    from pathlib import Path
+
+    root = Path(__file__).resolve().parents[2]
+    episode_path = root / "motor/studyo/bolumler/otlukbeli-1473/episode.json"
+    episode = json.loads(episode_path.read_text(encoding="utf-8"))
+    plan = build_plan(episode, profile="cpu_onizleme", library=None)
+
+    assert episode["format"]["duration_seconds"] == 10  # technical prototype, not a publishable episode
+    assert plan["ready_to_render"] is False
+    assert any("Godot res:// asset is not a verified Blender library asset" in item
+               for item in plan["blockers"])
+    assert any("not verified" in item and "osm_yeniceri_kilic" in item
+               for item in plan["blockers"])
+    assert any("director capability not implemented: acik_arazi/top_atisi" in item
+               for item in plan["blockers"])
