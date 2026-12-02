@@ -239,8 +239,8 @@ jobs:
   render:
     name: Render (${{ matrix.kimlik }} · parça ${{ matrix.parca }})
     needs: plan
-    # Faz-67: sinematik Shorts'ta 3D parça yok → render atlanır; Faz-71: bütçe kilidinde de (yarım video yok)
-    if: ${{ needs.plan.outputs.matris != '[]' && needs.plan.outputs.butce_kilidi != 'true' }}
+    # Sinematik Shorts'ta 3D parça yoksa render atlanır; bütçe kaynaklı engel yoktur.
+    if: ${{ needs.plan.outputs.matris != '[]' }}
     runs-on: ubuntu-24.04
     timeout-minutes: 180
     strategy:
@@ -275,7 +275,7 @@ jobs:
   kurgu:
     name: Kurgu (${{ matrix.kimlik }})
     needs: [plan, render]
-    if: ${{ always() && needs.plan.result == 'success' && needs.plan.outputs.butce_kilidi != 'true' && (needs.render.result == 'success' || needs.render.result == 'skipped') }}
+    if: ${{ always() && needs.plan.result == 'success' && (needs.render.result == 'success' || needs.render.result == 'skipped') }}
     runs-on: ubuntu-24.04
     timeout-minutes: 180
     strategy:
