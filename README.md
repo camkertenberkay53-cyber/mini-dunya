@@ -80,4 +80,4 @@ python3 otonom_uret.py uret --konu "Üretilecek tarihî olay" --mod shorts
 
 Uzun belgesel için `--mod uzun`, iki formatı birlikte üretmek için `--mod her_ikisi` kullanılır. Çıktılar varsayılan olarak `/tmp/otonom_cikti` altında, iş dosyaları `/tmp/otonom_is` altında tutulur. Devam etmek veya dizinleri değiştirmek için `--is` ve `--cikti` verilebilir.
 
-Komut YouTube'a otomatik yükleme yapmaz. Gemini anahtarı gerekir; API ücretsiz kotası/ücretlendirmesi hesaba bağlıdır. `sinematik` görsel motoru AI görsel üretimi kullanır; `--gorsel-motoru blender3d` mevcut Blender/Commons hattını seçer. Render veya kalite kapısı başarısız olursa işlem durur ve kısmi çıktılar korunur.
+Komut YouTube'a otomatik yükleme yapmaz. Gemini anahtarı gerekir; metin API kullanımının ücretsiz kotası/ücretlendirmesi hesaba bağlıdır. Tek komutun varsayılanı `blender3d` olur: Commons arşiv görselleri ve mevcut Blender sahne motorunu kullanır, AI görsel üretim çağrısı yapmaz. `--gorsel-motoru sinematik` seçeneği Nano Banana görsel üretimini açar ve ayrıca ücret doğurabilir. Render veya kalite kapısı başarısız olursa işlem durur ve kısmi çıktılar korunur.
