@@ -46,14 +46,16 @@ def _route(shot: dict[str, Any], episode: dict[str, Any]) -> tuple[str, str] | N
     shot_type = str(shot.get("shot_type", "")).casefold()
     if shot_type in EDITORIAL_TYPES:
         return None
-    if shot_type in SHOT_OVERRIDES:
-        return SHOT_OVERRIDES[shot_type]
+    if shot_type == "map":
+        return ("__unsupported__", "__map_compositor__")
     haystack = _norm(" ".join((str(episode.get("title", "")), str(episode.get("region", "")),
                                str(episode.get("environment", {}).get("biome", "")),
                                str(shot.get("description", "")))))
     for keywords, set_name, action in RULES:
         if any(_norm(word) in haystack for word in keywords):
             return set_name, action
+    if shot_type in SHOT_OVERRIDES:
+        return SHOT_OVERRIDES[shot_type]
     return "acik_arazi", "yuruyen_ordu"
 
 
@@ -68,6 +70,18 @@ def build_plan(episode: dict[str, Any], profile: str = "final", library: Path | 
         raise ValueError("invalid fps or duration")
     assets = {a["id"]: a for a in episode.get("assets", [])}
     jobs, blockers, warnings = [], [], []
+    for cue in episode.get("audio_cues", []):
+        if cue.get("status") == "verified":
+            ref = cue.get("reference")
+            if not ref or not (ROOT / ref).is_file():
+                blockers.append(f"verified audio cue missing on disk: {cue.get('id')}: {ref}")
+    for asset in assets.values():
+        if asset.get("status") == "verified":
+            ref = str(asset.get("reference") or "")
+            if ref.startswith("res://"):
+                blockers.append(f"{asset['id']}: Godot res:// asset is not a verified Blender library asset")
+            elif ref and not (ROOT / ref.split("#", 1)[0]).exists():
+                blockers.append(f"{asset['id']}: verified Blender asset path does not exist: {ref}")
     elapsed = 0.0
     for index, shot in enumerate(episode.get("shots", []), start=1):
         duration = float(shot.get("duration_seconds", 0))
