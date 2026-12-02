@@ -55,7 +55,7 @@ This is an initial deterministic router, not a historical reasoning system. New 
 The adapter creates a render manifest and runs director preflight. `motor/sahne3d/episode_render.py` can render the approved 3D jobs, generate title cards, concatenate clips and mix declared ambience/SFX into a technical master. It does not claim publication readiness. The full production still needs to:
 1. render each 3D job with the final Blender profile on a supported GPU runner;
 2. build title/map/editorial layers and join all clips in exact timeline order;
-3. synthesize or attach narration, music, effects and subtitles;
+3. run `python -m motor.sahne3d.episode_narration <episode.json>` to synthesize each `kind: narration` cue through the existing Piper/Edge TTS stack, copy measured WAVs beside the episode package and update verified audio references; timed narration cues (`text`, `at_seconds`, `duration_seconds`) are mixed at narration gain and exported as a sidecar `narration.srt`;
 4. validate the final MP4 (1080x1920 or 1920x1080, target FPS, duration, H.264/AAC);
 5. run final image/video QA and a human visual review.
 
