@@ -1,5 +1,5 @@
 """Deterministic tests for the collision recoil envelope used by battle blocking."""
-from motor.sahne3d.yonetmen import carpisma_geri_adim
+from motor.sahne3d.yonetmen import animasyon_adi_sec, carpisma_geri_adim
 
 
 def test_recoil_is_zero_before_at_and_after_impact_window():
@@ -21,3 +21,23 @@ def test_recoil_peaks_then_returns_smoothly_to_zero():
 def test_invalid_recoil_parameters_fail_closed_to_zero():
     assert carpisma_geri_adim(105, 100, mesafe_m=-1) == 0.0
     assert carpisma_geri_adim(105, 100, sure_kare=1) == 0.0
+
+
+
+def test_walk_request_never_falls_back_to_idle_before_movement():
+    names = ["Idle", "Run", "Death"]
+    assert animasyon_adi_sec(names, ("Walk",)) == "Run"
+
+
+def test_gallop_request_prefers_run_over_idle_when_gallop_missing():
+    names = ["Idle", "Run", "Stand"]
+    assert animasyon_adi_sec(names, ("Gallop", "Run", "Horse")) == "Run"
+
+
+def test_attack_request_does_not_select_death_or_unrelated_kick():
+    names = ["Idle", "Death", "Kick", "Attack"]
+    assert animasyon_adi_sec(names, ("Attack",)) == "Attack"
+
+
+def test_strict_animation_selection_does_not_silently_substitute():
+    assert animasyon_adi_sec(["Idle", "Run"], ("Attack",), kati=True) is None
