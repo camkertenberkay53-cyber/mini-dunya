@@ -106,6 +106,9 @@ def test_render_et_cpu_onizleme_olcekli_ve_onbellek(tmp_path, monkeypatch):
 
 def test_kapasite_olcumsuz_tahmin_vermez_ve_kararlar():
     assert kapasite.tahmin("shorts", None)["karar"] == "OLCUM_GEREKLI"
+    uzun_varsayilan = kapasite.tahmin("uzun", None)
+    assert uzun_varsayilan["sure_3d_sn"] == pytest.approx(360.0)
+    assert uzun_varsayilan["karar"] == "OLCUM_GEREKLI"
     s = kapasite.tahmin("shorts", 3.0, 60, sure_3d_sn=16, cekim_3d=5)
     assert s["kare_3d"] == 384 and s["karar"] == "TEK_OTURUM" and s["render_3d_dk"] == pytest.approx(24.2, 0.1)
     u = kapasite.tahmin("uzun", 6.0, 90, sure_3d_sn=135, cekim_3d=20)
@@ -138,6 +141,11 @@ def test_notebook_uretim_arayuzu():
     assert "URETIM_ONAYI = True" in u and "GERCEKCI_DEGIL" in u and "GPU bulunamadı" in u
     assert 'files.download(v["mp4"])' in d and '"uzun": ((1920, 1080), (900, 1200))' in d
     assert "kalite_gecti" in d and "audio" in d and "SRT altyazısı eksik" in d
+    # No 180-second total-3D cap: scene timing is read from the plan and output duration is checked at download.
+    nb = json.loads((KOK / "colab" / "sahne3d_final.ipynb").read_text())
+    aciklama = "".join(nb["cells"][0]["source"])
+    assert "3D için 180 saniyelik toplam süre sınırı yoktur" in aciklama
+    assert "%40 3D/Blender" in aciklama
     # otonom_uret.kurgu_yap gerçek sözleşmesi: mp4.yol / srt_dosyasi / gecti.
     assert 'mp4 = (kr.get("mp4") or {}).get("yol")' in u
     assert 'srt = kr.get("srt_dosyasi")' in u
