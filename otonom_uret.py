@@ -2351,9 +2351,20 @@ def niyet_kurallari_uzun(konu: dict, gorseller: list[dict], katalog: list[dict],
         satir.append("Kullanılmamış tarihî görsel kalmadı: 'gorsel25d' kullanma.")
     kalan = [x for x in katalog if x["katalog"] not in kullanim]
     if kalan:
-        satir.append('3d (yalnızca savaş sahneleri, belgesel boyunca en çok ' + str(kg["en_cok_3d_cumle"]) +
-                     ' ve %' + str(int(kg["en_cok_3d_payi"] * 100)) + '): {"tur": "3d", "katalog": <kimlik>} — kalan sahneler: '
-                     + "; ".join(f"{x['katalog']} = {x['aciklama']}" for x in kalan) + ". Her sahne bir kez.")
+        hedef_3d = int(kg.get("hedef_3d_sure_sn", 150))
+        tavan_3d = int(kg.get("en_cok_3d_sure_sn", 180))
+        satir.append(
+            '3d (yalnızca tarihî olayın gerçekten hareket gerektiren savaş doruklarında; belgesel boyunca en çok '
+            + str(kg["en_cok_3d_cumle"]) + ' cümle ve %' + str(int(kg["en_cok_3d_payi"] * 100))
+            + '): {"tur": "3d", "katalog": <kimlik>} — kalan sahneler: '
+            + "; ".join(f"{x['katalog']} = {x['aciklama']}" for x in kalan) + ". Her sahne bir kez."
+            + f" 3D görüntü süresini yaklaşık {hedef_3d // 60}–{tavan_3d // 60} dakika aralığında tut; "
+              f"{tavan_3d} saniyeyi ({tavan_3d // 60} dakika) KESİNLİKLE AŞMA. "
+              "Öncelikle farklı, net aksiyonlu birkaç kısa sinematik 3D sekans kullan: hazırlık/ilerleyiş, "
+              "çatışmanın doruğu ve sonucu — yalnızca konu ve katalog gerçekten destekliyorsa. "
+              "Hareketi fotoğrafa zoom vererek taklit etme; gerçek 3D aksiyon ve kamera hareketi tanımla. "
+              "3D süresini doldurmak için tekrar veya uydurma sahne ekleme; kalan anlatım harita ve tarihî 2.5D görsellerle taşınır."
+        )
     else:
         satir.append("3d sahnesi kalmadı: '3d' kullanma.")
     satir.append("bilgi_karti KULLANMA.")
