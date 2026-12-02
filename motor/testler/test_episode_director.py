@@ -101,3 +101,18 @@ def test_real_otlukbeli_demo_is_blocked_until_blender_assets_and_actions_are_ver
                for item in plan["blockers"])
     assert any("director capability not implemented: acik_arazi/top_atisi" in item
                for item in plan["blockers"])
+
+
+def test_otlukbeli_validator_distinguishes_valid_package_from_render_readiness():
+    import json
+    from pathlib import Path
+
+    root = Path(__file__).resolve().parents[2]
+    episode = json.loads((root / "motor/studyo/bolumler/otlukbeli-1473/episode.json").read_text(encoding="utf-8"))
+    plan = build_plan(episode, profile="final", library=root / "assets/3d_library")
+
+    assert plan["ready_to_render"] is False
+    assert plan["publication_ready"] is False
+    assert any("osm_yeniceri_kilic=missing" in item for item in plan["blockers"])
+    assert any("director capability not implemented: acik_arazi/top_atisi" in item
+               for item in plan["blockers"])
