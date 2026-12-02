@@ -67,3 +67,17 @@ python -m kaos.main --json episodes/0001_x.json --no-upload   # hazır senaryoda
 ```
 
 Yazı tipi: Baloo 2 (SIL Open Font License, `assets/fonts/OFL.txt`).
+
+
+## Tek komutla konu bazlı video üretimi
+
+Araştırma, senaryo, sahne planı, bütün render parçaları ve final kurguyu sırayla çalıştırmak için:
+
+```bash
+export GEMINI_API_KEY="..."
+python3 otonom_uret.py uret --konu "Üretilecek tarihî olay" --mod shorts
+```
+
+Uzun belgesel için `--mod uzun`, iki formatı birlikte üretmek için `--mod her_ikisi` kullanılır. Çıktılar varsayılan olarak `/tmp/otonom_cikti` altında, iş dosyaları `/tmp/otonom_is` altında tutulur. Devam etmek veya dizinleri değiştirmek için `--is` ve `--cikti` verilebilir.
+
+Komut YouTube'a otomatik yükleme yapmaz. Gemini anahtarı gerekir; API ücretsiz kotası/ücretlendirmesi hesaba bağlıdır. `sinematik` görsel motoru AI görsel üretimi kullanır; `--gorsel-motoru blender3d` mevcut Blender/Commons hattını seçer. Render veya kalite kapısı başarısız olursa işlem durur ve kısmi çıktılar korunur.
