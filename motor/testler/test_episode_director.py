@@ -48,3 +48,11 @@ def test_unsupported_historical_action_blocks_render():
     plan = build_plan(e, profile="cpu_onizleme", library=None)
     assert not plan["ready_to_render"]
     assert any("not implemented" in x for x in plan["blockers"])
+
+
+def test_unimplemented_editorial_template_blocks_render():
+    e = _episode()
+    e["shots"][1]["engine"]["template"] = "map"
+    plan = build_plan(e, profile="cpu_onizleme", library=None)
+    assert not plan["ready_to_render"]
+    assert any("director capability not implemented" in x for x in plan["blockers"])
