@@ -139,8 +139,8 @@ func _arka_sirt(konum: Vector3, olcek: Vector3, renk: Color) -> void:
 
 
 func _karakterleri_kur() -> void:
-	var lejyon := _takimlar.get("rom_lejyoner_gladius", {})
-	var bizans := _takimlar.get("biz_piyade_mizrak", {})
+	var lejyon: Dictionary = _takimlar.get("rom_lejyoner_gladius", {})
+	var bizans: Dictionary = _takimlar.get("biz_piyade_mizrak", {})
 	if lejyon.is_empty() or bizans.is_empty():
 		push_error("Prototip için rom_lejyoner_gladius / biz_piyade_mizrak takımları bulunamadı.")
 		get_tree().quit(3)
