@@ -20,6 +20,7 @@ from pathlib import Path
 
 import bpy
 from mathutils import Euler, Matrix, Quaternion, Vector, noise
+from motor.sahne3d import yonetmen
 
 
 T0 = time.time()
@@ -567,27 +568,9 @@ class Sablon:
         return kok, arm, km
 
     def anim_bul(self, *adaylar, kati=False):
-        """Önce istenen klibi bul; yoksa rastgele/ölüm klibi yerine güvenli duruş-hareket yedeği seç."""
-        for a in adaylar:
-            hedef = a.casefold().replace(" ", "").replace("_", "")
-            for ad in sorted(self.animler):
-                kisa = ad.split("|")[-1].casefold().replace(" ", "").replace("_", "")
-                if kisa == hedef or kisa.startswith(hedef):
-                    return self.animler[ad]
-        if kati:
-            return None
-        # Bir sahnede istenen klip yoksa ölüm/saldırı gibi alakasız bir aksiyon seçme.
-        # Öncelik: idle/stand → walk → run; son çare olarak saldırı/ölüm dışındaki ilk klip.
-        for tercih in ("idle", "stand", "walk", "run"):
-            for ad in sorted(self.animler):
-                kisa = ad.split("|")[-1].casefold()
-                if kisa.startswith(tercih):
-                    return self.animler[ad]
-        for ad in sorted(self.animler):
-            kisa = ad.split("|")[-1].casefold()
-            if not any(x in kisa for x in ("death", "die", "attack", "hit", "kick")):
-                return self.animler[ad]
-        return self.animler[sorted(self.animler)[0]] if self.animler else None
+        """İstenen eylem tipine göre deterministik klip seç; hareket isteğini Idle ile maskeleme."""
+        ad = yonetmen.animasyon_adi_sec(self.animler, adaylar, kati=kati)
+        return self.animler.get(ad) if ad else None
 
 
 def _slot(act, tur, ad=None):
