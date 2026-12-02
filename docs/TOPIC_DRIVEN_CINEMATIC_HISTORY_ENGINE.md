@@ -137,3 +137,13 @@ Süvari hareketi: kırılma karesinden sonra taşıyıcı 0,3 saniyelik yumuşak
 The repository currently records 40 3D library entries. The checked-in character/horse set is not sufficient to approve Otlukbeli's opposing 15th-century armies: the Quaternius entries are explicitly stylized; the non-stylized armored knight is a generic European-style knight asset, not a reviewed Ottoman or Akkoyunlu unit; and the realistic horse candidate is unrigged and depends on the automatic quadruped rig path. A generic bronze cannon candidate exists, but its exact 1473 Ottoman type, carriage and firing setup have not been historically reviewed. These are candidate building blocks only, not approved historical assets.
 
 Do not relabel these candidates as verified faction assets. The next asset milestone is to source or build two distinct 15th-century Anatolian unit appearances (Ottoman and Akkoyunlu), validate their rig/animation and clothing/armor silhouettes, pair a horse and rider with measured saddle seating, and inspect the cannon/carriage against period references. Until then, the Otlukbeli package must remain blocked for final rendering.
+
+
+## Independent long-form and Shorts format contracts
+
+The same topic-driven production engine now enforces two distinct delivery profiles at package-validation and planning time:
+
+- **Long-form documentary:** landscape 16:9, 900–1200 seconds (15–20 minutes).
+- **Independent Shorts:** vertical 9:16, maximum 60 seconds; each Short remains its own episode package with its own script, shot list, narration cues and render output. It is not derived by trimming a long-form master.
+
+The JSON schema rejects out-of-profile durations, and the bpy-free episode planner repeats the checks so callers cannot bypass the duration gate by skipping schema validation. The existing 10-second Otlukbeli package remains a technical prototype and is not silently promoted to either release profile.
