@@ -86,3 +86,8 @@ Keep the toolchain self-hosted and open-source: Blender/bpy, FFmpeg, Python, exi
 ## Kalabalık animasyon klibi seçimi
 
 Blender sahne kurucusu artık istenen animasyon klibini önce tam/önek eşleşmesiyle arar. İstenen klip yoksa rastgele ilk klibi (örneğin yanlışlıkla ölüm veya saldırı animasyonunu) seçmek yerine sırasıyla Idle/Stand, Walk ve Run arar; son çare olarak ölüm/saldırı/darbe klipleri dışındaki ilk klibi seçer. Hiç klip yoksa sahne açık hata ile durur. Render raporundaki her kalabalık elemanı `istenen_anim`, `anim` ve `anim_yedegi_kullanildi` alanlarıyla hangi klibin gerçekten oynatıldığını gösterir. Böylece yanlış animasyon sessizce gizlenmez; önizleme raporundan tespit edilebilir.
+
+
+## Süvari animasyon eşleşmesi
+
+Açık arazi hücumunda at ve binici klipleri ayrı ayrı seçilir ve raporlanır. At tarafında Gallop/Run/Horse önceliklidir; binici tarafında Idle/Stand güvenli oturuş animasyonu aranır. At modeli yoksa veya atın hareket klibi bulunamazsa sahne sessizce boş/bozuk süvari üretmez, açık hata verir. Binici oturuş animasyonu da rapora eklenir. Her süvari kaydı gerçek at klibini, istenen klipleri, yedek kullanımı durumunu ve binici klibini taşır. Bu, model paketleri değiştikçe at-binici senkronunun denetlenmesini kolaylaştırır.
