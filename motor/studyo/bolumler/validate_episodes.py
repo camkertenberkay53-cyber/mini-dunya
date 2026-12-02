@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Dependency-free structural and asset-readiness checks for episode packages."""
+"""JSON-schema, structural and asset-readiness checks for episode packages."""
 import json
 import sys
 from pathlib import Path
