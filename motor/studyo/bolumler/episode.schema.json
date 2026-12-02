@@ -1,0 +1,88 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://mini-dunya.local/schemas/episode.schema.json",
+  "title": "Cinematic History Episode",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "id", "title", "period", "date_or_range", "region", "language", "format", "style", "factions", "environment", "assets", "shots", "audio_cues", "titles"],
+  "properties": {
+    "schema_version": {"const": "1.0"},
+    "id": {"type": "string", "pattern": "^[a-z0-9][a-z0-9-]{2,63}$"},
+    "title": {"type": "string", "minLength": 3},
+    "period": {"type": "string", "minLength": 2},
+    "date_or_range": {"type": "string", "minLength": 2},
+    "region": {"type": "string", "minLength": 2},
+    "language": {"enum": ["tr", "en"]},
+    "format": {
+      "type": "object", "additionalProperties": false,
+      "required": ["aspect_ratio", "width", "height", "fps", "duration_seconds"],
+      "properties": {
+        "aspect_ratio": {"enum": ["9:16", "16:9", "1:1"]},
+        "width": {"type": "integer", "minimum": 480},
+        "height": {"type": "integer", "minimum": 480},
+        "fps": {"type": "integer", "enum": [24, 25, 30, 50, 60]},
+        "duration_seconds": {"type": "number", "exclusiveMinimum": 0, "maximum": 3600}
+      }
+    },
+    "style": {
+      "type": "object", "additionalProperties": false,
+      "required": ["visual_language", "palette", "camera_language"],
+      "properties": {
+        "visual_language": {"type": "string"},
+        "palette": {"type": "array", "items": {"type": "string"}, "minItems": 2},
+        "camera_language": {"type": "array", "items": {"type": "string"}, "minItems": 1}
+      }
+    },
+    "factions": {
+      "type": "array", "items": {
+        "type": "object", "additionalProperties": false,
+        "required": ["id", "name", "visual_identity", "unit_asset_ids"],
+        "properties": {
+          "id": {"type": "string"},
+          "name": {"type": "string"},
+          "visual_identity": {"type": "string"},
+          "unit_asset_ids": {"type": "array", "items": {"type": "string"}}
+        }
+      }, "minItems": 1
+    },
+    "environment": {
+      "type": "object", "additionalProperties": false,
+      "required": ["biome", "weather", "time_of_day", "set_dressing"],
+      "properties": {
+        "biome": {"type": "string"},
+        "weather": {"type": "string"},
+        "time_of_day": {"type": "string"},
+        "set_dressing": {"type": "array", "items": {"type": "string"}}
+      }
+    },
+    "assets": {
+      "type": "array", "items": {
+        "type": "object", "additionalProperties": false,
+        "required": ["id", "kind", "status", "reference", "notes"],
+        "properties": {
+          "id": {"type": "string"},
+          "kind": {"enum": ["character", "weapon", "vehicle", "environment", "prop", "audio", "texture"]},
+          "status": {"enum": ["verified", "limited", "missing"]},
+          "reference": {"type": ["string", "null"]},
+          "notes": {"type": "string"}
+        }
+      }
+    },
+    "shots": {
+      "type": "array", "items": {
+        "type": "object", "additionalProperties": false,
+        "required": ["id", "duration_seconds", "shot_type", "description", "required_asset_ids", "fallback"],
+        "properties": {
+          "id": {"type": "string"},
+          "duration_seconds": {"type": "number", "exclusiveMinimum": 0},
+          "shot_type": {"enum": ["establishing", "wide", "medium", "closeup", "tracking", "aerial", "map", "aftermath", "title"]},
+          "description": {"type": "string"},
+          "required_asset_ids": {"type": "array", "items": {"type": "string"}},
+          "fallback": {"type": "string"}
+        }
+      }, "minItems": 1
+    },
+    "audio_cues": {"type": "array", "items": {"type": "object", "required": ["id", "kind", "reference", "status"], "properties": {"id": {"type": "string"}, "kind": {"type": "string"}, "reference": {"type": ["string", "null"]}, "status": {"enum": ["verified", "missing"]}}, "additionalProperties": false}},
+    "titles": {"type": "array", "items": {"type": "object", "required": ["text", "at_seconds", "duration_seconds"], "properties": {"text": {"type": "string"}, "at_seconds": {"type": "number", "minimum": 0}, "duration_seconds": {"type": "number", "exclusiveMinimum": 0}}, "additionalProperties": false}}
+  }
+}
