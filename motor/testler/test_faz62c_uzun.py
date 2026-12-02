@@ -301,6 +301,14 @@ def test_muzik_yatagi_belirlenimci_ve_normalize():
     assert len(a) == 8 * uzun_kurgu.SR and abs(float(abs(a).max()) - 1.0) < 1e-3 and (a == c).all()
 
 
+def test_yeni_sahne_ambiyansi_varken_eski_ruzgari_ustuste_eklemez():
+    # Faz-78b: eski yatak yalnız yeni sahne ambiyansı yüklenemediyse güvenli yedek olur.
+    assert not uzun_kurgu._eski_ambiyans_gerekli({"eski_ruzgari_birak": True}, object())
+    assert uzun_kurgu._eski_ambiyans_gerekli({"eski_ruzgari_birak": True}, None)
+    assert uzun_kurgu._eski_ambiyans_gerekli({"eski_ruzgari_birak": False}, object())
+    assert uzun_kurgu._eski_ambiyans_gerekli({}, object())
+
+
 # ================================================================== kurgu: yönlendirme ve hata yolları
 
 def test_kurgu_uzun_plani_uzun_kurguya_yonlendirir(tmp_path, monkeypatch):
@@ -762,8 +770,14 @@ def test_uzun_kurgu_uctan_uca_gercek_ffmpeg(kurgu_ortami, monkeypatch):
     (k / "senaryo.json").write_text(json.dumps(dict(SEN, cumleler=[dict(c, bolum=b) for c, b in
                                                                zip(SEN["cumleler"], ("B1", "B2"))])))
     (k / "konu.json").write_text(json.dumps({"hedef_sure_sn": [10, 30]}))
+    # Bu fixture sinematik görsel motoru seçmez; ses tasarımı artık yine de tam çalışmalıdır.
+    from motor.uretim import kurgu
+    assert not kurgu.sinematik_mi(k)
     r = uzun_kurgu.uret(k)
     assert r["durum"] == "TAMAM", r.get("kalite_kontrol") or r
+    assert r["ses"].get("sfx"), "Blender3D / görsel sinematik kapalı olsa da anlatıma bağlı SFX eklenmeli"
+    assert r["ses"].get("ambiyans", {}).get("durum") == "eklendi", "sahne bazlı uzun ambiyansı görsel motorundan bağımsız olmalı"
+    assert r["ses"].get("true_peak"), "uzun format true-peak kontrolü tüm görsel motorlarında çalışmalı"
     mp4, srt = Path(r["video"]), Path(r["srt"])
     assert mp4.stat().st_size > 10_000 and srt.exists() and not (mp4.parent / "goruntu.mp4").exists()
     kk = r["kalite_kontrol"]
