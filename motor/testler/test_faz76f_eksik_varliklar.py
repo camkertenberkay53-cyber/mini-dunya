@@ -162,7 +162,13 @@ def test_motor_insansi_dongu_ve_yedek_onceligi():
     rb = (KOK / "motor" / "sahne3d" / "render_blender.py").read_text()
     assert "uretim_yedek" in rb and "final DOĞRULAMA" in rb
     qa = (KOK / "motor" / "sahne3d" / "qa3d.py").read_text()
-    assert "uyarilar" in qa
+    assert "uyarilar" in qa and 'if profil == "final" and uyarilar' in qa
+
+    # Blender ile geometrik olarak üretilen insan yedeği finalde kabul edilmez.
+    yedek = {"id": "test-insan-yedek", "kategori": "karakterler", "dosya": "karakterler/yedek.glb",
+             "rol": "insan", "kaynak_turu": "uretim_yedek", "iskelet": True, "animasyonlar": ["Idle", "Run"]}
+    assert any("final 3D için kabul edilmez" in x for x in vd.varlik_denetle(yedek, final=True))
+    assert not any("final 3D için kabul edilmez" in x for x in vd.varlik_denetle(yedek, final=False))
 
 
 # ------------------------------------------------------------------ 4. Colab: final.mp4 → GitHub Release
