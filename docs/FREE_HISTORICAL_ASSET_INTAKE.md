@@ -29,3 +29,14 @@ For every candidate, record:
 7. A production-scene test render and QA report.
 
 Until all gates pass, manifest status remains `candidate` or `missing`; never mark these files `verified` based only on a product page. Do not silently substitute generic assets for named historical units.
+
+
+## Automated evidence audit
+
+Run the read-only audit from the repository root:
+
+```bash
+python -m motor.sahne3d.asset_audit --library assets/3d_library --json /tmp/asset-audit.json
+```
+
+The report cross-checks registered paths against the actual library, computes SHA-256 for files, checks source URL/licence/attribution evidence, reports unregistered model files, and flags character/horse rig-animation evidence gaps and stylized models. A successful hash only proves file identity, not permission, historical suitability or visual quality. The audit never marks a model `verified`; every candidate still needs human licence, Blender import, animation, materials and period-accuracy review.
