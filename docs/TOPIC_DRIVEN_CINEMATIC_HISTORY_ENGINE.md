@@ -98,3 +98,12 @@ Açık arazi hücumunda at ve binici klipleri ayrı ayrı seçilir ve raporlanı
 Açık arazi hücumunda karşı cephedeki piyade artık yalnızca çarpışma karesinde durmuyor: taşıyıcı kök hareketine kare hassasiyetinde kısa bir geri tepme uygulanıyor. Tepki çarpışma karesinden sonra 14 karelik pencerede 0 → 0,7 m → 0 şeklinde yumuşak eğriyle gerçekleşiyor. Böylece tüm hat aynı karede teleport etmeden darbe almış gibi geriye esniyor ve başlangıç/bitiriş konumları sürekliliğini koruyor. Kalabalık raporuna tepki karesi ve geri adım mesafesi ekleniyor. Bu, kök hareketi seviyesinde bir bloklama/animasyon desteğidir; henüz kılıç teması, düşme veya bireysel isabet animasyonu üretildiği anlamına gelmez.
 
 Savaş geri tepme eğrisi için saf Python regresyon testleri `motor/testler/test_battle_motion.py` dosyasındadır.
+
+
+## Eylem uyumlu animasyon seçimi ve binici pozu
+
+Animasyon yedeği artık istenen eylemin türünü dikkate alır: Walk/Run/Gallop/Charge taleplerinde önce hareket klipleri aranır; Idle/Stand, hareket klibi bulunamadığında yedek olur. Attack/Hit/Defend taleplerinde saldırı-savunma klipleri öncelik alır. Böylece hareket eden taşıyıcının üzerinde Idle bacak döngüsü seçilmesi veya saldırı yerine alakasız ölüm/tekme klibi oynatılması engellenir. Katı seçim modu, tam eşleşme yoksa yedek üretmeden `None` döndürür.
+
+Süvari kurulumunda artık boş `BINICI` eşlemesine bağlı kalınmaz. Rig'li ve sivil olmayan karakterler aday olur; mevcut `binici_aksiyonu()` kemik geometrisinden iki bacak zincirini doğrular ve kalça/uyluk/baldır için oturuş pozu üretir. Bu poz Idle taban animasyonunun üzerine NLA katmanı olarak uygulanır. Üretilemeyen poz, sessizce yanlış duruşa dönmek yerine açık hata verir. Rapor, kullanılan oturuş aksiyonunun adını kaydeder.
+
+Saf Python testleri eylem türüne göre fallback önceliklerini ve katı seçim davranışını kapsar. Blender içindeki rig/NLA sonucu gerçek sahne render'ında ayrıca doğrulanmalıdır.
