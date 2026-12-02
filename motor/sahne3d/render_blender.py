@@ -67,9 +67,22 @@ def doku_sec(kok: Path | None, test_modu: bool, tercih: dict | None = None) -> d
     return out
 
 
+def hareket_klibi_uygun(varlik: dict, rol: str) -> bool:
+    """Reject rigged models whose named clips cannot drive the actions used by the scene director."""
+    clips = [str(x).casefold().replace("_", "").replace(" ", "")
+             for x in (varlik.get("animasyonlar") or [])]
+    if rol == "insan":
+        # Infantry needs locomotion; mounted riders need a stable idle pose.
+        return any(x.split("|")[-1].startswith(("walk", "run", "march")) for x in clips) and \
+               any(x.split("|")[-1].startswith(("idle", "stand")) for x in clips)
+    if rol == "at":
+        return any(x.split("|")[-1].startswith(("gallop", "run", "horse")) for x in clips)
+    return True
+
+
 def varlik_sec(kok: Path | None, test_modu: bool, final: bool = False) -> dict:
-    """Faz-76E: ROL → modeller (insan, at, sur, kule, kapi, saray, gemi, top, mancinik, mizrak, kalkan, agac, cimen,
-    cali, kaya, …). Klasöre elle konan her model otomatik tanınır. final=True: stilize/low-poly hariç."""
+    """Faz-76E: ROL → modeller. İnsan/at seçiminde sahnenin gerçekten çağırdığı animasyon klipleri zorunludur.
+    Final profili ayrıca stilize/low-poly modelleri reddeder."""
     kok = Path(kok or vd.KOK)
     out: dict = {}
     for v in vd.tara(kok):
@@ -81,10 +94,14 @@ def varlik_sec(kok: Path | None, test_modu: bool, final: bool = False) -> dict:
         out.setdefault(v["rol"], []).append(dict(v, yol=str(kok / v["dosya"])))
     for r in ("insan", "at"):
         out.setdefault(r, [])
-        gercek = [v for v in out[r] if not v.get("stilize")]
+        # A rig alone is insufficient: the director calls named locomotion/idle clips at render time.
+        animated = [v for v in out[r] if hareket_klibi_uygun(v, r)]
+        gercek = [v for v in animated if not v.get("stilize")]
         indirilen = [v for v in gercek if v.get("kaynak_turu") != "uretim_yedek"]
-        if indirilen or gercek:   # gerçekçi model varsa stilize yedekler (ve gerekmiyorsa üretim yedeği) yüklenmez
+        if indirilen or gercek:
             out[r] = indirilen or gercek
+        else:
+            out[r] = animated
     return out
 
 
