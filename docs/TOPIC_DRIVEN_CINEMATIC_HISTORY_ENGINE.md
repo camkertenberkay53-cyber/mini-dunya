@@ -112,3 +112,7 @@ Saf Python testleri eylem türüne göre fallback önceliklerini ve katı seçim
 ## Çarpışma sonrası bireysel darbe klibi
 
 Açık arazi piyade hattında artık yalnızca taşıyıcı kök geri tepmesi yok. Karakterin içe aktarılmış animasyon havuzunda tam olarak Hit / Damage / Stagger / React ailesinden bir klip varsa, NLA sırası Walk → kısa darbe tepkisi → Idle şeklinde kurulur. Tepki klibi bulunmuyorsa sistem yanlış bir saldırı/ölüm animasyonu uydurmaz; kök geri tepmesi korunur ve ardından güvenli bekleme klibine geçer. Tepki süresi kare cinsinden sınırlandırılır ve raporda kullanılan klip adı bulunur. Bu davranış varlık kütüphanesinde uygun klip bulunmasına bağlıdır; klip yoksa bireysel darbe animasyonu gösterilemez.
+
+### Çarpışma karesinde tepki senkronu
+
+Piyade yürüyüş şeridi artık çarpışma karesinden bir kare önce (kir - 1) biter; Hit/Damage/Stagger/React şeridi doğrudan çarpışma karesinde (kir) başlar. Taşıyıcı kökün geri tepme eğrisi de aynı kir karesinde başladığından görsel tepki ile konum tepkisi arasında önceki üç karelik gecikme kaldırılmıştır. Bu zamanlama kaynak kodu AST regresyon testiyle korunur; Blender NLA değerlendirmesi ve render çıktısı ayrıca doğrulanmalıdır.
