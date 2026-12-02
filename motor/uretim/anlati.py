@@ -231,6 +231,20 @@ def uzun_denetle(senaryo: dict, sureler: dict) -> tuple[list[str], dict]:
     if cs and (len(uc) > kg["en_cok_3d_cumle"] or len(uc) / len(cs) > kg["en_cok_3d_payi"]):
         h.append(f"{len(uc)} 3D cümle (%{100 * len(uc) / len(cs):.0f}); uzun formatta en çok {kg['en_cok_3d_cumle']} ve "
                  f"%{100 * kg['en_cok_3d_payi']:.0f} (render önceliği: harita, tarihî görsel, sınırlı 3D)")
+
+    # Faz-79: 3D sınırı cümle sayısıyla değil, nihai zaman çizelgesindeki gerçek görüntü saniyesiyle ölçülür.
+    from motor.uretim import sahne_bolucu
+    uc_ids = {c["id"] for c in uc}
+    goruntu_cizelgesi = sahne_bolucu.zaman_cizelgesi(senaryo, sureler)
+    uc_goruntu_sn = round(sum(z["goruntu_son_sn"] - z["goruntu_bas_sn"]
+                              for z in goruntu_cizelgesi if z["cumle"] in uc_ids), 2)
+    o["3d_goruntu_sn"] = uc_goruntu_sn
+    o["3d_goruntu_dakika"] = round(uc_goruntu_sn / 60, 2)
+    tavan_3d_sn = float(kg.get("en_cok_3d_sure_sn", 180.0))
+    if uc_goruntu_sn > tavan_3d_sn + 1e-6:
+        h.append(f"3D görüntü süresi {uc_goruntu_sn:.1f} sn ({uc_goruntu_sn / 60:.1f} dk); uzun belgeselde "
+                 f"en çok {tavan_3d_sn:.0f} sn ({tavan_3d_sn / 60:.0f} dk) olmalı. Fazla 3D cümleleri harita veya "
+                 "tarihî 2.5D görselle değiştir; anlatım metnini ve toplam süreyi koru.")
     o["bolum_konusma_sn"] = {b: round(sum(sureler[c["id"]]["sure_sn"] for c in cs if c.get("bolum") == b
                                           and c["id"] in sureler), 2) for b in bids}
     o["cumle_sayisi"] = len(cs)
