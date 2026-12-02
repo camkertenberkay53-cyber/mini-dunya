@@ -11,9 +11,9 @@ def _episode():
                     "reference": "assets/3d_library/karakterler/infantry.glb", "notes": "test"}],
         "shots": [
             {"id": "s1", "duration_seconds": 4, "shot_type": "wide",
-             "description": "The army approaches the castle walls", "required_asset_ids": ["infantry"], "fallback": "map"},
+             "description": "The army approaches the castle walls", "required_asset_ids": ["infantry"], "fallback": "map", "engine": {"kind": "3d", "set": "kale_surlari", "action": "mancinik_atisi"}},
             {"id": "s2", "duration_seconds": 4, "shot_type": "title",
-             "description": "Title card", "required_asset_ids": [], "fallback": "title"}
+             "description": "Title card", "required_asset_ids": [], "fallback": "title", "engine": {"kind": "editorial", "template": "title"}}
         ]
     }
 
@@ -41,3 +41,10 @@ def test_duration_mismatch_blocks_render():
     plan = build_plan(e, profile="cpu_onizleme", library=None)
     assert not plan["ready_to_render"]
     assert any("does not match" in x for x in plan["blockers"])
+
+def test_unsupported_historical_action_blocks_render():
+    e = _episode()
+    e["shots"][0]["engine"]["action"] = "cannon_volley"
+    plan = build_plan(e, profile="cpu_onizleme", library=None)
+    assert not plan["ready_to_render"]
+    assert any("not implemented" in x for x in plan["blockers"])
