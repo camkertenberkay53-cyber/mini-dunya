@@ -296,6 +296,13 @@ class Harita:
         im = Image.fromarray(np.clip(rgb, 0, 255).astype(np.uint8), "RGB").convert("RGBA")
         d = ImageDraw.Draw(im, "RGBA")
 
+        # Cephe sınırının iki ucunu da tuval kenarına uzat: iki kontrol alanı kadrajın tamamını kaplar.
+        sinir_tam = [(0.0, sinir[0][1]), *sinir, (float(w - 1), sinir[-1][1])]
+        ust_renk = tuple(int(x) for x in ust_rgb)
+        alt_renk = tuple(int(x) for x in alt_rgb)
+        d.polygon([(0, 0), (w - 1, 0), *reversed(sinir_tam)], fill=(*ust_renk, 255))
+        d.polygon([*sinir_tam, (w - 1, h - 1), (0, h - 1)], fill=(*alt_renk, 255))
+
         # Çok düşük kontrastlı koordinat ızgarası ve topoğrafya çizgileri.
         for i in range(-2, int(self.alan[0]) + 3):
             x, _ = self.p((i, 0))
