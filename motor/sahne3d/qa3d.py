@@ -136,12 +136,28 @@ def _video_bilgi(v: Path) -> dict:
             "sure_sn": round(float((j.get("format") or {}).get("duration", 0)), 2)}
 
 
+def final_yedek_varlik_hatalari(rapor: dict, profil: str) -> list[str]:
+    """Final render'da Blender'ın ürettiği yedek/yer tutucu modelleri kesin olarak reddet.
+
+    Önizlemede yalnız uyarıdır; final videoda gerçek ve doğrulanmış kaynak model gerekir.
+    Böylece rig'li gerçek karakter/at/gemi yerine basit yedek geometri yayınlanamaz.
+    """
+    if profil != "final":
+        return []
+    varliklar = list(rapor.get("karakterler", [])) + list(rapor.get("statik_modeller", []))
+    return [
+        f"{x.get('id', '?')}: final render'da Blender üretim yedeği kullanılamaz; gerçek kaynak model/varlık eklenmeli"
+        for x in varliklar if x.get("kaynak_turu") == "uretim_yedek"
+    ]
+
+
 def son_denetim(rapor: dict, kare_dizini: Path, video: Path | None, profil: str, tarif: dict,
                 cozunurluk: list | None = None) -> dict:
     """cozunurluk: çağıranın istediği (ör. plan 1920x1080) — verilmezse profil çözünürlüğü."""
     k = kurallar.ayar()
     aw = k["anti_warband"]
     h: list[str] = []
+    h += final_yedek_varlik_hatalari(rapor, profil)
     r = rapor.get("render") or {}
     p = onizleme.profil(profil)
     if cozunurluk:
@@ -230,8 +246,8 @@ def son_denetim(rapor: dict, kare_dizini: Path, video: Path | None, profil: str,
                 h.append(f"video süresi {vb['sure_sn']} sn ≠ {tarif['sure_sn']} sn")
             if abs(vb["fps"] - tarif["fps"]) > 0.01:
                 h.append(f"video fps {vb['fps']} ≠ {tarif['fps']}")
-    # Faz-76F: Blender üretim yedeği hata değildir (kullanıcı kararı) ama yayından önce görülsün diye uyarıdır
-    uyarilar = [f"{x['id']}: Blender üretim yedeği (indirilemedi) — gerçek tarama/model eklenirse o kullanılır"
-                for x in rapor.get("karakterler", []) + rapor.get("statik_modeller", [])
-                if x.get("kaynak_turu") == "uretim_yedek"]
+    # Önizlemede yedek modeller raporlanır; final profilde aynı durum yukarıda kritik hata olur.
+    uyarilar = ([f"{x['id']}: Blender üretim yedeği (indirilemedi) — final için gerçek kaynak model gerekli"
+                 for x in rapor.get("karakterler", []) + rapor.get("statik_modeller", [])
+                 if x.get("kaynak_turu") == "uretim_yedek"] if profil != "final" else [])
     return {"hatalar": h, "uyarilar": uyarilar, "goruntu": olc, "video": vb}
