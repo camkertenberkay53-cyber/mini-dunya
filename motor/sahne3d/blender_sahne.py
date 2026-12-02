@@ -2005,6 +2005,8 @@ def set_acik_arazi(sab):
     atlar = [s for s in sab.values() if s.rol == "at"]
     gercek = [s for s in atlar if not s.v.get("stilize")]
     atlar = gercek or atlar   # Faz-76E: gerçekçi at varsa yalnız o (stilize ile karışık sürü yok)
+    if not atlar:
+        raise SystemExit("süvari hücumu için kullanılabilir at modeli bulunamadı")
     insanlar = [s for s in sab.values() if s.rol == "insan"]
     kol = koleksiyon("suvari")
     kama = [(0, 0), (-2.6, -3.2), (2.6, -3.4), (-5.1, -6.5), (5.3, -6.6)]
@@ -2019,7 +2021,10 @@ def set_acik_arazi(sab):
             x, y = suv_fn(f)
             return x + dx, y + dy, 0.0
         yol_anahtarla(tas, fn, ar, adim=2, egim=True)
-        act = sa.anim_bul("gallop", "run", "horse")
+        istenen_at_eylemi = ("gallop", "run", "horse")
+        act = sa.anim_bul(*istenen_at_eylemi)
+        if act is None:
+            raise SystemExit(f"{sa.id}: süvari hücumu için at animasyonu bulunamadı")
         kay = (i * 5) % 11
         if arm:
             nla_ata(arm, act, kay, 1.0, sa.arm.name)
@@ -2041,15 +2046,22 @@ def set_acik_arazi(sab):
         RAPOR.setdefault("binici_eyer", []).append({"at": sa.id, "binici": bi.id, "tasiyici": tas.name,
                                                     "rig": rarm.name if rarm else None, "eyer_z": round(sa.eyer.z, 3),
                                                     "kalca_z_hedef": round(sa.eyer.z + 0.04, 3)})
+        binici_idle = bi.anim_bul("idle", "stand")
         if rarm:
+            if binici_idle is None:
+                raise SystemExit(f"{bi.id}: binici için güvenli oturuş/duruş animasyonu bulunamadı")
             ust = BINICI.get(bi.id)
-            nla_ata(rarm, bi.anim_bul("idle"), (i * 7) % 13, 1.0, bi.arm.name, ust=ust)
+            nla_ata(rarm, binici_idle, (i * 7) % 13, 1.0, bi.arm.name, ust=ust)
         if i in (1, 2):
             sancak(f"suvari_sancak_{i}", tas, (0.5, -0.2 * sa.boy, sa.boy * 0.6), (0.45, 0.06, 0.04), kol)
         if i == 0:
             lider = tas
-        RAPOR["kalabalik"].append({"id": sa.id, "binici": bi.id, "anim": act.name, "zaman_kaydirma": kay,
-                                   "suvari": True, "tasiyici": tas.name})
+        RAPOR["kalabalik"].append({"id": sa.id, "binici": bi.id, "anim": act.name,
+                                   "istenen_anim": list(istenen_at_eylemi),
+                                   "anim_yedegi_kullanildi": not any(
+                                       act.name.split("|")[-1].casefold().startswith(x) for x in istenen_at_eylemi),
+                                   "binici_anim": binici_idle.name if binici_idle else None,
+                                   "zaman_kaydirma": kay, "suvari": True, "tasiyici": tas.name})
     toz_y = yayici("toynak_tozu_yayici", (11, 9), lider, (0, -3.5, 0.05))
     t = FIZ["toz"]
     parcacik("toynak_tozu", toz_y, t["adet"], 1, N, t["omur_kare"], t["boyut_m"], kure("tz", 1.0, MALZ["toz"]),
