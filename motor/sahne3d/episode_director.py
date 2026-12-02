@@ -94,12 +94,15 @@ def build_plan(episode: dict[str, Any], profile: str = "final", library: Path | 
             continue
         shot_id = str(shot.get("id", f"shot-{index:02d}"))
         missing_refs = [asset_id for asset_id in shot.get("required_asset_ids", []) if asset_id not in assets]
+        # A declared asset is not production-ready merely because it is present in the package.
+        # "limited" is a review state, not permission to use it in a final historical shot.
         unavailable = [asset_id for asset_id in shot.get("required_asset_ids", [])
-                       if asset_id in assets and assets[asset_id].get("status") == "missing"]
+                       if asset_id in assets and assets[asset_id].get("status") != "verified"]
         if missing_refs:
             blockers.append(f"{shot_id}: undeclared assets: {', '.join(missing_refs)}")
         if unavailable:
-            blockers.append(f"{shot_id}: required historical assets unavailable: {', '.join(unavailable)}")
+            states = ", ".join(f"{asset_id}={assets[asset_id].get('status')}" for asset_id in unavailable)
+            blockers.append(f"{shot_id}: required historical assets are not verified: {states}")
         explicit = shot.get("engine")
         if explicit:
             if explicit.get("kind") == "editorial" and explicit.get("template") == "title":
