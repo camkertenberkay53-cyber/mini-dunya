@@ -1852,14 +1852,15 @@ def studyo_kapak(is_: Path, konu: dict, bicim: str, saglayici, kullanilan: list[
     from motor.studyo import kapak
     kok = GORSEL_KOK
     yedek = None
-    if not stil and kullanilan:
+    stil_aktif = stil if uretici is not None else None
+    if not stil_aktif and kullanilan:
         try:
             from motor.varlik import tarihi_gorsel
             yedek = tarihi_gorsel.dogrulanmis_dosya(kullanilan[0])[0]
         except Exception:   # noqa: BLE001
             yedek = None
-    r = kapak.uret(is_, konu["baslik"], konu.get("ozet", ""), saglayici, uretici if stil else None, stil or None, kok,
-                   log=lambda m: log("kapak", m), yedek=yedek)
+    r = kapak.uret(is_, konu["baslik"], konu.get("ozet", ""), saglayici, uretici if stil_aktif else None,
+                   stil_aktif, kok, log=lambda m: log("kapak", m), yedek=yedek)
     return {x: r.get(x) for x in ("durum", "neden", "baslik", "gorsel_kaynagi", "yukleme_dosyasi")}
 
 
@@ -1960,7 +1961,7 @@ def butce_rezervasyonu(bicimler: list[str], gorsel_motoru: str) -> dict | None:
 
 def planla(konu: str, mod: str, is_kok: Path, anahtar: str | None, parca_sayisi: int = 4,
            havuz_fn=None, saglayici_fn=None, topla=None, planla_fn=None, olc=None,
-           gorsel_motoru: str = "blender3d", gorsel_uretici_fn=None) -> dict:
+           gorsel_motoru: str = "sinematik", gorsel_uretici_fn=None) -> dict:
     """mod: shorts | uzun | her_ikisi. Araştırma ve görseller bir kez; her biçim kendi senaryosu ve planı.
     Dönüş: {'isler': [{biçim raporu}...], 'kimlik'(ilk), 'parcalar' (hepsi, kimlik etiketli)}."""
     if mod not in MODLAR:
@@ -2003,10 +2004,15 @@ def planla(konu: str, mod: str, is_kok: Path, anahtar: str | None, parca_sayisi:
         mj = sablon / "profil_meta.json"
         bilgi = stil_bilgisi(kj, json.loads(mj.read_text()) if mj.exists() else None)
         stil = ai_gorsel.stil_kilidi(bilgi["baslik"], bilgi["yil"], bilgi["yer"], bilgi["taraflar"], bilgi["olay_turu"])
-        try:
-            uretici = (gorsel_uretici_fn or (lambda: ai_gorsel.Uretici(anahtar)))()
-        except Exception as e:   # noqa: BLE001
-            raise UretimHatasi("gorsel", f"görsel üretici kurulamadı: {type(e).__name__}: {str(e)[:200]}", 5) from e
+        ai_gorsel_acik = os.environ.get("AI_GORSEL_URET", "0").strip().lower() in ("1", "true", "evet", "yes")
+        if ai_gorsel_acik:
+            try:
+                uretici = (gorsel_uretici_fn or (lambda: ai_gorsel.Uretici(anahtar)))()
+            except Exception as e:   # noqa: BLE001
+                raise UretimHatasi("gorsel", f"görsel üretici kurulamadı: {type(e).__name__}: {str(e)[:200]}", 5) from e
+        else:
+            uretici = None
+            log("gorsel", "AI görsel üretimi kapalı; yalnız önbellek + lisanslı Wikimedia Commons kullanılacak")
         for bicim in bicimler:
             maliyet_bicimi(bicim)
             kb = konu_kur(sablon, konu, bicim)
@@ -3209,7 +3215,7 @@ def main(argv=None) -> int:
                     help="planla/uret: sinematik (AI dönem sahnesi + harita, 3D yok; varsayılan) | blender3d")
     a = ap.parse_args(argv)
     if not a.gorsel_motoru:
-        a.gorsel_motoru = "blender3d" if a.komut == "uret" else VARSAYILAN_GORSEL_MOTORU
+        a.gorsel_motoru = "sinematik" if a.komut == "uret" else VARSAYILAN_GORSEL_MOTORU
     if a.diller:
         os.environ["DILLER"] = a.diller
     cikti = Path(a.cikti)
