@@ -82,3 +82,20 @@ def test_missing_required_asset_reference_is_not_treated_as_verified():
     plan = build_plan(e, profile="cpu_onizleme", library=None)
     assert not plan["ready_to_render"]
     assert any("not verified" in x for x in plan["blockers"])
+
+
+def test_otlukbeli_package_uses_only_supported_scene_actions():
+    from pathlib import Path
+    from motor.sahne3d.episode_director import load_episode
+
+    root = Path(__file__).resolve().parents[2]
+    episode = load_episode(root / "motor/studyo/bolumler/otlukbeli-1473/episode.json")
+    plan = build_plan(episode, profile="onizleme", library=root / "assets/3d_library")
+
+    assert plan["timeline_seconds"] == 10
+    assert all(job.get("status") != "unsupported" for job in plan["jobs"])
+    assert not any("director capability not implemented" in item for item in plan["blockers"])
+    assert all(job.get("action") in ("yuruyen_ordu", "kosan_suvari")
+               for job in plan["jobs"] if job["kind"] == "3d")
+    assert all(asset.get("status") != "verified" or not str(asset.get("reference", "")).startswith("res://")
+               for asset in episode["assets"])
