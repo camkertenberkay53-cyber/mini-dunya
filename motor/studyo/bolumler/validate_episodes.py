@@ -1,10 +1,13 @@
 #!/usr/bin/env python3
 """JSON-schema, structural and asset-readiness checks for episode packages."""
+import argparse
 import json
 import sys
 from pathlib import Path
 
 from jsonschema import Draft202012Validator
+
+from motor.sahne3d.episode_director import build_plan
 
 ROOT = Path(__file__).resolve().parents[3]
 BASE = Path(__file__).resolve().parent
@@ -71,21 +74,48 @@ def validate(path):
     if target and abs(total - target) > max(0.25, target * 0.03):
         fail(path, f"shot durations sum to {total:.2f}s but episode target is {target:.2f}s")
 
-def main():
-    paths = [Path(p) for p in sys.argv[1:]] if len(sys.argv) > 1 else sorted(BASE.glob("*/episode.json"))
+def main(argv=None):
+    parser = argparse.ArgumentParser(description="Validate episode structure and report actual production readiness.")
+    parser.add_argument("episodes", nargs="*", type=Path, help="Optional episode.json paths")
+    parser.add_argument("--require-ready", action="store_true",
+                        help="Return exit code 2 unless every episode passes Blender final-profile preflight.")
+    args = parser.parse_args(argv)
+    paths = args.episodes or sorted(BASE.glob("*/episode.json"))
     if not paths:
         print("No episode packages found.")
         return 1
     for path in paths:
         validate(path)
     if ERRORS:
-        print("\n".join(ERRORS))
+        print("\\n".join(ERRORS))
         return 1
-    print(f"EPISODE_PACKAGES_OK: {len(paths)} package(s)")
+
+    not_ready = []
+    print(f"EPISODE_PACKAGES_VALID: {len(paths)} package(s)")
     for path in paths:
         data = json.loads(path.read_text(encoding="utf-8"))
         missing = sum(a.get("status") == "missing" for a in data.get("assets", []))
-        print(f"- {data['id']}: {len(data['shots'])} shots, {missing} missing assets")
+        limited = sum(a.get("status") == "limited" for a in data.get("assets", []))
+        try:
+            plan = build_plan(data, profile="final")
+            ready = bool(plan["ready_to_render"])
+            blockers = plan["blockers"]
+        except Exception as exc:
+            ready = False
+            blockers = [f"preflight exception: {type(exc).__name__}: {exc}"]
+        state = "FINAL_PREFLIGHT_READY" if ready else "NOT_RENDER_READY"
+        print(f"- {data['id']}: {state}; {len(data['shots'])} shots; {missing} missing assets; {limited} limited assets")
+        if not ready:
+            not_ready.append((data["id"], blockers))
+            for blocker in blockers:
+                print(f"    BLOCKER: {blocker}")
+    if args.require_ready and not_ready:
+        print(f"FINAL_READINESS_FAILED: {len(not_ready)} package(s) blocked.")
+        return 2
+    if not_ready:
+        print(f"STRUCTURE_OK_BUT_RENDER_BLOCKED: {len(not_ready)} package(s) need production work.")
+    else:
+        print("ALL_EPISODES_PASS_FINAL_PREFLIGHT (render and visual QA still required).")
     return 0
 
 if __name__ == "__main__":
