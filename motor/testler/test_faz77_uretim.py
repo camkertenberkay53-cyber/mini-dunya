@@ -138,10 +138,10 @@ def test_notebook_uretim_arayuzu():
     assert "URETIM_ONAYI = True" in u and "GERCEKCI_DEGIL" in u and "GPU bulunamadı" in u
     assert 'files.download(v["mp4"])' in d and '"uzun": ((1920, 1080), (900, 1200))' in d
     assert "kalite_gecti" in d and "audio" in d and "SRT altyazısı eksik" in d
-    # Kurgu raporu gerçek sözleşmesi: video / srt / kalite_kontrol.gecti.
-    assert 'mp4 = kr.get("video")' in u and 'srt = kr.get("srt")' in u
-    assert 'kalite = kr.get("kalite_kontrol") or {}' in u
-    assert 'kr.get("durum") != "TAMAM"' in u
+    # otonom_uret.kurgu_yap gerçek sözleşmesi: mp4.yol / srt_dosyasi / gecti.
+    assert 'mp4 = (kr.get("mp4") or {}).get("yol")' in u and 'srt = kr.get("srt_dosyasi")' in u
+    assert 'kalite = kr.get("kalite") or {}' in u
+    assert 'kr.get("gecti") is not True' in u
     # Önizleme yedeği final yayın varlığı sayılmaz; Colab ADIM 1 burada durmalı.
     assert 'if not hazir_final["hazir"]' in h and "düşük kaliteli yedek modelle yayın render'ı başlatılmayacak" in h
 
