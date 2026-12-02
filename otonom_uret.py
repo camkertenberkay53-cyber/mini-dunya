@@ -3138,7 +3138,7 @@ def _fis_guvenli(a, r: dict, cikti: Path, plan_butce: dict | None = None) -> Non
 
 
 def tek_komut_uret(konu: str, mod: str, is_kok: Path, cikti: Path, anahtar: str | None,
-                   parca_sayisi: int = 4, gorsel_motoru: str = VARSAYILAN_GORSEL_MOTORU,
+                   parca_sayisi: int = 4, gorsel_motoru: str = "blender3d",
                    planla_fn=None, render_fn=None, kurgu_fn=None) -> dict:
     """Tek komutla konu → araştırma/senaryo/plan → bütün render parçaları → final kurgu.
     Alt aşamalar mevcut doğrulama kapılarını ve devam/önbellek mekanizmasını aynen kullanır.
@@ -3205,9 +3205,11 @@ def main(argv=None) -> int:
     ap.add_argument("--cikti", default="/tmp/otonom_cikti")
     ap.add_argument("--diller", help="kurgu: ek dublaj dilleri (ör. tr,en,es,ar); DILLER ortam değişkenine yazılır")
     ap.add_argument("--gorsel-motoru", choices=GORSEL_MOTORLARI,
-                    default=os.environ.get("GORSEL_MOTORU") or VARSAYILAN_GORSEL_MOTORU,
+                    default=os.environ.get("GORSEL_MOTORU"),
                     help="planla/uret: sinematik (AI dönem sahnesi + harita, 3D yok; varsayılan) | blender3d")
     a = ap.parse_args(argv)
+    if not a.gorsel_motoru:
+        a.gorsel_motoru = "blender3d" if a.komut == "uret" else VARSAYILAN_GORSEL_MOTORU
     if a.diller:
         os.environ["DILLER"] = a.diller
     cikti = Path(a.cikti)
