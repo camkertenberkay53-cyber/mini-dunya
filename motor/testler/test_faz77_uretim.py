@@ -146,9 +146,11 @@ def test_notebook_uretim_arayuzu():
     aciklama = "".join(nb["cells"][0]["source"])
     assert "3D için 180 saniyelik toplam süre sınırı yoktur" in aciklama
     assert "%40 3D/Blender" in aciklama
-    # Kurgu raporu gerçek sözleşmesi: video / srt / kalite_kontrol.gecti.
-    assert 'mp4 = kr.get("video")' in u and 'srt = kr.get("srt")' in u
-    assert 'kalite = kr.get("kalite_kontrol") or {}' in u
+    # otonom_uret.kurgu_yap gerçek sözleşmesi: mp4.yol / srt_dosyasi / gecti.
+    assert 'mp4 = (kr.get("mp4") or {}).get("yol")' in u
+    assert 'srt = kr.get("srt_dosyasi")' in u
+    assert 'kalite = kr.get("kalite") or {}' in u
+    assert 'kr.get("gecti") is not True' in u
     assert 'kr.get("durum") != "TAMAM"' in u
     # Önizleme yedeği final yayın varlığı sayılmaz; Colab ADIM 1 burada durmalı.
     assert 'if not hazir_final["hazir"]' in h and "düşük kaliteli yedek modelle yayın render'ı başlatılmayacak" in h
