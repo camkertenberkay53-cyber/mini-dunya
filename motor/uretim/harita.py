@@ -272,9 +272,13 @@ class Harita:
             ykm = orta + 0.23 * math.sin(xkm * 1.15) + 0.11 * math.sin(xkm * 2.7 + 0.6) + float(dalga[i])
             sinir.append(self.p((xkm, ykm)))
         self._stratejik_sinir = sinir
-        ust_maske = Image.new("L", (w, h), 0)
-        ImageDraw.Draw(ust_maske).polygon([(0, 0), (w, 0)] + list(reversed(sinir)), fill=255)
-        alt_maske = np.asarray(ust_maske, dtype=np.uint8) == 0
+        # Cephe çizgisi iki yan kenara da uzatılır; kontrol bölgeleri 9:16 kadrajın tamamını doldurur.
+        sinir_x = np.asarray([p[0] for p in sinir], dtype=np.float32)
+        sinir_y = np.asarray([p[1] for p in sinir], dtype=np.float32)
+        ekran_x = np.arange(w, dtype=np.float32)
+        ekran_sinir_y = np.interp(ekran_x, sinir_x, sinir_y,
+                                  left=float(sinir_y[0]), right=float(sinir_y[-1]))
+        ust = np.arange(h, dtype=np.float32)[:, None] < ekran_sinir_y[None, :]
 
         ust_rgb = np.asarray(self._stratejik_renkler.get(ust_takim, (27, 76, 127)), dtype=np.float32)
         alt_rgb = np.asarray(self._stratejik_renkler.get(alt_takim, (176, 48, 63)), dtype=np.float32)
@@ -282,7 +286,6 @@ class Harita:
         golge = 0.78 + 0.30 * doku
         parlak = np.clip(0.95 + (doku - 0.5) * 0.28, 0.82, 1.08)
         rgb = np.empty((h, w, 3), dtype=np.float32)
-        ust = np.asarray(ust_maske, dtype=np.uint8) > 0
         rgb[ust] = ust_rgb[None, :] * golge[ust, None] * parlak[ust, None]
         rgb[~ust] = alt_rgb[None, :] * golge[~ust, None] * parlak[~ust, None]
         # Kıyı/cephe derinliği için çok hafif koyu kenar gölgesi.
