@@ -131,7 +131,7 @@ def markdown(o: dict) -> str:
          f"· {o['shorts']['adet']} |",
          f"| Uzun belgesel toplam (gerçek / tahmini) · adet | {o['uzun']['gercek_tl']:.2f} / {o['uzun']['tahmini_tl']:.2f} TL "
          f"· {o['uzun']['adet']} |", "",
-         f"_Adet = plan aşamasını tamamlayan koşu. Tutarlar tahmini liste fiyatıyla hesaplanır; tutarlar yalnızca raporlanır._", ""
+         f"_Adet = plan aşamasını tamamlayan koşu. Tutarlar tahmini liste fiyatıyla hesaplanır; tutarlar yalnızca raporlanır._", ""]
     return "\n".join(s)
 
 
