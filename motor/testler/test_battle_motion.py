@@ -41,3 +41,10 @@ def test_attack_request_does_not_select_death_or_unrelated_kick():
 
 def test_strict_animation_selection_does_not_silently_substitute():
     assert animasyon_adi_sec(["Idle", "Run"], ("Attack",), kati=True) is None
+
+
+
+def test_hit_reaction_is_only_selected_when_a_real_hit_clip_exists():
+    names = ["Idle", "Walk", "Death", "HitReact"]
+    assert animasyon_adi_sec(names, ("hit", "damage", "stagger", "react"), kati=True) == "HitReact"
+    assert animasyon_adi_sec(["Idle", "Walk", "Death"], ("hit", "damage", "stagger", "react"), kati=True) is None
