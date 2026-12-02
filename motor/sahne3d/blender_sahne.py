@@ -607,7 +607,7 @@ def _slot(act, tur, ad=None):
     return sl[0] if sl else None
 
 
-def nla_ata(id_, act, kaydirma=0, hiz=1.0, sablon_ad=None, ust=None, bitis=None, sonra=None):
+def nla_ata(id_, act, kaydirma=0, hiz=1.0, sablon_ad=None, ust=None, bitis=None, sonra=None, tepki=None, tepki_sure=12):
     ad = id_.animation_data or id_.animation_data_create()
     ad.action = None
     for t in list(ad.nla_tracks):
