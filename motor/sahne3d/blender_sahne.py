@@ -2115,7 +2115,7 @@ def set_acik_arazi(sab):
     def ordu_fn(f):
         t = (f - 1) / FPS
         return 0.0, -v_ord * min(t, t_k)
-    kalabalik_kur(plan, sab, kol2, ar, ordu_fn, ("Walk",), yon=-1, bitis=kir + 2,
+    kalabalik_kur(plan, sab, kol2, ar, ordu_fn, ("Walk",), yon=-1, bitis=kir - 1,
                   sonra=("Idle", "Run"), tepki_kare=kir, tepki_mesafe=0.7, tepki_sure_kare=14)
     for j, x in enumerate((-4.5, 3.8)):
         sancak(f"ordu_sancak_{j}", None, (x, y_cephe0 + 3.5, ar.yukseklik(x, y_cephe0 + 3.5)[0]), (0.12, 0.16, 0.32),
