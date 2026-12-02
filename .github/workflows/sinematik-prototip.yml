@@ -54,8 +54,24 @@ jobs:
             res://sahneler/sinematik_prototip.tscn \
             --write-movie /tmp/cinematic/sahne.avi \
             --fixed-fps 24 \
-            --quit-after 240
+            --quit-after 240 > /tmp/cinematic/godot-render.log 2>&1 || {
+              tail -100 /tmp/cinematic/godot-render.log
+              exit 1
+            }
+          if grep -Eq "SCRIPT ERROR|Failed to load script|ERROR:" /tmp/cinematic/godot-render.log; then
+            tail -100 /tmp/cinematic/godot-render.log
+            exit 1
+          fi
           test -s /tmp/cinematic/sahne.avi
+          ffprobe -v error -select_streams v:0 -count_frames \
+            -show_entries stream=width,height,nb_read_frames -of json /tmp/cinematic/sahne.avi > /tmp/cinematic/avi.json
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          s = json.loads(Path("/tmp/cinematic/avi.json").read_text())["streams"][0]
+          assert (s["width"], s["height"]) == (720, 1280), s
+          assert int(s["nb_read_frames"]) == 240, s
+          PY
       - name: Ses ve final MP4
         run: |
           set -euo pipefail
@@ -77,14 +93,31 @@ jobs:
             -of json /tmp/cinematic/tarih-cinematic-10s.mp4 \
             > /tmp/cinematic/rapor.json
           python3 - <<'PY'
+          import cv2
           import json
+          import numpy as np
           from pathlib import Path
           rapor = json.loads(Path("/tmp/cinematic/rapor.json").read_text())
           s = rapor["streams"][0]
           assert (s["width"], s["height"]) == (1080, 1920), s
           assert s["r_frame_rate"] == "24/1", s
           assert int(s["nb_read_frames"]) == 240, s
-          print("CINEMATIC_PREVIEW_OK", s)
+          cap = cv2.VideoCapture("/tmp/cinematic/tarih-cinematic-10s.mp4")
+          samples = []
+          for sec in (1.2, 4.4, 6.8, 9.2):
+              cap.set(cv2.CAP_PROP_POS_MSEC, sec * 1000)
+              ok, frame = cap.read()
+              assert ok and frame is not None, f"frame missing at {sec}s"
+              samples.append(frame)
+          cap.release()
+          stats = []
+          for i, frame in enumerate(samples):
+              std = float(frame.std())
+              mean = float(frame.mean())
+              stats.append({"sample": i, "mean": round(mean, 2), "std": round(std, 2)})
+              assert std > 12.0, f"blank/flat frame at sample {i}: {stats[-1]}"
+          assert max(x["mean"] for x in stats) - min(x["mean"] for x in stats) > 1.0, stats
+          print("CINEMATIC_PREVIEW_OK", s, stats)
           PY
           ffmpeg -y -loglevel error -ss 1.2 -i /tmp/cinematic/tarih-cinematic-10s.mp4 -frames:v 1 /tmp/cinematic/kare_01.png
           ffmpeg -y -loglevel error -ss 4.4 -i /tmp/cinematic/tarih-cinematic-10s.mp4 -frames:v 1 /tmp/cinematic/kare_02.png
