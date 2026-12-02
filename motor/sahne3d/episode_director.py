@@ -166,7 +166,7 @@ def main(argv: list[str] | None = None) -> int:
                 print("RENDER BLOCKED: final profile requires a detected GPU runner.")
                 return 2
         try:
-            report = _render_episode(episode, plan, args.library, args.output or (ROOT / "out" / plan["episode_id"]))
+            from motor.sahne3d.episode_render import render_episode\n            report = render_episode(episode, plan, args.library, args.output or (ROOT / "out" / plan["episode_id"]))
         except Exception as exc:
             print(f"EPISODE_RENDER_FAILED: {type(exc).__name__}: {exc}")
             return 1
