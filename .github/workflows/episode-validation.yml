@@ -24,3 +24,5 @@ jobs:
       - uses: actions/checkout@v4
       - name: Validate JSON packages, shot timing and declared assets
         run: python3 motor/studyo/bolumler/validate_episodes.py
+      - name: Test topic-driven scene planning
+        run: python3 -m pytest -q motor/testler/test_episode_director.py
