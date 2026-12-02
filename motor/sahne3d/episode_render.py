@@ -80,7 +80,7 @@ def render_episode(episode: dict[str, Any], plan: dict[str, Any], library: Path,
                                check=True, timeout=900)
             clips.append(clip)
         concat_list = work / "clips.txt"
-        concat_list.write_text("".join(f"file '{p.as_posix()}'\\n" for p in clips), encoding="utf-8")
+        concat_list.write_text("".join("file \'\' + str(p) + '\' + chr(10) for p in clips), encoding="utf-8")
         silent = work / "picture.mp4"
         subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-f", "concat", "-safe", "0", "-i",
                         str(concat_list), "-c:v", "libx264", "-preset", "veryfast", "-crf", "18",
@@ -127,5 +127,5 @@ def render_episode(episode: dict[str, Any], plan: dict[str, Any], library: Path,
               "resolution": [width, height], "fps": fps, "video_codec": video.get("codec_name"),
               "audio_codec": audio.get("codec_name"), "shots": reports, "publication_ready": False,
               "publication_note": "Narration, subtitles, historical review and full playback review remain mandatory."}
-    (output / "render_report.json").write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\\n", encoding="utf-8")
+    (output / "render_report.json").write_text(json.dumps(report, ensure_ascii=False, indent=2) + chr(10), encoding="utf-8")
     return report
