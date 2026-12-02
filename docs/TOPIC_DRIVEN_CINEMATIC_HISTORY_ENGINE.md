@@ -91,3 +91,10 @@ Blender sahne kurucusu artık istenen animasyon klibini önce tam/önek eşleşm
 ## Süvari animasyon eşleşmesi
 
 Açık arazi hücumunda at ve binici klipleri ayrı ayrı seçilir ve raporlanır. At tarafında Gallop/Run/Horse önceliklidir; binici tarafında Idle/Stand güvenli oturuş animasyonu aranır. At modeli yoksa veya atın hareket klibi bulunamazsa sahne sessizce boş/bozuk süvari üretmez, açık hata verir. Binici oturuş animasyonu da rapora eklenir. Her süvari kaydı gerçek at klibini, istenen klipleri, yedek kullanımı durumunu ve binici klibini taşır. Bu, model paketleri değiştikçe at-binici senkronunun denetlenmesini kolaylaştırır.
+
+
+## Savaş çarpışması ve piyade geri tepmesi
+
+Açık arazi hücumunda karşı cephedeki piyade artık yalnızca çarpışma karesinde durmuyor: taşıyıcı kök hareketine kare hassasiyetinde kısa bir geri tepme uygulanıyor. Tepki çarpışma karesinden sonra 14 karelik pencerede 0 → 0,7 m → 0 şeklinde yumuşak eğriyle gerçekleşiyor. Böylece tüm hat aynı karede teleport etmeden darbe almış gibi geriye esniyor ve başlangıç/bitiriş konumları sürekliliğini koruyor. Kalabalık raporuna tepki karesi ve geri adım mesafesi ekleniyor. Bu, kök hareketi seviyesinde bir bloklama/animasyon desteğidir; henüz kılıç teması, düşme veya bireysel isabet animasyonu üretildiği anlamına gelmez.
+
+Savaş geri tepme eğrisi için saf Python regresyon testleri `motor/testler/test_battle_motion.py` dosyasındadır.
