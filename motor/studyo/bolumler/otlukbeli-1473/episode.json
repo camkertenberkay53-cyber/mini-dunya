@@ -157,7 +157,8 @@
       "id": "title_impact",
       "kind": "impact",
       "reference": "motor/studyo/sfx_kutuphanesi/impact_braam_show_title.wav",
-      "status": "verified"
+      "status": "verified",
+      "at_seconds": 8.25
     }
   ],
   "titles": [
