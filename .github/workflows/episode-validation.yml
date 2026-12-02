@@ -26,6 +26,7 @@ on:
       - "motor/studyo/bolumler/**"
       - "motor/sahne3d/**"
       - "motor/testler/test_episode_director.py"
+      - "motor/testler/test_battle_motion.py"
       - "motor/testler/test_tek_komut_uret.py"
       - "otonom_uret.py"
       - "README.md"
