@@ -99,4 +99,20 @@ def test_one_command_defaults_to_commons_only_image_mode(tmp_path, monkeypatch):
 
 def test_ai_image_generation_can_be_explicitly_enabled(tmp_path, monkeypatch):
     monkeypatch.setenv("AI_GORSEL_URET", "1")
-    assert __import__("os").environ["AI_GORSEL_URET"] == "1"
+    calls = []
+
+    def plan(*args, **kwargs):
+        calls.append(__import__("os").environ.get("AI_GORSEL_URET"))
+        return _plan(tmp_path)
+
+    def render(work, part):
+        return {"parca": part, "gecti": True}
+
+    def assemble(work, output):
+        return {"gecti": True}
+
+    tek_komut_uret(
+        "Bir tarihî muharebe", "shorts", tmp_path / "jobs", tmp_path / "out",
+        "test-key", planla_fn=plan, render_fn=render, kurgu_fn=assemble,
+    )
+    assert calls == ["1"]
