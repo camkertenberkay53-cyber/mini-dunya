@@ -39,7 +39,7 @@ EDITORIAL_TYPES = {"title", "map"}
 
 def _norm(value: str) -> str:
     value = value.casefold().replace("ı", "i")
-    return re.sub(r"\\s+", " ", value)
+    return re.sub(r"\s+", " ", value)
 
 
 def _route(shot: dict[str, Any], episode: dict[str, Any]) -> tuple[str, str] | None:
