@@ -119,7 +119,7 @@ def uretim(tmp_path_factory):
     return kok, sonuc
 
 
-def test_ulasilamazsa_blender_yedegi_uretilir(uretim):
+def test_ulasilamazsa_blender_yedegi_uretilir_ama_finalde_kabul_edilmez(uretim):
     kok, sonuc = uretim
     r = {x["hedef"]: x for x in sonuc}
     for rol in ("insan", "mizrak", "gemi"):
@@ -129,9 +129,18 @@ def test_ulasilamazsa_blender_yedegi_uretilir(uretim):
     assert v["silah_kusatma-mizrak_uretim"]["rol"] == "mizrak"
     assert v["deniz_gemi-kalyon_uretim"]["rol"] == "gemi"
     assert all(x["kaynak_turu"] == "uretim_yedek" for x in v.values())
-    eksik = vd.set_hazir_mi("deniz_savasi", kok, final=True)["eksik"]
-    assert "gemi" not in eksik and "insan" not in vd.set_hazir_mi("acik_arazi", kok, final=True)["eksik"]
+    assert "gemi" in vd.set_hazir_mi("deniz_savasi", kok, final=True)["eksik"]
+    assert "insan" in vd.set_hazir_mi("acik_arazi", kok, final=True)["eksik"]
+    assert all("üretim yedeği kullanılamaz" in " ".join(vd.varlik_denetle(x, kok, final=True)) for x in v.values())
     assert not [x for x in sonuc if x["hedef"].endswith("_uretim") and x["durum"] != "EKLENDI"]
+
+
+def test_final_qa_blender_uretim_yedegini_hata_sayar():
+    rapor = {"karakterler": [{"id": "asker-uretim", "kaynak_turu": "uretim_yedek"}],
+             "statik_modeller": [{"id": "at-uretim", "kaynak_turu": "uretim_yedek"}]}
+    h = qa3d.final_yedek_varlik_hatalari(rapor, "final")
+    assert len(h) == 2 and all("gerçek kaynak model" in x for x in h)
+    assert qa3d.final_yedek_varlik_hatalari(rapor, "onizleme") == []
 
 
 def test_uretilen_modeller_dokulu_iskeletli_olcekli(uretim):
