@@ -180,5 +180,5 @@ def test_colab_indir_hucresi_github_release():
     nb = json.loads((KOK / "colab" / "sahne3d_final.ipynb").read_text())
     son = "".join(nb["cells"][-1]["source"])
     compile(son, "indir_hucresi", "exec")
-    assert "files.download(mp4)" in son and "ffprobe" in son and "FileNotFoundError" in son
+    assert 'files.download(v["mp4"])' in son and "ffprobe" in son and "FileNotFoundError" in son
     assert "/releases" not in son and "youtube" not in son.lower()
