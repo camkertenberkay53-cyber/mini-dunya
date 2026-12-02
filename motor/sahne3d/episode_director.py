@@ -25,15 +25,6 @@ RULES = (
     (("taht", "saray", "divan", "hükümdar", "hukumdar", "taç", "tac", "palace", "throne", "ruler", "court"), "saray_salonu", "yuruyus"),
     (("süvari", "suvari", "atlı", "atli", "hücum", "hucum", "akın", "akin", "cavalry", "charge", "mounted"), "acik_arazi", "kosan_suvari"),
 )
-SHOT_OVERRIDES = {
-    "aerial": ("acik_arazi", "yuruyen_ordu"),
-    "establishing": ("acik_arazi", "yuruyen_ordu"),
-    "tracking": ("acik_arazi", "kosan_suvari"),
-    "wide": ("acik_arazi", "yuruyen_ordu"),
-    "medium": ("acik_arazi", "yuruyen_ordu"),
-    "aftermath": ("acik_arazi", "yuruyen_ordu"),
-    "closeup": ("acik_arazi", "yuruyen_ordu"),  # Director converts to compliant medium/long framing.
-}
 EDITORIAL_TYPES = {"title"}
 
 
@@ -54,8 +45,6 @@ def _route(shot: dict[str, Any], episode: dict[str, Any]) -> tuple[str, str] | N
     for keywords, set_name, action in RULES:
         if any(_norm(word) in haystack for word in keywords):
             return set_name, action
-    if shot_type in SHOT_OVERRIDES:
-        return SHOT_OVERRIDES[shot_type]
     # Never silently replace an unclassified historical scene with a generic marching army.
     # The episode package must explicitly select a supported director set/action instead.
     return "__unsupported__", f"unclassified_{shot_type or 'unknown'}"
