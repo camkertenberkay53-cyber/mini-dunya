@@ -60,7 +60,7 @@ ARA = {"surum": 1, "konu": "t", "kaynaklar": [{"id": "K1", "baslik": "x", "url":
 # ================================================================== format seçimi
 
 def test_format_secimi_profiller():
-    assert uretim_hatti.format_profili({"format": "uzun"}) == ("uzun", {"cozunurluk": [1920, 1080], "fps": 24, "altyazi": "srt", "hedef_sure_sn": [840, 1200]})  # Faz-77
+    assert uretim_hatti.format_profili({"format": "uzun"}) == ("uzun", {"cozunurluk": [1920, 1080], "fps": 24, "altyazi": "srt", "hedef_sure_sn": [900, 1200]})  # Faz-77
     assert uretim_hatti.format_profili({"format": "shorts"})[1]["cozunurluk"] == [1080, 1920]
     assert uretim_hatti.format_profili({})[0] == "shorts" and uretim_hatti.format_profili({"format": "x"})[0] == "shorts"
 
@@ -140,6 +140,27 @@ def test_uc_d_sinirli():
         c["niyet"] = {"tur": "3d", "aciklama": "x"}
     h, o = anlati.uzun_denetle(s, _olc(s["cumleler"]))
     assert any("3D cümle" in x for x in h) and o["tur_dagilimi"]["3d"] == 25
+
+
+def test_3d_gercek_goruntu_suresi_180_saniye_ile_sinirli():
+    s = _uzun_senaryo()
+    sr = _olc(s["cumleler"])
+    for c in s["cumleler"][:9]:
+        c["niyet"] = {"tur": "3d", "aciklama": "Hareketli savaş sahnesi"}
+        sr[c["id"]]["sure_sn"] = 22.0
+    h, o = anlati.uzun_denetle(s, sr)
+    assert o["3d_goruntu_sn"] > 180.0
+    assert any("3D görüntü süresi" in x and "en çok 180 sn" in x for x in h)
+
+
+def test_3d_suresi_sifirlanmaz_harita_ve_2_5d_ayri_olculur():
+    s = _uzun_senaryo()
+    sr = _olc(s["cumleler"])
+    for c in s["cumleler"][:2]:
+        c["niyet"] = {"tur": "3d", "aciklama": "Hareketli savaş sahnesi"}
+    h, o = anlati.uzun_denetle(s, sr)
+    assert not any("3D görüntü süresi" in x for x in h)
+    assert 0 < o["3d_goruntu_sn"] < 180
 
 
 # ================================================================== zaman çizelgesi ve bölme (16:9 / 9:16)
