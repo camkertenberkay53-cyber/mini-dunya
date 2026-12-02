@@ -132,13 +132,17 @@ def test_notebook_uretim_arayuzu():
     for k in kod:
         compile(k, "hucre", "exec")
     assert 'DAL = "main"' in h and "GEMINI_API_KEY" in h
-    assert 'VIDEO_TURU = "IKISI"' in u and 'KONU = "Otlukbeli Savaşı"' in u
+    assert "DRIVE_RUNTIME" in h and 'drive.mount("/content/drive")' in h
+    assert "PIP_CACHE_DIR" in h and "pip-cache" in h
+    assert "MODEL_ARSIV" in h and "blender_arsiv" in h
+    assert 'VIDEO_TURU = "SHORTS"' in u and 'KONU = "Otlukbeli Savaşı"' in u
+    assert "URETIM_ONAYI = False" in u
     assert '"IKISI": "her_ikisi"' in u and '"SHORTS": "shorts"' in u and '"BELGESEL": "uzun"' in u
     assert 'os.environ["MINI_DUNYA_SAHNE3D"] = "final"' in u and "kapasite_" in u
     assert 'for is_ in enumerate(isler' not in u and 'for no, is_ in enumerate(isler, 1)' in u
     assert 'son_videolar.json' in u and 'kalite kapısı GEÇMEDİ' in u
     assert "otonom_uret.py" in u and "def planla" not in u and "import bpy" not in u      # motor kopyalanmaz
-    assert "URETIM_ONAYI = True" in u and "GERCEKCI_DEGIL" in u and "GPU bulunamadı" in u
+    assert "URETIM_ONAYI = False" in u and "COK_OTURUM" in u and "GERCEKCI_DEGIL" in u and "GPU bulunamadı" in u
     assert 'files.download(v["mp4"])' in d and '"uzun": ((1920, 1080), (900, 1200))' in d
     assert "kalite_gecti" in d and "audio" in d and "SRT altyazısı eksik" in d
     # No 180-second total-3D cap: scene timing is read from the plan and output duration is checked at download.
