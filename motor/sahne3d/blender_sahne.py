@@ -918,7 +918,10 @@ def kalabalik_kur(plan, sablonlar: dict, kol, arazi, hareket_fn, eylem=("Walk",)
             dx, dy = hareket_fn(f)
             return p["x"] + dx, p["y"] + dy, 0.0 if yon > 0 else math.pi
         yol_anahtarla(tasiyici, fn, arazi, adim=4)
-        act = s.anim_bul(anim, *eylem) if anim else s.anim_bul(*eylem)
+        istenen_eylem = (anim,) + tuple(eylem) if anim else tuple(eylem)
+        act = s.anim_bul(*istenen_eylem)
+        if act is None:
+            raise SystemExit(f"{sid}: kullanılabilir animasyon klibi bulunamadı (istenen: {istenen_eylem})")
         son = s.anim_bul(*sonra) if bitis else None
         ad_ = s.arm.name if s.arm else None
         if arm:
@@ -944,7 +947,11 @@ def kalabalik_kur(plan, sablonlar: dict, kol, arazi, hareket_fn, eylem=("Walk",)
             gurultu_ekle(ld, "energy", ms["enerji"] * 0.4, 3.0)
             RAPOR.setdefault("mesaleler", 0)
             RAPOR["mesaleler"] += 1
-        out.append({"id": sid, "anim": act.name, "zaman_kaydirma": p["zaman_kaydirma"], "olcek": olc,
+        out.append({"id": sid, "anim": act.name, "istenen_anim": list(istenen_eylem),
+                    "anim_yedegi_kullanildi": not any(
+                        act.name.split("|")[-1].casefold().replace(" ", "").replace("_", "").startswith(
+                            x.casefold().replace(" ", "").replace("_", "")) for x in istenen_eylem),
+                    "zaman_kaydirma": p["zaman_kaydirma"], "olcek": olc,
                     "x": p["x"], "y": p["y"], "satir": p["satir"], "sutun": p["sutun"],
                     "z": round(z0, 3), "tasiyici": tasiyici.name})
     RAPOR["kalabalik"] += out
