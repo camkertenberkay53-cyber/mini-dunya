@@ -19,6 +19,9 @@ on:
   push:
     branches: [feat/cinematic-history-prototype]
     paths:
+      - "motor/testler/test_episode_render.py"
+      - "motor/testler/test_episode_narration.py"
+      - "motor/testler/test_asset_audit.py"
       - "motor/studyo/bolumler/**"
       - "motor/sahne3d/**"
       - "motor/testler/test_episode_director.py"
