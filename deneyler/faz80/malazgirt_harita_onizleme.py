@@ -72,6 +72,7 @@ def main() -> int:
     if evre_ids != ["E1", "E2", "E3"]:
         raise RuntimeError(f"Beklenen Malazgirt evreleri E1/E2/E3, gelen: {evre_ids}")
 
+    e2 = next(x for x in evreler if x["id"] == "E2")
     e3 = next(x for x in evreler if x["id"] == "E3")
     taktikler = [o.get("tur") for o in e3.get("oklar", [])]
     # Künye, sonuc ve birim eşleşmesini birlikte raporla: yalnızca varsayılan oklarla geçmiş sayma.
