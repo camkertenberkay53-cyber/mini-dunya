@@ -125,3 +125,8 @@ Piyade yürüyüş şeridi artık çarpışma karesinden bir kare önce (kir - 1
 
 
 Süvari hareketi: kırılma karesinden sonra taşıyıcı 0,3 saniyelik yumuşak frenleme ile hücum hızından çıkış hızına iner; konum eğrisinin hızı iki sınırda da süreklidir. Saf Python regresyon testleri bu sürekliliği ve Blender sahnesinin yardımcıyı kullandığını doğrular.
+
+
+## Validation versus render readiness
+
+`python3 motor/studyo/bolumler/validate_episodes.py` validates package structure and explicitly reports whether each package passes the Blender final-profile preflight. A structurally valid episode can still be `NOT_RENDER_READY`; that is not a successful render. Use `python3 motor/studyo/bolumler/validate_episodes.py --require-ready` as the release gate when all final assets and scene actions are available. Passing preflight still does not establish publication readiness: the rendered video, audio/subtitles, technical QC and human visual review remain mandatory.
