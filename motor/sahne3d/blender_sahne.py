@@ -20,13 +20,39 @@ from pathlib import Path
 
 import bpy
 from mathutils import Euler, Matrix, Quaternion, Vector, noise
-from motor.sahne3d import yonetmen
 
 
 T0 = time.time()
 
 
 # ================================================================== genel
+def animasyon_adi_sec(adlar, adaylar, kati=False):
+    """Blender betiğinin bağımsız çalışması için eylem tipine göre yerel klip seçici."""
+    norm = lambda x: str(x).casefold().replace(" ", "").replace("_", "").replace("-", "")
+    sirali = sorted(adlar)
+    for aday in adaylar:
+        hedef = norm(aday)
+        for ad in sirali:
+            kisa = norm(ad.split("|")[-1])
+            if kisa == hedef or kisa.startswith(hedef):
+                return ad
+    if kati:
+        return None
+    istek = " ".join(norm(x) for x in adaylar)
+    if any(x in istek for x in ("gallop", "run", "walk", "charge", "move", "march")):
+        tercihler = ("gallop", "run", "walk", "march", "idle", "stand")
+    elif any(x in istek for x in ("attack", "hit", "strike", "fight", "defend", "block")):
+        tercihler = ("attack", "strike", "hit", "defend", "block", "idle", "stand")
+    else:
+        tercihler = ("idle", "stand", "walk", "run")
+    for tercih in tercihler:
+        for ad in sirali:
+            if norm(ad.split("|")[-1]).startswith(tercih):
+                return ad
+    yasak = ("death", "die", "kick", "fall")
+    return next((ad for ad in sirali if not any(x in norm(ad.split("|")[-1]) for x in yasak)), None)
+
+
 def argv_is() -> Path:
     a = sys.argv
     a = a[a.index("--") + 1:] if "--" in a else a[1:]
@@ -569,7 +595,7 @@ class Sablon:
 
     def anim_bul(self, *adaylar, kati=False):
         """İstenen eylem tipine göre deterministik klip seç; hareket isteğini Idle ile maskeleme."""
-        ad = yonetmen.animasyon_adi_sec(self.animler, adaylar, kati=kati)
+        ad = animasyon_adi_sec(self.animler, adaylar, kati=kati)
         return self.animler.get(ad) if ad else None
 
 
