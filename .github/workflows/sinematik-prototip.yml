@@ -119,15 +119,28 @@ jobs:
           assert max(x["mean"] for x in stats) - min(x["mean"] for x in stats) > 1.0, stats
           print("CINEMATIC_PREVIEW_OK", s, stats)
           PY
+          ffprobe -v error -select_streams a:0 -show_entries stream=codec_name,sample_rate,channels -of json /tmp/cinematic/tarih-cinematic-10s.mp4 > /tmp/cinematic/ses_raporu.json
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          streams = json.loads(Path("/tmp/cinematic/ses_raporu.json").read_text()).get("streams", [])
+          assert streams, "MP4 içinde ses kanalı yok"
+          assert streams[0].get("codec_name") == "aac", streams
+          assert int(streams[0].get("sample_rate", 0)) >= 44100, streams
+          print("AUDIO_PREVIEW_OK", streams[0])
+          PY
           ffmpeg -y -loglevel error -ss 1.2 -i /tmp/cinematic/tarih-cinematic-10s.mp4 -frames:v 1 /tmp/cinematic/kare_01.png
           ffmpeg -y -loglevel error -ss 4.4 -i /tmp/cinematic/tarih-cinematic-10s.mp4 -frames:v 1 /tmp/cinematic/kare_02.png
           ffmpeg -y -loglevel error -ss 6.8 -i /tmp/cinematic/tarih-cinematic-10s.mp4 -frames:v 1 /tmp/cinematic/kare_03.png
           ffmpeg -y -loglevel error -ss 9.2 -i /tmp/cinematic/tarih-cinematic-10s.mp4 -frames:v 1 /tmp/cinematic/kare_04.png
+          ffmpeg -y -loglevel error -i /tmp/cinematic/kare_01.png -i /tmp/cinematic/kare_02.png -i /tmp/cinematic/kare_03.png -i /tmp/cinematic/kare_04.png -filter_complex "xstack=inputs=4:layout=0_0|1080_0|0_1920|1080_1920,scale=1080:1920" -frames:v 1 /tmp/cinematic/kontak_kare.png
       - uses: actions/upload-artifact@v4
         with:
           name: cinematic-history-10s-prototype
           path: |
             /tmp/cinematic/tarih-cinematic-10s.mp4
             /tmp/cinematic/rapor.json
+            /tmp/cinematic/ses_raporu.json
+            /tmp/cinematic/kontak_kare.png
             /tmp/cinematic/kare_*.png
           retention-days: 14
