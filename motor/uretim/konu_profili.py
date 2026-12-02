@@ -351,6 +351,23 @@ def taktik_oklari(birlikler: list[dict], kazanan: str, kaybeden: str, tur: str) 
     return out
 
 
+def taktik_harita_kimligi(taktik_: dict | None, taraflar: list[dict]) -> dict | None:
+    """Künye kazananını profil harita kimliğine eşler.
+
+    Künye taraf anahtarları (ör. 'selcuklu') ile dönemli profil anahtarları
+    (ör. 'selcuklu-11yy') farklı olabilir. Doğrulanmış taktiğin kazananını
+    harita birliklerinin kullandığı gerçek anahtara çevirmeden ok üretilemez.
+    """
+    if not isinstance(taktik_, dict):
+        return None
+    kazanan = taktik_.get("kazanan")
+    eslesen = next((t for t in taraflar
+                    if kazanan in (t.get("anahtar"), t.get("sozluk"))), None)
+    if eslesen is None:
+        return None
+    return {**taktik_, "kazanan": eslesen["anahtar"]}
+
+
 def harita_kur(yer: str, tarih: dict, taraflar: list[dict], sonuc: dict, kart_ids: list[str],
                taktik_: dict | None = None) -> dict:
     """Faz-75: taktik_ (kunye.taktik) yalnız DOĞRULANMIŞ taktikte verilir; kazanan taraf sonuçla aynıysa sonuç evresine
@@ -484,7 +501,9 @@ def olustur(konu: str, havuz: dict, oyuncu_sec=None, gorsel_motoru: str = "blend
                          "Otomatik profil; ayrıntılar ve kaynaklar araştırma kartlarındadır.",
                  "notlar": notlar}
     if len(taraflar) >= 2 and tarih["yil"] is not None:
-        konu_json["harita"] = harita_kur(yer, tarih, taraflar, sonuc, kart_ids, kunye.taktik(kun))
+        # Künye kazananını profilin dönemli taraf anahtarına eşle: selcuklu → selcuklu-11yy.
+        taktik_harita = taktik_harita_kimligi(kunye.taktik(kun), taraflar)
+        konu_json["harita"] = harita_kur(yer, tarih, taraflar, sonuc, kart_ids, taktik_harita)
     katalog = uc_boyut_katalogu(taraflar, oyuncu_sec) if kitler and not sinematik else []
     meta = {"surum": SURUM, "uretici": "motor.uretim.konu_profili", "girdi_ozeti": girdi_ozeti(konu, havuz),
             **({"gorsel_motoru": gorsel_motoru} if sinematik else {}),   # blender3d profili bayt bayt aynı kalır
