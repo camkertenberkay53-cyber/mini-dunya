@@ -6,6 +6,9 @@ extends Node3D
 ## CI doğrulaması: ayrı prototip workflow'u; ana üretim hattına bağlı değildir.
 
 const DONATICI := preload("res://sahneler/donatici.gd")
+const KALABALIK := preload("res://sahneler/kalabalik.gd")
+const FILM := preload("res://sahneler/film.gd")
+const SINEMA := preload("res://sahneler/sinema.gd")
 const TAKIM_DOSYASI := "res://varlik/faz3/takimlar.json"
 const SAHNE_SURE := 10.0
 const CESIT := {
@@ -33,12 +36,17 @@ var _alt_baslik: Label
 var _toz: CPUParticles3D
 var _duman: CPUParticles3D
 var _ates_isigi: OmniLight3D
+var _film: ShaderMaterial = null
+var _sinema: ShaderMaterial = null
+var _film_odak := 24.0
+var _sancaklar: Array[Dictionary] = []
 
 
 func _ready() -> void:
 	_takimlari_yukle()
 	_dunya_kur()
 	_karakterleri_kur()
+	_uzak_ordu_kur()
 	_kamerayi_kur()
 	_parcaciklari_kur()
 	_baslik_kur()
@@ -108,29 +116,76 @@ func _dunya_kur() -> void:
 	add_child(dolgu)
 
 	var zemin := MeshInstance3D.new()
-	zemin.name = "KuruSavasDuzlugu"
+	zemin.name = "DokuluKuruSavasDuzlugu"
 	var duzlem := PlaneMesh.new()
 	duzlem.size = Vector2(180.0, 180.0)
+	duzlem.subdivide_width = 112
+	duzlem.subdivide_depth = 112
 	zemin.mesh = duzlem
-	var zemin_mat := StandardMaterial3D.new()
-	zemin_mat.albedo_color = Color(0.19, 0.19, 0.14)
-	zemin_mat.roughness = 1.0
-	var zemin_noise := FastNoiseLite.new()
-	zemin_noise.noise_type = FastNoiseLite.TYPE_SIMPLEX
-	zemin_noise.frequency = 0.028
-	zemin_noise.fractal_octaves = 4
-	var zemin_doku := NoiseTexture2D.new()
-	zemin_doku.width = 512
-	zemin_doku.height = 512
-	zemin_doku.noise = zemin_noise
-	zemin_mat.albedo_texture = zemin_doku
+
+	var zemin_shader := Shader.new()
+	zemin_shader.code = """
+shader_type spatial;
+render_mode diffuse_burley;
+varying vec3 dunya;
+float hash21(vec2 p) {
+	return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453);
+}
+float noise21(vec2 p) {
+	vec2 i = floor(p);
+	vec2 f = fract(p);
+	f = f * f * (3.0 - 2.0 * f);
+	float a = hash21(i);
+	float b = hash21(i + vec2(1.0, 0.0));
+	float c = hash21(i + vec2(0.0, 1.0));
+	float d = hash21(i + vec2(1.0, 1.0));
+	return mix(mix(a, b, f.x), mix(c, d, f.x), f.y);
+}
+float fbm(vec2 p) {
+	float v = 0.0;
+	float a = 0.5;
+	for (int i = 0; i < 5; i++) {
+		v += a * noise21(p);
+		p = p * 2.03 + vec2(1.7, 9.2);
+		a *= 0.5;
+	}
+	return v;
+}
+void vertex() {
+	dunya = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz;
+	float buyuk = fbm(dunya.xz * 0.018) * 1.0;
+	float ince = fbm(dunya.xz * 0.11) * 0.16;
+	VERTEX.y += buyuk + ince;
+	dunya.y = VERTEX.y;
+}
+void fragment() {
+	float buyuk = fbm(dunya.xz * 0.032);
+	float ince = fbm(dunya.xz * 0.42);
+	float kum = fbm(dunya.xz * 1.6);
+	vec3 koyu = vec3(0.105, 0.083, 0.058);
+	vec3 orta = vec3(0.235, 0.175, 0.112);
+	vec3 acik = vec3(0.37, 0.275, 0.165);
+	vec3 renk = mix(koyu, orta, smoothstep(0.24, 0.72, buyuk));
+	renk = mix(renk, acik, smoothstep(0.58, 0.82, ince) * 0.28);
+	renk *= 0.88 + kum * 0.24;
+	float iz = 1.0 - smoothstep(0.0, 0.10, abs(dunya.x - 0.6 * sin(dunya.z * 0.055)));
+	renk *= 1.0 - iz * 0.08;
+	ALBEDO = renk;
+	ROUGHNESS = 0.98;
+}
+"""
+	var zemin_mat := ShaderMaterial.new()
+	zemin_mat.shader = zemin_shader
 	zemin.material_override = zemin_mat
 	zemin.position.y = -0.04
 	add_child(zemin)
 
-	_arka_sirt(Vector3(-28.0, -2.0, -48.0), Vector3(22.0, 4.5, 8.0), Color(0.085, 0.105, 0.085))
-	_arka_sirt(Vector3(24.0, -2.5, -54.0), Vector3(26.0, 5.0, 9.0), Color(0.11, 0.13, 0.10))
-	_arka_sirt(Vector3(0.0, -3.0, -64.0), Vector3(34.0, 5.5, 10.0), Color(0.14, 0.15, 0.11))
+	_arka_sirt(Vector3(-28.0, -2.0, -48.0), Vector3(22.0, 4.5, 8.0), Color(0.075, 0.095, 0.09))
+	_arka_sirt(Vector3(24.0, -2.5, -54.0), Vector3(26.0, 5.0, 9.0), Color(0.095, 0.115, 0.105))
+	_arka_sirt(Vector3(0.0, -3.0, -64.0), Vector3(34.0, 5.5, 10.0), Color(0.13, 0.14, 0.115))
+	_arka_sirt(Vector3(-48.0, -1.8, -57.0), Vector3(18.0, 4.0, 7.0), Color(0.11, 0.12, 0.105))
+	_arka_sirt(Vector3(49.0, -2.3, -61.0), Vector3(21.0, 4.6, 8.5), Color(0.12, 0.13, 0.115))
+	_arazi_detaylari_kur()
 
 
 func _arka_sirt(konum: Vector3, olcek: Vector3, renk: Color) -> void:
@@ -138,6 +193,8 @@ func _arka_sirt(konum: Vector3, olcek: Vector3, renk: Color) -> void:
 	var kure := SphereMesh.new()
 	kure.radius = 1.0
 	kure.height = 2.0
+	kure.radial_segments = 10
+	kure.rings = 5
 	var mat := StandardMaterial3D.new()
 	mat.albedo_color = renk
 	mat.roughness = 1.0
@@ -146,6 +203,141 @@ func _arka_sirt(konum: Vector3, olcek: Vector3, renk: Color) -> void:
 	tepe.position = konum
 	tepe.scale = olcek
 	add_child(tepe)
+
+
+func _arazi_detaylari_kur() -> void:
+	var rng := RandomNumberGenerator.new()
+	rng.seed = 1473
+
+	var kaya := SphereMesh.new()
+	kaya.radial_segments = 7
+	kaya.rings = 4
+	kaya.radius = 0.5
+	kaya.height = 1.0
+	var kaya_mat := StandardMaterial3D.new()
+	kaya_mat.albedo_color = Color(0.19, 0.16, 0.125)
+	kaya_mat.roughness = 1.0
+	kaya.material = kaya_mat
+	var kayalar := MultiMesh.new()
+	kayalar.transform_format = MultiMesh.TRANSFORM_3D
+	kayalar.mesh = kaya
+	kayalar.instance_count = 34
+	for i in kayalar.instance_count:
+		var taraf := -1.0 if i % 2 == 0 else 1.0
+		var x := taraf * rng.randf_range(8.5, 25.0)
+		var z := rng.randf_range(-22.0, 22.0)
+		var olcek := Vector3(rng.randf_range(0.25, 0.8), rng.randf_range(0.18, 0.55), rng.randf_range(0.25, 0.75))
+		var basis := Basis(Vector3.UP, rng.randf_range(-PI, PI)).scaled(olcek)
+		kayalar.set_instance_transform(i, Transform3D(basis, Vector3(x, olcek.y * 0.45 - 0.02, z)))
+	var kaya_dugum := MultiMeshInstance3D.new()
+	kaya_dugum.name = "SavasaDagilmisKayalar"
+	kaya_dugum.multimesh = kayalar
+	kaya_dugum.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	add_child(kaya_dugum)
+
+	var ot := CylinderMesh.new()
+	ot.top_radius = 0.004
+	ot.bottom_radius = 0.028
+	ot.height = 0.34
+	ot.radial_segments = 5
+	var ot_mat := StandardMaterial3D.new()
+	ot_mat.albedo_color = Color(0.34, 0.285, 0.17)
+	ot_mat.roughness = 1.0
+	ot.material = ot_mat
+	var otlar := MultiMesh.new()
+	otlar.transform_format = MultiMesh.TRANSFORM_3D
+	otlar.mesh = ot
+	otlar.instance_count = 190
+	for i in otlar.instance_count:
+		var x := rng.randf_range(-25.0, 25.0)
+		var z := rng.randf_range(-23.0, 23.0)
+		if absf(x) < 7.0:
+			x = signf(x if not is_zero_approx(x) else 1.0) * rng.randf_range(7.5, 12.5)
+		var boy := rng.randf_range(0.65, 1.35)
+		var don := Basis(Vector3.UP, rng.randf_range(-PI, PI)).scaled(Vector3.ONE * boy)
+		otlar.set_instance_transform(i, Transform3D(don, Vector3(x, 0.13 * boy, z)))
+	var ot_dugum := MultiMeshInstance3D.new()
+	ot_dugum.name = "KuruOtlar"
+	ot_dugum.multimesh = otlar
+	ot_dugum.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	add_child(ot_dugum)
+
+	var sancak_renkleri := [Color(0.34, 0.075, 0.055), Color(0.12, 0.16, 0.23)]
+	for i in 4:
+		var taraf := -1.0 if i < 2 else 1.0
+		var z := -9.0 if i % 2 == 0 else 9.0
+		var direk := MeshInstance3D.new()
+		var direk_mesh := CylinderMesh.new()
+		direk_mesh.top_radius = 0.025
+		direk_mesh.bottom_radius = 0.055
+		direk_mesh.height = 3.6
+		direk_mesh.radial_segments = 7
+		var direk_mat := StandardMaterial3D.new()
+		direk_mat.albedo_color = Color(0.16, 0.095, 0.055)
+		direk_mat.roughness = 0.9
+		direk_mesh.material = direk_mat
+		direk.mesh = direk_mesh
+		direk.position = Vector3(taraf * 12.0, 1.75, z)
+		add_child(direk)
+
+		var bayrak := MeshInstance3D.new()
+		var bez := PlaneMesh.new()
+		bez.size = Vector2(0.9, 0.62)
+		var bayrak_mat := StandardMaterial3D.new()
+		bayrak_mat.albedo_color = sancak_renkleri[i % sancak_renkleri.size()]
+		bayrak_mat.roughness = 0.84
+		bayrak_mat.cull_mode = BaseMaterial3D.CULL_DISABLED
+		bayrak_mat.emission_enabled = true
+		bayrak_mat.emission = bayrak_mat.albedo_color * 0.12
+		bez.material = bayrak_mat
+		bayrak.mesh = bez
+		bayrak.position = direk.position + Vector3(0.42 * taraf, 1.15, 0.0)
+		bayrak.rotation.x = PI * 0.5
+		add_child(bayrak)
+		_sancaklar.append({"dugum": bayrak, "faz": float(i) * 1.7, "temel": bayrak.rotation.z})
+
+	var kazik_mat := StandardMaterial3D.new()
+	kazik_mat.albedo_color = Color(0.15, 0.09, 0.05)
+	kazik_mat.roughness = 0.95
+	for taraf in [-1.0, 1.0]:
+		for i in 5:
+			var kazik := MeshInstance3D.new()
+			var km := CylinderMesh.new()
+			km.top_radius = 0.012
+			km.bottom_radius = 0.065
+			km.height = 1.1
+			km.radial_segments = 5
+			km.material = kazik_mat
+			kazik.mesh = km
+			kazik.position = Vector3(taraf * 9.8, 0.5, -10.0 + i * 5.0)
+			kazik.rotation.z = taraf * deg_to_rad(9.0 + float(i % 2) * 5.0)
+			add_child(kazik)
+
+
+func _uzak_ordu_kur() -> void:
+	var arazi := {"duz_yari": 26.0, "tepe_yuksekligi": 1.2}
+	var ortak := {
+		"adet": 48,
+		"blok": 4,
+		"mesafe_m": [23.0, 50.0],
+		"saf_genislik": 12,
+		"yan_aralik_m": 1.42,
+		"sira_aralik_m": 1.7,
+		"animasyon": "Idle_Loop",
+		"poz_cesidi": 3,
+		"sadelestir_oran": 1.0,
+		"golge": false,
+		"cesit": CESIT
+	}
+	var osmanli := ortak.duplicate(true)
+	osmanli["takimlar"] = ["osm_yeniceri_kilic"]
+	osmanli["mesafe_m"] = [8.0, 36.0]
+	var akkoyunlu := ortak.duplicate(true)
+	akkoyunlu["takimlar"] = ["akk_zirhli_mizrak"]
+	akkoyunlu["mesafe_m"] = [3.0, 22.0]
+	var n1 := KALABALIK.kur(self, osmanli, _takimlar, arazi, Vector3(0.0, 0.0, -15.0), Vector3(0.0, 0.0, -1.0), 314159)
+	var n2 := KALABALIK.kur(self, akkoyunlu, _takimlar, arazi, Vector3(0.0, 0.0, 15.0), Vector3(0.0, 0.0, 1.0), 271828)
+	print("UZAK_ORDU_MULTI_MESH: ", n1 + n2, " statik asker")
 
 
 func _karakterleri_kur() -> void:
@@ -223,18 +415,65 @@ func _kamerayi_kur() -> void:
 	_kamera.fov = 39.0
 	add_child(_kamera)
 
+	var isik_verisi := {
+		"sis": {"renk": [0.37, 0.34, 0.27]},
+		"gunes": {"renk": [1.0, 0.72, 0.49]}
+	}
+	var film_ayar := {
+		"pus_renk": [0.37, 0.34, 0.27],
+		"pus_gunes": [1.0, 0.78, 0.56],
+		"pus_yogunluk": 0.0022,
+		"pus_bas": 28.0,
+		"pus_max": 0.30,
+		"pus_yukseklik": 0.012,
+		"ao_guc": 0.28,
+		"ao_yaricap": 0.52,
+		"dof_guc": 0.24,
+		"dof_max": 1.35,
+		"dof_bas": 1.8,
+		"dof_fizik": 0.0,
+		"egri": 0.13,
+		"siyah": 0.006,
+		"doygunluk": 0.9
+	}
+	_film = FILM.kur(_kamera, film_ayar, isik_verisi)
+
+	var sinema_ayar := {
+		"vinyet": 0.24,
+		"vinyet_yumusak": 0.68,
+		"golge_ton": [0.94, 0.98, 1.04],
+		"isik_ton": [1.04, 1.0, 0.94],
+		"ton_guc": 0.72,
+		"gren": 0.012,
+		"renk_profili": {
+			"kontrast": 1.10,
+			"golge_derinlik": 0.08,
+			"vurgu_sikistir": 0.28,
+			"doygunluk": 0.9,
+			"ten_koru": 0.46,
+			"gren": 0.012
+		}
+	}
+	_sinema = SINEMA.kur(self, sinema_ayar)
+
 
 func _parcaciklari_kur() -> void:
-	_toz = _parcacik_kur(90, Color(0.30, 0.21, 0.13, 0.16), Vector3(9.0, 1.0, 8.0), 0.12, 0.48)
+	_toz = _parcacik_kur(44, Color(0.40, 0.27, 0.16, 0.20), Vector3(8.0, 0.45, 6.0), 0.10, 0.34)
 	_toz.name = "AtTozuVeZeminTozu"
-	_toz.position = Vector3(0.0, 0.25, -5.0)
+	_toz.position = Vector3(0.0, 0.22, -5.0)
+	_toz.scale_amount_min = 0.55
+	_toz.scale_amount_max = 1.25
+	_toz.lifetime = 3.8
 
-	_duman = _parcacik_kur(48, Color(0.12, 0.105, 0.09, 0.12), Vector3(15.0, 2.5, 6.0), 0.08, 0.28)
+	_duman = _parcacik_kur(28, Color(0.22, 0.235, 0.25, 0.22), Vector3(12.0, 1.8, 4.5), 0.04, 0.22)
 	_duman.name = "UzakSavasDumani"
-	_duman.position = Vector3(-7.0, 0.5, 3.0)
-	_duman.gravity = Vector3(0.0, -0.12, 0.0)
+	_duman.position = Vector3(-9.0, 0.2, 2.0)
+	_duman.gravity = Vector3(0.0, -0.04, 0.0)
 	_duman.initial_velocity_min = 0.15
-	_duman.initial_velocity_max = 0.65
+	_duman.initial_velocity_max = 0.44
+	_duman.scale_amount_min = 0.9
+	_duman.scale_amount_max = 2.2
+	_duman.lifetime = 6.5
 
 	_ates_isigi = OmniLight3D.new()
 	_ates_isigi.name = "UzakAtesIsigi"
@@ -257,7 +496,7 @@ func _parcacik_dokusu() -> Texture2D:
 			var kenar := clampf(1.0 - r, 0.0, 1.0)
 			var damar := 0.76 + 0.14 * sin(float(x) * 0.19 + sin(float(y) * 0.11)) \
 				+ 0.10 * sin(float(y) * 0.23 + float(x) * 0.07)
-			var alfa := pow(kenar, 2.0) * clampf(damar, 0.35, 1.0)
+			var alfa := pow(kenar, 1.35) * clampf(damar, 0.26, 0.78) * 0.36
 			img.set_pixel(x, y, Color(1.0, 1.0, 1.0, alfa))
 	return ImageTexture.create_from_image(img)
 
@@ -279,18 +518,18 @@ func _parcacik_kur(adet: int, renk: Color, alan: Vector3, hiz_min: float, hiz_ma
 	p.initial_velocity_max = hiz_max
 	p.damping_min = 0.25
 	p.damping_max = 1.0
-	p.scale_amount_min = 0.34
-	p.scale_amount_max = 0.78
-	p.color = Color.WHITE
+	p.scale_amount_min = 0.5
+	p.scale_amount_max = 1.0
+	p.color = renk
 
 	var kart := QuadMesh.new()
-	kart.size = Vector2(0.42, 0.42)
+	kart.size = Vector2(0.68, 0.68)
 	var malzeme := StandardMaterial3D.new()
 	malzeme.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
 	malzeme.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
 	malzeme.billboard_mode = BaseMaterial3D.BILLBOARD_ENABLED
 	malzeme.albedo_texture = _parcacik_dokusu()
-	malzeme.albedo_color = renk
+	malzeme.albedo_color = Color.WHITE
 	malzeme.vertex_color_use_as_albedo = true
 	malzeme.no_depth_test = false
 	kart.material = malzeme
@@ -362,32 +601,44 @@ func _guncelle(an: float) -> void:
 	if an < 3.0:
 		# PLAN 1 — iki tarihî hattı aynı karede tutan yüksek, çapraz establishing shot.
 		var u := smoothstep(0.0, 1.0, an / 3.0)
-		_kamera.position = Vector3(19.0 - 2.0 * u, 9.0 - 0.8 * u, 25.0 - 1.5 * u)
-		_kamera.fov = lerpf(58.0, 54.0, u)
+		_kamera.position = Vector3(22.0 - 1.0 * u, 8.5 - 0.5 * u, 19.0 - 0.8 * u)
+		_kamera.fov = lerpf(60.0, 56.0, u)
 		_kamera.look_at(Vector3(0.0, 1.0, 0.0), Vector3.UP)
+		_film_odak = 32.0
 	elif an < 5.8:
 		# PLAN 2 — yan takip; iki tarafı ve yaklaşan çarpışma hattını kaybetme.
 		var u := smoothstep(0.0, 1.0, (an - 3.0) / 2.8)
-		_kamera.position = Vector3(17.0 - 3.0 * u, 5.0 - 0.5 * u, 17.0 - 2.0 * u)
-		_kamera.fov = lerpf(52.0, 48.0, u)
+		_kamera.position = Vector3(20.0 - 2.0 * u, 5.0 - 0.4 * u, 12.0 - 1.0 * u)
+		_kamera.fov = lerpf(54.0, 50.0, u)
 		_kamera.look_at(Vector3(0.0, 1.0, 0.0), Vector3.UP)
+		_film_odak = 22.0
 	elif an < 8.15:
 		# PLAN 3 — kontrollü orta plan; aksiyonu gösterirken rakip hattı kadrajda tut.
 		var u := smoothstep(0.0, 1.0, (an - 5.8) / 2.35)
-		_kamera.position = Vector3(12.0 - 1.5 * u, 4.0 - 0.4 * u, 12.0 - 1.0 * u)
-		_kamera.fov = lerpf(48.0, 45.0, u)
+		_kamera.position = Vector3(13.0 - 1.0 * u, 4.0 - 0.3 * u, 8.0 - 0.6 * u)
+		_kamera.fov = lerpf(47.0, 43.0, u)
 		_kamera.look_at(Vector3(0.0, 1.2, 0.0), Vector3.UP)
+		_film_odak = 15.0
 	else:
 		# PLAN 4 — kahraman ve karşı hat aynı kompozisyonda; başlık alt güvenli alanda.
 		var u := smoothstep(0.0, 1.0, (an - 8.15) / 1.85)
-		_kamera.position = hp + Vector3(5.5 - 0.5 * u, 3.2, 9.0 - 0.5 * u)
-		_kamera.fov = lerpf(43.0, 41.0, u)
-		_kamera.look_at(hp + Vector3(0.0, 1.5, 2.0), Vector3.UP)
+		_kamera.position = hp + Vector3(4.4 - 0.4 * u, 2.8, 7.2 - 0.4 * u)
+		_kamera.fov = lerpf(40.0, 38.0, u)
+		_kamera.look_at(hp + Vector3(0.0, 1.5, 1.5), Vector3.UP)
+		_film_odak = 8.5
 
 	if _toz:
 		_toz.global_position = hp + Vector3(0.0, 0.25, -2.0)
 	if _ates_isigi:
 		_ates_isigi.light_energy = 1.1 + 0.32 * sin(an * 13.0) + 0.13 * sin(an * 23.0)
+	for sancak in _sancaklar:
+		var bayrak: Node3D = sancak["dugum"]
+		bayrak.rotation.z = float(sancak["temel"]) + 0.055 * sin(an * 2.1 + float(sancak["faz"]))
+	if _film:
+		var gunes_yonu := Vector3(0.22, 0.68, 0.70).normalized()
+		FILM.guncelle(_film, gunes_yonu, _film_odak, _kamera.fov)
+	if _sinema:
+		_sinema.set_shader_parameter("kare", roundf(an * 24.0))
 
 	var baslik_alfa := clampf((an - 8.25) / 0.85, 0.0, 1.0)
 	if _baslik_zemin:
