@@ -26,6 +26,7 @@ const CESIT := {
 var _takimlar: Dictionary = {}
 var _oyuncular: Array[Dictionary] = []
 var _kahraman: Dictionary = {}
+var _rakip: Dictionary = {}
 var _kamera: Camera3D
 var _zaman := 0.0
 var _aksiyon_basladi := false
@@ -315,15 +316,17 @@ func _arazi_detaylari_kur() -> void:
 
 
 func _uzak_ordu_kur() -> void:
+	# Uzak hatlar aynı portre kadrajının içinde, sol ve sağ kanatta.
+	# MultiMesh yönü asker yüzünü hareket vektörünün tersine çevirir: iki hat birbirine bakar.
 	var arazi := {"duz_yari": 26.0, "tepe_yuksekligi": 1.2}
 	var ortak := {
-		"adet": 48,
-		"blok": 4,
-		"mesafe_m": [23.0, 50.0],
-		"saf_genislik": 12,
-		"yan_aralik_m": 1.42,
-		"sira_aralik_m": 1.7,
-		"animasyon": "Idle_Loop",
+		"adet": 60,
+		"blok": 3,
+		"mesafe_m": [1.5, 9.0],
+		"saf_genislik": 16,
+		"yan_aralik_m": 0.92,
+		"sira_aralik_m": 1.35,
+		"animasyon": "Walk_Formal_Loop",
 		"poz_cesidi": 3,
 		"sadelestir_oran": 1.0,
 		"golge": false,
@@ -331,17 +334,16 @@ func _uzak_ordu_kur() -> void:
 	}
 	var osmanli := ortak.duplicate(true)
 	osmanli["takimlar"] = ["osm_yeniceri_kilic"]
-	osmanli["mesafe_m"] = [8.0, 36.0]
 	var akkoyunlu := ortak.duplicate(true)
 	akkoyunlu["takimlar"] = ["akk_zirhli_mizrak"]
-	akkoyunlu["mesafe_m"] = [3.0, 22.0]
-	var n1 := KALABALIK.kur(self, osmanli, _takimlar, arazi, Vector3(0.0, 0.0, -15.0), Vector3(0.0, 0.0, -1.0), 314159)
-	var n2 := KALABALIK.kur(self, akkoyunlu, _takimlar, arazi, Vector3(0.0, 0.0, 15.0), Vector3(0.0, 0.0, 1.0), 271828)
-	print("UZAK_ORDU_MULTI_MESH: ", n1 + n2, " statik asker")
+	var n1 := KALABALIK.kur(self, osmanli, _takimlar, arazi, Vector3(-2.8, 0.0, -15.0), Vector3(-1.0, 0.0, 0.0), 314159)
+	var n2 := KALABALIK.kur(self, akkoyunlu, _takimlar, arazi, Vector3(2.8, 0.0, -15.0), Vector3(1.0, 0.0, 0.0), 271828)
+	print("UZAK_ORDU_MULTI_MESH: ", n1 + n2, " asker; sol Osmanlı / sağ Akkoyunlu")
 
 
 func _karakterleri_kur() -> void:
-	# Otlukbeli pilotu: yalnız katalogda gerçekten bulunan 15. yy Osmanlı ve Akkoyunlu takımları.
+	# İki hat artık Z ekseninde üst üste değil: sol Osmanlı ve sağ Akkoyunlu.
+	# Her iki taraf da merkezdeki çarpışma noktasına doğru X ekseninde ilerler.
 	var osmanli: Dictionary = _takimlar.get("osm_yeniceri_kilic", {})
 	var akkoyunlu: Dictionary = _takimlar.get("akk_zirhli_mizrak", {})
 	if osmanli.is_empty() or akkoyunlu.is_empty():
@@ -349,19 +351,17 @@ func _karakterleri_kur() -> void:
 		get_tree().quit(3)
 		return
 
-	# Ön hat: Yeniçeri kılıçlılar. Arkadaki iki asker ölçek ve tohum farklarıyla aynı rigden çeşitlenir.
-	_kahraman = _oyuncu_ekle(osmanli, Vector3(0.0, 0.0, -8.0), 0.0, 1.38, "Sprint_Loop", true, 2701)
-	_oyuncu_ekle(osmanli, Vector3(-3.2, 0.0, -10.5), 0.0, 1.12, "Sprint_Loop", false, 2702)
-	_oyuncu_ekle(osmanli, Vector3(3.2, 0.0, -10.5), 0.0, 1.10, "Sprint_Loop", false, 2703)
-	_oyuncu_ekle(osmanli, Vector3(-6.0, 0.0, -15.0), 0.0, 0.94, "Walk_Loop", false, 2704)
-	_oyuncu_ekle(osmanli, Vector3(6.0, 0.0, -15.0), 0.0, 0.96, "Walk_Loop", false, 2705)
+	_kahraman = _oyuncu_ekle(osmanli, Vector3(-8.5, 0.0, -9.0), 90.0, 1.05, "Walk_Formal_Loop", true, 2701)
+	_oyuncu_ekle(osmanli, Vector3(-11.5, 0.0, -12.0), 90.0, 0.96, "Walk_Formal_Loop", false, 2702)
+	_oyuncu_ekle(osmanli, Vector3(-12.5, 0.0, -16.0), 90.0, 0.92, "Walk_Formal_Loop", false, 2703)
+	_oyuncu_ekle(osmanli, Vector3(-15.5, 0.0, -10.0), 90.0, 0.88, "Walk_Formal_Loop", false, 2704)
+	_oyuncu_ekle(osmanli, Vector3(-16.0, 0.0, -18.0), 90.0, 0.88, "Walk_Formal_Loop", false, 2705)
 
-	# Karşı hat: Akkoyunlu zırhlı mızraklılar; karşılıklı yön ve hareket vektörleri birbirine bakar.
-	_oyuncu_ekle(akkoyunlu, Vector3(-3.2, 0.0, 10.0), 180.0, 1.08, "Sprint_Loop", false, 2801, -1.0)
-	_oyuncu_ekle(akkoyunlu, Vector3(0.0, 0.0, 11.5), 180.0, 1.12, "Sprint_Loop", false, 2802, -1.0)
-	_oyuncu_ekle(akkoyunlu, Vector3(3.2, 0.0, 10.0), 180.0, 1.06, "Sprint_Loop", false, 2803, -1.0)
-	_oyuncu_ekle(akkoyunlu, Vector3(-6.0, 0.0, 15.0), 180.0, 0.92, "Walk_Loop", false, 2804, -1.0)
-	_oyuncu_ekle(akkoyunlu, Vector3(6.0, 0.0, 15.0), 180.0, 0.94, "Walk_Loop", false, 2805, -1.0)
+	_rakip = _oyuncu_ekle(akkoyunlu, Vector3(8.5, 0.0, -9.0), -90.0, 1.02, "Walk_Formal_Loop", false, 2801)
+	_oyuncu_ekle(akkoyunlu, Vector3(11.5, 0.0, -12.0), -90.0, 0.96, "Walk_Formal_Loop", false, 2802)
+	_oyuncu_ekle(akkoyunlu, Vector3(12.5, 0.0, -16.0), -90.0, 0.92, "Walk_Formal_Loop", false, 2803)
+	_oyuncu_ekle(akkoyunlu, Vector3(15.5, 0.0, -10.0), -90.0, 0.88, "Walk_Formal_Loop", false, 2804)
+	_oyuncu_ekle(akkoyunlu, Vector3(16.0, 0.0, -18.0), -90.0, 0.88, "Walk_Formal_Loop", false, 2805)
 
 
 func _oyuncu_ekle(takim: Dictionary, baslangic: Vector3, yon: float, hiz: float,
@@ -396,9 +396,11 @@ func _oyuncu_ekle(takim: Dictionary, baslangic: Vector3, yon: float, hiz: float,
 		"ap": ap,
 		"baslangic": baslangic,
 		"hiz": hiz,
-		"yon": yon_carpani,
+		"yon_derece": yon,
+		"yon_carpani": yon_carpani,
 		"kahraman": kahraman,
 		"tohum": tohum,
+		"atak_zamani": 6.0 if kahraman else (6.65 if tohum == 2801 else 99.0),
 		"atak": false,
 		"son": false
 	}
@@ -582,15 +584,14 @@ func _guncelle(an: float) -> void:
 	for oyuncu in _oyuncular:
 		var kok: Node3D = oyuncu["kok"]
 		var bas: Vector3 = oyuncu["baslangic"]
-		var hiz: float = oyuncu["hiz"] * float(oyuncu["yon"])
+		var yon_radyan := deg_to_rad(float(oyuncu["yon_derece"]))
+		var ileri := Vector3(sin(yon_radyan), 0.0, cos(yon_radyan))
+		var hiz: float = oyuncu["hiz"] * float(oyuncu["yon_carpani"])
 		var hareket_suresi := minf(an, 6.15)
-		kok.position = bas + Vector3(0.0, 0.0, hiz * hareket_suresi)
+		kok.position = bas + ileri * hiz * hareket_suresi
 		DONATICI.guncelle(oyuncu["model"])
 
-		if an >= 6.0 and not oyuncu["atak"] and bool(oyuncu["kahraman"]):
-			_animasyon_degistir(oyuncu, "Sword_Attack", false)
-			oyuncu["atak"] = true
-		elif an >= 6.0 and not oyuncu["atak"] and not bool(oyuncu["kahraman"]):
+		if an >= float(oyuncu["atak_zamani"]) and not oyuncu["atak"]:
 			_animasyon_degistir(oyuncu, "Sword_Attack", false)
 			oyuncu["atak"] = true
 		if an >= 8.15 and not oyuncu["son"]:
@@ -601,31 +602,33 @@ func _guncelle(an: float) -> void:
 	if an < 3.0:
 		# PLAN 1 — iki tarihî hattı aynı karede tutan yüksek, çapraz establishing shot.
 		var u := smoothstep(0.0, 1.0, an / 3.0)
-		_kamera.position = Vector3(22.0 - 1.0 * u, 8.5 - 0.5 * u, 19.0 - 0.8 * u)
-		_kamera.fov = lerpf(60.0, 56.0, u)
-		_kamera.look_at(Vector3(0.0, 1.0, 0.0), Vector3.UP)
-		_film_odak = 32.0
+		_kamera.position = Vector3(0.0, 9.2 - 0.4 * u, 19.0 - 0.8 * u)
+		_kamera.fov = lerpf(54.0, 50.0, u)
+		_kamera.look_at(Vector3(0.0, 1.0, -12.0), Vector3.UP)
+		_film_odak = 25.0
 	elif an < 5.8:
 		# PLAN 2 — yan takip; iki tarafı ve yaklaşan çarpışma hattını kaybetme.
 		var u := smoothstep(0.0, 1.0, (an - 3.0) / 2.8)
-		_kamera.position = Vector3(20.0 - 2.0 * u, 5.0 - 0.4 * u, 12.0 - 1.0 * u)
-		_kamera.fov = lerpf(54.0, 50.0, u)
-		_kamera.look_at(Vector3(0.0, 1.0, 0.0), Vector3.UP)
-		_film_odak = 22.0
+		_kamera.position = hp + Vector3(0.6, 2.7 - 0.2 * u, 6.6 - 0.5 * u)
+		_kamera.fov = lerpf(39.0, 36.0, u)
+		_kamera.look_at(hp + Vector3(0.0, 1.15, 0.0), Vector3.UP)
+		_film_odak = 9.5
 	elif an < 8.15:
 		# PLAN 3 — kontrollü orta plan; aksiyonu gösterirken rakip hattı kadrajda tut.
 		var u := smoothstep(0.0, 1.0, (an - 5.8) / 2.35)
-		_kamera.position = Vector3(13.0 - 1.0 * u, 4.0 - 0.3 * u, 8.0 - 0.6 * u)
-		_kamera.fov = lerpf(47.0, 43.0, u)
-		_kamera.look_at(Vector3(0.0, 1.2, 0.0), Vector3.UP)
-		_film_odak = 15.0
+		var rakip_pos: Vector3 = _rakip["kok"].global_position if not _rakip.is_empty() else hp
+		var catisma_merkezi := hp.lerp(rakip_pos, 0.5)
+		_kamera.position = catisma_merkezi + Vector3(0.0, 2.8 - 0.2 * u, 7.2 - 0.5 * u)
+		_kamera.fov = lerpf(38.0, 35.0, u)
+		_kamera.look_at(catisma_merkezi + Vector3(0.0, 1.0, 0.0), Vector3.UP)
+		_film_odak = 8.0
 	else:
 		# PLAN 4 — kahraman ve karşı hat aynı kompozisyonda; başlık alt güvenli alanda.
 		var u := smoothstep(0.0, 1.0, (an - 8.15) / 1.85)
-		_kamera.position = hp + Vector3(4.4 - 0.4 * u, 2.8, 7.2 - 0.4 * u)
-		_kamera.fov = lerpf(40.0, 38.0, u)
-		_kamera.look_at(hp + Vector3(0.0, 1.5, 1.5), Vector3.UP)
-		_film_odak = 8.5
+		_kamera.position = hp + Vector3(0.9 - 0.15 * u, 2.25, 6.4 - 0.3 * u)
+		_kamera.fov = lerpf(32.0, 30.0, u)
+		_kamera.look_at(hp + Vector3(0.0, 1.45, 0.0), Vector3.UP)
+		_film_odak = 6.5
 
 	if _toz:
 		_toz.global_position = hp + Vector3(0.0, 0.25, -2.0)
