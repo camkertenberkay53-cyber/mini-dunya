@@ -7,12 +7,15 @@ on:
       - "motor/godot/sahneler/sinematik_prototip.gd"
       - "motor/godot/sahneler/sinematik_prototip.tscn"
       - "motor/godot/sahneler/donatici.gd"
+      - "motor/godot/sahneler/kalabalik.gd"
+      - "motor/godot/sahneler/film.gd"
+      - "motor/godot/sahneler/sinema.gd"
       - "motor/godot/varlik/faz3/**"
       - "motor/studyo/ambiyans/ambiyans_savas_ugultu.wav"
       - "motor/studyo/sfx_kutuphanesi/impact_braam_show_title.wav"
       - ".github/workflows/sinematik-prototip.yml"
   push:
-    branches: [feat/cinematic-history-prototype]
+    branches: [feat/cinematic-history-prototype, feat/cinematic-atmosphere]
     paths:
       - "motor/godot/sahneler/sinematik_prototip.gd"
       - "motor/godot/sahneler/sinematik_prototip.tscn"
