@@ -1,7 +1,7 @@
 # Topic-driven cinematic history production engine
 
 
-> CI notu: Savaş hareketi regresyonları hem pull request hem de `feat/cinematic-history-prototype` push olaylarında çalıştırılır. Süvari kırılma sonrası hız eğrisi `suvari_hucum_mesafesi` ile test edilir.
+> CI notu: Bölüm doğrulama ve savaş hareketi regresyonları, ilgili dosya yolları değiştiğinde `main` pull request'lerinde, `main` push'larında ve `feat/cinematic-history-prototype` push'larında çalışacak şekilde yapılandırılmıştır. Süvari kırılma sonrası hız eğrisi `suvari_hucum_mesafesi` ile test edilir. GitHub Actions çalışmasının gerçekten tamamlandığı ayrıca kontrol edilmelidir.
 ## Architectural decision
 
 Use the existing **Faz-76B Blender scene director** as the visual engine. Do not build a parallel Godot cinematic renderer. Godot Compatibility is deliberately disabled for this production path because the GPU-less OpenGL renderer cannot provide the volumetric lighting, contact shadows and post-processing expected from the target look.
@@ -73,6 +73,10 @@ A topic is publishable only when all of these are true:
 - narration/music/SFX/subtitles are mixed and checked;
 - final video is watched from beginning to end and visually reviewed.
 
+## Otlukbeli package status
+
+The checked-in `otlukbeli-1473/episode.json` is a 10-second technical prototype, not a publishable episode. Its Ottoman/Akkoyunlu infantry references point to the Godot team catalogue and are not Blender-library assets; they must remain unverified for this render path. The package also requests `acik_arazi/top_atisi`, which is not an implemented director capability. The package is intentionally blocked until real Blender-ready, period-reviewed assets are imported and the land-artillery action is implemented and tested. Do not relabel this demo as a successful final render.
+
 ## Current known blockers
 
 - The repository's 15th-century Ottoman/Akkoyunlu Godot team catalog is not the same as the photorealistic Blender asset library. It must not be treated as a final-ready historical character pack.
@@ -121,3 +125,25 @@ Piyade yürüyüş şeridi artık çarpışma karesinden bir kare önce (kir - 1
 
 
 Süvari hareketi: kırılma karesinden sonra taşıyıcı 0,3 saniyelik yumuşak frenleme ile hücum hızından çıkış hızına iner; konum eğrisinin hızı iki sınırda da süreklidir. Saf Python regresyon testleri bu sürekliliği ve Blender sahnesinin yardımcıyı kullandığını doğrular.
+
+
+## Validation versus render readiness
+
+`python3 motor/studyo/bolumler/validate_episodes.py` validates package structure and explicitly reports whether each package passes the Blender final-profile preflight. A structurally valid episode can still be `NOT_RENDER_READY`; that is not a successful render. Use `python3 motor/studyo/bolumler/validate_episodes.py --require-ready` as the release gate when all final assets and scene actions are available. Passing preflight still does not establish publication readiness: the rendered video, audio/subtitles, technical QC and human visual review remain mandatory.
+
+
+## Otlukbeli asset-library audit (2026-12-02)
+
+The repository currently records 40 3D library entries. The checked-in character/horse set is not sufficient to approve Otlukbeli's opposing 15th-century armies: the Quaternius entries are explicitly stylized; the non-stylized armored knight is a generic European-style knight asset, not a reviewed Ottoman or Akkoyunlu unit; and the realistic horse candidate is unrigged and depends on the automatic quadruped rig path. A generic bronze cannon candidate exists, but its exact 1473 Ottoman type, carriage and firing setup have not been historically reviewed. These are candidate building blocks only, not approved historical assets.
+
+Do not relabel these candidates as verified faction assets. The next asset milestone is to source or build two distinct 15th-century Anatolian unit appearances (Ottoman and Akkoyunlu), validate their rig/animation and clothing/armor silhouettes, pair a horse and rider with measured saddle seating, and inspect the cannon/carriage against period references. Until then, the Otlukbeli package must remain blocked for final rendering.
+
+
+## Independent long-form and Shorts format contracts
+
+The same topic-driven production engine now enforces two distinct delivery profiles at package-validation and planning time:
+
+- **Long-form documentary:** landscape 16:9, 900–1200 seconds (15–20 minutes).
+- **Independent Shorts:** vertical 9:16, maximum 60 seconds; each Short remains its own episode package with its own script, shot list, narration cues and render output. It is not derived by trimming a long-form master.
+
+The JSON schema rejects out-of-profile durations, and the bpy-free episode planner repeats the checks so callers cannot bypass the duration gate by skipping schema validation. The existing 10-second Otlukbeli package remains a technical prototype and is not silently promoted to either release profile.

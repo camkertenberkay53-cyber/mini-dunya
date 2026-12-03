@@ -59,8 +59,18 @@ def build_plan(episode: dict[str, Any], profile: str = "final", library: Path | 
     total = float(fmt.get("duration_seconds", 0))
     if fps not in (24, 25, 30, 50, 60) or total <= 0:
         raise ValueError("invalid fps or duration")
+    aspect_ratio = str(fmt.get("aspect_ratio", ""))
+    format_blockers = []
+    if aspect_ratio == "16:9" and not 900 <= total <= 1200:
+        format_blockers.append(
+            f"long-form 16:9 episode must be 900-1200 seconds (15-20 minutes); got {total:.2f}s"
+        )
+    elif aspect_ratio == "9:16" and total > 60:
+        format_blockers.append(
+            f"independent vertical Shorts episode must be at most 60 seconds; got {total:.2f}s"
+        )
     assets = {a["id"]: a for a in episode.get("assets", [])}
-    jobs, blockers, warnings = [], [], []
+    jobs, blockers, warnings = [], list(format_blockers), []
     for cue in episode.get("audio_cues", []):
         if cue.get("status") == "verified":
             ref = cue.get("reference")
