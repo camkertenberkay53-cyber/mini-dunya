@@ -168,7 +168,7 @@ void fragment() {
 	vec3 renk = mix(koyu, orta, smoothstep(0.24, 0.72, buyuk));
 	renk = mix(renk, acik, smoothstep(0.58, 0.82, ince) * 0.28);
 	renk *= 0.88 + kum * 0.24;
-	float iz = smoothstep(0.10, 0.0, abs(dunya.x - 0.6 * sin(dunya.z * 0.055)));
+	float iz = 1.0 - smoothstep(0.0, 0.10, abs(dunya.x - 0.6 * sin(dunya.z * 0.055)));
 	renk *= 1.0 - iz * 0.08;
 	ALBEDO = renk;
 	ROUGHNESS = 0.98;
@@ -331,8 +331,10 @@ func _uzak_ordu_kur() -> void:
 	}
 	var osmanli := ortak.duplicate(true)
 	osmanli["takimlar"] = ["osm_yeniceri_kilic"]
+	osmanli["mesafe_m"] = [8.0, 36.0]
 	var akkoyunlu := ortak.duplicate(true)
 	akkoyunlu["takimlar"] = ["akk_zirhli_mizrak"]
+	akkoyunlu["mesafe_m"] = [3.0, 22.0]
 	var n1 := KALABALIK.kur(self, osmanli, _takimlar, arazi, Vector3(0.0, 0.0, -15.0), Vector3(0.0, 0.0, -1.0), 314159)
 	var n2 := KALABALIK.kur(self, akkoyunlu, _takimlar, arazi, Vector3(0.0, 0.0, 15.0), Vector3(0.0, 0.0, 1.0), 271828)
 	print("UZAK_ORDU_MULTI_MESH: ", n1 + n2, " statik asker")
