@@ -180,11 +180,11 @@ void fragment() {
 	zemin.position.y = -0.04
 	add_child(zemin)
 
-	_arka_sirt(Vector3(-28.0, -2.0, -48.0), Vector3(22.0, 4.5, 8.0), Color(0.075, 0.095, 0.09))
-	_arka_sirt(Vector3(24.0, -2.5, -54.0), Vector3(26.0, 5.0, 9.0), Color(0.095, 0.115, 0.105))
-	_arka_sirt(Vector3(0.0, -3.0, -64.0), Vector3(34.0, 5.5, 10.0), Color(0.13, 0.14, 0.115))
-	_arka_sirt(Vector3(-48.0, -1.8, -57.0), Vector3(18.0, 4.0, 7.0), Color(0.11, 0.12, 0.105))
-	_arka_sirt(Vector3(49.0, -2.3, -61.0), Vector3(21.0, 4.6, 8.5), Color(0.12, 0.13, 0.115))
+	_arka_sirt(Vector3(-28.0, 3.2, -48.0), Vector3(22.0, 8.0, 8.0), Color(0.075, 0.095, 0.09))
+	_arka_sirt(Vector3(24.0, 3.0, -54.0), Vector3(26.0, 9.0, 9.0), Color(0.095, 0.115, 0.105))
+	_arka_sirt(Vector3(0.0, 4.5, -64.0), Vector3(34.0, 10.0, 10.0), Color(0.13, 0.14, 0.115))
+	_arka_sirt(Vector3(-48.0, 2.7, -57.0), Vector3(18.0, 7.0, 7.0), Color(0.11, 0.12, 0.105))
+	_arka_sirt(Vector3(49.0, 2.5, -61.0), Vector3(21.0, 8.0, 8.5), Color(0.12, 0.13, 0.115))
 	_arazi_detaylari_kur()
 
 
@@ -299,31 +299,32 @@ func _arazi_detaylari_kur() -> void:
 	var kazik_mat := StandardMaterial3D.new()
 	kazik_mat.albedo_color = Color(0.15, 0.09, 0.05)
 	kazik_mat.roughness = 0.95
+	# Merkezdeki görüş çizgisini bozan kazık hattı yerine yalnız kenarda iki alçak engel.
 	for taraf in [-1.0, 1.0]:
-		for i in 5:
-			var kazik := MeshInstance3D.new()
-			var km := CylinderMesh.new()
-			km.top_radius = 0.012
-			km.bottom_radius = 0.065
-			km.height = 1.1
-			km.radial_segments = 5
-			km.material = kazik_mat
-			kazik.mesh = km
-			kazik.position = Vector3(taraf * 9.8, 0.5, -10.0 + i * 5.0)
-			kazik.rotation.z = taraf * deg_to_rad(9.0 + float(i % 2) * 5.0)
-			add_child(kazik)
+		var kazik := MeshInstance3D.new()
+		var km := CylinderMesh.new()
+		km.top_radius = 0.012
+		km.bottom_radius = 0.06
+		km.height = 0.58
+		km.radial_segments = 5
+		km.material = kazik_mat
+		kazik.mesh = km
+		kazik.position = Vector3(taraf * 14.0, 0.27, -16.0)
+		kazik.rotation.z = taraf * deg_to_rad(12.0)
+		kazik.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		add_child(kazik)
 
 
 func _uzak_ordu_kur() -> void:
 	var arazi := {"duz_yari": 26.0, "tepe_yuksekligi": 1.2}
 	var ortak := {
-		"adet": 48,
-		"blok": 4,
-		"mesafe_m": [23.0, 50.0],
-		"saf_genislik": 12,
-		"yan_aralik_m": 1.42,
-		"sira_aralik_m": 1.7,
-		"animasyon": "Idle_Loop",
+		"adet": 60,
+		"blok": 3,
+		"mesafe_m": [9.0, 30.0],
+		"saf_genislik": 16,
+		"yan_aralik_m": 1.25,
+		"sira_aralik_m": 1.55,
+		"animasyon": "Walk_Loop",
 		"poz_cesidi": 3,
 		"sadelestir_oran": 1.0,
 		"golge": false,
@@ -331,10 +332,10 @@ func _uzak_ordu_kur() -> void:
 	}
 	var osmanli := ortak.duplicate(true)
 	osmanli["takimlar"] = ["osm_yeniceri_kilic"]
-	osmanli["mesafe_m"] = [8.0, 36.0]
+	osmanli["mesafe_m"] = [9.0, 30.0]
 	var akkoyunlu := ortak.duplicate(true)
 	akkoyunlu["takimlar"] = ["akk_zirhli_mizrak"]
-	akkoyunlu["mesafe_m"] = [3.0, 22.0]
+	akkoyunlu["mesafe_m"] = [3.0, 20.0]
 	var n1 := KALABALIK.kur(self, osmanli, _takimlar, arazi, Vector3(0.0, 0.0, -15.0), Vector3(0.0, 0.0, -1.0), 314159)
 	var n2 := KALABALIK.kur(self, akkoyunlu, _takimlar, arazi, Vector3(0.0, 0.0, 15.0), Vector3(0.0, 0.0, 1.0), 271828)
 	print("UZAK_ORDU_MULTI_MESH: ", n1 + n2, " statik asker")
@@ -465,15 +466,15 @@ func _parcaciklari_kur() -> void:
 	_toz.scale_amount_max = 1.25
 	_toz.lifetime = 3.8
 
-	_duman = _parcacik_kur(28, Color(0.22, 0.235, 0.25, 0.22), Vector3(12.0, 1.8, 4.5), 0.04, 0.22)
+	_duman = _parcacik_kur(36, Color(0.23, 0.22, 0.20, 0.30), Vector3(2.8, 1.2, 1.8), 0.05, 0.28)
 	_duman.name = "UzakSavasDumani"
-	_duman.position = Vector3(-9.0, 0.2, 2.0)
-	_duman.gravity = Vector3(0.0, -0.04, 0.0)
-	_duman.initial_velocity_min = 0.15
-	_duman.initial_velocity_max = 0.44
-	_duman.scale_amount_min = 0.9
-	_duman.scale_amount_max = 2.2
-	_duman.lifetime = 6.5
+	_duman.position = Vector3(-5.5, 0.55, 0.0)
+	_duman.gravity = Vector3(0.0, 0.14, 0.0)
+	_duman.initial_velocity_min = 0.12
+	_duman.initial_velocity_max = 0.42
+	_duman.scale_amount_min = 1.2
+	_duman.scale_amount_max = 2.8
+	_duman.lifetime = 7.5
 
 	_ates_isigi = OmniLight3D.new()
 	_ates_isigi.name = "UzakAtesIsigi"
@@ -601,31 +602,31 @@ func _guncelle(an: float) -> void:
 	if an < 3.0:
 		# PLAN 1 — iki tarihî hattı aynı karede tutan yüksek, çapraz establishing shot.
 		var u := smoothstep(0.0, 1.0, an / 3.0)
-		_kamera.position = Vector3(22.0 - 1.0 * u, 8.5 - 0.5 * u, 19.0 - 0.8 * u)
-		_kamera.fov = lerpf(60.0, 56.0, u)
-		_kamera.look_at(Vector3(0.0, 1.0, 0.0), Vector3.UP)
-		_film_odak = 32.0
+		_kamera.position = Vector3(17.0 - 0.7 * u, 6.4 - 0.3 * u, 17.0 - 0.7 * u)
+		_kamera.fov = lerpf(53.0, 50.0, u)
+		_kamera.look_at(Vector3(0.0, 1.1, 0.0), Vector3.UP)
+		_film_odak = 25.0
 	elif an < 5.8:
 		# PLAN 2 — yan takip; iki tarafı ve yaklaşan çarpışma hattını kaybetme.
 		var u := smoothstep(0.0, 1.0, (an - 3.0) / 2.8)
-		_kamera.position = Vector3(20.0 - 2.0 * u, 5.0 - 0.4 * u, 12.0 - 1.0 * u)
-		_kamera.fov = lerpf(54.0, 50.0, u)
-		_kamera.look_at(Vector3(0.0, 1.0, 0.0), Vector3.UP)
-		_film_odak = 22.0
+		_kamera.position = hp + Vector3(7.8 - 0.6 * u, 2.4, 3.2 - 0.5 * u)
+		_kamera.fov = lerpf(40.0, 37.0, u)
+		_kamera.look_at(hp + Vector3(0.0, 1.2, 1.4), Vector3.UP)
+		_film_odak = 8.5
 	elif an < 8.15:
 		# PLAN 3 — kontrollü orta plan; aksiyonu gösterirken rakip hattı kadrajda tut.
 		var u := smoothstep(0.0, 1.0, (an - 5.8) / 2.35)
-		_kamera.position = Vector3(13.0 - 1.0 * u, 4.0 - 0.3 * u, 8.0 - 0.6 * u)
-		_kamera.fov = lerpf(47.0, 43.0, u)
-		_kamera.look_at(Vector3(0.0, 1.2, 0.0), Vector3.UP)
-		_film_odak = 15.0
+		_kamera.position = hp + Vector3(4.0 - 0.4 * u, 2.1, 5.5 - 0.4 * u)
+		_kamera.fov = lerpf(31.0, 29.0, u)
+		_kamera.look_at(hp + Vector3(0.0, 1.45, 0.5), Vector3.UP)
+		_film_odak = 7.5
 	else:
 		# PLAN 4 — kahraman ve karşı hat aynı kompozisyonda; başlık alt güvenli alanda.
 		var u := smoothstep(0.0, 1.0, (an - 8.15) / 1.85)
-		_kamera.position = hp + Vector3(4.4 - 0.4 * u, 2.8, 7.2 - 0.4 * u)
-		_kamera.fov = lerpf(40.0, 38.0, u)
-		_kamera.look_at(hp + Vector3(0.0, 1.5, 1.5), Vector3.UP)
-		_film_odak = 8.5
+		_kamera.position = hp + Vector3(2.8 - 0.25 * u, 1.9, 4.6 - 0.25 * u)
+		_kamera.fov = lerpf(27.0, 25.0, u)
+		_kamera.look_at(hp + Vector3(0.0, 1.55, 0.45), Vector3.UP)
+		_film_odak = 6.2
 
 	if _toz:
 		_toz.global_position = hp + Vector3(0.0, 0.25, -2.0)
