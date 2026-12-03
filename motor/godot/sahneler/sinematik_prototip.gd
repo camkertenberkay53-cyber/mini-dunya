@@ -41,6 +41,8 @@ var _film: ShaderMaterial = null
 var _sinema: ShaderMaterial = null
 var _film_odak := 24.0
 var _sancaklar: Array[Dictionary] = []
+var _uzak_osmanli: Node3D
+var _uzak_akkoyunlu: Node3D
 
 
 func _ready() -> void:
@@ -320,12 +322,12 @@ func _uzak_ordu_kur() -> void:
 	# MultiMesh yönü asker yüzünü hareket vektörünün tersine çevirir: iki hat birbirine bakar.
 	var arazi := {"duz_yari": 26.0, "tepe_yuksekligi": 1.2}
 	var ortak := {
-		"adet": 60,
-		"blok": 3,
-		"mesafe_m": [1.5, 9.0],
-		"saf_genislik": 16,
-		"yan_aralik_m": 0.92,
-		"sira_aralik_m": 1.35,
+		"adet": 40,
+		"blok": 4,
+		"mesafe_m": [1.5, 8.0],
+		"saf_genislik": 12,
+		"yan_aralik_m": 0.95,
+		"sira_aralik_m": 1.3,
 		"animasyon": "Walk_Formal_Loop",
 		"poz_cesidi": 3,
 		"sadelestir_oran": 1.0,
@@ -336,9 +338,15 @@ func _uzak_ordu_kur() -> void:
 	osmanli["takimlar"] = ["osm_yeniceri_kilic"]
 	var akkoyunlu := ortak.duplicate(true)
 	akkoyunlu["takimlar"] = ["akk_zirhli_mizrak"]
-	var n1 := KALABALIK.kur(self, osmanli, _takimlar, arazi, Vector3(-2.8, 0.0, -15.0), Vector3(-1.0, 0.0, 0.0), 314159)
-	var n2 := KALABALIK.kur(self, akkoyunlu, _takimlar, arazi, Vector3(2.8, 0.0, -15.0), Vector3(1.0, 0.0, 0.0), 271828)
-	print("UZAK_ORDU_MULTI_MESH: ", n1 + n2, " asker; sol Osmanlı / sağ Akkoyunlu")
+	_uzak_osmanli = Node3D.new()
+	_uzak_osmanli.name = "UzakOsmanliOrdusu"
+	add_child(_uzak_osmanli)
+	_uzak_akkoyunlu = Node3D.new()
+	_uzak_akkoyunlu.name = "UzakAkkoyunluOrdusu"
+	add_child(_uzak_akkoyunlu)
+	var n1 := KALABALIK.kur(_uzak_osmanli, osmanli, _takimlar, arazi, Vector3(-2.8, 0.0, -24.0), Vector3(-1.0, 0.0, 0.0), 314159)
+	var n2 := KALABALIK.kur(_uzak_akkoyunlu, akkoyunlu, _takimlar, arazi, Vector3(2.8, 0.0, -24.0), Vector3(1.0, 0.0, 0.0), 271828)
+	print("UZAK_ORDU_MULTI_MESH: ", n1 + n2, " asker; yalnız açılış geniş planında görünür")
 
 
 func _karakterleri_kur() -> void:
@@ -602,33 +610,33 @@ func _guncelle(an: float) -> void:
 	if an < 3.0:
 		# PLAN 1 — iki tarihî hattı aynı karede tutan yüksek, çapraz establishing shot.
 		var u := smoothstep(0.0, 1.0, an / 3.0)
-		_kamera.position = Vector3(0.0, 9.2 - 0.4 * u, 19.0 - 0.8 * u)
-		_kamera.fov = lerpf(54.0, 50.0, u)
+		_kamera.position = Vector3(0.0, 8.8 - 0.3 * u, 16.5 - 0.6 * u)
+		_kamera.fov = lerpf(64.0, 61.0, u)
 		_kamera.look_at(Vector3(0.0, 1.0, -12.0), Vector3.UP)
-		_film_odak = 25.0
+		_film_odak = 28.0
 	elif an < 5.8:
 		# PLAN 2 — yan takip; iki tarafı ve yaklaşan çarpışma hattını kaybetme.
 		var u := smoothstep(0.0, 1.0, (an - 3.0) / 2.8)
-		_kamera.position = hp + Vector3(0.6, 2.7 - 0.2 * u, 6.6 - 0.5 * u)
-		_kamera.fov = lerpf(39.0, 36.0, u)
+		_kamera.position = hp + Vector3(0.0, 3.0 - 0.2 * u, 9.2 - 0.4 * u)
+		_kamera.fov = lerpf(50.0, 47.0, u)
 		_kamera.look_at(hp + Vector3(0.0, 1.15, 0.0), Vector3.UP)
-		_film_odak = 9.5
+		_film_odak = 11.0
 	elif an < 8.15:
 		# PLAN 3 — kontrollü orta plan; aksiyonu gösterirken rakip hattı kadrajda tut.
 		var u := smoothstep(0.0, 1.0, (an - 5.8) / 2.35)
 		var rakip_pos: Vector3 = _rakip["kok"].global_position if not _rakip.is_empty() else hp
 		var catisma_merkezi := hp.lerp(rakip_pos, 0.5)
-		_kamera.position = catisma_merkezi + Vector3(0.0, 2.8 - 0.2 * u, 7.2 - 0.5 * u)
-		_kamera.fov = lerpf(38.0, 35.0, u)
+		_kamera.position = catisma_merkezi + Vector3(0.0, 3.6 - 0.2 * u, 12.0 - 0.5 * u)
+		_kamera.fov = lerpf(60.0, 57.0, u)
 		_kamera.look_at(catisma_merkezi + Vector3(0.0, 1.0, 0.0), Vector3.UP)
-		_film_odak = 8.0
+		_film_odak = 12.0
 	else:
 		# PLAN 4 — kahraman ve karşı hat aynı kompozisyonda; başlık alt güvenli alanda.
 		var u := smoothstep(0.0, 1.0, (an - 8.15) / 1.85)
-		_kamera.position = hp + Vector3(0.9 - 0.15 * u, 2.25, 6.4 - 0.3 * u)
-		_kamera.fov = lerpf(32.0, 30.0, u)
+		_kamera.position = hp + Vector3(0.0, 2.6, 8.2 - 0.3 * u)
+		_kamera.fov = lerpf(42.0, 40.0, u)
 		_kamera.look_at(hp + Vector3(0.0, 1.45, 0.0), Vector3.UP)
-		_film_odak = 6.5
+		_film_odak = 8.0
 
 	if _toz:
 		_toz.global_position = hp + Vector3(0.0, 0.25, -2.0)
@@ -642,6 +650,12 @@ func _guncelle(an: float) -> void:
 		FILM.guncelle(_film, gunes_yonu, _film_odak, _kamera.fov)
 	if _sinema:
 		_sinema.set_shader_parameter("kare", roundf(an * 24.0))
+
+	var uzak_ordu_gorunur := an < 3.0
+	if _uzak_osmanli:
+		_uzak_osmanli.visible = uzak_ordu_gorunur
+	if _uzak_akkoyunlu:
+		_uzak_akkoyunlu.visible = uzak_ordu_gorunur
 
 	var baslik_alfa := clampf((an - 8.25) / 0.85, 0.0, 1.0)
 	if _baslik_zemin:
