@@ -1,0 +1,225 @@
+sezon: 2
+ad: Büyük Salon ve Zaman Kulesi
+ana_hikaye: Mutfak keşfini tamamlayan haritacılar, İlk Haritacı'nın geride bıraktığı
+  gizemli rotayı takip ederek devasa Salona adım atar. Uçsuz bucaksız püsküllü halı
+  ovaları, sarp minder dağları ve devasa kitaplık uçurumlarını aşarak, salonun en
+  yüksek noktasında yer alan ve gizemli sesler çıkaran Antik Vitrin Zirvesi'ne ulaşıp
+  burayı Büyük Harita'ya işlemeyi hedeflerler.
+gizem: Salonun en yüksek noktası olan Antik Vitrin'in tepesinden her saat başı duyulan
+  melodik tıkırtı ve parıldayan altın ışık nedir; İlk Haritacı'nın orada bıraktığı
+  kayıp bir keşif aracı mı, yoksa Devlerin unuttuğu bir tehlike mi?
+gizem_cozumu: Altın ışıltı ve tıkırtı, İlk Haritacı'nın eski bir pirinç cep saatini
+  minik bir rüzgâr fırıldağıyla birleştirerek inşa ettiği 'Zaman Kulesi Gözlem İstasyonu'dur.
+  Kulenin çarkı döndüğünde gizli bölmesi açılır ve içinden evin dış dünyasına, gizemli
+  'Balkon Bahçesi'ne giden yolu gösteren pirinç bir pusula ile Sezon 3 haritası ortaya
+  çıkar.
+karakter_yolculugu:
+  tuna: 'Hata: Kahramanlık arzusuyla takımı beklemeden sarp mobilyalara tek başına
+    tırmanmaya kalkışır. Ders: Gerçek bir liderin önden tek başına koşan değil, takımın
+    adımlarına uyum sağlayıp herkesi bir arada tutan kişi olduğunu öğrenir.'
+  nil: 'Hata: Cetveline ve katı planlarına körü körüne güvenip beklenmedik salon rüzgârları
+    ve kaygan zeminlerde tıkanır. Ders: Haritacılığın sadece ölçmek değil, değişen
+    koşullara hızla uyum sağlayıp doğaçlama rotalar çizmek olduğunu kabul eder.'
+  bulut: 'Hata: Yükseklik korkusu nedeniyle tırmanışlarda geri durur ve aşırı karmaşık
+    icatlarla vakit kaybeder. Ders: Korkularının üzerine giderek en basit ataş ve
+    lastik mekanizmalarının ekibi göklere güvenle taşıyabileceğini keşfeder.'
+  pire: 'Hata: Merakına yenilip salonun dev eşyalarına dokunarak ekibin sessizlik
+    kuralını riske atar. Ders: Merakını bir hedefe kanalize etmeyi, doğru soruları
+    doğru zamanda sorarak kriz anlarında kilit ipuçlarını çözmeyi öğrenir.'
+gunler:
+- gun: 1
+  bolge: Halı Ovası Sınırı
+  odak: tuna
+  sabah: Ekip süpürgelik kapısından Salona adım atar; Tuna heyecanla dev püsküllü
+    halıya fırlar ancak püsküllere dolanarak ters köşe olur.
+  oglen: Benek, halının kalın iplikleri arasında dev bir boncuk yuvarlayarak Pire
+    ile neşeli bir minyatür labirent oyunu oynar.
+  aksam: Tuna'nın makaralı ipi halı püsküllerinden kurtarılırken ekip, halının derinliklerinde
+    parıldayan bir metal parça keşfeder.
+  gece: Pire ve Bulut, süpürgelik kampında halı ipliklerinden yaptıkları hamaklarda
+    uykuya dalarken uzaktan gelen ilk tıkırtıyı duyarlar.
+  ipucu: Halı püsküllerine takılmış, üzerinde İlk Haritacı'nın lonca mührü olan minik
+    bir pirinç saat dişlisi.
+- gun: 2
+  bolge: Sehpa Çölü & Çay Tabağı Tepesi
+  odak: nil
+  sabah: Nil, dev ahşap sehpanın cilalı kaygan yüzeyini ölçmeye çalışırken rüzgâr
+    haritasını sehpa ayağının altına doğru savurur.
+  oglen: Bulut, çay tabağındaki kurumuş şeker damlalarını kazıyarak kendine yapışkan
+    tırmanma pabuçları icat eder.
+  aksam: Nil, kaygan zeminde vantuzlu ataşlar kullanarak haritayı kurtarır ve sehpanın
+    kenarındaki gizemli ahşap oymayı defterine kaydeder.
+  gece: Çay tabağının gölgesinde dinlenen ekip, uzaktan geçen kedinin zemin titreşimlerini
+    ölçerek güvenli bir mola verir.
+  ipucu: Çay bardağı altlığının altına iğne ucuyla kazınmış, yukarıyı işaret eden
+    bir pusula gülü.
+- gun: 3
+  bolge: Minder Dağları Geçidi
+  odak: pire
+  sabah: Pire, koltuğun dev minderleri arasındaki kanyonu keşfetmek için zıplar fakat
+    iki kadife minder arasına sıkışıp kalır.
+  oglen: Tuna ve Benek, minder püskülünü halat gibi kullanarak Pire'yi gıdıklayan
+    toz zerreleri arasından çıkarmaya çalışır.
+  aksam: Bulut'un düğme kaldıracı sayesinde minder aralanır; Pire dışarı fırlarken
+    elinde eski bir kumaş parçasıyla geri döner.
+  gece: Koltuk dikişlerinin üstünde yıldızları andıran tavan lambası ışığında Pire
+    günün sorularını lonca günlüğüne yazdırır.
+  ipucu: Minder dikişlerinin arasına saklanmış, üzerinde 'Yukarı bak, tıkırtıyı dinle'
+    yazılı minik pergel ucu.
+- gun: 4
+  bolge: Kablo Kanyonu & Kumanda Zirvesi
+  odak: bulut
+  sabah: Bulut, televizyon sehpasının arkasındaki kalın siyah kablo ormanını aşmak
+    için ataşlardan bir teleferik kurar.
+  oglen: Pire kumandanın dev tuşlarına basarak kazara kırmızı ışığı yakar; çıkan parıltı
+    ekibe kablo karanlığında yol açar.
+  aksam: Bulut'un teleferiği son anda takılsa da ekibin ortak ağırlığı sayesinde kablo
+    kanyonu güvenle aşılır ve haritalanır.
+  gece: Kumandanın yumuşak kauçuk tuşları üzerinde mola veren ekip, ses dalgalarının
+    tavanda yarattığı titreşimi dinler.
+  ipucu: Televizyon kablosuna sarılmış, tırmanış açılarını gösteren iplikten haritacı
+    düğümleri.
+- gun: 5
+  bolge: Saksı Ormanı Vadisi
+  odak: tuna
+  sabah: Tuna, dev paşa kılıcı bitkisinin yaprağını tek başına tırmanıp bayrak dikmek
+    isterken kaygan yaprak sapından aşağı kayar.
+  oglen: Benek, bitki yapraklarındaki minik tırtıl dostuyla selamlaşırken saksı kenarındaki
+    nemli topraktan köprü yapar.
+  aksam: Tuna, ekibin el ele tutuşarak uzattığı atkı zincirine tutunarak kurtulur;
+    tek başına değil ekiple tırmanmayı kabul eder.
+  gece: Toprak kokulu saksı kenarında yosunlardan mini bir çadır kuran haritacılar,
+    yapraktan süzülen dev bir çiğ damlasını seyreder.
+  ipucu: Saksı toprağına saplanmış ve su damlasıyla parlatılmış pirinçten bir rüzgâr
+    yön oku.
+- gun: 6
+  bolge: Dikiş Sepeti Mağarası
+  odak: nil
+  sabah: Koltuk kenarındaki hasır dikiş sepetine inen Nil, rengarenk dev iplik yumaklarının
+    oluşturduğu labirenti haritalamaya başlar.
+  oglen: Pire, dev bir yüksüğün içine girip onu tekerlekli zırhlı araca dönüştürerek
+    yün labirentinde hız denemesi yapar.
+  aksam: İplik labirentinde yolunu kaybeden Nil, hesaplarını esnetip Pire'nin geride
+    bıraktığı kırmızı iplik izini takip ederek çıkışı bulur.
+  gece: Yumuşacık yün kırpıntılarından yatak yapan ekip, sepetin hasır aralıklarından
+    sızan ay ışığı altında planları gözden geçirir.
+  ipucu: Bir mezuranın ucuna dikilmiş, Antik Vitrin'in basamaklarını gösteren minyatür
+    bir taslak çizim.
+- gun: 7
+  bolge: Kalorifer Boğazı & Termal Akıntılar
+  odak: bulut
+  sabah: Kalorifer peteğinin yaydığı sıcak hava dalgaları ekibin kağıt haritalarını
+    havalandırır; Bulut hava akımını incelemeye koyulur.
+  oglen: Tuna ve Benek, yükselen sıcak hava akımına peçete paraşütüyle kapılarak peteğin
+    metal ızgaraları üzerinde süzülür.
+  aksam: Bulut, ataş ve kumaş parçalarından bir sıcak hava planörü yaparak ekibi peteğin
+    tehlikeli sıcak borularından serin bölgeye uçurur.
+  gece: Ilık kalorifer ızgarasının arkasındaki güvenli oyukta dinlenen ekip, salonda
+    yankılanan melodik tıkırtının daha da netleştiğini fark eder.
+  ipucu: Izgara arasına sıkışmış, sıcak hava akımıyla dönen minik bir pirinç pervane
+    kanadı.
+- gun: 8
+  bolge: Gazete Kulesi & Parke Çatlağı
+  odak: pire
+  sabah: Pire, üst üste yığılmış dev dergilerden oluşan basamakları tek tek tırmanırken
+    en üstteki dergi kaymaya başlar.
+  oglen: Nil, dev harf baskılarını referans noktası alarak dergi kulesinin ağırlık
+    merkezini hızla hesaplar.
+  aksam: Pire, kayan sayfadan son anda lastik kancayla atlayarak Nil'in güvenli dediği
+    cilde tutunur; kule haritaya işlenir.
+  gece: Gazete sayfalarının oluşturduğu kağıt mağarasında fener ışığıyla dev fotoğraflardaki
+    gölgeleri inceleyip eğlenirler.
+  ipucu: Eski bir dergi katının arasına gizlenmiş ve vitrinin cam kapak kilidini açabilecek
+    biçimde yontulmuş bir ataş anahtar.
+- gun: 9
+  bolge: Antik Radyo Konsolu
+  odak: bulut
+  sabah: Ahşap konsolun üzerindeki dev lambalı radyoya ulaşan Bulut, radyonun parlak
+    ayar düğmelerini birer dönme dolaba benzetir.
+  oglen: Tuna ayar düğmesine asılınca radyodan hafif bir cızırtı yükselir; Paşa uykusunda
+    kulağını diker, ekip anında taş kesilir.
+  aksam: Bulut, kauçuk lastikle ayar düğmesini sabitler ve radyonun arkasındaki havalandırma
+    deliklerinden güvenli bir geçit haritalar.
+  gece: Radyonun loş gösterge ışığının yeşil ışıltısında dinlenen ekip, vitrinin yüksek
+    ayaklarını yakından inceler.
+  ipucu: 'Radyo lambasının arkasındaki toza kazınmış: ''Zamanı başlatan anahtar, yukarıdaki
+    cam buzulun ardında saklıdır.'''
+- gun: 10
+  bolge: Kitaplık Zemin Katı (Ciltli Ansiklopediler)
+  odak: nil
+  sabah: Antik vitrine komşu dev kitaplığın zemin rafına varırlar; Nil kalın ciltli
+    ansiklopedileri dev kütüphane kanyonları olarak kaydeder.
+  oglen: Pire, iki ansiklopedi arasında unutulmuş kurumuş bir papatya yaprağını sörf
+    tahtası gibi kullanarak raf boyunca kayar.
+  aksam: Nil, sırtı yıpranmış bir kitabın altın yaldızlı harflerini kullanarak yukarı
+    rafa uzanan sağlam bir ip köprü güzergahı çizer.
+  gece: Deri ciltli bir kitabın yumuşak sırt oyuğuna kamp kuran haritacılar, kitap
+    sayfalarının rüzgârla çıkardığı fısıltıyı dinler.
+  ipucu: Kitap ayracı kurdelesine bağlı, üzerinde 'Kuleye giden yol bilgi basamaklarından
+    geçer' yazılı pirinç bir pul.
+- gun: 11
+  bolge: Orta Raf Uçurumu
+  odak: tuna
+  sabah: Tuna, kitaplığın orta rafından vitrinin kenarına geçmek için makaralı ipini
+    atar ancak kanca gevşek bir bibloya takılır.
+  oglen: Benek biblonun sallandığını görüp ağırlığıyla onu dengelerken, Pire biblonun
+    kaidesine mini bir tahta kama sıkıştırır.
+  aksam: Tuna, ekibin desteğiyle ipi gerginleştirir ve karşıya geçiş hattını tamamlar;
+    aceleciliğini kontrol etmeyi başarmıştır.
+  gece: İki raf arasındaki boşlukta asılı kalan köprü üzerinde nöbet tutan Tuna, zirvedeki
+    altın ışıltıyı ilk kez gözleriyle görür.
+  ipucu: Porselen biblonun altına saklanmış, küçük bir mekanik çark ve yön şeması.
+- gun: 12
+  bolge: Vitrin Camı Buzulu
+  odak: nil
+  sabah: Vitrinin dev cam kapağına ulaşırlar; pürüzsüz ve dikey cam yüzey Nil'e adeta
+    dev bir dik buzul dağını andırır.
+  oglen: Bulut'un ürettiği vantuzlu düğme ayakkabılarını giyen Pire, camın üzerinde
+    baş aşağı yürüyerek ekibe komik pozlar verir.
+  aksam: Nil, cam kapağın pirinç çerçevesindeki milimetrik oyukları ölçerek tırmanış
+    merdiveni rotasını kusursuz biçimde haritalar.
+  gece: Camın arkasındaki parıltılı kristal kadehler arasında parıldayan ay ışığı
+    yansımalarını izleyerek dinlenirler.
+  ipucu: Cam menteşesinin arkasına sıkıştırılmış, Zaman Kulesi'nin kurma mekanizmasını
+    gösteren çizim.
+- gun: 13
+  bolge: Avize Kristali Köprüsü
+  odak: bulut
+  sabah: Vitrinin üst rafından zirveye geçmek için tavandan sarkan dev kristal avizenin
+    kollarını kullanmak zorundadırlar; Bulut donakalır.
+  oglen: Pire ve Tuna, Bulut'un elini tutarak ona destek olur; Bulut gözlerini kapatıp
+    derin bir nefes alarak korkusunu yener.
+  aksam: Bulut, kristallerin arasındaki en sağlam zincir halkasını tespit edip makaralı
+    sistemi kurar; ekip zirve eşiğine güvenle çıkar.
+  gece: Kristallerden yansıyan binbir renkli gökkuşağı ışıkları altında vitrinin zirvesine
+    son adımı atmadan önce güç toplarlar.
+  ipucu: 'Kristal kolyenin halkasına bağlanmış son parça: Zaman Kulesi''nin pirinç
+    kurma anahtarı.'
+- gun: 14
+  bolge: Zaman Kulesi Zirvesi (Antik Vitrin Tepesi)
+  odak: tuna
+  sabah: Ekip vitrinin ahşap zirvesine ayak basar; tozlu tahtaların ortasında durmaksızın
+    dönen minik fırıldaklı pirinç bir yapı bulurlar.
+  oglen: Tuna anahtarı yuvaya yerleştirirken Nil son açıları hesaplar, Bulut dişlileri
+    yağlar ve Pire fırıldağı serbest bırakır.
+  aksam: Saat mekanizması melodik bir çan sesiyle çalışır; açılan gizli çekmeceden
+    pirinç pusula ve Balkon Haritası çıkar, bölge haritaya işlenir.
+  gece: Zaman Kulesi'nin tepesine Lonca bayrağını diken haritacılar, aralık duran
+    balkon kapısından gelen taze gece rüzgârına gülümser.
+  ipucu: Açılan mekanizmanın içinden çıkan pirinç pusulanın doğrudan dış dünyayı,
+    gizemli Balkon Bahçesi'ni işaret etmesi.
+uzun:
+  hafta1_pazar: Halı Ovası'ndan Saksı Ormanı'na uzanan ilk hafta yolculuğunda haritacılar;
+    kaygan sehpa çöllerini, dev kadife minder kanyonlarını ve tehlikeli kalorifer
+    termal hava akımlarını aşar. Tuna'nın aceleciliği ekibi zor durumlara soksa da
+    Nil'in hesapları ve Bulut'un yaratıcı icatlarıyla her engel aşılır. Hafta finalinde,
+    salonda uykusundan uyanıp gerinen dev kedi Paşa'nın adımları yeri sarsarken ekip,
+    saksı ormanının güvenli topraklarına sığınarak vitrinin tepesinden gelen esrarengiz
+    melodik tıkırtıyı ilk kez hep birlikte kaydeder.
+  hafta2_pazar: Kitaplığın dik uçurumlarından başlayıp avize kristallerinin nefes
+    kesen yüksekliğine uzanan dikey tırmanış macerası. Bulut yükseklik korkusunu dostlarının
+    desteğiyle yenerken, Nil esnek planlar yapmayı öğrenir. Avize köprüsünü aşarak
+    Antik Vitrin'in zirvesine ulaşan dört kafadar, 14 gün boyunca topladıkları çark,
+    pergel ucu ve anahtarı birleştirerek İlk Haritacı'nın 'Zaman Kulesi' mekanizmasını
+    uyandırır. Kulenin melodik çanı eşliğinde ortaya çıkan gizemli pirinç pusula,
+    ekibe Büyük Ev'in ötesini, yani Sezon 3'ün kapısı olan Balkon Bahçesi'ni müjdeler.
