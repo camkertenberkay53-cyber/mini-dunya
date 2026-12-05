@@ -1,0 +1,39 @@
+# Faz-85c — otonom yayın saati: GitHub'ın cron zamanlayıcısı bu depoda "Otonom yayın"ı 3 saatte bir yerine günde
+# ~1 kez çalıştırdı. Bu iş akışı kendini zincirler: Otonom yayını tetikler, 3 saat bekler, yeniden tetikler ve
+# kendini yeniden kurar. Cron yalnız zincir koparsa yeniden başlatmak içindir. (Herkese açık depoda ücretsiz.)
+name: Otonom saat
+
+on:
+  workflow_dispatch:
+    inputs:
+      zincir: {description: "İç kullanım", type: boolean, default: false}
+  schedule:
+    - cron: "41 */4 * * *"
+  push:
+    branches: [main]
+    paths: [".github/workflows/otonom_saat.yml"]
+
+concurrency:
+  group: otonom-saat
+  cancel-in-progress: true
+
+permissions:
+  actions: write
+  contents: read
+
+jobs:
+  saat:
+    if: github.event.repository.private == false
+    runs-on: ubuntu-latest
+    timeout-minutes: 200
+    steps:
+      - name: Otonom yayını tetikle
+        env: {GH_TOKEN: "${{ github.token }}"}
+        run: gh workflow run otonom_yayin.yml --ref main -R "${{ github.repository }}"
+      - name: 3 saat bekle
+        run: sleep 10800
+      - name: Yeniden tetikle ve saati yeniden kur
+        env: {GH_TOKEN: "${{ github.token }}"}
+        run: |
+          gh workflow run otonom_yayin.yml --ref main -R "${{ github.repository }}"
+          gh workflow run otonom_saat.yml --ref main -R "${{ github.repository }}" -f zincir=true

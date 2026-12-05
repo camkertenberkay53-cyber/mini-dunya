@@ -70,3 +70,15 @@ def test_uzunda_ara_kancalar_gorsele_doner():
     sen = uretim.senaryo_uret(G(), "k", {"kartlar": []}, "uzun")
     turler = [s["tur"] for s in sen["sahneler"]]
     assert turler[0] == "kanca" and turler.count("kanca") == 1
+
+
+def test_tetik_zinciri():
+    import yaml
+    w = lambda f: yaml.safe_load((KOK / ".github/workflows" / f).read_text())   # noqa: E731
+    au = w("anlatim_uret.yml")
+    assert au["permissions"]["actions"] == "write"
+    assert "otonom_yayin.yml" in au["jobs"]["sonraki"]["steps"][0]["run"]
+    assert "haric_run" in w("otonom_yayin.yml")[True]["workflow_dispatch"]["inputs"]
+    s = w("otonom_saat.yml")
+    adimlar = " ".join(a.get("run", "") for a in s["jobs"]["saat"]["steps"])
+    assert "otonom_yayin.yml" in adimlar and "otonom_saat.yml" in adimlar and "sleep" in adimlar

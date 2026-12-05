@@ -23,6 +23,10 @@ on:
         description: "Yalnız kanal performans özetini güncelle"
         type: boolean
         default: false
+      haric_run:
+        description: "Faz-85c: meşgul sayımında yok sayılacak koşu (zincirleyen, bitmekte olan üretim)"
+        required: false
+        default: ""
 
 permissions:
   contents: write
@@ -79,7 +83,7 @@ jobs:
         run: |
           n=0
           for wf in belgesel_uret.yml anlatim_uret.yml; do   # Faz-81: iki üretim hattı birlikte sayılır
-            k=$(gh run list --workflow "$wf" --json status -q '[.[] | select(.status=="in_progress" or .status=="queued")] | length' 2>/dev/null || echo 0)
+            k=$(gh run list --workflow "$wf" --branch main --json status,databaseId -q "[.[] | select((.status==\"in_progress\" or .status==\"queued\") and (.databaseId|tostring) != \"${{ inputs.haric_run }}\")] | length" 2>/dev/null || echo 0)
             n=$((n + ${k:-0}))
           done
           echo "n=$n" >> "$GITHUB_OUTPUT"

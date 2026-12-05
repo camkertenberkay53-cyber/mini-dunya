@@ -40,7 +40,7 @@ on:
 
 permissions:
   contents: write
-  actions: read
+  actions: write
 
 env:
   IS: /tmp/otonom_is
@@ -175,3 +175,14 @@ jobs:
         if: always()
         run: |
           { echo '```json'; cat "$CIKTI/youtube_yukleme.json" 2>/dev/null || echo '{"durum": "rapor yok"}'; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+
+  sonraki:
+    name: Sıradaki görevi başlat (zincir)
+    needs: [uret, yukle]
+    if: ${{ always() && inputs.yayin_kimligi != '' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Otonom yayını yeniden tetikle (Faz-85c; cron'a bağımlı kalmadan kuyruk boşalır)
+        env: {GH_TOKEN: "${{ github.token }}"}
+        run: gh workflow run otonom_yayin.yml --ref main -R "${{ github.repository }}" -f haric_run="${{ github.run_id }}"
