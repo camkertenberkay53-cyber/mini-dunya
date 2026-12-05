@@ -1,0 +1,150 @@
+"""Faz-84 — tutarlı anlatım sesi: senaryo cümle cümle değil, BÜYÜK PARÇALAR hâlinde ve TEK MODELLE seslendirilir.
+
+Sorun (gerçek Shorts denemesi): cümle başına ayrı Gemini TTS isteği → her cümlede farklı perde/ton (103–154 Hz), bir
+istekte ~20 sn anlamsız ses/sessizlik (video 76 sn'ye uzadı).
+
+Çözüm:
+  1. Cümleler sırayla en çok PARCA_KR karakterlik parçalara toplanır (her parça tek istek; doğal akış, aynı ses).
+  2. İlk başarılı model sabitlenir; sonraki parçalar yalnız o modelle (videoda iki farklı ses olmaz).
+  3. Parça sesi: baş/son sessizlik kırpılır, uzun iç sessizlikler (> 0,7 sn) kısaltılır.
+  4. Hız denetimi: saniyede 9–21 karakter dışındaysa (sessizlik/uydurma ses) parça yeniden üretilir (2 kez).
+  5. Parça, cümle sınırlarına sessizlik noktalarından bölünür (beklenen karakter oranına en yakın duraklama).
+Dönüş seslendirme.olc ile aynı biçimdedir: {cümle_id: {"sure_sn", "motor", "wav"}}.
+"""
+from __future__ import annotations
+
+import os
+from pathlib import Path
+
+import numpy as np
+import soundfile as sf
+
+PARCA_KR = 520
+HIZ_ARALIGI = (9.0, 21.0)          # karakter / saniye (Türkçe anlatım ~13-15)
+ESIK_DB = -38.0
+PENCERE = 0.02
+
+
+def _parcalar(cs: list[dict]) -> list[list[dict]]:
+    out, cur = [], []
+    for c in cs:
+        if cur and sum(len(x["metin"]) for x in cur) + len(c["metin"]) > PARCA_KR:
+            out.append(cur)
+            cur = []
+        cur.append(c)
+    return out + ([cur] if cur else [])
+
+
+def _enerji(x: np.ndarray, sr: int) -> np.ndarray:
+    n = int(sr * PENCERE)
+    m = len(x) // n
+    e = np.sqrt((x[: m * n].reshape(m, n) ** 2).mean(axis=1) + 1e-12)
+    return 20 * np.log10(e)
+
+
+def _sessizlikler(x: np.ndarray, sr: int, en_az: float = 0.12) -> list[tuple[float, float]]:
+    """(başlangıç, bitiş) sn — en az en_az sn süren sessiz bölgeler."""
+    sessiz = _enerji(x, sr) < ESIK_DB
+    out, bas = [], None
+    for i, s in enumerate(np.append(sessiz, False)):
+        if s and bas is None:
+            bas = i
+        elif not s and bas is not None:
+            if (i - bas) * PENCERE >= en_az:
+                out.append((bas * PENCERE, i * PENCERE))
+            bas = None
+    return out
+
+
+def temizle(x: np.ndarray, sr: int, en_uzun: float = 0.7, yeni: float = 0.35) -> np.ndarray:
+    """Baş/son sessizliği kırp, en_uzun'dan uzun iç sessizlikleri 'yeni' sn'ye indir."""
+    ss = _sessizlikler(x, sr, 0.05)
+    toplam = len(x) / sr
+    parcalar, imlec = [], 0.0
+    for a, b in ss:
+        if a <= 0.001:                       # baştaki sessizlik
+            imlec = max(imlec, b - 0.05)
+            continue
+        if b >= toplam - PENCERE * 1.5:      # sondaki sessizlik
+            parcalar.append((imlec, min(toplam, a + 0.08)))
+            imlec = None
+            break
+        if b - a > en_uzun:
+            parcalar.append((imlec, a + yeni / 2))
+            imlec = b - yeni / 2
+    if imlec is not None:
+        parcalar.append((imlec, toplam))
+    return np.concatenate([x[int(a * sr): int(b * sr)] for a, b in parcalar if b > a]) if parcalar else x
+
+
+def bol(x: np.ndarray, sr: int, uzunluklar: list[int]) -> list[np.ndarray]:
+    """Parça sesini cümlelere böler: her sınır, beklenen karakter oranına en yakın sessizliğin ortası."""
+    if len(uzunluklar) == 1:
+        return [x]
+    toplam = len(x) / sr
+    adaylar = [(a + b) / 2 for a, b in _sessizlikler(x, sr, 0.12)]
+    kum = np.cumsum(uzunluklar)[:-1] / sum(uzunluklar) * toplam
+    sinirlar, onceki = [], 0.0
+    for k, beklenen in enumerate(kum):
+        uygun = [a for a in adaylar if a > onceki + 0.3 and a < toplam - 0.3 * (len(kum) - k)]
+        s = min(uygun, key=lambda a: abs(a - beklenen)) if uygun else beklenen
+        if abs(s - beklenen) > 0.35 * toplam / len(uzunluklar) + 0.8:   # yakın duraklama yoksa orana göre
+            s = beklenen
+        sinirlar.append(max(s, onceki + 0.2))
+        onceki = sinirlar[-1]
+    noktalar = [0.0] + sinirlar + [toplam]
+    return [x[int(a * sr): int(b * sr)] for a, b in zip(noktalar, noktalar[1:])]
+
+
+def seslendir(cs: list[dict], is_: Path, istek=None, cfg: dict | None = None) -> dict:
+    """cs: [{'id','metin'}]. Gemini ile parça parça, tek model. Başarısız olursa RuntimeError (çağıran yedeğe düşer)."""
+    from motor.orkestrasyon import butce, maliyet
+    from motor.uretim import seslendirme as sl
+    import yaml
+    cfg = cfg or yaml.safe_load((Path(__file__).resolve().parents[2] / "config.yaml").read_text())
+    ses, uslup = sl._gemini_ses("anlatici", cfg)
+    istek = istek or sl._gemini_istek
+    klasor = Path(is_) / "ses"
+    klasor.mkdir(parents=True, exist_ok=True)
+    sabit = None
+    out = {}
+    for pi, parca in enumerate(_parcalar(cs)):
+        metin = " ".join(c["metin"].strip() for c in parca)
+        ham = klasor / f"parca_{pi:03d}.wav"
+        son_hata = None
+        for deneme in range(3):
+            tahmin_usd = len(metin) * maliyet.ses_fiyati("gemini")
+            tl = butce.cagri_oncesi("ses", "gemini", tahmin_usd)
+            eski = os.environ.get("GEMINI_TTS_MODELLERI")
+            try:
+                if sabit:
+                    os.environ["GEMINI_TTS_MODELLERI"] = sabit
+                model = istek(metin, ses, uslup, ham)
+            except Exception as e:   # noqa: BLE001
+                maliyet.aktif().basarisiz("ses", "ses", "gemini", tahmin_usd, type(e).__name__, tl)
+                son_hata = f"{type(e).__name__}: {str(e)[:160]}"
+                continue
+            finally:
+                if sabit:
+                    if eski is None:
+                        os.environ.pop("GEMINI_TTS_MODELLERI", None)
+                    else:
+                        os.environ["GEMINI_TTS_MODELLERI"] = eski
+            maliyet.aktif().ses("ses", "gemini", len(metin), tl)
+            x, sr = sf.read(str(ham), dtype="float32")
+            if x.ndim > 1:
+                x = x.mean(axis=1)
+            x = temizle(x, sr)
+            hiz = len(metin) / max(0.1, len(x) / sr)
+            if not HIZ_ARALIGI[0] <= hiz <= HIZ_ARALIGI[1]:
+                son_hata = f"anormal süre ({len(x) / sr:.1f} sn, {hiz:.1f} kr/sn)"
+                continue
+            sabit = sabit or model
+            break
+        else:
+            raise RuntimeError(f"parça {pi + 1} seslendirilemedi: {son_hata}")
+        for c, y in zip(parca, bol(x, sr, [len(c["metin"]) for c in parca])):
+            yol = klasor / f"{c['id']}.wav"
+            sf.write(str(yol), y, sr)
+            out[c["id"]] = {"sure_sn": round(len(y) / sr, 3), "motor": "gemini", "wav": str(yol), "model": sabit}
+    return out

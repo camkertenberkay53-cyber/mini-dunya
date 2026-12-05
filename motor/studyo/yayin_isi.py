@@ -81,7 +81,7 @@ def isle(gorev: str, kimlik: str, kurgu_sonucu: str, cikti: Path, is_kok: Path, 
               yayin_tarihi or None, True, g)
     (cikti / "youtube_yukleme.json").write_text(json.dumps(y, ensure_ascii=False, indent=1))
     if y["durum"] == "yuklendi":
-        listeler = oynatma_listeleri(k.get("format", "shorts"), kimlik)
+        listeler = oynatma_listeleri(k.get("format", "shorts"), gorev)   # tema konu kimliğinden (gorev) okunur
         try:   # Faz-83: biçim + tema listesine ekle; hata yüklemeyi bozmaz, rapora yazılır
             y["oynatma_listeleri"] = yt.listelere_ekle(y["video_id"], listeler)
         except Exception as e:   # noqa: BLE001

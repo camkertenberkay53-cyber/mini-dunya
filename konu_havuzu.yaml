@@ -11,6 +11,47 @@ haftalik_tema:
   shorts: {1: savaslar, 2: hukumdarlar, 3: kurumlar, 4: antik_dunya, 5: fetihler, 6: turk_devletleri, 7: ilginc}
   uzun: {3: osmanli, 7: turk_dunya}
 
+# Faz-85 — yıldönümleri: "Konu adı": "AA-GG YYYY". Bu konular sıradan günlerde SEÇİLMEZ (ayrılır); Shorts tam
+# yıldönümü günü, uzun video yıldönümüne ±3 gün içindeki uzun yayın gününde yayınlanır ve senaryo "tam N yıl önce
+# bugün" kancasıyla açılır. Aynı güne iki konu düşerse ilki o yıl, diğeri sonraki yıl. Yalnız yaygın kabul gören
+# tarihler (Türkçe kaynaklardaki miladi tarih) yazılır.
+yildonumleri:
+  İstanbul'un fethi: "05-29 1453"
+  Bursa'nın fethi: "04-06 1326"
+  Malazgirt Meydan Muharebesi: "08-26 1071"
+  Mohaç Meydan Muharebesi: "08-29 1526"
+  Preveze Deniz Muharebesi: "09-28 1538"
+  Çaldıran Savaşı: "08-23 1514"
+  Ankara Savaşı: "07-28 1402"
+  Otlukbeli Savaşı: "08-11 1473"
+  Kösedağ Muharebesi: "06-26 1243"
+  Niğbolu Muharebesi: "09-25 1396"
+  Varna Muharebesi: "11-10 1444"
+  Mercidabık Muharebesi: "08-24 1516"
+  Ridaniye Muharebesi: "01-22 1517"
+  Viyana Kuşatması (1683): "09-12 1683"
+  Sakarya Meydan Muharebesi: "09-13 1921"
+  Dumlupınar Meydan Muharebesi: "08-30 1922"
+  18 Mart 1915 Çanakkale Deniz Zaferi: "03-18 1915"
+  Kut'ül-Amare Kuşatması: "04-29 1916"
+  Dandanakan Muharebesi: "05-23 1040"
+  Miryokefalon Muharebesi: "09-17 1176"
+  İnebahtı Deniz Muharebesi: "10-07 1571"
+  Hıttin Muharebesi: "07-04 1187"
+  Ayn Calut Muharebesi: "09-03 1260"
+  Waterloo Muharebesi: "06-18 1815"
+  Hastings Muharebesi: "10-14 1066"
+  Belgrad Kuşatması (1521): "08-29 1521"
+  İznik'in fethi: "03-02 1331"
+  Selanik'in fethi (1430): "03-29 1430"
+  Tanzimat Fermanı: "11-03 1839"
+  Islahat Fermanı: "02-18 1856"
+  Kanun-i Esasi: "12-23 1876"
+  Yeniçeri Ocağı'nın kaldırılması: "06-15 1826"
+  Çanakkale Savaşları: "03-18 1915"
+  Büyük Taarruz: "08-26 1922"
+  Lozan Antlaşması: "07-24 1923"
+
 # Tema → YouTube oynatma listesi (biçim listesine ek olarak). Biçim listeleri: Shorts → "Tek Dakikada Tarih (Shorts)",
 # uzun → "Uzun Belgeseller".
 oynatma_listesi:

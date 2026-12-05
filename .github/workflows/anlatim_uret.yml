@@ -28,6 +28,10 @@ on:
         description: "Yayın saati (ISO 8601; gelecekteyse zamanlanmış yayın)"
         required: false
         default: ""
+      yildonumu:
+        description: "Faz-85: yıldönümü (ör. '6 Nisan 1326'); doluysa senaryo 'tam N yıl önce bugün' kancasıyla açılır"
+        required: false
+        default: ""
   # Örnek koşusu: bu dala push'ta gerçek Gemini ile örnek Shorts üretilir; yükleme YOK, video 'anlatim-ornekleri'
   # dalına yazılır (inceleme için). Üretim dalı birleşince bu tetik kaldırılabilir.
   push:
@@ -75,7 +79,8 @@ jobs:
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           FAL_KEY: ${{ secrets.FAL_KEY || secrets.FALL_SECRET_AI }}   # Faz-84: varsa klipler fal Hailuo ile (ucuz); yoksa Gemini Omni
-          KLIP_KALITE: ${{ vars.KLIP_KALITE || '' }}       # 'iyi' → tüm klipler yüksek kalite
+          KLIP_KALITE: ${{ vars.KLIP_KALITE || '' }}
+          ANMA: ${{ inputs.yildonumu || '' }}       # 'iyi' → tüm klipler yüksek kalite
           OPENALEX_API_KEY: ${{ secrets.OPENALEX_API_KEY }}
           KONU: ${{ inputs.konu || 'Yavuz Sultan Selim''in Mısır Seferi' }}
         run: |

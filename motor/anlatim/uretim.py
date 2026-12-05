@@ -28,7 +28,7 @@ import numpy as np
 import soundfile as sf
 
 KOK = Path(__file__).resolve().parents[2]
-BICIM = {"shorts": {"w": 1080, "h": 1920, "hedef_sn": (40, 58), "kelime": (95, 135), "sahne": (7, 11), "ai_gorsel": 9},
+BICIM = {"shorts": {"w": 1080, "h": 1920, "hedef_sn": (40, 58), "kelime": (85, 115), "sahne": (7, 11), "ai_gorsel": 9},
          "uzun": {"w": 1920, "h": 1080, "hedef_sn": (840, 1260), "kelime": (2000, 2900), "sahne": (60, 110), "ai_gorsel": 48}}
 # Faz-82: kurgu düzeni — anlatım süresinin (kelime) yarısı dönem resmi (kanca + 'gorsel'), yarısı harita; kart/zaman/
 # karşılaştırma/alıntı gibi infografikler en çok %15 (harita payından düşer). Shorts ve uzun için aynı kural.
@@ -39,9 +39,9 @@ DUZEN_BICIM = {"shorts": {"gorsel": (0.70, 0.92), "harita": (0.08, 0.30), "infog
                "uzun": {"gorsel": (0.55, 0.82), "harita": (0.15, 0.40), "infografik": (0.0, 0.12)}}
 GORSEL_TURLERI = ("kanca", "gorsel")
 # Uzunda resim çok olduğundan kanca dışındakiler ekonomik modelle (lite ~$0.034); Shorts'ta hepsi en iyi modelle.
-EKONOMIK_MODEL = {"uzun": True, "shorts": True}   # Faz-84: kanca en iyi model, diğerleri ekonomik
+EKONOMIK_MODEL = {"uzun": True, "shorts": "hepsi"}   # Faz-84b: Shorts'ta kanca dahil ekonomik model (maliyet)   # Faz-84: kanca en iyi model, diğerleri ekonomik
 FPS = 30
-CUMLE_ARASI = 0.28
+CUMLE_ARASI = 0.12   # Faz-84: parçalı seslendirmede cümle sonu duraklaması zaten sesin içinde
 IKON_ATIF = "Simge yazarları: Lorc, Delapouite ve diğerleri. Yazı tipleri: Cardo, Poppins (OFL)."
 SAHNE_TURLERI = ("kanca", "harita", "kart", "zaman", "karsilastirma", "gorsel", "alinti")
 
@@ -110,7 +110,7 @@ def senaryo_istemi(konu: str, ara: dict, bicim: str, bolum: dict | None = None, 
     b = BICIM[bicim]
     kartlar = "\n".join(f"{k['id']} [{k['guven']}]: {k['iddia']}" for k in ara["kartlar"])
     if bicim == "shorts":
-        uzunluk = (f"Toplam {b['kelime'][0]}-{b['kelime'][1]} kelime (≈{b['hedef_sn'][0]}-{b['hedef_sn'][1]} sn), "
+        uzunluk = (f"EN ÇOK {b['kelime'][1]} kelime (video 60 saniyeyi GEÇMEMELİ); toplam {b['kelime'][0]}-{b['kelime'][1]} kelime (≈{b['hedef_sn'][0]}-{b['hedef_sn'][1]} sn), "
                    f"{b['sahne'][0]}-{b['sahne'][1]} sahne, sahne başına 1-3 kısa cümle (cümle en çok 16 kelime). "
                    "İLK cümle merak uyandıran güçlü bir kanca (soru ya da şaşırtıcı bilgi), SON cümle akılda kalan bir "
                    f"kapanış. İlk sahne 'kanca'. Sonra 5-7 'gorsel' sahnesi ve 1-2 kısa 'harita' (konum/rota). "
@@ -259,7 +259,7 @@ def senaryo_uret(g, konu: str, ara: dict, bicim: str) -> dict:
 
 
 def _sahneli_senaryo(g, konu, ara, bicim, bolum=None, ozetler=None) -> dict:
-    istem = senaryo_istemi(konu, ara, bicim, bolum, ozetler)
+    istem = senaryo_istemi(konu, ara, bicim, bolum, ozetler) + anma_ek(bolum)
     sen = _gemini_json(g, istem, "anlatim_senaryo", {"bolum": (bolum or {}).get("no")})
     h = senaryo_denetle(sen, ara, bicim, bolum_mu=bolum is not None, hedef_kelime=(bolum or {}).get("kelime"))
     if h:   # bir onarım turu
@@ -278,6 +278,18 @@ def _sahneli_senaryo(g, konu, ara, bicim, bolum=None, ozetler=None) -> dict:
         if senaryo_denetle(sen, ara, bicim, bolum_mu=bolum is not None) and not sen.get("sahneler"):
             raise AnlatimHatasi("senaryo", "; ".join(h2[:5]))
     return sen
+
+
+def anma_ek(bolum: dict | None = None) -> str:
+    """Faz-85: yıldönümü günü yayınlanan videoda kanca bugüne bağlanır ("Tam 700 yıl önce bugün…")."""
+    anma = os.environ.get("ANMA", "").strip()
+    if not anma or (bolum and str(bolum.get("no")) != "1"):
+        return ""
+    yil = int(anma.split()[-1])
+    from datetime import date
+    fark = date.today().year - yil
+    return (f"\n\nYILDÖNÜMÜ: Bu video olayın yıldönümünde yayınlanıyor ({anma}; Y1 kartı). Kanca cümlesi bugüne bağlansın: "
+            f"\"Tam {fark} yıl önce bugün…\" gibi (Y1 kartını göster). Kapanışta da bugüne kısa bir bağ kur.")
 
 
 def _kaynaksizlari_at(sen: dict, ara: dict) -> dict:
@@ -443,7 +455,8 @@ def gorselleri_uret(sen: dict, konu: str, cikti: Path, en_cok: int, uretici=None
     def tek(is_):
         hedef, dosya, oran, ad = is_
         try:
-            u = uretici_ekonomik if (ekonomik and uretici_ekonomik and "kanca" not in ad) else uretici
+            u = uretici_ekonomik if (ekonomik and uretici_ekonomik and ("kanca" not in ad or ekonomik == "hepsi")) \
+                else uretici
             ref = referans.get(str(hedef.get("karakter") or "").strip())
             if ref:   # aynı kişi: referans resim + tarif
                 r = u.uret(f"The person shown in the reference image ({ref[1]}) appears in this scene with the same face, "
@@ -472,6 +485,18 @@ def gorselleri_uret(sen: dict, konu: str, cikti: Path, en_cok: int, uretici=None
 
 # ====================================================================== ses, altyazı, kurgu
 
+SHORTS_EN_COK_SN = 59.5
+
+
+def hizlandir(wav: Path, oran: float) -> float:
+    """WAV'ı perde değiştirmeden hızlandırır (ffmpeg atempo); yeni süreyi döndürür."""
+    gecici = wav.with_suffix(".hiz.wav")
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(wav), "-filter:a", f"atempo={oran:.4f}", str(gecici)],
+                   check=True)
+    gecici.replace(wav)
+    return sf.info(str(wav)).duration
+
+
 def kalite_kapisi(rapor: dict, sen: dict) -> list[str]:
     """Faz-83: yayın öncesi kalite kapısı. Hata varsa video YÜKLENMEZ; görev 'hata' olur ve sonraki turda yeniden
     denenir (EN_COK_DENEME). Düzen payları yalnız uyarıdır (rapor['duzen'])."""
@@ -481,6 +506,8 @@ def kalite_kapisi(rapor: dict, sen: dict) -> list[str]:
     kanca = next((x for x in sen["sahneler"] if x.get("tur") == "kanca"), None)
     if kanca is not None and not kanca.get("dosya"):
         h.append("kanca resmi üretilemedi")
+    if rapor.get("format") == "shorts" and (rapor.get("sure_sn") or 0) > SHORTS_EN_COK_SN + 0.5:
+        h.append(f"Shorts {rapor['sure_sn']:.0f} sn — 60 sn sınırını aşıyor (senaryo yeniden yazılacak)")
     r = rapor.get("resim") or {}
     if r.get("planli") and r.get("uretilen", 0) < 0.5 * r["planli"]:
         h.append(f"resimlerin çoğu üretilemedi ({r.get('uretilen')}/{r['planli']})")
@@ -655,6 +682,10 @@ def uret(konu: str, bicim: str, kimlik: str, is_kok: Path, cikti: Path, g=None, 
         ara, _ = ou.kartlar_kur(havuz, kimlik, en_cok=30 if bicim == "shorts" else 60)
         (is_ / "arastirma.json").write_text(json.dumps(ara, ensure_ascii=False, indent=1))
     log(f"araştırma: {len(ara['kartlar'])} kart")
+    anma = os.environ.get("ANMA", "").strip()
+    if anma and not any(k["id"] == "Y1" for k in ara["kartlar"]):   # Faz-85: yıldönümü (kuyruktan, elle doğrulanmış)
+        ara["kartlar"].insert(0, {"id": "Y1", "guven": "dogrulanmis", "iddia": f"{konu} tarihi: {anma}"})
+        rapor["yildonumu"] = anma
     # 2) senaryo (önbellekli)
     if (is_ / "anlatim_senaryo.json").exists():
         sen = json.loads((is_ / "anlatim_senaryo.json").read_text())
@@ -687,11 +718,29 @@ def uret(konu: str, bicim: str, kimlik: str, is_kok: Path, cikti: Path, g=None, 
     rapor["duzen"] = {k: round(v, 2) for k, v in duzen_paylari(sen["sahneler"]).items()}
     # 5) seslendirme
     cs = cumleler(sen)
-    sureler = (olc_fn or seslendirme.olc)([{"id": c["id"], "metin": c["metin"]} for c in cs])
+    girdi = [{"id": c["id"], "metin": c["metin"]} for c in cs]
+    sureler = None
+    if olc_fn is None and seslendirme.tercih() == "gemini" and os.environ.get("GEMINI_API_KEY"):
+        try:   # Faz-84: tutarlı ses — büyük parçalar, tek model, anormal süre denetimi
+            from motor.anlatim import seslendir
+            sureler = seslendir.seslendir(girdi, is_)
+            rapor["ses_modeli"] = next(iter(sureler.values())).get("model")
+        except Exception as e:   # noqa: BLE001 — cümle cümle yedek yola düşülür (raporlanır)
+            rapor["notlar"].append(f"parçalı seslendirme olmadı, cümle cümle yedek: {str(e)[:160]}")
+    if sureler is None:
+        sureler = (olc_fn or seslendirme.olc)(girdi)
     motorlar = {v["motor"] for v in sureler.values()}
     rapor["ses_motoru"] = sorted(motorlar)
     cs, sahne_sure = zamanla(cs, sureler, len(sen["sahneler"]))
     toplam = sum(sahne_sure)
+    if bicim == "shorts" and toplam > SHORTS_EN_COK_SN:   # Faz-84: Shorts 60 sn'yi geçmez — en çok %12 hızlandır
+        oran = toplam / (SHORTS_EN_COK_SN - 1.0)
+        if oran <= 1.12:
+            for v in sureler.values():
+                v["sure_sn"] = hizlandir(Path(v["wav"]), oran)
+            cs, sahne_sure = zamanla(cs, sureler, len(sen["sahneler"]))
+            toplam = sum(sahne_sure)
+            rapor["notlar"].append(f"anlatım %{(oran - 1) * 100:.0f} hızlandırıldı (60 sn sınırı)")
     rapor["sure_sn"] = round(toplam, 2)
     lo, hi = b["hedef_sn"]
     if not lo * 0.8 <= toplam <= hi * 1.25:

@@ -80,7 +80,7 @@ def test_klip_secimi_butce_ve_oncelik(tmp_path, monkeypatch):
     monkeypatch.setattr(klip, "KLIP_SN", {"shorts": 12})
     notlar = klip.klipleri_uret(sen, "shorts", tmp_path, 180, 320, anahtar="f", uret_fn=uret_fn)
     assert notlar == []
-    assert sorted(istenen) == sorted([("k", "iyi", "9:16"), ("b", "ekonomik", "9:16")])   # kanca + 'hareket'
+    assert sorted(istenen) == sorted([("k", "ekonomik", "9:16"), ("b", "ekonomik", "9:16")])   # kanca + hareket
     assert sahneler[2]["klip"] and sahneler[2]["klip_sn"] == pytest.approx(1.5, abs=0.2)   # ağır çekim ×1,5
     assert "klip" not in sahneler[0]
 

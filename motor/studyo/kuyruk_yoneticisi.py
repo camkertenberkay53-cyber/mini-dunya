@@ -111,6 +111,38 @@ def aday_sirasi(havuz: dict, mod: str, tarih) -> list[tuple[str | None, str]]:
     return [c for c in hepsi if c[0] == tema] + [c for c in hepsi if c[0] != tema]
 
 
+def yildonumleri(havuz: dict) -> dict[str, tuple[str, int]]:
+    """{konu: ("AA-GG", yıl)} — konu_havuzu.yaml 'yildonumleri'."""
+    out = {}
+    for konu, v in (havuz.get("yildonumleri") or {}).items():
+        try:
+            ag, yil = str(v).split()
+            out[konu] = (ag, int(yil))
+        except ValueError:
+            continue
+    return out
+
+
+AYLAR = ("Ocak", "Şubat", "Mart", "Nisan", "Mayıs", "Haziran", "Temmuz", "Ağustos", "Eylül", "Ekim", "Kasım", "Aralık")
+
+
+def anma_metni(ag: str, yil: int) -> str:
+    ay, gun = (int(x) for x in ag.split("-"))
+    return f"{gun} {AYLAR[ay - 1]} {yil}"
+
+
+def yildonumu_adayi(havuz: dict, mod: str, tarih, haric: set, pencere: int = 0) -> tuple[str, str] | None:
+    """Bu tarihte (uzunda ±pencere gün) yıldönümü olan, kullanılmamış konu → (konu, '6 Nisan 1326')."""
+    yd = yildonumleri(havuz)
+    gunler = {(tarih + timedelta(days=d)).strftime("%m-%d"): abs(d) for d in range(-pencere, pencere + 1)}
+    adaylar = [(gunler[ag], x, anma_metni(ag, yil)) for _, x in konular(havuz, mod)
+               for ag, yil in [yd.get(x, (None, 0))] if ag in gunler and _slug(x) not in haric]
+    if not adaylar:
+        return None
+    adaylar.sort(key=lambda a: a[0])
+    return adaylar[0][1], adaylar[0][2]
+
+
 def kategori(havuz: dict, mod: str, konu_ya_da_slug: str) -> str | None:
     s = _slug(konu_ya_da_slug)
     return next((k for k, x in konular(havuz, mod) if _slug(x) == s), None)
@@ -154,13 +186,18 @@ def otomatik_gorevler(t: dict, durum: dict, havuz: dict, simdi: datetime) -> lis
                 continue
             on = f"{kisa}-{tarih.isoformat()}-"
             mevcut = next((k for k in durum if k.startswith(on)), None)
+            yd = None
             if mevcut:
                 slug = mevcut[len(on):]
                 konu = next((x for _, x in konular(havuz, mod) if _slug(x) == slug), durum[mevcut].get("konu") or slug)
             else:
                 # Faz-83: bir konu Shorts'ta ya da uzunda kullanıldıysa diğerinde de tekrar edilmez (art arda aynı konu yok)
                 hepsi = set().union(*kullanilan.values())
-                konu = next((x for _, x in aday_sirasi(havuz, mod, tarih) if _slug(x) not in hepsi), None)
+                # Faz-85: o gün (uzunda ±3 gün) yıldönümü olan konu önce; yıldönümlü konular başka günde seçilmez
+                yd = yildonumu_adayi(havuz, mod, tarih, hepsi, 3 if mod == "uzun" else 0)
+                ayrilan = {_slug(x) for x in yildonumleri(havuz)}
+                konu = yd[0] if yd else next((x for _, x in aday_sirasi(havuz, mod, tarih)
+                                              if _slug(x) not in hepsi and _slug(x) not in ayrilan), None)
                 if konu is None:
                     continue
                 slug = _slug(konu)
@@ -169,7 +206,10 @@ def otomatik_gorevler(t: dict, durum: dict, havuz: dict, simdi: datetime) -> lis
             out.append({"kimlik": on + slug, "konu": konu, "mod": mod, "diller": ["tr"], "durum": "bekliyor",
                         "yayin_tarihi_saati": f"{tarih.isoformat()}T{saat}:00+03:00",
                         "gorsel_motoru": o.get("gorsel_motoru", "sinematik"), "otomatik": True,
-                        "kategori": kategori(havuz, mod, konu)})
+                        "kategori": kategori(havuz, mod, konu),
+                        "yildonumu": (yd[1] if yd else
+                                      next((anma_metni(*v) for k_, v in yildonumleri(havuz).items()
+                                            if _slug(k_) == slug), ""))})
     return out
 
 
@@ -241,7 +281,8 @@ def main(argv=None) -> int:
                     if g:
                         f.write(f"kimlik={g['kimlik']}\nkonu={g['konu']}\nmod={g['mod']}\n"
                                 f"yayin_tarihi_saati={g['yayin_tarihi_saati']}\ndiller={','.join(g['diller'])}\n"
-                                f"gorsel_motoru={g.get('gorsel_motoru', 'sinematik')}\n")
+                                f"gorsel_motoru={g.get('gorsel_motoru', 'sinematik')}\n"
+                                f"yildonumu={g.get('yildonumu', '')}\n")
             return 0
         if not (a.kimlik and a.yeni_durum):
             raise KuyrukHatasi("--kimlik ve --yeni-durum gerekli")
