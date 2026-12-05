@@ -53,3 +53,20 @@ def test_anma_kart_ve_istem(monkeypatch):
     assert uretim.anma_ek({"no": "2"}) == ""
     monkeypatch.delenv("ANMA")
     assert uretim.anma_ek() == ""
+
+
+def test_uzunda_ara_kancalar_gorsele_doner():
+    import json
+
+    class G:
+        n = 0
+
+        def tamamla(self, istem, adim, baglam):
+            G.n += 1
+            if adim == "anlatim_taslak":
+                return json.dumps({"baslik": "b", "bolumler": [{"ad": f"B{i}", "ozet": "o"} for i in range(4)]})
+            return json.dumps({"sahneler": [{"tur": "kanca", "vurgu_metni": "X", "anlatim": [{"metin": "a b c", "kartlar": []}]},
+                                            {"tur": "gorsel", "anlatim": [{"metin": "a b c", "kartlar": []}]}]})
+    sen = uretim.senaryo_uret(G(), "k", {"kartlar": []}, "uzun")
+    turler = [s["tur"] for s in sen["sahneler"]]
+    assert turler[0] == "kanca" and turler.count("kanca") == 1
