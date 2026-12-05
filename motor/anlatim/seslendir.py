@@ -20,6 +20,27 @@ import numpy as np
 import soundfile as sf
 
 PARCA_KR = 520
+# Faz-87a: Gemini TTS dakikalık istek sınırı (429) — uzun videoda ~40 parça art arda gidince aşıldı ve video
+# Edge sesine düştü. İstekler arasında en az ARALIK_SN; 429'da artan bekleme (deneme hakkı yemez).
+ARALIK_SN = float(os.environ.get("TTS_ARALIK_SN", "7"))
+BEKLEME_429 = (20, 40, 60, 90, 120, 120, 120)
+_son_istek = [0.0]
+
+
+def _kota_hatasi(e: Exception) -> bool:
+    m = str(e)
+    return "429" in m or "Too Many Requests" in m or "RESOURCE_EXHAUSTED" in m or "503" in m
+
+
+def _bekle_sirasi(uyku=None):
+    import time
+    uyku = uyku or time.sleep
+    gecen = time.monotonic() - _son_istek[0]
+    if gecen < ARALIK_SN:
+        uyku(ARALIK_SN - gecen)
+    _son_istek[0] = time.monotonic()
+
+
 HIZ_ARALIGI = (9.0, 21.0)          # karakter / saniye (Türkçe anlatım ~13-15)
 ESIK_DB = -38.0
 PENCERE = 0.02
@@ -96,13 +117,14 @@ def bol(x: np.ndarray, sr: int, uzunluklar: list[int]) -> list[np.ndarray]:
     return [x[int(a * sr): int(b * sr)] for a, b in zip(noktalar, noktalar[1:])]
 
 
-def seslendir(cs: list[dict], is_: Path, istek=None, cfg: dict | None = None) -> dict:
+def seslendir(cs: list[dict], is_: Path, istek=None, cfg: dict | None = None, uyku=None) -> dict:
     """cs: [{'id','metin'}]. Gemini ile parça parça, tek model. Başarısız olursa RuntimeError (çağıran yedeğe düşer)."""
     from motor.orkestrasyon import butce, maliyet
     from motor.uretim import seslendirme as sl
     import yaml
     cfg = cfg or yaml.safe_load((Path(__file__).resolve().parents[2] / "config.yaml").read_text())
     ses, uslup = sl._gemini_ses("anlatici", cfg)
+    gercek = istek is None   # sıra aralığı yalnız gerçek API'de (testler beklemesin)
     istek = istek or sl._gemini_istek
     klasor = Path(is_) / "ses"
     klasor.mkdir(parents=True, exist_ok=True)
@@ -112,17 +134,26 @@ def seslendir(cs: list[dict], is_: Path, istek=None, cfg: dict | None = None) ->
         metin = " ".join(c["metin"].strip() for c in parca)
         ham = klasor / f"parca_{pi:03d}.wav"
         son_hata = None
-        for deneme in range(3):
+        kota_beklemesi = 0
+        deneme = 0
+        while deneme < 3:
+            deneme += 1
             tahmin_usd = len(metin) * maliyet.ses_fiyati("gemini")
             tl = butce.cagri_oncesi("ses", "gemini", tahmin_usd)
             eski = os.environ.get("GEMINI_TTS_MODELLERI")
             try:
                 if sabit:
                     os.environ["GEMINI_TTS_MODELLERI"] = sabit
+                if gercek or uyku:
+                    _bekle_sirasi(uyku)
                 model = istek(metin, ses, uslup, ham)
             except Exception as e:   # noqa: BLE001
                 maliyet.aktif().basarisiz("ses", "ses", "gemini", tahmin_usd, type(e).__name__, tl)
                 son_hata = f"{type(e).__name__}: {str(e)[:160]}"
+                if _kota_hatasi(e) and kota_beklemesi < len(BEKLEME_429):   # kota: bekle, hak yeme
+                    (uyku or __import__("time").sleep)(BEKLEME_429[kota_beklemesi])
+                    kota_beklemesi += 1
+                    deneme -= 1
                 continue
             finally:
                 if sabit:

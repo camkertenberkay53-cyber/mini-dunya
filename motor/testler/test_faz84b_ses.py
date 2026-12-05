@@ -77,3 +77,31 @@ def test_shorts_60_sn_kalite_kapisi():
     h = uretim.kalite_kapisi({"format": "shorts", "sure_sn": 72, "ses_motoru": ["gemini"]}, {"sahneler": []})
     assert any("60 sn" in x for x in h)
     assert uretim.kalite_kapisi({"format": "uzun", "sure_sn": 900, "ses_motoru": ["gemini"]}, {"sahneler": []}) == []
+
+
+def test_faz87a_kota_hatasinda_bekler_ve_hak_yemez(tmp_path):
+    """429 (dakikalık kota) gelince beklenir, yeniden denenir; ses Edge/Piper'a düşmez."""
+    import numpy as np
+    import soundfile as sf
+    from motor.anlatim import seslendir as ss
+    cagri, uykular = [], []
+
+    def istek(metin, ses, uslup, wav):
+        cagri.append(metin)
+        if len(cagri) <= 4:   # ilk 4 istek kota hatası (3 deneme hakkından fazla)
+            raise RuntimeError("Gemini TTS başarısız: m/g: HTTPError: HTTP Error 429: Too Many Requests")
+        sr = 24000
+        sf.write(str(wav), (np.sin(np.arange(int(sr * len(metin) / 14)) * 0.05) * 0.3).astype("float32"), sr)
+        return "m"
+    cfg = {"voices": {"anlatici": {"gemini": {"voice": "Charon"}}}}
+    r = ss.seslendir([{"id": "S1", "metin": "Göktürkler bozkırın en güçlü devletiydi."}], tmp_path, istek=istek,
+                     cfg=cfg, uyku=uykular.append)
+    assert r["S1"]["motor"] == "gemini" and len(cagri) == 5
+    assert [u for u in uykular if u >= 20][:4] == [20, 40, 60, 90]
+
+
+def test_faz87a_kalite_kapisi_edge_sesini_de_durdurur():
+    from motor.anlatim import uretim as u
+    sen = {"sahneler": [{"tur": "kanca", "dosya": "x.png"}]}
+    assert any("Edge" in h or "edge" in h for h in u.kalite_kapisi({"ses_motoru": ["edge"]}, sen))
+    assert u.kalite_kapisi({"ses_motoru": ["gemini"]}, sen) == []
