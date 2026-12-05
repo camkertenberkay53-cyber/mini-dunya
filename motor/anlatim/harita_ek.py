@@ -200,14 +200,15 @@ def nehir_akisi(ctx, nehirler, u, t):
 KURE_SN = 1.7
 
 
-@lru_cache(maxsize=1)
-def _kure_kara():
+@lru_cache(maxsize=2)
+def _kure_kara(ince: bool = False):
+    """Küre kıyıları: uzakta kaba (hızlı), yakınlaşınca ince (ayrıntılı) veri."""
     from shapely.geometry import shape
     halkalar = []
     for f in cg.ne("ne_50m_land")["features"]:
-        g = shape(f["geometry"]).simplify(0.2)
+        g = shape(f["geometry"]).simplify(0.03 if ince else 0.2)
         for p in getattr(g, "geoms", [g]):
-            if p.geom_type == "Polygon" and p.area > 0.3:
+            if p.geom_type == "Polygon" and p.area > (0.01 if ince else 0.3):
                 halkalar.append(np.radians(np.asarray(p.exterior.coords)))
     return halkalar
 
@@ -229,7 +230,7 @@ def _orto(ll, lon0, lat0, R, cx, cy):
 
 def kure_halkalari(geo) -> list:
     out = []
-    g = geo.simplify(0.15)
+    g = geo.simplify(0.04)
     for p in getattr(g, "geoms", [g]):
         if p.geom_type == "Polygon" and not p.is_empty:
             out.append(np.radians(np.asarray(p.exterior.coords)))
@@ -283,9 +284,9 @@ def kure_ciz(ctx, w, h, u, t, hedef, km_son, devletler=()):
         x, y, c = _orto(ll, lon0, lat0, R, cx, cy)
         _parca_ciz(ctx, x, y, c)
     ctx.set_line_width(1.2 * u)
-    for ring in _kure_kara():
+    for ring in _kure_kara(R > 0.8 * max(w, h)):
         x, y, c = _orto(ring, lon0, lat0, R, cx, cy)
-        if (c < 0).all():
+        if (c < 0).all() or x.max() < 0 or x.min() > w or y.max() < 0 or y.min() > h:
             continue
         ctx.move_to(x[0], y[0])
         for i in range(1, len(x)):
@@ -298,7 +299,7 @@ def kure_ciz(ctx, w, h, u, t, hedef, km_son, devletler=()):
     for halkalar_, renk in devletler:   # anlatılan devlet(ler) kürede de renkli (halkalar önceden sadeleştirilmiş, radyan)
         for ring in halkalar_:
             x, y, c = _orto(ring, lon0, lat0, R, cx, cy)
-            if (c < 0).all():
+            if (c < 0).all() or x.max() < 0 or x.min() > w or y.max() < 0 or y.min() > h:
                 continue
             ctx.move_to(x[0], y[0])
             for i in range(1, len(x)):
