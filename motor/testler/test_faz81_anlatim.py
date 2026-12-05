@@ -22,7 +22,9 @@ def _sen(n_kelime=110, harita=3):
 
 
 def test_senaryo_kapisi_gecerli():
-    assert u.senaryo_denetle(_sen(), ARA, "shorts") == []
+    s = _sen(harita=4)
+    s["sahneler"][0]["tur"] = "kanca"
+    assert u.senaryo_denetle(s, ARA, "shorts") == []
 
 
 def test_sayili_cumle_kart_istemeli_ve_bilinmeyen_kart_yakalanir():
@@ -50,7 +52,8 @@ def test_kaynaksiz_cumleler_atilir_uydurma_yayinlanmaz():
 
 def test_onarim_turu_gemini_ikinci_yanitini_kullanir():
     kotu = {"sahneler": [{"tur": "harita", "anlatim": [{"metin": "1516", "kartlar": []}]}]}
-    iyi = _sen()
+    iyi = _sen(harita=4)
+    iyi["sahneler"][0]["tur"] = "kanca"
 
     class G:
         n = 0
@@ -115,11 +118,63 @@ def test_is_akislari_bagli():
     import yaml
     t = yaml.safe_load((KOK / "yayin_takvimi.yaml").read_text())
     assert t["otomatik"]["gorsel_motoru"] == "anlatim" and t["otomatik"]["acik"] is False
-    req = (KOK / "requirements.txt").read_text().split()
+    req = (KOK / "requirements-anlatim.txt").read_text().split()
     assert {"pycairo", "shapely", "cairosvg"} <= set(req)
+    assert "pycairo" not in (KOK / "requirements.txt").read_text().split()   # diğer iş akışları cairo derlemez
+    assert "requirements-anlatim.txt" in au
 
 
 def test_atif_aciklamaya_eklenir():
     src = (KOK / "motor/studyo/youtube_yukle.py").read_text()
     assert 'senaryo.get("atif")' in src
     assert "GPL-3.0" in __import__("motor.anlatim.cografya", fromlist=["ATIF"]).ATIF
+
+
+def test_kanca_ilk_sahne_zorunlu_ve_tek():
+    s = _sen()
+    h = u.senaryo_denetle(s, ARA, "shorts")
+    assert any("ilk sahnesi 'kanca'" in x for x in h)
+    s["sahneler"][0]["tur"] = "kanca"
+    s["sahneler"][2]["tur"] = "kanca"
+    h = u.senaryo_denetle(s, ARA, "shorts")
+    assert any("yalnız ilk sahne" in x for x in h)
+
+
+def test_gorsel_onceligi_kanca_sonra_madalyon_ve_sinir(tmp_path):
+    from PIL import Image
+    import io
+    buf = io.BytesIO()
+    Image.new("RGB", (64, 64), (120, 80, 40)).save(buf, "PNG")
+
+    class U:
+        istekler = []
+
+        def uret(self, istem, oran):
+            U.istekler.append(oran)
+            return {"veri": buf.getvalue()}
+    sen = {"_dikey": True, "sahneler": [
+        {"tur": "kanca", "gorsel_istemi": "a", "anlatim": []},
+        {"tur": "gorsel", "gorsel_istemi": "c", "anlatim": [{"metin": "x"}]},
+        {"tur": "harita", "madalyonlar": [{"yer": "Kahire", "gorsel_istemi": "b"}], "anlatim": []}]}
+    notlar = u.gorselleri_uret(sen, "konu", tmp_path, 2, uretici=U())
+    assert U.istekler == ["9:16", "1:1"]                       # kanca → madalyon; sınır 2
+    assert sen["sahneler"][0]["dosya"] and sen["sahneler"][2]["madalyonlar"][0]["dosya"]
+    assert sen["sahneler"][1]["tur"] == "kart"                 # resmi yok, önceki harita yok → kart
+    assert any("sınır" in n for n in notlar)
+
+
+def test_kanca_ve_madalyonlu_harita_cizilir(tmp_path):
+    cairo = pytest.importorskip("cairo")
+    from PIL import Image
+    from motor.anlatim import sahneler as sh
+    r = tmp_path / "r.png"
+    Image.new("RGB", (300, 500), (150, 90, 40)).save(r)
+    for sp in ({"tur": "kanca", "dosya": str(r), "vurgu_metni": "1 yılda yok oldu"},
+               {"tur": "kanca", "vurgu_metni": "resimsiz"}):
+        k = sh.sahne(sp, 270, 480, 2.0)
+        for t in (0.0, 0.1, 0.5, 1.9):
+            k.ciz(cairo.Context(cairo.ImageSurface(cairo.FORMAT_ARGB32, 270, 480)), t)
+    hs = sh.Harita.__new__(sh.Harita)
+    hs.u, hs.w, hs.h, hs.dikey = 0.25, 270, 480, True
+    cx, cy = hs._madalyon_yeri(135, 300, 75, [])
+    assert 0 < cx < 270 and 330 * 0.25 < cy < 480 * 0.67

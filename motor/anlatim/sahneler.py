@@ -13,6 +13,7 @@ Ortak katmanlar: bölüm başlığı (no + başlık), yıl damgası, kanal imzas
 from __future__ import annotations
 
 import math
+import os
 import random
 
 import cairo
@@ -134,6 +135,16 @@ class Harita(Sahne):
             pos = cg.sehir_konumu(yer) if isinstance(yer, str) else tuple(yer)
             self.isaretler.append({"ikon": m.get("ikon") or "bayrak", "konum": pos, "etiket": m.get("etiket"),
                                    "renk": z.hex_renk(m["renk"]) if m.get("renk") else z.RENK["vurgu"]})
+        # Faz-81b: haritada yuvarlak dönem resmi madalyonları (yere iğneli; dosyası olmayan atlanır, uretim raporlar)
+        self.madalyonlar = []
+        for m in s.get("madalyonlar") or []:
+            if not m.get("dosya") or not os.path.exists(m["dosya"]):
+                continue
+            yer = m.get("konum") or m.get("yer")
+            pos = cg.sehir_konumu(yer) if isinstance(yer, str) else tuple(yer)
+            self.madalyonlar.append({"konum": pos, "etiket": m.get("etiket"),
+                                     "yuzey": _yuvarlak_resim(m["dosya"], int((300 if self.dikey else 250) * self.u)),
+                                     "renk": z.hex_renk(m["renk"]) if m.get("renk") else z.RENK["vurgu"]})
         self.serpistir = None
         sp = s.get("serpistir")
         if sp and sp.get("devlet"):
@@ -428,9 +439,77 @@ class Harita(Sahne):
                 self._etiket(ctx, m["etiket"], x, y + 42 * u, z.kis(a), kutu=True)
         ctx.set_source_surface(self.vinyet, 0, 0)
         ctx.paint()
+        self._madalyonlar(ctx, t, iz)
         if self.sayac:
             self._sayac(ctx, t)
         self.ust_katman(ctx, t)
+
+    def _madalyon_yeri(self, x, y, cap, dolu):
+        """Madalyon merkezi: iğne noktasından uzağa, güvenli alanda ve diğer madalyonlarla çakışmayan ilk aday."""
+        u, w, h = self.u, self.w, self.h
+        ust = (330 if self.dikey else 150) * u
+        alt = h - ((0.33 * h) if self.dikey else 150 * u)
+        r = cap / 2 + 14 * u
+        d = cap * 0.95
+        adaylar = [(-0.7, -1), (0.7, -1), (-1, 0.2), (1, 0.2), (-0.7, 1), (0.7, 1), (0, -1.2), (0, 1.2)]
+        # ekran merkezine doğru olan adaylar önce (madalyon kenarda kesilmesin)
+        adaylar.sort(key=lambda v: -(v[0] * (w / 2 - x) + v[1] * (h / 2 - y)))
+        for vx, vy in adaylar:
+            cx, cy = x + vx * d, y + vy * d
+            if r <= cx <= w - r and ust + r <= cy <= alt - r and all(math.hypot(cx - a, cy - b) > 2 * r for a, b in dolu):
+                return cx, cy
+        return min(max(x, r), w - r), min(max(y - d, ust + r), alt - r)
+
+    def _madalyonlar(self, ctx, t, iz):
+        if not self.madalyonlar:
+            return
+        u = self.u
+        n = len(self.madalyonlar)
+        aralik_ = max(1.2, (self.sure - 1.5) / n)
+        dolu = []
+        for i, m in enumerate(self.madalyonlar):
+            bas = 0.7 + i * aralik_
+            a = z.zipla(z.aralik(t, bas, 0.55))
+            if a <= 0:
+                continue
+            x, y = iz.p(*m["konum"])
+            cap = m["yuzey"].get_width()
+            cx, cy = self._madalyon_yeri(x, y, cap * 1.0, dolu)
+            dolu.append((cx, cy))
+            # iğne çizgisi + nokta
+            k = z.cikis(z.aralik(t, bas, 0.4))
+            ctx.save()
+            ctx.set_line_width(4 * u)
+            ctx.set_source_rgba(1, 1, 1, 0.95)
+            ctx.move_to(x, y)
+            ctx.line_to(x + (cx - x) * k, y + (cy - y) * k)
+            ctx.stroke()
+            ctx.arc(x, y, 9 * u, 0, 2 * math.pi)
+            ctx.set_source_rgb(1, 1, 1)
+            ctx.fill()
+            ctx.arc(x, y, 5.5 * u, 0, 2 * math.pi)
+            ctx.set_source_rgb(*m["renk"])
+            ctx.fill()
+            ctx.restore()
+            # gölge + renkli halka + beyaz halka + içte yavaş yakınlaşan resim
+            r = cap / 2 * a
+            ctx.save()
+            ctx.arc(cx + 6 * u, cy + 10 * u, r + 14 * u, 0, 2 * math.pi)
+            ctx.set_source_rgba(0, 0, 0, 0.35)
+            ctx.fill()
+            ctx.arc(cx, cy, r + 14 * u, 0, 2 * math.pi)
+            ctx.set_source_rgb(*m["renk"])
+            ctx.fill()
+            ctx.arc(cx, cy, r + 7 * u, 0, 2 * math.pi)
+            ctx.set_source_rgb(1, 0.98, 0.94)
+            ctx.fill()
+            ctx.arc(cx, cy, r, 0, 2 * math.pi)
+            ctx.clip()
+            yak = 1.0 + 0.10 * z.kis((t - bas) / max(1.0, self.sure - bas))
+            z.yuzey_ciz(ctx, m["yuzey"], cx, cy, 1.0, a * yak)
+            ctx.restore()
+            if m.get("etiket"):
+                self._etiket(ctx, m["etiket"], cx, cy + r + 40 * u, z.kis(a), kutu=True)
 
     @staticmethod
     def _cizgi(ctx, pts):
@@ -745,6 +824,62 @@ class Gorsel(Sahne):
         self.ust_katman(ctx, t)
 
 
+def _yuvarlak_resim(yol: str, cap: int) -> cairo.ImageSurface:
+    """Kare merkez kırpma → çap boyutunda yüzey (kırpma çizimde daire ile yapılır)."""
+    from PIL import Image
+    img = Image.open(yol).convert("RGB")
+    k = min(img.width, img.height)
+    img = img.crop(((img.width - k) // 2, (img.height - k) // 2, (img.width + k) // 2, (img.height + k) // 2))
+    return z.pil_yuzey(img.resize((cap, cap), Image.LANCZOS))
+
+
+class Kanca(Gorsel):
+    """Açılış kancası (ilk 1-3 sn): sert yakınlaşma, beyaz flaş, hafif sarsıntı ve ekrana çarpan büyük vurgu metni.
+    Görsel yoksa (üretilemediyse) koyu kâğıt zemin üstünde yalnız metin."""
+
+    def __init__(self, spec, w, h, sure):
+        if spec.get("dosya") and os.path.exists(spec["dosya"]):
+            super().__init__(spec, w, h, sure)
+        else:
+            Sahne.__init__(self, spec, w, h, sure)
+            self.img = None
+            self.doku = z.kagit_dokusu(w, h, 5)
+            self.vinyet = z.vinyet(w, h, 0.75)
+
+    def ciz(self, ctx, t):
+        w, h, u = self.w, self.h, self.u
+        ctx.save()
+        if t < 0.45:   # sarsıntı
+            ctx.translate(math.sin(t * 90) * 9 * u * (1 - t / 0.45), math.cos(t * 70) * 7 * u * (1 - t / 0.45))
+        if self.img is not None:
+            vurus = z.cikis(z.aralik(t, 0, 0.6))
+            s = 1.30 - 0.22 * vurus + 0.05 * z.kis(t / self.sure)
+            ctx.set_source_rgb(0, 0, 0)
+            ctx.paint()
+            z.yuzey_ciz(ctx, self.img, w / 2, h / 2, 1.0, s)
+            ctx.set_source_rgba(0.05, 0.03, 0.02, 0.30)
+            ctx.paint()
+        else:
+            ctx.set_source_rgb(0.13, 0.10, 0.08)
+            ctx.paint()
+            ctx.set_source_surface(self.doku, 0, 0)
+            ctx.paint_with_alpha(0.15)
+        ctx.set_source_surface(self.vinyet, 0, 0)
+        ctx.paint()
+        ctx.restore()
+        metin = self.s.get("vurgu_metni") or ""
+        if metin:
+            a = z.zipla(z.aralik(t, 0.25, 0.45))
+            ys = z.yazi(z.buyuk(metin), int((96 if self.dikey else 84) * u), "kalin", (1, 0.86, 0.25),
+                        kontur=int(7 * u), kontur_renk=(0.08, 0.05, 0.02), golge=int(10 * u), en_genis=int(w * 0.86))
+            z.yuzey_ciz(ctx, ys, w / 2, h * (0.40 if self.dikey else 0.5), z.kis(a * 1.5), 0.6 + 0.4 * a)
+        flas = 1 - z.aralik(t, 0, 0.18)
+        if flas > 0:
+            ctx.set_source_rgba(1, 1, 1, 0.85 * flas)
+            ctx.paint()
+        self.ust_katman(ctx, t)
+
+
 # ====================================================================== ALINTI
 
 class Alinti(Sahne):
@@ -778,7 +913,7 @@ class Alinti(Sahne):
 
 
 TURLER = {"harita": Harita, "kart": Kart, "zaman": Zaman, "karsilastirma": Karsilastirma, "gorsel": Gorsel,
-          "alinti": Alinti}
+          "alinti": Alinti, "kanca": Kanca}
 
 
 def sahne(spec: dict, w: int, h: int, sure: float) -> Sahne:

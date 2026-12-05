@@ -28,12 +28,12 @@ import numpy as np
 import soundfile as sf
 
 KOK = Path(__file__).resolve().parents[2]
-BICIM = {"shorts": {"w": 1080, "h": 1920, "hedef_sn": (40, 58), "kelime": (95, 135), "sahne": (5, 9), "ai_gorsel": 2},
-         "uzun": {"w": 1920, "h": 1080, "hedef_sn": (840, 1260), "kelime": (2000, 2900), "sahne": (40, 90), "ai_gorsel": 8}}
+BICIM = {"shorts": {"w": 1080, "h": 1920, "hedef_sn": (40, 58), "kelime": (95, 135), "sahne": (5, 9), "ai_gorsel": 4},
+         "uzun": {"w": 1920, "h": 1080, "hedef_sn": (840, 1260), "kelime": (2000, 2900), "sahne": (40, 90), "ai_gorsel": 12}}
 FPS = 30
 CUMLE_ARASI = 0.28
 IKON_ATIF = "Simge yazarları: Lorc, Delapouite ve diğerleri. Yazı tipleri: Cardo, Poppins (OFL)."
-SAHNE_TURLERI = ("harita", "kart", "zaman", "karsilastirma", "gorsel", "alinti")
+SAHNE_TURLERI = ("kanca", "harita", "kart", "zaman", "karsilastirma", "gorsel", "alinti")
 
 
 def log(m: str) -> None:
@@ -49,6 +49,9 @@ class AnlatimHatasi(Exception):
 # ====================================================================== senaryo
 
 SAHNE_KILAVUZU = """SAHNE TÜRLERİ (görsel çeşitlilik ZORUNLU; aynı tür arka arkaya en çok 2 kez):
+- "kanca": videonun AÇILIŞI (yalnız ilk sahne). Tam ekran çarpıcı dönem resmi + ekrana çarpan 2-5 kelimelik
+  "vurgu_metni" (ör. "1 YILDA YOK OLDU"). Alanlar: "gorsel_istemi" (İNGİLİZCE, sinematik, dramatik, tek güçlü odak:
+  bir yüz, bir an, bir çatışma), "vurgu_metni". Anlatımı yalnız kanca cümlesi (1 cümle, en çok 14 kelime).
 - "harita": gerçek coğrafya. Alanlar: "yil" (sınırların yılı), "kamera": {"merkez": [boylam, enlem], "genislik_km": 300-6000},
   isteğe bağlı "kamera_son" (yavaş yakınlaşma/kayma hedefi), "devletler": [{"ad": "Osmanlı", "rakip": false,
   "yayilma_merkezi": "İstanbul"}] (Türkçe yaygın adlar: Osmanlı, Bizans, Safevi, Memlük, Akkoyunlu, Venedik, Habsburg,
@@ -57,7 +60,9 @@ SAHNE_KILAVUZU = """SAHNE TÜRLERİ (görsel çeşitlilik ZORUNLU; aynı tür ar
   "rotalar": [{"yol": ["İstanbul", "Halep", "Kahire"], "ikon": "ordu|kervan|gemi|atli|deve", "etiket": "kısa",
   "tur": "rota|ok"}] ("ok" = saldırı/hamle oku), "isaretler": [{"ikon": "savas|kale|tac|altin|gemi|defter|bayrak",
   "yer": "Mercidabık", "etiket": "Mercidabık 1516"}], "serpistir": {"devlet": "Osmanlı", "adet": 60, "ikon": null}
-  (ülke geneline yayılmış şeyler: köyler, kaleler), "sayac": {"deger": "400.000 altın", "etiket": "yıllık", "ikon": "altin"}.
+  (ülke geneline yayılmış şeyler: köyler, kaleler), "sayac": {"deger": "400.000 altın", "etiket": "yıllık", "ikon": "altin"},
+  "madalyonlar": [{"yer": "Kahire", "gorsel_istemi": "İNGİLİZCE sahne/portre tarifi", "etiket": "Kahire, 1517"}]
+  (haritada o yere iğneli YUVARLAK dönem resmi: kişi, kale, ordu, şehir. Sahne başına en çok 2; anlatılan yerde olmalı).
 - "kart": kurum/sistem anlatımı. "kart_basligi", "ogeler": [{"ikon": "...", "etiket": "Buğday"}] (2-6 öğe).
 - "zaman": zaman çizelgesi. "olaylar": [{"yil": 1514, "etiket": "Çaldıran", "ikon": "savas"}] (3-6 olay).
 - "karsilastirma": sayı karşılaştırması. "ogeler": [{"etiket": "Osmanlı", "deger": 60000, "ikon": "asker"}] (yalnız
@@ -70,6 +75,16 @@ asker, altin, para, hazine, vergi, defter, ferman, harita, bugday, koyun, kovan,
 Her sahneye isteğe bağlı "baslik": {"no": "1", "metin": "Defter"} (bölüm/aşama başlığı) ve "yil_damgasi": 1516."""
 
 
+KANCA_KURALLARI = """İZLEYİCİYİ TUTMA TEKNİKLERİ (zorunlu):
+- İlk 2 saniye: "kanca" sahnesi. Kanca cümlesi ya şaşırtıcı bir sonuç ("Bir yıl içinde 250 yıllık bir devlet yok oldu"),
+  ya bir çelişki ("Sayıca az olan ordu, üç kat büyüğünü nasıl yendi?"), ya da doğrudan bir soru olmalı. Selamlama,
+  "bu videoda" gibi girişler YASAK.
+- Açık döngü: ilk 10 saniyede bir soru bırak, cevabını sona sakla ("ama asıl şaşırtıcı olan sonradan geldi").
+- Her 3-6 saniyede görsel değişim: yeni sahne, haritada yeni hareket ya da madalyon. Uzun sahne yok.
+- Somutluk: yuvarlak rakamlar, kişi adları, yer adları (yalnız kartlardaki bilgiler).
+- Kapanış: döngüyü kapatan çarpıcı tek cümle; Shorts'ta başa dönmeye çağıran (izleyici tekrar izlesin)."""
+
+
 def senaryo_istemi(konu: str, ara: dict, bicim: str, bolum: dict | None = None, taslak: list | None = None) -> str:
     b = BICIM[bicim]
     kartlar = "\n".join(f"{k['id']} [{k['guven']}]: {k['iddia']}" for k in ara["kartlar"])
@@ -77,12 +92,14 @@ def senaryo_istemi(konu: str, ara: dict, bicim: str, bolum: dict | None = None, 
         uzunluk = (f"Toplam {b['kelime'][0]}-{b['kelime'][1]} kelime (≈{b['hedef_sn'][0]}-{b['hedef_sn'][1]} sn), "
                    f"{b['sahne'][0]}-{b['sahne'][1]} sahne, sahne başına 1-3 kısa cümle (cümle en çok 16 kelime). "
                    "İLK cümle merak uyandıran güçlü bir kanca (soru ya da şaşırtıcı bilgi), SON cümle akılda kalan bir "
-                   f"kapanış. En çok {b['ai_gorsel']} 'gorsel' sahnesi; en az 3 'harita' sahnesi.")
+                   f"kapanış. İlk sahne 'kanca'. Kanca + madalyon + 'gorsel' toplamı en çok {b['ai_gorsel']} resim; en az 3 'harita' "
+                   "sahnesi; en az 1 madalyon.")
         kapsam = ""
     else:
         uzunluk = (f"BU BÖLÜM: {bolum['kelime']} kelime civarı, 7-14 sahne, sahne başına 1-5 cümle (cümle en çok 24 "
-                   "kelime). Bölümün ilk sahnesinde 'baslik' {\"no\": bölüm no, \"metin\": bölüm adı} olsun. En çok 1-2 "
-                   "'gorsel' sahnesi; harita sahneleri çoğunlukta.")
+                   "kelime). Bölümün ilk sahnesinde 'baslik' {\"no\": bölüm no, \"metin\": bölüm adı} olsun (1. bölümde ilk "
+                   "sahne 'kanca', başlık ikinci sahnede). Bölümde en çok 2 resim (madalyon ya da 'gorsel'); harita "
+                   "sahneleri çoğunlukta.")
         kapsam = (f"\nBÖLÜM {bolum['no']}/{bolum['toplam']}: {bolum['ad']} — {bolum['ozet']}\n"
                   f"Önceki bölümler (tekrar etme): {'; '.join(taslak or []) or '-'}\n")
     return f"""Sen Türkçe bir tarih anlatımı kanalının (MİNİ DÜNYA) yazar-yönetmenisin. Konu: {konu}.
@@ -95,6 +112,8 @@ KURALLAR:
 - Anlatım sade, canlı, Türkçe; sayıları rakamla yazma eğilimindeysen okunuşu doğal olacak biçimde yaz.
 - Görsel her cümlede bir şey anlatmalı: haritada hareket (rota/ok/yayılma), kartta simgeler, zaman çizelgesinde yıllar.
 {SAHNE_KILAVUZU}
+
+{KANCA_KURALLARI if (bicim == "shorts" or (bolum or {}).get("no") == "1") else "Bu bölümün ilk cümlesi de bölümü merak ettiren kısa bir kanca olsun."}
 
 ARAŞTIRMA KARTLARI:
 {kartlar}
@@ -124,10 +143,14 @@ def senaryo_denetle(sen: dict, ara: dict, bicim: str, bolum_mu: bool = False) ->
         return ["sahneler yok"]
     kelime = 0
     onceki, ust_uste = None, 0
+    if bicim == "shorts" and not bolum_mu and sahneler[0].get("tur") != "kanca":
+        h.append("Shorts ilk sahnesi 'kanca' olmalı (çarpıcı resim + vurgu metni)")
     for i, s in enumerate(sahneler, 1):
         tur = s.get("tur")
         if tur not in SAHNE_TURLERI:
             h.append(f"sahne {i}: tür '{tur}' geçersiz")
+        if tur == "kanca" and i > 1:
+            h.append(f"sahne {i}: 'kanca' yalnız ilk sahne olabilir")
         ust_uste = ust_uste + 1 if tur == onceki else 1
         if ust_uste > 3:
             h.append(f"sahne {i}: aynı tür ({tur}) üst üste 3'ten fazla")
@@ -240,6 +263,18 @@ def sahneleri_dogrula(sen: dict, w: int, h: int) -> list[str]:
                 except (cg.CografyaHatasi, KeyError, TypeError, ValueError) as e:
                     atilan.append(f"sahne {i + 1} {alan}: {json.dumps(o, ensure_ascii=False)[:60]} → {e}")
             s[alan] = iyi
+        iyi = []
+        for m in s.get("madalyonlar") or []:
+            try:
+                yer = m.get("konum") or m.get("yer")
+                if isinstance(yer, str):
+                    cg.sehir_konumu(yer)
+                elif not (isinstance(yer, (list, tuple)) and len(yer) == 2):
+                    raise cg.CografyaHatasi("madalyon yeri yok")
+                iyi.append(m)
+            except cg.CografyaHatasi as e:
+                atilan.append(f"sahne {i + 1} madalyon: {m.get('yer')} → {e}")
+        s["madalyonlar"] = iyi[:2]
         sp = s.get("serpistir")
         if sp and not any(cg.sade(str(d.get("ad") if isinstance(d, dict) else d)) == cg.sade(str(sp.get("devlet")))
                           for d in s.get("devletler") or []):
@@ -247,44 +282,58 @@ def sahneleri_dogrula(sen: dict, w: int, h: int) -> list[str]:
     return atilan
 
 
-def gorselleri_uret(sen: dict, konu: str, cikti: Path, en_cok: int) -> list[str]:
-    """'gorsel' sahneleri için Gemini görseli; olmazsa sahne bir önceki harita sahnesine döner (raporlanır)."""
-    from motor.varlik import ai_gorsel
+STIL = ("Cinematic historical painting, dramatic natural light, rich detail, accurate period clothing, armor and "
+        "architecture, strong single focal point, no text, no letters, no watermark, no modern objects.")
+
+
+def gorselleri_uret(sen: dict, konu: str, cikti: Path, en_cok: int, uretici=None) -> list[str]:
+    """Dönem resimleri (Gemini görsel). Öncelik: kanca → madalyonlar → tam ekran 'gorsel'. Bütçe: en_cok resim.
+    Olmazsa: kanca metinle sürer, madalyon düşer, 'gorsel' sahnesi önceki haritayla sürer (hepsi raporlanır)."""
     notlar = []
-    anahtar = os.environ.get("GEMINI_API_KEY")
-    uretici = None
-    if anahtar:
+    if uretici is None and os.environ.get("GEMINI_API_KEY"):
         try:
-            uretici = ai_gorsel.Uretici(anahtar)
+            from motor.varlik import ai_gorsel
+            uretici = ai_gorsel.Uretici(os.environ["GEMINI_API_KEY"])
         except Exception as e:   # noqa: BLE001
             notlar.append(f"görsel üretici açılamadı: {e}")
+    dikey = sen.get("_dikey", True)
+    tam = "9:16" if dikey else "16:9"
+    isler = []   # (öncelik, hedef sözlük, dosya, oran, etiket)
+    for i, s in enumerate(sen["sahneler"]):
+        if s.get("tur") == "kanca":
+            isler.append((0, s, cikti / f"kanca_{i:03d}.png", tam, f"sahne {i + 1} kanca"))
+        for j, m in enumerate(s.get("madalyonlar") or [] if s.get("tur") == "harita" else []):
+            isler.append((1, m, cikti / f"madalyon_{i:03d}_{j}.png", "1:1", f"sahne {i + 1} madalyon {j + 1}"))
+        if s.get("tur") == "gorsel":
+            isler.append((2, s, cikti / f"gorsel_{i:03d}.png", tam, f"sahne {i + 1} görsel"))
     sayac = 0
-    onceki_harita = None
-    oran = "9:16" if sen.get("_dikey", True) else "16:9"
+    for _, hedef, dosya, oran, ad in sorted(isler, key=lambda x: x[0]):
+        if dosya.exists():
+            hedef["dosya"] = str(dosya)
+            continue
+        if not uretici or not hedef.get("gorsel_istemi"):
+            notlar.append(f"{ad}: resim yok ({'üretici yok' if not uretici else 'istem yok'})")
+            continue
+        if sayac >= en_cok:
+            notlar.append(f"{ad}: resim sınırı ({en_cok}) doldu")
+            continue
+        try:
+            r = uretici.uret(f"{hedef['gorsel_istemi']}. {STIL}", oran)
+            dosya.write_bytes(r["veri"])
+            hedef["dosya"] = str(dosya)
+            sayac += 1
+        except Exception as e:   # noqa: BLE001
+            notlar.append(f"{ad} üretilemedi: {type(e).__name__}: {str(e)[:100]}")
+    # resmi olmayan tam ekran 'gorsel' sahneleri → önceki harita (ya da kart)
+    onceki = None
     for i, s in enumerate(sen["sahneler"]):
         if s.get("tur") == "harita":
-            onceki_harita = {k: v for k, v in s.items() if k != "anlatim"}
-        if s.get("tur") != "gorsel":
-            continue
-        dosya = cikti / f"gorsel_{i:03d}.png"
-        if dosya.exists():
-            s["dosya"] = str(dosya)
-            continue
-        if uretici and sayac < en_cok and s.get("gorsel_istemi"):
-            istem = (f"{s['gorsel_istemi']}. Cinematic historical painting, dramatic natural light, rich detail, "
-                     f"accurate period clothing and armor, no text, no letters, no watermark, no modern objects.")
-            try:
-                r = uretici.uret(istem, oran)
-                dosya.write_bytes(r["veri"])
-                s["dosya"] = str(dosya)
-                sayac += 1
-                continue
-            except Exception as e:   # noqa: BLE001
-                notlar.append(f"sahne {i + 1} görseli üretilemedi: {type(e).__name__}: {str(e)[:100]}")
-        yedek = dict(onceki_harita or {"tur": "kart", "kart_basligi": konu, "ogeler": [{"ikon": "harita", "etiket": konu}]})
-        yedek["anlatim"] = s["anlatim"]
-        sen["sahneler"][i] = yedek
-        notlar.append(f"sahne {i + 1}: dönem görseli yok → {yedek['tur']} sahnesiyle sürdü")
+            onceki = {k: v for k, v in s.items() if k not in ("anlatim", "madalyonlar")}
+        if s.get("tur") == "gorsel" and not s.get("dosya"):
+            yedek = dict(onceki or {"tur": "kart", "kart_basligi": konu, "ogeler": [{"ikon": "harita", "etiket": konu}]})
+            yedek["anlatim"] = s["anlatim"]
+            sen["sahneler"][i] = yedek
+            notlar.append(f"sahne {i + 1}: dönem görseli yok → {yedek['tur']} sahnesiyle sürdü")
     return notlar
 
 
