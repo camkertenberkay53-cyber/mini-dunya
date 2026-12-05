@@ -95,3 +95,29 @@ def test_is_akisi_issue_yetkisi():
     w = yaml.safe_load((KOK / ".github/workflows/otonom_yayin.yml").read_text())
     assert w["permissions"]["issues"] == "write"
     assert "motor.studyo.saglik" in json.dumps(w, ensure_ascii=False)
+
+
+def test_bolum_kisa_kalirsa_kapi_uyarir():
+    sen = {"sahneler": [{"tur": "harita", "anlatim": [{"metin": "a b c d e", "kartlar": []}]}]}
+    h = uretim.senaryo_denetle(sen, {"kartlar": []}, "uzun", bolum_mu=True, hedef_kelime=300)
+    assert any("bölüm kısa" in x for x in h)
+
+
+def test_bilinmeyen_yer_gemini_ile_konumlanir(tmp_path):
+    import json as js
+
+    class G:
+        def tamamla(self, istem, adim, baglam):
+            assert "Uydurmakale" in istem
+            return js.dumps({"Uydurmakale": [31.5, 39.4], "Ay": [500, 10]})
+    sen = {"sahneler": [{"tur": "harita", "rotalar": [{"yol": ["Bursa", "Uydurmakale"]}],
+                         "isaretler": [{"yer": "Ay"}], "anlatim": []}]}
+    b = uretim.konumlari_tamamla(sen, G(), tmp_path / "k.json")
+    assert b == {"Uydurmakale": [31.5, 39.4]}          # sınır dışı yanıt atılır
+    from motor.anlatim import cografya as cg
+    assert cg.sehir_konumu("Uydurmakale") == (31.5, 39.4)
+
+
+def test_yatay_harita_en_az_genislik():
+    from motor.anlatim import sahneler as sh
+    assert sh.ENKUCUK_KM_YATAY > sh.ENKUCUK_KM

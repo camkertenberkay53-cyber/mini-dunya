@@ -72,6 +72,10 @@ class Sahne:
 
 # ====================================================================== HARİTA
 
+ENKUCUK_KM = 900          # dikey (Shorts) kamera en az genişlik
+ENKUCUK_KM_YATAY = 1500   # yatay (uzun): aynı yükseklik için daha geniş alan
+
+
 class Harita(Sahne):
     def __init__(self, spec, w, h, sure):
         super().__init__(spec, w, h, sure)
@@ -79,17 +83,22 @@ class Harita(Sahne):
         s = spec
         k0 = s.get("kamera") or {}
         merkez = k0.get("merkez") or self._merkez_tahmini()
-        self.k_bas = {"merkez": merkez, "genislik_km": float(k0.get("genislik_km") or 1600)}
+        # Faz-83: tarihî sınır verisi kaba; çok yakın kamerada köşeli görünür → en az ENKUCUK_KM genişlik
+        enk = ENKUCUK_KM if self.dikey else ENKUCUK_KM_YATAY
+        self.k_bas = {"merkez": merkez, "genislik_km": max(enk, float(k0.get("genislik_km") or 1600))}
         k1 = s.get("kamera_son") or {}
         self.k_son = {"merkez": k1.get("merkez") or merkez,
-                      "genislik_km": float(k1.get("genislik_km") or self.k_bas["genislik_km"] * 0.92)}
+                      "genislik_km": max(enk * 0.92,
+                                         float(k1.get("genislik_km") or self.k_bas["genislik_km"] * 0.92))}
         # görünen alanların birleşimi (+pay) → veri kırpma
         a = cg.Izdusum(self.k_bas["merkez"], self.k_bas["genislik_km"], w, h).sinir(0.6)
         b = cg.Izdusum(self.k_son["merkez"], self.k_son["genislik_km"], w, h).sinir(0.6)
         kutu = box(min(a[0], b[0]), min(a[1], b[1]), max(a[2], b[2]), max(a[3], b[3]))
         tol = min(self.k_bas["genislik_km"], self.k_son["genislik_km"]) / 111.32 / w * 1.5
-        self.kara = self._diziler([shape(f["geometry"]).buffer(0).intersection(kutu)
-                                   for f in cg.ne("ne_50m_land")["features"]], tol, kutu)
+        kara_geo = [shape(f["geometry"]).buffer(0).intersection(kutu) for f in cg.ne("ne_50m_land")["features"]]
+        self.kara = self._diziler(kara_geo, tol, kutu)
+        from shapely.ops import unary_union
+        kara_birlesik = unary_union([g for g in kara_geo if not g.is_empty]).buffer(0.02)
         self.gol = self._diziler([shape(f["geometry"]).buffer(0).intersection(kutu)
                                   for f in cg.ne("ne_50m_lakes")["features"]], tol, kutu)
         self.nehir = []
@@ -108,7 +117,7 @@ class Harita(Sahne):
             d = d if isinstance(d, dict) else {"ad": ad}
             geo, kaynak_ad, _p, kullanilan = cg.devlet_bul(ad, int(d.get("yil") or yil))
             renk = z.hex_renk(d["renk"]) if d.get("renk") else z.ADLI_RENK.get(cg.sade(ad), z.DEVLET_RENKLERI[i % 8])
-            gk = geo.intersection(kutu)
+            gk = geo.intersection(kutu).intersection(kara_birlesik)   # Faz-83: sınırlar kıyıyı izlesin (denize taşmaz)
             merk = d.get("yayilma_merkezi")
             if merk:
                 merk = cg.sehir_konumu(merk) if isinstance(merk, str) else tuple(merk)
@@ -295,7 +304,7 @@ class Harita(Sahne):
                 c.stroke()
                 c.restore()
             else:
-                c.set_source_rgba(*d["renk"], 0.86)
+                c.set_source_rgba(*d["renk"], 0.74)   # Faz-83: biraz saydam — kara dokusu ve nehirler görünsün
                 c.fill_preserve()
             c.set_source_rgba(*z.koyu(d["renk"], 0.55), 0.95)
             c.set_line_width(2.4 * u)

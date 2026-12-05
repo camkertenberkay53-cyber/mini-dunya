@@ -105,7 +105,7 @@ def senaryo_istemi(konu: str, ara: dict, bicim: str, bolum: dict | None = None, 
                    f"Kanca + 'gorsel' + madalyon toplamı en çok {b['ai_gorsel']} resim.")
         kapsam = ""
     else:
-        uzunluk = (f"BU BÖLÜM: {bolum['kelime']} kelime civarı, 7-14 sahne, sahne başına 1-5 cümle (cümle en çok 24 "
+        uzunluk = (f"BU BÖLÜM: EN AZ {bolum['kelime']} kelime, 9-16 sahne, sahne başına 1-5 cümle (cümle en çok 24 "
                    "kelime). Bölümün ilk sahnesinde 'baslik' {\"no\": bölüm no, \"metin\": bölüm adı} olsun (1. bölümde ilk "
                    "sahne 'kanca', başlık ikinci sahnede). Bölümün yarısı 'gorsel' (dönem resmi), yarısı 'harita'; "
                    "dönüşümlü. Bölümde en çok 6 resim ('gorsel' + madalyon); bir resim sahnesi 2-3 cümle taşıyabilir.")
@@ -147,7 +147,7 @@ SAYI = re.compile(r"\d")
 YAZIYLA_YIL = re.compile(r"\bbin (dokuz|sekiz|yedi|altı|beş|dört|üç|iki)? ?yüz\b|\bbin \w+ yüz", re.I)
 
 
-def senaryo_denetle(sen: dict, ara: dict, bicim: str, bolum_mu: bool = False) -> list[str]:
+def senaryo_denetle(sen: dict, ara: dict, bicim: str, bolum_mu: bool = False, hedef_kelime: int | None = None) -> list[str]:
     h = []
     kimlikler = {k["id"] for k in ara["kartlar"]}
     sahneler = sen.get("sahneler")
@@ -185,6 +185,9 @@ def senaryo_denetle(sen: dict, ara: dict, bicim: str, bolum_mu: bool = False) ->
                 h.append(f"sahne {i}: yıl/sayı yazıyla yazılmış, rakam kullan: '{m[:60]}'")
             if SAYI.search(m) and not kk:
                 h.append(f"sahne {i}: sayı/yıl içeren cümle kaynak kartı göstermiyor: '{m[:60]}'")
+    if hedef_kelime and kelime < 0.8 * hedef_kelime:   # Faz-83: uzun bölümler kısa kalıyordu (10 dk video)
+        h.append(f"bölüm kısa: {kelime} kelime; en az {int(0.8 * hedef_kelime)} kelime yaz (daha çok sahne, ayrıntı, "
+                 "bağlam ve sonuç ekle)")
     if not bolum_mu:
         a, b = BICIM[bicim]["kelime"]
         if not a * 0.85 <= kelime <= b * 1.15:
@@ -226,7 +229,7 @@ def senaryo_uret(g, konu: str, ara: dict, bicim: str) -> dict:
     bolumler = plan.get("bolumler") or []
     if not 4 <= len(bolumler) <= 10:
         raise AnlatimHatasi("senaryo", f"bölüm planı {len(bolumler)} bölüm (4-10 bekleniyor)")
-    hedef = sum(BICIM["uzun"]["kelime"]) // 2
+    hedef = int(BICIM["uzun"]["kelime"][1] * 0.95)   # Faz-83: modeller hedefin altında yazıyor; üst banda yakın iste
     sen = {"baslik": plan.get("baslik") or konu, "aciklama": plan.get("aciklama") or "", "sahneler": [], "bolumler": []}
     ozetler = []
     for i, b in enumerate(bolumler, 1):
@@ -245,13 +248,13 @@ def senaryo_uret(g, konu: str, ara: dict, bicim: str) -> dict:
 def _sahneli_senaryo(g, konu, ara, bicim, bolum=None, ozetler=None) -> dict:
     istem = senaryo_istemi(konu, ara, bicim, bolum, ozetler)
     sen = _gemini_json(g, istem, "anlatim_senaryo", {"bolum": (bolum or {}).get("no")})
-    h = senaryo_denetle(sen, ara, bicim, bolum_mu=bolum is not None)
+    h = senaryo_denetle(sen, ara, bicim, bolum_mu=bolum is not None, hedef_kelime=(bolum or {}).get("kelime"))
     if h:   # bir onarım turu
         log(f"senaryo kapısı ({len(h)}): {'; '.join(h[:4])} → onarım")
         sen2 = _gemini_json(g, istem + "\n\nÖNCEKİ YANITIN SORUNLARI (hepsini düzelt, aynı JSON biçimi):\n- "
                             + "\n- ".join(h[:15]) + "\n\nÖNCEKİ YANIT:\n" + json.dumps(sen, ensure_ascii=False)[:12000],
                             "anlatim_onarim", {"bolum": (bolum or {}).get("no")})
-        h2 = senaryo_denetle(sen2, ara, bicim, bolum_mu=bolum is not None)
+        h2 = senaryo_denetle(sen2, ara, bicim, bolum_mu=bolum is not None, hedef_kelime=(bolum or {}).get("kelime"))
         if len(h2) > len(h):
             sen2, h2 = sen, h
         sen = sen2
@@ -279,6 +282,56 @@ def _kaynaksizlari_at(sen: dict, ara: dict) -> dict:
 
 
 # ====================================================================== sahne kurulumu
+
+def _yer_adlari(sen: dict) -> set[str]:
+    out = set()
+    for s in sen["sahneler"]:
+        if s.get("tur") != "harita":
+            continue
+        for c in s.get("sehirler") or []:
+            if isinstance(c, dict) and not c.get("konum"):
+                out.add(str(c.get("ad")))
+        for r in s.get("rotalar") or []:
+            out |= {x for x in r.get("yol") or [] if isinstance(x, str)}
+        for alan in ("isaretler", "madalyonlar"):
+            for m in s.get(alan) or []:
+                if isinstance(m.get("yer"), str) and not m.get("konum"):
+                    out.add(m["yer"])
+        for d in s.get("devletler") or []:
+            if isinstance(d, dict) and isinstance(d.get("yayilma_merkezi"), str):
+                out.add(d["yayilma_merkezi"])
+    return {x for x in out if x and x != "None"}
+
+
+def konumlari_tamamla(sen: dict, g, onbellek: Path) -> dict:
+    """Faz-83: bilinmeyen tarihî yer adlarını (Sivrihisar, Eflak, İnceğiz…) tek bir Gemini çağrısıyla boylam/enlemle
+    tamamlar; makul sınır dışı yanıtlar atılır. Sonuç önbelleğe yazılır ve coğrafya modülüne eklenir."""
+    from motor.anlatim import cografya as cg
+    bilinen = json.loads(onbellek.read_text()) if onbellek.exists() else {}
+    eksik = []
+    for ad in sorted(_yer_adlari(sen)):
+        if ad in bilinen:
+            continue
+        try:
+            cg.sehir_konumu(ad)
+        except cg.CografyaHatasi:
+            eksik.append(ad)
+    if eksik and g is not None:
+        try:
+            y = _gemini_json(g, "Aşağıdaki tarihî yer adlarının (şehir, kale, ova, bölge) yaklaşık konumunu ver. Bölge "
+                             "ise bölgenin ortası. Bilmiyorsan o adı yanıta koyma. Yalnız JSON: {\"Ad\": [boylam, enlem]}\n"
+                             + "\n".join(f"- {a}" for a in eksik), "anlatim_konum")
+            for ad, v in (y or {}).items():
+                if (ad in eksik and isinstance(v, (list, tuple)) and len(v) == 2
+                        and -30 <= float(v[0]) <= 150 and -10 <= float(v[1]) <= 75):
+                    bilinen[ad] = [round(float(v[0]), 3), round(float(v[1]), 3)]
+        except Exception as e:   # noqa: BLE001 — konum yoksa öğe yine atılır (uydurulmaz)
+            log(f"konum tamamlama yapılamadı: {type(e).__name__}: {str(e)[:120]}")
+    for ad, v in bilinen.items():
+        cg.SEHIRLER.setdefault(cg.sade(ad), tuple(v))
+    onbellek.write_text(json.dumps(bilinen, ensure_ascii=False, indent=1))
+    return bilinen
+
 
 def sahneleri_dogrula(sen: dict, w: int, h: int) -> list[str]:
     """Her harita sahnesini kurar; çözülemeyen öğeleri (şehir/devlet/rota) ATAR, raporlar. Dönüş: atılanlar."""
@@ -484,23 +537,40 @@ def kurgu(video: Path, ses: Path, ass: Path, cikti: Path, gom: bool) -> None:
 
 
 def kapak(sen: dict, w: int, h: int, yol: Path) -> None:
-    """Uzun video kapağı: ilk harita sahnesinin son karesi + büyük başlık."""
+    """Uzun video kapağı (1280×720). Faz-83: kanca resmi (çarpıcı dönem sahnesi) zemin; yoksa ilk tam ekran resim,
+    o da yoksa ilk harita karesi. Üstte kancanın vurgu metni (kısa, büyük, sarı), altta küçük başlık şeridi."""
     import cairo
+    from PIL import Image
     from motor.anlatim import cizim as z, sahneler as sh
-    spec = next((s for s in sen["sahneler"] if s.get("tur") == "harita"), sen["sahneler"][0])
-    spec = {k: v for k, v in spec.items() if k not in ("baslik", "sayac")}
-    s = sh.sahne(spec, 1280, 720, 4.0)
-    srf = cairo.ImageSurface(cairo.FORMAT_ARGB32, 1280, 720)
+    W, H = 1280, 720
+    srf = cairo.ImageSurface(cairo.FORMAT_ARGB32, W, H)
     c = cairo.Context(srf)
-    s.ciz(c, 3.9)
-    c.set_source_rgba(0, 0, 0, 0.35)
+    resim = next((x.get("dosya") for x in sen["sahneler"] if x.get("tur") in GORSEL_TURLERI and x.get("dosya")), None)
+    kanca = next((x for x in sen["sahneler"] if x.get("tur") == "kanca"), {})
+    if resim:
+        im = Image.open(resim).convert("RGB")
+        o = max(W / im.width, H / im.height)
+        im = im.resize((int(im.width * o) + 1, int(im.height * o) + 1), Image.LANCZOS)
+        x0, y0 = (im.width - W) // 2, int((im.height - H) * 0.3)
+        c.set_source_surface(z.pil_yuzey(im.crop((x0, y0, x0 + W, y0 + H))), 0, 0)
+        c.paint()
+    else:
+        spec = next((x for x in sen["sahneler"] if x.get("tur") == "harita"), sen["sahneler"][0])
+        sh.sahne({k: v for k, v in spec.items() if k not in ("baslik", "sayac")}, W, H, 4.0).ciz(c, 3.9)
+    g = cairo.LinearGradient(0, 0, 0, H)
+    g.add_color_stop_rgba(0, 0, 0, 0, 0.05)
+    g.add_color_stop_rgba(0.55, 0, 0, 0, 0.25)
+    g.add_color_stop_rgba(1, 0, 0, 0, 0.85)
+    c.set_source(g)
     c.paint()
-    ys = z.yazi(z.buyuk(sen.get("baslik", "")), 86, "baslik", (1, 0.97, 0.9), kontur=5, kontur_renk=(0.1, 0.05, 0.02),
-                golge=8, en_genis=1100)
-    z.yuzey_ciz(c, ys, 640, 360)
+    vurgu = kanca.get("vurgu_metni") or sen.get("baslik", "")
+    ys = z.yazi(z.buyuk(vurgu), 110, "kalin", (1, 0.86, 0.25), kontur=8, kontur_renk=(0.08, 0.05, 0.02), golge=10,
+                en_genis=1150)
+    z.yuzey_ciz(c, ys, W / 2, H * 0.62)
+    bs = z.yazi(sen.get("baslik", ""), 40, "baslik", (1, 0.97, 0.9), kontur=3, kontur_renk=(0, 0, 0), golge=5, en_genis=1180)
+    z.yuzey_ciz(c, bs, W / 2, H - 30 - bs.get_height() / 2)
     gecici = yol.with_suffix(".png")
     srf.write_to_png(str(gecici))
-    from PIL import Image
     Image.open(gecici).convert("RGB").save(yol, quality=90)
     gecici.unlink()
 
@@ -524,7 +594,7 @@ def uret(konu: str, bicim: str, kimlik: str, is_kok: Path, cikti: Path, g=None, 
         ara = json.loads((is_ / "arastirma.json").read_text())
     else:
         havuz = (havuz_fn or ou.havuz_kur)(konu)
-        ara, _ = ou.kartlar_kur(havuz, kimlik)
+        ara, _ = ou.kartlar_kur(havuz, kimlik, en_cok=30 if bicim == "shorts" else 60)
         (is_ / "arastirma.json").write_text(json.dumps(ara, ensure_ascii=False, indent=1))
     log(f"araştırma: {len(ara['kartlar'])} kart")
     # 2) senaryo (önbellekli)
@@ -539,7 +609,13 @@ def uret(konu: str, bicim: str, kimlik: str, is_kok: Path, cikti: Path, g=None, 
         sen = senaryo_uret(g, konu, ara, bicim)
         sen["_dikey"] = h > w
         (is_ / "anlatim_senaryo.json").write_text(json.dumps(sen, ensure_ascii=False, indent=1))
-    # 3) sahne doğrulama + 4) görseller
+    # 3) sahne doğrulama (önce bilinmeyen yer adları Gemini'yle konumlanır) + 4) görseller
+    try:
+        if g is None and os.environ.get("GEMINI_API_KEY"):
+            g = ou.gemini(os.environ["GEMINI_API_KEY"], 120.0)
+    except Exception:   # noqa: BLE001
+        g = None
+    rapor["tamamlanan_konumlar"] = len(konumlari_tamamla(sen, g, is_ / "konumlar.json"))
     rapor["atilan_ogeler"] = sahneleri_dogrula(sen, w, h)
     planli_resim = sum(1 for s in sen["sahneler"] if s.get("tur") in GORSEL_TURLERI)
     rapor["notlar"] += gorselleri_uret(sen, konu, is_, b["ai_gorsel"], ekonomik=EKONOMIK_MODEL[bicim])
