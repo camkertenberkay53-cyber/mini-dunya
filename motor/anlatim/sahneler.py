@@ -33,6 +33,29 @@ class Sahne:
         raise NotImplementedError
 
     # ------------------------------------------------------------ ortak katmanlar
+    def bilgi_hapi(self, ctx, t, metin):
+        """Faz-84: yer/tarih etiketi — yüzlerin üstüne düşmesin diye dikeyde en üstte, yatayda altta; koyu yarı saydam
+        hap zemin üstünde beyaz, okunur yazı."""
+        if not metin:
+            return
+        u = self.u
+        a = z.cikis(z.aralik(t, 0.4, 0.6)) * 0.95
+        ys = z.yazi(metin, int(30 * u), "orta", (1, 0.97, 0.92))
+        x, y = self.w / 2, self.h * (0.09 if self.dikey else 0.905)
+        if self.dikey and self.s.get("baslik"):
+            y = self.h * 0.155   # başlık çipinin altına
+        ww, hh = ys.get_width() + 36 * u, ys.get_height() + 14 * u
+        ctx.save()
+        z.yuvarlak_dikdortgen(ctx, x - ww / 2, y - hh / 2, ww, hh, hh / 2)
+        ctx.set_source_rgba(0.05, 0.03, 0.02, 0.55 * a)
+        ctx.fill()
+        ctx.restore()
+        z.yuzey_ciz(ctx, ys, x, y, a)
+
+    def kanca_y(self):
+        """Kanca vurgu metninin dikey konumu: dikeyde üst bölge (yüzler genelde ortada), yatayda orta-üst."""
+        return self.h * (0.22 if self.dikey else 0.30)
+
     def ust_katman(self, ctx, t):
         u = self.u
         b = self.s.get("baslik")
@@ -133,6 +156,8 @@ class Harita(Sahne):
         for c in s.get("sehirler") or []:
             c = c if isinstance(c, dict) else {"ad": c}
             self.sehirler.append({"ad": c["ad"], "konum": cg.sehir_konumu(c["ad"], c.get("konum")), "vurgu": c.get("vurgu")})
+            if c.get("konum"):   # Faz-84: konumu verilen şehir aynı sahnenin rotalarında adıyla da kullanılabilsin
+                cg.SEHIRLER.setdefault(cg.sade(c["ad"]), tuple(self.sehirler[-1]["konum"]))
         self.rotalar = []
         for r in s.get("rotalar") or []:
             yol = [cg.sehir_konumu(p) if isinstance(p, str) else tuple(p) for p in r.get("yol") or []]
@@ -395,6 +420,13 @@ class Harita(Sahne):
             if a <= 0:
                 continue
             pts = z.egri_noktalari([iz.p(*p) for p in r["yol"]])
+            boy = sum(math.hypot(pts[k + 1][0] - pts[k][0], pts[k + 1][1] - pts[k][1]) for k in range(len(pts) - 1))
+            if boy < 120 * u:   # Faz-84: ölçekte görünmeyecek kadar kısa rota → tek işaret + üstte etiket (üst üste binmez)
+                x, y = pts[-1]
+                z.yuzey_ciz(ctx, z.rozet(r["ikon"], int(84 * u), z.RENK["vurgu"]), x, y - 58 * u, 1.0, z.zipla(min(1, a * 3)))
+                if r.get("etiket"):
+                    self._etiket(ctx, r["etiket"], x, y - 128 * u, z.kis(a * 3), kutu=True)
+                continue
             kes, uc, aci = z.yol_kesiti(pts, a)
             ctx.save()
             ctx.set_line_cap(cairo.LINE_CAP_ROUND)
@@ -421,12 +453,16 @@ class Harita(Sahne):
             if r.get("etiket") and a > 0.25:
                 mx, my = pts[len(pts) // 2]
                 self._etiket(ctx, r["etiket"], mx, my - 40 * u, z.aralik(a, 0.25, 0.3), kutu=True)
-        # şehirler
-        for i, c in enumerate(self.sehirler):
+        # şehirler (Faz-84: ekranda birbirine çok yakın olanlardan yalnız ilki / vurgulusu çizilir)
+        cizilen = []
+        for i, c in sorted(enumerate(self.sehirler), key=lambda ic: (not ic[1]["vurgu"], ic[0])):
             a = z.zipla(z.aralik(t, 0.4 + i * 0.25, 0.45))
             if a <= 0:
                 continue
             x, y = iz.p(*c["konum"])
+            if any(math.hypot(x - px, y - py) < 60 * u for px, py in cizilen):
+                continue
+            cizilen.append((x, y))
             nab = (t * 1.2 + i * 0.3) % 1.0
             ctx.arc(x, y, (10 + 26 * nab) * u, 0, 2 * math.pi)
             ctx.set_source_rgba(1, 1, 1, 0.45 * (1 - nab))
@@ -445,9 +481,10 @@ class Harita(Sahne):
             if a <= 0:
                 continue
             x, y = iz.p(*m["konum"])
-            z.yuzey_ciz(ctx, z.rozet(m["ikon"], int(92 * u), m["renk"]), x, y - 30 * u, 1.0, a)
+            # Faz-84: rozet noktanın ÜSTÜNDE, etiket kutusu rozetin de üstünde — alttaki şehir adıyla çakışmaz
+            z.yuzey_ciz(ctx, z.rozet(m["ikon"], int(84 * u), m["renk"]), x, y - 58 * u, 1.0, a)
             if m.get("etiket"):
-                self._etiket(ctx, m["etiket"], x, y + 42 * u, z.kis(a), kutu=True)
+                self._etiket(ctx, m["etiket"], x, y - 128 * u, z.kis(a), kutu=True)
         ctx.set_source_surface(self.vinyet, 0, 0)
         ctx.paint()
         self._madalyonlar(ctx, t, iz)
@@ -837,11 +874,7 @@ class Gorsel(Sahne):
             ctx.fill()
         ctx.set_source_surface(self.vinyet, 0, 0)
         ctx.paint()
-        et = self.s.get("etiket")
-        if et:
-            a = z.cikis(z.aralik(t, 0.4, 0.6))
-            ys = z.yazi(et, int(30 * u), "italik", (1, 0.96, 0.88), kontur=int(2 * u), kontur_renk=(0, 0, 0), golge=int(4 * u))
-            z.yuzey_ciz(ctx, ys, w / 2, h * (0.25 if self.dikey else 0.90), a * 0.9)
+        self.bilgi_hapi(ctx, t, self.s.get("etiket"))
         self.ust_katman(ctx, t)
 
 
@@ -893,7 +926,7 @@ class Kanca(Gorsel):
             a = z.zipla(z.aralik(t, 0.25, 0.45))
             ys = z.yazi(z.buyuk(metin), int((96 if self.dikey else 84) * u), "kalin", (1, 0.86, 0.25),
                         kontur=int(7 * u), kontur_renk=(0.08, 0.05, 0.02), golge=int(10 * u), en_genis=int(w * 0.86))
-            z.yuzey_ciz(ctx, ys, w / 2, h * (0.40 if self.dikey else 0.5), z.kis(a * 1.5), 0.6 + 0.4 * a)
+            z.yuzey_ciz(ctx, ys, w / 2, self.kanca_y(), z.kis(a * 1.5), 0.6 + 0.4 * a)
         flas = 1 - z.aralik(t, 0, 0.18)
         if flas > 0:
             ctx.set_source_rgba(1, 1, 1, 0.85 * flas)
@@ -976,16 +1009,13 @@ class KlipSahnesi(Sahne):
             a = z.zipla(z.aralik(t, 0.25, 0.45))
             ys = z.yazi(z.buyuk(self.s["vurgu_metni"]), int((96 if self.dikey else 84) * u), "kalin", (1, 0.86, 0.25),
                         kontur=int(7 * u), kontur_renk=(0.08, 0.05, 0.02), golge=int(10 * u), en_genis=int(w * 0.86))
-            z.yuzey_ciz(ctx, ys, w / 2, h * (0.40 if self.dikey else 0.5), z.kis(a * 1.5), 0.6 + 0.4 * a)
+            z.yuzey_ciz(ctx, ys, w / 2, self.kanca_y(), z.kis(a * 1.5), 0.6 + 0.4 * a)
             flas = 1 - z.aralik(t, 0, 0.18)
             if flas > 0:
                 ctx.set_source_rgba(1, 1, 1, 0.85 * flas)
                 ctx.paint()
-        elif self.s.get("etiket"):
-            a = z.cikis(z.aralik(t, 0.4, 0.6))
-            ys = z.yazi(self.s["etiket"], int(30 * u), "italik", (1, 0.96, 0.88), kontur=int(2 * u), kontur_renk=(0, 0, 0),
-                        golge=int(4 * u))
-            z.yuzey_ciz(ctx, ys, w / 2, h * (0.25 if self.dikey else 0.90), a * 0.9)
+        else:
+            self.bilgi_hapi(ctx, t, self.s.get("etiket"))
         self.ust_katman(ctx, t)
 
     def __del__(self):

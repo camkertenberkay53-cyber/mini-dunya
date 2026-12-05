@@ -145,3 +145,20 @@ def test_maliyet_klip_fiyatlari():
     f.klip("klip", "gemini-omni:ekonomik", 8)
     assert f.ozet()["toplam"]["usd"] == pytest.approx(6 * 0.017 + 6 * 0.045 + 8 * 0.034, abs=1e-3)
     json.dumps(f.ozet())
+
+
+def test_kisa_rota_tek_isaret_ve_yakin_sehirler_tekrarlanmaz():
+    cairo = pytest.importorskip("cairo")
+    from motor.anlatim import sahneler as sh
+    spec = {"tur": "harita", "yil": 1632, "kamera": {"merkez": [29.0, 41.0], "genislik_km": 8},
+            "sehirler": [{"ad": "Galatax", "konum": [28.974, 41.025]}, {"ad": "Uskudarx", "konum": [29.015, 41.023]}],
+            "rotalar": [{"yol": ["Galatax", "Uskudarx"], "ikon": "atli", "etiket": "3.358 metre"}]}
+    h = sh.sahne(spec, 270, 480, 4.0)
+    assert h.k_bas["genislik_km"] >= sh.ENKUCUK_KM
+    h.ciz(cairo.Context(cairo.ImageSurface(cairo.FORMAT_ARGB32, 270, 480)), 3.5)   # çökmez; tek işaret çizilir
+
+
+def test_kanca_metni_ust_bolgede():
+    from motor.anlatim import sahneler as sh
+    k = sh.Sahne({"tur": "kanca"}, 1080, 1920, 3.0)
+    assert k.kanca_y() < 1920 * 0.3
