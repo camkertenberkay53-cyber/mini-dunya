@@ -21,6 +21,7 @@ import numpy as np
 
 from motor.anlatim import cizim as z
 from motor.anlatim import cografya as cg
+from motor.anlatim import harita_ek as ek
 
 
 class Sahne:
@@ -209,8 +210,90 @@ class Harita(Sahne):
                     rp = shape(f["geometry"]).representative_point()
                     if kutu.contains(rp):
                         self.deniz_adlari.append((DENIZ_TR.get(p["label"], None), (rp.x, rp.y)))
+        self._faz87_kur(s, kutu, kara_birlesik, tol)
         self.doku = z.kagit_dokusu(w, h)
         self.vinyet = z.vinyet(w, h, 0.5)
+
+    def _faz87_kur(self, s, kutu, kara, tol):
+        """Faz-87: küre açılışı, 3B eğim, sınır büyümesi, savaş, kuşatma, alan, efekt sesleri, etiket düzeni."""
+        self._kutu, self._kara_geo, self._tol = kutu, kara, tol
+        self._kutular, self._ofset, self.denetim = [], {}, {"cakisma": []}
+        self.egim = bool(s.get("egim"))
+        self.kure = ek.KURE_SN if s.get("kure_acilis") else 0.0
+        self.kure_off = self.kure * 0.75
+        self.sure = max(1.0, self.sure - self.kure_off)   # harita animasyonları küreden sonra başlar
+        self.alan_goster = bool(s.get("alan_goster"))
+        if self.alan_goster:
+            for d in self.devletler:
+                d["alan"] = ek.alan_km2(d["geo"])
+        bul = lambda ad: next((d for d in self.devletler if cg.sade(d["ad"]) == cg.sade(str(ad))), None)  # noqa: E731
+        # sınır büyümesi
+        self.buyume = None
+        by = s.get("buyume") or {}
+        if by.get("devlet") and by.get("yillar"):
+            adimlar = []
+            for yy in sorted({int(v) for v in by["yillar"]})[:6]:
+                try:
+                    geo, _ka, _p, ky = cg.devlet_bul(by["devlet"], yy)
+                except cg.CografyaHatasi:   # o yılın verisinde yoksa adım atlanır (sınır uydurulmaz)
+                    continue
+                gk = geo.intersection(kutu).intersection(kara)
+                if not gk.is_empty:
+                    adimlar.append({"yil": yy, "geo": gk, "kaynak_yil": ky})
+            if len(adimlar) >= 2:
+                ad = by["devlet"]
+                merk = by.get("yayilma_merkezi")
+                merk = (cg.sehir_konumu(merk) if isinstance(merk, str) else tuple(merk)) if merk else \
+                    (lambda q: (q.x, q.y))(adimlar[0]["geo"].representative_point())
+                d = bul(ad)
+                self.buyume = {"ad": by.get("etiket") or ad, "merkez": merk, "adimlar": adimlar,
+                               "renk": d["renk"] if d else z.ADLI_RENK.get(cg.sade(ad), z.DEVLET_RENKLERI[0])}
+                self.raporlar.append({"buyume": ad, "sinir_yillari": [a["kaynak_yil"] for a in adimlar]})
+        # savaş
+        self.savas = None
+        sv = s.get("savas") or {}
+        if sv.get("yer"):
+            yer = cg.sehir_konumu(sv["yer"], sv.get("konum")) if isinstance(sv["yer"], str) else tuple(sv["yer"])
+            taraflar = [str(a) for a in (sv.get("taraflar") or [])][:2]
+            while len(taraflar) < 2:
+                taraflar.append(f"taraf {len(taraflar) + 1}")
+            varsayilan = ((0.70, 0.16, 0.15), (0.15, 0.42, 0.58))
+            geos, renkler = [], []
+            for i, ad in enumerate(taraflar):
+                d = bul(ad)
+                geos.append(d["geo"] if d else None)
+                renkler.append(d["renk"] if d else z.ADLI_RENK.get(cg.sade(ad), varsayilan[i]))
+            if renkler[0] == renkler[1]:
+                renkler[1] = varsayilan[1] if renkler[0] != varsayilan[1] else varsayilan[0]
+            kaz = cg.sade(str(sv.get("kazanan") or ""))
+            self.savas = {"konum": yer, "etiket": sv.get("etiket"),
+                          "taraflar": [{"renk": r, "yon": a} for r, a in zip(renkler, ek.taraf_yonleri(yer, geos))],
+                          "kazanan": next((i for i, a in enumerate(taraflar) if kaz and cg.sade(a) == kaz), None),
+                          "tc": min(self.sure * 0.55, max(1.6, self.sure * 0.40))}
+        # kuşatma
+        self.kusatma = None
+        ks = s.get("kusatma") or {}
+        if ks.get("yer"):
+            yer = cg.sehir_konumu(ks["yer"], ks.get("konum")) if isinstance(ks["yer"], str) else tuple(ks["yer"])
+            ad = str(ks.get("kusatan") or "")
+            d = bul(ad) if ad else None
+            rng = random.Random(len(str(ks["yer"])) * 31)
+            self.kusatma = {"konum": yer, "etiket": ks.get("etiket"),
+                            "renk": d["renk"] if d else z.ADLI_RENK.get(cg.sade(ad), z.DEVLET_RENKLERI[0]),
+                            "dustu": cg.sade(str(ks.get("sonuc") or "")) in ("dustu", "fethedildi", "alindi"),
+                            "atislar": sorted((rng.uniform(self.sure * 0.32, self.sure * 0.86), rng.uniform(0, 2 * math.pi))
+                                              for _ in range(8))}
+        # efekt sesleri (sahne başına göre sn)
+        o = self.kure_off
+        self.sesler = [(0.0, "kure" if self.kure else "harita")]
+        if self.savas:
+            self.sesler += [(o + max(0.0, self.savas["tc"] - 1.2), "davul"), (o + self.savas["tc"], "carpisma")]
+        if self.kusatma:
+            self.sesler += [(o + an, "top") for an, _ in self.kusatma["atislar"][:5]]
+        if self.buyume:
+            n = len(self.buyume["adimlar"])
+            T0, T1 = 0.12 * self.sure, 0.85 * self.sure
+            self.sesler += [(o + T0 + (k - 1) * (T1 - T0) / (n - 1), "davul") for k in range(1, n)]
 
     def _ambiyans_kur(self, kara, yil):
         """Faz-86: harita boş/durgun kalmasın — denizde yavaşça ilerleyen 1-2 gemi + ekranda süzülen bulut gölgeleri."""
@@ -374,9 +457,10 @@ class Harita(Sahne):
         w, h = self.w, self.h
         k = math.cos(math.radians((self.k_bas["merkez"][1] + self.k_son["merkez"][1]) / 2))
         self.k = k
-        a = cg.Izdusum(self.k_bas["merkez"], self.k_bas["genislik_km"], w, h, k)
-        b = cg.Izdusum(self.k_son["merkez"], self.k_son["genislik_km"], w, h, k)
-        olcek = max(a.olcek, b.olcek)
+        ez = ek.EGIM_Z * 1.06 if self.egim else 1.0   # Faz-87: eğimde zemin daha geniş açıyla çizilir
+        a = cg.Izdusum(self.k_bas["merkez"], self.k_bas["genislik_km"] * ez, w, h, k)
+        b = cg.Izdusum(self.k_son["merkez"], self.k_son["genislik_km"] * ez, w, h, k)
+        olcek = max(a.olcek, b.olcek) * ez
         lon_min = min(a.sinir(0.08)[0], b.sinir(0.08)[0])
         lon_max = max(a.sinir(0.08)[2], b.sinir(0.08)[2])
         lat_min = min(a.sinir(0.08)[1], b.sinir(0.08)[1])
@@ -400,12 +484,8 @@ class Harita(Sahne):
         c.set_source(g)
         c.paint()
         c.set_line_join(cairo.LINE_JOIN_ROUND)
-        for gen, al in ((26, 0.05), (16, 0.07), (8, 0.10)):
-            for halkalar in self.kara:
-                self._yol(c, self.tz, halkalar[:1])
-            c.set_source_rgba(*z.RENK["deniz_kiyi"], al)
-            c.set_line_width(gen * u)
-            c.stroke()
+        # Faz-87: eski harita kıyı dalga çizgileri
+        ek.kiyi_cizgileri(c, lambda cc, hh: self._yol(cc, self.tz, hh), self.kara, g, u)
         for halkalar in self.kara:
             self._yol(c, self.tz, halkalar)
         c.set_fill_rule(cairo.FILL_RULE_EVEN_ODD)
@@ -450,43 +530,78 @@ class Harita(Sahne):
                 ys = z.yazi(z.buyuk(ad), int(26 * u), "italik", (0.80, 0.90, 0.92), harf_araligi=int(5 * u))
                 z.yuzey_ciz(c, ys, x, y, 0.55)
         self.taban = taban
+        # Faz-87: arazi (dağ/çöl) katmanı + devlet renklerinin üstünde akan nehirler (tuval koordinatında)
+        self.arazi_k = None
+        if self.k_bas["genislik_km"] < 7000:
+            self.arazi_k = ek.arazi_katmani(self.Wc, self.Hc, self.tz, u, ek.arazi(self._kutu, self._kara_geo))
+        self.nehir_t = []
+        for n in self.nehir:
+            x = self.tz.w / 2 + (n[:, 0] - self.tz.lon0) * k * olcek
+            y = self.tz.h / 2 - (n[:, 1] - self.tz.lat0) * olcek
+            if np.hypot(np.diff(x), np.diff(y)).sum() > 90 * u:
+                self.nehir_t.append(list(zip(x.tolist(), y.tolist())))
+        if self.buyume:   # sınır büyümesi: her yıl bir katman + kazanılan topraklar için parıltı katmanı
+            onceki = None
+            for adim in self.buyume["adimlar"]:
+                adim["katman"] = self._devlet_katmani(self._diziler([adim["geo"]], self._tol, self._kutu),
+                                                      self.buyume["renk"], False)
+                adim["yeni"] = None
+                if onceki is not None:
+                    fark = adim["geo"].difference(onceki)
+                    if not fark.is_empty:
+                        ys = cairo.ImageSurface(cairo.FORMAT_ARGB32, self.Wc, self.Hc)
+                        cc = cairo.Context(ys)
+                        cc.set_fill_rule(cairo.FILL_RULE_EVEN_ODD)
+                        for halkalar in self._diziler([fark], self._tol, self._kutu):
+                            self._yol(cc, self.tz, halkalar)
+                        cc.set_source_rgba(1, 0.86, 0.45, 0.55)
+                        cc.fill_preserve()
+                        cc.set_source_rgba(1, 0.92, 0.6, 0.95)
+                        cc.set_line_width(5 * u)
+                        cc.stroke()
+                        adim["yeni"] = ys
+                onceki = adim["geo"]
         # devlet katmanları (her biri ayrı; yayılma animasyonu ekranda daire kırpmasıyla)
         for d in self.devletler:
-            ks = cairo.ImageSurface(cairo.FORMAT_ARGB32, self.Wc, self.Hc)
-            c = cairo.Context(ks)
-            c.set_fill_rule(cairo.FILL_RULE_EVEN_ODD)
-            for halkalar in d["diziler"]:
-                self._yol(c, self.tz, halkalar)
-            if d["rakip"]:
-                c.set_source_rgba(*d["renk"], 0.40)
-                c.fill_preserve()
-                c.save()
-                c.clip_preserve()
-                c.set_source_rgba(*d["renk"], 0.72)
-                c.set_line_width(6 * u)
-                adim = int(22 * u) or 1
-                for kk in range(-self.Hc, self.Wc + self.Hc, adim):
-                    c.move_to(kk, 0)
-                    c.line_to(kk + self.Hc, self.Hc)
-                c.stroke()
-                c.restore()
-            else:
-                c.set_source_rgba(*d["renk"], 0.86)   # Faz-86b: daha belirgin (Faz-83'te 0,74)
-                c.fill_preserve()
-                c.save()   # Faz-86: sınır boyunca iç gölge (derinlik)
-                c.clip_preserve()
-                for gen, al in ((26, 0.10), (14, 0.14), (6, 0.18)):
-                    c.set_source_rgba(*z.koyu(d["renk"], 0.35), al)
-                    c.set_line_width(gen * u)
-                    c.stroke_preserve()
-                c.restore()
-            c.set_source_rgba(*z.koyu(d["renk"], 0.50), 0.95)   # Faz-86b: kalın koyu sınır + ince açık iç çizgi
-            c.set_line_width(4.5 * u)
-            c.stroke_preserve()
-            c.set_source_rgba(1, 0.97, 0.9, 0.35)
-            c.set_line_width(1.4 * u)
+            d["katman"] = self._devlet_katmani(d["diziler"], d["renk"], d["rakip"])
+
+    def _devlet_katmani(self, diziler, renk, rakip):
+        u = self.uc
+        ks = cairo.ImageSurface(cairo.FORMAT_ARGB32, self.Wc, self.Hc)
+        c = cairo.Context(ks)
+        c.set_fill_rule(cairo.FILL_RULE_EVEN_ODD)
+        for halkalar in diziler:
+            self._yol(c, self.tz, halkalar)
+        if rakip:
+            c.set_source_rgba(*renk, 0.40)
+            c.fill_preserve()
+            c.save()
+            c.clip_preserve()
+            c.set_source_rgba(*renk, 0.72)
+            c.set_line_width(6 * u)
+            adim = int(22 * u) or 1
+            for kk in range(-self.Hc, self.Wc + self.Hc, adim):
+                c.move_to(kk, 0)
+                c.line_to(kk + self.Hc, self.Hc)
             c.stroke()
-            d["katman"] = ks
+            c.restore()
+        else:
+            c.set_source_rgba(*renk, 0.86)   # Faz-86b: daha belirgin (Faz-83'te 0,74)
+            c.fill_preserve()
+            c.save()   # Faz-86: sınır boyunca iç gölge (derinlik)
+            c.clip_preserve()
+            for gen, al in ((26, 0.10), (14, 0.14), (6, 0.18)):
+                c.set_source_rgba(*z.koyu(renk, 0.35), al)
+                c.set_line_width(gen * u)
+                c.stroke_preserve()
+            c.restore()
+        c.set_source_rgba(*z.koyu(renk, 0.50), 0.95)   # Faz-86b: kalın koyu sınır + ince açık iç çizgi
+        c.set_line_width(4.5 * u)
+        c.stroke_preserve()
+        c.set_source_rgba(1, 0.97, 0.9, 0.35)
+        c.set_line_width(1.4 * u)
+        c.stroke()
+        return ks
 
     def _tuvale_don(self, ctx, iz):
         """ctx'i tuval koordinatlarından ekrana dönüştürür (çağıran save/restore yapar)."""
@@ -506,62 +621,211 @@ class Harita(Sahne):
         p = g.representative_point()
         return (p.x, p.y)
 
+    def _aday_noktalar(self, geo):
+        """Devlet adı için görünen topraktaki aday noktalar (savaş alanı vb. doluysa başka yere konur)."""
+        from shapely.geometry import Point, box
+        from shapely.prepared import prep
+        iz = cg.Izdusum(self.k_bas["merkez"], self.k_bas["genislik_km"], self.w, self.h, self.k)
+        b = iz.sinir(-0.2)
+        g = geo.intersection(box(*b))
+        if g.is_empty:
+            return []
+        pg = prep(g)
+        out = []
+        for i in range(9):
+            for j in range(9):
+                q = (b[0] + (b[2] - b[0]) * (i + 0.5) / 9, b[1] + (b[3] - b[1]) * (j + 0.5) / 9)
+                if pg.contains(Point(q)):
+                    out.append(q)
+        return out
+
     def ciz(self, ctx, t):
         w, h, u = self.w, self.h, self.u
         if not hasattr(self, "taban"):
             self._tuval_kur()
             for d in self.devletler:
                 d["etiket_konum"] = self._gorunur_etiket_noktasi(d)
-        oran = t / self.sure
-        iz = cg.ara_izdusum(self.k_bas, self.k_son, z.sinus(oran), w, h, self.k)
+                d["adaylar"] = self._aday_noktalar(d["geo"])
+            if self.egim:
+                self._egim = ek.Egim(w, h)
+                self._egim_yuzey = cairo.ImageSurface(cairo.FORMAT_ARGB32, w, h)
+            if self.kure:
+                self._kure_dev = [(ek.kure_halkalari(d["geo"]), d["renk"]) for d in self.devletler[:3]]
+        self._kutular = []
+        tt = max(0.0, t - self.kure_off)   # Faz-87: küre açılışından sonra harita zamanı
+        iz = cg.ara_izdusum(self.k_bas, self.k_son, z.sinus(min(1.0, tt / self.sure)), w, h, self.k)
+        if self.egim:   # Faz-87: masaya yatırılmış harita — zemin ayrı yüzeye, sonra perspektifle ekrana
+            izg = cg.Izdusum((iz.lon0, iz.lat0), 1.0, w, h, self.k)
+            izg.olcek = iz.olcek / ek.EGIM_Z
+            c2 = cairo.Context(self._egim_yuzey)
+            c2.set_operator(cairo.OPERATOR_CLEAR)
+            c2.paint()
+            c2.set_operator(cairo.OPERATOR_OVER)
+            self._zemin(c2, tt, izg)
+            self._egim.bas(ctx, self._egim_yuzey)
+            goster = ek.EgikIz(izg, self._egim)
+        else:
+            self._zemin(ctx, tt, iz)
+            goster = iz
+        u_ = self.u
+        if self.savas:   # savaş/kuşatma alanı yazılardan boş kalsın
+            x, y = goster.p(*self.savas["konum"])
+            self._kutu_ekle(x, y, 560 * u_, 330 * u_)
+        if self.kusatma:
+            x, y = goster.p(*self.kusatma["konum"])
+            self._kutu_ekle(x, y, 300 * u_, 300 * u_)
+        self._devlet_etiketleri(ctx, tt, goster)
+        ctx.set_source_surface(self.doku, 0, 0)
+        ctx.paint_with_alpha(0.10)
+        self._ambiyans_ciz(ctx, tt, goster)
+        self._pusula(ctx, tt)
+        self._ust_ogeler(ctx, tt, goster)
+        if self.kure and t < ek.KURE_SN:   # dönen dünya hedefe yaklaşır, haritaya erir
+            a = 1 - z.yumusak(z.aralik(t, ek.KURE_SN - 0.75, 0.75))
+            ctx.push_group()
+            ek.kure_ciz(ctx, w, h, u, t, self.k_bas["merkez"],
+                        self.k_bas["genislik_km"] * (ek.EGIM_Z if self.egim else 1.0), self._kure_dev)
+            ctx.pop_group_to_source()
+            ctx.paint_with_alpha(a)
+
+    def _desen(self, ctx, katman, iz):
+        """Tuval katmanını ekrana (iz kamerasıyla) bağlayan desen."""
+        ctx.save()
+        self._tuvale_don(ctx, iz)
+        mat = ctx.get_matrix()
+        ctx.restore()
+        mat.invert()
+        desen = cairo.SurfacePattern(katman)
+        desen.set_matrix(mat)
+        desen.set_filter(cairo.FILTER_GOOD)
+        return desen
+
+    def _yayilarak(self, ctx, katman, iz, merkez, a, alfa=1.0):
+        """Katmanı merkezden yumuşak kenarlı daire olarak yayarak boyar (a: 0→1)."""
+        if a <= 0:
+            return
+        ctx.set_source(self._desen(ctx, katman, iz))
+        if a >= 1:
+            ctx.paint_with_alpha(alfa)
+            return
+        cx, cy = iz.p(*merkez)
+        r = max(self.w, self.h) * 1.6 * a + 1
+        m = cairo.RadialGradient(cx, cy, r * 0.70, cx, cy, r)
+        m.add_color_stop_rgba(0, 0, 0, 0, alfa)
+        m.add_color_stop_rgba(1, 0, 0, 0, 0)
+        ctx.mask(m)
+
+    def _zemin(self, ctx, t, iz):
+        """Taban + devletler + sınır büyümesi + arazi + akan nehirler (eğimde perspektif öncesi yüzeye çizilir)."""
         ctx.save()
         self._tuvale_don(ctx, iz)
         ctx.set_source_surface(self.taban, 0, 0)
         ctx.get_source().set_filter(cairo.FILTER_GOOD)
         ctx.paint()
         ctx.restore()
-        # devletler (yayılarak boyanır)
+        n = max(1, len(self.devletler))
+        for i, d in enumerate(self.devletler):   # devletler (yayılarak boyanır)
+            bas = 0.1 + 0.25 * i / n * min(self.sure, 6)
+            self._yayilarak(ctx, d["katman"], iz, d["merkez"], z.yumusak(z.aralik(t, bas, min(2.2, self.sure * 0.45))))
+        if self.buyume:
+            B = self.buyume
+            ad = B["adimlar"]
+            T0, T1 = 0.12 * self.sure, 0.85 * self.sure
+            seg = (T1 - T0) / (len(ad) - 1)
+            son_tam = 0
+            for k in range(1, len(ad)):
+                if t >= T0 + (k - 1) * seg + min(1.4, seg * 0.8):
+                    son_tam = k
+            self._yayilarak(ctx, ad[son_tam]["katman"], iz, B["merkez"], 1.0, z.kis(z.aralik(t, 0.05, 0.6)))
+            if son_tam + 1 < len(ad):
+                k = son_tam + 1
+                bas = T0 + (k - 1) * seg
+                self._yayilarak(ctx, ad[k]["katman"], iz, B["merkez"], z.yumusak(z.aralik(t, bas, min(1.4, seg * 0.8))))
+            for k in range(1, len(ad)):   # kazanılan topraklar kısa süre altın parıltıyla vurgulanır
+                bas = T0 + (k - 1) * seg
+                g = z.aralik(t, bas + 0.3, min(1.4, seg * 0.8) + 1.0)
+                if ad[k]["yeni"] is not None and 0 < g < 1:
+                    ctx.set_source(self._desen(ctx, ad[k]["yeni"], iz))
+                    ctx.paint_with_alpha(math.sin(g * math.pi) * 0.9)
+        if self.arazi_k is not None or self.nehir_t:
+            ctx.save()
+            self._tuvale_don(ctx, iz)
+            if self.arazi_k is not None:
+                ctx.set_source_surface(self.arazi_k, 0, 0)
+                ctx.get_source().set_filter(cairo.FILTER_GOOD)
+                ctx.paint_with_alpha(0.85)
+            ek.nehir_akisi(ctx, self.nehir_t, self.uc, t)
+            ctx.restore()
+
+    def _yazi_sil(self, ctx, ys, x, y, ilerleme):
+        """Yazı soldan sağa açılarak belirir (kalemle yazılıyormuş gibi)."""
+        if ilerleme <= 0:
+            return
+        if ilerleme >= 1:
+            z.yuzey_ciz(ctx, ys, x, y, 1.0)
+            return
+        W, H = ys.get_width(), ys.get_height()
+        ctx.save()
+        ctx.rectangle(x - W / 2, y - H / 2 - 2, W * ilerleme + 1, H + 4)
+        ctx.clip()
+        z.yuzey_ciz(ctx, ys, x, y, min(1.0, ilerleme * 2.5))
+        ctx.restore()
+
+    def _devlet_etiketleri(self, ctx, t, iz):
+        u = self.u
         n = max(1, len(self.devletler))
         for i, d in enumerate(self.devletler):
             bas = 0.1 + 0.25 * i / n * min(self.sure, 6)
             a = z.yumusak(z.aralik(t, bas, min(2.2, self.sure * 0.45)))
-            if a <= 0:
+            if not d["etiket_konum"] or a <= 0.5:
                 continue
-            cx, cy = iz.p(*d["merkez"])
-            r = max(w, h) * 1.6 * a + 1
-            ctx.save()
-            self._tuvale_don(ctx, iz)
-            mat = ctx.get_matrix()
-            ctx.restore()
-            mat.invert()   # kaynak deseni tuval → ekran dönüşümüyle (maske ekran koordinatında kalsın)
-            desen = cairo.SurfacePattern(d["katman"])
-            desen.set_matrix(mat)
-            desen.set_filter(cairo.FILTER_GOOD)
-            ctx.set_source(desen)
-            if a >= 1:
-                ctx.paint()
-            else:   # Faz-86: yumuşak kenarlı yayılma (sert daire yerine mürekkep gibi akış)
-                m = cairo.RadialGradient(cx, cy, r * 0.70, cx, cy, r)
-                m.add_color_stop_rgba(0, 0, 0, 0, 1)
-                m.add_color_stop_rgba(1, 0, 0, 0, 0)
-                ctx.mask(m)
-        for i, d in enumerate(self.devletler):
-            bas = 0.1 + 0.25 * i / n * min(self.sure, 6)
-            a = z.yumusak(z.aralik(t, bas, min(2.2, self.sure * 0.45)))
-            if d["etiket_konum"] and a > 0.6:
-                x, y = iz.p(*d["etiket_konum"])
-                ys = z.yazi(z.buyuk(d["etiket"]), int(60 * u), "baslik", (1, 0.97, 0.9), kontur=int(5 * u),
-                            kontur_renk=z.koyu(d["renk"], 0.40), harf_araligi=int(7 * u), golge=int(6 * u))
-                for c in self.sehirler:   # Faz-86: devlet adı şehir adına/noktasına binmesin — yukarı kaydır
-                    sx, sy = iz.p(*c["konum"])
-                    if abs(sx - x) < ys.get_width() / 2 + 70 * u and -40 * u < sy - y < 80 * u:
-                        y = sy - 80 * u
-                z.yuzey_ciz(ctx, ys, x, y, z.aralik(a, 0.6, 0.4))
-        ctx.set_source_surface(self.doku, 0, 0)
-        ctx.paint_with_alpha(0.10)
-        self._ambiyans_ciz(ctx, t, iz)
-        self._pusula(ctx, t)
-        self._ust_ogeler(ctx, t, iz)
+            x, y = iz.p(*d["etiket_konum"])
+            ys = z.yazi(z.buyuk(d["etiket"]), int(58 * u), "donem", (1, 0.97, 0.9), kontur=int(5 * u),
+                        kontur_renk=z.koyu(d["renk"], 0.40), harf_araligi=int(6 * u), golge=int(6 * u))
+            for c in self.sehirler:   # Faz-86: devlet adı şehir adına/noktasına binmesin — yukarı kaydır
+                sx, sy = iz.p(*c["konum"])
+                if abs(sx - x) < ys.get_width() / 2 + 70 * u and -40 * u < sy - y < 80 * u:
+                    y = sy - 80 * u
+            anahtar = "devlet:" + d["ad"]
+            W_, H_ = ys.get_width(), ys.get_height() * 0.75
+            if anahtar not in self._ofset and self._cakisma((x - W_ / 2, y - H_ / 2, x + W_ / 2, y + H_ / 2)) > 1:
+                # dolu: devletin görünen toprağında boş, eski yere en yakın aday nokta
+                bos = [q for q in d.get("adaylar") or []
+                       if (lambda px, py: self._cakisma((px - W_ / 2, py - H_ / 2, px + W_ / 2, py + H_ / 2)) <= 1
+                           and W_ / 2 < px < self.w - W_ / 2 and 0.12 * self.h < py < 0.85 * self.h)(*iz.p(*q))]
+                if bos:
+                    d["etiket_konum"] = min(bos, key=lambda q: math.hypot(*(a_ - b_ for a_, b_ in zip(iz.p(*q), (x, y)))))
+                    x, y = iz.p(*d["etiket_konum"])
+            y += self._yer_sec(anahtar, x, y, W_, H_, a)
+            self._yazi_sil(ctx, ys, x, y, z.aralik(a, 0.5, 0.45))
+            self._kutu_ekle(x, y, ys.get_width(), ys.get_height() * 0.75)
+            if self.alan_goster and d.get("alan"):
+                self._etiket(ctx, ek.alan_metni(d["alan"]), x, y + 62 * u, z.aralik(a, 0.85, 0.15), kutu=True)
+
+    def _yer_sec(self, anahtar, x, y, ww, hh, alfa):
+        """Yazı kutusunu boş yere kaydıran dikey öteleme; ilk net görünüşte karar verilir, sahne boyunca sabit."""
+        if anahtar in self._ofset:
+            return self._ofset[anahtar]
+        dy, en_az = 0.0, None
+        for k in (0, -1, 1, -2, 2, -3, 3):
+            aday = k * (hh + 8 * self.u)
+            c_ = self._cakisma((x - ww / 2, y + aday - hh / 2, x + ww / 2, y + aday + hh / 2))
+            if en_az is None or c_ < en_az - 1:
+                dy, en_az = aday, c_
+            if c_ <= 1:
+                break
+        if alfa >= 0.5:
+            self._ofset[anahtar] = dy
+            if en_az and en_az > ww * hh * 0.15:
+                self.denetim["cakisma"].append(anahtar)
+        return dy
+
+    def _kutu_ekle(self, x, y, ww, hh):
+        self._kutular.append((x - ww / 2, y - hh / 2, x + ww / 2, y + hh / 2))
+
+    def _cakisma(self, k):
+        return sum(max(0.0, min(k[2], o[2]) - max(k[0], o[0])) * max(0.0, min(k[3], o[3]) - max(k[1], o[1]))
+                   for o in self._kutular)
 
     def _ust_ogeler(self, ctx, t, iz):
         w, h, u = self.w, self.h, self.u
@@ -616,11 +880,13 @@ class Harita(Sahne):
                 ctx.set_line_width(13 * u)
                 self._cizgi(ctx, kes)
                 ctx.set_dash([20 * u, 13 * u], -t * 46 * u)
-                ctx.set_source_rgba(*r["renk"], 0.98)
+                ctx.set_source_rgba(*(z.RENK["altin"] if r["tur"] == "ticaret" else r["renk"]), 0.98)
                 ctx.set_line_width(7.5 * u)
                 self._cizgi(ctx, kes)
             ctx.restore()
-            if r["tur"] != "ok":   # yürüyen simge rotanın ucunun biraz üstünde (varış şehrinin adını örtmesin)
+            if r["tur"] == "ticaret":   # Faz-87: ticaret yolu — rota boyunca sürekli gidip gelen kervanlar
+                ek.ticaret_ciz(ctx, kes, r["ikon"], u, t)
+            elif r["tur"] != "ok":   # yürüyen simge rotanın ucunun biraz üstünde (varış şehrinin adını örtmesin)
                 z.yuzey_ciz(ctx, z.rozet(r["ikon"], int(78 * u), z.RENK["vurgu"]), uc[0], uc[1] - 46 * u, 1.0,
                             0.85 + 0.15 * z.zipla(min(1, a * 4)))
             if r.get("etiket") and a > 0.25:
@@ -632,6 +898,19 @@ class Harita(Sahne):
                 mx, my = max(adaylar, key=lambda q: min([math.hypot(q[0] - ex, q[1] - 40 * u - ey)
                                                           for ex, ey in engel] or [1e9]))
                 self._etiket(ctx, r["etiket"], mx, my - 40 * u, z.aralik(a, 0.25, 0.3), kutu=True)
+        # Faz-87: savaş ve kuşatma sahneleri
+        if self.savas:
+            ek.savas_ciz(ctx, self.savas, iz, u, t, self.sure)
+            if self.savas.get("etiket"):
+                x, y = iz.p(*self.savas["konum"])
+                self._etiket(ctx, self.savas["etiket"], x, y - 200 * u, z.kis(z.aralik(t, 0.3, 0.5)), kutu=True)
+        if self.kusatma:
+            ek.kusatma_ciz(ctx, self.kusatma, iz, u, t, self.sure)
+            if self.kusatma.get("etiket"):
+                x, y = iz.p(*self.kusatma["konum"])
+                self._etiket(ctx, self.kusatma["etiket"], x, y - 185 * u, z.kis(z.aralik(t, 0.3, 0.5)), kutu=True)
+        if self.buyume:
+            self._buyume_ust(ctx, t, iz)
         # şehirler (Faz-84: ekranda birbirine çok yakın olanlardan yalnız ilki / vurgulusu çizilir)
         cizilen = []
         for i, c in sorted(enumerate(self.sehirler), key=lambda ic: (not ic[1]["vurgu"], ic[0])):
@@ -641,6 +920,8 @@ class Harita(Sahne):
             x, y = iz.p(*c["konum"])
             if any(math.hypot(x - px, y - py) < 60 * u for px, py in cizilen):
                 continue
+            if self.savas and math.hypot(*(q - r_ for q, r_ in zip(iz.p(*self.savas["konum"]), (x, y)))) < 150 * u:
+                continue   # Faz-87: savaş alanının içindeki şehir — ordular ve savaş etiketi zaten orada
             cizilen.append((x, y))
             nab = (t * 1.2 + i * 0.3) % 1.0
             ctx.arc(x, y, (10 + 26 * nab) * u, 0, 2 * math.pi)
@@ -653,7 +934,10 @@ class Harita(Sahne):
             ctx.arc(x, y, 7.5 * u * a, 0, 2 * math.pi)
             ctx.set_source_rgb(*(z.RENK["vurgu"] if c["vurgu"] else z.RENK["murekkep"]))
             ctx.fill()
-            self._etiket(ctx, c["ad"], x, y + 40 * u, min(1, a), buyuk=bool(c["vurgu"]))
+            kus = self.kusatma and math.hypot(*(q - r_ for q, r_ in zip(iz.p(*self.kusatma["konum"]), (x, y)))) < 30 * u
+            if kus:
+                self._ofset.setdefault(c["ad"], 0.0)   # kuşatılan şehrin adı surların hemen altında sabit
+            self._etiket(ctx, c["ad"], x, y + (110 if kus else 40) * u, min(1, a), buyuk=bool(c["vurgu"]))
         # işaretler (simge rozetleri)
         for i, m in enumerate(self.isaretler):
             a = z.zipla(z.aralik(t, 0.8 + i * 0.4, 0.5))
@@ -670,6 +954,38 @@ class Harita(Sahne):
         if self.sayac:
             self._sayac(ctx, t)
         self.ust_katman(ctx, t)
+
+    def _buyume_ust(self, ctx, t, iz):
+        """Sınır büyümesinde büyük, akan yıl sayacı + güncel sınırın ortasında devlet adı."""
+        u, B = self.u, self.buyume
+        ad = B["adimlar"]
+        T0, T1 = 0.12 * self.sure, 0.85 * self.sure
+        seg = (T1 - T0) / (len(ad) - 1)
+        yil, simdiki = float(ad[0]["yil"]), ad[0]
+        for k in range(1, len(ad)):
+            bas = T0 + (k - 1) * seg
+            a = z.yumusak(z.aralik(t, bas, min(1.4, seg * 0.8)))
+            if a <= 0:
+                break
+            yil = ad[k - 1]["yil"] + (ad[k]["yil"] - ad[k - 1]["yil"]) * a
+            if a >= 1:
+                simdiki = ad[k]
+        al = z.kis(z.aralik(t, 0.1, 0.5))
+        metin = str(int(round(yil)))
+        ys = z.yazi(metin, int(132 * u), "donem", (1, 0.96, 0.86), kontur=int(7 * u), kontur_renk=(0.18, 0.12, 0.07),
+                    golge=int(9 * u), harf_araligi=int(6 * u))
+        x, y = self.w / 2, self.h * (0.19 if self.dikey else 0.15)
+        z.yuzey_ciz(ctx, ys, x, y, al)
+        self._kutu_ekle(x, y, ys.get_width(), ys.get_height())
+        if "etiket_n" not in simdiki:   # görünen kısmın ortası (ekran dışına düşmesin)
+            simdiki["etiket_n"] = self._gorunur_etiket_noktasi(simdiki) or \
+                (lambda q: (q.x, q.y))(simdiki["geo"].representative_point())
+        ex, ey = iz.p(*simdiki["etiket_n"])
+        es = z.yazi(z.buyuk(B["ad"]), int(58 * u), "donem", (1, 0.97, 0.9), kontur=int(5 * u),
+                    kontur_renk=z.koyu(B["renk"], 0.40), harf_araligi=int(6 * u), golge=int(6 * u))
+        if 0 < ex < self.w and 0 < ey < self.h:
+            self._yazi_sil(ctx, es, ex, ey, z.aralik(t, 0.4, 0.8))
+            self._kutu_ekle(ex, ey, es.get_width(), es.get_height() * 0.75)
 
     def _madalyon_yeri(self, x, y, cap, dolu):
         """Madalyon merkezi: iğne noktasından uzağa, güvenli alanda ve diğer madalyonlarla çakışmayan ilk aday."""
@@ -776,6 +1092,10 @@ class Harita(Sahne):
         u = self.u
         ys = z.yazi(metin, int((44 if buyuk else 37) * u), "kalin", (0.12, 0.08, 0.05) if kutu else (1, 1, 1),
                     kontur=0 if kutu else int(5 * u), kontur_renk=(0.1, 0.07, 0.05))
+        # Faz-87: otomatik etiket düzeni — başka yazıya binecekse yukarı/aşağı kaydır (karar sahne boyunca sabit)
+        ww, hh = ys.get_width() + 24 * u, ys.get_height() + 6 * u
+        y += self._yer_sec(metin, x, y, ww, hh, alfa)
+        self._kutu_ekle(x, y, ww, hh)
         if kutu:
             ww, hh = ys.get_width() + 24 * u, ys.get_height() + 6 * u
             ctx.save()

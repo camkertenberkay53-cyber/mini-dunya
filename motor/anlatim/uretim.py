@@ -74,6 +74,18 @@ SAHNE_KILAVUZU = """SAHNE TÜRLERİ (görsel çeşitlilik ZORUNLU; aynı tür ar
   (ülke geneline yayılmış şeyler: köyler, kaleler), "sayac": {"deger": "400.000 altın", "etiket": "yıllık", "ikon": "altin"},
   "madalyonlar": [{"yer": "Kahire", "gorsel_istemi": "İNGİLİZCE sahne/portre tarifi", "etiket": "Kahire, 1517"}]
   (haritada o yere iğneli YUVARLAK dönem resmi: kişi, kale, ordu, şehir. Sahne başına en çok 2; anlatılan yerde olmalı).
+  HARİTA SAHNE TÜRLERİ (her haritaya "harita_turu" yaz; ardışık iki harita aynı türde olmasın, hepsi gerçek veriyle):
+  * "rota": sefer/göç yolu ("rotalar", tur "rota" ya da saldırı için "ok").
+  * "savas": meydan muharebesi — "savas": {"yer": "Mercidabık", "taraflar": ["Osmanlı", "Memlük"], "kazanan": "Osmanlı",
+    "etiket": "Mercidabık 1516"} (iki ordu birbirine yürür, çarpışır; kazanan ilerler). Taraflar "devletler"de de olsun.
+  * "kusatma": şehir kuşatması — "kusatma": {"yer": "İstanbul", "kusatan": "Osmanlı", "sonuc": "dustu|dayandi",
+    "etiket": "Kuşatma, 1453"} (şehri saran ordu, top atışları; düştüyse kale kuşatanın rengine döner).
+  * "buyume": bir devletin yıllar içinde büyümesi — "buyume": {"devlet": "Osmanlı", "yillar": [1300, 1400, 1500, 1600]}
+    (2-5 yıl; gerçek sınırlar sırayla açılır, büyük yıl sayacı akar). Kamera son sınırın tamamını göstermeli.
+  * "ticaret": ticaret yolu — rota "tur": "ticaret" (rota boyunca sürekli giden kervanlar), ikon kervan|deve|gemi.
+  * "karsilastirma": iki devletin büyüklüğü — "devletler" + "alan_goster": true (yaklaşık km² yazılır).
+  * "konum": olayın yeri — şehir + işaret + madalyon.
+  İsteğe bağlı "egim": true → harita masaya yatırılmış gibi 3B eğik görünür (savaş/kuşatma için çok etkili).
 - "kart": kurum/sistem anlatımı. "kart_basligi", "ogeler": [{"ikon": "...", "etiket": "Buğday"}] (2-6 öğe).
 - "zaman": zaman çizelgesi. "olaylar": [{"yil": 1514, "etiket": "Çaldıran", "ikon": "savas"}] (3-6 olay).
 - "karsilastirma": sayı karşılaştırması. "ogeler": [{"etiket": "Osmanlı", "deger": 60000, "ikon": "asker"}] (yalnız
@@ -104,7 +116,9 @@ KANCA_KURALLARI = """İZLEYİCİYİ TUTMA TEKNİKLERİ (zorunlu):
   insanları ve anları. HARİTALAR ÇOK ÖNEMLİ — her harita sahnesi farklı ve etkileyici olsun: geniş açıdan yakına
   ('kamera' → 'kamera_son' ile yaklaşma ya da kayma), devletlerin yayılması ve rakipler, ordu rotaları ve saldırı
   okları, savaş/kale işaretleri, olayın geçtiği yere iğneli madalyon resim, gerekirse sayaç ya da serpiştirme.
-  Ardışık iki harita aynı kamera ve aynı öğelerle tekrarlanmaz. Bilgi kartı/zaman/karşılaştırma/alıntı KULLANMA (en çok 1 kez, çok gerekirse).
+  Ardışık iki harita aynı kamera ve aynı öğelerle tekrarlanmaz; her harita FARKLI bir "harita_turu" kullanır
+  (savas, kusatma, buyume, ticaret, rota, karsilastirma, konum) — konuya uyanı seç: meydan savaşı → savas,
+  şehir fethi → kusatma, devletin yükselişi → buyume. Bilgi kartı/zaman/karşılaştırma/alıntı KULLANMA (en çok 1 kez, çok gerekirse).
 - KARAKTER: ana kahraman ve önemli kişiler "karakterler" listesinde bir kez tarif edilir; o kişinin göründüğü her
   sahnede "karakter": "<ad>" yazılır (aynı yüz, aynı kıyafet tutarlılığı için).
 - HAREKET: 'gorsel' sahnelerinin yarısından fazlasına "hareket": true ve "hareket_istemi" (İNGİLİZCE, kısa: ne hareket ediyor —
@@ -120,7 +134,7 @@ def senaryo_istemi(konu: str, ara: dict, bicim: str, bolum: dict | None = None, 
         uzunluk = (f"EN ÇOK {b['kelime'][1]} kelime (video 60 saniyeyi GEÇMEMELİ); toplam {b['kelime'][0]}-{b['kelime'][1]} kelime (≈{b['hedef_sn'][0]}-{b['hedef_sn'][1]} sn), "
                    f"{b['sahne'][0]}-{b['sahne'][1]} sahne, sahne başına 1-3 kısa cümle (cümle en çok 16 kelime). "
                    "İLK cümle merak uyandıran güçlü bir kanca (soru ya da şaşırtıcı bilgi), SON cümle akılda kalan bir "
-                   f"kapanış. İlk sahne 'kanca'. Sonra 3-4 'gorsel' sahnesi ve 3 'harita' (anlatımın ~%40'ı harita). "
+                   f"kapanış. İlk sahne 'kanca'. Sonra 3-4 'gorsel' sahnesi ve 3 'harita' (anlatımın ~%40'ı harita; her biri farklı harita_turu). "
                    f"Kanca + 'gorsel' + madalyon toplamı en çok {b['ai_gorsel']} resim.")
         kapsam = ""
     else:
@@ -181,7 +195,8 @@ def senaryo_denetle(sen: dict, ara: dict, bicim: str, bolum_mu: bool = False, he
         tur = s.get("tur")
         if tur not in SAHNE_TURLERI:
             h.append(f"sahne {i}: tür '{tur}' geçersiz")
-        if tur == "harita" and not any(s.get(k) for k in ("rotalar", "isaretler", "madalyonlar", "serpistir", "sayac")):
+        if tur == "harita" and not any(s.get(k) for k in ("rotalar", "isaretler", "madalyonlar", "serpistir", "sayac",
+                                                          "savas", "kusatma", "buyume")):
             h.append(f"sahne {i}: harita boş/durgun — en az bir hareketli öğe ekle (rota/ok, işaret, madalyon, sayaç)")
         if tur == "kanca" and i > 1:
             h.append(f"sahne {i}: 'kanca' yalnız ilk sahne olabilir")
@@ -227,6 +242,54 @@ def duzen_paylari(sahneler: list[dict]) -> dict:
         say["gorsel" if tur in GORSEL_TURLERI else "harita" if tur == "harita" else "infografik"] += k
     top = sum(say.values()) or 1
     return {k: v / top for k, v in say.items()}
+
+
+def harita_cesitlilik(sahneler: list[dict]) -> list[str]:
+    """Faz-87: ardışık iki harita aynı türde olmasın (izleyici aynı haritayı tekrar görmesin)."""
+    h, onceki = [], None
+    for i, s in enumerate(sahneler, 1):
+        if s.get("tur") != "harita":
+            continue
+        tur = harita_turu(s)
+        if onceki and tur == onceki[1] and tur in ("rota", "konum"):
+            h.append(f"sahne {i}: harita türü ({tur}) bir önceki haritayla (sahne {onceki[0]}) aynı — farklı tür seç "
+                     "(savas, kusatma, buyume, ticaret, karsilastirma)")
+        onceki = (i, tur)
+    return h
+
+
+def harita_turu(s: dict) -> str:
+    if s.get("savas"):
+        return "savas"
+    if s.get("kusatma"):
+        return "kusatma"
+    if s.get("buyume"):
+        return "buyume"
+    if any((r.get("tur") == "ticaret") for r in s.get("rotalar") or []):
+        return "ticaret"
+    if s.get("alan_goster"):
+        return "karsilastirma"
+    if s.get("rotalar"):
+        return "rota"
+    return str(s.get("harita_turu") or "konum")
+
+
+def haritalari_zenginlestir(sen: dict) -> list[str]:
+    """Faz-87: ücretsiz görsel zenginlik (ek Gemini çağrısı yok) — ilk harita dünyadan yakınlaşarak açılır;
+    savaş/kuşatma, her üçüncü harita ve bir öncekiyle aynı türdeki harita 3B eğik (art arda iki harita aynı görünmesin)."""
+    notlar, sira = [], 0
+    tekrar = {int(x.split()[1].rstrip(":")) for x in harita_cesitlilik(sen["sahneler"])}
+    for i, s in enumerate(sen["sahneler"], 1):
+        if s.get("tur") != "harita":
+            continue
+        sira += 1
+        if sira == 1 and "kure_acilis" not in s:
+            s["kure_acilis"] = True
+        if "egim" not in s:
+            s["egim"] = bool(s.get("savas") or s.get("kusatma")) or sira % 3 == 0 or i in tekrar
+        s["harita_turu"] = harita_turu(s)
+    notlar.append(f"haritalar: {[harita_turu(s) for s in sen['sahneler'] if s.get('tur') == 'harita']}")
+    return notlar
 
 
 def duzen_denetle(sahneler: list[dict], bicim: str | None = None) -> list[str]:
@@ -338,6 +401,10 @@ def _yer_adlari(sen: dict) -> set[str]:
         for d in s.get("devletler") or []:
             if isinstance(d, dict) and isinstance(d.get("yayilma_merkezi"), str):
                 out.add(d["yayilma_merkezi"])
+        for alan in ("savas", "kusatma"):   # Faz-87
+            o = s.get(alan) or {}
+            if isinstance(o.get("yer"), str) and not o.get("konum"):
+                out.add(o["yer"])
     return {x for x in out if x and x != "None"}
 
 
@@ -378,10 +445,22 @@ def sahneleri_dogrula(sen: dict, w: int, h: int) -> list[str]:
     for i, s in enumerate(sen["sahneler"]):
         if s.get("tur") != "harita":
             continue
+        bos = dict(devletler=[], sehirler=[], rotalar=[], isaretler=[], serpistir=None, savas=None, kusatma=None,
+                   buyume=None, kure_acilis=False, egim=False, alan_goster=False)
+        for alan in ("savas", "kusatma", "buyume"):   # Faz-87: özel harita sahneleri ayrı denenir
+            if not s.get(alan):
+                continue
+            try:
+                hh = sh.Harita(dict(s, **dict(bos, **{alan: s[alan]})), 64, 64, 4.0)
+                if alan == "buyume" and hh.buyume is None:
+                    raise cg.CografyaHatasi("büyüme için en az 2 yılın sınırı bulunamadı")
+            except (cg.CografyaHatasi, KeyError, TypeError, ValueError) as e:
+                atilan.append(f"sahne {i + 1} {alan}: {json.dumps(s[alan], ensure_ascii=False)[:60]} → {e}")
+                s[alan] = None
         for alan in ("devletler", "sehirler", "rotalar", "isaretler"):
             iyi = []
             for o in s.get(alan) or []:
-                tek = dict(s, devletler=[], sehirler=[], rotalar=[], isaretler=[], serpistir=None)
+                tek = dict(s, **bos)
                 tek[alan] = [o]
                 try:
                     sh.Harita(tek, 64, 64, 1.0)
@@ -553,7 +632,7 @@ def zamanla(cs: list[dict], sureler: dict, n_sahne: int) -> tuple[list[dict], li
     return cs, sahne_sure
 
 
-def ses_karisimi(cs: list[dict], sureler: dict, toplam: float, yol: Path) -> None:
+def ses_karisimi(cs: list[dict], sureler: dict, toplam: float, yol: Path, efektler=None) -> None:
     from motor.uretim import uzun_kurgu as uk
     SR = uk.SR
     n = int(math.ceil(toplam * SR)) + SR
@@ -567,6 +646,9 @@ def ses_karisimi(cs: list[dict], sureler: dict, toplam: float, yol: Path) -> Non
     muzik = uk.muzik_yatagi(sinir, n / SR)[:n] * 0.16
     zarf = uk._zarf(anlatim)
     karisim = anlatim + muzik * (1 - 0.65 * zarf)
+    if efektler:   # Faz-87: harita efektleri (konuşma varken biraz kısılır)
+        from motor.anlatim import efekt
+        karisim = karisim + efekt.yerlestir(n, SR, efektler) * (1 - 0.45 * zarf)
     karisim /= (np.abs(karisim).max() + 1e-6) / 0.95
     sf.write(str(yol), karisim, SR)
 
@@ -720,6 +802,7 @@ def uret(konu: str, bicim: str, kimlik: str, is_kok: Path, cikti: Path, g=None, 
         g = None
     rapor["tamamlanan_konumlar"] = len(konumlari_tamamla(sen, g, is_ / "konumlar.json"))
     rapor["atilan_ogeler"] = sahneleri_dogrula(sen, w, h)
+    rapor["notlar"] += haritalari_zenginlestir(sen)
     planli_resim = sum(1 for s in sen["sahneler"] if s.get("tur") in GORSEL_TURLERI)
     rapor["notlar"] += gorselleri_uret(sen, konu, is_, b["ai_gorsel"], ekonomik=EKONOMIK_MODEL[bicim])
     uretilen_resim = sum(1 for s in sen["sahneler"] if s.get("tur") in GORSEL_TURLERI and s.get("dosya"))
@@ -769,8 +852,10 @@ def uret(konu: str, bicim: str, kimlik: str, is_kok: Path, cikti: Path, g=None, 
     sessiz = is_ / "goruntu.mp4"
     r = video.render(liste, sessiz, w, h, FPS, log)
     rapor["sinir_kaynaklari"] = r["raporlar"]
+    if r.get("harita_denetim"):
+        rapor["harita_denetim"] = r["harita_denetim"]
     ses = is_ / "ses.wav"
-    ses_karisimi(cs, sureler, toplam, ses)
+    ses_karisimi(cs, sureler, toplam, ses, efektler=r.get("sesler"))
     ass, srt = is_ / "altyazi.ass", vid / f"{kimlik}.srt"
     altyazi(cs, w, h, ass, srt)
     mp4 = vid / f"{kimlik}.mp4"

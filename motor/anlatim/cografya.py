@@ -20,6 +20,7 @@ from pathlib import Path
 NE_URL = "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/{ad}.geojson"
 HB_URL = "https://raw.githubusercontent.com/aourednik/historical-basemaps/master/geojson/world_{yil}.geojson"
 NE_DOSYALAR = ("ne_50m_land", "ne_50m_lakes", "ne_50m_rivers_lake_centerlines", "ne_50m_geography_marine_polys",
+               "ne_50m_geography_regions_polys",
                "ne_50m_populated_places_simple")
 HB_YILLAR = (-2000, -1500, -1000, -700, -500, -400, -323, -300, -200, -100, -1, 100, 200, 300, 400, 500, 600, 700,
              800, 900, 1000, 1100, 1200, 1279, 1300, 1400, 1492, 1500, 1530, 1600, 1650, 1700, 1715, 1783, 1800, 1815,
@@ -111,6 +112,30 @@ DEVLET_ADLARI = {
     "karamanogullari": ["Karamanids"], "turkiye": ["Turkey"], "yunanistan": ["Greece"], "rusya imparatorlugu": ["Russian Empire"],
     "avusturya": ["Austria", "Austrian Empire", "Austria-Hungary"], "avusturya macaristan": ["Austria-Hungary"],
     "ingiliz": ["United Kingdom", "British Empire"], "almanya": ["Germany", "German Empire"], "italya": ["Italy"],
+    # Faz-87: kaynakta geçen diğer adlar
+    "karahanli": ["Karkhanids", "Kara-Khanid Khanate"], "karahanlilar": ["Karkhanids", "Kara-Khanid Khanate"],
+    "gazneli": ["Ghaznavid Emirate", "Ghaznavids"], "gazneliler": ["Ghaznavid Emirate", "Ghaznavids"],
+    "fatimi": ["Fatimid Caliphate"], "fatimiler": ["Fatimid Caliphate"], "kipcak": ["Cuman-Kipchak confederation"],
+    "kumanlar": ["Cuman-Kipchak confederation"], "oguz": ["Oghuz"], "oguzlar": ["Oghuz"], "kiev rus": ["Kievan Rus"],
+    "volga bulgar": ["Volga Bulgars"], "cagatay": ["Chagatai Khanate"], "cagatay hanligi": ["Chagatai Khanate"],
+    "hafsi": ["Hafsid Caliphate"], "songay": ["Songhai"], "mali": ["Mali"], "delhi sultanligi": ["Sultanate of Delhi"],
+    "ming": ["Ming Chinese Empire"], "cin": ["Ming Chinese Empire", "Song Empire", "Qing Empire", "China"],
+    "song": ["Song Empire"], "moskova knezligi": ["Grand Duchy of Moscow", "Tsardom of Muscovy"],
+    "kastilya": ["Castille", "Castilla"], "aragon": ["Aragón"], "mogollar": ["Mongol Empire", "Mongols"],
+    "cengiz": ["Mongol Empire"], "hazar": ["Khazar Khaganate", "Khazars"], "hazarlar": ["Khazar Khaganate", "Khazars"],
+    "avar": ["Avar Khaganate", "Avars"], "uygur": ["Uyghur Khaganate", "Uighur Khaganate"], "harzemsah": ["Khwarezmian Empire", "Khwarazm"],
+    "teutonic": ["Teutonic Knights"], "cermen sovalyeleri": ["Teutonic Knights"], "papalik": ["Papal States"],
+    "inka": ["Inca Empire"], "aztek": ["Aztec Empire"], "safeviler": ["Safavid Empire"], "babur imparatorlugu": ["Mughal Empire"],
+    "kalmar": ["Kalmar Union"], "isvec": ["Sweden"], "danimarka": ["Denmark", "Denmark-Norway"], "norvec": ["Norway"],
+    "iskocya": ["Scotland"], "polonya": ["Poland", "Poland-Lithuania"], "litvanya": ["Lithuania", "Poland-Lithuania"],
+    "sibir hanligi": ["Khanate of Sibir"], "kazan hanligi": ["Khanate of Kazan"], "astrahan": ["Khanate of Astrakhan"],
+    "etiyopya": ["Ethiopia"], "habesistan": ["Ethiopia"], "fas": ["Morocco", "Wattasid Caliphate", "Saadi Sultanate"],
+    "yemen": ["Yemen"], "umman": ["Muscat", "Oman"], "japonya": ["Japan", "Imperial Japan"], "kore": ["Korea"],
+    "tibet": ["Tibet"], "ilhanlilar": ["Ilkhanate"], "anadolu beylikleri": ["Karamanids"], "sasani": ["Sasanian Empire", "Sassanid Empire"],
+    "sasaniler": ["Sasanian Empire", "Sassanid Empire"], "part": ["Parthian Empire", "Parthia"], "partlar": ["Parthian Empire", "Parthia"],
+    "makedon": ["Macedon", "Macedonia"], "selevkos": ["Seleucid Empire", "Seleucid Kingdom"], "ptolemaios": ["Ptolemaic Kingdom"],
+    "frank": ["Frankish Kingdom", "Francia", "Carolingian Empire"], "frank kralligi": ["Frankish Kingdom", "Francia"],
+    "vizigot": ["Visigothic Kingdom", "Visigoths"], "ostrogot": ["Ostrogothic Kingdom", "Ostrogoths"],
 }
 
 
