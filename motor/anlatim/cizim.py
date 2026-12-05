@@ -58,6 +58,10 @@ def yumusak(x: float) -> float:   # ease-in-out (kübik)
     return 4 * x ** 3 if x < 0.5 else 1 - (-2 * x + 2) ** 3 / 2
 
 
+def sinus(x: float) -> float:     # Faz-86: sinüs ease-in-out — kamera için en akıcı (yumuşak hızlanma/yavaşlama)
+    return 0.5 - 0.5 * math.cos(math.pi * kis(x))
+
+
 def cikis(x: float) -> float:     # ease-out
     x = kis(x)
     return 1 - (1 - x) ** 3

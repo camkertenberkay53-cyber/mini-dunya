@@ -96,6 +96,8 @@ KANCA_KURALLARI = """İZLEYİCİYİ TUTMA TEKNİKLERİ (zorunlu):
 - HİKÂYE: konuyu bir ansiklopedi maddesi gibi değil, TEK BİR HİKÂYE olarak anlat. Bir ana kahraman (kişi) seç;
   yapı: şaşırtıcı açılış → kahramanın durumu → çatışma/zorluk → dönüm noktası → sonuç → BUGÜNE bağ (bugün o yerde/
   o olaydan ne kaldı, eğer kartlarda varsa). İzleyici kahramanla birlikte yaşasın: duygu, karar, risk.
+- HARİTA HİÇBİR ZAMAN BOŞ OLMAZ: her harita sahnesinde anlatılanı gösteren en az bir hareketli öğe (ordu/kervan
+  rotası ya da saldırı oku, savaş/kale işareti, yuvarlak madalyon resim, sayaç); varsa yayılan devlet de.
 - KURGU DÜZENİ: anlatımın büyük kısmı sinematik DÖNEM SAHNELERİ ('kanca' + 'gorsel'); harita yalnız "nerede/nereye"
   anlarında (Shorts'ta 1-2 kısa harita, uzunda bölüm başına 1-3). Kart/zaman/karşılaştırma/alıntı en çok 1 kez.
 - KARAKTER: ana kahraman ve önemli kişiler "karakterler" listesinde bir kez tarif edilir; o kişinin göründüğü her
@@ -174,6 +176,8 @@ def senaryo_denetle(sen: dict, ara: dict, bicim: str, bolum_mu: bool = False, he
         tur = s.get("tur")
         if tur not in SAHNE_TURLERI:
             h.append(f"sahne {i}: tür '{tur}' geçersiz")
+        if tur == "harita" and not any(s.get(k) for k in ("rotalar", "isaretler", "madalyonlar", "serpistir", "sayac")):
+            h.append(f"sahne {i}: harita boş/durgun — en az bir hareketli öğe ekle (rota/ok, işaret, madalyon, sayaç)")
         if tur == "kanca" and i > 1:
             h.append(f"sahne {i}: 'kanca' yalnız ilk sahne olabilir")
         ust_uste = ust_uste + 1 if tur == onceki else 1

@@ -82,3 +82,20 @@ def test_tetik_zinciri():
     s = w("otonom_saat.yml")
     adimlar = " ".join(a.get("run", "") for a in s["jobs"]["saat"]["steps"])
     assert "otonom_yayin.yml" in adimlar and "otonom_saat.yml" in adimlar and "sleep" in adimlar
+
+
+def test_bos_harita_kapida_yakalanir():
+    s = {"sahneler": [{"tur": "harita", "devletler": [{"ad": "Osmanlı"}], "anlatim": [{"metin": "a", "kartlar": []}]}]}
+    assert any("harita boş" in x for x in uretim.senaryo_denetle(s, {"kartlar": []}, "uzun", bolum_mu=True))
+    s["sahneler"][0]["rotalar"] = [{"yol": ["İstanbul", "Bursa"]}]
+    assert not any("harita boş" in x for x in uretim.senaryo_denetle(s, {"kartlar": []}, "uzun", bolum_mu=True))
+
+
+def test_harita_ambiyans_gemi_ve_bulut():
+    import cairo
+    import os
+    os.environ.setdefault("ANLATIM_COGRAFYA", "/tmp/geo")
+    from motor.anlatim import sahneler as sh
+    h = sh.sahne({"tur": "harita", "yil": 1516, "kamera": {"merkez": [30, 37], "genislik_km": 2000}}, 270, 480, 3.0)
+    assert len(h.bulutlar) == 3 and len(h.gemiler) >= 1
+    h.ciz(cairo.Context(cairo.ImageSurface(cairo.FORMAT_ARGB32, 270, 480)), 1.5)

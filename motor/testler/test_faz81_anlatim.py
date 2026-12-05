@@ -18,7 +18,8 @@ def _sen(n_kelime=110, ilk="kanca"):
     """Düzenli örnek (Faz-84 hikâye düzeni): çoğu sinematik sahne, bir harita."""
     metin = " ".join(["kelime"] * (n_kelime // 6))
     turler = [ilk, "gorsel", "harita", "gorsel", "gorsel", "gorsel"]   # Faz-84: çoğu sahne
-    return {"sahneler": [{"tur": t, "anlatim": [{"metin": metin, "kartlar": []}]} for t in turler]}
+    return {"sahneler": [{"tur": t, "anlatim": [{"metin": metin, "kartlar": []}],
+                          **({"rotalar": [{"yol": ["İstanbul", "Bursa"]}]} if t == "harita" else {})} for t in turler]}
 
 
 def test_senaryo_kapisi_gecerli():

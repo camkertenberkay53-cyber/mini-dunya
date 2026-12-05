@@ -110,9 +110,11 @@ class Harita(Sahne):
         enk = ENKUCUK_KM if self.dikey else ENKUCUK_KM_YATAY
         self.k_bas = {"merkez": merkez, "genislik_km": max(enk, float(k0.get("genislik_km") or 1600))}
         k1 = s.get("kamera_son") or {}
-        self.k_son = {"merkez": k1.get("merkez") or merkez,
+        # Faz-86: kamera_son verilmemişse odağa (rota sonu / vurgulu şehir / işaret) doğru yumuşak ilerleme + yakınlaşma
+        odak = k1.get("merkez") or self._odak(merkez)
+        self.k_son = {"merkez": odak,
                       "genislik_km": max(enk * 0.92,
-                                         float(k1.get("genislik_km") or self.k_bas["genislik_km"] * 0.92))}
+                                         float(k1.get("genislik_km") or self.k_bas["genislik_km"] * 0.86))}
         # görünen alanların birleşimi (+pay) → veri kırpma
         a = cg.Izdusum(self.k_bas["merkez"], self.k_bas["genislik_km"], w, h).sinir(0.6)
         b = cg.Izdusum(self.k_son["merkez"], self.k_son["genislik_km"], w, h).sinir(0.6)
@@ -122,6 +124,7 @@ class Harita(Sahne):
         self.kara = self._diziler(kara_geo, tol, kutu)
         from shapely.ops import unary_union
         kara_birlesik = unary_union([g for g in kara_geo if not g.is_empty]).buffer(0.02)
+        self._ambiyans_kur(kara_birlesik, int(s.get("yil") or 1500))
         self.gol = self._diziler([shape(f["geometry"]).buffer(0).intersection(kutu)
                                   for f in cg.ne("ne_50m_lakes")["features"]], tol, kutu)
         self.nehir = []
@@ -208,6 +211,92 @@ class Harita(Sahne):
                         self.deniz_adlari.append((DENIZ_TR.get(p["label"], None), (rp.x, rp.y)))
         self.doku = z.kagit_dokusu(w, h)
         self.vinyet = z.vinyet(w, h, 0.5)
+
+    def _ambiyans_kur(self, kara, yil):
+        """Faz-86: harita boş/durgun kalmasın — denizde yavaşça ilerleyen 1-2 gemi + ekranda süzülen bulut gölgeleri."""
+        import random
+        from PIL import Image, ImageDraw, ImageFilter
+        from shapely.geometry import LineString, Point
+        rng = random.Random(hash((round(self.k_bas["merkez"][0], 2), round(self.k_bas["merkez"][1], 2))) & 0xFFFF)
+        w, h, u = self.w, self.h, self.u
+        iz = cg.Izdusum(self.k_bas["merkez"], self.k_bas["genislik_km"], w, h)
+        b = iz.sinir(-0.12)   # ekranın iç kısmı
+        self.gemiler = []
+        km = self.k_bas["genislik_km"]
+        adim = km / 111.32 * 0.035   # sahne boyunca ~%3,5 ekran genişliği yol
+        for _ in range(60):
+            if len(self.gemiler) >= 2:
+                break
+            lon, lat = rng.uniform(b[0], b[2]), rng.uniform(b[1], b[3])
+            yon = rng.choice([-1, 1])
+            son = (lon + yon * adim, lat + rng.uniform(-0.3, 0.3) * adim)
+            yol = LineString([(lon, lat), son])
+            if kara.distance(Point(lon, lat)) < km / 111.32 * 0.03 or yol.intersects(kara):
+                continue
+            if any(abs(lon - g["bas"][0]) < (b[2] - b[0]) * 0.25 for g in self.gemiler):
+                continue
+            self.gemiler.append({"bas": (lon, lat), "son": son, "yon": yon})
+        ikon = "galleon" if yil >= 1400 else "trireme"
+        self.gemi_yuzey = {yon: z.ikon(ikon, int(54 * u), (0.97, 0.93, 0.84)) for yon in (-1, 1)}
+        self.bulutlar = []
+        for i in range(3):
+            bw, bh = int(w * rng.uniform(0.5, 0.8)), int(h * rng.uniform(0.12, 0.2))
+            img = Image.new("RGBA", (bw, bh), (0, 0, 0, 0))
+            d = ImageDraw.Draw(img)
+            for _ in range(5):   # elipsler iç bölgede; bulanıklık kenara ulaşmadan söner (düz kenar çizgisi olmaz)
+                ex, ey = rng.uniform(0.25, 0.45) * bw, rng.uniform(0.32, 0.42) * bh
+                d.ellipse([ex, ey, ex + bw * rng.uniform(0.15, 0.25), ey + bh * rng.uniform(0.15, 0.25)], fill=(20, 14, 8, 60))
+            img = img.filter(ImageFilter.GaussianBlur(min(bw, bh) * 0.09))
+            self.bulutlar.append({"y": z.pil_yuzey(img), "x0": rng.uniform(-0.4, 0.7) * w, "y0": rng.uniform(0.05, 0.8) * h,
+                                  "hiz": rng.uniform(0.012, 0.025) * w})
+
+    def _ambiyans_ciz(self, ctx, t, iz):
+        u = self.u
+        oran = z.kis(t / self.sure)
+        for g in self.gemiler:
+            lon = g["bas"][0] + (g["son"][0] - g["bas"][0]) * oran
+            lat = g["bas"][1] + (g["son"][1] - g["bas"][1]) * oran
+            x, y = iz.p(lon, lat)
+            y += math.sin(t * 2.2 + lon) * 2.5 * u   # hafif dalga sallantısı
+            ctx.save()   # iz (dümen suyu)
+            ctx.set_source_rgba(1, 1, 1, 0.25)
+            ctx.set_line_width(2 * u)
+            ctx.move_to(x - g["yon"] * 22 * u, y + 14 * u)
+            ctx.line_to(x - g["yon"] * 70 * u, y + 16 * u)
+            ctx.stroke()
+            ctx.restore()
+            srf = self.gemi_yuzey[g["yon"]]
+            ctx.save()
+            ctx.translate(x, y)
+            if g["yon"] < 0:
+                ctx.scale(-1, 1)
+            z.yuzey_ciz(ctx, srf, 0, 0, 0.88 * z.kis(t / 0.8))
+            ctx.restore()
+        for b in self.bulutlar:   # bulut gölgeleri (soldan sağa süzülür)
+            x = b["x0"] + b["hiz"] * t
+            z.yuzey_ciz(ctx, b["y"], x, b["y0"], 0.9, merkez=False)
+
+    def _odak(self, merkez):
+        """Kameranın süzüleceği nokta: merkezden odağa doğru %35 (odak ekran dışına kaçmaz)."""
+        s, hedef = self.s, None
+        for r in reversed(s.get("rotalar") or []):
+            try:
+                son = (r.get("yol") or [])[-1]
+                hedef = cg.sehir_konumu(son) if isinstance(son, str) else tuple(son)
+                break
+            except (cg.CografyaHatasi, IndexError, TypeError):
+                continue
+        if hedef is None:
+            for c in sorted(s.get("sehirler") or [], key=lambda c: not (isinstance(c, dict) and c.get("vurgu"))):
+                try:
+                    ad = c["ad"] if isinstance(c, dict) else c
+                    hedef = cg.sehir_konumu(ad, c.get("konum") if isinstance(c, dict) else None)
+                    break
+                except (cg.CografyaHatasi, KeyError, TypeError):
+                    continue
+        if hedef is None:
+            return list(merkez)
+        return [merkez[0] + (hedef[0] - merkez[0]) * 0.35, merkez[1] + (hedef[1] - merkez[1]) * 0.35]
 
     def _merkez_tahmini(self):
         for c in (self.s.get("sehirler") or []):
@@ -302,6 +391,23 @@ class Harita(Sahne):
             for i in range(1, len(x)):
                 c.line_to(x[i], y[i])
             c.stroke()
+        # Faz-86: eski harita havası — her 5°'de çok silik boylam/enlem çizgileri
+        c.set_source_rgba(0.35, 0.28, 0.18, 0.10)
+        c.set_line_width(1.2 * u)
+        c.set_dash([10 * u, 8 * u])
+        lo0, la0 = self.tz.lon0, self.tz.lat0
+        yarim_lon = self.Wc / 2 / (k * olcek)
+        yarim_lat = self.Hc / 2 / olcek
+        for lo in range(int((lo0 - yarim_lon) // 5 * 5), int(lo0 + yarim_lon) + 5, 5):
+            x = self.tz.w / 2 + (lo - lo0) * k * olcek
+            c.move_to(x, 0)
+            c.line_to(x, self.Hc)
+        for la in range(int((la0 - yarim_lat) // 5 * 5), int(la0 + yarim_lat) + 5, 5):
+            y = self.tz.h / 2 - (la - la0) * olcek
+            c.move_to(0, y)
+            c.line_to(self.Wc, y)
+        c.stroke()
+        c.set_dash([])
         for ad, (lo, la) in self.deniz_adlari:
             x, y = self.tz.p(lo, la)
             if ad and 0.1 * self.Wc < x < 0.9 * self.Wc and 0.1 * self.Hc < y < 0.9 * self.Hc:
@@ -331,6 +437,13 @@ class Harita(Sahne):
             else:
                 c.set_source_rgba(*d["renk"], 0.74)   # Faz-83: biraz saydam — kara dokusu ve nehirler görünsün
                 c.fill_preserve()
+                c.save()   # Faz-86: sınır boyunca iç gölge (derinlik)
+                c.clip_preserve()
+                for gen, al in ((26, 0.10), (14, 0.14), (6, 0.18)):
+                    c.set_source_rgba(*z.koyu(d["renk"], 0.35), al)
+                    c.set_line_width(gen * u)
+                    c.stroke_preserve()
+                c.restore()
             c.set_source_rgba(*z.koyu(d["renk"], 0.55), 0.95)
             c.set_line_width(2.4 * u)
             c.stroke()
@@ -361,7 +474,7 @@ class Harita(Sahne):
             for d in self.devletler:
                 d["etiket_konum"] = self._gorunur_etiket_noktasi(d)
         oran = t / self.sure
-        iz = cg.ara_izdusum(self.k_bas, self.k_son, z.yumusak(oran), w, h, self.k)
+        iz = cg.ara_izdusum(self.k_bas, self.k_son, z.sinus(oran), w, h, self.k)
         ctx.save()
         self._tuvale_don(ctx, iz)
         ctx.set_source_surface(self.taban, 0, 0)
@@ -376,14 +489,23 @@ class Harita(Sahne):
             if a <= 0:
                 continue
             cx, cy = iz.p(*d["merkez"])
+            r = max(w, h) * 1.6 * a + 1
             ctx.save()
-            ctx.arc(cx, cy, max(w, h) * 1.6 * a + 1, 0, 2 * math.pi)
-            ctx.clip()
             self._tuvale_don(ctx, iz)
-            ctx.set_source_surface(d["katman"], 0, 0)
-            ctx.get_source().set_filter(cairo.FILTER_GOOD)
-            ctx.paint()
+            mat = ctx.get_matrix()
             ctx.restore()
+            mat.invert()   # kaynak deseni tuval → ekran dönüşümüyle (maske ekran koordinatında kalsın)
+            desen = cairo.SurfacePattern(d["katman"])
+            desen.set_matrix(mat)
+            desen.set_filter(cairo.FILTER_GOOD)
+            ctx.set_source(desen)
+            if a >= 1:
+                ctx.paint()
+            else:   # Faz-86: yumuşak kenarlı yayılma (sert daire yerine mürekkep gibi akış)
+                m = cairo.RadialGradient(cx, cy, r * 0.70, cx, cy, r)
+                m.add_color_stop_rgba(0, 0, 0, 0, 1)
+                m.add_color_stop_rgba(1, 0, 0, 0, 0)
+                ctx.mask(m)
         for i, d in enumerate(self.devletler):
             bas = 0.1 + 0.25 * i / n * min(self.sure, 6)
             a = z.yumusak(z.aralik(t, bas, min(2.2, self.sure * 0.45)))
@@ -391,9 +513,14 @@ class Harita(Sahne):
                 x, y = iz.p(*d["etiket_konum"])
                 ys = z.yazi(z.buyuk(d["etiket"]), int(46 * u), "baslik", (1, 0.97, 0.9), kontur=int(3 * u),
                             kontur_renk=z.koyu(d["renk"], 0.45), harf_araligi=int(6 * u), golge=int(4 * u))
+                for c in self.sehirler:   # Faz-86: devlet adı şehir adına/noktasına binmesin — yukarı kaydır
+                    sx, sy = iz.p(*c["konum"])
+                    if abs(sx - x) < ys.get_width() / 2 + 70 * u and -40 * u < sy - y < 80 * u:
+                        y = sy - 80 * u
                 z.yuzey_ciz(ctx, ys, x, y, z.aralik(a, 0.6, 0.4))
         ctx.set_source_surface(self.doku, 0, 0)
         ctx.paint_with_alpha(0.10)
+        self._ambiyans_ciz(ctx, t, iz)
         self._ust_ogeler(ctx, t, iz)
 
     def _ust_ogeler(self, ctx, t, iz):
@@ -430,7 +557,10 @@ class Harita(Sahne):
             kes, uc, aci = z.yol_kesiti(pts, a)
             ctx.save()
             ctx.set_line_cap(cairo.LINE_CAP_ROUND)
-            if r["tur"] == "ok":   # saldırı oku: kalın, dolu
+            if r["tur"] == "ok":   # saldırı oku: kalın, dolu (Faz-86: altta ışıma)
+                ctx.set_source_rgba(*r["renk"], 0.18)
+                ctx.set_line_width(36 * u)
+                self._cizgi(ctx, kes)
                 ctx.set_source_rgba(*z.koyu(r["renk"], 0.4), 0.6)
                 ctx.set_line_width(20 * u)
                 self._cizgi(ctx, kes)
@@ -438,11 +568,14 @@ class Harita(Sahne):
                 ctx.set_line_width(13 * u)
                 self._cizgi(ctx, kes)
                 self._ok_ucu(ctx, uc, aci, 30 * u, r["renk"])
-            else:   # rota: kesikli, uçta yürüyen simge
+            else:   # rota: kesikli, uçta yürüyen simge — Faz-86: altta yumuşak ışıma, kesikler akarak ilerler
+                ctx.set_source_rgba(*r["renk"], 0.16)
+                ctx.set_line_width(22 * u)
+                self._cizgi(ctx, kes)
                 ctx.set_source_rgba(0.1, 0.07, 0.05, 0.45)
                 ctx.set_line_width(9 * u)
                 self._cizgi(ctx, kes)
-                ctx.set_dash([16 * u, 12 * u])
+                ctx.set_dash([16 * u, 12 * u], -t * 46 * u)
                 ctx.set_source_rgba(*r["renk"], 0.98)
                 ctx.set_line_width(5 * u)
                 self._cizgi(ctx, kes)
