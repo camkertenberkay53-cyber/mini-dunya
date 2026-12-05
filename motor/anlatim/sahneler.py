@@ -933,12 +933,77 @@ class Alinti(Sahne):
         self.ust_katman(ctx, t)
 
 
+class KlipSahnesi(Sahne):
+    """Faz-84: gerçek hareketli klip (hazırlanmış, w×h, 30 fps mp4) — kareler ffmpeg borusundan sırayla okunur.
+    Klip sahneden kısaysa son kare çok yavaş yakınlaşmayla sürer. Kanca ise vurgu metni + flaş; değilse etiket."""
+
+    def __init__(self, spec, w, h, sure, fps: int = 30):
+        super().__init__(spec, w, h, sure)
+        self.fps = fps
+        self.boru = None   # ilk karede açılır (uzun videoda onlarca sahne önceden kurulur)
+        self.kare_bayt = w * h * 4
+        self.kare = None
+        self.no = -1
+        self.bitti = False
+        self.vinyet = z.vinyet(w, h, 0.55)
+
+    def _kareye_git(self, i):
+        if self.boru is None:
+            import subprocess
+            self.boru = subprocess.Popen(["ffmpeg", "-v", "error", "-i", self.s["klip"], "-f", "rawvideo", "-pix_fmt",
+                                          "bgra", "-s", f"{self.w}x{self.h}", "-"], stdout=subprocess.PIPE)
+        while self.no < i and not self.bitti:
+            b = self.boru.stdout.read(self.kare_bayt)
+            if len(b) < self.kare_bayt:
+                self.bitti = True
+                self.boru.stdout.close()
+                break
+            self.kare = bytearray(b)
+            self.no += 1
+
+    def ciz(self, ctx, t):
+        w, h, u = self.w, self.h, self.u
+        self._kareye_git(int(max(0.0, t) * self.fps))
+        ctx.set_source_rgb(0, 0, 0)
+        ctx.paint()
+        if self.kare is not None:
+            srf = cairo.ImageSurface.create_for_data(self.kare, cairo.FORMAT_ARGB32, w, h, w * 4)
+            fazla = max(0.0, t - self.no / self.fps) if self.bitti else 0.0
+            z.yuzey_ciz(ctx, srf, w / 2, h / 2, 1.0, 1.0 + 0.012 * fazla)
+        ctx.set_source_surface(self.vinyet, 0, 0)
+        ctx.paint()
+        if self.s.get("tur") == "kanca" and self.s.get("vurgu_metni"):
+            a = z.zipla(z.aralik(t, 0.25, 0.45))
+            ys = z.yazi(z.buyuk(self.s["vurgu_metni"]), int((96 if self.dikey else 84) * u), "kalin", (1, 0.86, 0.25),
+                        kontur=int(7 * u), kontur_renk=(0.08, 0.05, 0.02), golge=int(10 * u), en_genis=int(w * 0.86))
+            z.yuzey_ciz(ctx, ys, w / 2, h * (0.40 if self.dikey else 0.5), z.kis(a * 1.5), 0.6 + 0.4 * a)
+            flas = 1 - z.aralik(t, 0, 0.18)
+            if flas > 0:
+                ctx.set_source_rgba(1, 1, 1, 0.85 * flas)
+                ctx.paint()
+        elif self.s.get("etiket"):
+            a = z.cikis(z.aralik(t, 0.4, 0.6))
+            ys = z.yazi(self.s["etiket"], int(30 * u), "italik", (1, 0.96, 0.88), kontur=int(2 * u), kontur_renk=(0, 0, 0),
+                        golge=int(4 * u))
+            z.yuzey_ciz(ctx, ys, w / 2, h * (0.25 if self.dikey else 0.90), a * 0.9)
+        self.ust_katman(ctx, t)
+
+    def __del__(self):
+        try:
+            if self.boru is not None:
+                self.boru.kill()
+        except Exception:   # noqa: BLE001
+            pass
+
+
 TURLER = {"harita": Harita, "kart": Kart, "zaman": Zaman, "karsilastirma": Karsilastirma, "gorsel": Gorsel,
           "alinti": Alinti, "kanca": Kanca}
 
 
 def sahne(spec: dict, w: int, h: int, sure: float) -> Sahne:
     tur = spec.get("tur")
+    if tur in ("kanca", "gorsel") and spec.get("klip") and os.path.exists(spec["klip"]):   # Faz-84: gerçek hareket
+        return KlipSahnesi(spec, w, h, sure)
     if tur not in TURLER:
         raise ValueError(f"bilinmeyen sahne türü: {tur!r} (geçerli: {', '.join(TURLER)})")
     return TURLER[tur](spec, w, h, sure)

@@ -31,7 +31,7 @@ on:
   # Örnek koşusu: bu dala push'ta gerçek Gemini ile örnek Shorts üretilir; yükleme YOK, video 'anlatim-ornekleri'
   # dalına yazılır (inceleme için). Üretim dalı birleşince bu tetik kaldırılabilir.
   push:
-    branches: [faz81-anlatim-formati, faz83-seri-uretim]
+    branches: [faz81-anlatim-formati, faz83-seri-uretim, faz84-sinematik-klip]
     paths: ["motor/anlatim/**", ".github/workflows/anlatim_uret.yml", "anlatim_ornek.txt"]
 
 permissions:
@@ -74,6 +74,8 @@ jobs:
       - name: Üret
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          FAL_KEY: ${{ secrets.FAL_KEY }}                  # Faz-84: varsa klipler fal Hailuo ile (ucuz); yoksa Gemini Omni
+          KLIP_KALITE: ${{ vars.KLIP_KALITE || '' }}       # 'iyi' → tüm klipler yüksek kalite
           OPENALEX_API_KEY: ${{ secrets.OPENALEX_API_KEY }}
           KONU: ${{ inputs.konu || 'Yavuz Sultan Selim''in Mısır Seferi' }}
         run: |
@@ -104,7 +106,7 @@ jobs:
             else cp "$f" /tmp/ornek_dal/$K/; fi
           done
           cp "$IS/$K"/anlatim_senaryo.json /tmp/ornek_dal/$K/ 2>/dev/null || true
-          cp "$IS/$K"/kanca_*.png /tmp/ornek_dal/$K/ 2>/dev/null || true
+          cp "$IS/$K"/kanca_*.png "$IS/$K"/karakter_*.png /tmp/ornek_dal/$K/ 2>/dev/null || true
           cd /tmp/ornek_dal
           git init -q && git checkout -q -b anlatim-ornekleri
           git -c user.name=github-actions -c user.email=actions@github.com add -A
