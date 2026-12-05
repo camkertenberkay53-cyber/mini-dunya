@@ -104,6 +104,18 @@ def hazirla(kuru: bool = False, istek=None) -> dict:
             sonuc[p["ad"]] = y["id"]
         return sonuc
     adim("oynatma_listeleri", listeler)
+
+    def gecmis():   # Faz-83: daha önce yüklenmiş videoları da listelerine yerleştir (idempotent)
+        from motor.studyo import yayin_isi
+        dp = Path("yayin/durum.json")
+        d = json.loads(dp.read_text()) if dp.exists() else {}
+        out = {}
+        for gorev, v in d.items():
+            if v.get("durum") == "yuklendi" and v.get("video_id"):
+                bicim = "uzun" if gorev.startswith("u-") else "shorts"
+                out[v["video_id"]] = yy.listelere_ekle(v["video_id"], yayin_isi.oynatma_listeleri(bicim, gorev), istek)
+        return out or "yüklenmiş video yok"
+    adim("gecmis_videolar_listelere", gecmis)
     hatali = [k for k, v in r["adimlar"].items() if isinstance(v, str) and v.startswith("hata")]
     r["durum"] = "tamam" if not hatali else ("kismi" if len(hatali) < len(r["adimlar"]) else "hata")
     r["elle_yapilacak"] = [f"Kanal adını '{ayar['ad']}' yap (YouTube Studio → Özelleştirme → Temel bilgiler)",

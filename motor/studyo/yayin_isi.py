@@ -24,6 +24,23 @@ DAL = "yayin-durumu"
 DURUM = Path("yayin/durum.json")
 
 
+BICIM_LISTESI = {"shorts": "Tek Dakikada Tarih (Shorts)", "uzun": "Uzun Belgeseller"}
+
+
+def oynatma_listeleri(bicim: str, kimlik: str, havuz_yolu: Path = Path("konu_havuzu.yaml")) -> list[str]:
+    """Biçim listesi + (varsa) temanın listesi (konu_havuzu.yaml → oynatma_listesi)."""
+    adlar = [BICIM_LISTESI.get(bicim, BICIM_LISTESI["shorts"])]
+    try:
+        havuz = kq.havuz_oku(havuz_yolu)
+        tema = kq.kategori(havuz, bicim, kimlik[13:]) if len(kimlik) > 13 else None
+        ek = (havuz.get("oynatma_listesi") or {}).get(tema)
+        if ek and ek not in adlar:
+            adlar.append(ek)
+    except Exception:   # noqa: BLE001
+        pass
+    return adlar
+
+
 def isle(gorev: str, kimlik: str, kurgu_sonucu: str, cikti: Path, is_kok: Path, yayin_tarihi: str | None,
          durum_yolu: Path = DURUM, yukle=None) -> dict:
     yukle = yukle or yt.yukle
@@ -33,12 +50,18 @@ def isle(gorev: str, kimlik: str, kurgu_sonucu: str, cikti: Path, is_kok: Path, 
         Path(durum_yolu).parent.mkdir(parents=True, exist_ok=True)
         shutil.copy2(kg, Path(durum_yolu).parent / "kalite_gecmisi.json")
     if kurgu_sonucu != "success" or not rapor_yolu.exists():
-        k = kq.guncelle(durum_yolu, gorev, "hata", {"neden": f"kurgu: {kurgu_sonucu}; rapor {'var' if rapor_yolu.exists() else 'yok'}",
-                                                     "kimlik": kimlik})
+        neden = f"kurgu: {kurgu_sonucu}; rapor {'var' if rapor_yolu.exists() else 'yok'}"
+        try:   # Faz-83: üretim raporundaki hata nedeni (ör. Gemini bakiyesi) uyarıda görünsün
+            hata = json.loads(rapor_yolu.read_text()).get("hata") if rapor_yolu.exists() else None
+            neden = f"{neden}: {hata}" if hata else neden
+        except ValueError:
+            pass
+        k = kq.guncelle(durum_yolu, gorev, "hata", {"neden": neden[:400], "kimlik": kimlik})
         return {"durum": "hata", "kuyruk": k}
     k = json.loads(rapor_yolu.read_text())
     if not k.get("gecti"):
-        return {"durum": "hata", "kuyruk": kq.guncelle(durum_yolu, gorev, "hata", {"neden": "kalite kapısı", "kimlik": kimlik})}
+        neden = "kalite kapısı" + (f": {'; '.join(k['kalite_hatalari'])}" if k.get("kalite_hatalari") else "")
+        return {"durum": "hata", "kuyruk": kq.guncelle(durum_yolu, gorev, "hata", {"neden": neden, "kimlik": kimlik})}
     mp4 = (k.get("mp4") or {}).get("yol")
     is_ = is_kok / kimlik
     sen = json.loads((is_ / "senaryo.json").read_text()) if (is_ / "senaryo.json").exists() else None
@@ -58,6 +81,12 @@ def isle(gorev: str, kimlik: str, kurgu_sonucu: str, cikti: Path, is_kok: Path, 
               yayin_tarihi or None, True, g)
     (cikti / "youtube_yukleme.json").write_text(json.dumps(y, ensure_ascii=False, indent=1))
     if y["durum"] == "yuklendi":
+        listeler = oynatma_listeleri(k.get("format", "shorts"), kimlik)
+        try:   # Faz-83: biçim + tema listesine ekle; hata yüklemeyi bozmaz, rapora yazılır
+            y["oynatma_listeleri"] = yt.listelere_ekle(y["video_id"], listeler)
+        except Exception as e:   # noqa: BLE001
+            y["oynatma_listeleri"] = f"hata: {str(e)[:200]}"
+        (cikti / "youtube_yukleme.json").write_text(json.dumps(y, ensure_ascii=False, indent=1))
         kq.guncelle(durum_yolu, gorev, "yuklendi", {x: y.get(x) for x in ("video_id", "url", "publishAt", "gizlilik")})
     elif y["durum"] == "hata":
         kq.guncelle(durum_yolu, gorev, "hata", {"neden": f"yükleme: {y.get('neden')}"})

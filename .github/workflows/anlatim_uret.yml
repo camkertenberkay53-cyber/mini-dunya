@@ -31,7 +31,7 @@ on:
   # Örnek koşusu: bu dala push'ta gerçek Gemini ile örnek Shorts üretilir; yükleme YOK, video 'anlatim-ornekleri'
   # dalına yazılır (inceleme için). Üretim dalı birleşince bu tetik kaldırılabilir.
   push:
-    branches: [faz81-anlatim-formati]
+    branches: [faz81-anlatim-formati, faz83-seri-uretim, faz84-sinematik-klip]
     paths: ["motor/anlatim/**", ".github/workflows/anlatim_uret.yml", "anlatim_ornek.txt"]
 
 permissions:
@@ -51,7 +51,7 @@ jobs:
   uret:
     name: Üret (${{ inputs.mod || 'shorts' }})
     runs-on: ubuntu-24.04
-    timeout-minutes: 150
+    timeout-minutes: 240   # Faz-84: uzun video (klip + ~50 resim + ~200 cümle) için pay
     outputs:
       kimlik: ${{ steps.kimlik.outputs.kimlik }}
     steps:
@@ -74,11 +74,16 @@ jobs:
       - name: Üret
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          FAL_KEY: ${{ secrets.FAL_KEY || secrets.FALL_SECRET_AI }}   # Faz-84: varsa klipler fal Hailuo ile (ucuz); yoksa Gemini Omni
+          KLIP_KALITE: ${{ vars.KLIP_KALITE || '' }}       # 'iyi' → tüm klipler yüksek kalite
           OPENALEX_API_KEY: ${{ secrets.OPENALEX_API_KEY }}
           KONU: ${{ inputs.konu || 'Yavuz Sultan Selim''in Mısır Seferi' }}
         run: |
-          if [ -z "${{ inputs.konu }}" ] && [ -f anlatim_ornek.txt ]; then KONU="$(head -1 anlatim_ornek.txt)"; fi
-          python3 -u -m motor.anlatim.uretim uret --konu "$KONU" --mod "${{ inputs.mod || 'shorts' }}" \
+          MOD="${{ inputs.mod || 'shorts' }}"
+          if [ -z "${{ inputs.konu }}" ] && [ -f anlatim_ornek.txt ]; then
+            KONU="$(sed -n 1p anlatim_ornek.txt)"; M2="$(sed -n 2p anlatim_ornek.txt)"; MOD="${M2:-$MOD}"
+          fi
+          python3 -u -m motor.anlatim.uretim uret --konu "$KONU" --mod "$MOD" \
             --kimlik "${{ steps.kimlik.outputs.kimlik }}" --is "$IS" --cikti "$CIKTI"
       - name: Özet
         if: always()
@@ -92,8 +97,16 @@ jobs:
         run: |
           K="${{ steps.kimlik.outputs.kimlik }}"
           mkdir -p /tmp/ornek_dal/$K
-          cp "$CIKTI"/video/*.mp4 "$CIKTI"/otonom_kurgu_*.json /tmp/ornek_dal/$K/ 2>/dev/null || true
-          cp "$IS/$K"/anlatim_senaryo.json "$IS/$K"/*.png /tmp/ornek_dal/$K/ 2>/dev/null || true
+          cp "$CIKTI"/otonom_kurgu_*.json "$CIKTI"/video/*.srt "$CIKTI"/video/*.jpg /tmp/ornek_dal/$K/ 2>/dev/null || true
+          for f in "$CIKTI"/video/*.mp4; do   # GitHub dosya sınırı (100 MB): büyükse küçük önizleme yazılır
+            [ -f "$f" ] || continue
+            if [ "$(stat -c%s "$f")" -gt 90000000 ]; then
+              ffmpeg -v error -y -i "$f" -vf scale=-2:360 -c:v libx264 -crf 32 -preset veryfast -c:a aac -b:a 64k \
+                "/tmp/ornek_dal/$K/$(basename "$f" .mp4)_onizleme.mp4"
+            else cp "$f" /tmp/ornek_dal/$K/; fi
+          done
+          cp "$IS/$K"/anlatim_senaryo.json /tmp/ornek_dal/$K/ 2>/dev/null || true
+          cp "$IS/$K"/kanca_*.png "$IS/$K"/karakter_*.png /tmp/ornek_dal/$K/ 2>/dev/null || true
           cd /tmp/ornek_dal
           git init -q && git checkout -q -b anlatim-ornekleri
           git -c user.name=github-actions -c user.email=actions@github.com add -A

@@ -15,9 +15,9 @@ ARA = {"kartlar": [{"id": "C1", "guven": "dogrulanmis", "iddia": "1516 Mercidab�
 
 
 def _sen(n_kelime=110, ilk="kanca"):
-    """Düzenli örnek: kanca, harita, gorsel, harita, gorsel, harita (yarısı resim, yarısı harita)."""
+    """Düzenli örnek (Faz-84 hikâye düzeni): çoğu sinematik sahne, bir harita."""
     metin = " ".join(["kelime"] * (n_kelime // 6))
-    turler = [ilk, "harita", "gorsel", "harita", "gorsel", "harita"]
+    turler = [ilk, "gorsel", "harita", "gorsel", "gorsel", "gorsel"]   # Faz-84: çoğu sahne
     return {"sahneler": [{"tur": t, "anlatim": [{"metin": metin, "kartlar": []}]} for t in turler]}
 
 
@@ -86,7 +86,7 @@ def test_altyazi_ass_ve_srt(tmp_path):
     cs = [{"metin": "Bir yıldan kısa sürede bir imparatorluk nasıl silinir?", "bas": 0.3, "sure": 3.0}]
     u.altyazi(cs, 1080, 1920, tmp_path / "a.ass", tmp_path / "a.srt")
     ass = (tmp_path / "a.ass").read_text()
-    assert "Style: A,Poppins" in ass and ass.count("Dialogue:") == 2 and "İMPARATORLUK" in ass
+    assert "Style: A,Poppins" in ass and ass.count("Dialogue:") == 3 and "imparatorluk" in ass   # Faz-84 stili
     assert "00:00:00,300 --> 00:00:03,300" in (tmp_path / "a.srt").read_text()
 
 

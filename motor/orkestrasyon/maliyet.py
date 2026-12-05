@@ -38,6 +38,9 @@ SES_FIYAT = {"chirp3hd": 30.0 / 1e6, "elevenlabs": 0.30 / 1e3,
              "gemini": 35.0 / 1e6}
 # AI klip (Veo, image-to-video, 720p): USD / saniye — doğrulanmamış muhafazakâr tahmin (MALIYET_FIYATLARI "klip")
 KLIP_FIYAT_SN = 0.40
+# Faz-84: fal.ai üzerinden image-to-video (USD/sn; liste fiyatı tahmini — gerçek fatura sağlayıcı panelinde)
+KLIP_MODEL_FIYAT_SN = {"hailuo-02/standard/image-to-video:ekonomik": 0.017, "hailuo-02/standard": 0.045,
+                       "gemini-omni:ekonomik": 0.034, "gemini-omni": 0.10, "kling-video/v3": 0.084}
 
 
 def _ek_fiyatlar() -> dict:
@@ -178,7 +181,9 @@ def _usd(r: dict, gun: date | None) -> float | None:
     if r["tur"] == "ses":
         return r["karakter"] * ses_fiyati(r.get("model") or "")
     if r["tur"] == "klip":
-        return r["sure_sn"] * klip_fiyati()
+        m = str(r.get("model") or "").lower()
+        f = next((v for k, v in KLIP_MODEL_FIYAT_SN.items() if k in m), None)
+        return r["sure_sn"] * (f if f is not None else klip_fiyati())
     if r["tur"] == "llm":
         f = metin_fiyati(r.get("model_surumu") or "", gun) or metin_fiyati(r["model"], gun)
         if f is None or r.get("token_bilinmiyor"):

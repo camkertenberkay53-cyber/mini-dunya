@@ -270,8 +270,11 @@ def _gemini_istek(metin: str, ses: str, uslup: str, wav: Path) -> str:
 def _uret(motor: str, eksik: list[tuple], cfg: dict, konusan: str) -> None:
     from kaos.audio import tts
     if motor == "gemini":   # Faz-80: cümle başına bir istek (sahne zamanlaması cümleye bağlı)
+        from concurrent.futures import ThreadPoolExecutor
         from motor.orkestrasyon import butce, maliyet
-        for cid, m, wav, kon, _p in eksik:
+
+        def tek(x):   # Faz-84: 4'lü paralel (uzun videoda ~200 cümle sırayla çok yavaştı); ilk hata yükselir
+            cid, m, wav, kon, _p = x
             ses, uslup = _gemini_ses(kon, cfg)
             tahmin_usd = len(m) * maliyet.ses_fiyati("gemini")
             tahmin_tl = butce.cagri_oncesi("ses", "gemini", tahmin_usd)
@@ -281,6 +284,8 @@ def _uret(motor: str, eksik: list[tuple], cfg: dict, konusan: str) -> None:
                 maliyet.aktif().basarisiz("ses", "ses", "gemini", tahmin_usd, type(e).__name__, tahmin_tl)
                 raise
             maliyet.aktif().ses("ses", "gemini", len(m), tahmin_tl)
+        with ThreadPoolExecutor(max_workers=int(os.environ.get("TTS_ESZAMANLI", "4"))) as ex:
+            list(ex.map(tek, eksik))
         return
     if motor in ("chirp3hd", "elevenlabs"):
         for cid, m, wav, kon, _p in eksik:

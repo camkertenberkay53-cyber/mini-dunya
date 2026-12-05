@@ -62,8 +62,11 @@ def modeller() -> tuple[str, ...]:
     return secim
 
 
-def govde(istem: str, oran: str, model: str) -> dict:
-    return {"contents": [{"role": "user", "parts": [{"text": istem}]}],
+def govde(istem: str, oran: str, model: str, referanslar: list | None = None) -> dict:
+    """Faz-84: referanslar (PNG/JPEG bayt) verilirse istemden önce görsel parçası olarak eklenir (karakter tutarlılığı)."""
+    parcalar = [{"inlineData": {"mimeType": "image/jpeg" if r[:2] == b"\xff\xd8" else "image/png",
+                                "data": base64.b64encode(r).decode()}} for r in referanslar or []]
+    return {"contents": [{"role": "user", "parts": parcalar + [{"text": istem}]}],
             "generationConfig": {"responseModalities": ["IMAGE"],
                                  "imageConfig": {"aspectRatio": oran, "imageSize": BOYUT.get(model, "1K")}}}
 
@@ -123,7 +126,7 @@ class Uretici:
         with self._kilit:
             setattr(self, alan, getattr(self, alan) + 1)
 
-    def uret(self, istem: str, oran: str) -> dict:
+    def uret(self, istem: str, oran: str, referanslar: list | None = None) -> dict:
         """{'veri': bytes, 'model', 'deneme', 'retry', 'hatalar'} ya da GorselHatasi('tukendi')."""
         hatalar, retry = [], 0
         for model in self.modeller:
@@ -137,7 +140,7 @@ class Uretici:
                     try:
                         with self._sema:
                             self._say("cagri")
-                            y = self.gonder(API.format(model=model), govde(istem, oran, model), self.anahtar,
+                            y = self.gonder(API.format(model=model), govde(istem, oran, model, referanslar), self.anahtar,
                                             self.zaman_asimi)
                         veri = gorsel_ayikla(y)
                     except Exception as e:   # başarısız deneme/tekrar: tahminle harcamaya
