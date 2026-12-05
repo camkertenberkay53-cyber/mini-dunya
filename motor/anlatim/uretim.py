@@ -544,15 +544,33 @@ def main(argv=None) -> int:
     ap.add_argument("--cikti", default="/tmp/otonom_cikti")
     a = ap.parse_args(argv)
     sys.path.insert(0, str(KOK))
+    from motor.orkestrasyon import butce, maliyet
+    cikti = Path(a.cikti)
+    cikti.mkdir(parents=True, exist_ok=True)
+    maliyet.baslat([])   # maliyet fişi; harcama sınırı yalnız kullanıcı HAFTALIK_LIMIT_TL koyduysa (butce)
+    kosu_id = (f"{os.environ['GITHUB_RUN_ID']}-{os.environ.get('GITHUB_RUN_ATTEMPT', '1')}"
+               if os.environ.get("GITHUB_RUN_ID") else f"yerel-{int(time.time())}")
+    kilit = butce.baslat(kosu_id, a.mod, [a.mod])
+    rapor_yolu = cikti / f"otonom_kurgu_{a.kimlik}.json"
     try:
-        r = uret(a.konu, a.mod, a.kimlik, Path(a.is_), Path(a.cikti))
+        r = uret(a.konu, a.mod, a.kimlik, Path(a.is_), cikti)
+        kod = 0 if r["gecti"] else 3
     except AnlatimHatasi as e:
         log(f"HATA {e}")
-        Path(a.cikti).mkdir(parents=True, exist_ok=True)
-        (Path(a.cikti) / f"otonom_kurgu_{a.kimlik}.json").write_text(json.dumps(
-            {"gecti": False, "asama": e.asama, "hata": str(e)}, ensure_ascii=False))
-        return 2
-    return 0 if r["gecti"] else 3
+        r, kod = {"gecti": False, "asama": e.asama, "hata": str(e)}, 2
+    except butce.ButceKilidiAsildi as e:
+        log(f"HAFTALIK LİMİT: {e}")
+        r, kod = {"gecti": False, "asama": "butce", "hata": str(e)}, 2
+    finally:
+        oz = maliyet.aktif().ozet()
+        (cikti / "maliyet_fisi.json").write_text(json.dumps({"ozet": oz, "kayitlar": maliyet.aktif().kayitlar},
+                                                           ensure_ascii=False, indent=1))
+    r["maliyet"] = {"usd": oz["toplam"].get("usd"), "tl": oz["toplam"].get("tl")}
+    log(f"maliyet: {r['maliyet']}")
+    rapor_yolu.write_text(json.dumps(r, ensure_ascii=False, indent=1))
+    kilit.bitir("tamam" if r.get("gecti") else "hata")
+    butce.kapat()
+    return kod
 
 
 if __name__ == "__main__":
