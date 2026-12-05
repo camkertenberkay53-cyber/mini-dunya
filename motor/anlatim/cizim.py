@@ -16,6 +16,7 @@ KOK = Path(__file__).resolve().parents[2]
 FONT = KOK / "assets" / "fonts" / "anlatim"
 IKON = KOK / "assets" / "ikonlar"
 YAZI = {"baslik": FONT / "Cardo-Bold.ttf", "serif": FONT / "Cardo-Regular.ttf", "italik": FONT / "Cardo-Italic.ttf",
+        "donem": FONT / "Cinzel.ttf",
         "kalin": FONT / "Poppins-Bold.ttf", "orta": FONT / "Poppins-Medium.ttf", "duz": FONT / "Poppins-Regular.ttf"}
 
 # Palet: sıcak parşömen kara, derin petrol mavisi deniz; devletler için doygun ama uyumlu tonlar
@@ -129,7 +130,13 @@ def yuzey_ciz(ctx: cairo.Context, s: cairo.ImageSurface, x: float, y: float, alf
 
 @lru_cache(maxsize=64)
 def _font(tur: str, boy: int) -> ImageFont.FreeTypeFont:
-    return ImageFont.truetype(str(YAZI[tur]), boy)
+    f = ImageFont.truetype(str(YAZI[tur]), boy)
+    if tur == "donem":   # Faz-87: Cinzel değişken font — kalın kesit (dönem harita yazıları)
+        try:
+            f.set_variation_by_axes([700])
+        except Exception:   # noqa: BLE001 — eski FreeType: varsayılan kalınlık
+            pass
+    return f
 
 
 @lru_cache(maxsize=512)
