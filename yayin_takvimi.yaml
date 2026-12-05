@@ -12,7 +12,7 @@ uretim_on_suresi_saat: 30      # yayından en çok bu kadar saat önce üretime 
 # 'gorevler' listesine elle eklenen görev, o gün ve o biçim için otomatik görevin yerine geçer.
 # Yayın saatleri kanal verisine göre: Shorts 15:00 (21:00 sonrası Shorts test havuzuna girmiyordu), uzun 20:00.
 otomatik:
-  acik: false                 # yeni formatın ilk örnekleri onaylanınca true yapılır
+  acik: true                 # Faz-82: otomatik yayın açık (kapatmak için false)
   shorts_saati: "15:00"
   uzun_saati: "20:00"
   uzun_gunler: [3, 7]         # ISO hafta günü: 3 = çarşamba, 7 = pazar

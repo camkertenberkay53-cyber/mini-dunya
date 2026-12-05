@@ -6,10 +6,15 @@ uretim_duraklat: true
 
 # Üretimde haftalık harcama limiti yoktur; maliyetler her çalışmanın maliyet fişinde raporlanır.
 
-# MİNİ DÜNYA bot ayarları
+# Kanal bot ayarları (Faz-82: kanal adı kanal.ad'dan)
 
 kanal:
-  ad: MİNİ DÜNYA
+  ad: TARİH SAHNESİ         # Faz-82: videolardaki imza, kanal görselleri ve açıklama altbilgisi buradan okunur
+  slogan: "Tarihin büyük anları, sahne sahne"
+  takvim_metni: "Her gün 1 Shorts · Her hafta uzun belgesel"
+  aciklama_altbilgi: |-
+    🎬 Tarih Sahnesi — tarihin büyük anlarını dönem sahneleri ve haritalarla anlatıyoruz. Her gün yeni bir Shorts, her hafta uzun belgesel.
+    🔔 Yeni bölümleri kaçırmamak için abone ol.
   dil: tr
 
 yayin:

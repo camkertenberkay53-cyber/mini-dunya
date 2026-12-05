@@ -1,0 +1,42 @@
+# Faz-82 — kanal metinleri (Tarih Sahnesi). kanal_hazirla.yml bunları YouTube API ile uygular (açıklama, anahtar kelimeler, ülke, dil,
+# banner, filigran). Kanal ADI ve PROFİL RESMİ API ile değiştirilemez: YouTube Studio → Özelleştirme'den elle.
+ad: Tarih Sahnesi
+tutamac_onerisi: "@TarihSahnesi"
+ulke: TR
+dil: tr
+aciklama: |-
+  Tarih Sahnesi'ne hoş geldin! 🎬
+
+  Tarihin büyük anlarını sahne sahne anlatıyoruz: savaş meydanları, saraylar, sultanlar ve imparatorluklar.
+  Her videoda dönem sahneleri ve hareketli haritalar bir arada; ne olduğunu görüyor, nerede olduğunu anlıyorsun.
+
+  📅 Her gün 1 Shorts — tek bir an, tek bir dakika.
+  🎬 Her hafta uzun belgesel — bir dönemi baştan sona.
+
+  Konularımız: Osmanlı tarihi, Selçuklular, Türk-İslam devletleri, büyük savaşlar ve seferler, antik imparatorluklar
+  ve dünya tarihini değiştiren dönüm noktaları.
+
+  Her videonun bilgileri kaynaklara dayanır; tartışmalı konularda bunu açıkça belirtiriz. Dönem sahneleri yapay zekâ
+  ile üretilmiş temsilî görsellerdir; haritalardaki tarihî sınırlar yaklaşıktır.
+
+  🔔 Abone ol, yeni bölümleri kaçırma. Hangi savaşı, hangi sultanı görmek istersin? Yorumlara yaz!
+anahtar_kelimeler:
+  - tarih
+  - Tarih Sahnesi
+  - Osmanlı tarihi
+  - Osmanlı İmparatorluğu
+  - Selçuklu
+  - Türk tarihi
+  - savaşlar
+  - meydan muharebesi
+  - tarih belgeseli
+  - padişahlar
+  - imparatorluklar
+  - dünya tarihi
+  - tarih shorts
+  - tarihi olaylar
+oynatma_listeleri:
+  - {ad: "Tek Dakikada Tarih (Shorts)", aciklama: "Her gün tarihin bir anı, bir dakikada."}
+  - {ad: "Uzun Belgeseller", aciklama: "Bir dönemi baştan sona anlatan haftalık belgeseller."}
+  - {ad: "Büyük Savaşlar", aciklama: "Tarihin yönünü değiştiren meydan muharebeleri."}
+  - {ad: "Osmanlı Tarihi", aciklama: "Kuruluştan dağılmaya Osmanlı İmparatorluğu."}

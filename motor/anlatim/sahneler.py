@@ -64,7 +64,9 @@ class Sahne:
             ys = z.yazi(str(yil), int(46 * u), "baslik", (1, 0.95, 0.85), kontur=int(3 * u), kontur_renk=(0.1, 0.07, 0.04),
                         golge=int(5 * u))
             z.yuzey_ciz(ctx, ys, self.w - 60 * u - ys.get_width() / 2, (240 if self.dikey else 70) * u, a)
-        imza = z.yazi("MİNİ DÜNYA", int(22 * u), "kalin", (1, 1, 1), harf_araligi=int(4 * u), golge=int(3 * u))
+        if self.s.get("imzasiz"):
+            return
+        imza = z.yazi(z.buyuk(z.kanal()["ad"]), int(22 * u), "kalin", (1, 1, 1), harf_araligi=int(4 * u), golge=int(3 * u))
         z.yuzey_ciz(ctx, imza, self.w - imza.get_width() / 2 - 40 * u, self.h - (300 if self.dikey else 40) * u, 0.55)
 
 

@@ -190,6 +190,16 @@ def video_yukle(istek, token: str, video: Path, govde: dict, deneme: int = 3, uy
     raise YuklemeHatasi(f"video yüklenemedi: {son}")
 
 
+def _altbilgi() -> str:
+    """Faz-82: config.yaml kanal.aciklama_altbilgi (abone çağrısı + kanal tanımı); yoksa boş."""
+    try:
+        import yaml
+        k = yaml.safe_load((Path(__file__).resolve().parents[2] / "config.yaml").read_text()).get("kanal") or {}
+        return str(k.get("aciklama_altbilgi") or "").strip()
+    except Exception:   # noqa: BLE001
+        return ""
+
+
 def yukle(video: Path, konu: str, mod: str, senaryo: dict | None = None, bolumler: list[dict] | None = None,
           kapak: Path | None = None, yayin_tarihi: str | None = None, kalite_gecti: bool = False, saglayici=None,
           istek=None, simdi: datetime | None = None, uyku=time.sleep) -> dict:
@@ -209,7 +219,8 @@ def yukle(video: Path, konu: str, mod: str, senaryo: dict | None = None, bolumle
         bol = bolumler_metni(bolumler) if mod == "uzun" else ""
         aciklama = (m["aciklama"] + ("\n\n" + bol if bol else "")
                     + "\n\nGörseller: yapay zekâ ile üretilmiş temsilî dönem sahneleri ve kamu malı/atıflı arşiv görselleri."
-                    + ("\n" + senaryo["atif"] if senaryo and senaryo.get("atif") else ""))[:5000]   # Faz-81: harita/simge atıfları
+                    + ("\n" + senaryo["atif"] if senaryo and senaryo.get("atif") else "")
+                    + ("\n\n" + _altbilgi() if _altbilgi() else ""))[:5000]   # Faz-81: harita/simge atıfları
         status = gizlilik(yayin_tarihi, simdi)
         govde = {"snippet": {"title": m["baslik"], "description": aciklama, "tags": m["etiketler"],
                              "categoryId": KATEGORI_EGITIM, "defaultLanguage": "tr", "defaultAudioLanguage": "tr"},

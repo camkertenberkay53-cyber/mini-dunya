@@ -14,17 +14,26 @@ ARA = {"kartlar": [{"id": "C1", "guven": "dogrulanmis", "iddia": "1516 Mercidab�
                    {"id": "C2", "guven": "tartismali", "iddia": "toplar belirleyici"}]}
 
 
-def _sen(n_kelime=110, harita=3):
-    metin = " ".join(["kelime"] * (n_kelime // 5))
-    sahneler = [{"tur": "harita", "anlatim": [{"metin": metin, "kartlar": []}]} for _ in range(harita)]
-    sahneler += [{"tur": "kart", "anlatim": [{"metin": metin, "kartlar": []}]} for _ in range(5 - harita)]
-    return {"sahneler": sahneler}
+def _sen(n_kelime=110, ilk="kanca"):
+    """Düzenli örnek: kanca, harita, gorsel, harita, gorsel, harita (yarısı resim, yarısı harita)."""
+    metin = " ".join(["kelime"] * (n_kelime // 6))
+    turler = [ilk, "harita", "gorsel", "harita", "gorsel", "harita"]
+    return {"sahneler": [{"tur": t, "anlatim": [{"metin": metin, "kartlar": []}]} for t in turler]}
 
 
 def test_senaryo_kapisi_gecerli():
-    s = _sen(harita=4)
-    s["sahneler"][0]["tur"] = "kanca"
-    assert u.senaryo_denetle(s, ARA, "shorts") == []
+    assert u.senaryo_denetle(_sen(), ARA, "shorts") == []
+
+
+def test_kurgu_duzeni_yarisi_resim_yarisi_harita():
+    s = _sen()
+    for x in s["sahneler"][1:]:
+        x["tur"] = "harita"          # resim yalnız kanca → resim payı düşük
+    h = u.senaryo_denetle(s, ARA, "shorts")
+    assert any("kurgu düzeni: gorsel" in x for x in h)
+    s = _sen()
+    s["sahneler"][1]["tur"] = s["sahneler"][3]["tur"] = "kart"   # infografik fazla
+    assert any("kurgu düzeni: infografik" in x for x in u.senaryo_denetle(s, ARA, "shorts"))
 
 
 def test_sayili_cumle_kart_istemeli_ve_bilinmeyen_kart_yakalanir():
@@ -52,8 +61,7 @@ def test_kaynaksiz_cumleler_atilir_uydurma_yayinlanmaz():
 
 def test_onarim_turu_gemini_ikinci_yanitini_kullanir():
     kotu = {"sahneler": [{"tur": "harita", "anlatim": [{"metin": "1516", "kartlar": []}]}]}
-    iyi = _sen(harita=4)
-    iyi["sahneler"][0]["tur"] = "kanca"
+    iyi = _sen()
 
     class G:
         n = 0
@@ -117,7 +125,7 @@ def test_is_akislari_bagli():
     assert "secrets.YOUTUBE_CLIENT_ID || secrets.YT_CLIENT_ID" in au
     import yaml
     t = yaml.safe_load((KOK / "yayin_takvimi.yaml").read_text())
-    assert t["otomatik"]["gorsel_motoru"] == "anlatim" and t["otomatik"]["acik"] is False
+    assert t["otomatik"]["gorsel_motoru"] == "anlatim"
     req = (KOK / "requirements-anlatim.txt").read_text().split()
     assert {"pycairo", "shapely", "cairosvg"} <= set(req)
     assert "pycairo" not in (KOK / "requirements.txt").read_text().split()   # diğer iş akışları cairo derlemez
@@ -131,7 +139,7 @@ def test_atif_aciklamaya_eklenir():
 
 
 def test_kanca_ilk_sahne_zorunlu_ve_tek():
-    s = _sen()
+    s = _sen(ilk="gorsel")
     h = u.senaryo_denetle(s, ARA, "shorts")
     assert any("ilk sahnesi 'kanca'" in x for x in h)
     s["sahneler"][0]["tur"] = "kanca"
@@ -184,3 +192,23 @@ def test_yaziyla_yil_yakalanir_ve_kaynaksizsa_atilir():
     s = {"sahneler": [{"tur": "kanca", "anlatim": [{"metin": "Bin beş yüz on altı yılında sefer başladı", "kartlar": []}]}]}
     assert any("yazıyla" in x for x in u.senaryo_denetle(s, ARA, "shorts", bolum_mu=True))
     assert u._kaynaksizlari_at(s, ARA)["sahneler"] == []
+
+
+def test_uzunda_kanca_disi_resimler_ekonomik_modelle(tmp_path):
+    import io
+    from PIL import Image
+    buf = io.BytesIO()
+    Image.new("RGB", (32, 32)).save(buf, "PNG")
+    kim = []
+
+    class U:
+        def __init__(self, ad):
+            self.ad = ad
+
+        def uret(self, istem, oran):
+            kim.append(self.ad)
+            return {"veri": buf.getvalue()}
+    sen = {"_dikey": False, "sahneler": [{"tur": "kanca", "gorsel_istemi": "a", "anlatim": []},
+                                         {"tur": "gorsel", "gorsel_istemi": "b", "anlatim": [{"metin": "x"}]}]}
+    u.gorselleri_uret(sen, "k", tmp_path, 5, uretici=U("ana"), ekonomik=True, uretici_ekonomik=U("eko"))
+    assert kim == ["ana", "eko"]
