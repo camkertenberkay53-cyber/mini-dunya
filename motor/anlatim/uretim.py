@@ -35,8 +35,9 @@ BICIM = {"shorts": {"w": 1080, "h": 1920, "hedef_sn": (40, 58), "kelime": (85, 1
 DUZEN = {"gorsel": (0.40, 0.60), "harita": (0.30, 0.60), "infografik": (0.0, 0.18)}
 # Faz-84: sinematik hikâye düzeni (referans: hikâye anlatan, neredeyse tamamı sahne olan Shorts) — harita yalnız
 # "nerede" anları için. Shorts: sahne %70-90, harita %10-30; uzun: sahne %55-80, harita %15-40.
-DUZEN_BICIM = {"shorts": {"gorsel": (0.70, 0.92), "harita": (0.08, 0.30), "infografik": (0.0, 0.10)},
-               "uzun": {"gorsel": (0.55, 0.82), "harita": (0.15, 0.40), "infografik": (0.0, 0.12)}}
+# Faz-86b (kullanıcı kararı): harita %35, fal video %35, hareketli dönem resmi %30 — Shorts ve uzun aynı.
+DUZEN_BICIM = {"shorts": {"gorsel": (0.55, 0.75), "harita": (0.25, 0.45), "infografik": (0.0, 0.06)},
+               "uzun": {"gorsel": (0.55, 0.75), "harita": (0.25, 0.45), "infografik": (0.0, 0.06)}}
 GORSEL_TURLERI = ("kanca", "gorsel")
 # Uzunda resim çok olduğundan kanca dışındakiler ekonomik modelle (lite ~$0.034); Shorts'ta hepsi en iyi modelle.
 EKONOMIK_MODEL = {"uzun": True, "shorts": "hepsi"}   # Faz-84b: Shorts'ta kanca dahil ekonomik model (maliyet)   # Faz-84: kanca en iyi model, diğerleri ekonomik
@@ -98,11 +99,12 @@ KANCA_KURALLARI = """İZLEYİCİYİ TUTMA TEKNİKLERİ (zorunlu):
   o olaydan ne kaldı, eğer kartlarda varsa). İzleyici kahramanla birlikte yaşasın: duygu, karar, risk.
 - HARİTA HİÇBİR ZAMAN BOŞ OLMAZ: her harita sahnesinde anlatılanı gösteren en az bir hareketli öğe (ordu/kervan
   rotası ya da saldırı oku, savaş/kale işareti, yuvarlak madalyon resim, sayaç); varsa yayılan devlet de.
-- KURGU DÜZENİ: anlatımın büyük kısmı sinematik DÖNEM SAHNELERİ ('kanca' + 'gorsel'); harita yalnız "nerede/nereye"
-  anlarında (Shorts'ta 1-2 kısa harita, uzunda bölüm başına 1-3). Kart/zaman/karşılaştırma/alıntı en çok 1 kez.
+- KURGU DÜZENİ (zorunlu oran, anlatım süresine göre): ~%35 HARİTA, ~%65 SİNEMATİK DÖNEM SAHNESİ ('kanca' + 'gorsel').
+  Harita sahneleri anlatının yerini, hareketini ve sonucunu gösterir (rota, ok, yayılma, işaret, madalyon); sahneler
+  insanları ve anları. Bilgi kartı/zaman/karşılaştırma/alıntı KULLANMA (en çok 1 kez, çok gerekirse).
 - KARAKTER: ana kahraman ve önemli kişiler "karakterler" listesinde bir kez tarif edilir; o kişinin göründüğü her
   sahnede "karakter": "<ad>" yazılır (aynı yüz, aynı kıyafet tutarlılığı için).
-- HAREKET: en etkili 2-4 'gorsel' sahnesine "hareket": true ve "hareket_istemi" (İNGİLİZCE, kısa: ne hareket ediyor —
+- HAREKET: 'gorsel' sahnelerinin yarısından fazlasına "hareket": true ve "hareket_istemi" (İNGİLİZCE, kısa: ne hareket ediyor —
   "the janissary slowly raises his sword, snow falling") ekle; bunlar gerçek videoya çevrilir.
 - Somutluk: yuvarlak rakamlar, kişi adları, yer adları (yalnız kartlardaki bilgiler).
 - Kapanış: döngüyü kapatan çarpıcı tek cümle; Shorts'ta başa dönmeye çağıran (izleyici tekrar izlesin)."""
@@ -115,13 +117,13 @@ def senaryo_istemi(konu: str, ara: dict, bicim: str, bolum: dict | None = None, 
         uzunluk = (f"EN ÇOK {b['kelime'][1]} kelime (video 60 saniyeyi GEÇMEMELİ); toplam {b['kelime'][0]}-{b['kelime'][1]} kelime (≈{b['hedef_sn'][0]}-{b['hedef_sn'][1]} sn), "
                    f"{b['sahne'][0]}-{b['sahne'][1]} sahne, sahne başına 1-3 kısa cümle (cümle en çok 16 kelime). "
                    "İLK cümle merak uyandıran güçlü bir kanca (soru ya da şaşırtıcı bilgi), SON cümle akılda kalan bir "
-                   f"kapanış. İlk sahne 'kanca'. Sonra 5-7 'gorsel' sahnesi ve 1-2 kısa 'harita' (konum/rota). "
+                   f"kapanış. İlk sahne 'kanca'. Sonra 4-5 'gorsel' sahnesi ve 2-3 'harita' (anlatımın ~%35'i harita). "
                    f"Kanca + 'gorsel' + madalyon toplamı en çok {b['ai_gorsel']} resim.")
         kapsam = ""
     else:
         uzunluk = (f"BU BÖLÜM: EN AZ {bolum['kelime']} kelime, 9-16 sahne, sahne başına 1-5 cümle (cümle en çok 24 "
                    "kelime). Bölümün ilk sahnesinde 'baslik' {\"no\": bölüm no, \"metin\": bölüm adı} olsun (1. bölümde ilk "
-                   "sahne 'kanca', başlık ikinci sahnede). Bölümün çoğu 'gorsel' (sinematik dönem sahnesi), 1-3 'harita'; "
+                   "sahne 'kanca', başlık ikinci sahnede). Bölümün ~%65'i 'gorsel' (sinematik dönem sahnesi), ~%35'i 'harita'; "
                    "bölümde en çok 7 resim ('gorsel' + madalyon); bir resim sahnesi 2-3 cümle taşıyabilir.")
         kapsam = (f"\nBÖLÜM {bolum['no']}/{bolum['toplam']}: {bolum['ad']} — {bolum['ozet']}\n"
                   f"Önceki bölümler (tekrar etme): {'; '.join(taslak or []) or '-'}\n")
@@ -718,11 +720,6 @@ def uret(konu: str, bicim: str, kimlik: str, is_kok: Path, cikti: Path, g=None, 
     rapor["notlar"] += gorselleri_uret(sen, konu, is_, b["ai_gorsel"], ekonomik=EKONOMIK_MODEL[bicim])
     uretilen_resim = sum(1 for s in sen["sahneler"] if s.get("tur") in GORSEL_TURLERI and s.get("dosya"))
     rapor["resim"] = {"planli": planli_resim, "uretilen": uretilen_resim}
-    # Faz-84: kanca + en etkili sahneler gerçek video klibe (fal Hailuo ya da Gemini Omni); olmazsa hareketli resim
-    from motor.anlatim import klip
-    rapor["notlar"] += klip.klipleri_uret(sen, bicim, is_, w, h)
-    klipli = [s for s in sen["sahneler"] if s.get("klip")]
-    rapor["klip"] = {"adet": len(klipli), "ekran_sn": round(sum(s.get("klip_sn", 0) for s in klipli), 1)}
     rapor["duzen"] = {k: round(v, 2) for k, v in duzen_paylari(sen["sahneler"]).items()}
     # 5) seslendirme
     cs = cumleler(sen)
@@ -753,6 +750,14 @@ def uret(konu: str, bicim: str, kimlik: str, is_kok: Path, cikti: Path, g=None, 
     lo, hi = b["hedef_sn"]
     if not lo * 0.8 <= toplam <= hi * 1.25:
         rapor["notlar"].append(f"süre {toplam:.1f} sn (hedef {lo}-{hi})")
+    # Faz-86b: klipler seslendirmeden SONRA — sahne süreleri bilinince ekran süresinin KLIP_ORANI'ı (%35) video olur
+    from motor.anlatim import klip
+    rapor["notlar"] += klip.klipleri_uret(sen, bicim, is_, w, h, sahne_sureleri=sahne_sure,
+                                          hedef_sn=klip.KLIP_ORANI * toplam)
+    klipli = [s for s in sen["sahneler"] if s.get("klip")]
+    rapor["klip"] = {"adet": len(klipli), "ekran_sn": round(sum(s.get("klip_sn", 0) for s in klipli), 1),
+                     "oran": round(sum(min(s.get("klip_sn", 0), d) for s, d in zip(sen["sahneler"], sahne_sure)
+                                       if s.get("klip")) / max(1.0, toplam), 2)}
     # 6) görüntü
     liste = [{"spec": s, "sure": d} for s, d in zip(sen["sahneler"], sahne_sure) if d > 0]
     sessiz = is_ / "goruntu.mp4"

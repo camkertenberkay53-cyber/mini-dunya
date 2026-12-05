@@ -31,7 +31,9 @@ FIYAT = {("fal", "iyi"): 0.045, ("fal", "ekonomik"): 0.017, ("gemini", "iyi"): 0
 COZUNURLUK = {("fal", "iyi"): "768P", ("fal", "ekonomik"): "512P", ("gemini", "iyi"): "720p", ("gemini", "ekonomik"): "360p"}
 SN_FIYAT_USD = FIYAT[("fal", "iyi")]
 AGIR_CEKIM = 1.5
-KLIP_SN = {"shorts": 18, "uzun": 138}   # üretilen sn (ağır çekimle ekranda ~1,5 katı)
+KLIP_SN = {"shorts": 18, "uzun": 138}   # sahne süreleri bilinmiyorsa üretilen sn (ağır çekimle ekranda ~1,5 katı)
+KLIP_ORANI = 0.35                        # Faz-86b (kullanıcı kararı): ekran süresinin %35'i gerçek video
+EN_COK_KLIP_SN = {"shorts": 30, "uzun": 260}   # güvenlik tavanı (üretilen sn)
 HAREKET_STILI = ("slow cinematic camera movement, natural subtle motion of people, cloth and smoke, "
                  "historically accurate, no text, no morphing, no sudden cuts")
 
@@ -67,17 +69,18 @@ def saglayici() -> tuple[str, str] | None:
 
 
 def uret(resim: Path, istem: str, cikti: Path, anahtar: str, istek=None, indir=None, uyku=time.sleep,
-         en_cok_bekleme: float = 900, kalite: str = "iyi", saglayici_ad: str = "fal", oran: str = "9:16") -> dict:
+         en_cok_bekleme: float = 900, kalite: str = "iyi", saglayici_ad: str = "fal", oran: str = "9:16",
+         sure: int = CIKTI_SN) -> dict:
     """Resimden klip. Dönüş: {'yol', 'sure_sn', 'model', 'usd'}. Başarısızlıkta KlipHatasi."""
     if saglayici_ad == "gemini":
         return _omni_uret(resim, istem, cikti, anahtar, istek, kalite, oran)
     istek, indir = istek or _istek, indir or _indir
     from motor.orkestrasyon import butce, maliyet
-    tahmin = FIYAT[("fal", kalite)] * CIKTI_SN
+    tahmin = FIYAT[("fal", kalite)] * sure
     tl = butce.cagri_oncesi("klip", "klip", tahmin)
     tur = "image/jpeg" if resim.read_bytes()[:2] == b"\xff\xd8" else "image/png"
     veri = f"data:{tur};base64," + base64.b64encode(resim.read_bytes()).decode()
-    govde = {"prompt": f"{istem}. {HAREKET_STILI}", "image_url": veri, "duration": str(CIKTI_SN),
+    govde = {"prompt": f"{istem}. {HAREKET_STILI}", "image_url": veri, "duration": str(sure),
              "resolution": COZUNURLUK[("fal", kalite)], "prompt_optimizer": True}
     try:
         g = istek("POST", f"{KUYRUK}/{MODEL}", anahtar, govde)
@@ -102,8 +105,8 @@ def uret(resim: Path, istem: str, cikti: Path, anahtar: str, istek=None, indir=N
     except KlipHatasi as e:
         maliyet.aktif().basarisiz("klip", "klip", MODEL, tahmin, str(e)[:40], tl)
         raise
-    maliyet.aktif().klip("klip", f"{MODEL}:{kalite}", CIKTI_SN, tl)
-    return {"yol": str(cikti), "sure_sn": CIKTI_SN, "model": MODEL, "usd": round(tahmin, 3)}
+    maliyet.aktif().klip("klip", f"{MODEL}:{kalite}", sure, tl)
+    return {"yol": str(cikti), "sure_sn": sure, "model": MODEL, "usd": round(tahmin, 3)}
 
 
 def _omni_istek(govde: dict, anahtar: str, zaman_asimi: float = 600) -> dict:
@@ -183,38 +186,50 @@ def hazirla(ham: Path, cikti: Path, w: int, h: int, fps: int = 30, agir: float =
 
 
 def klipleri_uret(sen: dict, bicim: str, is_: Path, w: int, h: int, anahtar: str | None = None, uret_fn=None,
-                  eszamanli: int = 4) -> list[str]:
-    """Öncelik: kanca → senaryonun 'hareket' işaretlediği resim sahneleri → kalan resim sahneleri (sırayla), bütçe
-    (KLIP_SN) bitene kadar. Klipler paralel üretilir (fal kuyruğu), sonra sırayla hazırlanır. Başarılı sahneye 'klip'
-    (hazır dosya) ve 'klip_sn' yazılır. Dönüş: notlar (başarısız olan sahne hareketli resim olarak kalır)."""
+                  eszamanli: int = 4, sahne_sureleri: list | None = None, hedef_sn: float | None = None) -> list[str]:
+    """Öncelik: kanca → 'hareket' işaretli resim sahneleri → kalan resim sahneleri. Sahne süreleri verilmişse ekranda
+    hedef_sn (toplamın KLIP_ORANI'ı) dolana kadar seçilir; uzun sahneye 10 sn, kısaya 6 sn klip (fal). Klipler paralel
+    üretilir, sonra sırayla hazırlanır. Başarısız sahne hareketli resim olarak kalır (notlar)."""
     from concurrent.futures import ThreadPoolExecutor
     sg = ("fal", anahtar) if anahtar else saglayici()
     if not sg:
         return ["video klip yok: FAL_KEY / GEMINI_API_KEY tanımlı değil (sahneler hareketli resim olarak kaldı)"]
     sg_ad, anahtar = sg
     uret_fn = uret_fn or uret
-    # Faz-84b: varsayılan hepsi ekonomik (fal 512P denemesi yeterince iyi); KLIP_KALITE=iyi → hepsi iyi,
-    # KLIP_KALITE=kanca → yalnız kanca iyi
     secim = os.environ.get("KLIP_KALITE", "").strip().lower()
     oran = "9:16" if h > w else "16:9"
+    sure_of = {id(s): d for s, d in zip(sen["sahneler"], sahne_sureleri or [])}
     adaylar = [s for s in sen["sahneler"] if s.get("tur") in ("kanca", "gorsel") and s.get("dosya")]
     adaylar.sort(key=lambda s: (0 if s["tur"] == "kanca" else 1 if s.get("hareket") else 2))
-    uzunluk = CIKTI_SN if sg_ad == "fal" else OMNI_SN   # Gemini Omni süreyi kendisi seçer (gözlenen ~10 sn)
-    secilen = adaylar[: max(1, KLIP_SN.get(bicim, 0) // uzunluk)]
+    secilen, ekran, uretilen = [], 0.0, 0
+    for s in adaylar:
+        if sg_ad == "fal":
+            uz = 10 if sure_of.get(id(s), 0) >= 10 * AGIR_CEKIM * 0.8 else CIKTI_SN
+        else:
+            uz = OMNI_SN
+        if hedef_sn is not None:
+            if ekran >= hedef_sn or uretilen + uz > EN_COK_KLIP_SN.get(bicim, 60):
+                break
+        elif uretilen + uz > KLIP_SN.get(bicim, 0):
+            break
+        secilen.append((s, uz))
+        ekran += min(uz * AGIR_CEKIM, sure_of.get(id(s), uz * AGIR_CEKIM))
+        uretilen += uz
     notlar = []
 
     def tek(i_s):
-        i, s = i_s
+        i, (s, uz) = i_s
         ham = is_ / f"klip_ham_{i:03d}.mp4"
         if not ham.exists():
+            ek = {"sure": uz} if sg_ad == "fal" else {}
             uret_fn(Path(s["dosya"]), s.get("hareket_istemi") or s.get("gorsel_istemi") or "cinematic historical scene",
                     ham, anahtar, kalite="iyi" if (secim == "iyi" or (secim == "kanca" and s["tur"] == "kanca")) else "ekonomik",
-                    saglayici_ad=sg_ad, oran=oran)
+                    saglayici_ad=sg_ad, oran=oran, **ek)
         return ham
 
     with ThreadPoolExecutor(max_workers=eszamanli) as ex:
         sonuc = list(ex.map(lambda x: _guvenli(tek, x), enumerate(secilen)))
-    for i, (s, (ham, hata)) in enumerate(zip(secilen, sonuc)):
+    for i, ((s, _), (ham, hata)) in enumerate(zip(secilen, sonuc)):
         if hata:
             notlar.append(f"klip üretilemedi ({s['tur']}): {hata[:160]}")
             continue

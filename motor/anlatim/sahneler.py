@@ -274,7 +274,7 @@ class Harita(Sahne):
             ctx.restore()
         for b in self.bulutlar:   # bulut gölgeleri (soldan sağa süzülür)
             x = b["x0"] + b["hiz"] * t
-            z.yuzey_ciz(ctx, b["y"], x, b["y0"], 0.9, merkez=False)
+            z.yuzey_ciz(ctx, b["y"], x, b["y0"], 0.5, merkez=False)
 
     def _odak(self, merkez):
         """Kameranın süzüleceği nokta: merkezden odağa doğru %35 (odak ekran dışına kaçmaz)."""
@@ -422,12 +422,12 @@ class Harita(Sahne):
             for halkalar in d["diziler"]:
                 self._yol(c, self.tz, halkalar)
             if d["rakip"]:
-                c.set_source_rgba(*d["renk"], 0.30)
+                c.set_source_rgba(*d["renk"], 0.40)
                 c.fill_preserve()
                 c.save()
                 c.clip_preserve()
-                c.set_source_rgba(*d["renk"], 0.55)
-                c.set_line_width(5 * u)
+                c.set_source_rgba(*d["renk"], 0.72)
+                c.set_line_width(6 * u)
                 adim = int(22 * u) or 1
                 for kk in range(-self.Hc, self.Wc + self.Hc, adim):
                     c.move_to(kk, 0)
@@ -435,7 +435,7 @@ class Harita(Sahne):
                 c.stroke()
                 c.restore()
             else:
-                c.set_source_rgba(*d["renk"], 0.74)   # Faz-83: biraz saydam — kara dokusu ve nehirler görünsün
+                c.set_source_rgba(*d["renk"], 0.86)   # Faz-86b: daha belirgin (Faz-83'te 0,74)
                 c.fill_preserve()
                 c.save()   # Faz-86: sınır boyunca iç gölge (derinlik)
                 c.clip_preserve()
@@ -444,8 +444,11 @@ class Harita(Sahne):
                     c.set_line_width(gen * u)
                     c.stroke_preserve()
                 c.restore()
-            c.set_source_rgba(*z.koyu(d["renk"], 0.55), 0.95)
-            c.set_line_width(2.4 * u)
+            c.set_source_rgba(*z.koyu(d["renk"], 0.50), 0.95)   # Faz-86b: kalın koyu sınır + ince açık iç çizgi
+            c.set_line_width(4.5 * u)
+            c.stroke_preserve()
+            c.set_source_rgba(1, 0.97, 0.9, 0.35)
+            c.set_line_width(1.4 * u)
             c.stroke()
             d["katman"] = ks
 
@@ -511,8 +514,8 @@ class Harita(Sahne):
             a = z.yumusak(z.aralik(t, bas, min(2.2, self.sure * 0.45)))
             if d["etiket_konum"] and a > 0.6:
                 x, y = iz.p(*d["etiket_konum"])
-                ys = z.yazi(z.buyuk(d["etiket"]), int(46 * u), "baslik", (1, 0.97, 0.9), kontur=int(3 * u),
-                            kontur_renk=z.koyu(d["renk"], 0.45), harf_araligi=int(6 * u), golge=int(4 * u))
+                ys = z.yazi(z.buyuk(d["etiket"]), int(60 * u), "baslik", (1, 0.97, 0.9), kontur=int(5 * u),
+                            kontur_renk=z.koyu(d["renk"], 0.40), harf_araligi=int(7 * u), golge=int(6 * u))
                 for c in self.sehirler:   # Faz-86: devlet adı şehir adına/noktasına binmesin — yukarı kaydır
                     sx, sy = iz.p(*c["konum"])
                     if abs(sx - x) < ys.get_width() / 2 + 70 * u and -40 * u < sy - y < 80 * u:
@@ -562,29 +565,35 @@ class Harita(Sahne):
                 ctx.set_line_width(36 * u)
                 self._cizgi(ctx, kes)
                 ctx.set_source_rgba(*z.koyu(r["renk"], 0.4), 0.6)
-                ctx.set_line_width(20 * u)
+                ctx.set_line_width(27 * u)
                 self._cizgi(ctx, kes)
                 ctx.set_source_rgba(*r["renk"], 0.95)
-                ctx.set_line_width(13 * u)
+                ctx.set_line_width(18 * u)
                 self._cizgi(ctx, kes)
-                self._ok_ucu(ctx, uc, aci, 30 * u, r["renk"])
+                self._ok_ucu(ctx, uc, aci, 40 * u, r["renk"])
             else:   # rota: kesikli, uçta yürüyen simge — Faz-86: altta yumuşak ışıma, kesikler akarak ilerler
                 ctx.set_source_rgba(*r["renk"], 0.16)
                 ctx.set_line_width(22 * u)
                 self._cizgi(ctx, kes)
-                ctx.set_source_rgba(0.1, 0.07, 0.05, 0.45)
-                ctx.set_line_width(9 * u)
+                ctx.set_source_rgba(0.1, 0.07, 0.05, 0.50)
+                ctx.set_line_width(13 * u)
                 self._cizgi(ctx, kes)
-                ctx.set_dash([16 * u, 12 * u], -t * 46 * u)
+                ctx.set_dash([20 * u, 13 * u], -t * 46 * u)
                 ctx.set_source_rgba(*r["renk"], 0.98)
-                ctx.set_line_width(5 * u)
+                ctx.set_line_width(7.5 * u)
                 self._cizgi(ctx, kes)
             ctx.restore()
             if r["tur"] != "ok":   # yürüyen simge rotanın ucunun biraz üstünde (varış şehrinin adını örtmesin)
                 z.yuzey_ciz(ctx, z.rozet(r["ikon"], int(78 * u), z.RENK["vurgu"]), uc[0], uc[1] - 46 * u, 1.0,
                             0.85 + 0.15 * z.zipla(min(1, a * 4)))
             if r.get("etiket") and a > 0.25:
-                mx, my = pts[len(pts) // 2]
+                # Faz-86b: rota etiketi işaret/şehir noktalarından en uzak ara noktaya (üst üste binmesin)
+                engel = [iz.p(*m["konum"]) for m in self.isaretler + self.sehirler]
+                engel += [(ex, ey - k * u) for ex, ey in (iz.p(*m["konum"]) for m in self.isaretler) for k in (64, 140)]
+                engel += [iz.p(*d["etiket_konum"]) for d in self.devletler if d.get("etiket_konum")]
+                adaylar = [pts[int(len(pts) * f)] for f in (0.5, 0.35, 0.65, 0.25, 0.75)]
+                mx, my = max(adaylar, key=lambda q: min([math.hypot(q[0] - ex, q[1] - 40 * u - ey)
+                                                          for ex, ey in engel] or [1e9]))
                 self._etiket(ctx, r["etiket"], mx, my - 40 * u, z.aralik(a, 0.25, 0.3), kutu=True)
         # şehirler (Faz-84: ekranda birbirine çok yakın olanlardan yalnız ilki / vurgulusu çizilir)
         cizilen = []
@@ -601,13 +610,13 @@ class Harita(Sahne):
             ctx.set_source_rgba(1, 1, 1, 0.45 * (1 - nab))
             ctx.set_line_width(2.5 * u)
             ctx.stroke()
-            ctx.arc(x, y, 9 * u * a, 0, 2 * math.pi)
+            ctx.arc(x, y, 12 * u * a, 0, 2 * math.pi)
             ctx.set_source_rgb(1, 1, 1)
             ctx.fill()
-            ctx.arc(x, y, 5.5 * u * a, 0, 2 * math.pi)
+            ctx.arc(x, y, 7.5 * u * a, 0, 2 * math.pi)
             ctx.set_source_rgb(*(z.RENK["vurgu"] if c["vurgu"] else z.RENK["murekkep"]))
             ctx.fill()
-            self._etiket(ctx, c["ad"], x, y + 34 * u, min(1, a))
+            self._etiket(ctx, c["ad"], x, y + 40 * u, min(1, a), buyuk=bool(c["vurgu"]))
         # işaretler (simge rozetleri)
         for i, m in enumerate(self.isaretler):
             a = z.zipla(z.aralik(t, 0.8 + i * 0.4, 0.5))
@@ -615,9 +624,9 @@ class Harita(Sahne):
                 continue
             x, y = iz.p(*m["konum"])
             # Faz-84: rozet noktanın ÜSTÜNDE, etiket kutusu rozetin de üstünde — alttaki şehir adıyla çakışmaz
-            z.yuzey_ciz(ctx, z.rozet(m["ikon"], int(84 * u), m["renk"]), x, y - 58 * u, 1.0, a)
+            z.yuzey_ciz(ctx, z.rozet(m["ikon"], int(96 * u), m["renk"]), x, y - 64 * u, 1.0, a)
             if m.get("etiket"):
-                self._etiket(ctx, m["etiket"], x, y - 128 * u, z.kis(a), kutu=True)
+                self._etiket(ctx, m["etiket"], x, y - 140 * u, z.kis(a), kutu=True)
         ctx.set_source_surface(self.vinyet, 0, 0)
         ctx.paint()
         self._madalyonlar(ctx, t, iz)
@@ -726,10 +735,10 @@ class Harita(Sahne):
         ctx.stroke()
         ctx.restore()
 
-    def _etiket(self, ctx, metin, x, y, alfa, kutu=False):
+    def _etiket(self, ctx, metin, x, y, alfa, kutu=False, buyuk=False):
         u = self.u
-        ys = z.yazi(metin, int(32 * u), "kalin", (0.12, 0.08, 0.05) if kutu else (1, 1, 1),
-                    kontur=0 if kutu else int(4 * u), kontur_renk=(0.1, 0.07, 0.05))
+        ys = z.yazi(metin, int((44 if buyuk else 37) * u), "kalin", (0.12, 0.08, 0.05) if kutu else (1, 1, 1),
+                    kontur=0 if kutu else int(5 * u), kontur_renk=(0.1, 0.07, 0.05))
         if kutu:
             ww, hh = ys.get_width() + 24 * u, ys.get_height() + 6 * u
             ctx.save()

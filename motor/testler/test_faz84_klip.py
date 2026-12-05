@@ -74,7 +74,7 @@ def test_klip_secimi_butce_ve_oncelik(tmp_path, monkeypatch):
     sen = {"sahneler": sahneler}
     istenen = []
 
-    def uret_fn(resim, istem, ham, anahtar, kalite, saglayici_ad, oran):
+    def uret_fn(resim, istem, ham, anahtar, kalite, saglayici_ad, oran, **_):
         istenen.append((str(resim), kalite, oran))
         _test_klibi(ham, 1)
     monkeypatch.setattr(klip, "KLIP_SN", {"shorts": 12})
@@ -130,7 +130,7 @@ def test_hikaye_duzeni_shorts_cogu_sahne():
     s = {"sahneler": [{"tur": t, "anlatim": [{"metin": "k " * 10, "kartlar": []}]}
                       for t in ["kanca", "gorsel", "harita", "harita", "gorsel", "harita"]]}
     assert any("kurgu düzeni: gorsel" in x for x in uretim.duzen_denetle(s["sahneler"], "shorts"))
-    s["sahneler"][2]["tur"] = s["sahneler"][3]["tur"] = "gorsel"
+    s["sahneler"][2]["tur"] = "gorsel"   # Faz-86b: %67 sahne / %33 harita → geçerli
     assert uretim.duzen_denetle(s["sahneler"], "shorts") == []
 
 
@@ -162,3 +162,17 @@ def test_kanca_metni_ust_bolgede():
     from motor.anlatim import sahneler as sh
     k = sh.Sahne({"tur": "kanca"}, 1080, 1920, 3.0)
     assert k.kanca_y() < 1920 * 0.3
+
+
+def test_klip_orani_sahne_surelerine_gore(tmp_path):
+    sahneler = [{"tur": "kanca", "dosya": "k"}, {"tur": "gorsel", "dosya": "a", "hareket": True},
+                {"tur": "harita"}, {"tur": "gorsel", "dosya": "b"}, {"tur": "gorsel", "dosya": "c"}]
+    sureler = [6.0, 16.0, 10.0, 8.0, 8.0]
+    istenen = []
+
+    def uret_fn(resim, istem, ham, anahtar, sure=6, **_):
+        istenen.append((str(resim), sure))
+        _test_klibi(ham, 1)
+    klip.klipleri_uret({"sahneler": sahneler}, "shorts", tmp_path, 180, 320, anahtar="f", uret_fn=uret_fn,
+                       sahne_sureleri=sureler, hedef_sn=0.35 * sum(sureler))
+    assert istenen == [("k", 6), ("a", 10)]   # 6 + 15 sn ekran ≥ %35 × 48 = 16,8 sn; uzun sahneye 10 sn klip
