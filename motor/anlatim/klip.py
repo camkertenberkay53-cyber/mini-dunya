@@ -25,6 +25,7 @@ KUYRUK = "https://queue.fal.run"
 MODEL = os.environ.get("KLIP_MODELI", "fal-ai/minimax/hailuo-02/standard/image-to-video")
 CIKTI_SN = 6                         # Hailuo 02: 6 ya da 10 sn (Gemini Omni süresini model belirler; ölçülür)
 OMNI_MODEL = "gemini-omni-1.1-flash"
+OMNI_SN = 10                         # Faz-84 gerçek koşu: Omni görselden ~10 sn klip üretti
 OMNI_URL = "https://generativelanguage.googleapis.com/v1beta/interactions"
 # liste fiyatı tahminleri (USD/sn); gerçek fatura sağlayıcı panelinde
 FIYAT = {("fal", "iyi"): 0.045, ("fal", "ekonomik"): 0.017, ("gemini", "iyi"): 0.10, ("gemini", "ekonomik"): 0.034}
@@ -124,7 +125,7 @@ def _omni_uret(resim: Path, istem: str, cikti: Path, anahtar: str, istek=None, k
     istek = istek or (lambda g: _omni_istek(g, anahtar))
     from motor.orkestrasyon import butce, maliyet
     fiyat = FIYAT[("gemini", kalite)]
-    tahmin = fiyat * 8
+    tahmin = fiyat * OMNI_SN
     tl = butce.cagri_oncesi("klip", "klip", tahmin)
     b = resim.read_bytes()
     govde = {"model": OMNI_MODEL,
@@ -197,7 +198,8 @@ def klipleri_uret(sen: dict, bicim: str, is_: Path, w: int, h: int, anahtar: str
     oran = "9:16" if h > w else "16:9"
     adaylar = [s for s in sen["sahneler"] if s.get("tur") in ("kanca", "gorsel") and s.get("dosya")]
     adaylar.sort(key=lambda s: (0 if s["tur"] == "kanca" else 1 if s.get("hareket") else 2))
-    secilen = adaylar[: KLIP_SN.get(bicim, 0) // CIKTI_SN]   # Omni ~8 sn üretir: bütçe yaklaşık
+    uzunluk = CIKTI_SN if sg_ad == "fal" else OMNI_SN   # Gemini Omni süreyi kendisi seçer (gözlenen ~10 sn)
+    secilen = adaylar[: max(1, KLIP_SN.get(bicim, 0) // uzunluk)]
     notlar = []
 
     def tek(i_s):
