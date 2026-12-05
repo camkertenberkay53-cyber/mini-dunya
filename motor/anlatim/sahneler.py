@@ -276,6 +276,42 @@ class Harita(Sahne):
             x = b["x0"] + b["hiz"] * t
             z.yuzey_ciz(ctx, b["y"], x, b["y0"], 0.5, merkez=False)
 
+    def _pusula(self, ctx, t):
+        """Faz-86c: köşede eski harita pusula gülü — hafifçe salınır (ibre canlı)."""
+        u = self.u
+        r = 64 * u
+        cx, cy = (110 * u, self.h * 0.68) if self.dikey else (115 * u, self.h - 125 * u)
+        a = z.cikis(z.aralik(t, 0.2, 0.8)) * 0.75
+        if a <= 0:
+            return
+        ctx.save()
+        ctx.translate(cx, cy)
+        ctx.arc(0, 0, r, 0, 2 * math.pi)
+        ctx.set_source_rgba(0.96, 0.92, 0.82, 0.55 * a)
+        ctx.fill_preserve()
+        ctx.set_source_rgba(0.35, 0.25, 0.14, 0.8 * a)
+        ctx.set_line_width(2.2 * u)
+        ctx.stroke()
+        ctx.arc(0, 0, r * 0.82, 0, 2 * math.pi)
+        ctx.set_line_width(1 * u)
+        ctx.stroke()
+        ctx.rotate(math.radians(4 * math.sin(t * 0.9)))
+        for k in range(8):   # 8 kollu yıldız: ana yönler uzun/koyu, ara yönler kısa/açık
+            ctx.save()
+            ctx.rotate(k * math.pi / 4)
+            uz = r * (0.78 if k % 2 == 0 else 0.45)
+            for yan, renk in ((1, (0.62, 0.15, 0.13) if k == 0 else (0.35, 0.25, 0.14)), (-1, (0.95, 0.9, 0.8))):
+                ctx.move_to(0, 0)
+                ctx.line_to(0, -uz)
+                ctx.line_to(yan * uz * 0.16, -uz * 0.25)
+                ctx.close_path()
+                ctx.set_source_rgba(*renk, 0.9 * a)
+                ctx.fill()
+            ctx.restore()
+        ctx.restore()
+        ys = z.yazi("K", int(26 * u), "baslik", (0.35, 0.25, 0.14))
+        z.yuzey_ciz(ctx, ys, cx, cy - r - 16 * u, a)
+
     def _odak(self, merkez):
         """Kameranın süzüleceği nokta: merkezden odağa doğru %35 (odak ekran dışına kaçmaz)."""
         s, hedef = self.s, None
@@ -524,6 +560,7 @@ class Harita(Sahne):
         ctx.set_source_surface(self.doku, 0, 0)
         ctx.paint_with_alpha(0.10)
         self._ambiyans_ciz(ctx, t, iz)
+        self._pusula(ctx, t)
         self._ust_ogeler(ctx, t, iz)
 
     def _ust_ogeler(self, ctx, t, iz):

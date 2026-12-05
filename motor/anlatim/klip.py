@@ -32,7 +32,7 @@ COZUNURLUK = {("fal", "iyi"): "768P", ("fal", "ekonomik"): "512P", ("gemini", "i
 SN_FIYAT_USD = FIYAT[("fal", "iyi")]
 AGIR_CEKIM = 1.5
 KLIP_SN = {"shorts": 18, "uzun": 138}   # sahne süreleri bilinmiyorsa üretilen sn (ağır çekimle ekranda ~1,5 katı)
-KLIP_ORANI = 0.35                        # Faz-86b (kullanıcı kararı): ekran süresinin %35'i gerçek video
+KLIP_ORANI = 0.30                        # Faz-86c (kullanıcı kararı): ekran süresinin %30'u gerçek video
 EN_COK_KLIP_SN = {"shorts": 30, "uzun": 260}   # güvenlik tavanı (üretilen sn)
 HAREKET_STILI = ("slow cinematic camera movement, natural subtle motion of people, cloth and smoke, "
                  "historically accurate, no text, no morphing, no sudden cuts")

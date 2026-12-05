@@ -128,9 +128,9 @@ def test_karakter_referansi_sahneye_verilir(tmp_path):
 
 def test_hikaye_duzeni_shorts_cogu_sahne():
     s = {"sahneler": [{"tur": t, "anlatim": [{"metin": "k " * 10, "kartlar": []}]}
-                      for t in ["kanca", "gorsel", "harita", "harita", "gorsel", "harita"]]}
+                      for t in ["kanca", "harita", "harita", "harita", "gorsel", "harita"]]}
     assert any("kurgu düzeni: gorsel" in x for x in uretim.duzen_denetle(s["sahneler"], "shorts"))
-    s["sahneler"][2]["tur"] = "gorsel"   # Faz-86b: %67 sahne / %33 harita → geçerli
+    s["sahneler"][1]["tur"] = s["sahneler"][2]["tur"] = "gorsel"   # Faz-86c: %67 sahne / %33 harita → geçerli
     assert uretim.duzen_denetle(s["sahneler"], "shorts") == []
 
 
@@ -174,5 +174,5 @@ def test_klip_orani_sahne_surelerine_gore(tmp_path):
         istenen.append((str(resim), sure))
         _test_klibi(ham, 1)
     klip.klipleri_uret({"sahneler": sahneler}, "shorts", tmp_path, 180, 320, anahtar="f", uret_fn=uret_fn,
-                       sahne_sureleri=sureler, hedef_sn=0.35 * sum(sureler))
-    assert istenen == [("k", 6), ("a", 10)]   # 6 + 15 sn ekran ≥ %35 × 48 = 16,8 sn; uzun sahneye 10 sn klip
+                       sahne_sureleri=sureler, hedef_sn=0.30 * sum(sureler))
+    assert istenen == [("k", 6), ("a", 10)]   # 6 + 15 sn ekran ≥ %30 × 48 = 14,4 sn; uzun sahneye 10 sn klip
