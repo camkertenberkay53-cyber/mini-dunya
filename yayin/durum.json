@@ -31,5 +31,12 @@
   "url": "https://youtu.be/cKw6TSd-wNU",
   "video": "s-2026-12-06-piri-reis-haritasi.mp4",
   "video_id": "cKw6TSd-wNU"
+ },
+ "u-2026-12-06-gokturk-kaganligi": {
+  "deneme": 1,
+  "durum": "hata",
+  "guncelleme": "2026-12-05T23:54:40+00:00",
+  "kimlik": "u-2026-12-06-gokturk-kaganligi",
+  "neden": "kurgu: failure; rapor var: seslendirme: Gemini seslendirme tamamlanamadı: parça 4 seslendirilemedi: RuntimeError: Gemini TTS başarısız: gemini-3.8-flash-tts/g: HTTPError: HTTP Error 429: Too Many Requests"
  }
 }
