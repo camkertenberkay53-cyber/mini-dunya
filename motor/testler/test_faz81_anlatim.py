@@ -1,0 +1,125 @@
+"""Faz-81 — anlatım biçimi: senaryo kapısı, zamanlama, altyazı, sahne çizimi, iş akışı bağlantıları (ağsız)."""
+import json
+import sys
+from pathlib import Path
+
+import pytest
+
+KOK = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(KOK))
+
+from motor.anlatim import uretim as u  # noqa: E402
+
+ARA = {"kartlar": [{"id": "C1", "guven": "dogrulanmis", "iddia": "1516 Mercidabık"},
+                   {"id": "C2", "guven": "tartismali", "iddia": "toplar belirleyici"}]}
+
+
+def _sen(n_kelime=110, harita=3):
+    metin = " ".join(["kelime"] * (n_kelime // 5))
+    sahneler = [{"tur": "harita", "anlatim": [{"metin": metin, "kartlar": []}]} for _ in range(harita)]
+    sahneler += [{"tur": "kart", "anlatim": [{"metin": metin, "kartlar": []}]} for _ in range(5 - harita)]
+    return {"sahneler": sahneler}
+
+
+def test_senaryo_kapisi_gecerli():
+    assert u.senaryo_denetle(_sen(), ARA, "shorts") == []
+
+
+def test_sayili_cumle_kart_istemeli_ve_bilinmeyen_kart_yakalanir():
+    s = _sen()
+    s["sahneler"][0]["anlatim"] = [{"metin": "1516'da ordu yürüdü", "kartlar": []},
+                                   {"metin": "bir şey", "kartlar": ["C9"]}]
+    h = u.senaryo_denetle(s, ARA, "shorts")
+    assert any("kaynak kartı" in x for x in h) and any("bilinmeyen kart" in x for x in h)
+
+
+def test_gecersiz_tur_ve_tekrar_eden_tur():
+    s = {"sahneler": [{"tur": "harita", "anlatim": [{"metin": "a b c", "kartlar": []}]}] * 4
+         + [{"tur": "video", "anlatim": [{"metin": "a", "kartlar": []}]}]}
+    h = u.senaryo_denetle(s, ARA, "shorts", bolum_mu=True)
+    assert any("üst üste" in x for x in h) and any("geçersiz" in x for x in h)
+
+
+def test_kaynaksiz_cumleler_atilir_uydurma_yayinlanmaz():
+    s = {"sahneler": [{"tur": "harita", "anlatim": [{"metin": "1516'da", "kartlar": []}]},
+                      {"tur": "kart", "anlatim": [{"metin": "1516 Mercidabık", "kartlar": ["C1"]},
+                                                  {"metin": "x", "kartlar": ["C7"]}]}]}
+    out = u._kaynaksizlari_at(s, ARA)
+    assert len(out["sahneler"]) == 1 and [c["metin"] for c in out["sahneler"][0]["anlatim"]] == ["1516 Mercidabık"]
+
+
+def test_onarim_turu_gemini_ikinci_yanitini_kullanir():
+    kotu = {"sahneler": [{"tur": "harita", "anlatim": [{"metin": "1516", "kartlar": []}]}]}
+    iyi = _sen()
+
+    class G:
+        n = 0
+
+        def tamamla(self, istem, adim, baglam):
+            G.n += 1
+            return json.dumps(kotu if G.n == 1 else iyi)
+    s = u.senaryo_uret(G(), "konu", ARA, "shorts")
+    assert G.n == 2 and s == iyi
+
+
+def test_zamanlama_sahne_sureleri_toplami_ve_sira():
+    cs = [{"id": "S1", "sahne": 0}, {"id": "S2", "sahne": 0}, {"id": "S3", "sahne": 1}]
+    sureler = {"S1": {"sure_sn": 2.0}, "S2": {"sure_sn": 1.0}, "S3": {"sure_sn": 3.0}}
+    cs, ss = u.zamanla(cs, sureler, 2)
+    assert cs[0]["bas"] < cs[1]["bas"] < cs[2]["bas"]
+    assert ss[0] == pytest.approx(cs[2]["bas"]) and ss[1] > 3.0
+    assert sum(ss) == pytest.approx(cs[2]["bas"] + 3.0 + u.CUMLE_ARASI + 0.8)
+
+
+def test_altyazi_ass_ve_srt(tmp_path):
+    cs = [{"metin": "Bir yıldan kısa sürede bir imparatorluk nasıl silinir?", "bas": 0.3, "sure": 3.0}]
+    u.altyazi(cs, 1080, 1920, tmp_path / "a.ass", tmp_path / "a.srt")
+    ass = (tmp_path / "a.ass").read_text()
+    assert "Style: A,Poppins" in ass and ass.count("Dialogue:") == 2 and "İMPARATORLUK" in ass
+    assert "00:00:00,300 --> 00:00:03,300" in (tmp_path / "a.srt").read_text()
+
+
+def test_tum_sahne_turleri_cizilir():
+    cairo = pytest.importorskip("cairo")
+    from motor.anlatim import sahneler as sh
+    specler = [{"tur": "kart", "kart_basligi": "Vergi", "ogeler": [{"ikon": "altin", "etiket": "Altın"}]},
+               {"tur": "zaman", "olaylar": [{"yil": 1516, "etiket": "Mercidabık", "ikon": "savas"}]},
+               {"tur": "karsilastirma", "ogeler": [{"etiket": "A", "deger": 2}, {"etiket": "B", "deger": 1}]},
+               {"tur": "alinti", "metin": "Söz", "kaynak": "Kaynak"}]
+    for sp in specler:
+        s = sh.sahne(sp, 270, 480, 3.0)
+        srf = cairo.ImageSurface(cairo.FORMAT_ARGB32, 270, 480)
+        for t in (0.0, 1.5, 2.9):
+            s.ciz(cairo.Context(srf), t)
+
+
+def test_sifir_olcekli_yuzey_hata_vermez():
+    cairo = pytest.importorskip("cairo")
+    from motor.anlatim import cizim as z
+    srf = cairo.ImageSurface(cairo.FORMAT_ARGB32, 50, 50)
+    z.yuzey_ciz(cairo.Context(srf), z.rozet("savas", 30), 25, 25, 1.0, 0.0)
+
+
+def test_sehir_konumu_ve_bilinmeyen_yer():
+    from motor.anlatim import cografya as cg
+    assert cg.sehir_konumu("Malatya") == (38.31, 38.35)
+    assert cg.sehir_konumu("Uydurmaköy", konum=[30.0, 40.0]) == (30.0, 40.0)
+
+
+def test_is_akislari_bagli():
+    oy = (KOK / ".github/workflows/otonom_yayin.yml").read_text()
+    assert "anlatim_uret.yml" in oy and 'gorsel_motoru }}" = "anlatim"' in oy
+    au = (KOK / ".github/workflows/anlatim_uret.yml").read_text()
+    assert "python3 -u -m motor.anlatim.uretim uret" in au and "motor.studyo.yayin_isi" in au
+    assert "secrets.YOUTUBE_CLIENT_ID || secrets.YT_CLIENT_ID" in au
+    import yaml
+    t = yaml.safe_load((KOK / "yayin_takvimi.yaml").read_text())
+    assert t["otomatik"]["gorsel_motoru"] == "anlatim" and t["otomatik"]["acik"] is False
+    req = (KOK / "requirements.txt").read_text().split()
+    assert {"pycairo", "shapely", "cairosvg"} <= set(req)
+
+
+def test_atif_aciklamaya_eklenir():
+    src = (KOK / "motor/studyo/youtube_yukle.py").read_text()
+    assert 'senaryo.get("atif")' in src
+    assert "GPL-3.0" in __import__("motor.anlatim.cografya", fromlist=["ATIF"]).ATIF

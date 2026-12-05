@@ -17,5 +17,5 @@ otomatik:
   uzun_saati: "20:00"
   uzun_gunler: [3, 7]         # ISO hafta günü: 3 = çarşamba, 7 = pazar
   ileri_gun: 2
-  gorsel_motoru: sinematik
+  gorsel_motoru: anlatim
 gorevler: []

@@ -6,3 +6,6 @@ soundfile
 pyyaml
 edge-tts
 sherpa-onnx<1.13
+pycairo
+shapely
+cairosvg

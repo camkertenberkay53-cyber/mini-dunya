@@ -1,0 +1,788 @@
+"""Faz-81 — anlatım sahne türleri. Her sahne: hazırla (bir kez) + ciz(ctx, t) (t: sahne içi saniye).
+
+Türler:
+  harita       — gerçek coğrafya; devlet alanları yayılarak boyanır, şehirler, rotalar (yürüyen simge), oklar,
+                 serpiştirme (köy köy), bölüm başlığı, sayaç, kamera kaydırma/yakınlaşma
+  kart         — parşömen kart üzerinde sırayla açılan simgeli kalemler (kurum/sistem anlatımı)
+  zaman        — zaman çizelgesi: yıllar ve olaylar akarak açılır
+  karsilastirma — büyüyen çubuklarla sayı karşılaştırması (ordu büyüklüğü, gelir…)
+  gorsel       — tarihî/AI görsel: Ken Burns + toz parçacıkları + renk + vinyet
+  alinti       — birincil kaynaktan alıntı: kelime kelime beliren metin
+Ortak katmanlar: bölüm başlığı (no + başlık), yıl damgası, kanal imzası. Altyazı kurgu aşamasında eklenir.
+"""
+from __future__ import annotations
+
+import math
+import random
+
+import cairo
+import numpy as np
+
+from motor.anlatim import cizim as z
+from motor.anlatim import cografya as cg
+
+
+class Sahne:
+    def __init__(self, spec: dict, w: int, h: int, sure: float):
+        self.s, self.w, self.h, self.sure = spec, w, h, max(0.5, float(sure))
+        self.dikey = h > w
+        self.u = min(w, h) / 1080.0   # ölçek birimi (1080 tabanlı)
+
+    def ciz(self, ctx: cairo.Context, t: float) -> None:
+        raise NotImplementedError
+
+    # ------------------------------------------------------------ ortak katmanlar
+    def ust_katman(self, ctx, t):
+        u = self.u
+        b = self.s.get("baslik")
+        if b:
+            a = z.cikis(z.aralik(t, 0.15, 0.6))
+            x0 = 54 * u - (1 - a) * 60 * u
+            y0 = (150 if self.dikey else 60) * u
+            no = str(b.get("no") or "").strip() if isinstance(b, dict) else ""
+            metin = (b.get("metin") if isinstance(b, dict) else str(b)) or ""
+            ys = z.yazi(z.buyuk(metin), int(54 * u), "baslik", (1, 1, 1), kontur=int(3 * u), kontur_renk=(0.12, 0.08, 0.05),
+                        golge=int(6 * u), harf_araligi=int(2 * u))
+            x = x0
+            if no:
+                r = 40 * u
+                ctx.save()
+                ctx.arc(x + r, y0 + r, r, 0, 2 * math.pi)
+                ctx.set_source_rgba(1, 1, 1, a)
+                ctx.fill()
+                ctx.arc(x + r, y0 + r, r * 0.86, 0, 2 * math.pi)
+                ctx.set_source_rgba(*z.RENK["vurgu"], a)
+                ctx.fill()
+                ctx.restore()
+                z.yuzey_ciz(ctx, z.yazi(no, int(44 * u), "kalin"), x + r, y0 + r, a)
+                x += 2 * r + 18 * u
+            z.yuzey_ciz(ctx, ys, x, y0 + 40 * u - ys.get_height() / 2, a, merkez=False)
+        yil = self.s.get("yil_damgasi")
+        if yil:
+            a = z.cikis(z.aralik(t, 0.3, 0.5))
+            ys = z.yazi(str(yil), int(46 * u), "baslik", (1, 0.95, 0.85), kontur=int(3 * u), kontur_renk=(0.1, 0.07, 0.04),
+                        golge=int(5 * u))
+            z.yuzey_ciz(ctx, ys, self.w - 60 * u - ys.get_width() / 2, (240 if self.dikey else 70) * u, a)
+        imza = z.yazi("MİNİ DÜNYA", int(22 * u), "kalin", (1, 1, 1), harf_araligi=int(4 * u), golge=int(3 * u))
+        z.yuzey_ciz(ctx, imza, self.w - imza.get_width() / 2 - 40 * u, self.h - (300 if self.dikey else 40) * u, 0.55)
+
+
+# ====================================================================== HARİTA
+
+class Harita(Sahne):
+    def __init__(self, spec, w, h, sure):
+        super().__init__(spec, w, h, sure)
+        from shapely.geometry import box, shape
+        s = spec
+        k0 = s.get("kamera") or {}
+        merkez = k0.get("merkez") or self._merkez_tahmini()
+        self.k_bas = {"merkez": merkez, "genislik_km": float(k0.get("genislik_km") or 1600)}
+        k1 = s.get("kamera_son") or {}
+        self.k_son = {"merkez": k1.get("merkez") or merkez,
+                      "genislik_km": float(k1.get("genislik_km") or self.k_bas["genislik_km"] * 0.92)}
+        # görünen alanların birleşimi (+pay) → veri kırpma
+        a = cg.Izdusum(self.k_bas["merkez"], self.k_bas["genislik_km"], w, h).sinir(0.6)
+        b = cg.Izdusum(self.k_son["merkez"], self.k_son["genislik_km"], w, h).sinir(0.6)
+        kutu = box(min(a[0], b[0]), min(a[1], b[1]), max(a[2], b[2]), max(a[3], b[3]))
+        tol = min(self.k_bas["genislik_km"], self.k_son["genislik_km"]) / 111.32 / w * 1.5
+        self.kara = self._diziler([shape(f["geometry"]).buffer(0).intersection(kutu)
+                                   for f in cg.ne("ne_50m_land")["features"]], tol, kutu)
+        self.gol = self._diziler([shape(f["geometry"]).buffer(0).intersection(kutu)
+                                  for f in cg.ne("ne_50m_lakes")["features"]], tol, kutu)
+        self.nehir = []
+        if self.k_bas["genislik_km"] < 4000:
+            for f in cg.ne("ne_50m_rivers_lake_centerlines")["features"]:
+                g = shape(f["geometry"])
+                if g.intersects(kutu):
+                    g = g.intersection(kutu).simplify(tol)
+                    for p in getattr(g, "geoms", [g]):
+                        if hasattr(p, "coords") and len(p.coords) > 1:
+                            self.nehir.append(np.asarray(p.coords))
+        yil = int(s.get("yil") or 1500)
+        self.devletler, self.raporlar = [], []
+        for i, d in enumerate(s.get("devletler") or []):
+            ad = d["ad"] if isinstance(d, dict) else str(d)
+            d = d if isinstance(d, dict) else {"ad": ad}
+            geo, kaynak_ad, _p, kullanilan = cg.devlet_bul(ad, int(d.get("yil") or yil))
+            renk = z.hex_renk(d["renk"]) if d.get("renk") else z.ADLI_RENK.get(cg.sade(ad), z.DEVLET_RENKLERI[i % 8])
+            gk = geo.intersection(kutu)
+            merk = d.get("yayilma_merkezi")
+            if merk:
+                merk = cg.sehir_konumu(merk) if isinstance(merk, str) else tuple(merk)
+            else:
+                rp = gk.representative_point() if not gk.is_empty else geo.representative_point()
+                merk = (rp.x, rp.y)
+            etiket_nokta = gk.representative_point() if not gk.is_empty else None
+            self.devletler.append({"ad": ad, "etiket": d.get("etiket") or ad, "renk": renk, "diziler": self._diziler([gk], tol, kutu),
+                                   "merkez": merk, "rakip": bool(d.get("rakip")), "geo": geo,
+                                   "etiket_konum": (etiket_nokta.x, etiket_nokta.y) if etiket_nokta else None})
+            self.raporlar.append({"devlet": ad, "kaynak": kaynak_ad, "sinir_yili": kullanilan})
+        self.sehirler = []
+        for c in s.get("sehirler") or []:
+            c = c if isinstance(c, dict) else {"ad": c}
+            self.sehirler.append({"ad": c["ad"], "konum": cg.sehir_konumu(c["ad"], c.get("konum")), "vurgu": c.get("vurgu")})
+        self.rotalar = []
+        for r in s.get("rotalar") or []:
+            yol = [cg.sehir_konumu(p) if isinstance(p, str) else tuple(p) for p in r.get("yol") or []]
+            if len(yol) >= 2:
+                renk = z.hex_renk(r["renk"]) if r.get("renk") else (0.98, 0.94, 0.86)
+                self.rotalar.append({"yol": yol, "ikon": r.get("ikon") or "kervan", "renk": renk, "etiket": r.get("etiket"),
+                                     "tur": r.get("tur") or "rota"})
+        self.isaretler = []
+        for m in s.get("isaretler") or []:
+            yer = m.get("konum") or m.get("yer")
+            pos = cg.sehir_konumu(yer) if isinstance(yer, str) else tuple(yer)
+            self.isaretler.append({"ikon": m.get("ikon") or "bayrak", "konum": pos, "etiket": m.get("etiket"),
+                                   "renk": z.hex_renk(m["renk"]) if m.get("renk") else z.RENK["vurgu"]})
+        self.serpistir = None
+        sp = s.get("serpistir")
+        if sp and sp.get("devlet"):
+            hedef = next((d for d in self.devletler if cg.sade(d["ad"]) == cg.sade(sp["devlet"])), None)
+            geo = hedef["geo"].intersection(kutu) if hedef else None
+            if geo is not None and not geo.is_empty:
+                rng = random.Random(len(sp["devlet"]) * 7919)
+                minx, miny, maxx, maxy = geo.bounds
+                from shapely.geometry import Point
+                pts, deneme = [], 0
+                while len(pts) < int(sp.get("adet", 60)) and deneme < 6000:
+                    deneme += 1
+                    p = (rng.uniform(minx, maxx), rng.uniform(miny, maxy))
+                    if geo.contains(Point(p)):
+                        pts.append(p)
+                self.serpistir = {"noktalar": pts, "ikon": sp.get("ikon"), "renk": (1, 0.97, 0.9)}
+        self.sayac = s.get("sayac")
+        self.deniz_adlari = []
+        if self.k_bas["genislik_km"] > 600:
+            for f in cg.ne("ne_50m_geography_marine_polys")["features"]:
+                p = f["properties"]
+                if p.get("scalerank", 9) <= 3 and p.get("label") and shape(f["geometry"]).intersects(kutu):
+                    rp = shape(f["geometry"]).representative_point()
+                    if kutu.contains(rp):
+                        self.deniz_adlari.append((DENIZ_TR.get(p["label"], None), (rp.x, rp.y)))
+        self.doku = z.kagit_dokusu(w, h)
+        self.vinyet = z.vinyet(w, h, 0.5)
+
+    def _merkez_tahmini(self):
+        for c in (self.s.get("sehirler") or []):
+            try:
+                return list(cg.sehir_konumu(c["ad"] if isinstance(c, dict) else c, (c or {}).get("konum") if isinstance(c, dict) else None))
+            except cg.CografyaHatasi:
+                pass
+        return [32.0, 38.5]
+
+    @staticmethod
+    def _diziler(geos, tol, kutu):
+        out = []
+        for g in geos:
+            if g is None or g.is_empty:
+                continue
+            g = g.simplify(tol, preserve_topology=False)
+            for p in getattr(g, "geoms", [g]):
+                if p.geom_type != "Polygon" or p.is_empty or p.area < tol * tol * 4:
+                    continue
+                out.append([np.asarray(p.exterior.coords)] + [np.asarray(r.coords) for r in p.interiors])
+        return out
+
+    @staticmethod
+    def _yol(ctx, iz, halkalar):
+        for halka in halkalar:
+            x = iz.w / 2 + (halka[:, 0] - iz.lon0) * iz.k * iz.olcek
+            y = iz.h / 2 - (halka[:, 1] - iz.lat0) * iz.olcek
+            ctx.move_to(x[0], y[0])
+            for i in range(1, len(x)):
+                ctx.line_to(x[i], y[i])
+            ctx.close_path()
+
+    # ------------------------------------------------------------ statik katmanlar (bir kez, büyük tuvale)
+    TUVAL_EN_COK = 5200
+
+    def _tuval_kur(self):
+        """Kameranın göreceği tüm alanı EN YAKIN kameranın ölçeğinde tek büyük bitmap'e çizer; her kare yalnız bu
+        bitmap'in ölçeklenip kaydırılmış hâlidir (kare başına vektör çizimi yok → hızlı)."""
+        w, h = self.w, self.h
+        k = math.cos(math.radians((self.k_bas["merkez"][1] + self.k_son["merkez"][1]) / 2))
+        self.k = k
+        a = cg.Izdusum(self.k_bas["merkez"], self.k_bas["genislik_km"], w, h, k)
+        b = cg.Izdusum(self.k_son["merkez"], self.k_son["genislik_km"], w, h, k)
+        olcek = max(a.olcek, b.olcek)
+        lon_min = min(a.sinir(0.08)[0], b.sinir(0.08)[0])
+        lon_max = max(a.sinir(0.08)[2], b.sinir(0.08)[2])
+        lat_min = min(a.sinir(0.08)[1], b.sinir(0.08)[1])
+        lat_max = max(a.sinir(0.08)[3], b.sinir(0.08)[3])
+        Wc = (lon_max - lon_min) * k * olcek
+        Hc = (lat_max - lat_min) * olcek
+        sinir = self.TUVAL_EN_COK / max(Wc, Hc)
+        if sinir < 1:
+            olcek *= sinir
+            Wc, Hc = Wc * sinir, Hc * sinir
+        self.Wc, self.Hc = int(Wc) + 2, int(Hc) + 2
+        self.tz = cg.Izdusum(((lon_min + lon_max) / 2, (lat_min + lat_max) / 2), 1.0, self.Wc, self.Hc, k)
+        self.tz.olcek = olcek
+        self.uc = self.u * olcek / min(a.olcek, b.olcek)   # tuvaldeki çizgi kalınlığı birimi (ekranda ~u)
+        u = self.uc
+        taban = cairo.ImageSurface(cairo.FORMAT_RGB24, self.Wc, self.Hc)
+        c = cairo.Context(taban)
+        g = cairo.LinearGradient(0, 0, 0, self.Hc)
+        g.add_color_stop_rgb(0, *z.RENK["deniz_ust"])
+        g.add_color_stop_rgb(1, *z.RENK["deniz_alt"])
+        c.set_source(g)
+        c.paint()
+        c.set_line_join(cairo.LINE_JOIN_ROUND)
+        for gen, al in ((26, 0.05), (16, 0.07), (8, 0.10)):
+            for halkalar in self.kara:
+                self._yol(c, self.tz, halkalar[:1])
+            c.set_source_rgba(*z.RENK["deniz_kiyi"], al)
+            c.set_line_width(gen * u)
+            c.stroke()
+        for halkalar in self.kara:
+            self._yol(c, self.tz, halkalar)
+        c.set_fill_rule(cairo.FILL_RULE_EVEN_ODD)
+        c.set_source_rgb(*z.RENK["kara"])
+        c.fill_preserve()
+        c.set_source_rgba(*z.RENK["kiyi"], 0.85)
+        c.set_line_width(1.6 * u)
+        c.stroke()
+        for halkalar in self.gol:
+            self._yol(c, self.tz, halkalar)
+        c.set_source_rgb(*z.RENK["deniz_ust"])
+        c.fill()
+        c.set_source_rgba(*z.RENK["nehir"], 0.75)
+        c.set_line_width(1.6 * u)
+        for n in self.nehir:
+            x = self.tz.w / 2 + (n[:, 0] - self.tz.lon0) * k * olcek
+            y = self.tz.h / 2 - (n[:, 1] - self.tz.lat0) * olcek
+            c.move_to(x[0], y[0])
+            for i in range(1, len(x)):
+                c.line_to(x[i], y[i])
+            c.stroke()
+        for ad, (lo, la) in self.deniz_adlari:
+            x, y = self.tz.p(lo, la)
+            if ad and 0.1 * self.Wc < x < 0.9 * self.Wc and 0.1 * self.Hc < y < 0.9 * self.Hc:
+                ys = z.yazi(z.buyuk(ad), int(26 * u), "italik", (0.80, 0.90, 0.92), harf_araligi=int(5 * u))
+                z.yuzey_ciz(c, ys, x, y, 0.55)
+        self.taban = taban
+        # devlet katmanları (her biri ayrı; yayılma animasyonu ekranda daire kırpmasıyla)
+        for d in self.devletler:
+            ks = cairo.ImageSurface(cairo.FORMAT_ARGB32, self.Wc, self.Hc)
+            c = cairo.Context(ks)
+            c.set_fill_rule(cairo.FILL_RULE_EVEN_ODD)
+            for halkalar in d["diziler"]:
+                self._yol(c, self.tz, halkalar)
+            if d["rakip"]:
+                c.set_source_rgba(*d["renk"], 0.30)
+                c.fill_preserve()
+                c.save()
+                c.clip_preserve()
+                c.set_source_rgba(*d["renk"], 0.55)
+                c.set_line_width(5 * u)
+                adim = int(22 * u) or 1
+                for kk in range(-self.Hc, self.Wc + self.Hc, adim):
+                    c.move_to(kk, 0)
+                    c.line_to(kk + self.Hc, self.Hc)
+                c.stroke()
+                c.restore()
+            else:
+                c.set_source_rgba(*d["renk"], 0.86)
+                c.fill_preserve()
+            c.set_source_rgba(*z.koyu(d["renk"], 0.55), 0.95)
+            c.set_line_width(2.4 * u)
+            c.stroke()
+            d["katman"] = ks
+
+    def _tuvale_don(self, ctx, iz):
+        """ctx'i tuval koordinatlarından ekrana dönüştürür (çağıran save/restore yapar)."""
+        a = iz.olcek / self.tz.olcek
+        ctx.translate(self.w / 2 - (iz.lon0 - self.tz.lon0) * self.k * iz.olcek,
+                      self.h / 2 + (iz.lat0 - self.tz.lat0) * iz.olcek)
+        ctx.scale(a, a)
+        ctx.translate(-self.Wc / 2, -self.Hc / 2)
+
+    def _gorunur_etiket_noktasi(self, d):
+        from shapely.geometry import box
+        iz = cg.Izdusum(self.k_bas["merkez"], self.k_bas["genislik_km"], self.w, self.h, self.k)
+        b = iz.sinir(-0.25)   # ekranın iç kısmı (kenarlardan pay)
+        g = d["geo"].intersection(box(*b))
+        if g.is_empty:
+            return None
+        p = g.representative_point()
+        return (p.x, p.y)
+
+    def ciz(self, ctx, t):
+        w, h, u = self.w, self.h, self.u
+        if not hasattr(self, "taban"):
+            self._tuval_kur()
+            for d in self.devletler:
+                d["etiket_konum"] = self._gorunur_etiket_noktasi(d)
+        oran = t / self.sure
+        iz = cg.ara_izdusum(self.k_bas, self.k_son, z.yumusak(oran), w, h, self.k)
+        ctx.save()
+        self._tuvale_don(ctx, iz)
+        ctx.set_source_surface(self.taban, 0, 0)
+        ctx.get_source().set_filter(cairo.FILTER_GOOD)
+        ctx.paint()
+        ctx.restore()
+        # devletler (yayılarak boyanır)
+        n = max(1, len(self.devletler))
+        for i, d in enumerate(self.devletler):
+            bas = 0.1 + 0.25 * i / n * min(self.sure, 6)
+            a = z.yumusak(z.aralik(t, bas, min(2.2, self.sure * 0.45)))
+            if a <= 0:
+                continue
+            cx, cy = iz.p(*d["merkez"])
+            ctx.save()
+            ctx.arc(cx, cy, max(w, h) * 1.6 * a + 1, 0, 2 * math.pi)
+            ctx.clip()
+            self._tuvale_don(ctx, iz)
+            ctx.set_source_surface(d["katman"], 0, 0)
+            ctx.get_source().set_filter(cairo.FILTER_GOOD)
+            ctx.paint()
+            ctx.restore()
+        for i, d in enumerate(self.devletler):
+            bas = 0.1 + 0.25 * i / n * min(self.sure, 6)
+            a = z.yumusak(z.aralik(t, bas, min(2.2, self.sure * 0.45)))
+            if d["etiket_konum"] and a > 0.6:
+                x, y = iz.p(*d["etiket_konum"])
+                ys = z.yazi(z.buyuk(d["etiket"]), int(46 * u), "baslik", (1, 0.97, 0.9), kontur=int(3 * u),
+                            kontur_renk=z.koyu(d["renk"], 0.45), harf_araligi=int(6 * u), golge=int(4 * u))
+                z.yuzey_ciz(ctx, ys, x, y, z.aralik(a, 0.6, 0.4))
+        ctx.set_source_surface(self.doku, 0, 0)
+        ctx.paint_with_alpha(0.10)
+        self._ust_ogeler(ctx, t, iz)
+
+    def _ust_ogeler(self, ctx, t, iz):
+        w, h, u = self.w, self.h, self.u
+        # serpiştirme (köy köy…)
+        if self.serpistir:
+            pts = self.serpistir["noktalar"]
+            bas = min(1.2, self.sure * 0.25)
+            for j, p in enumerate(pts):
+                a = z.zipla(z.aralik(t, bas + j / max(1, len(pts)) * self.sure * 0.45, 0.35))
+                if a <= 0:
+                    continue
+                x, y = iz.p(*p)
+                if self.serpistir["ikon"]:
+                    z.yuzey_ciz(ctx, z.ikon(z.ikon_dosyasi(self.serpistir["ikon"]), int(30 * u), (1, 0.97, 0.9)), x, y, 0.95, a)
+                else:
+                    ctx.arc(x, y, 4.5 * u * a, 0, 2 * math.pi)
+                    ctx.set_source_rgba(1, 0.97, 0.9, 0.95)
+                    ctx.fill()
+        # rotalar ve oklar
+        for i, r in enumerate(self.rotalar):
+            bas = min(0.8 + i * 0.6, self.sure * 0.4)
+            a = z.yumusak(z.aralik(t, bas, max(1.5, self.sure * 0.55)))
+            if a <= 0:
+                continue
+            pts = z.egri_noktalari([iz.p(*p) for p in r["yol"]])
+            kes, uc, aci = z.yol_kesiti(pts, a)
+            ctx.save()
+            ctx.set_line_cap(cairo.LINE_CAP_ROUND)
+            if r["tur"] == "ok":   # saldırı oku: kalın, dolu
+                ctx.set_source_rgba(*z.koyu(r["renk"], 0.4), 0.6)
+                ctx.set_line_width(20 * u)
+                self._cizgi(ctx, kes)
+                ctx.set_source_rgba(*r["renk"], 0.95)
+                ctx.set_line_width(13 * u)
+                self._cizgi(ctx, kes)
+                self._ok_ucu(ctx, uc, aci, 30 * u, r["renk"])
+            else:   # rota: kesikli, uçta yürüyen simge
+                ctx.set_source_rgba(0.1, 0.07, 0.05, 0.45)
+                ctx.set_line_width(9 * u)
+                self._cizgi(ctx, kes)
+                ctx.set_dash([16 * u, 12 * u])
+                ctx.set_source_rgba(*r["renk"], 0.98)
+                ctx.set_line_width(5 * u)
+                self._cizgi(ctx, kes)
+            ctx.restore()
+            if r["tur"] != "ok":   # yürüyen simge rotanın ucunun biraz üstünde (varış şehrinin adını örtmesin)
+                z.yuzey_ciz(ctx, z.rozet(r["ikon"], int(78 * u), z.RENK["vurgu"]), uc[0], uc[1] - 46 * u, 1.0,
+                            0.85 + 0.15 * z.zipla(min(1, a * 4)))
+            if r.get("etiket") and a > 0.25:
+                mx, my = pts[len(pts) // 2]
+                self._etiket(ctx, r["etiket"], mx, my - 40 * u, z.aralik(a, 0.25, 0.3), kutu=True)
+        # şehirler
+        for i, c in enumerate(self.sehirler):
+            a = z.zipla(z.aralik(t, 0.4 + i * 0.25, 0.45))
+            if a <= 0:
+                continue
+            x, y = iz.p(*c["konum"])
+            nab = (t * 1.2 + i * 0.3) % 1.0
+            ctx.arc(x, y, (10 + 26 * nab) * u, 0, 2 * math.pi)
+            ctx.set_source_rgba(1, 1, 1, 0.45 * (1 - nab))
+            ctx.set_line_width(2.5 * u)
+            ctx.stroke()
+            ctx.arc(x, y, 9 * u * a, 0, 2 * math.pi)
+            ctx.set_source_rgb(1, 1, 1)
+            ctx.fill()
+            ctx.arc(x, y, 5.5 * u * a, 0, 2 * math.pi)
+            ctx.set_source_rgb(*(z.RENK["vurgu"] if c["vurgu"] else z.RENK["murekkep"]))
+            ctx.fill()
+            self._etiket(ctx, c["ad"], x, y + 34 * u, min(1, a))
+        # işaretler (simge rozetleri)
+        for i, m in enumerate(self.isaretler):
+            a = z.zipla(z.aralik(t, 0.8 + i * 0.4, 0.5))
+            if a <= 0:
+                continue
+            x, y = iz.p(*m["konum"])
+            z.yuzey_ciz(ctx, z.rozet(m["ikon"], int(92 * u), m["renk"]), x, y - 30 * u, 1.0, a)
+            if m.get("etiket"):
+                self._etiket(ctx, m["etiket"], x, y + 42 * u, z.kis(a), kutu=True)
+        ctx.set_source_surface(self.vinyet, 0, 0)
+        ctx.paint()
+        if self.sayac:
+            self._sayac(ctx, t)
+        self.ust_katman(ctx, t)
+
+    @staticmethod
+    def _cizgi(ctx, pts):
+        if len(pts) < 2:
+            return
+        ctx.move_to(*pts[0])
+        for p in pts[1:]:
+            ctx.line_to(*p)
+        ctx.stroke()
+
+    def _ok_ucu(self, ctx, uc, aci, boy, renk):
+        ctx.save()
+        ctx.translate(*uc)
+        ctx.rotate(aci)
+        ctx.move_to(boy * 0.6, 0)
+        ctx.line_to(-boy * 0.6, boy * 0.75)
+        ctx.line_to(-boy * 0.6, -boy * 0.75)
+        ctx.close_path()
+        ctx.set_source_rgb(*renk)
+        ctx.fill_preserve()
+        ctx.set_source_rgba(*z.koyu(renk, 0.4), 0.9)
+        ctx.set_line_width(2 * self.u)
+        ctx.stroke()
+        ctx.restore()
+
+    def _etiket(self, ctx, metin, x, y, alfa, kutu=False):
+        u = self.u
+        ys = z.yazi(metin, int(32 * u), "kalin", (0.12, 0.08, 0.05) if kutu else (1, 1, 1),
+                    kontur=0 if kutu else int(4 * u), kontur_renk=(0.1, 0.07, 0.05))
+        if kutu:
+            ww, hh = ys.get_width() + 24 * u, ys.get_height() + 6 * u
+            ctx.save()
+            z.yuvarlak_dikdortgen(ctx, x - ww / 2, y - hh / 2, ww, hh, 10 * u)
+            ctx.set_source_rgba(0.98, 0.95, 0.88, 0.95 * alfa)
+            ctx.fill()
+            ctx.restore()
+        z.yuzey_ciz(ctx, ys, x, y, alfa)
+
+    def _sayac(self, ctx, t):
+        u = self.u
+        s = self.sayac
+        a = z.cikis(z.aralik(t, 0.5, 0.5))
+        deger = str(s.get("deger", ""))
+        m = __import__("re").search(r"\d[\d.]*", deger)
+        if m:   # sayı akarak gelir
+            hedef = float(m.group().replace(".", ""))
+            simdi = hedef * z.yumusak(z.aralik(t, 0.6, min(2.5, self.sure * 0.5)))
+            yaz = f"{int(simdi):,}".replace(",", ".")
+            deger = deger[:m.start()] + yaz + deger[m.end():]
+        metin = z.buyuk(deger + (" " + s["etiket"] if s.get("etiket") else ""))
+        ys = z.yazi(metin, int(40 * u), "kalin", (0.18, 0.12, 0.06))
+        ww, hh = ys.get_width() + 130 * u, 96 * u
+        x = (self.w - ww) / 2
+        y = self.h * (0.70 if self.dikey else 0.74) + (1 - a) * 40 * u
+        ctx.save()
+        z.yuvarlak_dikdortgen(ctx, x, y, ww, hh, hh / 2)
+        ctx.set_source_rgba(0.99, 0.96, 0.88, 0.97 * a)
+        ctx.fill_preserve()
+        ctx.set_source_rgba(*z.RENK["altin"], a)
+        ctx.set_line_width(4 * u)
+        ctx.stroke()
+        ctx.restore()
+        z.yuzey_ciz(ctx, z.rozet(s.get("ikon") or "altin", int(70 * u), z.RENK["altin"]), x + 52 * u, y + hh / 2, a)
+        z.yuzey_ciz(ctx, ys, x + 100 * u + ys.get_width() / 2, y + hh / 2, a)
+
+
+DENIZ_TR = {"Mediterranean Sea": "Akdeniz", "Black Sea": "Karadeniz", "Aegean Sea": "Ege Denizi", "Red Sea": "Kızıldeniz",
+            "Caspian Sea": "Hazar Denizi", "Persian Gulf": "Basra Körfezi", "Adriatic Sea": "Adriyatik",
+            "Ionian Sea": "İyon Denizi", "Tyrrhenian Sea": "Tiren Denizi", "Sea of Azov": "Azak Denizi",
+            "Arabian Sea": "Umman Denizi", "Baltic Sea": "Baltık Denizi", "North Sea": "Kuzey Denizi",
+            "Atlantic Ocean": "Atlas Okyanusu", "Indian Ocean": "Hint Okyanusu", "Gulf of Aden": "Aden Körfezi",
+            "Sea of Marmara": "Marmara Denizi", "Levantine Sea": "Doğu Akdeniz"}
+
+
+# ====================================================================== KART
+
+class Kart(Sahne):
+    """Parşömen kart: başlık + sırayla açılan simgeli kalemler (ör. 'Köy defteri: buğday, koyun, kovan')."""
+
+    def __init__(self, spec, w, h, sure):
+        super().__init__(spec, w, h, sure)
+        self.doku = z.kagit_dokusu(w, h, 11)
+        self.vinyet = z.vinyet(w, h, 0.6)
+
+    def ciz(self, ctx, t):
+        w, h, u = self.w, self.h, self.u
+        g = cairo.RadialGradient(w / 2, h * 0.45, 0, w / 2, h * 0.45, max(w, h) * 0.8)
+        g.add_color_stop_rgb(0, 0.96, 0.92, 0.83)
+        g.add_color_stop_rgb(1, 0.82, 0.74, 0.60)
+        ctx.set_source(g)
+        ctx.paint()
+        ctx.set_source_surface(self.doku, 0, 0)
+        ctx.paint_with_alpha(0.18)
+        # süslü çerçeve
+        pay = 46 * u
+        for k, al in ((0, 0.55), (14 * u, 0.3)):
+            z.yuvarlak_dikdortgen(ctx, pay + k, pay + k, w - 2 * (pay + k), h - 2 * (pay + k), 18 * u)
+            ctx.set_source_rgba(0.45, 0.32, 0.18, al)
+            ctx.set_line_width(4 * u if k == 0 else 2 * u)
+            ctx.stroke()
+        baslik = self.s.get("kart_basligi") or ""
+        a = z.cikis(z.aralik(t, 0.1, 0.5))
+        if baslik:
+            ys = z.yazi(z.buyuk(baslik), int(70 * u), "baslik", (0.25, 0.15, 0.08), harf_araligi=int(4 * u),
+                        en_genis=int(w - 200 * u))
+            z.yuzey_ciz(ctx, ys, w / 2, h * (0.22 if self.dikey else 0.2) + (1 - a) * 30 * u, a)
+        ogeler = self.s.get("ogeler") or []
+        n = max(1, len(ogeler))
+        sutun = 2 if (self.dikey and n > 3) else min(n, 4 if not self.dikey else 3)
+        satir = math.ceil(n / sutun)
+        hucre_w = (w - 2 * 110 * u) / sutun
+        hucre_h = min(440 * u, (h * (0.52 if self.dikey else 0.5)) / satir)
+        y0 = h * (0.36 if self.dikey else 0.40) + (h * 0.52 - hucre_h * satir) / 2 * (1 if self.dikey else 0)
+        cap = int(min(230 * u, hucre_w * 0.62, hucre_h * 0.58))
+        for i, o in enumerate(ogeler):
+            o = o if isinstance(o, dict) else {"etiket": str(o)}
+            bas = 0.5 + i * min(0.7, (self.sure * 0.6) / n)
+            a = z.zipla(z.aralik(t, bas, 0.5))
+            if a <= 0:
+                continue
+            cx = 120 * u + hucre_w * (i % sutun + 0.5)
+            cy = y0 + hucre_h * (i // sutun + 0.4)
+            z.yuzey_ciz(ctx, z.rozet(o.get("ikon") or "belge", cap, z.hex_renk(o["renk"]) if o.get("renk")
+                                     else z.DEVLET_RENKLERI[i % 8]), cx, cy, 1.0, a)
+            ys = z.yazi(z.buyuk(str(o.get("etiket", ""))), int(42 * u), "kalin", (0.25, 0.15, 0.08), en_genis=int(hucre_w - 20 * u))
+            z.yuzey_ciz(ctx, ys, cx, cy + cap * 0.78 + 20 * u, z.kis(a))
+        ctx.set_source_surface(self.vinyet, 0, 0)
+        ctx.paint()
+        self.ust_katman(ctx, t)
+
+
+# ====================================================================== ZAMAN ÇİZELGESİ
+
+class Zaman(Sahne):
+    def __init__(self, spec, w, h, sure):
+        super().__init__(spec, w, h, sure)
+        self.olaylar = sorted([o for o in spec.get("olaylar") or [] if "yil" in o], key=lambda o: o["yil"])
+        self.doku = z.kagit_dokusu(w, h, 3)
+
+    def ciz(self, ctx, t):
+        w, h, u = self.w, self.h, self.u
+        g = cairo.LinearGradient(0, 0, 0, h)
+        g.add_color_stop_rgb(0, 0.13, 0.11, 0.10)
+        g.add_color_stop_rgb(1, 0.22, 0.16, 0.12)
+        ctx.set_source(g)
+        ctx.paint()
+        ctx.set_source_surface(self.doku, 0, 0)
+        ctx.paint_with_alpha(0.08)
+        if not self.olaylar:
+            self.ust_katman(ctx, t)
+            return
+        y0, y1 = min(o["yil"] for o in self.olaylar), max(o["yil"] for o in self.olaylar)
+        aralik_ = max(1, y1 - y0)
+        n = len(self.olaylar)
+        ilerleme = z.yumusak(z.aralik(t, 0.3, self.sure * 0.75))
+        if self.dikey:   # dikey çizelge
+            x = w * 0.22
+            ust, alt = h * 0.26, h * 0.80
+            ctx.set_source_rgba(0.85, 0.72, 0.45, 0.35)
+            ctx.set_line_width(6 * u)
+            ctx.move_to(x, ust)
+            ctx.line_to(x, alt)
+            ctx.stroke()
+            ctx.set_source_rgb(*z.RENK["altin"])
+            ctx.move_to(x, ust)
+            ctx.line_to(x, ust + (alt - ust) * ilerleme)
+            ctx.stroke()
+            for i, o in enumerate(self.olaylar):
+                pos = (o["yil"] - y0) / aralik_ if n > 1 else 0.5
+                pos = 0.5 * pos + 0.5 * (i / max(1, n - 1))   # çok yakın yıllar üst üste binmesin
+                y = ust + (alt - ust) * pos
+                a = z.zipla(z.aralik(ilerleme, pos - 0.02, 0.12))
+                if a <= 0:
+                    continue
+                z.yuzey_ciz(ctx, z.rozet(o.get("ikon") or "bayrak", int(120 * u), z.RENK["vurgu"]), x, y, 1, a)
+                ys = z.yazi(str(o["yil"]), int(64 * u), "baslik", z.RENK["altin"])
+                z.yuzey_ciz(ctx, ys, x + 90 * u, y - 52 * u, z.kis(a), merkez=False)
+                et = z.yazi(str(o.get("etiket", "")), int(44 * u), "orta", (0.95, 0.92, 0.86), en_genis=int(w * 0.55))
+                z.yuzey_ciz(ctx, et, x + 90 * u, y + 14 * u, z.kis(a), merkez=False)
+        else:
+            y = h * 0.55
+            sol, sag = w * 0.08, w * 0.92
+            ctx.set_source_rgba(0.85, 0.72, 0.45, 0.35)
+            ctx.set_line_width(6 * u)
+            ctx.move_to(sol, y)
+            ctx.line_to(sag, y)
+            ctx.stroke()
+            ctx.set_source_rgb(*z.RENK["altin"])
+            ctx.move_to(sol, y)
+            ctx.line_to(sol + (sag - sol) * ilerleme, y)
+            ctx.stroke()
+            for i, o in enumerate(self.olaylar):
+                pos = 0.5 * ((o["yil"] - y0) / aralik_) + 0.5 * (i / max(1, n - 1)) if n > 1 else 0.5
+                x = sol + (sag - sol) * pos
+                a = z.zipla(z.aralik(ilerleme, pos - 0.02, 0.12))
+                if a <= 0:
+                    continue
+                yy = y - (110 if i % 2 == 0 else -110) * u
+                z.yuzey_ciz(ctx, z.rozet(o.get("ikon") or "bayrak", int(80 * u), z.RENK["vurgu"]), x, y, 1, a)
+                ys = z.yazi(str(o["yil"]), int(40 * u), "baslik", z.RENK["altin"])
+                z.yuzey_ciz(ctx, ys, x, yy, z.kis(a))
+                et = z.yazi(str(o.get("etiket", "")), int(28 * u), "orta", (0.95, 0.92, 0.86), en_genis=int(260 * u))
+                z.yuzey_ciz(ctx, et, x, yy + (50 if i % 2 == 0 else 50) * u, z.kis(a))
+        self.ust_katman(ctx, t)
+
+
+# ====================================================================== KARŞILAŞTIRMA
+
+class Karsilastirma(Sahne):
+    def __init__(self, spec, w, h, sure):
+        super().__init__(spec, w, h, sure)
+        self.ogeler = [o for o in spec.get("ogeler") or [] if isinstance(o, dict) and o.get("deger") is not None]
+        self.doku = z.kagit_dokusu(w, h, 5)
+
+    def ciz(self, ctx, t):
+        w, h, u = self.w, self.h, self.u
+        g = cairo.LinearGradient(0, 0, 0, h)
+        g.add_color_stop_rgb(0, 0.12, 0.16, 0.20)
+        g.add_color_stop_rgb(1, 0.08, 0.10, 0.13)
+        ctx.set_source(g)
+        ctx.paint()
+        ctx.set_source_surface(self.doku, 0, 0)
+        ctx.paint_with_alpha(0.07)
+        if not self.ogeler:
+            self.ust_katman(ctx, t)
+            return
+        enbuyuk = max(float(o["deger"]) for o in self.ogeler) or 1
+        n = len(self.ogeler)
+        bosluk = min(330 * u, (h * 0.6) / n)
+        ust = h * (0.5 if self.dikey else 0.56) - bosluk * n / 2
+        sol = 70 * u
+        tam = w - 2 * sol
+        for i, o in enumerate(self.ogeler):
+            a = z.yumusak(z.aralik(t, 0.4 + i * 0.35, min(1.8, self.sure * 0.4)))
+            renk = z.hex_renk(o["renk"]) if o.get("renk") else z.DEVLET_RENKLERI[i % 8]
+            y = ust + i * bosluk
+            et = z.yazi(z.buyuk(str(o.get("etiket", ""))), int(46 * u), "kalin", (0.95, 0.92, 0.86))
+            z.yuzey_ciz(ctx, et, sol + 130 * u, y, z.kis(a * 3), merkez=False)
+            z.yuzey_ciz(ctx, z.rozet(o.get("ikon") or "asker", int(110 * u), renk), sol + 50 * u, y + 30 * u, 1, z.zipla(z.kis(a * 2)))
+            by = y + 85 * u
+            bh = min(80 * u, bosluk * 0.32)
+            uzun = (tam - 130 * u - 240 * u) * float(o["deger"]) / enbuyuk * a
+            z.yuvarlak_dikdortgen(ctx, sol + 130 * u, by, max(bh, uzun), bh, bh / 2)
+            gg = cairo.LinearGradient(sol, 0, sol + tam, 0)
+            gg.add_color_stop_rgb(0, *renk)
+            gg.add_color_stop_rgb(1, *z.acik(renk, 0.3))
+            ctx.set_source(gg)
+            ctx.fill()
+            deger = float(o["deger"]) * a
+            yazi_ = o.get("deger_metni") or f"{int(deger):,}".replace(",", ".")
+            if o.get("deger_metni") and a < 1:
+                yazi_ = f"{int(deger):,}".replace(",", ".")
+            dy = z.yazi(str(yazi_), int(48 * u), "kalin", (1, 1, 1))
+            z.yuzey_ciz(ctx, dy, sol + 130 * u + max(bh, uzun) + 20 * u, by + bh / 2 - dy.get_height() / 2, z.kis(a * 2), merkez=False)
+        self.ust_katman(ctx, t)
+
+
+# ====================================================================== GÖRSEL
+
+class Gorsel(Sahne):
+    """Tarihî/AI görsel: yavaş yakınlaşma + kayma (Ken Burns), sıcak renk, toz parçacıkları, vinyet."""
+
+    def __init__(self, spec, w, h, sure):
+        super().__init__(spec, w, h, sure)
+        from PIL import Image, ImageEnhance, ImageFilter
+        yol = spec.get("dosya")
+        img = Image.open(yol).convert("RGB")
+        # kapla (cover) + %18 pay (hareket için)
+        olcek = max(w / img.width, h / img.height) * 1.18
+        img = img.resize((int(img.width * olcek), int(img.height * olcek)), Image.LANCZOS)
+        img = ImageEnhance.Color(img).enhance(0.92)
+        self.zemin = None
+        if img.width < w * 1.05 or img.height < h * 1.05:   # oran çok farklıysa bulanık zemin
+            bg = img.resize((int(w * 1.1), int(h * 1.1))).filter(ImageFilter.GaussianBlur(30))
+            self.zemin = z.pil_yuzey(bg)
+        self.img = z.pil_yuzey(img)
+        rng = random.Random(hash(str(yol)) & 0xFFFF)
+        self.yon = rng.choice([(1, 0), (-1, 0), (0, 1), (0, -1), (1, 1), (-1, 1)])
+        self.yakin = rng.choice([True, False])
+        self.toz = [(rng.random(), rng.random(), rng.uniform(1, 3.5), rng.uniform(0.15, 0.5)) for _ in range(70)]
+        self.vinyet = z.vinyet(w, h, 0.65)
+
+    def ciz(self, ctx, t):
+        w, h, u = self.w, self.h, self.u
+        o = z.yumusak(t / self.sure) * 0.6 + (t / self.sure) * 0.4
+        ctx.set_source_rgb(0, 0, 0)
+        ctx.paint()
+        if self.zemin:
+            z.yuzey_ciz(ctx, self.zemin, w / 2, h / 2)
+        s = (1.0 + 0.10 * o) if self.yakin else (1.10 - 0.10 * o)
+        iw, ih = self.img.get_width() * s, self.img.get_height() * s
+        dx = (iw - w) / 2 * 0.8 * self.yon[0] * (o - 0.5)
+        dy = (ih - h) / 2 * 0.8 * self.yon[1] * (o - 0.5)
+        z.yuzey_ciz(ctx, self.img, w / 2 + dx, h / 2 + dy, 1.0, s)
+        # sıcak renk perdesi
+        ctx.set_source_rgba(0.55, 0.35, 0.12, 0.10)
+        ctx.paint()
+        # toz parçacıkları
+        for x0, y0, r, hiz in self.toz:
+            x = (x0 * w + t * hiz * 40 * u) % w
+            y = (y0 * h - t * hiz * 25 * u) % h
+            ctx.arc(x, y, r * u, 0, 2 * math.pi)
+            ctx.set_source_rgba(1, 0.92, 0.75, 0.35 * hiz)
+            ctx.fill()
+        ctx.set_source_surface(self.vinyet, 0, 0)
+        ctx.paint()
+        et = self.s.get("etiket")
+        if et:
+            a = z.cikis(z.aralik(t, 0.4, 0.6))
+            ys = z.yazi(et, int(30 * u), "italik", (1, 0.96, 0.88), kontur=int(2 * u), kontur_renk=(0, 0, 0), golge=int(4 * u))
+            z.yuzey_ciz(ctx, ys, w / 2, h * (0.25 if self.dikey else 0.90), a * 0.9)
+        self.ust_katman(ctx, t)
+
+
+# ====================================================================== ALINTI
+
+class Alinti(Sahne):
+    def __init__(self, spec, w, h, sure):
+        super().__init__(spec, w, h, sure)
+        self.kelimeler = str(spec.get("metin", "")).split()
+        self.doku = z.kagit_dokusu(w, h, 9)
+        self.vinyet = z.vinyet(w, h, 0.7)
+
+    def ciz(self, ctx, t):
+        w, h, u = self.w, self.h, self.u
+        ctx.set_source_rgb(0.16, 0.12, 0.09)
+        ctx.paint()
+        ctx.set_source_surface(self.doku, 0, 0)
+        ctx.paint_with_alpha(0.12)
+        tirnak = z.yazi("“", int(260 * u), "baslik", z.RENK["altin"])
+        z.yuzey_ciz(ctx, tirnak, w * 0.18, h * (0.28 if self.dikey else 0.22), 0.6)
+        n = len(self.kelimeler)
+        k = int(n * z.kis(t / max(0.1, self.sure * 0.75))) + 1
+        metin = " ".join(self.kelimeler[:k])
+        ys = z.yazi(metin, int(76 * u if self.dikey else 58 * u), "italik", (0.97, 0.93, 0.85), en_genis=int(w * 0.8))
+        z.yuzey_ciz(ctx, ys, w / 2, h * 0.47)
+        kim = self.s.get("kaynak")
+        if kim and k >= n:
+            a = z.cikis(z.aralik(t, self.sure * 0.75, 0.5))
+            ky = z.yazi("— " + kim, int(34 * u), "orta", z.RENK["altin"])
+            z.yuzey_ciz(ctx, ky, w / 2, h * 0.47 + ys.get_height() / 2 + 60 * u, a)
+        ctx.set_source_surface(self.vinyet, 0, 0)
+        ctx.paint()
+        self.ust_katman(ctx, t)
+
+
+TURLER = {"harita": Harita, "kart": Kart, "zaman": Zaman, "karsilastirma": Karsilastirma, "gorsel": Gorsel,
+          "alinti": Alinti}
+
+
+def sahne(spec: dict, w: int, h: int, sure: float) -> Sahne:
+    tur = spec.get("tur")
+    if tur not in TURLER:
+        raise ValueError(f"bilinmeyen sahne türü: {tur!r} (geçerli: {', '.join(TURLER)})")
+    return TURLER[tur](spec, w, h, sure)
