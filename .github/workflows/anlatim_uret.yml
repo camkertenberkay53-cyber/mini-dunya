@@ -51,7 +51,7 @@ jobs:
   uret:
     name: Üret (${{ inputs.mod || 'shorts' }})
     runs-on: ubuntu-24.04
-    timeout-minutes: 150
+    timeout-minutes: 240   # Faz-84: uzun video (klip + ~50 resim + ~200 cümle) için pay
     outputs:
       kimlik: ${{ steps.kimlik.outputs.kimlik }}
     steps:

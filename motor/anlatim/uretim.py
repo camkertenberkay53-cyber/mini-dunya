@@ -395,10 +395,10 @@ def gorselleri_uret(sen: dict, konu: str, cikti: Path, en_cok: int, uretici=None
     if uretici is None and os.environ.get("GEMINI_API_KEY"):
         try:
             from motor.varlik import ai_gorsel
-            uretici = ai_gorsel.Uretici(os.environ["GEMINI_API_KEY"])
+            uretici = ai_gorsel.Uretici(os.environ["GEMINI_API_KEY"], eszamanli=4)
             if ekonomik and uretici_ekonomik is None:   # kanca dışı resimler önce ekonomik modelle
                 uretici_ekonomik = ai_gorsel.Uretici(os.environ["GEMINI_API_KEY"],
-                                                     modeller_=tuple(reversed(ai_gorsel.MODELLER)))
+                                                     modeller_=tuple(reversed(ai_gorsel.MODELLER)), eszamanli=4)
         except Exception as e:   # noqa: BLE001
             notlar.append(f"görsel üretici açılamadı: {e}")
     dikey = sen.get("_dikey", True)
@@ -427,17 +427,21 @@ def gorselleri_uret(sen: dict, konu: str, cikti: Path, en_cok: int, uretici=None
                 referans[ad_k] = (dosya.read_bytes(), tarif)
         except Exception as e:   # noqa: BLE001 — referans yoksa sahneler yine çizilir (tutarlılık zayıf)
             notlar.append(f"karakter referansı ({ad_k}) üretilemedi: {type(e).__name__}: {str(e)[:80]}")
-    sayac = 0
+    # Faz-84: bütçe sırasına göre seçilir, sonra 4'lü paralel üretilir (uzun videoda ~50 resim sırayla çok yavaştı)
+    from concurrent.futures import ThreadPoolExecutor
+    bekleyen = []
     for _, hedef, dosya, oran, ad in sorted(isler, key=lambda x: x[0]):
         if dosya.exists():
             hedef["dosya"] = str(dosya)
-            continue
-        if not uretici or not hedef.get("gorsel_istemi"):
+        elif not uretici or not hedef.get("gorsel_istemi"):
             notlar.append(f"{ad}: resim yok ({'üretici yok' if not uretici else 'istem yok'})")
-            continue
-        if sayac >= en_cok:
+        elif len(bekleyen) >= en_cok:
             notlar.append(f"{ad}: resim sınırı ({en_cok}) doldu")
-            continue
+        else:
+            bekleyen.append((hedef, dosya, oran, ad))
+
+    def tek(is_):
+        hedef, dosya, oran, ad = is_
         try:
             u = uretici_ekonomik if (ekonomik and uretici_ekonomik and "kanca" not in ad) else uretici
             ref = referans.get(str(hedef.get("karakter") or "").strip())
@@ -448,9 +452,11 @@ def gorselleri_uret(sen: dict, konu: str, cikti: Path, en_cok: int, uretici=None
                 r = u.uret(f"{hedef['gorsel_istemi']}. {STIL}", oran)
             dosya.write_bytes(r["veri"])
             hedef["dosya"] = str(dosya)
-            sayac += 1
+            return None
         except Exception as e:   # noqa: BLE001
-            notlar.append(f"{ad} üretilemedi: {type(e).__name__}: {str(e)[:100]}")
+            return f"{ad} üretilemedi: {type(e).__name__}: {str(e)[:100]}"
+    with ThreadPoolExecutor(max_workers=4) as ex:
+        notlar += [n for n in ex.map(tek, bekleyen) if n]
     # resmi olmayan tam ekran 'gorsel' sahneleri → önceki harita (ya da kart)
     onceki = None
     for i, s in enumerate(sen["sahneler"]):
@@ -530,7 +536,6 @@ def _ass_zaman(t: float) -> str:
 
 def altyazi(cs: list[dict], w: int, h: int, ass: Path, srt: Path) -> None:
     """Shorts: 2-5 kelimelik parçalar (karaoke ritmi); SRT: cümle başına. Parça süresi harf sayısıyla orantılı."""
-    from motor.anlatim import cizim as z
     dikey = h > w
     boy = 66 if dikey else 52
     alt = int(h * 0.20) if dikey else 70
