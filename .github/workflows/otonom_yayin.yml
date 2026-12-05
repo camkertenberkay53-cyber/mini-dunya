@@ -96,7 +96,8 @@ jobs:
             gh workflow run anlatim_uret.yml --ref "${{ github.ref_name }}" \
               -f konu="${{ steps.gorev.outputs.konu }}" -f mod="${{ steps.gorev.outputs.mod }}" \
               -f yayin_kimligi="${{ steps.gorev.outputs.kimlik }}" \
-              -f yayin_tarihi_saati="${{ steps.gorev.outputs.yayin_tarihi_saati }}"
+              -f yayin_tarihi_saati="${{ steps.gorev.outputs.yayin_tarihi_saati }}" \
+              -f yildonumu="${{ steps.gorev.outputs.yildonumu }}"
             echo "Tetiklendi (anlatım): ${{ steps.gorev.outputs.kimlik }} (${{ steps.gorev.outputs.mod }}) — ${{ steps.gorev.outputs.konu }}" >> "$GITHUB_STEP_SUMMARY"
             exit 0
           fi

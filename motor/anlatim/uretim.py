@@ -259,7 +259,7 @@ def senaryo_uret(g, konu: str, ara: dict, bicim: str) -> dict:
 
 
 def _sahneli_senaryo(g, konu, ara, bicim, bolum=None, ozetler=None) -> dict:
-    istem = senaryo_istemi(konu, ara, bicim, bolum, ozetler)
+    istem = senaryo_istemi(konu, ara, bicim, bolum, ozetler) + anma_ek(bolum)
     sen = _gemini_json(g, istem, "anlatim_senaryo", {"bolum": (bolum or {}).get("no")})
     h = senaryo_denetle(sen, ara, bicim, bolum_mu=bolum is not None, hedef_kelime=(bolum or {}).get("kelime"))
     if h:   # bir onarım turu
@@ -278,6 +278,18 @@ def _sahneli_senaryo(g, konu, ara, bicim, bolum=None, ozetler=None) -> dict:
         if senaryo_denetle(sen, ara, bicim, bolum_mu=bolum is not None) and not sen.get("sahneler"):
             raise AnlatimHatasi("senaryo", "; ".join(h2[:5]))
     return sen
+
+
+def anma_ek(bolum: dict | None = None) -> str:
+    """Faz-85: yıldönümü günü yayınlanan videoda kanca bugüne bağlanır ("Tam 700 yıl önce bugün…")."""
+    anma = os.environ.get("ANMA", "").strip()
+    if not anma or (bolum and str(bolum.get("no")) != "1"):
+        return ""
+    yil = int(anma.split()[-1])
+    from datetime import date
+    fark = date.today().year - yil
+    return (f"\n\nYILDÖNÜMÜ: Bu video olayın yıldönümünde yayınlanıyor ({anma}; Y1 kartı). Kanca cümlesi bugüne bağlansın: "
+            f"\"Tam {fark} yıl önce bugün…\" gibi (Y1 kartını göster). Kapanışta da bugüne kısa bir bağ kur.")
 
 
 def _kaynaksizlari_at(sen: dict, ara: dict) -> dict:
@@ -670,6 +682,10 @@ def uret(konu: str, bicim: str, kimlik: str, is_kok: Path, cikti: Path, g=None, 
         ara, _ = ou.kartlar_kur(havuz, kimlik, en_cok=30 if bicim == "shorts" else 60)
         (is_ / "arastirma.json").write_text(json.dumps(ara, ensure_ascii=False, indent=1))
     log(f"araştırma: {len(ara['kartlar'])} kart")
+    anma = os.environ.get("ANMA", "").strip()
+    if anma and not any(k["id"] == "Y1" for k in ara["kartlar"]):   # Faz-85: yıldönümü (kuyruktan, elle doğrulanmış)
+        ara["kartlar"].insert(0, {"id": "Y1", "guven": "dogrulanmis", "iddia": f"{konu} tarihi: {anma}"})
+        rapor["yildonumu"] = anma
     # 2) senaryo (önbellekli)
     if (is_ / "anlatim_senaryo.json").exists():
         sen = json.loads((is_ / "anlatim_senaryo.json").read_text())
