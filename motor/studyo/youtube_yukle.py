@@ -105,10 +105,12 @@ def bolumler_metni(bolumler: list[dict]) -> str:
     b = [x for x in bolumler or [] if x.get("baslik") is not None]
     if len(b) < 3:
         return ""
+    def bas_(x):   # anlatım hattı "bas_sn", eski hat "bas" yazar — ikisi de kabul (Faz-87a: yükleme 'bas' hatası)
+        return float(x.get("bas", x.get("bas_sn", 0.0)) or 0.0)
     satir = []
     for i, x in enumerate(b):
-        bas = 0.0 if i == 0 else float(x["bas"])
-        if i and bas - (0.0 if i == 1 else float(b[i - 1]["bas"])) < 10:
+        bas = 0.0 if i == 0 else bas_(x)
+        if i and bas - (0.0 if i == 1 else bas_(b[i - 1])) < 10:
             return ""
         satir.append(f"{zaman_damgasi(bas)} {'Giriş' if i == 0 else x['baslik']}")
     return "\n".join(satir)
