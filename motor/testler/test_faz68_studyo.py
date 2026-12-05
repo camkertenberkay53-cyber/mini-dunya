@@ -787,7 +787,7 @@ def test_otonom_yayin_is_akisi():
 def test_belgesel_uret_yukleme_yapmaz_yayin_ayri_is_akisinda():
     w, on = _wf("belgesel_uret.yml")
     i = on["workflow_dispatch"]["inputs"]
-    assert i["yayin_kimligi"]["default"] == "" and i["diller"]["default"] == "tr" and i["ai_klip"]["default"] is True
+    assert i["yayin_kimligi"]["default"] == "" and i["diller"]["default"] == "tr" and i["ai_klip"]["default"] is False   # Faz-80: ücretli Veo varsayılan kapalı
     assert "yayin" not in w["jobs"] and w["permissions"] == {"contents": "read"}
     plan = {s_.get("name") or s_.get("id"): s_ for s_ in w["jobs"]["plan"]["steps"]}
     assert "inputs.yayin_kimligi != ''" in plan["Yayın görevi artifact'ı"]["if"]
@@ -795,7 +795,7 @@ def test_belgesel_uret_yukleme_yapmaz_yayin_ayri_is_akisinda():
     y, on = _wf("yayin_yukle.yml")
     assert on["workflow_run"] == {"workflows": ["Belgesel üret"], "types": ["completed"]}
     adim = {s_.get("name"): s_ for s_ in y["jobs"]["yukle"]["steps"] if s_.get("name")}
-    assert adim["Yükle ve durumu güncelle"]["env"]["YOUTUBE_YAYIN"] == "${{ vars.YOUTUBE_YAYIN || '0' }}"   # varsayılan kapalı
+    assert adim["Yükle ve durumu güncelle"]["env"]["YOUTUBE_YAYIN"] == "${{ vars.YOUTUBE_YAYIN || '1' }}"   # Faz-80: otomatik mod varsayılan açık
     assert "workflow_dispatch" in y["jobs"]["yukle"]["if"]                            # yalnız otonom tetiklemede
 
 

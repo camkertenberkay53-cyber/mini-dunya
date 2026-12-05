@@ -65,10 +65,10 @@ jobs:
       - name: Yükle ve durumu güncelle
         if: ${{ steps.var.outputs.var == 'true' }}
         env:
-          YOUTUBE_YAYIN: ${{ vars.YOUTUBE_YAYIN || '0' }}
-          YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
-          YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
-          YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
+          YOUTUBE_YAYIN: ${{ vars.YOUTUBE_YAYIN || '1' }}   # Faz-80: otomatik mod varsayılan AÇIK; kapatmak için depo değişkeni YOUTUBE_YAYIN=0
+          YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID || secrets.YT_CLIENT_ID }}
+          YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET || secrets.YT_CLIENT_SECRET }}
+          YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN || secrets.YT_REFRESH_TOKEN }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           KURGU_SONUCU: ${{ github.event.workflow_run.conclusion }}
         run: python3 -u -m motor.studyo.yayin_isi --gorev-dosyasi /tmp/yayin_gorevi/gorev.json

@@ -353,7 +353,7 @@ def test_varsayilan_piper_edge_ortam_degiskeniyle(tts, monkeypatch):
     assert {x["motor"] for x in r.values()} == {"edge"} and tts["edge"] == 1
     assert all("yedek_nedeni" not in x for x in r.values()) and r["S2"]["sure_sn"] == pytest.approx(0.05 * 19, abs=1e-3)
     assert not list((seslendirme.ONBELLEK).glob("*.mp3"))
-    monkeypatch.setenv("MOTOR_TTS", "gemini")
+    monkeypatch.setenv("MOTOR_TTS", "bilinmeyen")   # Faz-80: 'gemini' artık geçerli bir motor
     with pytest.raises(SystemExit, match="tanınmıyor"):
         seslendirme.tercih()
 
@@ -439,7 +439,8 @@ def test_shorts_kurgu_planin_motorunu_yedeksiz_ister_uyusmazlikta_video_kurmaz(t
 
 def test_workflow_gercek_uretimde_edge_ve_ses_onbellegini_tasir():
     w = yaml.safe_load((KOK / ".github/workflows/belgesel_uret.yml").read_text())
-    assert w["env"]["MOTOR_TTS"] == "${{ github.event_name == 'workflow_dispatch' && 'edge' || 'piper' }}"
+    # Faz-80: gerçek üretimde Gemini TTS (yedek zinciri Edge → Piper); depo değişkeni MOTOR_TTS ile değiştirilebilir
+    assert w["env"]["MOTOR_TTS"] == "${{ github.event_name == 'workflow_dispatch' && (vars.MOTOR_TTS || 'gemini') || 'piper' }}"
     yukle = [s for s in w["jobs"]["plan"]["steps"] if (s.get("with") or {}).get("name") == "seslendirme"]
     assert yukle and yukle[0]["with"]["path"] == "/tmp/motor_onbellek/seslendirme"
     indir = [s for s in w["jobs"]["kurgu"]["steps"] if (s.get("with") or {}).get("name") == "seslendirme"]

@@ -5,13 +5,14 @@
 # yayin işi: YouTube'a yükle → durum). Aynı anda çalışan bir üretim varsa yeni görev başlatılmaz.
 # Pazartesi koşusunda ayrıca kanal performans özeti (YouTube Analytics) güncellenir.
 #
-# YÜKLEME KAPALIDIR, ta ki depo değişkeni YOUTUBE_YAYIN = 1 yapılana ve YOUTUBE_* secret'ları eklenene kadar
-# (Settings → Secrets and variables → Actions). Kurulum: docs/YAYIN_KURULUMU.md
+# Faz-80: yükleme varsayılan AÇIK (depo değişkeni YOUTUBE_YAYIN=0 kapatır); kimlik: YOUTUBE_* ya da kanalın mevcut
+# YT_* secret'ları. Görevler yayin_takvimi.yaml 'otomatik' bölümü açıksa konu_havuzu.yaml'dan kendiliğinden oluşur.
+# Ücretli Veo klipleri varsayılan kapalı (depo değişkeni AI_KLIP=true açar). Haftalık limit: HAFTALIK_LIMIT_TL.
 name: Otonom yayın
 
 on:
   schedule:
-    - cron: "23 5 * * *"   # her gün 08:23 (TR) — günün yayınından yeterince önce
+    - cron: "23 */3 * * *"   # Faz-80: 3 saatte bir — günlük Shorts + haftada 2 uzun (tek koşuda tek görev başlatılır)
   workflow_dispatch:
     inputs:
       simdi:
@@ -51,9 +52,9 @@ jobs:
         if: ${{ inputs.sadece_analitik || github.event_name == 'schedule' }}
         continue-on-error: true
         env:
-          YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
-          YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
-          YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
+          YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID || secrets.YT_CLIENT_ID }}
+          YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET || secrets.YT_CLIENT_SECRET }}
+          YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN || secrets.YT_REFRESH_TOKEN }}
         run: |
           if [ "${{ inputs.sadece_analitik }}" = "true" ] || [ "$(date -u +%u)" = "1" ]; then
             python3 -m motor.studyo.analitik_geri_besleme --durum yayin/durum.json --cikti yayin/kanal_performans_ozeti.json
@@ -79,7 +80,8 @@ jobs:
             -f konu="${{ steps.gorev.outputs.konu }}" -f mod="${{ steps.gorev.outputs.mod }}" \
             -f gorsel_motoru="${{ steps.gorev.outputs.gorsel_motoru }}" -f diller="${{ steps.gorev.outputs.diller }}" \
             -f yayin_kimligi="${{ steps.gorev.outputs.kimlik }}" \
-            -f yayin_tarihi_saati="${{ steps.gorev.outputs.yayin_tarihi_saati }}"
+            -f yayin_tarihi_saati="${{ steps.gorev.outputs.yayin_tarihi_saati }}" \
+            -f ai_klip="${{ vars.AI_KLIP || 'false' }}"
           echo "Tetiklendi: ${{ steps.gorev.outputs.kimlik }} (${{ steps.gorev.outputs.mod }}) — ${{ steps.gorev.outputs.konu }}" >> "$GITHUB_STEP_SUMMARY"
       - name: Özet
         if: always()

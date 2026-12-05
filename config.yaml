@@ -42,6 +42,7 @@ voices:
     piper: {voice: fahrettin-medium, speed: 0.84, pitch: 0.88}
     chirp3hd: {voice: tr-TR-Chirp3-HD-Orus, dil: tr-TR}
     elevenlabs: {model: eleven_multilingual_v2}
+    gemini_belgesel: {voice: Gacrux, style: "Tarihî bir fermanı ya da kitabeyi okur gibi: ağır, tok, ciddi ve törensel; kelimeleri tane tane."}   # Faz-80
   tuna:
     gemini: Puck
     style: "Cesur, enerjik ve kendinden emin genç bir maceracı gibi; hevesli, hızlı ve gülümseyerek konuş."

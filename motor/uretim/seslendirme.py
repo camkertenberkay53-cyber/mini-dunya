@@ -33,10 +33,17 @@ def okunus(c: dict) -> str:
     return rakam_yazi(c.get("okunus") or c["metin"])
 
 
-MOTORLAR = ("edge", "piper", "chirp3hd", "elevenlabs")
+MOTORLAR = ("edge", "piper", "chirp3hd", "elevenlabs", "gemini")
 # Faz-68: yedek zinciri — HD motor (anahtar/kota/ağ hatası) → edge → piper. Bir videoda iki ses karışmaz: düşülen
 # motorla senaryonun TAMAMI yeniden üretilir.
-YEDEK = {"chirp3hd": ["edge", "piper"], "elevenlabs": ["edge", "piper"], "edge": ["piper"], "piper": []}
+YEDEK = {"chirp3hd": ["edge", "piper"], "elevenlabs": ["edge", "piper"], "gemini": ["edge", "piper"], "edge": ["piper"],
+         "piper": []}
+# Faz-80: Gemini TTS (GEMINI_API_KEY; Türkçe destekli; üslup yönlendirilebilir). Önce Interactions API (yeni modeller),
+# olmazsa generateContent (eski önizleme modelleri; kanalın eski botu bu yolla üretiyordu). Model adları GEMINI_TTS_MODELLERI.
+GEMINI_TTS_MODELLERI = ("gemini-3.8-flash-tts", "gemini-3.1-flash-tts-preview", "gemini-2.5-flash-preview-tts")
+GEMINI_TABAN = "https://generativelanguage.googleapis.com/v1beta"
+BELGESEL_USLUBU = ("Deneyimli bir Türk tarih belgeseli anlatıcısı: sıcak, tok ve güven veren bir ses; merak uyandıran, "
+                   "acele etmeyen, doğal vurgulu ve akıcı anlatım. Abartılı oyunculuk yok.")
 CHIRP_API = "https://texttospeech.googleapis.com/v1/text:synthesize"
 ELEVEN_API = "https://api.elevenlabs.io/v1/text-to-speech/{ses}?output_format=pcm_24000"
 HD_SR = 24000
@@ -84,7 +91,9 @@ def _hedefler(cumleler: list[dict], konusan: str, cfg: dict, motor: str) -> dict
     for c in cumleler:
         metin = okunus(c)
         kon = konusan_sec(c, konusan, cfg)
-        ses = {x: v for x, v in cfg["voices"][kon].items() if x not in ("chirp3hd", "elevenlabs")}   # Faz-65 anahtarı aynen
+        ses = {x: v for x, v in cfg["voices"][kon].items() if x not in ("chirp3hd", "elevenlabs", "gemini_belgesel")}
+        if motor == "gemini":   # Faz-80: anahtar kendi ses/üslubunu taşır (üslup değişirse yeniden üretilir)
+            ses = {"gemini": _gemini_ses(kon, cfg)}
         if motor in ("chirp3hd", "elevenlabs"):   # Faz-68: HD motorun anahtarı kendi ses ayarını (+ ses kimliğini) taşır
             ses = {motor: cfg["voices"][kon].get(motor), "ses_kimligi": os.environ.get("ELEVENLABS_VOICE_ID")}
         proz = None
@@ -186,8 +195,93 @@ def _hd_istek(motor: str, metin: str, ses: dict, wav: Path) -> None:
     sf.write(str(wav), x, HD_SR)
 
 
+def _gemini_ses(kon: str, cfg: dict) -> tuple[str, str]:
+    v = cfg["voices"].get(kon) or {}
+    a = cfg["voices"].get("anlatici") or {}
+    ses = (v.get("gemini_belgesel") or {}).get("voice") or v.get("gemini") or a.get("gemini") or "Charon"
+    uslup = (v.get("gemini_belgesel") or {}).get("style") or BELGESEL_USLUBU
+    return ses, uslup
+
+
+def _wav_veya_pcm(ham: bytes, sr: int = HD_SR):
+    import io
+    import numpy as np
+    if ham[:4] == b"RIFF":
+        x, sr = sf.read(io.BytesIO(ham), dtype="float32")
+        if x.ndim > 1:
+            x = x.mean(axis=1)
+        return x, sr
+    return np.frombuffer(ham[: len(ham) // 2 * 2], dtype="<i2").astype("float32") / 32768.0, sr
+
+
+def _gemini_istek(metin: str, ses: str, uslup: str, wav: Path) -> str:
+    """Tek cümle → WAV. Dönüş: kullanılan model. Interactions API: metin AYNEN okunur, üslup speech_metadata ile;
+    generateContent: üslup istemin başında (eski botun çalışan biçimi)."""
+    import base64
+    import numpy as np
+    k = os.environ.get("GEMINI_API_KEY")
+    if not k:
+        raise RuntimeError("GEMINI_API_KEY yok")
+    modeller = [m.strip() for m in (os.environ.get("GEMINI_TTS_MODELLERI") or "").split(",") if m.strip()] \
+        or list(GEMINI_TTS_MODELLERI)
+    son = None
+    for model in modeller:
+        govdeler = []
+        if "2.5" not in model:
+            for ann in ([{"type": "speech_metadata", "style": uslup}], None):
+                icerik = {"type": "text", "text": metin, **({"annotations": ann} if ann else {})}
+                govdeler.append(("i", f"{GEMINI_TABAN}/interactions",
+                                 {"model": model, "input": [{"type": "user_input", "content": [icerik]}],
+                                  "response_format": {"type": "audio"},
+                                  "generation_config": {"speech_config": [{"voice": ses}]}}))
+        govdeler.append(("g", f"{GEMINI_TABAN}/models/{model}:generateContent",
+                         {"contents": [{"parts": [{"text": f"{uslup}\nŞu metni Türkçe, bu üslupla seslendir; başka "
+                                                           f"hiçbir şey söyleme:\n\n{metin}"}]}],
+                          "generationConfig": {"responseModalities": ["AUDIO"], "speechConfig": {
+                              "voiceConfig": {"prebuiltVoiceConfig": {"voiceName": ses}}}}}))
+        for tur, url, govde in govdeler:
+            try:
+                y = json.loads(_http(url, govde, {"x-goog-api-key": k}, zaman_asimi=180))
+            except Exception as e:   # noqa: BLE001 — sıradaki biçim/model denenir; son hata raporlanır
+                son = f"{model}/{tur}: {type(e).__name__}: {str(e)[:160]}"
+                continue
+            veri = None
+            if tur == "i":
+                for st in y.get("steps") or []:
+                    for c in st.get("content") or []:
+                        if c.get("type") == "audio" and c.get("data"):
+                            veri = c["data"]
+                veri = veri or (y.get("output_audio") or {}).get("data")
+            else:
+                for c in (y.get("candidates") or [{}])[0].get("content", {}).get("parts") or []:
+                    veri = veri or (c.get("inlineData") or {}).get("data")
+            if not veri:
+                son = f"{model}/{tur}: yanıtta ses yok"
+                continue
+            x, sr = _wav_veya_pcm(base64.b64decode(veri))
+            if len(x) < sr // 10:
+                son = f"{model}/{tur}: ses boş/çok kısa"
+                continue
+            sf.write(str(wav), np.asarray(x, dtype="float32"), sr)
+            return model
+    raise RuntimeError(f"Gemini TTS başarısız: {son}")
+
+
 def _uret(motor: str, eksik: list[tuple], cfg: dict, konusan: str) -> None:
     from kaos.audio import tts
+    if motor == "gemini":   # Faz-80: cümle başına bir istek (sahne zamanlaması cümleye bağlı)
+        from motor.orkestrasyon import butce, maliyet
+        for cid, m, wav, kon, _p in eksik:
+            ses, uslup = _gemini_ses(kon, cfg)
+            tahmin_usd = len(m) * maliyet.ses_fiyati("gemini")
+            tahmin_tl = butce.cagri_oncesi("ses", "gemini", tahmin_usd)
+            try:
+                _gemini_istek(m, ses, uslup, wav)
+            except Exception as e:
+                maliyet.aktif().basarisiz("ses", "ses", "gemini", tahmin_usd, type(e).__name__, tahmin_tl)
+                raise
+            maliyet.aktif().ses("ses", "gemini", len(m), tahmin_tl)
+        return
     if motor in ("chirp3hd", "elevenlabs"):
         for cid, m, wav, kon, _p in eksik:
             ses = cfg["voices"][kon].get(motor)

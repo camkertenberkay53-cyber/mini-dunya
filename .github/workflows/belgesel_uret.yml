@@ -42,7 +42,7 @@ on:
       ai_klip:
         description: "Faz-68: kritik sahnelerde Veo görselden video klibi (Shorts 1, uzun en çok 3; ücretli; olmazsa 2.5D)"
         type: boolean
-        default: true
+        default: false
       diller:
         description: "Faz-68: dublaj dilleri (virgüllü; tr zorunlu; en, es, ar isteğe bağlı)"
         required: false
@@ -78,12 +78,13 @@ env:
   PIPER_MODELS: ${{ github.workspace }}/models
   MPFB_COMMIT: 650c5c53bd6989a8ac264f31fa1d11d4a0c7bd8a
   IS: /tmp/otonom_is
+  HAFTALIK_LIMIT_TL: ${{ vars.HAFTALIK_LIMIT_TL || '' }}   # Faz-80: haftalık limiti yalnız kullanıcı belirler (boş = limit yok)
   CIKTI: /tmp/otonom_cikti
   # Haftalık harcama sınırı yoktur. Gerçek maliyet, her koşunun maliyet_fisi.json dosyasında tutulur.
   DOGRULAMA: ${{ github.event_name == 'push' }}
   # Faz-65: gerçek üretimde doğal Türkçe sinirsel ses (Edge, tr-TR-AhmetNeural; anahtarsız, ücretsiz); ağ/paket hatasında
   # seslendirme otomatik olarak yerel Piper'a düşer. Push doğrulaması (Gemini'siz fikstür) çevrimdışı Piper'la kalır.
-  MOTOR_TTS: ${{ github.event_name == 'workflow_dispatch' && 'edge' || 'piper' }}
+  MOTOR_TTS: ${{ github.event_name == 'workflow_dispatch' && (vars.MOTOR_TTS || 'gemini') || 'piper' }}   # Faz-80: Gemini TTS (yedek: Edge → Piper)
   HARITA_TEMA: stratejik   # Otlukbeli ve diğer savaş haritalarında modern hareketli HUD
 
 jobs:
@@ -317,6 +318,8 @@ jobs:
       - name: Kurgu
         env:
           KALITE_GECMISI: /tmp/yayin/kalite_gecmisi.json
+          # Faz-80: plan işindeki Gemini TTS önbelleği ıskalanırsa aynı ses yeniden üretilebilsin (Edge'e düşüp ses karışmasın)
+          GEMINI_API_KEY: ${{ github.event_name == 'workflow_dispatch' && secrets.GEMINI_API_KEY || '' }}
         run: |
           python3 -u otonom_uret.py kurgu --is "$IS" --kimlik "${{ matrix.kimlik }}" --cikti "$CIKTI"
       - name: Özet

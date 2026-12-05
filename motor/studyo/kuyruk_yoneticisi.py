@@ -25,6 +25,8 @@ GECISLER = {"bekliyor": {"uretilen", "hata"}, "uretilen": {"uretilen", "yuklendi
 MODLAR = ("shorts", "uzun")
 DILLER = ("tr", "en", "es", "ar")
 EN_COK_DENEME = 3
+KACAN_SAAT = 6.0   # Faz-80: yayın saati bundan fazla geçmiş 'bekliyor' görev atlanır (eski görevler birden yüklenmez)
+TR = timezone(timedelta(hours=3))
 
 
 class KuyrukHatasi(Exception):
@@ -81,21 +83,80 @@ def durum_oku(yol: Path) -> dict:
     return json.loads(p.read_text()) if p.exists() else {}
 
 
-def birlestir(t: dict, durum: dict) -> list[dict]:
-    out = []
+# ------------------------------------------------------------------ Faz-80: kendini dolduran takvim
+
+def _slug(m: str) -> str:
+    tr = str.maketrans("çğıöşüâîûÇĞİÖŞÜÂÎÛ", "cgiosuaiucgiosuaiu")
+    import re
+    return re.sub(r"[^a-z0-9]+", "-", m.translate(tr).lower()).strip("-")[:48]
+
+
+def havuz_oku(yol: Path | None) -> dict:
+    p = Path(yol) if yol else Path("konu_havuzu.yaml")
+    return (yaml.safe_load(p.read_text(encoding="utf-8")) or {}) if p.exists() else {}
+
+
+def otomatik_gorevler(t: dict, durum: dict, havuz: dict, simdi: datetime) -> list[dict]:
+    """takvim.otomatik.acik ise önümüzdeki günlerin Shorts/uzun görevlerini konu havuzundan üretir. Kimlik
+    '<s|u>-<tarih>-<konu-slug>': bir slot bir kez kullanıldıysa (durum.json'da) konusu ondan okunur; konu kimliklerden
+    'kullanılmış' sayılır, iki kez yayınlanmaz. Havuz biterse görev üretilmez (konu uydurulmaz)."""
+    o = t.get("otomatik") or {}
+    if not o.get("acik"):
+        return []
+    kullanilan = {m: set() for m in MODLAR}
+    elle = {(g["mod"], datetime.fromisoformat(g["yayin_tarihi_saati"]).astimezone(TR).date().isoformat())
+            for g in t.get("gorevler") or []}
     for g in t.get("gorevler") or []:
+        kullanilan[g["mod"]].add(_slug(g["konu"]))
+    for k, v in durum.items():
+        if k[:2] in ("s-", "u-") and len(k) > 13:
+            kullanilan["shorts" if k[0] == "s" else "uzun"].add(k[13:])
+    bugun = simdi.astimezone(TR).date()
+    out = []
+    for gun in range(-1, int(o.get("ileri_gun", 3)) + 1):
+        tarih = bugun + timedelta(days=gun)
+        for mod, kisa in (("shorts", "s"), ("uzun", "u")):
+            if mod == "uzun" and tarih.isoweekday() not in (o.get("uzun_gunler") or [3, 7]):
+                continue
+            if (mod, tarih.isoformat()) in elle:
+                continue
+            on = f"{kisa}-{tarih.isoformat()}-"
+            mevcut = next((k for k in durum if k.startswith(on)), None)
+            if mevcut:
+                slug = mevcut[len(on):]
+                konu = next((x for x in havuz.get(mod) or [] if _slug(x) == slug), durum[mevcut].get("konu") or slug)
+            else:
+                konu = next((x for x in havuz.get(mod) or [] if _slug(x) not in kullanilan[mod]), None)
+                if konu is None:
+                    continue
+                slug = _slug(konu)
+                kullanilan[mod].add(slug)
+            saat = o.get(f"{mod}_saati", "15:00" if mod == "shorts" else "20:00")
+            out.append({"kimlik": on + slug, "konu": konu, "mod": mod, "diller": ["tr"], "durum": "bekliyor",
+                        "yayin_tarihi_saati": f"{tarih.isoformat()}T{saat}:00+03:00",
+                        "gorsel_motoru": o.get("gorsel_motoru", "sinematik"), "otomatik": True})
+    return out
+
+
+def birlestir(t: dict, durum: dict, havuz: dict | None = None, simdi: datetime | None = None) -> list[dict]:
+    out = []
+    gorevler = list(t.get("gorevler") or [])
+    if havuz is not None:
+        gorevler += otomatik_gorevler(t, durum, havuz, simdi or datetime.now(timezone.utc))
+    for g in gorevler:
         d = durum.get(g["kimlik"], {})
         out.append({"diller": ["tr"], "gorsel_motoru": "sinematik", **g, **d,
                     "durum": d.get("durum", g.get("durum", "bekliyor")), "deneme": d.get("deneme", 0)})
     return out
 
 
-def siradaki(t: dict, durum: dict, simdi: datetime | None = None) -> dict | None:
+def siradaki(t: dict, durum: dict, simdi: datetime | None = None, havuz: dict | None = None) -> dict | None:
     simdi = simdi or datetime.now(timezone.utc)
     on = timedelta(hours=float(t.get("uretim_on_suresi_saat", 30)))
-    aday = [g for g in birlestir(t, durum)
+    kacan = timedelta(hours=KACAN_SAAT)
+    aday = [g for g in birlestir(t, durum, havuz, simdi)
             if (g["durum"] == "bekliyor" or (g["durum"] == "hata" and g["deneme"] < EN_COK_DENEME))
-            and datetime.fromisoformat(g["yayin_tarihi_saati"]) - simdi <= on]
+            and -kacan <= datetime.fromisoformat(g["yayin_tarihi_saati"]) - simdi <= on]
     aday.sort(key=lambda g: (datetime.fromisoformat(g["yayin_tarihi_saati"]), g["kimlik"]))
     return aday[0] if aday else None
 
@@ -123,6 +184,7 @@ def main(argv=None) -> int:
     ap.add_argument("--takvim", default="yayin_takvimi.yaml")
     ap.add_argument("--durum", default="yayin/durum.json")
     ap.add_argument("--simdi")
+    ap.add_argument("--havuz", default="konu_havuzu.yaml")
     ap.add_argument("--kimlik")
     ap.add_argument("--yeni-durum")
     ap.add_argument("--ek", default="{}")
@@ -135,7 +197,7 @@ def main(argv=None) -> int:
             print(json.dumps(o, ensure_ascii=False, indent=1))
             return 0
         if a.komut == "siradaki":
-            g = siradaki(takvim_oku(Path(a.takvim)), durum_oku(Path(a.durum)), simdi)
+            g = siradaki(takvim_oku(Path(a.takvim)), durum_oku(Path(a.durum)), simdi, havuz_oku(Path(a.havuz)))
             print(json.dumps(g, ensure_ascii=False))
             gh = os.environ.get("GITHUB_OUTPUT")
             if gh:
