@@ -1,70 +1,37 @@
-# Faz-85 — daha önce üretilmiş (ör. örnek koşusu) bir videoyu sonradan kanala yükler. Kaynak koşunun 'plan' ve
-# 'video-<kimlik>' artifact'ları indirilir; yükleme, kuyruk durumu ve oynatma listeleri normal yayın işiyle aynı.
-# Tetik: elle (Actions) ya da bu dala 'elle_yayin.json' push'u: {"run_id", "kimlik", "gorev", "yayin_tarihi_saati"}.
+# GEÇİCİ (gecici-video-sil dalı): kullanıcının istediği Göktürk videosunu siler ve görevi kuyruğa geri koyar.
+# Kalıcı sürüm Faz-87 PR'ında 'video_sil.yml'. Bu dal iş bitince silinir.
 name: Elle yayınla
 
 on:
   workflow_dispatch:
     inputs:
-      run_id: {description: "Videoyu üreten koşunun kimliği", required: true}
-      kimlik: {description: "Üretim kimliği (ör. ornek-123)", required: true}
-      gorev: {description: "Kuyruk görev kimliği (s-YYYY-AA-GG-konu)", required: true}
-      yayin_tarihi_saati: {description: "Boş = hemen yayınla", required: false, default: ""}
-  push:
-    branches: [faz85-yildonumu]
-    paths: [elle_yayin.json]
+      video_id: {description: "Silinecek video", required: true}
+      gorev: {description: "Kuyruk görev kimliği", required: true}
 
 permissions:
   contents: write
-  actions: read
 
 concurrency: {group: yayin-durumu, cancel-in-progress: false}
 
-env:
-  IS: /tmp/otonom_is
-  CIKTI: /tmp/otonom_cikti
-
 jobs:
-  yayinla:
+  sil:
     runs-on: ubuntu-24.04
-    timeout-minutes: 30
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
+        with: {fetch-depth: 0}
       - uses: actions/setup-python@v5
         with: {python-version: "3.13"}
-      - run: pip install pyyaml numpy pillow soundfile
-      - name: Girdiler
-        id: g
+      - run: pip install pyyaml
+      - name: Yayın durumu
         run: |
-          if [ "${{ github.event_name }}" = "push" ]; then
-            python3 -c "import json,os; d=json.load(open('elle_yayin.json')); f=open(os.environ['GITHUB_OUTPUT'],'a'); [f.write(f'{k}={d.get(k, \"\")}\n') for k in ('run_id','kimlik','gorev','yayin_tarihi_saati')]"
-          else
-            { echo "run_id=${{ inputs.run_id }}"; echo "kimlik=${{ inputs.kimlik }}"; echo "gorev=${{ inputs.gorev }}"; echo "yayin_tarihi_saati=${{ inputs.yayin_tarihi_saati }}"; } >> "$GITHUB_OUTPUT"
-          fi
-      - uses: actions/download-artifact@v4
-        with: {name: plan, path: "${{ env.IS }}", run-id: "${{ steps.g.outputs.run_id }}", github-token: "${{ github.token }}"}
-      - uses: actions/download-artifact@v4
-        with: {name: "video-${{ steps.g.outputs.kimlik }}", path: "${{ env.CIKTI }}", run-id: "${{ steps.g.outputs.run_id }}",
-               github-token: "${{ github.token }}"}
-      - name: Görev ve durum
-        env: {GOREV: "${{ steps.g.outputs.gorev }}", KIMLIK: "${{ steps.g.outputs.kimlik }}", YT: "${{ steps.g.outputs.yayin_tarihi_saati }}"}
-        run: |
-          mkdir -p /tmp/yayin_gorevi yayin
-          python3 -c "import json,os; json.dump({'gorev': os.environ['GOREV'], 'kimlik': os.environ['KIMLIK'], 'yayin_tarihi_saati': os.environ.get('YT','')}, open('/tmp/yayin_gorevi/gorev.json','w'))"
-          git fetch -q origin yayin-durumu 2>/dev/null && git show origin/yayin-durumu:yayin/durum.json > yayin/durum.json 2>/dev/null || echo '{}' > yayin/durum.json
-      - name: Yükle
+          mkdir -p yayin
+          git fetch -q origin yayin-durumu && git show origin/yayin-durumu:yayin/durum.json > yayin/durum.json
+          git config user.name "github-actions[bot]"
+          git config user.email "41898299+github-actions[bot]@users.noreply.github.com"
+      - name: Sil
         env:
-          YOUTUBE_YAYIN: ${{ vars.YOUTUBE_YAYIN || '1' }}
           YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID || secrets.YT_CLIENT_ID }}
           YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET || secrets.YT_CLIENT_SECRET }}
           YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN || secrets.YT_REFRESH_TOKEN }}
-          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-          KURGU_SONUCU: success
-        run: python3 -u -m motor.studyo.yayin_isi --gorev-dosyasi /tmp/yayin_gorevi/gorev.json
-      - name: Durumu yaz
-        if: always()
-        run: python3 -m motor.studyo.yayin_isi --durum-yaz
-      - name: Özet
-        if: always()
-        run: |
-          { echo '```json'; cat "$CIKTI/youtube_yukleme.json" 2>/dev/null || echo '{"durum": "rapor yok"}'; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+        run: python3 -u -m motor.studyo.video_sil --video-id "${{ inputs.video_id }}" --gorev "${{ inputs.gorev }}"
