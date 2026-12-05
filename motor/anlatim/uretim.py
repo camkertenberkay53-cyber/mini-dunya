@@ -698,6 +698,12 @@ def main(argv=None) -> int:
     except butce.ButceKilidiAsildi as e:
         log(f"HAFTALIK LİMİT: {e}")
         r, kod = {"gecti": False, "asama": "butce", "hata": str(e)}, 2
+    except Exception as e:   # noqa: BLE001 — Faz-83: neden rapora yazılsın (sağlık uyarısı gösterir), koşu yine başarısız
+        neden = str(e)
+        if "prepayment credits are depleted" in neden or "HTTP 402" in neden:
+            neden = "Gemini ön ödemeli bakiyesi bitti (HTTP 402) — AI Studio'dan bakiye yüklenmeli"
+        log(f"HATA {type(e).__name__}: {neden[:300]}")
+        r, kod = {"gecti": False, "asama": "beklenmeyen", "hata": neden[:400]}, 2
     finally:
         oz = maliyet.aktif().ozet()
         (cikti / "maliyet_fisi.json").write_text(json.dumps({"ozet": oz, "kayitlar": maliyet.aktif().kayitlar},

@@ -50,8 +50,13 @@ def isle(gorev: str, kimlik: str, kurgu_sonucu: str, cikti: Path, is_kok: Path, 
         Path(durum_yolu).parent.mkdir(parents=True, exist_ok=True)
         shutil.copy2(kg, Path(durum_yolu).parent / "kalite_gecmisi.json")
     if kurgu_sonucu != "success" or not rapor_yolu.exists():
-        k = kq.guncelle(durum_yolu, gorev, "hata", {"neden": f"kurgu: {kurgu_sonucu}; rapor {'var' if rapor_yolu.exists() else 'yok'}",
-                                                     "kimlik": kimlik})
+        neden = f"kurgu: {kurgu_sonucu}; rapor {'var' if rapor_yolu.exists() else 'yok'}"
+        try:   # Faz-83: üretim raporundaki hata nedeni (ör. Gemini bakiyesi) uyarıda görünsün
+            hata = json.loads(rapor_yolu.read_text()).get("hata") if rapor_yolu.exists() else None
+            neden = f"{neden}: {hata}" if hata else neden
+        except ValueError:
+            pass
+        k = kq.guncelle(durum_yolu, gorev, "hata", {"neden": neden[:400], "kimlik": kimlik})
         return {"durum": "hata", "kuyruk": k}
     k = json.loads(rapor_yolu.read_text())
     if not k.get("gecti"):
