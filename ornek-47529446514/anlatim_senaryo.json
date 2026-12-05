@@ -1,0 +1,3448 @@
+{
+ "baslik": "Kardeşlerin Savaşı: Osmanlı'da Fetret Devri (1402-1413)",
+ "aciklama": "Yıldırım Bayezid'in Ankara Savaşı'nda Timur'a esir düşmesiyle başlayan, Osmanlı Devleti'nin dağılma tehlikesi geçirdiği 11 yıllık iç savaşın ve Çelebi Mehmet'in birliği yeniden sağlama mücadelesinin belgesel anlatımı.",
+ "sahneler": [
+  {
+   "tur": "kanca",
+   "vurgu_metni": "TAHT PARÇALANDI",
+   "gorsel_istemi": "Dramatic cinematic painting of Sultan Bayezid I captured in heavy chains after the Battle of Ankara in 1402, sitting defeated before the conqueror Timur amid burning war ruins, detailed oil painting style.",
+   "anlatim": [
+    {
+     "metin": "Bir cihan devleti tek bir günde nasıl yok olma eşiğine geldi?",
+     "kartlar": [
+      "C2"
+     ]
+    }
+   ]
+  },
+  {
+   "tur": "harita",
+   "baslik": {
+    "no": "1",
+    "metin": "İmparatorluğun Çöküş Eşiği"
+   },
+   "yil": 1402,
+   "kamera": {
+    "merkez": [
+     32.85,
+     39.92
+    ],
+    "genislik_km": 1600
+   },
+   "devletler": [
+    {
+     "ad": "Osmanlı",
+     "rakip": false,
+     "yayilma_merkezi": "Bursa"
+    },
+    {
+     "ad": "Timurlu",
+     "rakip": true,
+     "yayilma_merkezi": "Semerkant"
+    }
+   ],
+   "sehirler": [
+    {
+     "ad": "Ankara",
+     "vurgu": true,
+     "konum": [
+      32.85,
+      39.92
+     ]
+    },
+    {
+     "ad": "Bursa",
+     "vurgu": false,
+     "konum": [
+      29.06,
+      40.18
+     ]
+    }
+   ],
+   "isaretler": [
+    {
+     "ikon": "savas",
+     "yer": "Ankara",
+     "etiket": "Ankara Savaşı 1402"
+    }
+   ],
+   "anlatim": [
+    {
+     "metin": "1402 yılındaki Ankara Savaşı'nda Yıldırım Bayezid, Timur İmparatorluğu kurucusu Timur'a yenilip esir düştü.",
+     "kartlar": [
+      "C2"
+     ]
+    },
+    {
+     "metin": "Bu felaketle merkezi otorite dağıldı ve devlet ortadan kalkma tehlikesiyle karşı karşıya kaldı.",
+     "kartlar": [
+      "C55"
+     ]
+    },
+    {
+     "metin": "Kaynaklara göre Yıldırım Bayezid'in hayattaki beş oğlundan dördü arasında 11 yıl sürecek kanlı taht kavgası başladı.",
+     "kartlar": [
+      "C1",
+      "C60"
+     ]
+    }
+   ]
+  },
+  {
+   "tur": "gorsel",
+   "gorsel_istemi": "Ottoman prince Suleyman Celebi on horseback galloping through dusty battlefield ruins accompanied by Grand Vizier Candarli Ali Pasha and Ottoman cavalry, realistic historic atmosphere.",
+   "etiket": "Rumeli'ye Kaçış, 1402",
+   "anlatim": [
+    {
+     "metin": "1402'de Osmanlı sol kanat komutanı Süleyman Çelebi, veziriazam Çandarlı Ali Paşa ile birlikte kaçtı.",
+     "kartlar": [
+      "C8"
+     ]
+    },
+    {
+     "metin": "Timur birliklerinin yakın kovalaması altında hızla ilerleyerek Ağustos 1402'de Gelibolu'ya ulaşmayı başardılar.",
+     "kartlar": [
+      "C8",
+      "C9"
+     ]
+    }
+   ]
+  },
+  {
+   "tur": "harita",
+   "yil": 1403,
+   "kamera": {
+    "merkez": [
+     27.0,
+     41.2
+    ],
+    "genislik_km": 1200
+   },
+   "devletler": [
+    {
+     "ad": "Osmanlı",
+     "rakip": false,
+     "yayilma_merkezi": "Edirne"
+    },
+    {
+     "ad": "Bizans",
+     "rakip": true,
+     "yayilma_merkezi": "İstanbul"
+    }
+   ],
+   "sehirler": [
+    {
+     "ad": "Edirne",
+     "vurgu": true,
+     "konum": [
+      26.56,
+      41.67
+     ]
+    },
+    {
+     "ad": "İstanbul",
+     "vurgu": true,
+     "konum": [
+      28.97,
+      41.0
+     ]
+    },
+    {
+     "ad": "Gelibolu",
+     "vurgu": false,
+     "konum": [
+      26.67,
+      40.41
+     ]
+    }
+   ],
+   "rotalar": [
+    {
+     "yol": [
+      "Gelibolu",
+      "Edirne"
+     ],
+     "ikon": "ordu",
+     "etiket": "Tahta Geçiş",
+     "tur": "rota"
+    }
+   ],
+   "isaretler": [
+    {
+     "ikon": "tac",
+     "yer": "Edirne",
+     "etiket": "Emir Süleyman 1402"
+    }
+   ],
+   "anlatim": [
+    {
+     "metin": "1402'de Edirne'de tahta oturan Süleyman Çelebi, Çandarlı Ali Paşa sayesinde sivil ve asker kadroların desteğini aldı.",
+     "kartlar": [
+      "C11"
+     ]
+    },
+    {
+     "metin": "İmparator II. Manuil Avrupa'dayken taht naibi VII. İoannis, 1403 başında Süleyman ile Bizans için elverişli bir anlaşma imzaladı.",
+     "kartlar": [
+      "C4"
+     ]
+    },
+    {
+     "metin": "1403 başındaki barışa Bizans, Venedik, Ceneviz, Rodos Şövalyeleri, Sırp Despotu ve Naksos Dükü katıldı.",
+     "kartlar": [
+      "C10"
+     ]
+    }
+   ]
+  },
+  {
+   "tur": "gorsel",
+   "gorsel_istemi": "Prince Mehmet Celebi in princely Ottoman armor sitting inside Amasya divan room examining minted silver coins, advisors and commanders around a map table.",
+   "etiket": "Mehmet Çelebi Amasya'da, 1403",
+   "anlatim": [
+    {
+     "metin": "Anadolu'da ise Mehmet Çelebi, 1403'te Timur bölgedeyken Amasya merkezli güçlü bir yarı egemen emirlik kurdu.",
+     "kartlar": [
+      "C32"
+     ]
+    },
+    {
+     "metin": "Bu beratlı emirlikte 1403'te Amasya'da üzerinde hem Timur hem kendi adı yazılı akçe darp ettirdi.",
+     "kartlar": [
+      "C33"
+     ]
+    }
+   ]
+  },
+  {
+   "tur": "harita",
+   "yil": 1403,
+   "kamera": {
+    "merkez": [
+     32.5,
+     40.2
+    ],
+    "genislik_km": 1100
+   },
+   "devletler": [
+    {
+     "ad": "Osmanlı",
+     "rakip": false,
+     "yayilma_merkezi": "Amasya"
+    }
+   ],
+   "sehirler": [
+    {
+     "ad": "Amasya",
+     "vurgu": true,
+     "konum": [
+      35.83,
+      40.65
+     ]
+    },
+    {
+     "ad": "Bolu",
+     "vurgu": false,
+     "konum": [
+      31.6,
+      40.73
+     ]
+    },
+    {
+     "ad": "Bursa",
+     "vurgu": true,
+     "konum": [
+      29.06,
+      40.18
+     ]
+    }
+   ],
+   "rotalar": [
+    {
+     "yol": [
+      "Amasya",
+      "Bursa"
+     ],
+     "ikon": "ferman",
+     "etiket": "Taksim Mektubu",
+     "tur": "ok"
+    }
+   ],
+   "anlatim": [
+    {
+     "metin": "Amasya'daki Mehmet Çelebi, 1403'te Subaşı Eyne Bey'in tavsiyesiyle İsa Çelebi'ye Anadolu'yu bölüşmeyi öneren bir mektup yolladı.",
+     "kartlar": [
+      "C3"
+     ]
+    },
+    {
+     "metin": "Bu teklifi reddeden İsa Çelebi, 1403'te Bolu'dan gizlice 1.000 kişilik bir kuvvetle ayrıldı.",
+     "kartlar": [
+      "C31"
+     ]
+    },
+    {
+     "metin": "Bazı kaynaklara göre Timur esaretinde 1403'te ölen Bayezid'in cenazesi Musa Çelebi eşliğinde Bursa'ya ulaştı.",
+     "kartlar": [
+      "C20"
+     ]
+    }
+   ]
+  },
+  {
+   "tur": "gorsel",
+   "gorsel_istemi": "Mehmet Celebi entering Bursa through historic stone castle gate with royal cavalry, displaying newly minted coins to town burghers, cinematic lighting.",
+   "etiket": "Bursa Seferi, 1404",
+   "anlatim": [
+    {
+     "metin": "Bunun üzerine Mehmet Çelebi 1404'te Bursa üzerine yürüdü ve eski başkenti ele geçirdi.",
+     "kartlar": [
+      "C34"
+     ]
+    },
+    {
+     "metin": "Semerkant'a dönen Timur'un öfkesini çekmemek için Bursa'da Hicrî 806 tarihli ortak isimli gümüş sikkeler bastırdı.",
+     "kartlar": [
+      "C35"
+     ]
+    }
+   ]
+  },
+  {
+   "tur": "harita",
+   "yil": 1405,
+   "kamera": {
+    "merkez": [
+     29.8,
+     39.9
+    ],
+    "genislik_km": 950
+   },
+   "devletler": [
+    {
+     "ad": "Osmanlı",
+     "rakip": false,
+     "yayilma_merkezi": "Bursa"
+    }
+   ],
+   "sehirler": [
+    {
+     "ad": "Bursa",
+     "vurgu": true,
+     "konum": [
+      29.06,
+      40.18
+     ]
+    },
+    {
+     "ad": "Eskişehir",
+     "vurgu": true,
+     "konum": [
+      30.52,
+      39.77
+     ]
+    },
+    {
+     "ad": "Edirne",
+     "vurgu": false,
+     "konum": [
+      26.56,
+      41.67
+     ]
+    }
+   ],
+   "rotalar": [
+    {
+     "yol": [
+      "Edirne",
+      "Bursa"
+     ],
+     "ikon": "ordu",
+     "etiket": "İsa Çelebi Desteği",
+     "tur": "ok"
+    }
+   ],
+   "isaretler": [
+    {
+     "ikon": "savas",
+     "yer": "Bursa",
+     "etiket": "Bursa Çatışmaları (1404-1405)"
+    }
+   ],
+   "anlatim": [
+    {
+     "metin": "1403'te Edirne'ye sığınan İsa Çelebi'ye Süleyman Çelebi büyük bir ordu vererek Anadolu'ya geri gönderdi.",
+     "kartlar": [
+      "C12"
+     ]
+    },
+    {
+     "metin": "Cüneyt Bey, Hızırşah Bey, İlyas Bey ve Candaroğlunun askerleriyle İsa Çelebi 1404-1405 arasında Bursa'ya üç kez hücum etti.",
+     "kartlar": [
+      "C5",
+      "C36"
+     ]
+    },
+    {
+     "metin": "Her seferinde yenilen İsa Çelebi, 1406'da Eskişehir'de bir hamamda Mehmet Çelebi'nin adamlarının baskınıyla boğuldu.",
+     "kartlar": [
+      "C5",
+      "C6",
+      "C37"
+     ]
+    }
+   ]
+  },
+  {
+   "tur": "gorsel",
+   "gorsel_istemi": "Grand Vizier Candarli Ali Pasha advising Emir Suleyman inside opulent Edirne palace room decorated with Ottoman carpets and war maps, moody dramatic interior.",
+   "etiket": "Çandarlı Ali Paşa ve Süleyman Çelebi",
+   "anlatim": [
+    {
+     "metin": "1406'da İsa Çelebi mağlup edilince, Süleyman Çelebi Anadolu'yu alma emeliyle kuvvetlerini toplayıp karşı kıyıya geçti.",
+     "kartlar": [
+      "C13"
+     ]
+    },
+    {
+     "metin": "1406'da Sivrihisar Kalesi'ni ele geçirdi; fakat 20 yıldır başvezirlik yapan tecrübeli devlet adamı Çandarlı Ali Paşa öldü.",
+     "kartlar": [
+      "C14",
+      "C15"
+     ]
+    }
+   ]
+  },
+  {
+   "tur": "harita",
+   "yil": 1406,
+   "kamera": {
+    "merkez": [
+     29.5,
+     40.5
+    ],
+    "genislik_km": 1400
+   },
+   "devletler": [
+    {
+     "ad": "Osmanlı",
+     "rakip": false,
+     "yayilma_merkezi": "Bursa"
+    },
+    {
+     "ad": "Bizans",
+     "rakip": true,
+     "yayilma_merkezi": "İstanbul"
+    }
+   ],
+   "sehirler": [
+    {
+     "ad": "Edirne",
+     "vurgu": true,
+     "konum": [
+      26.56,
+      41.67
+     ]
+    },
+    {
+     "ad": "Bursa",
+     "vurgu": true,
+     "konum": [
+      29.06,
+      40.18
+     ]
+    },
+    {
+     "ad": "Sivrihisar",
+     "vurgu": false,
+     "konum": [
+      31.53,
+      39.45
+     ]
+    }
+   ],
+   "rotalar": [
+    {
+     "yol": [
+      "Edirne",
+      "Bursa"
+     ],
+     "ikon": "ordu",
+     "etiket": "Süleyman'ın Geçişi",
+     "tur": "ok"
+    }
+   ],
+   "madalyonlar": [
+    {
+     "yer": "Edirne",
+     "gorsel_istemi": "Portrait bust of Prince Suleyman Celebi wearing imperial Ottoman turban and gold-embroidered caftan.",
+     "etiket": "Süleyman Çelebi (Rumeli)"
+    },
+    {
+     "yer": "Bursa",
+     "gorsel_istemi": "Portrait bust of Prince Mehmet Celebi with warrior helmet and serious expression.",
+     "etiket": "Mehmet Çelebi (Anadolu)"
+    }
+   ],
+   "anlatim": [
+    {
+     "metin": "1406'da Emir Süleyman Bizans desteğiyle Anadolu'ya geçerek Bursa'yı tuttu ve Mehmet Çelebi'yi buradan uzaklaştırdı.",
+     "kartlar": [
+      "C39",
+      "C40"
+     ]
+    },
+    {
+     "metin": "Böylece 1406'da Osmanlı Devleti; Rumeli'de Süleyman Çelebi, Anadolu'da Mehmet Çelebi olmak üzere fiilen ikiye bölündü.",
+     "kartlar": [
+      "C7",
+      "C38"
+     ]
+    },
+    {
+     "metin": "İki kıtaya ayrılan bu yaralı devleti yeniden tek bir hükümdar birleştirebilecek miydi?",
+     "kartlar": [
+      "C55",
+      "C57"
+     ]
+    }
+   ]
+  },
+  {
+   "tur": "harita",
+   "yil": 1402,
+   "baslik": {
+    "no": "2",
+    "metin": "Taht Paylaşımı ve İlk İttifaklar"
+   },
+   "kamera": {
+    "merkez": [
+     29.0,
+     40.5
+    ],
+    "genislik_km": 1100
+   },
+   "devletler": [
+    {
+     "ad": "Osmanlı",
+     "rakip": false,
+     "yayilma_merkezi": "Edirne"
+    },
+    {
+     "ad": "Timurlu",
+     "rakip": true,
+     "yayilma_merkezi": "Ankara"
+    }
+   ],
+   "sehirler": [
+    {
+     "ad": "Gelibolu",
+     "vurgu": true,
+     "konum": [
+      26.67,
+      40.41
+     ]
+    },
+    {
+     "ad": "Edirne",
+     "vurgu": true,
+     "konum": [
+      26.55,
+      41.67
+     ]
+    }
+   ],
+   "rotalar": [
+    {
+     "yol": [
+      "Ankara",
+      "Gelibolu",
+      "Edirne"
+     ],
+     "ikon": "atli",
+     "etiket": "Rumeli'ye Kaçış",
+     "tur": "rota"
+    }
+   ],
+   "anlatim": [
+    {
+     "metin": "Yıldırım Bayezid esir düştüğünde, Osmanlı Devleti tek bir vuruşla fiilen parçalanmanın eşiğine gelmişti.",
+     "kartlar": [
+      "C2"
+     ]
+    },
+    {
+     "metin": "1402 yılında Ankara Savaşı'nda sol kanadı yöneten Süleyman Çelebi, Veziriazam Çandarlı Ali Paşa ile birlikte Timur birliklerinin kovalamacası altında Rumeli'ye kaçtı.",
+     "kartlar": [
+      "C8"
+     ]
+    },
+    {
+     "metin": "Ağustos 1402 tarihinde Gelibolu'ya ulaşan şehzade, hızla Edirne'ye geçerek tahta oturdu.",
+     "kartlar": [
+      "C9",
+      "C11"
+     ]
+    }
+   ]
+  },
+  {
+   "tur": "gorsel",
+   "gorsel_istemi": "Prince Suleyman Celebi in Edirne Palace surrounded by Byzantine envoys, Venetian diplomats, and Grand Vizier Candarli Ali Pasha signing a treaty in early 1403, 15th century Ottoman miniature style, detailed turbans and diplomatic gifts",
+   "etiket": "Edirne Barış Anlaşması, 1403",
+   "anlatim": [
+    {
+     "metin": "Çandarlı Ali Paşa'nın desteğini alan Süleyman Çelebi, Rumeli'deki askerî ve sivil kadroları süratle arkasına toplayarak meşruiyetini kurdu.",
+     "kartlar": [
+      "C11"
+     ]
+    },
+    {
+     "metin": "1403 başında Bizans taht naibi VII. İoannis, Venedik, Ceneviz, Sırp Despotluğu ve Rodos Şövalyeleri ile kapsamlı bir barış anlaşması imzaladı.",
+     "kartlar": [
+      "C4",
+      "C10"
+     ]
+    },
+    {
+     "metin": "Bu diplomatik hamle sayesinde batı sınırlarını güvenceye alarak komşu devletlerin resmen tanıdığı meşru bir hükümdara dönüştü.",
+     "kartlar": [
+      "C11"
+     ]
+    }
+   ]
+  },
+  {
+   "tur": "harita",
+   "yil": 1403,
+   "kamera": {
+    "merkez": [
+     35.5,
+     40.3
+    ],
+    "genislik_km": 800
+   },
+   "devletler": [
+    {
+     "ad": "Timurlu",
+     "rakip": true,
+     "yayilma_merkezi": "Semerkant"
+    },
+    {
+     "ad": "Osmanlı",
+     "rakip": false,
+     "yayilma_merkezi": "Amasya"
+    }
+   ],
+   "sehirler": [
+    {
+     "ad": "Amasya",
+     "vurgu": true,
+     "konum": [
+      35.83,
+      40.65
+     ]
+    },
+    {
+     "ad": "Bolu",
+     "vurgu": false,
+     "konum": [
+      31.6,
+      40.73
+     ]
+    }
+   ],
+   "isaretler": [
+    {
+     "ikon": "para",
+     "yer": "Amasya",
+     "etiket": "Sikke Darbı 1403"
+    }
+   ],
+   "anlatim": [
+    {
+     "metin": "1403 yılında Timur hâlâ Anadolu topraklarındayken, Amasya emirliği Orta Karadeniz ile Orta Anadolu hattında yarı-egemen güçlü bir yapı kazandı.",
+     "kartlar": [
+      "C32"
+     ]
+    },
+    {
+     "metin": "Amasya'daki Mehmet Çelebi, Timur'un gazabını çekmemek amacıyla 1403 senesinde üzerinde hem Timur'un hem kendisinin adı bulunan akçeler darp ettirdi.",
+     "kartlar": [
+      "C33"
+     ]
+    }
+   ]
+  },
+  {
+   "tur": "gorsel",
+   "gorsel_istemi": "Mehmet Celebi in his Amasya council chamber listening to veteran commander Subasi Eyne Bey, reading an important diplomatic letter, atmospheric candlelit room, Ottoman 15th-century armor and silk kaftans",
+   "etiket": "Amasya Meclisi, 1403",
+   "anlatim": [
+    {
+     "metin": "1403 yılında Mehmet Çelebi, tecrübeli komutan Subaşı Eyne Bey'in tavsiyesiyle kardeşi İsa Çelebi'ye resmi bir mektup yolladı.",
+     "kartlar": [
+      "C3"
+     ]
+    },
+    {
+     "metin": "Mektupta iki kardeşin Anadolu topraklarını kendi aralarında barışçıl bir şekilde bölüşmesi teklif ediliyordu.",
+     "kartlar": [
+      "C3"
+     ]
+    }
+   ]
+  },
+  {
+   "tur": "harita",
+   "yil": 1404,
+   "kamera": {
+    "merkez": [
+     30.0,
+     40.0
+    ],
+    "genislik_km": 700
+   },
+   "devletler": [
+    {
+     "ad": "Osmanlı",
+     "rakip": false,
+     "yayilma_merkezi": "Bursa"
+    }
+   ],
+   "sehirler": [
+    {
+     "ad": "Bursa",
+     "vurgu": true,
+     "konum": [
+      29.06,
+      40.18
+     ]
+    },
+    {
+     "ad": "Amasya",
+     "vurgu": false,
+     "konum": [
+      35.83,
+      40.65
+     ]
+    }
+   ],
+   "rotalar": [
+    {
+     "yol": [
+      "Amasya",
+      "Bursa"
+     ],
+     "ikon": "ordu",
+     "etiket": "Bursa Seferi 1404",
+     "tur": "ok"
+    }
+   ],
+   "isaretler": [
+    {
+     "ikon": "tac",
+     "yer": "Bursa",
+     "etiket": "Payitahtın Fethi"
+    }
+   ],
+   "anlatim": [
+    {
+     "metin": "Bölüşme teklifinin ardından Çelebi Mehmet 1404 yılında doğrudan eski başkent Bursa üzerine yürüdü ve şehri ele geçirdi.",
+     "kartlar": [
+      "C34"
+     ]
+    },
+    {
+     "metin": "Semerkant'a dönen Timur'un öfkesini çekmemek için Bursa'da Hicrî 806 yılında hem kendisinin hem Timur'un adını taşıyan ortak gümüş sikkeler bastırdı.",
+     "kartlar": [
+      "C35"
+     ]
+    }
+   ]
+  },
+  {
+   "tur": "gorsel",
+   "gorsel_istemi": "Isa Celebi meeting secretly with Anatolian beys, Cuneyt Bey of Aydin, Hizirsah of Saruhan, Ilyas of Mentese, plotting against Mehmet Celebi, detailed turbans, maps of western Anatolia on table",
+   "etiket": "İsa Çelebi ve Anadolu Beyleri İttifakı, 1404",
+   "anlatim": [
+    {
+     "metin": "Mehmet Çelebi'yi Bursa'dan söküp atmak isteyen İsa Çelebi, 1404 ve 1405 yılları arasında arka arkaya askerî girişimlerde bulundu.",
+     "kartlar": [
+      "C36"
+     ]
+    },
+    {
+     "metin": "Aydınoğlu Cüneyt Bey, Saruhan Beyi Hızırşah, Menteşe Beyi İlyas Bey ve Candaroğlu beyliğinden topladığı kuvvetlerle Bursa'ya saldırdı.",
+     "kartlar": [
+      "C5"
+     ]
+    },
+    {
+     "metin": "Fakat 1404 ve 1405 arasındaki bu üç büyük hücumun her birinde Mehmet Çelebi'ye yenilerek geri çekilmek zorunda kaldı.",
+     "kartlar": [
+      "C5"
+     ]
+    }
+   ]
+  },
+  {
+   "tur": "harita",
+   "yil": 1406,
+   "kamera": {
+    "merkez": [
+     30.5,
+     39.8
+    ],
+    "genislik_km": 650
+   },
+   "devletler": [
+    {
+     "ad": "Osmanlı",
+     "rakip": false,
+     "yayilma_merkezi": "Bursa"
+    }
+   ],
+   "sehirler": [
+    {
+     "ad": "Eskişehir",
+     "vurgu": true,
+     "konum": [
+      30.52,
+      39.77
+     ]
+    },
+    {
+     "ad": "Edirne",
+     "vurgu": false,
+     "konum": [
+      26.55,
+      41.67
+     ]
+    }
+   ],
+   "isaretler": [
+    {
+     "ikon": "savas",
+     "yer": "Eskişehir",
+     "etiket": "Hamam Baskını 1406"
+    }
+   ],
+   "anlatim": [
+    {
+     "metin": "1406 yılında İsa Çelebi Eskişehir'de bir hamamda dinlenirken Mehmet Çelebi'nin gönderdiği adamların ani baskınına uğradı ve boğularak öldürüldü.",
+     "kartlar": [
+      "C6",
+      "C37"
+     ]
+    },
+    {
+     "metin": "Böylece 1406 senesinde Anadolu topraklarının tek hâkimi haline gelen Mehmet Çelebi, Edirne'deki Süleyman Çelebi'nin karşısındaki tek rakip oldu.",
+     "kartlar": [
+      "C38"
+     ]
+    },
+    {
+     "metin": "1406'da Osmanlı Devleti fiilen ikiye bölündü; Anadolu'da Mehmet Çelebi ve Rumeli'de Emir Süleyman hükümdar olarak kaldı.",
+     "kartlar": [
+      "C7"
+     ]
+    }
+   ]
+  },
+  {
+   "tur": "gorsel",
+   "gorsel_istemi": "Grand Vizier Candarli Ali Pasha lying on his deathbed in an Ottoman military tent in Anatolia 1406, Prince Suleyman Celebi mourning by his side, candle lights, Persian carpets",
+   "etiket": "Çandarlı Ali Paşa'nın Vefatı, 1406",
+   "anlatim": [
+    {
+     "metin": "İsa Çelebi'nin saf dışı kalması üzerine Süleyman Çelebi, Bizans'ın desteği ve Rumeli ordusuyla Anadolu yakasına geçiş yaptı.",
+     "kartlar": [
+      "C13",
+      "C39"
+     ]
+    },
+    {
+     "metin": "Aynı yıl Süleyman Çelebi'nin tüm siyasi başarılarının mimarı olan ve 20 yıldır başvezirlik yapan Çandarlı Ali Paşa 1406'da hayatını kaybetti.",
+     "kartlar": [
+      "C15"
+     ]
+    },
+    {
+     "metin": "Kıdemli vezirin ölümü, Edirne sarayındaki dengeleri temelinden sarsarak yaklaşan kanlı hesaplaşmanın seyrini tümüyle değiştirecekti.",
+     "kartlar": []
+    }
+   ]
+  },
+  {
+   "tur": "harita",
+   "yil": 1406,
+   "kamera": {
+    "merkez": [
+     29.5,
+     40.0
+    ],
+    "genislik_km": 700
+   },
+   "devletler": [
+    {
+     "ad": "Osmanlı",
+     "rakip": false,
+     "yayilma_merkezi": "Bursa"
+    }
+   ],
+   "sehirler": [
+    {
+     "ad": "Bursa",
+     "vurgu": true,
+     "konum": [
+      29.06,
+      40.18
+     ]
+    },
+    {
+     "ad": "Sivrihisar",
+     "vurgu": true,
+     "konum": [
+      31.53,
+      39.45
+     ]
+    }
+   ],
+   "rotalar": [
+    {
+     "yol": [
+      "Edirne",
+      "Bursa",
+      "Sivrihisar"
+     ],
+     "ikon": "ordu",
+     "etiket": "Süleyman Çelebi Seferi",
+     "tur": "ok"
+    }
+   ],
+   "isaretler": [
+    {
+     "ikon": "kale",
+     "yer": "Sivrihisar",
+     "etiket": "Sivrihisar Fethi 1406"
+    }
+   ],
+   "anlatim": [
+    {
+     "metin": "Süleyman Çelebi 1406 yılında Timur'un Karamanoğullarına devrettiği Sivrihisar Kalesi'ni yeniden ele geçirmeyi başardı.",
+     "kartlar": [
+      "C14"
+     ]
+    },
+    {
+     "metin": "Ancak Bursa'da eğlencelere dalması üzerine Mehmet Çelebi hızla toparlanıp ordusuyla tekrar Bursa surları önüne dayandı.",
+     "kartlar": [
+      "C40"
+     ]
+    },
+    {
+     "metin": "İki güçlü kardeş arasındaki taht kavgası, Osmanlı mirasını artık tamamen yok oluşun eşiğine getirecekti.",
+     "kartlar": []
+    }
+   ]
+  },
+  {
+   "tur": "kanca",
+   "vurgu_metni": "BURSA İÇİN KAN DÖKÜLDÜ",
+   "gorsel_istemi": "Dramatic cinematic scene of a medieval Ottoman prince in decorated armor on horseback leading galloping cavalry towards an ancient fortress city under stormy skies",
+   "anlatim": [
+    {
+     "metin": "Kadim Osmanlı payitahtı Bursa için kardeşler arasında kanlı bir hesaplaşma başladı.",
+     "kartlar": []
+    }
+   ]
+  },
+  {
+   "tur": "harita",
+   "baslik": {
+    "no": "3",
+    "metin": "Bursa Mücadelesi"
+   },
+   "yil_damgasi": 1404,
+   "yil": 1404,
+   "kamera": {
+    "merkez": [
+     32.5,
+     40.2
+    ],
+    "genislik_km": 750
+   },
+   "devletler": [
+    {
+     "ad": "Osmanlı",
+     "rakip": false,
+     "yayilma_merkezi": "Amasya"
+    }
+   ],
+   "sehirler": [
+    {
+     "ad": "Amasya",
+     "vurgu": true,
+     "konum": [
+      35.83,
+      40.65
+     ]
+    },
+    {
+     "ad": "Bursa",
+     "vurgu": true,
+     "konum": [
+      29.06,
+      40.18
+     ]
+    }
+   ],
+   "rotalar": [
+    {
+     "yol": [
+      "Amasya",
+      "Bursa"
+     ],
+     "ikon": "ordu",
+     "etiket": "1404 İlerlemesi",
+     "tur": "ok"
+    }
+   ],
+   "isaretler": [
+    {
+     "ikon": "kale",
+     "yer": "Bursa",
+     "etiket": "Bursa Seferi 1404"
+    }
+   ],
+   "anlatim": [
+    {
+     "metin": "Amasya'da güçlenen Çelebi Mehmet, 1404 yılında ordusuyla harekete geçerek Bursa üzerine yürüdü.",
+     "kartlar": [
+      "C34"
+     ]
+    },
+    {
+     "metin": "Mehmet Çelebi, kadim başkent Bursa'yı ele geçirerek saltanat davasında çok kritik bir hamle yaptı.",
+     "kartlar": [
+      "C34"
+     ]
+    },
+    {
+     "metin": "Bursa'nın fethi, Anadolu'daki güç dengelerini kökten sarsarak kardeşler arasındaki savaşı geri dönülmez kıldı.",
+     "kartlar": [
+      "C34"
+     ]
+    }
+   ]
+  },
+  {
+   "tur": "gorsel",
+   "yil_damgasi": 1404,
+   "gorsel_istemi": "Macro cinematic shot of medieval fourteenth century Ottoman silver dirhams and akces featuring calligraphic inscriptions in Arabic script lying on dark silk fabric",
+   "etiket": "Sikke-i Müştereke, Bursa 1404",
+   "anlatim": [
+    {
+     "metin": "O sırada Semerkant'a dönmüş bulunan Timur'un öfkesini çekmemek için kurnaz bir siyaset izlendi.",
+     "kartlar": [
+      "C35"
+     ]
+    },
+    {
+     "metin": "Bursa'da Hicrî 806 tarihinde Sikke-i müştereke adıyla ortak gümüş sikkeler bastırıldı.",
+     "kartlar": [
+      "C35"
+     ]
+    },
+    {
+     "metin": "Bu paralar hem Mehmet Çelebi'nin hem de Timur'un adını aynı anda üzerinde taşıyordu.",
+     "kartlar": [
+      "C35"
+     ]
+    }
+   ]
+  },
+  {
+   "tur": "harita",
+   "yil_damgasi": 1404,
+   "yil": 1404,
+   "kamera": {
+    "merkez": [
+     29.5,
+     39.5
+    ],
+    "genislik_km": 700
+   },
+   "devletler": [
+    {
+     "ad": "Osmanlı",
+     "rakip": false,
+     "yayilma_merkezi": "Bursa"
+    }
+   ],
+   "sehirler": [
+    {
+     "ad": "Bursa",
+     "vurgu": true,
+     "konum": [
+      29.06,
+      40.18
+     ]
+    },
+    {
+     "ad": "Aydın",
+     "vurgu": false,
+     "konum": [
+      27.84,
+      37.84
+     ]
+    },
+    {
+     "ad": "Manisa",
+     "vurgu": false,
+     "konum": [
+      27.43,
+      38.61
+     ]
+    },
+    {
+     "ad": "Muğla",
+     "vurgu": false,
+     "konum": [
+      28.36,
+      37.21
+     ]
+    },
+    {
+     "ad": "Kastamonu",
+     "vurgu": false,
+     "konum": [
+      33.77,
+      41.37
+     ]
+    }
+   ],
+   "rotalar": [
+    {
+     "yol": [
+      "Aydın",
+      "Bursa"
+     ],
+     "ikon": "atli",
+     "etiket": "Beylik Birlikleri",
+     "tur": "ok"
+    },
+    {
+     "yol": [
+      "Kastamonu",
+      "Bursa"
+     ],
+     "ikon": "atli",
+     "etiket": "Candar Desteği",
+     "tur": "ok"
+    }
+   ],
+   "isaretler": [
+    {
+     "ikon": "savas",
+     "yer": "Bursa",
+     "etiket": "Bursa Kuşatmaları"
+    }
+   ],
+   "anlatim": [
+    {
+     "metin": "Çelebi Mehmet'i Bursa'dan çıkartmak isteyen İsa Çelebi, 1404 ile 1405 arasında peş peşe girişimlerde bulundu.",
+     "kartlar": [
+      "C36"
+     ]
+    },
+    {
+     "metin": "Aydınoğlu Cüneyt Bey, Saruhan Beyi Hızırşah Bey ve Menteşe Beyi İlyas Bey beylik askerleriyle destek verdi.",
+     "kartlar": [
+      "C5"
+     ]
+    },
+    {
+     "metin": "Ayrıca Candaroğlu'nun sağladığı askerler de bu geniş çaplı ittifak ordusuna dahil oldu.",
+     "kartlar": [
+      "C5"
+     ]
+    }
+   ]
+  },
+  {
+   "tur": "gorsel",
+   "yil_damgasi": 1405,
+   "gorsel_istemi": "Fierce medieval cavalry battle outside historical Bursa stone fortress walls with Ottoman ghazi horse archers and waving heraldic banners",
+   "etiket": "Bursa Önünde Çarpışma, 1405",
+   "anlatim": [
+    {
+     "metin": "İsa Çelebi bu kuvvetlerle 1404-1405 arasında Bursa'daki kardeşi Mehmet Çelebi'ye üç kez hücum etti.",
+     "kartlar": [
+      "C5"
+     ]
+    },
+    {
+     "metin": "Yapılan her hücumda İsa Çelebi ağır kayıplar alarak yenildi ve geri çekilmek zorunda kaldı.",
+     "kartlar": [
+      "C5"
+     ]
+    },
+    {
+     "metin": "Mehmet Çelebi uyguladığı sağlam savunma taktiğiyle Bursa surları önünde tahtını korumayı başardı.",
+     "kartlar": [
+      "C5"
+     ]
+    }
+   ]
+  },
+  {
+   "tur": "harita",
+   "yil_damgasi": 1406,
+   "yil": 1406,
+   "kamera": {
+    "merkez": [
+     30.2,
+     39.8
+    ],
+    "genislik_km": 500
+   },
+   "devletler": [
+    {
+     "ad": "Osmanlı",
+     "rakip": false,
+     "yayilma_merkezi": "Bursa"
+    }
+   ],
+   "sehirler": [
+    {
+     "ad": "Eskişehir",
+     "vurgu": true,
+     "konum": [
+      30.52,
+      39.77
+     ]
+    },
+    {
+     "ad": "Bursa",
+     "vurgu": false,
+     "konum": [
+      29.06,
+      40.18
+     ]
+    }
+   ],
+   "rotalar": [
+    {
+     "yol": [
+      "Bursa",
+      "Eskişehir"
+     ],
+     "ikon": "atli",
+     "etiket": "Gizli Müfreze",
+     "tur": "ok"
+    }
+   ],
+   "isaretler": [
+    {
+     "ikon": "savas",
+     "yer": "Eskişehir",
+     "etiket": "Eskişehir Hamam Baskını 1406"
+    }
+   ],
+   "anlatim": [
+    {
+     "metin": "Bursa önündeki yenilgilerin ardından kaçan İsa Çelebi, 1406 yılında Eskişehir'e sığındı.",
+     "kartlar": [
+      "C6",
+      "C37"
+     ]
+    },
+    {
+     "metin": "Mehmet Çelebi, kardeşinin yeniden ordu toplamasını engellemek amacıyla Eskişehir'e özel adamlarını yolladı.",
+     "kartlar": [
+      "C6",
+      "C37"
+     ]
+    },
+    {
+     "metin": "1406'da İsa Çelebi bir hamamda iken Mehmet Çelebi'nin gönderdiği birliğin ani baskınına uğradı.",
+     "kartlar": [
+      "C6",
+      "C37"
+     ]
+    }
+   ]
+  },
+  {
+   "tur": "gorsel",
+   "yil_damgasi": 1406,
+   "gorsel_istemi": "Moody historical painting depicting an Ottoman prince trapped inside an ancient vaulted stone bathhouse with steam rising and dramatic chiaroscuro lighting",
+   "etiket": "Eskişehir Baskını, 1406",
+   "anlatim": [
+    {
+     "metin": "İsa Çelebi 1406'da Eskişehir'de bir hamamda yıkanırken yakalandı ve baskın yapanlar tarafından boğuldu.",
+     "kartlar": [
+      "C37"
+     ]
+    },
+    {
+     "metin": "Bu acımasız suikast ile İsa Çelebi'nin taht davası ve Anadolu'daki bütün direnişi tamamen bitti.",
+     "kartlar": [
+      "C6",
+      "C37"
+     ]
+    },
+    {
+     "metin": "Böylece Mehmet Çelebi, Osmanlı'nın Anadolu topraklarındaki tartışmasız tek meşru hükümdarı haline geldi.",
+     "kartlar": [
+      "C38"
+     ]
+    }
+   ]
+  },
+  {
+   "tur": "harita",
+   "yil_damgasi": 1406,
+   "yil": 1406,
+   "kamera": {
+    "merkez": [
+     28.0,
+     40.8
+    ],
+    "genislik_km": 850
+   },
+   "devletler": [
+    {
+     "ad": "Osmanlı",
+     "rakip": false,
+     "yayilma_merkezi": "Bursa"
+    },
+    {
+     "ad": "Bizans",
+     "rakip": true,
+     "yayilma_merkezi": "İstanbul"
+    }
+   ],
+   "sehirler": [
+    {
+     "ad": "Edirne",
+     "vurgu": true,
+     "konum": [
+      26.55,
+      41.67
+     ]
+    },
+    {
+     "ad": "Bursa",
+     "vurgu": true,
+     "konum": [
+      29.06,
+      40.18
+     ]
+    }
+   ],
+   "isaretler": [
+    {
+     "ikon": "tac",
+     "yer": "Edirne",
+     "etiket": "Süleyman Çelebi (Avrupa)"
+    },
+    {
+     "ikon": "tac",
+     "yer": "Bursa",
+     "etiket": "Mehmet Çelebi (Anadolu)"
+    }
+   ],
+   "anlatim": [
+    {
+     "metin": "1406'da Osmanlı Devleti Mehmet Çelebi Anadolu'da ve Emir Süleyman Avrupa'da olmak üzere fiilen ikiye bölündü.",
+     "kartlar": [
+      "C7"
+     ]
+    },
+    {
+     "metin": "1402'den beri Edirne'de tahtta oturan ve Rumeli'yi yöneten meşru hükümdar Süleyman Çelebi'nin tek rakibi Mehmet oldu.",
+     "kartlar": [
+      "C38"
+     ]
+    },
+    {
+     "metin": "İmparatorluğun iki yakası, tahtın nihai sahibi olmak isteyen iki kardeşin amansız rekabetine sahne oluyordu.",
+     "kartlar": [
+      "C7",
+      "C38"
+     ]
+    }
+   ]
+  },
+  {
+   "tur": "gorsel",
+   "yil_damgasi": 1406,
+   "gorsel_istemi": "Grand Ottoman fourteenth century pavilion scene where an Ottoman sultan sits on a divan discussing state maps with viziers and generals",
+   "etiket": "Edirne Divanı, 1406",
+   "anlatim": [
+    {
+     "metin": "1406'da Mehmet İsa'yı mağlup edince Süleyman Anadolu'yu ele geçirme emeline daha kuvvetle sarıldı.",
+     "kartlar": [
+      "C13"
+     ]
+    },
+    {
+     "metin": "Bunun üzerine Süleyman Çelebi Rumeli'den topladığı büyük ordusu ve Bizans desteğiyle Anadolu yakasına geçti.",
+     "kartlar": [
+      "C13",
+      "C39"
+     ]
+    },
+    {
+     "metin": "Edirne hükümdarı, kardeşinin Anadolu'daki hızlı yükselişini durdurmak için bizzat harekete geçmişti.",
+     "kartlar": [
+      "C13",
+      "C39"
+     ]
+    }
+   ]
+  },
+  {
+   "tur": "harita",
+   "yil_damgasi": 1406,
+   "yil": 1406,
+   "kamera": {
+    "merkez": [
+     30.0,
+     40.0
+    ],
+    "genislik_km": 700
+   },
+   "devletler": [
+    {
+     "ad": "Osmanlı",
+     "rakip": false,
+     "yayilma_merkezi": "Bursa"
+    }
+   ],
+   "sehirler": [
+    {
+     "ad": "Bursa",
+     "vurgu": true,
+     "konum": [
+      29.06,
+      40.18
+     ]
+    },
+    {
+     "ad": "Sivrihisar",
+     "vurgu": true,
+     "konum": [
+      31.53,
+      39.45
+     ]
+    }
+   ],
+   "rotalar": [
+    {
+     "yol": [
+      "Bursa",
+      "Sivrihisar"
+     ],
+     "ikon": "ordu",
+     "etiket": "Süleyman İlerlemesi",
+     "tur": "ok"
+    }
+   ],
+   "isaretler": [
+    {
+     "ikon": "kale",
+     "yer": "Sivrihisar",
+     "etiket": "Sivrihisar 1406"
+    }
+   ],
+   "anlatim": [
+    {
+     "metin": "Süleyman Çelebi 1406'da Timur'un Karamanoğullarına vermiş olduğu Sivrihisar Kalesi'ni eline geçirmeyi başardı.",
+     "kartlar": [
+      "C14"
+     ]
+    },
+    {
+     "metin": "Ancak 1406'da bu başarının mimarı olan 20 yıllık başvezir Çandarlı Ali Paşa vefat etti.",
+     "kartlar": [
+      "C15"
+     ]
+    },
+    {
+     "metin": "Vezirinin ölümünün ardından Süleyman Bursa'da kalıp eğlencelere dalınca, Mehmet Çelebi ordusuyla hızla Bursa önüne geldi.",
+     "kartlar": [
+      "C15",
+      "C40"
+     ]
+    }
+   ]
+  },
+  {
+   "tur": "harita",
+   "baslik": {
+    "no": "4",
+    "metin": "İki Hükümdarlı Dönem ve Yeni Stratejiler"
+   },
+   "yil": 1406,
+   "kamera": {
+    "merkez": [
+     31.5,
+     40.5
+    ],
+    "genislik_km": 1100
+   },
+   "devletler": [
+    {
+     "ad": "Osmanlı",
+     "rakip": false,
+     "yayilma_merkezi": "Bursa"
+    },
+    {
+     "ad": "Bizans",
+     "rakip": true,
+     "yayilma_merkezi": "İstanbul"
+    }
+   ],
+   "sehirler": [
+    {
+     "ad": "Bursa",
+     "vurgu": true,
+     "konum": [
+      29.06,
+      40.18
+     ]
+    },
+    {
+     "ad": "Edirne",
+     "vurgu": true,
+     "konum": [
+      26.55,
+      41.67
+     ]
+    }
+   ],
+   "isaretler": [
+    {
+     "ikon": "tac",
+     "yer": "Edirne",
+     "etiket": "Süleyman Çelebi"
+    },
+    {
+     "ikon": "tac",
+     "yer": "Bursa",
+     "etiket": "Mehmet Çelebi"
+    }
+   ],
+   "anlatim": [
+    {
+     "metin": "İsa Çelebi'nin 1406'da ortadan kaldırılmasıyla Osmanlı toprakları fiilen iki hükümdar arasında kesin sınırlarla paylaşıldı.",
+     "kartlar": [
+      "C7"
+     ]
+    },
+    {
+     "metin": "Mehmet Çelebi Anadolu topraklarının tek hükümdarı olurken, Rumeli'de hüküm süren Süleyman Çelebi onun tek meşru rakibi kaldı.",
+     "kartlar": [
+      "C7",
+      "C38"
+     ]
+    },
+    {
+     "metin": "Böylece iki kardeş arasında Osmanlı tahtı uğruna verilecek çok daha kanlı ve sert bir hesaplaşma safhası başladı.",
+     "kartlar": []
+    }
+   ]
+  },
+  {
+   "tur": "gorsel",
+   "gorsel_istemi": "Ottoman prince Suleyman Celebi on an ornate wooden throne in Edirne palace, surrounded by viziers and Byzantine diplomats, 15th century miniature painting, cinematic lighting",
+   "etiket": "Edirne Sarayı, 1406",
+   "anlatim": [
+    {
+     "metin": "Edirne'de oturan Süleyman Çelebi, Çandarlı Ali Paşa'nın diplomasisiyle komşu devletlerin ve devlet ricalinin desteğini arkasına almıştı.",
+     "kartlar": [
+      "C11"
+     ]
+    },
+    {
+     "metin": "Fakat Mehmet Çelebi'nin Anadolu'daki mutlak zaferi, Süleyman'ın Anadolu'yu ele geçirme arzusunu daha da körükledi.",
+     "kartlar": [
+      "C13"
+     ]
+    },
+    {
+     "metin": "Edirne'deki divan, Bursa'daki genç kardeşi durdurmak amacıyla derhal geniş çaplı bir askerî seferberlik kararı aldı.",
+     "kartlar": []
+    }
+   ]
+  },
+  {
+   "tur": "harita",
+   "yil": 1406,
+   "kamera": {
+    "merkez": [
+     29.5,
+     40.3
+    ],
+    "genislik_km": 800
+   },
+   "devletler": [
+    {
+     "ad": "Osmanlı",
+     "rakip": false,
+     "yayilma_merkezi": "Edirne"
+    },
+    {
+     "ad": "Bizans",
+     "rakip": true,
+     "yayilma_merkezi": "İstanbul"
+    }
+   ],
+   "sehirler": [
+    {
+     "ad": "Edirne",
+     "vurgu": true,
+     "konum": [
+      26.55,
+      41.67
+     ]
+    },
+    {
+     "ad": "Bursa",
+     "vurgu": true,
+     "konum": [
+      29.06,
+      40.18
+     ]
+    },
+    {
+     "ad": "Sivrihisar",
+     "vurgu": true,
+     "konum": [
+      31.53,
+      39.45
+     ]
+    }
+   ],
+   "rotalar": [
+    {
+     "yol": [
+      "Edirne",
+      "Bursa",
+      "Sivrihisar"
+     ],
+     "ikon": "ordu",
+     "etiket": "Süleyman'ın Seferi",
+     "tur": "ok"
+    }
+   ],
+   "isaretler": [
+    {
+     "ikon": "kale",
+     "yer": "Sivrihisar",
+     "etiket": "Sivrihisar Fethi 1406"
+    }
+   ],
+   "anlatim": [
+    {
+     "metin": "Süleyman Çelebi 1406'da Rumeli'den topladığı askerlerle ve Bizans İmparatorluğu'nun yardımıyla boğazı aşarak Anadolu yakasına geçti.",
+     "kartlar": [
+      "C13",
+      "C39"
+     ]
+    },
+    {
+     "metin": "Bölgede süratle ilerleyerek Timur'un daha önce Karamanoğullarına bağışlamış olduğu stratejik Sivrihisar Kalesi'ni fethedip kontrolü altına aldı.",
+     "kartlar": [
+      "C14"
+     ]
+    },
+    {
+     "metin": "Bu ani askerî hamle, Mehmet Çelebi'nin Anadolu'da kurduğu hassas egemenlik dengesini bir anda derinden sarstı.",
+     "kartlar": []
+    }
+   ]
+  },
+  {
+   "tur": "gorsel",
+   "gorsel_istemi": "Grand Vizier Candarli Ali Pasha lying on his deathbed inside a royal Ottoman pavilion, grief-stricken commanders around him, medieval historical miniature, warm candlelight",
+   "etiket": "Çandarlı Ali Paşa'nın Vefatı, 1406",
+   "anlatim": [
+    {
+     "metin": "Tam bu kritik günlerde, Süleyman Çelebi'nin bütün siyasi başarısının mimarı olan başvezir Çandarlı Ali Paşa 1406'da öldü.",
+     "kartlar": [
+      "C15"
+     ]
+    },
+    {
+     "metin": "I. Murad döneminden beri 20 yıldır veziriazamlık makamında bulunan tecrübeli devlet adamının kaybı büyük bir boşluk doğurdu.",
+     "kartlar": [
+      "C15"
+     ]
+    },
+    {
+     "metin": "Bu sarsıcı vefatın ardından Süleyman Çelebi, Bursa sarayında devlet işlerini aksatarak günlerini eğlence alemleriyle tüketmeye yöneldi.",
+     "kartlar": [
+      "C40"
+     ]
+    }
+   ]
+  },
+  {
+   "tur": "harita",
+   "yil": 1406,
+   "kamera": {
+    "merkez": [
+     32.0,
+     40.5
+    ],
+    "genislik_km": 950
+   },
+   "devletler": [
+    {
+     "ad": "Osmanlı",
+     "rakip": false,
+     "yayilma_merkezi": "Amasya"
+    }
+   ],
+   "sehirler": [
+    {
+     "ad": "Bursa",
+     "vurgu": true,
+     "konum": [
+      29.06,
+      40.18
+     ]
+    },
+    {
+     "ad": "Amasya",
+     "vurgu": true,
+     "konum": [
+      35.83,
+      40.65
+     ]
+    }
+   ],
+   "rotalar": [
+    {
+     "yol": [
+      "Amasya",
+      "Bursa"
+     ],
+     "ikon": "ordu",
+     "etiket": "Mehmet Çelebi Saldırısı",
+     "tur": "ok"
+    },
+    {
+     "yol": [
+      "Bursa",
+      "Amasya"
+     ],
+     "ikon": "atli",
+     "etiket": "Geri Çekilme",
+     "tur": "rota"
+    }
+   ],
+   "isaretler": [
+    {
+     "ikon": "savas",
+     "yer": "Bursa",
+     "etiket": "Bursa Kuşatması 1406"
+    }
+   ],
+   "anlatim": [
+    {
+     "metin": "Ağabeyinin ihmalkarlığını gören Mehmet Çelebi 1406'da derhal harekete geçip ordusuyla yeniden Bursa önlerine dayandı.",
+     "kartlar": [
+      "C40"
+     ]
+    },
+    {
+     "metin": "Fakat şehri Süleyman Çelebi'ye kaptıran Mehmet Çelebi, tutunamayacağını anlayınca kuvvetlerini korumak için yeniden Amasya'ya çekilmek zorunda kaldı.",
+     "kartlar": [
+      "C21"
+     ]
+    },
+    {
+     "metin": "Süleyman Çelebi'nin güçlü ordusu karşısında doğrudan bir meydan savaşı vermek genç şehzade için fazlasıyla riskliydi.",
+     "kartlar": []
+    }
+   ]
+  },
+  {
+   "tur": "gorsel",
+   "gorsel_istemi": "Mehmed Celebi surrounded by loyal commanders studying maps by candlelight in Amasya castle, detailed ottoman caftans, expressive cinematic atmosphere",
+   "etiket": "Amasya Kalesi, 1409",
+   "anlatim": [
+    {
+     "metin": "Doğu Anadolu dağlarına çekilen Mehmet Çelebi, Bursa'yı geri almak ve ağabeyini kuşatmak amacıyla 1409'da yepyeni bir strateji geliştirdi.",
+     "kartlar": [
+      "C16",
+      "C41"
+     ]
+    },
+    {
+     "metin": "Planın esası, Süleyman Çelebi'yi Anadolu'dan söküp atmak için doğrudan saldırmak yerine Rumeli'de ona karşı yeni bir cephe açmaktı.",
+     "kartlar": [
+      "C43"
+     ]
+    },
+    {
+     "metin": "Bu tehlikeli stratejiyi sahada hayata geçirecek en uygun aday ise kardeşi Musa Çelebi'ydi.",
+     "kartlar": [
+      "C21",
+      "C43"
+     ]
+    }
+   ]
+  },
+  {
+   "tur": "harita",
+   "yil": 1409,
+   "kamera": {
+    "merkez": [
+     34.0,
+     39.0
+    ],
+    "genislik_km": 800
+   },
+   "devletler": [
+    {
+     "ad": "Osmanlı",
+     "rakip": false,
+     "yayilma_merkezi": "Amasya"
+    }
+   ],
+   "sehirler": [
+    {
+     "ad": "Amasya",
+     "vurgu": true,
+     "konum": [
+      35.83,
+      40.65
+     ]
+    },
+    {
+     "ad": "Konya",
+     "vurgu": true,
+     "konum": [
+      32.49,
+      37.87
+     ]
+    }
+   ],
+   "rotalar": [
+    {
+     "yol": [
+      "Amasya",
+      "Konya"
+     ],
+     "ikon": "atli",
+     "etiket": "Musa Çelebi'ye Gizli Mektup",
+     "tur": "rota"
+    }
+   ],
+   "isaretler": [
+    {
+     "ikon": "ferman",
+     "yer": "Konya",
+     "etiket": "Gizli Anlaşma 1409"
+    }
+   ],
+   "anlatim": [
+    {
+     "metin": "Planı uygulamak isteyen Mehmet Çelebi 1409'da evvela kuzeni olan Karamanoğlu Mehmet Bey ile doğrudan temasa geçti.",
+     "kartlar": [
+      "C42"
+     ]
+    },
+    {
+     "metin": "Ardından Karamanoğulları himayesindeki kardeşi Musa Çelebi'ye gizli bir mektup ulaştırarak ona Balkanlar üzerinden tahtı ele geçirmeyi teklif etti.",
+     "kartlar": [
+      "C21",
+      "C42"
+     ]
+    },
+    {
+     "metin": "Musa Çelebi bu cesur teklifi tereddütsüz kabul edip Karadeniz yoluyla derhal Eflak topraklarına doğru yola koyuldu.",
+     "kartlar": []
+    }
+   ]
+  },
+  {
+   "tur": "gorsel",
+   "gorsel_istemi": "Prince Musa Celebi in regal armor standing beside the Voivode of Wallachia Mircea the Elder, medieval Balkan castle hall, warriors, banners, historical illustration",
+   "etiket": "Musa Çelebi Eflak'ta, 1410",
+   "anlatim": [
+    {
+     "metin": "Musa Çelebi 1410'da Eflak Voyvodası'nın kızı ile evlenerek Balkanlarda güçlü bir hanedan ittifakı tesis etti.",
+     "kartlar": [
+      "C17"
+     ]
+    },
+    {
+     "metin": "Eflak, Bulgar ve Sırp desteğiyle beraber Rumeli sınır boylarında yaşayan Türkmen akıncılarını süratle kendi sancağı altında topladı.",
+     "kartlar": [
+      "C17"
+     ]
+    },
+    {
+     "metin": "Böylece kısa sürede toplanan bu vurucu Balkan ordusu, Süleyman Çelebi'nin Edirne'deki tahtını doğrudan tehdit eder hale geldi.",
+     "kartlar": [
+      "C17"
+     ]
+    }
+   ]
+  },
+  {
+   "tur": "harita",
+   "yil": 1410,
+   "kamera": {
+    "merkez": [
+     27.0,
+     42.0
+    ],
+    "genislik_km": 800
+   },
+   "devletler": [
+    {
+     "ad": "Osmanlı",
+     "rakip": false,
+     "yayilma_merkezi": "Edirne"
+    },
+    {
+     "ad": "Bizans",
+     "rakip": true,
+     "yayilma_merkezi": "İstanbul"
+    }
+   ],
+   "sehirler": [
+    {
+     "ad": "Edirne",
+     "vurgu": true,
+     "konum": [
+      26.55,
+      41.67
+     ]
+    },
+    {
+     "ad": "İstanbul",
+     "vurgu": true,
+     "konum": [
+      28.97,
+      41.0
+     ]
+    }
+   ],
+   "rotalar": [
+    {
+     "yol": [
+      "İstanbul",
+      "Edirne"
+     ],
+     "ikon": "ordu",
+     "etiket": "Musa Çelebi Akınları",
+     "tur": "ok"
+    }
+   ],
+   "isaretler": [
+    {
+     "ikon": "savas",
+     "yer": "İstanbul",
+     "etiket": "Kosmidion Çarpışması 1410"
+    }
+   ],
+   "anlatim": [
+    {
+     "metin": "Musa Çelebi 1410'da ordusuyla Balkanlardan güneye indi ve Bizans destekli Süleyman Çelebi kuvvetlerine karşı bir dizi akın başlattı.",
+     "kartlar": [
+      "C22"
+     ]
+    },
+    {
+     "metin": "Edirne ile Eyüp arasındaki hatta, Haziran ve Temmuz 1410 tarihlerindeki ilk çatışmalarda Süleyman Çelebi üstünlük sağladı.",
+     "kartlar": [
+      "C18",
+      "C22"
+     ]
+    },
+    {
+     "metin": "Ancak kendisi pek savaşçı bir karaktere sahip olmadığından, Musa Çelebi'nin Rumeli'deki yıpratıcı akınlarını tamamen durdurmayı başaramadı.",
+     "kartlar": [
+      "C18"
+     ]
+    }
+   ]
+  },
+  {
+   "tur": "harita",
+   "baslik": {
+    "no": "5",
+    "metin": "Rumeli'de Dengelerin Değişimi"
+   },
+   "yil": 1409,
+   "kamera": {
+    "merkez": [
+     28.0,
+     41.5
+    ],
+    "genislik_km": 900
+   },
+   "devletler": [
+    {
+     "ad": "Osmanlı",
+     "rakip": false,
+     "yayilma_merkezi": "Bursa"
+    }
+   ],
+   "sehirler": [
+    {
+     "ad": "Amasya",
+     "vurgu": true,
+     "konum": [
+      35.83,
+      40.65
+     ]
+    },
+    {
+     "ad": "Bursa",
+     "vurgu": true,
+     "konum": [
+      29.06,
+      40.18
+     ]
+    },
+    {
+     "ad": "Edirne",
+     "vurgu": true,
+     "konum": [
+      26.55,
+      41.67
+     ]
+    }
+   ],
+   "rotalar": [
+    {
+     "yol": [
+      "Amasya",
+      "Bursa"
+     ],
+     "ikon": "atli",
+     "etiket": "Gizli İttifak",
+     "tur": "rota"
+    }
+   ],
+   "isaretler": [],
+   "anlatim": [
+    {
+     "metin": "Balkanlar'da esen sert fırtına, Osmanlı tahtının dengelerini kökünden sarsmak üzereydi.",
+     "kartlar": []
+    },
+    {
+     "metin": "Mehmet Çelebi, 1409 yılında ağabeyi Süleyman Çelebi'nin gücünü kırmak için yeni bir strateji hazırladı.",
+     "kartlar": [
+      "C16",
+      "C41"
+     ]
+    },
+    {
+     "metin": "Musa Çelebi, 1409 yılında Amasya'ya çekilmiş kardeşi Mehmet Çelebi'den beklediği mektubu aldı.",
+     "kartlar": [
+      "C21"
+     ]
+    }
+   ]
+  },
+  {
+   "tur": "gorsel",
+   "gorsel_istemi": "Prince Musa Celebi standing among Wallachian and Bulgarian nobles inside a fortified wooden citadel hall, 15th century Balkan diplomatic alliance scene, detailed armor and banners, dramatic oil painting",
+   "etiket": "Musa Çelebi'nin Balkan İttifakı, 1410",
+   "anlatim": [
+    {
+     "metin": "Musa Çelebi 1410 yılında Eflak Voyvodası'nın kızı ile evlenerek güçlü bir hanedan bağı kurdu.",
+     "kartlar": [
+      "C17"
+     ]
+    },
+    {
+     "metin": "Ardından Eflak, Bulgar ve Sırp desteği ile sınır boylarındaki akıncı Türkmenlerden büyük bir ordu topladı.",
+     "kartlar": [
+      "C17"
+     ]
+    },
+    {
+     "metin": "Bu ittifak, Rumeli'de Süleyman Çelebi'nin yıllardır süren mutlak otoritesine karşı en ciddi meydan okumaydı.",
+     "kartlar": [
+      "C11",
+      "C17"
+     ]
+    }
+   ]
+  },
+  {
+   "tur": "harita",
+   "yil": 1410,
+   "kamera": {
+    "merkez": [
+     27.0,
+     41.8
+    ],
+    "genislik_km": 700
+   },
+   "devletler": [
+    {
+     "ad": "Osmanlı",
+     "rakip": false,
+     "yayilma_merkezi": "Edirne"
+    },
+    {
+     "ad": "Bizans",
+     "rakip": true,
+     "yayilma_merkezi": "İstanbul"
+    }
+   ],
+   "sehirler": [
+    {
+     "ad": "Edirne",
+     "vurgu": true,
+     "konum": [
+      26.55,
+      41.67
+     ]
+    },
+    {
+     "ad": "Eyüp",
+     "vurgu": true,
+     "konum": [
+      28.93,
+      41.04
+     ]
+    }
+   ],
+   "rotalar": [
+    {
+     "yol": [
+      "Balkanlar",
+      "Edirne",
+      "Eyüp"
+     ],
+     "ikon": "ordu",
+     "etiket": "Musa Çelebi Akını",
+     "tur": "ok"
+    }
+   ],
+   "isaretler": [
+    {
+     "ikon": "savas",
+     "yer": "Eyüp",
+     "etiket": "Kosmidion Çarpışması"
+    }
+   ],
+   "anlatim": [
+    {
+     "metin": "Musa Çelebi topladığı kuvvetlerle 1410 yılında Balkanlar'dan süratle güneye indi.",
+     "kartlar": [
+      "C22"
+     ]
+    },
+    {
+     "metin": "Bizans'tan askerî destek alan Süleyman Çelebi'ye karşı Edirne ile Eyüp arasında yıpratıcı baskınlar düzenledi.",
+     "kartlar": [
+      "C22"
+     ]
+    }
+   ]
+  },
+  {
+   "tur": "gorsel",
+   "gorsel_istemi": "Medieval battle outside Kosmidion near Constantinople walls in summer 1410, cavalry charging under banners, arrows flying, dust and chaotic melee, historical illustration",
+   "etiket": "Kosmidion Muharebesi, 1410",
+   "anlatim": [
+    {
+     "metin": "Haziran ve Temmuz 1410 tarihlerindeki ilk çatışmalarda Süleyman Çelebi ordusu üstünlük sağlamayı başardı.",
+     "kartlar": [
+      "C18"
+     ]
+    },
+    {
+     "metin": "Ancak Süleyman Çelebi pek savaşçı bir yapıya sahip değildi ve kazandığı bu ilk zaferlerin ardından rehavete kapıldı.",
+     "kartlar": [
+      "C18"
+     ]
+    },
+    {
+     "metin": "Bu ihmalkârlık, başkent Edirne'deki savunma hatlarının tamamen zayıflamasına ve birliklerin dağılmasına yol açtı.",
+     "kartlar": [
+      "C18",
+      "C19"
+     ]
+    }
+   ]
+  },
+  {
+   "tur": "harita",
+   "yil": 1411,
+   "kamera": {
+    "merkez": [
+     26.55,
+     41.67
+    ],
+    "genislik_km": 350
+   },
+   "devletler": [
+    {
+     "ad": "Osmanlı",
+     "rakip": false,
+     "yayilma_merkezi": "Edirne"
+    }
+   ],
+   "sehirler": [
+    {
+     "ad": "Edirne",
+     "vurgu": true,
+     "konum": [
+      26.55,
+      41.67
+     ]
+    }
+   ],
+   "rotalar": [
+    {
+     "yol": [
+      "Balkanlar",
+      "Edirne"
+     ],
+     "ikon": "suvari",
+     "etiket": "Gece Baskını",
+     "tur": "ok"
+    }
+   ],
+   "isaretler": [
+    {
+     "ikon": "savas",
+     "yer": "Edirne",
+     "etiket": "Edirne Baskını 17 Şubat 1411"
+    }
+   ],
+   "anlatim": [
+    {
+     "metin": "Musa Çelebi, en sonunda 17 Şubat 1411 tarihinde dondurucu bir kış gecesi Edirne'yi bastı.",
+     "kartlar": [
+      "C19",
+      "C23"
+     ]
+    },
+    {
+     "metin": "Süleyman Çelebi bir hamamda içki alemindeyken demoralize olmuş taraftarları bu ani hücuma karşı koyamadı.",
+     "kartlar": [
+      "C19",
+      "C23"
+     ]
+    }
+   ]
+  },
+  {
+   "tur": "gorsel",
+   "gorsel_istemi": "Suleyman Celebi fleeing on horseback in a snowy dark Thracian forest, pursuit by fierce Ottoman cavalry with torches, tragic dramatic historical scene, winter snowfall",
+   "etiket": "Süleyman Çelebi'nin Sonu, Şubat 1411",
+   "anlatim": [
+    {
+     "metin": "Baskın sırasında Süleyman Çelebi başkentten kaçmaya çalışırken yakalanarak öldürüldü.",
+     "kartlar": [
+      "C43"
+     ]
+    },
+    {
+     "metin": "Böylece Mehmet Çelebi'nin 1409 yılında hazırladığı stratejik planın ikinci aşaması başarıyla sonuçlandı.",
+     "kartlar": [
+      "C41",
+      "C43"
+     ]
+    },
+    {
+     "metin": "Rumeli'deki sekiz yıllık Süleyman Çelebi idaresi tek bir gecede tamamen çöktü.",
+     "kartlar": [
+      "C11",
+      "C43"
+     ]
+    }
+   ]
+  },
+  {
+   "tur": "harita",
+   "yil": 1411,
+   "kamera": {
+    "merkez": [
+     26.55,
+     41.67
+    ],
+    "genislik_km": 400
+   },
+   "devletler": [
+    {
+     "ad": "Osmanlı",
+     "rakip": false,
+     "yayilma_merkezi": "Edirne"
+    }
+   ],
+   "sehirler": [
+    {
+     "ad": "Edirne",
+     "vurgu": true,
+     "konum": [
+      26.55,
+      41.67
+     ]
+    }
+   ],
+   "rotalar": [],
+   "isaretler": [
+    {
+     "ikon": "tac",
+     "yer": "Edirne",
+     "etiket": "Musa Çelebi Tahta Çıktı"
+    }
+   ],
+   "anlatim": [
+    {
+     "metin": "Baskının ardından Musa Çelebi 1411 yılında Edirne sarayında resmen tahta geçti.",
+     "kartlar": [
+      "C24"
+     ]
+    },
+    {
+     "metin": "Yeni hükümdar, ağabeyinin Hristiyan devletler ve Bizans ile kurduğu yumuşak barış siyasetini derhal rafa kaldırdı.",
+     "kartlar": [
+      "C10",
+      "C11"
+     ]
+    }
+   ]
+  },
+  {
+   "tur": "gorsel",
+   "gorsel_istemi": "Ottoman siege army led by Musa Celebi surrounding the towering stone walls of Constantinople in 1411, siege towers, archers, smoke, Byzantine defenders resisting, wide historical panorama",
+   "etiket": "Konstantinopolis Kuşatması, 1411",
+   "anlatim": [
+    {
+     "metin": "Musa Çelebi'nin tahta geçer geçmez uyguladığı esas hamle, 1411'de yeni bir Konstantinopolis kuşatması başlatmak oldu.",
+     "kartlar": [
+      "C25"
+     ]
+    },
+    {
+     "metin": "Bizans İmparatoru, üzerindeki ağır baskıyı kırmak amacıyla rehin tuttuğu Süleyman Çelebi'nin oğlu Orhan Çelebi'yi serbest bıraktı.",
+     "kartlar": [
+      "C26"
+     ]
+    },
+    {
+     "metin": "Fakat bu taht hamlesi Musa Çelebi'nin surlar önündeki kararlı kuşatmasını durdurmaya yetmedi.",
+     "kartlar": [
+      "C25",
+      "C26"
+     ]
+    }
+   ]
+  },
+  {
+   "tur": "harita",
+   "yil": 1412,
+   "kamera": {
+    "merkez": [
+     28.5,
+     40.8
+    ],
+    "genislik_km": 500
+   },
+   "devletler": [
+    {
+     "ad": "Osmanlı",
+     "rakip": false,
+     "yayilma_merkezi": "Bursa"
+    },
+    {
+     "ad": "Bizans",
+     "rakip": true,
+     "yayilma_merkezi": "İstanbul"
+    }
+   ],
+   "sehirler": [
+    {
+     "ad": "İstanbul",
+     "vurgu": true,
+     "konum": [
+      28.97,
+      41.0
+     ]
+    },
+    {
+     "ad": "Bursa",
+     "vurgu": true,
+     "konum": [
+      29.06,
+      40.18
+     ]
+    }
+   ],
+   "rotalar": [
+    {
+     "yol": [
+      "İstanbul",
+      "Bursa"
+     ],
+     "ikon": "gemi",
+     "etiket": "Bizans Elçisi",
+     "tur": "rota"
+    }
+   ],
+   "isaretler": [
+    {
+     "ikon": "kale",
+     "yer": "İstanbul",
+     "etiket": "Kuşatma Altında"
+    }
+   ],
+   "anlatim": [
+    {
+     "metin": "Kuşatma karşısında bunalan Bizans İmparatoru, 1412 başlarında Bursa sarayında hüküm süren Mehmet Çelebi'ye gizli bir elçi gönderdi.",
+     "kartlar": [
+      "C27",
+      "C44"
+     ]
+    },
+    {
+     "metin": "İmparator, Musa Çelebi tehlikesine karşı Anadolu hükümdarı Mehmet Çelebi'yi bizzat İstanbul'a davet etti.",
+     "kartlar": [
+      "C27",
+      "C44"
+     ]
+    }
+   ]
+  },
+  {
+   "tur": "gorsel",
+   "gorsel_istemi": "Battle of Incegiz in October 1412 near Catalca, heavy clash between two Ottoman armies, Ottoman standards colliding, archers and cavalry, grim autumn atmosphere, oil painting style",
+   "etiket": "İnceğiz Muharebesi, Ekim 1412",
+   "anlatim": [
+    {
+     "metin": "Bizanslılar Mehmet Çelebi ordusunu Boğaz üzerinden Rumeli'ye taşıdı; dört günde 15.000 asker karşı kıyıya geçti.",
+     "kartlar": [
+      "C28",
+      "C45"
+     ]
+    },
+    {
+     "metin": "İki kardeşin orduları Ekim 1412 tarihinde Çatalca yakınlarındaki İnceğiz Muharebesi'nde şiddetle çarpışmaya başladılar.",
+     "kartlar": [
+      "C28",
+      "C46"
+     ]
+    },
+    {
+     "metin": "Böylece Rumeli toprakları, kardeşler arasındaki kanlı taht kavgasının en amansız meydanına dönüştü.",
+     "kartlar": [
+      "C1",
+      "C46"
+     ]
+    }
+   ]
+  },
+  {
+   "tur": "gorsel",
+   "baslik": {
+    "no": "6",
+    "metin": "Kardeşlerin Son Karşılaşması: Çamurlu Derbent"
+   },
+   "yil_damgasi": 1411,
+   "gorsel_istemi": "Dramatic historical painting of Ottoman Prince Musa Celebi in imperial armor laying siege to the towering medieval walls of Constantinople in 1411, fiery catapults shooting projectiles at night",
+   "etiket": "Konstantinopolis Kuşatması, 1411",
+   "anlatim": [
+    {
+     "metin": "Edirne tahtını 1411 yılında ele geçiren Musa Çelebi, hemen ardından Konstantinopolis surlarını kuşatarak Bizans üzerinde ağır bir baskı kurmuştu.",
+     "kartlar": [
+      "C24",
+      "C25"
+     ]
+    },
+    {
+     "metin": "Bu amansız kuşatma karşısında çaresiz kalan Bizans, 1411'de rehin tuttuğu Süleyman Çelebi'nin oğlu Orhan Çelebi'yi serbest bıraktı.",
+     "kartlar": [
+      "C26"
+     ]
+    },
+    {
+     "metin": "Bizans İmparatorluğu bu adımla Musa Çelebi'nin otoritesini içeriden sarsmayı ve Balkanlardaki dengeleri yeniden değiştirmeyi amaçlıyordu.",
+     "kartlar": [
+      "C26"
+     ]
+    }
+   ]
+  },
+  {
+   "tur": "harita",
+   "yil": 1412,
+   "kamera": {
+    "merkez": [
+     29.0,
+     40.5
+    ],
+    "genislik_km": 600
+   },
+   "devletler": [
+    {
+     "ad": "Osmanlı",
+     "rakip": false,
+     "yayilma_merkezi": "Bursa"
+    },
+    {
+     "ad": "Bizans",
+     "rakip": false,
+     "yayilma_merkezi": "İstanbul"
+    }
+   ],
+   "sehirler": [
+    {
+     "ad": "Bursa",
+     "vurgu": true,
+     "konum": [
+      29.06,
+      40.18
+     ]
+    },
+    {
+     "ad": "İstanbul",
+     "vurgu": true,
+     "konum": [
+      28.97,
+      41.0
+     ]
+    }
+   ],
+   "rotalar": [
+    {
+     "yol": [
+      "İstanbul",
+      "Bursa"
+     ],
+     "ikon": "atli",
+     "etiket": "Gizli İttifak Elçisi",
+     "tur": "rota"
+    }
+   ],
+   "anlatim": [
+    {
+     "metin": "Musa Çelebi'nin sert baskısından bunalan Bizans İmparatoru, 1412 başlarında Bursa Sarayı'nda hüküm süren Çelebi Mehmet'e gizli bir elçi gönderdi.",
+     "kartlar": [
+      "C27",
+      "C44"
+     ]
+    },
+    {
+     "metin": "Bizans elçisi, Anadolu'nun meşru hükümdarı olan Mehmet Çelebi'yi Musa Çelebi tehlikesine karşı açıkça İstanbul'a davet etti.",
+     "kartlar": [
+      "C27",
+      "C44"
+     ]
+    },
+    {
+     "metin": "Rumeli'deki karışıklıklara son vermek isteyen Mehmet Çelebi, başkent Bursa'daki ordusunu toplayarak süratle Boğaz kıyılarına doğru hareket etti.",
+     "kartlar": [
+      "C27",
+      "C44"
+     ]
+    }
+   ]
+  },
+  {
+   "tur": "gorsel",
+   "yil_damgasi": 1412,
+   "gorsel_istemi": "Historical painting of 15000 Ottoman cavalry and infantry under Mehmet Celebi being ferried across the Bosphorus strait by Byzantine imperial galleys in 1412, Istanbul shores visible",
+   "etiket": "Boğaz'dan Rumeli'ye Geçiş, 1412",
+   "anlatim": [
+    {
+     "metin": "Bizans donanması, dört gün içinde tam 15.000 kişilik Anadolu Osmanlı ordusunu Boğaz üzerinden Rumeli yakasına geçirdi.",
+     "kartlar": [
+      "C28",
+      "C45"
+     ]
+    },
+    {
+     "metin": "Mehmet Çelebi kuvvetleri ile Musa Çelebi ordusu, Ekim 1412'de Çatalca yakınlarındaki İnceğiz mevkisinde kıyasıya bir muharebeye giriştiler.",
+     "kartlar": [
+      "C28",
+      "C46"
+     ]
+    },
+    {
+     "metin": "İnceğiz Muharebesi iki taraf için de oldukça yıpratıcı geçti ve kardeşler arasındaki kesin hesaplaşmayı sonuçlandırmaya yetmedi.",
+     "kartlar": [
+      "C28",
+      "C46"
+     ]
+    }
+   ]
+  },
+  {
+   "tur": "harita",
+   "yil": 1413,
+   "kamera": {
+    "merkez": [
+     34.0,
+     39.0
+    ],
+    "genislik_km": 1100
+   },
+   "devletler": [
+    {
+     "ad": "Osmanlı",
+     "rakip": false,
+     "yayilma_merkezi": "Bursa"
+    }
+   ],
+   "sehirler": [
+    {
+     "ad": "Elbistan",
+     "vurgu": true,
+     "konum": [
+      37.19,
+      38.2
+     ]
+    },
+    {
+     "ad": "Bursa",
+     "vurgu": true,
+     "konum": [
+      29.06,
+      40.18
+     ]
+    }
+   ],
+   "rotalar": [
+    {
+     "yol": [
+      "Elbistan",
+      "Bursa"
+     ],
+     "ikon": "ordu",
+     "etiket": "Dulkadiroğlu Takviyesi",
+     "tur": "ok"
+    }
+   ],
+   "anlatim": [
+    {
+     "metin": "İnceğiz Muharebesi'nin ardından Anadolu'ya dönen Mehmet Çelebi, akrabalık bağları bulunan Dulkadiroğlu Devleti'nden acil askerî yardım talep etti.",
+     "kartlar": [
+      "C58"
+     ]
+    },
+    {
+     "metin": "Kaynaklara göre Elbistan'dan Şehzade Süleyman Bey komutasında 20.000 kişilik muazzam bir ordu Mehmet Çelebi'ye katılmak üzere yola çıktı.",
+     "kartlar": [
+      "C58"
+     ]
+    },
+    {
+     "metin": "Doğu Anadolu'dan gelen bu güçlü süvari takviyesi, Çelebi Mehmet'in Rumeli seferi öncesinde ordusunun vurucu gücünü iki katına çıkardı.",
+     "kartlar": [
+      "C58",
+      "C59"
+     ]
+    }
+   ]
+  },
+  {
+   "tur": "gorsel",
+   "yil_damgasi": 1413,
+   "gorsel_istemi": "Expansive Ottoman and allied cavalry force assembling on the Thracian shores under Mehmet Celebi imperial standards in June 1413, dramatic cinematic historical scene",
+   "etiket": "Trakya Çıkarması, Haziran 1413",
+   "anlatim": [
+    {
+     "metin": "Çok daha büyük bir orduya kavuşan Mehmet Çelebi, 11 Haziran 1413'te askerlerini Bizans gemileriyle yeniden Boğaz'dan Rumeli'ye geçirdi.",
+     "kartlar": [
+      "C59"
+     ]
+    },
+    {
+     "metin": "Ardından 15 Haziran 1413'te Karadeniz üzerinden Trakya'ya asker çıkararak nihai taht mücadelesini resmen başlattı.",
+     "kartlar": [
+      "C29"
+     ]
+    },
+    {
+     "metin": "Rumeli'deki beyler ve sınır birlikleri, iki kardeş arasındaki bu son karşılaşmada taraf seçmek zorunda kalıyordu.",
+     "kartlar": [
+      "C29",
+      "C54"
+     ]
+    }
+   ]
+  },
+  {
+   "tur": "harita",
+   "yil": 1413,
+   "kamera": {
+    "merkez": [
+     25.0,
+     42.5
+    ],
+    "genislik_km": 650
+   },
+   "devletler": [
+    {
+     "ad": "Osmanlı",
+     "rakip": false,
+     "yayilma_merkezi": "Edirne"
+    }
+   ],
+   "sehirler": [
+    {
+     "ad": "Edirne",
+     "vurgu": true,
+     "konum": [
+      26.55,
+      41.67
+     ]
+    },
+    {
+     "ad": "Sofya",
+     "vurgu": true,
+     "konum": [
+      23.32,
+      42.69
+     ]
+    },
+    {
+     "ad": "Samokov",
+     "vurgu": true,
+     "konum": [
+      23.55,
+      42.33
+     ]
+    }
+   ],
+   "rotalar": [
+    {
+     "yol": [
+      "Edirne",
+      "Samokov"
+     ],
+     "ikon": "ordu",
+     "etiket": "Mehmet Çelebi Seferi",
+     "tur": "ok"
+    }
+   ],
+   "isaretler": [
+    {
+     "ikon": "savas",
+     "yer": "Samokov",
+     "etiket": "Çamurlu Derbent 1413"
+    }
+   ],
+   "anlatim": [
+    {
+     "metin": "Çelebi Mehmet, 1413 yılındaki Vize Muharebesi'nin ardından geri çekilen kardeşi Musa Çelebi'nin peşini kararlılıkla bırakmadı.",
+     "kartlar": [
+      "C54"
+     ]
+    },
+    {
+     "metin": "Musa Çelebi, azalan kuvvetleriyle Sofya yakınlarındaki Samokov civarında bulunan Çamurlu Derbent geçidine doğru çekilmek zorunda kaldı.",
+     "kartlar": [
+      "C30",
+      "C47"
+     ]
+    },
+    {
+     "metin": "5 Temmuz 1413'te iki Osmanlı şehzadesinin orduları bu dar dağ geçidinde kader savaşı için karşı karşıya geldiler.",
+     "kartlar": [
+      "C30",
+      "C47"
+     ]
+    }
+   ]
+  },
+  {
+   "tur": "gorsel",
+   "yil_damgasi": 1413,
+   "gorsel_istemi": "Fierce clash of medieval Ottoman cavalries in a muddy mountain gorge at Camurlu Derbent in 1413, dramatic duel between brother factions, mud, rain and fallen standards",
+   "etiket": "Çamurlu Derbent Savaşı, 5 Temmuz 1413",
+   "anlatim": [
+    {
+     "metin": "5 Temmuz 1413'te yapılan Çamurlu Derbent Savaşı, taraflar arasında son derece şiddetli ve kanlı çarpışmalara sahne oldu.",
+     "kartlar": [
+      "C30",
+      "C47"
+     ]
+    },
+    {
+     "metin": "Küçük ordusuyla büyük bir direniş gösteren Musa Çelebi ağır yaralandı ve savaş meydanında çember daralınca kaçmaya çalıştı.",
+     "kartlar": [
+      "C30"
+     ]
+    },
+    {
+     "metin": "Kaçış sırasında bir çeltik arığına düşerek kıstırılan Musa Çelebi hayatını kaybetti ve Rumeli hâkimiyeti tamamen son buldu.",
+     "kartlar": [
+      "C30",
+      "C54"
+     ]
+    }
+   ]
+  },
+  {
+   "tur": "harita",
+   "yil": 1413,
+   "kamera": {
+    "merkez": [
+     29.0,
+     40.5
+    ],
+    "genislik_km": 1100
+   },
+   "devletler": [
+    {
+     "ad": "Osmanlı",
+     "rakip": false,
+     "yayilma_merkezi": "Edirne"
+    }
+   ],
+   "sehirler": [
+    {
+     "ad": "Edirne",
+     "vurgu": true,
+     "konum": [
+      26.55,
+      41.67
+     ]
+    },
+    {
+     "ad": "Bursa",
+     "vurgu": true,
+     "konum": [
+      29.06,
+      40.18
+     ]
+    },
+    {
+     "ad": "Amasya",
+     "vurgu": true,
+     "konum": [
+      35.83,
+      40.65
+     ]
+    }
+   ],
+   "isaretler": [
+    {
+     "ikon": "tac",
+     "yer": "Edirne",
+     "etiket": "Tek Hükümdar: I. Mehmed"
+    }
+   ],
+   "serpistir": {
+    "devlet": "Osmanlı",
+    "adet": 25,
+    "ikon": "bayrak"
+   },
+   "anlatim": [
+    {
+     "metin": "5 Temmuz 1413'te Çamurlu Derbent zaferiyle, 1402'deki Ankara felaketinden bu yana süren 11 yıllık Fetret Devri resmen kapandı.",
+     "kartlar": [
+      "C1",
+      "C48",
+      "C51",
+      "C60"
+     ]
+    },
+    {
+     "metin": "Dağılan Osmanlı birliği 1413 yılında Çelebi Mehmet tarafından tek bir idare altında yeniden tesis edildi.",
+     "kartlar": [
+      "C48",
+      "C54",
+      "C57"
+     ]
+    },
+    {
+     "metin": "Kardeşlerini mağlup ederek taht kavgalarını bitiren Çelebi Mehmet, Osmanoğullarının tartışmasız tek padişahı oldu.",
+     "kartlar": [
+      "C48",
+      "C51",
+      "C54"
+     ]
+    }
+   ]
+  },
+  {
+   "tur": "gorsel",
+   "yil_damgasi": 1413,
+   "gorsel_istemi": "Grand enthronement of Sultan Mehmed I Celebi in Edirne Palace in 1413, receiving oaths of fealty from Ottoman viziers and Balkan envoys, opulent historical miniature atmosphere",
+   "etiket": "Sultan I. Mehmed'in Cülusu, 1413",
+   "anlatim": [
+    {
+     "metin": "1402'den 1413'e kadar süren bu kargaşa döneminde devlet, parçalanma ve tamamen yok olma tehlikesiyle karşı karşıya kalmıştı.",
+     "kartlar": [
+      "C1",
+      "C55"
+     ]
+    },
+    {
+     "metin": "Taht mücadelesini kazanan Mehmet Çelebi, Anadolu ve Rumeli topraklarını birleştirerek devleti bu derin buhrandan çıkarmayı başardı.",
+     "kartlar": [
+      "C48",
+      "C54",
+      "C57"
+     ]
+    },
+    {
+     "metin": "Edirne'de tek meşru padişah olarak tahta oturan I. Mehmed, Osmanlı Devleti'nin ikinci kurucusu olarak tarihe geçti.",
+     "kartlar": [
+      "C48",
+      "C51",
+      "C57"
+     ]
+    }
+   ]
+  },
+  {
+   "tur": "harita",
+   "baslik": {
+    "no": "7",
+    "metin": "Sonuç: Fetret'in Sonu ve Devletin Yeniden Doğuşu"
+   },
+   "yil": 1413,
+   "kamera": {
+    "merkez": [
+     23.5,
+     42.3
+    ],
+    "genislik_km": 650
+   },
+   "devletler": [
+    {
+     "ad": "Osmanlı",
+     "rakip": false,
+     "yayilma_merkezi": "Bursa"
+    }
+   ],
+   "sehirler": [
+    {
+     "ad": "Sofya",
+     "vurgu": false,
+     "konum": [
+      23.32,
+      42.69
+     ]
+    },
+    {
+     "ad": "Samokov",
+     "vurgu": true,
+     "konum": [
+      23.55,
+      42.33
+     ]
+    }
+   ],
+   "isaretler": [
+    {
+     "ikon": "savas",
+     "yer": "Samokov",
+     "etiket": "Çamurlu Derbent 1413"
+    }
+   ],
+   "rotalar": [],
+   "anlatim": [
+    {
+     "metin": "Osmanlı Devleti'ni 11 yıl boyunca uçuruma sürükleyen kanlı kardeş kavgası nihayet son buluyor.",
+     "kartlar": [
+      "C1",
+      "C60"
+     ]
+    },
+    {
+     "metin": "5 Temmuz 1413'te Sofya yakınlarında, Samokov civarındaki Çamurlu Derbendi'nde iki ordu karşılaştı.",
+     "kartlar": [
+      "C30",
+      "C47"
+     ]
+    },
+    {
+     "metin": "Yapılan bu son muharebe son derece şiddetli ve kanlı geçti.",
+     "kartlar": [
+      "C47"
+     ]
+    }
+   ]
+  },
+  {
+   "tur": "gorsel",
+   "gorsel_istemi": "Ottoman prince Musa Celebi wounded in battle falling into a muddy irrigation ditch in a marshy Balkan valley, dramatic historical painting",
+   "etiket": "Çamurlu Derbent, 1413",
+   "anlatim": [
+    {
+     "metin": "Musa Çelebi küçük ordusuyla büyük bir direniş gösterse de ağır yaralandı.",
+     "kartlar": [
+      "C30"
+     ]
+    },
+    {
+     "metin": "Savaş meydanından kaçmaya çalışırken bir çeltik arığına düşerek yakalandı.",
+     "kartlar": [
+      "C30"
+     ]
+    },
+    {
+     "metin": "Böylece Rumeli'deki sert hâkimiyeti ve kardeşiyle olan mücadelesi kesin olarak bitti.",
+     "kartlar": [
+      "C30",
+      "C54"
+     ]
+    }
+   ]
+  },
+  {
+   "tur": "harita",
+   "yil": 1413,
+   "kamera": {
+    "merkez": [
+     26.0,
+     41.5
+    ],
+    "genislik_km": 800
+   },
+   "devletler": [
+    {
+     "ad": "Osmanlı",
+     "rakip": false,
+     "yayilma_merkezi": "Edirne"
+    }
+   ],
+   "sehirler": [
+    {
+     "ad": "Edirne",
+     "vurgu": true,
+     "konum": [
+      26.56,
+      41.67
+     ]
+    },
+    {
+     "ad": "Vize",
+     "vurgu": false,
+     "konum": [
+      27.76,
+      41.57
+     ]
+    },
+    {
+     "ad": "Samokov",
+     "vurgu": false,
+     "konum": [
+      23.55,
+      42.33
+     ]
+    }
+   ],
+   "isaretler": [
+    {
+     "ikon": "tac",
+     "yer": "Edirne",
+     "etiket": "Taht Şehri Edirne"
+    }
+   ],
+   "rotalar": [
+    {
+     "yol": [
+      "Samokov",
+      "Edirne"
+     ],
+     "ikon": "ordu",
+     "etiket": "Padişahın Yürüyüşü",
+     "tur": "ok"
+    }
+   ],
+   "anlatim": [
+    {
+     "metin": "Çelebi Mehmet, Vize ve Çamurlu Derbent zaferlerinin ardından başkent Edirne'ye yöneldi.",
+     "kartlar": [
+      "C54"
+     ]
+    },
+    {
+     "metin": "Kardeşini mağlup eden genç şehzade, artık devletin meşru ve tek vârisi durumundaydı.",
+     "kartlar": [
+      "C48",
+      "C54"
+     ]
+    }
+   ]
+  },
+  {
+   "tur": "gorsel",
+   "gorsel_istemi": "Ottoman Sultan Celebi Mehmet I ascending the imperial throne in Edirne Palace surrounded by viziers and soldiers swearing allegiance, detailed historical painting",
+   "etiket": "Edirne Sarayı, 1413",
+   "anlatim": [
+    {
+     "metin": "5 Temmuz 1413'te Fetret Devri veya fasıla-i saltanat devri resmen kapandı.",
+     "kartlar": [
+      "C48",
+      "C51"
+     ]
+    },
+    {
+     "metin": "Çelebi Mehmet, Osmanoğullarının tek padişahı olarak Edirne'de tahta oturdu.",
+     "kartlar": [
+      "C48",
+      "C51"
+     ]
+    },
+    {
+     "metin": "Böylece devlet idaresini tek başına eline alarak bölünmüşlüğe nihayet son verdi.",
+     "kartlar": [
+      "C54"
+     ]
+    }
+   ]
+  },
+  {
+   "tur": "harita",
+   "yil": 1413,
+   "kamera": {
+    "merkez": [
+     30.0,
+     40.5
+    ],
+    "genislik_km": 1400
+   },
+   "devletler": [
+    {
+     "ad": "Osmanlı",
+     "rakip": false,
+     "yayilma_merkezi": "Bursa"
+    },
+    {
+     "ad": "Bizans",
+     "rakip": true,
+     "yayilma_merkezi": "İstanbul"
+    }
+   ],
+   "sehirler": [
+    {
+     "ad": "Bursa",
+     "vurgu": true,
+     "konum": [
+      29.06,
+      40.18
+     ]
+    },
+    {
+     "ad": "Edirne",
+     "vurgu": true,
+     "konum": [
+      26.56,
+      41.67
+     ]
+    },
+    {
+     "ad": "İstanbul",
+     "vurgu": false,
+     "konum": [
+      28.97,
+      41.0
+     ]
+    }
+   ],
+   "isaretler": [
+    {
+     "ikon": "bayrak",
+     "yer": "Bursa",
+     "etiket": "Anadolu"
+    },
+    {
+     "ikon": "bayrak",
+     "yer": "Edirne",
+     "etiket": "Rumeli"
+    }
+   ],
+   "rotalar": [],
+   "serpistir": {
+    "devlet": "Osmanlı",
+    "adet": 45,
+    "ikon": "kale"
+   },
+   "anlatim": [
+    {
+     "metin": "Yıldırım Bayezid'in 1402 Ankara Savaşı'nda Timur'a esir düşmesiyle başlayan kargaşa bitti.",
+     "kartlar": [
+      "C1",
+      "C2",
+      "C56"
+     ]
+    },
+    {
+     "metin": "Merkezi otoritenin tamamen dağıldığı bu karanlık devir 1402'den 1413'e kadar sürdü.",
+     "kartlar": [
+      "C1",
+      "C55"
+     ]
+    },
+    {
+     "metin": "Dağılan Osmanlı birliği 1413 yılında I. Mehmed tarafından tek çatıda yeniden sağlandı.",
+     "kartlar": [
+      "C57"
+     ]
+    }
+   ]
+  },
+  {
+   "tur": "gorsel",
+   "gorsel_istemi": "Classical royal portrait of young Ottoman Sultan Celebi Mehmet I wearing imperial caftan and turban, regal posture, oil painting",
+   "etiket": "I. Mehmed (Çelebi)",
+   "anlatim": [
+    {
+     "metin": "Yıkılma tehlikesiyle karşı karşıya kalan imparatorluğu toparlayan hükümdar, devleti yeniden diriltti.",
+     "kartlar": [
+      "C55",
+      "C57"
+     ]
+    },
+    {
+     "metin": "Sabırlı diplomasisi ve kararlı hamleleriyle Osmanlı Devleti'nin ikinci kurucusu olarak anıldı.",
+     "kartlar": [
+      "C55",
+      "C57"
+     ]
+    }
+   ]
+  },
+  {
+   "tur": "harita",
+   "yil": 1413,
+   "kamera": {
+    "merkez": [
+     32.0,
+     39.5
+    ],
+    "genislik_km": 1500
+   },
+   "devletler": [
+    {
+     "ad": "Osmanlı",
+     "rakip": false,
+     "yayilma_merkezi": "Amasya"
+    }
+   ],
+   "sehirler": [
+    {
+     "ad": "Amasya",
+     "vurgu": true,
+     "konum": [
+      35.83,
+      40.65
+     ]
+    },
+    {
+     "ad": "Eskişehir",
+     "vurgu": false,
+     "konum": [
+      30.52,
+      39.77
+     ]
+    },
+    {
+     "ad": "Bursa",
+     "vurgu": false,
+     "konum": [
+      29.06,
+      40.18
+     ]
+    }
+   ],
+   "isaretler": [
+    {
+     "ikon": "tac",
+     "yer": "Amasya",
+     "etiket": "Mücadelenin Başlangıcı 1403"
+    },
+    {
+     "ikon": "kale",
+     "yer": "Bursa",
+     "etiket": "Fetih 1404"
+    }
+   ],
+   "rotalar": [
+    {
+     "yol": [
+      "Amasya",
+      "Bursa"
+     ],
+     "ikon": "atli",
+     "etiket": "Mehmet Çelebi'nin Yükselişi",
+     "tur": "rota"
+    }
+   ],
+   "anlatim": [
+    {
+     "metin": "1403'te Amasya'dan yola çıkan Mehmet Çelebi, 1404'te Bursa'yı kardeşinden almıştı.",
+     "kartlar": [
+      "C3",
+      "C34"
+     ]
+    },
+    {
+     "metin": "1406'da İsa Çelebi'nin Eskişehir'de öldürülmesiyle Anadolu topraklarının tek hükümdarı olmuştu.",
+     "kartlar": [
+      "C6",
+      "C37",
+      "C38"
+     ]
+    },
+    {
+     "metin": "Uyguladığı çok yönlü stratejiler sayesinde adım adım zafere yürüdü.",
+     "kartlar": [
+      "C16",
+      "C41"
+     ]
+    }
+   ]
+  },
+  {
+   "tur": "gorsel",
+   "gorsel_istemi": "Medieval Ottoman silver coins akce minted under Sultan Mehmet I on a luxurious red fabric, historical numismatic scene",
+   "etiket": "Osmanlı Akçesi, 1413",
+   "anlatim": [
+    {
+     "metin": "1403'te Amasya'da ve Bursa'da bastırdığı paralarda mecburen Timur'un adı da vardı.",
+     "kartlar": [
+      "C33",
+      "C35"
+     ]
+    },
+    {
+     "metin": "Artık darp edilen sikkelerde yalnızca tek bir Osmanlı sultanının adı yer alıyordu.",
+     "kartlar": [
+      "C33",
+      "C35",
+      "C48"
+     ]
+    }
+   ]
+  },
+  {
+   "tur": "harita",
+   "yil": 1413,
+   "kamera": {
+    "merkez": [
+     28.5,
+     40.5
+    ],
+    "genislik_km": 1600
+   },
+   "devletler": [
+    {
+     "ad": "Osmanlı",
+     "rakip": false,
+     "yayilma_merkezi": "Edirne"
+    }
+   ],
+   "sehirler": [
+    {
+     "ad": "Edirne",
+     "vurgu": true,
+     "konum": [
+      26.56,
+      41.67
+     ]
+    },
+    {
+     "ad": "Bursa",
+     "vurgu": true,
+     "konum": [
+      29.06,
+      40.18
+     ]
+    },
+    {
+     "ad": "Amasya",
+     "vurgu": false,
+     "konum": [
+      35.83,
+      40.65
+     ]
+    }
+   ],
+   "isaretler": [
+    {
+     "ikon": "sultan",
+     "yer": "Edirne",
+     "etiket": "Fasıla-i Saltanat'ın Sonu"
+    }
+   ],
+   "rotalar": [],
+   "serpistir": {
+    "devlet": "Osmanlı",
+    "adet": 60,
+    "ikon": "bayrak"
+   },
+   "anlatim": [
+    {
+     "metin": "Bayezid'in dört oğlu arasındaki taht kavgaları sebebiyle süren kargaşa ebediyen bitti.",
+     "kartlar": [
+      "C1",
+      "C48"
+     ]
+    },
+    {
+     "metin": "Bunalım Devri kapanmış, Osmanlı Devleti yıkımın eşiğinden dönerek yeniden ayağa kalkmıştır.",
+     "kartlar": [
+      "C1",
+      "C48",
+      "C55"
+     ]
+    }
+   ]
+  }
+ ],
+ "bolumler": [
+  {
+   "no": 1,
+   "ad": "Giriş: İmparatorluğun Çöküş Eşiği",
+   "ilk_sahne": 0
+  },
+  {
+   "no": 2,
+   "ad": "Taht Paylaşımı ve İlk İttifaklar",
+   "ilk_sahne": 10
+  },
+  {
+   "no": 3,
+   "ad": "Anadolu'da Çatışma: Bursa Mücadelesi",
+   "ilk_sahne": 19
+  },
+  {
+   "no": 4,
+   "ad": "İki Hükümdarlı Dönem ve Yeni Stratejiler",
+   "ilk_sahne": 29
+  },
+  {
+   "no": 5,
+   "ad": "Rumeli'de Dengelerin Değişimi",
+   "ilk_sahne": 38
+  },
+  {
+   "no": 6,
+   "ad": "Kardeşlerin Son Karşılaşması: Çamurlu Derbent",
+   "ilk_sahne": 48
+  },
+  {
+   "no": 7,
+   "ad": "Sonuç: Fetret'in Sonu ve Devletin Yeniden Doğuşu",
+   "ilk_sahne": 57
+  }
+ ],
+ "_dikey": false
+}
