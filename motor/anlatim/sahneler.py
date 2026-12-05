@@ -143,7 +143,7 @@ class Harita(Sahne):
             yer = m.get("konum") or m.get("yer")
             pos = cg.sehir_konumu(yer) if isinstance(yer, str) else tuple(yer)
             self.madalyonlar.append({"konum": pos, "etiket": m.get("etiket"),
-                                     "yuzey": _yuvarlak_resim(m["dosya"], int((300 if self.dikey else 250) * self.u)),
+                                     "yuzey": _yuvarlak_resim(m["dosya"], int((400 if self.dikey else 300) * self.u)),
                                      "renk": z.hex_renk(m["renk"]) if m.get("renk") else z.RENK["vurgu"]})
         self.serpistir = None
         sp = s.get("serpistir")
@@ -450,14 +450,22 @@ class Harita(Sahne):
         ust = (330 if self.dikey else 150) * u
         alt = h - ((0.33 * h) if self.dikey else 150 * u)
         r = cap / 2 + 14 * u
-        d = cap * 0.95
+        d = cap * 1.05
         adaylar = [(-0.7, -1), (0.7, -1), (-1, 0.2), (1, 0.2), (-0.7, 1), (0.7, 1), (0, -1.2), (0, 1.2)]
         # ekran merkezine doğru olan adaylar önce (madalyon kenarda kesilmesin)
         adaylar.sort(key=lambda v: -(v[0] * (w / 2 - x) + v[1] * (h / 2 - y)))
-        for vx, vy in adaylar:
-            cx, cy = x + vx * d, y + vy * d
-            if r <= cx <= w - r and ust + r <= cy <= alt - r and all(math.hypot(cx - a, cy - b) > 2 * r for a, b in dolu):
+        en_iyi, puan = None, -1.0
+        for vx, vy, kat in [(vx, vy, kat) for kat in (1.0, 1.5) for vx, vy in adaylar]:
+            cx, cy = x + vx * d * kat, y + vy * d * kat
+            if not (r <= cx <= w - r and ust + r <= cy <= alt - r):
+                continue
+            yakin = min([math.hypot(cx - a, cy - b) for a, b in dolu] or [1e9])
+            if yakin > r + 90 * u:
                 return cx, cy
+            if yakin > puan:   # hiçbiri tam uymazsa engellerden en uzak aday
+                en_iyi, puan = (cx, cy), yakin
+        if en_iyi:
+            return en_iyi
         return min(max(x, r), w - r), min(max(y - d, ust + r), alt - r)
 
     def _madalyonlar(self, ctx, t, iz):
@@ -474,7 +482,9 @@ class Harita(Sahne):
                 continue
             x, y = iz.p(*m["konum"])
             cap = m["yuzey"].get_width()
-            cx, cy = self._madalyon_yeri(x, y, cap * 1.0, dolu)
+            engel = dolu + [iz.p(*o["konum"]) for o in self.isaretler + self.sehirler] + \
+                [iz.p(*d["etiket_konum"]) for d in self.devletler if d.get("etiket_konum")]
+            cx, cy = self._madalyon_yeri(x, y, cap * 1.0, engel)
             dolu.append((cx, cy))
             # iğne çizgisi + nokta
             k = z.cikis(z.aralik(t, bas, 0.4))
@@ -667,7 +677,7 @@ class Zaman(Sahne):
         ilerleme = z.yumusak(z.aralik(t, 0.3, self.sure * 0.75))
         if self.dikey:   # dikey çizelge
             x = w * 0.22
-            ust, alt = h * 0.26, h * 0.80
+            ust, alt = h * 0.24, h * 0.66   # alt bölge altyazıya ayrılır
             ctx.set_source_rgba(0.85, 0.72, 0.45, 0.35)
             ctx.set_line_width(6 * u)
             ctx.move_to(x, ust)

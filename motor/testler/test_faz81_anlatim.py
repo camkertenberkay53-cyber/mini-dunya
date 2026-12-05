@@ -178,3 +178,9 @@ def test_kanca_ve_madalyonlu_harita_cizilir(tmp_path):
     hs.u, hs.w, hs.h, hs.dikey = 0.25, 270, 480, True
     cx, cy = hs._madalyon_yeri(135, 300, 75, [])
     assert 0 < cx < 270 and 330 * 0.25 < cy < 480 * 0.67
+
+
+def test_yaziyla_yil_yakalanir_ve_kaynaksizsa_atilir():
+    s = {"sahneler": [{"tur": "kanca", "anlatim": [{"metin": "Bin beş yüz on altı yılında sefer başladı", "kartlar": []}]}]}
+    assert any("yazıyla" in x for x in u.senaryo_denetle(s, ARA, "shorts", bolum_mu=True))
+    assert u._kaynaksizlari_at(s, ARA)["sahneler"] == []

@@ -109,7 +109,8 @@ KURALLAR:
 - Yalnız aşağıdaki araştırma kartlarındaki bilgileri kullan. Sayı, yıl, ad ya da iddia içeren HER cümle "kartlar"
   alanında ilgili kart kimliklerini taşımalı. [tartismali] kartlarda temkinli dil ('kaynaklara göre', 'tahminen').
 - Bağlam/geçiş cümleleri bilgi taşımıyorsa "kartlar": [] olabilir. Uydurma rakam, söz ya da olay YOK.
-- Anlatım sade, canlı, Türkçe; sayıları rakamla yazma eğilimindeysen okunuşu doğal olacak biçimde yaz.
+- Anlatım sade, canlı, Türkçe. Yıl, tarih ve sayıları RAKAMLA yaz (1516, 24 Ağustos 1516, 60.000); seslendirme
+  doğru okur. Yazıyla yazılmış yıl/sayı ('bin beş yüz on altı') YASAK.
 - Görsel her cümlede bir şey anlatmalı: haritada hareket (rota/ok/yayılma), kartta simgeler, zaman çizelgesinde yıllar.
 {SAHNE_KILAVUZU}
 
@@ -133,6 +134,7 @@ ilki güçlü bir giriş/kanca, sonuncusu sonuç ve mirası)."""
 
 
 SAYI = re.compile(r"\d")
+YAZIYLA_YIL = re.compile(r"\bbin (dokuz|sekiz|yedi|altı|beş|dört|üç|iki)? ?yüz\b|\bbin \w+ yüz", re.I)
 
 
 def senaryo_denetle(sen: dict, ara: dict, bicim: str, bolum_mu: bool = False) -> list[str]:
@@ -169,6 +171,8 @@ def senaryo_denetle(sen: dict, ara: dict, bicim: str, bolum_mu: bool = False) ->
             bilinmeyen = [k for k in kk if k not in kimlikler]
             if bilinmeyen:
                 h.append(f"sahne {i}: bilinmeyen kart {bilinmeyen}")
+            if YAZIYLA_YIL.search(m):
+                h.append(f"sahne {i}: yıl/sayı yazıyla yazılmış, rakam kullan: '{m[:60]}'")
             if SAYI.search(m) and not kk:
                 h.append(f"sahne {i}: sayı/yıl içeren cümle kaynak kartı göstermiyor: '{m[:60]}'")
     if not bolum_mu:
@@ -221,7 +225,8 @@ def _sahneli_senaryo(g, konu, ara, bicim, bolum=None, ozetler=None) -> dict:
         if len(h2) > len(h):
             sen2, h2 = sen, h
         sen = sen2
-        kritik = [x for x in h2 if "bilinmeyen kart" in x or "kaynak kartı" in x or "sahneler yok" in x]
+        kritik = [x for x in h2 if "bilinmeyen kart" in x or "kaynak kartı" in x or "sahneler yok" in x
+                  or "yazıyla" in x]
         if kritik:   # kaynaksız iddia içeren cümleler çıkarılır (uydurma yayınlanmaz)
             sen = _kaynaksizlari_at(sen, ara)
         if senaryo_denetle(sen, ara, bicim, bolum_mu=bolum is not None) and not sen.get("sahneler"):
@@ -235,7 +240,7 @@ def _kaynaksizlari_at(sen: dict, ara: dict) -> dict:
     for s in sen.get("sahneler") or []:
         an = [c for c in s.get("anlatim") or [] if str(c.get("metin") or "").strip()
               and not any(k not in kimlikler for k in c.get("kartlar") or [])
-              and not (SAYI.search(c["metin"]) and not c.get("kartlar"))]
+              and not ((SAYI.search(c["metin"]) or YAZIYLA_YIL.search(c["metin"])) and not c.get("kartlar"))]
         if an:
             out.append(dict(s, anlatim=an))
         else:
