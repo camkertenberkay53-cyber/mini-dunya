@@ -132,3 +132,28 @@ def test_etiketler_ust_uste_binmez():
         for b in kutular[i + 1:]:
             ortak = max(0, min(a[2], b[2]) - max(a[0], b[0])) * max(0, min(a[3], b[3]) - max(a[1], b[1]))
             assert ortak < 0.15 * (a[2] - a[0]) * (a[3] - a[1])
+
+
+def test_kart_sayili_kalemde_simge_yerine_sayi():
+    from motor.anlatim import cizim as z
+    assert z.sayi_ayir("Y-DNA R1 %50") == ("%50", "Y-DNA R1")
+    assert z.sayi_ayir("Doğu Avrasya 60%") == ("60%", "Doğu Avrasya")
+    assert z.sayi_ayir("1.000.000 asker") == ("1.000.000", "asker")
+    assert z.sayi_ayir("552 yılında kuruldu") == (None, "552 yılında kuruldu")   # yıl: simge kalır
+    assert z.sayi_ayir("Demircilik") == (None, "Demircilik")
+    s = z.rozet("savas", 120, (0.7, 0.16, 0.15), (1, 1, 1), "%60")
+    assert s.get_width() > 120
+
+
+def test_video_sil_yanlis_videoyu_silmez_ve_gorevi_kuyruga_dondurur(tmp_path, monkeypatch):
+    import json
+    from motor.studyo import video_sil as v
+    from motor.studyo import youtube_yukle as yy
+    monkeypatch.setattr(yy, "erisim_jetonu", lambda istek: "t")
+    d = tmp_path / "durum.json"
+    d.write_text(json.dumps({"u-a": {"durum": "yuklendi", "url": "https://youtu.be/ABC"}, "s-b": {}}))
+    cagri = []
+    assert v.sil("XYZ", "u-a", d, istek=lambda *a, **k: cagri.append(a))["durum"] == "hata" and not cagri
+    r = v.sil("ABC", "u-a", d, istek=lambda *a, **k: cagri.append(a[:2]))
+    assert r["durum"] == "tamam" and cagri == [("DELETE", f"{yy.API}/videos?id=ABC")]
+    assert list(json.loads(d.read_text())) == ["s-b"]

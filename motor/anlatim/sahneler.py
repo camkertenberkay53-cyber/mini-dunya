@@ -1189,9 +1189,12 @@ class Kart(Sahne):
                 continue
             cx = 120 * u + hucre_w * (i % sutun + 0.5)
             cy = y0 + hucre_h * (i // sutun + 0.4)
+            sayi, etiket = z.sayi_ayir(str(o.get("etiket", "")))   # Faz-87b: sayılı kalemde simge yerine sayı
+            if o.get("deger_metni"):
+                sayi = str(o["deger_metni"])
             z.yuzey_ciz(ctx, z.rozet(o.get("ikon") or "belge", cap, z.hex_renk(o["renk"]) if o.get("renk")
-                                     else z.DEVLET_RENKLERI[i % 8]), cx, cy, 1.0, a)
-            ys = z.yazi(z.buyuk(str(o.get("etiket", ""))), int(42 * u), "kalin", (0.25, 0.15, 0.08), en_genis=int(hucre_w - 20 * u))
+                                     else z.DEVLET_RENKLERI[i % 8], metin=sayi), cx, cy, 1.0, a)
+            ys = z.yazi(z.buyuk(etiket), int(42 * u), "kalin", (0.25, 0.15, 0.08), en_genis=int(hucre_w - 20 * u))
             z.yuzey_ciz(ctx, ys, cx, cy + cap * 0.78 + 20 * u, z.kis(a))
         ctx.set_source_surface(self.vinyet, 0, 0)
         ctx.paint()
