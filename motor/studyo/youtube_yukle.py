@@ -39,8 +39,17 @@ class YuklemeHatasi(Exception):
     pass
 
 
+# Faz-80: kanalın mevcut (eski botun) secret adları YT_* — aynı OAuth istemcisi/jetonu; YOUTUBE_* yoksa onlar kullanılır
+ESKI_ADLAR = {"YOUTUBE_CLIENT_ID": "YT_CLIENT_ID", "YOUTUBE_CLIENT_SECRET": "YT_CLIENT_SECRET",
+              "YOUTUBE_REFRESH_TOKEN": "YT_REFRESH_TOKEN"}
+
+
+def kimlik(ad: str) -> str:
+    return os.environ.get(ad) or os.environ.get(ESKI_ADLAR.get(ad, ""), "") or ""
+
+
 def kimlik_var() -> bool:
-    return all(os.environ.get(k) for k in ("YOUTUBE_CLIENT_ID", "YOUTUBE_CLIENT_SECRET", "YOUTUBE_REFRESH_TOKEN"))
+    return all(kimlik(k) for k in ESKI_ADLAR)
 
 
 def yayin_acik() -> bool:
@@ -73,9 +82,9 @@ def _istek(yontem: str, url: str, token: str | None = None, json_: dict | None =
 
 def erisim_jetonu(istek=None) -> str:
     istek = istek or _istek
-    form = urllib.parse.urlencode({"client_id": os.environ["YOUTUBE_CLIENT_ID"],
-                                   "client_secret": os.environ["YOUTUBE_CLIENT_SECRET"],
-                                   "refresh_token": os.environ["YOUTUBE_REFRESH_TOKEN"],
+    form = urllib.parse.urlencode({"client_id": kimlik("YOUTUBE_CLIENT_ID"),
+                                   "client_secret": kimlik("YOUTUBE_CLIENT_SECRET"),
+                                   "refresh_token": kimlik("YOUTUBE_REFRESH_TOKEN"),
                                    "grant_type": "refresh_token"}).encode()
     d = istek("POST", JETON, veri=form, basliklar={"Content-Type": "application/x-www-form-urlencoded"})
     if not d.get("access_token"):

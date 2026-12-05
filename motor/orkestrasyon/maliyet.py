@@ -32,7 +32,10 @@ METIN_FIYAT = {
 GORSEL_FIYAT = {"gemini-3.1-flash-image": 0.101, "gemini-3.1-flash-lite-image": 0.034}
 # Ücretli ses: USD / karakter. Chirp 3 HD: $30 / 1M karakter (Google Cloud TTS fiyat sayfası). ElevenLabs abonelik
 # kredisiyle çalışır; liste fiyatı yok → muhafazakâr tahmin $0.30 / 1K karakter (MALIYET_FIYATLARI ile düzeltin).
-SES_FIYAT = {"chirp3hd": 30.0 / 1e6, "elevenlabs": 0.30 / 1e3}
+SES_FIYAT = {"chirp3hd": 30.0 / 1e6, "elevenlabs": 0.30 / 1e3,
+             # Faz-80: Gemini TTS — çıktı ses jetonu ($18/1M, 2027 fiyatı; 25 jeton/sn) ≈ Türkçe ~14 harf/sn →
+             # ~$32/1M karakter; muhafazakâr $35/1M karakter (MALIYET_FIYATLARI "ses" ile düzeltin)
+             "gemini": 35.0 / 1e6}
 # AI klip (Veo, image-to-video, 720p): USD / saniye — doğrulanmamış muhafazakâr tahmin (MALIYET_FIYATLARI "klip")
 KLIP_FIYAT_SN = 0.40
 

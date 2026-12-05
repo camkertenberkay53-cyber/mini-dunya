@@ -47,6 +47,11 @@ jobs:
         run: |
           if [ "${{ github.event_name }}" = "schedule" ] || [ "${{ github.event.inputs.gorev }}" = "otomatik" ]; then
             G=$(python3 -m kaos.due)
+            # Faz-80: kanal artık otonom tarih hattıyla (otonom_yayin.yml) yayın yapıyor. Eski botun Shorts/uzun
+            # yükleme slotları iki farklı tarz yüklenmesin diye kapalı; yeniden açmak için depo değişkeni ESKI_BOT_YAYIN=1.
+            case "$G" in sabah|oglen|aksam|gece|uzun|ingilizce)
+              if [ "${{ vars.ESKI_BOT_YAYIN || '0' }}" != "1" ]; then echo "Eski bot yayını kapalı: $G atlandı"; G=none; fi;;
+            esac
           else
             G="${{ github.event.inputs.gorev }}"
           fi

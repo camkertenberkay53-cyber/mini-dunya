@@ -1,0 +1,102 @@
+# Faz-80 — otomatik yayın kuyruğunun konu havuzu. Kuyruk yöneticisi takvimi bu listeden kendisi doldurur:
+# her yayın günü sıradaki KULLANILMAMIŞ konu alınır (yayin/durum.json'daki kimliklerden anlaşılır); aynı konu iki kez
+# yayınlanmaz. Konu eklemek/çıkarmak/sırasını değiştirmek için bu dosyayı düzenleyin. Konular araştırma sorgusu
+# olarak da kullanıldığından ansiklopedik adlar (madde başlığına yakın) tercih edilir.
+shorts:
+  - Tımar sistemi
+  - Osmanlı Mısır hazinesi
+  - Devşirme sistemi
+  - Yeniçeri Ocağı'nın kaldırılması
+  - İstanbul'un fethi
+  - Malazgirt Meydan Muharebesi
+  - Mohaç Meydan Muharebesi
+  - Preveze Deniz Muharebesi
+  - Çaldıran Savaşı
+  - Ankara Savaşı
+  - Otlukbeli Savaşı
+  - Kadeş Muharebesi
+  - Talas Muharebesi
+  - Dandanakan Muharebesi
+  - Miryokefalon Muharebesi
+  - Kösedağ Muharebesi
+  - Niğbolu Muharebesi
+  - Varna Muharebesi
+  - II. Kosova Muharebesi
+  - Mercidabık Muharebesi
+  - Ridaniye Muharebesi
+  - Viyana Kuşatması (1683)
+  - Barbaros Hayreddin Paşa
+  - Piri Reis haritası
+  - İpek Yolu
+  - Kervansaray
+  - Osmanlı posta teşkilatı (menzilhane)
+  - Lale Devri
+  - Matbaanın Osmanlı'ya gelişi
+  - Mimar Sinan
+  - Süleymaniye Camii
+  - Ayasofya
+  - Topkapı Sarayı
+  - Kapalıçarşı
+  - Göktürk Kağanlığı
+  - Orhun Yazıtları
+  - Kutadgu Bilig
+  - Divanü Lügati't-Türk
+  - Selçuklu kervan yolları
+  - Anadolu Selçuklu Devleti'nin kuruluşu
+  - Moğol İmparatorluğu
+  - Timur
+  - Babür İmparatorluğu
+  - Altın Orda
+  - Hunlar ve Attila
+  - Roma lejyonu
+  - Kartaca ve Hannibal'in Alpleri geçişi
+  - Büyük İskender'in Gaugamela zaferi
+  - Truva
+  - Göbeklitepe
+  - Çatalhöyük
+  - Hititler
+  - Urartu
+  - Lidyalılar ve ilk madeni para
+  - Persepolis
+  - Bizans'ın Grek ateşi
+  - Haçlı Seferleri
+  - Kudüs'ün Selahaddin Eyyubi tarafından alınması
+  - Endülüs Emevileri
+  - Kara Veba
+  - Venedik ticaret imparatorluğu
+  - Çanakkale Savaşları
+  - Sarıkamış Harekâtı
+  - Kut'ül Amare Kuşatması
+  - Sakarya Meydan Muharebesi
+  - Büyük Taarruz
+  - Lozan Antlaşması
+  - Harf Devrimi
+  - Soyadı Kanunu
+  - Kıbrıs'ın fethi (1571)
+uzun:
+  - Osmanlı Devleti'nin kuruluşu
+  - İstanbul'un fethi
+  - Malazgirt Meydan Muharebesi
+  - Mohaç Meydan Muharebesi
+  - Ankara Savaşı
+  - Çaldıran Savaşı
+  - Yavuz Sultan Selim'in Mısır seferi
+  - Kanuni Sultan Süleyman dönemi
+  - Preveze Deniz Muharebesi
+  - İnebahtı Deniz Muharebesi
+  - Viyana Kuşatması (1683)
+  - Göktürk Kağanlığı
+  - Büyük Selçuklu Devleti
+  - Anadolu Selçuklu Devleti
+  - Moğol İstilası ve Kösedağ
+  - Timur ve Yıldırım Bayezid
+  - Haçlı Seferleri
+  - Bizans İmparatorluğu'nun son yüzyılı
+  - Roma İmparatorluğu'nun yükselişi
+  - Büyük İskender'in seferleri
+  - Hititler
+  - Çanakkale Savaşları
+  - Kurtuluş Savaşı
+  - Sakarya Meydan Muharebesi
+  - Büyük Taarruz
+  - Lozan Antlaşması

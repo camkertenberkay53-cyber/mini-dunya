@@ -34,7 +34,7 @@ CAGRI_CIKTI_TOKEN = 6_000
 
 
 class ButceKilidiAsildi(BaseException):
-    """Eski sürümlerle uyumluluk tipi; yeni maliyet takip kodu bu istisnayı üretmez."""
+    """Faz-80: yalnız kullanıcı HAFTALIK_LIMIT_TL tanımladıysa ve ücretli çağrı limiti aşacaksa yükselir."""
     durum = DURUM
 
     def __init__(self, mesaj: str, asama: str, harcanan_tl: float, istenen_tl: float, limit_tl: float):
@@ -42,9 +42,18 @@ class ButceKilidiAsildi(BaseException):
         self.asama, self.harcanan_tl, self.istenen_tl, self.limit_tl = asama, harcanan_tl, istenen_tl, limit_tl
 
 
-def limit_tl() -> None:
-    """Eski ortam/config limitleri dikkate alınmaz; üretim sınırsızdır."""
-    return None
+LIMIT_DEGISKENI = "HAFTALIK_LIMIT_TL"
+
+
+def limit_tl() -> float | None:
+    """Faz-80: haftalık harcama limitini YALNIZ kullanıcı belirler — HAFTALIK_LIMIT_TL (GitHub: depo değişkeni).
+    Tanımsız/boş/0 → limit yok. Eski ortam/config limitleri (300 TL kilidi) dikkate alınmaz."""
+    e = (os.environ.get(LIMIT_DEGISKENI) or "").strip().replace(",", ".")
+    try:
+        v = float(e) if e else 0.0
+    except ValueError:
+        return None
+    return v if v > 0 else None
 
 
 def _yerel(an: datetime | None) -> datetime:
@@ -91,7 +100,7 @@ def _gercek(d: dict) -> float:
 def defter_oku(yol: Path | None = None, an: datetime | None = None) -> dict:
     """Güncel haftanın defteri; hafta değiştiyse sıfırdan (önceki haftanın özeti korunur)."""
     yol = yol or defter_yolu()
-    lim = None  # Eski cache içindeki 300 TL değeri de artık geçersizdir.
+    lim = limit_tl()  # Eski cache içindeki 300 TL değeri geçersizdir; yalnız kullanıcının HAFTALIK_LIMIT_TL'si
     try:
         d = json.loads(Path(yol).read_text())
     except (OSError, ValueError):
@@ -112,18 +121,21 @@ def haftalik_ozet(d: dict) -> dict:
                   "tahmini_tl": round(sum(float((k.get("bicim_tahmini_tl") or {}).get(b) or 0) for k in ks), 2),
                   "adet": sum(1 for k in ks if k.get("durum") == "tamam"),
                   "kosu": len(ks)}
-    return {"hafta": d["hafta"], "limit_tl": None, "sifirlanma": d["sifirlanma"],
+    lim = d.get("limit_tl")
+    return {"hafta": d["hafta"], "limit_tl": lim, "sifirlanma": d["sifirlanma"],
             "sifirlanma_metni": "Pazartesi 00:00 (Europe/Istanbul)",
             "haftalik_gercek_tl": round(gercek, 2), "haftalik_tahmini_tl": round(tahmini, 2),
-            "kalan_tl": None, "shorts": bic["shorts"], "uzun": bic["uzun"],
+            "kalan_tl": round(lim - gercek, 2) if lim else None, "shorts": bic["shorts"], "uzun": bic["uzun"],
             "kosu_sayisi": len(d.get("kosular") or []), "onceki_hafta": d.get("onceki_hafta")}
 
 
 def markdown(o: dict) -> str:
     sf = o["sifirlanma"][:16].replace("T", " ")
-    s = ["### Haftalık maliyet takibi (üretim limiti yok)", "",
+    lim = o.get("limit_tl")
+    s = ["### Haftalık maliyet takibi" + ("" if lim else " (üretim limiti yok)"), "",
          "| alan | değer |", "|---|---:|",
-         "| Üretim limiti | Sınırsız — haftalık kilit kaldırıldı |",
+         (f"| Haftalık limit (kullanıcı, HAFTALIK_LIMIT_TL) | {lim:.2f} TL · kalan {o.get('kalan_tl') or 0:.2f} TL |"
+          if lim else "| Üretim limiti | Sınırsız — HAFTALIK_LIMIT_TL tanımlı değil |"),
          f"| Hafta | {o['hafta']} · {o['sifirlanma_metni']} — {sf} |",
          f"| Haftalık harcama — gerçekleşen | {o['haftalik_gercek_tl']:.2f} TL |",
          f"| Haftalık harcama — tahmini | {o['haftalik_tahmini_tl']:.2f} TL |",
@@ -144,7 +156,7 @@ class Kilit:
         self._an = an                       # testte sabit zaman
         self._kilit = threading.RLock()
         self.defter = defter_oku(self.yol, self._simdi())
-        self.limit = None
+        self.limit = limit_tl()   # Faz-80: yalnız kullanıcı tanımladıysa
         self.diger_tl = _gercek(self.defter)   # bu haftanın önceki koşuları
         self.ucusta_tl = 0.0
         self.engellenen: list[dict] = []
@@ -175,8 +187,15 @@ class Kilit:
             self.kaydet()
 
     def cagri_oncesi(self, tur: str, asama: str, tahmini_tl: float) -> None:
-        """Tahmini tutarı yalnızca takip eder; haftalık harcama ne olursa olsun çağrı serbesttir."""
+        """Tahmini tutarı takip eder. Kullanıcı HAFTALIK_LIMIT_TL tanımladıysa ve çağrı limiti aşacaksa çağrı
+        YAPILMADAN durur (ButceKilidiAsildi); tanımlı değilse çağrı serbesttir."""
         with self._kilit:
+            if self.limit is not None and self.harcanan() + self.ucusta_tl + tahmini_tl > self.limit:
+                self.engellenen.append({"tur": tur, "asama": asama, "tahmini_tl": round(tahmini_tl, 4)})
+                raise ButceKilidiAsildi(
+                    f"haftalık limit {self.limit:.2f} TL (HAFTALIK_LIMIT_TL) aşılacaktı: harcanan "
+                    f"{self.harcanan():.2f} TL + bu çağrı ~{tahmini_tl:.2f} TL", asama, self.harcanan(),
+                    tahmini_tl, self.limit)
             self.ucusta_tl += tahmini_tl
 
     def serbest(self, tahmini_tl: float) -> None:

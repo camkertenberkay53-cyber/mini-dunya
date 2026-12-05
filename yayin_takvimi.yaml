@@ -7,13 +7,15 @@
 #          diller (varsayılan [tr]; isteğe bağlı en, es, ar), durum (bekliyor), gorsel_motoru (varsayılan sinematik)
 hafta_plani: {shorts: 7, uzun: 2}
 uretim_on_suresi_saat: 30      # yayından en çok bu kadar saat önce üretime alınır (zamanlanmış yayın olarak yüklenir)
-gorevler:
-  - {kimlik: s-2026-11-30-kades, konu: "Kadeş Muharebesi", mod: shorts, yayin_tarihi_saati: "2026-11-30T19:00:00+03:00", diller: [tr], durum: bekliyor}
-  - {kimlik: s-2026-12-01-malazgirt, konu: "Malazgirt Meydan Muharebesi", mod: shorts, yayin_tarihi_saati: "2026-12-01T19:00:00+03:00", diller: [tr], durum: bekliyor}
-  - {kimlik: s-2026-12-02-mohac, konu: "Mohaç Meydan Muharebesi", mod: shorts, yayin_tarihi_saati: "2026-12-02T19:00:00+03:00", diller: [tr], durum: bekliyor}
-  - {kimlik: s-2026-12-03-preveze, konu: "Preveze Deniz Muharebesi", mod: shorts, yayin_tarihi_saati: "2026-12-03T19:00:00+03:00", diller: [tr], durum: bekliyor}
-  - {kimlik: s-2026-12-04-otlukbeli, konu: "Otlukbeli Savaşı", mod: shorts, yayin_tarihi_saati: "2026-12-04T19:00:00+03:00", diller: [tr], durum: bekliyor}
-  - {kimlik: u-2026-12-05-malazgirt, konu: "Malazgirt Meydan Muharebesi", mod: uzun, yayin_tarihi_saati: "2026-12-05T20:00:00+03:00", diller: [tr], durum: bekliyor}
-  - {kimlik: s-2026-12-05-caldiran, konu: "Çaldıran Savaşı", mod: shorts, yayin_tarihi_saati: "2026-12-05T13:00:00+03:00", diller: [tr], durum: bekliyor}
-  - {kimlik: s-2026-12-06-ankara, konu: "Ankara Savaşı", mod: shorts, yayin_tarihi_saati: "2026-12-06T13:00:00+03:00", diller: [tr], durum: bekliyor}
-  - {kimlik: u-2026-12-06-mohac, konu: "Mohaç Meydan Muharebesi", mod: uzun, yayin_tarihi_saati: "2026-12-06T20:00:00+03:00", diller: [tr], durum: bekliyor}
+# Faz-80: kendini dolduran takvim. 'acik: true' olunca kuyruk yöneticisi her gün önümüzdeki günlerin görevlerini
+# konu_havuzu.yaml'dan kendisi oluşturur (her video ayrı konu; kullanılmış konu tekrar seçilmez). Aşağıdaki
+# 'gorevler' listesine elle eklenen görev, o gün ve o biçim için otomatik görevin yerine geçer.
+# Yayın saatleri kanal verisine göre: Shorts 15:00 (21:00 sonrası Shorts test havuzuna girmiyordu), uzun 20:00.
+otomatik:
+  acik: false                 # yeni formatın ilk örnekleri onaylanınca true yapılır
+  shorts_saati: "15:00"
+  uzun_saati: "20:00"
+  uzun_gunler: [3, 7]         # ISO hafta günü: 3 = çarşamba, 7 = pazar
+  ileri_gun: 2
+  gorsel_motoru: sinematik
+gorevler: []
