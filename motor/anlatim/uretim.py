@@ -252,6 +252,10 @@ def senaryo_uret(g, konu: str, ara: dict, bicim: str) -> dict:
         sen["bolumler"].append({"no": i, "ad": bol["ad"], "ilk_sahne": len(sen["sahneler"])})
         sen["sahneler"] += s["sahneler"]
         ozetler.append(f"{bol['ad']}: {bol['ozet']}")
+    for s_ in sen["sahneler"][1:]:   # Faz-85b: bölümler kendi 'kanca'sını koyabiliyor — yalnız ilk sahne kanca kalır
+        if s_.get("tur") == "kanca":
+            s_["tur"] = "gorsel"
+            s_.pop("vurgu_metni", None)
     h = senaryo_denetle(sen, ara, "uzun")
     if h:
         log("uyarı (uzun bütün): " + "; ".join(h[:5]))
