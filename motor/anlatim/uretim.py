@@ -102,7 +102,8 @@ def senaryo_istemi(konu: str, ara: dict, bicim: str, bolum: dict | None = None, 
                    "sahneleri çoğunlukta.")
         kapsam = (f"\nBÖLÜM {bolum['no']}/{bolum['toplam']}: {bolum['ad']} — {bolum['ozet']}\n"
                   f"Önceki bölümler (tekrar etme): {'; '.join(taslak or []) or '-'}\n")
-    return f"""Sen Türkçe bir tarih anlatımı kanalının (MİNİ DÜNYA) yazar-yönetmenisin. Konu: {konu}.
+    from motor.anlatim.cizim import kanal
+    return f"""Sen Türkçe bir tarih anlatımı kanalının ({kanal()["ad"]}) yazar-yönetmenisin. Konu: {konu}.
 Hedef: hareketli haritalar, simgeler ve dönem resimleriyle anlatılan, akıcı, merak uyandıran, DOĞRU bir anlatım.
 {uzunluk}{kapsam}
 KURALLAR:

@@ -1,0 +1,42 @@
+# Faz-82 — kanal metinleri. kanal_hazirla.yml bunları YouTube API ile uygular (açıklama, anahtar kelimeler, ülke, dil,
+# banner, filigran). Kanal ADI ve PROFİL RESMİ API ile değiştirilemez: YouTube Studio → Özelleştirme'den elle.
+ad: Tarih Rotası
+tutamac_onerisi: "@TarihRotasi"
+ulke: TR
+dil: tr
+aciklama: |-
+  Tarih Rotası'na hoş geldin! 🗺️
+
+  Tarihi ezberletmiyoruz, haritada gösteriyoruz. Orduların yürüdüğü yolları, sınırların nasıl değiştiğini,
+  imparatorlukların nasıl yükselip çöktüğünü hareketli haritalar, dönem resimleri ve sade bir anlatımla izle.
+
+  📅 Her gün 1 Shorts — tek bir olay, tek bir dakika.
+  🎬 Her hafta uzun belgesel — bir dönemi baştan sona.
+
+  Konularımız: Osmanlı tarihi, Selçuklular, Türk-İslam devletleri, büyük savaşlar ve seferler, antik imparatorluklar
+  ve dünya tarihini değiştiren dönüm noktaları.
+
+  Her videonun bilgileri kaynaklara dayanır; tartışmalı konularda bunu açıkça belirtiriz. Haritalardaki tarihî sınırlar
+  yaklaşıktır. Görsellerin bir kısmı yapay zekâ ile üretilmiş temsilî dönem sahneleridir.
+
+  🔔 Abone ol, yeni rotaları kaçırma. Hangi savaşı, hangi seferi görmek istersin? Yorumlara yaz!
+anahtar_kelimeler:
+  - tarih
+  - Tarih Rotası
+  - haritalı tarih
+  - Osmanlı tarihi
+  - Osmanlı İmparatorluğu
+  - Selçuklu
+  - Türk tarihi
+  - savaşlar
+  - meydan muharebesi
+  - tarih belgeseli
+  - harita animasyonu
+  - imparatorluklar
+  - dünya tarihi
+  - tarih shorts
+oynatma_listeleri:
+  - {ad: "Tek Dakikada Tarih (Shorts)", aciklama: "Her gün bir olay, bir dakikada, haritayla."}
+  - {ad: "Uzun Belgeseller", aciklama: "Bir dönemi baştan sona anlatan haftalık belgeseller."}
+  - {ad: "Büyük Savaşlar", aciklama: "Tarihin yönünü değiştiren meydan muharebeleri."}
+  - {ad: "Osmanlı Tarihi", aciklama: "Kuruluştan dağılmaya Osmanlı İmparatorluğu."}

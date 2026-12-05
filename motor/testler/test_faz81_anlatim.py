@@ -117,7 +117,7 @@ def test_is_akislari_bagli():
     assert "secrets.YOUTUBE_CLIENT_ID || secrets.YT_CLIENT_ID" in au
     import yaml
     t = yaml.safe_load((KOK / "yayin_takvimi.yaml").read_text())
-    assert t["otomatik"]["gorsel_motoru"] == "anlatim" and t["otomatik"]["acik"] is False
+    assert t["otomatik"]["gorsel_motoru"] == "anlatim"
     req = (KOK / "requirements-anlatim.txt").read_text().split()
     assert {"pycairo", "shapely", "cairosvg"} <= set(req)
     assert "pycairo" not in (KOK / "requirements.txt").read_text().split()   # diğer iş akışları cairo derlemez

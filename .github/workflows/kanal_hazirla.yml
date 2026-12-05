@@ -1,0 +1,37 @@
+# Faz-82 — kanal kurulumu: açıklama, anahtar kelimeler, ülke/dil, banner, filigran, oynatma listeleri (kanal/kanal.yaml).
+# Kanal adı ve profil resmi YouTube API ile değiştirilemez; rapor 'elle_yapilacak' listesinde gösterir.
+name: Kanalı hazırla
+
+on:
+  workflow_dispatch:
+    inputs:
+      kuru:
+        description: "Yalnız oku (değiştirme): kanal adı/kimliği doğrulaması"
+        type: boolean
+        default: false
+  push:
+    branches: [main]
+    paths: ["kanal/**"]
+
+permissions:
+  contents: read
+
+jobs:
+  hazirla:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.13"}
+      - run: pip install pyyaml
+      - name: Kanalı hazırla
+        env:
+          YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID || secrets.YT_CLIENT_ID }}
+          YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET || secrets.YT_CLIENT_SECRET }}
+          YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN || secrets.YT_REFRESH_TOKEN }}
+        run: python3 -u -m motor.studyo.kanal_hazirla ${{ inputs.kuru && '--kuru' || '' }}
+      - name: Özet
+        if: always()
+        run: |
+          { echo '### Kanal kurulumu'; echo '```json'; cat kanal_hazirla.json 2>/dev/null || echo '{"durum": "rapor yok"}'; echo '```'; } >> "$GITHUB_STEP_SUMMARY"

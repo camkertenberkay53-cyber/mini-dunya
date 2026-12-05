@@ -91,6 +91,17 @@ def pil_yuzey(img: Image.Image) -> cairo.ImageSurface:
     return cairo.ImageSurface.create_for_data(bytearray(buf.tobytes()), cairo.FORMAT_ARGB32, w, h, stride)
 
 
+def kanal() -> dict:
+    """config.yaml 'kanal' bölümü (ad, slogan, takvim_metni, aciklama_altbilgi). Faz-82."""
+    import yaml
+    try:
+        k = yaml.safe_load((Path(__file__).resolve().parents[2] / "config.yaml").read_text()).get("kanal") or {}
+    except (OSError, ValueError):
+        k = {}
+    return {"ad": k.get("ad") or "TARİH ROTASI", "slogan": k.get("slogan") or "", "takvim_metni": k.get("takvim_metni") or "",
+            "aciklama_altbilgi": k.get("aciklama_altbilgi") or ""}
+
+
 def buyuk(metin: str) -> str:
     """Türkçe büyük harf: i → İ, ı → I (str.upper() 'i'yi 'I' yapar)."""
     return str(metin).replace("i", "İ").replace("ı", "I").upper()
