@@ -96,6 +96,38 @@ def havuz_oku(yol: Path | None) -> dict:
     return (yaml.safe_load(p.read_text(encoding="utf-8")) or {}) if p.exists() else {}
 
 
+def konular(havuz: dict, mod: str) -> list[tuple[str | None, str]]:
+    """Havuzdaki (tema, konu) çiftleri, dosyadaki sırayla. Faz-83: tema sözlüğü; eski düz liste de desteklenir."""
+    v = havuz.get(mod) or []
+    if isinstance(v, dict):
+        return [(k, x) for k, xs in v.items() for x in xs or []]
+    return [(None, x) for x in v]
+
+
+def aday_sirasi(havuz: dict, mod: str, tarih) -> list[tuple[str | None, str]]:
+    """O günün teması önce (haftalik_tema), sonra diğer temalar sırayla (tema boşalırsa yayın aksamaz)."""
+    tema = ((havuz.get("haftalik_tema") or {}).get(mod) or {}).get(tarih.isoweekday())
+    hepsi = konular(havuz, mod)
+    return [c for c in hepsi if c[0] == tema] + [c for c in hepsi if c[0] != tema]
+
+
+def kategori(havuz: dict, mod: str, konu_ya_da_slug: str) -> str | None:
+    s = _slug(konu_ya_da_slug)
+    return next((k for k, x in konular(havuz, mod) if _slug(x) == s), None)
+
+
+def havuz_durumu(havuz: dict, durum: dict) -> dict:
+    """Tema başına kalan (kullanılmamış) konu sayısı — azalınca uyarı için."""
+    kullanilan = {k[13:] for k in durum if k[:2] in ("s-", "u-") and len(k) > 13}
+    out = {}
+    for mod in MODLAR:
+        for k, x in konular(havuz, mod):
+            out.setdefault(f"{mod}/{k}", 0)
+            if _slug(x) not in kullanilan:
+                out[f"{mod}/{k}"] += 1
+    return out
+
+
 def otomatik_gorevler(t: dict, durum: dict, havuz: dict, simdi: datetime) -> list[dict]:
     """takvim.otomatik.acik ise önümüzdeki günlerin Shorts/uzun görevlerini konu havuzundan üretir. Kimlik
     '<s|u>-<tarih>-<konu-slug>': bir slot bir kez kullanıldıysa (durum.json'da) konusu ondan okunur; konu kimliklerden
@@ -124,9 +156,11 @@ def otomatik_gorevler(t: dict, durum: dict, havuz: dict, simdi: datetime) -> lis
             mevcut = next((k for k in durum if k.startswith(on)), None)
             if mevcut:
                 slug = mevcut[len(on):]
-                konu = next((x for x in havuz.get(mod) or [] if _slug(x) == slug), durum[mevcut].get("konu") or slug)
+                konu = next((x for _, x in konular(havuz, mod) if _slug(x) == slug), durum[mevcut].get("konu") or slug)
             else:
-                konu = next((x for x in havuz.get(mod) or [] if _slug(x) not in kullanilan[mod]), None)
+                # Faz-83: bir konu Shorts'ta ya da uzunda kullanıldıysa diğerinde de tekrar edilmez (art arda aynı konu yok)
+                hepsi = set().union(*kullanilan.values())
+                konu = next((x for _, x in aday_sirasi(havuz, mod, tarih) if _slug(x) not in hepsi), None)
                 if konu is None:
                     continue
                 slug = _slug(konu)
@@ -134,7 +168,8 @@ def otomatik_gorevler(t: dict, durum: dict, havuz: dict, simdi: datetime) -> lis
             saat = o.get(f"{mod}_saati", "15:00" if mod == "shorts" else "20:00")
             out.append({"kimlik": on + slug, "konu": konu, "mod": mod, "diller": ["tr"], "durum": "bekliyor",
                         "yayin_tarihi_saati": f"{tarih.isoformat()}T{saat}:00+03:00",
-                        "gorsel_motoru": o.get("gorsel_motoru", "sinematik"), "otomatik": True})
+                        "gorsel_motoru": o.get("gorsel_motoru", "sinematik"), "otomatik": True,
+                        "kategori": kategori(havuz, mod, konu)})
     return out
 
 

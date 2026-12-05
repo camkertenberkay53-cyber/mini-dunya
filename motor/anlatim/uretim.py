@@ -379,6 +379,21 @@ def gorselleri_uret(sen: dict, konu: str, cikti: Path, en_cok: int, uretici=None
 
 # ====================================================================== ses, altyazı, kurgu
 
+def kalite_kapisi(rapor: dict, sen: dict) -> list[str]:
+    """Faz-83: yayın öncesi kalite kapısı. Hata varsa video YÜKLENMEZ; görev 'hata' olur ve sonraki turda yeniden
+    denenir (EN_COK_DENEME). Düzen payları yalnız uyarıdır (rapor['duzen'])."""
+    h = []
+    if "piper" in (rapor.get("ses_motoru") or []):
+        h.append("seslendirme düşük kaliteli yedeğe (Piper) düştü")
+    kanca = next((x for x in sen["sahneler"] if x.get("tur") == "kanca"), None)
+    if kanca is not None and not kanca.get("dosya"):
+        h.append("kanca resmi üretilemedi")
+    r = rapor.get("resim") or {}
+    if r.get("planli") and r.get("uretilen", 0) < 0.5 * r["planli"]:
+        h.append(f"resimlerin çoğu üretilemedi ({r.get('uretilen')}/{r['planli']})")
+    return h
+
+
 def cumleler(sen: dict) -> list[dict]:
     out = []
     for i, s in enumerate(sen["sahneler"]):
@@ -520,13 +535,16 @@ def uret(konu: str, bicim: str, kimlik: str, is_kok: Path, cikti: Path, g=None, 
             anahtar = os.environ.get("GEMINI_API_KEY")
             if not anahtar:
                 raise AnlatimHatasi("anahtar", "GEMINI_API_KEY yok")
-            g = ou.gemini(anahtar, 900.0)
+            g = ou.gemini(anahtar, 900.0 if bicim == "shorts" else 3000.0)   # uzun: 8+ bölüm çağrısı
         sen = senaryo_uret(g, konu, ara, bicim)
         sen["_dikey"] = h > w
         (is_ / "anlatim_senaryo.json").write_text(json.dumps(sen, ensure_ascii=False, indent=1))
     # 3) sahne doğrulama + 4) görseller
     rapor["atilan_ogeler"] = sahneleri_dogrula(sen, w, h)
+    planli_resim = sum(1 for s in sen["sahneler"] if s.get("tur") in GORSEL_TURLERI)
     rapor["notlar"] += gorselleri_uret(sen, konu, is_, b["ai_gorsel"], ekonomik=EKONOMIK_MODEL[bicim])
+    uretilen_resim = sum(1 for s in sen["sahneler"] if s.get("tur") in GORSEL_TURLERI and s.get("dosya"))
+    rapor["resim"] = {"planli": planli_resim, "uretilen": uretilen_resim}
     rapor["duzen"] = {k: round(v, 2) for k, v in duzen_paylari(sen["sahneler"]).items()}
     # 5) seslendirme
     cs = cumleler(sen)
@@ -567,7 +585,9 @@ def uret(konu: str, bicim: str, kimlik: str, is_kok: Path, cikti: Path, g=None, 
             bas.setdefault(c["sahne"], c["bas"])
         bolumler = [{"baslik": bl["ad"], "bas_sn": round(bas.get(bl["ilk_sahne"], 0.0) if i else 0.0, 1)}
                     for i, bl in enumerate(sen["bolumler"])]
-    gecti = mp4.exists() and mp4.stat().st_size > 100_000 and lo * 0.6 <= toplam <= hi * 1.4
+    rapor["kalite_hatalari"] = kalite_kapisi(rapor, sen)
+    gecti = (mp4.exists() and mp4.stat().st_size > 100_000 and lo * 0.6 <= toplam <= hi * 1.4
+             and not rapor["kalite_hatalari"])
     rapor.update(gecti=gecti, mp4={"yol": str(mp4), "boyut": mp4.stat().st_size if mp4.exists() else 0},
                  bolumler=bolumler, sure_toplam_sn=round(time.time() - t0, 1))
     (Path(cikti) / f"otonom_kurgu_{kimlik}.json").write_text(json.dumps(rapor, ensure_ascii=False, indent=1))

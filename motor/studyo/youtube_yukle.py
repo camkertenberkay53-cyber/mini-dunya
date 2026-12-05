@@ -190,6 +190,30 @@ def video_yukle(istek, token: str, video: Path, govde: dict, deneme: int = 3, uy
     raise YuklemeHatasi(f"video yüklenemedi: {son}")
 
 
+def listelere_ekle(video_id: str, adlar: list[str], istek=None) -> dict:
+    """Faz-83: videoyu adı verilen oynatma listelerine ekler (listeler kanal_hazirla ile açılır; yoksa atlanır)."""
+    istek = istek or _istek
+    token = erisim_jetonu(istek)
+    d = istek("GET", f"{API}/playlists?part=snippet&mine=true&maxResults=50", token)
+    kimlikler = {o["snippet"]["title"]: o["id"] for o in (d or {}).get("items") or []}
+    out = {}
+    for ad in adlar:
+        if ad not in kimlikler:
+            out[ad] = "liste yok"
+            continue
+        try:
+            var = istek("GET", f"{API}/playlistItems?part=id&playlistId={kimlikler[ad]}&videoId={video_id}", token)
+            if (var or {}).get("items"):   # zaten listede (tekrar çalıştırmada çift eklenmez)
+                out[ad] = "zaten var"
+                continue
+            istek("POST", f"{API}/playlistItems?part=snippet", token, json_={"snippet": {
+                "playlistId": kimlikler[ad], "resourceId": {"kind": "youtube#video", "videoId": video_id}}})
+            out[ad] = "eklendi"
+        except YuklemeHatasi as e:
+            out[ad] = f"hata: {str(e)[:120]}"
+    return out
+
+
 def _altbilgi() -> str:
     """Faz-82: config.yaml kanal.aciklama_altbilgi (abone çağrısı + kanal tanımı); yoksa boş."""
     try:

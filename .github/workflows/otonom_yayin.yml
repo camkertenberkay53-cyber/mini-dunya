@@ -27,6 +27,7 @@ on:
 permissions:
   contents: write
   actions: write
+  issues: write
 
 concurrency:
   group: yayin-durumu
@@ -46,6 +47,17 @@ jobs:
           mkdir -p yayin
           git fetch -q origin yayin-durumu 2>/dev/null && git show origin/yayin-durumu:yayin/durum.json > yayin/durum.json 2>/dev/null || echo '{}' > yayin/durum.json
           git show origin/yayin-durumu:yayin/kanal_performans_ozeti.json > yayin/kanal_performans_ozeti.json 2>/dev/null || true
+      - name: Sağlık denetimi (Faz-83; günde bir kez 09:23 TR ya da elle — aksama varsa Issue açar/yorumlar)
+        continue-on-error: true
+        env: {GH_TOKEN: "${{ github.token }}"}
+        run: |
+          python3 -m motor.studyo.saglik --cikti saglik.md | tee -a "$GITHUB_STEP_SUMMARY"
+          saat=$(date -u +%H)
+          if [ -s saglik.md ] && { [ "$saat" = "06" ] || [ "${{ github.event_name }}" = "workflow_dispatch" ]; }; then
+            no=$(gh issue list --state open --search "Yayın uyarısı in:title" --json number -q '.[0].number')
+            if [ -n "$no" ]; then gh issue comment "$no" --body-file saglik.md
+            else gh issue create --title "Yayın uyarısı — Tarih Sahnesi" --body-file saglik.md; fi
+          fi
       - name: Takvim denetimi
         run: python3 -m motor.studyo.kuyruk_yoneticisi denetle | tee -a "$GITHUB_STEP_SUMMARY"
       - name: Kanal performans özeti (Pazartesi ya da elle)
