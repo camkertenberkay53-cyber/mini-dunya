@@ -514,8 +514,9 @@ def kalite_kapisi(rapor: dict, sen: dict) -> list[str]:
     """Faz-83: yayın öncesi kalite kapısı. Hata varsa video YÜKLENMEZ; görev 'hata' olur ve sonraki turda yeniden
     denenir (EN_COK_DENEME). Düzen payları yalnız uyarıdır (rapor['duzen'])."""
     h = []
-    if "piper" in (rapor.get("ses_motoru") or []):
-        h.append("seslendirme düşük kaliteli yedeğe (Piper) düştü")
+    yedek = [m for m in (rapor.get("ses_motoru") or []) if m != "gemini"]
+    if yedek:   # Faz-87a: Edge de yedek sayılır (Göktürk uzun videosu Edge sesiyle 'geçti' sayılmıştı)
+        h.append(f"seslendirme düşük kaliteli yedeğe ({', '.join(yedek)}) düştü")
     kanca = next((x for x in sen["sahneler"] if x.get("tur") == "kanca"), None)
     if kanca is not None and not kanca.get("dosya"):
         h.append("kanca resmi üretilemedi")
@@ -733,8 +734,10 @@ def uret(konu: str, bicim: str, kimlik: str, is_kok: Path, cikti: Path, g=None, 
             from motor.anlatim import seslendir
             sureler = seslendir.seslendir(girdi, is_)
             rapor["ses_modeli"] = next(iter(sureler.values())).get("model")
-        except Exception as e:   # noqa: BLE001 — cümle cümle yedek yola düşülür (raporlanır)
-            rapor["notlar"].append(f"parçalı seslendirme olmadı, cümle cümle yedek: {str(e)[:160]}")
+        except Exception as e:   # noqa: BLE001
+            # Faz-87a: Edge/Piper ya da cümle cümle (her cümlede farklı ton) yedeğe DÜŞÜLMEZ — kötü sesli video
+            # yayınlanmaz; iş hata verir, görev sonraki turda yeniden denenir.
+            raise AnlatimHatasi("seslendirme", f"Gemini seslendirme tamamlanamadı: {str(e)[:200]}") from None
     if sureler is None:
         sureler = (olc_fn or seslendirme.olc)(girdi)
     motorlar = {v["motor"] for v in sureler.values()}

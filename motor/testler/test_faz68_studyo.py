@@ -546,6 +546,9 @@ def test_meta_gemini_dogrulamasi_ve_bolum_kurallari():
     assert yt.meta_uret(G("bozuk"), "M", "shorts", None)["baslik"] == "M #Shorts"
     assert yt.bolumler_metni([{"baslik": "a", "bas": 0}, {"baslik": "b", "bas": 30}]) == ""           # < 3 bölüm
     assert yt.bolumler_metni([{"baslik": "a", "bas": 0}, {"baslik": "b", "bas": 5}, {"baslik": "c", "bas": 40}]) == ""
+    # Faz-87a: anlatım hattı bölüm başını "bas_sn" adıyla yazar
+    assert yt.bolumler_metni([{"baslik": "a", "bas_sn": 0}, {"baslik": "b", "bas_sn": 65.2},
+                              {"baslik": "c", "bas_sn": 190}]) == "00:00 Giriş\n01:05 b\n03:10 c"
     with pytest.raises(yt.YuklemeHatasi, match="saat dilimi"):
         yt.gizlilik("2026-12-05T20:00:00")
 
