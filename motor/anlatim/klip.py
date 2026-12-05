@@ -2,13 +2,12 @@
 
 Sağlayıcılar (Faz-84): FAL_KEY varsa fal.ai kuyruğunda MiniMax Hailuo 02 (en ucuz; 512P ~0,017 $/sn, 768P ~0,045 $/sn),
 yoksa mevcut GEMINI_API_KEY ile Gemini Omni 1.1 Flash (Interactions API; 360p ~0,034 $/sn, 720p ~0,10 $/sn).
-Kalite: kanca klibi 'iyi' (768P / 720p), diğerleri 'ekonomik' (512P / 360p); depo değişkeni KLIP_KALITE=iyi hepsini iyi
-yapar.
+Kalite: varsayılan hepsi 'ekonomik' (512P / 360p); depo değişkeni KLIP_KALITE=iyi hepsini, =kanca yalnız kancayı iyi yapar.
 Anahtar yoksa ya da çağrı başarısız olursa sahne hareketli resim (Ken Burns) olarak kalır ve rapora yazılır —
 uydurma klip yok, yayın aksamaz.
 
 Maliyeti düşürmek için klip ekranda AGIR_CEKIM kat yavaş oynatılır (ffmpeg minterpolate; sinematik ağır çekim).
-Bütçe: biçim başına üretilecek toplam klip saniyesi (KLIP_SN) — Shorts ~24 sn, uzun ~138 sn (ekranda ~3,5 dk).
+Bütçe: biçim başına üretilecek toplam klip saniyesi (KLIP_SN) — Shorts ~18 sn (3 klip), uzun ~138 sn (ekranda ~3,5 dk).
 """
 from __future__ import annotations
 
@@ -32,7 +31,7 @@ FIYAT = {("fal", "iyi"): 0.045, ("fal", "ekonomik"): 0.017, ("gemini", "iyi"): 0
 COZUNURLUK = {("fal", "iyi"): "768P", ("fal", "ekonomik"): "512P", ("gemini", "iyi"): "720p", ("gemini", "ekonomik"): "360p"}
 SN_FIYAT_USD = FIYAT[("fal", "iyi")]
 AGIR_CEKIM = 1.5
-KLIP_SN = {"shorts": 24, "uzun": 138}   # üretilen sn (ağır çekimle ekranda ~1,5 katı)
+KLIP_SN = {"shorts": 18, "uzun": 138}   # üretilen sn (ağır çekimle ekranda ~1,5 katı)
 HAREKET_STILI = ("slow cinematic camera movement, natural subtle motion of people, cloth and smoke, "
                  "historically accurate, no text, no morphing, no sudden cuts")
 
@@ -194,7 +193,9 @@ def klipleri_uret(sen: dict, bicim: str, is_: Path, w: int, h: int, anahtar: str
         return ["video klip yok: FAL_KEY / GEMINI_API_KEY tanımlı değil (sahneler hareketli resim olarak kaldı)"]
     sg_ad, anahtar = sg
     uret_fn = uret_fn or uret
-    hep_iyi = os.environ.get("KLIP_KALITE", "").strip().lower() == "iyi"
+    # Faz-84b: varsayılan hepsi ekonomik (fal 512P denemesi yeterince iyi); KLIP_KALITE=iyi → hepsi iyi,
+    # KLIP_KALITE=kanca → yalnız kanca iyi
+    secim = os.environ.get("KLIP_KALITE", "").strip().lower()
     oran = "9:16" if h > w else "16:9"
     adaylar = [s for s in sen["sahneler"] if s.get("tur") in ("kanca", "gorsel") and s.get("dosya")]
     adaylar.sort(key=lambda s: (0 if s["tur"] == "kanca" else 1 if s.get("hareket") else 2))
@@ -207,7 +208,7 @@ def klipleri_uret(sen: dict, bicim: str, is_: Path, w: int, h: int, anahtar: str
         ham = is_ / f"klip_ham_{i:03d}.mp4"
         if not ham.exists():
             uret_fn(Path(s["dosya"]), s.get("hareket_istemi") or s.get("gorsel_istemi") or "cinematic historical scene",
-                    ham, anahtar, kalite="iyi" if (hep_iyi or s["tur"] == "kanca") else "ekonomik",
+                    ham, anahtar, kalite="iyi" if (secim == "iyi" or (secim == "kanca" and s["tur"] == "kanca")) else "ekonomik",
                     saglayici_ad=sg_ad, oran=oran)
         return ham
 
