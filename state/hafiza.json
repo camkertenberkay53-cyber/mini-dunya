@@ -729,6 +729,9 @@
   ],
   "2026-12-04": [
    "fikir"
+  ],
+  "2026-12-05": [
+   "fikir"
   ]
  },
  "en_bolumler": [
@@ -884,79 +887,9 @@
  "oynatma_en": {
   "Mini World · Season 1": "PLIvGBQws7jrw"
  },
- "_gun": 2,
+ "_gun": 3,
  "fikir_havuzu": {
   "tr": {
-   "2026-12-03": {
-    "sabah": {
-     "slot": "sabah",
-     "ad": "Koli Dağının Zirvesi",
-     "ana_karakter": "bulut",
-     "mekan": "zemin",
-     "nesne": "kibrit kutusu",
-     "tehlike": "büyük bir titreşim",
-     "mekanizma": "yeni icat",
-     "ilk_saniye": "Zemindeki devasa karton kolinin gölgesi altında gerilen bir paket lastiğinin tiz vınlaması.",
-     "problem": "Harita arşivinin durduğu kibrit kutusu zemindeki en yüksek koliye kaldırılmıştır ve Bulut yükseklikten ürkmektedir.",
-     "surpriz": "Kolinin kenarında asılı kalan bir kablo, tırmanma ipi yerine elastik bir yay gibi geri teper.",
-     "cozum": "Bulut ataş ve lastik banttan kancalı bir makara sistemi kurarak korkusunu bastırıp kendini yukarı çeker.",
-     "final": "Kibrit kutusuna ulaşır ve içindeki eski harita parçalarını aşağı sarkıttığı sepetle güvenle indirir.",
-     "final_turu": "tatmin",
-     "yenilik_puani": 8,
-     "izlenme_potansiyeli": 9
-    },
-    "oglen": {
-     "slot": "oglen",
-     "ad": "İğne Bando Takımı",
-     "ana_karakter": "pire",
-     "mekan": "lonca",
-     "nesne": "çay kaşığı",
-     "tehlike": "büyük bir titreşim",
-     "mekanizma": "hata",
-     "ilk_saniye": "Çay kaşığının ters yüzüne vuran bir kürdanın çıkardığı neşeli çınlama sesi.",
-     "problem": "Pire kutlama marşını çalmak için çay kaşığına çok sert vurunca kaşık fırlayıp pasta kırıntısını ezer.",
-     "surpriz": "Ezilen kırıntı masadaki boşlukları doldurup pürüzsüz bir dans pistine dönüşür.",
-     "cozum": "Pire kaşığı bir gong gibi sabitleyip ritmi daha yavaş ve ölçülü vurmayı başarır.",
-     "final": "Tüm lonca üyeleri kaşığın çınlaması eşliğinde kırıntı pistinde dans eder.",
-     "final_turu": "komik",
-     "yenilik_puani": 9,
-     "izlenme_potansiyeli": 9
-    },
-    "aksam": {
-     "slot": "aksam",
-     "ad": "Büyük Mühür",
-     "ana_karakter": "nil",
-     "mekan": "lonca",
-     "nesne": "su damlası",
-     "tehlike": "ışığın kapanması",
-     "mekanizma": "keşif",
-     "ilk_saniye": "Pusula Taşı'nın üzerine düşen tek bir berrak su damlasının mercek etkisi yapması.",
-     "problem": "Pusula Taşı'nın üzerindeki eski semboller çıplak gözle okunamayacak kadar küçüktür.",
-     "surpriz": "Su damlası alttaki yazıları devasa boyutlarda büyüterek netleştirir.",
-     "cozum": "Nil damlanın ardından odaklanarak gizli yön haritasını okur ve iğnenin yönünü doğrular.",
-     "final": "İğne dış bahçedeki çimleri gösterir; evin tek dünya olmadığı kesinleşir.",
-     "final_turu": "sasirtici",
-     "yenilik_puani": 9,
-     "izlenme_potansiyeli": 9
-    },
-    "gece": {
-     "slot": "gece",
-     "ad": "Zeytin Çekirdeği Mührü",
-     "ana_karakter": "tuna",
-     "mekan": "lonca",
-     "nesne": "zeytin",
-     "tehlike": "kaygan yüzey",
-     "mekanizma": "takım çalışması",
-     "ilk_saniye": "Zeytin çekirdeğinin üzerine kazınmış lonca armasının yakın plan görünümü.",
-     "problem": "Haritayı resmi olarak onaylayacak mühür mürekkebi tükenmiştir.",
-     "surpriz": "Zeytinin kendi doğal yağı ve meyve suyu koyu mor harika bir damga mürekkebi sağlar.",
-     "cozum": "Tuna çekirdeği zeytin suyuna batırıp haritanın altına 'Mutfak Keşfi Tamamlandı' mührünü basar.",
-     "final": "Tüm lonca alkışlar eşliğinde mührün kuruyuşunu izler, görevin gururu paylaşılır.",
-     "final_turu": "tatmin",
-     "yenilik_puani": 9,
-     "izlenme_potansiyeli": 9
-    }
-   },
    "2026-12-04": {
     "sabah": {
      "slot": "sabah",
@@ -1095,6 +1028,76 @@
      "final_turu": "komik",
      "yenilik_puani": 8,
      "izlenme_potansiyeli": 8
+    }
+   },
+   "2026-12-06": {
+    "sabah": {
+     "slot": "sabah",
+     "ad": "Kanyon Zıplayışı",
+     "ana_karakter": "pire",
+     "mekan": "zemin",
+     "nesne": "lastik bant",
+     "tehlike": "büyük bir titreşim",
+     "mekanizma": "hata",
+     "ilk_saniye": "Gerilen lastik bandın 'fiyuu' sesiyle boşalıp kadife minder yüzeyine sertçe çarpması.",
+     "problem": "Pire, minderler arasındaki uçurumu keşfetmek için lastik bantla sapan yapar ama minderlerin arasına sıkışır.",
+     "surpriz": "Sıkıştığı karanlık yarığın içinde dev bir kayıp madeni para dik durmaktadır.",
+     "cozum": "Tuna'ya işaret vermek için madeni paraya ayağıyla ritmik darbeler vurarak yankı oluşturur.",
+     "final": "Ekip sesin geldiği minder yarığının başında toplanıp kurtarma planı kurmaya başlar.",
+     "final_turu": "merak",
+     "yenilik_puani": 9,
+     "izlenme_potansiyeli": 9
+    },
+    "oglen": {
+     "slot": "oglen",
+     "ad": "Püskül Halatı Operasyonu",
+     "ana_karakter": "tuna",
+     "mekan": "zemin",
+     "nesne": "kablo",
+     "tehlike": "büyük bir titreşim",
+     "mekanizma": "kurtarma",
+     "ilk_saniye": "Minder püskülünün iplik iplik ayrılarak aşağı doğru bir merdiven gibi sarkıtılması.",
+     "problem": "Tuna ve Benek minder püskülünü aşağı uzatır fakat Pire'ye yaklaşan toz bulutları hapşırtıp halatı bırakmasına yol açar.",
+     "surpriz": "Benek'in sırtındaki kırmızı kabukların statik elektrikle tozları bir mıknatıs gibi çekmesi.",
+     "cozum": "Tuna kabloyu Benek'in kabuğuna dolayıp tozu savuran mini bir statik kalkan oluşturur.",
+     "final": "Pire püsküle tutunur, ancak yukarı çekilirken püskül dikişten sökülmeye başlar.",
+     "final_turu": "merak",
+     "yenilik_puani": 9,
+     "izlenme_potansiyeli": 9
+    },
+    "aksam": {
+     "slot": "aksam",
+     "ad": "Kaldıraçlı Fırlatma",
+     "ana_karakter": "bulut",
+     "mekan": "zemin",
+     "nesne": "düğme",
+     "tehlike": "büyük bir titreşim",
+     "mekanizma": "yeni icat",
+     "ilk_saniye": "Bulut'un dev bir sedef düğmeyi bir kurşun kalem desteğine oturtup çekiçle vurması.",
+     "problem": "Minderler çok ağır olduğu için Tuna'nın gücü Pire'yi çekmeye yetmez.",
+     "surpriz": "Düğme kaldıracının yaylanma kuvveti minderleri 3 santim aralar.",
+     "cozum": "Bulut kaldıracın ucuna ağırlık olarak bozuk para koyup dikişi gerginleştirir.",
+     "final": "Pire aralıktan roket gibi dışarı fırlar, kucağında eski gizemli bir kumaş parçası vardır.",
+     "final_turu": "sasirtici",
+     "yenilik_puani": 9,
+     "izlenme_potansiyeli": 9
+    },
+    "gece": {
+     "slot": "gece",
+     "ad": "Günün Soruları ve Gizemli Desen",
+     "ana_karakter": "nil",
+     "mekan": "lonca",
+     "nesne": "kürdan",
+     "tehlike": "beklenmedik sıcaklık",
+     "mekanizma": "keşif",
+     "ilk_saniye": "Kürdan ucunun mürekkebe batırılıp parşömen kâğıdına 'cızz' diye dokunması.",
+     "problem": "Pire'nin kanyondan getirdiği kumaştaki sembol lamba ısısıyla silinmeye başlar.",
+     "surpriz": "Kumaş soğudukça liflerinin arasına gizlenmiş eski bir oda krokisi belirmesi.",
+     "cozum": "Nil kumaşı gölgeye çekip kürdanla desenin hatlarını hızla lonca defterine kopyalar.",
+     "final": "Defterdeki kroki, evin keşfedilmemiş devasa bir salonuna işaret etmektedir.",
+     "final_turu": "merak",
+     "yenilik_puani": 9,
+     "izlenme_potansiyeli": 9
     }
    }
   },
