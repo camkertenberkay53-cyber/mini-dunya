@@ -98,7 +98,7 @@ def kanal() -> dict:
         k = yaml.safe_load((Path(__file__).resolve().parents[2] / "config.yaml").read_text()).get("kanal") or {}
     except (OSError, ValueError):
         k = {}
-    return {"ad": k.get("ad") or "TARİH ROTASI", "slogan": k.get("slogan") or "", "takvim_metni": k.get("takvim_metni") or "",
+    return {"ad": k.get("ad") or "TARİH SAHNESİ", "slogan": k.get("slogan") or "", "takvim_metni": k.get("takvim_metni") or "",
             "aciklama_altbilgi": k.get("aciklama_altbilgi") or ""}
 
 

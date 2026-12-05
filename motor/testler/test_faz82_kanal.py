@@ -13,13 +13,13 @@ from motor.studyo import kanal_hazirla as kh  # noqa: E402
 def test_kanal_adi_ve_altbilgi_configten():
     from motor.anlatim.cizim import kanal
     from motor.studyo import youtube_yukle as yy
-    assert kanal()["ad"] == "TARİH ROTASI"
+    assert kanal()["ad"] == "TARİH SAHNESİ"
     assert "abone" in yy._altbilgi().lower()
 
 
 def test_kanal_metinleri_ve_gorseller():
     a = yaml.safe_load((KOK / "kanal/kanal.yaml").read_text())
-    assert a["ad"] == "Tarih Rotası" and len(a["aciklama"]) <= 1000 and len(a["oynatma_listeleri"]) >= 2
+    assert a["ad"] == "Tarih Sahnesi" and len(a["aciklama"]) <= 1000 and len(a["oynatma_listeleri"]) >= 2
     for f in ("profil.png", "banner.jpg", "filigran.png"):
         assert (KOK / "kanal" / f).stat().st_size > 5000
     from PIL import Image
@@ -60,7 +60,7 @@ def test_hazirla_adimlari_ve_hata_raporu(monkeypatch):
     assert r["mevcut_ad"] == "Eski Ad" and r["durum"] == "kismi"
     assert r["adimlar"]["filigran"].startswith("hata: HTTP 403")
     assert r["adimlar"]["banner_yukle"] == "tamam" and len(r["adimlar"]["oynatma_listeleri"]) == 4
-    assert any("Tarih Rotası" in x for x in r["elle_yapilacak"])
+    assert any("Tarih Sahnesi" in x for x in r["elle_yapilacak"])
 
 
 def test_otomatik_yayin_acik_ve_is_akisi():

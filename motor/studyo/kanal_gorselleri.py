@@ -1,5 +1,5 @@
-"""Faz-82 — kanal görselleri: profil resmi (800×800), kapak/banner (2560×1440; güvenli alan 1546×423 ortada),
-video filigranı (150×150). Ad/slogan config.yaml 'kanal' bölümünden; harita anlatım motoruyla çizilir.
+"""Faz-82 — kanal görselleri: profil resmi (800×800 monogram), kapak/banner (2560×1440; güvenli alan 1546×423
+ortada; kanal/kaynak_*.jpg dönem sahnelerinden kolaj), video filigranı (150×150). Ad/slogan config.yaml 'kanal'.
 
   python3 -m motor.studyo.kanal_gorselleri --cikti kanal/
 """
@@ -12,100 +12,85 @@ from pathlib import Path
 import cairo
 
 from motor.anlatim import cizim as z
-from motor.anlatim import sahneler as sh
 
 
 def profil(yol: Path, boy: int = 800) -> None:
-    """Küçük boyda da okunur: kırmızı zemin, altın halka, beyaz rota + iğne (harita simgesi), alt yayda kısa ad yok."""
+    """Küçük boyda da okunur monogram: koyu zemin, altın halka, kanal adının baş harfleri (Cardo)."""
+    k = z.kanal()
+    bas = "".join(w[0] for w in z.buyuk(k["ad"]).split()[:2])
     s = cairo.ImageSurface(cairo.FORMAT_ARGB32, boy, boy)
     c = cairo.Context(s)
     m = boy / 2
     c.arc(m, m, m, 0, 2 * math.pi)
-    c.set_source_rgb(*z.RENK["deniz_alt"])
+    g = cairo.RadialGradient(m, m * 0.8, 0, m, m, m)
+    g.add_color_stop_rgb(0, 0.36, 0.10, 0.09)
+    g.add_color_stop_rgb(1, 0.16, 0.05, 0.05)
+    c.set_source(g)
     c.fill()
-    c.arc(m, m, m * 0.93, 0, 2 * math.pi)
-    c.set_source_rgb(*z.RENK["altin"])
-    c.fill()
-    c.arc(m, m, m * 0.86, 0, 2 * math.pi)
-    c.set_source_rgb(*z.RENK["vurgu"])
-    c.fill()
-    # kesikli rota (sol alttan sağ üste kavis) + ok ucu + iğne
-    noktalar = z.egri_noktalari([(boy * 0.24, boy * 0.72), (boy * 0.44, boy * 0.48), (boy * 0.60, boy * 0.64),
-                                 (boy * 0.70, boy * 0.46)], 80)
-    c.set_line_width(boy * 0.035)
-    c.set_line_cap(cairo.LINE_CAP_ROUND)
-    c.set_dash([boy * 0.05, boy * 0.045])
-    c.set_source_rgb(1, 0.97, 0.9)
-    c.move_to(*noktalar[0])
-    for p in noktalar[1:]:
-        c.line_to(*p)
-    c.stroke()
-    c.set_dash([])
-    # başlangıç noktası
-    c.arc(*noktalar[0], boy * 0.045, 0, 2 * math.pi)
-    c.set_source_rgb(1, 0.97, 0.9)
-    c.fill()
-    # varış iğnesi: ucu rota sonunda, başı yukarıda (damla)
-    x, y = noktalar[-1]
-    r = boy * 0.085
-    hx, hy = x, y - r * 2.1
-    c.move_to(x, y)
-    c.line_to(hx - r * 0.92, hy + r * 0.40)
-    c.arc(hx, hy, r, math.pi - 0.41, 0.41)
-    c.close_path()
-    c.set_source_rgb(*z.RENK["altin"])
-    c.fill_preserve()
-    c.set_source_rgb(1, 0.97, 0.9)
-    c.set_line_width(boy * 0.016)
-    c.stroke()
-    c.arc(hx, hy, r * 0.40, 0, 2 * math.pi)
-    c.set_source_rgb(1, 0.97, 0.9)
-    c.fill()
+    for r_, w_ in ((0.90, 0.022), (0.84, 0.008)):
+        c.arc(m, m, m * r_, 0, 2 * math.pi)
+        c.set_source_rgb(*z.RENK["altin"])
+        c.set_line_width(boy * w_)
+        c.stroke()
+    ys = z.yazi(bas, int(boy * 0.40), "baslik", z.RENK["altin"], golge=int(boy * 0.012), harf_araligi=int(boy * 0.01))
+    z.yuzey_ciz(c, ys, m, m + boy * 0.01)
     s.write_to_png(str(yol))
 
 
+def _kapla(yol: Path, w: int, h: int):
+    from PIL import Image
+    im = Image.open(yol).convert("RGB")
+    o = max(w / im.width, h / im.height)
+    im = im.resize((int(im.width * o) + 1, int(im.height * o) + 1), Image.LANCZOS)
+    x, y = (im.width - w) // 2, int((im.height - h) * 0.35)
+    return im.crop((x, y, x + w, y + h))
+
+
 def banner(yol: Path, w: int = 2560, h: int = 1440) -> None:
-    """Gerçek harita (anlatım motoru) + ortadaki güvenli alanda ad, slogan ve yayın takvimi."""
+    """Dönem sahneleri kolajı (kanal/kaynak_*.jpg; 3 dikey pano) + ortadaki güvenli alanda ad ve slogan."""
+    from PIL import Image, ImageDraw, ImageEnhance
     k = z.kanal()
-    spec = {"tur": "harita", "kamera": {"merkez": [32, 37], "genislik_km": 4200}, "imzasiz": True,
-            "rotalar": [{"yol": ["İstanbul", "Konya", "Halep", "Şam", "Kahire"], "ikon": "ordu", "tur": "rota"},
-                        {"yol": ["Edirne", "Belgrad", "Buda"], "ikon": "atli", "tur": "ok"},
-                        {"yol": ["Bursa", "Tebriz"], "ikon": "kervan", "tur": "rota"}],
-            "sehirler": [{"ad": "İstanbul", "vurgu": True}, {"ad": "Kahire"}, {"ad": "Tebriz"}]}
-    harita = sh.sahne(spec, w, h, 6.0)
-    s = cairo.ImageSurface(cairo.FORMAT_ARGB32, w, h)
+    kaynaklar = sorted((Path(yol).parent).glob("kaynak_*.jpg"))
+    tuval = Image.new("RGB", (w, h), (20, 14, 10))
+    if kaynaklar:
+        n = len(kaynaklar)
+        pw = w // n
+        for i, kp in enumerate(kaynaklar):
+            tuval.paste(_kapla(kp, pw + 2, h), (i * pw, 0))
+        tuval = ImageEnhance.Brightness(tuval).enhance(0.72)
+        d = ImageDraw.Draw(tuval)
+        for i in range(1, n):   # altın ayırıcı çizgiler
+            d.rectangle([i * pw - 3, 0, i * pw + 3, h], fill=(214, 170, 60))
+    s = z.pil_yuzey(tuval)
     c = cairo.Context(s)
-    harita.ciz(c, 5.9)
-    # güvenli alan şeridi (1546×423, ortada): yumuşak koyu bant
-    gw, gh = 1546, 423
+    c.set_source_surface(z.vinyet(w, h, 0.6), 0, 0)
+    c.paint()
+    gh = 423
     y0 = (h - gh) / 2
-    bant = cairo.LinearGradient(0, y0 - 40, 0, y0 + gh + 40)
-    bant.add_color_stop_rgba(0, 0.06, 0.04, 0.03, 0.0)
-    bant.add_color_stop_rgba(0.18, 0.06, 0.04, 0.03, 0.86)
-    bant.add_color_stop_rgba(0.82, 0.06, 0.04, 0.03, 0.86)
-    bant.add_color_stop_rgba(1, 0.06, 0.04, 0.03, 0.0)
-    c.rectangle(0, y0 - 40, w, gh + 80)
+    bant = cairo.LinearGradient(0, y0 - 60, 0, y0 + gh + 60)
+    bant.add_color_stop_rgba(0, 0.05, 0.03, 0.02, 0.0)
+    bant.add_color_stop_rgba(0.2, 0.05, 0.03, 0.02, 0.88)
+    bant.add_color_stop_rgba(0.8, 0.05, 0.03, 0.02, 0.88)
+    bant.add_color_stop_rgba(1, 0.05, 0.03, 0.02, 0.0)
+    c.rectangle(0, y0 - 60, w, gh + 120)
     c.set_source(bant)
     c.fill()
     ad = z.yazi(z.buyuk(k["ad"]), 150, "baslik", (1, 0.97, 0.9), kontur=6, kontur_renk=(0.1, 0.06, 0.03), golge=10,
-                harf_araligi=10, en_genis=gw - 40)
+                harf_araligi=10, en_genis=1500)
     z.yuzey_ciz(c, ad, w / 2, h / 2 - 45)
     alt = " · ".join(x for x in (k["slogan"], k["takvim_metni"]) if x)
     if alt:
-        sy = z.yazi(alt, 38, "orta", z.RENK["altin"], golge=4, en_genis=gw + 200)
+        sy = z.yazi(alt, 38, "orta", z.RENK["altin"], golge=4, en_genis=1750)
         z.yuzey_ciz(c, sy, w / 2, h / 2 + 95)
-    # ince altın çizgiler
     c.set_source_rgba(*z.RENK["altin"], 0.9)
     c.set_line_width(3)
-    for yy in (h / 2 + 50,):
-        c.move_to(w / 2 - 330, yy)
-        c.line_to(w / 2 - 60, yy)
-        c.move_to(w / 2 + 60, yy)
-        c.line_to(w / 2 + 330, yy)
+    c.move_to(w / 2 - 330, h / 2 + 50)
+    c.line_to(w / 2 - 60, h / 2 + 50)
+    c.move_to(w / 2 + 60, h / 2 + 50)
+    c.line_to(w / 2 + 330, h / 2 + 50)
     c.stroke()
     gecici = yol.with_suffix(".tmp.png")
     s.write_to_png(str(gecici))
-    from PIL import Image
     Image.open(gecici).convert("RGB").save(yol, quality=92)
     gecici.unlink()
 

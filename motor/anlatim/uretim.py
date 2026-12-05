@@ -28,8 +28,14 @@ import numpy as np
 import soundfile as sf
 
 KOK = Path(__file__).resolve().parents[2]
-BICIM = {"shorts": {"w": 1080, "h": 1920, "hedef_sn": (40, 58), "kelime": (95, 135), "sahne": (5, 9), "ai_gorsel": 4},
-         "uzun": {"w": 1920, "h": 1080, "hedef_sn": (840, 1260), "kelime": (2000, 2900), "sahne": (40, 90), "ai_gorsel": 12}}
+BICIM = {"shorts": {"w": 1080, "h": 1920, "hedef_sn": (40, 58), "kelime": (95, 135), "sahne": (6, 10), "ai_gorsel": 6},
+         "uzun": {"w": 1920, "h": 1080, "hedef_sn": (840, 1260), "kelime": (2000, 2900), "sahne": (60, 110), "ai_gorsel": 48}}
+# Faz-82: kurgu düzeni — anlatım süresinin (kelime) yarısı dönem resmi (kanca + 'gorsel'), yarısı harita; kart/zaman/
+# karşılaştırma/alıntı gibi infografikler en çok %15 (harita payından düşer). Shorts ve uzun için aynı kural.
+DUZEN = {"gorsel": (0.40, 0.60), "harita": (0.30, 0.60), "infografik": (0.0, 0.18)}
+GORSEL_TURLERI = ("kanca", "gorsel")
+# Uzunda resim çok olduğundan kanca dışındakiler ekonomik modelle (lite ~$0.034); Shorts'ta hepsi en iyi modelle.
+EKONOMIK_MODEL = {"uzun": True, "shorts": False}
 FPS = 30
 CUMLE_ARASI = 0.28
 IKON_ATIF = "Simge yazarları: Lorc, Delapouite ve diğerleri. Yazı tipleri: Cardo, Poppins (OFL)."
@@ -81,6 +87,9 @@ KANCA_KURALLARI = """İZLEYİCİYİ TUTMA TEKNİKLERİ (zorunlu):
   "bu videoda" gibi girişler YASAK.
 - Açık döngü: ilk 10 saniyede bir soru bırak, cevabını sona sakla ("ama asıl şaşırtıcı olan sonradan geldi").
 - Her 3-6 saniyede görsel değişim: yeni sahne, haritada yeni hareket ya da madalyon. Uzun sahne yok.
+- KURGU DÜZENİ: anlatımın YARISI dönem resimleri ('kanca' + 'gorsel'), YARISI harita. Resim ve harita sahneleri
+  dönüşümlü gelsin (resim → harita → resim …). İnsanlar, yüzler, savaş anları, saraylar, şehirler resimde; nerede ve
+  nereye sorusu haritada. Kart/zaman/karşılaştırma/alıntı en çok 1-2 kez, yalnız gerçekten gerektiğinde.
 - Somutluk: yuvarlak rakamlar, kişi adları, yer adları (yalnız kartlardaki bilgiler).
 - Kapanış: döngüyü kapatan çarpıcı tek cümle; Shorts'ta başa dönmeye çağıran (izleyici tekrar izlesin)."""
 
@@ -92,14 +101,14 @@ def senaryo_istemi(konu: str, ara: dict, bicim: str, bolum: dict | None = None, 
         uzunluk = (f"Toplam {b['kelime'][0]}-{b['kelime'][1]} kelime (≈{b['hedef_sn'][0]}-{b['hedef_sn'][1]} sn), "
                    f"{b['sahne'][0]}-{b['sahne'][1]} sahne, sahne başına 1-3 kısa cümle (cümle en çok 16 kelime). "
                    "İLK cümle merak uyandıran güçlü bir kanca (soru ya da şaşırtıcı bilgi), SON cümle akılda kalan bir "
-                   f"kapanış. İlk sahne 'kanca'. Kanca + madalyon + 'gorsel' toplamı en çok {b['ai_gorsel']} resim; en az 3 'harita' "
-                   "sahnesi; en az 1 madalyon.")
+                   f"kapanış. İlk sahne 'kanca'. Sonra resim ve harita dönüşümlü: 2-3 'gorsel' + 3 'harita' (en az 1 madalyon). "
+                   f"Kanca + 'gorsel' + madalyon toplamı en çok {b['ai_gorsel']} resim.")
         kapsam = ""
     else:
         uzunluk = (f"BU BÖLÜM: {bolum['kelime']} kelime civarı, 7-14 sahne, sahne başına 1-5 cümle (cümle en çok 24 "
                    "kelime). Bölümün ilk sahnesinde 'baslik' {\"no\": bölüm no, \"metin\": bölüm adı} olsun (1. bölümde ilk "
-                   "sahne 'kanca', başlık ikinci sahnede). Bölümde en çok 2 resim (madalyon ya da 'gorsel'); harita "
-                   "sahneleri çoğunlukta.")
+                   "sahne 'kanca', başlık ikinci sahnede). Bölümün yarısı 'gorsel' (dönem resmi), yarısı 'harita'; "
+                   "dönüşümlü. Bölümde en çok 6 resim ('gorsel' + madalyon); bir resim sahnesi 2-3 cümle taşıyabilir.")
         kapsam = (f"\nBÖLÜM {bolum['no']}/{bolum['toplam']}: {bolum['ad']} — {bolum['ozet']}\n"
                   f"Önceki bölümler (tekrar etme): {'; '.join(taslak or []) or '-'}\n")
     from motor.anlatim.cizim import kanal
@@ -180,8 +189,28 @@ def senaryo_denetle(sen: dict, ara: dict, bicim: str, bolum_mu: bool = False) ->
         a, b = BICIM[bicim]["kelime"]
         if not a * 0.85 <= kelime <= b * 1.15:
             h.append(f"toplam {kelime} kelime; hedef {a}-{b}")
-        if bicim == "shorts" and sum(1 for s in sahneler if s.get("tur") == "harita") < 2:
-            h.append("Shorts'ta en az 2 harita sahnesi olmalı")
+        h += duzen_denetle(sahneler)
+    return h
+
+
+def duzen_paylari(sahneler: list[dict]) -> dict:
+    """Anlatım kelimelerinin sahne türü gruplarına dağılımı (görsel / harita / infografik)."""
+    say = {"gorsel": 0, "harita": 0, "infografik": 0}
+    for s in sahneler:
+        k = sum(len(str(c.get("metin") or "").split()) for c in s.get("anlatim") or [])
+        tur = s.get("tur")
+        say["gorsel" if tur in GORSEL_TURLERI else "harita" if tur == "harita" else "infografik"] += k
+    top = sum(say.values()) or 1
+    return {k: v / top for k, v in say.items()}
+
+
+def duzen_denetle(sahneler: list[dict]) -> list[str]:
+    pay = duzen_paylari(sahneler)
+    h = []
+    for k, (a, b) in DUZEN.items():
+        if not a <= pay[k] <= b:
+            h.append(f"kurgu düzeni: {k} payı %{pay[k] * 100:.0f} (hedef %{a * 100:.0f}-%{b * 100:.0f}; yarısı resim, "
+                     "yarısı harita)")
     return h
 
 
@@ -292,7 +321,8 @@ STIL = ("Cinematic historical painting, dramatic natural light, rich detail, acc
         "architecture, strong single focal point, no text, no letters, no watermark, no modern objects.")
 
 
-def gorselleri_uret(sen: dict, konu: str, cikti: Path, en_cok: int, uretici=None) -> list[str]:
+def gorselleri_uret(sen: dict, konu: str, cikti: Path, en_cok: int, uretici=None, ekonomik: bool = False,
+                    uretici_ekonomik=None) -> list[str]:
     """Dönem resimleri (Gemini görsel). Öncelik: kanca → madalyonlar → tam ekran 'gorsel'. Bütçe: en_cok resim.
     Olmazsa: kanca metinle sürer, madalyon düşer, 'gorsel' sahnesi önceki haritayla sürer (hepsi raporlanır)."""
     notlar = []
@@ -300,6 +330,9 @@ def gorselleri_uret(sen: dict, konu: str, cikti: Path, en_cok: int, uretici=None
         try:
             from motor.varlik import ai_gorsel
             uretici = ai_gorsel.Uretici(os.environ["GEMINI_API_KEY"])
+            if ekonomik and uretici_ekonomik is None:   # kanca dışı resimler önce ekonomik modelle
+                uretici_ekonomik = ai_gorsel.Uretici(os.environ["GEMINI_API_KEY"],
+                                                     modeller_=tuple(reversed(ai_gorsel.MODELLER)))
         except Exception as e:   # noqa: BLE001
             notlar.append(f"görsel üretici açılamadı: {e}")
     dikey = sen.get("_dikey", True)
@@ -324,7 +357,8 @@ def gorselleri_uret(sen: dict, konu: str, cikti: Path, en_cok: int, uretici=None
             notlar.append(f"{ad}: resim sınırı ({en_cok}) doldu")
             continue
         try:
-            r = uretici.uret(f"{hedef['gorsel_istemi']}. {STIL}", oran)
+            u = uretici_ekonomik if (ekonomik and uretici_ekonomik and "kanca" not in ad) else uretici
+            r = u.uret(f"{hedef['gorsel_istemi']}. {STIL}", oran)
             dosya.write_bytes(r["veri"])
             hedef["dosya"] = str(dosya)
             sayac += 1
@@ -492,7 +526,8 @@ def uret(konu: str, bicim: str, kimlik: str, is_kok: Path, cikti: Path, g=None, 
         (is_ / "anlatim_senaryo.json").write_text(json.dumps(sen, ensure_ascii=False, indent=1))
     # 3) sahne doğrulama + 4) görseller
     rapor["atilan_ogeler"] = sahneleri_dogrula(sen, w, h)
-    rapor["notlar"] += gorselleri_uret(sen, konu, is_, b["ai_gorsel"])
+    rapor["notlar"] += gorselleri_uret(sen, konu, is_, b["ai_gorsel"], ekonomik=EKONOMIK_MODEL[bicim])
+    rapor["duzen"] = {k: round(v, 2) for k, v in duzen_paylari(sen["sahneler"]).items()}
     # 5) seslendirme
     cs = cumleler(sen)
     sureler = (olc_fn or seslendirme.olc)([{"id": c["id"], "metin": c["metin"]} for c in cs])
