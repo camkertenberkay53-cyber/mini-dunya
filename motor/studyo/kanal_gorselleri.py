@@ -78,7 +78,7 @@ def banner(yol: Path, w: int = 2560, h: int = 1440) -> None:
     ad = z.yazi(z.buyuk(k["ad"]), 150, "baslik", (1, 0.97, 0.9), kontur=6, kontur_renk=(0.1, 0.06, 0.03), golge=10,
                 harf_araligi=10, en_genis=1500)
     z.yuzey_ciz(c, ad, w / 2, h / 2 - 45)
-    alt = " · ".join(x for x in (k["slogan"], k["takvim_metni"]) if x)
+    alt = k["slogan"]   # yalnız slogan (yayın takvimi yazısı yok)
     if alt:
         sy = z.yazi(alt, 38, "orta", z.RENK["altin"], golge=4, en_genis=1750)
         z.yuzey_ciz(c, sy, w / 2, h / 2 + 95)
