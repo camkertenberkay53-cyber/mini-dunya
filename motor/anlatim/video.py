@@ -34,6 +34,9 @@ def render(sahne_listesi: list[dict], cikti: Path, w: int, h: int, fps: int = 30
     baslangic = [0.0]
     for _, d in nesneler:
         baslangic.append(baslangic[-1] + d)
+    # Faz-87: sahnelerin efekt sesleri (harita açılışı, küre, savaş, top…) mutlak zamana
+    sesler = [(baslangic[i] + st, tur) for i, (n, d) in enumerate(nesneler)
+              for st, tur in getattr(n, "sesler", []) if st < d]
     j = 0
     try:
         for k in range(kare_say):
@@ -62,4 +65,7 @@ def render(sahne_listesi: list[dict], cikti: Path, w: int, h: int, fps: int = 30
     if p.returncode != 0:
         raise RuntimeError(f"ffmpeg çıkış kodu {p.returncode}")
     gecici.replace(cikti)
-    return {"kare": kare_say, "sure_sn": round(toplam, 3), "raporlar": raporlar}
+    denetim = [{"sahne": i + 1, **n.denetim} for i, (n, _) in enumerate(nesneler)
+               if getattr(n, "denetim", None) and n.denetim.get("cakisma")]
+    return {"kare": kare_say, "sure_sn": round(toplam, 3), "raporlar": raporlar, "sesler": sesler,
+            "harita_denetim": denetim}
