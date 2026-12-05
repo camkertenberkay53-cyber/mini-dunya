@@ -74,7 +74,7 @@ jobs:
       - name: Üret
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-          FAL_KEY: ${{ secrets.FAL_KEY }}                  # Faz-84: varsa klipler fal Hailuo ile (ucuz); yoksa Gemini Omni
+          FAL_KEY: ${{ secrets.FAL_KEY || secrets.FALL_SECRET_AI }}   # Faz-84: varsa klipler fal Hailuo ile (ucuz); yoksa Gemini Omni
           KLIP_KALITE: ${{ vars.KLIP_KALITE || '' }}       # 'iyi' → tüm klipler yüksek kalite
           OPENALEX_API_KEY: ${{ secrets.OPENALEX_API_KEY }}
           KONU: ${{ inputs.konu || 'Yavuz Sultan Selim''in Mısır Seferi' }}
