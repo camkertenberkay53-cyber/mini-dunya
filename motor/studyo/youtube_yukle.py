@@ -208,7 +208,8 @@ def yukle(video: Path, konu: str, mod: str, senaryo: dict | None = None, bolumle
         m = meta_uret(saglayici, konu, mod, senaryo)
         bol = bolumler_metni(bolumler) if mod == "uzun" else ""
         aciklama = (m["aciklama"] + ("\n\n" + bol if bol else "")
-                    + "\n\nGörseller: yapay zekâ ile üretilmiş temsilî dönem sahneleri ve kamu malı/atıflı arşiv görselleri.")[:5000]
+                    + "\n\nGörseller: yapay zekâ ile üretilmiş temsilî dönem sahneleri ve kamu malı/atıflı arşiv görselleri."
+                    + ("\n" + senaryo["atif"] if senaryo and senaryo.get("atif") else ""))[:5000]   # Faz-81: harita/simge atıfları
         status = gizlilik(yayin_tarihi, simdi)
         govde = {"snippet": {"title": m["baslik"], "description": aciklama, "tags": m["etiketler"],
                              "categoryId": KATEGORI_EGITIM, "defaultLanguage": "tr", "defaultAudioLanguage": "tr"},

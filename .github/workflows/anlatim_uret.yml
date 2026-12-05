@@ -1,0 +1,159 @@
+# Faz-81 — "anlatım" biçimi: hareketli harita + simgeli infografik + zaman çizelgesi + dönem resmi (CPU; Blender yok).
+#
+# Akış: araştırma kartları → Gemini sahne senaryosu (kaynak kapısı + 1 onarım) → coğrafya doğrulaması (çözülemeyen
+# öğe atılır, raporlanır) → Gemini dönem görselleri (Shorts ≤2, uzun ≤8) → Gemini TTS (yedek Edge → Piper) →
+# pycairo kareleri → ffmpeg (müzik yatağı + ducking + loudnorm −14 LUFS; Shorts'ta gömülü altyazı, uzunda SRT + kapak).
+#
+# Yükleme: otonom_yayin.yml'nin tetiklediği koşularda (yayin_kimligi dolu) aynı iş akışının 'yukle' işi yapar
+# (workflow_run zincirine bağlı kalmaz). YOUTUBE_YAYIN=0 depo değişkeniyle kapatılır. Elle koşuda yükleme yok.
+name: Anlatım üret
+
+on:
+  workflow_dispatch:
+    inputs:
+      konu:
+        description: "Tarihî konu başlığı"
+        required: true
+        default: "Yavuz Sultan Selim'in Mısır Seferi"
+      mod:
+        description: "Biçim"
+        type: choice
+        options: [shorts, uzun]
+        default: shorts
+      yayin_kimligi:
+        description: "yayin_takvimi görev kimliği (otonom_yayin.yml doldurur; boşsa yükleme yok)"
+        required: false
+        default: ""
+      yayin_tarihi_saati:
+        description: "Yayın saati (ISO 8601; gelecekteyse zamanlanmış yayın)"
+        required: false
+        default: ""
+  # Örnek koşusu: bu dala push'ta gerçek Gemini ile örnek Shorts üretilir; yükleme YOK, video 'anlatim-ornekleri'
+  # dalına yazılır (inceleme için). Üretim dalı birleşince bu tetik kaldırılabilir.
+  push:
+    branches: [faz81-anlatim-formati]
+    paths: ["motor/anlatim/**", ".github/workflows/anlatim_uret.yml", "anlatim_ornek.txt"]
+
+permissions:
+  contents: write
+  actions: read
+
+env:
+  IS: /tmp/otonom_is
+  CIKTI: /tmp/otonom_cikti
+  MOTOR_ONBELLEK: /tmp/motor_onbellek
+  PIPER_MODELS: ${{ github.workspace }}/models
+  ANLATIM_COGRAFYA: /tmp/motor_onbellek/cografya
+  HAFTALIK_LIMIT_TL: ${{ vars.HAFTALIK_LIMIT_TL || '' }}
+  MOTOR_TTS: ${{ vars.MOTOR_TTS || 'gemini' }}
+
+jobs:
+  uret:
+    name: Üret (${{ inputs.mod || 'shorts' }})
+    runs-on: ubuntu-24.04
+    timeout-minutes: 150
+    outputs:
+      kimlik: ${{ steps.kimlik.outputs.kimlik }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Cairo
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq libcairo2-dev pkg-config > /dev/null
+      - uses: ./.github/actions/motor-ortami
+        with: {ses: "true", varlik: hayir}
+      - name: Anlatım paketleri
+        run: pip install --quiet -r requirements-anlatim.txt
+      - name: Coğrafya önbelleği
+        uses: actions/cache@v4
+        with:
+          path: /tmp/motor_onbellek/cografya
+          key: anlatim-cografya-v1
+      - name: Kimlik
+        id: kimlik
+        env: {YK: "${{ inputs.yayin_kimligi }}"}
+        run: echo "kimlik=${YK:-ornek-${{ github.run_id }}}" >> "$GITHUB_OUTPUT"
+      - name: Üret
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          OPENALEX_API_KEY: ${{ secrets.OPENALEX_API_KEY }}
+          KONU: ${{ inputs.konu || 'Yavuz Sultan Selim''in Mısır Seferi' }}
+        run: |
+          if [ -z "${{ inputs.konu }}" ] && [ -f anlatim_ornek.txt ]; then KONU="$(head -1 anlatim_ornek.txt)"; fi
+          python3 -u -m motor.anlatim.uretim uret --konu "$KONU" --mod "${{ inputs.mod || 'shorts' }}" \
+            --kimlik "${{ steps.kimlik.outputs.kimlik }}" --is "$IS" --cikti "$CIKTI"
+      - name: Özet
+        if: always()
+        run: |
+          f="$CIKTI/otonom_kurgu_${{ steps.kimlik.outputs.kimlik }}.json"
+          { echo "### Anlatım: ${{ inputs.konu }} (${{ inputs.mod }})"; echo '```json';
+            python3 -c "import json,sys; r=json.load(open(sys.argv[1])); r.pop('sinir_kaynaklari',None); print(json.dumps(r,ensure_ascii=False,indent=1))" "$f" 2>/dev/null || echo '{"durum": "rapor yok"}';
+            echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+      - name: Örneği dala yaz (yalnız push örnek koşusu)
+        if: ${{ always() && github.event_name == 'push' }}
+        run: |
+          K="${{ steps.kimlik.outputs.kimlik }}"
+          mkdir -p /tmp/ornek_dal/$K
+          cp "$CIKTI"/video/*.mp4 "$CIKTI"/otonom_kurgu_*.json /tmp/ornek_dal/$K/ 2>/dev/null || true
+          cp "$IS/$K"/anlatim_senaryo.json "$IS/$K"/*.png /tmp/ornek_dal/$K/ 2>/dev/null || true
+          cd /tmp/ornek_dal
+          git init -q && git checkout -q -b anlatim-ornekleri
+          git -c user.name=github-actions -c user.email=actions@github.com add -A
+          git -c user.name=github-actions -c user.email=actions@github.com commit -q -m "örnek: $K"
+          git push -q --force "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" anlatim-ornekleri
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: plan, path: "${{ env.IS }}", retention-days: 14, if-no-files-found: warn}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: video-${{ steps.kimlik.outputs.kimlik }}
+          path: |
+            ${{ env.CIKTI }}/video/*.mp4
+            ${{ env.CIKTI }}/video/*.srt
+            ${{ env.CIKTI }}/video/*.jpg
+            ${{ env.CIKTI }}/*.json
+          retention-days: 14
+          if-no-files-found: warn
+
+  yukle:
+    name: YouTube'a yükle
+    needs: uret
+    if: ${{ always() && inputs.yayin_kimligi != '' && needs.uret.result != 'cancelled' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    concurrency: {group: yayin-durumu, cancel-in-progress: false}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.13"}
+      - run: pip install pyyaml numpy pillow soundfile
+      - uses: actions/download-artifact@v4
+        continue-on-error: true
+        with: {name: plan, path: "${{ env.IS }}"}
+      - uses: actions/download-artifact@v4
+        continue-on-error: true
+        with: {pattern: "video-*", merge-multiple: true, path: "${{ env.CIKTI }}"}
+      - name: Görev dosyası ve durum
+        env:
+          GOREV: ${{ inputs.yayin_kimligi }}
+          YAYIN_TARIHI: ${{ inputs.yayin_tarihi_saati }}
+          KIMLIK: ${{ needs.uret.outputs.kimlik }}
+        run: |
+          mkdir -p /tmp/yayin_gorevi yayin
+          python3 -c "import json,os; json.dump({'gorev': os.environ['GOREV'], 'kimlik': os.environ['KIMLIK'], 'yayin_tarihi_saati': os.environ.get('YAYIN_TARIHI', '')}, open('/tmp/yayin_gorevi/gorev.json', 'w'))"
+          git fetch -q origin yayin-durumu 2>/dev/null && git show origin/yayin-durumu:yayin/durum.json > yayin/durum.json 2>/dev/null || echo '{}' > yayin/durum.json
+      - name: Yükle ve durumu güncelle
+        env:
+          YOUTUBE_YAYIN: ${{ vars.YOUTUBE_YAYIN || '1' }}
+          YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID || secrets.YT_CLIENT_ID }}
+          YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET || secrets.YT_CLIENT_SECRET }}
+          YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN || secrets.YT_REFRESH_TOKEN }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          KURGU_SONUCU: ${{ needs.uret.result == 'success' && 'success' || 'failure' }}
+        run: python3 -u -m motor.studyo.yayin_isi --gorev-dosyasi /tmp/yayin_gorevi/gorev.json
+      - name: Durumu yayin-durumu dalına yaz
+        if: always()
+        run: python3 -m motor.studyo.yayin_isi --durum-yaz
+      - name: Yayın özeti
+        if: always()
+        run: |
+          { echo '```json'; cat "$CIKTI/youtube_yukleme.json" 2>/dev/null || echo '{"durum": "rapor yok"}'; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
