@@ -31,12 +31,5 @@
   "url": "https://youtu.be/cKw6TSd-wNU",
   "video": "s-2026-12-06-piri-reis-haritasi.mp4",
   "video_id": "cKw6TSd-wNU"
- },
- "s-2026-12-07-kades-muharebesi": {
-  "deneme": 3,
-  "durum": "hata",
-  "guncelleme": "2026-12-06T07:54:25+00:00",
-  "kimlik": "s-2026-12-07-kades-muharebesi",
-  "neden": "kurgu: failure; rapor var: Gemini ön ödemeli bakiyesi bitti (HTTP 402) — AI Studio'dan bakiye yüklenmeli"
  }
 }
