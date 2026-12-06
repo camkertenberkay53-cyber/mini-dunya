@@ -61,9 +61,14 @@ def test_otomatik_gunluk_shorts_ve_haftada_iki_uzun_her_biri_ayri_konu():
     g = k.otomatik_gorevler(_takvim(), {}, h, SIMDI)
     sh = [x for x in g if x["mod"] == "shorts"]
     uz = [x for x in g if x["mod"] == "uzun"]
-    assert len(sh) == 4 and len({x["konu"] for x in sh}) == 4                   # dün..+2 gün, her gün ayrı konu
+    assert len({x["konu"] for x in sh}) == len(sh)                                # her Shorts ayrı konu
+    karma = [x for x in sh if not x.get("tarz")]
+    assert len(karma) == 4                                                         # dün..+2 gün, 15:00
     assert all(datetime.fromisoformat(x["yayin_tarihi_saati"]).isoweekday() in (3, 7) for x in uz)
-    assert all(x["yayin_tarihi_saati"].endswith("T15:00:00+03:00") for x in sh)
+    assert all(x["yayin_tarihi_saati"].endswith("T15:00:00+03:00") for x in karma)
+    # Faz-91: 18:00 yalnız harita Shorts (7 Aralık'tan itibaren)
+    assert all(x["tarz"] == "harita" and x["yayin_tarihi_saati"].endswith("T18:00:00+03:00")
+               and x["yayin_tarihi_saati"] >= "2026-12-07" for x in sh if x.get("tarz"))
 
 
 def test_kullanilmis_konu_tekrar_secilmez_ve_slot_konusu_sabit_kalir():

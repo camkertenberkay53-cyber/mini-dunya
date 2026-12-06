@@ -5,7 +5,7 @@ tr:
   takvim: yayin_takvimi.yaml
   havuz: konu_havuzu.yaml
   durum: yayin/durum.json
-  tarz: karma          # harita %50 + fal video %25 + hareketli resim %25
+  tarz: karma          # harita %60 + hareketli resim %20 + fal video %20; 18:00 Shorts slotu yalnız harita
   dil: tr
 en:
   ad: İngilizce kanal (dünya tarihi, yalnız harita)
