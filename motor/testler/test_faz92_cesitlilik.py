@@ -60,3 +60,13 @@ def test_haftalik_rapor_maliyet_ve_istatistik():
     assert veri["ozet"]["video"] == 2 and veri["ozet"]["izlenme"] == 2000
     assert veri["ozet"]["maliyet_tl"] == 346.21 and veri["ozet"]["en_iyi"] == "s-2026-12-06-mohac"
     assert "Analytics izni" in md and "1.500" in md
+
+
+def test_shorts_aciklamasi_son_uzun_videoya_baglanir():
+    from motor.studyo import yayin_isi as yi
+    durum = {"u-2026-12-03-a": {"durum": "yuklendi", "url": "U1", "publishAt": "2026-12-03T16:00:00Z"},
+             "u-2026-12-06-b": {"durum": "yuklendi", "url": "U2", "publishAt": "2026-12-06T16:00:00Z"},
+             "u-2026-12-09-c": {"durum": "yuklendi", "url": "U3", "publishAt": "2026-12-09T16:00:00Z"},   # henüz değil
+             "s-2026-12-06-x": {"durum": "yuklendi", "url": "S1"}}
+    assert yi.son_uzun_url(durum, datetime(2026, 12, 7, tzinfo=timezone.utc)) == "U2"
+    assert yi.son_uzun_url({}, datetime(2026, 12, 7, tzinfo=timezone.utc)) == ""

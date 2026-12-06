@@ -15,6 +15,7 @@ import shutil
 import subprocess
 import sys
 import tempfile
+from datetime import datetime, timezone
 from pathlib import Path
 
 from motor.studyo import kuyruk_yoneticisi as kq
@@ -42,6 +43,19 @@ def oynatma_listeleri(bicim: str, kimlik: str, havuz_yolu: Path | None = None) -
     except Exception:   # noqa: BLE001
         pass
     return adlar
+
+
+def son_uzun_url(durum: dict, simdi: datetime | None = None) -> str:
+    """Yayına girmiş (publishAt geçmiş ya da hemen yayınlanmış) en son uzun videonun bağlantısı; yoksa ''."""
+    simdi = simdi or datetime.now(timezone.utc)
+    adaylar = []
+    for k, v in durum.items():
+        if k.startswith("u-") and v.get("durum") == "yuklendi" and v.get("url"):
+            z = datetime.fromisoformat(str(v.get("publishAt") or v.get("guncelleme") or "1970-01-01T00:00:00+00:00")
+                                       .replace("Z", "+00:00"))
+            if z <= simdi:
+                adaylar.append((z, v["url"]))
+    return max(adaylar)[1] if adaylar else ""
 
 
 def isle(gorev: str, kimlik: str, kurgu_sonucu: str, cikti: Path, is_kok: Path, yayin_tarihi: str | None,
@@ -74,6 +88,8 @@ def isle(gorev: str, kimlik: str, kurgu_sonucu: str, cikti: Path, is_kok: Path, 
                                                  "maliyet": k.get("maliyet"), "tarz": k.get("tarz"),
                                                  "sure_sn": k.get("sure_sn"), "cesitlilik": k.get("cesitlilik")})
     konu = json.loads((is_ / "konu.json").read_text()) if (is_ / "konu.json").exists() else {}
+    if gorev.startswith("s-"):   # Faz-92: Shorts açıklamasında yayındaki en son uzun videoya bağlantı
+        os.environ["ILGILI_UZUN_URL"] = son_uzun_url(kq.durum_oku(Path(durum_yolu)))
     kapak = next((p for p in (cikti / "video" / f"{kimlik}_thumbnail.jpg", cikti / "video" / f"{kimlik}_thumbnail.png")
                   if p.exists() and p.stat().st_size <= yt.KAPAK_EN_COK_BAYT), None)
     g = None

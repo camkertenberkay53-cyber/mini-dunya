@@ -265,7 +265,10 @@ def yukle(video: Path, konu: str, mod: str, senaryo: dict | None = None, bolumle
                 return dict(r, durum="hata", neden=f"yetki başka kanala ait ({kid}); beklenen {beklenen} — yüklenmedi")
         m = meta_uret(saglayici, konu, mod, senaryo)
         bol = bolumler_metni(bolumler) if mod == "uzun" else ""
-        aciklama = (m["aciklama"] + ("\n\n" + bol if bol else "")
+        ilgili = os.environ.get("ILGILI_UZUN_URL", "").strip() if mod == "shorts" else ""
+        # Faz-92: Shorts → uzun video köprüsü ("ilgili video" alanı API'de yok; açıklamanın başına bağlantı)
+        aciklama = ((("▶ Full documentary: " if _dil() == "en" else "▶ Tam belgesel: ") + ilgili + "\n\n" if ilgili else "")
+                    + m["aciklama"] + ("\n\n" + bol if bol else "")
                     + ("\n\nMaps: historical borders are approximate (historical-basemaps, Natural Earth)." if _dil() == "en" else
                        "\n\nGörseller: yapay zekâ ile üretilmiş temsilî dönem sahneleri ve kamu malı/atıflı arşiv görselleri.")
                     + ("\n" + senaryo["atif"] if senaryo and senaryo.get("atif") else "")
