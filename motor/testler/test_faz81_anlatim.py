@@ -15,9 +15,9 @@ ARA = {"kartlar": [{"id": "C1", "guven": "dogrulanmis", "iddia": "1516 Mercidab�
 
 
 def _sen(n_kelime=110, ilk="kanca"):
-    """Düzenli örnek (Faz-84 hikâye düzeni): çoğu sinematik sahne, bir harita."""
+    """Düzenli örnek (Faz-88 düzeni): yarısı sinematik sahne, yarısı harita."""
     metin = " ".join(["kelime"] * (n_kelime // 6))
-    turler = [ilk, "gorsel", "harita", "gorsel", "harita", "gorsel"]   # Faz-86b: ~%35 harita, ~%65 sahne
+    turler = [ilk, "gorsel", "harita", "gorsel", "harita", "harita"]   # Faz-88: ~%50 harita, ~%50 sahne
     return {"sahneler": [{"tur": t, "anlatim": [{"metin": metin, "kartlar": []}],
                           **({"rotalar": [{"yol": ["İstanbul", "Bursa"]}]} if t == "harita" else {})} for t in turler]}
 

@@ -226,6 +226,8 @@ class Harita(Sahne):
         if self.alan_goster:
             for d in self.devletler:
                 d["alan"] = ek.alan_km2(d["geo"])
+        # Faz-88: anlatımla uyum — sahnedeki cümlelerin başlangıç anları (harita zamanı; küre payı düşülmüş)
+        self.anlar = [round(min(max(a - self.kure_off, 0.0), self.sure - 0.8), 2) for a in (s.get("_cumle_anlari") or [])]
         bul = lambda ad: next((d for d in self.devletler if cg.sade(d["ad"]) == cg.sade(str(ad))), None)  # noqa: E731
         # sınır büyümesi
         self.buyume = None
@@ -241,12 +243,20 @@ class Harita(Sahne):
                 if not gk.is_empty:
                     adimlar.append({"yil": yy, "geo": gk, "kaynak_yil": ky})
             if len(adimlar) >= 2:
+                n = len(adimlar)
+                T0, T1 = 0.12 * self.sure, 0.85 * self.sure
+                baslar = [T0 + (k - 1) * (T1 - T0) / (n - 1) for k in range(1, n)]
+                if len(self.anlar) >= n:   # Faz-88: her yeni sınır, anlatımda yeni cümlenin başladığı anda açılır
+                    baslar = [max(0.4, b) for b in self.anlar[1:n]]
+                araliklar = [b - a for a, b in zip(baslar, baslar[1:] + [self.sure])]
+                acilis = [max(0.6, min(1.4, g * 0.8)) for g in araliklar]
                 ad = by["devlet"]
                 merk = by.get("yayilma_merkezi")
                 merk = (cg.sehir_konumu(merk) if isinstance(merk, str) else tuple(merk)) if merk else \
                     (lambda q: (q.x, q.y))(adimlar[0]["geo"].representative_point())
                 d = bul(ad)
                 self.buyume = {"ad": by.get("etiket") or ad, "merkez": merk, "adimlar": adimlar,
+                               "baslar": baslar, "acilis": acilis,
                                "renk": d["renk"] if d else z.ADLI_RENK.get(cg.sade(ad), z.DEVLET_RENKLERI[0])}
                 self.raporlar.append({"buyume": ad, "sinir_yillari": [a["kaynak_yil"] for a in adimlar]})
         # savaş
@@ -270,6 +280,8 @@ class Harita(Sahne):
                           "taraflar": [{"renk": r, "yon": a} for r, a in zip(renkler, ek.taraf_yonleri(yer, geos))],
                           "kazanan": next((i for i, a in enumerate(taraflar) if kaz and cg.sade(a) == kaz), None),
                           "tc": min(self.sure * 0.55, max(1.6, self.sure * 0.40))}
+            if len(self.anlar) >= 2:   # çarpışma ikinci cümleyle
+                self.savas["tc"] = min(self.sure * 0.8, max(1.6, self.anlar[1]))
         # kuşatma
         self.kusatma = None
         ks = s.get("kusatma") or {}
@@ -283,6 +295,10 @@ class Harita(Sahne):
                             "dustu": cg.sade(str(ks.get("sonuc") or "")) in ("dustu", "fethedildi", "alindi"),
                             "atislar": sorted((rng.uniform(self.sure * 0.32, self.sure * 0.86), rng.uniform(0, 2 * math.pi))
                                               for _ in range(8))}
+            if len(self.anlar) >= 2:   # toplar ikinci cümleden itibaren gürler
+                bas_ = max(self.anlar[1], 1.0)
+                self.kusatma["atislar"] = sorted((bas_ + (self.sure * 0.9 - bas_) * k / 8 + rng.uniform(0, 0.3),
+                                                  rng.uniform(0, 2 * math.pi)) for k in range(8))
         # efekt sesleri (sahne başına göre sn)
         o = self.kure_off
         self.sesler = [(0.0, "kure" if self.kure else "harita")]
@@ -291,9 +307,7 @@ class Harita(Sahne):
         if self.kusatma:
             self.sesler += [(o + an, "top") for an, _ in self.kusatma["atislar"][:5]]
         if self.buyume:
-            n = len(self.buyume["adimlar"])
-            T0, T1 = 0.12 * self.sure, 0.85 * self.sure
-            self.sesler += [(o + T0 + (k - 1) * (T1 - T0) / (n - 1), "davul") for k in range(1, n)]
+            self.sesler += [(o + b, "davul") for b in self.buyume["baslar"]]
 
     def _ambiyans_kur(self, kara, yil):
         """Faz-86: harita boş/durgun kalmasın — denizde yavaşça ilerleyen 1-2 gemi + ekranda süzülen bulut gölgeleri."""
@@ -730,20 +744,17 @@ class Harita(Sahne):
         if self.buyume:
             B = self.buyume
             ad = B["adimlar"]
-            T0, T1 = 0.12 * self.sure, 0.85 * self.sure
-            seg = (T1 - T0) / (len(ad) - 1)
+            BS, AC = B["baslar"], B["acilis"]
             son_tam = 0
             for k in range(1, len(ad)):
-                if t >= T0 + (k - 1) * seg + min(1.4, seg * 0.8):
+                if t >= BS[k - 1] + AC[k - 1]:
                     son_tam = k
             self._yayilarak(ctx, ad[son_tam]["katman"], iz, B["merkez"], 1.0, z.kis(z.aralik(t, 0.05, 0.6)))
             if son_tam + 1 < len(ad):
                 k = son_tam + 1
-                bas = T0 + (k - 1) * seg
-                self._yayilarak(ctx, ad[k]["katman"], iz, B["merkez"], z.yumusak(z.aralik(t, bas, min(1.4, seg * 0.8))))
+                self._yayilarak(ctx, ad[k]["katman"], iz, B["merkez"], z.yumusak(z.aralik(t, BS[k - 1], AC[k - 1])))
             for k in range(1, len(ad)):   # kazanılan topraklar kısa süre altın parıltıyla vurgulanır
-                bas = T0 + (k - 1) * seg
-                g = z.aralik(t, bas + 0.3, min(1.4, seg * 0.8) + 1.0)
+                g = z.aralik(t, BS[k - 1] + 0.3, AC[k - 1] + 1.0)
                 if ad[k]["yeni"] is not None and 0 < g < 1:
                     ctx.set_source(self._desen(ctx, ad[k]["yeni"], iz))
                     ctx.paint_with_alpha(math.sin(g * math.pi) * 0.9)
@@ -959,12 +970,10 @@ class Harita(Sahne):
         """Sınır büyümesinde büyük, akan yıl sayacı + güncel sınırın ortasında devlet adı."""
         u, B = self.u, self.buyume
         ad = B["adimlar"]
-        T0, T1 = 0.12 * self.sure, 0.85 * self.sure
-        seg = (T1 - T0) / (len(ad) - 1)
+        BS, AC = B["baslar"], B["acilis"]
         yil, simdiki = float(ad[0]["yil"]), ad[0]
         for k in range(1, len(ad)):
-            bas = T0 + (k - 1) * seg
-            a = z.yumusak(z.aralik(t, bas, min(1.4, seg * 0.8)))
+            a = z.yumusak(z.aralik(t, BS[k - 1], AC[k - 1]))
             if a <= 0:
                 break
             yil = ad[k - 1]["yil"] + (ad[k]["yil"] - ad[k - 1]["yil"]) * a

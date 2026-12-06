@@ -130,7 +130,9 @@ def test_hikaye_duzeni_shorts_cogu_sahne():
     s = {"sahneler": [{"tur": t, "anlatim": [{"metin": "k " * 10, "kartlar": []}]}
                       for t in ["kanca", "harita", "harita", "harita", "gorsel", "harita"]]}
     assert any("kurgu düzeni: gorsel" in x for x in uretim.duzen_denetle(s["sahneler"], "shorts"))
-    s["sahneler"][1]["tur"] = s["sahneler"][2]["tur"] = "gorsel"   # Faz-86c: %67 sahne / %33 harita → geçerli
+    s["sahneler"][1]["tur"] = s["sahneler"][2]["tur"] = "gorsel"   # %67 sahne / %33 harita → Faz-88'de harita az
+    assert any("kurgu düzeni: harita" in x for x in uretim.duzen_denetle(s["sahneler"], "shorts"))
+    s["sahneler"][2]["tur"] = "harita"   # Faz-88: %50 sahne / %50 harita → geçerli
     assert uretim.duzen_denetle(s["sahneler"], "shorts") == []
 
 
