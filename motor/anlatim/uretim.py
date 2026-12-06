@@ -411,6 +411,32 @@ def _sahneli_senaryo(g, konu, ara, bicim, bolum=None, ozetler=None) -> dict:
     return sen
 
 
+def harita_yalniz_duzelt(sen: dict) -> list[str]:
+    """Faz-89: yalnız harita formatı. Gemini onarımdan sonra da 'gorsel'/'kanca' gibi resim isteyen bir sahne
+    bırakırsa (resim üretilmediği için) o sahne önceki — yoksa sonraki — haritanın devamı olur; anlatım korunur."""
+    notlar = []
+    sahneler = sen["sahneler"]
+    haritalar = [i for i, s in enumerate(sahneler) if s.get("tur") == "harita"]
+    for i, s in enumerate(sahneler):
+        if s.get("tur") == "harita":
+            continue
+        kaynak = max((j for j in haritalar if j < i), default=None)
+        if kaynak is None:
+            kaynak = min((j for j in haritalar if j > i), default=None)
+        if kaynak is None:
+            yedek = {"tur": "harita", "yil": sen.get("yil") or 1500, "kamera": {"merkez": [30, 40], "genislik_km": 5000}}
+        else:
+            yedek = {k: v for k, v in sahneler[kaynak].items()
+                     if k not in ("anlatim", "madalyonlar", "kure_acilis", "kanca_yazi", "baslik", "savas", "kusatma",
+                                  "buyume") and not k.startswith("_")}
+        if s.get("tur") == "kanca" and s.get("vurgu_metni") and i == 0:
+            yedek["kanca_yazi"] = s["vurgu_metni"]
+        yedek["anlatim"] = s.get("anlatim") or []
+        sahneler[i] = yedek
+        notlar.append(f"sahne {i + 1}: '{s.get('tur')}' → harita (yalnız harita formatı)")
+    return notlar
+
+
 def anma_ek(bolum: dict | None = None) -> str:
     """Faz-85: yıldönümü günü yayınlanan videoda kanca bugüne bağlanır ("Tam 700 yıl önce bugün…")."""
     anma = os.environ.get("ANMA", "").strip()
@@ -906,6 +932,8 @@ def uret(konu: str, bicim: str, kimlik: str, is_kok: Path, cikti: Path, g=None, 
         sureler = (olc_fn or seslendirme.olc)(girdi)
     motorlar = {v["motor"] for v in sureler.values()}
     rapor["ses_motoru"] = sorted(motorlar)
+    if tarz() == "harita":   # Faz-89: onarımdan sonra kalan harita dışı sahne haritaya çevrilir (resim üretilmez)
+        rapor["notlar"] += harita_yalniz_duzelt(sen)
     planli_resim = sum(1 for s in sen["sahneler"] if s.get("tur") in GORSEL_TURLERI)
     if tarz() != "harita":   # Faz-89: yalnız harita formatında dönem resmi yok (maliyet: senaryo + ses)
         rapor["notlar"] += gorselleri_uret(sen, konu, is_, b["ai_gorsel"], ekonomik=EKONOMIK_MODEL[bicim])
@@ -1014,6 +1042,8 @@ def main(argv=None) -> int:
         if "prepayment credits are depleted" in neden or "HTTP 402" in neden:
             neden = "Gemini ön ödemeli bakiyesi bitti (HTTP 402) — AI Studio'dan bakiye yüklenmeli"
         log(f"HATA {type(e).__name__}: {neden[:300]}")
+        import traceback
+        print("".join(traceback.format_exc().splitlines(True)[-12:]), file=sys.stderr, flush=True)
         r, kod = {"gecti": False, "asama": "beklenmeyen", "hata": neden[:400]}, 2
     finally:
         oz = maliyet.aktif().ozet()

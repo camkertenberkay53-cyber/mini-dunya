@@ -1,0 +1,136 @@
+# Faz-89 — İngilizce kanal konu havuzu (dünya tarihi; yalnız harita formatına uygun konular).
+haftalik_tema:
+  shorts:
+    1: battles
+    2: empires
+    3: sieges
+    4: routes
+    5: rivalries
+    6: turning_points
+    7: mysteries
+  uzun:
+    6: empires
+oynatma_listesi:
+  battles: Great Battles on the Map
+  empires: Empires on the Map
+  sieges: Famous Sieges
+  routes: Routes & Journeys
+  wars: Wars on the Map
+shorts:
+  battles:
+  - Battle of Thermopylae
+  - Battle of Cannae
+  - Battle of Gaugamela
+  - Battle of Hastings
+  - Battle of Agincourt
+  - Battle of Waterloo
+  - Battle of Austerlitz
+  - Battle of Stalingrad
+  - Battle of Midway
+  - Battle of Tours
+  - Battle of Hattin
+  - Battle of Ain Jalut
+  - Battle of Lepanto
+  - Battle of Trafalgar
+  - Battle of Gettysburg
+  - Battle of Salamis
+  - Battle of Zama
+  - Battle of Kursk
+  - Battle of the Bulge
+  - Battle of Talas
+  empires:
+  - Rise of the Mongol Empire
+  - Fall of the Western Roman Empire
+  - Rise of the Ottoman Empire
+  - Alexander the Great's conquests
+  - Expansion of the Achaemenid Empire
+  - Rise of the Umayyad Caliphate
+  - Spanish conquest of the Aztec Empire
+  - Inca Empire
+  - Rise of the British Empire
+  - Carolingian Empire
+  - Byzantine Empire under Justinian
+  - Mughal Empire
+  - Qin unification of China
+  - Mali Empire under Mansa Musa
+  - Holy Roman Empire
+  sieges:
+  - Fall of Constantinople
+  - Siege of Vienna (1683)
+  - Siege of Baghdad (1258)
+  - Siege of Jerusalem (1099)
+  - Siege of Leningrad
+  - Siege of Orléans
+  - Siege of Alesia
+  - Siege of Malta (1565)
+  - Siege of Tenochtitlan
+  - Siege of Carthage (149 BC)
+  routes:
+  - Silk Road
+  - Hannibal's crossing of the Alps
+  - Napoleon's invasion of Russia
+  - Viking expansion
+  - First Crusade
+  - Marco Polo's travels
+  - Voyages of Christopher Columbus
+  - Vasco da Gama's route to India
+  - Magellan's circumnavigation
+  - Ibn Battuta's travels
+  - Long March
+  - Spice trade
+  turning_points:
+  - Treaty of Westphalia
+  - Congress of Vienna
+  - Partition of the Roman Empire
+  - Black Death
+  - Scramble for Africa
+  - Treaty of Tordesillas
+  - Peace of Augsburg
+  - Fall of the Berlin Wall
+  - Unification of Germany
+  - Unification of Italy
+  rivalries:
+  - Rome vs Carthage
+  - Ottoman–Habsburg wars
+  - Byzantine–Sasanian wars
+  - Hundred Years' War
+  - Anglo-French rivalry
+  - Spain vs England (Spanish Armada)
+  - Russo-Japanese War
+  - Greco-Persian Wars
+  - Mongols vs Mamluks
+  - Venice vs Genoa
+  mysteries:
+  - Bronze Age Collapse
+  - Lost Roman Legion (Teutoburg Forest)
+  - Disappearance of the Indus Valley Civilization
+  - Sea Peoples
+  - Fall of the Khmer Empire
+  - Vanished Viking settlements in Greenland
+  - Collapse of the Maya cities
+  - Hittite Empire
+uzun:
+  empires:
+  - 'The Mongol Empire: from Genghis Khan to its collapse'
+  - 'The Roman Empire: rise and fall on the map'
+  - 'The Ottoman Empire: 600 years on the map'
+  - 'Alexander the Great: the campaign that reached India'
+  - 'The Byzantine Empire: 1,000 years'
+  - 'The British Empire: how it rose and fell'
+  - The Spanish Empire
+  - The Achaemenid Persian Empire
+  - The Arab Caliphates
+  - The Holy Roman Empire
+  wars:
+  - The Punic Wars
+  - The Hundred Years' War
+  - The Napoleonic Wars
+  - The Thirty Years' War
+  - The Crusades
+  - 'World War I: every front on the map'
+  - World War II in Europe on the map
+  - The Peloponnesian War
+  - The Mongol invasions of Europe
+  - The Wars of the Roses
+  - The Seven Years' War
+  - The American Civil War on the map

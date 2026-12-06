@@ -21,15 +21,18 @@ from motor.studyo import kuyruk_yoneticisi as kq
 from motor.studyo import youtube_yukle as yt
 
 DAL = "yayin-durumu"
-DURUM = Path("yayin/durum.json")
+DURUM = Path(os.environ.get("YAYIN_DURUM") or "yayin/durum.json")   # Faz-89: kanal başına durum dosyası
 
 
 BICIM_LISTESI = {"shorts": "Tek Dakikada Tarih (Shorts)", "uzun": "Uzun Belgeseller"}
+if (os.environ.get("ANLATIM_DIL") or "tr").lower() == "en":   # Faz-89: İngilizce kanal listeleri
+    BICIM_LISTESI = {"shorts": "History in 60 Seconds (Shorts)", "uzun": "Animated Map Documentaries"}
 
 
-def oynatma_listeleri(bicim: str, kimlik: str, havuz_yolu: Path = Path("konu_havuzu.yaml")) -> list[str]:
+def oynatma_listeleri(bicim: str, kimlik: str, havuz_yolu: Path | None = None) -> list[str]:
     """Biçim listesi + (varsa) temanın listesi (konu_havuzu.yaml → oynatma_listesi)."""
     adlar = [BICIM_LISTESI.get(bicim, BICIM_LISTESI["shorts"])]
+    havuz_yolu = havuz_yolu or Path(os.environ.get("KONU_HAVUZU") or "konu_havuzu.yaml")
     try:
         havuz = kq.havuz_oku(havuz_yolu)
         tema = kq.kategori(havuz, bicim, kimlik[13:]) if len(kimlik) > 13 else None

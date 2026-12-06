@@ -209,3 +209,18 @@ def test_faz88b_yayin_saati_yalniz_planli_videoda_degisir(tmp_path, monkeypatch)
     assert gonderilen["publishAt"] == "2026-12-06T16:00:00Z" and "uploadStatus" not in gonderilen
     assert json.loads(d.read_text())["u-a"]["publishAt"] == "2026-12-06T16:00:00Z"
     assert ys.degistir("u-a", "2026-12-06T08:00:00+03:00", d, istek=istek, simdi=simdi)["durum"] == "hata"
+
+
+def test_faz89_harita_yalniz_duzelt_resim_sahnesini_haritaya_cevirir():
+    from motor.anlatim import uretim as u
+    sen = {"sahneler": [
+        {"tur": "kanca", "vurgu_metni": "Bir imparatorluk", "anlatim": [{"metin": "a"}]},
+        {"tur": "harita", "yil": 1300, "kamera": {"merkez": [30, 40], "genislik_km": 2000},
+         "savas": {"yer": "Bafeus"}, "anlatim": [{"metin": "b"}]},
+        {"tur": "gorsel", "gorsel_istemi": "x", "anlatim": [{"metin": "c"}]}]}
+    notlar = u.harita_yalniz_duzelt(sen)
+    assert len(notlar) == 2
+    assert all(s["tur"] == "harita" for s in sen["sahneler"])
+    assert sen["sahneler"][0]["kanca_yazi"] == "Bir imparatorluk"
+    assert sen["sahneler"][0]["anlatim"] == [{"metin": "a"}]
+    assert sen["sahneler"][2]["anlatim"] == [{"metin": "c"}] and "savas" not in sen["sahneler"][2]
