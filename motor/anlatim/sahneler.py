@@ -152,7 +152,10 @@ class Harita(Sahne):
                 rp = gk.representative_point() if not gk.is_empty else geo.representative_point()
                 merk = (rp.x, rp.y)
             etiket_nokta = gk.representative_point() if not gk.is_empty else None
-            self.devletler.append({"ad": ad, "etiket": d.get("etiket") or ad, "renk": renk, "diziler": self._diziler([gk], tol, kutu),
+            etiket = d.get("etiket") or ad
+            if not d.get("etiket") and z.dil() == "en" and cg.sade(ad) in cg.DEVLET_ADLARI and kaynak_ad:
+                etiket = kaynak_ad   # Faz-89: İngilizce kanalda Türkçe devlet adı ("Rusya") yerine kaynak adı
+            self.devletler.append({"ad": ad, "etiket": etiket, "renk": renk, "diziler": self._diziler([gk], tol, kutu),
                                    "merkez": merk, "rakip": bool(d.get("rakip")), "geo": geo,
                                    "etiket_konum": (etiket_nokta.x, etiket_nokta.y) if etiket_nokta else None})
             self.raporlar.append({"devlet": ad, "kaynak": kaynak_ad, "sinir_yili": kullanilan})

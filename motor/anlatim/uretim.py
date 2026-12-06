@@ -81,6 +81,17 @@ Her harita sahnesi farklı ve hareketli: sınır büyümesi (buyume), savaş (sa
 ticaret yolu, devlet karşılaştırması (alan_goster). Kamera geniş açıdan olayın yerine iner; cümleler haritada
 olanı sırayla anlatır."""
 
+def harita_kilavuzu() -> str:
+    """Faz-89: yalnız harita formatında kılavuzdan resim/kart türleri ÇIKARILIR (Gemini 'kanca'/'gorsel' yazmasın)."""
+    parcalar = re.split(r'\n(?=- "\w+":)', SAHNE_KILAVUZU)
+    tut = [p for p in parcalar[1:] if p.startswith('- "harita"')]
+    son = parcalar[-1].split("\nSimge adları", 1)
+    ek = ("\nSimge adları" + son[1]) if len(son) == 2 else ""
+    return (HARITA_YALNIZ + "\n\nSAHNE TÜRÜ (tek tür): \"tur\": \"harita\". Sahneler birbirinden farklı harita "
+            "hareketleriyle çeşitlenir (buyume / savas / kusatma / rota / ticaret / alan_goster / kamera).\n"
+            + "\n".join(tut) + ek)
+
+
 
 SAHNE_KILAVUZU = """SAHNE TÜRLERİ (görsel çeşitlilik ZORUNLU; aynı tür arka arkaya en çok 2 kez):
 - "kanca": videonun AÇILIŞI (yalnız ilk sahne). Tam ekran çarpıcı dönem resmi + ekrana çarpan 2-5 kelimelik
@@ -158,6 +169,16 @@ KANCA_KURALLARI = """İZLEYİCİYİ TUTMA TEKNİKLERİ (zorunlu):
 
 
 def senaryo_istemi(konu: str, ara: dict, bicim: str, bolum: dict | None = None, taslak: list | None = None) -> str:
+    metin = _senaryo_istemi_ham(konu, ara, bicim, bolum, taslak)
+    if tarz() != "harita":
+        return metin
+    # Faz-89: yalnız harita — resim sahnesine işaret eden satırlar çıkarılır, örnek JSON 'harita' olur
+    satirlar = [x for x in metin.split("\n") if not any(k in x for k in (
+        "Haritadan sonraki 'gorsel'", "HAREKET: 'gorsel'", '"madalyonlar": [{', '"karakter": "<ad>"'))]
+    return "\n".join(satirlar).replace('{"tur": "gorsel", ...görsel alanlar...', '{"tur": "harita", ...harita alanları...')
+
+
+def _senaryo_istemi_ham(konu: str, ara: dict, bicim: str, bolum: dict | None = None, taslak: list | None = None) -> str:
     b = BICIM[bicim]
     kartlar = "\n".join(f"{k['id']} [{k['guven']}]: {k['iddia']}" for k in ara["kartlar"])
     if bicim == "shorts":
@@ -184,10 +205,14 @@ def senaryo_istemi(konu: str, ara: dict, bicim: str, bolum: dict | None = None, 
         kapsam = (f"\nBÖLÜM {bolum['no']}/{bolum['toplam']}: {bolum['ad']} — {bolum['ozet']}\n"
                   f"Önceki bölümler (tekrar etme): {'; '.join(taslak or []) or '-'}\n")
     from motor.anlatim.cizim import kanal, dil
-    kilavuz = SAHNE_KILAVUZU + ("\n" + HARITA_YALNIZ if tarz() == "harita" else "")
+    kilavuz = harita_kilavuzu() if tarz() == "harita" else SAHNE_KILAVUZU
     kanca_k = KANCA_KURALLARI
     if tarz() == "harita":
         kanca_k = kanca_k.replace('"kanca" sahnesi.', 'ilk harita sahnesi + kanca_yazi (ekranda büyük).')
+        kanca_k = (kanca_k.replace("~%50 HARİTA, ~%50 SİNEMATİK DÖNEM SAHNESİ ('kanca' + 'gorsel').",
+                                   "%100 HARİTA — 'kanca'/'gorsel'/resim/madalyon sahnesi YOK.")
+                   .replace(", yuvarlak madalyon resim", "").replace(", iğneli madalyon resim", "")
+                   .replace("olayın geçtiği yere iğneli madalyon resim, ", ""))
     dil_adi = "İngilizce (English)" if dil() == "en" else "Türkçe"
     return f"""Sen {dil_adi} bir tarih anlatımı kanalının ({kanal()["ad"]}) yazar-yönetmenisin. Konu: {konu}.{dil_yonergesi()}
 Hedef: hareketli haritalar, simgeler ve dönem resimleriyle anlatılan, akıcı, merak uyandıran, DOĞRU bir anlatım.
@@ -428,7 +453,16 @@ def harita_yalniz_duzelt(sen: dict) -> list[str]:
         else:
             yedek = {k: v for k, v in sahneler[kaynak].items()
                      if k not in ("anlatim", "madalyonlar", "kure_acilis", "kanca_yazi", "baslik", "savas", "kusatma",
-                                  "buyume") and not k.startswith("_")}
+                                  "buyume", "rotalar", "kamera_son") and not k.startswith("_")}
+            k = dict(yedek.get("kamera") or {})
+            gen = float(k.get("genislik_km") or 1600)
+            if k.get("merkez"):   # aynı kare tekrar etmesin: öncesi → geniş açıdan yaklaş, sonrası → yakına in
+                if kaynak > i:
+                    yedek["kamera"] = dict(k, genislik_km=round(gen * 1.8))
+                    yedek["kamera_son"] = dict(k, genislik_km=round(gen * 1.1))
+                else:
+                    yedek["kamera"] = dict(k, genislik_km=round(gen * 0.86))
+                    yedek["kamera_son"] = dict(k, genislik_km=round(gen * 0.62))
         if s.get("tur") == "kanca" and s.get("vurgu_metni") and i == 0:
             yedek["kanca_yazi"] = s["vurgu_metni"]
         yedek["anlatim"] = s.get("anlatim") or []
