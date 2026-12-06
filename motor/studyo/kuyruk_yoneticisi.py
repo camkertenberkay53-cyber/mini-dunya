@@ -202,7 +202,7 @@ def otomatik_gorevler(t: dict, durum: dict, havuz: dict, simdi: datetime) -> lis
                     continue
                 slug = _slug(konu)
                 kullanilan[mod].add(slug)
-            saat = o.get(f"{mod}_saati", "15:00" if mod == "shorts" else "20:00")
+            saat = o.get(f"{mod}_saati", "15:00" if mod == "shorts" else "19:00")
             out.append({"kimlik": on + slug, "konu": konu, "mod": mod, "diller": ["tr"], "durum": "bekliyor",
                         "yayin_tarihi_saati": f"{tarih.isoformat()}T{saat}:00+03:00",
                         "gorsel_motoru": o.get("gorsel_motoru", "sinematik"), "otomatik": True,
