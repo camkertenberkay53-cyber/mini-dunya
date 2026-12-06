@@ -93,7 +93,9 @@ class KaynakKesifSaglayici(ABC):
 class WikipediaKesif(KaynakKesifSaglayici):
     ad = "wikipedia"
 
-    def __init__(self, istemci: GuvenliIstemci | None = None, diller=("tr", "en"), dis_baglanti_sayisi: int = 12):
+    def __init__(self, istemci: GuvenliIstemci | None = None, diller=None, dis_baglanti_sayisi: int = 12):
+        if diller is None:   # Faz-89: İngilizce kanalda İngilizce başlık önce EN Wikipedia'da aranır
+            diller = ("en", "tr") if os.environ.get("ANLATIM_DIL", "tr").strip().lower() == "en" else ("tr", "en")
         self.istemci = istemci or GuvenliIstemci()
         self.diller, self.dis_baglanti_sayisi = diller, dis_baglanti_sayisi
         self.log: list[str] = []

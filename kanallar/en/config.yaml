@@ -1,0 +1,9 @@
+# Faz-89 — İngilizce kanal ayarları (KANAL_AYAR=kanallar/en/config.yaml). Ad, kanal adı netleşince güncellenir.
+kanal:
+  ad: MINI WORLD
+  slogan: "History on the map"
+  takvim_metni: "2 Shorts a day · 1 animated map documentary every week"
+  aciklama_altbilgi: |-
+    🗺️ World history told with animated maps — empires, wars and turning points, scene by scene.
+    New Shorts every day, a full animated map documentary every week. Subscribe so you don't miss the next one!
+    Historical borders are approximate (historical-basemaps, Natural Earth). Narration is AI-generated.

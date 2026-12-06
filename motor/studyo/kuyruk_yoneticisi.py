@@ -179,13 +179,20 @@ def otomatik_gorevler(t: dict, durum: dict, havuz: dict, simdi: datetime) -> lis
     out = []
     for gun in range(-1, int(o.get("ileri_gun", 3)) + 1):
         tarih = bugun + timedelta(days=gun)
-        for mod, kisa in (("shorts", "s"), ("uzun", "u")):
+        # Faz-89: günde birden çok Shorts (shorts_saatleri: ["17:00", "23:00"]); slot sırası saat sırası
+        slotlar = [("shorts", "s", sa) for sa in (o.get("shorts_saatleri") or [o.get("shorts_saati", "15:00")])]
+        slotlar.append(("uzun", "u", o.get("uzun_saati", "19:00")))
+        sayac = {}
+        for mod, kisa, saat in slotlar:
             if mod == "uzun" and tarih.isoweekday() not in (o.get("uzun_gunler") or [3, 7]):
                 continue
             if (mod, tarih.isoformat()) in elle:
                 continue
             on = f"{kisa}-{tarih.isoformat()}-"
-            mevcut = next((k for k in durum if k.startswith(on)), None)
+            si = sayac[mod] = sayac.get(mod, -1) + 1
+            mevcutlar = sorted((k for k in durum if k.startswith(on)),
+                               key=lambda k: (str(durum[k].get("publishAt") or ""), k))
+            mevcut = mevcutlar[si] if si < len(mevcutlar) else None
             yd = None
             if mevcut:
                 slug = mevcut[len(on):]
@@ -202,7 +209,6 @@ def otomatik_gorevler(t: dict, durum: dict, havuz: dict, simdi: datetime) -> lis
                     continue
                 slug = _slug(konu)
                 kullanilan[mod].add(slug)
-            saat = o.get(f"{mod}_saati", "15:00" if mod == "shorts" else "19:00")
             out.append({"kimlik": on + slug, "konu": konu, "mod": mod, "diller": ["tr"], "durum": "bekliyor",
                         "yayin_tarihi_saati": f"{tarih.isoformat()}T{saat}:00+03:00",
                         "gorsel_motoru": o.get("gorsel_motoru", "sinematik"), "otomatik": True,
@@ -253,9 +259,26 @@ def guncelle(yol: Path, kimlik: str, yeni: str, ek: dict | None = None, simdi: d
     return k
 
 
+def siradaki_coklu(kayit: dict, simdi: datetime | None = None) -> dict | None:
+    """Faz-89: kanallar.yaml'daki her açık kanalın sıradaki görevi; yayın saati en erken olan seçilir. Görev kanal,
+    tarz, dil ve durum dosyası bilgisini taşır."""
+    adaylar = []
+    for kod, k in (kayit or {}).items():
+        t = takvim_oku(Path(k["takvim"]))
+        if not (t.get("otomatik") or {}).get("acik") and not t.get("gorevler"):
+            continue
+        dp = Path(k["durum"])
+        g = siradaki(t, durum_oku(dp) if dp.exists() else {}, simdi, havuz_oku(Path(k["havuz"])))
+        if g:
+            adaylar.append(dict(g, kanal=kod, tarz=k.get("tarz", "karma"), dil=k.get("dil", "tr"), durum_dosyasi=str(dp)))
+    adaylar.sort(key=lambda g: (datetime.fromisoformat(g["yayin_tarihi_saati"]), g["kanal"]))
+    return adaylar[0] if adaylar else None
+
+
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser()
-    ap.add_argument("komut", choices=("denetle", "siradaki", "guncelle"))
+    ap.add_argument("komut", choices=("denetle", "siradaki", "guncelle", "siradaki-coklu"))
+    ap.add_argument("--kanallar", default="kanallar.yaml")
     ap.add_argument("--takvim", default="yayin_takvimi.yaml")
     ap.add_argument("--durum", default="yayin/durum.json")
     ap.add_argument("--simdi")
@@ -271,8 +294,11 @@ def main(argv=None) -> int:
             o = haftalik_ozet(t)
             print(json.dumps(o, ensure_ascii=False, indent=1))
             return 0
-        if a.komut == "siradaki":
-            g = siradaki(takvim_oku(Path(a.takvim)), durum_oku(Path(a.durum)), simdi, havuz_oku(Path(a.havuz)))
+        if a.komut in ("siradaki", "siradaki-coklu"):
+            if a.komut == "siradaki-coklu":
+                g = siradaki_coklu(yaml.safe_load(Path(a.kanallar).read_text()) or {}, simdi)
+            else:
+                g = siradaki(takvim_oku(Path(a.takvim)), durum_oku(Path(a.durum)), simdi, havuz_oku(Path(a.havuz)))
             print(json.dumps(g, ensure_ascii=False))
             gh = os.environ.get("GITHUB_OUTPUT")
             if gh:
@@ -282,7 +308,8 @@ def main(argv=None) -> int:
                         f.write(f"kimlik={g['kimlik']}\nkonu={g['konu']}\nmod={g['mod']}\n"
                                 f"yayin_tarihi_saati={g['yayin_tarihi_saati']}\ndiller={','.join(g['diller'])}\n"
                                 f"gorsel_motoru={g.get('gorsel_motoru', 'sinematik')}\n"
-                                f"yildonumu={g.get('yildonumu', '')}\n")
+                                f"yildonumu={g.get('yildonumu', '')}\n"
+                                f"kanal={g.get('kanal', 'tr')}\ntarz={g.get('tarz', 'karma')}\ndil={g.get('dil', 'tr')}\n")
             return 0
         if not (a.kimlik and a.yeni_durum):
             raise KuyrukHatasi("--kimlik ve --yeni-durum gerekli")

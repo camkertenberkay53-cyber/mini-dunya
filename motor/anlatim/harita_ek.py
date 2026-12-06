@@ -37,9 +37,9 @@ def _bolgeler():
         if sinif not in ("Range/mtn", "Desert") or not f.get("geometry"):
             continue
         out.append({"tur": "dag" if sinif == "Range/mtn" else "col", "geo": shape(f["geometry"]).buffer(0),
-                    "ad": p.get("NAME_TR") or p.get("NAME"), "sr": p.get("SCALERANK") or 9})
+                    "ad": p.get("NAME_TR") or p.get("NAME"), "ad_en": p.get("NAME"), "sr": p.get("SCALERANK") or 9})
     for ad, eksen, gen in EK_DAGLAR:
-        out.append({"tur": "dag", "geo": LineString(eksen).buffer(gen), "ad": ad, "sr": 3})
+        out.append({"tur": "dag", "geo": LineString(eksen).buffer(gen), "ad": ad, "ad_en": "Taurus Mountains", "sr": 3})
     return out
 
 
@@ -152,7 +152,8 @@ def arazi_katmani(Wc, Hc, tz, u, bolgeler) -> cairo.ImageSurface | None:
         x, y = tz.p(p.x, p.y)
         if not (0.05 * Wc < x < 0.95 * Wc and 0.05 * Hc < y < 0.95 * Hc):
             continue
-        ys = z.yazi(z.buyuk(r["ad"]), int(22 * u), "italik", (0.33, 0.22, 0.12), harf_araligi=int(5 * u))
+        ad_ = (r.get("ad_en") or r["ad"]) if z.dil() == "en" else r["ad"]
+        ys = z.yazi(z.buyuk(ad_), int(22 * u), "italik", (0.33, 0.22, 0.12), harf_araligi=int(5 * u))
         z.yuzey_ciz(c, ys, x, y + 26 * u, 0.62)
     return ks
 
@@ -433,6 +434,8 @@ def alan_km2(geo) -> float:
 
 
 def alan_metni(km2: float) -> str:
+    if z.dil() == "en":
+        return f"≈ {km2 / 1e6:.1f} million km²" if km2 >= 1e6 else f"≈ {round(km2 / 1e3):,}k km²"
     if km2 >= 1e6:
         return f"≈ {km2 / 1e6:.1f} milyon km²".replace(".", ",")
     return f"≈ {round(km2 / 1e3):,} bin km²".replace(",", ".")
@@ -569,12 +572,13 @@ def savas_ciz(ctx, sv, iz, u, t, sure):
     """sv: {"konum", "taraflar": [{"renk", "yon"}], "kazanan": 0|1|None, "tc": çarpışma anı}."""
     x, y = iz.p(*sv["konum"])
     tc = sv["tc"]
-    yaklas = z.sinus(z.aralik(t, 0.15, max(0.5, tc - 0.15)))
+    cokus = sv.get("cokus", tc + 0.6)
+    yaklas = z.sinus(z.aralik(t, max(0.15, tc - 2.2), min(2.2, max(0.5, tc - 0.15))))   # Faz-89: önce diziliş, sonra yürüyüş
     for i, tr in enumerate(sv["taraflar"]):
         mesafe = 420 - 335 * yaklas   # u cinsinden
         alfa = z.kis(z.aralik(t, 0.1, 0.4))
         if t > tc:
-            sonra = z.yumusak(z.aralik(t, tc + 0.6, 1.6))
+            sonra = z.yumusak(z.aralik(t, cokus, 1.6))
             if sv["kazanan"] is None:
                 mesafe = 85 + 12 * math.sin((t - tc) * 6 + i)
             elif sv["kazanan"] == i:
@@ -591,12 +595,99 @@ def savas_ciz(ctx, sv, iz, u, t, sure):
                 bx = x + ux * d + nx * j * 60 * u + ux * bob
                 by = y + uy * d + ny * j * 60 * u + uy * bob
                 birlik_ciz(ctx, bx, by, tr["yon"] + math.pi, tr["renk"], u, alfa, bayrak=(sira == 1 and j == 0))
+    kanat_oklari(ctx, sv, x, y, u, t)
+    cephe_hatti(ctx, sv, x, y, u, t)
     toz(ctx, x, y, u, t - tc, 3, adet=26, yaricap=190)
     toz(ctx, x, y, u, t - tc - 1.1, 4, adet=16, yaricap=140)
     parlama(ctx, x, y, u, t - tc, 210)
     if t >= tc:
         a = z.zipla(z.aralik(t, tc, 0.45))
         z.yuzey_ciz(ctx, z.rozet("savas", int(104 * u), z.RENK["vurgu"]), x, y, 1.0, a)
+
+
+def _ok_ciz(ctx, pts, renk, u, alfa, kalin=18):
+    """Kavisli kalın saldırı oku (ışımalı gövde + üçgen uç)."""
+    if len(pts) < 2:
+        return
+    ctx.save()
+    ctx.set_line_cap(cairo.LINE_CAP_ROUND)
+    ctx.set_line_join(cairo.LINE_JOIN_ROUND)
+    for gen, al, rk in ((kalin + 12, 0.25, (1, 0.96, 0.86)), (kalin, 0.92, renk)):
+        ctx.move_to(*pts[0])
+        for p in pts[1:-1]:
+            ctx.line_to(*p)
+        ctx.set_source_rgba(*rk, al * alfa)
+        ctx.set_line_width(gen * u)
+        ctx.stroke()
+    (x0, y0), (x1, y1) = pts[-3] if len(pts) > 2 else pts[0], pts[-1]
+    a = math.atan2(y1 - y0, x1 - x0)
+    L, W = 40 * u, 26 * u
+    ctx.move_to(x1 + math.cos(a) * L * 0.4, y1 + math.sin(a) * L * 0.4)
+    ctx.line_to(x1 - math.cos(a) * L * 0.6 + math.cos(a + math.pi / 2) * W, y1 - math.sin(a) * L * 0.6 + math.sin(a + math.pi / 2) * W)
+    ctx.line_to(x1 - math.cos(a) * L * 0.6 - math.cos(a + math.pi / 2) * W, y1 - math.sin(a) * L * 0.6 - math.sin(a + math.pi / 2) * W)
+    ctx.close_path()
+    ctx.set_source_rgba(*renk, alfa)
+    ctx.fill_preserve()
+    ctx.set_source_rgba(1, 0.96, 0.86, 0.8 * alfa)
+    ctx.set_line_width(2.5 * u)
+    ctx.stroke()
+    ctx.restore()
+
+
+def kanat_oklari(ctx, sv, x, y, u, t):
+    """Faz-89: kazanan taraf (yoksa ilk taraf) düşmanı iki kanattan sarar — çarpışmadan hemen önce çizilir."""
+    i = sv["kazanan"] if sv.get("kazanan") is not None else 0
+    tr, kar = sv["taraflar"][i], sv["taraflar"][1 - i]
+    a = z.yumusak(z.aralik(t, sv["tc"] - 0.9, 1.8))
+    if a <= 0:
+        return
+    ux, uy = math.cos(tr["yon"]), math.sin(tr["yon"])       # kazanan tarafa doğru
+    kx, ky = math.cos(kar["yon"]), math.sin(kar["yon"])     # kaybeden tarafa doğru
+    nx, ny = -uy, ux
+    for yan in (1, -1):
+        bas = (x + ux * 150 * u + nx * yan * 170 * u, y + uy * 150 * u + ny * yan * 170 * u)
+        orta = (x + nx * yan * 260 * u, y + ny * yan * 260 * u)
+        son = (x + kx * 150 * u + nx * yan * 110 * u, y + ky * 150 * u + ny * yan * 110 * u)
+        egri = z.egri_noktalari([bas, orta, son])
+        kes, _uc, _a = z.yol_kesiti(egri, a)
+        _ok_ciz(ctx, kes, tr["renk"], u, min(1.0, a * 2.5), kalin=17)
+
+
+def cephe_hatti(ctx, sv, x, y, u, t):
+    """Faz-89: çarpışma anından itibaren iki ordu arasında dalgalanan cephe hattı; kazanan ittikçe hat kaybedene
+    kayar, çöküşte kesik kesik dağılır."""
+    tc, cokus = sv["tc"], sv.get("cokus", sv["tc"] + 0.6)
+    if t < tc - 0.2:
+        return
+    i = sv["kazanan"]
+    al = z.kis(z.aralik(t, tc - 0.2, 0.4))
+    it = 0.0
+    if i is not None:
+        it = z.yumusak(z.aralik(t, tc, max(0.4, cokus - tc))) * 45 + z.yumusak(z.aralik(t, cokus, 1.2)) * 70
+    kar = sv["taraflar"][1 - i]["yon"] if i is not None else sv["taraflar"][1]["yon"]
+    kx, ky = math.cos(kar), math.sin(kar)
+    nx, ny = -ky, kx
+    dagil = z.aralik(t, cokus, 1.0) if i is not None else 0.0
+    ctx.save()
+    ctx.set_line_cap(cairo.LINE_CAP_ROUND)
+    for gen, rk, a2 in ((14, (1, 0.9, 0.6), 0.35), (6, (0.55, 0.08, 0.06), 0.95)):
+        ilk = True
+        for k in range(-20, 21):
+            s_ = k / 20 * 200 * u
+            dalga = math.sin(k * 0.9 + t * 7) * 9 * u + math.sin(k * 2.3 - t * 4) * 4 * u
+            px = x + nx * s_ + kx * (it * u + dalga)
+            py = y + ny * s_ + ky * (it * u + dalga)
+            if ilk:
+                ctx.move_to(px, py)
+                ilk = False
+            else:
+                ctx.line_to(px, py)
+        if dagil > 0:
+            ctx.set_dash([max(1.0, (1 - dagil) * 40) * u, dagil * 30 * u + 1])
+        ctx.set_source_rgba(*rk, a2 * al * (1 - 0.7 * dagil))
+        ctx.set_line_width(gen * u)
+        ctx.stroke()
+    ctx.restore()
 
 
 def kusatma_ciz(ctx, ks, iz, u, t, sure):

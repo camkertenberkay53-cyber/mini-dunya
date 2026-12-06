@@ -59,6 +59,40 @@ class AnlatimHatasi(Exception):
 
 # ====================================================================== senaryo
 
+def tarz() -> str:
+    """Faz-89: 'karma' (harita + dönem resmi + video klip) ya da 'harita' (YALNIZ hareketli harita — düşük maliyet:
+    yalnız senaryo + seslendirme). ANLATIM_TARZ ortam değişkeni."""
+    return (os.environ.get("ANLATIM_TARZ") or "karma").lower()
+
+
+def dil_yonergesi() -> str:
+    from motor.anlatim.cizim import dil
+    if dil() != "en":
+        return ""
+    return ("\nLANGUAGE: Write EVERYTHING the viewer sees or hears in ENGLISH — narration ('metin'), 'baslik', "
+            "'aciklama', 'kanca_yazi', bölüm adları, 'etiket' values, state/city/route names (English exonyms, e.g. "
+            "'Constantinople', 'Ottoman Empire'). Numbers in English format (60,000; 24 August 1516). The JSON keys "
+            "stay exactly as specified.\n")
+
+
+HARITA_YALNIZ = """YALNIZ HARİTA FORMATI (bu kanalın imzası): TÜM sahneler 'harita'. 'kanca', 'gorsel', 'kart', madalyon, resim
+YOK. İlk harita sahnesi "kanca_yazi" (ekranda büyük çıkan 3-6 kelimelik merak cümlesi) ve "kure_acilis": true taşır.
+Her harita sahnesi farklı ve hareketli: sınır büyümesi (buyume), savaş (savas), kuşatma (kusatma), sefer rotası,
+ticaret yolu, devlet karşılaştırması (alan_goster). Kamera geniş açıdan olayın yerine iner; cümleler haritada
+olanı sırayla anlatır."""
+
+def harita_kilavuzu() -> str:
+    """Faz-89: yalnız harita formatında kılavuzdan resim/kart türleri ÇIKARILIR (Gemini 'kanca'/'gorsel' yazmasın)."""
+    parcalar = re.split(r'\n(?=- "\w+":)', SAHNE_KILAVUZU)
+    tut = [p for p in parcalar[1:] if p.startswith('- "harita"')]
+    son = parcalar[-1].split("\nSimge adları", 1)
+    ek = ("\nSimge adları" + son[1]) if len(son) == 2 else ""
+    return (HARITA_YALNIZ + "\n\nSAHNE TÜRÜ (tek tür): \"tur\": \"harita\". Sahneler birbirinden farklı harita "
+            "hareketleriyle çeşitlenir (buyume / savas / kusatma / rota / ticaret / alan_goster / kamera).\n"
+            + "\n".join(tut) + ek)
+
+
+
 SAHNE_KILAVUZU = """SAHNE TÜRLERİ (görsel çeşitlilik ZORUNLU; aynı tür arka arkaya en çok 2 kez):
 - "kanca": videonun AÇILIŞI (yalnız ilk sahne). Tam ekran çarpıcı dönem resmi + ekrana çarpan 2-5 kelimelik
   "vurgu_metni" (ör. "1 YILDA YOK OLDU"). Alanlar: "gorsel_istemi" (İNGİLİZCE, sinematik, dramatik, tek güçlü odak:
@@ -135,6 +169,16 @@ KANCA_KURALLARI = """İZLEYİCİYİ TUTMA TEKNİKLERİ (zorunlu):
 
 
 def senaryo_istemi(konu: str, ara: dict, bicim: str, bolum: dict | None = None, taslak: list | None = None) -> str:
+    metin = _senaryo_istemi_ham(konu, ara, bicim, bolum, taslak)
+    if tarz() != "harita":
+        return metin
+    # Faz-89: yalnız harita — resim sahnesine işaret eden satırlar çıkarılır, örnek JSON 'harita' olur
+    satirlar = [x for x in metin.split("\n") if not any(k in x for k in (
+        "Haritadan sonraki 'gorsel'", "HAREKET: 'gorsel'", '"madalyonlar": [{', '"karakter": "<ad>"'))]
+    return "\n".join(satirlar).replace('{"tur": "gorsel", ...görsel alanlar...', '{"tur": "harita", ...harita alanları...')
+
+
+def _senaryo_istemi_ham(konu: str, ara: dict, bicim: str, bolum: dict | None = None, taslak: list | None = None) -> str:
     b = BICIM[bicim]
     kartlar = "\n".join(f"{k['id']} [{k['guven']}]: {k['iddia']}" for k in ara["kartlar"])
     if bicim == "shorts":
@@ -142,35 +186,53 @@ def senaryo_istemi(konu: str, ara: dict, bicim: str, bolum: dict | None = None, 
                    f"{b['sahne'][0]}-{b['sahne'][1]} sahne, sahne başına 1-3 kısa cümle (cümle en çok 16 kelime). "
                    "İLK cümle merak uyandıran güçlü bir kanca (soru ya da şaşırtıcı bilgi), SON cümle akılda kalan bir "
                    f"kapanış. İlk sahne 'kanca'. Sonra 3 'gorsel' sahnesi ve 3-4 'harita' (anlatımın ~%50'si harita; her biri farklı harita_turu). "
-                   f"Kanca + 'gorsel' + madalyon toplamı en çok {b['ai_gorsel']} resim.")
+                   f"Kanca + 'gorsel' + madalyon toplamı en çok {b['ai_gorsel']} resim. "
+                   "DÖNGÜ: SON cümle ilk cümledeki soruya/ana fikre geri bağlansın; video baştan izlenince akış kopmasın.")
+        if tarz() == "harita":
+            uzunluk = uzunluk.split("İlk sahne 'kanca'.")[0] + (
+                "6-9 'harita' sahnesi, her biri 1-3 cümle; ilk sahnede kanca_yazi. DÖNGÜ: SON cümle ilk cümledeki "
+                "soruya geri bağlansın; video baştan izlenince akış kopmasın.")
         kapsam = ""
     else:
         uzunluk = (f"BU BÖLÜM: EN AZ {bolum['kelime']} kelime, 9-16 sahne, sahne başına 1-5 cümle (cümle en çok 24 "
                    "kelime). Bölümün ilk sahnesinde 'baslik' {\"no\": bölüm no, \"metin\": bölüm adı} olsun (1. bölümde ilk "
                    "sahne 'kanca', başlık ikinci sahnede). Bölümün ~%50'si 'gorsel' (sinematik dönem sahnesi), ~%50'si 'harita'; "
                    "bölümde en çok 7 resim ('gorsel' + madalyon); bir resim sahnesi 2-3 cümle taşıyabilir.")
+        if tarz() == "harita":
+            uzunluk = (f"BU BÖLÜM: EN AZ {bolum['kelime']} kelime, 8-14 'harita' sahnesi, sahne başına 2-5 cümle (cümle en "
+                       "çok 24 kelime). Bölümün ilk sahnesinde 'baslik' {\"no\": bölüm no, \"metin\": bölüm adı}; 1. bölümün "
+                       "ilk sahnesi kanca_yazi ve kure_acilis taşır.")
         kapsam = (f"\nBÖLÜM {bolum['no']}/{bolum['toplam']}: {bolum['ad']} — {bolum['ozet']}\n"
                   f"Önceki bölümler (tekrar etme): {'; '.join(taslak or []) or '-'}\n")
-    from motor.anlatim.cizim import kanal
-    return f"""Sen Türkçe bir tarih anlatımı kanalının ({kanal()["ad"]}) yazar-yönetmenisin. Konu: {konu}.
+    from motor.anlatim.cizim import kanal, dil
+    kilavuz = harita_kilavuzu() if tarz() == "harita" else SAHNE_KILAVUZU
+    kanca_k = KANCA_KURALLARI
+    if tarz() == "harita":
+        kanca_k = kanca_k.replace('"kanca" sahnesi.', 'ilk harita sahnesi + kanca_yazi (ekranda büyük).')
+        kanca_k = (kanca_k.replace("~%50 HARİTA, ~%50 SİNEMATİK DÖNEM SAHNESİ ('kanca' + 'gorsel').",
+                                   "%100 HARİTA — 'kanca'/'gorsel'/resim/madalyon sahnesi YOK.")
+                   .replace(", yuvarlak madalyon resim", "").replace(", iğneli madalyon resim", "")
+                   .replace("olayın geçtiği yere iğneli madalyon resim, ", ""))
+    dil_adi = "İngilizce (English)" if dil() == "en" else "Türkçe"
+    return f"""Sen {dil_adi} bir tarih anlatımı kanalının ({kanal()["ad"]}) yazar-yönetmenisin. Konu: {konu}.{dil_yonergesi()}
 Hedef: hareketli haritalar, simgeler ve dönem resimleriyle anlatılan, akıcı, merak uyandıran, DOĞRU bir anlatım.
 {uzunluk}{kapsam}
 KURALLAR:
 - Yalnız aşağıdaki araştırma kartlarındaki bilgileri kullan. Sayı, yıl, ad ya da iddia içeren HER cümle "kartlar"
   alanında ilgili kart kimliklerini taşımalı. [tartismali] kartlarda temkinli dil ('kaynaklara göre', 'tahminen').
 - Bağlam/geçiş cümleleri bilgi taşımıyorsa "kartlar": [] olabilir. Uydurma rakam, söz ya da olay YOK.
-- Anlatım sade, canlı, Türkçe. Yıl, tarih ve sayıları RAKAMLA yaz (1516, 24 Ağustos 1516, 60.000); seslendirme
+- Anlatım sade, canlı, {dil_adi}. Yıl, tarih ve sayıları RAKAMLA yaz (1516, 24 Ağustos 1516, 60.000); seslendirme
   doğru okur. Yazıyla yazılmış yıl/sayı ('bin beş yüz on altı') YASAK.
 - Görsel her cümlede bir şey anlatmalı: haritada hareket (rota/ok/yayılma), kartta simgeler, zaman çizelgesinde yıllar.
-{SAHNE_KILAVUZU}
+{kilavuz}
 
-{KANCA_KURALLARI if (bicim == "shorts" or (bolum or {}).get("no") == "1") else "Bu bölümün ilk cümlesi de bölümü merak ettiren kısa bir kanca olsun."}
+{kanca_k if (bicim == "shorts" or (bolum or {}).get("no") == "1") else "Bu bölümün ilk cümlesi de bölümü merak ettiren kısa bir kanca olsun."}
 
 ARAŞTIRMA KARTLARI:
 {kartlar}
 
 YANIT: yalnız JSON:
-{{"baslik": "video başlığı (Türkçe, en çok 70 karakter, merak uyandıran)",
+{{"baslik": "video başlığı ({dil_adi}, en çok 70 karakter, merak uyandıran)",
   "aciklama": "2-3 cümlelik YouTube açıklaması",
   "karakterler": [{{"ad": "kısa ad", "tarif": "İNGİLİZCE görünüş: yaş, yüz, sakal, kıyafet, renkler"}}],
   "sahneler": [{{"tur": "gorsel", ...görsel alanlar..., "anlatim": [{{"metin": "…", "kartlar": ["C3"]}}]}}]}}"""
@@ -178,7 +240,10 @@ YANIT: yalnız JSON:
 
 def taslak_istemi(konu: str, ara: dict) -> str:
     kartlar = "\n".join(f"{k['id']}: {k['iddia']}" for k in ara["kartlar"])
-    return f"""Türkçe tarih belgeseli (15-20 dk) için bölüm planı yaz. Konu: {konu}. Yalnız bu kartlara dayan:
+    from motor.anlatim.cizim import dil
+    dil_adi = "İngilizce (English)" if dil() == "en" else "Türkçe"
+    return f"""{dil_adi} tarih belgeseli (15-20 dk) için bölüm planı yaz (başlık ve bölüm adları {dil_adi}). Konu: {konu}.
+Yalnız bu kartlara dayan:
 {kartlar}
 YANIT yalnız JSON: {{"baslik": "…", "aciklama": "…", "bolumler": [{{"ad": "…", "ozet": "1-2 cümle"}}]}} (6-8 bölüm;
 ilki güçlü bir giriş/kanca, sonuncusu sonuç ve mirası)."""
@@ -196,7 +261,13 @@ def senaryo_denetle(sen: dict, ara: dict, bicim: str, bolum_mu: bool = False, he
         return ["sahneler yok"]
     kelime = 0
     onceki, ust_uste = None, 0
-    if bicim == "shorts" and not bolum_mu and sahneler[0].get("tur") != "kanca":
+    if tarz() == "harita":   # Faz-89: yalnız harita formatı
+        yanlis = [i for i, s in enumerate(sahneler, 1) if s.get("tur") != "harita"]
+        if yanlis:
+            h.append(f"yalnız harita formatı: sahne {yanlis[:6]} 'harita' değil — bütün sahneler 'harita' olmalı")
+        if not bolum_mu and not sahneler[0].get("kanca_yazi"):
+            h.append("ilk harita sahnesinde 'kanca_yazi' (3-6 kelimelik büyük merak cümlesi) yok")
+    elif bicim == "shorts" and not bolum_mu and sahneler[0].get("tur") != "kanca":
         h.append("Shorts ilk sahnesi 'kanca' olmalı (çarpıcı resim + vurgu metni)")
     for i, s in enumerate(sahneler, 1):
         tur = s.get("tur")
@@ -302,6 +373,8 @@ def haritalari_zenginlestir(sen: dict) -> list[str]:
 def duzen_denetle(sahneler: list[dict], bicim: str | None = None) -> list[str]:
     pay = duzen_paylari(sahneler)
     h = []
+    if tarz() == "harita":   # Faz-89: yalnız harita — tür denetimi senaryo_denetle'de
+        return h
     for k, (a, b) in DUZEN_BICIM.get(bicim, DUZEN).items():
         if not a <= pay[k] <= b:
             h.append(f"kurgu düzeni: {k} payı %{pay[k] * 100:.0f} (hedef %{a * 100:.0f}-%{b * 100:.0f}; yarısı hareketli "
@@ -361,6 +434,41 @@ def _sahneli_senaryo(g, konu, ara, bicim, bolum=None, ozetler=None) -> dict:
         if senaryo_denetle(sen, ara, bicim, bolum_mu=bolum is not None) and not sen.get("sahneler"):
             raise AnlatimHatasi("senaryo", "; ".join(h2[:5]))
     return sen
+
+
+def harita_yalniz_duzelt(sen: dict) -> list[str]:
+    """Faz-89: yalnız harita formatı. Gemini onarımdan sonra da 'gorsel'/'kanca' gibi resim isteyen bir sahne
+    bırakırsa (resim üretilmediği için) o sahne önceki — yoksa sonraki — haritanın devamı olur; anlatım korunur."""
+    notlar = []
+    sahneler = sen["sahneler"]
+    haritalar = [i for i, s in enumerate(sahneler) if s.get("tur") == "harita"]
+    for i, s in enumerate(sahneler):
+        if s.get("tur") == "harita":
+            continue
+        kaynak = max((j for j in haritalar if j < i), default=None)
+        if kaynak is None:
+            kaynak = min((j for j in haritalar if j > i), default=None)
+        if kaynak is None:
+            yedek = {"tur": "harita", "yil": sen.get("yil") or 1500, "kamera": {"merkez": [30, 40], "genislik_km": 5000}}
+        else:
+            yedek = {k: v for k, v in sahneler[kaynak].items()
+                     if k not in ("anlatim", "madalyonlar", "kure_acilis", "kanca_yazi", "baslik", "savas", "kusatma",
+                                  "buyume", "rotalar", "kamera_son") and not k.startswith("_")}
+            k = dict(yedek.get("kamera") or {})
+            gen = float(k.get("genislik_km") or 1600)
+            if k.get("merkez"):   # aynı kare tekrar etmesin: öncesi → geniş açıdan yaklaş, sonrası → yakına in
+                if kaynak > i:
+                    yedek["kamera"] = dict(k, genislik_km=round(gen * 1.8))
+                    yedek["kamera_son"] = dict(k, genislik_km=round(gen * 1.1))
+                else:
+                    yedek["kamera"] = dict(k, genislik_km=round(gen * 0.86))
+                    yedek["kamera_son"] = dict(k, genislik_km=round(gen * 0.62))
+        if s.get("tur") == "kanca" and s.get("vurgu_metni") and i == 0:
+            yedek["kanca_yazi"] = s["vurgu_metni"]
+        yedek["anlatim"] = s.get("anlatim") or []
+        sahneler[i] = yedek
+        notlar.append(f"sahne {i + 1}: '{s.get('tur')}' → harita (yalnız harita formatı)")
+    return notlar
 
 
 def anma_ek(bolum: dict | None = None) -> str:
@@ -771,14 +879,16 @@ def kapak(sen: dict, w: int, h: int, yol: Path) -> None:
         c.paint()
     else:
         spec = next((x for x in sen["sahneler"] if x.get("tur") == "harita"), sen["sahneler"][0])
-        sh.sahne({k: v for k, v in spec.items() if k not in ("baslik", "sayac")}, W, H, 4.0).ciz(c, 3.9)
+        sh.sahne({k: v for k, v in spec.items() if k not in ("baslik", "sayac", "kanca_yazi", "kure_acilis")},
+                 W, H, 4.0).ciz(c, 3.9)
     g = cairo.LinearGradient(0, 0, 0, H)
     g.add_color_stop_rgba(0, 0, 0, 0, 0.05)
     g.add_color_stop_rgba(0.55, 0, 0, 0, 0.25)
     g.add_color_stop_rgba(1, 0, 0, 0, 0.85)
     c.set_source(g)
     c.paint()
-    vurgu = kanca.get("vurgu_metni") or sen.get("baslik", "")
+    ilk_harita = next((x for x in sen["sahneler"] if x.get("kanca_yazi")), {})
+    vurgu = kanca.get("vurgu_metni") or ilk_harita.get("kanca_yazi") or sen.get("baslik", "")
     ys = z.yazi(z.buyuk(vurgu), 110, "kalin", (1, 0.86, 0.25), kontur=8, kontur_renk=(0.08, 0.05, 0.02), golge=10,
                 en_genis=1150)
     z.yuzey_ciz(c, ys, W / 2, H * 0.62)
@@ -802,7 +912,9 @@ def uret(konu: str, bicim: str, kimlik: str, is_kok: Path, cikti: Path, g=None, 
     is_.mkdir(parents=True, exist_ok=True)
     vid = Path(cikti) / "video"
     vid.mkdir(parents=True, exist_ok=True)
-    rapor = {"konu": konu, "format": bicim, "kimlik": kimlik, "motor": "anlatim", "notlar": []}
+    from motor.anlatim.cizim import dil
+    rapor = {"konu": konu, "format": bicim, "kimlik": kimlik, "motor": "anlatim", "notlar": [], "tarz": tarz(),
+             "dil": dil()}
     t0 = time.time()
     # 1) araştırma (önbellekli)
     if (is_ / "arastirma.json").exists():
@@ -854,8 +966,11 @@ def uret(konu: str, bicim: str, kimlik: str, is_kok: Path, cikti: Path, g=None, 
         sureler = (olc_fn or seslendirme.olc)(girdi)
     motorlar = {v["motor"] for v in sureler.values()}
     rapor["ses_motoru"] = sorted(motorlar)
+    if tarz() == "harita":   # Faz-89: onarımdan sonra kalan harita dışı sahne haritaya çevrilir (resim üretilmez)
+        rapor["notlar"] += harita_yalniz_duzelt(sen)
     planli_resim = sum(1 for s in sen["sahneler"] if s.get("tur") in GORSEL_TURLERI)
-    rapor["notlar"] += gorselleri_uret(sen, konu, is_, b["ai_gorsel"], ekonomik=EKONOMIK_MODEL[bicim])
+    if tarz() != "harita":   # Faz-89: yalnız harita formatında dönem resmi yok (maliyet: senaryo + ses)
+        rapor["notlar"] += gorselleri_uret(sen, konu, is_, b["ai_gorsel"], ekonomik=EKONOMIK_MODEL[bicim])
     uretilen_resim = sum(1 for s in sen["sahneler"] if s.get("tur") in GORSEL_TURLERI and s.get("dosya"))
     rapor["resim"] = {"planli": planli_resim, "uretilen": uretilen_resim}
     rapor["duzen"] = {k: round(v, 2) for k, v in duzen_paylari(sen["sahneler"]).items()}
@@ -876,8 +991,9 @@ def uret(konu: str, bicim: str, kimlik: str, is_kok: Path, cikti: Path, g=None, 
         rapor["notlar"].append(f"süre {toplam:.1f} sn (hedef {lo}-{hi})")
     # Faz-86b: klipler seslendirmeden SONRA — sahne süreleri bilinince ekran süresinin KLIP_ORANI'ı (%25) video olur
     from motor.anlatim import klip
-    rapor["notlar"] += klip.klipleri_uret(sen, bicim, is_, w, h, sahne_sureleri=sahne_sure,
-                                          hedef_sn=klip.KLIP_ORANI * toplam)
+    if tarz() != "harita":
+        rapor["notlar"] += klip.klipleri_uret(sen, bicim, is_, w, h, sahne_sureleri=sahne_sure,
+                                              hedef_sn=klip.KLIP_ORANI * toplam)
     klipli = [s for s in sen["sahneler"] if s.get("klip")]
     rapor["klip"] = {"adet": len(klipli), "ekran_sn": round(sum(s.get("klip_sn", 0) for s in klipli), 1),
                      "oran": round(sum(min(s.get("klip_sn", 0), d) for s, d in zip(sen["sahneler"], sahne_sure)
@@ -960,6 +1076,8 @@ def main(argv=None) -> int:
         if "prepayment credits are depleted" in neden or "HTTP 402" in neden:
             neden = "Gemini ön ödemeli bakiyesi bitti (HTTP 402) — AI Studio'dan bakiye yüklenmeli"
         log(f"HATA {type(e).__name__}: {neden[:300]}")
+        import traceback
+        print("".join(traceback.format_exc().splitlines(True)[-12:]), file=sys.stderr, flush=True)
         r, kod = {"gecti": False, "asama": "beklenmeyen", "hata": neden[:400]}, 2
     finally:
         oz = maliyet.aktif().ozet()

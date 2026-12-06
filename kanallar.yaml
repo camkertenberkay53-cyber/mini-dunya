@@ -1,0 +1,16 @@
+# Faz-89 — kanallar. Otonom yayın her koşuda açık kanalların sıradaki görevlerinden yayın saati en erken olanı üretir.
+# Kanal kapatmak: o kanalın takviminde 'otomatik.acik: false'.
+tr:
+  ad: Tarih Sahnesi
+  takvim: yayin_takvimi.yaml
+  havuz: konu_havuzu.yaml
+  durum: yayin/durum.json
+  tarz: karma          # harita %50 + fal video %25 + hareketli resim %25
+  dil: tr
+en:
+  ad: İngilizce kanal (dünya tarihi, yalnız harita)
+  takvim: kanallar/en/yayin_takvimi.yaml
+  havuz: kanallar/en/konu_havuzu.yaml
+  durum: yayin/durum_en.json
+  tarz: harita         # yalnız hareketli harita — maliyet: senaryo + seslendirme
+  dil: en

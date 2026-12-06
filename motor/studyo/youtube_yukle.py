@@ -112,13 +112,22 @@ def bolumler_metni(bolumler: list[dict]) -> str:
         bas = 0.0 if i == 0 else bas_(x)
         if i and bas - (0.0 if i == 1 else bas_(b[i - 1])) < 10:
             return ""
-        satir.append(f"{zaman_damgasi(bas)} {'Giriş' if i == 0 else x['baslik']}")
+        satir.append(f"{zaman_damgasi(bas)} {('Intro' if _dil() == 'en' else 'Giriş') if i == 0 else x['baslik']}")
     return "\n".join(satir)
+
+
+def _dil() -> str:
+    return (os.environ.get("ANLATIM_DIL") or "tr").lower()
 
 
 def yedek_meta(konu: str, mod: str, senaryo: dict | None) -> dict:
     ozet = " ".join(c["metin"] for c in (senaryo or {}).get("cumleler", [])[:3])
     b = konu.strip()[:90]
+    if _dil() == "en":   # Faz-89: İngilizce kanal
+        return {"baslik": (b + (" #Shorts" if mod == "shorts" else ""))[:100],
+                "aciklama": f"{konu}: {ozet}".strip()[:1500],
+                "etiketler": [konu, "history", "animated map", "world history", "documentary"],
+                "ilk_yorum": f"What surprised you most about {konu}? Let's discuss below 👇", "kaynak": "yedek"}
     return {"baslik": (b + (" #Shorts" if mod == "shorts" else ""))[:100],
             "aciklama": f"{konu}: {ozet}".strip()[:1500],
             "etiketler": [konu, "tarih", "belgesel", "savaş tarihi", "history"],
@@ -134,7 +143,8 @@ def meta_uret(saglayici, konu: str, mod: str, senaryo: dict | None) -> dict:
     metin = " ".join(c["metin"] for c in (senaryo or {}).get("cumleler", []))[:2500]
     try:
         ham = saglayici.tamamla(
-            f'Türkçe YouTube {"Shorts" if mod == "shorts" else "belgesel"} videosu için meta veri yaz. Konu: "{konu}". '
+            f'{"İngilizce (English)" if _dil() == "en" else "Türkçe"} YouTube {"Shorts" if mod == "shorts" else "belgesel"} '
+            f'videosu için meta veri yaz (bütün alanlar {"English" if _dil() == "en" else "Türkçe"}). Konu: "{konu}". '
             f"Anlatım: {metin}\nKurallar: başlık merak uyandırır ama yanıltmaz, en çok 90 karakter"
             f'{", sonuna #Shorts" if mod == "shorts" else ""}; açıklama 2–4 paragraf, SEO uyumlu, uydurma bilgi yok, '
             "sonunda 3–5 hashtag; 8–15 etiket; izleyiciyi tartışmaya çağıran tek cümlelik ilk yorum. "
@@ -220,7 +230,8 @@ def _altbilgi() -> str:
     """Faz-82: config.yaml kanal.aciklama_altbilgi (abone çağrısı + kanal tanımı); yoksa boş."""
     try:
         import yaml
-        k = yaml.safe_load((Path(__file__).resolve().parents[2] / "config.yaml").read_text()).get("kanal") or {}
+        yol = os.environ.get("KANAL_AYAR") or str(Path(__file__).resolve().parents[2] / "config.yaml")
+        k = yaml.safe_load(Path(yol).read_text()).get("kanal") or {}
         return str(k.get("aciklama_altbilgi") or "").strip()
     except Exception:   # noqa: BLE001
         return ""
@@ -241,15 +252,22 @@ def yukle(video: Path, konu: str, mod: str, senaryo: dict | None = None, bolumle
     istek = istek or _istek
     try:
         token = erisim_jetonu(istek)
+        beklenen = (os.environ.get("BEKLENEN_KANAL_ID") or "").strip()
+        if beklenen:   # Faz-89: iki kanal — video asla yanlış kanala yüklenmesin
+            ben = istek("GET", f"{API}/channels?part=id&mine=true", token)
+            kid = ((ben or {}).get("items") or [{}])[0].get("id")
+            if kid != beklenen:
+                return dict(r, durum="hata", neden=f"yetki başka kanala ait ({kid}); beklenen {beklenen} — yüklenmedi")
         m = meta_uret(saglayici, konu, mod, senaryo)
         bol = bolumler_metni(bolumler) if mod == "uzun" else ""
         aciklama = (m["aciklama"] + ("\n\n" + bol if bol else "")
-                    + "\n\nGörseller: yapay zekâ ile üretilmiş temsilî dönem sahneleri ve kamu malı/atıflı arşiv görselleri."
+                    + ("\n\nMaps: historical borders are approximate (historical-basemaps, Natural Earth)." if _dil() == "en" else
+                       "\n\nGörseller: yapay zekâ ile üretilmiş temsilî dönem sahneleri ve kamu malı/atıflı arşiv görselleri.")
                     + ("\n" + senaryo["atif"] if senaryo and senaryo.get("atif") else "")
                     + ("\n\n" + _altbilgi() if _altbilgi() else ""))[:5000]   # Faz-81: harita/simge atıfları
         status = gizlilik(yayin_tarihi, simdi)
         govde = {"snippet": {"title": m["baslik"], "description": aciklama, "tags": m["etiketler"],
-                             "categoryId": KATEGORI_EGITIM, "defaultLanguage": "tr", "defaultAudioLanguage": "tr"},
+                             "categoryId": KATEGORI_EGITIM, "defaultLanguage": _dil(), "defaultAudioLanguage": _dil()},
                  "status": {**status, "containsSyntheticMedia": True}}
         vid = video_yukle(istek, token, Path(video), govde, uyku=uyku)
         r.update(durum="yuklendi", video_id=vid, url=f"https://youtu.be/{vid}", baslik=m["baslik"], meta_kaynagi=m["kaynak"],

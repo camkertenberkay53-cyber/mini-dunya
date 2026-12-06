@@ -32,6 +32,21 @@ on:
         description: "Faz-85: yıldönümü (ör. '6 Nisan 1326'); doluysa senaryo 'tam N yıl önce bugün' kancasıyla açılır"
         required: false
         default: ""
+      tarz:
+        description: "Faz-89: karma (harita + resim + klip) | harita (yalnız hareketli harita, düşük maliyet)"
+        type: choice
+        options: [karma, harita]
+        default: karma
+      dil:
+        description: "Faz-89: anlatım dili (tr | en)"
+        type: choice
+        options: [tr, en]
+        default: tr
+      kanal:
+        description: "Faz-89: hangi kanal (tr = Tarih Sahnesi, en = İngilizce kanal)"
+        type: choice
+        options: [tr, en]
+        default: tr
   # Örnek koşusu: bu dala push'ta gerçek Gemini ile örnek Shorts üretilir; yükleme YOK, video 'anlatim-ornekleri'
   # dalına yazılır (inceleme için). Üretim dalı birleşince bu tetik kaldırılabilir.
   push:
@@ -50,6 +65,11 @@ env:
   ANLATIM_COGRAFYA: /tmp/motor_onbellek/cografya
   HAFTALIK_LIMIT_TL: ${{ vars.HAFTALIK_LIMIT_TL || '' }}
   MOTOR_TTS: ${{ vars.MOTOR_TTS || 'gemini' }}
+  ANLATIM_TARZ: ${{ inputs.tarz || 'karma' }}
+  ANLATIM_DIL: ${{ inputs.dil || 'tr' }}
+  KANAL_AYAR: ${{ inputs.kanal == 'en' && 'kanallar/en/config.yaml' || '' }}
+  KONU_HAVUZU: ${{ inputs.kanal == 'en' && 'kanallar/en/konu_havuzu.yaml' || 'konu_havuzu.yaml' }}
+  YAYIN_DURUM: ${{ inputs.kanal == 'en' && 'yayin/durum_en.json' || 'yayin/durum.json' }}
 
 jobs:
   uret:
@@ -97,8 +117,8 @@ jobs:
           { echo "### Anlatım: ${{ inputs.konu }} (${{ inputs.mod }})"; echo '```json';
             python3 -c "import json,sys; r=json.load(open(sys.argv[1])); r.pop('sinir_kaynaklari',None); print(json.dumps(r,ensure_ascii=False,indent=1))" "$f" 2>/dev/null || echo '{"durum": "rapor yok"}';
             echo '```'; } >> "$GITHUB_STEP_SUMMARY"
-      - name: Örneği dala yaz (yalnız push örnek koşusu)
-        if: ${{ always() && github.event_name == 'push' }}
+      - name: Örneği dala yaz (örnek koşusu; yükleme yok)
+        if: ${{ always() && (github.event_name == 'push' || startsWith(steps.kimlik.outputs.kimlik, 'ornek-')) }}
         run: |
           K="${{ steps.kimlik.outputs.kimlik }}"
           mkdir -p /tmp/ornek_dal/$K
@@ -113,10 +133,11 @@ jobs:
           cp "$IS/$K"/anlatim_senaryo.json /tmp/ornek_dal/$K/ 2>/dev/null || true
           cp "$IS/$K"/kanca_*.png "$IS/$K"/karakter_*.png /tmp/ornek_dal/$K/ 2>/dev/null || true
           cd /tmp/ornek_dal
-          git init -q && git checkout -q -b anlatim-ornekleri
+          DAL=anlatim-ornekleri${{ github.event_name == 'workflow_dispatch' && format('-{0}', inputs.dil) || '' }}
+          git init -q && git checkout -q -b "$DAL"
           git -c user.name=github-actions -c user.email=actions@github.com add -A
           git -c user.name=github-actions -c user.email=actions@github.com commit -q -m "örnek: $K"
-          git push -q --force "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" anlatim-ornekleri
+          git push -q --force "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" "$DAL"
       - uses: actions/upload-artifact@v4
         if: always()
         with: {name: plan, path: "${{ env.IS }}", retention-days: 14, if-no-files-found: warn}
@@ -158,13 +179,18 @@ jobs:
         run: |
           mkdir -p /tmp/yayin_gorevi yayin
           python3 -c "import json,os; json.dump({'gorev': os.environ['GOREV'], 'kimlik': os.environ['KIMLIK'], 'yayin_tarihi_saati': os.environ.get('YAYIN_TARIHI', '')}, open('/tmp/yayin_gorevi/gorev.json', 'w'))"
-          git fetch -q origin yayin-durumu 2>/dev/null && git show origin/yayin-durumu:yayin/durum.json > yayin/durum.json 2>/dev/null || echo '{}' > yayin/durum.json
+          git fetch -q origin yayin-durumu 2>/dev/null || true
+          for f in durum.json durum_en.json; do   # Faz-89: iki kanalın durum dosyası birlikte taşınır
+            git show "origin/yayin-durumu:yayin/$f" > "yayin/$f" 2>/dev/null || echo '{}' > "yayin/$f"
+          done
       - name: Yükle ve durumu güncelle
         env:
           YOUTUBE_YAYIN: ${{ vars.YOUTUBE_YAYIN || '1' }}
           YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID || secrets.YT_CLIENT_ID }}
           YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET || secrets.YT_CLIENT_SECRET }}
-          YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN || secrets.YT_REFRESH_TOKEN }}
+          # Faz-89: İngilizce kanal YALNIZ kendi jetonuyla yükler (yoksa yükleme atlanır; Türkçe kanala ASLA düşmez)
+          YOUTUBE_REFRESH_TOKEN: ${{ inputs.kanal == 'en' && secrets.YOUTUBE_EN_REFRESH_TOKEN || inputs.kanal != 'en' && (secrets.YOUTUBE_REFRESH_TOKEN || secrets.YT_REFRESH_TOKEN) || '' }}
+          BEKLENEN_KANAL_ID: ${{ inputs.kanal == 'en' && vars.YOUTUBE_EN_KANAL_ID || vars.YOUTUBE_KANAL_ID || '' }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           KURGU_SONUCU: ${{ needs.uret.result == 'success' && 'success' || 'failure' }}
         run: python3 -u -m motor.studyo.yayin_isi --gorev-dosyasi /tmp/yayin_gorevi/gorev.json
