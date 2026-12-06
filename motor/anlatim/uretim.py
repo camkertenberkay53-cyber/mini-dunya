@@ -720,12 +720,7 @@ def uret(konu: str, bicim: str, kimlik: str, is_kok: Path, cikti: Path, g=None, 
         g = None
     rapor["tamamlanan_konumlar"] = len(konumlari_tamamla(sen, g, is_ / "konumlar.json"))
     rapor["atilan_ogeler"] = sahneleri_dogrula(sen, w, h)
-    planli_resim = sum(1 for s in sen["sahneler"] if s.get("tur") in GORSEL_TURLERI)
-    rapor["notlar"] += gorselleri_uret(sen, konu, is_, b["ai_gorsel"], ekonomik=EKONOMIK_MODEL[bicim])
-    uretilen_resim = sum(1 for s in sen["sahneler"] if s.get("tur") in GORSEL_TURLERI and s.get("dosya"))
-    rapor["resim"] = {"planli": planli_resim, "uretilen": uretilen_resim}
-    rapor["duzen"] = {k: round(v, 2) for k, v in duzen_paylari(sen["sahneler"]).items()}
-    # 5) seslendirme
+    # 5) seslendirme — Faz-87c: görsel/klipten ÖNCE: ses başarısız olursa pahalı görsellere para harcanmaz
     cs = cumleler(sen)
     girdi = [{"id": c["id"], "metin": c["metin"]} for c in cs]
     sureler = None
@@ -742,6 +737,11 @@ def uret(konu: str, bicim: str, kimlik: str, is_kok: Path, cikti: Path, g=None, 
         sureler = (olc_fn or seslendirme.olc)(girdi)
     motorlar = {v["motor"] for v in sureler.values()}
     rapor["ses_motoru"] = sorted(motorlar)
+    planli_resim = sum(1 for s in sen["sahneler"] if s.get("tur") in GORSEL_TURLERI)
+    rapor["notlar"] += gorselleri_uret(sen, konu, is_, b["ai_gorsel"], ekonomik=EKONOMIK_MODEL[bicim])
+    uretilen_resim = sum(1 for s in sen["sahneler"] if s.get("tur") in GORSEL_TURLERI and s.get("dosya"))
+    rapor["resim"] = {"planli": planli_resim, "uretilen": uretilen_resim}
+    rapor["duzen"] = {k: round(v, 2) for k, v in duzen_paylari(sen["sahneler"]).items()}
     cs, sahne_sure = zamanla(cs, sureler, len(sen["sahneler"]))
     toplam = sum(sahne_sure)
     if bicim == "shorts" and toplam > SHORTS_EN_COK_SN:   # Faz-84: Shorts 60 sn'yi geçmez — en çok %12 hızlandır
