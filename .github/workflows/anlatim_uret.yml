@@ -117,8 +117,8 @@ jobs:
           { echo "### Anlatım: ${{ inputs.konu }} (${{ inputs.mod }})"; echo '```json';
             python3 -c "import json,sys; r=json.load(open(sys.argv[1])); r.pop('sinir_kaynaklari',None); print(json.dumps(r,ensure_ascii=False,indent=1))" "$f" 2>/dev/null || echo '{"durum": "rapor yok"}';
             echo '```'; } >> "$GITHUB_STEP_SUMMARY"
-      - name: Örneği dala yaz (yalnız push örnek koşusu)
-        if: ${{ always() && github.event_name == 'push' }}
+      - name: Örneği dala yaz (örnek koşusu; yükleme yok)
+        if: ${{ always() && (github.event_name == 'push' || startsWith(steps.kimlik.outputs.kimlik, 'ornek-')) }}
         run: |
           K="${{ steps.kimlik.outputs.kimlik }}"
           mkdir -p /tmp/ornek_dal/$K
@@ -133,10 +133,11 @@ jobs:
           cp "$IS/$K"/anlatim_senaryo.json /tmp/ornek_dal/$K/ 2>/dev/null || true
           cp "$IS/$K"/kanca_*.png "$IS/$K"/karakter_*.png /tmp/ornek_dal/$K/ 2>/dev/null || true
           cd /tmp/ornek_dal
-          git init -q && git checkout -q -b anlatim-ornekleri
+          DAL=anlatim-ornekleri${{ github.event_name == 'workflow_dispatch' && format('-{0}', inputs.dil) || '' }}
+          git init -q && git checkout -q -b "$DAL"
           git -c user.name=github-actions -c user.email=actions@github.com add -A
           git -c user.name=github-actions -c user.email=actions@github.com commit -q -m "örnek: $K"
-          git push -q --force "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" anlatim-ornekleri
+          git push -q --force "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" "$DAL"
       - uses: actions/upload-artifact@v4
         if: always()
         with: {name: plan, path: "${{ env.IS }}", retention-days: 14, if-no-files-found: warn}
