@@ -38,12 +38,5 @@
   "guncelleme": "2026-12-06T07:54:25+00:00",
   "kimlik": "s-2026-12-07-kades-muharebesi",
   "neden": "kurgu: failure; rapor var: Gemini ön ödemeli bakiyesi bitti (HTTP 402) — AI Studio'dan bakiye yüklenmeli"
- },
- "u-2026-12-06-gokturk-kaganligi": {
-  "deneme": 3,
-  "durum": "hata",
-  "guncelleme": "2026-12-06T00:11:51+00:00",
-  "kimlik": "u-2026-12-06-gokturk-kaganligi",
-  "neden": "kurgu: failure; rapor var: Gemini ön ödemeli bakiyesi bitti (HTTP 402) — AI Studio'dan bakiye yüklenmeli"
  }
 }
