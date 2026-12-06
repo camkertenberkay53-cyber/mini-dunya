@@ -114,3 +114,17 @@ def ok_kivilcim(ctx, x, y, u, t, renk):
         ctx.set_source_rgba(1, r.uniform(0.75, 0.95), 0.45, r.uniform(0.5, 0.9))
         ctx.fill()
     ctx.restore()
+
+
+def spot(ctx, w, h, x, y, r, alfa):
+    """Faz-92: odak dışını karartan yumuşak spot ışığı — göz savaşın/kuşatmanın olduğu yere gider."""
+    if alfa <= 0.01:
+        return
+    rg = cairo.RadialGradient(x, y, r * 0.55, x, y, r * 2.2)
+    rg.add_color_stop_rgba(0, 0.05, 0.04, 0.03, 0)
+    rg.add_color_stop_rgba(1, 0.05, 0.04, 0.03, alfa)
+    ctx.save()
+    ctx.set_source(rg)
+    ctx.rectangle(0, 0, w, h)
+    ctx.fill()
+    ctx.restore()

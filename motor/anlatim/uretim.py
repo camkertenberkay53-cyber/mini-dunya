@@ -15,6 +15,7 @@ Akış (her adım mevcut parçaları kullanır):
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import math
 import os
@@ -169,6 +170,52 @@ KANCA_KURALLARI = """İZLEYİCİYİ TUTMA TEKNİKLERİ (zorunlu):
 - Kapanış: döngüyü kapatan çarpıcı tek cümle; Shorts'ta başa dönmeye çağıran (izleyici tekrar izlesin)."""
 
 
+# Faz-92 — çeşitlilik motoru: YouTube'un "genel/tekrarlayan içerik" kuralı kanalın bütününe bakar; her video aynı
+# kalıptan çıkmasın diye kanca tarzı, anlatı açısı ve kapanış sorusu konuya göre (belirlenimci) döner.
+KANCA_TARZLARI = [
+    ("sayi", "şaşırtıcı bir SAYI ya da oranla aç (kartlardan)"),
+    ("soru", "izleyiciye doğrudan bir SORU sorarak aç"),
+    ("paradoks", "bir ZITLIK/paradoksla aç (küçük olanın büyüğü yenmesi, kazananın kaybetmesi vb.)"),
+    ("sonbas", "SONUCU baştan söyle, sonra 'peki nasıl?' diye geri sar"),
+    ("karar", "tek bir kişinin tek bir KARARIYLA aç"),
+    ("efsane", "yaygın bir EFSANEYİ söyleyip 'gerçek farklı' diye aç (yalnız kartlarla doğrulanabiliyorsa)"),
+    ("harita", "bir HARİTA bilmecesiyle aç (bu sınır/rota neden böyle?)"),
+    ("gun", "tek bir GÜNÜN/anın dünyayı değiştirmesiyle aç"),
+]
+ANLATI_ACILARI = [
+    ("cografya", "coğrafyanın (dağ, nehir, boğaz, bozkır) sonucu nasıl belirlediği"),
+    ("kaybeden", "olayı kaybeden tarafın gözünden anlat"),
+    ("hata", "her şeyi değiştiren tek bir hata ya da fırsat"),
+    ("teknoloji", "silah, taktik ya da teknoloji farkı"),
+    ("ekonomi", "ticaret yolları, para ve kaynakların rolü"),
+    ("lider", "liderlerin karakteri ve kararları"),
+    ("miras", "olayın bugüne kalan izi (sınırlar, adlar, kültür)"),
+    ("zincir", "bir olayın ötekini tetiklediği domino zinciri"),
+]
+KAPANIS_SORULARI = [
+    ("haklı", "'Sence kim haklıydı?' türünden taraf seçtiren"),
+    ("sen", "'Sen olsan ne yapardın?' türünden izleyiciyi yerine koyan"),
+    ("olmasaydi", "'Bu olmasaydı harita nasıl olurdu?' türünden alternatif tarih"),
+    ("en", "'Sence en büyük hata/etken hangisiydi?' türünden seçtiren"),
+]
+
+
+def cesitlilik(konu: str, bicim: str) -> dict:
+    h = int(hashlib.sha256(f"{konu}|{bicim}".encode()).hexdigest(), 16)
+    k, a, q = (KANCA_TARZLARI[h % len(KANCA_TARZLARI)], ANLATI_ACILARI[(h // 8) % len(ANLATI_ACILARI)],
+               KAPANIS_SORULARI[(h // 64) % len(KAPANIS_SORULARI)])
+    return {"kanca": k[0], "aci": a[0], "kapanis": q[0], "_metin": (k[1], a[1], q[1])}
+
+
+def cesitlilik_istemi(konu: str, bicim: str) -> str:
+    c = cesitlilik(konu, bicim)
+    k, a, q = c["_metin"]
+    son = ("SON cümle hem ilk cümleye geri bağlansın hem de izleyiciye yorumda cevaplayacağı kısa bir soru bıraksın: "
+           if bicim == "shorts" else "Videonun son cümlesi izleyiciye yorumda cevaplayacağı kısa bir soru bıraksın: ")
+    return (f"\nBU VİDEONUN ÖZGÜN KURGUSU (kanaldaki öteki videolardan farklı olsun): kanca — {k}; anlatı açısı — {a} "
+            f"(olayı bu açıdan yorumla, kartların izin verdiği ölçüde 'neden' sorusuna cevap ver); {son}{q} soru.")
+
+
 def senaryo_istemi(konu: str, ara: dict, bicim: str, bolum: dict | None = None, taslak: list | None = None) -> str:
     metin = _senaryo_istemi_ham(konu, ara, bicim, bolum, taslak)
     if tarz() != "harita":
@@ -217,7 +264,7 @@ def _senaryo_istemi_ham(konu: str, ara: dict, bicim: str, bolum: dict | None = N
     dil_adi = "İngilizce (English)" if dil() == "en" else "Türkçe"
     return f"""Sen {dil_adi} bir tarih anlatımı kanalının ({kanal()["ad"]}) yazar-yönetmenisin. Konu: {konu}.{dil_yonergesi()}
 Hedef: hareketli haritalar, simgeler ve dönem resimleriyle anlatılan, akıcı, merak uyandıran, DOĞRU bir anlatım.
-{uzunluk}{kapsam}
+{uzunluk}{kapsam}{cesitlilik_istemi(konu, bicim)}
 KURALLAR:
 - Yalnız aşağıdaki araştırma kartlarındaki bilgileri kullan. Sayı, yıl, ad ya da iddia içeren HER cümle "kartlar"
   alanında ilgili kart kimliklerini taşımalı. [tartismali] kartlarda temkinli dil ('kaynaklara göre', 'tahminen').
@@ -915,6 +962,7 @@ def uret(konu: str, bicim: str, kimlik: str, is_kok: Path, cikti: Path, g=None, 
     vid.mkdir(parents=True, exist_ok=True)
     from motor.anlatim.cizim import dil
     rapor = {"konu": konu, "format": bicim, "kimlik": kimlik, "motor": "anlatim", "notlar": [], "tarz": tarz(),
+             "cesitlilik": {k: v for k, v in cesitlilik(konu, bicim).items() if not k.startswith("_")},
              "dil": dil()}
     t0 = time.time()
     # 1) araştırma (önbellekli)

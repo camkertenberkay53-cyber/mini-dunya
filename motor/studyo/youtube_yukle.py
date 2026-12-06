@@ -124,14 +124,19 @@ def yedek_meta(konu: str, mod: str, senaryo: dict | None) -> dict:
     ozet = " ".join(c["metin"] for c in (senaryo or {}).get("cumleler", [])[:3])
     b = konu.strip()[:90]
     if _dil() == "en":   # Faz-89: İngilizce kanal
-        return {"baslik": (b + (" #Shorts" if mod == "shorts" else ""))[:100],
+        return {"baslik": b[:100],
                 "aciklama": f"{konu}: {ozet}".strip()[:1500],
                 "etiketler": [konu, "history", "animated map", "world history", "documentary"],
                 "ilk_yorum": f"What surprised you most about {konu}? Let's discuss below 👇", "kaynak": "yedek"}
-    return {"baslik": (b + (" #Shorts" if mod == "shorts" else ""))[:100],
+    return {"baslik": b[:100],
             "aciklama": f"{konu}: {ozet}".strip()[:1500],
             "etiketler": [konu, "tarih", "belgesel", "savaş tarihi", "history"],
             "ilk_yorum": f"{konu} hakkında en çok neyi merak ediyorsunuz? Yorumlarda konuşalım 👇", "kaynak": "yedek"}
+
+
+def hashtagsiz(metin: str) -> str:
+    """Faz-92: hashtagli videolar daha az izlenme alıyor (Metricool 2026) — başlık/açıklamadan #kelime çıkarılır."""
+    return re.sub(r"[ \t]{2,}", " ", re.sub(r"(?<!\w)#\w+", "", metin)).strip()
 
 
 def meta_uret(saglayici, konu: str, mod: str, senaryo: dict | None) -> dict:
@@ -145,12 +150,12 @@ def meta_uret(saglayici, konu: str, mod: str, senaryo: dict | None) -> dict:
         ham = saglayici.tamamla(
             f'{"İngilizce (English)" if _dil() == "en" else "Türkçe"} YouTube {"Shorts" if mod == "shorts" else "belgesel"} '
             f'videosu için meta veri yaz (bütün alanlar {"English" if _dil() == "en" else "Türkçe"}). Konu: "{konu}". '
-            f"Anlatım: {metin}\nKurallar: başlık merak uyandırır ama yanıltmaz, en çok 90 karakter"
-            f'{", sonuna #Shorts" if mod == "shorts" else ""}; açıklama 2–4 paragraf, SEO uyumlu, uydurma bilgi yok, '
-            "sonunda 3–5 hashtag; 8–15 etiket; izleyiciyi tartışmaya çağıran tek cümlelik ilk yorum. "
+            f"Anlatım: {metin}\nKurallar: başlık merak uyandırır ama yanıltmaz, en çok 90 karakter, en çok 3 vurgulu "
+            "kelime; başlıkta ve açıklamada HASHTAG (#) KULLANMA; açıklama 2–4 paragraf, SEO uyumlu, uydurma bilgi yok; "
+            "8–15 etiket; izleyiciyi tartışmaya çağıran tek cümlelik ilk yorum (taraf tutmaya ya da tahmine çağıran soru). "
             'Yanıt yalnız JSON: {"baslik": "", "aciklama": "", "etiketler": [], "ilk_yorum": ""}', "youtube_meta", {})
         d = json.loads(re.search(r"\{.*\}", str(ham), re.S).group(0))
-        b, a = str(d.get("baslik", "")).strip(), str(d.get("aciklama", "")).strip()
+        b, a = hashtagsiz(str(d.get("baslik", ""))), hashtagsiz(str(d.get("aciklama", "")))
         e = [str(x).strip()[:60] for x in d.get("etiketler") or [] if str(x).strip()]
         while e and sum(len(x) + 1 for x in e) > 450:
             e.pop()
@@ -260,7 +265,10 @@ def yukle(video: Path, konu: str, mod: str, senaryo: dict | None = None, bolumle
                 return dict(r, durum="hata", neden=f"yetki başka kanala ait ({kid}); beklenen {beklenen} — yüklenmedi")
         m = meta_uret(saglayici, konu, mod, senaryo)
         bol = bolumler_metni(bolumler) if mod == "uzun" else ""
-        aciklama = (m["aciklama"] + ("\n\n" + bol if bol else "")
+        ilgili = os.environ.get("ILGILI_UZUN_URL", "").strip() if mod == "shorts" else ""
+        # Faz-92: Shorts → uzun video köprüsü ("ilgili video" alanı API'de yok; açıklamanın başına bağlantı)
+        aciklama = ((("▶ Full documentary: " if _dil() == "en" else "▶ Tam belgesel: ") + ilgili + "\n\n" if ilgili else "")
+                    + m["aciklama"] + ("\n\n" + bol if bol else "")
                     + ("\n\nMaps: historical borders are approximate (historical-basemaps, Natural Earth)." if _dil() == "en" else
                        "\n\nGörseller: yapay zekâ ile üretilmiş temsilî dönem sahneleri ve kamu malı/atıflı arşiv görselleri.")
                     + ("\n" + senaryo["atif"] if senaryo and senaryo.get("atif") else "")

@@ -724,6 +724,12 @@ class Harita(Sahne):
         ctx.paint_with_alpha(0.10)
         self._ambiyans_ciz(ctx, tt, goster)
         fx.isik_supurme(ctx, w, h, u, tt)   # Faz-90: harita hiç durmaz — periyodik ışık yansıması
+        for alan, bas in ((self.savas, "tc"), (self.kusatma, "tc")):   # Faz-92: savaş/kuşatma anında spot ışığı
+            if alan and alan.get("konum"):
+                tc = alan.get(bas) or alan.get("_tc") or self.sure * 0.35
+                g = z.yumusak(z.aralik(tt, tc - 0.6, 0.8)) * (1 - z.yumusak(z.aralik(tt, self.sure - 0.6, 0.6)))
+                if g > 0:
+                    fx.spot(ctx, w, h, *goster.p(*alan["konum"]), 380 * u, 0.42 * g)
         self._pusula(ctx, tt)
         self._ust_ogeler(ctx, tt, goster)
         if self.kure and t < ek.KURE_SN:   # dönen dünya hedefe yaklaşır, haritaya erir
@@ -886,6 +892,8 @@ class Harita(Sahne):
         ekran dışına taşmaz. Hiçbir aday boş değilse None (yazı çizilmez). Karar ilk net görünüşte verilir ve kamera
         kayıp çakışma doğana kadar sabit kalır (titreme olmaz)."""
         u = self.u
+        if len(self._yazi_kutulari) >= (6 if self.dikey else 8) and not anahtar.startswith("devlet:"):
+            return None   # Faz-92: aynı anda en çok 6 (yatayda 8) yazı — kalabalık harita okunmaz
         def maliyet(dx, dy):
             k = (x + dx - ww / 2, y + dy - hh / 2, x + dx + ww / 2, y + dy + hh / 2)
             if k[0] < 8 * u or k[2] > self.w - 8 * u or k[1] < 8 * u or k[3] > self.h - 8 * u:
