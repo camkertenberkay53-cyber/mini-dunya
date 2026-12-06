@@ -5,7 +5,7 @@
 #
 # Alanlar: kimlik (benzersiz), konu, mod (shorts | uzun), yayin_tarihi_saati (ISO 8601, saat dilimiyle),
 #          diller (varsayılan [tr]; isteğe bağlı en, es, ar), durum (bekliyor), gorsel_motoru (varsayılan sinematik)
-hafta_plani: {shorts: 7, uzun: 2}
+hafta_plani: {shorts: 14, uzun: 2}
 uretim_on_suresi_saat: 30      # yayından en çok bu kadar saat önce üretime alınır (zamanlanmış yayın olarak yüklenir)
 # Faz-80: kendini dolduran takvim. 'acik: true' olunca kuyruk yöneticisi her gün önümüzdeki günlerin görevlerini
 # konu_havuzu.yaml'dan kendisi oluşturur (her video ayrı konu; kullanılmış konu tekrar seçilmez). Aşağıdaki
@@ -14,7 +14,11 @@ uretim_on_suresi_saat: 30      # yayından en çok bu kadar saat önce üretime 
 # (Faz-88b: akşam 20:00-23:00 yoğunluğundan önce ısınsın — kullanıcı kararı).
 otomatik:
   acik: true                 # Faz-82: otomatik yayın açık (kapatmak için false)
-  shorts_saati: "15:00"
+  # Faz-91 (kullanıcı kararı): günde 2 Shorts — 15:00 belirlenen sistem (harita %60 / görsel %20 / video %20),
+  # 18:00 yalnız hareketli harita (maliyet: senaryo + ses ≈ 2-3 TL)
+  shorts_saatleri:
+    - "15:00"
+    - {saat: "18:00", tarz: harita, baslangic: "2026-12-07"}
   uzun_saati: "19:00"
   uzun_gunler: [3, 7]         # ISO hafta günü: 3 = çarşamba, 7 = pazar
   ileri_gun: 2

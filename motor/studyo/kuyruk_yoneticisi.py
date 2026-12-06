@@ -180,10 +180,17 @@ def otomatik_gorevler(t: dict, durum: dict, havuz: dict, simdi: datetime) -> lis
     for gun in range(-1, int(o.get("ileri_gun", 3)) + 1):
         tarih = bugun + timedelta(days=gun)
         # Faz-89: günde birden çok Shorts (shorts_saatleri: ["17:00", "23:00"]); slot sırası saat sırası
-        slotlar = [("shorts", "s", sa) for sa in (o.get("shorts_saatleri") or [o.get("shorts_saati", "15:00")])]
-        slotlar.append(("uzun", "u", o.get("uzun_saati", "19:00")))
+        # Faz-91: bir Shorts saati {"saat": "18:00", "tarz": "harita", "baslangic": "2026-12-07"} olabilir —
+        # o slot kanalın tarzı yerine kendi tarzıyla üretilir; 'baslangic'tan önceki günlerde slot yoktur.
+        slotlar = []
+        for sa in (o.get("shorts_saatleri") or [o.get("shorts_saati", "15:00")]):
+            sa = sa if isinstance(sa, dict) else {"saat": sa}
+            if sa.get("baslangic") and tarih.isoformat() < str(sa["baslangic"]):
+                continue
+            slotlar.append(("shorts", "s", sa["saat"], sa.get("tarz")))
+        slotlar.append(("uzun", "u", o.get("uzun_saati", "19:00"), None))
         sayac = {}
-        for mod, kisa, saat in slotlar:
+        for mod, kisa, saat, slot_tarz in slotlar:
             if mod == "uzun" and tarih.isoweekday() not in (o.get("uzun_gunler") or [3, 7]):
                 continue
             if (mod, tarih.isoformat()) in elle:
@@ -210,6 +217,7 @@ def otomatik_gorevler(t: dict, durum: dict, havuz: dict, simdi: datetime) -> lis
                 slug = _slug(konu)
                 kullanilan[mod].add(slug)
             out.append({"kimlik": on + slug, "konu": konu, "mod": mod, "diller": ["tr"], "durum": "bekliyor",
+                        **({"tarz": slot_tarz} if slot_tarz else {}),
                         "yayin_tarihi_saati": f"{tarih.isoformat()}T{saat}:00+03:00",
                         "gorsel_motoru": o.get("gorsel_motoru", "sinematik"), "otomatik": True,
                         "kategori": kategori(havuz, mod, konu),
@@ -270,7 +278,8 @@ def siradaki_coklu(kayit: dict, simdi: datetime | None = None) -> dict | None:
         dp = Path(k["durum"])
         g = siradaki(t, durum_oku(dp) if dp.exists() else {}, simdi, havuz_oku(Path(k["havuz"])))
         if g:
-            adaylar.append(dict(g, kanal=kod, tarz=k.get("tarz", "karma"), dil=k.get("dil", "tr"), durum_dosyasi=str(dp)))
+            adaylar.append(dict(g, kanal=kod, tarz=g.get("tarz") or k.get("tarz", "karma"), dil=k.get("dil", "tr"),
+                                durum_dosyasi=str(dp)))
     adaylar.sort(key=lambda g: (datetime.fromisoformat(g["yayin_tarihi_saati"]), g["kanal"]))
     return adaylar[0] if adaylar else None
 
