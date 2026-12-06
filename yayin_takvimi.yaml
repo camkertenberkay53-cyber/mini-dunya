@@ -10,11 +10,12 @@ uretim_on_suresi_saat: 30      # yayından en çok bu kadar saat önce üretime 
 # Faz-80: kendini dolduran takvim. 'acik: true' olunca kuyruk yöneticisi her gün önümüzdeki günlerin görevlerini
 # konu_havuzu.yaml'dan kendisi oluşturur (her video ayrı konu; kullanılmış konu tekrar seçilmez). Aşağıdaki
 # 'gorevler' listesine elle eklenen görev, o gün ve o biçim için otomatik görevin yerine geçer.
-# Yayın saatleri kanal verisine göre: Shorts 15:00 (21:00 sonrası Shorts test havuzuna girmiyordu), uzun 20:00.
+# Yayın saatleri kanal verisine göre: Shorts 15:00 (21:00 sonrası Shorts test havuzuna girmiyordu), uzun 19:00
+# (Faz-88b: akşam 20:00-23:00 yoğunluğundan önce ısınsın — kullanıcı kararı).
 otomatik:
   acik: true                 # Faz-82: otomatik yayın açık (kapatmak için false)
   shorts_saati: "15:00"
-  uzun_saati: "20:00"
+  uzun_saati: "19:00"
   uzun_gunler: [3, 7]         # ISO hafta günü: 3 = çarşamba, 7 = pazar
   ileri_gun: 2
   gorsel_motoru: anlatim

@@ -170,3 +170,42 @@ def test_faz88_harita_animasyonu_cumle_anlarina_bagli():
            "savas": {"yer": "Mercidabık", "taraflar": ["Osmanlı", "Memlük"]}, "_cumle_anlari": [0.0, 3.1, 6.0]}
     s = sh.sahne(sav, 540, 960, 9.0)
     assert s.savas["tc"] == 3.1   # çarpışma ikinci cümleyle
+
+
+def test_faz88b_tempo_ayari_agir_sesi_hafif_hizlandirir(tmp_path):
+    cs = [{"metin": "a" * 120}, {"metin": "b" * 120}]
+    sureler = {"S1": {"sure_sn": 10.0, "wav": str(tmp_path / "1.wav")}, "S2": {"sure_sn": 10.0, "wav": str(tmp_path / "2.wav")}}
+    oranlar = []
+
+    def hiz(w, oran):
+        oranlar.append(oran)
+        return 10.0 / oran
+    r = {}
+    notlar = u.tempo_ayarla(cs, sureler, "uzun", r, hizlandir_fn=hiz)   # 12 kr/sn → 14 hedef, en çok %10
+    assert oranlar == [1.10, 1.10] and r["ses_temposu"]["once"] == 12.0 and notlar
+    r, oranlar[:] = {}, []
+    hizli = {"S1": {"sure_sn": 8.0, "wav": "x"}, "S2": {"sure_sn": 8.0, "wav": "y"}}   # 15 kr/sn: dokunulmaz
+    assert u.tempo_ayarla(cs, hizli, "uzun", r, hizlandir_fn=hiz) == [] and oranlar == []
+
+
+def test_faz88b_yayin_saati_yalniz_planli_videoda_degisir(tmp_path, monkeypatch):
+    import json
+    from datetime import datetime, timezone
+    from motor.studyo import yayin_saati as ys
+    from motor.studyo import youtube_yukle as yy
+    monkeypatch.setattr(yy, "erisim_jetonu", lambda istek: "t")
+    d = tmp_path / "durum.json"
+    d.write_text(json.dumps({"u-a": {"durum": "yuklendi", "url": "https://youtu.be/ABCDEFGHIJK"}}))
+    cagri = []
+
+    def istek(yontem, url, token, json_=None, **_):
+        cagri.append((yontem, json_))
+        return {"items": [{"status": {"privacyStatus": "private", "publishAt": "2026-12-06T17:00:00Z",
+                                      "uploadStatus": "processed", "selfDeclaredMadeForKids": False}}]}
+    simdi = datetime(2026, 12, 6, 9, 0, tzinfo=timezone.utc)
+    r = ys.degistir("u-a", "2026-12-06T19:00:00+03:00", d, istek=istek, simdi=simdi)
+    assert r["durum"] == "tamam" and r["publishAt"] == "2026-12-06T16:00:00Z"
+    gonderilen = cagri[-1][1]["status"]
+    assert gonderilen["publishAt"] == "2026-12-06T16:00:00Z" and "uploadStatus" not in gonderilen
+    assert json.loads(d.read_text())["u-a"]["publishAt"] == "2026-12-06T16:00:00Z"
+    assert ys.degistir("u-a", "2026-12-06T08:00:00+03:00", d, istek=istek, simdi=simdi)["durum"] == "hata"

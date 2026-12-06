@@ -587,6 +587,33 @@ def gorselleri_uret(sen: dict, konu: str, cikti: Path, en_cok: int, uretici=None
 SHORTS_EN_COK_SN = 59.5
 
 
+# Faz-88b: anlatım temposu (karakter/sn). Gemini ağır okursa hafifçe hızlandırılır (perde değişmez); belgesel
+# anlatımı için Shorts daha canlı, uzun video daha sakin. Hızlı okunan ses yavaşlatılmaz.
+HEDEF_TEMPO = {"shorts": 15.0, "uzun": 14.0}
+EN_COK_TEMPO = {"shorts": 1.08, "uzun": 1.10}
+
+
+def tempo_ayarla(cs: list[dict], sureler: dict, bicim: str, rapor: dict, hizlandir_fn=None) -> list[str]:
+    hizlandir_fn = hizlandir_fn or hizlandir
+    if not sureler or not all(v.get("wav") for v in sureler.values()):
+        return []
+    kr = sum(len(c["metin"]) for c in cs)
+    sn = sum(float(v["sure_sn"]) for v in sureler.values())
+    if sn <= 0:
+        return []
+    hiz = kr / sn
+    hedef = HEDEF_TEMPO.get(bicim, 14.0)
+    rapor["ses_temposu"] = {"once": round(hiz, 2), "sonra": round(hiz, 2), "hedef": hedef}
+    if hiz >= hedef * 0.98:
+        return []
+    oran = min(EN_COK_TEMPO.get(bicim, 1.08), hedef / hiz)
+    rapor["_tempo_orani"] = oran
+    for v in sureler.values():
+        v["sure_sn"] = hizlandir_fn(Path(v["wav"]), oran)
+    rapor["ses_temposu"]["sonra"] = round(kr / sum(float(v["sure_sn"]) for v in sureler.values()), 2)
+    return [f"anlatım temposu {hiz:.1f} → {rapor['ses_temposu']['sonra']:.1f} kr/sn (%{(oran - 1) * 100:.0f} hızlandırıldı)"]
+
+
 def hizlandir(wav: Path, oran: float) -> float:
     """WAV'ı perde değiştirmeden hızlandırır (ffmpeg atempo); yeni süreyi döndürür."""
     gecici = wav.with_suffix(".hiz.wav")
@@ -832,11 +859,12 @@ def uret(konu: str, bicim: str, kimlik: str, is_kok: Path, cikti: Path, g=None, 
     uretilen_resim = sum(1 for s in sen["sahneler"] if s.get("tur") in GORSEL_TURLERI and s.get("dosya"))
     rapor["resim"] = {"planli": planli_resim, "uretilen": uretilen_resim}
     rapor["duzen"] = {k: round(v, 2) for k, v in duzen_paylari(sen["sahneler"]).items()}
+    rapor["notlar"] += tempo_ayarla(cs, sureler, bicim, rapor)
     cs, sahne_sure = zamanla(cs, sureler, len(sen["sahneler"]))
     toplam = sum(sahne_sure)
     if bicim == "shorts" and toplam > SHORTS_EN_COK_SN:   # Faz-84: Shorts 60 sn'yi geçmez — en çok %12 hızlandır
         oran = toplam / (SHORTS_EN_COK_SN - 1.0)
-        if oran <= 1.12:
+        if oran * rapor.get("_tempo_orani", 1.0) <= 1.15:   # tempo + 60 sn: toplam en çok %15
             for v in sureler.values():
                 v["sure_sn"] = hizlandir(Path(v["wav"]), oran)
             cs, sahne_sure = zamanla(cs, sureler, len(sen["sahneler"]))
