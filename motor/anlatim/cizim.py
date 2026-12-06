@@ -16,6 +16,7 @@ KOK = Path(__file__).resolve().parents[2]
 FONT = KOK / "assets" / "fonts" / "anlatim"
 IKON = KOK / "assets" / "ikonlar"
 YAZI = {"baslik": FONT / "Cardo-Bold.ttf", "serif": FONT / "Cardo-Regular.ttf", "italik": FONT / "Cardo-Italic.ttf",
+        "donem": FONT / "Cinzel.ttf",
         "kalin": FONT / "Poppins-Bold.ttf", "orta": FONT / "Poppins-Medium.ttf", "duz": FONT / "Poppins-Regular.ttf"}
 
 # Palet: sıcak parşömen kara, derin petrol mavisi deniz; devletler için doygun ama uyumlu tonlar
@@ -129,7 +130,13 @@ def yuzey_ciz(ctx: cairo.Context, s: cairo.ImageSurface, x: float, y: float, alf
 
 @lru_cache(maxsize=64)
 def _font(tur: str, boy: int) -> ImageFont.FreeTypeFont:
-    return ImageFont.truetype(str(YAZI[tur]), boy)
+    f = ImageFont.truetype(str(YAZI[tur]), boy)
+    if tur == "donem":   # Faz-87: Cinzel değişken font — kalın kesit (dönem harita yazıları)
+        try:
+            f.set_variation_by_axes([700])
+        except Exception:   # noqa: BLE001 — eski FreeType: varsayılan kalınlık
+            pass
+    return f
 
 
 @lru_cache(maxsize=512)
@@ -216,7 +223,7 @@ def ikon_dosyasi(ad: str) -> str:
 
 
 @lru_cache(maxsize=128)
-def rozet(ad: str, cap: int, zemin=(0.70, 0.16, 0.15), simge=(1, 1, 1)) -> cairo.ImageSurface:
+def rozet(ad: str, cap: int, zemin=(0.70, 0.16, 0.15), simge=(1, 1, 1), metin: str | None = None) -> cairo.ImageSurface:
     """Yuvarlak simge rozeti: renkli zemin, beyaz halka, yumuşak gölge, ortada simge."""
     pay = int(cap * 0.25)
     W = cap + 2 * pay
@@ -237,9 +244,29 @@ def rozet(ad: str, cap: int, zemin=(0.70, 0.16, 0.15), simge=(1, 1, 1)) -> cairo
     c.arc(W / 2, W / 2, r * 0.88, 0, 2 * math.pi)
     c.set_source(grad)
     c.fill()
+    if metin is not None:   # Faz-87b: sayı/yüzde rozeti — anlamsız simge yerine sayının kendisi
+        boy = int(cap * (0.34 if len(metin) <= 3 else 0.27 if len(metin) <= 5 else 0.21))
+        ys = yazi(metin, boy, "donem", simge, golge=int(cap * 0.02), en_genis=int(cap * 0.8))
+        yuzey_ciz(c, ys, W / 2, W / 2)
+        return s
     ic = ikon(ikon_dosyasi(ad), int(cap * 0.58), simge)
     yuzey_ciz(c, ic, W / 2, W / 2)
     return s
+
+
+SAYI_DESENLERI = [re.compile(r"%\s?\d+(?:[.,]\d+)?"), re.compile(r"\b\d+(?:[.,]\d+)?\s?%"),
+                  re.compile(r"\b\d+(?:[.,]\d+)?\s(?:bin|milyon|milyar)\b"), re.compile(r"\b\d{1,3}(?:\.\d{3})+\b")]
+
+
+def sayi_ayir(etiket: str) -> tuple[str | None, str]:
+    """Kart kalemindeki ilk sayı/yüzde → (rozette gösterilecek sayı, sayısız etiket). Sayı yoksa (None, etiket)."""
+    for desen in SAYI_DESENLERI:   # önce yüzde (%60), sonra 60%, "3,8 milyon", 1.000.000 — yıllar simgeli kalır
+        m = desen.search(etiket or "")
+        if m:
+            kalan = (etiket[:m.start()] + etiket[m.end():]).strip(" :-–,")
+            sayi = m.group(0)
+            return (sayi.replace(" ", "") if "%" in sayi else sayi), " ".join(kalan.split()) or etiket
+    return None, etiket
 
 
 @lru_cache(maxsize=8)

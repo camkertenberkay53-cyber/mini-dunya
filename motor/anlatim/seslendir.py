@@ -23,7 +23,11 @@ PARCA_KR = 520
 # Faz-87a: Gemini TTS dakikalık istek sınırı (429) — uzun videoda ~40 parça art arda gidince aşıldı ve video
 # Edge sesine düştü. İstekler arasında en az ARALIK_SN; 429'da artan bekleme (deneme hakkı yemez).
 ARALIK_SN = float(os.environ.get("TTS_ARALIK_SN", "7"))
-BEKLEME_429 = (20, 40, 60, 90, 120, 120, 120)
+BEKLEME_429 = (20, 40, 60)   # model başına; sürerse günlük kota dolmuştur → sıradaki modele geçilir
+
+
+class KotaBitti(RuntimeError):
+    """Bir TTS modelinin kotası beklemeye rağmen açılmadı (büyük olasılıkla günlük sınır)."""
 _son_istek = [0.0]
 
 
@@ -128,7 +132,21 @@ def seslendir(cs: list[dict], is_: Path, istek=None, cfg: dict | None = None, uy
     istek = istek or sl._gemini_istek
     klasor = Path(is_) / "ses"
     klasor.mkdir(parents=True, exist_ok=True)
-    sabit = None
+    # Faz-87c: her model sırayla SABİT denenir; bir modelin kotası dolarsa TÜM parçalar sıradaki modelle baştan
+    # seslendirilir (videoda tek ses kalır). Göktürk: gemini-3.8-flash-tts günlük kotası dolmuş, 429'da kalmıştı.
+    modeller = [m.strip() for m in (os.environ.get("GEMINI_TTS_MODELLERI") or "").split(",") if m.strip()] \
+        or list(sl.GEMINI_TTS_MODELLERI)
+    hatalar = []
+    for m in modeller:
+        try:
+            return _tek_model(cs, klasor, m, ses, uslup, istek, gercek, uyku)
+        except KotaBitti as e:
+            hatalar.append(f"{m}: {e}")
+    raise RuntimeError("tüm TTS modellerinin kotası dolu — " + " | ".join(hatalar)[:300])
+
+
+def _tek_model(cs, klasor, sabit, ses, uslup, istek, gercek, uyku) -> dict:
+    from motor.orkestrasyon import butce, maliyet
     out = {}
     for pi, parca in enumerate(_parcalar(cs)):
         metin = " ".join(c["metin"].strip() for c in parca)
@@ -150,8 +168,10 @@ def seslendir(cs: list[dict], is_: Path, istek=None, cfg: dict | None = None, uy
             except Exception as e:   # noqa: BLE001
                 maliyet.aktif().basarisiz("ses", "ses", "gemini", tahmin_usd, type(e).__name__, tl)
                 son_hata = f"{type(e).__name__}: {str(e)[:160]}"
-                if _kota_hatasi(e) and kota_beklemesi < len(BEKLEME_429):   # kota: bekle, hak yeme
-                    (uyku or __import__("time").sleep)(BEKLEME_429[kota_beklemesi])
+                if _kota_hatasi(e):
+                    if kota_beklemesi >= len(BEKLEME_429):
+                        raise KotaBitti(f"parça {pi + 1}: {son_hata}") from None
+                    (uyku or __import__("time").sleep)(BEKLEME_429[kota_beklemesi])   # kota: bekle, hak yeme
                     kota_beklemesi += 1
                     deneme -= 1
                 continue
@@ -170,7 +190,7 @@ def seslendir(cs: list[dict], is_: Path, istek=None, cfg: dict | None = None, uy
             if not HIZ_ARALIGI[0] <= hiz <= HIZ_ARALIGI[1]:
                 son_hata = f"anormal süre ({len(x) / sr:.1f} sn, {hiz:.1f} kr/sn)"
                 continue
-            sabit = sabit or model
+            sabit = model or sabit
             break
         else:
             raise RuntimeError(f"parça {pi + 1} seslendirilemedi: {son_hata}")

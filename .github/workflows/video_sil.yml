@@ -1,0 +1,41 @@
+# Faz-87b — yüklenmiş bir videoyu YouTube'dan siler ve görevini kuyruk durumundan çıkarır (sistem yeniden üretir).
+# GERİ ALINAMAZ: yalnız kanal sahibi istediğinde elle çalıştırılır.
+name: Video sil
+
+on:
+  workflow_dispatch:
+    inputs:
+      video_id: {description: "Silinecek videonun kimliği (youtu.be/<KİMLİK>)", required: true}
+      gorev: {description: "Kuyruk görev kimliği (ör. u-2026-12-06-gokturk-kaganligi)", required: true}
+
+permissions:
+  contents: write
+
+concurrency: {group: yayin-durumu, cancel-in-progress: false}
+
+jobs:
+  sil:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with: {fetch-depth: 0}
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.13"}
+      - run: pip install pyyaml
+      - name: Yayın durumu
+        run: |
+          mkdir -p yayin
+          git fetch -q origin yayin-durumu && git show origin/yayin-durumu:yayin/durum.json > yayin/durum.json
+          git config user.name "github-actions[bot]"
+          git config user.email "41898299+github-actions[bot]@users.noreply.github.com"
+      - name: Sil
+        env:
+          YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID || secrets.YT_CLIENT_ID }}
+          YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET || secrets.YT_CLIENT_SECRET }}
+          YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN || secrets.YT_REFRESH_TOKEN }}
+        run: python3 -u -m motor.studyo.video_sil --video-id "${{ inputs.video_id }}" --gorev "${{ inputs.gorev }}"
+      - name: Özet
+        if: always()
+        run: |
+          { echo '### Video sil'; echo '```json'; cat video_sil.json 2>/dev/null || echo '{"durum": "rapor yok"}'; echo '```'; } >> "$GITHUB_STEP_SUMMARY"

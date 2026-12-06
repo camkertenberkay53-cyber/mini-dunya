@@ -79,25 +79,41 @@ def test_shorts_60_sn_kalite_kapisi():
     assert uretim.kalite_kapisi({"format": "uzun", "sure_sn": 900, "ses_motoru": ["gemini"]}, {"sahneler": []}) == []
 
 
-def test_faz87a_kota_hatasinda_bekler_ve_hak_yemez(tmp_path):
-    """429 (dakikalık kota) gelince beklenir, yeniden denenir; ses Edge/Piper'a düşmez."""
+def test_faz87a_kota_hatasinda_bekler_sonra_siradaki_modele_gecer(tmp_path, monkeypatch):
+    """429: önce beklenir (hak yemez); sürerse (günlük kota) TÜM parçalar sıradaki modelle baştan — tek ses."""
+    import os
     import numpy as np
     import soundfile as sf
     from motor.anlatim import seslendir as ss
+    monkeypatch.setenv("GEMINI_TTS_MODELLERI", "model-a,model-b")
     cagri, uykular = [], []
 
     def istek(metin, ses, uslup, wav):
-        cagri.append(metin)
-        if len(cagri) <= 4:   # ilk 4 istek kota hatası (3 deneme hakkından fazla)
-            raise RuntimeError("Gemini TTS başarısız: m/g: HTTPError: HTTP Error 429: Too Many Requests")
+        model = os.environ["GEMINI_TTS_MODELLERI"]
+        cagri.append(model)
+        if model == "model-a":
+            raise RuntimeError("Gemini TTS başarısız: model-a/g: HTTPError: HTTP Error 429: Too Many Requests")
         sr = 24000
         sf.write(str(wav), (np.sin(np.arange(int(sr * len(metin) / 14)) * 0.05) * 0.3).astype("float32"), sr)
-        return "m"
+        return model
     cfg = {"voices": {"anlatici": {"gemini": {"voice": "Charon"}}}}
-    r = ss.seslendir([{"id": "S1", "metin": "Göktürkler bozkırın en güçlü devletiydi."}], tmp_path, istek=istek,
+    r = ss.seslendir([{"id": "S1", "metin": "Göktürkler bozkırın en güçlü devletiydi."},
+                      {"id": "S2", "metin": "Bumin Kağan 552 yılında devleti kurdu."}], tmp_path, istek=istek,
                      cfg=cfg, uyku=uykular.append)
-    assert r["S1"]["motor"] == "gemini" and len(cagri) == 5
-    assert [u for u in uykular if u >= 20][:4] == [20, 40, 60, 90]
+    assert {v["model"] for v in r.values()} == {"model-b"} and all(v["motor"] == "gemini" for v in r.values())
+    assert cagri.count("model-a") == 4 and [u for u in uykular if u >= 20] == [20, 40, 60]
+
+
+def test_faz87c_tum_modellerin_kotasi_doluysa_hata(tmp_path, monkeypatch):
+    import pytest
+    from motor.anlatim import seslendir as ss
+    monkeypatch.setenv("GEMINI_TTS_MODELLERI", "a,b")
+
+    def istek(*_a):
+        raise RuntimeError("HTTP Error 429: Too Many Requests")
+    with pytest.raises(RuntimeError, match="kotası dolu"):
+        ss.seslendir([{"id": "S1", "metin": "Kısa bir cümle."}], tmp_path, istek=istek,
+                     cfg={"voices": {"anlatici": {"gemini": {"voice": "Charon"}}}}, uyku=lambda _s: None)
 
 
 def test_faz87a_kalite_kapisi_edge_sesini_de_durdurur():
