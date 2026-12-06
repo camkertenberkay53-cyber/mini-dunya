@@ -69,7 +69,10 @@ def isle(gorev: str, kimlik: str, kurgu_sonucu: str, cikti: Path, is_kok: Path, 
     is_ = is_kok / kimlik
     sen = json.loads((is_ / "senaryo.json").read_text()) if (is_ / "senaryo.json").exists() else None
     kanca = next((c["metin"] for c in (sen or {}).get("cumleler", []) if c.get("id") == (sen or {}).get("kanca")), None)
-    kq.guncelle(durum_yolu, gorev, "uretilen", {"kimlik": kimlik, "video": Path(mp4).name if mp4 else None, "kanca": kanca})
+    kq.guncelle(durum_yolu, gorev, "uretilen", {"kimlik": kimlik, "video": Path(mp4).name if mp4 else None, "kanca": kanca,
+                                                 # Faz-92: haftalık rapor için maliyet, tarz, süre ve çeşitlilik seçimi
+                                                 "maliyet": k.get("maliyet"), "tarz": k.get("tarz"),
+                                                 "sure_sn": k.get("sure_sn"), "cesitlilik": k.get("cesitlilik")})
     konu = json.loads((is_ / "konu.json").read_text()) if (is_ / "konu.json").exists() else {}
     kapak = next((p for p in (cikti / "video" / f"{kimlik}_thumbnail.jpg", cikti / "video" / f"{kimlik}_thumbnail.png")
                   if p.exists() and p.stat().st_size <= yt.KAPAK_EN_COK_BAYT), None)

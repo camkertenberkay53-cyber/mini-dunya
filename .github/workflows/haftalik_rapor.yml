@@ -1,0 +1,39 @@
+# Faz-92 — haftalık kanal raporu (her pazartesi 09:17 TR): izlenme, beğeni, yorum, ortalama izlenme %, abone ve
+# video başı üretim maliyeti. Özet: koşunun Summary sayfası; geçmiş: 'yayin-durumu' dalında yayin/haftalik_rapor.json.
+name: Haftalık rapor
+
+on:
+  schedule:
+    - cron: "17 6 * * 1"
+  workflow_dispatch:
+    inputs:
+      gun: {description: "Kaç günlük", required: false, default: "7"}
+
+permissions:
+  contents: write
+
+concurrency: {group: yayin-durumu, cancel-in-progress: false}
+
+jobs:
+  rapor:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.13"}
+      - name: Durum dosyaları
+        run: |
+          mkdir -p yayin
+          git fetch -q origin yayin-durumu 2>/dev/null || true
+          for f in durum.json durum_en.json haftalik_rapor.json; do
+            git show origin/yayin-durumu:yayin/$f > yayin/$f 2>/dev/null || rm -f yayin/$f
+          done
+      - name: Rapor
+        env:
+          YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID || secrets.YT_CLIENT_ID }}
+          YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET || secrets.YT_CLIENT_SECRET }}
+          YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN || secrets.YT_REFRESH_TOKEN }}
+        run: python3 -u -m motor.studyo.haftalik_rapor --gun "${{ inputs.gun || '7' }}"
+      - name: Durum dalına yaz
+        run: python3 -c "from pathlib import Path; from motor.studyo.yayin_isi import durum_yaz; print(durum_yaz(Path('yayin'), 'haftalık rapor'))"

@@ -397,7 +397,7 @@ def test_klip_kurguya_uyarlanip_yerlesir(tmp_path):
 def test_takvim_sablonu_haftada_7_shorts_2_uzun():
     t = kq.takvim_oku(KOK / "yayin_takvimi.yaml")
     o = kq.haftalik_ozet(t)
-    assert o["plan"] == {"shorts": 7, "uzun": 2} and o["uyarilar"] == []
+    assert o["plan"] == {"shorts": 14, "uzun": 2}   # Faz-91: günde 2 Shorts and o["uyarilar"] == []
     assert all(x == {"shorts": 7, "uzun": 2} for x in o["haftalar"].values())
     assert all(set(g) >= {"konu", "mod", "yayin_tarihi_saati", "diller", "durum"} for g in t["gorevler"])
 
@@ -528,7 +528,7 @@ def test_gecmis_saat_hemen_public_shorts_meta_ve_kapak_uyarisi(tmp_path, kimlik)
     r = yt.yukle(tmp_path / "v.mp4", "Kadeş Muharebesi", "shorts", None, None, tmp_path / "k.png",
                  "2026-11-01T19:00:00+03:00", True, istek=v, simdi=datetime(2026, 12, 1, tzinfo=timezone.utc))
     assert r["durum"] == "yuklendi" and r["gizlilik"] == "public" and "publishAt" not in v.meta["status"]
-    assert v.meta["snippet"]["title"].endswith("#Shorts") and r["kapak"] == "hata" and r["uyarilar"]
+    assert "#" not in v.meta["snippet"]["title"]   # Faz-92: hashtag yok and r["kapak"] == "hata" and r["uyarilar"]
 
 
 def test_meta_gemini_dogrulamasi_ve_bolum_kurallari():
@@ -543,7 +543,7 @@ def test_meta_gemini_dogrulamasi_ve_bolum_kurallari():
     assert yt.meta_uret(G(iyi), "M", "uzun", None)["kaynak"] == "gemini"
     assert yt.meta_uret(G(json.dumps({"baslik": "Malazgirt <script>", "aciklama": "Yeterince uzun bir açıklama metni burada."})),
                         "M", "uzun", None)["kaynak"] == "yedek"
-    assert yt.meta_uret(G("bozuk"), "M", "shorts", None)["baslik"] == "M #Shorts"
+    assert yt.meta_uret(G("bozuk"), "M", "shorts", None)["baslik"] == "M"   # Faz-92: hashtag yok
     assert yt.bolumler_metni([{"baslik": "a", "bas": 0}, {"baslik": "b", "bas": 30}]) == ""           # < 3 bölüm
     assert yt.bolumler_metni([{"baslik": "a", "bas": 0}, {"baslik": "b", "bas": 5}, {"baslik": "c", "bas": 40}]) == ""
     # Faz-87a: anlatım hattı bölüm başını "bas_sn" adıyla yazar
