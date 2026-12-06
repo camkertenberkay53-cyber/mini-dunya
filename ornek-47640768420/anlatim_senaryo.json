@@ -1,0 +1,377 @@
+{
+ "baslik": "How Nomads Built the Largest Land Empire",
+ "aciklama": "Explore the dramatic story of Genghis Khan uniting the nomadic steppe tribes in 1206. Follow the unstoppable rise, retreat, and legacy of the Mongol Empire across Eurasia. Discover how steppe federation diplomacy reshaped world history.",
+ "karakterler": [
+  {
+   "ad": "Genghis Khan",
+   "tarif": "Stern warrior ruler in his forties with piercing eyes, dark braided hair, wearing fur-trimmed iron armor over a heavy steppe tunic."
+  }
+ ],
+ "sahneler": [
+  {
+   "tur": "harita",
+   "harita_turu": "konum",
+   "yil": 1206,
+   "kanca_yazi": "From Steppe Nomads to World Conquerors",
+   "kure_acilis": true,
+   "kamera": {
+    "merkez": [
+     105.0,
+     48.0
+    ],
+    "genislik_km": 2500
+   },
+   "kamera_son": {
+    "merkez": [
+     106.9,
+     47.9
+    ],
+    "genislik_km": 1200
+   },
+   "devletler": [
+    {
+     "ad": "Mongol Empire",
+     "rakip": false,
+     "yayilma_merkezi": "Karakorum"
+    }
+   ],
+   "sehirler": [
+    {
+     "ad": "Karakorum",
+     "vurgu": true,
+     "konum": [
+      102.8,
+      47.2
+     ]
+    }
+   ],
+   "isaretler": [
+    {
+     "ikon": "tac",
+     "yer": "Karakorum",
+     "etiket": "1206 Khagan"
+    }
+   ],
+   "anlatim": [
+    {
+     "metin": "How did scattered steppe tribes forge the largest continuous land empire in history?",
+     "kartlar": [
+      "C1"
+     ]
+    }
+   ]
+  },
+  {
+   "tur": "harita",
+   "harita_turu": "buyume",
+   "yil": 1206,
+   "kamera": {
+    "merkez": [
+     105.0,
+     48.0
+    ],
+    "genislik_km": 3000
+   },
+   "buyume": {
+    "devlet": "Mongol Empire",
+    "yillar": [
+     1206,
+     1300
+    ]
+   },
+   "devletler": [
+    {
+     "ad": "Mongol Empire",
+     "rakip": false,
+     "yayilma_merkezi": "Karakorum"
+    }
+   ],
+   "anlatim": [
+    {
+     "metin": "In 1206, Genghis Khan united the nomadic tribes into a single federation.",
+     "kartlar": [
+      "C1",
+      "C2"
+     ]
+    },
+    {
+     "metin": "He was acclaimed Khagan and immediately turned his sights toward neighbouring realms.",
+     "kartlar": [
+      "C1",
+      "C2"
+     ]
+    }
+   ]
+  },
+  {
+   "tur": "harita",
+   "harita_turu": "rota",
+   "yil": 1220,
+   "kamera": {
+    "merkez": [
+     95.0,
+     45.0
+    ],
+    "genislik_km": 4000
+   },
+   "devletler": [
+    {
+     "ad": "Mongol Empire",
+     "rakip": false,
+     "yayilma_merkezi": "Karakorum"
+    }
+   ],
+   "rotalar": [
+    {
+     "yol": [
+      "Karakorum",
+      "Altai",
+      "Samarkand"
+     ],
+     "ikon": "atli",
+     "etiket": "Western Expansion",
+     "tur": "ok"
+    }
+   ],
+   "isaretler": [
+    {
+     "ikon": "ordu",
+     "yer": "Altai",
+     "etiket": "Nomad Cavalry"
+    }
+   ],
+   "anlatim": [
+    {
+     "metin": "Nomadic horsemen swept across the East Asian and Eurasian Steppes at unmatched speed.",
+     "kartlar": [
+      "C1",
+      "C11"
+     ]
+    }
+   ]
+  },
+  {
+   "tur": "harita",
+   "harita_turu": "karsilastirma",
+   "yil": 1368,
+   "alan_goster": true,
+   "kamera": {
+    "merkez": [
+     108.0,
+     42.0
+    ],
+    "genislik_km": 3200
+   },
+   "devletler": [
+    {
+     "ad": "Northern Yuan",
+     "rakip": false,
+     "yayilma_merkezi": "Karakorum"
+    },
+    {
+     "ad": "Ming dynasty",
+     "rakip": true,
+     "yayilma_merkezi": "Beijing"
+    }
+   ],
+   "rotalar": [
+    {
+     "yol": [
+      "Beijing",
+      "Inner Mongolia"
+     ],
+     "ikon": "ordu",
+     "etiket": "Great Wall Line",
+     "tur": "ok"
+    }
+   ],
+   "sehirler": [
+    {
+     "ad": "Beijing",
+     "vurgu": true,
+     "konum": [
+      116.4,
+      39.9
+     ]
+    }
+   ],
+   "anlatim": [
+    {
+     "metin": "After 1368, the Mongols retreated north as the Northern Yuan.",
+     "kartlar": [
+      "C3",
+      "C10"
+     ]
+    },
+    {
+     "metin": "Meanwhile, the rival Ming dynasty built a new Great Wall to hold them back.",
+     "kartlar": [
+      "C3"
+     ]
+    }
+   ]
+  },
+  {
+   "tur": "harita",
+   "harita_turu": "kusatma",
+   "yil": 1635,
+   "egim": true,
+   "kamera": {
+    "merkez": [
+     115.0,
+     42.0
+    ],
+    "genislik_km": 1800
+   },
+   "kusatma": {
+    "yer": "Dolon Nor",
+    "kusatan": "Qing dynasty",
+    "sonuc": "dustu",
+    "etiket": "Submission 1635"
+   },
+   "devletler": [
+    {
+     "ad": "Qing dynasty",
+     "rakip": true,
+     "yayilma_merkezi": "Mukden"
+    },
+    {
+     "ad": "Northern Yuan",
+     "rakip": false,
+     "yayilma_merkezi": "Dolon Nor"
+    }
+   ],
+   "sehirler": [
+    {
+     "ad": "Dolon Nor",
+     "vurgu": true,
+     "konum": [
+      116.1,
+      42.1
+     ]
+    }
+   ],
+   "anlatim": [
+    {
+     "metin": "In 1635, Ejei Khan surrendered, ending Northern Yuan rule.",
+     "kartlar": [
+      "C4"
+     ]
+    },
+    {
+     "metin": "The rising Manchu-led Qing dynasty dominated the Mongol heartland for over 200 years.",
+     "kartlar": [
+      "C4",
+      "C5"
+     ]
+    }
+   ]
+  },
+  {
+   "tur": "harita",
+   "harita_turu": "savas",
+   "yil": 1911,
+   "kamera": {
+    "merkez": [
+     106.9,
+     47.9
+    ],
+    "genislik_km": 2000
+   },
+   "savas": {
+    "yer": "Urga",
+    "taraflar": [
+     "Bogd Khanate",
+     "Qing dynasty"
+    ],
+    "kazanan": "Bogd Khanate",
+    "etiket": "Independence 1911"
+   },
+   "devletler": [
+    {
+     "ad": "Bogd Khanate",
+     "rakip": false,
+     "yayilma_merkezi": "Urga"
+    },
+    {
+     "ad": "Qing dynasty",
+     "rakip": true,
+     "yayilma_merkezi": "Beijing"
+    }
+   ],
+   "sehirler": [
+    {
+     "ad": "Urga",
+     "vurgu": true,
+     "konum": [
+      106.9,
+      47.9
+     ]
+    }
+   ],
+   "isaretler": [
+    {
+     "ikon": "bayrak",
+     "yer": "Urga",
+     "etiket": "Bogd Khanate"
+    }
+   ],
+   "anlatim": [
+    {
+     "metin": "As Qing power collapsed, Outer Mongolia declared independence in December 1911.",
+     "kartlar": [
+      "C6"
+     ]
+    },
+    {
+     "metin": "Full independence was secured by 1921, reviving the steppe nation.",
+     "kartlar": [
+      "C7"
+     ]
+    }
+   ]
+  },
+  {
+   "tur": "harita",
+   "harita_turu": "konum",
+   "yil": 1206,
+   "kamera": {
+    "merkez": [
+     105.0,
+     48.0
+    ],
+    "genislik_km": 2800
+   },
+   "kamera_son": {
+    "merkez": [
+     106.9,
+     47.9
+    ],
+    "genislik_km": 1400
+   },
+   "devletler": [
+    {
+     "ad": "Mongol Empire",
+     "rakip": false,
+     "yayilma_merkezi": "Karakorum"
+    }
+   ],
+   "isaretler": [
+    {
+     "ikon": "tac",
+     "yer": "Karakorum",
+     "etiket": "1206 Khagan"
+    }
+   ],
+   "anlatim": [
+    {
+     "metin": "It all began with Genghis Khan uniting scattered nomads into world conquerors.",
+     "kartlar": [
+      "C1"
+     ]
+    }
+   ]
+  }
+ ],
+ "_dikey": true
+}

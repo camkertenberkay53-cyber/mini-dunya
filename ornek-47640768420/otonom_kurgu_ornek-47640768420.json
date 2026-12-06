@@ -1,0 +1,81 @@
+{
+ "konu": "The Rise of the Mongol Empire",
+ "format": "shorts",
+ "kimlik": "ornek-47640768420",
+ "motor": "anlatim",
+ "notlar": [
+  "haritalar: ['konum', 'buyume', 'rota', 'karsilastirma', 'kusatma', 'savas', 'konum']",
+  "anlatım temposu 14.0 → 15.0 kr/sn (%7 hızlandırıldı)"
+ ],
+ "tarz": "harita",
+ "dil": "en",
+ "tamamlanan_konumlar": 6,
+ "atilan_ogeler": [
+  "sahne 2 buyume: {\"devlet\": \"Mongol Empire\", \"yillar\": [1206, 1300]} → büyüme için en az 2 yılın sınırı bulunamadı",
+  "sahne 4 devletler: {\"ad\": \"Northern Yuan\", \"rakip\": false, \"yayilma_merkezi\": \" → 'Northern Yuan' 1300 sınır verisinde yok",
+  "sahne 4 devletler: {\"ad\": \"Ming dynasty\", \"rakip\": true, \"yayilma_merkezi\": \"Be → 'Ming dynasty' 1300 sınır verisinde yok",
+  "sahne 5 devletler: {\"ad\": \"Qing dynasty\", \"rakip\": true, \"yayilma_merkezi\": \"Mu → 'Qing dynasty' 1715 sınır verisinde yok",
+  "sahne 5 devletler: {\"ad\": \"Northern Yuan\", \"rakip\": false, \"yayilma_merkezi\": \" → 'Northern Yuan' 1715 sınır verisinde yok",
+  "sahne 6 devletler: {\"ad\": \"Bogd Khanate\", \"rakip\": false, \"yayilma_merkezi\": \"U → 'Bogd Khanate' 1960 sınır verisinde yok",
+  "sahne 6 devletler: {\"ad\": \"Qing dynasty\", \"rakip\": true, \"yayilma_merkezi\": \"Be → 'Qing dynasty' 1960 sınır verisinde yok"
+ ],
+ "ses_modeli": "gemini-3.8-flash-tts",
+ "ses_motoru": [
+  "gemini"
+ ],
+ "resim": {
+  "planli": 0,
+  "uretilen": 0
+ },
+ "duzen": {
+  "gorsel": 0.0,
+  "harita": 1.0,
+  "infografik": 0.0
+ },
+ "ses_temposu": {
+  "once": 14.05,
+  "sonra": 14.97,
+  "hedef": 15.0
+ },
+ "_tempo_orani": 1.0679131483715318,
+ "sure_sn": 57.84,
+ "klip": {
+  "adet": 0,
+  "ekran_sn": 0,
+  "oran": 0.0
+ },
+ "sinir_kaynaklari": [
+  {
+   "devlet": "Mongol Empire",
+   "kaynak": "Mongol Empire",
+   "sinir_yili": 1200
+  },
+  {
+   "devlet": "Mongol Empire",
+   "kaynak": "Mongol Empire",
+   "sinir_yili": 1200
+  },
+  {
+   "devlet": "Mongol Empire",
+   "kaynak": "Mongol Empire",
+   "sinir_yili": 1200
+  },
+  {
+   "devlet": "Mongol Empire",
+   "kaynak": "Mongol Empire",
+   "sinir_yili": 1200
+  }
+ ],
+ "kalite_hatalari": [],
+ "gecti": true,
+ "mp4": {
+  "yol": "/tmp/otonom_cikti/video/ornek-47640768420.mp4",
+  "boyut": 42484890
+ },
+ "bolumler": null,
+ "sure_toplam_sn": 226.9,
+ "maliyet": {
+  "usd": 0.0544,
+  "tl": 2.72
+ }
+}
