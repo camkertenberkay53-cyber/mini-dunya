@@ -157,3 +157,16 @@ def test_video_sil_yanlis_videoyu_silmez_ve_gorevi_kuyruga_dondurur(tmp_path, mo
     r = v.sil("ABC", "u-a", d, istek=lambda *a, **k: cagri.append(a[:2]))
     assert r["durum"] == "tamam" and cagri == [("DELETE", f"{yy.API}/videos?id=ABC")]
     assert list(json.loads(d.read_text())) == ["s-b"]
+
+
+@veri
+def test_faz88_harita_animasyonu_cumle_anlarina_bagli():
+    buy = {"tur": "harita", "yil": 1600, "kamera": {"merkez": [30, 40], "genislik_km": 3600},
+           "buyume": {"devlet": "Osmanlı", "yillar": [1400, 1500, 1600]}, "_cumle_anlari": [0.0, 2.5, 5.2]}
+    s = sh.sahne(buy, 540, 960, 9.0)
+    assert s.buyume["baslar"] == [2.5, 5.2]   # her yeni sınır yeni cümleyle açılır
+    assert [t for t, x in s.sesler if x == "davul"] == [2.5, 5.2]
+    sav = {"tur": "harita", "yil": 1516, "kamera": {"merkez": [37.2, 36.4], "genislik_km": 900},
+           "savas": {"yer": "Mercidabık", "taraflar": ["Osmanlı", "Memlük"]}, "_cumle_anlari": [0.0, 3.1, 6.0]}
+    s = sh.sahne(sav, 540, 960, 9.0)
+    assert s.savas["tc"] == 3.1   # çarpışma ikinci cümleyle
