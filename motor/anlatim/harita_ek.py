@@ -600,6 +600,8 @@ def savas_ciz(ctx, sv, iz, u, t, sure):
     toz(ctx, x, y, u, t - tc, 3, adet=26, yaricap=190)
     toz(ctx, x, y, u, t - tc - 1.1, 4, adet=16, yaricap=140)
     parlama(ctx, x, y, u, t - tc, 210)
+    from motor.anlatim import harita_fx as fx
+    fx.carpisma(ctx, x, y, u, t, tc, cokus + 0.8)   # Faz-90: savaş boyunca çarpışma ışıkları, kıvılcım, şok halkası
     if t >= tc:
         a = z.zipla(z.aralik(t, tc, 0.45))
         z.yuzey_ciz(ctx, z.rozet("savas", int(104 * u), z.RENK["vurgu"]), x, y, 1.0, a)

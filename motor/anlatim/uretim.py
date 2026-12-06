@@ -35,9 +35,10 @@ BICIM = {"shorts": {"w": 1080, "h": 1920, "hedef_sn": (40, 58), "kelime": (85, 1
 DUZEN = {"gorsel": (0.40, 0.60), "harita": (0.30, 0.60), "infografik": (0.0, 0.18)}
 # Faz-84: sinematik hikâye düzeni (referans: hikâye anlatan, neredeyse tamamı sahne olan Shorts) — harita yalnız
 # "nerede" anları için. Shorts: sahne %70-90, harita %10-30; uzun: sahne %55-80, harita %15-40.
-# Faz-88 (kullanıcı kararı): harita %50, fal video %25, hareketli dönem resmi %25 — Shorts ve uzun aynı.
-DUZEN_BICIM = {"shorts": {"gorsel": (0.40, 0.60), "harita": (0.40, 0.60), "infografik": (0.0, 0.06)},
-               "uzun": {"gorsel": (0.40, 0.60), "harita": (0.40, 0.60), "infografik": (0.0, 0.06)}}
+# Faz-90 (kullanıcı kararı, kalıcı plan): harita %60, hareketli dönem resmi %20, fal video %20 — Shorts ve uzun aynı.
+# 'gorsel' payı = resim + video (%40); videonun ekran payı klip.KLIP_ORANI (%20).
+DUZEN_BICIM = {"shorts": {"gorsel": (0.30, 0.48), "harita": (0.52, 0.70), "infografik": (0.0, 0.06)},
+               "uzun": {"gorsel": (0.30, 0.48), "harita": (0.52, 0.70), "infografik": (0.0, 0.06)}}
 GORSEL_TURLERI = ("kanca", "gorsel")
 # Uzunda resim çok olduğundan kanca dışındakiler ekonomik modelle (lite ~$0.034); Shorts'ta hepsi en iyi modelle.
 EKONOMIK_MODEL = {"uzun": True, "shorts": "hepsi"}   # Faz-84b: Shorts'ta kanca dahil ekonomik model (maliyet)   # Faz-84: kanca en iyi model, diğerleri ekonomik
@@ -145,7 +146,7 @@ KANCA_KURALLARI = """İZLEYİCİYİ TUTMA TEKNİKLERİ (zorunlu):
   o olaydan ne kaldı, eğer kartlarda varsa). İzleyici kahramanla birlikte yaşasın: duygu, karar, risk.
 - HARİTA HİÇBİR ZAMAN BOŞ OLMAZ: her harita sahnesinde anlatılanı gösteren en az bir hareketli öğe (ordu/kervan
   rotası ya da saldırı oku, savaş/kale işareti, yuvarlak madalyon resim, sayaç); varsa yayılan devlet de.
-- KURGU DÜZENİ (zorunlu oran, anlatım süresine göre): ~%50 HARİTA, ~%50 SİNEMATİK DÖNEM SAHNESİ ('kanca' + 'gorsel').
+- KURGU DÜZENİ (zorunlu oran, anlatım süresine göre): ~%60 HARİTA, ~%40 SİNEMATİK DÖNEM SAHNESİ ('kanca' + 'gorsel').
   HARİTALAR VİDEONUN EN GÜÇLÜ KALEMİ: her haritada mutlaka hareket (sınır büyümesi, ordu, kuşatma, rota, kervan).
   Harita sahneleri anlatının yerini, hareketini ve sonucunu gösterir (rota, ok, yayılma, işaret, madalyon); sahneler
   insanları ve anları. HARİTALAR ÇOK ÖNEMLİ — her harita sahnesi farklı ve etkileyici olsun: geniş açıdan yakına
@@ -185,7 +186,7 @@ def _senaryo_istemi_ham(konu: str, ara: dict, bicim: str, bolum: dict | None = N
         uzunluk = (f"EN ÇOK {b['kelime'][1]} kelime (video 60 saniyeyi GEÇMEMELİ); toplam {b['kelime'][0]}-{b['kelime'][1]} kelime (≈{b['hedef_sn'][0]}-{b['hedef_sn'][1]} sn), "
                    f"{b['sahne'][0]}-{b['sahne'][1]} sahne, sahne başına 1-3 kısa cümle (cümle en çok 16 kelime). "
                    "İLK cümle merak uyandıran güçlü bir kanca (soru ya da şaşırtıcı bilgi), SON cümle akılda kalan bir "
-                   f"kapanış. İlk sahne 'kanca'. Sonra 3 'gorsel' sahnesi ve 3-4 'harita' (anlatımın ~%50'si harita; her biri farklı harita_turu). "
+                   f"kapanış. İlk sahne 'kanca'. Sonra 2 'gorsel' sahnesi ve 4-5 'harita' (anlatımın ~%60'ı harita; her biri farklı harita_turu). "
                    f"Kanca + 'gorsel' + madalyon toplamı en çok {b['ai_gorsel']} resim. "
                    "DÖNGÜ: SON cümle ilk cümledeki soruya/ana fikre geri bağlansın; video baştan izlenince akış kopmasın.")
         if tarz() == "harita":
@@ -196,8 +197,8 @@ def _senaryo_istemi_ham(konu: str, ara: dict, bicim: str, bolum: dict | None = N
     else:
         uzunluk = (f"BU BÖLÜM: EN AZ {bolum['kelime']} kelime, 9-16 sahne, sahne başına 1-5 cümle (cümle en çok 24 "
                    "kelime). Bölümün ilk sahnesinde 'baslik' {\"no\": bölüm no, \"metin\": bölüm adı} olsun (1. bölümde ilk "
-                   "sahne 'kanca', başlık ikinci sahnede). Bölümün ~%50'si 'gorsel' (sinematik dönem sahnesi), ~%50'si 'harita'; "
-                   "bölümde en çok 7 resim ('gorsel' + madalyon); bir resim sahnesi 2-3 cümle taşıyabilir.")
+                   "sahne 'kanca', başlık ikinci sahnede). Bölümün ~%40'ı 'gorsel' (sinematik dönem sahnesi), ~%60'ı 'harita'; "
+                   "bölümde en çok 5 resim ('gorsel' + madalyon); bir resim sahnesi 2-3 cümle taşıyabilir.")
         if tarz() == "harita":
             uzunluk = (f"BU BÖLÜM: EN AZ {bolum['kelime']} kelime, 8-14 'harita' sahnesi, sahne başına 2-5 cümle (cümle en "
                        "çok 24 kelime). Bölümün ilk sahnesinde 'baslik' {\"no\": bölüm no, \"metin\": bölüm adı}; 1. bölümün "
@@ -209,7 +210,7 @@ def _senaryo_istemi_ham(konu: str, ara: dict, bicim: str, bolum: dict | None = N
     kanca_k = KANCA_KURALLARI
     if tarz() == "harita":
         kanca_k = kanca_k.replace('"kanca" sahnesi.', 'ilk harita sahnesi + kanca_yazi (ekranda büyük).')
-        kanca_k = (kanca_k.replace("~%50 HARİTA, ~%50 SİNEMATİK DÖNEM SAHNESİ ('kanca' + 'gorsel').",
+        kanca_k = (kanca_k.replace("~%60 HARİTA, ~%40 SİNEMATİK DÖNEM SAHNESİ ('kanca' + 'gorsel').",
                                    "%100 HARİTA — 'kanca'/'gorsel'/resim/madalyon sahnesi YOK.")
                    .replace(", yuvarlak madalyon resim", "").replace(", iğneli madalyon resim", "")
                    .replace("olayın geçtiği yere iğneli madalyon resim, ", ""))

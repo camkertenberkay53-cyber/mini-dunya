@@ -127,7 +127,8 @@ def test_etiketler_ust_uste_binmez():
     s = sh.sahne(spec, 540, 960, 8.0)
     srf = cairo.ImageSurface(cairo.FORMAT_ARGB32, 540, 960)
     s.ciz(cairo.Context(srf), 7.0)
-    kutular = s._kutular
+    kutular = s._yazi_kutulari   # Faz-90: yazı kutuları (engel kutuları ayrı)
+    assert s.denetim["yazi_binme"] == 0
     for i, a in enumerate(kutular):
         for b in kutular[i + 1:]:
             ortak = max(0, min(a[2], b[2]) - max(a[0], b[0])) * max(0, min(a[3], b[3]) - max(a[1], b[1]))
@@ -224,3 +225,22 @@ def test_faz89_harita_yalniz_duzelt_resim_sahnesini_haritaya_cevirir():
     assert sen["sahneler"][0]["kanca_yazi"] == "Bir imparatorluk"
     assert sen["sahneler"][0]["anlatim"] == [{"metin": "a"}]
     assert sen["sahneler"][2]["anlatim"] == [{"metin": "c"}] and "savas" not in sen["sahneler"][2]
+
+
+def test_faz90_kalabalik_savas_sahnesinde_yazi_binmez():
+    spec = {"tur": "harita", "yil": 1071, "kamera": {"merkez": [41, 39.5], "genislik_km": 1400},
+            "devletler": [{"ad": "Bizans"}, {"ad": "Selçuklu", "rakip": True}],
+            "sehirler": [{"ad": "Malazgirt", "vurgu": True, "konum": [42.53, 39.14]}, {"ad": "Ahlat", "konum": [42.49, 38.75]},
+                         {"ad": "Erzurum", "konum": [41.27, 39.9]}, {"ad": "Van", "konum": [43.38, 38.5]}],
+            "isaretler": [{"ikon": "kale", "konum": [42.6, 39.3], "etiket": "Malazgirt Kalesi 1071"},
+                          {"ikon": "ordu", "konum": [41.4, 39.8], "etiket": "Bizans Ordusu"}],
+            "rotalar": [{"yol": [[39.5, 40.2], [41.3, 39.9], [42.4, 39.2]], "tur": "ok", "etiket": "Yürüyüş"}],
+            "savas": {"yer": "Malazgirt", "konum": [42.4, 39.1], "etiket": "Malazgirt, 26 Ağustos 1071", "kazanan": 1},
+            "sayac": {"deger": "40.000", "etiket": "asker", "ikon": "asker"},
+            "anlatim": [{"metin": "a"}, {"metin": "b"}, {"metin": "c"}, {"metin": "d"}]}
+    for w, h in ((540, 960), (960, 540)):
+        s = sh.sahne(dict(spec), w, h, 10.0)
+        srf = cairo.ImageSurface(cairo.FORMAT_ARGB32, w, h)
+        for t in (1.0, 3.0, 4.5, 6.0, 9.0):
+            s.ciz(cairo.Context(srf), t)
+        assert s.denetim["yazi_binme"] == 0

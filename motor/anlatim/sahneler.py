@@ -22,6 +22,7 @@ import numpy as np
 from motor.anlatim import cizim as z
 from motor.anlatim import cografya as cg
 from motor.anlatim import harita_ek as ek
+from motor.anlatim import harita_fx as fx
 
 
 class Sahne:
@@ -223,7 +224,8 @@ class Harita(Sahne):
     def _faz87_kur(self, s, kutu, kara, tol):
         """Faz-87: küre açılışı, 3B eğim, sınır büyümesi, savaş, kuşatma, alan, efekt sesleri, etiket düzeni."""
         self._kutu, self._kara_geo, self._tol = kutu, kara, tol
-        self._kutular, self._ofset, self.denetim = [], {}, {"cakisma": []}
+        self._kutular, self._ofset, self.denetim = [], {}, {"cakisma": [], "gizlenen": [], "yazi_binme": 0}
+        self._yazi_kutulari = []
         self.egim = bool(s.get("egim"))
         self.kanca_yazi = str(s.get("kanca_yazi") or "").strip()   # Faz-89: yalnız-harita videolarında açılış kancası
         self.kure = ek.KURE_SN if s.get("kure_acilis") else 0.0
@@ -693,7 +695,7 @@ class Harita(Sahne):
                 self._egim_yuzey = cairo.ImageSurface(cairo.FORMAT_ARGB32, w, h)
             if self.kure:
                 self._kure_dev = [(ek.kure_halkalari(d["geo"]), d["renk"]) for d in self.devletler[:3]]
-        self._kutular = []
+        self._kutular, self._yazi_kutulari = [], []
         tt = max(0.0, t - self.kure_off)   # Faz-87: küre açılışından sonra harita zamanı
         iz = self._kamera(tt)
         if self.egim:   # Faz-87: masaya yatırılmış harita — zemin ayrı yüzeye, sonra perspektifle ekrana
@@ -712,14 +714,16 @@ class Harita(Sahne):
         u_ = self.u
         if self.savas:   # savaş/kuşatma alanı yazılardan boş kalsın
             x, y = goster.p(*self.savas["konum"])
-            self._kutu_ekle(x, y, 560 * u_, 330 * u_)
+            self._kutu_ekle(x, y, 600 * u_, 470 * u_)
         if self.kusatma:
             x, y = goster.p(*self.kusatma["konum"])
             self._kutu_ekle(x, y, 300 * u_, 300 * u_)
+        self._engeller(tt, goster)   # Faz-90: işaretler, şehir noktaları, sayaç, altyazı, kanca yazısı yazılardan korunur
         self._devlet_etiketleri(ctx, tt, goster)
         ctx.set_source_surface(self.doku, 0, 0)
         ctx.paint_with_alpha(0.10)
         self._ambiyans_ciz(ctx, tt, goster)
+        fx.isik_supurme(ctx, w, h, u, tt)   # Faz-90: harita hiç durmaz — periyodik ışık yansıması
         self._pusula(ctx, tt)
         self._ust_ogeler(ctx, tt, goster)
         if self.kure and t < ek.KURE_SN:   # dönen dünya hedefe yaklaşır, haritaya erir
@@ -798,7 +802,10 @@ class Harita(Sahne):
         n = max(1, len(self.devletler))
         for i, d in enumerate(self.devletler):   # devletler (yayılarak boyanır)
             bas = 0.1 + 0.25 * i / n * min(self.sure, 6)
-            self._yayilarak(ctx, d["katman"], iz, d["merkez"], z.yumusak(z.aralik(t, bas, min(2.2, self.sure * 0.45))))
+            a_ = z.yumusak(z.aralik(t, bas, min(2.2, self.sure * 0.45)))
+            self._yayilarak(ctx, d["katman"], iz, d["merkez"], a_)
+            if a_ >= 1 and not d["rakip"]:   # Faz-90: ana devletin rengi nefes alır (renk canlılığı)
+                self._yayilarak(ctx, d["katman"], iz, d["merkez"], 1.0, 0.22 * fx.nefes(t, i))
         if self.buyume:
             B = self.buyume
             ad = B["adimlar"]
@@ -857,42 +864,101 @@ class Harita(Sahne):
                     y = sy - 80 * u
             anahtar = "devlet:" + d["ad"]
             W_, H_ = ys.get_width(), ys.get_height() * 0.75
-            if anahtar not in self._ofset and self._cakisma((x - W_ / 2, y - H_ / 2, x + W_ / 2, y + H_ / 2)) > 1:
+            if self._ofset.get(anahtar, "yok") in ("yok", None) and self._cakisma((x - W_ / 2, y - H_ / 2, x + W_ / 2, y + H_ / 2)) > 1:
                 # dolu: devletin görünen toprağında boş, eski yere en yakın aday nokta
                 bos = [q for q in d.get("adaylar") or []
-                       if (lambda px, py: self._cakisma((px - W_ / 2, py - H_ / 2, px + W_ / 2, py + H_ / 2)) <= 1
+                       if (lambda px, py: self._cakisma((px - W_ / 2, py - H_ / 2, px + W_ / 2, py + H_ / 2)) <= W_ * H_ * 0.04
                            and W_ / 2 < px < self.w - W_ / 2 and 0.12 * self.h < py < 0.85 * self.h)(*iz.p(*q))]
                 if bos:
                     d["etiket_konum"] = min(bos, key=lambda q: math.hypot(*(a_ - b_ for a_, b_ in zip(iz.p(*q), (x, y)))))
                     x, y = iz.p(*d["etiket_konum"])
-            y += self._yer_sec(anahtar, x, y, W_, H_, a)
+            yer = self._yer_sec(anahtar, x, y, W_, H_, a, yakin=True)   # devlet adı kendi toprağından çıkmaz
+            if yer is None:   # Faz-90: boş yer yok → yazı hiç çizilmez (üst üste binmekten iyidir)
+                continue
+            x, y = x + yer[0], y + yer[1]
             self._yazi_sil(ctx, ys, x, y, z.aralik(a, 0.5, 0.45))
-            self._kutu_ekle(x, y, ys.get_width(), ys.get_height() * 0.75)
+            self._kutu_ekle(x, y, ys.get_width(), ys.get_height() * 0.75, yazi=True)
             if self.alan_goster and d.get("alan"):
                 self._etiket(ctx, ek.alan_metni(d["alan"]), x, y + 62 * u, z.aralik(a, 0.85, 0.15), kutu=True)
 
-    def _yer_sec(self, anahtar, x, y, ww, hh, alfa):
-        """Yazı kutusunu boş yere kaydıran dikey öteleme; ilk net görünüşte karar verilir, sahne boyunca sabit."""
-        if anahtar in self._ofset:   # Faz-89: kamera kayınca eski karar çakışırsa yeniden yerleştir
-            dy0 = self._ofset[anahtar]
-            if self._cakisma((x - ww / 2, y + dy0 - hh / 2, x + ww / 2, y + dy0 + hh / 2)) <= ww * hh * 0.2:
-                return dy0
-        dy, en_az = 0.0, None
-        for k in (0, -1, 1, -2, 2, -3, 3):
-            aday = k * (hh + 8 * self.u)
-            c_ = self._cakisma((x - ww / 2, y + aday - hh / 2, x + ww / 2, y + aday + hh / 2))
-            if en_az is None or c_ < en_az - 1:
-                dy, en_az = aday, c_
+    def _yer_sec(self, anahtar, x, y, ww, hh, alfa, yakin=False):
+        """Faz-90: yazı kutusu için (dx, dy) — önce yerinde, sonra yukarı/aşağı, sonra sağa/sola ve çaprazlara bakılır;
+        ekran dışına taşmaz. Hiçbir aday boş değilse None (yazı çizilmez). Karar ilk net görünüşte verilir ve kamera
+        kayıp çakışma doğana kadar sabit kalır (titreme olmaz)."""
+        u = self.u
+        def maliyet(dx, dy):
+            k = (x + dx - ww / 2, y + dy - hh / 2, x + dx + ww / 2, y + dy + hh / 2)
+            if k[0] < 8 * u or k[2] > self.w - 8 * u or k[1] < 8 * u or k[3] > self.h - 8 * u:
+                return float("inf")
+            return self._cakisma(k)
+        if anahtar in self._ofset:
+            eski = self._ofset[anahtar]
+            if eski is not None and maliyet(*eski) <= ww * hh * 0.04:
+                return eski
+        sy, sx = hh + 10 * u, ww * 0.5 + 14 * u
+        ii, jj = ((0, 0.5, -0.5), (0, -0.6, 0.6)) if yakin else ((0, 1, -1, 2, -2), (0, -1, 1, -2, 2, -3, 3))
+        adaylar = sorted(((i * sx, j * sy) for i in ii for j in jj),
+                         key=lambda d: math.hypot(d[0] / sx * 1.3, d[1] / sy))   # yakından uzağa
+        en_iyi, en_az = None, float("inf")
+        for d in adaylar:
+            c_ = maliyet(*d)
+            if c_ < en_az - 1:
+                en_iyi, en_az = d, c_
             if c_ <= 1:
                 break
+        if en_az > ww * hh * 0.04:   # %4'ten fazla binme → gizle
+            en_iyi = None
         if alfa >= 0.5:
-            self._ofset[anahtar] = dy
-            if en_az and en_az > ww * hh * 0.15:
-                self.denetim["cakisma"].append(anahtar)
-        return dy
+            self._ofset[anahtar] = en_iyi
+            if en_iyi is None and anahtar not in self.denetim["gizlenen"]:
+                self.denetim["gizlenen"].append(anahtar)
+        return en_iyi
 
-    def _kutu_ekle(self, x, y, ww, hh):
-        self._kutular.append((x - ww / 2, y - hh / 2, x + ww / 2, y + hh / 2))
+    def _isaret_gizli(self, m, iz):
+        """Faz-90: savaş/kuşatma alanının içine ya da başka bir rozetin dibine düşen işaret çizilmez
+        (orada zaten ordular, surlar ve savaş rozeti var — üst üste binmez)."""
+        x, y = iz.p(*m["konum"])
+        for alan, r in ((self.savas, 260), (self.kusatma, 190)):
+            if alan and math.hypot(*(q - r_ for q, r_ in zip(iz.p(*alan["konum"]), (x, y)))) < r * self.u:
+                return True
+        for o in self.isaretler:
+            if o is m:
+                return False
+            if math.hypot(*(q - r_ for q, r_ in zip(iz.p(*o["konum"]), (x, y)))) < 110 * self.u:
+                return True
+        return False
+
+    def _engeller(self, t, iz):
+        """Faz-90: yazı olmayan ama üzerine yazı binmemesi gereken her şey kutu olarak kaydedilir."""
+        u, w, h = self.u, self.w, self.h
+        for i, c in enumerate(self.sehirler):
+            if t >= 0.4 + i * 0.25:
+                x, y = iz.p(*c["konum"])
+                self._kutu_ekle(x, y, 24 * u, 24 * u)
+        for i, m in enumerate(self.isaretler):
+            if t >= 0.8 + i * 0.4 and not self._isaret_gizli(m, iz):
+                x, y = iz.p(*m["konum"])
+                self._kutu_ekle(x, y - 64 * u, 96 * u, 96 * u)
+                self._kutu_ekle(x, y, 30 * u, 30 * u)
+        if self.sayac:
+            self._kutu_ekle(w / 2, h * (0.70 if self.dikey else 0.74) + 48 * u, 560 * u, 110 * u)
+        alt = h * (0.80 if self.dikey else 1.0) - (70 if not self.dikey else 0)   # altyazı bandı (uretim.altyazi)
+        self._kutu_ekle(w / 2, alt - 60 * u, w * 0.9, 130 * u)
+        self._kutu_ekle(*((110 * u, h * 0.68) if self.dikey else (115 * u, h - 125 * u)), 150 * u, 150 * u)   # pusula
+        if not self.s.get("imzasiz"):   # kanal imzası (ust_katman)
+            self._kutu_ekle(w - 190 * u, h - (300 if self.dikey else 40) * u, 330 * u, 40 * u)
+        if self.kanca_yazi and t < max(2.5, self.sure * 0.5) + 0.5:
+            self._kutu_ekle(w / 2, h * (0.2 if self.dikey else 0.17), w * 0.92, 300 * u)
+
+    def _kutu_ekle(self, x, y, ww, hh, yazi=False):
+        k = (x - ww / 2, y - hh / 2, x + ww / 2, y + hh / 2)
+        if yazi:   # Faz-90 denetimi: çizilen yazı başka bir yazıya biniyor mu?
+            for o in self._yazi_kutulari:
+                ort = max(0.0, min(k[2], o[2]) - max(k[0], o[0])) * max(0.0, min(k[3], o[3]) - max(k[1], o[1]))
+                if ort > 0.06 * min(ww * hh, (o[2] - o[0]) * (o[3] - o[1])):
+                    self.denetim["yazi_binme"] += 1
+            self._yazi_kutulari.append(k)
+        self._kutular.append(k)
 
     def _cakisma(self, k):
         return sum(max(0.0, min(k[2], o[2]) - max(k[0], o[0])) * max(0.0, min(k[3], o[3]) - max(k[1], o[1]))
@@ -944,9 +1010,11 @@ class Harita(Sahne):
                 ctx.set_line_width(18 * u)
                 self._cizgi(ctx, kes)
                 self._ok_ucu(ctx, uc, aci, 40 * u, r["renk"])
+                if a < 1:   # Faz-90: ilerleyen okun ucunda renkli ışıma + kıvılcım
+                    fx.ok_kivilcim(ctx, uc[0], uc[1], u, t, r["renk"])
             else:   # rota: kesikli, uçta yürüyen simge — Faz-86: altta yumuşak ışıma, kesikler akarak ilerler
-                ctx.set_source_rgba(*r["renk"], 0.16)
-                ctx.set_line_width(22 * u)
+                ctx.set_source_rgba(*r["renk"], 0.30)   # Faz-90: daha renkli ışıma
+                ctx.set_line_width(24 * u)
                 self._cizgi(ctx, kes)
                 ctx.set_source_rgba(0.1, 0.07, 0.05, 0.50)
                 ctx.set_line_width(13 * u)
@@ -1008,12 +1076,14 @@ class Harita(Sahne):
             ctx.fill()
             kus = self.kusatma and math.hypot(*(q - r_ for q, r_ in zip(iz.p(*self.kusatma["konum"]), (x, y)))) < 30 * u
             if kus:
-                self._ofset.setdefault(c["ad"], 0.0)   # kuşatılan şehrin adı surların hemen altında sabit
+                self._ofset.setdefault(c["ad"], (0, 0))   # kuşatılan şehrin adı surların hemen altında sabit
             self._etiket(ctx, c["ad"], x, y + (110 if kus else 40) * u, min(1, a), buyuk=bool(c["vurgu"]))
         # işaretler (simge rozetleri)
         for i, m in enumerate(self.isaretler):
             a = z.zipla(z.aralik(t, 0.8 + i * 0.4, 0.5))
             if a <= 0:
+                continue
+            if self._isaret_gizli(m, iz):
                 continue
             x, y = iz.p(*m["konum"])
             # Faz-84: rozet noktanın ÜSTÜNDE, etiket kutusu rozetin de üstünde — alttaki şehir adıyla çakışmaz
@@ -1046,7 +1116,7 @@ class Harita(Sahne):
                     golge=int(9 * u), harf_araligi=int(6 * u))
         x, y = self.w / 2, self.h * (0.19 if self.dikey else 0.15)
         z.yuzey_ciz(ctx, ys, x, y, al)
-        self._kutu_ekle(x, y, ys.get_width(), ys.get_height())
+        self._kutu_ekle(x, y, ys.get_width(), ys.get_height(), yazi=True)
         if "etiket_n" not in simdiki:   # görünen kısmın ortası (ekran dışına düşmesin)
             simdiki["etiket_n"] = self._gorunur_etiket_noktasi(simdiki) or \
                 (lambda q: (q.x, q.y))(simdiki["geo"].representative_point())
@@ -1164,8 +1234,11 @@ class Harita(Sahne):
                     kontur=0 if kutu else int(5 * u), kontur_renk=(0.1, 0.07, 0.05))
         # Faz-87: otomatik etiket düzeni — başka yazıya binecekse yukarı/aşağı kaydır (karar sahne boyunca sabit)
         ww, hh = ys.get_width() + 24 * u, ys.get_height() + 6 * u
-        y += self._yer_sec(metin, x, y, ww, hh, alfa)
-        self._kutu_ekle(x, y, ww, hh)
+        yer = self._yer_sec(metin, x, y, ww, hh, alfa)
+        if yer is None:
+            return
+        x, y = x + yer[0], y + yer[1]
+        self._kutu_ekle(x, y, ww, hh, yazi=True)
         if kutu:
             ww, hh = ys.get_width() + 24 * u, ys.get_height() + 6 * u
             ctx.save()
