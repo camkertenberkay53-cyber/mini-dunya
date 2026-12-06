@@ -33,10 +33,10 @@
   "video_id": "cKw6TSd-wNU"
  },
  "u-2026-12-06-gokturk-kaganligi": {
-  "deneme": 1,
+  "deneme": 2,
   "durum": "hata",
-  "guncelleme": "2026-12-05T23:54:40+00:00",
+  "guncelleme": "2026-12-06T00:08:37+00:00",
   "kimlik": "u-2026-12-06-gokturk-kaganligi",
-  "neden": "kurgu: failure; rapor var: seslendirme: Gemini seslendirme tamamlanamadı: parça 4 seslendirilemedi: RuntimeError: Gemini TTS başarısız: gemini-3.8-flash-tts/g: HTTPError: HTTP Error 429: Too Many Requests"
+  "neden": "kurgu: failure; rapor var: seslendirme: Gemini seslendirme tamamlanamadı: parça 3 seslendirilemedi: RuntimeError: Gemini TTS başarısız: gemini-3.1-flash-tts-preview/g: HTTPError: HTTP Error 402: Payment Required"
  }
 }
