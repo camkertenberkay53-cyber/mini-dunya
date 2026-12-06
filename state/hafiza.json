@@ -732,6 +732,9 @@
   ],
   "2026-12-05": [
    "fikir"
+  ],
+  "2026-12-06": [
+   "fikir"
   ]
  },
  "en_bolumler": [
@@ -887,79 +890,9 @@
  "oynatma_en": {
   "Mini World · Season 1": "PLIvGBQws7jrw"
  },
- "_gun": 3,
+ "_gun": 4,
  "fikir_havuzu": {
   "tr": {
-   "2026-12-04": {
-    "sabah": {
-     "slot": "sabah",
-     "ad": "Püskül Tuzağı",
-     "ana_karakter": "tuna",
-     "mekan": "zemin",
-     "nesne": "lastik bant",
-     "tehlike": "kaygan yüzey",
-     "mekanizma": "hata",
-     "ilk_saniye": "Tuna'nın cesur bir çığlıkla süpürgelikten dev yün püsküllerin arasına balıklama atlayışı.",
-     "problem": "Tuna Salona ilk adımı atıp dev halıya atlar fakat ayakları düğümlü püsküllere dolanır ve ters asılı kalır.",
-     "surpriz": "Püsküller tek bir çekmeyle çözülmek yerine esnek lastik gibi gerilip Tuna'yı daha sıkı sarar.",
-     "cozum": "Bulut fırlattığı gergin lastik bantla püskülü esnetir, Nil'in ağırlık hesabı sayesinde Tuna serbest kalır.",
-     "final": "Tuna yere yumuşakça düşer ama ayak bileğinde hâlâ püskülden minik bir atkı taşımaktadır.",
-     "final_turu": "komik",
-     "yenilik_puani": 8,
-     "izlenme_potansiyeli": 9
-    },
-    "oglen": {
-     "slot": "oglen",
-     "ad": "Yün Tüneli Yarışı",
-     "ana_karakter": "pire",
-     "mekan": "zemin",
-     "nesne": "düğme",
-     "tehlike": "büyük bir nesnenin yuvarlanması",
-     "mekanizma": "yarış",
-     "ilk_saniye": "Parlak sarı bir düğmenin iki büklüm olmuş yün iplikler arasından kayması.",
-     "problem": "Pire düğmeyi sürerken, Benek'in ittiği boncuk kontrolden çıkıp düğmeye çarpmak üzere hızlanır.",
-     "surpriz": "Boncuk düğmeye çarpmak yerine düğmenin deliğine tam oturup tek tekerlekli araca dönüşür.",
-     "cozum": "Pire araca atlar, Benek kanat çırparak aracı halı dokusunun düz kısmına yönlendirir.",
-     "final": "İkili finiş çizgisini süpürgelik hizasında kahkahalarla geçer.",
-     "final_turu": "komik",
-     "yenilik_puani": 9,
-     "izlenme_potansiyeli": 9
-    },
-    "aksam": {
-     "slot": "aksam",
-     "ad": "Parıltılı Derinlik",
-     "ana_karakter": "nil",
-     "mekan": "zemin",
-     "nesne": "ataş",
-     "tehlike": "ışığın kapanması",
-     "mekanizma": "keşif",
-     "ilk_saniye": "Oda lambasının kapanmasıyla ortamın loş maviye bürünmesi.",
-     "problem": "İpi kurtarma operasyonu sırasında oda kararınca halının içi zifiri karanlık olur.",
-     "surpriz": "Derindeki metal parça, sokak lambasının cılız ışığını prizma gibi yansıtarak parlar.",
-     "cozum": "Nil ataşın yansıtıcı yüzeyini kullanarak bu ışığı büyüteç gibi odaklayıp ipin düğümünü çözer.",
-     "final": "İp serbest kalır ve metal parçanın üzerinde antik bir harita sembolü görünür.",
-     "final_turu": "sasirtici",
-     "yenilik_puani": 8,
-     "izlenme_potansiyeli": 9
-    },
-    "gece": {
-     "slot": "gece",
-     "ad": "İplikten Salıncaklar",
-     "ana_karakter": "bulut",
-     "mekan": "lonca",
-     "nesne": "ataş",
-     "tehlike": "ışığın kapanması",
-     "mekanizma": "yeni icat",
-     "ilk_saniye": "Karanlık süpürgelik oyuğunda parlayan iki küçük fosforlu böcek gözü.",
-     "problem": "Halının püsküllerinden örülen hamakların düğümü gevşer, Bulut aşağı düşme tehlikesi yaşar.",
-     "surpriz": "Düşerken süpürgelik tahtasının arkasından düzenli bir saat tıkırtısı işitilir.",
-     "cozum": "Bulut ataşı kanca gibi takıp hamağı duvara kilitler, düşmekten son anda kurtulur.",
-     "final": "Hamak sabitlenir ancak o karanlık saat tıkırtısı geceye ninni gibi değil bir uyarı gibi yayılır.",
-     "final_turu": "merak",
-     "yenilik_puani": 9,
-     "izlenme_potansiyeli": 9
-    }
-   },
    "2026-12-05": {
     "sabah": {
      "slot": "sabah",
@@ -1095,6 +1028,76 @@
      "surpriz": "Kumaş soğudukça liflerinin arasına gizlenmiş eski bir oda krokisi belirmesi.",
      "cozum": "Nil kumaşı gölgeye çekip kürdanla desenin hatlarını hızla lonca defterine kopyalar.",
      "final": "Defterdeki kroki, evin keşfedilmemiş devasa bir salonuna işaret etmektedir.",
+     "final_turu": "merak",
+     "yenilik_puani": 9,
+     "izlenme_potansiyeli": 9
+    }
+   },
+   "2026-12-07": {
+    "sabah": {
+     "slot": "sabah",
+     "ad": "Ataş Teleferiğinin İlk Seferi",
+     "ana_karakter": "bulut",
+     "mekan": "zemin",
+     "nesne": "ataş",
+     "tehlike": "büyük bir titreşim",
+     "mekanizma": "yeni icat",
+     "ilk_saniye": "Bir ataşın gergin siyah bir kabloya sürtünürken çıkardığı metalik tiz cızırtı ve havada uçuşan mikro toz taneleri.",
+     "problem": "Televizyon sehpasının arkasındaki kör kablo kanyonunu aşmak için zemin çok tozlu ve aşırı uzaktır.",
+     "surpriz": "Ataş teleferik kabini devasa adaptörün yaydığı titreşimle beklenmedik şekilde rezonansa girip hızlanır.",
+     "cozum": "Bulut, lastik banttan yaptığı fren pabucunu kabloya bastırarak inişi dengeler.",
+     "final": "Teleferik hattı ilk kez başarıyla karşı kablo boğumuna kilitlenir ve hat güvene alınır.",
+     "final_turu": "tatmin",
+     "yenilik_puani": 9,
+     "izlenme_potansiyeli": 9
+    },
+    "oglen": {
+     "slot": "oglen",
+     "ad": "Kırmızı Fenerin Uyanışı",
+     "ana_karakter": "pire",
+     "mekan": "zemin",
+     "nesne": "pil",
+     "tehlike": "ışığın kapanması",
+     "mekanizma": "hata",
+     "ilk_saniye": "Pire'nin devasa yumuşak bir kumanda tuşunun üzerine popo üstü sert inişi.",
+     "problem": "Kablo kanyonu sehpa arkasında tamamen zifiri karanlığa bürünür, ekip ilerleyemez.",
+     "surpriz": "Pire'nin açma/kapama tuşuna zıplamasıyla kumandanın ucundaki kızılötesi LED parlak kızıl bir ışık saçar.",
+     "cozum": "Pire tuşun üzerinde ağırlığını korurken, çıkan yansıma ekibe kanyon boyunca kırmızı bir tünel açar.",
+     "final": "Karanlık kablo ormanı kırmızı ışık huzmeleriyle dev bir fener alayına döner.",
+     "final_turu": "sasirtici",
+     "yenilik_puani": 9,
+     "izlenme_potansiyeli": 10
+    },
+    "aksam": {
+     "slot": "aksam",
+     "ad": "Ağırlık Merkezi Operasyonu",
+     "ana_karakter": "tuna",
+     "mekan": "zemin",
+     "nesne": "lastik bant",
+     "tehlike": "kaygan yüzey",
+     "mekanizma": "takım çalışması",
+     "ilk_saniye": "Dört haritacının minik çizmelerinin tek bir ataş telinin ucuna sırayla basması.",
+     "problem": "Teleferik askısı kablo üzerindeki yapışkan bant artığına takılmıştır.",
+     "surpriz": "Lastik bant esnedikçe kabin sağa sola kontrolsüzce yalpalar.",
+     "cozum": "Tuna'nın 'Üç, iki, bir, zıpla!' komutuyla ekip senkronize bir yaylanma hareketi yaparak kabini kurtarır.",
+     "final": "Kanyonun en dik geçidi arkada kalır ve zafer haritaya işlenir.",
+     "final_turu": "tatmin",
+     "yenilik_puani": 8,
+     "izlenme_potansiyeli": 9
+    },
+    "gece": {
+     "slot": "gece",
+     "ad": "Gece Notları ve Çekmece Sırrı",
+     "ana_karakter": "nil",
+     "mekan": "cekmece",
+     "nesne": "yapışkan not",
+     "tehlike": "çekmecenin açılması",
+     "mekanizma": "merak",
+     "ilk_saniye": "Kumandanın hemen altındaki sehpa çekmecesinin aralığından dışarı sızan gümüşi bir parıltı.",
+     "problem": "Ses dalgaları sadece yukarıdan değil, çekmecenin içindeki bilinmeyen bir nesneden de yankılanmaktadır.",
+     "surpriz": "Aralıktan içeri bakan Nil, yarın keşfedilecek devasa bir madeni para koleksiyonunun yansımasını görür.",
+     "cozum": "Nil yapışkan notuna bu gizli parıltının koordinatlarını yazıp yarınki planın başına ekler.",
+     "final": "Ekip dinlenirken yarının büyük macerasının kapısı aralık kalır.",
      "final_turu": "merak",
      "yenilik_puani": 9,
      "izlenme_potansiyeli": 9
