@@ -32,6 +32,21 @@ on:
         description: "Faz-85: yıldönümü (ör. '6 Nisan 1326'); doluysa senaryo 'tam N yıl önce bugün' kancasıyla açılır"
         required: false
         default: ""
+      tarz:
+        description: "Faz-89: karma (harita + resim + klip) | harita (yalnız hareketli harita, düşük maliyet)"
+        type: choice
+        options: [karma, harita]
+        default: karma
+      dil:
+        description: "Faz-89: anlatım dili (tr | en)"
+        type: choice
+        options: [tr, en]
+        default: tr
+      kanal:
+        description: "Faz-89: hangi kanal (tr = Tarih Sahnesi, en = İngilizce kanal)"
+        type: choice
+        options: [tr, en]
+        default: tr
   # Örnek koşusu: bu dala push'ta gerçek Gemini ile örnek Shorts üretilir; yükleme YOK, video 'anlatim-ornekleri'
   # dalına yazılır (inceleme için). Üretim dalı birleşince bu tetik kaldırılabilir.
   push:
@@ -50,6 +65,9 @@ env:
   ANLATIM_COGRAFYA: /tmp/motor_onbellek/cografya
   HAFTALIK_LIMIT_TL: ${{ vars.HAFTALIK_LIMIT_TL || '' }}
   MOTOR_TTS: ${{ vars.MOTOR_TTS || 'gemini' }}
+  ANLATIM_TARZ: ${{ inputs.tarz || 'karma' }}
+  ANLATIM_DIL: ${{ inputs.dil || 'tr' }}
+  KANAL_AYAR: ${{ inputs.kanal == 'en' && 'kanallar/en/config.yaml' || '' }}
 
 jobs:
   uret:

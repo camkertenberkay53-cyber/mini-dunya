@@ -209,7 +209,10 @@ class Harita(Sahne):
                 if p.get("scalerank", 9) <= 3 and p.get("label") and shape(f["geometry"]).intersects(kutu):
                     rp = shape(f["geometry"]).representative_point()
                     if kutu.contains(rp):
-                        self.deniz_adlari.append((DENIZ_TR.get(p["label"], None), (rp.x, rp.y)))
+                        ad_ = DENIZ_TR.get(p["label"], None)
+                        if ad_ and z.dil() == "en":   # Faz-89: İngilizce kanal — kaynaktaki İngilizce ad
+                            ad_ = p["label"]
+                        self.deniz_adlari.append((ad_, (rp.x, rp.y)))
         self._faz87_kur(s, kutu, kara_birlesik, tol)
         self.doku = z.kagit_dokusu(w, h)
         self.vinyet = z.vinyet(w, h, 0.5)
@@ -219,6 +222,7 @@ class Harita(Sahne):
         self._kutu, self._kara_geo, self._tol = kutu, kara, tol
         self._kutular, self._ofset, self.denetim = [], {}, {"cakisma": []}
         self.egim = bool(s.get("egim"))
+        self.kanca_yazi = str(s.get("kanca_yazi") or "").strip()   # Faz-89: yalnız-harita videolarında açılış kancası
         self.kure = ek.KURE_SN if s.get("kure_acilis") else 0.0
         self.kure_off = self.kure * 0.75
         self.sure = max(1.0, self.sure - self.kure_off)   # harita animasyonları küreden sonra başlar
@@ -282,6 +286,9 @@ class Harita(Sahne):
                           "tc": min(self.sure * 0.55, max(1.6, self.sure * 0.40))}
             if len(self.anlar) >= 2:   # çarpışma ikinci cümleyle
                 self.savas["tc"] = min(self.sure * 0.8, max(1.6, self.anlar[1]))
+            # Faz-89: cephe çöküşü (kaybeden geri çekilir) 3. cümleyle
+            self.savas["cokus"] = (min(self.sure * 0.9, self.anlar[2]) if len(self.anlar) >= 3
+                                   else self.savas["tc"] + 0.8)
         # kuşatma
         self.kusatma = None
         ks = s.get("kusatma") or {}
@@ -299,6 +306,22 @@ class Harita(Sahne):
                 bas_ = max(self.anlar[1], 1.0)
                 self.kusatma["atislar"] = sorted((bas_ + (self.sure * 0.9 - bas_) * k / 8 + rng.uniform(0, 0.3),
                                                   rng.uniform(0, 2 * math.pi)) for k in range(8))
+        # Faz-89: rota zamanları cümlelere bağlı + kamera ordunun/kervanın başını takip eder
+        self.rota_zaman = []
+        for i, r in enumerate(self.rotalar):
+            bas = min(0.8 + i * 0.6, self.sure * 0.4)
+            sure_ = max(1.5, self.sure * 0.55)
+            if i == 0 and len(self.anlar) >= 2:   # ilk rota 2. cümleyle başlar, sahne sonuna yakın biter
+                bas = max(0.5, self.anlar[1] - 0.3)
+                sure_ = max(1.5, self.sure * 0.88 - bas)
+            self.rota_zaman.append((bas, sure_))
+        self.takip = None
+        if self.rotalar and s.get("kamera_takip", True) and not self.savas and not self.kusatma and not self.buyume:
+            yol = self.rotalar[0]["yol"]
+            boy_km = sum(math.hypot((b[0] - a[0]) * 111.32 * math.cos(math.radians((a[1] + b[1]) / 2)),
+                                    (b[1] - a[1]) * 110.57) for a, b in zip(yol, yol[1:]))
+            if boy_km > self.k_bas["genislik_km"] * 0.35:   # rota ekranda yeterince uzunsa takip anlamlı
+                self.takip = {"yol": yol, "genislik": max(self.k_son["genislik_km"], self.k_bas["genislik_km"] * 0.72)}
         # efekt sesleri (sahne başına göre sn)
         o = self.kure_off
         self.sesler = [(0.0, "kure" if self.kure else "harita")]
@@ -406,7 +429,7 @@ class Harita(Sahne):
                 ctx.fill()
             ctx.restore()
         ctx.restore()
-        ys = z.yazi("K", int(26 * u), "baslik", (0.35, 0.25, 0.14))
+        ys = z.yazi("N" if z.dil() == "en" else "K", int(26 * u), "baslik", (0.35, 0.25, 0.14))
         z.yuzey_ciz(ctx, ys, cx, cy - r - 16 * u, a)
 
     def _odak(self, merkez):
@@ -475,6 +498,8 @@ class Harita(Sahne):
         a = cg.Izdusum(self.k_bas["merkez"], self.k_bas["genislik_km"] * ez, w, h, k)
         b = cg.Izdusum(self.k_son["merkez"], self.k_son["genislik_km"] * ez, w, h, k)
         olcek = max(a.olcek, b.olcek) * ez
+        if self.takip:   # Faz-89: takip kamerası daha yakına girer → zemin de o çözünürlükte
+            olcek = max(olcek, cg.Izdusum(self.k_bas["merkez"], self.takip["genislik"], w, h, k).olcek)
         lon_min = min(a.sinir(0.08)[0], b.sinir(0.08)[0])
         lon_max = max(a.sinir(0.08)[2], b.sinir(0.08)[2])
         lat_min = min(a.sinir(0.08)[1], b.sinir(0.08)[1])
@@ -667,7 +692,7 @@ class Harita(Sahne):
                 self._kure_dev = [(ek.kure_halkalari(d["geo"]), d["renk"]) for d in self.devletler[:3]]
         self._kutular = []
         tt = max(0.0, t - self.kure_off)   # Faz-87: küre açılışından sonra harita zamanı
-        iz = cg.ara_izdusum(self.k_bas, self.k_son, z.sinus(min(1.0, tt / self.sure)), w, h, self.k)
+        iz = self._kamera(tt)
         if self.egim:   # Faz-87: masaya yatırılmış harita — zemin ayrı yüzeye, sonra perspektifle ekrana
             izg = cg.Izdusum((iz.lon0, iz.lat0), 1.0, w, h, self.k)
             izg.olcek = iz.olcek / ek.EGIM_Z
@@ -701,6 +726,36 @@ class Harita(Sahne):
                         self.k_bas["genislik_km"] * (ek.EGIM_Z if self.egim else 1.0), self._kure_dev)
             ctx.pop_group_to_source()
             ctx.paint_with_alpha(a)
+        if self.kanca_yazi:   # büyük sarı kanca cümlesi: ilk karede vuruşla gelir, ilk cümle boyunca kalır
+            son = max(2.5, min(self.sure * 0.5, (self.anlar[1] + self.kure_off) if len(self.anlar) > 1 else 4.5))
+            a = z.zipla(z.aralik(t, 0.12, 0.45)) * (1 - z.aralik(t, son, 0.5))
+            if a > 0:
+                ys = z.yazi(z.buyuk(self.kanca_yazi), int(84 * u), "kalin", (1, 0.86, 0.25), kontur=int(8 * u),
+                            kontur_renk=(0.08, 0.05, 0.02), golge=int(10 * u), en_genis=int(w * 0.88))
+                z.yuzey_ciz(ctx, ys, w / 2, h * (0.2 if self.dikey else 0.17), min(1.0, a * 1.4), 0.75 + 0.25 * min(1.0, a))
+
+    def _kamera(self, t):
+        """Faz-89: rota varsa kamera ordunun başını izler (yumuşak, haritanın %60'ı kadar), yoksa baş→son geçişi."""
+        w, h = self.w, self.h
+        if not self.takip:
+            return cg.ara_izdusum(self.k_bas, self.k_son, z.sinus(min(1.0, t / self.sure)), w, h, self.k)
+        bas, sure_ = self.rota_zaman[0]
+        a = z.kis(z.yumusak(z.aralik(t, bas, sure_)))   # rota çiziminin ilerlemesiyle aynı eğri (yol_kesiti)
+        yol = self.takip["yol"]
+        d = [0.0]
+        for p, q in zip(yol, yol[1:]):
+            d.append(d[-1] + math.hypot(q[0] - p[0], q[1] - p[1]))
+        hedef = d[-1] * a
+        j = next((k for k in range(1, len(d)) if d[k] >= hedef), len(d) - 1)
+        f = (hedef - d[j - 1]) / max(1e-9, d[j] - d[j - 1])
+        bas_lon = yol[j - 1][0] + (yol[j][0] - yol[j - 1][0]) * f
+        bas_lat = yol[j - 1][1] + (yol[j][1] - yol[j - 1][1]) * f
+        g = z.yumusak(z.aralik(t, max(0.0, bas - 0.6), 1.2)) * 0.6   # takip ağırlığı (başta genel görünüm)
+        m0 = self.k_bas["merkez"]
+        merkez = (m0[0] + (bas_lon - m0[0]) * g, m0[1] + (bas_lat - m0[1]) * g)
+        gk = math.exp(math.log(self.k_bas["genislik_km"]) + (math.log(self.takip["genislik"]) -
+                                                            math.log(self.k_bas["genislik_km"])) * g / 0.6)
+        return cg.Izdusum(merkez, gk, w, h, self.k)
 
     def _desen(self, ctx, katman, iz):
         """Tuval katmanını ekrana (iz kamerasıyla) bağlayan desen."""
@@ -815,8 +870,10 @@ class Harita(Sahne):
 
     def _yer_sec(self, anahtar, x, y, ww, hh, alfa):
         """Yazı kutusunu boş yere kaydıran dikey öteleme; ilk net görünüşte karar verilir, sahne boyunca sabit."""
-        if anahtar in self._ofset:
-            return self._ofset[anahtar]
+        if anahtar in self._ofset:   # Faz-89: kamera kayınca eski karar çakışırsa yeniden yerleştir
+            dy0 = self._ofset[anahtar]
+            if self._cakisma((x - ww / 2, y + dy0 - hh / 2, x + ww / 2, y + dy0 + hh / 2)) <= ww * hh * 0.2:
+                return dy0
         dy, en_az = 0.0, None
         for k in (0, -1, 1, -2, 2, -3, 3):
             aday = k * (hh + 8 * self.u)
@@ -857,8 +914,9 @@ class Harita(Sahne):
                     ctx.fill()
         # rotalar ve oklar
         for i, r in enumerate(self.rotalar):
-            bas = min(0.8 + i * 0.6, self.sure * 0.4)
-            a = z.yumusak(z.aralik(t, bas, max(1.5, self.sure * 0.55)))
+            bas, sure_ = self.rota_zaman[i] if i < len(self.rota_zaman) else (min(0.8 + i * 0.6, self.sure * 0.4),
+                                                                              max(1.5, self.sure * 0.55))
+            a = z.yumusak(z.aralik(t, bas, sure_))
             if a <= 0:
                 continue
             pts = z.egri_noktalari([iz.p(*p) for p in r["yol"]])
