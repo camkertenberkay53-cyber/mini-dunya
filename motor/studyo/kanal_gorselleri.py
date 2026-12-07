@@ -116,3 +116,88 @@ def main(argv=None) -> int:
 
 if __name__ == "__main__":
     raise SystemExit(main())
+
+
+# Faz-93 — harita kanalı (İngilizce) görselleri: kanal ADINDAN BAĞIMSIZ (kullanıcı adı sonradan değiştirir).
+HARITA_BANNER = {"tur": "harita", "yil": 117, "kamera": {"merkez": [22, 40], "genislik_km": 6600},
+                 "devletler": [{"ad": "Roma"}, {"ad": "Part", "rakip": True}],
+                 "imzasiz": True, "anlatim": [{"metin": "a"}]}
+
+
+def harita_banner(yol: Path, baslik: str, alt: str, w: int = 2560, h: int = 1440) -> None:
+    """Hareketli harita karesi (2560×1440) + ortadaki güvenli alanda (1546×423) başlık ve alt satır."""
+    from PIL import Image
+    from motor.anlatim import sahneler as sh
+    mw, mh = 1920, 1080   # harita 1920×1080 çizilip ölçeklenir (tuval kenarında boşluk kalmaz)
+    ms = cairo.ImageSurface(cairo.FORMAT_ARGB32, mw, mh)
+    sh.sahne(dict(HARITA_BANNER), mw, mh, 8.0).ciz(cairo.Context(ms), 7.9)
+    s = cairo.ImageSurface(cairo.FORMAT_ARGB32, w, h)
+    c = cairo.Context(s)
+    c.save()
+    c.scale(w / mw, h / mh)
+    c.set_source_surface(ms, 0, 0)
+    c.paint()
+    c.restore()
+    c.set_source_surface(z.vinyet(w, h, 0.55), 0, 0)
+    c.paint()
+    gh = 423
+    y0 = (h - gh) / 2
+    bant = cairo.LinearGradient(0, y0 - 40, 0, y0 + gh + 40)
+    for p, a in ((0, 0.0), (0.22, 0.80), (0.78, 0.80), (1, 0.0)):
+        bant.add_color_stop_rgba(p, 0.04, 0.05, 0.07, a)
+    c.rectangle(0, y0 - 40, w, gh + 80)
+    c.set_source(bant)
+    c.fill()
+    ys = z.yazi(baslik.upper(), 112, "baslik", (1, 0.97, 0.9), kontur=6, kontur_renk=(0.05, 0.05, 0.08), golge=10,
+                harf_araligi=8, en_genis=2200)
+    z.yuzey_ciz(c, ys, w / 2, h / 2 - 40)
+    sy = z.yazi(alt, 40, "orta", z.RENK["altin"], golge=4, en_genis=1500)
+    z.yuzey_ciz(c, sy, w / 2, h / 2 + 100)
+    c.set_source_rgba(*z.RENK["altin"], 0.9)
+    c.set_line_width(3)
+    for x0, x1 in ((w / 2 - 360, w / 2 - 70), (w / 2 + 70, w / 2 + 360)):
+        c.move_to(x0, h / 2 + 52)
+        c.line_to(x1, h / 2 + 52)
+    c.stroke()
+    gecici = yol.with_suffix(".tmp.png")
+    s.write_to_png(str(gecici))
+    Image.open(gecici).convert("RGB").save(yol, quality=90)
+    gecici.unlink()
+
+
+def kure_profil(yol: Path, boy: int = 800) -> None:
+    """Harfsiz profil: lacivert zemin üzerinde dünya küresi + altın halka (her ad için uygun, küçükte okunur)."""
+    from motor.anlatim import harita_ek as ek
+    s = cairo.ImageSurface(cairo.FORMAT_ARGB32, boy, boy)
+    c = cairo.Context(s)
+    m = boy / 2
+    c.arc(m, m, m, 0, 2 * math.pi)
+    g = cairo.RadialGradient(m, m * 0.8, 0, m, m, m)
+    g.add_color_stop_rgb(0, 0.10, 0.20, 0.34)
+    g.add_color_stop_rgb(1, 0.03, 0.07, 0.14)
+    c.set_source(g)
+    c.fill_preserve()
+    c.clip()
+    c.save()
+    c.translate(m, m)
+    c.scale(0.98, 0.98)
+    c.translate(-m, -m)
+    ek.kure_ciz(c, boy, boy, boy / 1080, 0.0, (95, 38), 5000)
+    c.restore()
+    c.reset_clip()
+    for r_, w_ in ((0.93, 0.03), (0.86, 0.01)):
+        c.arc(m, m, m * r_, 0, 2 * math.pi)
+        c.set_source_rgb(*z.RENK["altin"])
+        c.set_line_width(boy * w_)
+        c.stroke()
+    s.write_to_png(str(yol))
+
+
+def harita_kanali(cikti: Path, baslik: str = "History on the Map",
+                  alt: str = "Animated map documentaries · New Shorts every day") -> None:
+    import os
+    os.environ["ANLATIM_DIL"] = "en"   # haritadaki deniz/dağ/devlet adları İngilizce
+    cikti.mkdir(parents=True, exist_ok=True)
+    harita_banner(cikti / "banner.jpg", baslik, alt)
+    kure_profil(cikti / "profil.png")
+    kure_profil(cikti / "filigran.png", 150)

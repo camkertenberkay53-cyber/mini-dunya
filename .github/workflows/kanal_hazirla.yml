@@ -9,6 +9,15 @@ on:
         description: "Yalnız oku (değiştirme): kanal adı/kimliği doğrulaması"
         type: boolean
         default: false
+      kanal:
+        description: "Hangi kanal"
+        type: choice
+        options: [tr, en]
+        default: tr
+      eski_sil_oncesi:
+        description: "KALICI SİLME: bu zamandan önce yayınlanmış bütün videolar silinir (ör. 2026-12-07T00:00:00Z). Boş = silme yok"
+        required: false
+        default: ""
   push:
     branches: [main]
     paths: ["kanal/**"]
@@ -28,13 +37,21 @@ jobs:
       - name: Yayın durumu (geçmiş videoları listelere yerleştirmek için)
         run: |
           mkdir -p yayin
-          git fetch -q origin yayin-durumu 2>/dev/null && git show origin/yayin-durumu:yayin/durum.json > yayin/durum.json 2>/dev/null || echo '{}' > yayin/durum.json
+          F=${{ inputs.kanal == 'en' && 'durum_en.json' || 'durum.json' }}
+          git fetch -q origin yayin-durumu 2>/dev/null && git show origin/yayin-durumu:yayin/$F > yayin/$F 2>/dev/null || echo '{}' > yayin/$F
       - name: Kanalı hazırla
         env:
-          YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID || secrets.YT_CLIENT_ID }}
-          YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET || secrets.YT_CLIENT_SECRET }}
-          YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN || secrets.YT_REFRESH_TOKEN }}
-        run: python3 -u -m motor.studyo.kanal_hazirla ${{ inputs.kuru && '--kuru' || '' }}
+          YOUTUBE_CLIENT_ID: ${{ inputs.kanal == 'en' && !secrets.YOUTUBE_EN_REFRESH_TOKEN && secrets.YT_CLIENT_ID || secrets.YOUTUBE_CLIENT_ID || secrets.YT_CLIENT_ID }}
+          YOUTUBE_CLIENT_SECRET: ${{ inputs.kanal == 'en' && !secrets.YOUTUBE_EN_REFRESH_TOKEN && secrets.YT_CLIENT_SECRET || secrets.YOUTUBE_CLIENT_SECRET || secrets.YT_CLIENT_SECRET }}
+          YOUTUBE_REFRESH_TOKEN: ${{ inputs.kanal == 'en' && (secrets.YOUTUBE_EN_REFRESH_TOKEN || secrets.YT_REFRESH_TOKEN_EN) || inputs.kanal != 'en' && (secrets.YOUTUBE_REFRESH_TOKEN || secrets.YT_REFRESH_TOKEN) || '' }}
+          KANAL_AYAR: ${{ inputs.kanal == 'en' && 'kanallar/en/config.yaml' || '' }}
+          KONU_HAVUZU: ${{ inputs.kanal == 'en' && 'kanallar/en/konu_havuzu.yaml' || '' }}
+          ANLATIM_DIL: ${{ inputs.kanal == 'en' && 'en' || 'tr' }}
+        run: |
+          python3 -u -m motor.studyo.kanal_hazirla ${{ inputs.kuru && '--kuru' || '' }} \
+            --dizin "${{ inputs.kanal == 'en' && 'kanallar/en/kanal' || 'kanal' }}" \
+            --durum "yayin/${{ inputs.kanal == 'en' && 'durum_en.json' || 'durum.json' }}" \
+            --eski-sil-oncesi "${{ inputs.eski_sil_oncesi }}"
       - name: Özet
         if: always()
         run: |

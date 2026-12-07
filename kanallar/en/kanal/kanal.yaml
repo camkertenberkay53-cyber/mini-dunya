@@ -1,0 +1,42 @@
+# Faz-93 — İngilizce kanal metinleri (kanal_hazirla.yml, kanal=en). Kanal ADI ve PROFİL RESMİ API ile değişmez:
+# YouTube Studio → Özelleştirme. Banner ve profil resmi kanal adından bağımsızdır (ad değişse de geçerli).
+ad: "(kullanıcı seçecek)"
+tutamac_onerisi: "(kullanıcı seçecek)"
+ulke: US
+dil: en
+aciklama: |-
+  World history, told on the map. 🗺️
+
+  Empires rise and fall, armies march, borders shift — and you watch it happen on fully animated maps.
+  Every video follows the story across the map: where it started, how it spread, where it ended, and why.
+
+  📅 New Shorts every day — one turning point in under a minute.
+  🎬 A full animated map documentary every week — one era from start to finish.
+
+  Topics: ancient empires, Rome and Persia, the Mongols, the Crusades, the Ottomans, Napoleon, the World Wars,
+  great battles, sieges and the moments that redrew the world map.
+
+  Every video is built on sources; where historians disagree, we say so. Historical borders are approximate
+  (historical-basemaps, Natural Earth). Narration is AI-generated.
+
+  🔔 Subscribe for the next map. Which battle or empire should we map next? Tell us in the comments!
+anahtar_kelimeler:
+  - history
+  - world history
+  - animated map
+  - history map
+  - map animation
+  - history documentary
+  - ancient history
+  - military history
+  - empires
+  - battles
+  - Roman Empire
+  - Mongol Empire
+  - Ottoman Empire
+  - medieval history
+  - history shorts
+  - every year map
+oynatma_listeleri:
+  - {ad: "History in 60 Seconds (Shorts)", aciklama: "One turning point of world history in under a minute, on the map."}
+  - {ad: "Animated Map Documentaries", aciklama: "Weekly animated map documentaries: one era from start to finish."}

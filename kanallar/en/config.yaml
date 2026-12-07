@@ -1,7 +1,7 @@
 # Faz-89 — İngilizce kanal ayarları (KANAL_AYAR=kanallar/en/config.yaml). Ad, kanal adı netleşince güncellenir.
 kanal:
   kanal_id: UCip2ub9dulOE3YeaAgv5R7A   # miniworldtoonstv (YT_REFRESH_TOKEN_EN) — yükleme yalnız bu kanala
-  ad: MINI WORLD
+  ad: HISTORY ON THE MAP   # Faz-93: banner ile aynı; kullanıcı kanal adını seçince güncellenir
   slogan: "History on the map"
   takvim_metni: "2 Shorts a day · 1 animated map documentary every week"
   aciklama_altbilgi: |-
