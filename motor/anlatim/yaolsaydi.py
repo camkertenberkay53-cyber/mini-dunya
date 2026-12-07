@@ -464,6 +464,36 @@ class Dunya(Sahne):
         ctx.paint()
         ctx.restore()
 
+    def _hap_boyut(self, metin, ikon=None, boy=40):
+        u = self.u
+        ys = z.yazi(metin, int(boy * u), "kalin", (1, 1, 1))
+        ib = int(boy * 1.1 * u) if ikon else 0
+        return ys.get_width() + ib + (34 if ikon else 30) * u, max(ys.get_height(), ib) + 22 * u
+
+    def _yerlestir(self, x, y, ww, hh, kenar=True):
+        """Faz-96: çakışmasız yer — yerinde, sonra yukarı/aşağı/sağ/sol/çaprazlar; ekran içinde kalır."""
+        u = self.u
+
+        def bin_(k):
+            t_ = 0.0
+            for o in self._dolu:
+                t_ += max(0.0, min(k[2], o[2]) - max(k[0], o[0])) * max(0.0, min(k[3], o[3]) - max(k[1], o[1]))
+            if kenar and (k[0] < 10 * u or k[2] > self.w - 10 * u or k[1] < self.h * 0.10 or k[3] > self.h * 0.76):
+                t_ += ww * hh
+            return t_
+        sx, sy = ww * 0.6 + 8 * u, hh + 8 * u
+        en_iyi, en_az = (x, y), float("inf")
+        for i, j in ((0, 0), (0, -1), (0, 1), (1, 0), (-1, 0), (1, -1), (-1, -1), (1, 1), (-1, 1), (0, -2), (0, 2),
+                     (2, 0), (-2, 0)):
+            k = (x + i * sx - ww / 2, y + j * sy - hh / 2, x + i * sx + ww / 2, y + j * sy + hh / 2)
+            b = bin_(k)
+            if b < en_az - 1:
+                en_iyi, en_az = (x + i * sx, y + j * sy), b
+            if b <= 1:
+                break
+        self._dolu.append((en_iyi[0] - ww / 2, en_iyi[1] - hh / 2, en_iyi[0] + ww / 2, en_iyi[1] + hh / 2))
+        return en_iyi
+
     def _hap(self, ctx, x, y, metin, ikon=None, renk=SARI, boy=40, a=1.0, koyu=True):
         """Yuvarlak köşeli rozet: [simge] DEĞER — koyu zemin, renkli çerçeve."""
         if a <= 0.03:
@@ -598,6 +628,10 @@ class Dunya(Sahne):
     def ciz(self, ctx, t):
         u = self.u
         iz = self._iz(t)
+        w_, h_ = self.w, self.h   # sabit alanlar: üst çip/başlık/sıra, altyazı bandı
+        self._dolu = [(0, 0, w_, h_ * 0.09), (w_ * 0.05, h_ * 0.74, w_ * 0.95, h_ * 0.84)]
+        if self.sira:
+            self._dolu.append((w_ * 0.1, h_ * 0.22, w_ * 0.9, h_ * 0.30 + 230 * u))
         sars = 0.0
         if self.carpisma and self.c_bas <= t < self.c_bas + 0.6:   # çarpışmada ekran sarsıntısı
             sars = (1 - (t - self.c_bas) / 0.6) * 14 * u
@@ -649,17 +683,23 @@ class Dunya(Sahne):
             ctx.set_source_rgba(*renk, 1)
             ctx.set_line_width(5 * u)
             ctx.stroke()
+            self._dolu.append((x - 22 * u, y - 22 * u, x + 22 * u, y + 22 * u))
             if n.get("etiket"):
-                self._hap(ctx, x, y - 62 * u, str(n["etiket"]), n.get("ikon"), renk, 34, z.aralik(t, n["bas"] + 0.2, 0.4),
-                          koyu=True)
+                ww, hh = self._hap_boyut(str(n["etiket"]), n.get("ikon"), 34)
+                px, py = self._yerlestir(x, y - 62 * u, ww, hh)
+                self._hap(ctx, px, py, str(n["etiket"]), n.get("ikon"), renk, 34, z.aralik(t, n["bas"] + 0.2, 0.4))
             if n.get("deger"):
-                self._hap(ctx, x, y + 64 * u, str(n["deger"]), None, SARI, 44, z.aralik(t, n["bas"] + 0.5, 0.4))
+                ww, hh = self._hap_boyut(str(n["deger"]), None, 44)
+                px, py = self._yerlestir(x, y + 64 * u, ww, hh)
+                self._hap(ctx, px, py, str(n["deger"]), None, SARI, 44, z.aralik(t, n["bas"] + 0.5, 0.4))
         for i, b in enumerate(self.toplar):   # countryball'lar: zıplayarak gelir, hafif sallanır
             a = z.zipla(z.aralik(t, b["bas"], 0.5))
             if a <= 0:
                 continue
             x, y = iz.p(*b["konum"])
-            r = float(b.get("boy", 62)) * u * a
+            r0 = float(b.get("boy", 62)) * u
+            x, y = self._yerlestir(x, y, r0 * 2.3, r0 * 2.3)   # top, işaret/etiket/rozetin üstüne oturmaz
+            r = r0 * a
             y += math.sin(t * 3.1 + i) * 5 * u
             fx.parilti(ctx, x, y, r * 2.2, (1, 0.9, 0.5), 0.25 * a)
             countryball(ctx, b["iso"], x, y, r, t + i, b.get("ifade", "mutlu"), b.get("sapka", "yok"),
@@ -667,6 +707,9 @@ class Dunya(Sahne):
         for rz in self.rozetler:
             a = z.aralik(t, rz["bas"], 0.45)
             x, y = iz.p(*rz["konum"])
+            if a > 0.03:
+                ww, hh = self._hap_boyut(str(rz.get("deger", "")), rz.get("ikon"), 38)
+                x, y = self._yerlestir(x, y, ww, hh)
             self._hap(ctx, x, y, str(rz.get("deger", "")), rz.get("ikon"), _renk(rz.get("renk"), SARI), 38, a)
         fx.isik_supurme(ctx, self.w, self.h, u, t, periyot=4.0, alfa=0.14)
         ctx.set_source_surface(z.vinyet(self.w, self.h, 0.45), 0, 0)

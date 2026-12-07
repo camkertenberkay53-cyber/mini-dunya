@@ -28,7 +28,11 @@ KILAVUZ = """SAHNE TÜRÜ (tek tür): "tur": "dunya" — uydu görüntülü dün
 - "takvim": {"bas": 1, "son": 70, "etiket": "GÜN"} — sayarak artan gün/yıl sayacı (ne kadar sürerdi?).
 - "carpisma": [boylam, enlem] — iki tarafın karşılaştığı yerde patlama/kıvılcım (yalnız tarihî savaşlarda).
 Her sahnede EN AZ bir hareketli öğe; 2 cümleli sahnede EN AZ iki farklı öğe (ör. ulkeler + toplar, noktalar + rozetler).
-Ekranda her 2-3 saniyede yeni bir şey olsun: kamera başka yere gitsin, yeni ülke boyansın, yeni top/rozet çıksın."""
+Ekranda her 2-3 saniyede yeni bir şey olsun: kamera başka yere gitsin, yeni ülke boyansın, yeni top/rozet çıksın.
+KAMERA ÇEŞİTLİLİĞİ (zorunlu): sahneler aynı yerde DURMAZ. Üç ölçeği karıştır — dünya/kıta (8000-15000 km),
+bölge/ülke (2000-5000 km), yakın plan (600-1500 km); yan yana iki sahnenin kamerası farklı olsun. Karşılaştırma ve
+'ya olsaydı'da başka ülkelere, okyanuslara, kıtalara git (ör. 'Türkiye'yi oraya koyalım', 'Kanada ile kıyasla').
+YERLEŞİM: aynı konuma en çok bir 'nokta'; top ve rozetleri noktadan en az 3-4 derece uzağa koy (üst üste binmesin)."""
 
 KONU_TURLERI = """BİÇİMİ KONUYA GÖRE SEÇ (birini):
 - YA OLSAYDI: varsayımsal soru ("Türkler ile İngilizler yer değiştirse?", "Dünya dönmeyi dursaydı?"). Varsayım
@@ -87,8 +91,21 @@ def denetle(sahneler: list[dict], bicim: str) -> list[str]:
         h.append("ilk sahnede 'baslik' (ekranda büyük kanca yazısı, en çok 7 kelime) yok")
     if sahneler and not sahneler[0].get("etiket"):
         h.append("ilk sahnede 'etiket' (KONU | ALT BAŞLIK) yok")
+    kameralar = []
+    for s in sahneler:
+        k = s.get("kamera") or {}
+        m = k.get("merkez") or next((d.get("konum") for a in ("noktalar", "toplar", "rozetler") for d in (s.get(a) or [])
+                                     if d.get("konum")), None)
+        kameralar.append((round(m[0] / 4) if m else None, round(m[1] / 4) if m else None,
+                          round(float(k.get("genislik_km") or 0) / 1500)))
+    if len(sahneler) >= 5 and len(set(kameralar)) < len(sahneler) / 2:
+        h.append(f"kamera hep aynı yerde/ölçekte ({len(set(kameralar))} farklı kadraj, {len(sahneler)} sahne) — "
+                 "dünya/bölge/yakın ölçekleri ve farklı yerleri karıştır")
     for i, s in enumerate(sahneler, 1):
         n = sum(1 for k in HAREKETLI if s.get(k))
+        noktalar = [d.get("konum") for a in ("noktalar", "toplar", "rozetler") for d in (s.get(a) or []) if d.get("konum")]
+        if any(abs(p[0] - q[0]) < 1.0 and abs(p[1] - q[1]) < 1.0 for j, p in enumerate(noktalar) for q in noktalar[j + 1:]):
+            h.append(f"sahne {i}: nokta/top/rozet aynı konumda üst üste — aralarında 3-4 derece bırak")
         cumle = len(s.get("anlatim") or [])
         if n == 0:
             h.append(f"sahne {i}: hareketli öğe yok (ulkeler/toplar/oklar/noktalar/rozetler/sira/takvim/tasi)")
