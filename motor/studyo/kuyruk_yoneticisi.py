@@ -272,6 +272,23 @@ def guncelle(yol: Path, kimlik: str, yeni: str, ek: dict | None = None, simdi: d
     return k
 
 
+def yukleme_siniri_bekle(durum: dict, simdi: datetime | None = None, saat: float = 24.0) -> bool:
+    """Son 24 saatte 'exceeded the number of videos' (YouTube günlük yükleme sınırı) hatası alındıysa True: o kanal
+    için video üretilmez — yoksa her otonom koşu videoyu baştan üretip (para) yine yükleyemiyordu."""
+    simdi = simdi or datetime.now(timezone.utc)
+    for v in (durum or {}).values():
+        if isinstance(v, dict) and v.get("durum") == "hata" and "exceeded the number of videos" in str(v.get("neden")):
+            try:
+                t = datetime.fromisoformat(str(v.get("guncelleme")))
+            except ValueError:
+                continue
+            if t.tzinfo is None:
+                t = t.replace(tzinfo=timezone.utc)
+            if (simdi - t).total_seconds() < saat * 3600:
+                return True
+    return False
+
+
 def siradaki_coklu(kayit: dict, simdi: datetime | None = None) -> dict | None:
     """Faz-89: kanallar.yaml'daki her açık kanalın sıradaki görevi; yayın saati en erken olan seçilir. Görev kanal,
     tarz, dil ve durum dosyası bilgisini taşır."""
@@ -281,7 +298,10 @@ def siradaki_coklu(kayit: dict, simdi: datetime | None = None) -> dict | None:
         if not (t.get("otomatik") or {}).get("acik") and not t.get("gorevler"):
             continue
         dp = Path(k["durum"])
-        g = siradaki(t, durum_oku(dp) if dp.exists() else {}, simdi, havuz_oku(Path(k["havuz"])))
+        durum = durum_oku(dp) if dp.exists() else {}
+        if yukleme_siniri_bekle(durum, simdi):   # Faz-105: YouTube yükleme sınırı — 24 saat üretme (boşa maliyet)
+            continue
+        g = siradaki(t, durum, simdi, havuz_oku(Path(k["havuz"])))
         if g:
             adaylar.append(dict(g, kanal=kod, tarz=g.get("tarz") or k.get("tarz", "karma"), dil=k.get("dil", "tr"),
                                 durum_dosyasi=str(dp)))
