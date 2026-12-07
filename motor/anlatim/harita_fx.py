@@ -128,3 +128,35 @@ def spot(ctx, w, h, x, y, r, alfa):
     ctx.rectangle(0, 0, w, h)
     ctx.fill()
     ctx.restore()
+
+
+def akis(ctx, pts, u, t, renk, hiz=0.45):
+    """Faz-95: tamamlanmış rota/okun üstünden sürekli akan parlak ışık kuyruğu (yön ve hareket hissi)."""
+    if len(pts) < 2:
+        return
+    d = [0.0]
+    for p, q in zip(pts, pts[1:]):
+        d.append(d[-1] + math.hypot(q[0] - p[0], q[1] - p[1]))
+    if d[-1] < 40 * u:
+        return
+
+    def nokta(f):
+        h_ = d[-1] * max(0.0, min(1.0, f))
+        j = next((k for k in range(1, len(d)) if d[k] >= h_), len(d) - 1)
+        g = (h_ - d[j - 1]) / max(1e-9, d[j] - d[j - 1])
+        return (pts[j - 1][0] + (pts[j][0] - pts[j - 1][0]) * g, pts[j - 1][1] + (pts[j][1] - pts[j - 1][1]) * g)
+    f = (t * hiz) % 1.25
+    if f > 1.0:
+        return
+    ctx.save()
+    ctx.set_line_cap(cairo.LINE_CAP_ROUND)
+    for k in range(10):   # kuyruk: arkaya doğru incelen, sönen parçalar
+        a, b = nokta(f - (k + 1) * 0.012), nokta(f - k * 0.012)
+        ctx.move_to(*a)
+        ctx.line_to(*b)
+        ctx.set_source_rgba(1, 0.97, 0.85, 0.9 * (1 - k / 10))
+        ctx.set_line_width((9 - 0.6 * k) * u)
+        ctx.stroke()
+    ctx.restore()
+    x, y = nokta(f)
+    parilti(ctx, x, y, 34 * u, renk, 0.6)

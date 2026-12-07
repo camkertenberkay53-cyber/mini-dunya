@@ -114,9 +114,15 @@ class Harita(Sahne):
         k1 = s.get("kamera_son") or {}
         # Faz-86: kamera_son verilmemişse odağa (rota sonu / vurgulu şehir / işaret) doğru yumuşak ilerleme + yakınlaşma
         odak = k1.get("merkez") or self._odak(merkez)
+        if not k1.get("merkez") and math.hypot(odak[0] - merkez[0], odak[1] - merkez[1]) < 0.05:
+            # Faz-95: odak yoksa kamera yerinde saymasın — sahneye özgü yönde genişliğin ~%9'u kadar kayar
+            yon = (sum(map(ord, str(s.get("yil")) + str(merkez))) % 8) * math.pi / 4
+            kay = self.k_bas["genislik_km"] * 0.09 / 111.32
+            odak = (merkez[0] + math.cos(yon) * kay / max(0.3, math.cos(math.radians(merkez[1]))),
+                    merkez[1] + math.sin(yon) * kay * 0.6)
         self.k_son = {"merkez": odak,
                       "genislik_km": max(enk * 0.92,
-                                         float(k1.get("genislik_km") or self.k_bas["genislik_km"] * 0.86))}
+                                         float(k1.get("genislik_km") or self.k_bas["genislik_km"] * 0.76))}
         # görünen alanların birleşimi (+pay) → veri kırpma
         a = cg.Izdusum(self.k_bas["merkez"], self.k_bas["genislik_km"], w, h).sinir(0.6)
         b = cg.Izdusum(self.k_son["merkez"], self.k_son["genislik_km"], w, h).sinir(0.6)
@@ -723,7 +729,7 @@ class Harita(Sahne):
         ctx.set_source_surface(self.doku, 0, 0)
         ctx.paint_with_alpha(0.10)
         self._ambiyans_ciz(ctx, tt, goster)
-        fx.isik_supurme(ctx, w, h, u, tt)   # Faz-90: harita hiç durmaz — periyodik ışık yansıması
+        fx.isik_supurme(ctx, w, h, u, tt, periyot=4.2, alfa=0.20)   # Faz-90/95: harita hiç durmaz — periyodik ışık yansıması
         for alan, bas in ((self.savas, "tc"), (self.kusatma, "tc")):   # Faz-92: savaş/kuşatma anında spot ışığı
             if alan and alan.get("konum"):
                 tc = alan.get(bas) or alan.get("_tc") or self.sure * 0.35
@@ -748,6 +754,16 @@ class Harita(Sahne):
                 z.yuzey_ciz(ctx, ys, w / 2, h * (0.2 if self.dikey else 0.17), min(1.0, a * 1.4), 0.75 + 0.25 * min(1.0, a))
 
     def _kamera(self, t):
+        """Faz-95: temel kamera + sürekli hafif 'nefes' (el kamerası gibi kayma ve yakınlaşma) — harita hiçbir an
+        donmuş resim gibi durmaz."""
+        iz = self._kamera_temel(t)
+        gk = iz.w / iz.olcek * 111.32
+        d = gk * 0.010 / 111.32
+        lon = iz.lon0 + math.sin(t * 0.83 + 0.7) * d / max(0.3, iz.k)
+        lat = iz.lat0 + math.cos(t * 0.61) * d * 0.7
+        return cg.Izdusum((lon, lat), gk * (1 - 0.018 * math.sin(t * 0.47)), iz.w, iz.h, iz.k)
+
+    def _kamera_temel(self, t):
         """Faz-89: rota varsa kamera ordunun başını izler (yumuşak, haritanın %60'ı kadar), yoksa baş→son geçişi."""
         w, h = self.w, self.h
         if not self.takip:
@@ -812,6 +828,20 @@ class Harita(Sahne):
             self._yayilarak(ctx, d["katman"], iz, d["merkez"], a_)
             if a_ >= 1 and not d["rakip"]:   # Faz-90: ana devletin rengi nefes alır (renk canlılığı)
                 self._yayilarak(ctx, d["katman"], iz, d["merkez"], 1.0, 0.22 * fx.nefes(t, i))
+                if d["diziler"] and not self.buyume:   # Faz-95: sınırı boyunca akan parlak kesikli çizgi
+                    g_ = z.yumusak(z.aralik(t, bas + min(2.2, self.sure * 0.45), 0.8))
+                    ctx.save()
+                    for poli in d["diziler"]:
+                        self._yol(ctx, iz, poli[:1])
+                    ctx.set_line_join(cairo.LINE_JOIN_ROUND)
+                    ctx.set_source_rgba(*d["renk"], 0.35 * g_)
+                    ctx.set_line_width(9 * self.u)
+                    ctx.stroke_preserve()
+                    ctx.set_dash([26 * self.u, 18 * self.u], -t * 70 * self.u)
+                    ctx.set_source_rgba(1, 0.96, 0.86, 0.85 * g_)
+                    ctx.set_line_width(3.2 * self.u)
+                    ctx.stroke()
+                    ctx.restore()
         if self.buyume:
             B = self.buyume
             ad = B["adimlar"]
@@ -1020,6 +1050,8 @@ class Harita(Sahne):
                 self._ok_ucu(ctx, uc, aci, 40 * u, r["renk"])
                 if a < 1:   # Faz-90: ilerleyen okun ucunda renkli ışıma + kıvılcım
                     fx.ok_kivilcim(ctx, uc[0], uc[1], u, t, r["renk"])
+                else:   # Faz-95: tamamlanan okun üstünden ışık akar (ok durgun kalmaz)
+                    fx.akis(ctx, pts, u, t + i * 0.7, r["renk"])
             else:   # rota: kesikli, uçta yürüyen simge — Faz-86: altta yumuşak ışıma, kesikler akarak ilerler
                 ctx.set_source_rgba(*r["renk"], 0.30)   # Faz-90: daha renkli ışıma
                 ctx.set_line_width(24 * u)
@@ -1031,6 +1063,8 @@ class Harita(Sahne):
                 ctx.set_source_rgba(*(z.RENK["altin"] if r["tur"] == "ticaret" else r["renk"]), 0.98)
                 ctx.set_line_width(7.5 * u)
                 self._cizgi(ctx, kes)
+                if a >= 1:   # Faz-95: tamamlanan rotada akan ışık
+                    fx.akis(ctx, pts, u, t + i * 0.7, z.RENK["altin"] if r["tur"] == "ticaret" else r["renk"])
             ctx.restore()
             if r["tur"] == "ticaret":   # Faz-87: ticaret yolu — rota boyunca sürekli gidip gelen kervanlar
                 ek.ticaret_ciz(ctx, kes, r["ikon"], u, t)
@@ -1076,6 +1110,13 @@ class Harita(Sahne):
             ctx.set_source_rgba(1, 1, 1, 0.45 * (1 - nab))
             ctx.set_line_width(2.5 * u)
             ctx.stroke()
+            if c["vurgu"]:   # Faz-95: vurgulu şehirde renkli, büyük radar dalgası
+                for k_ in (0.0, 0.5):
+                    n2 = (t * 0.7 + k_) % 1.0
+                    ctx.arc(x, y, (14 + 70 * n2) * u, 0, 2 * math.pi)
+                    ctx.set_source_rgba(*z.RENK["vurgu"], 0.55 * (1 - n2) ** 1.5)
+                    ctx.set_line_width((5 - 3 * n2) * u)
+                    ctx.stroke()
             ctx.arc(x, y, 12 * u * a, 0, 2 * math.pi)
             ctx.set_source_rgb(1, 1, 1)
             ctx.fill()
