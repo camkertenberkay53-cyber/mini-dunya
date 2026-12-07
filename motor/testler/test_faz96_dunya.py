@@ -62,9 +62,10 @@ def test_dunya_kapisi():
     iyi = [{"tur": "dunya", "baslik": "x", "etiket": "A | B", "ulkeler": [{"iso": "TR"}],
             "toplar": [{"iso": "TR", "konum": [33, 39]}], "anlatim": [{"metin": "a"}, {"metin": "b"}]}]
     assert dunya_istem.denetle(iyi, "shorts") == []
-    kotu = [{"tur": "harita", "ulkeler": [{"iso": "XX"}], "anlatim": [{"metin": "a"}, {"metin": "b"}]}]
+    kotu = [{"tur": "kart", "anlatim": [{"metin": "a"}]},
+            {"tur": "dunya", "ulkeler": [{"iso": "XX"}], "anlatim": [{"metin": "a"}, {"metin": "b"}]}]
     h = " | ".join(dunya_istem.denetle(kotu, "shorts"))
-    assert "'dunya' değil" in h and "baslik" in h and "ISO" in h and "tek öğe" in h
+    assert "geçersiz" in h and "ilk sahne 'dunya'" in h and "baslik" in h and "ISO" in h and "tek öğe" in h
 
 
 def test_gundem_slotu_ve_uzun_gunleri():
@@ -178,3 +179,23 @@ def test_svg_bayrak_indirmesi_resim_dogrulamasina_takilmaz(tmp_path, monkeypatch
         def __exit__(self, *a): return False
     monkeypatch.setattr(urllib.request, "urlopen", lambda *a, **k: Y())
     assert yo._indir("http://x/tr.svg", tmp_path / "tr.svg") is not None
+
+
+def test_karma_dunya_ve_cizimli_harita_sahnesi_kabul():
+    from motor.anlatim import dunya_istem as di
+    sah = [{"tur": "dunya", "baslik": "Kanca", "etiket": "A | B", "kamera": {"merkez": [30, 40], "genislik_km": 3000},
+            "toplar": [{"iso": "TR", "konum": [33, 39]}], "anlatim": [{"metin": "Kısa cümle."}]},
+           {"tur": "harita", "yil": 1526, "savas": {"yer": "Mohaç", "taraflar": ["Osmanlı", "Macaristan"]},
+            "anlatim": [{"metin": "İki ordu karşılaştı."}]}]
+    h = di.denetle(sah, "shorts")
+    assert not any("geçersiz" in x or "'dunya' değil" in x for x in h), h
+    assert "ORDU BLOKLARI" in di.harita_ek() and '"harita": gerçek coğrafya' in di.harita_ek()
+    assert any("madalyon" in x for x in di.denetle(sah[:1] + [dict(sah[1], madalyonlar=[{"yer": "Mohaç"}])], "shorts"))
+
+
+def test_tarih_anlatiminda_cizimli_harita_zorunlu():
+    from motor.anlatim import dunya_istem as di
+    sah = [{"tur": "dunya", "baslik": "K", "etiket": "A | B", "toplar": [{"iso": "RU", "konum": [90, 60]}],
+            "anlatim": [{"metin": "1700'de büyük savaş başladı."}]},
+           {"tur": "dunya", "toplar": [{"iso": "RU", "konum": [60, 55]}], "anlatim": [{"metin": "1828'de sefer bitti."}]}]
+    assert any("çizimli 'harita'" in x for x in di.denetle(sah, "shorts"))

@@ -43,6 +43,26 @@ KONU_TURLERI = """BİÇİMİ KONUYA GÖRE SEÇ (birini):
 - NASIL OLDU: bir sınırın/ülkenin/şehrin kısa hikâyesi (oklar, boyama, takvim)."""
 
 
+HARITA_KARMA = """İKİ SAHNE TÜRÜNÜ HARMANLA (ekran hiç durağan kalmasın):
+- "dunya": uydu dünya haritası + countryball'lar + işaret/rozet/ok (yukarıdaki alanlar). İLK sahne her zaman "dunya".
+- "harita": ÇİZİMLİ TARİH HARİTASI (dağlar, nehirler, devlet renkleri, ORDU BLOKLARI yürür ve ÇARPIŞIR, kavisli
+  saldırı okları, savaş simgesi, tarih çipi, pusula, gemi). Konu tarih/savaş/sefer/sınır/imparatorluk/göç/icadın
+  yayılması ise sahnelerin %40-60'ı "harita" olsun (savaş anlatılıyorsa en az bir "savas", yol anlatılıyorsa "rota",
+  büyüme anlatılıyorsa "buyume"); modern/doğa/bilim konusunda en çok 1-2 "harita" ya da hiç. "harita" sahnesinde
+  'madalyonlar' KULLANMA (bu kanalda resim üretilmez). Alanları:"""
+
+
+def harita_ek() -> str:
+    """Faz-103: Tarih Sahnesi'nin çizimli harita sahnesi (ordular, oklar) bu kanalda 'dunya' ile harmanlanır."""
+    try:
+        from motor.anlatim.uretim import SAHNE_KILAVUZU
+        import re
+        parca = next(p for p in re.split(r'\n(?=- "\w+":)', SAHNE_KILAVUZU) if p.startswith('- "harita"'))
+        parca = "\n".join(x for x in parca.split("\n") if "madalyon" not in x)
+        return HARITA_KARMA + "\n" + parca
+    except Exception:   # noqa: BLE001
+        return ""
+
 def istem(konu: str, ara: dict, bicim: str, ek: str = "", bolum: dict | None = None, taslak: list | None = None) -> str:
     from motor.anlatim.cizim import kanal
     kartlar = "\n".join(f"{k['id']} [{k['guven']}]: {k['iddia']}" for k in ara["kartlar"])
@@ -51,7 +71,7 @@ def istem(konu: str, ara: dict, bicim: str, ek: str = "", bolum: dict | None = N
                    "cümle (cümle en çok 15 kelime). İLK cümle güçlü kanca (soru ya da şok edici bilgi). DÖNGÜ: SON cümle "
                    "ilk cümleye geri bağlansın.")
     elif bolum:   # uzun video: bölüm bölüm yazılır (uretim._uzun_senaryo)
-        uzunluk = (f"BU BÖLÜM: EN AZ {bolum['kelime']} kelime, 10-18 'dunya' sahnesi, sahne başına 2-5 cümle (cümle en "
+        uzunluk = (f"BU BÖLÜM: EN AZ {bolum['kelime']} kelime, 6-12 'dunya' sahnesi, sahne başına 2-5 cümle (cümle en "
                    "çok 24 kelime). Bölümün ilk sahnesinde 'baslik' (bölüm adı, kısa) ve 'etiket' olsun. Anlatım bir "
                    "belgesel anlatıcısı gibi akıcı: neden-sonuç, şaşırtıcı ayrıntı, 'peki sonra ne oldu?' merakı.\n"
                    f"BÖLÜM {bolum['no']}/{bolum['toplam']}: {bolum['ad']} — {bolum['ozet']}\n"
@@ -59,11 +79,13 @@ def istem(konu: str, ara: dict, bicim: str, ek: str = "", bolum: dict | None = N
     else:
         uzunluk = ("Toplam 900-1300 kelime (≈7-10 dk), 30-50 'dunya' sahnesi, sahne başına 1-3 cümle; bölümler arasında "
                    "'etiket' değişsin.")
+    harita_bolumu = harita_ek()
     return f"""Sen Türkçe "{kanal()["ad"]}" kanalının yazar-yönetmenisin: dünya haritası üstünde hareketli animasyonlarla,
 izleyiciyi ekranda tutan şaşırtıcı bilgiler (bilim, tarih, coğrafya, şehirler, ülkeler, hayvanlar, bitkiler, rekorlar,
 'dünyanın en…'leri ve 'ya olsaydı?' soruları). Konu: {konu}.{ek}
 {uzunluk}
 {KONU_TURLERI}
+{harita_bolumu}
 KURALLAR:
 - Yalnız aşağıdaki araştırma kartlarındaki bilgileri kullan. Sayı, yıl, ad ya da iddia içeren HER cümle "kartlar"
   alanında ilgili kart kimliklerini taşımalı. Uydurma rakam YOK. [tartismali] kartlarda 'tahminen', 'kaynaklara göre'.
@@ -92,13 +114,28 @@ def denetle(sahneler: list[dict], bicim: str) -> list[str]:
         isolar = set(yo.ulke_verisi())
     except Exception:   # noqa: BLE001 — veri inmezse ISO denetimi atlanır (render zaten hata verir)
         isolar = None
-    yanlis = [i for i, s in enumerate(sahneler, 1) if s.get("tur") != "dunya"]
+    yanlis = [i for i, s in enumerate(sahneler, 1) if s.get("tur") not in ("dunya", "harita")]
     if yanlis:
-        h.append(f"dünya biçimi: sahne {yanlis[:6]} 'dunya' değil — bütün sahneler 'dunya' olmalı")
+        h.append(f"dünya biçimi: sahne {yanlis[:6]} geçersiz — sahneler yalnız 'dunya' ya da 'harita' olabilir")
+    if sahneler and sahneler[0].get("tur") != "dunya":
+        h.append("ilk sahne 'dunya' olmalı (büyük kanca yazısı 'baslik' ile)")
     if sahneler and not sahneler[0].get("baslik"):
         h.append("ilk sahnede 'baslik' (ekranda büyük kanca yazısı, en çok 7 kelime) yok")
     if sahneler and not sahneler[0].get("etiket"):
         h.append("ilk sahnede 'etiket' (KONU | ALT BAŞLIK) yok")
+    # Faz-103: tarih anlatılıyorsa çizimli harita (ordular/oklar/büyüme) ZORUNLU — Gemini karmayı atlıyordu
+    metin = " ".join(str(c.get("metin") or "") for s in sahneler for c in s.get("anlatim") or []).lower()
+    import re as _re
+    eski_yil = [int(y) for y in _re.findall(r"\b(1[0-8]\d\d|19[0-4]\d)\b", metin)]
+    tarih_sozu = sum(metin.count(k) for k in ("savaş", "imparator", "sefer", "fetih", "fethet", "kuşat", "ordu", "yüzyıl",
+                                              "krallı", "hanlığ", "sultan", "çar ", "işgal"))
+    if len(eski_yil) >= 2 or tarih_sozu >= 2:
+        harita_say = sum(1 for s in sahneler if s.get("tur") == "harita")
+        gerek = 2 if bicim == "shorts" else max(3, len(sahneler) // 4)
+        if harita_say < gerek:
+            h.append(f"tarih anlatılıyor ama yalnız {harita_say} 'harita' sahnesi var — en az {gerek} çizimli 'harita' "
+                     "sahnesi ekle (savas: iki ordu çarpışır / buyume: sınırlar yıllarla açılır / rota: sefer oku); "
+                     "'dunya' sahneleriyle sırayla karıştır")
     kameralar = []
     for s in sahneler:
         k = s.get("kamera") or {}
@@ -110,6 +147,13 @@ def denetle(sahneler: list[dict], bicim: str) -> list[str]:
         h.append(f"kamera hep aynı yerde/ölçekte ({len(set(kameralar))} farklı kadraj, {len(sahneler)} sahne) — "
                  "dünya/bölge/yakın ölçekleri ve farklı yerleri karıştır")
     for i, s in enumerate(sahneler, 1):
+        if s.get("tur") == "harita":   # Faz-103: çizimli tarih haritası — kendi denetimi uretim.senaryo_denetle'de
+            for c in s.get("anlatim") or []:
+                if len(str(c.get("metin") or "").split()) > (15 if bicim == "shorts" else 26):
+                    h.append(f"sahne {i}: cümle uzun: '{str(c.get('metin'))[:50]}'")
+            if s.get("madalyonlar"):
+                h.append(f"sahne {i}: bu kanalda 'madalyonlar' (resim) YOK — çıkar")
+            continue
         n = sum(1 for k in HAREKETLI if s.get(k))
         noktalar = [d.get("konum") for a in ("noktalar", "toplar", "rozetler") for d in (s.get(a) or []) if d.get("konum")]
         if any(abs(p[0] - q[0]) < 1.0 and abs(p[1] - q[1]) < 1.0 for j, p in enumerate(noktalar) for q in noktalar[j + 1:]):
