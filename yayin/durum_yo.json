@@ -96,5 +96,12 @@
   "sure_sn": 58.08,
   "tarz": "dunya",
   "video": "s-2026-12-08-gundem.mp4"
+ },
+ "s-2026-12-08-turkler-ile-ingilizler-yer-degistirseydi-ne-olur": {
+  "deneme": 1,
+  "durum": "hata",
+  "guncelleme": "2026-12-07T15:34:55+00:00",
+  "kimlik": "s-2026-12-08-turkler-ile-ingilizler-yer-degistirseydi-ne-olur",
+  "neden": "kurgu: failure; rapor var"
  }
 }
