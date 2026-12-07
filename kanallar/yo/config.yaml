@@ -1,0 +1,10 @@
+# Faz-96 — "Ya Olsaydı? / Dünyanın En…" kanalı (Türkçe; tarz=dunya: uydu haritası + countryball + animasyon).
+# kanal_id: kanal açılıp yetki verilince eklenir (youtube_yukle koruması: yalnız bu kanala yükler).
+kanal:
+  ad: "Ya Olsaydı?"
+  slogan: "Dünyanın en şaşırtıcı bilgileri, harita üstünde"
+  takvim_metni: "Her gün 2 Shorts"
+  aciklama_altbilgi: |-
+    🌍 Dünyanın en şaşırtıcı bilgileri, hareketli harita üstünde: en soğuk, en sıcak, en kalabalık, en uzak… ve "ya olsaydı?" soruları.
+    Her gün yeni Shorts. Abone ol, bir sonraki haritayı kaçırma! Hangi konuyu görmek istersin? Yorumlara yaz.
+    Uydu görüntüsü: NASA Blue Marble (kamu malı) · Sınırlar: Natural Earth · Bayraklar: flag-icons (MIT) · Simgeler: game-icons.net (CC BY 3.0) · Seslendirme yapay zekâ ile.

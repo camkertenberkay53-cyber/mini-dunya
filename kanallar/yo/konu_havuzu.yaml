@@ -1,0 +1,172 @@
+# Faz-96 — "Dünyanın En / Ya Olsaydı?" kanalı konu havuzu (Türkçe, tarz=dunya: uydu haritası + animasyon; yalnız ses
+# maliyeti). Günün ilk Shorts'u gündemden (@gundem), ikincisi buradan; haftanın gününe göre tema döner.
+haftalik_tema:
+  shorts:
+    1: dunyanin_en
+    2: ya_olsaydi
+    3: siralama
+    4: karsilastir
+    5: doga
+    6: bilim
+    7: sehirler_ulkeler
+oynatma_listesi:
+  dunyanin_en: Dünyanın En…
+  ya_olsaydi: Ya Olsaydı?
+  siralama: En'ler Sıralaması
+  karsilastir: Gerçek Boyutlar
+  doga: Hayvanlar ve Bitkiler
+  bilim: Bilim ve Dünya
+  sehirler_ulkeler: Şehirler ve Ülkeler
+  nasil: Nasıl Oldu?
+shorts:
+  dunyanin_en:
+  - Dünyanın en soğuk köyü Oymyakon
+  - Dünyanın en sıcak yeri Ölüm Vadisi
+  - Dünyanın en uzak adası Tristan da Cunha
+  - Dünyanın en kalabalık şehri Tokyo
+  - Dünyanın en kalabalık adası Java
+  - Dünyanın en küçük ülkesi Vatikan
+  - Dünyanın en derin noktası Mariana Çukuru
+  - Dünyanın en yüksek başkenti La Paz
+  - Dünyanın en kurak yeri Atacama Çölü
+  - Dünyanın en yağışlı yeri Mawsynram
+  - Dünyanın en uzun nehri Nil
+  - Dünyanın en büyük gölü Hazar Denizi
+  - Dünyanın en derin gölü Baykal
+  - Dünyanın en büyük çölü Antarktika
+  - Dünyanın en uzun sınırı Kanada ile ABD arasındaki sınır
+  - Dünyanın en kısa sınırı Peñón de Vélez de la Gomera
+  - Dünyanın en yoğun nüfuslu ülkesi Monako
+  - Dünyanın en seyrek nüfuslu ülkesi Moğolistan
+  - Dünyanın en kuzeydeki şehri Longyearbyen
+  - Dünyanın en güneydeki şehri Ushuaia
+  - Dünyanın en büyük adası Grönland
+  - Dünyanın en yüksek şelalesi Angel Şelalesi
+  - Dünyanın en uzun dağ sırası And Dağları
+  - Dünyanın en büyük yağmur ormanı Amazon
+  - Dünyanın en büyük mercan resifi Büyük Set Resifi
+  - Dünyanın en uzun tren yolu Trans-Sibirya
+  - Dünyanın en büyük volkanı Mauna Loa
+  - Dünyanın en büyük mağarası Son Doong
+  ya_olsaydi:
+  - Türkler ile İngilizler yer değiştirseydi ne olurdu
+  - Dünya dönmeyi bıraksaydı ne olurdu
+  - Bütün buzullar erseydi hangi şehirler su altında kalırdı
+  - Akdeniz kurusaydı ne olurdu
+  - Pangea hâlâ tek kıta olsaydı Türkiye nerede olurdu
+  - Ay olmasaydı Dünya'ya ne olurdu
+  - Bütün insanlar tek bir şehirde yaşasaydı şehir ne kadar büyük olurdu
+  - Süveyş Kanalı kapansaydı gemiler hangi yoldan giderdi
+  - İstanbul Boğazı olmasaydı ne olurdu
+  - Dünya'nın ekseni dik olsaydı mevsimler ne olurdu
+  - Sahra Çölü yeniden yeşil olsaydı
+  - Japonya Akdeniz'de olsaydı
+  - Antarktika'da insanlar yaşasaydı
+  - Yeryüzündeki bütün nehirler dursaydı
+  - Bütün dünya tek bir saat dilimini kullansaydı
+  - Hazar Denizi okyanusa bağlansaydı
+  - Dünya'nın en yüksek dağı Türkiye'de olsaydı
+  - Bütün ülkeler nüfusuna göre büyüseydi harita nasıl olurdu
+  - Kara Delik Güneş Sistemi'ne girseydi
+  - İnsanlar hiç Amerika'ya gitmeseydi
+  siralama:
+  - En çok deprem yaşanan 5 ülke
+  - En kalabalık 5 şehir
+  - Dünyanın en büyük 5 ülkesi
+  - En çok komşusu olan 5 ülke
+  - En çok ada barındıran 5 ülke
+  - En uzun kıyı şeridine sahip 5 ülke
+  - En çok turist çeken 5 şehir
+  - En çok volkanı olan 5 ülke
+  - En çok dil konuşulan 5 ülke
+  - En çok yağmur alan 5 yer
+  - En yüksek 5 dağ
+  - En uzun 5 nehir
+  - En büyük 5 göl
+  - En çok kahve tüketen 5 ülke
+  - En çok çay içen 5 ülke
+  - En çok saat dilimine sahip 5 ülke
+  - Denize kıyısı olmayan en büyük 5 ülke
+  - En kalabalık 5 ada
+  - En genç nüfuslu 5 ülke
+  - En yaşlı nüfuslu 5 ülke
+  karsilastir:
+  - Türkiye ile Avrupa'nın gerçek büyüklüğü
+  - Grönland gerçekten Afrika kadar büyük mü
+  - Rusya'nın gerçek boyutu
+  - Türkiye Amerika'nın üstüne konsa
+  - Japonya aslında ne kadar uzun
+  - Şili'nin inanılmaz uzunluğu
+  - Avustralya ile Avrupa karşılaştırması
+  - Hindistan'ın gerçek büyüklüğü
+  - Antarktika ne kadar büyük
+  - Brezilya Avrupa'yı kaplar mı
+  - İstanbul ile Tokyo karşılaştırması
+  - Kanada ile ABD'nin gerçek boyutu
+  - Endonezya'nın genişliği Avrupa'ya sığar mı
+  - Afrika neden haritalarda küçük görünüyor
+  - Alaska gerçekte ne kadar büyük
+  doga:
+  - En zehirli hayvanlar nerede yaşıyor
+  - Göç eden kuşların inanılmaz yolculuğu
+  - Kutup ayılarının dünyası
+  - Dünyanın en yaşlı ağacı nerede
+  - Kangurular neden yalnız Avustralya'da
+  - Balinaların okyanus göç yolları
+  - Dünyanın en büyük çiçeği Rafflesia
+  - Panda neden yalnız Çin'de yaşıyor
+  - Monark kelebeklerinin binlerce kilometrelik göçü
+  - Leylekler kışın nereye gidiyor
+  - Dünyanın en büyük ormanı tayga
+  - Ülkelerin milli hayvanları
+  - Kahve bitkisi dünyaya nasıl yayıldı
+  - Domates Amerika'dan dünyaya nasıl yayıldı
+  - Lalenin Türkiye'den Hollanda'ya yolculuğu
+  - En çok köpekbalığı saldırısı olan yerler
+  - Galapagos'un eşsiz hayvanları
+  - Develer aslında Amerika'dan mı geldi
+  bilim:
+  - Dünyanın en büyük meteor kraterleri
+  - Ateş Çemberi nedir
+  - Kıtalar her yıl ne kadar kayıyor
+  - Dünyanın en sıcak çekirdeğe yakın noktası
+  - Dünya'nın en derin kuyusu Kola
+  - Kuzey Işıkları nereden görülür
+  - Gece yarısı güneşi olan yerler
+  - Saat dilimleri neden bu kadar karışık
+  - Ekvator'dan geçen ülkeler
+  - Dünyanın tam karşı noktası Türkiye'nin antipodu
+  - Büyük Okyanus Çöp Lekesi
+  - Dünyanın en büyük tsunamileri
+  - Kuruyan Aral Gölü
+  - Hiç yağmur yağmayan yerler
+  - Uzaydan görülen insan yapıları
+  sehirler_ulkeler:
+  - İstanbul neden iki kıtada
+  - Bir ülkenin içinde başka ülke Lesotho
+  - En garip sınırlar Baarle-Hertog
+  - Rusya'nın neden 11 saat dilimi var
+  - Dünyanın en garip başkenti Naypyidaw
+  - Venedik nasıl suyun üstünde duruyor
+  - Hollanda denizden nasıl toprak kazandı
+  - Dubai çölde nasıl yükseldi
+  - Hiç nehri olmayan ülkeler
+  - Ordusu olmayan ülkeler
+  - İki ülkede birden olan şehirler
+  - Türkiye'nin en uzak iki noktası
+  - Mısır'da insanlar neden Nil boyunca yaşıyor
+  - Kanada nüfusunun neden güneyde toplandığı
+  - Avustralya'nın içi neden boş
+  - Endonezya'nın başkentini neden taşıdığı
+  - En uzun ülke ismi
+  - Türkiye'den 8 komşuya yolculuk
+  nasil:
+  - İngiltere nasıl Birleşik Krallık oldu
+  - Amerika Birleşik Devletleri nasıl bu kadar büyüdü
+  - Rusya Sibirya'yı nasıl aldı
+  - Alaska nasıl Amerika'nın oldu
+  - Avustralya'ya ilk insanlar nasıl gitti
+  - Panama Kanalı nasıl açıldı
+  - İpek Yolu nasıl dünyayı bağladı
+  - Berlin Duvarı şehri nasıl ikiye böldü
+uzun: {}

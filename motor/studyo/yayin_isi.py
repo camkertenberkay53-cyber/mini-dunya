@@ -86,7 +86,8 @@ def isle(gorev: str, kimlik: str, kurgu_sonucu: str, cikti: Path, is_kok: Path, 
     kq.guncelle(durum_yolu, gorev, "uretilen", {"kimlik": kimlik, "video": Path(mp4).name if mp4 else None, "kanca": kanca,
                                                  # Faz-92: haftalık rapor için maliyet, tarz, süre ve çeşitlilik seçimi
                                                  "maliyet": k.get("maliyet"), "tarz": k.get("tarz"),
-                                                 "sure_sn": k.get("sure_sn"), "cesitlilik": k.get("cesitlilik")})
+                                                 "sure_sn": k.get("sure_sn"), "cesitlilik": k.get("cesitlilik"),
+                                                 "gercek_konu": k.get("konu"), "gundem": k.get("gundem")})
     konu = json.loads((is_ / "konu.json").read_text()) if (is_ / "konu.json").exists() else {}
     if gorev.startswith("s-"):   # Faz-92: Shorts açıklamasında yayındaki en son uzun videoya bağlantı
         os.environ["ILGILI_UZUN_URL"] = son_uzun_url(kq.durum_oku(Path(durum_yolu)))
@@ -99,7 +100,10 @@ def isle(gorev: str, kimlik: str, kurgu_sonucu: str, cikti: Path, is_kok: Path, 
             g = otonom_uret.gemini(os.environ["GEMINI_API_KEY"], 120.0)
         except Exception:   # noqa: BLE001 — meta önerisi yoksa belirlenimci meta
             g = None
-    y = yukle(Path(mp4 or ""), konu.get("baslik") or kimlik, k.get("format", "shorts"), sen, k.get("bolumler"), kapak,
+    baslik = konu.get("baslik") or ""
+    if not baslik or baslik.startswith("@gundem"):   # Faz-96: gündem görevi → üretimde seçilen gerçek konu
+        baslik = k.get("konu") or kimlik
+    y = yukle(Path(mp4 or ""), baslik, k.get("format", "shorts"), sen, k.get("bolumler"), kapak,
               yayin_tarihi or None, True, g)
     (cikti / "youtube_yukleme.json").write_text(json.dumps(y, ensure_ascii=False, indent=1))
     if y["durum"] == "yuklendi":

@@ -125,7 +125,7 @@ def rapor(durumlar: dict[str, dict], istek=None, simdi: datetime | None = None, 
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--gun", type=int, default=7)
-    ap.add_argument("--durum", nargs="*", default=["tr=yayin/durum.json", "en=yayin/durum_en.json"])
+    ap.add_argument("--durum", nargs="*", default=["tr=yayin/durum.json", "en=yayin/durum_en.json", "yo=yayin/durum_yo.json"])
     ap.add_argument("--cikti", default="yayin/haftalik_rapor.json")
     a = ap.parse_args(argv)
     durumlar = {}
