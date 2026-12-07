@@ -42,5 +42,12 @@
   "url": "https://youtu.be/lyWw7um-F7A",
   "video": "s-2026-12-07-battle-of-thermopylae.mp4",
   "video_id": "lyWw7um-F7A"
+ },
+ "s-2026-12-08-rise-of-the-mongol-empire": {
+  "deneme": 1,
+  "durum": "hata",
+  "guncelleme": "2026-12-07T08:32:07+00:00",
+  "kimlik": "s-2026-12-08-rise-of-the-mongol-empire",
+  "neden": "kurgu: failure; rapor var: Expecting ':' delimiter: line 1 column 4107 (char 4106)"
  }
 }
