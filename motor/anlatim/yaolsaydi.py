@@ -270,6 +270,11 @@ class Dunya(Sahne):
         self.k_son = {"merkez": tuple(k1.get("merkez") or self.k_bas["merkez"]),
                       "genislik_km": float(k1.get("genislik_km") or self.k_bas["genislik_km"] * 0.8)}
         self.k = math.cos(math.radians((self.k_bas["merkez"][1] + self.k_son["merkez"][1]) / 2))
+        for kam in (self.k_bas, self.k_son):   # Faz-97: kutbun ötesi (boş/siyah bant) kadraja girmesin
+            sn = cg.Izdusum(kam["merkez"], kam["genislik_km"], w, h, self.k).sinir(0.0)
+            yarim = (sn[3] - sn[1]) / 2
+            lon, lat = kam["merkez"]
+            kam["merkez"] = (lon, 0.0 if yarim >= 84 else max(-84 + yarim, min(84 - yarim, lat)))
         a = cg.Izdusum(self.k_bas["merkez"], self.k_bas["genislik_km"] * 1.25, w, h, self.k).sinir(0.6)
         b = cg.Izdusum(self.k_son["merkez"], self.k_son["genislik_km"] * 1.25, w, h, self.k).sinir(0.6)
         tasi = s.get("tasi") or {}
