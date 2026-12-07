@@ -520,7 +520,8 @@ class Dunya(Sahne):
         sx, sy = ww * 0.6 + 8 * u, hh + 8 * u
         en_iyi, en_az = (x, y), float("inf")
         for i, j in ((0, 0), (0, -1), (0, 1), (1, 0), (-1, 0), (1, -1), (-1, -1), (1, 1), (-1, 1), (0, -2), (0, 2),
-                     (2, 0), (-2, 0)):
+                     (2, 0), (-2, 0), (1, 2), (-1, 2), (1, -2), (-1, -2), (2, 1), (-2, 1), (2, -1), (-2, -1),
+                     (0, 3), (0, -3), (1, 3), (-1, 3), (2, 2), (-2, 2), (2, -2), (-2, -2)):   # Faz-99: daha geniş arama
             k = (x + i * sx - ww / 2, y + j * sy - hh / 2, x + i * sx + ww / 2, y + j * sy + hh / 2)
             b = bin_(k)
             if b < en_az - 1:
@@ -752,6 +753,24 @@ class Dunya(Sahne):
         ctx.paint()
         ctx.restore()
         self._ust(ctx, t)
+        self._cakisma_denetle(t)
+
+    def _cakisma_denetle(self, t):
+        """Faz-99: canlı yazı-çakışma denetimi — yerleştirilen kutular küçüğünün %15'inden fazla örtüşürse kaydedilir
+        (uretim rapora 'yazi_cakismasi' olarak yazar; haftalık denetimde izlenir)."""
+        sabit = 3 if self.sira else 2
+        d = self._dolu
+        for i in range(sabit, len(d)):
+            for j in range(i):
+                a, b = d[i], d[j]
+                o = max(0.0, min(a[2], b[2]) - max(a[0], b[0])) * max(0.0, min(a[3], b[3]) - max(a[1], b[1]))
+                kucuk = min((a[2] - a[0]) * (a[3] - a[1]), (b[2] - b[0]) * (b[3] - b[1])) or 1
+                if o > 0.15 * kucuk:
+                    CAKISMA.add((id(self), round(t)))
+                    return
+
+
+CAKISMA: set = set()   # (sahne, saniye) — üretim sonunda sayılır
 
 
 def kaydet():

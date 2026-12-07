@@ -137,3 +137,24 @@ def test_madde_onerisi_ve_ipucu_once(monkeypatch):
     sorgu = []
     monkeypatch.setattr(k, "_api", lambda dil, **p: sorgu.append(p["srsearch"]) or {"query": {"search": [{"title": "T"}]}})
     assert k._ara("tr", "Haritalar Türkiye'yi küçük gösteriyor") == "T" and sorgu == ["Mercator projeksiyonu"]
+
+
+def test_ust_simge_rakam_dogrulamayi_cokertmez():
+    from motor.orkestrasyon import iddia_atom as a
+    assert a._sayilar("Yol 48.000 km¹ uzunluğunda") == [(48000, 1)]
+    a.sayi_baglamlari("Ordu 5.000¹ asker")
+    a.pencere_degerlendir("Panamerikan 30.000 km¹ uzunluğundadır", a.atomlar({"iddia": "30.000 km", "id": "C1"}))
+
+
+def test_cakisma_denetimi_ve_rozet_topun_ustune_binmez():
+    import cairo
+    yo.CAKISMA.clear()
+    s = {"tur": "dunya", "etiket": "BOZULMA | KUTUPLAR", "kamera": {"merkez": [-40.0, 72.0], "genislik_km": 7000},
+         "toplar": [{"iso": "GL", "konum": [-40.0, 72.0]}],
+         "rozetler": [{"ikon": "rekor", "deger": "6 Kat Büyüme", "konum": [-33.0, 77.0]}], "_cumle_anlari": [0, 2.5]}
+    sc = yo.Dunya(s, 270, 480, 6.0)
+    sc.ciz(cairo.Context(cairo.ImageSurface(cairo.FORMAT_RGB24, 270, 480)), 3.3)
+    assert not yo.CAKISMA
+    sc._dolu.append(sc._dolu[-1])   # yapay çakışma yakalanır
+    sc._cakisma_denetle(3.3)
+    assert yo.CAKISMA
