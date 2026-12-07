@@ -123,6 +123,19 @@ def denetle(sahneler: list[dict], bicim: str) -> list[str]:
         h.append("ilk sahnede 'baslik' (ekranda büyük kanca yazısı, en çok 7 kelime) yok")
     if sahneler and not sahneler[0].get("etiket"):
         h.append("ilk sahnede 'etiket' (KONU | ALT BAŞLIK) yok")
+    # Faz-103: tarih anlatılıyorsa çizimli harita (ordular/oklar/büyüme) ZORUNLU — Gemini karmayı atlıyordu
+    metin = " ".join(str(c.get("metin") or "") for s in sahneler for c in s.get("anlatim") or []).lower()
+    import re as _re
+    eski_yil = [int(y) for y in _re.findall(r"\b(1[0-8]\d\d|19[0-4]\d)\b", metin)]
+    tarih_sozu = sum(metin.count(k) for k in ("savaş", "imparator", "sefer", "fetih", "fethet", "kuşat", "ordu", "yüzyıl",
+                                              "krallı", "hanlığ", "sultan", "çar ", "işgal"))
+    if len(eski_yil) >= 2 or tarih_sozu >= 2:
+        harita_say = sum(1 for s in sahneler if s.get("tur") == "harita")
+        gerek = 2 if bicim == "shorts" else max(3, len(sahneler) // 4)
+        if harita_say < gerek:
+            h.append(f"tarih anlatılıyor ama yalnız {harita_say} 'harita' sahnesi var — en az {gerek} çizimli 'harita' "
+                     "sahnesi ekle (savas: iki ordu çarpışır / buyume: sınırlar yıllarla açılır / rota: sefer oku); "
+                     "'dunya' sahneleriyle sırayla karıştır")
     kameralar = []
     for s in sahneler:
         k = s.get("kamera") or {}

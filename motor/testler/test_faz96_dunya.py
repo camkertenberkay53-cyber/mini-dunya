@@ -191,3 +191,11 @@ def test_karma_dunya_ve_cizimli_harita_sahnesi_kabul():
     assert not any("geçersiz" in x or "'dunya' değil" in x for x in h), h
     assert "ORDU BLOKLARI" in di.harita_ek() and '"harita": gerçek coğrafya' in di.harita_ek()
     assert any("madalyon" in x for x in di.denetle(sah[:1] + [dict(sah[1], madalyonlar=[{"yer": "Mohaç"}])], "shorts"))
+
+
+def test_tarih_anlatiminda_cizimli_harita_zorunlu():
+    from motor.anlatim import dunya_istem as di
+    sah = [{"tur": "dunya", "baslik": "K", "etiket": "A | B", "toplar": [{"iso": "RU", "konum": [90, 60]}],
+            "anlatim": [{"metin": "1700'de büyük savaş başladı."}]},
+           {"tur": "dunya", "toplar": [{"iso": "RU", "konum": [60, 55]}], "anlatim": [{"metin": "1828'de sefer bitti."}]}]
+    assert any("çizimli 'harita'" in x for x in di.denetle(sah, "shorts"))
