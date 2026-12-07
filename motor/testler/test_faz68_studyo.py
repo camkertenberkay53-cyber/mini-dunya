@@ -25,6 +25,12 @@ from motor.studyo import (ai_klip, alinti_karti, analitik_geri_besleme as an, co
 from motor.uretim import konu_profili as kp, kurgu, seslendirme, veri
 from motor.varlik import tarihi_gorsel as tg
 
+
+@pytest.fixture(autouse=True)
+def _kanal_korumasi_yok(monkeypatch):
+    """config.yaml'daki gerçek kanal_id sahte YouTube'da 'yanlış kanal' sayılmasın (koruma ayrı test edilir)."""
+    monkeypatch.setattr(yt, "_kanal_ayari", lambda anahtar: "")
+
 KOK = Path(__file__).resolve().parents[2]
 _spec = importlib.util.spec_from_file_location("otonom_uret_68", KOK / "otonom_uret.py")
 ou = importlib.util.module_from_spec(_spec)

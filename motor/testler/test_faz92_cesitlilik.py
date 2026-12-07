@@ -70,3 +70,10 @@ def test_shorts_aciklamasi_son_uzun_videoya_baglanir():
              "s-2026-12-06-x": {"durum": "yuklendi", "url": "S1"}}
     assert yi.son_uzun_url(durum, datetime(2026, 12, 7, tzinfo=timezone.utc)) == "U2"
     assert yi.son_uzun_url({}, datetime(2026, 12, 7, tzinfo=timezone.utc)) == ""
+
+
+def test_kanal_kimligi_ayardan_okunur(monkeypatch):
+    monkeypatch.setenv("KANAL_AYAR", str(KOK / "kanallar/en/config.yaml"))
+    assert yt._kanal_ayari("kanal_id") == "UCip2ub9dulOE3YeaAgv5R7A"
+    monkeypatch.delenv("KANAL_AYAR")
+    assert yt._kanal_ayari("kanal_id") == "UChCI1r2ZJBX3qrhxX0DfOqA"

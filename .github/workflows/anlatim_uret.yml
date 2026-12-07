@@ -186,10 +186,11 @@ jobs:
       - name: Yükle ve durumu güncelle
         env:
           YOUTUBE_YAYIN: ${{ vars.YOUTUBE_YAYIN || '1' }}
-          YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID || secrets.YT_CLIENT_ID }}
-          YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET || secrets.YT_CLIENT_SECRET }}
+          # İngilizce kanal: eski Mini World kurulumu (YT_REFRESH_TOKEN_EN, YT_CLIENT_ID ile verilmiş) — jeton kendi istemcisiyle
+          YOUTUBE_CLIENT_ID: ${{ inputs.kanal == 'en' && !secrets.YOUTUBE_EN_REFRESH_TOKEN && secrets.YT_CLIENT_ID || secrets.YOUTUBE_CLIENT_ID || secrets.YT_CLIENT_ID }}
+          YOUTUBE_CLIENT_SECRET: ${{ inputs.kanal == 'en' && !secrets.YOUTUBE_EN_REFRESH_TOKEN && secrets.YT_CLIENT_SECRET || secrets.YOUTUBE_CLIENT_SECRET || secrets.YT_CLIENT_SECRET }}
           # Faz-89: İngilizce kanal YALNIZ kendi jetonuyla yükler (yoksa yükleme atlanır; Türkçe kanala ASLA düşmez)
-          YOUTUBE_REFRESH_TOKEN: ${{ inputs.kanal == 'en' && secrets.YOUTUBE_EN_REFRESH_TOKEN || inputs.kanal != 'en' && (secrets.YOUTUBE_REFRESH_TOKEN || secrets.YT_REFRESH_TOKEN) || '' }}
+          YOUTUBE_REFRESH_TOKEN: ${{ inputs.kanal == 'en' && (secrets.YOUTUBE_EN_REFRESH_TOKEN || secrets.YT_REFRESH_TOKEN_EN) || inputs.kanal != 'en' && (secrets.YOUTUBE_REFRESH_TOKEN || secrets.YT_REFRESH_TOKEN) || '' }}
           BEKLENEN_KANAL_ID: ${{ inputs.kanal == 'en' && vars.YOUTUBE_EN_KANAL_ID || vars.YOUTUBE_KANAL_ID || '' }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           KURGU_SONUCU: ${{ needs.uret.result == 'success' && 'success' || 'failure' }}
