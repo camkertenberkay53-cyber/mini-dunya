@@ -18,7 +18,9 @@ from pathlib import Path
 
 TRENDS_RSS = "https://trends.google.com/trending/rss?geo=TR"
 WIKI_TOP = "https://wikimedia.org/api/rest_v1/metrics/pageviews/top/tr.wikipedia/all-access/{y}/{m:02d}/{d:02d}"
-UA = {"User-Agent": "mini-dunya-gundem/1.0 (YouTube kanalı konu seçimi)"}
+UA = {"User-Agent": "Mozilla/5.0 (compatible; mini-dunya-gundem/1.0; +https://github.com/camkertenberkay53-cyber/mini-dunya)",
+      "Accept": "*/*"}
+HATALAR: list[str] = []   # son denemenin kaynak hataları (rapora/loga yazılır)
 
 
 def _get(url: str, zaman_asimi: float = 20) -> bytes:
@@ -29,7 +31,8 @@ def _get(url: str, zaman_asimi: float = 20) -> bytes:
 def trendler(getir=_get) -> list[dict]:
     try:
         kok = ET.fromstring(getir(TRENDS_RSS))
-    except Exception:   # noqa: BLE001
+    except Exception as e:   # noqa: BLE001
+        HATALAR.append(f"trends: {type(e).__name__}: {str(e)[:120]}")
         return []
     ns = {"ht": "https://trends.google.com/trending/rss"}
     out = []
@@ -45,9 +48,14 @@ def trendler(getir=_get) -> list[dict]:
 
 def wiki_en_cok(getir=_get, simdi: datetime | None = None) -> list[dict]:
     g = (simdi or datetime.now(timezone.utc)) - timedelta(days=1)
-    try:
-        d = json.loads(getir(WIKI_TOP.format(y=g.year, m=g.month, d=g.day)))
-    except Exception:   # noqa: BLE001
+    d = None
+    for gun in (g, g - timedelta(days=1)):   # dünün verisi henüz yayımlanmadıysa bir önceki gün
+        try:
+            d = json.loads(getir(WIKI_TOP.format(y=gun.year, m=gun.month, d=gun.day)))
+            break
+        except Exception as e:   # noqa: BLE001
+            HATALAR.append(f"wikipedia {gun.date()}: {type(e).__name__}: {str(e)[:120]}")
+    if not d:
         return []
     out = []
     for a in (d.get("items") or [{}])[0].get("articles", [])[:60]:
@@ -90,7 +98,7 @@ def konu_sec(g, kullanilan: list[str] | None = None, getir=_get, simdi: datetime
     from motor.anlatim.uretim import _gemini_json
     adaylar = trendler(getir)[:25] + wiki_en_cok(getir, simdi)[:25]
     if not adaylar:
-        return {"konu": None, "neden": "gündem kaynaklarına ulaşılamadı"}
+        return {"konu": None, "neden": "gündem kaynaklarına ulaşılamadı: " + " | ".join(HATALAR[-3:])}
     satir = "\n".join(f"- [{a['kaynak']}] {a['baslik']}" + (f" ({a['trafik']})" if a.get("trafik") else "")
                       + (f" — {' / '.join(a['haber'])}" if a.get("haber") else "") for a in adaylar)
     y = _gemini_json(g, ISTEM.format(kullanilmis="; ".join((kullanilan or [])[-60:]) or "-", adaylar=satir),
