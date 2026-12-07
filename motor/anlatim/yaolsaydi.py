@@ -330,9 +330,9 @@ class Dunya(Sahne):
             u_ = ulke(d["iso"])
             self.ulkeler.append({"iso": d["iso"].upper(), "geo": u_["geo"], "ad": d.get("etiket") or u_["ad"],
                                  "renk": _renk(d.get("renk"), bayrak_rengi(d["iso"])), "bas": self._an(i, 0.2)})
-        self.toplar = [dict(d, bas=self._an(i + 1, 0.5)) for i, d in enumerate(s.get("toplar") or [])]
-        self.oklar = [dict(d, bas=self._an(i + 1, 1.0)) for i, d in enumerate(s.get("oklar") or [])]
-        self.rozetler = [dict(d, bas=self._an(i + 2, 1.4)) for i, d in enumerate(s.get("rozetler") or [])]
+        self.toplar = [dict(d, bas=self._an(i, 0.5) + 0.35) for i, d in enumerate(s.get("toplar") or [])]
+        self.oklar = [dict(d, bas=self._an(i, 1.0) + 0.5) for i, d in enumerate(s.get("oklar") or [])]
+        self.rozetler = [dict(d, bas=self._an(i + 1, 1.4) + 0.6) for i, d in enumerate(s.get("rozetler") or [])]
         self.tasi = dict(tasi, bas=self._an(1, 1.0)) if tasi.get("iso") else None
         if self.tasi:
             self.tasi["geo"] = ulke(self.tasi["iso"])["geo"]
@@ -341,7 +341,7 @@ class Dunya(Sahne):
         self.carpisma = s.get("carpisma")
         self.c_bas = self._an(2, self.sure * 0.5)
         self.takvim = s.get("takvim")
-        self.noktalar = [dict(d, bas=self._an(i + 1, 0.6 + i * 0.7)) for i, d in enumerate(s.get("noktalar") or [])]
+        self.noktalar = [dict(d, bas=self._an(i, 0.6 + i * 0.7) + 0.2) for i, d in enumerate(s.get("noktalar") or [])]
         self.sira = s.get("sira")
 
     @staticmethod
@@ -399,7 +399,8 @@ class Dunya(Sahne):
         return {"merkez": (mx, my - (max(ys) - min(ys)) * 0.05), "genislik_km": max(700.0, gen, yuk)}
 
     def _an(self, i, varsayilan):
-        """i. cümlenin başlangıcı (anlatıma eşzamanlı); yoksa varsayılan zaman."""
+        """i. cümlenin başlangıcı (anlatıma eşzamanlı); yoksa varsayılan zaman. Faz-101d: ilk öğe 0. cümleyle gelir
+        (eskiden 2. cümleyi bekliyordu; çok cümleli sahnede ilk cümle boyunca harita bomboş kalıyordu)."""
         if self.anlar and i < len(self.anlar):
             return max(0.0, self.anlar[i] - 0.15)
         return min(varsayilan, self.sure * 0.8)

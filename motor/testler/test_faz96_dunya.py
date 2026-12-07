@@ -158,3 +158,11 @@ def test_cakisma_denetimi_ve_rozet_topun_ustune_binmez():
     sc._dolu.append(sc._dolu[-1])   # yapay çakışma yakalanır
     sc._cakisma_denetle(3.3)
     assert yo.CAKISMA
+
+
+def test_cok_cumleli_sahnede_ogeler_ilk_cumlede_gelir():
+    s = {"tur": "dunya", "kamera": {"merkez": [143.2, 63.46], "genislik_km": 1000},
+         "noktalar": [{"konum": [143.2, 63.46], "etiket": "Oymyakon"}], "toplar": [{"iso": "RU", "konum": [143, 63]}],
+         "_cumle_anlari": [0.0, 6.0]}
+    sc = yo.Dunya(s, 270, 480, 12.0)
+    assert all(x["bas"] < 1.5 for x in sc.toplar + sc.noktalar)
