@@ -1,10 +1,29 @@
 {
  "s-2026-12-07-dunyanin-en-soguk-koyu-oymyakon": {
+  "cesitlilik": {
+   "aci": "teknoloji",
+   "kanca": "karar",
+   "kapanis": "haklı"
+  },
   "deneme": 1,
-  "durum": "hata",
-  "guncelleme": "2026-12-07T13:22:50+00:00",
+  "durum": "yuklendi",
+  "gercek_konu": "Dünyanın en soğuk köyü Oymyakon",
+  "gizlilik": "public",
+  "guncelleme": "2026-12-07T13:42:29+00:00",
+  "gundem": null,
+  "kanca": "Köyün okul müdürü havanın eksi 50 dereceye indiğini gördü ama okulu tatil etmedi.",
   "kimlik": "s-2026-12-07-dunyanin-en-soguk-koyu-oymyakon",
-  "neden": "kurgu: failure; rapor var: cannot identify image file '/tmp/motor_onbellek/yaolsaydi/earth_8k.jpg'"
+  "maliyet": {
+   "tl": 1.68,
+   "usd": 0.0336
+  },
+  "neden": "kurgu: failure; rapor var: cannot identify image file '/tmp/motor_onbellek/yaolsaydi/earth_8k.jpg'",
+  "publishAt": null,
+  "sure_sn": 41.81,
+  "tarz": "dunya",
+  "url": "https://youtu.be/lN0qBoCrOZc",
+  "video": "s-2026-12-07-dunyanin-en-soguk-koyu-oymyakon.mp4",
+  "video_id": "lN0qBoCrOZc"
  },
  "s-2026-12-07-gundem": {
   "cesitlilik": {
