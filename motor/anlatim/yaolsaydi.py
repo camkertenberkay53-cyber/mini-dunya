@@ -78,16 +78,26 @@ def uydu_kesiti(sinir: tuple, en_cok_px: int) -> tuple[cairo.ImageSurface, tuple
     from PIL import ImageEnhance
     im = _doku()
     W, H = im.size
-    lon0, lat0, lon1, lat1 = max(-180, sinir[0]), max(-90, sinir[1]), min(180, sinir[2]), min(90, sinir[3])
-    x0, x1 = int((lon0 + 180) / 360 * W), int(math.ceil((lon1 + 180) / 360 * W))
+    # boylam 180. meridyeni aşabilir (Alaska, Fiji, Çukotka): doku dünya etrafında sarmalanır
+    lon0, lat0, lon1, lat1 = sinir[0], max(-90, sinir[1]), sinir[2], min(90, sinir[3])
+    if lon1 - lon0 > 360:
+        lon0, lon1 = -180, 180
+    x0, x1 = int(math.floor((lon0 + 180) / 360 * W)), int(math.ceil((lon1 + 180) / 360 * W))
     y0, y1 = int((90 - lat1) / 180 * H), int(math.ceil((90 - lat0) / 180 * H))
-    k = im.crop((x0, y0, max(x0 + 2, x1), max(y0 + 2, y1)))
+    x1, y1 = max(x0 + 2, x1), max(y0 + 2, y1)
+    k = Image.new("RGB", (x1 - x0, y1 - y0))
+    bas = x0
+    while bas < x1:
+        sx = bas % W
+        parca = min(x1 - bas, W - sx)
+        k.paste(im.crop((sx, y0, sx + parca, y1)), (bas - x0, 0))
+        bas += parca
     o = min(1.0, en_cok_px / max(k.size))
     if o < 1:
         k = k.resize((max(2, int(k.width * o)), max(2, int(k.height * o))), Image.LANCZOS)
     k = ImageEnhance.Color(k).enhance(1.25)
     k = ImageEnhance.Contrast(k).enhance(1.12)
-    gercek = (x0 / W * 360 - 180, 90 - max(y0 + 2, y1) / H * 180, max(x0 + 2, x1) / W * 360 - 180, 90 - y0 / H * 180)
+    gercek = (x0 / W * 360 - 180, 90 - y1 / H * 180, x1 / W * 360 - 180, 90 - y0 / H * 180)
     return z.pil_yuzey(k.convert("RGBA")), gercek
 
 
