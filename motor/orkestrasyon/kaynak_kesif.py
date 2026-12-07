@@ -163,6 +163,28 @@ class WikipediaKesif(KaynakKesifSaglayici):
             return ""
 
     def kesfet(self, konu: str) -> list[dict]:
+        """Ana madde (+ dil eşi). Faz-97: ipuclari'ndaki farklı öznelerin maddeleri de (en çok 2 ek konu) eklenir —
+        'Haritalar Türkiye'yi küçük gösteriyor' hem Mercator projeksiyonu hem Türkiye maddesini okur."""
+        ipuclari = list(getattr(self, "ipuclari", None) or [])
+        out = self._kesfet_tek(konu)
+        idler = {k["id"] for k in out}
+        ek = 0
+        for q in ipuclari[1:]:
+            if ek >= 2:
+                break
+            self.ipuclari = [q]
+            try:
+                yeni = [k for k in self._kesfet_tek(q, dis=4) if k["id"] not in idler]
+            finally:
+                self.ipuclari = ipuclari
+            if any(not k.get("aday") for k in yeni):
+                ek += 1
+                out += yeni
+                idler |= {k["id"] for k in yeni}
+                self.log.append(f"ek madde: {q}")
+        return out
+
+    def _kesfet_tek(self, konu: str, dis: int | None = None) -> list[dict]:
         out, basliklar = [], {}
         for dil in self.diller:
             try:
@@ -183,9 +205,9 @@ class WikipediaKesif(KaynakKesifSaglayici):
                             "oncelik": ONCELIK["ansiklopedi"], "dil": dil, "metin": re.sub(r"^==+.*?==+\s*$", "", metin, flags=re.M),
                             "bolumler": bolumler, "ozet": self._ozet(dil, m.get("title", b)), "aday": False,
                             **({"koordinat": kd} if (kd := koordinat(m)) else {})})
-                dis = sorted({e.get("url", "") if isinstance(e, dict) else str(e) for e in m.get("extlinks", [])} - {""},
+                dis_ = sorted({e.get("url", "") if isinstance(e, dict) else str(e) for e in m.get("extlinks", [])} - {""},
                              key=lambda u: (-ONCELIK[kaynak_turu(u)], u))
-                for u in dis[: self.dis_baglanti_sayisi]:
+                for u in dis_[: self.dis_baglanti_sayisi if dis is None else dis]:
                     if urllib.parse.urlsplit(u).scheme not in ("http", "https"):
                         continue
                     t = kaynak_turu(u)

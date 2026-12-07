@@ -545,8 +545,9 @@ def madde_onerisi(g, konu: str) -> list[str]:
     try:
         y = _gemini_json(g, (
             f'YouTube videosu konusu: "{konu}"\nBu konuyu doğru anlatmak için okunması gereken EN İLGİLİ Wikipedia '
-            "maddelerinin TAM başlıkları (önce Türkçe Vikipedi, sonra İngilizce; en çok 4). Konunun ASIL öznesini seç "
-            "(ör. 'Haritalar Türkiye'yi küçük gösteriyor' → 'Mercator projeksiyonu', 'Mercator projection'). "
+            "maddelerinin TAM Türkçe Vikipedi başlıkları (en çok 3; ilki konunun ASIL öznesi, sonrakiler sayı/olgu için "
+            "gereken diğer özneler). Ör. 'Haritalar Türkiye'yi küçük gösteriyor' → 'Mercator projeksiyonu', 'Türkiye', "
+            "'Grönland'; 'Hatay neden 1939'da katıldı' → 'Hatay Devleti', 'Hatay'ın Türkiye'ye katılımı'. "
             'Yanıt yalnız JSON: {"maddeler": ["…"]}'), "madde_onerisi", {})
         return [str(m).strip()[:120] for m in (y or {}).get("maddeler") or [] if str(m).strip()][:4]
     except Exception:   # noqa: BLE001
