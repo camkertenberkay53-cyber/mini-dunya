@@ -1,10 +1,11 @@
 # Faz-89 — İngilizce kanal (dünya tarihi, yalnız hareketli harita). Saatler Türkiye saati:
-# Shorts 17:00 ve 23:00 (ABD doğu 09:00 / 15:00, İngiltere 14:00 / 20:00); uzun video cumartesi 22:00.
-# Kanalın YouTube yetkisi (YOUTUBE_EN_REFRESH_TOKEN + BEKLENEN kanal kimliği) eklenince 'acik: true' yapılır.
+# Faz-94: Shorts 20:00 (ABD doğu 12:00 / batı 09:00 / İngiltere 17:00) ve 02:00 (ABD doğu 18:00 / batı 15:00 /
+# İngiltere 23:00); uzun video cumartesi 22:00 (ABD doğu 14:00). Aralık karşılıkları; ABD/İngiltere yaz saatinde 1 saat kayar.
+# Kanal: History on the Map (YT_REFRESH_TOKEN_EN, kanal_id kanallar/en/config.yaml).
 uretim_on_suresi_saat: 30
 otomatik:
   acik: true
-  shorts_saatleri: ["17:00", "23:00"]
+  shorts_saatleri: ["02:00", "20:00"]   # gün içinde kronolojik sıra (görev eşleştirmesi buna göre)
   uzun_saati: "22:00"
   uzun_gunler: [6]
   ileri_gun: 2
