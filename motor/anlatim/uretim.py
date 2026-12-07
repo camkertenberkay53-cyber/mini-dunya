@@ -67,9 +67,10 @@ def tarz() -> str:
     return (os.environ.get("ANLATIM_TARZ") or "karma").lower()
 
 
-def dunya_istemi(konu: str, ara: dict, bicim: str) -> str:
+def dunya_istemi(konu: str, ara: dict, bicim: str, bolum: dict | None = None, taslak: list | None = None) -> str:
     from motor.anlatim import dunya_istem
-    return dunya_istem.istem(konu, ara, bicim, cesitlilik_istemi(konu, bicim))
+    ek = cesitlilik_istemi(konu, bicim) if (bicim == "shorts" or (bolum or {}).get("no") in (None, 1, "1")) else ""
+    return dunya_istem.istem(konu, ara, bicim, ek, bolum, taslak)
 
 
 def dunya_denetle(sahneler: list[dict], bicim: str) -> list[str]:
@@ -237,8 +238,8 @@ def cesitlilik_istemi(konu: str, bicim: str) -> str:
 
 
 def senaryo_istemi(konu: str, ara: dict, bicim: str, bolum: dict | None = None, taslak: list | None = None) -> str:
-    if tarz() == "dunya":   # Faz-96: Ya Olsaydı / Dünyanın En — ayrı istem
-        return dunya_istemi(konu, ara, bicim)
+    if tarz() == "dunya":   # Faz-96: Ya Olsaydı / Dünyanın En — ayrı istem (uzunda bölüm bölüm)
+        return dunya_istemi(konu, ara, bicim, bolum, taslak)
     metin = _senaryo_istemi_ham(konu, ara, bicim, bolum, taslak)
     if tarz() != "harita":
         return metin
@@ -312,7 +313,8 @@ def taslak_istemi(konu: str, ara: dict) -> str:
     kartlar = "\n".join(f"{k['id']}: {k['iddia']}" for k in ara["kartlar"])
     from motor.anlatim.cizim import dil
     dil_adi = "İngilizce (English)" if dil() == "en" else "Türkçe"
-    return f"""{dil_adi} tarih belgeseli (15-20 dk) için bölüm planı yaz (başlık ve bölüm adları {dil_adi}). Konu: {konu}.
+    tur_ = "merak/bilgi belgeseli (dünya haritası üstünde)" if tarz() == "dunya" else "tarih belgeseli"
+    return f"""{dil_adi} {tur_} (15-20 dk) için bölüm planı yaz (başlık ve bölüm adları {dil_adi}). Konu: {konu}.
 Yalnız bu kartlara dayan:
 {kartlar}
 YANIT yalnız JSON: {{"baslik": "…", "aciklama": "…", "bolumler": [{{"ad": "…", "ozet": "1-2 cümle"}}]}} (6-8 bölüm;
@@ -533,6 +535,62 @@ class _Turkce:
 
 
 TURKCE = _Turkce()
+
+
+DOGRULA_ISTEMI = """Sen titiz bir doğruluk editörüsün. Aşağıdaki ARAŞTIRMA KARTLARI tek doğruluk kaynağıdır.
+Her numaralı anlatım cümlesini kartlarla karşılaştır. SORUNLU say: kartlarda olmayan ya da kartlarla ÇELİŞEN sayı, yıl,
+sıralama, ad, rekor, 'ilk/en' iddiası; kartın söylediğinden daha kesin ifade; yanlış ülke/şehir/kişi. Soru, geçiş, yorum
+ya da açıkça varsayım olan cümleler ('olsaydı', 'büyük ihtimalle') sorunlu DEĞİLDİR.
+Sorunlu cümle için "duzeltme": aynı akışta, YALNIZ kartlara dayanan düzeltilmiş cümle (aynı dil, en çok aynı uzunluk);
+düzeltilemiyorsa null (cümle çıkarılır).
+
+ARAŞTIRMA KARTLARI:
+{kartlar}
+
+CÜMLELER:
+{cumleler}
+
+YANIT yalnız JSON: {{"sorunlu": [{{"no": 3, "neden": "kısa", "duzeltme": "…" ya da null}}]}}"""
+
+
+def dogrula(g, sen: dict, ara: dict) -> list[str]:
+    """Faz-97: senaryo cümlelerini araştırma kartlarıyla Gemini'ye denetletir; çelişen/desteksiz cümle düzeltilir ya da
+    çıkarılır. Hata olursa senaryo olduğu gibi kalır (notlara yazılır)."""
+    liste = [(si, ci, str(c.get("metin") or "")) for si, s_ in enumerate(sen.get("sahneler") or [])
+             for ci, c in enumerate(s_.get("anlatim") or [])]
+    if not liste or g is None:
+        return []
+    kartlar = "\n".join(f"{k['id']} [{k['guven']}]: {k['iddia']}" for k in ara["kartlar"])
+    cumleler = "\n".join(f"{i}. {m}" for i, (_, _, m) in enumerate(liste, 1))
+    try:
+        y = _gemini_json(g, DOGRULA_ISTEMI.format(kartlar=kartlar, cumleler=cumleler), "dogrulama", {})
+    except Exception as e:   # noqa: BLE001
+        return [f"doğrulama yapılamadı: {type(e).__name__}"]
+    notlar, sil = [], set()
+    for o in (y or {}).get("sorunlu") or []:
+        try:
+            n = int(o.get("no")) - 1
+        except (TypeError, ValueError):
+            continue
+        if not 0 <= n < len(liste):
+            continue
+        si, ci, eski = liste[n]
+        yeni = o.get("duzeltme")
+        if isinstance(yeni, str) and yeni.strip():
+            sen["sahneler"][si]["anlatim"][ci]["metin"] = yeni.strip()
+            notlar.append(f"düzeltildi: '{eski[:50]}' → '{yeni.strip()[:50]}' ({str(o.get('neden'))[:60]})")
+        else:
+            sil.add((si, ci))
+            notlar.append(f"çıkarıldı: '{eski[:60]}' ({str(o.get('neden'))[:60]})")
+    for si, s_ in enumerate(sen.get("sahneler") or []):
+        s_["anlatim"] = [c for ci, c in enumerate(s_.get("anlatim") or []) if (si, ci) not in sil]
+    bos = [s_ for s_ in sen.get("sahneler") or [] if not s_.get("anlatim")]
+    sen["sahneler"] = [s_ for s_ in sen.get("sahneler") or [] if s_.get("anlatim")]
+    if bos:
+        notlar.append(f"{len(bos)} sahne cümlesi kalmadığı için çıkarıldı")
+    if notlar:
+        log("doğrulama: " + "; ".join(notlar[:6]))
+    return notlar
 
 
 def harita_yalniz_duzelt(sen: dict) -> list[str]:
@@ -1055,6 +1113,7 @@ def uret(konu: str, bicim: str, kimlik: str, is_kok: Path, cikti: Path, g=None, 
                 raise AnlatimHatasi("anahtar", "GEMINI_API_KEY yok")
             g = ou.gemini(anahtar, 900.0 if bicim == "shorts" else 3000.0)   # uzun: 8+ bölüm çağrısı
         sen = senaryo_uret(g, konu, ara, bicim)
+        rapor["dogrulama"] = dogrula(g, sen, ara)   # Faz-97: her cümle kartlarla karşılaştırılır (hatalı bilgi yok)
         sen["_dikey"] = h > w
         (is_ / "anlatim_senaryo.json").write_text(json.dumps(sen, ensure_ascii=False, indent=1))
     # 3) sahne doğrulama (önce bilinmeyen yer adları Gemini'yle konumlanır) + 4) görseller

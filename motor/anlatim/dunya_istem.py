@@ -43,13 +43,19 @@ KONU_TURLERI = """BİÇİMİ KONUYA GÖRE SEÇ (birini):
 - NASIL OLDU: bir sınırın/ülkenin/şehrin kısa hikâyesi (oklar, boyama, takvim)."""
 
 
-def istem(konu: str, ara: dict, bicim: str, ek: str = "") -> str:
+def istem(konu: str, ara: dict, bicim: str, ek: str = "", bolum: dict | None = None, taslak: list | None = None) -> str:
     from motor.anlatim.cizim import kanal
     kartlar = "\n".join(f"{k['id']} [{k['guven']}]: {k['iddia']}" for k in ara["kartlar"])
     if bicim == "shorts":
         uzunluk = ("Toplam 85-115 kelime (≈40-55 sn; 60 saniyeyi GEÇME), 7-11 'dunya' sahnesi, sahne başına 1-2 KISA "
                    "cümle (cümle en çok 15 kelime). İLK cümle güçlü kanca (soru ya da şok edici bilgi). DÖNGÜ: SON cümle "
                    "ilk cümleye geri bağlansın.")
+    elif bolum:   # uzun video: bölüm bölüm yazılır (uretim._uzun_senaryo)
+        uzunluk = (f"BU BÖLÜM: EN AZ {bolum['kelime']} kelime, 10-18 'dunya' sahnesi, sahne başına 2-5 cümle (cümle en "
+                   "çok 24 kelime). Bölümün ilk sahnesinde 'baslik' (bölüm adı, kısa) ve 'etiket' olsun. Anlatım bir "
+                   "belgesel anlatıcısı gibi akıcı: neden-sonuç, şaşırtıcı ayrıntı, 'peki sonra ne oldu?' merakı.\n"
+                   f"BÖLÜM {bolum['no']}/{bolum['toplam']}: {bolum['ad']} — {bolum['ozet']}\n"
+                   f"Önceki bölümler (tekrar etme): {'; '.join(taslak or []) or '-'}")
     else:
         uzunluk = ("Toplam 900-1300 kelime (≈7-10 dk), 30-50 'dunya' sahnesi, sahne başına 1-3 cümle; bölümler arasında "
                    "'etiket' değişsin.")

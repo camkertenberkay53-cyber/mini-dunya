@@ -1,6 +1,9 @@
 # Faz-96 — "Dünyanın En / Ya Olsaydı?" kanalı konu havuzu (Türkçe, tarz=dunya: uydu haritası + animasyon; yalnız ses
 # maliyeti). Günün ilk Shorts'u gündemden (@gundem), ikincisi buradan; haftanın gününe göre tema döner.
 haftalik_tema:
+  uzun:
+    2: kesifler_icatlar
+    5: buyuk_olaylar
   shorts:
     1: dunyanin_en
     2: ya_olsaydi
@@ -18,6 +21,8 @@ oynatma_listesi:
   bilim: Bilim ve Dünya
   sehirler_ulkeler: Şehirler ve Ülkeler
   nasil: Nasıl Oldu?
+  kesifler_icatlar: İcatlar ve Keşifler
+  buyuk_olaylar: Dünyayı Değiştiren Olaylar
 shorts:
   dunyanin_en:
   - Dünyanın en soğuk köyü Oymyakon
@@ -169,4 +174,36 @@ shorts:
   - Panama Kanalı nasıl açıldı
   - İpek Yolu nasıl dünyayı bağladı
   - Berlin Duvarı şehri nasıl ikiye böldü
-uzun: {}
+uzun:
+  kesifler_icatlar:
+  - Araba nasıl icat edildi ve dünyaya nasıl yayıldı
+  - Uçak nasıl icat edildi
+  - İnternet nasıl doğdu
+  - Telefonun icadı ve dünyayı saran kablolar
+  - Matbaanın icadı dünyayı nasıl değiştirdi
+  - Elektrik dünyaya nasıl yayıldı
+  - Penisilinin keşfi
+  - Tren yolları dünyayı nasıl küçülttü
+  - Kristof Kolomb Amerika'ya nasıl ulaştı
+  - Macellan dünyanın çevresini nasıl dolaştı
+  - Everest'e ilk tırmanış
+  - Güney Kutbu'na ulaşma yarışı
+  - Kahve dünyayı nasıl fethetti
+  - GPS ve uydular dünyayı nasıl haritalıyor
+  - Saat dilimleri nasıl ortaya çıktı
+  buyuk_olaylar:
+  - Aya ilk ayak basan insanlar
+  - Titanik neden battı
+  - Uzay yarışı nasıl başladı
+  - Panama Kanalı nasıl inşa edildi
+  - Süveyş Kanalı dünya ticaretini nasıl değiştirdi
+  - Dinozorlar nasıl yok oldu
+  - Kara Veba dünyayı nasıl değiştirdi
+  - Pompeii'nin bir günde yok oluşu
+  - Çernobil'de ne oldu
+  - Bermuda Şeytan Üçgeni'nin gerçek hikâyesi
+  - Olimpiyatların hikâyesi
+  - Dünya Kupası'nın hikâyesi
+  - Atlantis efsanesi nereden geliyor
+  - Krakatoa patlaması dünyayı nasıl etkiledi
+  - Büyük Okyanus'u ilk geçenler

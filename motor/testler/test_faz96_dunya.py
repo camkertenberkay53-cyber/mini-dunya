@@ -67,14 +67,16 @@ def test_dunya_kapisi():
     assert "'dunya' değil" in h and "baslik" in h and "ISO" in h and "tek öğe" in h
 
 
-def test_gundem_slotu_ve_uzun_yok():
+def test_gundem_slotu_ve_uzun_gunleri():
     t = kq.takvim_oku(KOK / "kanallar/yo/yayin_takvimi.yaml")
     t["otomatik"]["acik"] = True
     h = kq.havuz_oku(KOK / "kanallar/yo/konu_havuzu.yaml")
     gs = kq.birlestir(t, {}, h, datetime(2026, 12, 8, 6, tzinfo=timezone.utc))
-    assert all(g["mod"] == "shorts" for g in gs)
     gun = [g for g in gs if g["yayin_tarihi_saati"].startswith("2026-12-08")]
-    assert [g["konu"] for g in gun][0] == "@gundem" and gun[1]["konu"] != "@gundem"
+    kisa = [g for g in gun if g["mod"] == "shorts"]
+    assert len(kisa) == 3 and kisa[0]["konu"] == "@gundem" and kisa[1]["konu"] != "@gundem"
+    uzun = {g["yayin_tarihi_saati"][:10] for g in gs if g["mod"] != "shorts"}
+    assert uzun and all(datetime.fromisoformat(d).isoweekday() in (2, 5) for d in uzun)   # Salı + Cuma belgesel
 
 
 def test_gundem_rss_ve_konu_secimi(monkeypatch):
@@ -95,3 +97,22 @@ def test_gundem_rss_ve_konu_secimi(monkeypatch):
     assert r["konu"] == "Japonya aslında ne kadar uzun" and "Oymyakon" in istemler[0] and "Eski konu" in istemler[0]
     r = gundem.konu_sec(object(), ["Japonya aslında ne kadar uzun"], getir)   # tekrar → yok
     assert r["konu"] is None
+
+
+def test_dogrulama_celisen_cumleyi_duzeltir_desteksizi_cikarir(monkeypatch):
+    from motor.anlatim import uretim
+    sen = {"sahneler": [{"tur": "dunya", "anlatim": [{"metin": "2023'te İspanya birinci oldu."}, {"metin": "Sence?"}]},
+                        {"tur": "dunya", "anlatim": [{"metin": "Uydurma rekor."}]}]}
+    monkeypatch.setattr(uretim, "_gemini_json", lambda g, istem, adim, b: {"sorunlu": [
+        {"no": 1, "neden": "kartta Singapur", "duzeltme": "2023'te Singapur birinci oldu."},
+        {"no": 3, "neden": "kartta yok", "duzeltme": None}]})
+    notlar = uretim.dogrula(object(), sen, {"kartlar": [{"id": "C1", "guven": "dogrulanmis", "iddia": "Singapur 1."}]})
+    assert sen["sahneler"][0]["anlatim"][0]["metin"].startswith("2023'te Singapur") and len(sen["sahneler"]) == 1
+    assert len(notlar) == 3
+
+
+def test_kamera_ogeleri_gostermiyorsa_otomatik_kadraj():
+    spec = {"tur": "dunya", "kamera": {"merkez": [-100, 40], "genislik_km": 1500},
+            "toplar": [{"iso": "TR", "konum": [33, 39]}], "ulkeler": [{"iso": "TR"}]}
+    s = yo.Dunya(spec, 270, 480, 3.0)
+    assert 25 < s.k_bas["merkez"][0] < 45

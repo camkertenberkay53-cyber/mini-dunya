@@ -80,8 +80,9 @@ def uydu_kesiti(sinir: tuple, en_cok_px: int) -> tuple[cairo.ImageSurface, tuple
     W, H = im.size
     # boylam 180. meridyeni aşabilir (Alaska, Fiji, Çukotka): doku dünya etrafında sarmalanır
     lon0, lat0, lon1, lat1 = sinir[0], max(-90, sinir[1]), sinir[2], min(90, sinir[3])
-    if lon1 - lon0 > 360:
-        lon0, lon1 = -180, 180
+    if lon1 - lon0 > 360:   # tüm dünya: merkezi koru (yoksa geniş kadrajda sağ/sol kenar boş kalır)
+        orta = (lon0 + lon1) / 2
+        lon0, lon1 = orta - 180, orta + 180
     x0, x1 = int(math.floor((lon0 + 180) / 360 * W)), int(math.ceil((lon1 + 180) / 360 * W))
     y0, y1 = int((90 - lat1) / 180 * H), int(math.ceil((90 - lat0) / 180 * H))
     x1, y1 = max(x0 + 2, x1), max(y0 + 2, y1)
@@ -259,7 +260,11 @@ class Dunya(Sahne):
     def __init__(self, spec, w, h, sure):
         super().__init__(spec, w, h, sure)
         s = spec
-        k0 = s.get("kamera") or self._otomatik_kadraj(s, w, h)
+        oto = self._otomatik_kadraj(s, w, h)
+        k0 = s.get("kamera") or oto
+        if s.get("kamera") and not self._kadrajda_mi(s, k0, w, h):   # Gemini'nin kamerası öğeleri göstermiyorsa
+            k0 = oto
+            s = dict(s, kamera_son=None)
         self.k_bas = {"merkez": tuple(k0.get("merkez") or (30, 40)), "genislik_km": float(k0.get("genislik_km") or 3000)}
         k1 = s.get("kamera_son") or {}
         self.k_son = {"merkez": tuple(k1.get("merkez") or self.k_bas["merkez"]),
@@ -293,6 +298,22 @@ class Dunya(Sahne):
         self.takvim = s.get("takvim")
         self.noktalar = [dict(d, bas=self._an(i + 1, 0.6 + i * 0.7)) for i, d in enumerate(s.get("noktalar") or [])]
         self.sira = s.get("sira")
+
+    @staticmethod
+    def _kadrajda_mi(s, k0, w, h) -> bool:
+        """Sahnedeki nokta/top/rozet/ülke merkezlerinin en az yarısı kameranın görünür alanında mı?"""
+        noktalar = [d["konum"] for a in ("toplar", "noktalar", "rozetler") for d in (s.get(a) or []) if d.get("konum")]
+        for d in s.get("ulkeler") or []:
+            try:
+                c = ulke(d["iso"])["geo"].representative_point()
+                noktalar.append((c.x, c.y))
+            except ValueError:
+                pass
+        if not noktalar or not k0.get("merkez"):
+            return True
+        iz = cg.Izdusum(tuple(k0["merkez"]), float(k0.get("genislik_km") or 3000), w, h)
+        ic = sum(1 for p in noktalar if 0.04 * w <= iz.p(*p)[0] <= 0.96 * w and 0.08 * h <= iz.p(*p)[1] <= 0.80 * h)
+        return ic >= max(1, len(noktalar) / 2)
 
     @staticmethod
     def _otomatik_kadraj(s, w, h) -> dict:
@@ -542,8 +563,8 @@ class Dunya(Sahne):
         if self.s.get("etiket"):   # konu çipi: SOL | SAĞ (sağı kırmızı)
             sol, _, sag = str(self.s["etiket"]).partition("|")
             a = z.cikis(z.aralik(t, 0.1, 0.4))
-            ys1 = z.yazi(sol.strip(), int(28 * u), "kalin", (0.1, 0.1, 0.1))
-            ys2 = z.yazi(sag.strip(), int(28 * u), "kalin", (0.85, 0.12, 0.12)) if sag else None
+            ys1 = z.yazi(z.buyuk(sol.strip()), int(28 * u), "kalin", (0.1, 0.1, 0.1))
+            ys2 = z.yazi(z.buyuk(sag.strip()), int(28 * u), "kalin", (0.85, 0.12, 0.12)) if sag else None
             ww = ys1.get_width() + (ys2.get_width() + 30 * u if ys2 else 0) + 40 * u
             hh = ys1.get_height() + 16 * u
             x, y = w / 2 - ww / 2, h * 0.055
@@ -569,7 +590,7 @@ class Dunya(Sahne):
         if self.s.get("baslik"):   # büyük kanca yazısı (sarı/beyaz, kontur), ilk anlarda
             g = z.zipla(z.aralik(t, 0.15, 0.5)) * (1 - z.yumusak(z.aralik(t, max(2.6, self.sure * 0.45), 0.5)))
             if g > 0.03:
-                ys = z.yazi(str(self.s["baslik"]).upper(), int(74 * u), "kalin", (1, 1, 1), kontur=int(7 * u),
+                ys = z.yazi(z.buyuk(str(self.s["baslik"])), int(74 * u), "kalin", (1, 1, 1), kontur=int(7 * u),
                             kontur_renk=(0.05, 0.05, 0.08), golge=int(10 * u), en_genis=int(w * 0.86))
                 ctx.save()
                 ctx.translate(w / 2, h * 0.19)
@@ -599,7 +620,7 @@ class Dunya(Sahne):
             ctx.paint()
             ctx.restore()
             if sr.get("baslik"):
-                ys = z.yazi(str(sr["baslik"]).upper(), int(64 * u), "kalin", _renk(sr.get("renk"), (1, 0.45, 0.55)),
+                ys = z.yazi(z.buyuk(str(sr["baslik"])), int(64 * u), "kalin", _renk(sr.get("renk"), (1, 0.45, 0.55)),
                             kontur=int(6 * u), kontur_renk=(0.05, 0.05, 0.08), golge=int(8 * u), en_genis=int(w * 0.9))
                 g = z.zipla(z.aralik(t, 0.35, 0.45))
                 ctx.save()
@@ -609,7 +630,7 @@ class Dunya(Sahne):
                 ctx.paint()
                 ctx.restore()
             if sr.get("deger"):
-                alt = z.yazi(str(sr.get("alt", "")).upper(), int(26 * u), "kalin", (1, 1, 1), kontur=int(4 * u),
+                alt = z.yazi(z.buyuk(str(sr.get("alt", ""))), int(26 * u), "kalin", (1, 1, 1), kontur=int(4 * u),
                              kontur_renk=(0.05, 0.05, 0.08)) if sr.get("alt") else None
                 yv = cy + R + 135 * u
                 if alt:

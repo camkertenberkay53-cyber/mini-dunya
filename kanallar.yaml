@@ -8,14 +8,14 @@ tr:
   tarz: karma          # harita %60 + hareketli resim %20 + fal video %20; 18:00 Shorts slotu yalnız harita
   dil: tr
 en:
-  ad: İngilizce kanal (dünya tarihi, yalnız harita)
+  ad: "İngilizce kanal — KAPALI (Faz-97: aynı YouTube kanalı artık yo formatında)"
   takvim: kanallar/en/yayin_takvimi.yaml
   havuz: kanallar/en/konu_havuzu.yaml
   durum: yayin/durum_en.json
   tarz: harita         # yalnız hareketli harita — maliyet: senaryo + seslendirme
   dil: en
 yo:
-  ad: Ya Olsaydı? / Dünyanın En… (Türkçe, uydu haritası + animasyon)
+  ad: "Ya Olsaydı? / Dünyanın En… (Türkçe uydu haritası + animasyon; YouTube: eski İngilizce kanal)"
   takvim: kanallar/yo/yayin_takvimi.yaml
   havuz: kanallar/yo/konu_havuzu.yaml
   durum: yayin/durum_yo.json

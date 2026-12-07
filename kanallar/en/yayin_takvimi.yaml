@@ -4,7 +4,7 @@
 # Kanal: History on the Map (YT_REFRESH_TOKEN_EN, kanal_id kanallar/en/config.yaml).
 uretim_on_suresi_saat: 30
 otomatik:
-  acik: true
+  acik: false   # Faz-97: kanal Türkçe 'Ya Olsaydı? / Dünyanın En…' formatına çevrildi (kanallar/yo)
   shorts_saatleri: ["02:00", "20:00"]   # gün içinde kronolojik sıra (görev eşleştirmesi buna göre)
   uzun_saati: "22:00"
   uzun_gunler: [6]

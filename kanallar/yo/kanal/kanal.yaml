@@ -1,0 +1,39 @@
+# Faz-97 — "Ya Olsaydı? / Dünyanın En…" kanalı metinleri (kanal_hazirla.yml, kanal=yo). Kanal ADI ve PROFİL RESMİ
+# API ile değişmez (Studio → Özelleştirme). Kapak/profil kanal adından bağımsız; kanal_hazirla NASA dokusuyla yeniden çizer.
+ad: "(kullanıcı seçecek)"
+tutamac_onerisi: "(kullanıcı seçecek)"
+ulke: TR
+dil: tr
+aciklama: |-
+  Dünyanın en şaşırtıcı bilgileri, hareketli harita üstünde! 🌍
+
+  En soğuk köy, en sıcak çöl, en kalabalık şehir, en uzak ada… "Ya olsaydı?" sorularıyla dünyayı baştan çiziyoruz:
+  Türkler ile İngilizler yer değiştirse ne olurdu? Ay olmasaydı ne olurdu? Türkiye'yi Amerika'nın üstüne koysak?
+  Uydu haritası, sevimli ülke karakterleri ve animasyonlarla her şey gözünün önünde.
+
+  📅 Her gün 3 yeni Shorts
+  🎬 Haftada 2 harita belgeseli: icatlar, keşifler ve dünyayı değiştiren olaylar
+
+  Bilgilerimiz kaynaklara dayanır; tahmin ya da varsayım olan yerleri açıkça söyleriz.
+
+  🔔 Abone ol, bir sonraki haritayı kaçırma. Hangi konuyu görmek istersin? Yorumlara yaz!
+anahtar_kelimeler:
+  - dünyanın en
+  - ya olsaydı
+  - ilginç bilgiler
+  - bilmediğiniz gerçekler
+  - harita
+  - dünya haritası
+  - coğrafya
+  - ülkeler
+  - şaşırtıcı bilgiler
+  - bilgi
+  - genel kültür
+  - countryball
+  - en büyük ülkeler
+  - icatlar
+  - belgesel
+  - shorts
+oynatma_listeleri:
+  - {ad: "Bir Dakikada Dünya (Shorts)", aciklama: "Dünyanın en şaşırtıcı bilgileri, bir dakikada, harita üstünde."}
+  - {ad: "Harita Belgeselleri", aciklama: "İcatlar, keşifler ve dünyayı değiştiren olaylar; haftada 2 belgesel."}

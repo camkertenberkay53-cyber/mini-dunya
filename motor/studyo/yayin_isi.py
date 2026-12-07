@@ -30,9 +30,19 @@ if (os.environ.get("ANLATIM_DIL") or "tr").lower() == "en":   # Faz-89: İngiliz
     BICIM_LISTESI = {"shorts": "History in 60 Seconds (Shorts)", "uzun": "Animated Map Documentaries"}
 
 
+def _kanal_listeleri() -> dict:
+    """Faz-97: kanal ayarındaki (KANAL_AYAR) biçim listeleri: kanal.listeler {shorts: ..., uzun: ...}."""
+    try:
+        import yaml
+        yol = os.environ.get("KANAL_AYAR")
+        return dict((yaml.safe_load(Path(yol).read_text()).get("kanal") or {}).get("listeler") or {}) if yol else {}
+    except Exception:   # noqa: BLE001
+        return {}
+
+
 def oynatma_listeleri(bicim: str, kimlik: str, havuz_yolu: Path | None = None) -> list[str]:
     """Biçim listesi + (varsa) temanın listesi (konu_havuzu.yaml → oynatma_listesi)."""
-    adlar = [BICIM_LISTESI.get(bicim, BICIM_LISTESI["shorts"])]
+    adlar = [_kanal_listeleri().get(bicim) or BICIM_LISTESI.get(bicim, BICIM_LISTESI["shorts"])]
     havuz_yolu = havuz_yolu or Path(os.environ.get("KONU_HAVUZU") or "konu_havuzu.yaml")
     try:
         havuz = kq.havuz_oku(havuz_yolu)
