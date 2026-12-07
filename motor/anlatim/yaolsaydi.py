@@ -63,8 +63,11 @@ def _indir(url: str, yol: Path, deneme: int = 3) -> Path | None:
                     f.write(b)
             if beklenen and os.path.getsize(str(yol) + ".tmp") < beklenen:
                 raise OSError("yarım indirme")
-            with Image.open(str(yol) + ".tmp") as dene:   # Faz-102: HTML/engelleme sayfası resim diye kaydedilmesin
-                dene.verify()
+            if yol.suffix.lower() in (".jpg", ".jpeg", ".png"):   # Faz-102: HTML sayfası resim diye kaydedilmesin
+                with Image.open(str(yol) + ".tmp") as dene:
+                    dene.verify()
+            elif b"<svg" not in open(str(yol) + ".tmp", "rb").read(4096):   # bayrak SVG'si gerçekten SVG mi
+                raise OSError("SVG değil")
             os.replace(str(yol) + ".tmp", yol)
             return yol
         except Exception:   # noqa: BLE001
@@ -113,6 +116,24 @@ def bulut_dokusu(n: int = 1024) -> cairo.ImageSurface:
     return z.pil_yuzey(Image.fromarray(rgba, "RGBA"))
 
 
+def _okyanus_canlandir(k: Image.Image) -> Image.Image:
+    """Faz-102: Blue Marble okyanusu neredeyse siyah lacivert — koyu ve mavimsi pikseller canlı deniz mavisine çekilir
+    (kara/kar etkilenmez)."""
+    import numpy as np
+    a = np.asarray(k).astype(np.float32)
+    r, g, b = a[..., 0], a[..., 1], a[..., 2]
+    lum = 0.3 * r + 0.59 * g + 0.11 * b
+    from PIL import ImageFilter
+    w = np.clip((70 - lum) / 50, 0, 1) * np.clip((b - r + 8) / 25, 0, 1)   # koyu + mavi baskın = deniz
+    wm = Image.fromarray((w * 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(2))
+    w = np.asarray(wm).astype(np.float32) / 255
+    yumusak = np.asarray(k.filter(ImageFilter.GaussianBlur(6))).astype(np.float32)   # JPEG blokları büyümesin
+    d = lum[..., None] - 0.3 * yumusak[..., :1] - 0.59 * yumusak[..., 1:2] - 0.11 * yumusak[..., 2:3]
+    hedef = np.array([18.0, 82.0, 156.0]) + yumusak * 0.15 + d * 0.08
+    a = a * (1 - w[..., None]) + hedef * w[..., None]
+    return Image.fromarray(np.clip(a, 0, 255).astype(np.uint8), "RGB")
+
+
 def uydu_kesiti(sinir: tuple, en_cok_px: int) -> tuple[cairo.ImageSurface, tuple]:
     """(lon0, lat0, lon1, lat1) bölgesinin uydu kesiti (renk/kontrast canlandırılmış) + gerçek sınır."""
     from PIL import ImageEnhance
@@ -136,8 +157,11 @@ def uydu_kesiti(sinir: tuple, en_cok_px: int) -> tuple[cairo.ImageSurface, tuple
     o = min(1.0, en_cok_px / max(k.size))
     if o < 1:
         k = k.resize((max(2, int(k.width * o)), max(2, int(k.height * o))), Image.LANCZOS)
-    k = ImageEnhance.Color(k).enhance(1.25)
-    k = ImageEnhance.Contrast(k).enhance(1.12)
+    k = _okyanus_canlandir(k)
+    k = k.point([int(255 * (v / 255) ** 0.78) for v in range(256)] * 3)   # Faz-102: gölgeleri/okyanusu aç
+    k = ImageEnhance.Color(k).enhance(1.30)
+    k = ImageEnhance.Contrast(k).enhance(1.08)
+    k = ImageEnhance.Brightness(k).enhance(1.10)
     gercek = (x0 / W * 360 - 180, 90 - y1 / H * 180, x1 / W * 360 - 180, 90 - y0 / H * 180)
     return z.pil_yuzey(k.convert("RGBA")), gercek
 
@@ -315,6 +339,9 @@ class Dunya(Sahne):
         for kam in (self.k_bas, self.k_son):   # Faz-97: kutbun ötesi (boş/siyah bant) kadraja girmesin
             sn = cg.Izdusum(kam["merkez"], kam["genislik_km"], w, h, self.k).sinir(0.0)
             yarim = (sn[3] - sn[1]) / 2
+            if yarim > 80:   # Faz-102: dikey ekranda çok geniş kadraj — genişlik daraltılır (üst/alt siyah bant yok)
+                kam["genislik_km"] *= 80 / yarim
+                yarim = 80
             lon, lat = kam["merkez"]
             kam["merkez"] = (lon, 0.0 if yarim >= 84 else max(-84 + yarim, min(84 - yarim, lat)))
         a = cg.Izdusum(self.k_bas["merkez"], self.k_bas["genislik_km"] * 1.25, w, h, self.k).sinir(0.6)
@@ -449,7 +476,9 @@ class Dunya(Sahne):
         bulut = bulut_dokusu()
         px_km = iz.olcek / 111.32          # 1 km kaç piksel
         x0, y0 = iz.p(0.0, 0.0)
+        gorus_km = self.w / max(px_km, 1e-9)
         for katman, (km, hiz, alfa) in enumerate(((2600.0, 38.0, 0.75), (1500.0, 75.0, 0.45))):
+            km = max(km, gorus_km * (1.6 if katman == 0 else 1.1))   # geniş kadrajda döşeme tekrarı görünmesin
             olc = km * px_km / bulut.get_width()
             kx = x0 + t * hiz * px_km + katman * 333
             for dx, dy, renk, a in ((14, 10, (0, 0, 0), alfa * 0.30), (0, 0, (1, 1, 1), alfa)):   # önce gölge
@@ -483,7 +512,7 @@ class Dunya(Sahne):
         x = min(max(x, 0.1 * self.w), 0.9 * self.w)
         y = min(max(y, 0.15 * self.h), 0.75 * self.h)
         giris = z.yumusak(min(1.0, t / 0.6))
-        fx.spot(ctx, self.w, self.h, x, y, 260 * u, 0.38 * giris)
+        fx.spot(ctx, self.w, self.h, x, y, 260 * u, 0.24 * giris)
         ctx.save()   # dönen ışık huzmeleri
         ctx.translate(x, y)
         ctx.rotate(t * 0.35)
