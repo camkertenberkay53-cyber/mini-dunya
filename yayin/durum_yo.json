@@ -81,19 +81,19 @@
    "kanca": "harita",
    "kapanis": "sen"
   },
-  "deneme": 2,
+  "deneme": 3,
   "durum": "hata",
   "gercek_konu": "gundem",
-  "guncelleme": "2026-12-07T15:12:44+00:00",
+  "guncelleme": "2026-12-07T15:23:16+00:00",
   "gundem": null,
-  "kanca": "Bu küresel ticaret rotası neden bin yıldır orduların hedefinde?",
+  "kanca": "Haritadaki bu kadim ticaret rotaları neden binlerce yıldır bitmeyen çatışmalarla çizildi?",
   "kimlik": "s-2026-12-08-gundem",
   "maliyet": {
-   "tl": 1.5,
-   "usd": 0.0301
+   "tl": 2.54,
+   "usd": 0.0507
   },
   "neden": "yükleme: HTTP 400: {\n  \"error\": {\n    \"code\": 400,\n    \"message\": \"The user has exceeded the number of videos they may upload.\",\n    \"errors\": [\n      {\n        \"message\": \"The user has exceeded the number of videos they may upload.\",\n        \"domain\": \"youtube.video\",\n        \"reason\": \"uploadLimitExceeded\"",
-  "sure_sn": 36.29,
+  "sure_sn": 58.08,
   "tarz": "dunya",
   "video": "s-2026-12-08-gundem.mp4"
  }
