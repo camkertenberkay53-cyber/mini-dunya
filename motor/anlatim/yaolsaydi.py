@@ -134,6 +134,39 @@ def _okyanus_canlandir(k: Image.Image) -> Image.Image:
     return Image.fromarray(np.clip(a, 0, 255).astype(np.uint8), "RGB")
 
 
+def _ort(a, b) -> float:
+    return max(0.0, min(a[2], b[2]) - max(a[0], b[0])) * max(0.0, min(a[3], b[3]) - max(a[1], b[1]))
+
+
+@lru_cache(maxsize=256)
+def _ad_yazisi(metin: str, boy: int) -> cairo.ImageSurface:
+    return z.yazi(metin, boy, "kalin", (1, 1, 1), kontur=max(2, boy // 8), kontur_renk=(0.05, 0.08, 0.15),
+                  golge=max(2, boy // 8), harf_araligi=max(1, boy // 10))
+
+
+@lru_cache(maxsize=512)
+def _mini_kure(lon: float, lat: float, n: int) -> cairo.ImageSurface:
+    """Küçük ortografik Dünya küresi (düşük çözünürlüklü doku yeter; önbellekli)."""
+    import numpy as np
+    doku = _doku()
+    kucuk = doku.resize((2048, 1024)) if doku.width > 2048 else doku
+    a = np.asarray(kucuk)
+    H, W = a.shape[:2]
+    yy, xx = np.mgrid[0:n, 0:n]
+    uu, vv = (xx + 0.5) / n * 2 - 1, 1 - (yy + 0.5) / n * 2
+    rho = np.sqrt(uu * uu + vv * vv)
+    ic = rho <= 1
+    zz = np.sqrt(np.clip(1 - rho * rho, 0, 1))
+    l0, f0 = math.radians(lon), math.radians(lat)
+    la = np.arcsin(np.clip(vv * math.cos(f0) + zz * math.sin(f0), -1, 1))
+    lo = l0 + np.arctan2(uu, zz * math.cos(f0) - vv * math.sin(f0))
+    px = ((np.degrees(lo) + 180) % 360 / 360 * W).astype(int) % W
+    py = np.clip(((90 - np.degrees(la)) / 180 * H).astype(int), 0, H - 1)
+    rgb = a[py, px].astype(float) * np.clip(0.55 + 0.6 * zz, 0, 1.15)[..., None]
+    rgba = np.dstack([np.clip(rgb * 1.2 + 10, 0, 255), np.where(ic, 255, 0)]).astype(np.uint8)
+    return z.pil_yuzey(Image.fromarray(rgba, "RGBA"))
+
+
 def uydu_kesiti(sinir: tuple, en_cok_px: int) -> tuple[cairo.ImageSurface, tuple]:
     """(lon0, lat0, lon1, lat1) bölgesinin uydu kesiti (renk/kontrast canlandırılmış) + gerçek sınır."""
     from PIL import ImageEnhance
@@ -492,6 +525,89 @@ class Dunya(Sahne):
                 ctx.mask(desen)
                 ctx.restore()
 
+    def _harita_katmani(self, ctx, iz, t):
+        """Faz-103: uydu fotoğrafı 'harita' gibi görünsün — enlem/boylam ağı, bütün ülke sınırları (ince, parlayan)
+        ve görünen büyük ülkelerin adları (çakışmasız, yumuşak giriş)."""
+        u = self.u
+        lon0, lat0, lon1, lat1 = iz.sinir(0.05)
+        adim = 10 if (lon1 - lon0) < 60 else (20 if (lon1 - lon0) < 140 else 30)
+        ctx.save()   # enlem/boylam ağı
+        ctx.set_source_rgba(1, 1, 1, 0.10)
+        ctx.set_line_width(1.2 * u)
+        ctx.set_dash([6 * u, 6 * u], -t * 12 * u)
+        for lo in range(int(lon0 // adim) * adim, int(lon1) + adim, adim):
+            ctx.move_to(*iz.p(lo, max(-85, lat0)))
+            ctx.line_to(*iz.p(lo, min(85, lat1)))
+        for la in range(int(lat0 // adim) * adim, int(lat1) + adim, adim):
+            if -85 < la < 85:
+                ctx.move_to(*iz.p(lon0, la))
+                ctx.line_to(*iz.p(lon1, la))
+        ctx.stroke()
+        ctx.restore()
+        from shapely.geometry import box
+        gorus = box(lon0, max(-89, lat0), lon1, min(89, lat1))
+        gorunen = [(iso, d) for iso, d in ulke_verisi().items() if d["geo"].intersects(gorus)]
+        ctx.save()   # sınırlar
+        for _, d in gorunen:
+            self._geo_yol(ctx, iz, d["geo"])
+        ctx.set_source_rgba(1, 1, 1, 0.42)
+        ctx.set_line_width(1.6 * u)
+        ctx.set_line_join(cairo.LINE_JOIN_ROUND)
+        ctx.stroke()
+        ctx.restore()
+        a = z.yumusak(min(1.0, t / 0.8))
+        secili = {d["iso"] for d in self.ulkeler} if self.ulkeler else set()
+        adlar = []
+        for iso, d in sorted(gorunen, key=lambda x: -x[1]["geo"].area):
+            if iso in secili:
+                continue
+            c = d["geo"].representative_point()
+            x, y = iz.p(c.x, c.y)
+            if not (0.06 * self.w < x < 0.94 * self.w and 0.12 * self.h < y < 0.72 * self.h):
+                continue
+            mb = d["geo"].bounds
+            if abs(iz.p(mb[2], 0)[0] - iz.p(mb[0], 0)[0]) < 140 * u:   # ekranda küçük ülkeye ad yazılmaz
+                continue
+            ys = _ad_yazisi(z.buyuk(str(d["ad"])), int(24 * u))
+            kut = (x - ys.get_width() / 2, y - ys.get_height() / 2, x + ys.get_width() / 2, y + ys.get_height() / 2)
+            if any(_ort(kut, o) > 0 for o in adlar + self._dolu):
+                continue
+            adlar.append(kut)
+            z.yuzey_ciz(ctx, ys, x, y, 0.85 * a)
+            if len(adlar) >= 7:
+                break
+
+    def _konum_kuresi(self, ctx, t):
+        """Faz-103: köşede dönen küçük Dünya küresi — sahnenin dünyadaki yerini kırmızı nabızla gösterir."""
+        u = self.u
+        r = 62 * u
+        x, y = self.w - r - 22 * u, self.h * 0.13 + r
+        lon, lat = self.k_bas["merkez"]
+        kl, kf = float(round(lon) - 20 + round(t * 4)), float(max(-60, min(60, round(lat / 5) * 5)))   # yavaş döner
+        kure = _mini_kure(kl, kf, int(2 * r))
+        a = z.yumusak(min(1.0, t / 0.5))
+        fx.parilti(ctx, x, y, r * 1.6, (0.4, 0.7, 1.0), 0.35 * a)
+        z.yuzey_ciz(ctx, kure, x, y, a)
+        ctx.arc(x, y, r, 0, 2 * math.pi)
+        ctx.set_source_rgba(1, 1, 1, 0.9 * a)
+        ctx.set_line_width(3 * u)
+        ctx.stroke()
+        # nabız: sahnenin konumu ortografik izdüşümle kürede
+        l0, f0 = math.radians(kl), math.radians(kf)
+        la, lo = math.radians(lat), math.radians(lon)
+        cosc = math.sin(f0) * math.sin(la) + math.cos(f0) * math.cos(la) * math.cos(lo - l0)
+        if cosc > 0:
+            px = x + r * math.cos(la) * math.sin(lo - l0)
+            py = y - r * (math.cos(f0) * math.sin(la) - math.sin(f0) * math.cos(la) * math.cos(lo - l0))
+            f = (t * 1.2) % 1.0
+            ctx.arc(px, py, (4 + 16 * f) * u, 0, 2 * math.pi)
+            ctx.set_source_rgba(1, 0.2, 0.2, (1 - f) * a)
+            ctx.set_line_width(2.5 * u)
+            ctx.stroke()
+            ctx.arc(px, py, 5 * u, 0, 2 * math.pi)
+            ctx.set_source_rgba(1, 0.25, 0.25, a)
+            ctx.fill()
+
     def _odak(self, iz):
         """Sahnenin odak noktası (ekran): ilk işaret → ilk top → ilk rozet → ilk ülke → kamera merkezi (işaret sabit
         durur; top/rozet çakışma önleyiciyle kayabilir)."""
@@ -820,7 +936,9 @@ class Dunya(Sahne):
         u = self.u
         iz = self._iz(t)
         w_, h_ = self.w, self.h   # sabit alanlar: üst çip/başlık/sıra, altyazı bandı
-        self._dolu = [(0, 0, w_, h_ * 0.09), (w_ * 0.05, h_ * 0.74, w_ * 0.95, h_ * 0.84)]
+        r_k = 62 * u   # Faz-103: sağ üstteki konum küresi de sabit alan (etiketler üstüne binmesin)
+        self._dolu = [(0, 0, w_, h_ * 0.09), (w_ * 0.05, h_ * 0.74, w_ * 0.95, h_ * 0.84),
+                      (w_ - 2 * r_k - 22 * u, h_ * 0.13, w_ - 22 * u, h_ * 0.13 + 2 * r_k)]
         if self.sira:
             self._dolu.append((w_ * 0.1, h_ * 0.22, w_ * 0.9, h_ * 0.30 + 230 * u))
         sars = 0.0
@@ -830,6 +948,7 @@ class Dunya(Sahne):
         if sars:
             ctx.translate(math.sin(t * 90) * sars, math.cos(t * 77) * sars)
         self._zemin_ciz(ctx, iz)
+        self._harita_katmani(ctx, iz, t)
         self._bulut_ciz(ctx, iz, t)
         self._odak_isigi(ctx, iz, t)
         for d in self.ulkeler:
@@ -904,6 +1023,7 @@ class Dunya(Sahne):
                 ww, hh = self._hap_boyut(str(rz.get("deger", "")), rz.get("ikon"), 38)
                 x, y = self._yerlestir(x, y, ww, hh)
             self._hap(ctx, x, y, str(rz.get("deger", "")), rz.get("ikon"), _renk(rz.get("renk"), SARI), 38, a)
+        self._konum_kuresi(ctx, t)
         self._pirilti(ctx, t)
         fx.isik_supurme(ctx, self.w, self.h, u, t, periyot=3.2, alfa=0.22)
         ctx.set_source_surface(z.vinyet(self.w, self.h, 0.45), 0, 0)
@@ -915,7 +1035,7 @@ class Dunya(Sahne):
     def _cakisma_denetle(self, t):
         """Faz-99: canlı yazı-çakışma denetimi — yerleştirilen kutular küçüğünün %15'inden fazla örtüşürse kaydedilir
         (uretim rapora 'yazi_cakismasi' olarak yazar; haftalık denetimde izlenir)."""
-        sabit = 3 if self.sira else 2
+        sabit = 4 if self.sira else 3
         d = self._dolu
         for i in range(sabit, len(d)):
             for j in range(i):

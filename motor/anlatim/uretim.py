@@ -1076,8 +1076,13 @@ def kapak(sen: dict, w: int, h: int, yol: Path) -> None:
 
 # ====================================================================== ana akış
 
+DUNYA_UZUN = {"kelime": (1250, 1550), "hedef_sn": (570, 760)}   # Faz-103: Bilgi Topu TV belgeseli 10-12 dk (~25 TL)
+
+
 def uret(konu: str, bicim: str, kimlik: str, is_kok: Path, cikti: Path, g=None, havuz_fn=None, olc_fn=None) -> dict:
     import otonom_uret as ou
+    if tarz() == "dunya":
+        BICIM["uzun"] = dict(BICIM["uzun"], **DUNYA_UZUN)
     from motor.anlatim import cografya as cg, video
     from motor.uretim import seslendirme
     b = BICIM[bicim]
@@ -1167,6 +1172,11 @@ def uret(konu: str, bicim: str, kimlik: str, is_kok: Path, cikti: Path, g=None, 
     rapor["ses_motoru"] = sorted(motorlar)
     if tarz() == "harita":   # Faz-89: onarımdan sonra kalan harita dışı sahne haritaya çevrilir (resim üretilmez)
         rapor["notlar"] += harita_yalniz_duzelt(sen)
+    if tarz() == "dunya":   # Faz-103: karma — çizimli haritada madalyon (resim) yok; dunya/harita dışı tür kalmasın
+        for s_ in sen["sahneler"]:
+            if s_.get("tur") == "harita":
+                s_.pop("madalyonlar", None)
+        sen["sahneler"] = [s_ for s_ in sen["sahneler"] if s_.get("tur") in ("dunya", "harita")] or sen["sahneler"]
     planli_resim = sum(1 for s in sen["sahneler"] if s.get("tur") in GORSEL_TURLERI)
     if not gorselsiz():   # Faz-89/96: harita ve dünya biçimlerinde resim yok (maliyet: senaryo + ses)
         rapor["notlar"] += gorselleri_uret(sen, konu, is_, b["ai_gorsel"], ekonomik=EKONOMIK_MODEL[bicim])
