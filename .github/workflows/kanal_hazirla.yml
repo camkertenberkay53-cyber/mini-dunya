@@ -34,6 +34,11 @@ jobs:
       - uses: actions/setup-python@v5
         with: {python-version: "3.13"}
       - run: pip install pyyaml
+      - name: Uydu dokusu repo'dan (Faz-102)
+        if: ${{ inputs.kanal == 'yo' }}
+        run: |
+          mkdir -p /tmp/motor_onbellek/yaolsaydi
+          git fetch -q --depth 1 origin uydu-doku 2>/dev/null && git show origin/uydu-doku:bluemarble_21600.jpg > /tmp/motor_onbellek/yaolsaydi/bluemarble_21600.jpg || echo "uydu-doku dalı yok"
       - name: Dünya kanalı görselleri (kanal=yo; NASA 21600 px dokusuyla yeniden çizilir)
         if: ${{ inputs.kanal == 'yo' }}
         run: |

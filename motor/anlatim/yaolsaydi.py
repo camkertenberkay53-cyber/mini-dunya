@@ -63,6 +63,8 @@ def _indir(url: str, yol: Path, deneme: int = 3) -> Path | None:
                     f.write(b)
             if beklenen and os.path.getsize(str(yol) + ".tmp") < beklenen:
                 raise OSError("yarım indirme")
+            with Image.open(str(yol) + ".tmp") as dene:   # Faz-102: HTML/engelleme sayfası resim diye kaydedilmesin
+                dene.verify()
             os.replace(str(yol) + ".tmp", yol)
             return yol
         except Exception:   # noqa: BLE001
