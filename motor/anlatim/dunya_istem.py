@@ -68,7 +68,9 @@ KURALLAR:
 - Yalnız aşağıdaki araştırma kartlarındaki bilgileri kullan. Sayı, yıl, ad ya da iddia içeren HER cümle "kartlar"
   alanında ilgili kart kimliklerini taşımalı. Uydurma rakam YOK. [tartismali] kartlarda 'tahminen', 'kaynaklara göre'.
 - Dil sade, samimi, merak uyandırıcı Türkçe; izleyiciye 'sen' diye seslen. Sayıları RAKAMLA yaz (1.471, -71,2 °C).
-- Güncel siyasi tartışma, bugünkü ülkeler arasında savaş senaryosu, din/etnik kışkırtma, felaket kurbanlarıyla alay YOK.
+- Güncel siyasi tartışma, bugünkü ülkeler arasında savaş/kazanan tahmini, din/etnik kışkırtma, felaket kurbanlarıyla alay YOK.
+  Tarihî/sınır konularında (Hatay, Kıbrıs, Louisiana…) yalnız kartlardaki olgular, taraf tutmadan; askerî güç konusunda
+  yalnız kartlardaki sayılar karşılaştırılır, "kim kazanır" denmez.
   Tarihî savaşlarda bile nefret sembolü (gamalı haç vb.) yok; countryball'lar bugünkü bayraklarla.
 - Konum [boylam, enlem] doğru olsun (Oymyakon [143.2, 63.46]); ISO kodları doğru olsun.
 {KILAVUZ}
@@ -77,7 +79,7 @@ ARAŞTIRMA KARTLARI:
 {kartlar}
 
 YANIT: yalnız JSON:
-{{"baslik": "video başlığı (Türkçe, en çok 70 karakter, merak uyandıran, abartısız)",
+{{"baslik": "video başlığı (Türkçe, en çok 70 karakter; kanalın en çok izlenen başlık kalıbı: şaşırtıcı gerçek ya da soru + 1-2 emoji, örn. «Haritalar Türkiye'yi Küçük Gösteriyor! 🤯 Gerçek Boyutu», «Hatay Neden 1939'da Türkiye'ye Katıldı? 🇹🇷»; Türkiye bağlantısı varsa öne çıkar; iddia kartlarla doğru olmalı, yalan vaat yok)",
   "aciklama": "2-3 cümlelik YouTube açıklaması",
   "sahneler": [{{"tur": "dunya", "etiket": "…", "baslik": "…", "ulkeler": [...], "toplar": [...],
                  "anlatim": [{{"metin": "…", "kartlar": ["C3"]}}]}}]}}"""

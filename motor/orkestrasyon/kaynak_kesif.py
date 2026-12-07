@@ -90,6 +90,31 @@ class KaynakKesifSaglayici(ABC):
         """Kaynak listesi: {id, url, baslik, yayinci, tur, oncelik, dil?, metin?, aday?: bool}"""
 
 
+_SORU_SOZ = {"ne", "neden", "nasıl", "hangi", "hangisi", "kim", "kimdi", "mi", "mı", "mu", "mü", "olur", "olsa",
+             "olsaydı", "aslında", "gerçekten", "sence", "bul", "bakalım", "kadar", "sürerdi", "why", "how", "what",
+             "which", "who", "if", "would", "really", "ve", "ile", "bu", "şu", "da", "de", "en", "the", "is", "of"}
+
+
+def arama_adaylari(konu: str) -> list[str]:
+    """Wikipedia araması için sırayla denenecek sorgular: özgün başlık → emoji/soru eki ayıklanmış hâli → ilk cümle →
+    özel adlar (büyük harfle başlayan, cümle başı hariç). Tekrarsız, en çok 6."""
+    temiz = re.sub(r"[^\w\s'’-]", " ", konu, flags=re.U)
+    kelimeler = [k for k in temiz.split() if k.lower().strip("'’") not in _SORU_SOZ]
+    ilk = re.split(r"[?!.:]", konu)[0]
+    ozel = [k.split("'")[0].split("’")[0] for i, k in enumerate(temiz.split())
+            if k[:1].isupper() and (i > 0 or len(temiz.split()) == 1) and not k.isupper()]
+    sozler = temiz.split()
+    if sum(k[:1].isupper() for k in sozler) > 0.6 * max(1, len(sozler)):   # Başlık Biçimi: büyük harf özel ad demek değil
+        ozel = []
+    aday = [konu, " ".join(kelimeler), ilk.strip(), " ".join(ozel[:3])] + ozel[:3]
+    out = []
+    for q in aday:
+        q = re.sub(r"\s+", " ", q).strip()
+        if len(q) >= 3 and q not in out:
+            out.append(q)
+    return out[:6]
+
+
 class WikipediaKesif(KaynakKesifSaglayici):
     ad = "wikipedia"
 
@@ -111,9 +136,14 @@ class WikipediaKesif(KaynakKesifSaglayici):
         return self._json(f"https://{dil}.wikipedia.org/w/api.php?" + urllib.parse.urlencode(p))
 
     def _ara(self, dil: str, konu: str) -> str | None:
-        d = self._api(dil, action="query", list="search", srsearch=konu, srlimit=1)
-        s = d.get("query", {}).get("search", [])
-        return s[0]["title"] if s else None
+        for q in arama_adaylari(konu):   # Faz-97: soru biçimli başlıkta ("… hangisi? Tokyo mu Jakarta mı?") sadeleştir
+            d = self._api(dil, action="query", list="search", srsearch=q, srlimit=1)
+            s = d.get("query", {}).get("search", [])
+            if s:
+                if q != konu:
+                    self.log.append(f"{dil}: '{q}' ile bulundu")
+                return s[0]["title"]
+        return None
 
     def _madde(self, dil: str, baslik: str) -> dict | None:
         d = self._api(dil, action="query", prop="extracts|info|extlinks|langlinks|coordinates", titles=baslik, redirects=1,

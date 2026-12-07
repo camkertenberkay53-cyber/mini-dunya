@@ -7,14 +7,16 @@ haftalik_tema:
   shorts:
     1: dunyanin_en
     2: ya_olsaydi
-    3: siralama
+    3: turkiye_merak
     4: karsilastir
     5: doga
-    6: bilim
-    7: sehirler_ulkeler
+    6: harita_tarihi
+    7: siralama
 oynatma_listesi:
   dunyanin_en: Dünyanın En…
   ya_olsaydi: Ya Olsaydı?
+  turkiye_merak: Türkiye Hakkında Bilmediklerin
+  harita_tarihi: Haritada Tarih
   siralama: En'ler Sıralaması
   karsilastir: Gerçek Boyutlar
   doga: Hayvanlar ve Bitkiler
@@ -53,6 +55,46 @@ shorts:
   - Dünyanın en uzun tren yolu Trans-Sibirya
   - Dünyanın en büyük volkanı Mauna Loa
   - Dünyanın en büyük mağarası Son Doong
+  turkiye_merak:
+  - Türkiye'nin en yaygın isimleri aslında hangi dilden geliyor
+  - Haritalar Türkiye'yi küçük gösteriyor, gerçek boyutu Londra'dan Varşova'ya
+  - Türk sandığın markalardan hangileri hâlâ Türk
+  - Nahçıvan'ı Azerbaycan'a bağlayan 42 kilometrelik Zengezur yolu neden kapalı
+  - Türkiye'nin en doğusu ile en batısı arasında güneş kaç dakika farkla doğar
+  - Türkiye'nin kaç ülkeyle kara sınırı var ve en uzun sınırı hangisi
+  - Türkiye'nin en yüksek ve en alçak noktası
+  - Türkiye'de en çok konuşulan ikinci dil hangisi
+  - Türkiye'nin en kalabalık 5 ili haritada
+  - Türkiye'nin en soğuk yeri neresi
+  - İstanbul'un nüfusu hangi ülkelerden fazla
+  - Türkiye'nin en uzun nehri Kızılırmak neden denize Türkiye'de dökülüyor
+  - Türkiye'nin en büyük gölü Van Gölü neden tuzlu
+  - Türkiye'de kaç tane UNESCO Dünya Mirası var
+  - Türkiye üç kıtaya mı yayılıyor iki kıtaya mı
+  - Türkiye'nin en küçük ili hangisi
+  - Türkiye, Yunanistan ve İsrail'in askeri gücü haritada karşılaştırma
+  - Türkiye'nin komşularıyla nüfus karşılaştırması
+  - Karadeniz neden Türkiye'nin en yağışlı bölgesi
+  - Türkiye'nin dünyada ilk sırada olduğu ürünler
+  harita_tarihi:
+  - Hatay neden 1939'da Türkiye'ye katıldı
+  - Kıbrıs neden ikiye bölündü
+  - Rus İmparatorluğu haritada nasıl bu kadar büyüdü
+  - Napolyon Louisiana'yı neden ABD'ye sattı
+  - Osmanlı'da İstanbul'dan Mekke'ye hac yolu ne kadar sürerdi
+  - Alaska neden Rusya'dan ABD'ye satıldı
+  - Musul neden Türkiye'nin sınırları dışında kaldı
+  - Panama Kanalı açılmadan gemiler hangi yoldan giderdi
+  - Berlin Duvarı haritada nereden geçiyordu
+  - Hindistan ve Pakistan 1947'de nasıl ayrıldı
+  - Afrika'nın sınırları neden cetvelle çizilmiş gibi
+  - Osmanlı'nın en geniş sınırları haritada
+  - Sovyetler Birliği dağılınca kaç ülke doğdu
+  - İpek Yolu haritada nereden geçiyordu
+  - Vatikan neden ayrı bir ülke
+  - Kaliningrad neden Rusya'dan ayrı bir parça
+  - Mısır'ın sınırları neden düz çizgi
+  - Hong Kong neden 99 yıllığına İngiltere'ye verildi
   ya_olsaydi:
   - Türkler ile İngilizler yer değiştirseydi ne olurdu
   - Dünya dönmeyi bıraksaydı ne olurdu

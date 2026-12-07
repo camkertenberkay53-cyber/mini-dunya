@@ -116,3 +116,11 @@ def test_kamera_ogeleri_gostermiyorsa_otomatik_kadraj():
             "toplar": [{"iso": "TR", "konum": [33, 39]}], "ulkeler": [{"iso": "TR"}]}
     s = yo.Dunya(spec, 270, 480, 3.0)
     assert 25 < s.k_bas["merkez"][0] < 45
+
+
+def test_soru_bicimli_konu_icin_arama_adaylari():
+    from motor.orkestrasyon.kaynak_kesif import arama_adaylari
+    a = arama_adaylari("Dünyanın en kalabalık şehri hangisi? Tokyo mu Jakarta mı?")
+    assert a[0].endswith("mı?") and "Tokyo" in a and "Jakarta" in a
+    assert arama_adaylari("Oymyakon") == ["Oymyakon"]
+    assert "Neden" not in arama_adaylari("Hatay Neden 1939'da Türkiye'ye Katıldı?")
