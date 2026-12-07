@@ -1,0 +1,48 @@
+# Faz-102 — yüksek çözünürlüklü uydu dokusunu (NASA Blue Marble, kamu malı) BİR KEZ indirip repo'nun 'uydu-doku'
+# dalına koyar. Üretim koşuları dokuyu dış sunucudan değil bu daldan alır (NASA/yedek sunucular runner'dan
+# güvenilmez: zaman aşımı ya da resim yerine HTML dönüyordu → bulanık ya da başarısız video).
+name: Uydu dokusu hazırla
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  doku:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    steps:
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.13"}
+      - run: pip install --quiet pillow
+      - name: İndir ve doğrula
+        run: |
+          set -u
+          mkdir -p d && cd d
+          ok=""
+          for url in \
+            "https://eoimages.gsfc.nasa.gov/images/imagerecords/74000/74218/world.200412.3x21600x10800.jpg" \
+            "https://eoimages.gsfc.nasa.gov/images/imagerecords/73000/73909/world.topo.bathy.200412.3x21600x10800.jpg" \
+            "https://assets.science.nasa.gov/content/dam/science/esd/eo/images/imagerecords/74000/74218/world.200412.3x21600x10800.jpg" \
+            "https://www.solarsystemscope.com/textures/download/8k_earth_daymap.jpg"; do
+            for i in 1 2 3; do
+              curl -fL --retry 3 --retry-delay 10 --max-time 1200 -A "Mozilla/5.0" -o doku.jpg "$url" || continue
+              if python3 -c "from PIL import Image; Image.MAX_IMAGE_PIXELS=None; im=Image.open('doku.jpg'); im.load(); assert im.width>=8000, im.width; print('genislik', im.width)"; then
+                ok="$url"; break 2
+              fi
+            done
+          done
+          test -n "$ok" || { echo "hiçbir kaynaktan geçerli doku alınamadı"; exit 1; }
+          echo "kaynak: $ok"
+          echo "$ok" > KAYNAK.txt
+          mv doku.jpg bluemarble_21600.jpg
+      - name: uydu-doku dalına yaz
+        run: |
+          cd d
+          git init -q -b uydu-doku
+          git config user.name "github-actions[bot]"
+          git config user.email "41898299+github-actions[bot]@users.noreply.github.com"
+          git add bluemarble_21600.jpg KAYNAK.txt
+          git commit -qm "uydu dokusu: $(cat KAYNAK.txt)"
+          git push -q --force "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" uydu-doku

@@ -98,6 +98,16 @@ jobs:
         with:
           path: /tmp/motor_onbellek/yaolsaydi
           key: yaolsaydi-bluemarble-v2   # Faz-101: v1 önbelleğinde yalnız 2048 px yedek kalmıştı
+      - name: Uydu dokusu repo'dan (Faz-102; dış sunucular güvenilmez)
+        if: ${{ inputs.tarz == 'dunya' }}
+        run: |
+          mkdir -p /tmp/motor_onbellek/yaolsaydi
+          if git fetch -q --depth 1 origin uydu-doku 2>/dev/null; then
+            git show origin/uydu-doku:bluemarble_21600.jpg > /tmp/motor_onbellek/yaolsaydi/bluemarble_21600.jpg
+            echo "doku: $(git show origin/uydu-doku:KAYNAK.txt)"; ls -la /tmp/motor_onbellek/yaolsaydi/
+          else
+            echo "uydu-doku dalı yok — dış kaynaktan indirilecek"
+          fi
       - name: Yayın durumu (gündem konusu tekrar etmesin)
         if: ${{ inputs.kanal == 'yo' }}
         run: |
