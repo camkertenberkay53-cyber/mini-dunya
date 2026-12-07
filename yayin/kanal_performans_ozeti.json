@@ -17,8 +17,8 @@
    "konu": null,
    "mod": null,
    "kanca": "Koca bir krallık tek bir günde haritadan silinebilir mi?",
-   "izlenme": 850,
-   "begeni": 8,
+   "izlenme": 1135,
+   "begeni": 9,
    "ort_izlenme_yuzde": null
   },
   {
@@ -26,8 +26,8 @@
    "konu": null,
    "mod": null,
    "kanca": "İmparatorluğun bütçesini ayakta tutan Mısır hazinesinin nasıl elden çıktığını biliyor musunuz?",
-   "izlenme": 669,
-   "begeni": 13,
+   "izlenme": 786,
+   "begeni": 15,
    "ort_izlenme_yuzde": null
   },
   {
@@ -35,8 +35,8 @@
    "konu": null,
    "mod": null,
    "kanca": "1513 yılında çizilen bu deri parçası dünyayı nasıl bu kadar doğru gösterebildi?",
-   "izlenme": 300,
-   "begeni": 4,
+   "izlenme": 528,
+   "begeni": 8,
    "ort_izlenme_yuzde": null
   },
   {
@@ -63,6 +63,15 @@
    "mod": null,
    "kanca": "Sadece 500 hanelik küçük bir boy, Avrasya bozkırlarının kaderini nasıl baştan yazdı?",
    "izlenme": 1,
+   "begeni": 0,
+   "ort_izlenme_yuzde": null
+  },
+  {
+   "video_id": "-JNgIDiLF0M",
+   "konu": null,
+   "mod": null,
+   "kanca": "19 yaşındaki genç bir sultanın tüm dünyayı karşısına alması büyük bir delilik miydi?",
+   "izlenme": 0,
    "begeni": 0,
    "ort_izlenme_yuzde": null
   }
