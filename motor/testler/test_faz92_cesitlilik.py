@@ -77,3 +77,22 @@ def test_kanal_kimligi_ayardan_okunur(monkeypatch):
     assert yt._kanal_ayari("kanal_id") == "UCip2ub9dulOE3YeaAgv5R7A"
     monkeypatch.delenv("KANAL_AYAR")
     assert yt._kanal_ayari("kanal_id") == "UChCI1r2ZJBX3qrhxX0DfOqA"
+
+
+def test_faz95_ingilizce_ses_istemi_ve_turkce_cumle_kapisi(monkeypatch):
+    from motor.uretim import seslendirme as sl
+    monkeypatch.setenv("ANLATIM_DIL", "en")
+    assert "ENGLISH" in sl._tts_istemi("u", "Hello") and "Türkçe" not in sl._tts_istemi("u", "Hello")
+    assert "English" in sl._gemini_ses("anlatici", {"voices": {}})[1]
+    monkeypatch.setenv("ANLATIM_DIL", "tr")
+    assert "Türkçe" in sl._tts_istemi("u", "Merhaba")
+    assert u.TURKCE.search("Persler ve Yunanlar karşılaştı") and u.TURKCE.search("Spartalılar geçidi tuttu")
+    assert not u.TURKCE.search("In 480 BC Xerxes invaded Greece near İzmir and the Hellespont.")
+
+
+def test_faz95_harita_az_hareketli_ve_ust_uste_kurali(monkeypatch):
+    monkeypatch.setenv("ANLATIM_TARZ", "harita")
+    c = [{"metin": "a", "kartlar": []}] * 3
+    sen = {"sahneler": [{"tur": "harita", "kanca_yazi": "x", "sayac": {"deger": "1"}, "anlatim": c}] * 5}
+    h = u.senaryo_denetle(sen, ARA, "shorts")
+    assert any("az hareketli" in x for x in h) and not any("üst üste" in x for x in h)

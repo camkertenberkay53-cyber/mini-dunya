@@ -67,6 +67,11 @@ def tarz() -> str:
     return (os.environ.get("ANLATIM_TARZ") or "karma").lower()
 
 
+def dil() -> str:
+    from motor.anlatim.cizim import dil as _d
+    return _d()
+
+
 def dil_yonergesi() -> str:
     from motor.anlatim.cizim import dil
     if dil() != "en":
@@ -321,13 +326,18 @@ def senaryo_denetle(sen: dict, ara: dict, bicim: str, bolum_mu: bool = False, he
         tur = s.get("tur")
         if tur not in SAHNE_TURLERI:
             h.append(f"sahne {i}: tür '{tur}' geçersiz")
-        if tur == "harita" and not any(s.get(k) for k in ("rotalar", "isaretler", "madalyonlar", "serpistir", "sayac",
-                                                          "savas", "kusatma", "buyume")):
+        hareketli = sum(1 for k in ("rotalar", "isaretler", "madalyonlar", "serpistir", "sayac", "savas", "kusatma",
+                                    "buyume", "ticaret", "alan_goster") if s.get(k))
+        if tur == "harita" and hareketli == 0:
             h.append(f"sahne {i}: harita boş/durgun — en az bir hareketli öğe ekle (rota/ok, işaret, madalyon, sayaç)")
+        elif tur == "harita" and hareketli < 2 and len(s.get("anlatim") or []) >= 3:
+            # Faz-95: uzun harita sahnesi tek öğeyle 'resim gibi' kalıyordu — her cümleye bir hareket düşsün
+            h.append(f"sahne {i}: harita az hareketli — {len(s.get('anlatim') or [])} cümleye en az iki farklı hareketli "
+                     "öğe (rota/ok, savaş, sayaç, işaret, büyüme...) koy; her cümle haritada bir şey oynatsın")
         if tur == "kanca" and i > 1:
             h.append(f"sahne {i}: 'kanca' yalnız ilk sahne olabilir")
         ust_uste = ust_uste + 1 if tur == onceki else 1
-        if ust_uste > 3:
+        if ust_uste > 3 and tarz() != "harita":   # Faz-95: yalnız harita formatında bütün sahneler zaten harita
             h.append(f"sahne {i}: aynı tür ({tur}) üst üste 3'ten fazla")
         onceki = tur
         an = s.get("anlatim")
@@ -344,6 +354,8 @@ def senaryo_denetle(sen: dict, ara: dict, bicim: str, bolum_mu: bool = False, he
             bilinmeyen = [k for k in kk if k not in kimlikler]
             if bilinmeyen:
                 h.append(f"sahne {i}: bilinmeyen kart {bilinmeyen}")
+            if dil() == "en" and TURKCE.search(m):   # Faz-95: İngilizce kanalda Türkçe cümle yayınlanmaz
+                h.append(f"sahne {i}: cümle İngilizce değil, İngilizce yaz: '{m[:60]}'")
             if YAZIYLA_YIL.search(m):
                 h.append(f"sahne {i}: yıl/sayı yazıyla yazılmış, rakam kullan: '{m[:60]}'")
             if SAYI.search(m) and not kk:
@@ -469,7 +481,9 @@ def _sahneli_senaryo(g, konu, ara, bicim, bolum=None, ozetler=None) -> dict:
     if h:   # bir onarım turu
         log(f"senaryo kapısı ({len(h)}): {'; '.join(h[:4])} → onarım")
         sen2 = _gemini_json(g, istem + "\n\nÖNCEKİ YANITIN SORUNLARI (hepsini düzelt, aynı JSON biçimi):\n- "
-                            + "\n- ".join(h[:15]) + "\n\nÖNCEKİ YANIT:\n" + json.dumps(sen, ensure_ascii=False)[:12000],
+                            + "\n- ".join(h[:15]) + "\n\nÖNCEKİ YANIT:\n" + json.dumps(sen, ensure_ascii=False)[:12000]
+                            + ("\n\nIMPORTANT: every narration sentence ('metin') and every on-screen label must be in "
+                               "ENGLISH." if dil() == "en" else ""),
                             "anlatim_onarim", {"bolum": (bolum or {}).get("no")})
         h2 = senaryo_denetle(sen2, ara, bicim, bolum_mu=bolum is not None, hedef_kelime=(bolum or {}).get("kelime"))
         if len(h2) > len(h):
@@ -479,9 +493,27 @@ def _sahneli_senaryo(g, konu, ara, bicim, bolum=None, ozetler=None) -> dict:
                   or "yazıyla" in x]
         if kritik:   # kaynaksız iddia içeren cümleler çıkarılır (uydurma yayınlanmaz)
             sen = _kaynaksizlari_at(sen, ara)
+        if dil() == "en":   # Faz-95: onarımdan sonra hâlâ Türkçe kalan cümle çıkarılır (yanlış dilde ses yayınlanmaz)
+            for s_ in sen.get("sahneler") or []:
+                s_["anlatim"] = [c for c in s_.get("anlatim") or [] if not TURKCE.search(str(c.get("metin") or ""))]
+            sen["sahneler"] = [s_ for s_ in sen.get("sahneler") or [] if s_.get("anlatim")]
         if senaryo_denetle(sen, ara, bicim, bolum_mu=bolum is not None) and not sen.get("sahneler"):
             raise AnlatimHatasi("senaryo", "; ".join(h2[:5]))
     return sen
+
+
+_TR_KELIME = re.compile(r"\b(?:[Vv]e|[Bb]ir|[Ii]le|için|olarak|daha|ama|çok|[Bb]u|şu|sonra|kadar|gibi|değil)\b")
+_TR_HARF = re.compile(r"[ğışĞŞ]")
+
+
+class _Turkce:
+    """Faz-95: İngilizce metinde Türkçe cümle sezgisi — Türkçe bağlaç ya da ğ/ı/ş harfi (İ tek başına sayılmaz: İzmir)."""
+    @staticmethod
+    def search(m: str) -> bool:
+        return bool(_TR_KELIME.search(m) or _TR_HARF.search(m))
+
+
+TURKCE = _Turkce()
 
 
 def harita_yalniz_duzelt(sen: dict) -> list[str]:

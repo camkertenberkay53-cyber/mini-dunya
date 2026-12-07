@@ -195,10 +195,29 @@ def _hd_istek(motor: str, metin: str, ses: dict, wav: Path) -> None:
     sf.write(str(wav), x, HD_SR)
 
 
+EN_USLUP = ("An experienced English-language history documentary narrator: warm, deep and confident; measured, "
+            "clear pace with natural emphasis; serious but engaging. No over-acting.")
+
+
+def _ingilizce() -> bool:
+    return (os.environ.get("ANLATIM_DIL") or "tr").strip().lower() == "en"
+
+
+def _tts_istemi(uslup: str, metin: str) -> str:
+    """Faz-95: generateContent istemi metnin DİLİNE göre (eskiden sabit 'Türkçe seslendir' → İngilizce metin Türkçe
+    okunuyordu)."""
+    if _ingilizce():
+        return f"{uslup}\nRead the following text aloud in ENGLISH, exactly as written, in this style. Say nothing " \
+               f"else, do not translate:\n\n{metin}"
+    return f"{uslup}\nŞu metni Türkçe, bu üslupla seslendir; başka hiçbir şey söyleme:\n\n{metin}"
+
+
 def _gemini_ses(kon: str, cfg: dict) -> tuple[str, str]:
     v = cfg["voices"].get(kon) or {}
     a = cfg["voices"].get("anlatici") or {}
     ses = (v.get("gemini_belgesel") or {}).get("voice") or v.get("gemini") or a.get("gemini") or "Charon"
+    if _ingilizce():   # Faz-95: İngilizce kanalda üslup da İngilizce (Türkçe üslup metni sesi Türkçeye çekiyordu)
+        return ses, EN_USLUP
     uslup = (v.get("gemini_belgesel") or {}).get("style") or BELGESEL_USLUBU
     return ses, uslup
 
@@ -235,8 +254,7 @@ def _gemini_istek(metin: str, ses: str, uslup: str, wav: Path) -> str:
                                   "response_format": {"type": "audio"},
                                   "generation_config": {"speech_config": [{"voice": ses}]}}))
         govdeler.append(("g", f"{GEMINI_TABAN}/models/{model}:generateContent",
-                         {"contents": [{"parts": [{"text": f"{uslup}\nŞu metni Türkçe, bu üslupla seslendir; başka "
-                                                           f"hiçbir şey söyleme:\n\n{metin}"}]}],
+                         {"contents": [{"parts": [{"text": _tts_istemi(uslup, metin)}]}],
                           "generationConfig": {"responseModalities": ["AUDIO"], "speechConfig": {
                               "voiceConfig": {"prebuiltVoiceConfig": {"voiceName": ses}}}}}))
         for tur, url, govde in govdeler:
