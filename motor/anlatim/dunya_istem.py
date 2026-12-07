@@ -80,6 +80,10 @@ def istem(konu: str, ara: dict, bicim: str, ek: str = "", bolum: dict | None = N
         uzunluk = ("Toplam 900-1300 kelime (≈7-10 dk), 30-50 'dunya' sahnesi, sahne başına 1-3 cümle; bölümler arasında "
                    "'etiket' değişsin.")
     harita_bolumu = harita_ek()
+    import zlib
+    if harita_bolumu and zlib.crc32(konu.encode()) % 3 == 0:   # Faz-104: tarih dışı konularda da ara sıra çizimli harita
+        harita_bolumu += ("\nBU VİDEODA (konu tarih olmasa da) en az 1 çizimli 'harita' sahnesi kullan: 'rota' (nehir, "
+                          "göç, yol, sefer), 'konum' ya da 'karsilastirma' türünde; uydu sahneleriyle sırayla karıştır.")
     return f"""Sen Türkçe "{kanal()["ad"]}" kanalının yazar-yönetmenisin: dünya haritası üstünde hareketli animasyonlarla,
 izleyiciyi ekranda tutan şaşırtıcı bilgiler (bilim, tarih, coğrafya, şehirler, ülkeler, hayvanlar, bitkiler, rekorlar,
 'dünyanın en…'leri ve 'ya olsaydı?' soruları). Konu: {konu}.{ek}
