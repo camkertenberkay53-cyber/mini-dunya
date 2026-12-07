@@ -59,6 +59,7 @@ def hazirla(kuru: bool = False, istek=None, dizin: Path | None = None, durum: Pa
     kanal = ogeler[0]
     kid = kanal["id"]
     r.update(kanal_id=kid, mevcut_ad=kanal["snippet"].get("title"), mevcut_tutamac=kanal["snippet"].get("customUrl"))
+    r["banner_once"] = ((kanal.get("brandingSettings") or {}).get("image") or {}).get("bannerExternalUrl")
     beklenen = yy._kanal_ayari("kanal_id")
     if beklenen and kid != beklenen:   # Faz-93: yanlış jeton/kanal → hiçbir şey değiştirilmez
         return dict(r, durum="hata", neden=f"jeton {kid} kanalına bağlı, beklenen {beklenen}: değişiklik yapılmadı")
@@ -75,8 +76,10 @@ def hazirla(kuru: bool = False, istek=None, dizin: Path | None = None, durum: Pa
 
     def banner():
         veri = (KANAL / "banner.jpg").read_bytes()
-        y = istek("POST", f"{UPLOAD}/channelBanners/insert", token, veri=veri, basliklar={"Content-Type": "image/jpeg"})
+        y = istek("POST", f"{UPLOAD}/channelBanners/insert?uploadType=media", token, veri=veri,
+                  basliklar={"Content-Type": "image/jpeg"})
         banner_url["url"] = y["url"]
+        r["banner_yeni"] = y["url"]
     adim("banner_yukle", banner)
 
     def marka():
@@ -88,6 +91,12 @@ def hazirla(kuru: bool = False, istek=None, dizin: Path | None = None, durum: Pa
         if banner_url.get("url"):
             govde["brandingSettings"]["image"] = {"bannerExternalUrl": banner_url["url"]}
         istek("PUT", f"{yy.API}/channels?part=brandingSettings", token, json_=govde)
+        # Faz-99b: banner gerçekten değişti mi — PUT sonrası kanaldan geri oku
+        son = istek("GET", f"{yy.API}/channels?part=brandingSettings&id={kid}", token)
+        r["banner_sonra"] = ((((son or {}).get("items") or [{}])[0].get("brandingSettings") or {}).get("image")
+                             or {}).get("bannerExternalUrl")
+        if banner_url.get("url") and r["banner_sonra"] == r.get("banner_once"):
+            return "uyarı: banner yüklendi ama kanalda değişmedi"
     adim("aciklama_anahtar_kelime_banner", marka)
 
     def filigran():
