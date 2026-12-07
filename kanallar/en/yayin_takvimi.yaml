@@ -3,7 +3,7 @@
 # Kanalın YouTube yetkisi (YOUTUBE_EN_REFRESH_TOKEN + BEKLENEN kanal kimliği) eklenince 'acik: true' yapılır.
 uretim_on_suresi_saat: 30
 otomatik:
-  acik: false
+  acik: true
   shorts_saatleri: ["17:00", "23:00"]
   uzun_saati: "22:00"
   uzun_gunler: [6]
