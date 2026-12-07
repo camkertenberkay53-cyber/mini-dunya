@@ -44,10 +44,27 @@
   "video_id": "lyWw7um-F7A"
  },
  "s-2026-12-08-rise-of-the-mongol-empire": {
+  "cesitlilik": {
+   "aci": "zincir",
+   "kanca": "gun",
+   "kapanis": "haklı"
+  },
   "deneme": 1,
-  "durum": "hata",
-  "guncelleme": "2026-12-07T08:32:07+00:00",
+  "durum": "yuklendi",
+  "gizlilik": "private",
+  "guncelleme": "2026-12-07T08:39:06+00:00",
+  "kanca": "Could a single gathering in 1206 alter global history forever?",
   "kimlik": "s-2026-12-08-rise-of-the-mongol-empire",
-  "neden": "kurgu: failure; rapor var: Expecting ':' delimiter: line 1 column 4107 (char 4106)"
+  "maliyet": {
+   "tl": 2.28,
+   "usd": 0.0456
+  },
+  "neden": "kurgu: failure; rapor var: Expecting ':' delimiter: line 1 column 4107 (char 4106)",
+  "publishAt": "2026-12-08T14:00:00Z",
+  "sure_sn": 48.34,
+  "tarz": "harita",
+  "url": "https://youtu.be/pGYYisIWhnw",
+  "video": "s-2026-12-08-rise-of-the-mongol-empire.mp4",
+  "video_id": "pGYYisIWhnw"
  }
 }
