@@ -461,6 +461,67 @@ class Dunya(Sahne):
                 ctx.mask(desen)
                 ctx.restore()
 
+    def _odak(self, iz):
+        """Sahnenin odak noktası (ekran): ilk işaret → ilk top → ilk rozet → ilk ülke → kamera merkezi (işaret sabit
+        durur; top/rozet çakışma önleyiciyle kayabilir)."""
+        for liste in (self.noktalar, self.toplar, self.rozetler):
+            for d in liste:
+                if d.get("konum"):
+                    return iz.p(*d["konum"])
+        for d in self.ulkeler:
+            c = d["geo"].representative_point()
+            return iz.p(c.x, c.y)
+        return self.w / 2, self.h * 0.45
+
+    def _odak_isigi(self, ctx, iz, t):
+        """Faz-102: ekranda HER AN dikkat çeken ışık — odak dışı hafif karartma (spot), odak arkasında dönen ışık
+        huzmeleri, nabız gibi atan parıltı ve dışa yayılan altın halkalar."""
+        u = self.u
+        x, y = self._odak(iz)
+        x = min(max(x, 0.1 * self.w), 0.9 * self.w)
+        y = min(max(y, 0.15 * self.h), 0.75 * self.h)
+        giris = z.yumusak(min(1.0, t / 0.6))
+        fx.spot(ctx, self.w, self.h, x, y, 260 * u, 0.38 * giris)
+        ctx.save()   # dönen ışık huzmeleri
+        ctx.translate(x, y)
+        ctx.rotate(t * 0.35)
+        ctx.set_operator(cairo.OPERATOR_SCREEN)
+        R = 420 * u
+        for i in range(12):
+            a0 = i * 2 * math.pi / 12
+            g = cairo.RadialGradient(0, 0, 20 * u, 0, 0, R)
+            g.add_color_stop_rgba(0, 1, 0.92, 0.6, 0.13 * giris)
+            g.add_color_stop_rgba(1, 1, 0.92, 0.6, 0)
+            ctx.move_to(0, 0)
+            ctx.arc(0, 0, R, a0, a0 + math.pi / 24)
+            ctx.close_path()
+            ctx.set_source(g)
+            ctx.fill()
+        ctx.restore()
+        nb = 0.5 + 0.5 * math.sin(t * 3.0)
+        fx.parilti(ctx, x, y, (90 + 35 * nb) * u, (1.0, 0.85, 0.35), (0.22 + 0.16 * nb) * giris)
+        for k in range(3):   # yayılan halkalar
+            f = ((t * 0.8) + k / 3) % 1.0
+            ctx.arc(x, y, (40 + 260 * f) * u, 0, 2 * math.pi)
+            ctx.set_source_rgba(1, 0.85, 0.3, 0.55 * (1 - f) * giris)
+            ctx.set_line_width((5 - 3 * f) * u)
+            ctx.stroke()
+
+    def _pirilti(self, ctx, t):
+        """Faz-102: ekranda süzülen, göz kırpan altın/beyaz ışık zerreleri (sabit tohum; her sahnede aynı düzen)."""
+        u = self.u
+        ctx.save()
+        ctx.set_operator(cairo.OPERATOR_SCREEN)
+        for i in range(28):
+            fx_ = (i * 0.6180339) % 1.0
+            hiz = 18 + (i * 37) % 30
+            x = fx_ * self.w + math.sin(t * 0.7 + i) * 18 * u
+            y = (self.h * (1 - ((i * 0.37 + t * hiz * u / self.h) % 1.0)))
+            par = max(0.0, math.sin(t * (2.0 + (i % 5) * 0.5) + i * 1.9))
+            r = (2.0 + (i % 4)) * u * (0.6 + par)
+            fx.parilti(ctx, x, y, r * 4, (1.0, 0.9, 0.55), 0.55 * par)
+        ctx.restore()
+
     def _ulke_ciz(self, ctx, iz, d, t, dx=0.0, dy=0.0, alfa=1.0):
         a = z.cikis(z.aralik(t, d["bas"], 0.6)) * alfa
         if a <= 0:
@@ -739,6 +800,7 @@ class Dunya(Sahne):
             ctx.translate(math.sin(t * 90) * sars, math.cos(t * 77) * sars)
         self._zemin_ciz(ctx, iz)
         self._bulut_ciz(ctx, iz, t)
+        self._odak_isigi(ctx, iz, t)
         for d in self.ulkeler:
             if self.tasi and d["iso"] == self.tasi["iso"]:
                 continue
@@ -811,7 +873,8 @@ class Dunya(Sahne):
                 ww, hh = self._hap_boyut(str(rz.get("deger", "")), rz.get("ikon"), 38)
                 x, y = self._yerlestir(x, y, ww, hh)
             self._hap(ctx, x, y, str(rz.get("deger", "")), rz.get("ikon"), _renk(rz.get("renk"), SARI), 38, a)
-        fx.isik_supurme(ctx, self.w, self.h, u, t, periyot=4.0, alfa=0.14)
+        self._pirilti(ctx, t)
+        fx.isik_supurme(ctx, self.w, self.h, u, t, periyot=3.2, alfa=0.22)
         ctx.set_source_surface(z.vinyet(self.w, self.h, 0.45), 0, 0)
         ctx.paint()
         ctx.restore()
