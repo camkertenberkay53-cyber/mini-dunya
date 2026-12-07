@@ -205,52 +205,66 @@ def harita_kanali(cikti: Path, baslik: str = "History on the Map",
 
 # Faz-97 — "Ya Olsaydı? / Dünyanın En…" kanalı görselleri (uydu haritası + countryball; kanal ADINDAN BAĞIMSIZ).
 # Üretimde kanal_hazirla.yml (kanal=yo) çalıştırırken NASA 21600 px dokusuyla yeniden çizilir.
-DUNYA_BANNER = {"tur": "dunya", "kamera": {"merkez": [40, 25], "genislik_km": 30000},
-                "ulkeler": [{"iso": "TR", "renk": "#e63946"}, {"iso": "JP", "renk": "#ffb703"},
-                            {"iso": "BR", "renk": "#2a9d8f"}, {"iso": "IN", "renk": "#f4a261"}],
-                "_cumle_anlari": [0.0]}
-# Faz-98: başlık + konu hapları yalnız YouTube güvenli alanında (2560×1440'ta ortadaki 1546×423 her cihazda görünür);
-# countryball'lar güvenli bandın içinde, başlığın iki yanında. Alt yazı/hap yok (kullanıcı isteği). Yayın takvimi yazılmaz (kullanıcı isteği).
-BANNER_TOPLAR = [("TR", 430, 715, 125, "mutlu", 0.6), ("BR", 175, 790, 82, "saskin", 0.8),
-                 ("JP", 2130, 715, 125, "mutlu", -0.6), ("IN", 2385, 790, 82, "kararli", -0.8)]
+# Faz-98c: kapak — koyu uzay, altta dev Dünya ufku (atmosfer parıltısı), üstünde dizili countryball'lar, üstte başlık.
+# Her şey YouTube güvenli alanında (2560×1440'ta ortadaki 1546×423: y 508–931). Takvim/alt yazı yok (kullanıcı isteği).
+BANNER_TOPLAR = ["BR", "US", "TR", "JP", "IN", "EG"]
 
 
 def dunya_banner(yol: Path, baslik: str, alt: str = "", w: int = 2560, h: int = 1440) -> None:
+    import random
     from PIL import Image
     from motor.anlatim import yaolsaydi as yo
-    mw, mh = 1920, 1080
-    ms = cairo.ImageSurface(cairo.FORMAT_ARGB32, mw, mh)
-    yo.Dunya(dict(DUNYA_BANNER), mw, mh, 6.0).ciz(cairo.Context(ms), 5.5)
-    s = cairo.ImageSurface(cairo.FORMAT_ARGB32, w, h)
+    cy = h / 2
+    s = cairo.ImageSurface(cairo.FORMAT_RGB24, w, h)
     c = cairo.Context(s)
+    g = cairo.LinearGradient(0, 0, 0, h)
+    g.add_color_stop_rgb(0, 0.04, 0.05, 0.16)
+    g.add_color_stop_rgb(1, 0.10, 0.12, 0.32)
+    c.rectangle(0, 0, w, h)
+    c.set_source(g)
+    c.fill()
+    r_ = random.Random(3)
+    for _ in range(320):   # yıldızlar
+        c.arc(r_.uniform(0, w), r_.uniform(0, h), r_.uniform(1, 3.5), 0, 2 * math.pi)
+        c.set_source_rgba(1, 1, 1, r_.uniform(0.3, 0.9))
+        c.fill()
+    R = 2400
+    gx, gy = w / 2, cy + 150 + R
+    at = cairo.RadialGradient(gx, gy, R - 10, gx, gy, R + 110)   # atmosfer
+    at.add_color_stop_rgba(0, 0.45, 0.8, 1, 0.85)
+    at.add_color_stop_rgba(1, 0.45, 0.8, 1, 0)
+    c.arc(gx, gy, R + 110, 0, 2 * math.pi)
+    c.set_source(at)
+    c.fill()
+    kb = 3600   # yüksek çözünürlüklü küre (NASA 21600 px dokusuyla ufuk keskin kalsın)
+    ms = cairo.ImageSurface(cairo.FORMAT_ARGB32, kb, kb)
+    dunya_topu(cairo.Context(ms), kb / 2, kb / 2, kb / 2 - 10, merkez=(33, -48), goz=False)   # ufukta Akdeniz–Orta Doğu
+    ic = kb / 2 - 10 - kb * 0.025   # kürenin kontur halkası dışarıda kalsın
     c.save()
-    c.scale(w / mw, h / mh)
+    c.arc(gx, gy, R, 0, 2 * math.pi)
+    c.clip()
+    c.translate(gx - R, gy - R)
+    c.scale(R / ic, R / ic)
+    c.translate(-(kb / 2 - ic), -(kb / 2 - ic))
     c.set_source_surface(ms, 0, 0)
     c.paint()
     c.restore()
-    # harita bir ton koyu; ortada yumuşak koyu bant (yazı okunurluğu)
-    c.rectangle(0, 0, w, h)
-    c.set_source_rgba(0.02, 0.04, 0.09, 0.30)
-    c.fill()
-    y0, gh = (h - 423) / 2, 423
-    bant = cairo.LinearGradient(0, y0 - 60, 0, y0 + gh + 60)
-    for p, a in ((0, 0.0), (0.25, 0.72), (0.75, 0.72), (1, 0.0)):
-        bant.add_color_stop_rgba(p, 0.02, 0.04, 0.09, a)
-    c.rectangle(0, y0 - 60, w, gh + 120)
-    c.set_source(bant)
-    c.fill()
-    for iso, x, y, r, ifade, bak in BANNER_TOPLAR:
-        yo.countryball(c, iso, x, y, r, 0.5, ifade, bak=bak)
-    ys = z.yazi(z.buyuk(baslik), 80, "kalin", (1, 1, 1), kontur=6, kontur_renk=(0.03, 0.03, 0.06), golge=10,
-                en_genis=1420)
-    z.yuzey_ciz(c, ys, w / 2, h / 2)
+    ys = z.yazi(z.buyuk(baslik), 86, "kalin", (1, 1, 1), kontur=7, kontur_renk=(0.05, 0.04, 0.08), golge=10,
+                en_genis=1480)
+    z.yuzey_ciz(c, ys, w / 2, cy - 130)
+    n = len(BANNER_TOPLAR)
+    for i, iso in enumerate(BANNER_TOPLAR):
+        x = w / 2 + (i - (n - 1) / 2) * 230
+        orta = (n - 1) / 2 - abs(i - (n - 1) / 2)
+        yo.countryball(c, iso, x, cy + 62 - orta * 10, 100 if iso == "TR" else 85, 0.5, "mutlu",
+                       bak=0.5 if x < w / 2 else -0.5)
     gecici = yol.with_suffix(".tmp.png")
     s.write_to_png(str(gecici))
     Image.open(gecici).convert("RGB").save(yol, quality=90)
     gecici.unlink()
 
 
-def dunya_topu(c, x: float, y: float, r: float, merkez=(32.0, 30.0), bak: float = 0.35) -> None:
+def dunya_topu(c, x: float, y: float, r: float, merkez=(32.0, 30.0), bak: float = 0.35, goz: bool = True) -> None:
     """Faz-98: uydu dokulu Dünya 'countryball'u — ortografik küre (merkez boylam/enlem), hacim, kontur, iri gözler."""
     import numpy as np
     from PIL import Image
@@ -298,7 +312,7 @@ def dunya_topu(c, x: float, y: float, r: float, merkez=(32.0, 30.0), bak: float 
     c.set_source_rgb(0.06, 0.06, 0.08)
     c.set_line_width(r * 0.06)
     c.stroke()
-    for sx in (-1, 1):   # gözler (countryball üslubu: beyaz, kalın kontur, bakan göz bebeği)
+    for sx in ((-1, 1) if goz else ()):   # gözler (countryball üslubu: beyaz, kalın kontur, bakan göz bebeği)
         ex, ey = x + sx * r * 0.30, y - r * 0.10
         c.save()
         c.translate(ex, ey)
