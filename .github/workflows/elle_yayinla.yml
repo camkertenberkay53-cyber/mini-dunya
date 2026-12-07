@@ -10,6 +10,11 @@ on:
       kimlik: {description: "Üretim kimliği (ör. ornek-123)", required: true}
       gorev: {description: "Kuyruk görev kimliği (s-YYYY-AA-GG-konu)", required: true}
       yayin_tarihi_saati: {description: "Boş = hemen yayınla", required: false, default: ""}
+      kanal:
+        description: "Hangi kanal (Faz-104)"
+        type: choice
+        options: [tr, yo]
+        default: tr
   push:
     branches: [faz85-yildonumu]
     paths: [elle_yayin.json]
@@ -23,6 +28,10 @@ concurrency: {group: yayin-durumu, cancel-in-progress: false}
 env:
   IS: /tmp/otonom_is
   CIKTI: /tmp/otonom_cikti
+  KANAL_AYAR: ${{ inputs.kanal == 'yo' && 'kanallar/yo/config.yaml' || '' }}
+  KONU_HAVUZU: ${{ inputs.kanal == 'yo' && 'kanallar/yo/konu_havuzu.yaml' || 'konu_havuzu.yaml' }}
+  YAYIN_DURUM: ${{ inputs.kanal == 'yo' && 'yayin/durum_yo.json' || 'yayin/durum.json' }}
+  ANLATIM_TARZ: ${{ inputs.kanal == 'yo' && 'dunya' || 'karma' }}
 
 jobs:
   yayinla:
@@ -47,17 +56,18 @@ jobs:
         with: {name: "video-${{ steps.g.outputs.kimlik }}", path: "${{ env.CIKTI }}", run-id: "${{ steps.g.outputs.run_id }}",
                github-token: "${{ github.token }}"}
       - name: Görev ve durum
-        env: {GOREV: "${{ steps.g.outputs.gorev }}", KIMLIK: "${{ steps.g.outputs.kimlik }}", YT: "${{ steps.g.outputs.yayin_tarihi_saati }}"}
+        env: {GOREV: "${{ steps.g.outputs.gorev }}", KIMLIK: "${{ steps.g.outputs.kimlik }}", YT: "${{ steps.g.outputs.yayin_tarihi_saati }}",
+              F: "${{ inputs.kanal == 'yo' && 'durum_yo.json' || 'durum.json' }}"}
         run: |
           mkdir -p /tmp/yayin_gorevi yayin
           python3 -c "import json,os; json.dump({'gorev': os.environ['GOREV'], 'kimlik': os.environ['KIMLIK'], 'yayin_tarihi_saati': os.environ.get('YT','')}, open('/tmp/yayin_gorevi/gorev.json','w'))"
-          git fetch -q origin yayin-durumu 2>/dev/null && git show origin/yayin-durumu:yayin/durum.json > yayin/durum.json 2>/dev/null || echo '{}' > yayin/durum.json
+          git fetch -q origin yayin-durumu 2>/dev/null && git show origin/yayin-durumu:yayin/$F > yayin/$F 2>/dev/null || echo '{}' > yayin/$F
       - name: Yükle
         env:
           YOUTUBE_YAYIN: ${{ vars.YOUTUBE_YAYIN || '1' }}
-          YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID || secrets.YT_CLIENT_ID }}
-          YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET || secrets.YT_CLIENT_SECRET }}
-          YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN || secrets.YT_REFRESH_TOKEN }}
+          YOUTUBE_CLIENT_ID: ${{ inputs.kanal == 'yo' && !secrets.YOUTUBE_EN_REFRESH_TOKEN && secrets.YT_CLIENT_ID || secrets.YOUTUBE_CLIENT_ID || secrets.YT_CLIENT_ID }}
+          YOUTUBE_CLIENT_SECRET: ${{ inputs.kanal == 'yo' && !secrets.YOUTUBE_EN_REFRESH_TOKEN && secrets.YT_CLIENT_SECRET || secrets.YOUTUBE_CLIENT_SECRET || secrets.YT_CLIENT_SECRET }}
+          YOUTUBE_REFRESH_TOKEN: ${{ inputs.kanal == 'yo' && (secrets.YOUTUBE_EN_REFRESH_TOKEN || secrets.YT_REFRESH_TOKEN_EN) || (secrets.YOUTUBE_REFRESH_TOKEN || secrets.YT_REFRESH_TOKEN) }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           KURGU_SONUCU: success
         run: python3 -u -m motor.studyo.yayin_isi --gorev-dosyasi /tmp/yayin_gorevi/gorev.json
