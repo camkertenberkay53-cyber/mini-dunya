@@ -76,10 +76,29 @@
   "video_id": "iw_yiCQaBT4"
  },
  "s-2026-12-08-gundem": {
+  "cesitlilik": {
+   "aci": "ekonomi",
+   "kanca": "harita",
+   "kapanis": "sen"
+  },
   "deneme": 1,
-  "durum": "hata",
-  "guncelleme": "2026-12-07T11:30:49+00:00",
+  "durum": "yuklendi",
+  "gercek_konu": "gundem",
+  "gizlilik": "private",
+  "guncelleme": "2026-12-07T11:38:15+00:00",
+  "gundem": null,
+  "kanca": "Yeryüzü Zirvesi, gelecek yüzyılın sürdürülebilir gelişme planı olan Gündem 21'in çıkış noktası oldu.",
   "kimlik": "s-2026-12-08-gundem",
-  "neden": "kurgu: failure; rapor var: invalid literal for int() with base 10: '¹'"
+  "maliyet": {
+   "tl": 2.04,
+   "usd": 0.0407
+  },
+  "neden": "kurgu: failure; rapor var: invalid literal for int() with base 10: '¹'",
+  "publishAt": "2026-12-08T09:30:00Z",
+  "sure_sn": 37.37,
+  "tarz": "dunya",
+  "url": "https://youtu.be/kFRivyp95Uc",
+  "video": "s-2026-12-08-gundem.mp4",
+  "video_id": "kFRivyp95Uc"
  }
 }
