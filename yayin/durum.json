@@ -87,6 +87,30 @@
   "video": "s-2026-12-08-fatih-sultan-mehmet.mp4",
   "video_id": "-JNgIDiLF0M"
  },
+ "s-2026-12-08-kanuni-sultan-suleyman": {
+  "cesitlilik": {
+   "aci": "cografya",
+   "kanca": "paradoks",
+   "kapanis": "olmasaydi"
+  },
+  "durum": "yuklendi",
+  "gercek_konu": "Kanuni Sultan Süleyman",
+  "gizlilik": "private",
+  "guncelleme": "2026-12-07T11:58:07+00:00",
+  "gundem": null,
+  "kanca": "Dünyanın en güçlü ordusu, devasa coğrafyaların çetin doğasına boyun eğebilir miydi?",
+  "kimlik": "s-2026-12-08-kanuni-sultan-suleyman",
+  "maliyet": {
+   "tl": 2.5,
+   "usd": 0.0501
+  },
+  "publishAt": "2026-12-08T15:00:00Z",
+  "sure_sn": 47.07,
+  "tarz": "harita",
+  "url": "https://youtu.be/kjCQyCtGdFs",
+  "video": "s-2026-12-08-kanuni-sultan-suleyman.mp4",
+  "video_id": "kjCQyCtGdFs"
+ },
  "u-2026-12-06-gokturk-kaganligi": {
   "durum": "yuklendi",
   "gizlilik": "private",
