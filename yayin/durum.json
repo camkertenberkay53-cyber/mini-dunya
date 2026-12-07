@@ -65,6 +65,28 @@
   "video": "s-2026-12-07-talas-muharebesi.mp4",
   "video_id": "R-HkOUXHOqY"
  },
+ "s-2026-12-08-fatih-sultan-mehmet": {
+  "cesitlilik": {
+   "aci": "hata",
+   "kanca": "soru",
+   "kapanis": "haklı"
+  },
+  "durum": "yuklendi",
+  "gizlilik": "private",
+  "guncelleme": "2026-12-07T08:28:17+00:00",
+  "kanca": "19 yaşındaki genç bir sultanın tüm dünyayı karşısına alması büyük bir delilik miydi?",
+  "kimlik": "s-2026-12-08-fatih-sultan-mehmet",
+  "maliyet": {
+   "tl": 19.59,
+   "usd": 0.3917
+  },
+  "publishAt": "2026-12-08T12:00:00Z",
+  "sure_sn": 54.64,
+  "tarz": "karma",
+  "url": "https://youtu.be/-JNgIDiLF0M",
+  "video": "s-2026-12-08-fatih-sultan-mehmet.mp4",
+  "video_id": "-JNgIDiLF0M"
+ },
  "u-2026-12-06-gokturk-kaganligi": {
   "durum": "yuklendi",
   "gizlilik": "private",
