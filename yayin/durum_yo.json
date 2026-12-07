@@ -26,5 +26,29 @@
   "url": "https://youtu.be/iw_yiCQaBT4",
   "video": "s-2026-12-07-gundem.mp4",
   "video_id": "iw_yiCQaBT4"
+ },
+ "u-2026-12-08-araba-nasil-icat-edildi-ve-dunyaya-nasil-yayildi": {
+  "cesitlilik": {
+   "aci": "ekonomi",
+   "kanca": "harita",
+   "kapanis": "haklı"
+  },
+  "durum": "yuklendi",
+  "gercek_konu": "Araba nasıl icat edildi ve dünyaya nasıl yayıldı",
+  "gizlilik": "private",
+  "guncelleme": "2026-12-07T13:10:52+00:00",
+  "gundem": null,
+  "kanca": "Haritadaki bu devasa rotaya bak: Doğu Asya'dan Batı Avrupa'ya uzanan ticaret hatları neden birdenbire kendi kendine giden makinelerin peşine düştü?",
+  "kimlik": "u-2026-12-08-araba-nasil-icat-edildi-ve-dunyaya-nasil-yayildi",
+  "maliyet": {
+   "tl": 50.28,
+   "usd": 1.0056
+  },
+  "publishAt": "2026-12-08T17:00:00Z",
+  "sure_sn": 1488.91,
+  "tarz": "dunya",
+  "url": "https://youtu.be/gWGFA-1IjCI",
+  "video": "u-2026-12-08-araba-nasil-icat-edildi-ve-dunyaya-nasil-yayildi.mp4",
+  "video_id": "gWGFA-1IjCI"
  }
 }
