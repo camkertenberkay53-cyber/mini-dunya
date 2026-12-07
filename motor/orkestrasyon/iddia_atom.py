@@ -93,6 +93,12 @@ def katla(s: str) -> str:
     return s.lower()
 
 
+def _rakam_temizle(s: str) -> str:
+    """Faz-99: üst/alt simge ve ASCII dışı rakamlar ('¹' dipnot, '²') str.isdigit() ile rakam sayılıp int()'te çöküyordu
+    (Wikipedia sayfası 'km¹'); ASCII olmayan rakam karakterleri atılır."""
+    return "".join(ch for ch in (s or "") if not (ch.isdigit() and not ch.isascii()))
+
+
 def _tokenler(s: str) -> list[str]:
     # kıvrık kesme işareti ASCII katlamada düşer ("1473’te" → "1473te"); önce boşluğa çevrilir
     return re.findall(r"[a-z0-9]+", katla((s or "").replace("’", " ").replace("‘", " ")))
@@ -100,6 +106,7 @@ def _tokenler(s: str) -> list[str]:
 
 def _sayilar(s: str) -> list[tuple[int, int]]:
     """(değer, token konumu): yıl olmayan ≥ 50 rakamlar. "40 bin" / "40 thousand" → 40000."""
+    s = _rakam_temizle(s)
     out = []
     kel = re.findall(r"\d{1,3}(?:[.,]\d{3})+|\d+|[^\W\d_]+", s)
     for i, t in enumerate(kel):
@@ -323,7 +330,7 @@ def sayi_baglamlari(metin: str, haric=frozenset()) -> list[dict]:
     - yillar: yan cümledeki yıllar (iddiada olmayan bir yıl → başka olay);
     - asama: yan cümledeki olay aşaması / birlik bölümü işaretleri (öncü, kanat, takip, garnizon, takviye, pusu);
       aşaması farklı rakamlar karşılaştırılmaz."""
-    tok = _TOK_NOKTALI.findall(metin or "")
+    tok = _TOK_NOKTALI.findall(_rakam_temizle(metin))
     sinir = [i for i, t in enumerate(tok) if t in (";", ":", ",", ".", "!", "?") or katla(t) in _BAGLAC]
     out = []
     for i, t in enumerate(tok):
@@ -378,6 +385,7 @@ def sayi_baglamlari(metin: str, haric=frozenset()) -> list[dict]:
 
 def _olcu_turu(metin: str, konum: int) -> str | None:
     """Geriye dönük uyum: _sayilar konumundaki sayının ölçü türü (kelime sınırlı)."""
+    metin = _rakam_temizle(metin)
     kel = re.findall(r"\d{1,3}(?:[.,]\d{3})+|\d+|[^\W\d_]+", metin)
     for j in list(range(konum + 1, min(len(kel), konum + 4))) + list(range(konum - 1, max(-1, konum - 4), -1)):
         if not kel[j][:1].isdigit():
@@ -390,6 +398,7 @@ def _olcu_turu(metin: str, konum: int) -> str | None:
 def pencere_degerlendir(w: str, a: dict, kaynakca: bool | None = None, ocr: bool = False) -> dict:
     """kaynakca: pencere kaynakça/dipnot paragrafından mı (None → pencerenin kendisine bakılır). ocr: pencere OCR
     rakam onarımı içeriyor mu. İkisi de çelişki taramasını kapatır; destek sınıflaması etkilenmez."""
+    w = _rakam_temizle(w)
     tok = _tokenler(w)
     kok5 = {t[:5] for t in tok}
     wy = {int(y) for y in _YIL.findall(w)}

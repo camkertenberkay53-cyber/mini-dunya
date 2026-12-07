@@ -1208,7 +1208,14 @@ def uret(konu: str, bicim: str, kimlik: str, is_kok: Path, cikti: Path, g=None, 
         from motor.anlatim import yaolsaydi  # noqa: F401 — 'dunya' sahne türünü kaydeder
     liste = [{"spec": s, "sure": d} for s, d in zip(sen["sahneler"], sahne_sure) if d > 0]
     sessiz = is_ / "goruntu.mp4"
+    if tarz() == "dunya":
+        from motor.anlatim import yaolsaydi as _yo
+        _yo.CAKISMA.clear()
     r = video.render(liste, sessiz, w, h, FPS, log)
+    if tarz() == "dunya":   # Faz-99: yazı çakışması canlı denetimi (saniye sayısı; 0 olmalı)
+        rapor["yazi_cakismasi"] = len(_yo.CAKISMA)
+        if _yo.CAKISMA:
+            log(f"UYARI yazı çakışması: {len(_yo.CAKISMA)} saniyede örtüşen etiket")
     rapor["sinir_kaynaklari"] = r["raporlar"]
     if r.get("harita_denetim"):
         rapor["harita_denetim"] = r["harita_denetim"]
