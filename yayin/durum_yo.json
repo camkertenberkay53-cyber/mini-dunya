@@ -1,0 +1,30 @@
+{
+ "s-2026-12-07-gundem": {
+  "cesitlilik": {
+   "aci": "lider",
+   "kanca": "paradoks",
+   "kapanis": "sen"
+  },
+  "durum": "yuklendi",
+  "gercek_konu": "Dünyanın En Uzun Kesintisiz Otoyolu",
+  "gizlilik": "public",
+  "guncelleme": "2026-12-07T11:10:33+00:00",
+  "gundem": {
+   "gundem": "otoyol",
+   "konu": "Dünyanın En Uzun Kesintisiz Otoyolu",
+   "neden": "Türkiye'nin otoyol ağı hedefleri gündemdeyken dünya haritasında 30 bin kilometrelik Pan-Amerikan Otoyolu'nun rotasını ve Darién Boşluğu engelini uydu üzerinden göstermek ilgi çeker."
+  },
+  "kanca": "Bu fikir 1889'daki Birinci Pan-Amerikan Konferansı'nda tartışıldı.",
+  "kimlik": "s-2026-12-07-gundem",
+  "maliyet": {
+   "tl": 1.98,
+   "usd": 0.0396
+  },
+  "publishAt": null,
+  "sure_sn": 31.16,
+  "tarz": "dunya",
+  "url": "https://youtu.be/iw_yiCQaBT4",
+  "video": "s-2026-12-07-gundem.mp4",
+  "video_id": "iw_yiCQaBT4"
+ }
+}
