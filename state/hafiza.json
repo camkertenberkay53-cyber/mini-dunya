@@ -735,6 +735,9 @@
   ],
   "2026-12-06": [
    "fikir"
+  ],
+  "2026-12-07": [
+   "fikir"
   ]
  },
  "en_bolumler": [
@@ -890,79 +893,9 @@
  "oynatma_en": {
   "Mini World · Season 1": "PLIvGBQws7jrw"
  },
- "_gun": 4,
+ "_gun": 5,
  "fikir_havuzu": {
   "tr": {
-   "2026-12-05": {
-    "sabah": {
-     "slot": "sabah",
-     "ad": "Ayna Gibi Zemin",
-     "ana_karakter": "tuna",
-     "mekan": "zemin",
-     "nesne": "bozuk para",
-     "tehlike": "büyük bir nesnenin yuvarlanması",
-     "mekanizma": "ters köşe",
-     "ilk_saniye": "Yere dik düşen dev bir madeni para sehpanın cilalı zemininde dönerek tiz bir ses çıkarır.",
-     "problem": "Dönen madeni para, haritayı kurtarmak için koşan Tuna'nın tam yolunun üzerine devrilmek üzeredir.",
-     "surpriz": "Bozuk para devrildiğinde haritanın uçmasını engelleyen bir rüzgâr siperi görevi görür.",
-     "cozum": "Tuna bozuk paranın yarattığı hava koridorundan geçerek Nil'in harita tüpünü kavrar.",
-     "final": "Harita güvendedir ancak bozuk paranın ağırlığı zeminde hafif bir çöküntü oluşturur.",
-     "final_turu": "tatmin",
-     "yenilik_puani": 9,
-     "izlenme_potansiyeli": 9
-    },
-    "oglen": {
-     "slot": "oglen",
-     "ad": "Şekerden Kramponlar",
-     "ana_karakter": "bulut",
-     "mekan": "tezgah",
-     "nesne": "şeker",
-     "tehlike": "yapışkan bir sıvı",
-     "mekanizma": "yeni icat",
-     "ilk_saniye": "Bulut'un çay kaşığı ucuyla sertleşmiş şeker kristalini çıtırtıyla kırması.",
-     "problem": "Çay tabağının dik porselen kenarına tırmanmak imkansız derecede pürüzsüzdür.",
-     "surpriz": "Eritilen şeker tabanlara yapışınca ayakkabılar taşa dönüşecek kadar sertleşir.",
-     "cozum": "Bulut şeker kristallerini su damlasıyla hafifçe çözüp mikro yapışkan tırnaklar oluşturur.",
-     "final": "Tırmanma pabuçları mükemmel tutunur ve Bulut çay tabağının zirvesine ilk adımı atar.",
-     "final_turu": "tatmin",
-     "yenilik_puani": 9,
-     "izlenme_potansiyeli": 9
-    },
-    "aksam": {
-     "slot": "aksam",
-     "ad": "Gizemli Ahşap Kabartma",
-     "ana_karakter": "nil",
-     "mekan": "zemin",
-     "nesne": "diş macunu kapağı",
-     "tehlike": "ışığın kapanması",
-     "mekanizma": "keşif",
-     "ilk_saniye": "Odanın tavan lambası aniden 'klik' sesiyle kapanır ve derin bir alacakaranlık çöker.",
-     "problem": "Haritayı çekerken gün ışığı kaybolur; ahşap oymanın detayları karanlıkta görünmez hale gelir.",
-     "surpriz": "Diş macunu kapağının fosforlu iç yüzeyi karanlıkta zayıf bir yeşil ışıltı yayar.",
-     "cozum": "Nil kapağı fener gibi tutarak ahşap oymadaki labirent desenini harita defterine kopyalar.",
-     "final": "Çizilen desen, süpürgeliğin arkasındaki gizli bir kapının şifresiyle birebir eşleşir.",
-     "final_turu": "merak",
-     "yenilik_puani": 9,
-     "izlenme_potansiyeli": 9
-    },
-    "gece": {
-     "slot": "gece",
-     "ad": "Gecenin Ritmi",
-     "ana_karakter": "pire",
-     "mekan": "zemin",
-     "nesne": "çay kaşığı",
-     "tehlike": "büyük bir titreşim",
-     "mekanizma": "yanlış anlaşılma",
-     "ilk_saniye": "Çay kaşığının metal sapının tabağın kenarına değerek çınlaması.",
-     "problem": "Çınlama sesi karanlıkta kedinin merakını uyandırıp adımlarını hızlandırır.",
-     "surpriz": "Çınlamanın rezonansı tabağın altındaki tozları titreştirip kedinin burnuna kaçırır.",
-     "cozum": "Kedi art arda hapşırarak odanın diğer ucuna kaçar ve zemin titreşimleri sıfırlanır.",
-     "final": "Pire kaşığı yastık yaparak uzanır; günün en huzurlu uykusu başlar.",
-     "final_turu": "komik",
-     "yenilik_puani": 8,
-     "izlenme_potansiyeli": 8
-    }
-   },
    "2026-12-06": {
     "sabah": {
      "slot": "sabah",
@@ -1099,6 +1032,76 @@
      "cozum": "Nil yapışkan notuna bu gizli parıltının koordinatlarını yazıp yarınki planın başına ekler.",
      "final": "Ekip dinlenirken yarının büyük macerasının kapısı aralık kalır.",
      "final_turu": "merak",
+     "yenilik_puani": 9,
+     "izlenme_potansiyeli": 9
+    }
+   },
+   "2026-12-08": {
+    "sabah": {
+     "slot": "sabah",
+     "ad": "Yeşil Uçurum Kaydırağı",
+     "ana_karakter": "tuna",
+     "mekan": "zemin",
+     "nesne": "kürdan",
+     "tehlike": "kaygan yüzey",
+     "mekanizma": "hata",
+     "ilk_saniye": "Tuna'nın ayağı paşa kılıcının parlak mumsu yüzeyinde kayıp tiz bir gıcırtıyla hızla aşağı kaymaya başlar.",
+     "problem": "Tuna zirveye bayrak dikmek için tek başına tırmanırken yaprağın kaygan özsuyu yüzünden dengesini kaybedip uçuruma doğru kayar.",
+     "surpriz": "Sert kürdan bayrak direği yaprağın damarına saplanıp fren görevi görür ama Tuna'nın ağırlığıyla esnemeye başlar.",
+     "cozum": "Tuna cebindeki yapışkan bant parçasını kürdana sarıp kaymayı tamamen durdurarak yaprağın kıvrımına sığınır.",
+     "final": "Tuna dik yamaçta asılı kalmış halde mahcupça aşağıda bekleyen Nil ve Bulut'a el sallar.",
+     "final_turu": "komik",
+     "yenilik_puani": 8,
+     "izlenme_potansiyeli": 9
+    },
+    "oglen": {
+     "slot": "oglen",
+     "ad": "Tırtılın Nemli Yolu",
+     "ana_karakter": "pire",
+     "mekan": "zemin",
+     "nesne": "çay poşeti",
+     "tehlike": "kaygan yüzey",
+     "mekanizma": "beklenmedik dostluk",
+     "ilk_saniye": "Benek'in minik siyah burnu yeşil kadife tüylü bir tırtılın antenine hafifçe değer.",
+     "problem": "Saksı kenarındaki derin çatlak yüzünden minik tırtıl dostu karşıdaki taze yaprağa geçemez.",
+     "surpriz": "Çay poşetinin içindeki nemli taneler saksı toprağıyla birleşince harika bir çamur harcına dönüşür.",
+     "cozum": "Benek kanatlarıyla toprağı düzeltirken tırtıl kendi ipeğiyle nemli çamuru bağlayıp sağlam bir köprü kurar.",
+     "final": "Tırtıl köprüden geçerken Benek'e yaprak tozu serper, Pire neşeyle alkışlar.",
+     "final_turu": "tatmin",
+     "yenilik_puani": 9,
+     "izlenme_potansiyeli": 9
+    },
+    "aksam": {
+     "slot": "aksam",
+     "ad": "Gövdede Kenetlenme",
+     "ana_karakter": "bulut",
+     "mekan": "zemin",
+     "nesne": "ataş",
+     "tehlike": "kaygan yüzey",
+     "mekanizma": "kurtarma",
+     "ilk_saniye": "Üç çift el aynı anda bir kumaş parçasına kenetlenip geriye doğru asılır.",
+     "problem": "Tuna'nın kaydığı bölge giderek dikleşir ve sürtünme tamamen kaybolur.",
+     "surpriz": "Atkının ucundaki ataş ağırlık yaparak rüzgarda savrulmadan doğrudan Tuna'nın göğsüne iner.",
+     "cozum": "Tuna ataşı kemerine kilitler, ekip tek bir vücut gibi çekerek Tuna'yı tehlikeli boğazdan kurtarır.",
+     "final": "Haritacılar yerde birbirinin üzerine devrilir ve neşeyle kahkahalara boğulur.",
+     "final_turu": "komik",
+     "yenilik_puani": 8,
+     "izlenme_potansiyeli": 9
+    },
+    "gece": {
+     "slot": "gece",
+     "ad": "Dev Damlanın Büyüteci",
+     "ana_karakter": "nil",
+     "mekan": "zemin",
+     "nesne": "yapışkan not",
+     "tehlike": "ışığın kapanması",
+     "mekanizma": "yeni icat",
+     "ilk_saniye": "Sarı yapışkan not kağıdından yapılmış konik çadırın tepesinde titreşen su küresi belirir.",
+     "problem": "Haritacıların gece keşif notlarını okumak için ışığı yetersiz kalır.",
+     "surpriz": "Yapraktan tam çadırın önüne kayan dev çiy damlası sokak lambasından gelen ışığı hapseder.",
+     "cozum": "Nil harita rulosunu damlanın arkasına tutarak minik yazıları devasa boyutlarda okur.",
+     "final": "Nil günün haritasını başarıyla tamamlayıp günlüğünü gururla kapatır.",
+     "final_turu": "tatmin",
      "yenilik_puani": 9,
      "izlenme_potansiyeli": 9
     }
