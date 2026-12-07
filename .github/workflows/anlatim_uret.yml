@@ -66,6 +66,7 @@ env:
   HAFTALIK_LIMIT_TL: ${{ vars.HAFTALIK_LIMIT_TL || '' }}
   MOTOR_TTS: ${{ vars.MOTOR_TTS || 'gemini' }}
   ANLATIM_TARZ: ${{ inputs.tarz || 'karma' }}
+  UYDU_ZORUNLU: ${{ inputs.tarz == 'dunya' && '1' || '' }}   # Faz-101: düşük çözünürlüklü uydu dokusuyla video üretilmez
   ANLATIM_DIL: ${{ inputs.dil || 'tr' }}
   KANAL_AYAR: ${{ inputs.kanal == 'en' && 'kanallar/en/config.yaml' || inputs.kanal == 'yo' && 'kanallar/yo/config.yaml' || '' }}
   KONU_HAVUZU: ${{ inputs.kanal == 'en' && 'kanallar/en/konu_havuzu.yaml' || inputs.kanal == 'yo' && 'kanallar/yo/konu_havuzu.yaml' || 'konu_havuzu.yaml' }}
@@ -96,7 +97,7 @@ jobs:
         uses: actions/cache@v4
         with:
           path: /tmp/motor_onbellek/yaolsaydi
-          key: yaolsaydi-bluemarble-v1
+          key: yaolsaydi-bluemarble-v2   # Faz-101: v1 önbelleğinde yalnız 2048 px yedek kalmıştı
       - name: Yayın durumu (gündem konusu tekrar etmesin)
         if: ${{ inputs.kanal == 'yo' }}
         run: |

@@ -1214,6 +1214,7 @@ def uret(konu: str, bicim: str, kimlik: str, is_kok: Path, cikti: Path, g=None, 
     r = video.render(liste, sessiz, w, h, FPS, log)
     if tarz() == "dunya":   # Faz-99: yazı çakışması canlı denetimi (saniye sayısı; 0 olmalı)
         rapor["yazi_cakismasi"] = len(_yo.CAKISMA)
+        rapor["uydu_doku"] = dict(_yo.DOKU_KAYNAK)   # Faz-101: hangi uydu dokusu (net: nasa_21600 / ssc_8k)
         if _yo.CAKISMA:
             log(f"UYARI yazı çakışması: {len(_yo.CAKISMA)} saniyede örtüşen etiket")
     rapor["sinir_kaynaklari"] = r["raporlar"]

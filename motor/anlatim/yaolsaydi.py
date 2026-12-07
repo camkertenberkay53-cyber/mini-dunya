@@ -20,6 +20,7 @@ from __future__ import annotations
 import io
 import math
 import os
+import time
 import urllib.request
 from functools import lru_cache
 from pathlib import Path
@@ -37,26 +38,36 @@ ONBELLEK = Path(os.environ.get("MOTOR_ONBELLEK", "/tmp/motor_onbellek")) / "yaol
 DOKU_URL = os.environ.get("UYDU_DOKU_URL",
                           "https://eoimages.gsfc.nasa.gov/images/imagerecords/74000/74218/"
                           "world.200412.3x21600x10800.jpg")
+DOKU_8K = "https://www.solarsystemscope.com/textures/download/8k_earth_daymap.jpg"   # CC BY 4.0, 8192 px
 DOKU_YEDEK = "https://raw.githubusercontent.com/mrdoob/three.js/dev/examples/textures/planets/earth_atmos_2048.jpg"
+DOKU_KAYNAK = {"ad": None, "genislik": 0}   # Faz-101: üretim raporuna hangi dokunun kullanıldığı yazılır
 BAYRAK_URL = "https://raw.githubusercontent.com/lipis/flag-icons/main/flags/1x1/{iso}.svg"
 Image.MAX_IMAGE_PIXELS = None
 
 
-def _indir(url: str, yol: Path) -> Path | None:
+def _indir(url: str, yol: Path, deneme: int = 3) -> Path | None:
+    """Faz-101: 3 deneme, uzun zaman aşımı, yarım dosya kontrolü (Content-Length) — eskiden NASA indirmesi bir kez
+    zaman aşımına uğrayınca 2048 px yedek önbelleğe girip bütün videolar bulanık çıkıyordu."""
     if yol.exists() and yol.stat().st_size > 1000:
         return yol
     yol.parent.mkdir(parents=True, exist_ok=True)
-    try:
-        with urllib.request.urlopen(url, timeout=120) as r, open(str(yol) + ".tmp", "wb") as f:
-            while True:
-                b = r.read(1 << 20)
-                if not b:
-                    break
-                f.write(b)
-        os.replace(str(yol) + ".tmp", yol)
-        return yol
-    except Exception:   # noqa: BLE001
-        return None
+    for i in range(deneme):
+        try:
+            istek = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0 (mini-dunya)"})
+            with urllib.request.urlopen(istek, timeout=600) as r, open(str(yol) + ".tmp", "wb") as f:
+                beklenen = int(r.headers.get("Content-Length") or 0)
+                while True:
+                    b = r.read(1 << 20)
+                    if not b:
+                        break
+                    f.write(b)
+            if beklenen and os.path.getsize(str(yol) + ".tmp") < beklenen:
+                raise OSError("yarım indirme")
+            os.replace(str(yol) + ".tmp", yol)
+            return yol
+        except Exception:   # noqa: BLE001
+            time.sleep(5 * (i + 1))
+    return None
 
 
 @lru_cache(maxsize=1)
@@ -64,13 +75,40 @@ def doku_yolu() -> Path:
     yerel = os.environ.get("UYDU_DOKU")
     if yerel and Path(yerel).exists():
         return Path(yerel)
-    return (_indir(DOKU_URL, ONBELLEK / "bluemarble_21600.jpg")
-            or _indir(DOKU_YEDEK, ONBELLEK / "bluemarble_2048.jpg"))
+    for ad, url, dosya in (("nasa_21600", DOKU_URL, "bluemarble_21600.jpg"), ("ssc_8k", DOKU_8K, "earth_8k.jpg"),
+                           ("yedek_2048", DOKU_YEDEK, "bluemarble_2048.jpg")):
+        yol = _indir(url, ONBELLEK / dosya)
+        if yol:
+            DOKU_KAYNAK["ad"] = ad
+            return yol
+    return None
 
 
 @lru_cache(maxsize=1)
 def _doku() -> Image.Image:
-    return Image.open(doku_yolu()).convert("RGB")
+    im = Image.open(doku_yolu()).convert("RGB")
+    DOKU_KAYNAK["genislik"] = im.width
+    if os.environ.get("UYDU_ZORUNLU") and im.width < 8000:   # üretimde bulanık video yayınlanmasın
+        raise RuntimeError(f"uydu dokusu düşük çözünürlüklü ({im.width} px) — net görüntü indirilemedi")
+    return im
+
+
+@lru_cache(maxsize=1)
+def bulut_dokusu(n: int = 1024) -> cairo.ImageSurface:
+    """Döşenebilir (kenarları birleşen) bulut alfa dokusu: 1/f² filtreli gürültü (FFT) → yumuşak eşik. Tohum sabit."""
+    import numpy as np
+    r = np.random.default_rng(7)
+    f = np.fft.fftfreq(n)
+    fx, fy = np.meshgrid(f, f)
+    k = np.sqrt(fx ** 2 + fy ** 2)
+    k[0, 0] = 1
+    g = np.real(np.fft.ifft2(np.fft.fft2(r.normal(size=(n, n))) / k ** 1.8))
+    g = (g - g.mean()) / g.std()
+    a = np.clip((g - 1.0) / 1.1, 0, 1) ** 0.9           # seyrek, parlak, yumuşak kenarlı bulut kümeleri
+    rgba = np.zeros((n, n, 4), np.uint8)
+    rgba[..., 0:3] = 255
+    rgba[..., 3] = (a * 255).astype(np.uint8)
+    return z.pil_yuzey(Image.fromarray(rgba, "RGBA"))
 
 
 def uydu_kesiti(sinir: tuple, en_cok_px: int) -> tuple[cairo.ImageSurface, tuple]:
@@ -265,10 +303,12 @@ class Dunya(Sahne):
         if s.get("kamera") and not self._kadrajda_mi(s, k0, w, h):   # Gemini'nin kamerası öğeleri göstermiyorsa
             k0 = oto
             s = dict(s, kamera_son=None)
-        self.k_bas = {"merkez": tuple(k0.get("merkez") or (30, 40)), "genislik_km": float(k0.get("genislik_km") or 3000)}
+        # Faz-101: en dar kadraj 1300 km (daha yakında uydu dokusu pikselleşir)
+        self.k_bas = {"merkez": tuple(k0.get("merkez") or (30, 40)),
+                      "genislik_km": max(1300.0, float(k0.get("genislik_km") or 3000))}
         k1 = s.get("kamera_son") or {}
         self.k_son = {"merkez": tuple(k1.get("merkez") or self.k_bas["merkez"]),
-                      "genislik_km": float(k1.get("genislik_km") or self.k_bas["genislik_km"] * 0.8)}
+                      "genislik_km": max(1300.0, float(k1.get("genislik_km") or self.k_bas["genislik_km"] * 0.72))}
         self.k = math.cos(math.radians((self.k_bas["merkez"][1] + self.k_son["merkez"][1]) / 2))
         for kam in (self.k_bas, self.k_son):   # Faz-97: kutbun ötesi (boş/siyah bant) kadraja girmesin
             sn = cg.Izdusum(kam["merkez"], kam["genislik_km"], w, h, self.k).sinir(0.0)
@@ -399,6 +439,26 @@ class Dunya(Sahne):
         ctx.get_source().set_filter(cairo.FILTER_GOOD)
         ctx.paint()
         ctx.restore()
+
+    def _bulut_ciz(self, ctx, iz, t):
+        """Faz-101: haritanın üstünde süzülen bulutlar + yere düşen gölgeleri (harita hiç donuk durmasın). Bulutlar
+        haritaya bağlı (kamerayla kayar) ve kendi hızıyla doğuya akar; iki katman farklı ölçek/hızla paralaks verir."""
+        bulut = bulut_dokusu()
+        px_km = iz.olcek / 111.32          # 1 km kaç piksel
+        x0, y0 = iz.p(0.0, 0.0)
+        for katman, (km, hiz, alfa) in enumerate(((2600.0, 38.0, 0.75), (1500.0, 75.0, 0.45))):
+            olc = km * px_km / bulut.get_width()
+            kx = x0 + t * hiz * px_km + katman * 333
+            for dx, dy, renk, a in ((14, 10, (0, 0, 0), alfa * 0.30), (0, 0, (1, 1, 1), alfa)):   # önce gölge
+                ctx.save()
+                ctx.translate(kx + dx, y0 + dy)
+                ctx.scale(olc, olc)
+                desen = cairo.SurfacePattern(bulut)
+                desen.set_extend(cairo.EXTEND_REPEAT)
+                desen.set_filter(cairo.FILTER_GOOD)
+                ctx.set_source_rgba(*renk, a)
+                ctx.mask(desen)
+                ctx.restore()
 
     def _ulke_ciz(self, ctx, iz, d, t, dx=0.0, dy=0.0, alfa=1.0):
         a = z.cikis(z.aralik(t, d["bas"], 0.6)) * alfa
@@ -676,6 +736,7 @@ class Dunya(Sahne):
         if sars:
             ctx.translate(math.sin(t * 90) * sars, math.cos(t * 77) * sars)
         self._zemin_ciz(ctx, iz)
+        self._bulut_ciz(ctx, iz, t)
         for d in self.ulkeler:
             if self.tasi and d["iso"] == self.tasi["iso"]:
                 continue
@@ -737,7 +798,7 @@ class Dunya(Sahne):
             r0 = float(b.get("boy", 62)) * u
             x, y = self._yerlestir(x, y, r0 * 2.3, r0 * 2.3)   # top, işaret/etiket/rozetin üstüne oturmaz
             r = r0 * a
-            y += math.sin(t * 3.1 + i) * 5 * u
+            y += math.sin(t * 3.1 + i) * 5 * u - abs(math.sin(t * 2.2 + i * 1.3)) * 12 * u   # Faz-101: canlı zıplama
             fx.parilti(ctx, x, y, r * 2.2, (1, 0.9, 0.5), 0.25 * a)
             countryball(ctx, b["iso"], x, y, r, t + i, b.get("ifade", "mutlu"), b.get("sapka", "yok"),
                         bak=math.sin(t * 0.8 + i) * 0.8)
