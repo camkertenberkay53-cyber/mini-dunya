@@ -8,26 +8,26 @@
    "konu": null,
    "mod": null,
    "kanca": "Bir insan tahta kanatlarla koca İstanbul Boğazı'nı gerçekten uçarak geçebilir mi?",
-   "izlenme": 1168,
+   "izlenme": 1172,
    "begeni": 28,
-   "ort_izlenme_yuzde": null
-  },
-  {
-   "video_id": "WKo6Kh9nV4o",
-   "konu": null,
-   "mod": null,
-   "kanca": "Koca bir krallık tek bir günde haritadan silinebilir mi?",
-   "izlenme": 1135,
-   "begeni": 9,
-   "ort_izlenme_yuzde": null
+   "ort_izlenme_yuzde": 101.61
   },
   {
    "video_id": "HRfivq2PDGU",
    "konu": null,
    "mod": null,
    "kanca": "İmparatorluğun bütçesini ayakta tutan Mısır hazinesinin nasıl elden çıktığını biliyor musunuz?",
-   "izlenme": 786,
-   "begeni": 15,
+   "izlenme": 945,
+   "begeni": 16,
+   "ort_izlenme_yuzde": 75.47
+  },
+  {
+   "video_id": "WKo6Kh9nV4o",
+   "konu": null,
+   "mod": null,
+   "kanca": "Koca bir krallık tek bir günde haritadan silinebilir mi?",
+   "izlenme": 1150,
+   "begeni": 9,
    "ort_izlenme_yuzde": null
   },
   {
@@ -35,17 +35,8 @@
    "konu": null,
    "mod": null,
    "kanca": "1513 yılında çizilen bu deri parçası dünyayı nasıl bu kadar doğru gösterebildi?",
-   "izlenme": 528,
-   "begeni": 8,
-   "ort_izlenme_yuzde": null
-  },
-  {
-   "video_id": "NLmXU0A8Pq4",
-   "konu": null,
-   "mod": null,
-   "kanca": "Tarihin en büyük savaş arabası çarpışmasında bir firavun nasıl tuzağa düşürüldü?",
-   "izlenme": 4,
-   "begeni": 0,
+   "izlenme": 912,
+   "begeni": 17,
    "ort_izlenme_yuzde": null
   },
   {
@@ -53,6 +44,33 @@
    "konu": null,
    "mod": null,
    "kanca": "751 yılında dünyanın iki devi, Orta Asya'nın hâkimiyeti için karşı karşıya geldi.",
+   "izlenme": 799,
+   "begeni": 9,
+   "ort_izlenme_yuzde": null
+  },
+  {
+   "video_id": "NLmXU0A8Pq4",
+   "konu": null,
+   "mod": null,
+   "kanca": "Tarihin en büyük savaş arabası çarpışmasında bir firavun nasıl tuzağa düşürüldü?",
+   "izlenme": 631,
+   "begeni": 14,
+   "ort_izlenme_yuzde": null
+  },
+  {
+   "video_id": "kjCQyCtGdFs",
+   "konu": null,
+   "mod": null,
+   "kanca": "Dünyanın en güçlü ordusu, devasa coğrafyaların çetin doğasına boyun eğebilir miydi?",
+   "izlenme": 3,
+   "begeni": 0,
+   "ort_izlenme_yuzde": null
+  },
+  {
+   "video_id": "-JNgIDiLF0M",
+   "konu": null,
+   "mod": null,
+   "kanca": "19 yaşındaki genç bir sultanın tüm dünyayı karşısına alması büyük bir delilik miydi?",
    "izlenme": 2,
    "begeni": 0,
    "ort_izlenme_yuzde": null
@@ -62,24 +80,15 @@
    "konu": null,
    "mod": null,
    "kanca": "Sadece 500 hanelik küçük bir boy, Avrasya bozkırlarının kaderini nasıl baştan yazdı?",
-   "izlenme": 1,
-   "begeni": 0,
-   "ort_izlenme_yuzde": null
-  },
-  {
-   "video_id": "-JNgIDiLF0M",
-   "konu": null,
-   "mod": null,
-   "kanca": "19 yaşındaki genç bir sultanın tüm dünyayı karşısına alması büyük bir delilik miydi?",
-   "izlenme": 0,
+   "izlenme": 2,
    "begeni": 0,
    "ort_izlenme_yuzde": null
   }
  ],
  "en_iyi_kancalar": [
   "Bir insan tahta kanatlarla koca İstanbul Boğazı'nı gerçekten uçarak geçebilir mi?",
-  "Koca bir krallık tek bir günde haritadan silinebilir mi?",
-  "İmparatorluğun bütçesini ayakta tutan Mısır hazinesinin nasıl elden çıktığını biliyor musunuz?"
+  "İmparatorluğun bütçesini ayakta tutan Mısır hazinesinin nasıl elden çıktığını biliyor musunuz?",
+  "Koca bir krallık tek bir günde haritadan silinebilir mi?"
  ],
- "ort_izlenme_yuzde": 0.0
+ "ort_izlenme_yuzde": 19.7
 }
