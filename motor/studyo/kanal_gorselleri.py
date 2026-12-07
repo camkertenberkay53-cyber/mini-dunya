@@ -148,7 +148,7 @@ def harita_banner(yol: Path, baslik: str, alt: str, w: int = 2560, h: int = 1440
     c.rectangle(0, y0 - 40, w, gh + 80)
     c.set_source(bant)
     c.fill()
-    ys = z.yazi(baslik.upper(), 112, "baslik", (1, 0.97, 0.9), kontur=6, kontur_renk=(0.05, 0.05, 0.08), golge=10,
+    ys = z.yazi(z.buyuk(baslik), 112, "baslik", (1, 0.97, 0.9), kontur=6, kontur_renk=(0.05, 0.05, 0.08), golge=10,
                 harf_araligi=8, en_genis=2200)
     z.yuzey_ciz(c, ys, w / 2, h / 2 - 40)
     sy = z.yazi(alt, 40, "orta", z.RENK["altin"], golge=4, en_genis=1500)
@@ -200,4 +200,70 @@ def harita_kanali(cikti: Path, baslik: str = "History on the Map",
     cikti.mkdir(parents=True, exist_ok=True)
     harita_banner(cikti / "banner.jpg", baslik, alt)
     kure_profil(cikti / "profil.png")
+    kure_profil(cikti / "filigran.png", 150)
+
+
+# Faz-97 — "Ya Olsaydı? / Dünyanın En…" kanalı görselleri (uydu haritası + countryball; kanal ADINDAN BAĞIMSIZ).
+# Üretimde kanal_hazirla.yml (kanal=yo) çalıştırırken NASA 21600 px dokusuyla yeniden çizilir.
+DUNYA_BANNER = {"tur": "dunya", "kamera": {"merkez": [42, 22], "genislik_km": 27000},
+                "ulkeler": [{"iso": "TR", "renk": "#e63946"}, {"iso": "JP", "renk": "#ffb703"},
+                            {"iso": "BR", "renk": "#2a9d8f"}, {"iso": "IN", "renk": "#f4a261"}],
+                "toplar": [{"iso": "TR", "konum": [35, 39], "ifade": "mutlu"},
+                           {"iso": "BR", "konum": [-52, -8], "ifade": "saskin"},
+                           {"iso": "JP", "konum": [139, 37], "ifade": "mutlu"},
+                           {"iso": "IN", "konum": [79, 22], "ifade": "kararli"}],
+                "noktalar": [{"konum": [143.2, 63.46], "etiket": "-71 °C", "ikon": "kar", "renk": "#4fc3f7"},
+                             {"konum": [-116.8, 36.5], "etiket": "+56 °C", "ikon": "sicak", "renk": "#ff5722"}],
+                "_cumle_anlari": [0.0]}
+
+
+def dunya_banner(yol: Path, baslik: str, alt: str, w: int = 2560, h: int = 1440) -> None:
+    from PIL import Image
+    from motor.anlatim import yaolsaydi as yo
+    mw, mh = 1920, 1080
+    ms = cairo.ImageSurface(cairo.FORMAT_ARGB32, mw, mh)
+    yo.Dunya(dict(DUNYA_BANNER), mw, mh, 6.0).ciz(cairo.Context(ms), 5.5)
+    s = cairo.ImageSurface(cairo.FORMAT_ARGB32, w, h)
+    c = cairo.Context(s)
+    c.save()
+    c.scale(w / mw, h / mh)
+    c.set_source_surface(ms, 0, 0)
+    c.paint()
+    c.restore()
+    gh = 423
+    y0 = (h - gh) / 2
+    bant = cairo.LinearGradient(0, y0 - 30, 0, y0 + gh + 30)
+    for p, a in ((0, 0.0), (0.22, 0.78), (0.78, 0.78), (1, 0.0)):
+        bant.add_color_stop_rgba(p, 0.03, 0.05, 0.10, a)
+    c.rectangle(0, y0 - 30, w, gh + 60)
+    c.set_source(bant)
+    c.fill()
+    ys = z.yazi(z.buyuk(baslik), 88, "kalin", (1, 1, 1), kontur=6, kontur_renk=(0.03, 0.03, 0.06), golge=10,
+                en_genis=2300)
+    z.yuzey_ciz(c, ys, w / 2, h / 2 - 40)
+    sy = z.yazi(alt, 40, "kalin", (1.0, 0.82, 0.16), golge=4, en_genis=1500)
+    z.yuzey_ciz(c, sy, w / 2, h / 2 + 85)
+    gecici = yol.with_suffix(".tmp.png")
+    s.write_to_png(str(gecici))
+    Image.open(gecici).convert("RGB").save(yol, quality=90)
+    gecici.unlink()
+
+
+def dunya_profil(yol: Path, boy: int = 800) -> None:
+    """Küre + önünde gülümseyen Türkiye countryball'ı (her kanal adına uyar; küçükte okunur)."""
+    from motor.anlatim import yaolsaydi as yo
+    kure_profil(yol, boy)
+    s = cairo.ImageSurface.create_from_png(str(yol))
+    c = cairo.Context(s)
+    yo.countryball(c, "TR", boy * 0.66, boy * 0.66, boy * 0.20, 0.5, "mutlu", bak=-0.6)
+    s.write_to_png(str(yol))
+
+
+def dunya_kanali(cikti: Path, baslik: str = "Dünyanın en şaşırtıcı bilgileri",
+                 alt: str = "Her gün yeni Shorts · Haftada 2 harita belgeseli") -> None:
+    import os
+    os.environ["ANLATIM_DIL"] = "tr"
+    cikti.mkdir(parents=True, exist_ok=True)
+    dunya_banner(cikti / "banner.jpg", baslik, alt)
+    dunya_profil(cikti / "profil.png")
     kure_profil(cikti / "filigran.png", 150)

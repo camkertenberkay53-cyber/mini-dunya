@@ -1,0 +1,137 @@
+"""Faz-96 — "Dünyanın En… / Ya Olsaydı?" biçimi: senaryo istemi ve kalite kapısı (tarz=dunya).
+
+Yalnız 'dunya' sahneleri (yaolsaydi.Dunya): uydu haritası, ülke boyama, countryball'lar, oklar, rozetler, sayaçlar,
+yer işaretleri, sıralama halkası. Resim/klip yok → video başına maliyet yalnız senaryo + seslendirme.
+"""
+from __future__ import annotations
+
+HAREKETLI = ("ulkeler", "toplar", "oklar", "tasi", "rozetler", "takvim", "noktalar", "sira", "carpisma")
+
+KILAVUZ = """SAHNE TÜRÜ (tek tür): "tur": "dunya" — uydu görüntülü dünya haritası üstünde canlı animasyon. Alanlar:
+- "etiket": üstte küçük konu çipi "KONU | ALT BAŞLIK" (ör. "DEPREM | EN ÇOK", "TAKAS | TÜRK – İNGİLİZ"); her sahnede
+  aynı ya da bölüme göre değişen kısa çip.
+- "baslik": YALNIZ ilk sahnede, ekranda büyük kanca yazısı (en çok 7 kelime, soru ya da şok edici iddia).
+- "kamera": {"merkez": [boylam, enlem], "genislik_km": 600-12000}, "kamera_son": {...} (yakınlaşma/kayma).
+  Vermezsen kamera sahnedeki öğeleri otomatik kadrajlar.
+- "ulkeler": [{"iso": "TR", "renk": "#d62828"}] — ISO 3166-1 alfa-2 kodu; renk isteğe bağlı (yoksa bayrak rengi).
+- "toplar": [{"iso": "TR", "konum": [boylam, enlem], "ifade": "mutlu|kizgin|saskin|uzgun|kararli",
+  "sapka": "asker|yok"}] — countryball (bayraklı sevimli top karakter); ülkeyi canlandırır, 1-3 tane.
+- "oklar": [{"yol": [[boylam, enlem], ...], "ikon": "tank|ucak|gemi|asker|insan|ulasim", "renk": "#hex"}] — yol
+  görünümlü hareketli ok (göç, sefer, ticaret, yolculuk).
+- "tasi": {"iso": "GB", "hedef": [boylam, enlem]} — ülkenin şekli haritada kayarak başka yere gider (yer değiştirme,
+  büyüklük karşılaştırması: 'Türkiye'yi Amerika'nın üstüne koyalım').
+- "noktalar": [{"konum": [boylam, enlem], "etiket": "Oymyakon", "deger": "-71,2 °C", "ikon": "kar|sicak|soguk|sehir|
+  nufus|deprem|hayvan|bitki|rekor|para|ev|ulasim", "renk": "#hex"}] — yer işareti + değer (dünyanın en … yeri).
+- "rozetler": [{"ikon": "tank|insan|para|...", "deger": "2.700", "konum": [boylam, enlem], "renk": "#hex"}].
+- "sira": {"no": 3, "baslik": "Filipinler", "alt": "yıllık ortalama deprem", "deger": "1471", "renk": "#hex"} —
+  SIRALAMA videolarında her sahne bir sıra (5'ten 1'e geri sayım); ilgili ülke "ulkeler"de boyanır.
+- "takvim": {"bas": 1, "son": 70, "etiket": "GÜN"} — sayarak artan gün/yıl sayacı (ne kadar sürerdi?).
+- "carpisma": [boylam, enlem] — iki tarafın karşılaştığı yerde patlama/kıvılcım (yalnız tarihî savaşlarda).
+Her sahnede EN AZ bir hareketli öğe; 2 cümleli sahnede EN AZ iki farklı öğe (ör. ulkeler + toplar, noktalar + rozetler).
+Ekranda her 2-3 saniyede yeni bir şey olsun: kamera başka yere gitsin, yeni ülke boyansın, yeni top/rozet çıksın.
+KAMERA ÇEŞİTLİLİĞİ (zorunlu): sahneler aynı yerde DURMAZ. Üç ölçeği karıştır — dünya/kıta (8000-15000 km),
+bölge/ülke (2000-5000 km), yakın plan (600-1500 km); yan yana iki sahnenin kamerası farklı olsun. Karşılaştırma ve
+'ya olsaydı'da başka ülkelere, okyanuslara, kıtalara git (ör. 'Türkiye'yi oraya koyalım', 'Kanada ile kıyasla').
+YERLEŞİM: aynı konuma en çok bir 'nokta'; top ve rozetleri noktadan en az 3-4 derece uzağa koy (üst üste binmesin)."""
+
+KONU_TURLERI = """BİÇİMİ KONUYA GÖRE SEÇ (birini):
+- YA OLSAYDI: varsayımsal soru ("Türkler ile İngilizler yer değiştirse?", "Dünya dönmeyi dursaydı?"). Varsayım
+  olduğunu açıkça söyle ('olsaydı', 'büyük ihtimalle'); gerçek veriler kartlardan, sonuçlar mantıklı çıkarım.
+- SIRALAMA: "En … 5 ülke/şehir/yer" — 5'ten 1'e geri sayım, her sahnede 'sira' + boyalı ülke + değer.
+- DÜNYANIN EN: tek bir aşırı yer/şey (en soğuk köy, en uzak ada, en kalabalık şehir) — 'noktalar' + yakınlaşma.
+- KARŞILAŞTIR: iki yer/ülke ('tasi' ile şekli ötekinin üstüne taşı: gerçek büyüklük şaşırtır).
+- NASIL OLDU: bir sınırın/ülkenin/şehrin kısa hikâyesi (oklar, boyama, takvim)."""
+
+
+def istem(konu: str, ara: dict, bicim: str, ek: str = "", bolum: dict | None = None, taslak: list | None = None) -> str:
+    from motor.anlatim.cizim import kanal
+    kartlar = "\n".join(f"{k['id']} [{k['guven']}]: {k['iddia']}" for k in ara["kartlar"])
+    if bicim == "shorts":
+        uzunluk = ("Toplam 85-115 kelime (≈40-55 sn; 60 saniyeyi GEÇME), 7-11 'dunya' sahnesi, sahne başına 1-2 KISA "
+                   "cümle (cümle en çok 15 kelime). İLK cümle güçlü kanca (soru ya da şok edici bilgi). DÖNGÜ: SON cümle "
+                   "ilk cümleye geri bağlansın.")
+    elif bolum:   # uzun video: bölüm bölüm yazılır (uretim._uzun_senaryo)
+        uzunluk = (f"BU BÖLÜM: EN AZ {bolum['kelime']} kelime, 10-18 'dunya' sahnesi, sahne başına 2-5 cümle (cümle en "
+                   "çok 24 kelime). Bölümün ilk sahnesinde 'baslik' (bölüm adı, kısa) ve 'etiket' olsun. Anlatım bir "
+                   "belgesel anlatıcısı gibi akıcı: neden-sonuç, şaşırtıcı ayrıntı, 'peki sonra ne oldu?' merakı.\n"
+                   f"BÖLÜM {bolum['no']}/{bolum['toplam']}: {bolum['ad']} — {bolum['ozet']}\n"
+                   f"Önceki bölümler (tekrar etme): {'; '.join(taslak or []) or '-'}")
+    else:
+        uzunluk = ("Toplam 900-1300 kelime (≈7-10 dk), 30-50 'dunya' sahnesi, sahne başına 1-3 cümle; bölümler arasında "
+                   "'etiket' değişsin.")
+    return f"""Sen Türkçe "{kanal()["ad"]}" kanalının yazar-yönetmenisin: dünya haritası üstünde hareketli animasyonlarla,
+izleyiciyi ekranda tutan şaşırtıcı bilgiler (bilim, tarih, coğrafya, şehirler, ülkeler, hayvanlar, bitkiler, rekorlar,
+'dünyanın en…'leri ve 'ya olsaydı?' soruları). Konu: {konu}.{ek}
+{uzunluk}
+{KONU_TURLERI}
+KURALLAR:
+- Yalnız aşağıdaki araştırma kartlarındaki bilgileri kullan. Sayı, yıl, ad ya da iddia içeren HER cümle "kartlar"
+  alanında ilgili kart kimliklerini taşımalı. Uydurma rakam YOK. [tartismali] kartlarda 'tahminen', 'kaynaklara göre'.
+- Dil sade, samimi, merak uyandırıcı Türkçe; izleyiciye 'sen' diye seslen. Sayıları RAKAMLA yaz (1.471, -71,2 °C).
+- Güncel siyasi tartışma, bugünkü ülkeler arasında savaş/kazanan tahmini, din/etnik kışkırtma, felaket kurbanlarıyla alay YOK.
+  Tarihî/sınır konularında (Hatay, Kıbrıs, Louisiana…) yalnız kartlardaki olgular, taraf tutmadan; askerî güç konusunda
+  yalnız kartlardaki sayılar karşılaştırılır, "kim kazanır" denmez.
+  Tarihî savaşlarda bile nefret sembolü (gamalı haç vb.) yok; countryball'lar bugünkü bayraklarla.
+- Konum [boylam, enlem] doğru olsun (Oymyakon [143.2, 63.46]); ISO kodları doğru olsun.
+{KILAVUZ}
+
+ARAŞTIRMA KARTLARI:
+{kartlar}
+
+YANIT: yalnız JSON:
+{{"baslik": "video başlığı (Türkçe, en çok 70 karakter; kanalın en çok izlenen başlık kalıbı: şaşırtıcı gerçek ya da soru + 1-2 emoji, örn. «Haritalar Türkiye'yi Küçük Gösteriyor! 🤯 Gerçek Boyutu», «Hatay Neden 1939'da Türkiye'ye Katıldı? 🇹🇷»; Türkiye bağlantısı varsa öne çıkar; iddia kartlarla doğru olmalı, yalan vaat yok)",
+  "aciklama": "2-3 cümlelik YouTube açıklaması",
+  "sahneler": [{{"tur": "dunya", "etiket": "…", "baslik": "…", "ulkeler": [...], "toplar": [...],
+                 "anlatim": [{{"metin": "…", "kartlar": ["C3"]}}]}}]}}"""
+
+
+def denetle(sahneler: list[dict], bicim: str) -> list[str]:
+    from motor.anlatim import yaolsaydi as yo
+    h = []
+    try:
+        isolar = set(yo.ulke_verisi())
+    except Exception:   # noqa: BLE001 — veri inmezse ISO denetimi atlanır (render zaten hata verir)
+        isolar = None
+    yanlis = [i for i, s in enumerate(sahneler, 1) if s.get("tur") != "dunya"]
+    if yanlis:
+        h.append(f"dünya biçimi: sahne {yanlis[:6]} 'dunya' değil — bütün sahneler 'dunya' olmalı")
+    if sahneler and not sahneler[0].get("baslik"):
+        h.append("ilk sahnede 'baslik' (ekranda büyük kanca yazısı, en çok 7 kelime) yok")
+    if sahneler and not sahneler[0].get("etiket"):
+        h.append("ilk sahnede 'etiket' (KONU | ALT BAŞLIK) yok")
+    kameralar = []
+    for s in sahneler:
+        k = s.get("kamera") or {}
+        m = k.get("merkez") or next((d.get("konum") for a in ("noktalar", "toplar", "rozetler") for d in (s.get(a) or [])
+                                     if d.get("konum")), None)
+        kameralar.append((round(m[0] / 4) if m else None, round(m[1] / 4) if m else None,
+                          round(float(k.get("genislik_km") or 0) / 1500)))
+    if len(sahneler) >= 5 and len(set(kameralar)) < len(sahneler) / 2:
+        h.append(f"kamera hep aynı yerde/ölçekte ({len(set(kameralar))} farklı kadraj, {len(sahneler)} sahne) — "
+                 "dünya/bölge/yakın ölçekleri ve farklı yerleri karıştır")
+    for i, s in enumerate(sahneler, 1):
+        n = sum(1 for k in HAREKETLI if s.get(k))
+        noktalar = [d.get("konum") for a in ("noktalar", "toplar", "rozetler") for d in (s.get(a) or []) if d.get("konum")]
+        if any(abs(p[0] - q[0]) < 1.0 and abs(p[1] - q[1]) < 1.0 for j, p in enumerate(noktalar) for q in noktalar[j + 1:]):
+            h.append(f"sahne {i}: nokta/top/rozet aynı konumda üst üste — aralarında 3-4 derece bırak")
+        cumle = len(s.get("anlatim") or [])
+        if n == 0:
+            h.append(f"sahne {i}: hareketli öğe yok (ulkeler/toplar/oklar/noktalar/rozetler/sira/takvim/tasi)")
+        elif n < 2 and cumle >= 2:
+            h.append(f"sahne {i}: {cumle} cümleye tek öğe — en az iki farklı hareketli öğe koy")
+        if isolar is not None:
+            kodlar = [d.get("iso") for k in ("ulkeler", "toplar") for d in (s.get(k) or [])]
+            if s.get("tasi"):
+                kodlar.append(s["tasi"].get("iso"))
+            kotu = [c for c in kodlar if not c or str(c).upper() not in isolar]
+            if kotu:
+                h.append(f"sahne {i}: geçersiz ISO kodu {kotu[:4]} (ISO 3166-1 alfa-2: TR, GB, US…)")
+        for k in ("toplar", "noktalar", "rozetler"):
+            for d in s.get(k) or []:
+                kn = d.get("konum")
+                if not (isinstance(kn, list | tuple) and len(kn) == 2 and -180 <= kn[0] <= 180 and -90 <= kn[1] <= 90):
+                    h.append(f"sahne {i}: {k} konumu [boylam, enlem] değil: {kn}")
+        for c in s.get("anlatim") or []:
+            if len(str(c.get("metin") or "").split()) > (15 if bicim == "shorts" else 26):
+                h.append(f"sahne {i}: cümle uzun (Shorts'ta en çok 15 kelime): '{str(c.get('metin'))[:50]}'")
+    return h

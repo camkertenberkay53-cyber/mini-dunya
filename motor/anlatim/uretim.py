@@ -46,7 +46,7 @@ EKONOMIK_MODEL = {"uzun": True, "shorts": "hepsi"}   # Faz-84b: Shorts'ta kanca 
 FPS = 30
 CUMLE_ARASI = 0.12   # Faz-84: parçalı seslendirmede cümle sonu duraklaması zaten sesin içinde
 IKON_ATIF = "Simge yazarları: Lorc, Delapouite ve diğerleri. Yazı tipleri: Cardo, Poppins (OFL)."
-SAHNE_TURLERI = ("kanca", "harita", "kart", "zaman", "karsilastirma", "gorsel", "alinti")
+SAHNE_TURLERI = ("kanca", "harita", "kart", "zaman", "karsilastirma", "gorsel", "alinti", "dunya")
 
 
 def log(m: str) -> None:
@@ -65,6 +65,22 @@ def tarz() -> str:
     """Faz-89: 'karma' (harita + dönem resmi + video klip) ya da 'harita' (YALNIZ hareketli harita — düşük maliyet:
     yalnız senaryo + seslendirme). ANLATIM_TARZ ortam değişkeni."""
     return (os.environ.get("ANLATIM_TARZ") or "karma").lower()
+
+
+def dunya_istemi(konu: str, ara: dict, bicim: str, bolum: dict | None = None, taslak: list | None = None) -> str:
+    from motor.anlatim import dunya_istem
+    ek = cesitlilik_istemi(konu, bicim) if (bicim == "shorts" or (bolum or {}).get("no") in (None, 1, "1")) else ""
+    return dunya_istem.istem(konu, ara, bicim, ek, bolum, taslak)
+
+
+def dunya_denetle(sahneler: list[dict], bicim: str) -> list[str]:
+    from motor.anlatim import dunya_istem
+    return dunya_istem.denetle(sahneler, bicim)
+
+
+def gorselsiz() -> bool:
+    """Faz-96: resim/klip üretilmeyen (yalnız ses maliyetli) biçimler: 'harita' ve 'dunya' (Ya Olsaydı / Dünyanın En)."""
+    return tarz() in ("harita", "dunya")
 
 
 def dil() -> str:
@@ -222,6 +238,8 @@ def cesitlilik_istemi(konu: str, bicim: str) -> str:
 
 
 def senaryo_istemi(konu: str, ara: dict, bicim: str, bolum: dict | None = None, taslak: list | None = None) -> str:
+    if tarz() == "dunya":   # Faz-96: Ya Olsaydı / Dünyanın En — ayrı istem (uzunda bölüm bölüm)
+        return dunya_istemi(konu, ara, bicim, bolum, taslak)
     metin = _senaryo_istemi_ham(konu, ara, bicim, bolum, taslak)
     if tarz() != "harita":
         return metin
@@ -295,7 +313,8 @@ def taslak_istemi(konu: str, ara: dict) -> str:
     kartlar = "\n".join(f"{k['id']}: {k['iddia']}" for k in ara["kartlar"])
     from motor.anlatim.cizim import dil
     dil_adi = "İngilizce (English)" if dil() == "en" else "Türkçe"
-    return f"""{dil_adi} tarih belgeseli (15-20 dk) için bölüm planı yaz (başlık ve bölüm adları {dil_adi}). Konu: {konu}.
+    tur_ = "merak/bilgi belgeseli (dünya haritası üstünde)" if tarz() == "dunya" else "tarih belgeseli"
+    return f"""{dil_adi} {tur_} (15-20 dk) için bölüm planı yaz (başlık ve bölüm adları {dil_adi}). Konu: {konu}.
 Yalnız bu kartlara dayan:
 {kartlar}
 YANIT yalnız JSON: {{"baslik": "…", "aciklama": "…", "bolumler": [{{"ad": "…", "ozet": "1-2 cümle"}}]}} (6-8 bölüm;
@@ -314,7 +333,9 @@ def senaryo_denetle(sen: dict, ara: dict, bicim: str, bolum_mu: bool = False, he
         return ["sahneler yok"]
     kelime = 0
     onceki, ust_uste = None, 0
-    if tarz() == "harita":   # Faz-89: yalnız harita formatı
+    if tarz() == "dunya":   # Faz-96: dünya biçimi kendi kuralları + ortak kart/sayı denetimleri
+        h += dunya_denetle(sahneler, bicim)
+    elif tarz() == "harita":   # Faz-89: yalnız harita formatı
         yanlis = [i for i, s in enumerate(sahneler, 1) if s.get("tur") != "harita"]
         if yanlis:
             h.append(f"yalnız harita formatı: sahne {yanlis[:6]} 'harita' değil — bütün sahneler 'harita' olmalı")
@@ -337,7 +358,7 @@ def senaryo_denetle(sen: dict, ara: dict, bicim: str, bolum_mu: bool = False, he
         if tur == "kanca" and i > 1:
             h.append(f"sahne {i}: 'kanca' yalnız ilk sahne olabilir")
         ust_uste = ust_uste + 1 if tur == onceki else 1
-        if ust_uste > 3 and tarz() != "harita":   # Faz-95: yalnız harita formatında bütün sahneler zaten harita
+        if ust_uste > 3 and not gorselsiz():   # Faz-95: yalnız harita formatında bütün sahneler zaten harita
             h.append(f"sahne {i}: aynı tür ({tur}) üst üste 3'ten fazla")
         onceki = tur
         an = s.get("anlatim")
@@ -433,7 +454,7 @@ def haritalari_zenginlestir(sen: dict) -> list[str]:
 def duzen_denetle(sahneler: list[dict], bicim: str | None = None) -> list[str]:
     pay = duzen_paylari(sahneler)
     h = []
-    if tarz() == "harita":   # Faz-89: yalnız harita — tür denetimi senaryo_denetle'de
+    if gorselsiz():   # Faz-89/96: yalnız harita / dünya — tür denetimi senaryo_denetle'de
         return h
     for k, (a, b) in DUZEN_BICIM.get(bicim, DUZEN).items():
         if not a <= pay[k] <= b:
@@ -514,6 +535,79 @@ class _Turkce:
 
 
 TURKCE = _Turkce()
+
+
+def madde_onerisi(g, konu: str) -> list[str]:
+    """Faz-97: soru/kanca biçimli başlık ("Haritalar Türkiye'yi küçük gösteriyor…") için doğru Wikipedia maddeleri.
+    Gemini yoksa ya da hata olursa [] (arama başlığın sadeleştirilmiş hâlleriyle sürer)."""
+    if g is None:
+        return []
+    try:
+        y = _gemini_json(g, (
+            f'YouTube videosu konusu: "{konu}"\nBu konuyu doğru anlatmak için okunması gereken EN İLGİLİ Wikipedia '
+            "maddelerinin TAM Türkçe Vikipedi başlıkları (en çok 3; ilki konunun ASIL öznesi, sonrakiler sayı/olgu için "
+            "gereken diğer özneler). Ör. 'Haritalar Türkiye'yi küçük gösteriyor' → 'Mercator projeksiyonu', 'Türkiye', "
+            "'Grönland'; 'Hatay neden 1939'da katıldı' → 'Hatay Devleti', 'Hatay'ın Türkiye'ye katılımı'. "
+            'Yanıt yalnız JSON: {"maddeler": ["…"]}'), "madde_onerisi", {})
+        return [str(m).strip()[:120] for m in (y or {}).get("maddeler") or [] if str(m).strip()][:4]
+    except Exception:   # noqa: BLE001
+        return []
+
+
+DOGRULA_ISTEMI = """Sen titiz bir doğruluk editörüsün. Aşağıdaki ARAŞTIRMA KARTLARI tek doğruluk kaynağıdır.
+Her numaralı anlatım cümlesini kartlarla karşılaştır. SORUNLU say: kartlarda olmayan ya da kartlarla ÇELİŞEN sayı, yıl,
+sıralama, ad, rekor, 'ilk/en' iddiası; kartın söylediğinden daha kesin ifade; yanlış ülke/şehir/kişi. Soru, geçiş, yorum
+ya da açıkça varsayım olan cümleler ('olsaydı', 'büyük ihtimalle') sorunlu DEĞİLDİR.
+Sorunlu cümle için "duzeltme": aynı akışta, YALNIZ kartlara dayanan düzeltilmiş cümle (aynı dil, en çok aynı uzunluk);
+düzeltilemiyorsa null (cümle çıkarılır).
+
+ARAŞTIRMA KARTLARI:
+{kartlar}
+
+CÜMLELER:
+{cumleler}
+
+YANIT yalnız JSON: {{"sorunlu": [{{"no": 3, "neden": "kısa", "duzeltme": "…" ya da null}}]}}"""
+
+
+def dogrula(g, sen: dict, ara: dict) -> list[str]:
+    """Faz-97: senaryo cümlelerini araştırma kartlarıyla Gemini'ye denetletir; çelişen/desteksiz cümle düzeltilir ya da
+    çıkarılır. Hata olursa senaryo olduğu gibi kalır (notlara yazılır)."""
+    liste = [(si, ci, str(c.get("metin") or "")) for si, s_ in enumerate(sen.get("sahneler") or [])
+             for ci, c in enumerate(s_.get("anlatim") or [])]
+    if not liste or g is None:
+        return []
+    kartlar = "\n".join(f"{k['id']} [{k['guven']}]: {k['iddia']}" for k in ara["kartlar"])
+    cumleler = "\n".join(f"{i}. {m}" for i, (_, _, m) in enumerate(liste, 1))
+    try:
+        y = _gemini_json(g, DOGRULA_ISTEMI.format(kartlar=kartlar, cumleler=cumleler), "dogrulama", {})
+    except Exception as e:   # noqa: BLE001
+        return [f"doğrulama yapılamadı: {type(e).__name__}"]
+    notlar, sil = [], set()
+    for o in (y or {}).get("sorunlu") or []:
+        try:
+            n = int(o.get("no")) - 1
+        except (TypeError, ValueError):
+            continue
+        if not 0 <= n < len(liste):
+            continue
+        si, ci, eski = liste[n]
+        yeni = o.get("duzeltme")
+        if isinstance(yeni, str) and yeni.strip():
+            sen["sahneler"][si]["anlatim"][ci]["metin"] = yeni.strip()
+            notlar.append(f"düzeltildi: '{eski[:50]}' → '{yeni.strip()[:50]}' ({str(o.get('neden'))[:60]})")
+        else:
+            sil.add((si, ci))
+            notlar.append(f"çıkarıldı: '{eski[:60]}' ({str(o.get('neden'))[:60]})")
+    for si, s_ in enumerate(sen.get("sahneler") or []):
+        s_["anlatim"] = [c for ci, c in enumerate(s_.get("anlatim") or []) if (si, ci) not in sil]
+    bos = [s_ for s_ in sen.get("sahneler") or [] if not s_.get("anlatim")]
+    sen["sahneler"] = [s_ for s_ in sen.get("sahneler") or [] if s_.get("anlatim")]
+    if bos:
+        notlar.append(f"{len(bos)} sahne cümlesi kalmadığı için çıkarıldı")
+    if notlar:
+        log("doğrulama: " + "; ".join(notlar[:6]))
+    return notlar
 
 
 def harita_yalniz_duzelt(sen: dict) -> list[str]:
@@ -992,16 +1086,39 @@ def uret(konu: str, bicim: str, kimlik: str, is_kok: Path, cikti: Path, g=None, 
     is_.mkdir(parents=True, exist_ok=True)
     vid = Path(cikti) / "video"
     vid.mkdir(parents=True, exist_ok=True)
+    gundem_bilgi = None
+    if konu.strip().startswith("@gundem"):   # Faz-96: konu üretim anında gündemden (önbellekli: tekrar denemede aynı)
+        from motor.studyo import gundem
+        gb = is_ / "gundem.json"
+        if gb.exists():
+            gundem_bilgi = json.loads(gb.read_text())
+        else:
+            if g is None and os.environ.get("GEMINI_API_KEY"):
+                g = ou.gemini(os.environ["GEMINI_API_KEY"], 900.0)
+            kul = gundem.kullanilmis()
+            gundem_bilgi = gundem.konu_sec(g, kul) if g is not None else {"konu": None, "neden": "Gemini yok"}
+            if not gundem_bilgi.get("konu"):
+                gundem_bilgi["konu"] = gundem.yedek_konu(None, kul)
+                gundem_bilgi["yedek"] = True
+            gb.write_text(json.dumps(gundem_bilgi, ensure_ascii=False))
+        konu = gundem_bilgi["konu"]
+        log(f"gündem konusu: {konu} ({gundem_bilgi.get('gundem') or gundem_bilgi.get('neden')})")
     from motor.anlatim.cizim import dil
     rapor = {"konu": konu, "format": bicim, "kimlik": kimlik, "motor": "anlatim", "notlar": [], "tarz": tarz(),
              "cesitlilik": {k: v for k, v in cesitlilik(konu, bicim).items() if not k.startswith("_")},
-             "dil": dil()}
+             "dil": dil(), **({"gundem": gundem_bilgi} if gundem_bilgi else {})}
     t0 = time.time()
     # 1) araştırma (önbellekli)
     if (is_ / "arastirma.json").exists():
         ara = json.loads((is_ / "arastirma.json").read_text())
     else:
-        havuz = (havuz_fn or ou.havuz_kur)(konu)
+        if gorselsiz() and havuz_fn is None and g is None and os.environ.get("GEMINI_API_KEY"):
+            g = ou.gemini(os.environ["GEMINI_API_KEY"], 900.0)
+        arama = madde_onerisi(g, konu) if gorselsiz() and havuz_fn is None else []
+        if arama:
+            rapor["arama"] = arama
+            log(f"araştırma maddeleri: {arama}")
+        havuz = havuz_fn(konu) if havuz_fn else ou.havuz_kur(konu, arama)
         ara, _ = ou.kartlar_kur(havuz, kimlik, en_cok=30 if bicim == "shorts" else 60)
         (is_ / "arastirma.json").write_text(json.dumps(ara, ensure_ascii=False, indent=1))
     log(f"araştırma: {len(ara['kartlar'])} kart")
@@ -1019,6 +1136,7 @@ def uret(konu: str, bicim: str, kimlik: str, is_kok: Path, cikti: Path, g=None, 
                 raise AnlatimHatasi("anahtar", "GEMINI_API_KEY yok")
             g = ou.gemini(anahtar, 900.0 if bicim == "shorts" else 3000.0)   # uzun: 8+ bölüm çağrısı
         sen = senaryo_uret(g, konu, ara, bicim)
+        rapor["dogrulama"] = dogrula(g, sen, ara)   # Faz-97: her cümle kartlarla karşılaştırılır (hatalı bilgi yok)
         sen["_dikey"] = h > w
         (is_ / "anlatim_senaryo.json").write_text(json.dumps(sen, ensure_ascii=False, indent=1))
     # 3) sahne doğrulama (önce bilinmeyen yer adları Gemini'yle konumlanır) + 4) görseller
@@ -1050,7 +1168,7 @@ def uret(konu: str, bicim: str, kimlik: str, is_kok: Path, cikti: Path, g=None, 
     if tarz() == "harita":   # Faz-89: onarımdan sonra kalan harita dışı sahne haritaya çevrilir (resim üretilmez)
         rapor["notlar"] += harita_yalniz_duzelt(sen)
     planli_resim = sum(1 for s in sen["sahneler"] if s.get("tur") in GORSEL_TURLERI)
-    if tarz() != "harita":   # Faz-89: yalnız harita formatında dönem resmi yok (maliyet: senaryo + ses)
+    if not gorselsiz():   # Faz-89/96: harita ve dünya biçimlerinde resim yok (maliyet: senaryo + ses)
         rapor["notlar"] += gorselleri_uret(sen, konu, is_, b["ai_gorsel"], ekonomik=EKONOMIK_MODEL[bicim])
     uretilen_resim = sum(1 for s in sen["sahneler"] if s.get("tur") in GORSEL_TURLERI and s.get("dosya"))
     rapor["resim"] = {"planli": planli_resim, "uretilen": uretilen_resim}
@@ -1072,7 +1190,7 @@ def uret(konu: str, bicim: str, kimlik: str, is_kok: Path, cikti: Path, g=None, 
         rapor["notlar"].append(f"süre {toplam:.1f} sn (hedef {lo}-{hi})")
     # Faz-86b: klipler seslendirmeden SONRA — sahne süreleri bilinince ekran süresinin KLIP_ORANI'ı (%25) video olur
     from motor.anlatim import klip
-    if tarz() != "harita":
+    if not gorselsiz():
         rapor["notlar"] += klip.klipleri_uret(sen, bicim, is_, w, h, sahne_sureleri=sahne_sure,
                                               hedef_sn=klip.KLIP_ORANI * toplam)
     klipli = [s for s in sen["sahneler"] if s.get("klip")]
@@ -1081,11 +1199,13 @@ def uret(konu: str, bicim: str, kimlik: str, is_kok: Path, cikti: Path, g=None, 
                                        if s.get("klip")) / max(1.0, toplam), 2)}
     # 6) görüntü
     for j, s in enumerate(sen["sahneler"]):   # Faz-88: harita animasyonu anlatımla uyumlu (cümle başlangıç anları)
-        if s.get("tur") == "harita":
+        if s.get("tur") in ("harita", "dunya"):
             ic = [c for c in cs if c["sahne"] == j]
             if ic:
                 sb = ic[0]["bas"] if j else 0.0
                 s["_cumle_anlari"] = [round(c["bas"] - sb, 2) for c in ic]
+    if tarz() == "dunya":
+        from motor.anlatim import yaolsaydi  # noqa: F401 — 'dunya' sahne türünü kaydeder
     liste = [{"spec": s, "sure": d} for s, d in zip(sen["sahneler"], sahne_sure) if d > 0]
     sessiz = is_ / "goruntu.mp4"
     r = video.render(liste, sessiz, w, h, FPS, log)

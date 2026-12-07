@@ -1,0 +1,16 @@
+# Faz-96/97 — "Ya Olsaydı? / Dünyanın En…" kanalı (Türkçe; eski İngilizce kanal bu formata çevrildi). Saatler TR.
+# Günde 3 Shorts: 12:30 öğle arası (konu o günün GÜNDEMİNDEN: Google Trends TR + Wikipedia, gundem.py),
+# 16:30 okul/iş çıkışı ve 21:30 akşam (konu havuzu, haftanın gününe göre tema). Ana kanal 15:00/18:00 ile çakışmaz.
+# Haftada 2 uzun video (salı ve cuma 20:00): merak edilen 'nasıl oldu / nasıl icat edildi' belgeselleri.
+uretim_on_suresi_saat: 30
+otomatik:
+  acik: true
+  shorts_saatleri:
+    - {saat: "12:30", konu_kaynagi: gundem}
+    - "16:30"
+    - "21:30"
+  uzun_saati: "20:00"
+  uzun_gunler: [2, 5]
+  ileri_gun: 2
+  gorsel_motoru: anlatim
+gorevler: []

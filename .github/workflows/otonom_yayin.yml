@@ -51,6 +51,7 @@ jobs:
           mkdir -p yayin
           git fetch -q origin yayin-durumu 2>/dev/null && git show origin/yayin-durumu:yayin/durum.json > yayin/durum.json 2>/dev/null || echo '{}' > yayin/durum.json
           git show origin/yayin-durumu:yayin/durum_en.json > yayin/durum_en.json 2>/dev/null || echo '{}' > yayin/durum_en.json
+          git show origin/yayin-durumu:yayin/durum_yo.json > yayin/durum_yo.json 2>/dev/null || echo '{}' > yayin/durum_yo.json
           git show origin/yayin-durumu:yayin/kanal_performans_ozeti.json > yayin/kanal_performans_ozeti.json 2>/dev/null || true
       - name: Sağlık denetimi (Faz-83; günde bir kez 09:23 TR ya da elle — aksama varsa Issue açar/yorumlar)
         continue-on-error: true

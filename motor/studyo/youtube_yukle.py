@@ -150,7 +150,8 @@ def meta_uret(saglayici, konu: str, mod: str, senaryo: dict | None) -> dict:
         ham = saglayici.tamamla(
             f'{"İngilizce (English)" if _dil() == "en" else "Türkçe"} YouTube {"Shorts" if mod == "shorts" else "belgesel"} '
             f'videosu için meta veri yaz (bütün alanlar {"English" if _dil() == "en" else "Türkçe"}). Konu: "{konu}". '
-            f"Anlatım: {metin}\nKurallar: başlık merak uyandırır ama yanıltmaz, en çok 90 karakter, en çok 3 vurgulu "
+            f"Anlatım: {metin}\n{_kanal_ayari('baslik_uslubu') and 'Başlık üslubu: ' + _kanal_ayari('baslik_uslubu') + chr(10)}"
+            "Kurallar: başlık merak uyandırır ama yanıltmaz, en çok 90 karakter, en çok 3 vurgulu "
             "kelime; başlıkta ve açıklamada HASHTAG (#) KULLANMA; açıklama 2–4 paragraf, SEO uyumlu, uydurma bilgi yok; "
             "8–15 etiket; izleyiciyi tartışmaya çağıran tek cümlelik ilk yorum (taraf tutmaya ya da tahmine çağıran soru). "
             'Yanıt yalnız JSON: {"baslik": "", "aciklama": "", "etiketler": [], "ilk_yorum": ""}', "youtube_meta", {})

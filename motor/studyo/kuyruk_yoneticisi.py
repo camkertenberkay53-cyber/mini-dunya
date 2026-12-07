@@ -187,11 +187,11 @@ def otomatik_gorevler(t: dict, durum: dict, havuz: dict, simdi: datetime) -> lis
             sa = sa if isinstance(sa, dict) else {"saat": sa}
             if sa.get("baslangic") and tarih.isoformat() < str(sa["baslangic"]):
                 continue
-            slotlar.append(("shorts", "s", sa["saat"], sa.get("tarz")))
-        slotlar.append(("uzun", "u", o.get("uzun_saati", "19:00"), None))
+            slotlar.append(("shorts", "s", sa["saat"], sa.get("tarz"), sa.get("konu_kaynagi")))
+        slotlar.append(("uzun", "u", o.get("uzun_saati", "19:00"), None, None))
         sayac = {}
-        for mod, kisa, saat, slot_tarz in slotlar:
-            if mod == "uzun" and tarih.isoweekday() not in (o.get("uzun_gunler") or [3, 7]):
+        for mod, kisa, saat, slot_tarz, kaynak in slotlar:
+            if mod == "uzun" and tarih.isoweekday() not in o.get("uzun_gunler", [3, 7]):
                 continue
             if (mod, tarih.isoformat()) in elle:
                 continue
@@ -201,7 +201,9 @@ def otomatik_gorevler(t: dict, durum: dict, havuz: dict, simdi: datetime) -> lis
                                key=lambda k: (str(durum[k].get("publishAt") or ""), k))
             mevcut = mevcutlar[si] if si < len(mevcutlar) else None
             yd = None
-            if mevcut:
+            if kaynak == "gundem" and not mevcut:   # Faz-96: konu üretim anında gündemden seçilir (gundem.py)
+                konu, slug = GUNDEM_KONU, "gundem"
+            elif mevcut:
                 slug = mevcut[len(on):]
                 konu = next((x for _, x in konular(havuz, mod) if _slug(x) == slug), durum[mevcut].get("konu") or slug)
             else:
@@ -225,6 +227,9 @@ def otomatik_gorevler(t: dict, durum: dict, havuz: dict, simdi: datetime) -> lis
                                       next((anma_metni(*v) for k_, v in yildonumleri(havuz).items()
                                             if _slug(k_) == slug), ""))})
     return out
+
+
+GUNDEM_KONU = "@gundem"   # Faz-96: üretimde Google Trends / Wikipedia gündeminden gerçek konuya çevrilir
 
 
 def birlestir(t: dict, durum: dict, havuz: dict | None = None, simdi: datetime | None = None) -> list[dict]:

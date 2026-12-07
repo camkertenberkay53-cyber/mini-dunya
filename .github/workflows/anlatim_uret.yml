@@ -33,9 +33,9 @@ on:
         required: false
         default: ""
       tarz:
-        description: "Faz-89: karma (harita + resim + klip) | harita (yalnız hareketli harita, düşük maliyet)"
+        description: "Faz-89/96: karma (harita + resim + klip) | harita (yalnız hareketli harita) | dunya (Dünyanın En / Ya Olsaydı: uydu haritası)"
         type: choice
-        options: [karma, harita]
+        options: [karma, harita, dunya]
         default: karma
       dil:
         description: "Faz-89: anlatım dili (tr | en)"
@@ -43,9 +43,9 @@ on:
         options: [tr, en]
         default: tr
       kanal:
-        description: "Faz-89: hangi kanal (tr = Tarih Sahnesi, en = İngilizce kanal)"
+        description: "Faz-89/96: hangi kanal (tr = Tarih Sahnesi, en = History on the Map, yo = Dünyanın En / Ya Olsaydı)"
         type: choice
-        options: [tr, en]
+        options: [tr, en, yo]
         default: tr
   # Örnek koşusu: bu dala push'ta gerçek Gemini ile örnek Shorts üretilir; yükleme YOK, video 'anlatim-ornekleri'
   # dalına yazılır (inceleme için). Üretim dalı birleşince bu tetik kaldırılabilir.
@@ -67,9 +67,9 @@ env:
   MOTOR_TTS: ${{ vars.MOTOR_TTS || 'gemini' }}
   ANLATIM_TARZ: ${{ inputs.tarz || 'karma' }}
   ANLATIM_DIL: ${{ inputs.dil || 'tr' }}
-  KANAL_AYAR: ${{ inputs.kanal == 'en' && 'kanallar/en/config.yaml' || '' }}
-  KONU_HAVUZU: ${{ inputs.kanal == 'en' && 'kanallar/en/konu_havuzu.yaml' || 'konu_havuzu.yaml' }}
-  YAYIN_DURUM: ${{ inputs.kanal == 'en' && 'yayin/durum_en.json' || 'yayin/durum.json' }}
+  KANAL_AYAR: ${{ inputs.kanal == 'en' && 'kanallar/en/config.yaml' || inputs.kanal == 'yo' && 'kanallar/yo/config.yaml' || '' }}
+  KONU_HAVUZU: ${{ inputs.kanal == 'en' && 'kanallar/en/konu_havuzu.yaml' || inputs.kanal == 'yo' && 'kanallar/yo/konu_havuzu.yaml' || 'konu_havuzu.yaml' }}
+  YAYIN_DURUM: ${{ inputs.kanal == 'en' && 'yayin/durum_en.json' || inputs.kanal == 'yo' && 'yayin/durum_yo.json' || 'yayin/durum.json' }}
 
 jobs:
   uret:
@@ -91,6 +91,17 @@ jobs:
         with:
           path: /tmp/motor_onbellek/cografya
           key: anlatim-cografya-v1
+      - name: Uydu görüntüsü ve bayraklar önbelleği (Faz-96, tarz=dunya)
+        if: ${{ inputs.tarz == 'dunya' }}
+        uses: actions/cache@v4
+        with:
+          path: /tmp/motor_onbellek/yaolsaydi
+          key: yaolsaydi-bluemarble-v1
+      - name: Yayın durumu (gündem konusu tekrar etmesin)
+        if: ${{ inputs.kanal == 'yo' }}
+        run: |
+          mkdir -p yayin
+          git fetch -q origin yayin-durumu 2>/dev/null && git show origin/yayin-durumu:yayin/durum_yo.json > yayin/durum_yo.json 2>/dev/null || echo '{}' > yayin/durum_yo.json
       - name: Kimlik
         id: kimlik
         env: {YK: "${{ inputs.yayin_kimligi }}"}
@@ -180,17 +191,18 @@ jobs:
           mkdir -p /tmp/yayin_gorevi yayin
           python3 -c "import json,os; json.dump({'gorev': os.environ['GOREV'], 'kimlik': os.environ['KIMLIK'], 'yayin_tarihi_saati': os.environ.get('YAYIN_TARIHI', '')}, open('/tmp/yayin_gorevi/gorev.json', 'w'))"
           git fetch -q origin yayin-durumu 2>/dev/null || true
-          for f in durum.json durum_en.json; do   # Faz-89: iki kanalın durum dosyası birlikte taşınır
+          for f in durum.json durum_en.json durum_yo.json; do   # Faz-89/96: kanalların durum dosyaları birlikte taşınır
             git show "origin/yayin-durumu:yayin/$f" > "yayin/$f" 2>/dev/null || echo '{}' > "yayin/$f"
           done
       - name: Yükle ve durumu güncelle
         env:
           YOUTUBE_YAYIN: ${{ vars.YOUTUBE_YAYIN || '1' }}
           # İngilizce kanal: eski Mini World kurulumu (YT_REFRESH_TOKEN_EN, YT_CLIENT_ID ile verilmiş) — jeton kendi istemcisiyle
-          YOUTUBE_CLIENT_ID: ${{ inputs.kanal == 'en' && !secrets.YOUTUBE_EN_REFRESH_TOKEN && secrets.YT_CLIENT_ID || secrets.YOUTUBE_CLIENT_ID || secrets.YT_CLIENT_ID }}
-          YOUTUBE_CLIENT_SECRET: ${{ inputs.kanal == 'en' && !secrets.YOUTUBE_EN_REFRESH_TOKEN && secrets.YT_CLIENT_SECRET || secrets.YOUTUBE_CLIENT_SECRET || secrets.YT_CLIENT_SECRET }}
+          YOUTUBE_CLIENT_ID: ${{ (inputs.kanal == 'en' || inputs.kanal == 'yo') && !secrets.YOUTUBE_EN_REFRESH_TOKEN && secrets.YT_CLIENT_ID || secrets.YOUTUBE_CLIENT_ID || secrets.YT_CLIENT_ID }}
+          YOUTUBE_CLIENT_SECRET: ${{ (inputs.kanal == 'en' || inputs.kanal == 'yo') && !secrets.YOUTUBE_EN_REFRESH_TOKEN && secrets.YT_CLIENT_SECRET || secrets.YOUTUBE_CLIENT_SECRET || secrets.YT_CLIENT_SECRET }}
           # Faz-89: İngilizce kanal YALNIZ kendi jetonuyla yükler (yoksa yükleme atlanır; Türkçe kanala ASLA düşmez)
-          YOUTUBE_REFRESH_TOKEN: ${{ inputs.kanal == 'en' && (secrets.YOUTUBE_EN_REFRESH_TOKEN || secrets.YT_REFRESH_TOKEN_EN) || inputs.kanal != 'en' && (secrets.YOUTUBE_REFRESH_TOKEN || secrets.YT_REFRESH_TOKEN) || '' }}
+          # Faz-97: 'yo' kanalı = eski İngilizce YouTube kanalı (aynı jeton); kanal_id koruması kanallar/yo/config.yaml
+          YOUTUBE_REFRESH_TOKEN: ${{ inputs.kanal == 'en' && (secrets.YOUTUBE_EN_REFRESH_TOKEN || secrets.YT_REFRESH_TOKEN_EN) || inputs.kanal == 'yo' && (secrets.YOUTUBE_EN_REFRESH_TOKEN || secrets.YT_REFRESH_TOKEN_EN) || (inputs.kanal == 'tr' || inputs.kanal == '') && (secrets.YOUTUBE_REFRESH_TOKEN || secrets.YT_REFRESH_TOKEN) || '' }}
           BEKLENEN_KANAL_ID: ${{ inputs.kanal == 'en' && vars.YOUTUBE_EN_KANAL_ID || vars.YOUTUBE_KANAL_ID || '' }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           KURGU_SONUCU: ${{ needs.uret.result == 'success' && 'success' || 'failure' }}

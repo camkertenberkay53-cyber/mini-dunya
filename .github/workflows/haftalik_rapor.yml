@@ -27,7 +27,7 @@ jobs:
         run: |
           mkdir -p yayin
           git fetch -q origin yayin-durumu 2>/dev/null || true
-          for f in durum.json durum_en.json haftalik_rapor.json; do
+          for f in durum.json durum_en.json durum_yo.json haftalik_rapor.json; do
             git show origin/yayin-durumu:yayin/$f > yayin/$f 2>/dev/null || rm -f yayin/$f
           done
       - name: Rapor

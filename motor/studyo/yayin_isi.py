@@ -30,9 +30,19 @@ if (os.environ.get("ANLATIM_DIL") or "tr").lower() == "en":   # Faz-89: İngiliz
     BICIM_LISTESI = {"shorts": "History in 60 Seconds (Shorts)", "uzun": "Animated Map Documentaries"}
 
 
+def _kanal_listeleri() -> dict:
+    """Faz-97: kanal ayarındaki (KANAL_AYAR) biçim listeleri: kanal.listeler {shorts: ..., uzun: ...}."""
+    try:
+        import yaml
+        yol = os.environ.get("KANAL_AYAR")
+        return dict((yaml.safe_load(Path(yol).read_text()).get("kanal") or {}).get("listeler") or {}) if yol else {}
+    except Exception:   # noqa: BLE001
+        return {}
+
+
 def oynatma_listeleri(bicim: str, kimlik: str, havuz_yolu: Path | None = None) -> list[str]:
     """Biçim listesi + (varsa) temanın listesi (konu_havuzu.yaml → oynatma_listesi)."""
-    adlar = [BICIM_LISTESI.get(bicim, BICIM_LISTESI["shorts"])]
+    adlar = [_kanal_listeleri().get(bicim) or BICIM_LISTESI.get(bicim, BICIM_LISTESI["shorts"])]
     havuz_yolu = havuz_yolu or Path(os.environ.get("KONU_HAVUZU") or "konu_havuzu.yaml")
     try:
         havuz = kq.havuz_oku(havuz_yolu)
@@ -86,7 +96,8 @@ def isle(gorev: str, kimlik: str, kurgu_sonucu: str, cikti: Path, is_kok: Path, 
     kq.guncelle(durum_yolu, gorev, "uretilen", {"kimlik": kimlik, "video": Path(mp4).name if mp4 else None, "kanca": kanca,
                                                  # Faz-92: haftalık rapor için maliyet, tarz, süre ve çeşitlilik seçimi
                                                  "maliyet": k.get("maliyet"), "tarz": k.get("tarz"),
-                                                 "sure_sn": k.get("sure_sn"), "cesitlilik": k.get("cesitlilik")})
+                                                 "sure_sn": k.get("sure_sn"), "cesitlilik": k.get("cesitlilik"),
+                                                 "gercek_konu": k.get("konu"), "gundem": k.get("gundem")})
     konu = json.loads((is_ / "konu.json").read_text()) if (is_ / "konu.json").exists() else {}
     if gorev.startswith("s-"):   # Faz-92: Shorts açıklamasında yayındaki en son uzun videoya bağlantı
         os.environ["ILGILI_UZUN_URL"] = son_uzun_url(kq.durum_oku(Path(durum_yolu)))
@@ -99,7 +110,10 @@ def isle(gorev: str, kimlik: str, kurgu_sonucu: str, cikti: Path, is_kok: Path, 
             g = otonom_uret.gemini(os.environ["GEMINI_API_KEY"], 120.0)
         except Exception:   # noqa: BLE001 — meta önerisi yoksa belirlenimci meta
             g = None
-    y = yukle(Path(mp4 or ""), konu.get("baslik") or kimlik, k.get("format", "shorts"), sen, k.get("bolumler"), kapak,
+    baslik = konu.get("baslik") or ""
+    if not baslik or baslik.startswith("@gundem"):   # Faz-96: gündem görevi → üretimde seçilen gerçek konu
+        baslik = k.get("konu") or kimlik
+    y = yukle(Path(mp4 or ""), baslik, k.get("format", "shorts"), sen, k.get("bolumler"), kapak,
               yayin_tarihi or None, True, g)
     (cikti / "youtube_yukleme.json").write_text(json.dumps(y, ensure_ascii=False, indent=1))
     if y["durum"] == "yuklendi":

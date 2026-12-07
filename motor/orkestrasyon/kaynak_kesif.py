@@ -90,6 +90,31 @@ class KaynakKesifSaglayici(ABC):
         """Kaynak listesi: {id, url, baslik, yayinci, tur, oncelik, dil?, metin?, aday?: bool}"""
 
 
+_SORU_SOZ = {"ne", "neden", "nasıl", "hangi", "hangisi", "kim", "kimdi", "mi", "mı", "mu", "mü", "olur", "olsa",
+             "olsaydı", "aslında", "gerçekten", "sence", "bul", "bakalım", "kadar", "sürerdi", "why", "how", "what",
+             "which", "who", "if", "would", "really", "ve", "ile", "bu", "şu", "da", "de", "en", "the", "is", "of"}
+
+
+def arama_adaylari(konu: str) -> list[str]:
+    """Wikipedia araması için sırayla denenecek sorgular: özgün başlık → emoji/soru eki ayıklanmış hâli → ilk cümle →
+    özel adlar (büyük harfle başlayan, cümle başı hariç). Tekrarsız, en çok 6."""
+    temiz = re.sub(r"[^\w\s'’-]", " ", konu, flags=re.U)
+    kelimeler = [k for k in temiz.split() if k.lower().strip("'’") not in _SORU_SOZ]
+    ilk = re.split(r"[?!.:]", konu)[0]
+    ozel = [k.split("'")[0].split("’")[0] for i, k in enumerate(temiz.split())
+            if k[:1].isupper() and (i > 0 or len(temiz.split()) == 1) and not k.isupper()]
+    sozler = temiz.split()
+    if sum(k[:1].isupper() for k in sozler) > 0.6 * max(1, len(sozler)):   # Başlık Biçimi: büyük harf özel ad demek değil
+        ozel = []
+    aday = [konu, " ".join(kelimeler), ilk.strip(), " ".join(ozel[:3])] + ozel[:3]
+    out = []
+    for q in aday:
+        q = re.sub(r"\s+", " ", q).strip()
+        if len(q) >= 3 and q not in out:
+            out.append(q)
+    return out[:6]
+
+
 class WikipediaKesif(KaynakKesifSaglayici):
     ad = "wikipedia"
 
@@ -111,9 +136,15 @@ class WikipediaKesif(KaynakKesifSaglayici):
         return self._json(f"https://{dil}.wikipedia.org/w/api.php?" + urllib.parse.urlencode(p))
 
     def _ara(self, dil: str, konu: str) -> str | None:
-        d = self._api(dil, action="query", list="search", srsearch=konu, srlimit=1)
-        s = d.get("query", {}).get("search", [])
-        return s[0]["title"] if s else None
+        sorgular = list(dict.fromkeys([*(getattr(self, "ipuclari", None) or []), *arama_adaylari(konu)]))
+        for q in sorgular:   # Faz-97: önce Gemini'nin önerdiği madde adları; sonra: soru biçimli başlıkta ("… hangisi? Tokyo mu Jakarta mı?") sadeleştir
+            d = self._api(dil, action="query", list="search", srsearch=q, srlimit=1)
+            s = d.get("query", {}).get("search", [])
+            if s:
+                if q != konu:
+                    self.log.append(f"{dil}: '{q}' ile bulundu")
+                return s[0]["title"]
+        return None
 
     def _madde(self, dil: str, baslik: str) -> dict | None:
         d = self._api(dil, action="query", prop="extracts|info|extlinks|langlinks|coordinates", titles=baslik, redirects=1,
@@ -132,6 +163,28 @@ class WikipediaKesif(KaynakKesifSaglayici):
             return ""
 
     def kesfet(self, konu: str) -> list[dict]:
+        """Ana madde (+ dil eşi). Faz-97: ipuclari'ndaki farklı öznelerin maddeleri de (en çok 2 ek konu) eklenir —
+        'Haritalar Türkiye'yi küçük gösteriyor' hem Mercator projeksiyonu hem Türkiye maddesini okur."""
+        ipuclari = list(getattr(self, "ipuclari", None) or [])
+        out = self._kesfet_tek(konu)
+        idler = {k["id"] for k in out}
+        ek = 0
+        for q in ipuclari[1:]:
+            if ek >= 2:
+                break
+            self.ipuclari = [q]
+            try:
+                yeni = [k for k in self._kesfet_tek(q, dis=4) if k["id"] not in idler]
+            finally:
+                self.ipuclari = ipuclari
+            if any(not k.get("aday") for k in yeni):
+                ek += 1
+                out += yeni
+                idler |= {k["id"] for k in yeni}
+                self.log.append(f"ek madde: {q}")
+        return out
+
+    def _kesfet_tek(self, konu: str, dis: int | None = None) -> list[dict]:
         out, basliklar = [], {}
         for dil in self.diller:
             try:
@@ -152,9 +205,9 @@ class WikipediaKesif(KaynakKesifSaglayici):
                             "oncelik": ONCELIK["ansiklopedi"], "dil": dil, "metin": re.sub(r"^==+.*?==+\s*$", "", metin, flags=re.M),
                             "bolumler": bolumler, "ozet": self._ozet(dil, m.get("title", b)), "aday": False,
                             **({"koordinat": kd} if (kd := koordinat(m)) else {})})
-                dis = sorted({e.get("url", "") if isinstance(e, dict) else str(e) for e in m.get("extlinks", [])} - {""},
+                dis_ = sorted({e.get("url", "") if isinstance(e, dict) else str(e) for e in m.get("extlinks", [])} - {""},
                              key=lambda u: (-ONCELIK[kaynak_turu(u)], u))
-                for u in dis[: self.dis_baglanti_sayisi]:
+                for u in dis_[: self.dis_baglanti_sayisi if dis is None else dis]:
                     if urllib.parse.urlsplit(u).scheme not in ("http", "https"):
                         continue
                     t = kaynak_turu(u)

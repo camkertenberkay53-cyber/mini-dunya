@@ -174,10 +174,13 @@ def kartlar_kur(havuz: dict, konu_kimlik: str, en_cok: int = 30) -> tuple[dict, 
     return {"surum": 1, "konu": konu_kimlik, "kaynaklar": kaynaklar, "kartlar": kartlar}, esleme
 
 
-def havuz_kur(konu: str) -> dict:
+def havuz_kur(konu: str, arama: list[str] | None = None) -> dict:
+    """arama: Wikipedia'da önce denenecek madde adları (Faz-97; soru biçimli başlıklarda yanlış madde bulunmasın)."""
     from motor.orkestrasyon import canli_dry_run as cdr
     from motor.orkestrasyon.kaynak_kesif import havuz_olustur
     kesif = cdr._kesif()
+    if arama:
+        kesif.ipuclari = list(arama)
     kaynaklar = kesif.kesfet(konu)
     ana = [k for k in kaynaklar if not k.get("aday")]
     if not ana:
