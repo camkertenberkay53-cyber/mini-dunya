@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import sys
 from pathlib import Path
 
@@ -15,8 +16,9 @@ from motor.studyo import yayin_isi
 from motor.studyo import youtube_yukle as yy
 
 
-def sil(video_id: str, gorev: str, durum_yolu: Path = Path("yayin/durum.json"), istek=None) -> dict:
+def sil(video_id: str, gorev: str, durum_yolu: Path | None = None, istek=None) -> dict:
     istek = istek or yy._istek
+    durum_yolu = Path(durum_yolu or os.environ.get("YAYIN_DURUM") or "yayin/durum.json")   # Faz-100: kanal başına
     r = {"video_id": video_id, "gorev": gorev}
     durum = json.loads(durum_yolu.read_text()) if durum_yolu.exists() else {}
     kayit = durum.get(gorev) or {}
@@ -39,12 +41,18 @@ def sil(video_id: str, gorev: str, durum_yolu: Path = Path("yayin/durum.json"), 
 
 def main(argv=None):
     ap = argparse.ArgumentParser()
-    ap.add_argument("--video-id", required=True)
-    ap.add_argument("--gorev", required=True)
+    ap.add_argument("--video-id", required=True, help="tek kimlik ya da virgüllü liste (Faz-100)")
+    ap.add_argument("--gorev", required=True, help="tek görev ya da video kimlikleriyle aynı sırada virgüllü liste")
     a = ap.parse_args(argv)
-    r = sil(a.video_id, a.gorev)
-    if r["durum"] == "tamam" and "kuyruk" in r:
-        r["durum_dali"] = yayin_isi.durum_yaz(mesaj=f"video silindi: {a.gorev} ({a.video_id})")
+    vids = [x.strip() for x in a.video_id.split(",") if x.strip()]
+    gorevler = [x.strip() for x in a.gorev.split(",") if x.strip()]
+    if len(vids) != len(gorevler):
+        print(json.dumps({"durum": "hata", "neden": "video ve görev sayısı farklı"}, ensure_ascii=False))
+        return 1
+    sonuc = [sil(v, g) for v, g in zip(vids, gorevler)]
+    r = {"durum": "tamam" if all(x["durum"] == "tamam" for x in sonuc) else "hata", "videolar": sonuc}
+    if any("kuyruk" in x for x in sonuc):
+        r["durum_dali"] = yayin_isi.durum_yaz(mesaj=f"video silindi: {', '.join(gorevler)}")
     print(json.dumps(r, ensure_ascii=False))
     Path("video_sil.json").write_text(json.dumps(r, ensure_ascii=False, indent=1))
     return 0 if r["durum"] == "tamam" else 1

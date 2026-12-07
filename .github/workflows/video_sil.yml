@@ -6,7 +6,12 @@ on:
   workflow_dispatch:
     inputs:
       video_id: {description: "Silinecek videonun kimliği (youtu.be/<KİMLİK>)", required: true}
-      gorev: {description: "Kuyruk görev kimliği (ör. u-2026-12-06-gokturk-kaganligi)", required: true}
+      gorev: {description: "Kuyruk görev kimliği (ör. u-2026-12-06-gokturk-kaganligi); birden çoksa virgüllü, videolarla aynı sırada", required: true}
+      kanal:
+        description: "Hangi kanal"
+        type: choice
+        options: [tr, yo]
+        default: tr
 
 permissions:
   contents: write
@@ -26,14 +31,15 @@ jobs:
       - name: Yayın durumu
         run: |
           mkdir -p yayin
-          git fetch -q origin yayin-durumu && git show origin/yayin-durumu:yayin/durum.json > yayin/durum.json
+          git fetch -q origin yayin-durumu && git show origin/yayin-durumu:yayin/${{ inputs.kanal == 'yo' && 'durum_yo.json' || 'durum.json' }} > yayin/${{ inputs.kanal == 'yo' && 'durum_yo.json' || 'durum.json' }}
           git config user.name "github-actions[bot]"
           git config user.email "41898299+github-actions[bot]@users.noreply.github.com"
       - name: Sil
         env:
-          YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID || secrets.YT_CLIENT_ID }}
-          YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET || secrets.YT_CLIENT_SECRET }}
-          YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN || secrets.YT_REFRESH_TOKEN }}
+          YOUTUBE_CLIENT_ID: ${{ inputs.kanal == 'yo' && !secrets.YOUTUBE_EN_REFRESH_TOKEN && secrets.YT_CLIENT_ID || secrets.YOUTUBE_CLIENT_ID || secrets.YT_CLIENT_ID }}
+          YOUTUBE_CLIENT_SECRET: ${{ inputs.kanal == 'yo' && !secrets.YOUTUBE_EN_REFRESH_TOKEN && secrets.YT_CLIENT_SECRET || secrets.YOUTUBE_CLIENT_SECRET || secrets.YT_CLIENT_SECRET }}
+          YOUTUBE_REFRESH_TOKEN: ${{ inputs.kanal == 'yo' && (secrets.YOUTUBE_EN_REFRESH_TOKEN || secrets.YT_REFRESH_TOKEN_EN) || (secrets.YOUTUBE_REFRESH_TOKEN || secrets.YT_REFRESH_TOKEN) }}
+          YAYIN_DURUM: yayin/${{ inputs.kanal == 'yo' && 'durum_yo.json' || 'durum.json' }}
         run: python3 -u -m motor.studyo.video_sil --video-id "${{ inputs.video_id }}" --gorev "${{ inputs.gorev }}"
       - name: Özet
         if: always()

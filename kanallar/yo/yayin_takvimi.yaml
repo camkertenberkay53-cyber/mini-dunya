@@ -4,7 +4,7 @@
 # Haftada 2 uzun video (salı ve cuma 20:00): merak edilen 'nasıl oldu / nasıl icat edildi' belgeselleri.
 uretim_on_suresi_saat: 30
 otomatik:
-  acik: true
+  acik: false   # Faz-100: net ve hareketli harita düzeltmesi gelene kadar durduruldu
   shorts_saatleri:
     - {saat: "12:30", konu_kaynagi: gundem}
     - "16:30"
