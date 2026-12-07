@@ -537,6 +537,22 @@ class _Turkce:
 TURKCE = _Turkce()
 
 
+def madde_onerisi(g, konu: str) -> list[str]:
+    """Faz-97: soru/kanca biçimli başlık ("Haritalar Türkiye'yi küçük gösteriyor…") için doğru Wikipedia maddeleri.
+    Gemini yoksa ya da hata olursa [] (arama başlığın sadeleştirilmiş hâlleriyle sürer)."""
+    if g is None:
+        return []
+    try:
+        y = _gemini_json(g, (
+            f'YouTube videosu konusu: "{konu}"\nBu konuyu doğru anlatmak için okunması gereken EN İLGİLİ Wikipedia '
+            "maddelerinin TAM başlıkları (önce Türkçe Vikipedi, sonra İngilizce; en çok 4). Konunun ASIL öznesini seç "
+            "(ör. 'Haritalar Türkiye'yi küçük gösteriyor' → 'Mercator projeksiyonu', 'Mercator projection'). "
+            'Yanıt yalnız JSON: {"maddeler": ["…"]}'), "madde_onerisi", {})
+        return [str(m).strip()[:120] for m in (y or {}).get("maddeler") or [] if str(m).strip()][:4]
+    except Exception:   # noqa: BLE001
+        return []
+
+
 DOGRULA_ISTEMI = """Sen titiz bir doğruluk editörüsün. Aşağıdaki ARAŞTIRMA KARTLARI tek doğruluk kaynağıdır.
 Her numaralı anlatım cümlesini kartlarla karşılaştır. SORUNLU say: kartlarda olmayan ya da kartlarla ÇELİŞEN sayı, yıl,
 sıralama, ad, rekor, 'ilk/en' iddiası; kartın söylediğinden daha kesin ifade; yanlış ülke/şehir/kişi. Soru, geçiş, yorum
@@ -1095,7 +1111,13 @@ def uret(konu: str, bicim: str, kimlik: str, is_kok: Path, cikti: Path, g=None, 
     if (is_ / "arastirma.json").exists():
         ara = json.loads((is_ / "arastirma.json").read_text())
     else:
-        havuz = (havuz_fn or ou.havuz_kur)(konu)
+        if gorselsiz() and havuz_fn is None and g is None and os.environ.get("GEMINI_API_KEY"):
+            g = ou.gemini(os.environ["GEMINI_API_KEY"], 900.0)
+        arama = madde_onerisi(g, konu) if gorselsiz() and havuz_fn is None else []
+        if arama:
+            rapor["arama"] = arama
+            log(f"araştırma maddeleri: {arama}")
+        havuz = havuz_fn(konu) if havuz_fn else ou.havuz_kur(konu, arama)
         ara, _ = ou.kartlar_kur(havuz, kimlik, en_cok=30 if bicim == "shorts" else 60)
         (is_ / "arastirma.json").write_text(json.dumps(ara, ensure_ascii=False, indent=1))
     log(f"araştırma: {len(ara['kartlar'])} kart")

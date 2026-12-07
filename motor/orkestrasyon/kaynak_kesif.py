@@ -136,7 +136,8 @@ class WikipediaKesif(KaynakKesifSaglayici):
         return self._json(f"https://{dil}.wikipedia.org/w/api.php?" + urllib.parse.urlencode(p))
 
     def _ara(self, dil: str, konu: str) -> str | None:
-        for q in arama_adaylari(konu):   # Faz-97: soru biçimli başlıkta ("… hangisi? Tokyo mu Jakarta mı?") sadeleştir
+        sorgular = list(dict.fromkeys([*(getattr(self, "ipuclari", None) or []), *arama_adaylari(konu)]))
+        for q in sorgular:   # Faz-97: önce Gemini'nin önerdiği madde adları; sonra: soru biçimli başlıkta ("… hangisi? Tokyo mu Jakarta mı?") sadeleştir
             d = self._api(dil, action="query", list="search", srsearch=q, srlimit=1)
             s = d.get("query", {}).get("search", [])
             if s:

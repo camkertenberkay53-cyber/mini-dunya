@@ -124,3 +124,16 @@ def test_soru_bicimli_konu_icin_arama_adaylari():
     assert a[0].endswith("mı?") and "Tokyo" in a and "Jakarta" in a
     assert arama_adaylari("Oymyakon") == ["Oymyakon"]
     assert "Neden" not in arama_adaylari("Hatay Neden 1939'da Türkiye'ye Katıldı?")
+
+
+def test_madde_onerisi_ve_ipucu_once(monkeypatch):
+    from motor.anlatim import uretim
+    from motor.orkestrasyon.kaynak_kesif import WikipediaKesif
+    monkeypatch.setattr(uretim, "_gemini_json", lambda g, i, a, b: {"maddeler": ["Mercator projeksiyonu", ""]})
+    assert uretim.madde_onerisi(object(), "Haritalar Türkiye'yi küçük gösteriyor") == ["Mercator projeksiyonu"]
+    assert uretim.madde_onerisi(None, "x") == []
+    k = WikipediaKesif(istemci=object())
+    k.ipuclari = ["Mercator projeksiyonu"]
+    sorgu = []
+    monkeypatch.setattr(k, "_api", lambda dil, **p: sorgu.append(p["srsearch"]) or {"query": {"search": [{"title": "T"}]}})
+    assert k._ara("tr", "Haritalar Türkiye'yi küçük gösteriyor") == "T" and sorgu == ["Mercator projeksiyonu"]
