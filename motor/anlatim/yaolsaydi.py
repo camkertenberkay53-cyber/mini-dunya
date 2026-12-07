@@ -63,8 +63,11 @@ def _indir(url: str, yol: Path, deneme: int = 3) -> Path | None:
                     f.write(b)
             if beklenen and os.path.getsize(str(yol) + ".tmp") < beklenen:
                 raise OSError("yarım indirme")
-            with Image.open(str(yol) + ".tmp") as dene:   # Faz-102: HTML/engelleme sayfası resim diye kaydedilmesin
-                dene.verify()
+            if yol.suffix.lower() in (".jpg", ".jpeg", ".png"):   # Faz-102: HTML sayfası resim diye kaydedilmesin
+                with Image.open(str(yol) + ".tmp") as dene:
+                    dene.verify()
+            elif b"<svg" not in open(str(yol) + ".tmp", "rb").read(4096):   # bayrak SVG'si gerçekten SVG mi
+                raise OSError("SVG değil")
             os.replace(str(yol) + ".tmp", yol)
             return yol
         except Exception:   # noqa: BLE001
@@ -336,6 +339,9 @@ class Dunya(Sahne):
         for kam in (self.k_bas, self.k_son):   # Faz-97: kutbun ötesi (boş/siyah bant) kadraja girmesin
             sn = cg.Izdusum(kam["merkez"], kam["genislik_km"], w, h, self.k).sinir(0.0)
             yarim = (sn[3] - sn[1]) / 2
+            if yarim > 80:   # Faz-102: dikey ekranda çok geniş kadraj — genişlik daraltılır (üst/alt siyah bant yok)
+                kam["genislik_km"] *= 80 / yarim
+                yarim = 80
             lon, lat = kam["merkez"]
             kam["merkez"] = (lon, 0.0 if yarim >= 84 else max(-84 + yarim, min(84 - yarim, lat)))
         a = cg.Izdusum(self.k_bas["merkez"], self.k_bas["genislik_km"] * 1.25, w, h, self.k).sinir(0.6)
@@ -470,7 +476,9 @@ class Dunya(Sahne):
         bulut = bulut_dokusu()
         px_km = iz.olcek / 111.32          # 1 km kaç piksel
         x0, y0 = iz.p(0.0, 0.0)
+        gorus_km = self.w / max(px_km, 1e-9)
         for katman, (km, hiz, alfa) in enumerate(((2600.0, 38.0, 0.75), (1500.0, 75.0, 0.45))):
+            km = max(km, gorus_km * (1.6 if katman == 0 else 1.1))   # geniş kadrajda döşeme tekrarı görünmesin
             olc = km * px_km / bulut.get_width()
             kx = x0 + t * hiz * px_km + katman * 333
             for dx, dy, renk, a in ((14, 10, (0, 0, 0), alfa * 0.30), (0, 0, (1, 1, 1), alfa)):   # önce gölge

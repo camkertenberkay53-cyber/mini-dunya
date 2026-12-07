@@ -166,3 +166,15 @@ def test_cok_cumleli_sahnede_ogeler_ilk_cumlede_gelir():
          "_cumle_anlari": [0.0, 6.0]}
     sc = yo.Dunya(s, 270, 480, 12.0)
     assert all(x["bas"] < 1.5 for x in sc.toplar + sc.noktalar)
+
+
+def test_svg_bayrak_indirmesi_resim_dogrulamasina_takilmaz(tmp_path, monkeypatch):
+    import urllib.request
+    class Y:
+        headers = {}
+        def __init__(self): self.v = [b'<svg xmlns="http://www.w3.org/2000/svg"></svg>', b""]
+        def read(self, n): return self.v.pop(0)
+        def __enter__(self): return self
+        def __exit__(self, *a): return False
+    monkeypatch.setattr(urllib.request, "urlopen", lambda *a, **k: Y())
+    assert yo._indir("http://x/tr.svg", tmp_path / "tr.svg") is not None
