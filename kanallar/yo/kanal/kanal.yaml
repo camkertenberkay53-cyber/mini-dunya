@@ -5,18 +5,16 @@ tutamac_onerisi: "(kullanıcı seçecek)"
 ulke: TR
 dil: tr
 aciklama: |-
-  Dünyanın en şaşırtıcı bilgileri, hareketli harita üstünde! 🌍
+  Merak ettiğin her şeyi animasyonla anlatan bir bilgi kanalıyız. 🌍
 
-  En soğuk köy, en sıcak çöl, en kalabalık şehir, en uzak ada… "Ya olsaydı?" sorularıyla dünyayı baştan çiziyoruz:
-  Türkler ile İngilizler yer değiştirse ne olurdu? Ay olmasaydı ne olurdu? Türkiye'yi Amerika'nın üstüne koysak?
-  Uydu haritası, sevimli ülke karakterleri ve animasyonlarla her şey gözünün önünde.
+  Bilimden tarihe, şehirlerden ülkelere, hayvanlardan icatlara kadar en şaşırtıcı gerçekleri;
+  sevimli karakterler, hareketli animasyonlar ve göz alıcı görsellerle, kısa ve anlaşılır şekilde anlatıyoruz.
+  Dünyanın en soğuk yeri neresi? İlk araba nasıl icat edildi? Ya Ay hiç olmasaydı?
+  Cevabı izlerken öğren, izlerken eğlen.
 
-  📅 Her gün 3 yeni Shorts
-  🎬 Haftada 2 harita belgeseli: icatlar, keşifler ve dünyayı değiştiren olaylar
+  Her videoyu kaynaklara dayanarak hazırlıyoruz; tahmin ya da varsayım olan yerleri açıkça söylüyoruz.
 
-  Bilgilerimiz kaynaklara dayanır; tahmin ya da varsayım olan yerleri açıkça söyleriz.
-
-  🔔 Abone ol, bir sonraki haritayı kaçırma. Hangi konuyu görmek istersin? Yorumlara yaz!
+  🔔 Abone ol, yeni videoları kaçırma. Hangi konuyu görmek istersin? Yorumlara yaz!
 anahtar_kelimeler:
   - dünyanın en
   - ya olsaydı
@@ -30,10 +28,12 @@ anahtar_kelimeler:
   - bilgi
   - genel kültür
   - countryball
+  - animasyon
+  - bilgi kanalı
   - en büyük ülkeler
   - icatlar
   - belgesel
   - shorts
 oynatma_listeleri:
-  - {ad: "Bir Dakikada Dünya (Shorts)", aciklama: "Dünyanın en şaşırtıcı bilgileri, bir dakikada, harita üstünde."}
-  - {ad: "Harita Belgeselleri", aciklama: "İcatlar, keşifler ve dünyayı değiştiren olaylar; haftada 2 belgesel."}
+  - {ad: "Bir Dakikada Dünya (Shorts)", aciklama: "En şaşırtıcı bilgiler, bir dakikada, animasyonla."}
+  - {ad: "Harita Belgeselleri", aciklama: "İcatlar, keşifler ve dünyayı değiştiren olaylar; animasyonlu belgeseller."}
