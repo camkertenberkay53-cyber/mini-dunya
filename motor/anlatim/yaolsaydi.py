@@ -526,6 +526,7 @@ class Dunya(Sahne):
         if o.get("ikon"):
             kx, ky = uc[0] - math.cos(aci) * 70 * u, uc[1] - math.sin(aci) * 70 * u - 50 * u
             self._simge_kutusu(ctx, o["ikon"], kx, ky, 58 * u, z.zipla(min(1, a * 3)))
+            self._dolu.append((kx - 32 * u, ky - 32 * u, kx + 32 * u, ky + 32 * u))   # Faz-101: etiketler araca binmesin
         if a < 1:
             fx.ok_kivilcim(ctx, uc[0], uc[1], u, t, renk)
         else:
