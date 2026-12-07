@@ -231,6 +231,16 @@ def listelere_ekle(video_id: str, adlar: list[str], istek=None) -> dict:
     return out
 
 
+def _kanal_ayari(anahtar: str) -> str:
+    """KANAL_AYAR (ya da config.yaml) içindeki kanal.<anahtar>; yoksa ''."""
+    try:
+        import yaml
+        yol = os.environ.get("KANAL_AYAR") or str(Path(__file__).resolve().parents[2] / "config.yaml")
+        return str((yaml.safe_load(Path(yol).read_text()).get("kanal") or {}).get(anahtar) or "").strip()
+    except Exception:   # noqa: BLE001
+        return ""
+
+
 def _altbilgi() -> str:
     """Faz-82: config.yaml kanal.aciklama_altbilgi (abone çağrısı + kanal tanımı); yoksa boş."""
     try:
@@ -257,7 +267,7 @@ def yukle(video: Path, konu: str, mod: str, senaryo: dict | None = None, bolumle
     istek = istek or _istek
     try:
         token = erisim_jetonu(istek)
-        beklenen = (os.environ.get("BEKLENEN_KANAL_ID") or "").strip()
+        beklenen = (os.environ.get("BEKLENEN_KANAL_ID") or "").strip() or _kanal_ayari("kanal_id")
         if beklenen:   # Faz-89: iki kanal — video asla yanlış kanala yüklenmesin
             ben = istek("GET", f"{API}/channels?part=id&mine=true", token)
             kid = ((ben or {}).get("items") or [{}])[0].get("id")

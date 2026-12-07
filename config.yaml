@@ -9,6 +9,7 @@ uretim_duraklat: true
 # Kanal bot ayarları (Faz-82: kanal adı kanal.ad'dan)
 
 kanal:
+  kanal_id: UChCI1r2ZJBX3qrhxX0DfOqA   # Tarih Sahnesi TV — yükleme yalnız bu kanala (youtube_yukle koruması)
   ad: TARİH SAHNESİ         # Faz-82: videolardaki imza, kanal görselleri ve açıklama altbilgisi buradan okunur
   slogan: "Tarihin büyük anları, sahne sahne"
   takvim_metni: "Her gün 1 Shorts · Her hafta uzun belgesel"
