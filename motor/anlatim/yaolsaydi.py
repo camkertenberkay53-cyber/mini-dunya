@@ -113,6 +113,24 @@ def bulut_dokusu(n: int = 1024) -> cairo.ImageSurface:
     return z.pil_yuzey(Image.fromarray(rgba, "RGBA"))
 
 
+def _okyanus_canlandir(k: Image.Image) -> Image.Image:
+    """Faz-102: Blue Marble okyanusu neredeyse siyah lacivert — koyu ve mavimsi pikseller canlı deniz mavisine çekilir
+    (kara/kar etkilenmez)."""
+    import numpy as np
+    a = np.asarray(k).astype(np.float32)
+    r, g, b = a[..., 0], a[..., 1], a[..., 2]
+    lum = 0.3 * r + 0.59 * g + 0.11 * b
+    from PIL import ImageFilter
+    w = np.clip((70 - lum) / 50, 0, 1) * np.clip((b - r + 8) / 25, 0, 1)   # koyu + mavi baskın = deniz
+    wm = Image.fromarray((w * 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(2))
+    w = np.asarray(wm).astype(np.float32) / 255
+    yumusak = np.asarray(k.filter(ImageFilter.GaussianBlur(6))).astype(np.float32)   # JPEG blokları büyümesin
+    d = lum[..., None] - 0.3 * yumusak[..., :1] - 0.59 * yumusak[..., 1:2] - 0.11 * yumusak[..., 2:3]
+    hedef = np.array([18.0, 82.0, 156.0]) + yumusak * 0.15 + d * 0.08
+    a = a * (1 - w[..., None]) + hedef * w[..., None]
+    return Image.fromarray(np.clip(a, 0, 255).astype(np.uint8), "RGB")
+
+
 def uydu_kesiti(sinir: tuple, en_cok_px: int) -> tuple[cairo.ImageSurface, tuple]:
     """(lon0, lat0, lon1, lat1) bölgesinin uydu kesiti (renk/kontrast canlandırılmış) + gerçek sınır."""
     from PIL import ImageEnhance
@@ -136,8 +154,11 @@ def uydu_kesiti(sinir: tuple, en_cok_px: int) -> tuple[cairo.ImageSurface, tuple
     o = min(1.0, en_cok_px / max(k.size))
     if o < 1:
         k = k.resize((max(2, int(k.width * o)), max(2, int(k.height * o))), Image.LANCZOS)
-    k = ImageEnhance.Color(k).enhance(1.25)
-    k = ImageEnhance.Contrast(k).enhance(1.12)
+    k = _okyanus_canlandir(k)
+    k = k.point([int(255 * (v / 255) ** 0.78) for v in range(256)] * 3)   # Faz-102: gölgeleri/okyanusu aç
+    k = ImageEnhance.Color(k).enhance(1.30)
+    k = ImageEnhance.Contrast(k).enhance(1.08)
+    k = ImageEnhance.Brightness(k).enhance(1.10)
     gercek = (x0 / W * 360 - 180, 90 - y1 / H * 180, x1 / W * 360 - 180, 90 - y0 / H * 180)
     return z.pil_yuzey(k.convert("RGBA")), gercek
 
@@ -483,7 +504,7 @@ class Dunya(Sahne):
         x = min(max(x, 0.1 * self.w), 0.9 * self.w)
         y = min(max(y, 0.15 * self.h), 0.75 * self.h)
         giris = z.yumusak(min(1.0, t / 0.6))
-        fx.spot(ctx, self.w, self.h, x, y, 260 * u, 0.38 * giris)
+        fx.spot(ctx, self.w, self.h, x, y, 260 * u, 0.24 * giris)
         ctx.save()   # dönen ışık huzmeleri
         ctx.translate(x, y)
         ctx.rotate(t * 0.35)
