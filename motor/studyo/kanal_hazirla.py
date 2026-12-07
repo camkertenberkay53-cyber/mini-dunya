@@ -52,13 +52,15 @@ def hazirla(kuru: bool = False, istek=None, dizin: Path | None = None, durum: Pa
     if not yy.kimlik_var():
         return dict(r, durum="hata", neden="YouTube kimlik bilgileri yok (YOUTUBE_* ya da YT_* secret'ları)")
     token = yy.erisim_jetonu(istek)
-    d = istek("GET", f"{yy.API}/channels?part=snippet,brandingSettings&mine=true", token)
+    d = istek("GET", f"{yy.API}/channels?part=snippet,brandingSettings,status&mine=true", token)
     ogeler = (d or {}).get("items") or []
     if not ogeler:
         return dict(r, durum="hata", neden="jetonun bağlı olduğu kanal bulunamadı")
     kanal = ogeler[0]
     kid = kanal["id"]
     r.update(kanal_id=kid, mevcut_ad=kanal["snippet"].get("title"), mevcut_tutamac=kanal["snippet"].get("customUrl"))
+    # Faz-105b: telefon doğrulaması — longUploadsStatus 'allowed' = doğrulanmış (uzun video + yüksek yükleme sınırı)
+    r["dogrulama"] = (kanal.get("status") or {}).get("longUploadsStatus")
     r["banner_once"] = ((kanal.get("brandingSettings") or {}).get("image") or {}).get("bannerExternalUrl")
     beklenen = yy._kanal_ayari("kanal_id")
     if beklenen and kid != beklenen:   # Faz-93: yanlış jeton/kanal → hiçbir şey değiştirilmez
