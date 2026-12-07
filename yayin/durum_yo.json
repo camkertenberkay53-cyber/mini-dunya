@@ -1,4 +1,28 @@
 {
+ "s-2026-12-07-dunyanin-en-soguk-koyu-oymyakon": {
+  "cesitlilik": {
+   "aci": "teknoloji",
+   "kanca": "karar",
+   "kapanis": "haklı"
+  },
+  "durum": "yuklendi",
+  "gercek_konu": "Dünyanın en soğuk köyü Oymyakon",
+  "gizlilik": "private",
+  "guncelleme": "2026-12-07T11:19:40+00:00",
+  "gundem": null,
+  "kanca": "Sıcaklık -55 °C altına düşmedikçe eğitime asla ara verilmez.",
+  "kimlik": "s-2026-12-07-dunyanin-en-soguk-koyu-oymyakon",
+  "maliyet": {
+   "tl": 2.07,
+   "usd": 0.0414
+  },
+  "publishAt": "2026-12-07T13:30:00Z",
+  "sure_sn": 42.67,
+  "tarz": "dunya",
+  "url": "https://youtu.be/af-f_sKpUzY",
+  "video": "s-2026-12-07-dunyanin-en-soguk-koyu-oymyakon.mp4",
+  "video_id": "af-f_sKpUzY"
+ },
  "s-2026-12-07-gundem": {
   "cesitlilik": {
    "aci": "lider",
