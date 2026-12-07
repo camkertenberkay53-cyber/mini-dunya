@@ -1,4 +1,26 @@
 {
+ "s-2026-12-07-battle-of-cannae": {
+  "cesitlilik": {
+   "aci": "zincir",
+   "kanca": "gun",
+   "kapanis": "en"
+  },
+  "durum": "yuklendi",
+  "gizlilik": "private",
+  "guncelleme": "2026-12-07T08:17:32+00:00",
+  "kanca": "Can a single day crush the pride of an entire empire?",
+  "kimlik": "s-2026-12-07-battle-of-cannae",
+  "maliyet": {
+   "tl": 2.53,
+   "usd": 0.0505
+  },
+  "publishAt": "2026-12-07T20:00:00Z",
+  "sure_sn": 49.5,
+  "tarz": "harita",
+  "url": "https://youtu.be/aOZsjEuSJns",
+  "video": "s-2026-12-07-battle-of-cannae.mp4",
+  "video_id": "aOZsjEuSJns"
+ },
  "s-2026-12-07-battle-of-thermopylae": {
   "cesitlilik": {
    "aci": "miras",
