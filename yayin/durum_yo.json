@@ -1,4 +1,26 @@
 {
+ "s-2026-12-07-dunyanin-en-sicak-yeri-olum-vadisi": {
+  "cesitlilik": {
+   "aci": "kaybeden",
+   "kanca": "karar",
+   "kapanis": "olmasaydi"
+  },
+  "deneme": 1,
+  "durum": "hata",
+  "gercek_konu": "Dünyanın en sıcak yeri Ölüm Vadisi",
+  "guncelleme": "2026-12-07T14:02:32+00:00",
+  "gundem": null,
+  "kanca": "Fakat altın arayanlar deniz seviyesinin 86 metre altındaki bu tuzak çukurda kayboldu.",
+  "kimlik": "s-2026-12-07-dunyanin-en-sicak-yeri-olum-vadisi",
+  "maliyet": {
+   "tl": 2.38,
+   "usd": 0.0476
+  },
+  "neden": "yükleme: HTTP 400: {\n  \"error\": {\n    \"code\": 400,\n    \"message\": \"The user has exceeded the number of videos they may upload.\",\n    \"errors\": [\n      {\n        \"message\": \"The user has exceeded the number of videos they may upload.\",\n        \"domain\": \"youtube.video\",\n        \"reason\": \"uploadLimitExceeded\"",
+  "sure_sn": 53.03,
+  "tarz": "dunya",
+  "video": "s-2026-12-07-dunyanin-en-sicak-yeri-olum-vadisi.mp4"
+ },
  "s-2026-12-07-dunyanin-en-soguk-koyu-oymyakon": {
   "cesitlilik": {
    "aci": "teknoloji",
