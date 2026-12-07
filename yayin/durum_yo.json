@@ -100,5 +100,29 @@
   "url": "https://youtu.be/kFRivyp95Uc",
   "video": "s-2026-12-08-gundem.mp4",
   "video_id": "kFRivyp95Uc"
+ },
+ "s-2026-12-08-turkler-ile-ingilizler-yer-degistirseydi-ne-olur": {
+  "cesitlilik": {
+   "aci": "zincir",
+   "kanca": "soru",
+   "kapanis": "en"
+  },
+  "durum": "yuklendi",
+  "gercek_konu": "Türkler ile İngilizler yer değiştirseydi ne olurdu",
+  "gizlilik": "private",
+  "guncelleme": "2026-12-07T11:48:40+00:00",
+  "gundem": null,
+  "kanca": "Tarihin başında Türkler ile İngilizler yer değiştirseydi bugün dünya nasıl görünürdü?",
+  "kimlik": "s-2026-12-08-turkler-ile-ingilizler-yer-degistirseydi-ne-olur",
+  "maliyet": {
+   "tl": 2.04,
+   "usd": 0.0409
+  },
+  "publishAt": "2026-12-08T13:30:00Z",
+  "sure_sn": 40.25,
+  "tarz": "dunya",
+  "url": "https://youtu.be/XJHFpn-EwsY",
+  "video": "s-2026-12-08-turkler-ile-ingilizler-yer-degistirseydi-ne-olur.mp4",
+  "video_id": "XJHFpn-EwsY"
  }
 }
