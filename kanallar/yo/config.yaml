@@ -2,7 +2,7 @@
 # Faz-97: eski İngilizce kanal (UCip2ub9dulOE3YeaAgv5R7A, YT_REFRESH_TOKEN_EN) bu Türkçe formata çevrildi.
 kanal:
   kanal_id: UCip2ub9dulOE3YeaAgv5R7A   # yükleme yalnız bu kanala (youtube_yukle koruması)
-  ad: "Ya Olsaydı?"
+  ad: "Bilgi Topu TV"
   slogan: "Merak ettiğin her şey, animasyonla"
   listeler: {shorts: "Bir Dakikada Dünya (Shorts)", uzun: "Harita Belgeselleri"}
   baslik_uslubu: "Kanalın en çok izlenen kalıbı — şaşırtıcı gerçek ya da soru + 1-2 emoji (😱 🤯 🌍 🇹🇷), Türkiye bağlantısı varsa öne çıkar. Örnekler: «Haritalar Türkiye'yi Küçük Gösteriyor! 🤯 Gerçek Boyutu», «Hatay Neden 1939'da Türkiye'ye Katıldı?», «Türk Sandığın Bu Markalardan Sadece 1'i Hâlâ Türk 😱». İddia anlatımla birebir doğru olmalı."

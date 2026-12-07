@@ -15,7 +15,7 @@ en:
   tarz: harita         # yalnız hareketli harita — maliyet: senaryo + seslendirme
   dil: en
 yo:
-  ad: "Ya Olsaydı? / Dünyanın En… (Türkçe uydu haritası + animasyon; YouTube: eski İngilizce kanal)"
+  ad: "Bilgi Topu TV (Türkçe uydu haritası + animasyon; YouTube: eski İngilizce kanal)"
   takvim: kanallar/yo/yayin_takvimi.yaml
   havuz: kanallar/yo/konu_havuzu.yaml
   durum: yayin/durum_yo.json

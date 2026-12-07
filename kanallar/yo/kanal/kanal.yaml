@@ -1,7 +1,7 @@
 # Faz-97 — "Ya Olsaydı? / Dünyanın En…" kanalı metinleri (kanal_hazirla.yml, kanal=yo). Kanal ADI ve PROFİL RESMİ
 # API ile değişmez (Studio → Özelleştirme). Kapak/profil kanal adından bağımsız; kanal_hazirla NASA dokusuyla yeniden çizer.
-ad: "(kullanıcı seçecek)"
-tutamac_onerisi: "(kullanıcı seçecek)"
+ad: "Bilgi Topu TV"
+tutamac_onerisi: "@bilgitoputv"
 ulke: TR
 dil: tr
 aciklama: |-
