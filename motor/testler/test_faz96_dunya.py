@@ -199,3 +199,11 @@ def test_tarih_anlatiminda_cizimli_harita_zorunlu():
             "anlatim": [{"metin": "1700'de büyük savaş başladı."}]},
            {"tur": "dunya", "toplar": [{"iso": "RU", "konum": [60, 55]}], "anlatim": [{"metin": "1828'de sefer bitti."}]}]
     assert any("çizimli 'harita'" in x for x in di.denetle(sah, "shorts"))
+
+
+def test_yukleme_siniri_24_saat_uretimi_durdurur():
+    from datetime import datetime, timezone
+    d = {"s": {"durum": "hata", "guncelleme": "2026-12-07T15:55:51+00:00",
+               "neden": "yükleme: HTTP 400: The user has exceeded the number of videos they may upload."}}
+    assert kq.yukleme_siniri_bekle(d, datetime(2026, 12, 7, 18, tzinfo=timezone.utc))
+    assert not kq.yukleme_siniri_bekle(d, datetime(2026, 12, 8, 16, 30, tzinfo=timezone.utc))
