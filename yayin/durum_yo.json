@@ -74,5 +74,31 @@
   "url": "https://youtu.be/iw_yiCQaBT4",
   "video": "s-2026-12-07-gundem.mp4",
   "video_id": "iw_yiCQaBT4"
+ },
+ "s-2026-12-08-gundem": {
+  "cesitlilik": {
+   "aci": "ekonomi",
+   "kanca": "paradoks",
+   "kapanis": "haklı"
+  },
+  "deneme": 1,
+  "durum": "hata",
+  "gercek_konu": "Dünyanın En Rüzgarlı 5 Noktası",
+  "guncelleme": "2026-12-07T14:51:25+00:00",
+  "gundem": {
+   "gundem": "rüzgâr",
+   "konu": "Dünyanın En Rüzgarlı 5 Noktası",
+   "neden": "Türkiye genelinde etkili olan şiddetli fırtına uyarılarından yola çıkarak dünya haritası üzerinde rüzgar hızının akılalmaz boyutlara ulaştığı ekstrem coğrafyaları anlatmak için ideal."
+  },
+  "kanca": "Görünmeyen bir hava akımı, tarihin en zengin donanmasını tek kurşunsuz batırabilir mi?",
+  "kimlik": "s-2026-12-08-gundem",
+  "maliyet": {
+   "tl": 6.53,
+   "usd": 0.1306
+  },
+  "neden": "yükleme: HTTP 400: {\n  \"error\": {\n    \"code\": 400,\n    \"message\": \"The user has exceeded the number of videos they may upload.\",\n    \"errors\": [\n      {\n        \"message\": \"The user has exceeded the number of videos they may upload.\",\n        \"domain\": \"youtube.video\",\n        \"reason\": \"uploadLimitExceeded\"",
+  "sure_sn": 33.62,
+  "tarz": "dunya",
+  "video": "s-2026-12-08-gundem.mp4"
  }
 }
