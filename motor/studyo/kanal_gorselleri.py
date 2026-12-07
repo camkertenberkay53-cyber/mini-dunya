@@ -210,11 +210,9 @@ DUNYA_BANNER = {"tur": "dunya", "kamera": {"merkez": [40, 25], "genislik_km": 30
                             {"iso": "BR", "renk": "#2a9d8f"}, {"iso": "IN", "renk": "#f4a261"}],
                 "_cumle_anlari": [0.0]}
 # Faz-98: başlık + konu hapları yalnız YouTube güvenli alanında (2560×1440'ta ortadaki 1546×423 her cihazda görünür);
-# countryball'lar güvenli bandın içinde, başlığın iki yanında. Yayın takvimi yazılmaz (kullanıcı isteği).
+# countryball'lar güvenli bandın içinde, başlığın iki yanında. Alt yazı/hap yok (kullanıcı isteği). Yayın takvimi yazılmaz (kullanıcı isteği).
 BANNER_TOPLAR = [("TR", 430, 715, 125, "mutlu", 0.6), ("BR", 175, 790, 82, "saskin", 0.8),
                  ("JP", 2130, 715, 125, "mutlu", -0.6), ("IN", 2385, 790, 82, "kararli", -0.8)]
-BANNER_HAPLAR = [("EN SOĞUK", (0.31, 0.76, 0.97)), ("EN SICAK", (1.0, 0.40, 0.20)),
-                 ("EN KALABALIK", (1.0, 0.72, 0.01)), ("YA OLSAYDI?", (0.66, 0.45, 1.0))]
 
 
 def dunya_banner(yol: Path, baslik: str, alt: str = "", w: int = 2560, h: int = 1440) -> None:
@@ -245,22 +243,7 @@ def dunya_banner(yol: Path, baslik: str, alt: str = "", w: int = 2560, h: int = 
         yo.countryball(c, iso, x, y, r, 0.5, ifade, bak=bak)
     ys = z.yazi(z.buyuk(baslik), 80, "kalin", (1, 1, 1), kontur=6, kontur_renk=(0.03, 0.03, 0.06), golge=10,
                 en_genis=1420)
-    z.yuzey_ciz(c, ys, w / 2, h / 2 - 48)
-    # konu hapları (takvim yerine kanalın ne anlattığı)
-    yuz = [z.yazi(m, 34, "kalin", (0.05, 0.05, 0.08)) for m, _ in BANNER_HAPLAR]
-    pad, ara = 30, 22
-    gen = [y.get_width() + 2 * pad for y in yuz]
-    x = w / 2 - (sum(gen) + ara * (len(gen) - 1)) / 2
-    hy, hh = h / 2 + 78, 62
-    for (m, renk), y_, g_ in zip(BANNER_HAPLAR, yuz, gen):
-        z.yuvarlak_dikdortgen(c, x, hy - hh / 2, g_, hh, hh / 2)
-        c.set_source_rgb(*renk)
-        c.fill_preserve()
-        c.set_source_rgba(0, 0, 0, 0.55)
-        c.set_line_width(3)
-        c.stroke()
-        z.yuzey_ciz(c, y_, x + g_ / 2, hy)
-        x += g_ + ara
+    z.yuzey_ciz(c, ys, w / 2, h / 2)
     gecici = yol.with_suffix(".tmp.png")
     s.write_to_png(str(gecici))
     Image.open(gecici).convert("RGB").save(yol, quality=90)
