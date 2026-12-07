@@ -98,10 +98,25 @@
   "video": "s-2026-12-08-gundem.mp4"
  },
  "s-2026-12-08-turkler-ile-ingilizler-yer-degistirseydi-ne-olur": {
-  "deneme": 1,
+  "cesitlilik": {
+   "aci": "zincir",
+   "kanca": "soru",
+   "kapanis": "en"
+  },
+  "deneme": 2,
   "durum": "hata",
-  "guncelleme": "2026-12-07T15:34:55+00:00",
+  "gercek_konu": "Türkler ile İngilizler yer değiştirseydi ne olurdu",
+  "guncelleme": "2026-12-07T15:42:59+00:00",
+  "gundem": null,
+  "kanca": "Tarihin en başında Türkler ile İngilizler yer değiştirseydi dünya nasıl bir yer olurdu?",
   "kimlik": "s-2026-12-08-turkler-ile-ingilizler-yer-degistirseydi-ne-olur",
-  "neden": "kurgu: failure; rapor var"
+  "maliyet": {
+   "tl": 2.23,
+   "usd": 0.0447
+  },
+  "neden": "yükleme: HTTP 400: {\n  \"error\": {\n    \"code\": 400,\n    \"message\": \"The user has exceeded the number of videos they may upload.\",\n    \"errors\": [\n      {\n        \"message\": \"The user has exceeded the number of videos they may upload.\",\n        \"domain\": \"youtube.video\",\n        \"reason\": \"uploadLimitExceeded\"",
+  "sure_sn": 44.38,
+  "tarz": "dunya",
+  "video": "s-2026-12-08-turkler-ile-ingilizler-yer-degistirseydi-ne-olur.mp4"
  }
 }
