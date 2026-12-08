@@ -209,3 +209,13 @@ def test_yukleme_siniri_24_saat_uretimi_durdurur():
                "neden": "yükleme: HTTP 400: The user has exceeded the number of videos they may upload."}}
     assert kq.yukleme_siniri_bekle(d, datetime(2026, 12, 7, 18, tzinfo=timezone.utc))
     assert not kq.yukleme_siniri_bekle(d, datetime(2026, 12, 8, 16, 30, tzinfo=timezone.utc))
+
+
+def test_bayrak_dolgusu_ve_isgal_cizilir():
+    import cairo
+    s = {"tur": "dunya", "kamera": {"merkez": [25, 40], "genislik_km": 1600}, "ulkeler": [{"iso": "TR"}, {"iso": "GR"}],
+         "isgal": {"saldiran": "TR", "hedef": "GR"}, "_cumle_anlari": [0, 1.5]}
+    sc = yo.Dunya(s, 270, 480, 5.0)
+    assert sc.ulkeler[0]["bayrak"] and sc.isgal["hedef"] == "GR"
+    for t in (1.0, 3.0):
+        sc.ciz(cairo.Context(cairo.ImageSurface(cairo.FORMAT_RGB24, 270, 480)), t)

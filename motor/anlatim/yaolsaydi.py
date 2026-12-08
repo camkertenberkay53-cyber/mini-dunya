@@ -42,6 +42,7 @@ DOKU_8K = "https://www.solarsystemscope.com/textures/download/8k_earth_daymap.jp
 DOKU_YEDEK = "https://raw.githubusercontent.com/mrdoob/three.js/dev/examples/textures/planets/earth_atmos_2048.jpg"
 DOKU_KAYNAK = {"ad": None, "genislik": 0}   # Faz-101: üretim raporuna hangi dokunun kullanıldığı yazılır
 BAYRAK_URL = "https://raw.githubusercontent.com/lipis/flag-icons/main/flags/1x1/{iso}.svg"
+BAYRAK_URL_GENIS = "https://raw.githubusercontent.com/lipis/flag-icons/main/flags/4x3/{iso}.svg"
 Image.MAX_IMAGE_PIXELS = None
 
 
@@ -234,6 +235,17 @@ def bayrak(iso: str, boy: int) -> cairo.ImageSurface:
     return z.pil_yuzey(Image.open(io.BytesIO(png)).convert("RGBA"))
 
 
+@lru_cache(maxsize=48)
+def bayrak_genis(iso: str, gen: int) -> cairo.ImageSurface | None:
+    """Faz-108: 4:3 bayrak (ülke şeklini bayrakla doldurmak için). Yoksa None."""
+    import cairosvg
+    yol = _indir(BAYRAK_URL_GENIS.format(iso=iso.lower()), ONBELLEK / "bayrak43" / f"{iso.lower()}.svg")
+    if not yol:
+        return None
+    png = cairosvg.svg2png(url=str(yol), output_width=gen, output_height=int(gen * 3 / 4))
+    return z.pil_yuzey(Image.open(io.BytesIO(png)).convert("RGBA"))
+
+
 @lru_cache(maxsize=64)
 def bayrak_rengi(iso: str) -> tuple:
     """Bayrağın en baskın canlı rengi (beyaz/siyah dışı) — ülke boyası için."""
@@ -391,7 +403,14 @@ class Dunya(Sahne):
         for i, d in enumerate(s.get("ulkeler") or []):
             u_ = ulke(d["iso"])
             self.ulkeler.append({"iso": d["iso"].upper(), "geo": u_["geo"], "ad": d.get("etiket") or u_["ad"],
-                                 "renk": _renk(d.get("renk"), bayrak_rengi(d["iso"])), "bas": self._an(i, 0.2)})
+                                 "renk": _renk(d.get("renk"), bayrak_rengi(d["iso"])), "bas": self._an(i, 0.2),
+                                 "bayrak": d.get("bayrak", not d.get("renk"))})   # Faz-108: varsayılan bayrak dolgusu
+        isg = s.get("isgal") or {}
+        self.isgal = None
+        if isg.get("saldiran") and isg.get("hedef"):
+            self.isgal = {"saldiran": isg["saldiran"].upper(), "hedef": isg["hedef"].upper(),
+                          "saldiran_geo": ulke(isg["saldiran"])["geo"], "hedef_geo": ulke(isg["hedef"])["geo"],
+                          "bas": self._an(1, 1.0)}
         self.toplar = [dict(d, bas=self._an(i, 0.5) + 0.35) for i, d in enumerate(s.get("toplar") or [])]
         self.oklar = [dict(d, bas=self._an(i, 1.0) + 0.5) for i, d in enumerate(s.get("oklar") or [])]
         self.rozetler = [dict(d, bas=self._an(i + 1, 1.4) + 0.6) for i, d in enumerate(s.get("rozetler") or [])]
@@ -735,8 +754,11 @@ class Dunya(Sahne):
         ctx.translate(-cx, -cy)
         self._geo_yol(ctx, iz, d["geo"], dx, dy)
         nab = 0.08 * math.sin(t * 2.4)
-        ctx.set_source_rgba(*d["renk"], (0.62 + nab) * a)
-        ctx.fill_preserve()
+        if d.get("bayrak") and self._bayrak_doldur(ctx, iz, d["iso"], d["geo"], t, a, dx, dy):
+            self._geo_yol(ctx, iz, d["geo"], dx, dy)
+        else:
+            ctx.set_source_rgba(*d["renk"], (0.62 + nab) * a)
+            ctx.fill_preserve()
         ctx.set_line_join(cairo.LINE_JOIN_ROUND)
         ctx.set_source_rgba(*d["renk"], 0.45 * a)
         ctx.set_line_width(10 * self.u)
@@ -748,6 +770,83 @@ class Dunya(Sahne):
         ctx.set_source_rgba(1, 0.95, 0.6, 0.7 * a)
         ctx.set_line_width(2.2 * self.u)
         ctx.stroke()
+        ctx.restore()
+
+    def _bayrak_doldur(self, ctx, iz, iso, geo, t, a, dx=0.0, dy=0.0) -> bool:
+        """Faz-108: ülke şekli bayrağıyla dolar (çok izlenen harita kanallarının imzası) + kayan kumaş parlaması ve
+        kenarlara doğru gölge. Mevcut yol (path) klip olarak kullanılır."""
+        b0 = geo.bounds
+        x0, y0 = iz.p(b0[0] + dx, b0[3] + dy)
+        x1, y1 = iz.p(b0[2] + dx, b0[1] + dy)
+        gw, gh = max(8.0, x1 - x0), max(8.0, y1 - y0)
+        hedef = min(1400, max(64, int(max(gw, gh * 4 / 3))))
+        b = bayrak_genis(iso, (hedef // 64 + 1) * 64)
+        if b is None:
+            return False
+        olc = max(gw / b.get_width(), gh / b.get_height())
+        ctx.save()
+        ctx.clip()
+        ctx.translate((x0 + x1) / 2, (y0 + y1) / 2)
+        ctx.scale(olc, olc)
+        ctx.translate(-b.get_width() / 2, -b.get_height() / 2)
+        ctx.set_source_surface(b, 0, 0)
+        ctx.paint_with_alpha(0.93 * a)
+        ctx.identity_matrix()
+        # kumaş parlaması (soldan sağa kayan ışık bandı) + kenar gölgesi
+        px = x0 + ((t * 0.35) % 1.6 - 0.3) * gw
+        g = cairo.LinearGradient(px - gw * 0.25, y0, px + gw * 0.25, y1)
+        g.add_color_stop_rgba(0, 1, 1, 1, 0)
+        g.add_color_stop_rgba(0.5, 1, 1, 1, 0.22 * a)
+        g.add_color_stop_rgba(1, 1, 1, 1, 0)
+        ctx.set_source(g)
+        ctx.paint()
+        r = cairo.RadialGradient((x0 + x1) / 2, (y0 + y1) / 2, min(gw, gh) * 0.2, (x0 + x1) / 2, (y0 + y1) / 2,
+                                 max(gw, gh) * 0.75)
+        r.add_color_stop_rgba(0, 0, 0, 0, 0)
+        r.add_color_stop_rgba(1, 0, 0, 0, 0.35 * a)
+        ctx.set_source(r)
+        ctx.paint()
+        ctx.restore()
+        return True
+
+    def _isgal_ciz(self, ctx, iz, t):
+        """Faz-108: 'isgal' — saldıranın bayrağı hedef ülkeye sınırdan yayılır; ilerleyen cephede ateş parıltısı."""
+        o = self.isgal
+        if not o:
+            return
+        a = z.yumusak(z.aralik(t, o["bas"], 2.8))
+        if a <= 0:
+            return
+        hg, sg = o["hedef_geo"], o["saldiran_geo"]
+        from shapely.ops import nearest_points
+        p0 = nearest_points(hg, sg.representative_point())[0]
+        cx, cy = iz.p(p0.x, p0.y)
+        b0 = hg.bounds
+        k1, k2 = iz.p(b0[0], b0[3]), iz.p(b0[2], b0[1])
+        R = math.hypot(k2[0] - k1[0], k2[1] - k1[1]) * 1.05 * a + 2
+        ctx.save()
+        self._geo_yol(ctx, iz, hg)
+        ctx.clip()
+        ctx.new_path()
+        n = 48   # tırtıklı (ateşli) cephe hattı
+        for i in range(n + 1):
+            aci = i * 2 * math.pi / n
+            rr = R * (1 + 0.05 * math.sin(aci * 7 + t * 9))
+            ctx.line_to(cx + rr * math.cos(aci), cy + rr * math.sin(aci))
+        ctx.close_path()
+        ctx.save()
+        ctx.clip_preserve()
+        if not self._bayrak_doldur(ctx, iz, o["saldiran"], hg, t, 1.0):
+            ctx.set_source_rgba(*bayrak_rengi(o["saldiran"]), 0.85)
+            ctx.fill()
+        ctx.restore()
+        if a < 1:
+            ctx.set_source_rgba(1, 0.55, 0.1, 0.9)
+            ctx.set_line_width(7 * self.u)
+            ctx.stroke_preserve()
+            ctx.set_source_rgba(1, 0.9, 0.5, 0.9)
+            ctx.set_line_width(2.5 * self.u)
+            ctx.stroke()
         ctx.restore()
 
     def _ok_ciz(self, ctx, iz, o, t):
@@ -1008,6 +1107,7 @@ class Dunya(Sahne):
             if self.tasi and d["iso"] == self.tasi["iso"]:
                 continue
             self._ulke_ciz(ctx, iz, d, t)
+        self._isgal_ciz(ctx, iz, t)
         if self.tasi:   # ülke şekli kayarak hedefe gider (başta yerinde parlar, iz bırakır)
             T = self.tasi
             f = z.sinus(z.aralik(t, T["bas"], 2.2))

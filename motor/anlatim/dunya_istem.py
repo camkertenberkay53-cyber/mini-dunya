@@ -5,7 +5,7 @@ yer işaretleri, sıralama halkası. Resim/klip yok → video başına maliyet y
 """
 from __future__ import annotations
 
-HAREKETLI = ("ulkeler", "toplar", "oklar", "tasi", "rozetler", "takvim", "noktalar", "sira", "carpisma")
+HAREKETLI = ("ulkeler", "toplar", "oklar", "tasi", "rozetler", "takvim", "noktalar", "sira", "carpisma", "isgal")
 
 KILAVUZ = """SAHNE TÜRÜ (tek tür): "tur": "dunya" — uydu görüntülü dünya haritası üstünde canlı animasyon. Alanlar:
 - "etiket": üstte küçük konu çipi "KONU | ALT BAŞLIK" (ör. "DEPREM | EN ÇOK", "TAKAS | TÜRK – İNGİLİZ"); her sahnede
@@ -13,7 +13,10 @@ KILAVUZ = """SAHNE TÜRÜ (tek tür): "tur": "dunya" — uydu görüntülü dün
 - "baslik": YALNIZ ilk sahnede, ekranda büyük kanca yazısı (en çok 7 kelime, soru ya da şok edici iddia).
 - "kamera": {"merkez": [boylam, enlem], "genislik_km": 600-12000}, "kamera_son": {...} (yakınlaşma/kayma).
   Vermezsen kamera sahnedeki öğeleri otomatik kadrajlar.
-- "ulkeler": [{"iso": "TR", "renk": "#d62828"}] — ISO 3166-1 alfa-2 kodu; renk isteğe bağlı (yoksa bayrak rengi).
+- "ulkeler": [{"iso": "TR"}] — ISO 3166-1 alfa-2 kodu. Ülke şekli BAYRAĞIYLA dolar (kanalın imzası; parlayan
+  kumaş). "renk": "#hex" verirsen düz renkle boyanır (yalnız tema rengi gerekiyorsa). Her sahnede en az 1 ülke boya.
+- "isgal": {"saldiran": "TR", "hedef": "GR"} — saldıranın bayrağı hedef ülkeye sınırdan ateşli bir cepheyle
+  yayılır ("ya olsaydı / ele geçirir / işgal / birleşir" anlarında kullan).
 - "toplar": [{"iso": "TR", "konum": [boylam, enlem], "ifade": "mutlu|kizgin|saskin|uzgun|kararli",
   "sapka": "asker|yok"}] — countryball (bayraklı sevimli top karakter); ülkeyi canlandırır, 1-3 tane.
 - "oklar": [{"yol": [[boylam, enlem], ...], "ikon": "tank|ucak|gemi|asker|insan|ulasim", "renk": "#hex"}] — yol
@@ -174,6 +177,8 @@ def denetle(sahneler: list[dict], bicim: str) -> list[str]:
             kodlar = [d.get("iso") for k in ("ulkeler", "toplar") for d in (s.get(k) or [])]
             if s.get("tasi"):
                 kodlar.append(s["tasi"].get("iso"))
+            if s.get("isgal"):
+                kodlar += [s["isgal"].get("saldiran"), s["isgal"].get("hedef")]
             kotu = [c for c in kodlar if not c or str(c).upper() not in isolar]
             if kotu:
                 h.append(f"sahne {i}: geçersiz ISO kodu {kotu[:4]} (ISO 3166-1 alfa-2: TR, GB, US…)")
