@@ -48,6 +48,22 @@ KULLANICI_AJANI = "mini-dunya-kaynak-dogrulayici/1.0 (https://github.com/camkert
 YONTEM = "structured_and_contextual"
 
 
+def ascii_url(url: str) -> str:
+    """URL'yi HTTP isteğine uygun ASCII biçime çevirir (alan adı IDNA, yol/sorgu yüzde kodlu; zaten kodlu kısımlar
+    korunur)."""
+    from urllib.parse import quote, urlsplit, urlunsplit
+    if url.isascii():   # zaten uygun (IPv6 köşeli parantezli adresler de olduğu gibi kalır)
+        return url
+    try:
+        u = urlsplit(url.strip())
+        host = u.hostname.encode("idna").decode() if u.hostname else ""
+        netloc = host + (f":{u.port}" if u.port else "")
+        guvenli = "/:@!$&'()*+,;=-._~%"
+        return urlunsplit((u.scheme, netloc, quote(u.path, safe=guvenli), quote(u.query, safe=guvenli + "?"),
+                           quote(u.fragment, safe=guvenli)))
+    except Exception:   # noqa: BLE001
+        return url
+
 class GuvenlikHatasi(Exception):
     """SSRF / DNS rebinding / şema / yönlendirme ihlali. İstek yapılmaz ya da yarıda kesilir."""
 
@@ -180,6 +196,7 @@ class GuvenliIstemci:
     def getir(self, url: str) -> Yanit:
         zincir = []
         for _ in range(self.en_cok_yonlendirme + 1):
+            url = ascii_url(url)   # Faz-108: yönlendirme 'Location'ı UTF-8 olabilir (http.client ASCII ister)
             p = urllib.parse.urlsplit(url)
             sema = (p.scheme or "").lower()
             if sema not in ("http", "https"):

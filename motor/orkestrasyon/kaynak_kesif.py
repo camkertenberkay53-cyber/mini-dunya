@@ -408,19 +408,7 @@ def iddialari_cikar(kaynak: dict, en_cok: int = 60, olay_kokleri=frozenset()) ->
     return out
 
 
-def ascii_url(url: str) -> str:
-    """URL'yi HTTP isteğine uygun ASCII biçime çevirir (alan adı IDNA, yol/sorgu yüzde kodlu; zaten kodlu kısımlar
-    korunur)."""
-    from urllib.parse import quote, urlsplit, urlunsplit
-    try:
-        u = urlsplit(url.strip())
-        host = u.hostname.encode("idna").decode() if u.hostname else ""
-        netloc = host + (f":{u.port}" if u.port else "")
-        guvenli = "/:@!$&'()*+,;=-._~%"
-        return urlunsplit((u.scheme, netloc, quote(u.path, safe=guvenli), quote(u.query, safe=guvenli + "?"),
-                           quote(u.fragment, safe=guvenli)))
-    except Exception:   # noqa: BLE001
-        return url
+from motor.orkestrasyon.kaynak_dogrulayici import ascii_url  # noqa: E402,F401 (Faz-108)
 
 def havuz_olustur(konu: str, kaynaklar: list[dict], dogrulayici: KaynakDogrulayici, olay_terimleri: list[str] | None = None,
                   ilerleme=None) -> dict:
