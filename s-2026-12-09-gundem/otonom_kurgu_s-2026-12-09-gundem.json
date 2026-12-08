@@ -1,0 +1,78 @@
+{
+ "konu": "Dünyanın En Çok Kar Yağan 5 Şehri",
+ "format": "shorts",
+ "kimlik": "s-2026-12-09-gundem",
+ "motor": "anlatim",
+ "notlar": [
+  "haritalar: []",
+  "anlatım temposu 12.8 → 13.8 kr/sn (%8 hızlandırıldı)"
+ ],
+ "tarz": "dunya",
+ "cesitlilik": {
+  "kanca": "sayi",
+  "aci": "kaybeden",
+  "kapanis": "haklı"
+ },
+ "dil": "tr",
+ "gundem": {
+  "konu": "Dünyanın En Çok Kar Yağan 5 Şehri",
+  "gundem": "erzurum valiliği (kar tatili haberleri)",
+  "neden": "Erzurum ve çevresindeki yoğun kar tatili gündeminden yola çıkarak harita üstünde metrelerce kar alan Aomori gibi küresel merkezleri şaşırtıcı verilerle göstermek."
+ },
+ "arama": [
+  "Aomori",
+  "Kar",
+  "Göl etkisi karı"
+ ],
+ "dogrulama": [
+  "çıkarıldı: 'Rüzgar hızı 56 kilometreyi aşınca kar yağışı ölümcül bir tip' (Tatbikatta rüzgarın 56 km/s'i aştığı veya tipiye dönüştüğü k)",
+  "çıkarıldı: 'Doğa tam 80 farklı şekilde yağan taze kar kristalleriyle yol' (Taze kar kristallerinin 80 farklı şekilde yağarak yolları ke)",
+  "2 sahne cümlesi kalmadığı için çıkarıldı"
+ ],
+ "tamamlanan_konumlar": 0,
+ "atilan_ogeler": [],
+ "ses_modeli": "gemini-3.8-flash-tts",
+ "ses_motoru": [
+  "gemini"
+ ],
+ "gorunum": "gece",
+ "resim": {
+  "planli": 0,
+  "uretilen": 0
+ },
+ "duzen": {
+  "gorsel": 0.0,
+  "harita": 0.0,
+  "infografik": 1.0
+ },
+ "ses_temposu": {
+  "once": 12.81,
+  "sonra": 13.82,
+  "hedef": 15.0
+ },
+ "_tempo_orani": 1.08,
+ "sure_sn": 34.46,
+ "klip": {
+  "adet": 0,
+  "ekran_sn": 0,
+  "oran": 0.0
+ },
+ "yazi_cakismasi": 0,
+ "uydu_doku": {
+  "ad": "nasa_21600",
+  "genislik": 16384
+ },
+ "sinir_kaynaklari": [],
+ "kalite_hatalari": [],
+ "gecti": true,
+ "mp4": {
+  "yol": "/tmp/otonom_cikti/video/s-2026-12-09-gundem.mp4",
+  "boyut": 25054112
+ },
+ "bolumler": null,
+ "sure_toplam_sn": 439.3,
+ "maliyet": {
+  "usd": 0.0434,
+  "tl": 2.17
+ }
+}

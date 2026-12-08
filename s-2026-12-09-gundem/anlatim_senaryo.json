@@ -1,0 +1,193 @@
+{
+ "baslik": "Aomori'nin Kar Fırtınası: 210 Askerin Donduğu Dağ! ❄️🇯🇵",
+ "aciklama": "Dünyanın en yoğun kar yağışına sahne olan Aomori'de doğanın acımasız gücü. 1902 yılında Hakkōda Dağları'nda yaşanan trajik kayıp ve kar fırtınasının hikâyesi Bilgi Topu TV'de!",
+ "sahneler": [
+  {
+   "tur": "dunya",
+   "etiket": "KAR VE TİPİ | REKOR",
+   "baslik": "210 ASKERDEN SADECE 11'İ KURTULDU!",
+   "kamera": {
+    "merkez": [
+     138.0,
+     38.0
+    ],
+    "genislik_km": 8500
+   },
+   "ulkeler": [
+    {
+     "iso": "JP"
+    }
+   ],
+   "toplar": [
+    {
+     "iso": "JP",
+     "konum": [
+      135.0,
+      34.5
+     ],
+     "ifade": "uzgun",
+     "sapka": "asker"
+    }
+   ],
+   "anlatim": [
+    {
+     "metin": "1902 kışında bir tatbikata çıkan 210 askerden tam 199'u dondurucu kara yenik düştü.",
+     "kartlar": [
+      "C29"
+     ]
+    }
+   ]
+  },
+  {
+   "tur": "dunya",
+   "etiket": "AOMORİ | KIŞIN MERKEZİ",
+   "kamera": {
+    "merkez": [
+     140.74,
+     40.82
+    ],
+    "genislik_km": 1200
+   },
+   "ulkeler": [
+    {
+     "iso": "JP"
+    }
+   ],
+   "noktalar": [
+    {
+     "konum": [
+      140.74,
+      40.82
+     ],
+     "etiket": "Aomori",
+     "deger": "-2,1 °C",
+     "ikon": "kar",
+     "renk": "#00b4d8"
+    }
+   ],
+   "anlatim": [
+    {
+     "metin": "Kaybeden birliklerin gözünden bu kâbus, Ocakta ortalama eksi 2,1 dereceye inen Aomori'de başladı.",
+     "kartlar": [
+      "C3",
+      "C29"
+     ]
+    }
+   ]
+  },
+  {
+   "tur": "dunya",
+   "etiket": "ASKERÎ HAREKÂT | DAĞLAR",
+   "kamera": {
+    "merkez": [
+     140.88,
+     40.6
+    ],
+    "genislik_km": 700
+   },
+   "ulkeler": [
+    {
+     "iso": "JP"
+    }
+   ],
+   "ordular": [
+    {
+     "iso": "JP",
+     "konum": [
+      140.74,
+      40.82
+     ],
+     "hedef": [
+      140.95,
+      40.55
+     ],
+     "sayi": 10
+    }
+   ],
+   "anlatim": [
+    {
+     "metin": "Aomori'den Towada'ya geçmeye çalışan ordu, Hakkōda Dağları'nda amansız bir tuzağa çekilmişti.",
+     "kartlar": [
+      "C29"
+     ]
+    }
+   ]
+  },
+  {
+   "tur": "dunya",
+   "etiket": "FACİA | KAYIP",
+   "kamera": {
+    "merkez": [
+     140.85,
+     40.65
+    ],
+    "genislik_km": 800
+   },
+   "ulkeler": [
+    {
+     "iso": "JP"
+    }
+   ],
+   "buyuk_yazi": {
+    "yazi": "199 ASKER ÖLDÜ",
+    "ust": "1902 HAKKŌDA",
+    "cumle": 0
+   },
+   "toplar": [
+    {
+     "iso": "JP",
+     "konum": [
+      141.2,
+      40.4
+     ],
+     "ifade": "uzgun",
+     "sapka": "asker"
+    }
+   ],
+   "anlatim": [
+    {
+     "metin": "Kış şartlarının hafife alınması yüzünden donmuş dağ geçidi yüzlerce ere mezar oldu.",
+     "kartlar": [
+      "C29"
+     ]
+    }
+   ]
+  },
+  {
+   "tur": "dunya",
+   "etiket": "TARTIŞMA | KARAR",
+   "kamera": {
+    "merkez": [
+     140.0,
+     39.0
+    ],
+    "genislik_km": 2400
+   },
+   "ulkeler": [
+    {
+     "iso": "JP"
+    }
+   ],
+   "toplar": [
+    {
+     "iso": "JP",
+     "konum": [
+      139.0,
+      37.0
+     ],
+     "ifade": "saskin",
+     "sapka": "yok"
+    }
+   ],
+   "anlatim": [
+    {
+     "metin": "210 askerden 199'unu yutan bu yürüyüşte sence suç emri veren komutanlarda mıydı yoksa doğada mı?",
+     "kartlar": [
+      "C29"
+     ]
+    }
+   ]
+  }
+ ],
+ "_dikey": true
+}
