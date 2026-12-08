@@ -498,7 +498,9 @@ def senaryo_uret(g, konu: str, ara: dict, bicim: str) -> dict:
     ozetler = []
     for i, b in enumerate(bolumler, 1):
         bol = {"no": str(i), "toplam": len(bolumler), "ad": b.get("ad") or f"Bölüm {i}", "ozet": b.get("ozet") or "",
-               "kelime": hedef // len(bolumler)}
+               "kelime": hedef // len(bolumler),
+               "sonraki": [f"{x.get('ad')}: {x.get('ozet')}" for x in bolumler[i:]],
+               "yazilan": " ".join(c.get("metin", "") for s_ in sen["sahneler"] for c in s_.get("anlatim") or [])}
         s = _sahneli_senaryo(g, konu, ara, "uzun", bol, ozetler)
         sen["bolumler"].append({"no": i, "ad": bol["ad"], "ilk_sahne": len(sen["sahneler"])})
         sen["sahneler"] += s["sahneler"]
@@ -513,8 +515,26 @@ def senaryo_uret(g, konu: str, ara: dict, bicim: str) -> dict:
     return sen
 
 
+def bolum_kurali(bolum: dict | None) -> str:
+    """Faz-115: uzun videoda giriş her şeyi özetliyor, sonra aynı bilgiler tekrar duyuluyordu. Giriş yalnız merak
+    kurar; her bölüm yalnız kendi konusunu anlatır ve önceki bölümlerde söyleneni tekrar etmez."""
+    if not bolum:
+        return ""
+    sonraki = "\n".join(f"- {x}" for x in bolum.get("sonraki") or []) or "-"
+    if str(bolum.get("no")) == "1":
+        return ("\n\nGİRİŞ BÖLÜMÜ KURALI (ÇOK ÖNEMLİ): yalnız MERAK kur — en çarpıcı soruyu/sahneyi aç, izleyiciye "
+                "neyi keşfedeceğini VAAT et; ama sonraki bölümlerin bilgilerini, sonuçlarını, tarihlerini ve rakamlarını "
+                "SÖYLEME (yoksa izleyici videonun geri kalanında aynı şeyleri ikinci kez duyar). Özet/ön izleme cümlesi "
+                f"yazma. En çok ~{max(120, int(bolum.get('kelime') or 200) // 2)} kelime.\nSonraki bölümler (bunları "
+                f"anlatma, yalnız merak uyandır):\n{sonraki}")
+    yazilan = (bolum.get("yazilan") or "")[-2500:]
+    return ("\n\nTEKRAR YASAĞI: aşağıda şimdiye kadar söylenenler var — bu olguları, rakamları ve cümleleri TEKRAR "
+            "ETME; yalnız bu bölümün yeni bilgisini anlat (gerekirse tek kısa cümleyle bağla).\nŞİMDİYE KADAR "
+            f"ANLATILAN:\n{yazilan or '-'}\nSonraki bölümlerin konuları (onlara geçme):\n{sonraki}")
+
+
 def _sahneli_senaryo(g, konu, ara, bicim, bolum=None, ozetler=None) -> dict:
-    istem = senaryo_istemi(konu, ara, bicim, bolum, ozetler) + anma_ek(bolum)
+    istem = senaryo_istemi(konu, ara, bicim, bolum, ozetler) + anma_ek(bolum) + bolum_kurali(bolum)
     sen = _gemini_json(g, istem, "anlatim_senaryo", {"bolum": (bolum or {}).get("no")})
     h = senaryo_denetle(sen, ara, bicim, bolum_mu=bolum is not None, hedef_kelime=(bolum or {}).get("kelime"))
     if h:   # bir onarım turu
@@ -1231,7 +1251,7 @@ def uret(konu: str, bicim: str, kimlik: str, is_kok: Path, cikti: Path, g=None, 
                                        if s.get("klip")) / max(1.0, toplam), 2)}
     # 6) görüntü
     for j, s in enumerate(sen["sahneler"]):   # Faz-88: harita animasyonu anlatımla uyumlu (cümle başlangıç anları)
-        if s.get("tur") in ("harita", "dunya"):
+        if s.get("tur") in ("harita", "dunya", "gorsel", "kanca"):   # Faz-115: görselde de cümle başına yeni çekim
             ic = [c for c in cs if c["sahne"] == j]
             if ic:
                 sb = ic[0]["bas"] if j else 0.0

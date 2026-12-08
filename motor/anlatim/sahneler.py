@@ -1650,6 +1650,21 @@ class Gorsel(Sahne):
         self.toz = [(rng.random(), rng.random(), rng.uniform(1, 3.5), rng.uniform(0.15, 0.5)) for _ in range(70)]
         self.vinyet = z.vinyet(w, h, 0.65)
 
+    def _cekimler(self):
+        """Faz-115: uzun görsel sahnesi tek Ken Burns ile 10 sn donuk kalıyordu — resim içinde birkaç 'çekim'
+        (geniş → detay → başka detay): her cümlede ya da ~3 sn'de bir kamera yumuşak ama belirgin şekilde yeni
+        kadraja kayar ve hafifçe 'vurur'."""
+        if hasattr(self, "_cek"):
+            return self._cek
+        rng = random.Random(hash(str(self.s.get("dosya"))) & 0xFFFF)
+        anlar = [a for a in (self.s.get("_cumle_anlari") or []) if 0 < a < self.sure - 1.0]
+        sinirlar = anlar if anlar else [k * 3.0 for k in range(1, int(self.sure / 3.0) + 1) if k * 3.0 < self.sure - 1.0]
+        cek = [(0.0, 1.0, 0.5, 0.5)]
+        for b in sinirlar:
+            cek.append((b, rng.uniform(1.12, 1.32), rng.uniform(0.3, 0.7), rng.uniform(0.3, 0.7)))
+        self._cek = cek
+        return cek
+
     def ciz(self, ctx, t):
         w, h, u = self.w, self.h, self.u
         o = z.yumusak(t / self.sure) * 0.6 + (t / self.sure) * 0.4
@@ -1657,11 +1672,23 @@ class Gorsel(Sahne):
         ctx.paint()
         if self.zemin:
             z.yuzey_ciz(ctx, self.zemin, w / 2, h / 2)
+        cek = self._cekimler()
         s = (1.0 + 0.10 * o) if self.yakin else (1.10 - 0.10 * o)
+        fx_, fy_ = 0.5 + 0.4 * self.yon[0] * (o - 0.5), 0.5 + 0.4 * self.yon[1] * (o - 0.5)
+        if len(cek) > 1:   # çekimler arası yumuşak geçiş + vuruş
+            i = max(k for k, c in enumerate(cek) if c[0] <= t)
+            onc = cek[i - 1] if i else cek[0]
+            f = z.yumusak(min(1.0, (t - cek[i][0]) / 0.7)) if i else 1.0
+            zoom = onc[1] + (cek[i][1] - onc[1]) * f
+            fx_ = onc[2] + (cek[i][2] - onc[2]) * f
+            fy_ = onc[3] + (cek[i][3] - onc[3]) * f
+            vur = 0.03 * math.exp(-max(0.0, t - cek[i][0]) / 0.5) if i else 0.0
+            s = zoom * (1 + 0.04 * (t - cek[i][0]) / 3.0) + vur   # her çekimde de yavaş yaklaşma
         iw, ih = self.img.get_width() * s, self.img.get_height() * s
-        dx = (iw - w) / 2 * 0.8 * self.yon[0] * (o - 0.5)
-        dy = (ih - h) / 2 * 0.8 * self.yon[1] * (o - 0.5)
+        dx = (iw - w) / 2 * 0.9 * (0.5 - fx_) * 2
+        dy = (ih - h) / 2 * 0.9 * (0.5 - fy_) * 2
         z.yuzey_ciz(ctx, self.img, w / 2 + dx, h / 2 + dy, 1.0, s)
+        fx.isik_supurme(ctx, w, h, u, t, periyot=3.6, alfa=0.16)   # Faz-115: resmin üstünden geçen ışık
         # sıcak renk perdesi
         ctx.set_source_rgba(0.55, 0.35, 0.12, 0.10)
         ctx.paint()
