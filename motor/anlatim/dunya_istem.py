@@ -142,7 +142,9 @@ KURALLAR:
   kartlardan; sonucu rakamlara, coğrafyaya ve ittifaklara dayanan bir yorum olarak anlat ("büyük ihtimalle"), kesin
   hüküm verme; nükleer silah/kitlesel ölüm sahnesi yok. Görseller: ordular, isgal, oklar, bilgi_karti (rakamlar),
   carpisma, rozetler.
-- ALTERNATİF TARİH ("Osmanlı yıkılmasaydı ne olurdu"): önce gerçekte ne olduğu (kartlardan), sonra varsayım kısmı
+- Kanal Türkiye'de, Türk izleyiciye: Türk tarihini/devletlerini küçümseyen ya da yenilgi/yıkım üzerine kurulu karamsar
+  varsayımlar ve başlıklar ("…yıkılmasaydı", "…kaybetseydi") YOK; başlıklar merak uyandırsın ama saygılı olsun.
+- ALTERNATİF TARİH ("Osmanlı Viyana'yı alsaydı ne olurdu"): önce gerçekte ne olduğu (kartlardan), sonra varsayım kısmı
   açıkça "olsaydı" diliyle; varsayımı tarihî eğilimlere dayandır.
   Tarihî savaşlarda bile nefret sembolü (gamalı haç vb.) yok; countryball'lar bugünkü bayraklarla.
 - Konum [boylam, enlem] doğru olsun (Oymyakon [143.2, 63.46]); ISO kodları doğru olsun.
