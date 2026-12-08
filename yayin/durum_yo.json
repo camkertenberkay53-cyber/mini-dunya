@@ -97,6 +97,30 @@
   "tarz": "dunya",
   "video": "s-2026-12-08-gundem.mp4"
  },
+ "s-2026-12-08-rusya-haritada-nasil-buyudu": {
+  "cesitlilik": {
+   "aci": "ekonomi",
+   "kanca": "sayi",
+   "kapanis": "olmasaydi"
+  },
+  "durum": "yuklendi",
+  "gercek_konu": "Rus İmparatorluğu haritada nasıl bu kadar büyüdü",
+  "gizlilik": "private",
+  "guncelleme": "2026-12-08T13:15:07+00:00",
+  "gundem": null,
+  "kanca": "1650'lerde Yenisey doğusundaki bazı yerli halkların yüzde 80'i salgınlar yüzünden yok oldu.",
+  "kimlik": "ornek-47846085337",
+  "maliyet": {
+   "tl": 1.67,
+   "usd": 0.0333
+  },
+  "publishAt": "2026-12-08T18:00:00Z",
+  "sure_sn": 42.98,
+  "tarz": "dunya",
+  "url": "https://youtu.be/n1NCLN8DBAM",
+  "video": "ornek-47846085337.mp4",
+  "video_id": "n1NCLN8DBAM"
+ },
  "s-2026-12-08-turkler-ile-ingilizler-yer-degistirseydi-ne-olur": {
   "cesitlilik": {
    "aci": "zincir",
