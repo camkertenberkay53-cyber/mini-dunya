@@ -101,6 +101,38 @@ ENKUCUK_KM = 900          # dikey (Shorts) kamera en az genişlik
 ENKUCUK_KM_YATAY = 1500   # yatay (uzun): aynı yükseklik için daha geniş alan
 
 
+def _dogallastir(geo):
+    """Faz-111: tarihî sınır verisinde bazı kenarlar cetvelle çizilmiş gibi uzun düz çizgi (dikdörtgen görünüm).
+    0,4°'den uzun düz kenarlar sık noktalanır ve uzunluğuyla orantılı, düzgün, deterministik bir dalgayla bükülür
+    (uçlar sabit kalır); ayrıntılı kenarlara dokunulmaz. Kıyı kesişimi sonra yapıldığı için deniz kenarı doğru kalır."""
+    from shapely.geometry import MultiPolygon, Polygon
+    try:
+        def bk(halka):
+            pts = list(halka.coords)
+            out = []
+            for (x0, y0), (x1, y1) in zip(pts, pts[1:]):
+                L = math.hypot(x1 - x0, y1 - y0)
+                if L < 0.4:
+                    out.append((x0, y0))
+                    continue
+                n = max(2, int(L / 0.05))
+                nx, ny = -(y1 - y0) / L, (x1 - x0) / L
+                gen = min(0.35, L * 0.045)
+                for k in range(n):
+                    f = k / n
+                    x, y = x0 + (x1 - x0) * f, y0 + (y1 - y0) * f
+                    d = math.sin(math.pi * f) * gen * (math.sin(f * 9.4 + x0) + 0.45 * math.sin(f * 23.0 + y0)
+                                                       + 0.2 * math.sin(f * 57.0))
+                    out.append((x + nx * d, y + ny * d))
+            out.append(pts[-1])
+            return out
+        parcalar = [p for p in getattr(geo, "geoms", [geo]) if p.geom_type == "Polygon"]
+        yeni = [Polygon(bk(p.exterior), [bk(r) for r in p.interiors]).buffer(0) for p in parcalar]
+        g = MultiPolygon([q for y in yeni for q in getattr(y, "geoms", [y]) if q.geom_type == "Polygon"])
+        return g if not g.is_empty else geo
+    except Exception:   # noqa: BLE001
+        return geo
+
 class Harita(Sahne):
     def __init__(self, spec, w, h, sure):
         super().__init__(spec, w, h, sure)
@@ -151,6 +183,7 @@ class Harita(Sahne):
             d = d if isinstance(d, dict) else {"ad": ad}
             geo, kaynak_ad, _p, kullanilan = cg.devlet_bul(ad, int(d.get("yil") or yil))
             renk = z.hex_renk(d["renk"]) if d.get("renk") else z.ADLI_RENK.get(cg.sade(ad), z.DEVLET_RENKLERI[i % 8])
+            geo = _dogallastir(geo)   # Faz-111: kaba (dikdörtgen gibi) tarihî sınır el çizimi gibi organikleşir
             gk = geo.intersection(kutu).intersection(kara_birlesik)   # Faz-83: sınırlar kıyıyı izlesin (denize taşmaz)
             merk = d.get("yayilma_merkezi")
             if merk:
@@ -738,6 +771,7 @@ class Harita(Sahne):
                 if g > 0:
                     fx.spot(ctx, w, h, *goster.p(*alan["konum"]), 380 * u, 0.42 * g)
         self._pusula(ctx, tt)
+        self._ping(ctx, goster, tt)
         self._ust_ogeler(ctx, tt, goster)
         if self.kure and t < ek.KURE_SN:   # dönen dünya hedefe yaklaşır, haritaya erir
             a = 1 - z.yumusak(z.aralik(t, ek.KURE_SN - 0.75, 0.75))
@@ -754,15 +788,59 @@ class Harita(Sahne):
                             kontur_renk=(0.08, 0.05, 0.02), golge=int(10 * u), en_genis=int(w * 0.88))
                 z.yuzey_ciz(ctx, ys, w / 2, h * (0.2 if self.dikey else 0.17), min(1.0, a * 1.4), 0.75 + 0.25 * min(1.0, a))
 
+    def _olay_noktalari(self):
+        """Faz-111: her cümleye bir odak (işaret → vurgulu şehir → şehir → savaş) — kamera vuruşu ve ping için."""
+        if hasattr(self, "_olaylar"):
+            return self._olaylar
+        noktalar = [m["konum"] for m in self.isaretler if m.get("konum")]
+        noktalar += [c["konum"] for c in self.sehirler if c.get("vurgu") and c.get("konum")]
+        noktalar += [c["konum"] for c in self.sehirler if not c.get("vurgu") and c.get("konum")]
+        if self.savas and self.savas.get("konum"):
+            noktalar.append(self.savas["konum"])
+        anlar = list(getattr(self, "anlar", []) or [0.0])
+        self._olaylar = [(anlar[min(i, len(anlar) - 1)] + 0.4 + (0.6 if i >= len(anlar) else 0), float(p[0]),
+                          float(p[1])) for i, p in enumerate(noktalar[:8])]
+        return self._olaylar
+
     def _kamera(self, t):
         """Faz-95: temel kamera + sürekli hafif 'nefes' (el kamerası gibi kayma ve yakınlaşma) — harita hiçbir an
-        donmuş resim gibi durmaz."""
+        donmuş resim gibi durmaz. Faz-111: her cümlede kamera o cümlenin odağına kayar ve hafifçe yaklaşır."""
         iz = self._kamera_temel(t)
         gk = iz.w / iz.olcek * 111.32
         d = gk * 0.010 / 111.32
         lon = iz.lon0 + math.sin(t * 0.83 + 0.7) * d / max(0.3, iz.k)
         lat = iz.lat0 + math.cos(t * 0.61) * d * 0.7
-        return cg.Izdusum((lon, lat), gk * (1 - 0.018 * math.sin(t * 0.47)), iz.w, iz.h, iz.k)
+        yak = 0.0
+        if not self.takip:
+            for bas, elon, elat in self._olay_noktalari():
+                if t < bas:
+                    break
+                f = z.yumusak(min(1.0, (t - bas) / 1.2))
+                lon += (elon - lon) * 0.18 * f
+                lat += (elat - lat) * 0.18 * f
+                yak = 0.07 * math.exp(-max(0.0, t - bas - 1.2) / 2.5) * f
+        return cg.Izdusum((lon, lat), gk * (1 - 0.018 * math.sin(t * 0.47) - yak), iz.w, iz.h, iz.k)
+
+    def _ping(self, ctx, iz, t):
+        """Faz-111: 2,2 sn'de bir odak noktalarından birinde (sırayla) parlayan halka — ekran hiç donmasın."""
+        gorunen = [o for o in self._olay_noktalari() if o[0] + 0.8 <= t]
+        if not gorunen:
+            return
+        per = 2.2
+        k = int(t / per)
+        f = (t - k * per) / 0.9
+        if f > 1:
+            return
+        _, lon, lat = gorunen[k % len(gorunen)]
+        x, y = iz.p(lon, lat)
+        u = self.u
+        fx.parilti(ctx, x, y, 110 * u * (0.6 + f), (1.0, 0.92, 0.6), 0.40 * (1 - f))
+        for j in (0.0, 0.25):
+            g = min(1.0, max(0.0, f - j) / (1 - j))
+            ctx.arc(x, y, (20 + 120 * g) * u, 0, 2 * math.pi)
+            ctx.set_source_rgba(1, 1, 1, 0.8 * (1 - g))
+            ctx.set_line_width(4 * u * (1 - g) + 1)
+            ctx.stroke()
 
     def _kamera_temel(self, t):
         """Faz-89: rota varsa kamera ordunun başını izler (yumuşak, haritanın %60'ı kadar), yoksa baş→son geçişi."""
