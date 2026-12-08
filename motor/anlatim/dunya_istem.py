@@ -5,7 +5,7 @@ yer işaretleri, sıralama halkası. Resim/klip yok → video başına maliyet y
 """
 from __future__ import annotations
 
-HAREKETLI = ("ulkeler", "toplar", "oklar", "tasi", "rozetler", "takvim", "noktalar", "sira", "carpisma")
+HAREKETLI = ("ulkeler", "toplar", "oklar", "tasi", "rozetler", "takvim", "noktalar", "sira", "carpisma", "isgal", "ordular", "bilgi_karti", "buyuk_yazi")
 
 KILAVUZ = """SAHNE TÜRÜ (tek tür): "tur": "dunya" — uydu görüntülü dünya haritası üstünde canlı animasyon. Alanlar:
 - "etiket": üstte küçük konu çipi "KONU | ALT BAŞLIK" (ör. "DEPREM | EN ÇOK", "TAKAS | TÜRK – İNGİLİZ"); her sahnede
@@ -13,7 +13,16 @@ KILAVUZ = """SAHNE TÜRÜ (tek tür): "tur": "dunya" — uydu görüntülü dün
 - "baslik": YALNIZ ilk sahnede, ekranda büyük kanca yazısı (en çok 7 kelime, soru ya da şok edici iddia).
 - "kamera": {"merkez": [boylam, enlem], "genislik_km": 600-12000}, "kamera_son": {...} (yakınlaşma/kayma).
   Vermezsen kamera sahnedeki öğeleri otomatik kadrajlar.
-- "ulkeler": [{"iso": "TR", "renk": "#d62828"}] — ISO 3166-1 alfa-2 kodu; renk isteğe bağlı (yoksa bayrak rengi).
+- "ulkeler": [{"iso": "TR"}] — ISO 3166-1 alfa-2 kodu. Ülke şekli BAYRAĞIYLA dolar (kanalın imzası; parlayan
+  kumaş). "renk": "#hex" verirsen düz renkle boyanır (yalnız tema rengi gerekiyorsa). Her sahnede en az 1 ülke boya.
+- "ordular": [{"iso": "DE", "konum": [lon, lat], "hedef": [lon, lat], "sayi": 12}] — bayraklı küçük asker topları
+  kümesi konumdan hedefe yürür ve cephe hattına açılır (saldırı, sefer, savunma anları).
+- "bilgi_karti": {"ust": "POLONYA", "baslik": "SALDIRI BAŞLAR", "alt": "1 Eylül · Alman ordusu sınırı geçer",
+  "deger": "1939", "ikon": "tank", "cumle": 0} — koyu bilgi kartı (önemli olay/rakam anında; videoda 2-4 kez).
+- "buyuk_yazi": {"yazi": "NİSAN 1940", "ust": "DANİMARKA · NORVEÇ", "cumle": 0} — ekran ortasında büyük vurgu
+  yazısı (tarih, "İŞGAL", "TESLİM", çarpıcı rakam); kartla aynı sahnede KULLANMA.
+- "isgal": {"saldiran": "TR", "hedef": "GR"} — saldıranın bayrağı hedef ülkeye sınırdan ateşli bir cepheyle
+  yayılır ("ya olsaydı / ele geçirir / işgal / birleşir" anlarında kullan).
 - "toplar": [{"iso": "TR", "konum": [boylam, enlem], "ifade": "mutlu|kizgin|saskin|uzgun|kararli",
   "sapka": "asker|yok"}] — countryball (bayraklı sevimli top karakter); ülkeyi canlandırır, 1-3 tane.
 - "oklar": [{"yol": [[boylam, enlem], ...], "ikon": "tank|ucak|gemi|asker|insan|ulasim", "renk": "#hex"}] — yol
@@ -63,6 +72,38 @@ def harita_ek() -> str:
     except Exception:   # noqa: BLE001
         return ""
 
+TEKNIKLER = {   # Faz-111: elimizdeki bütün animasyon teknikleri — her video farklı bir harman öne çıkarır
+    "isgal": "bayrak yayılması (isgal)", "ordular": "yürüyen bayraklı ordu birlikleri (ordular)",
+    "bilgi_karti": "koyu bilgi kartı (bilgi_karti)", "buyuk_yazi": "ekran ortası büyük yazı (buyuk_yazi)",
+    "tasi": "ülkeyi başka yere taşıma (tasi)", "carpisma": "iki topun çarpışması (carpisma)",
+    "oklar": "yol/rota oku + araç simgesi (oklar)", "sira": "geri sayım halkası (sira)",
+    "takvim": "akan tarih/sayaç (takvim)", "rozetler": "simgeli değer rozetleri (rozetler)",
+    "harita": "çizimli tarih haritası sahnesi (tur: harita — ordular çarpışır, rota, büyüme)",
+}
+
+
+def kullanilan_teknikler(sahneler: list[dict]) -> set:
+    k = set()
+    for s in sahneler:
+        if s.get("tur") == "harita":
+            k.add("harita")
+        k |= {t for t in TEKNIKLER if t != "harita" and s.get(t)}
+        k |= {t for t in ("ulkeler", "toplar", "noktalar") if s.get(t)}
+    return k
+
+
+def teknik_karmasi(konu: str, bicim: str) -> str:
+    """Her videoda aynı şablon olmasın: konuya göre dönen 4 'öne çıkan' teknik + genel çeşitlilik kuralı."""
+    import zlib
+    ad = list(TEKNIKLER)
+    i = zlib.crc32((konu + bicim).encode()) % len(ad)
+    sec = [ad[(i + k * 3) % len(ad)] for k in range(4)]
+    en_az = 6 if bicim == "shorts" else 9
+    return ("TEKNİK HARMANI (her video farklı görünsün): bu videoda şunları ÖNE ÇIKAR (konuya uymayanı zorlama, "
+            "yerine uyan başka bir tekniği seç): " + ", ".join(TEKNIKLER[t] for t in sec)
+            + f". Video boyunca toplam EN AZ {en_az} farklı teknik kullan (ulkeler/toplar/noktalar dahil); aynı "
+              "tekniği art arda sahnelerde tekrarlama, sırayla değiştir.")
+
 def istem(konu: str, ara: dict, bicim: str, ek: str = "", bolum: dict | None = None, taslak: list | None = None) -> str:
     from motor.anlatim.cizim import kanal
     kartlar = "\n".join(f"{k['id']} [{k['guven']}]: {k['iddia']}" for k in ara["kartlar"])
@@ -71,7 +112,7 @@ def istem(konu: str, ara: dict, bicim: str, ek: str = "", bolum: dict | None = N
                    "cümle (cümle en çok 15 kelime). İLK cümle güçlü kanca (soru ya da şok edici bilgi). DÖNGÜ: SON cümle "
                    "ilk cümleye geri bağlansın.")
     elif bolum:   # uzun video: bölüm bölüm yazılır (uretim._uzun_senaryo)
-        uzunluk = (f"BU BÖLÜM: EN AZ {bolum['kelime']} kelime, 6-12 'dunya' sahnesi, sahne başına 2-5 cümle (cümle en "
+        uzunluk = (f"BU BÖLÜM: EN AZ {bolum['kelime']} kelime, 10-16 sahne, sahne başına 2-3 cümle (EN ÇOK 3) (cümle en "
                    "çok 24 kelime). Bölümün ilk sahnesinde 'baslik' (bölüm adı, kısa) ve 'etiket' olsun. Anlatım bir "
                    "belgesel anlatıcısı gibi akıcı: neden-sonuç, şaşırtıcı ayrıntı, 'peki sonra ne oldu?' merakı.\n"
                    f"BÖLÜM {bolum['no']}/{bolum['toplam']}: {bolum['ad']} — {bolum['ozet']}\n"
@@ -79,7 +120,7 @@ def istem(konu: str, ara: dict, bicim: str, ek: str = "", bolum: dict | None = N
     else:
         uzunluk = ("Toplam 900-1300 kelime (≈7-10 dk), 30-50 'dunya' sahnesi, sahne başına 1-3 cümle; bölümler arasında "
                    "'etiket' değişsin.")
-    harita_bolumu = harita_ek()
+    harita_bolumu = harita_ek() + "\n" + teknik_karmasi(konu, bicim)
     import zlib
     if harita_bolumu and zlib.crc32(konu.encode()) % 3 == 0:   # Faz-104: tarih dışı konularda da ara sıra çizimli harita
         harita_bolumu += ("\nBU VİDEODA (konu tarih olmasa da) en az 1 çizimli 'harita' sahnesi kullan: 'rota' (nehir, "
@@ -140,6 +181,11 @@ def denetle(sahneler: list[dict], bicim: str) -> list[str]:
             h.append(f"tarih anlatılıyor ama yalnız {harita_say} 'harita' sahnesi var — en az {gerek} çizimli 'harita' "
                      "sahnesi ekle (savas: iki ordu çarpışır / buyume: sınırlar yıllarla açılır / rota: sefer oku); "
                      "'dunya' sahneleriyle sırayla karıştır")
+    en_az = 6 if bicim == "shorts" else 9   # Faz-111: teknik çeşitliliği (tek tip video olmasın)
+    kul = kullanilan_teknikler(sahneler)
+    if len(kul) < en_az:
+        eksik = [TEKNIKLER[t] for t in TEKNIKLER if t not in kul][:5]
+        h.append(f"yalnız {len(kul)} farklı animasyon tekniği var — en az {en_az} olsun; ekle: {', '.join(eksik)}")
     kameralar = []
     for s in sahneler:
         k = s.get("kamera") or {}
@@ -150,13 +196,19 @@ def denetle(sahneler: list[dict], bicim: str) -> list[str]:
     if len(sahneler) >= 5 and len(set(kameralar)) < len(sahneler) / 2:
         h.append(f"kamera hep aynı yerde/ölçekte ({len(set(kameralar))} farklı kadraj, {len(sahneler)} sahne) — "
                  "dünya/bölge/yakın ölçekleri ve farklı yerleri karıştır")
+    en_cok = 2 if bicim == "shorts" else 3   # Faz-107: uzun sahne = uzun donuk ekran; sahne başına en çok 2/3 cümle
     for i, s in enumerate(sahneler, 1):
+        if len(s.get("anlatim") or []) > en_cok:
+            h.append(f"sahne {i}: {len(s['anlatim'])} cümle — en çok {en_cok}; sahneyi böl (yeni kamera/öğe ile)")
         if s.get("tur") == "harita":   # Faz-103: çizimli tarih haritası — kendi denetimi uretim.senaryo_denetle'de
             for c in s.get("anlatim") or []:
                 if len(str(c.get("metin") or "").split()) > (15 if bicim == "shorts" else 26):
                     h.append(f"sahne {i}: cümle uzun: '{str(c.get('metin'))[:50]}'")
             if s.get("madalyonlar"):
                 h.append(f"sahne {i}: bu kanalda 'madalyonlar' (resim) YOK — çıkar")
+            if not s.get("devletler") or not any(s.get(k) for k in ("savas", "rota", "buyume", "sehirler", "oklar")):
+                h.append(f"sahne {i}: çizimli 'harita' boş kalıyor — 'devletler' (renkli ülkeler) + savas/rota/buyume/"
+                         "sehirler'den en az biri olsun")
             continue
         n = sum(1 for k in HAREKETLI if s.get(k))
         noktalar = [d.get("konum") for a in ("noktalar", "toplar", "rozetler") for d in (s.get(a) or []) if d.get("konum")]
@@ -171,6 +223,8 @@ def denetle(sahneler: list[dict], bicim: str) -> list[str]:
             kodlar = [d.get("iso") for k in ("ulkeler", "toplar") for d in (s.get(k) or [])]
             if s.get("tasi"):
                 kodlar.append(s["tasi"].get("iso"))
+            if s.get("isgal"):
+                kodlar += [s["isgal"].get("saldiran"), s["isgal"].get("hedef")]
             kotu = [c for c in kodlar if not c or str(c).upper() not in isolar]
             if kotu:
                 h.append(f"sahne {i}: geçersiz ISO kodu {kotu[:4]} (ISO 3166-1 alfa-2: TR, GB, US…)")

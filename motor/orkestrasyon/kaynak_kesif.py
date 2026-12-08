@@ -408,10 +408,15 @@ def iddialari_cikar(kaynak: dict, en_cok: int = 60, olay_kokleri=frozenset()) ->
     return out
 
 
+from motor.orkestrasyon.kaynak_dogrulayici import ascii_url  # noqa: E402,F401 (Faz-108)
+
 def havuz_olustur(konu: str, kaynaklar: list[dict], dogrulayici: KaynakDogrulayici, olay_terimleri: list[str] | None = None,
                   ilerleme=None) -> dict:
     """Kaynaklar + iddialar → planlayıcının araştırma biçiminde havuz (statüler işaretli). LLM kullanılmaz."""
     ilerleme = ilerleme or (lambda *a: None)
+    for k in kaynaklar:   # Faz-108: ASCII dışı karakterli URL ('…/Yunanistan_tarihçesi') HTTP isteğini çökertiyordu
+        if k.get("url"):
+            k["url"] = ascii_url(k["url"])
     ilerleme("kaynak_dogrulama", f"{len(kaynaklar)} kaynak sayfası paralel getiriliyor (SSRF korumalı)")
     sayim = dogrulayici.onden_getir([k["url"] for k in kaynaklar if not k.get("api_metni")])
     ilerleme("kaynak_dogrulama", f"sayfalar getirildi: {sayim}")

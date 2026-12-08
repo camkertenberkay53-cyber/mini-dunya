@@ -42,6 +42,7 @@ DOKU_8K = "https://www.solarsystemscope.com/textures/download/8k_earth_daymap.jp
 DOKU_YEDEK = "https://raw.githubusercontent.com/mrdoob/three.js/dev/examples/textures/planets/earth_atmos_2048.jpg"
 DOKU_KAYNAK = {"ad": None, "genislik": 0}   # Faz-101: üretim raporuna hangi dokunun kullanıldığı yazılır
 BAYRAK_URL = "https://raw.githubusercontent.com/lipis/flag-icons/main/flags/1x1/{iso}.svg"
+BAYRAK_URL_GENIS = "https://raw.githubusercontent.com/lipis/flag-icons/main/flags/4x3/{iso}.svg"
 Image.MAX_IMAGE_PIXELS = None
 
 
@@ -234,6 +235,17 @@ def bayrak(iso: str, boy: int) -> cairo.ImageSurface:
     return z.pil_yuzey(Image.open(io.BytesIO(png)).convert("RGBA"))
 
 
+@lru_cache(maxsize=48)
+def bayrak_genis(iso: str, gen: int) -> cairo.ImageSurface | None:
+    """Faz-108: 4:3 bayrak (ülke şeklini bayrakla doldurmak için). Yoksa None."""
+    import cairosvg
+    yol = _indir(BAYRAK_URL_GENIS.format(iso=iso.lower()), ONBELLEK / "bayrak43" / f"{iso.lower()}.svg")
+    if not yol:
+        return None
+    png = cairosvg.svg2png(url=str(yol), output_width=gen, output_height=int(gen * 3 / 4))
+    return z.pil_yuzey(Image.open(io.BytesIO(png)).convert("RGBA"))
+
+
 @lru_cache(maxsize=64)
 def bayrak_rengi(iso: str) -> tuple:
     """Bayrağın en baskın canlı rengi (beyaz/siyah dışı) — ülke boyası için."""
@@ -387,11 +399,19 @@ class Dunya(Sahne):
         lat1 = max([a[3], b[3]] + [p[1] + 10 for p in ek])
         self.zemin, self.zemin_sinir = uydu_kesiti((lon0, lat0, lon1, lat1), 3600)
         self.anlar = list(s.get("_cumle_anlari") or s.get("_anlar") or [])
+        self.stil = s.get("_stil") or os.environ.get("DUNYA_STIL") or "canli"
         self.ulkeler = []
         for i, d in enumerate(s.get("ulkeler") or []):
             u_ = ulke(d["iso"])
             self.ulkeler.append({"iso": d["iso"].upper(), "geo": u_["geo"], "ad": d.get("etiket") or u_["ad"],
-                                 "renk": _renk(d.get("renk"), bayrak_rengi(d["iso"])), "bas": self._an(i, 0.2)})
+                                 "renk": _renk(d.get("renk"), bayrak_rengi(d["iso"])), "bas": self._an(i, 0.2),
+                                 "bayrak": d.get("bayrak", not d.get("renk"))})   # Faz-108: varsayılan bayrak dolgusu
+        isg = s.get("isgal") or {}
+        self.isgal = None
+        if isg.get("saldiran") and isg.get("hedef"):
+            self.isgal = {"saldiran": isg["saldiran"].upper(), "hedef": isg["hedef"].upper(),
+                          "saldiran_geo": ulke(isg["saldiran"])["geo"], "hedef_geo": ulke(isg["hedef"])["geo"],
+                          "bas": self._an(1, 1.0)}
         self.toplar = [dict(d, bas=self._an(i, 0.5) + 0.35) for i, d in enumerate(s.get("toplar") or [])]
         self.oklar = [dict(d, bas=self._an(i, 1.0) + 0.5) for i, d in enumerate(s.get("oklar") or [])]
         self.rozetler = [dict(d, bas=self._an(i + 1, 1.4) + 0.6) for i, d in enumerate(s.get("rozetler") or [])]
@@ -405,6 +425,31 @@ class Dunya(Sahne):
         self.takvim = s.get("takvim")
         self.noktalar = [dict(d, bas=self._an(i, 0.6 + i * 0.7) + 0.2) for i, d in enumerate(s.get("noktalar") or [])]
         self.sira = s.get("sira")
+        self.ordular = [dict(o, iso=str(o["iso"]).upper(), bas=self._an(i, 0.6) + 0.2)
+                        for i, o in enumerate(s.get("ordular") or []) if o.get("iso") and o.get("konum")]
+        self._zamanla()
+
+    def _zamanla(self):
+        """Faz-107: öğeler sahnenin cümlelerine YAYILIR (hepsi başta gelip sonra 6-7 sn donuk kalmasın) ve her öğenin
+        ekrandaki odak noktası kamera takibi + periyodik 'ping' vurgusu için kaydedilir."""
+        ogeler = self.ulkeler + self.noktalar + self.toplar + self.oklar + self.rozetler
+        n = len(self.anlar)
+        if n >= 2 and ogeler:
+            sayac = {}
+            for k, e in enumerate(ogeler):
+                c = min(n - 1, k * n // len(ogeler))
+                e["bas"] = self.anlar[c] + 0.3 + 0.35 * sayac.get(c, 0)
+                sayac[c] = sayac.get(c, 0) + 1
+        self.olaylar = []   # (bas, lon, lat)
+        for e in ogeler:
+            if e.get("konum"):
+                self.olaylar.append((e["bas"], float(e["konum"][0]), float(e["konum"][1])))
+            elif e.get("yol"):   # ok: varış ucu
+                self.olaylar.append((e["bas"] + 1.2, float(e["yol"][-1][0]), float(e["yol"][-1][1])))
+            elif e.get("geo") is not None:
+                c = e["geo"].representative_point()
+                self.olaylar.append((e["bas"], c.x, c.y))
+        self.olaylar.sort()
 
     @staticmethod
     def _kadrajda_mi(s, k0, w, h) -> bool:
@@ -472,8 +517,38 @@ class Dunya(Sahne):
         iz = cg.ara_izdusum(self.k_bas, self.k_son, a, self.w, self.h, self.k)
         gk = iz.w / iz.olcek * 111.32   # sürekli el kamerası nefesi
         d = gk * 0.008 / 111.32
-        return cg.Izdusum((iz.lon0 + math.sin(t * 0.9) * d / max(0.3, self.k), iz.lat0 + math.cos(t * 0.7) * d * 0.7),
-                          gk * (1 - 0.015 * math.sin(t * 0.5)), self.w, self.h, self.k)
+        lon, lat = iz.lon0 + math.sin(t * 0.9) * d / max(0.3, self.k), iz.lat0 + math.cos(t * 0.7) * d * 0.7
+        # Faz-107: kamera takibi — yeni beliren öğeye doğru yumuşak kayış + hafif yaklaşma (her öğe bir 'kamera vuruşu')
+        yak = 0.0
+        for bas, elon, elat in getattr(self, "olaylar", []):
+            if t < bas:
+                break
+            f = z.yumusak(min(1.0, (t - bas) / 1.2))
+            lon += (elon - lon) * 0.22 * f
+            lat += (elat - lat) * 0.22 * f
+            yak = 0.06 * math.exp(-max(0.0, t - bas - 1.2) / 2.5) * f
+        return cg.Izdusum((lon, lat), gk * (1 - 0.015 * math.sin(t * 0.5) - yak), self.w, self.h, self.k)
+
+    def _ping(self, ctx, iz, t):
+        """Faz-107: her 2,2 sn'de bir görünen öğelerden birinde (sırayla) parlayan halka + ışık — ekran hiç donmasın."""
+        gorunen = [o for o in getattr(self, "olaylar", []) if o[0] + 0.8 <= t]
+        if not gorunen:
+            return
+        per = 2.2
+        k = int(t / per)
+        f = (t - k * per) / 0.9
+        if f > 1:
+            return
+        _, lon, lat = gorunen[k % len(gorunen)]
+        x, y = iz.p(lon, lat)
+        u = self.u
+        fx.parilti(ctx, x, y, 110 * u * (0.6 + f), (1.0, 0.95, 0.6), 0.45 * (1 - f))
+        for j in (0.0, 0.25):
+            g = min(1.0, max(0.0, f - j) / (1 - j))
+            ctx.arc(x, y, (20 + 120 * g) * u, 0, 2 * math.pi)
+            ctx.set_source_rgba(1, 1, 1, 0.85 * (1 - g))
+            ctx.set_line_width(4 * u * (1 - g) + 1)
+            ctx.stroke()
 
     def _geo_yol(self, ctx, iz, geo, dx=0.0, dy=0.0):
         for p in getattr(geo, "geoms", [geo]):
@@ -510,7 +585,7 @@ class Dunya(Sahne):
         px_km = iz.olcek / 111.32          # 1 km kaç piksel
         x0, y0 = iz.p(0.0, 0.0)
         gorus_km = self.w / max(px_km, 1e-9)
-        for katman, (km, hiz, alfa) in enumerate(((2600.0, 38.0, 0.75), (1500.0, 75.0, 0.45))):
+        for katman, (km, hiz, alfa) in enumerate(((2600.0, 38.0, 0.50), (1500.0, 75.0, 0.28))):
             km = max(km, gorus_km * (1.6 if katman == 0 else 1.1))   # geniş kadrajda döşeme tekrarı görünmesin
             olc = km * px_km / bulut.get_width()
             kx = x0 + t * hiz * px_km + katman * 333
@@ -655,19 +730,20 @@ class Dunya(Sahne):
             ctx.stroke()
 
     def _pirilti(self, ctx, t):
-        """Faz-102: ekranda süzülen, göz kırpan altın/beyaz ışık zerreleri (sabit tohum; her sahnede aynı düzen)."""
-        u = self.u
-        ctx.save()
-        ctx.set_operator(cairo.OPERATOR_SCREEN)
-        for i in range(28):
-            fx_ = (i * 0.6180339) % 1.0
-            hiz = 18 + (i * 37) % 30
-            x = fx_ * self.w + math.sin(t * 0.7 + i) * 18 * u
-            y = (self.h * (1 - ((i * 0.37 + t * hiz * u / self.h) % 1.0)))
-            par = max(0.0, math.sin(t * (2.0 + (i % 5) * 0.5) + i * 1.9))
-            r = (2.0 + (i % 4)) * u * (0.6 + par)
-            fx.parilti(ctx, x, y, r * 4, (1.0, 0.9, 0.55), 0.55 * par)
-        ctx.restore()
+        renk = {"gece": (0.6, 0.8, 1.0), "altin": (1.0, 0.75, 0.4)}.get(self.stil, (1.0, 0.9, 0.55))
+        fx.zerreler(ctx, self.w, self.h, self.u, t, renk)
+
+    def _stil_ortu(self, ctx):
+        """Faz-109: video başına görünüm (tek tip olmasın) — 'canli' (parlak uydu), 'gece' (koyu, dramatik; bayraklar
+        parlar — çok izlenen 'ya olsaydı' kanallarının görünümü), 'altin' (sıcak gün batımı tonu)."""
+        if self.stil == "gece":
+            ctx.set_source_rgba(0.02, 0.03, 0.08, 0.50)
+            ctx.paint()
+        elif self.stil == "altin":
+            ctx.set_source_rgba(1.0, 0.55, 0.15, 0.13)
+            ctx.paint()
+            ctx.set_source_rgba(0.08, 0.02, 0.0, 0.18)
+            ctx.paint()
 
     def _ulke_ciz(self, ctx, iz, d, t, dx=0.0, dy=0.0, alfa=1.0):
         a = z.cikis(z.aralik(t, d["bas"], 0.6)) * alfa
@@ -682,8 +758,11 @@ class Dunya(Sahne):
         ctx.translate(-cx, -cy)
         self._geo_yol(ctx, iz, d["geo"], dx, dy)
         nab = 0.08 * math.sin(t * 2.4)
-        ctx.set_source_rgba(*d["renk"], (0.62 + nab) * a)
-        ctx.fill_preserve()
+        if d.get("bayrak") and self._bayrak_doldur(ctx, iz, d["iso"], d["geo"], t, a, dx, dy):
+            self._geo_yol(ctx, iz, d["geo"], dx, dy)
+        else:
+            ctx.set_source_rgba(*d["renk"], (0.62 + nab) * a)
+            ctx.fill_preserve()
         ctx.set_line_join(cairo.LINE_JOIN_ROUND)
         ctx.set_source_rgba(*d["renk"], 0.45 * a)
         ctx.set_line_width(10 * self.u)
@@ -695,6 +774,83 @@ class Dunya(Sahne):
         ctx.set_source_rgba(1, 0.95, 0.6, 0.7 * a)
         ctx.set_line_width(2.2 * self.u)
         ctx.stroke()
+        ctx.restore()
+
+    def _bayrak_doldur(self, ctx, iz, iso, geo, t, a, dx=0.0, dy=0.0) -> bool:
+        """Faz-108: ülke şekli bayrağıyla dolar (çok izlenen harita kanallarının imzası) + kayan kumaş parlaması ve
+        kenarlara doğru gölge. Mevcut yol (path) klip olarak kullanılır."""
+        b0 = geo.bounds
+        x0, y0 = iz.p(b0[0] + dx, b0[3] + dy)
+        x1, y1 = iz.p(b0[2] + dx, b0[1] + dy)
+        gw, gh = max(8.0, x1 - x0), max(8.0, y1 - y0)
+        hedef = min(1400, max(64, int(max(gw, gh * 4 / 3))))
+        b = bayrak_genis(iso, (hedef // 64 + 1) * 64)
+        if b is None:
+            return False
+        olc = max(gw / b.get_width(), gh / b.get_height())
+        ctx.save()
+        ctx.clip()
+        ctx.translate((x0 + x1) / 2, (y0 + y1) / 2)
+        ctx.scale(olc, olc)
+        ctx.translate(-b.get_width() / 2, -b.get_height() / 2)
+        ctx.set_source_surface(b, 0, 0)
+        ctx.paint_with_alpha(0.93 * a)
+        ctx.identity_matrix()
+        # kumaş parlaması (soldan sağa kayan ışık bandı) + kenar gölgesi
+        px = x0 + ((t * 0.35) % 1.6 - 0.3) * gw
+        g = cairo.LinearGradient(px - gw * 0.25, y0, px + gw * 0.25, y1)
+        g.add_color_stop_rgba(0, 1, 1, 1, 0)
+        g.add_color_stop_rgba(0.5, 1, 1, 1, 0.22 * a)
+        g.add_color_stop_rgba(1, 1, 1, 1, 0)
+        ctx.set_source(g)
+        ctx.paint()
+        r = cairo.RadialGradient((x0 + x1) / 2, (y0 + y1) / 2, min(gw, gh) * 0.2, (x0 + x1) / 2, (y0 + y1) / 2,
+                                 max(gw, gh) * 0.75)
+        r.add_color_stop_rgba(0, 0, 0, 0, 0)
+        r.add_color_stop_rgba(1, 0, 0, 0, 0.35 * a)
+        ctx.set_source(r)
+        ctx.paint()
+        ctx.restore()
+        return True
+
+    def _isgal_ciz(self, ctx, iz, t):
+        """Faz-108: 'isgal' — saldıranın bayrağı hedef ülkeye sınırdan yayılır; ilerleyen cephede ateş parıltısı."""
+        o = self.isgal
+        if not o:
+            return
+        a = z.yumusak(z.aralik(t, o["bas"], 2.8))
+        if a <= 0:
+            return
+        hg, sg = o["hedef_geo"], o["saldiran_geo"]
+        from shapely.ops import nearest_points
+        p0 = nearest_points(hg, sg.representative_point())[0]
+        cx, cy = iz.p(p0.x, p0.y)
+        b0 = hg.bounds
+        k1, k2 = iz.p(b0[0], b0[3]), iz.p(b0[2], b0[1])
+        R = math.hypot(k2[0] - k1[0], k2[1] - k1[1]) * 1.05 * a + 2
+        ctx.save()
+        self._geo_yol(ctx, iz, hg)
+        ctx.clip()
+        ctx.new_path()
+        n = 48   # tırtıklı (ateşli) cephe hattı
+        for i in range(n + 1):
+            aci = i * 2 * math.pi / n
+            rr = R * (1 + 0.05 * math.sin(aci * 7 + t * 9))
+            ctx.line_to(cx + rr * math.cos(aci), cy + rr * math.sin(aci))
+        ctx.close_path()
+        ctx.save()
+        ctx.clip_preserve()
+        if not self._bayrak_doldur(ctx, iz, o["saldiran"], hg, t, 1.0):
+            ctx.set_source_rgba(*bayrak_rengi(o["saldiran"]), 0.85)
+            ctx.fill()
+        ctx.restore()
+        if a < 1:
+            ctx.set_source_rgba(1, 0.55, 0.1, 0.9)
+            ctx.set_line_width(7 * self.u)
+            ctx.stroke_preserve()
+            ctx.set_source_rgba(1, 0.9, 0.5, 0.9)
+            ctx.set_line_width(2.5 * self.u)
+            ctx.stroke()
         ctx.restore()
 
     def _ok_ciz(self, ctx, iz, o, t):
@@ -834,6 +990,120 @@ class Dunya(Sahne):
         ctx.paint()
         ctx.restore()
 
+    def _bilgi_karti(self, ctx, t):
+        """Faz-110: koyu bilgi kartı (çok izlenen kanalların imzası) — solda simge, üstte bölge, kırmızı başlık bandı,
+        küçük açıklama, büyük yıl/sayı. Kayarak girer, sahne sonunda çıkar."""
+        k = self.s.get("bilgi_karti")
+        if not k:
+            return
+        u, w, h = self.u, self.w, self.h
+        bas = self._an(int(k.get("cumle", 0)), 0.4)
+        g = z.cikis(z.aralik(t, bas, 0.45)) * (1 - z.yumusak(z.aralik(t, self.sure - 0.4, 0.4)))
+        if g <= 0.01:
+            return
+        kw, kh = w * 0.80, 230 * u
+        x, y = (w - kw) / 2 + (1 - g) * w * 0.6, h * 0.20
+        ctx.save()
+        ctx.set_source_rgba(0, 0, 0, 0.45 * g)
+        z.yuvarlak_dikdortgen(ctx, x + 8 * u, y + 10 * u, kw, kh, 10 * u)
+        ctx.fill()
+        z.yuvarlak_dikdortgen(ctx, x, y, kw, kh, 10 * u)
+        ctx.set_source_rgba(0.09, 0.09, 0.11, 0.94 * g)
+        ctx.fill_preserve()
+        ctx.set_source_rgba(1, 1, 1, 0.18 * g)
+        ctx.set_line_width(2 * u)
+        ctx.stroke()
+        kare = kh - 36 * u   # sol: simge karesi (fotoğraf yerine; maliyet yok)
+        ctx.rectangle(x + 18 * u, y + 18 * u, kare, kare)
+        ctx.set_source_rgba(0.93, 0.90, 0.84, g)
+        ctx.fill()
+        self._simge_kutusu(ctx, k.get("ikon") or "rekor", x + 18 * u + kare / 2, y + 18 * u + kare / 2, kare * 0.55, g)
+        tx = x + 36 * u + kare
+        if k.get("ust"):
+            ys = _ad_yazisi(z.buyuk(str(k["ust"])), int(20 * u))
+            z.yuzey_ciz(ctx, ys, tx + ys.get_width() / 2, y + 30 * u, g)
+        if k.get("baslik"):
+            ys = z.yazi(z.buyuk(str(k["baslik"])), int(34 * u), "kalin", (1, 1, 1), en_genis=int(kw - kare - 70 * u))
+            ctx.rectangle(tx, y + 48 * u, ys.get_width() + 24 * u, ys.get_height() + 12 * u)
+            ctx.set_source_rgba(0.62, 0.12, 0.12, g)
+            ctx.fill()
+            z.yuzey_ciz(ctx, ys, tx + 12 * u + ys.get_width() / 2, y + 54 * u + ys.get_height() / 2, g)
+        if k.get("alt"):
+            ys = z.yazi(str(k["alt"]), int(20 * u), "orta", (0.85, 0.85, 0.85), en_genis=int(kw - kare - 70 * u))
+            z.yuzey_ciz(ctx, ys, tx + ys.get_width() / 2, y + 128 * u, g)
+        if k.get("deger"):
+            ys = z.yazi(str(k["deger"]), int(64 * u), "kalin", (1, 1, 1), golge=int(4 * u))
+            z.yuzey_ciz(ctx, ys, tx + ys.get_width() / 2, y + kh - 46 * u, g)
+        ctx.restore()
+        self._dolu.append((x, y, x + kw, y + kh))
+
+    def _buyuk_yazi(self, ctx, t):
+        """Faz-110: ekranın ortasında büyük vurgu yazısı ("NİSAN 1940", "İŞGAL") + harf aralıklı üst satır + çizgi;
+        büyüyerek gelir, hafifçe yaklaşır, söner."""
+        b = self.s.get("buyuk_yazi")
+        if not b or not b.get("yazi"):
+            return
+        u, w, h = self.u, self.w, self.h
+        bas = self._an(int(b.get("cumle", 0)), 0.3)
+        g = z.zipla(z.aralik(t, bas, 0.45)) * (1 - z.yumusak(z.aralik(t, bas + 2.6, 0.5)))
+        if g <= 0.02:
+            return
+        yak = 1 + 0.05 * z.aralik(t, bas, 3.0)
+        ctx.save()
+        ctx.translate(w / 2, h * 0.36)
+        ctx.scale(max(0.03, g * yak), max(0.03, g * yak))
+        ys = z.yazi(z.buyuk(str(b["yazi"])), int(96 * u), "kalin", (1, 1, 1), kontur=int(5 * u),
+                    kontur_renk=(0.05, 0.05, 0.08), golge=int(12 * u), en_genis=int(w * 0.9))
+        z.yuzey_ciz(ctx, ys, 0, 0, min(1.0, g))
+        if b.get("ust"):
+            us = _ad_yazisi(z.buyuk(str(b["ust"])), int(22 * u))
+            z.yuzey_ciz(ctx, us, 0, -ys.get_height() / 2 - 18 * u, min(1.0, g))
+        ctx.rectangle(-ys.get_width() * 0.3, ys.get_height() / 2 + 6 * u, ys.get_width() * 0.6, 3 * u)
+        ctx.set_source_rgba(1, 0.82, 0.25, min(1.0, g))
+        ctx.fill()
+        ctx.restore()
+
+    def _ordu_ciz(self, ctx, iz, t):
+        """Faz-110: 'ordular' — bayraklı küçük asker topları kümesi konumdan hedefe yürür (sıra sıra, hafif sarsıntıyla);
+        hedefe varınca cephe boyunca yayılır."""
+        u = self.u
+        for o in self.ordular:
+            a = z.aralik(t, o["bas"], 0.5)
+            if a <= 0:
+                continue
+            f = z.sinus(z.aralik(t, o["bas"] + 0.4, max(1.5, self.sure - o["bas"] - 1.0)))
+            k0, k1 = o["konum"], o.get("hedef") or o["konum"]
+            lon, lat = k0[0] + (k1[0] - k0[0]) * f, k0[1] + (k1[1] - k0[1]) * f
+            cx, cy = iz.p(lon, lat)
+            n = max(3, min(24, int(o.get("sayi", 10))))
+            r = 14 * u
+            yuz = bayrak(o["iso"], 64)
+            for i in range(n):
+                sira, kol = divmod(i, 4)
+                ox = (kol - 1.5) * r * 2.3 + (sira % 2) * r * 0.6
+                oy = sira * r * 2.1 - (n // 4) * r
+                ox *= 1 + 0.8 * f * (1 if o.get("hedef") else 0)   # vardıkça cephe hattına açılır
+                x = cx + ox + math.sin(t * 6 + i) * 1.5 * u
+                y = cy + oy + abs(math.sin(t * 7 + i * 1.7)) * -2.5 * u
+                sc = z.zipla(min(1.0, max(0.0, a * 1.5 - i * 0.03)))
+                if sc <= 0.02:
+                    continue
+                ctx.save()
+                ctx.translate(x, y)
+                ctx.scale(max(0.03, sc), max(0.03, sc))
+                ctx.arc(0, 0, r, 0, 2 * math.pi)
+                ctx.save()
+                ctx.clip_preserve()
+                ctx.translate(-r, -r)
+                ctx.scale(2 * r / 64, 2 * r / 64)
+                ctx.set_source_surface(yuz, 0, 0)
+                ctx.paint()
+                ctx.restore()
+                ctx.set_source_rgba(0.05, 0.05, 0.08, 1)
+                ctx.set_line_width(2 * u)
+                ctx.stroke()
+                ctx.restore()
+
     def _ust(self, ctx, t):
         u, w, h = self.u, self.w, self.h
         if self.s.get("etiket"):   # konu çipi: SOL | SAĞ (sağı kırmızı)
@@ -875,6 +1145,8 @@ class Dunya(Sahne):
                 ctx.set_source_surface(ys, -ys.get_width() / 2, -ys.get_height() / 2)
                 ctx.paint()
                 ctx.restore()
+        self._bilgi_karti(ctx, t)
+        self._buyuk_yazi(ctx, t)
         if self.sira:   # geri sayım: halka içinde büyük sıra numarası + ad + değer (ör. 3 · FİLİPİNLER · 1.471)
             sr = self.sira
             a = z.aralik(t, 0.1, 0.5)
@@ -948,6 +1220,7 @@ class Dunya(Sahne):
         if sars:
             ctx.translate(math.sin(t * 90) * sars, math.cos(t * 77) * sars)
         self._zemin_ciz(ctx, iz)
+        self._stil_ortu(ctx)
         self._harita_katmani(ctx, iz, t)
         self._bulut_ciz(ctx, iz, t)
         self._odak_isigi(ctx, iz, t)
@@ -955,6 +1228,8 @@ class Dunya(Sahne):
             if self.tasi and d["iso"] == self.tasi["iso"]:
                 continue
             self._ulke_ciz(ctx, iz, d, t)
+        self._isgal_ciz(ctx, iz, t)
+        self._ordu_ciz(ctx, iz, t)
         if self.tasi:   # ülke şekli kayarak hedefe gider (başta yerinde parlar, iz bırakır)
             T = self.tasi
             f = z.sinus(z.aralik(t, T["bas"], 2.2))
@@ -1023,6 +1298,7 @@ class Dunya(Sahne):
                 ww, hh = self._hap_boyut(str(rz.get("deger", "")), rz.get("ikon"), 38)
                 x, y = self._yerlestir(x, y, ww, hh)
             self._hap(ctx, x, y, str(rz.get("deger", "")), rz.get("ikon"), _renk(rz.get("renk"), SARI), 38, a)
+        self._ping(ctx, iz, t)
         self._konum_kuresi(ctx, t)
         self._pirilti(ctx, t)
         fx.isik_supurme(ctx, self.w, self.h, u, t, periyot=3.2, alfa=0.22)

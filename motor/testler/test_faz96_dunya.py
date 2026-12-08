@@ -61,7 +61,8 @@ def test_otomatik_kadraj_ulke_ve_tasimayi_icine_alir():
 def test_dunya_kapisi():
     iyi = [{"tur": "dunya", "baslik": "x", "etiket": "A | B", "ulkeler": [{"iso": "TR"}],
             "toplar": [{"iso": "TR", "konum": [33, 39]}], "anlatim": [{"metin": "a"}, {"metin": "b"}]}]
-    assert dunya_istem.denetle(iyi, "shorts") == []
+    assert [x for x in dunya_istem.denetle(iyi, "shorts") if "farklı animasyon tekniği" not in x] == []
+    assert any("farklı animasyon tekniği" in x for x in dunya_istem.denetle(iyi, "shorts"))   # Faz-111
     kotu = [{"tur": "kart", "anlatim": [{"metin": "a"}]},
             {"tur": "dunya", "ulkeler": [{"iso": "XX"}], "anlatim": [{"metin": "a"}, {"metin": "b"}]}]
     h = " | ".join(dunya_istem.denetle(kotu, "shorts"))
@@ -166,7 +167,9 @@ def test_cok_cumleli_sahnede_ogeler_ilk_cumlede_gelir():
          "noktalar": [{"konum": [143.2, 63.46], "etiket": "Oymyakon"}], "toplar": [{"iso": "RU", "konum": [143, 63]}],
          "_cumle_anlari": [0.0, 6.0]}
     sc = yo.Dunya(s, 270, 480, 12.0)
-    assert all(x["bas"] < 1.5 for x in sc.toplar + sc.noktalar)
+    bas = sorted(x["bas"] for x in sc.toplar + sc.noktalar)
+    assert bas[0] < 1.5 and bas[-1] >= 6.0   # Faz-107: ilk öğe hemen, sonrakiler sonraki cümlelere yayılır
+    assert sc._iz(7.5).lon0 != sc._iz(5.9).lon0   # kamera yeni öğeye kayar
 
 
 def test_svg_bayrak_indirmesi_resim_dogrulamasina_takilmaz(tmp_path, monkeypatch):
@@ -207,3 +210,32 @@ def test_yukleme_siniri_24_saat_uretimi_durdurur():
                "neden": "yükleme: HTTP 400: The user has exceeded the number of videos they may upload."}}
     assert kq.yukleme_siniri_bekle(d, datetime(2026, 12, 7, 18, tzinfo=timezone.utc))
     assert not kq.yukleme_siniri_bekle(d, datetime(2026, 12, 8, 16, 30, tzinfo=timezone.utc))
+
+
+def test_bayrak_dolgusu_ve_isgal_cizilir():
+    import cairo
+    s = {"tur": "dunya", "kamera": {"merkez": [35, 45], "genislik_km": 3000}, "ulkeler": [{"iso": "TR"}, {"iso": "RU"}],
+         "isgal": {"saldiran": "TR", "hedef": "RU"}, "_cumle_anlari": [0, 1.5]}
+    sc = yo.Dunya(s, 270, 480, 5.0)
+    assert sc.ulkeler[0]["bayrak"] and sc.isgal["hedef"] == "RU"
+    for t in (1.0, 3.0):
+        sc.ciz(cairo.Context(cairo.ImageSurface(cairo.FORMAT_RGB24, 270, 480)), t)
+
+
+def test_ascii_disi_url_kodlanir():
+    from motor.orkestrasyon.kaynak_kesif import ascii_url
+    u = ascii_url("https://tr.wikipedia.org/wiki/Yunanistan_tarihçesi")
+    u.encode("ascii")
+    assert u.endswith("tarih%C3%A7esi") and ascii_url("https://x.com/a%C3%A7") == "https://x.com/a%C3%A7"
+
+
+def test_bilgi_karti_buyuk_yazi_ordular_cizilir():
+    import cairo
+    s = {"tur": "dunya", "kamera": {"merkez": [35, 45], "genislik_km": 3000}, "ulkeler": [{"iso": "TR"}],
+         "ordular": [{"iso": "TR", "konum": [33, 39], "hedef": [40, 45], "sayi": 8}],
+         "bilgi_karti": {"ust": "A", "baslik": "B", "alt": "c", "deger": "1939", "ikon": "tank"},
+         "buyuk_yazi": {"yazi": "NİSAN 1940", "ust": "X · Y"}, "_cumle_anlari": [0, 1.5]}
+    sc = yo.Dunya(s, 270, 480, 5.0)
+    for t in (0.8, 2.0, 4.0):
+        sc.ciz(cairo.Context(cairo.ImageSurface(cairo.FORMAT_RGB24, 270, 480)), t)
+    assert sc.ordular and sc.ordular[0]["iso"] == "TR"

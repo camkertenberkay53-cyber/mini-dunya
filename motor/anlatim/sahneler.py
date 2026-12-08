@@ -730,6 +730,7 @@ class Harita(Sahne):
         ctx.paint_with_alpha(0.10)
         self._ambiyans_ciz(ctx, tt, goster)
         fx.isik_supurme(ctx, w, h, u, tt, periyot=4.2, alfa=0.20)   # Faz-90/95: harita hiç durmaz — periyodik ışık yansıması
+        fx.zerreler(ctx, w, h, u, tt, (1.0, 0.85, 0.6), adet=18, alfa=0.35)   # Faz-109: iki kanalda ortak ışık zerreleri
         for alan, bas in ((self.savas, "tc"), (self.kusatma, "tc")):   # Faz-92: savaş/kuşatma anında spot ışığı
             if alan and alan.get("konum"):
                 tc = alan.get(bas) or alan.get("_tc") or self.sure * 0.35
