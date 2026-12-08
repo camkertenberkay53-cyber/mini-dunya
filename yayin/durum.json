@@ -169,5 +169,29 @@
   "url": "https://youtu.be/UPsaK8TQLBY",
   "video": "u-2026-12-06-gokturk-kaganligi.mp4",
   "video_id": "UPsaK8TQLBY"
+ },
+ "u-2026-12-08-malazgirt-meydan-muharebesi": {
+  "cesitlilik": {
+   "aci": "kaybeden",
+   "kanca": "soru",
+   "kapanis": "en"
+  },
+  "durum": "yuklendi",
+  "gercek_konu": "Malazgirt Meydan Muharebesi",
+  "gizlilik": "private",
+  "guncelleme": "2026-12-08T11:32:54+00:00",
+  "gundem": null,
+  "kanca": "Koca bir imparatorluğun kaderini tek bir günde kaybetmek nasıl bir histir?",
+  "kimlik": "ornek-48026447392",
+  "maliyet": {
+   "tl": 308.69,
+   "usd": 6.1737
+  },
+  "publishAt": "2026-12-08T16:00:00Z",
+  "sure_sn": 1300.74,
+  "tarz": "karma",
+  "url": "https://youtu.be/k59XBgSEP4Q",
+  "video": "ornek-48026447392.mp4",
+  "video_id": "k59XBgSEP4Q"
  }
 }
