@@ -112,7 +112,8 @@ def istem(konu: str, ara: dict, bicim: str, ek: str = "", bolum: dict | None = N
                    "cümle (cümle en çok 15 kelime). İLK cümle güçlü kanca (soru ya da şok edici bilgi). DÖNGÜ: SON cümle "
                    "ilk cümleye geri bağlansın.")
     elif bolum:   # uzun video: bölüm bölüm yazılır (uretim._uzun_senaryo)
-        uzunluk = (f"BU BÖLÜM: EN AZ {bolum['kelime']} kelime, 10-16 sahne, sahne başına 2-3 cümle (EN ÇOK 3) (cümle en "
+        uzunluk = (f"BU BÖLÜM: {int(bolum['kelime'] * 0.85)}-{bolum['kelime']} kelime (EN ÇOK {bolum['kelime']}; video 10-12 dk "
+                   f"sürmeli, uzatma), 8-14 sahne, sahne başına 2-3 cümle (EN ÇOK 3) (cümle en "
                    "çok 24 kelime). Bölümün ilk sahnesinde 'baslik' (bölüm adı, kısa) ve 'etiket' olsun. Anlatım bir "
                    "belgesel anlatıcısı gibi akıcı: neden-sonuç, şaşırtıcı ayrıntı, 'peki sonra ne oldu?' merakı.\n"
                    f"BÖLÜM {bolum['no']}/{bolum['toplam']}: {bolum['ad']} — {bolum['ozet']}\n"
