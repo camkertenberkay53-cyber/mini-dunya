@@ -757,6 +757,7 @@ class Harita(Sahne):
         if self.kusatma:
             x, y = goster.p(*self.kusatma["konum"])
             self._kutu_ekle(x, y, 300 * u_, 300 * u_)
+        kart_y = self._kart_alani(tt, goster)   # Faz-113: bilgi kartı/büyük yazı alanı yazılardan önce ayrılır
         self._engeller(tt, goster)   # Faz-90: işaretler, şehir noktaları, sayaç, altyazı, kanca yazısı yazılardan korunur
         self._devlet_etiketleri(ctx, tt, goster)
         ctx.set_source_surface(self.doku, 0, 0)
@@ -775,7 +776,7 @@ class Harita(Sahne):
         self._ust_ogeler(ctx, tt, goster)
         if self.s.get("bilgi_karti") or self.s.get("buyuk_yazi"):   # Faz-112: iki kanalda ortak kart/büyük yazı
             from motor.anlatim import yaolsaydi as _yo
-            _yo.ortak_katmanlar(ctx, self.s, w, h, self.sure, getattr(self, "anlar", []), tt)
+            _yo.ortak_katmanlar(ctx, self.s, w, h, self.sure, getattr(self, "anlar", []), tt, kart_y)
         if self.kure and t < ek.KURE_SN:   # dönen dünya hedefe yaklaşır, haritaya erir
             a = 1 - z.yumusak(z.aralik(t, ek.KURE_SN - 0.75, 0.75))
             ctx.push_group()
@@ -790,6 +791,29 @@ class Harita(Sahne):
                 ys = z.yazi(z.buyuk(self.kanca_yazi), int(84 * u), "kalin", (1, 0.86, 0.25), kontur=int(8 * u),
                             kontur_renk=(0.08, 0.05, 0.02), golge=int(10 * u), en_genis=int(w * 0.88))
                 z.yuzey_ciz(ctx, ys, w / 2, h * (0.2 if self.dikey else 0.17), min(1.0, a * 1.4), 0.75 + 0.25 * min(1.0, a))
+
+    def _kart_alani(self, t, iz):
+        """Faz-113: kart ekrandayken alanı engel; odak (savaş/işaret/şehir) üst yarıdaysa kart alta, değilse üste."""
+        u, w, h = self.u, self.w, self.h
+        kart_y = None
+        k = self.s.get("bilgi_karti")
+        anlar = list(getattr(self, "anlar", []) or [])
+        if k:
+            i = int(k.get("cumle", 0))
+            bas = max(0.0, anlar[i] - 0.15) if i < len(anlar) else 0.4
+            if t >= bas - 0.2:
+                od = self._olay_noktalari()
+                oy = iz.p(od[0][1], od[0][2])[1] if od else h * 0.5
+                kh = 230 * u
+                kart_y = h * 0.74 - kh - 20 * u if oy < h * 0.45 else h * 0.25
+                self._kutu_ekle(w / 2, kart_y + kh / 2, w * 0.86, kh + 24 * u)
+        b = self.s.get("buyuk_yazi")
+        if b and b.get("yazi"):
+            i = int(b.get("cumle", 0))
+            bas = max(0.0, anlar[i] - 0.15) if i < len(anlar) else 0.3
+            if bas - 0.2 <= t <= bas + 3.2:
+                self._kutu_ekle(w / 2, h * 0.36 - 10 * u, w * 0.92, 200 * u)
+        return kart_y
 
     def _olay_noktalari(self):
         """Faz-111: her cümleye bir odak (işaret → vurgulu şehir → şehir → savaş) — kamera vuruşu ve ping için."""
