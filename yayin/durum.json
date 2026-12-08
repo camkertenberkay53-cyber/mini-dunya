@@ -182,5 +182,29 @@
   "url": "https://youtu.be/k59XBgSEP4Q",
   "video": "ornek-48026447392.mp4",
   "video_id": "k59XBgSEP4Q"
+ },
+ "u-2026-12-09-osmanli-devleti-nin-kurulusu": {
+  "cesitlilik": {
+   "aci": "kaybeden",
+   "kanca": "karar",
+   "kapanis": "olmasaydi"
+  },
+  "durum": "yuklendi",
+  "gercek_konu": "Osmanlı Devleti'nin kuruluşu",
+  "gizlilik": "private",
+  "guncelleme": "2026-12-08T12:25:47+00:00",
+  "gundem": null,
+  "kanca": "1299'da III. Alaeddin Keykubad'ın kaçmak zorunda kalması ile Anadolu Selçuklu Devleti yöneticisiz kaldı.",
+  "kimlik": "u-2026-12-09-osmanli-devleti-nin-kurulusu",
+  "maliyet": {
+   "tl": 133.49,
+   "usd": 2.6697
+  },
+  "publishAt": "2026-12-09T16:00:00Z",
+  "sure_sn": 663.36,
+  "tarz": "karma",
+  "url": "https://youtu.be/iNVKpnvRkis",
+  "video": "u-2026-12-09-osmanli-devleti-nin-kurulusu.mp4",
+  "video_id": "iNVKpnvRkis"
  }
 }
