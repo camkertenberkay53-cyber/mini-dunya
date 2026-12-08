@@ -135,9 +135,15 @@ KURALLAR:
 - Yalnız aşağıdaki araştırma kartlarındaki bilgileri kullan. Sayı, yıl, ad ya da iddia içeren HER cümle "kartlar"
   alanında ilgili kart kimliklerini taşımalı. Uydurma rakam YOK. [tartismali] kartlarda 'tahminen', 'kaynaklara göre'.
 - Dil sade, samimi, merak uyandırıcı Türkçe; izleyiciye 'sen' diye seslen. Sayıları RAKAMLA yaz (1.471, -71,2 °C).
-- Güncel siyasi tartışma, bugünkü ülkeler arasında savaş/kazanan tahmini, din/etnik kışkırtma, felaket kurbanlarıyla alay YOK.
-  Tarihî/sınır konularında (Hatay, Kıbrıs, Louisiana…) yalnız kartlardaki olgular, taraf tutmadan; askerî güç konusunda
-  yalnız kartlardaki sayılar karşılaştırılır, "kim kazanır" denmez.
+- Din/etnik kışkırtma, halklara hakaret, felaket/ölümle alay ya da ölümü kutlama YOK; şu an süren gerçek bir savaşta
+  taraf tutma YOK. Tarihî/sınır konularında (Hatay, Kıbrıs, Louisiana…) yalnız kartlardaki olgular, taraf tutmadan.
+- ASKERÎ GÜÇ / "X ile Y savaşsa" / "X komşularına saldırsaydı" videoları (kanalın sevilen türü): bunun bir VARSAYIM
+  olduğunu açıkça söyle ("bir senaryo düşünelim", "olsaydı"); asker, tank, uçak, gemi, bütçe gibi SAYILAR yalnız
+  kartlardan; sonucu rakamlara, coğrafyaya ve ittifaklara dayanan bir yorum olarak anlat ("büyük ihtimalle"), kesin
+  hüküm verme; nükleer silah/kitlesel ölüm sahnesi yok. Görseller: ordular, isgal, oklar, bilgi_karti (rakamlar),
+  carpisma, rozetler.
+- ALTERNATİF TARİH ("Osmanlı yıkılmasaydı ne olurdu"): önce gerçekte ne olduğu (kartlardan), sonra varsayım kısmı
+  açıkça "olsaydı" diliyle; varsayımı tarihî eğilimlere dayandır.
   Tarihî savaşlarda bile nefret sembolü (gamalı haç vb.) yok; countryball'lar bugünkü bayraklarla.
 - Konum [boylam, enlem] doğru olsun (Oymyakon [143.2, 63.46]); ISO kodları doğru olsun.
 {KILAVUZ}
