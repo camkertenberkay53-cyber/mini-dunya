@@ -213,9 +213,9 @@ def test_yukleme_siniri_24_saat_uretimi_durdurur():
 
 def test_bayrak_dolgusu_ve_isgal_cizilir():
     import cairo
-    s = {"tur": "dunya", "kamera": {"merkez": [25, 40], "genislik_km": 1600}, "ulkeler": [{"iso": "TR"}, {"iso": "GR"}],
-         "isgal": {"saldiran": "TR", "hedef": "GR"}, "_cumle_anlari": [0, 1.5]}
+    s = {"tur": "dunya", "kamera": {"merkez": [35, 45], "genislik_km": 3000}, "ulkeler": [{"iso": "TR"}, {"iso": "RU"}],
+         "isgal": {"saldiran": "TR", "hedef": "RU"}, "_cumle_anlari": [0, 1.5]}
     sc = yo.Dunya(s, 270, 480, 5.0)
-    assert sc.ulkeler[0]["bayrak"] and sc.isgal["hedef"] == "GR"
+    assert sc.ulkeler[0]["bayrak"] and sc.isgal["hedef"] == "RU"
     for t in (1.0, 3.0):
         sc.ciz(cairo.Context(cairo.ImageSurface(cairo.FORMAT_RGB24, 270, 480)), t)
