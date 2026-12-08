@@ -111,6 +111,30 @@
   "video": "s-2026-12-08-kanuni-sultan-suleyman.mp4",
   "video_id": "kjCQyCtGdFs"
  },
+ "s-2026-12-09-timar-sistemi": {
+  "cesitlilik": {
+   "aci": "cografya",
+   "kanca": "karar",
+   "kapanis": "en"
+  },
+  "durum": "yuklendi",
+  "gercek_konu": "Tımar sistemi",
+  "gizlilik": "private",
+  "guncelleme": "2026-12-08T09:07:11+00:00",
+  "gundem": null,
+  "kanca": "Vali Umur Bey 1431'de sarp Balkan dağlarını tek bir defterle zapt etmeye karar verdi.",
+  "kimlik": "s-2026-12-09-timar-sistemi",
+  "maliyet": {
+   "tl": 22.41,
+   "usd": 0.4481
+  },
+  "publishAt": "2026-12-09T12:00:00Z",
+  "sure_sn": 54.1,
+  "tarz": "karma",
+  "url": "https://youtu.be/fdQ_3UknT4c",
+  "video": "s-2026-12-09-timar-sistemi.mp4",
+  "video_id": "fdQ_3UknT4c"
+ },
  "u-2026-12-06-gokturk-kaganligi": {
   "durum": "yuklendi",
   "gizlilik": "private",
