@@ -1,0 +1,92 @@
+{
+ "konu": "Tımar sistemi",
+ "format": "shorts",
+ "kimlik": "s-2026-12-09-timar-sistemi",
+ "motor": "anlatim",
+ "notlar": [
+  "haritalar: ['konum', 'rota', 'savas', 'buyume', 'konum']",
+  "anlatım temposu 12.7 → 13.7 kr/sn (%8 hızlandırıldı)"
+ ],
+ "tarz": "karma",
+ "cesitlilik": {
+  "kanca": "karar",
+  "aci": "cografya",
+  "kapanis": "en"
+ },
+ "dil": "tr",
+ "dogrulama": [],
+ "tamamlanan_konumlar": 2,
+ "atilan_ogeler": [],
+ "ses_modeli": "gemini-3.8-flash-tts",
+ "ses_motoru": [
+  "gemini"
+ ],
+ "resim": {
+  "planli": 3,
+  "uretilen": 3
+ },
+ "duzen": {
+  "gorsel": 0.38,
+  "harita": 0.62,
+  "infografik": 0.0
+ },
+ "ses_temposu": {
+  "once": 12.71,
+  "sonra": 13.71,
+  "hedef": 15.0
+ },
+ "_tempo_orani": 1.08,
+ "sure_sn": 54.1,
+ "klip": {
+  "adet": 2,
+  "ekran_sn": 17.4,
+  "oran": 0.25
+ },
+ "sinir_kaynaklari": [
+  {
+   "devlet": "Osmanlı",
+   "kaynak": "Ottoman Empire",
+   "sinir_yili": 1400
+  },
+  {
+   "devlet": "Osmanlı",
+   "kaynak": "Ottoman Empire",
+   "sinir_yili": 1400
+  },
+  {
+   "devlet": "Osmanlı",
+   "kaynak": "Ottoman Empire",
+   "sinir_yili": 1400
+  },
+  {
+   "devlet": "Osmanlı",
+   "kaynak": "Ottoman Empire",
+   "sinir_yili": 1600
+  },
+  {
+   "buyume": "Osmanlı",
+   "sinir_yillari": [
+    1400,
+    1492,
+    1600
+   ]
+  },
+  {
+   "devlet": "Osmanlı",
+   "kaynak": "Ottoman Empire",
+   "sinir_yili": 1400
+  }
+ ],
+ "kalite_hatalari": [],
+ "gecti": true,
+ "mp4": {
+  "yol": "/tmp/otonom_cikti/video/s-2026-12-09-timar-sistemi.mp4",
+  "boyut": 38145659
+ },
+ "bolumler": null,
+ "sure_toplam_sn": 466.1,
+ "maliyet": {
+  "usd": 0.4481,
+  "tl": 22.41
+ }
+}

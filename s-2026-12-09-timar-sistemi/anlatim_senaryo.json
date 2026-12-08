@@ -1,0 +1,330 @@
+{
+ "baslik": "Bir Defter Dağları Nasıl Fethetti? Tımar Sistemi",
+ "aciklama": "Osmanlı valisi Umur Bey'in 1431'deki tek bir kararı sarp Balkan dağlarını nasıl sarstı? Tımar sistemi Arvanid sancağında köyleri, dağ geçitlerini ve isyanları nasıl yönetti? Tarihin arka planı bu videoda.",
+ "karakterler": [
+  {
+   "ad": "Umur Bey",
+   "tarif": "A middle-aged Ottoman governor and scribe, wearing a traditional 15th-century Ottoman turban, caftan with fur lining, focused serious expression, holding a quill and leather-bound register."
+  },
+  {
+   "ad": "Ali Bey Evrenosoglu",
+   "tarif": "A fierce 15th-century Ottoman sanjakbey, wearing detailed Ottoman plate-and-chain armor, holding a steel sword, mounted on an armored horse."
+  }
+ ],
+ "sahneler": [
+  {
+   "tur": "kanca",
+   "gorsel_istemi": "Close-up cinematic shot of Ottoman governor Umur Bey firmly slamming an official wax seal onto a vast parchment register, candlelight flickering, dramatic shadows.",
+   "vurgu_metni": "TEK BİR DEFTERLE BAŞLADI",
+   "anlatim": [
+    {
+     "metin": "Vali Umur Bey 1431'de sarp Balkan dağlarını tek bir defterle zapt etmeye karar verdi.",
+     "kartlar": [
+      "C16"
+     ]
+    }
+   ]
+  },
+  {
+   "tur": "harita",
+   "harita_turu": "konum",
+   "yil": 1431,
+   "kamera": {
+    "merkez": [
+     19.8,
+     40.5
+    ],
+    "genislik_km": 500
+   },
+   "kamera_son": {
+    "merkez": [
+     19.8,
+     40.2
+    ],
+    "genislik_km": 400
+   },
+   "devletler": [
+    {
+     "ad": "Osmanlı",
+     "rakip": false,
+     "yayilma_merkezi": "Vlorë"
+    }
+   ],
+   "sehirler": [
+    {
+     "ad": "Vlorë",
+     "vurgu": true,
+     "konum": [
+      19.49,
+      40.46
+     ]
+    },
+    {
+     "ad": "Krujë",
+     "vurgu": true,
+     "konum": [
+      19.79,
+      41.51
+     ]
+    }
+   ],
+   "madalyonlar": [
+    {
+     "yer": "Vlorë",
+     "gorsel_istemi": "Ottoman officials organizing tahrir defter registers in the fortified coastal city of Vlore, 1431.",
+     "etiket": "Vlorë, 1431"
+    }
+   ],
+   "anlatim": [
+    {
+     "metin": "Kuzeyde Krujë'den güneyde Kalamas vadisine kadar uzanan Arvanid sancağında tüm haneler tek tek yazıldı.",
+     "kartlar": [
+      "C4",
+      "C16"
+     ]
+    }
+   ]
+  },
+  {
+   "tur": "gorsel",
+   "karakter": "Umur Bey",
+   "hareket": true,
+   "hareket_istemi": "The Ottoman clerk writes methodically with ink on aged paper, candles flickering softly in the tent.",
+   "gorsel_istemi": "Ottoman governor Umur Bey seated at a wooden desk writing census entries into the historic land register, scrolls and maps around him.",
+   "etiket": "Tahrir Defteri, 1432",
+   "anlatim": [
+    {
+     "metin": "Araştırmalara göre bu coğrafyada tam 335 tımar kuruldu ve her biri birkaç köye bağlandı.",
+     "kartlar": [
+      "C5",
+      "C6"
+     ]
+    }
+   ]
+  },
+  {
+   "tur": "harita",
+   "harita_turu": "rota",
+   "egim": true,
+   "yil": 1432,
+   "kamera": {
+    "merkez": [
+     20.0,
+     40.8
+    ],
+    "genislik_km": 450
+   },
+   "devletler": [
+    {
+     "ad": "Osmanlı",
+     "rakip": false,
+     "yayilma_merkezi": "Vlorë"
+    }
+   ],
+   "sehirler": [
+    {
+     "ad": "Krujë",
+     "vurgu": true,
+     "konum": [
+      19.79,
+      41.51
+     ]
+    },
+    {
+     "ad": "Vlorë",
+     "vurgu": true,
+     "konum": [
+      19.49,
+      40.46
+     ]
+    }
+   ],
+   "rotalar": [
+    {
+     "yol": [
+      "Krujë",
+      "Vlorë"
+     ],
+     "ikon": "atli",
+     "etiket": "İsyan Hareketi",
+     "tur": "ok"
+    }
+   ],
+   "isaretler": [
+    {
+     "ikon": "savas",
+     "yer": "Krujë",
+     "etiket": "İsyan 1432"
+    }
+   ],
+   "anlatim": [
+    {
+     "metin": "Fakat dağlık vadilerin yerel beyleri bu sıkı denetime 1432'de isyanla cevap verdi.",
+     "kartlar": [
+      "C7"
+     ]
+    }
+   ]
+  },
+  {
+   "tur": "harita",
+   "harita_turu": "savas",
+   "egim": true,
+   "yil": 1435,
+   "kamera": {
+    "merkez": [
+     20.2,
+     40.7
+    ],
+    "genislik_km": 400
+   },
+   "devletler": [
+    {
+     "ad": "Osmanlı",
+     "rakip": false,
+     "yayilma_merkezi": "Vlorë"
+    }
+   ],
+   "savas": {
+    "yer": "Krujë",
+    "taraflar": [
+     "Osmanlı"
+    ],
+    "kazanan": "Osmanlı",
+    "etiket": "Harekât 1435-36"
+   },
+   "isaretler": [
+    {
+     "ikon": "savas",
+     "yer": "Krujë",
+     "etiket": "Ali Bey & Turakhan Beg"
+    }
+   ],
+   "anlatim": [
+    {
+     "metin": "Sancakbeyi Ali Bey Evrenosoğlu ve Turahan Bey, dağ geçitlerini aşarak 1436'da isyanı bastırdı.",
+     "kartlar": [
+      "C8",
+      "C9"
+     ]
+    }
+   ]
+  },
+  {
+   "tur": "gorsel",
+   "karakter": "Ali Bey Evrenosoglu",
+   "hareket": true,
+   "hareket_istemi": "The Ottoman cavalry commander rides slowly through misty rugged mountain terrain.",
+   "gorsel_istemi": "Cinematic shot of Ali Bey Evrenosoglu leading Ottoman sipahis along a rocky Albanian mountain cliff during dawn.",
+   "etiket": "Balkan Dağları, 1436",
+   "anlatim": [
+    {
+     "metin": "Tımar nizamı, dağların sert doğasını merkezi otoriteye bağlayan en büyük silaha dönüştü.",
+     "kartlar": []
+    }
+   ]
+  },
+  {
+   "tur": "harita",
+   "harita_turu": "buyume",
+   "yil": 1577,
+   "kamera": {
+    "merkez": [
+     27.0,
+     37.0
+    ],
+    "genislik_km": 1800
+   },
+   "devletler": [
+    {
+     "ad": "Osmanlı",
+     "rakip": false,
+     "yayilma_merkezi": "İstanbul"
+    }
+   ],
+   "buyume": {
+    "devlet": "Osmanlı",
+    "yillar": [
+     1432,
+     1455,
+     1577
+    ]
+   },
+   "sehirler": [
+    {
+     "ad": "Vlorë",
+     "vurgu": false,
+     "konum": [
+      19.49,
+      40.46
+     ]
+    },
+    {
+     "ad": "Ordu",
+     "vurgu": true,
+     "konum": [
+      37.88,
+      40.98
+     ]
+    },
+    {
+     "ad": "Lefkoşa",
+     "vurgu": true,
+     "konum": [
+      33.36,
+      35.18
+     ]
+    }
+   ],
+   "sayac": {
+    "deger": "1577",
+    "etiket": "Kıbrıs Tımarı",
+    "ikon": "harita"
+   },
+   "anlatim": [
+    {
+     "metin": "Aynı sistem 1455'te Ordu dağlarına, 1577'de ise Kıbrıs adasına kadar yayıldı.",
+     "kartlar": [
+      "C18",
+      "C21"
+     ]
+    }
+   ]
+  },
+  {
+   "tur": "harita",
+   "harita_turu": "konum",
+   "yil": 1431,
+   "kamera": {
+    "merkez": [
+     19.8,
+     40.5
+    ],
+    "genislik_km": 600
+   },
+   "devletler": [
+    {
+     "ad": "Osmanlı",
+     "rakip": false,
+     "yayilma_merkezi": "Vlorë"
+    }
+   ],
+   "isaretler": [
+    {
+     "ikon": "defter",
+     "yer": "Vlorë",
+     "etiket": "1431 Defteri"
+    }
+   ],
+   "anlatim": [
+    {
+     "metin": "Umur Bey'in bu kararı sence devleti güçlendirdi mi, yoksa isyanları körükleyen asıl etken miydi?",
+     "kartlar": [
+      "C16"
+     ]
+    }
+   ]
+  }
+ ],
+ "_dikey": true
+}
