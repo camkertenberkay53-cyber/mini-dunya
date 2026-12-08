@@ -72,6 +72,38 @@ def harita_ek() -> str:
     except Exception:   # noqa: BLE001
         return ""
 
+TEKNIKLER = {   # Faz-111: elimizdeki bütün animasyon teknikleri — her video farklı bir harman öne çıkarır
+    "isgal": "bayrak yayılması (isgal)", "ordular": "yürüyen bayraklı ordu birlikleri (ordular)",
+    "bilgi_karti": "koyu bilgi kartı (bilgi_karti)", "buyuk_yazi": "ekran ortası büyük yazı (buyuk_yazi)",
+    "tasi": "ülkeyi başka yere taşıma (tasi)", "carpisma": "iki topun çarpışması (carpisma)",
+    "oklar": "yol/rota oku + araç simgesi (oklar)", "sira": "geri sayım halkası (sira)",
+    "takvim": "akan tarih/sayaç (takvim)", "rozetler": "simgeli değer rozetleri (rozetler)",
+    "harita": "çizimli tarih haritası sahnesi (tur: harita — ordular çarpışır, rota, büyüme)",
+}
+
+
+def kullanilan_teknikler(sahneler: list[dict]) -> set:
+    k = set()
+    for s in sahneler:
+        if s.get("tur") == "harita":
+            k.add("harita")
+        k |= {t for t in TEKNIKLER if t != "harita" and s.get(t)}
+        k |= {t for t in ("ulkeler", "toplar", "noktalar") if s.get(t)}
+    return k
+
+
+def teknik_karmasi(konu: str, bicim: str) -> str:
+    """Her videoda aynı şablon olmasın: konuya göre dönen 4 'öne çıkan' teknik + genel çeşitlilik kuralı."""
+    import zlib
+    ad = list(TEKNIKLER)
+    i = zlib.crc32((konu + bicim).encode()) % len(ad)
+    sec = [ad[(i + k * 3) % len(ad)] for k in range(4)]
+    en_az = 6 if bicim == "shorts" else 9
+    return ("TEKNİK HARMANI (her video farklı görünsün): bu videoda şunları ÖNE ÇIKAR (konuya uymayanı zorlama, "
+            "yerine uyan başka bir tekniği seç): " + ", ".join(TEKNIKLER[t] for t in sec)
+            + f". Video boyunca toplam EN AZ {en_az} farklı teknik kullan (ulkeler/toplar/noktalar dahil); aynı "
+              "tekniği art arda sahnelerde tekrarlama, sırayla değiştir.")
+
 def istem(konu: str, ara: dict, bicim: str, ek: str = "", bolum: dict | None = None, taslak: list | None = None) -> str:
     from motor.anlatim.cizim import kanal
     kartlar = "\n".join(f"{k['id']} [{k['guven']}]: {k['iddia']}" for k in ara["kartlar"])
@@ -88,7 +120,7 @@ def istem(konu: str, ara: dict, bicim: str, ek: str = "", bolum: dict | None = N
     else:
         uzunluk = ("Toplam 900-1300 kelime (≈7-10 dk), 30-50 'dunya' sahnesi, sahne başına 1-3 cümle; bölümler arasında "
                    "'etiket' değişsin.")
-    harita_bolumu = harita_ek()
+    harita_bolumu = harita_ek() + "\n" + teknik_karmasi(konu, bicim)
     import zlib
     if harita_bolumu and zlib.crc32(konu.encode()) % 3 == 0:   # Faz-104: tarih dışı konularda da ara sıra çizimli harita
         harita_bolumu += ("\nBU VİDEODA (konu tarih olmasa da) en az 1 çizimli 'harita' sahnesi kullan: 'rota' (nehir, "
@@ -149,6 +181,11 @@ def denetle(sahneler: list[dict], bicim: str) -> list[str]:
             h.append(f"tarih anlatılıyor ama yalnız {harita_say} 'harita' sahnesi var — en az {gerek} çizimli 'harita' "
                      "sahnesi ekle (savas: iki ordu çarpışır / buyume: sınırlar yıllarla açılır / rota: sefer oku); "
                      "'dunya' sahneleriyle sırayla karıştır")
+    en_az = 6 if bicim == "shorts" else 9   # Faz-111: teknik çeşitliliği (tek tip video olmasın)
+    kul = kullanilan_teknikler(sahneler)
+    if len(kul) < en_az:
+        eksik = [TEKNIKLER[t] for t in TEKNIKLER if t not in kul][:5]
+        h.append(f"yalnız {len(kul)} farklı animasyon tekniği var — en az {en_az} olsun; ekle: {', '.join(eksik)}")
     kameralar = []
     for s in sahneler:
         k = s.get("kamera") or {}

@@ -61,7 +61,8 @@ def test_otomatik_kadraj_ulke_ve_tasimayi_icine_alir():
 def test_dunya_kapisi():
     iyi = [{"tur": "dunya", "baslik": "x", "etiket": "A | B", "ulkeler": [{"iso": "TR"}],
             "toplar": [{"iso": "TR", "konum": [33, 39]}], "anlatim": [{"metin": "a"}, {"metin": "b"}]}]
-    assert dunya_istem.denetle(iyi, "shorts") == []
+    assert [x for x in dunya_istem.denetle(iyi, "shorts") if "farklı animasyon tekniği" not in x] == []
+    assert any("farklı animasyon tekniği" in x for x in dunya_istem.denetle(iyi, "shorts"))   # Faz-111
     kotu = [{"tur": "kart", "anlatim": [{"metin": "a"}]},
             {"tur": "dunya", "ulkeler": [{"iso": "XX"}], "anlatim": [{"metin": "a"}, {"metin": "b"}]}]
     h = " | ".join(dunya_istem.denetle(kotu, "shorts"))
