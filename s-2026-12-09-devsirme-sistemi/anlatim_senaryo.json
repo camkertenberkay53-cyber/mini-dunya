@@ -1,0 +1,329 @@
+{
+ "baslik": "İmparatorluğu Büyüten Karar: Devşirme Sistemi",
+ "aciklama": "Sultan I. Murad'ın aldığı tek bir karar, Osmanlı ordusunun kaderini ve savaş teknolojisini nasıl değiştirdi? Devşirme sistemiyle kurulan disiplinli Yeniçeri Ocağı'nın yükselişi ve nihai sonu. Sence bu sistem askerî bir başarı mıydı, yoksa büyük bir adaletsizlik mi?",
+ "karakterler": [
+  {
+   "ad": "I. Murad",
+   "tarif": "Middle-aged Ottoman sultan with a dark beard, wearing an elaborate imperial turban and a fur-lined kaftan."
+  }
+ ],
+ "sahneler": [
+  {
+   "tur": "harita",
+   "harita_turu": "rota",
+   "yil": 1438,
+   "kamera": {
+    "merkez": [
+     24.0,
+     41.0
+    ],
+    "genislik_km": 1200
+   },
+   "devletler": [
+    {
+     "ad": "Osmanlı",
+     "rakip": false,
+     "yayilma_merkezi": "Edirne"
+    }
+   ],
+   "rotalar": [
+    {
+     "yol": [
+      "Selanik",
+      "Edirne",
+      "İstanbul"
+     ],
+     "ikon": "yuruyus",
+     "etiket": "Acemi Sevkıyatı",
+     "tur": "rota"
+    }
+   ],
+   "sehirler": [
+    {
+     "ad": "Edirne",
+     "vurgu": false,
+     "konum": [
+      26.55,
+      41.67
+     ]
+    },
+    {
+     "ad": "Selanik",
+     "vurgu": false,
+     "konum": [
+      22.94,
+      40.64
+     ]
+    }
+   ],
+   "isaretler": [
+    {
+     "ikon": "defter",
+     "yer": "Selanik",
+     "etiket": "1438 Kayıtları"
+    }
+   ],
+   "anlatim": [
+    {
+     "metin": "Sistemden ilk olarak 1438'deki yazılı kayıtlarda bahsedilmiştir, ancak muhtemelen daha önce başlamıştır.",
+     "kartlar": [
+      "C7",
+      "C13"
+     ]
+    }
+   ]
+  },
+  {
+   "tur": "harita",
+   "harita_turu": "savas",
+   "egim": true,
+   "yil": 1450,
+   "kamera": {
+    "merkez": [
+     25.0,
+     42.0
+    ],
+    "genislik_km": 700
+   },
+   "devletler": [
+    {
+     "ad": "Osmanlı",
+     "rakip": false,
+     "yayilma_merkezi": "Edirne"
+    }
+   ],
+   "savas": {
+    "yer": "Edirne",
+    "taraflar": [
+     "Osmanlı"
+    ],
+    "kazanan": "Osmanlı",
+    "etiket": "Teknolojik Üstünlük"
+   },
+   "isaretler": [
+    {
+     "ikon": "top",
+     "yer": "Edirne",
+     "etiket": "80 mm Siper Tüfeği"
+    }
+   ],
+   "anlatim": [
+    {
+     "metin": "Bu birlikler, düşmanlarınca korkulan ve 80 milimetrelik gülle atan dev siper tüfekleri kullandılar.",
+     "kartlar": [
+      "C4",
+      "C6"
+     ]
+    }
+   ]
+  },
+  {
+   "tur": "harita",
+   "harita_turu": "buyume",
+   "yil": 1550,
+   "kamera": {
+    "merkez": [
+     28.0,
+     40.0
+    ],
+    "genislik_km": 2500
+   },
+   "buyume": {
+    "devlet": "Osmanlı",
+    "yillar": [
+     1400,
+     1520,
+     1566
+    ]
+   },
+   "devletler": [
+    {
+     "ad": "Osmanlı",
+     "rakip": false,
+     "yayilma_merkezi": "İstanbul"
+    }
+   ],
+   "sehirler": [
+    {
+     "ad": "İstanbul",
+     "vurgu": true,
+     "konum": [
+      28.97,
+      41.0
+     ]
+    }
+   ],
+   "isaretler": [
+    {
+     "ikon": "tac",
+     "yer": "İstanbul",
+     "etiket": "Sadrazamlar"
+    }
+   ],
+   "sayac": {
+    "deger": "30.000 Asker",
+    "etiket": "Kanuni Dönemi",
+    "ikon": "piyade"
+   },
+   "anlatim": [
+    {
+     "metin": "1400'lerden 1600'lere kadar tüm sadrazamlar bu ocaktan yetişti ve Kanuni döneminde sayıları 30.000'e ulaştı.",
+     "kartlar": [
+      "C8",
+      "C29"
+     ]
+    }
+   ]
+  },
+  {
+   "tur": "harita",
+   "harita_turu": "kusatma",
+   "egim": true,
+   "yil": 1565,
+   "kamera": {
+    "merkez": [
+     20.5,
+     39.5
+    ],
+    "genislik_km": 500
+   },
+   "devletler": [
+    {
+     "ad": "Osmanlı",
+     "rakip": false,
+     "yayilma_merkezi": "İstanbul"
+    }
+   ],
+   "kusatma": {
+    "yer": "Epir",
+    "kusatan": "Osmanlı",
+    "sonuc": "dayandi",
+    "etiket": "1565 İsyanı"
+   },
+   "sehirler": [
+    {
+     "ad": "Epir",
+     "vurgu": true,
+     "konum": [
+      20.85,
+      39.66
+     ]
+    }
+   ],
+   "isaretler": [
+    {
+     "ikon": "savas",
+     "yer": "Epir",
+     "etiket": "Yerel Ayaklanma"
+    }
+   ],
+   "anlatim": [
+    {
+     "metin": "Fakat bu katı düzen tepkisiz kalmadı; 1565'te Epir ve Arnavutluk'ta devşirme memurlarına karşı silahlı isyan patlak verdi.",
+     "kartlar": [
+      "C11",
+      "C14",
+      "C21"
+     ]
+    }
+   ]
+  },
+  {
+   "tur": "harita",
+   "harita_turu": "karsilastirma",
+   "yil": 1650,
+   "kamera": {
+    "merkez": [
+     28.97,
+     41.0
+    ],
+    "genislik_km": 1500
+   },
+   "devletler": [
+    {
+     "ad": "Osmanlı",
+     "rakip": false,
+     "yayilma_merkezi": "İstanbul"
+    }
+   ],
+   "sehirler": [
+    {
+     "ad": "İstanbul",
+     "vurgu": true,
+     "konum": [
+      28.97,
+      41.0
+     ]
+    }
+   ],
+   "sayac": {
+    "deger": "50.000 Asker",
+    "etiket": "1650 Mevcudu",
+    "ikon": "piyade"
+   },
+   "isaretler": [
+    {
+     "ikon": "ferman",
+     "yer": "İstanbul",
+     "etiket": "1594 Düzenlemesi"
+    }
+   ],
+   "anlatim": [
+    {
+     "metin": "1594'te Müslümanların katılımına izin verilip Hristiyan devşirme sistemi 1648'de durduruldu; 1650'lerde sayıları 50.000'e yükseldi.",
+     "kartlar": [
+      "C9",
+      "C15",
+      "C30"
+     ]
+    }
+   ]
+  },
+  {
+   "tur": "harita",
+   "harita_turu": "konum",
+   "yil": 1703,
+   "kamera": {
+    "merkez": [
+     28.97,
+     41.0
+    ],
+    "genislik_km": 800
+   },
+   "devletler": [
+    {
+     "ad": "Osmanlı",
+     "rakip": false,
+     "yayilma_merkezi": "İstanbul"
+    }
+   ],
+   "sehirler": [
+    {
+     "ad": "İstanbul",
+     "vurgu": true,
+     "konum": [
+      28.97,
+      41.0
+     ]
+    }
+   ],
+   "isaretler": [
+    {
+     "ikon": "tac",
+     "yer": "İstanbul",
+     "etiket": "III. Ahmed Kaldırdı"
+    }
+   ],
+   "anlatim": [
+    {
+     "metin": "I. Murad'ın kurduğu bu sistem nihayet Sultan III. Ahmed tarafından tamamen kaldırıldı; sence orduyu devşirmelerle güçlendiren bu karar haklı mıydı?",
+     "kartlar": [
+      "C1",
+      "C10"
+     ]
+    }
+   ]
+  }
+ ],
+ "_dikey": true
+}

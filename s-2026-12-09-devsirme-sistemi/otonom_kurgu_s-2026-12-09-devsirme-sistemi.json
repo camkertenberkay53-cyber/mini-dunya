@@ -1,0 +1,108 @@
+{
+ "konu": "Devşirme sistemi",
+ "format": "shorts",
+ "kimlik": "s-2026-12-09-devsirme-sistemi",
+ "motor": "anlatim",
+ "notlar": [
+  "haritalar: ['rota', 'savas', 'buyume', 'kusatma', 'karsilastirma', 'konum']",
+  "anlatım temposu 13.4 → 14.5 kr/sn (%8 hızlandırıldı)"
+ ],
+ "tarz": "harita",
+ "cesitlilik": {
+  "kanca": "karar",
+  "aci": "teknoloji",
+  "kapanis": "haklı"
+ },
+ "dil": "tr",
+ "arama": [
+  "Devşirme",
+  "Yeniçeri",
+  "Enderûn"
+ ],
+ "dogrulama": [
+  "çıkarıldı: 'Sultan I. Murad, tahtı ve ordusunu dönüştürecek tek bir radi' (I. Murad'ın 'tek bir radikal karara imza attığı' ve tahtı/or)",
+  "düzeltildi: '1438 tarihli kayıtlara göre sistemle toplanan Hris' → 'Sistemden ilk olarak 1438'deki yazılı kayıtlarda b' (Kartlarda 1438 tarihli kayıtlarda sistemden ilk kez bahsedil)",
+  "düzeltildi: 'Geleneksel süvarilerin aksine bu birlikler, 80 mil' → 'Bu birlikler, düşmanlarınca korkulan ve 80 milimet' ('Geleneksel süvarilerin aksine' ve 'ateş gücü üstünlüğü sağl)",
+  "düzeltildi: '1594'te Müslümanların ocağa kabulüyle Hristiyan de' → '1594'te Müslümanların katılımına izin verilip Hris' (Hristiyan devşirme yöntemi 1594'te değil 1648'de fiilen durd)",
+  "1 sahne cümlesi kalmadığı için çıkarıldı"
+ ],
+ "tamamlanan_konumlar": 1,
+ "atilan_ogeler": [],
+ "ses_modeli": "gemini-3.8-flash-tts",
+ "ses_motoru": [
+  "gemini"
+ ],
+ "resim": {
+  "planli": 0,
+  "uretilen": 0
+ },
+ "duzen": {
+  "gorsel": 0.0,
+  "harita": 1.0,
+  "infografik": 0.0
+ },
+ "ses_temposu": {
+  "once": 13.44,
+  "sonra": 14.5,
+  "hedef": 15.0
+ },
+ "_tempo_orani": 1.08,
+ "sure_sn": 50.89,
+ "klip": {
+  "adet": 0,
+  "ekran_sn": 0,
+  "oran": 0.0
+ },
+ "sinir_kaynaklari": [
+  {
+   "devlet": "Osmanlı",
+   "kaynak": "Ottoman Empire",
+   "sinir_yili": 1400
+  },
+  {
+   "devlet": "Osmanlı",
+   "kaynak": "Ottoman Empire",
+   "sinir_yili": 1492
+  },
+  {
+   "devlet": "Osmanlı",
+   "kaynak": "Ottoman Empire",
+   "sinir_yili": 1530
+  },
+  {
+   "buyume": "Osmanlı",
+   "sinir_yillari": [
+    1400,
+    1500,
+    1530
+   ]
+  },
+  {
+   "devlet": "Osmanlı",
+   "kaynak": "Ottoman Empire",
+   "sinir_yili": 1530
+  },
+  {
+   "devlet": "Osmanlı",
+   "kaynak": "Ottoman Empire",
+   "sinir_yili": 1650
+  },
+  {
+   "devlet": "Osmanlı",
+   "kaynak": "Ottoman Empire",
+   "sinir_yili": 1700
+  }
+ ],
+ "kalite_hatalari": [],
+ "gecti": true,
+ "mp4": {
+  "yol": "/tmp/otonom_cikti/video/s-2026-12-09-devsirme-sistemi.mp4",
+  "boyut": 39164219
+ },
+ "bolumler": null,
+ "sure_toplam_sn": 314.0,
+ "maliyet": {
+  "usd": 0.0424,
+  "tl": 2.12
+ }
+}
