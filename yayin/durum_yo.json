@@ -143,6 +143,34 @@
   "tarz": "dunya",
   "video": "s-2026-12-08-turkler-ile-ingilizler-yer-degistirseydi-ne-olur.mp4"
  },
+ "s-2026-12-09-gundem": {
+  "cesitlilik": {
+   "aci": "kaybeden",
+   "kanca": "sayi",
+   "kapanis": "haklı"
+  },
+  "durum": "yuklendi",
+  "gercek_konu": "Dünyanın En Çok Kar Yağan 5 Şehri",
+  "gizlilik": "private",
+  "guncelleme": "2026-12-08T17:35:25+00:00",
+  "gundem": {
+   "gundem": "erzurum valiliği (kar tatili haberleri)",
+   "konu": "Dünyanın En Çok Kar Yağan 5 Şehri",
+   "neden": "Erzurum ve çevresindeki yoğun kar tatili gündeminden yola çıkarak harita üstünde metrelerce kar alan Aomori gibi küresel merkezleri şaşırtıcı verilerle göstermek."
+  },
+  "kanca": "1902 kışında bir tatbikata çıkan 210 askerden tam 199'u dondurucu kara yenik düştü.",
+  "kimlik": "s-2026-12-09-gundem",
+  "maliyet": {
+   "tl": 2.17,
+   "usd": 0.0434
+  },
+  "publishAt": "2026-12-09T09:30:00Z",
+  "sure_sn": 34.46,
+  "tarz": "dunya",
+  "url": "https://youtu.be/5PLzGziNBGg",
+  "video": "s-2026-12-09-gundem.mp4",
+  "video_id": "5PLzGziNBGg"
+ },
  "u-2026-12-08-araba-nasil-icat-edildi-ve-dunyaya-nasil-yayildi": {
   "cesitlilik": {
    "aci": "ekonomi",
