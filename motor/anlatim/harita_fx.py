@@ -160,3 +160,19 @@ def akis(ctx, pts, u, t, renk, hiz=0.45):
     ctx.restore()
     x, y = nokta(f)
     parilti(ctx, x, y, 34 * u, renk, 0.6)
+
+
+def zerreler(ctx, w, h, u, t, renk=(1.0, 0.9, 0.55), adet=28, alfa=0.55):
+    """Faz-109: ekranda süzülen, göz kırpan ışık zerreleri (iki kanalda ortak; sabit tohum)."""
+    import cairo
+    ctx.save()
+    ctx.set_operator(cairo.OPERATOR_SCREEN)
+    for i in range(adet):
+        fx_ = (i * 0.6180339) % 1.0
+        hiz = 18 + (i * 37) % 30
+        x = fx_ * w + math.sin(t * 0.7 + i) * 18 * u
+        y = h * (1 - ((i * 0.37 + t * hiz * u / h) % 1.0))
+        par = max(0.0, math.sin(t * (2.0 + (i % 5) * 0.5) + i * 1.9))
+        r = (2.0 + (i % 4)) * u * (0.6 + par)
+        parilti(ctx, x, y, r * 4, renk, alfa * par)
+    ctx.restore()

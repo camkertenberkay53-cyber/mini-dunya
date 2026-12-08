@@ -1173,7 +1173,11 @@ def uret(konu: str, bicim: str, kimlik: str, is_kok: Path, cikti: Path, g=None, 
     if tarz() == "harita":   # Faz-89: onarımdan sonra kalan harita dışı sahne haritaya çevrilir (resim üretilmez)
         rapor["notlar"] += harita_yalniz_duzelt(sen)
     if tarz() == "dunya":   # Faz-103: karma — çizimli haritada madalyon (resim) yok; dunya/harita dışı tür kalmasın
+        import zlib
+        stil = os.environ.get("DUNYA_STIL") or ("canli", "gece", "altin", "gece")[zlib.crc32(kimlik.encode()) % 4]
+        rapor["gorunum"] = stil   # Faz-109: video başına görünüm çeşitliliği (gece ağırlıklı: çok izlenen tarz)
         for s_ in sen["sahneler"]:
+            s_.setdefault("_stil", stil)
             if s_.get("tur") == "harita":
                 s_.pop("madalyonlar", None)
         sen["sahneler"] = [s_ for s_ in sen["sahneler"] if s_.get("tur") in ("dunya", "harita")] or sen["sahneler"]

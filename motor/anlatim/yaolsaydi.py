@@ -399,6 +399,7 @@ class Dunya(Sahne):
         lat1 = max([a[3], b[3]] + [p[1] + 10 for p in ek])
         self.zemin, self.zemin_sinir = uydu_kesiti((lon0, lat0, lon1, lat1), 3600)
         self.anlar = list(s.get("_cumle_anlari") or s.get("_anlar") or [])
+        self.stil = s.get("_stil") or os.environ.get("DUNYA_STIL") or "canli"
         self.ulkeler = []
         for i, d in enumerate(s.get("ulkeler") or []):
             u_ = ulke(d["iso"])
@@ -727,19 +728,20 @@ class Dunya(Sahne):
             ctx.stroke()
 
     def _pirilti(self, ctx, t):
-        """Faz-102: ekranda süzülen, göz kırpan altın/beyaz ışık zerreleri (sabit tohum; her sahnede aynı düzen)."""
-        u = self.u
-        ctx.save()
-        ctx.set_operator(cairo.OPERATOR_SCREEN)
-        for i in range(28):
-            fx_ = (i * 0.6180339) % 1.0
-            hiz = 18 + (i * 37) % 30
-            x = fx_ * self.w + math.sin(t * 0.7 + i) * 18 * u
-            y = (self.h * (1 - ((i * 0.37 + t * hiz * u / self.h) % 1.0)))
-            par = max(0.0, math.sin(t * (2.0 + (i % 5) * 0.5) + i * 1.9))
-            r = (2.0 + (i % 4)) * u * (0.6 + par)
-            fx.parilti(ctx, x, y, r * 4, (1.0, 0.9, 0.55), 0.55 * par)
-        ctx.restore()
+        renk = {"gece": (0.6, 0.8, 1.0), "altin": (1.0, 0.75, 0.4)}.get(self.stil, (1.0, 0.9, 0.55))
+        fx.zerreler(ctx, self.w, self.h, self.u, t, renk)
+
+    def _stil_ortu(self, ctx):
+        """Faz-109: video başına görünüm (tek tip olmasın) — 'canli' (parlak uydu), 'gece' (koyu, dramatik; bayraklar
+        parlar — çok izlenen 'ya olsaydı' kanallarının görünümü), 'altin' (sıcak gün batımı tonu)."""
+        if self.stil == "gece":
+            ctx.set_source_rgba(0.02, 0.03, 0.08, 0.50)
+            ctx.paint()
+        elif self.stil == "altin":
+            ctx.set_source_rgba(1.0, 0.55, 0.15, 0.13)
+            ctx.paint()
+            ctx.set_source_rgba(0.08, 0.02, 0.0, 0.18)
+            ctx.paint()
 
     def _ulke_ciz(self, ctx, iz, d, t, dx=0.0, dy=0.0, alfa=1.0):
         a = z.cikis(z.aralik(t, d["bas"], 0.6)) * alfa
@@ -1100,6 +1102,7 @@ class Dunya(Sahne):
         if sars:
             ctx.translate(math.sin(t * 90) * sars, math.cos(t * 77) * sars)
         self._zemin_ciz(ctx, iz)
+        self._stil_ortu(ctx)
         self._harita_katmani(ctx, iz, t)
         self._bulut_ciz(ctx, iz, t)
         self._odak_isigi(ctx, iz, t)
