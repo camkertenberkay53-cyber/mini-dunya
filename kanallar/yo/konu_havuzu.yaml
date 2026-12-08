@@ -8,13 +8,15 @@ haftalik_tema:
     1: dunyanin_en
     2: ya_olsaydi
     3: turkiye_merak
-    4: karsilastir
-    5: doga
+    4: askeri_guc
+    5: alternatif_tarih
     6: harita_tarihi
-    7: siralama
+    7: karsilastir
 oynatma_listesi:
   dunyanin_en: Dünyanın En…
   ya_olsaydi: Ya Olsaydı?
+  askeri_guc: Askerî Güç ve Savaş Senaryoları
+  alternatif_tarih: Alternatif Tarih
   turkiye_merak: Türkiye Hakkında Bilmediklerin
   harita_tarihi: Haritada Tarih
   siralama: En'ler Sıralaması
@@ -94,6 +96,35 @@ shorts:
   - Kaliningrad neden Rusya'dan ayrı bir parça
   - Mısır'ın sınırları neden düz çizgi
   - Hong Kong neden 99 yıllığına İngiltere'ye verildi
+  askeri_guc:
+  - Türkiye ile Yunanistan'ın askerî gücü karşılaştırması savaşsalar ne olurdu
+  - Yunanistan komşularına saldırsaydı ne olurdu
+  - Türkiye'nin askerî gücü dünyada kaçıncı sırada
+  - Türkiye ile İran savaşsa ne olurdu askerî güç karşılaştırması
+  - Avrupa'nın en güçlü 5 ordusu
+  - Dünyanın en büyük donanmaları
+  - En çok savaş uçağına sahip 5 ülke
+  - Japonya'nın ordusu neden bu kadar küçük
+  - İsviçre neden hiçbir savaşa girmiyor
+  - Rusya ile Türkiye'nin askerî gücü karşılaştırması
+  - Bulgaristan Türkiye'ye saldırsaydı ne olurdu
+  - Türk Devletleri ortak ordu kursaydı ne kadar güçlü olurdu
+  - Dünyanın en kalabalık 5 ordusu
+  - Ordusu olmayan ülkeler
+  - Mısır ile Türkiye savaşsa ne olurdu askerî güç karşılaştırması
+  alternatif_tarih:
+  - Osmanlı İmparatorluğu yıkılmasaydı haritalar nasıl olurdu
+  - Osmanlı Viyana'yı alsaydı Avrupa nasıl olurdu
+  - Türkler Anadolu'ya hiç gelmeseydi ne olurdu
+  - Kanuni Sultan Süleyman Malta'yı alsaydı ne olurdu
+  - Osmanlı Birinci Dünya Savaşı'na girmeseydi ne olurdu
+  - Roma İmparatorluğu hiç yıkılmasaydı ne olurdu
+  - Moğollar Avrupa'yı fethetseydi ne olurdu
+  - Selçuklular Malazgirt'i kaybetseydi ne olurdu
+  - Napolyon Waterloo'yu kazansaydı ne olurdu
+  - Amerika'yı Osmanlılar keşfetseydi ne olurdu
+  - Sovyetler Birliği hiç dağılmasaydı ne olurdu
+  - Bizans İstanbul'u koruyabilseydi ne olurdu
   ya_olsaydi:
   - Türkler ile İngilizler yer değiştirseydi ne olurdu
   - Dünya dönmeyi bıraksaydı ne olurdu

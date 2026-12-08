@@ -237,10 +237,28 @@ def cesitlilik_istemi(konu: str, bicim: str) -> str:
             f"(olayı bu açıdan yorumla, kartların izin verdiği ölçüde 'neden' sorusuna cevap ver); {son}{q} soru.")
 
 
+def ortak_araclar_istemi(bicim: str) -> str:
+    """Faz-112: Bilgi Topu TV'nin animasyon araçları Tarih Sahnesi'nde de (iki kanal ortak, harmanlanarak)."""
+    from motor.anlatim import dunya_istem as di
+    import re as _re
+    bloklar = _re.split(r'\n(?=- ")', di.KILAVUZ)
+    alanlar = "\n".join(b_ for b_ in bloklar if b_.startswith(('- "kamera"', '- "ulkeler"', '- "isgal"', '- "ordular"',
+                                                              '- "toplar"')))
+    return ("\n\nEK ANİMASYON ARAÇLARI (kanallar arası ortak; videoyu tek tip yapma, harmanla):\n"
+            "- Her 'harita' sahnesine eklenebilir: \"bilgi_karti\": {\"ust\": \"MOHAÇ\", \"baslik\": \"SAVAŞ BAŞLAR\", "
+            "\"alt\": \"29 Ağustos · Osmanlı ordusu ovaya iner\", \"deger\": \"1526\", \"ikon\": \"kilic\", \"cumle\": 0} "
+            "(önemli olay/rakam; videoda 1-3 kez) ve \"buyuk_yazi\": {\"yazi\": \"29 AĞUSTOS 1526\", \"ust\": "
+            "\"MOHAÇ OVASI\", \"cumle\": 0} (çarpıcı tarih/söz; kartla aynı sahnede değil).\n"
+            f"- 'dunya' sahnesi (uydu görüntüsü + GÜNÜMÜZ bayraklı ülkeler, işgal yayılması, yürüyen ordular, "
+            f"countryball): YALNIZ olay günümüz coğrafyasına bağlanırken (\"bugün bu topraklar…\", \"günümüz "
+            f"sınırlarıyla\") — {'en çok 1' if bicim == 'shorts' else 'en çok 3'} sahne; tarihî devletleri günümüz "
+            "bayrağıyla GÖSTERME. Alanları:\n" + alanlar)
+
+
 def senaryo_istemi(konu: str, ara: dict, bicim: str, bolum: dict | None = None, taslak: list | None = None) -> str:
     if tarz() == "dunya":   # Faz-96: Ya Olsaydı / Dünyanın En — ayrı istem (uzunda bölüm bölüm)
         return dunya_istemi(konu, ara, bicim, bolum, taslak)
-    metin = _senaryo_istemi_ham(konu, ara, bicim, bolum, taslak)
+    metin = _senaryo_istemi_ham(konu, ara, bicim, bolum, taslak) + ortak_araclar_istemi(bicim)
     if tarz() != "harita":
         return metin
     # Faz-89: yalnız harita — resim sahnesine işaret eden satırlar çıkarılır, örnek JSON 'harita' olur
@@ -1218,8 +1236,7 @@ def uret(konu: str, bicim: str, kimlik: str, is_kok: Path, cikti: Path, g=None, 
             if ic:
                 sb = ic[0]["bas"] if j else 0.0
                 s["_cumle_anlari"] = [round(c["bas"] - sb, 2) for c in ic]
-    if tarz() == "dunya":
-        from motor.anlatim import yaolsaydi  # noqa: F401 — 'dunya' sahne türünü kaydeder
+    from motor.anlatim import yaolsaydi  # noqa: F401,E402 — 'dunya' sahne türünü kaydeder (Faz-112: iki kanalda)
     liste = [{"spec": s, "sure": d} for s, d in zip(sen["sahneler"], sahne_sure) if d > 0]
     sessiz = is_ / "goruntu.mp4"
     if tarz() == "dunya":

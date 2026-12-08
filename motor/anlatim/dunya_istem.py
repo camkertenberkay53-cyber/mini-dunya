@@ -135,9 +135,15 @@ KURALLAR:
 - Yalnız aşağıdaki araştırma kartlarındaki bilgileri kullan. Sayı, yıl, ad ya da iddia içeren HER cümle "kartlar"
   alanında ilgili kart kimliklerini taşımalı. Uydurma rakam YOK. [tartismali] kartlarda 'tahminen', 'kaynaklara göre'.
 - Dil sade, samimi, merak uyandırıcı Türkçe; izleyiciye 'sen' diye seslen. Sayıları RAKAMLA yaz (1.471, -71,2 °C).
-- Güncel siyasi tartışma, bugünkü ülkeler arasında savaş/kazanan tahmini, din/etnik kışkırtma, felaket kurbanlarıyla alay YOK.
-  Tarihî/sınır konularında (Hatay, Kıbrıs, Louisiana…) yalnız kartlardaki olgular, taraf tutmadan; askerî güç konusunda
-  yalnız kartlardaki sayılar karşılaştırılır, "kim kazanır" denmez.
+- Din/etnik kışkırtma, halklara hakaret, felaket/ölümle alay ya da ölümü kutlama YOK; şu an süren gerçek bir savaşta
+  taraf tutma YOK. Tarihî/sınır konularında (Hatay, Kıbrıs, Louisiana…) yalnız kartlardaki olgular, taraf tutmadan.
+- ASKERÎ GÜÇ / "X ile Y savaşsa" / "X komşularına saldırsaydı" videoları (kanalın sevilen türü): bunun bir VARSAYIM
+  olduğunu açıkça söyle ("bir senaryo düşünelim", "olsaydı"); asker, tank, uçak, gemi, bütçe gibi SAYILAR yalnız
+  kartlardan; sonucu rakamlara, coğrafyaya ve ittifaklara dayanan bir yorum olarak anlat ("büyük ihtimalle"), kesin
+  hüküm verme; nükleer silah/kitlesel ölüm sahnesi yok. Görseller: ordular, isgal, oklar, bilgi_karti (rakamlar),
+  carpisma, rozetler.
+- ALTERNATİF TARİH ("Osmanlı yıkılmasaydı ne olurdu"): önce gerçekte ne olduğu (kartlardan), sonra varsayım kısmı
+  açıkça "olsaydı" diliyle; varsayımı tarihî eğilimlere dayandır.
   Tarihî savaşlarda bile nefret sembolü (gamalı haç vb.) yok; countryball'lar bugünkü bayraklarla.
 - Konum [boylam, enlem] doğru olsun (Oymyakon [143.2, 63.46]); ISO kodları doğru olsun.
 {KILAVUZ}
@@ -196,6 +202,11 @@ def denetle(sahneler: list[dict], bicim: str) -> list[str]:
     if len(sahneler) >= 5 and len(set(kameralar)) < len(sahneler) / 2:
         h.append(f"kamera hep aynı yerde/ölçekte ({len(set(kameralar))} farklı kadraj, {len(sahneler)} sahne) — "
                  "dünya/bölge/yakın ölçekleri ve farklı yerleri karıştır")
+    for i, s in enumerate(sahneler, 1):   # Faz-113: üst üste binme olmasın
+        if s.get("bilgi_karti") and s.get("buyuk_yazi"):
+            h.append(f"sahne {i}: 'bilgi_karti' ve 'buyuk_yazi' aynı sahnede — birini sonraki sahneye taşı")
+        if i == 1 and (s.get("bilgi_karti") or s.get("buyuk_yazi")):
+            h.append("sahne 1: büyük kanca yazısı ('baslik') varken kart/büyük yazı kullanma — 2. sahneden itibaren")
     en_cok = 2 if bicim == "shorts" else 3   # Faz-107: uzun sahne = uzun donuk ekran; sahne başına en çok 2/3 cümle
     for i, s in enumerate(sahneler, 1):
         if len(s.get("anlatim") or []) > en_cok:

@@ -990,6 +990,26 @@ class Dunya(Sahne):
         ctx.paint()
         ctx.restore()
 
+    def _kart_kutulari(self, iz, t):
+        """Faz-113: bilgi kartı ve büyük yazı ekranda iken kapladıkları alan (etiket/top/rozet buraya yerleşmez).
+        Kart, sahnenin odağı üst yarıdaysa alta (altyazının üstüne), değilse üste konur — odak kapanmasın."""
+        u, w, h = self.u, self.w, self.h
+        out = []
+        k = self.s.get("bilgi_karti")
+        if k:
+            bas = self._an(int(k.get("cumle", 0)), 0.4)
+            if bas - 0.2 <= t <= self.sure:
+                _, oy = self._odak(iz)
+                kh = 230 * u
+                self._kart_y = h * 0.74 - kh - 20 * u if oy < h * 0.45 else h * 0.25
+                out.append((w * 0.08, self._kart_y - 8 * u, w * 0.92, self._kart_y + kh + 12 * u))
+        b = self.s.get("buyuk_yazi")
+        if b and b.get("yazi"):
+            bas = self._an(int(b.get("cumle", 0)), 0.3)
+            if bas - 0.2 <= t <= bas + 3.2:
+                out.append((w * 0.04, h * 0.36 - 110 * u, w * 0.96, h * 0.36 + 90 * u))
+        return out
+
     def _bilgi_karti(self, ctx, t):
         """Faz-110: koyu bilgi kartı (çok izlenen kanalların imzası) — solda simge, üstte bölge, kırmızı başlık bandı,
         küçük açıklama, büyük yıl/sayı. Kayarak girer, sahne sonunda çıkar."""
@@ -1002,7 +1022,7 @@ class Dunya(Sahne):
         if g <= 0.01:
             return
         kw, kh = w * 0.80, 230 * u
-        x, y = (w - kw) / 2 + (1 - g) * w * 0.6, h * 0.20
+        x, y = (w - kw) / 2 + (1 - g) * w * 0.6, getattr(self, "_kart_y", h * 0.25)
         ctx.save()
         ctx.set_source_rgba(0, 0, 0, 0.45 * g)
         z.yuvarlak_dikdortgen(ctx, x + 8 * u, y + 10 * u, kw, kh, 10 * u)
@@ -1035,7 +1055,6 @@ class Dunya(Sahne):
             ys = z.yazi(str(k["deger"]), int(64 * u), "kalin", (1, 1, 1), golge=int(4 * u))
             z.yuzey_ciz(ctx, ys, tx + ys.get_width() / 2, y + kh - 46 * u, g)
         ctx.restore()
-        self._dolu.append((x, y, x + kw, y + kh))
 
     def _buyuk_yazi(self, ctx, t):
         """Faz-110: ekranın ortasında büyük vurgu yazısı ("NİSAN 1940", "İŞGAL") + harf aralıklı üst satır + çizgi;
@@ -1077,6 +1096,9 @@ class Dunya(Sahne):
             cx, cy = iz.p(lon, lat)
             n = max(3, min(24, int(o.get("sayi", 10))))
             r = 14 * u
+            gen_ = r * 2.3 * 2.4 * (1 + 0.8 * f * (1 if o.get("hedef") else 0))
+            self._dolu.append((cx - gen_, cy - (n // 4 + 1) * r * 1.1, cx + gen_, cy + (n // 4 + 1) * r * 1.1))
+            self._qa_dis.add(len(self._dolu) - 1)   # ordu hedef şehre varır (kasıtlı) — etiketler yine kaçınır
             yuz = bayrak(o["iso"], 64)
             for i in range(n):
                 sira, kol = divmod(i, 4)
@@ -1213,6 +1235,9 @@ class Dunya(Sahne):
                       (w_ - 2 * r_k - 22 * u, h_ * 0.13, w_ - 22 * u, h_ * 0.13 + 2 * r_k)]
         if self.sira:
             self._dolu.append((w_ * 0.1, h_ * 0.22, w_ * 0.9, h_ * 0.30 + 230 * u))
+        self._dolu += self._kart_kutulari(iz, t)   # Faz-113: kart/büyük yazı alanı etiketlerden önce ayrılır
+        self._sabit = len(self._dolu)
+        self._qa_dis = set()
         sars = 0.0
         if self.carpisma and self.c_bas <= t < self.c_bas + 0.6:   # çarpışmada ekran sarsıntısı
             sars = (1 - (t - self.c_bas) / 0.6) * 14 * u
@@ -1271,14 +1296,20 @@ class Dunya(Sahne):
             ctx.set_line_width(5 * u)
             ctx.stroke()
             self._dolu.append((x - 22 * u, y - 22 * u, x + 22 * u, y + 22 * u))
-            if n.get("etiket"):
-                ww, hh = self._hap_boyut(str(n["etiket"]), n.get("ikon"), 34)
-                px, py = self._yerlestir(x, y - 62 * u, ww, hh)
-                self._hap(ctx, px, py, str(n["etiket"]), n.get("ikon"), renk, 34, z.aralik(t, n["bas"] + 0.2, 0.4))
-            if n.get("deger"):
-                ww, hh = self._hap_boyut(str(n["deger"]), None, 44)
-                px, py = self._yerlestir(x, y + 64 * u, ww, hh)
-                self._hap(ctx, px, py, str(n["deger"]), None, SARI, 44, z.aralik(t, n["bas"] + 0.5, 0.4))
+            for anahtar, dy, ikon, rk, boy, gec in (("etiket", -62, n.get("ikon"), renk, 34, 0.2),
+                                                     ("deger", 64, None, SARI, 44, 0.5)):
+                if not n.get(anahtar):
+                    continue
+                ww, hh = self._hap_boyut(str(n[anahtar]), ikon, boy)
+                px, py = self._yerlestir(x, y + dy * u, ww, hh)
+                a_ = z.aralik(t, n["bas"] + gec, 0.4)
+                if math.hypot(px - x, py - (y + dy * u)) > 40 * u and a_ > 0:   # Faz-113: kaydıysa noktaya bağ çizgisi
+                    ctx.move_to(x, y)
+                    ctx.line_to(px, py)
+                    ctx.set_source_rgba(1, 1, 1, 0.75 * a_)
+                    ctx.set_line_width(2.2 * u)
+                    ctx.stroke()
+                self._hap(ctx, px, py, str(n[anahtar]), ikon, rk, boy, a_)
         for i, b in enumerate(self.toplar):   # countryball'lar: zıplayarak gelir, hafif sallanır
             a = z.zipla(z.aralik(t, b["bas"], 0.5))
             if a <= 0:
@@ -1311,10 +1342,15 @@ class Dunya(Sahne):
     def _cakisma_denetle(self, t):
         """Faz-99: canlı yazı-çakışma denetimi — yerleştirilen kutular küçüğünün %15'inden fazla örtüşürse kaydedilir
         (uretim rapora 'yazi_cakismasi' olarak yazar; haftalık denetimde izlenir)."""
-        sabit = 4 if self.sira else 3
+        sabit = getattr(self, "_sabit", 4 if self.sira else 3)
         d = self._dolu
+        dis = getattr(self, "_qa_dis", set())
         for i in range(sabit, len(d)):
+            if i in dis:
+                continue
             for j in range(i):
+                if j in dis:
+                    continue
                 a, b = d[i], d[j]
                 o = max(0.0, min(a[2], b[2]) - max(a[0], b[0])) * max(0.0, min(a[3], b[3]) - max(a[1], b[1]))
                 kucuk = min((a[2] - a[0]) * (a[3] - a[1]), (b[2] - b[0]) * (b[3] - b[1])) or 1
@@ -1324,6 +1360,31 @@ class Dunya(Sahne):
 
 
 CAKISMA: set = set()   # (sahne, saniye) — üretim sonunda sayılır
+
+
+class _Katman:
+    """Faz-112: bilgi kartı / büyük yazı katmanlarını başka sahne türlerinde (Tarih Sahnesi çizimli haritası) çizmek
+    için Dunya'nın ilgili metotlarını kullanan hafif adaptör."""
+    _bilgi_karti = Dunya._bilgi_karti
+    _buyuk_yazi = Dunya._buyuk_yazi
+    _simge_kutusu = Dunya._simge_kutusu
+    _an = Dunya._an
+
+    def __init__(self, s, w, h, sure, anlar):
+        self.s, self.w, self.h, self.sure, self.anlar = s, w, h, sure, list(anlar or [])
+        self.u = min(w, h) / 1080
+        self._dolu = []
+
+
+def ortak_katmanlar(ctx, spec, w, h, sure, anlar, t, kart_y=None):
+    """Harita gibi başka sahnelerde 'bilgi_karti' ve 'buyuk_yazi' çizer (yoksa hiçbir şey yapmaz)."""
+    if not (spec.get("bilgi_karti") or spec.get("buyuk_yazi")):
+        return
+    k = _Katman(spec, w, h, sure, anlar)
+    if kart_y is not None:
+        k._kart_y = kart_y
+    k._bilgi_karti(ctx, t)
+    k._buyuk_yazi(ctx, t)
 
 
 def kaydet():

@@ -92,14 +92,12 @@ jobs:
         with:
           path: /tmp/motor_onbellek/cografya
           key: anlatim-cografya-v1
-      - name: Uydu görüntüsü ve bayraklar önbelleği (Faz-96, tarz=dunya)
-        if: ${{ inputs.tarz == 'dunya' }}
+      - name: "Uydu görüntüsü ve bayraklar önbelleği (Faz-96, Faz-112 iki kanalda)"
         uses: actions/cache@v4
         with:
           path: /tmp/motor_onbellek/yaolsaydi
           key: yaolsaydi-bluemarble-v2   # Faz-101: v1 önbelleğinde yalnız 2048 px yedek kalmıştı
-      - name: Uydu dokusu repo'dan (Faz-102; dış sunucular güvenilmez)
-        if: ${{ inputs.tarz == 'dunya' }}
+      - name: "Uydu dokusu repodan (Faz-102, Faz-112 iki kanalda)"
         run: |
           mkdir -p /tmp/motor_onbellek/yaolsaydi
           if git fetch -q --depth 1 origin uydu-doku 2>/dev/null; then
