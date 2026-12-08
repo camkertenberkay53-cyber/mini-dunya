@@ -71,7 +71,7 @@ def istem(konu: str, ara: dict, bicim: str, ek: str = "", bolum: dict | None = N
                    "cümle (cümle en çok 15 kelime). İLK cümle güçlü kanca (soru ya da şok edici bilgi). DÖNGÜ: SON cümle "
                    "ilk cümleye geri bağlansın.")
     elif bolum:   # uzun video: bölüm bölüm yazılır (uretim._uzun_senaryo)
-        uzunluk = (f"BU BÖLÜM: EN AZ {bolum['kelime']} kelime, 6-12 'dunya' sahnesi, sahne başına 2-5 cümle (cümle en "
+        uzunluk = (f"BU BÖLÜM: EN AZ {bolum['kelime']} kelime, 10-16 sahne, sahne başına 2-3 cümle (EN ÇOK 3) (cümle en "
                    "çok 24 kelime). Bölümün ilk sahnesinde 'baslik' (bölüm adı, kısa) ve 'etiket' olsun. Anlatım bir "
                    "belgesel anlatıcısı gibi akıcı: neden-sonuç, şaşırtıcı ayrıntı, 'peki sonra ne oldu?' merakı.\n"
                    f"BÖLÜM {bolum['no']}/{bolum['toplam']}: {bolum['ad']} — {bolum['ozet']}\n"
@@ -150,7 +150,10 @@ def denetle(sahneler: list[dict], bicim: str) -> list[str]:
     if len(sahneler) >= 5 and len(set(kameralar)) < len(sahneler) / 2:
         h.append(f"kamera hep aynı yerde/ölçekte ({len(set(kameralar))} farklı kadraj, {len(sahneler)} sahne) — "
                  "dünya/bölge/yakın ölçekleri ve farklı yerleri karıştır")
+    en_cok = 2 if bicim == "shorts" else 3   # Faz-107: uzun sahne = uzun donuk ekran; sahne başına en çok 2/3 cümle
     for i, s in enumerate(sahneler, 1):
+        if len(s.get("anlatim") or []) > en_cok:
+            h.append(f"sahne {i}: {len(s['anlatim'])} cümle — en çok {en_cok}; sahneyi böl (yeni kamera/öğe ile)")
         if s.get("tur") == "harita":   # Faz-103: çizimli tarih haritası — kendi denetimi uretim.senaryo_denetle'de
             for c in s.get("anlatim") or []:
                 if len(str(c.get("metin") or "").split()) > (15 if bicim == "shorts" else 26):

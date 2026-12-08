@@ -166,7 +166,9 @@ def test_cok_cumleli_sahnede_ogeler_ilk_cumlede_gelir():
          "noktalar": [{"konum": [143.2, 63.46], "etiket": "Oymyakon"}], "toplar": [{"iso": "RU", "konum": [143, 63]}],
          "_cumle_anlari": [0.0, 6.0]}
     sc = yo.Dunya(s, 270, 480, 12.0)
-    assert all(x["bas"] < 1.5 for x in sc.toplar + sc.noktalar)
+    bas = sorted(x["bas"] for x in sc.toplar + sc.noktalar)
+    assert bas[0] < 1.5 and bas[-1] >= 6.0   # Faz-107: ilk öğe hemen, sonrakiler sonraki cümlelere yayılır
+    assert sc._iz(7.5).lon0 != sc._iz(5.9).lon0   # kamera yeni öğeye kayar
 
 
 def test_svg_bayrak_indirmesi_resim_dogrulamasina_takilmaz(tmp_path, monkeypatch):

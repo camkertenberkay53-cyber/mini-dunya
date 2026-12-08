@@ -405,6 +405,29 @@ class Dunya(Sahne):
         self.takvim = s.get("takvim")
         self.noktalar = [dict(d, bas=self._an(i, 0.6 + i * 0.7) + 0.2) for i, d in enumerate(s.get("noktalar") or [])]
         self.sira = s.get("sira")
+        self._zamanla()
+
+    def _zamanla(self):
+        """Faz-107: öğeler sahnenin cümlelerine YAYILIR (hepsi başta gelip sonra 6-7 sn donuk kalmasın) ve her öğenin
+        ekrandaki odak noktası kamera takibi + periyodik 'ping' vurgusu için kaydedilir."""
+        ogeler = self.ulkeler + self.noktalar + self.toplar + self.oklar + self.rozetler
+        n = len(self.anlar)
+        if n >= 2 and ogeler:
+            sayac = {}
+            for k, e in enumerate(ogeler):
+                c = min(n - 1, k * n // len(ogeler))
+                e["bas"] = self.anlar[c] + 0.3 + 0.35 * sayac.get(c, 0)
+                sayac[c] = sayac.get(c, 0) + 1
+        self.olaylar = []   # (bas, lon, lat)
+        for e in ogeler:
+            if e.get("konum"):
+                self.olaylar.append((e["bas"], float(e["konum"][0]), float(e["konum"][1])))
+            elif e.get("yol"):   # ok: varış ucu
+                self.olaylar.append((e["bas"] + 1.2, float(e["yol"][-1][0]), float(e["yol"][-1][1])))
+            elif e.get("geo") is not None:
+                c = e["geo"].representative_point()
+                self.olaylar.append((e["bas"], c.x, c.y))
+        self.olaylar.sort()
 
     @staticmethod
     def _kadrajda_mi(s, k0, w, h) -> bool:
@@ -472,8 +495,38 @@ class Dunya(Sahne):
         iz = cg.ara_izdusum(self.k_bas, self.k_son, a, self.w, self.h, self.k)
         gk = iz.w / iz.olcek * 111.32   # sürekli el kamerası nefesi
         d = gk * 0.008 / 111.32
-        return cg.Izdusum((iz.lon0 + math.sin(t * 0.9) * d / max(0.3, self.k), iz.lat0 + math.cos(t * 0.7) * d * 0.7),
-                          gk * (1 - 0.015 * math.sin(t * 0.5)), self.w, self.h, self.k)
+        lon, lat = iz.lon0 + math.sin(t * 0.9) * d / max(0.3, self.k), iz.lat0 + math.cos(t * 0.7) * d * 0.7
+        # Faz-107: kamera takibi — yeni beliren öğeye doğru yumuşak kayış + hafif yaklaşma (her öğe bir 'kamera vuruşu')
+        yak = 0.0
+        for bas, elon, elat in getattr(self, "olaylar", []):
+            if t < bas:
+                break
+            f = z.yumusak(min(1.0, (t - bas) / 1.2))
+            lon += (elon - lon) * 0.22 * f
+            lat += (elat - lat) * 0.22 * f
+            yak = 0.06 * math.exp(-max(0.0, t - bas - 1.2) / 2.5) * f
+        return cg.Izdusum((lon, lat), gk * (1 - 0.015 * math.sin(t * 0.5) - yak), self.w, self.h, self.k)
+
+    def _ping(self, ctx, iz, t):
+        """Faz-107: her 2,2 sn'de bir görünen öğelerden birinde (sırayla) parlayan halka + ışık — ekran hiç donmasın."""
+        gorunen = [o for o in getattr(self, "olaylar", []) if o[0] + 0.8 <= t]
+        if not gorunen:
+            return
+        per = 2.2
+        k = int(t / per)
+        f = (t - k * per) / 0.9
+        if f > 1:
+            return
+        _, lon, lat = gorunen[k % len(gorunen)]
+        x, y = iz.p(lon, lat)
+        u = self.u
+        fx.parilti(ctx, x, y, 110 * u * (0.6 + f), (1.0, 0.95, 0.6), 0.45 * (1 - f))
+        for j in (0.0, 0.25):
+            g = min(1.0, max(0.0, f - j) / (1 - j))
+            ctx.arc(x, y, (20 + 120 * g) * u, 0, 2 * math.pi)
+            ctx.set_source_rgba(1, 1, 1, 0.85 * (1 - g))
+            ctx.set_line_width(4 * u * (1 - g) + 1)
+            ctx.stroke()
 
     def _geo_yol(self, ctx, iz, geo, dx=0.0, dy=0.0):
         for p in getattr(geo, "geoms", [geo]):
@@ -1023,6 +1076,7 @@ class Dunya(Sahne):
                 ww, hh = self._hap_boyut(str(rz.get("deger", "")), rz.get("ikon"), 38)
                 x, y = self._yerlestir(x, y, ww, hh)
             self._hap(ctx, x, y, str(rz.get("deger", "")), rz.get("ikon"), _renk(rz.get("renk"), SARI), 38, a)
+        self._ping(ctx, iz, t)
         self._konum_kuresi(ctx, t)
         self._pirilti(ctx, t)
         fx.isik_supurme(ctx, self.w, self.h, u, t, periyot=3.2, alfa=0.22)
