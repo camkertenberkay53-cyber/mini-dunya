@@ -346,7 +346,9 @@ YAZIYLA_YIL = re.compile(r"\bbin (dokuz|sekiz|yedi|altı|beş|dört|üç|iki)? ?
 def senaryo_denetle(sen: dict, ara: dict, bicim: str, bolum_mu: bool = False, hedef_kelime: int | None = None) -> list[str]:
     h = []
     kimlikler = {k["id"] for k in ara["kartlar"]}
-    sahneler = sen.get("sahneler")
+    if isinstance(sen, list):   # Faz-115c: model bazen yalnız sahne listesi döndürüyor
+        sen = {"sahneler": sen}
+    sahneler = sen.get("sahneler") if isinstance(sen, dict) else None
     if not isinstance(sahneler, list) or not sahneler:
         return ["sahneler yok"]
     kelime = 0
@@ -536,6 +538,8 @@ def bolum_kurali(bolum: dict | None) -> str:
 def _sahneli_senaryo(g, konu, ara, bicim, bolum=None, ozetler=None) -> dict:
     istem = senaryo_istemi(konu, ara, bicim, bolum, ozetler) + anma_ek(bolum) + bolum_kurali(bolum)
     sen = _gemini_json(g, istem, "anlatim_senaryo", {"bolum": (bolum or {}).get("no")})
+    if isinstance(sen, list):   # Faz-115c: üst düzey JSON dizi gelirse sarılır
+        sen = {"sahneler": sen}
     h = senaryo_denetle(sen, ara, bicim, bolum_mu=bolum is not None, hedef_kelime=(bolum or {}).get("kelime"))
     if h:   # bir onarım turu
         log(f"senaryo kapısı ({len(h)}): {'; '.join(h[:4])} → onarım")
@@ -544,6 +548,8 @@ def _sahneli_senaryo(g, konu, ara, bicim, bolum=None, ozetler=None) -> dict:
                             + ("\n\nIMPORTANT: every narration sentence ('metin') and every on-screen label must be in "
                                "ENGLISH." if dil() == "en" else ""),
                             "anlatim_onarim", {"bolum": (bolum or {}).get("no")})
+        if isinstance(sen2, list):
+            sen2 = {"sahneler": sen2}
         h2 = senaryo_denetle(sen2, ara, bicim, bolum_mu=bolum is not None, hedef_kelime=(bolum or {}).get("kelime"))
         if len(h2) > len(h):
             sen2, h2 = sen, h
