@@ -196,6 +196,11 @@ def denetle(sahneler: list[dict], bicim: str) -> list[str]:
     if len(sahneler) >= 5 and len(set(kameralar)) < len(sahneler) / 2:
         h.append(f"kamera hep aynı yerde/ölçekte ({len(set(kameralar))} farklı kadraj, {len(sahneler)} sahne) — "
                  "dünya/bölge/yakın ölçekleri ve farklı yerleri karıştır")
+    for i, s in enumerate(sahneler, 1):   # Faz-113: üst üste binme olmasın
+        if s.get("bilgi_karti") and s.get("buyuk_yazi"):
+            h.append(f"sahne {i}: 'bilgi_karti' ve 'buyuk_yazi' aynı sahnede — birini sonraki sahneye taşı")
+        if i == 1 and (s.get("bilgi_karti") or s.get("buyuk_yazi")):
+            h.append("sahne 1: büyük kanca yazısı ('baslik') varken kart/büyük yazı kullanma — 2. sahneden itibaren")
     en_cok = 2 if bicim == "shorts" else 3   # Faz-107: uzun sahne = uzun donuk ekran; sahne başına en çok 2/3 cümle
     for i, s in enumerate(sahneler, 1):
         if len(s.get("anlatim") or []) > en_cok:
