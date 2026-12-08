@@ -408,10 +408,27 @@ def iddialari_cikar(kaynak: dict, en_cok: int = 60, olay_kokleri=frozenset()) ->
     return out
 
 
+def ascii_url(url: str) -> str:
+    """URL'yi HTTP isteğine uygun ASCII biçime çevirir (alan adı IDNA, yol/sorgu yüzde kodlu; zaten kodlu kısımlar
+    korunur)."""
+    from urllib.parse import quote, urlsplit, urlunsplit
+    try:
+        u = urlsplit(url.strip())
+        host = u.hostname.encode("idna").decode() if u.hostname else ""
+        netloc = host + (f":{u.port}" if u.port else "")
+        guvenli = "/:@!$&'()*+,;=-._~%"
+        return urlunsplit((u.scheme, netloc, quote(u.path, safe=guvenli), quote(u.query, safe=guvenli + "?"),
+                           quote(u.fragment, safe=guvenli)))
+    except Exception:   # noqa: BLE001
+        return url
+
 def havuz_olustur(konu: str, kaynaklar: list[dict], dogrulayici: KaynakDogrulayici, olay_terimleri: list[str] | None = None,
                   ilerleme=None) -> dict:
     """Kaynaklar + iddialar → planlayıcının araştırma biçiminde havuz (statüler işaretli). LLM kullanılmaz."""
     ilerleme = ilerleme or (lambda *a: None)
+    for k in kaynaklar:   # Faz-108: ASCII dışı karakterli URL ('…/Yunanistan_tarihçesi') HTTP isteğini çökertiyordu
+        if k.get("url"):
+            k["url"] = ascii_url(k["url"])
     ilerleme("kaynak_dogrulama", f"{len(kaynaklar)} kaynak sayfası paralel getiriliyor (SSRF korumalı)")
     sayim = dogrulayici.onden_getir([k["url"] for k in kaynaklar if not k.get("api_metni")])
     ilerleme("kaynak_dogrulama", f"sayfalar getirildi: {sayim}")

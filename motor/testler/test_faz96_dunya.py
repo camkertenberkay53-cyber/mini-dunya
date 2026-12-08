@@ -219,3 +219,10 @@ def test_bayrak_dolgusu_ve_isgal_cizilir():
     assert sc.ulkeler[0]["bayrak"] and sc.isgal["hedef"] == "RU"
     for t in (1.0, 3.0):
         sc.ciz(cairo.Context(cairo.ImageSurface(cairo.FORMAT_RGB24, 270, 480)), t)
+
+
+def test_ascii_disi_url_kodlanir():
+    from motor.orkestrasyon.kaynak_kesif import ascii_url
+    u = ascii_url("https://tr.wikipedia.org/wiki/Yunanistan_tarihçesi")
+    u.encode("ascii")
+    assert u.endswith("tarih%C3%A7esi") and ascii_url("https://x.com/a%C3%A7") == "https://x.com/a%C3%A7"
