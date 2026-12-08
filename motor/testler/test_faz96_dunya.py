@@ -226,3 +226,15 @@ def test_ascii_disi_url_kodlanir():
     u = ascii_url("https://tr.wikipedia.org/wiki/Yunanistan_tarihçesi")
     u.encode("ascii")
     assert u.endswith("tarih%C3%A7esi") and ascii_url("https://x.com/a%C3%A7") == "https://x.com/a%C3%A7"
+
+
+def test_bilgi_karti_buyuk_yazi_ordular_cizilir():
+    import cairo
+    s = {"tur": "dunya", "kamera": {"merkez": [35, 45], "genislik_km": 3000}, "ulkeler": [{"iso": "TR"}],
+         "ordular": [{"iso": "TR", "konum": [33, 39], "hedef": [40, 45], "sayi": 8}],
+         "bilgi_karti": {"ust": "A", "baslik": "B", "alt": "c", "deger": "1939", "ikon": "tank"},
+         "buyuk_yazi": {"yazi": "NİSAN 1940", "ust": "X · Y"}, "_cumle_anlari": [0, 1.5]}
+    sc = yo.Dunya(s, 270, 480, 5.0)
+    for t in (0.8, 2.0, 4.0):
+        sc.ciz(cairo.Context(cairo.ImageSurface(cairo.FORMAT_RGB24, 270, 480)), t)
+    assert sc.ordular and sc.ordular[0]["iso"] == "TR"

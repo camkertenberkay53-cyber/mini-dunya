@@ -5,7 +5,7 @@ yer işaretleri, sıralama halkası. Resim/klip yok → video başına maliyet y
 """
 from __future__ import annotations
 
-HAREKETLI = ("ulkeler", "toplar", "oklar", "tasi", "rozetler", "takvim", "noktalar", "sira", "carpisma", "isgal")
+HAREKETLI = ("ulkeler", "toplar", "oklar", "tasi", "rozetler", "takvim", "noktalar", "sira", "carpisma", "isgal", "ordular", "bilgi_karti", "buyuk_yazi")
 
 KILAVUZ = """SAHNE TÜRÜ (tek tür): "tur": "dunya" — uydu görüntülü dünya haritası üstünde canlı animasyon. Alanlar:
 - "etiket": üstte küçük konu çipi "KONU | ALT BAŞLIK" (ör. "DEPREM | EN ÇOK", "TAKAS | TÜRK – İNGİLİZ"); her sahnede
@@ -15,6 +15,12 @@ KILAVUZ = """SAHNE TÜRÜ (tek tür): "tur": "dunya" — uydu görüntülü dün
   Vermezsen kamera sahnedeki öğeleri otomatik kadrajlar.
 - "ulkeler": [{"iso": "TR"}] — ISO 3166-1 alfa-2 kodu. Ülke şekli BAYRAĞIYLA dolar (kanalın imzası; parlayan
   kumaş). "renk": "#hex" verirsen düz renkle boyanır (yalnız tema rengi gerekiyorsa). Her sahnede en az 1 ülke boya.
+- "ordular": [{"iso": "DE", "konum": [lon, lat], "hedef": [lon, lat], "sayi": 12}] — bayraklı küçük asker topları
+  kümesi konumdan hedefe yürür ve cephe hattına açılır (saldırı, sefer, savunma anları).
+- "bilgi_karti": {"ust": "POLONYA", "baslik": "SALDIRI BAŞLAR", "alt": "1 Eylül · Alman ordusu sınırı geçer",
+  "deger": "1939", "ikon": "tank", "cumle": 0} — koyu bilgi kartı (önemli olay/rakam anında; videoda 2-4 kez).
+- "buyuk_yazi": {"yazi": "NİSAN 1940", "ust": "DANİMARKA · NORVEÇ", "cumle": 0} — ekran ortasında büyük vurgu
+  yazısı (tarih, "İŞGAL", "TESLİM", çarpıcı rakam); kartla aynı sahnede KULLANMA.
 - "isgal": {"saldiran": "TR", "hedef": "GR"} — saldıranın bayrağı hedef ülkeye sınırdan ateşli bir cepheyle
   yayılır ("ya olsaydı / ele geçirir / işgal / birleşir" anlarında kullan).
 - "toplar": [{"iso": "TR", "konum": [boylam, enlem], "ifade": "mutlu|kizgin|saskin|uzgun|kararli",
