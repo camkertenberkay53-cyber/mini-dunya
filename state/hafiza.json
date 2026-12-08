@@ -738,6 +738,9 @@
   ],
   "2026-12-07": [
    "fikir"
+  ],
+  "2026-12-08": [
+   "fikir"
   ]
  },
  "en_bolumler": [
@@ -893,79 +896,9 @@
  "oynatma_en": {
   "Mini World · Season 1": "PLIvGBQws7jrw"
  },
- "_gun": 5,
+ "_gun": 6,
  "fikir_havuzu": {
   "tr": {
-   "2026-12-06": {
-    "sabah": {
-     "slot": "sabah",
-     "ad": "Kanyon Zıplayışı",
-     "ana_karakter": "pire",
-     "mekan": "zemin",
-     "nesne": "lastik bant",
-     "tehlike": "büyük bir titreşim",
-     "mekanizma": "hata",
-     "ilk_saniye": "Gerilen lastik bandın 'fiyuu' sesiyle boşalıp kadife minder yüzeyine sertçe çarpması.",
-     "problem": "Pire, minderler arasındaki uçurumu keşfetmek için lastik bantla sapan yapar ama minderlerin arasına sıkışır.",
-     "surpriz": "Sıkıştığı karanlık yarığın içinde dev bir kayıp madeni para dik durmaktadır.",
-     "cozum": "Tuna'ya işaret vermek için madeni paraya ayağıyla ritmik darbeler vurarak yankı oluşturur.",
-     "final": "Ekip sesin geldiği minder yarığının başında toplanıp kurtarma planı kurmaya başlar.",
-     "final_turu": "merak",
-     "yenilik_puani": 9,
-     "izlenme_potansiyeli": 9
-    },
-    "oglen": {
-     "slot": "oglen",
-     "ad": "Püskül Halatı Operasyonu",
-     "ana_karakter": "tuna",
-     "mekan": "zemin",
-     "nesne": "kablo",
-     "tehlike": "büyük bir titreşim",
-     "mekanizma": "kurtarma",
-     "ilk_saniye": "Minder püskülünün iplik iplik ayrılarak aşağı doğru bir merdiven gibi sarkıtılması.",
-     "problem": "Tuna ve Benek minder püskülünü aşağı uzatır fakat Pire'ye yaklaşan toz bulutları hapşırtıp halatı bırakmasına yol açar.",
-     "surpriz": "Benek'in sırtındaki kırmızı kabukların statik elektrikle tozları bir mıknatıs gibi çekmesi.",
-     "cozum": "Tuna kabloyu Benek'in kabuğuna dolayıp tozu savuran mini bir statik kalkan oluşturur.",
-     "final": "Pire püsküle tutunur, ancak yukarı çekilirken püskül dikişten sökülmeye başlar.",
-     "final_turu": "merak",
-     "yenilik_puani": 9,
-     "izlenme_potansiyeli": 9
-    },
-    "aksam": {
-     "slot": "aksam",
-     "ad": "Kaldıraçlı Fırlatma",
-     "ana_karakter": "bulut",
-     "mekan": "zemin",
-     "nesne": "düğme",
-     "tehlike": "büyük bir titreşim",
-     "mekanizma": "yeni icat",
-     "ilk_saniye": "Bulut'un dev bir sedef düğmeyi bir kurşun kalem desteğine oturtup çekiçle vurması.",
-     "problem": "Minderler çok ağır olduğu için Tuna'nın gücü Pire'yi çekmeye yetmez.",
-     "surpriz": "Düğme kaldıracının yaylanma kuvveti minderleri 3 santim aralar.",
-     "cozum": "Bulut kaldıracın ucuna ağırlık olarak bozuk para koyup dikişi gerginleştirir.",
-     "final": "Pire aralıktan roket gibi dışarı fırlar, kucağında eski gizemli bir kumaş parçası vardır.",
-     "final_turu": "sasirtici",
-     "yenilik_puani": 9,
-     "izlenme_potansiyeli": 9
-    },
-    "gece": {
-     "slot": "gece",
-     "ad": "Günün Soruları ve Gizemli Desen",
-     "ana_karakter": "nil",
-     "mekan": "lonca",
-     "nesne": "kürdan",
-     "tehlike": "beklenmedik sıcaklık",
-     "mekanizma": "keşif",
-     "ilk_saniye": "Kürdan ucunun mürekkebe batırılıp parşömen kâğıdına 'cızz' diye dokunması.",
-     "problem": "Pire'nin kanyondan getirdiği kumaştaki sembol lamba ısısıyla silinmeye başlar.",
-     "surpriz": "Kumaş soğudukça liflerinin arasına gizlenmiş eski bir oda krokisi belirmesi.",
-     "cozum": "Nil kumaşı gölgeye çekip kürdanla desenin hatlarını hızla lonca defterine kopyalar.",
-     "final": "Defterdeki kroki, evin keşfedilmemiş devasa bir salonuna işaret etmektedir.",
-     "final_turu": "merak",
-     "yenilik_puani": 9,
-     "izlenme_potansiyeli": 9
-    }
-   },
    "2026-12-07": {
     "sabah": {
      "slot": "sabah",
@@ -1102,6 +1035,76 @@
      "cozum": "Nil harita rulosunu damlanın arkasına tutarak minik yazıları devasa boyutlarda okur.",
      "final": "Nil günün haritasını başarıyla tamamlayıp günlüğünü gururla kapatır.",
      "final_turu": "tatmin",
+     "yenilik_puani": 9,
+     "izlenme_potansiyeli": 9
+    }
+   },
+   "2026-12-09": {
+    "sabah": {
+     "slot": "sabah",
+     "ad": "İki Yöntem Tek Zirve",
+     "ana_karakter": "tuna",
+     "mekan": "lonca",
+     "nesne": "ataş",
+     "tehlike": "büyük bir nesnenin yuvarlanması",
+     "mekanizma": "yarış",
+     "ilk_saniye": "Ekran ikiye bölünür: Solda Tuna ataştan kanca yaparken, sağda Pire Benek'in sırtına tutunup havalanır.",
+     "problem": "Sepetin en tepe düğümüne ilk bayrağı dikmek için Tuna tırmanmayı denerken dengesiz duran tahta makara kaymaya başlar.",
+     "surpriz": "Benek havada yün tozundan hapşırınca Pire doğrudan Tuna'nın açtığı ataş halatının üstüne yumuşak iniş yapar.",
+     "cozum": "Tuna Pire'yi havada yakalayıp savurur; ikisi birlikte ağırlık transferiyle yuvarlanan makarayı hasır duvara kilitler.",
+     "final": "Her iki kafadar aynı anda zirveye basıp kendi flamasını diker, ekran tekrar tek parça olur.",
+     "final_turu": "komik",
+     "yenilik_puani": 9,
+     "izlenme_potansiyeli": 10
+    },
+    "oglen": {
+     "slot": "oglen",
+     "ad": "Yüksük Tankı Yollarda",
+     "ana_karakter": "pire",
+     "mekan": "cekmece",
+     "nesne": "düğme",
+     "tehlike": "kaygan yüzey",
+     "mekanizma": "yeni icat",
+     "ilk_saniye": "Metalik bir parlama eşliğinde yüksükten yapılmış zırhlı tekerlekli araç ekrana doğru tozu dumana katarak fırlar.",
+     "problem": "Pire yüksüğün altına taktığı dört küçük düğme tekerleğin hızını kontrol edemeyip yün tünellerinde savrulur.",
+     "surpriz": "Çekmece tabanındaki kaygan kadife kumaş, aracın fren tutmasını tamamen imkânsız hale getirir.",
+     "cozum": "Pire aracın arkasındaki lastik bandı bir yün sütununa kement atarak kancalar ve keskin bir dönüşle durmayı başarır.",
+     "final": "Yüksük tam Nil'in çizim sehpasının önünde drift atarak durur, Pire zaferle kaskını çıkarır.",
+     "final_turu": "komik",
+     "yenilik_puani": 9,
+     "izlenme_potansiyeli": 10
+    },
+    "aksam": {
+     "slot": "aksam",
+     "ad": "Kırmızı İzin Rehberliği",
+     "ana_karakter": "nil",
+     "mekan": "baharat",
+     "nesne": "çay kaşığı",
+     "tehlike": "kaygan yüzey",
+     "mekanizma": "kaybolma",
+     "ilk_saniye": "Nil pusulasını avucunda döndürürken yüzündeki endişe kameraya çok yakından yansır.",
+     "problem": "İplik labirentinde hesapları şaşan Nil, dikiş sepetinden baharat rafına uzanan geçitte kaybolur.",
+     "surpriz": "Yerde Pire'nin yüksük tankından dökülen kırmızı iplik kırpıntılarının bir patika oluşturduğunu görür.",
+     "cozum": "Nil katı kurallarını bırakıp iplik izini takip eder ve eğri büğrü rotanın onu çıkışa götürdüğünü anlar.",
+     "final": "Nil rafın kenarındaki çay kaşığından yapılmış gözetleme noktasına ulaşıp Tuna'ya el sallar.",
+     "final_turu": "tatmin",
+     "yenilik_puani": 9,
+     "izlenme_potansiyeli": 9
+    },
+    "gece": {
+     "slot": "gece",
+     "ad": "Nöbetçi Böceğin Fısıltısı",
+     "ana_karakter": "bulut",
+     "mekan": "lonca",
+     "nesne": "oyuncak bilye",
+     "tehlike": "kaygan yüzey",
+     "mekanizma": "beklenmedik dostluk",
+     "ilk_saniye": "Mavi bir oyuncak bilye ay ışığında parıldayarak yün vadisinin ortasında durur.",
+     "problem": "Sepetin eğik durması yüzünden bilye kayıp uyuyan ekibin yün yatağına doğru yuvarlanmaya başlar.",
+     "surpriz": "Benek gizlice uçup bilyenin önüne yumuşak bir yün lifi yığarak onu bir takoz gibi durdurur.",
+     "cozum": "Uyanan Bulut Benek'e teşekkür edip bilyeyi gece lambası niyetine ay ışığı yansıtıcı olarak sabitler.",
+     "final": "Bilyeden yansıyan mavi ışıltı tüm dikiş sepetini huzurlu bir gece mavisine boyar.",
+     "final_turu": "sasirtici",
      "yenilik_puani": 9,
      "izlenme_potansiyeli": 9
     }
