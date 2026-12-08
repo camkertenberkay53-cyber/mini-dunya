@@ -401,6 +401,8 @@ def senaryo_denetle(sen: dict, ara: dict, bicim: str, bolum_mu: bool = False, he
                 h.append(f"sahne {i}: yıl/sayı yazıyla yazılmış, rakam kullan: '{m[:60]}'")
             if SAYI.search(m) and not kk:
                 h.append(f"sahne {i}: sayı/yıl içeren cümle kaynak kartı göstermiyor: '{m[:60]}'")
+    if hedef_kelime and tarz() == "dunya" and kelime > 1.2 * hedef_kelime:   # Faz-116: belgesel 20 dk oluyordu
+        h.append(f"bölüm uzun: {kelime} kelime; en çok {hedef_kelime} kelime (gereksiz ayrıntıyı ve tekrarı çıkar)")
     if hedef_kelime and kelime < 0.8 * hedef_kelime:   # Faz-83: uzun bölümler kısa kalıyordu (10 dk video)
         h.append(f"bölüm kısa: {kelime} kelime; en az {int(0.8 * hedef_kelime)} kelime yaz (daha çok sahne, ayrıntı, "
                  "bağlam ve sonuç ekle)")
@@ -500,7 +502,7 @@ def senaryo_uret(g, konu: str, ara: dict, bicim: str) -> dict:
     ozetler = []
     for i, b in enumerate(bolumler, 1):
         bol = {"no": str(i), "toplam": len(bolumler), "ad": b.get("ad") or f"Bölüm {i}", "ozet": b.get("ozet") or "",
-               "kelime": hedef // len(bolumler),
+               "kelime": (hedef if tarz() != "dunya" else int(BICIM["uzun"]["kelime"][1])) // len(bolumler),
                "sonraki": [f"{x.get('ad')}: {x.get('ozet')}" for x in bolumler[i:]],
                "yazilan": " ".join(c.get("metin", "") for s_ in sen["sahneler"] for c in s_.get("anlatim") or [])}
         s = _sahneli_senaryo(g, konu, ara, "uzun", bol, ozetler)
