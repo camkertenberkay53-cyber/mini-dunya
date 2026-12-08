@@ -1326,6 +1326,29 @@ class Dunya(Sahne):
 CAKISMA: set = set()   # (sahne, saniye) — üretim sonunda sayılır
 
 
+class _Katman:
+    """Faz-112: bilgi kartı / büyük yazı katmanlarını başka sahne türlerinde (Tarih Sahnesi çizimli haritası) çizmek
+    için Dunya'nın ilgili metotlarını kullanan hafif adaptör."""
+    _bilgi_karti = Dunya._bilgi_karti
+    _buyuk_yazi = Dunya._buyuk_yazi
+    _simge_kutusu = Dunya._simge_kutusu
+    _an = Dunya._an
+
+    def __init__(self, s, w, h, sure, anlar):
+        self.s, self.w, self.h, self.sure, self.anlar = s, w, h, sure, list(anlar or [])
+        self.u = min(w, h) / 1080
+        self._dolu = []
+
+
+def ortak_katmanlar(ctx, spec, w, h, sure, anlar, t):
+    """Harita gibi başka sahnelerde 'bilgi_karti' ve 'buyuk_yazi' çizer (yoksa hiçbir şey yapmaz)."""
+    if not (spec.get("bilgi_karti") or spec.get("buyuk_yazi")):
+        return
+    k = _Katman(spec, w, h, sure, anlar)
+    k._bilgi_karti(ctx, t)
+    k._buyuk_yazi(ctx, t)
+
+
 def kaydet():
     """sahneler.TURLER'e 'dunya' türünü ekler (uretim ve sahne() fabrikası tanısın)."""
     from motor.anlatim import sahneler

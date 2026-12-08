@@ -773,6 +773,9 @@ class Harita(Sahne):
         self._pusula(ctx, tt)
         self._ping(ctx, goster, tt)
         self._ust_ogeler(ctx, tt, goster)
+        if self.s.get("bilgi_karti") or self.s.get("buyuk_yazi"):   # Faz-112: iki kanalda ortak kart/büyük yazı
+            from motor.anlatim import yaolsaydi as _yo
+            _yo.ortak_katmanlar(ctx, self.s, w, h, self.sure, getattr(self, "anlar", []), tt)
         if self.kure and t < ek.KURE_SN:   # dönen dünya hedefe yaklaşır, haritaya erir
             a = 1 - z.yumusak(z.aralik(t, ek.KURE_SN - 0.75, 0.75))
             ctx.push_group()
