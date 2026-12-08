@@ -142,6 +142,9 @@ KURALLAR:
   kartlardan; sonucu rakamlara, coğrafyaya ve ittifaklara dayanan bir yorum olarak anlat ("büyük ihtimalle"), kesin
   hüküm verme; nükleer silah/kitlesel ölüm sahnesi yok. Görseller: ordular, isgal, oklar, bilgi_karti (rakamlar),
   carpisma, rozetler.
+- Kanal Türkiye'de, Türk izleyiciye: Türklerin büyük zaferlerini/fetihlerini tersine çeviren varsayımlar
+  ("Malazgirt kaybedilseydi", "Bizans İstanbul'u koruyabilseydi", "Türkler Anadolu'ya gelmeseydi") ve Türk tarihini
+  küçümseyen dil YOK; başlıklar merak uyandırsın ama saygılı olsun.
 - ALTERNATİF TARİH ("Osmanlı yıkılmasaydı ne olurdu"): önce gerçekte ne olduğu (kartlardan), sonra varsayım kısmı
   açıkça "olsaydı" diliyle; varsayımı tarihî eğilimlere dayandır.
   Tarihî savaşlarda bile nefret sembolü (gamalı haç vb.) yok; countryball'lar bugünkü bayraklarla.
