@@ -111,6 +111,30 @@
   "video": "s-2026-12-08-kanuni-sultan-suleyman.mp4",
   "video_id": "kjCQyCtGdFs"
  },
+ "s-2026-12-09-devsirme-sistemi": {
+  "cesitlilik": {
+   "aci": "teknoloji",
+   "kanca": "karar",
+   "kapanis": "haklı"
+  },
+  "durum": "yuklendi",
+  "gercek_konu": "Devşirme sistemi",
+  "gizlilik": "private",
+  "guncelleme": "2026-12-08T09:15:31+00:00",
+  "gundem": null,
+  "kanca": "Sistemden ilk olarak 1438'deki yazılı kayıtlarda bahsedilmiştir, ancak muhtemelen daha önce başlamıştır.",
+  "kimlik": "s-2026-12-09-devsirme-sistemi",
+  "maliyet": {
+   "tl": 2.12,
+   "usd": 0.0424
+  },
+  "publishAt": "2026-12-09T15:00:00Z",
+  "sure_sn": 50.89,
+  "tarz": "harita",
+  "url": "https://youtu.be/Bt-JI_eSm9o",
+  "video": "s-2026-12-09-devsirme-sistemi.mp4",
+  "video_id": "Bt-JI_eSm9o"
+ },
  "s-2026-12-09-timar-sistemi": {
   "cesitlilik": {
    "aci": "cografya",
