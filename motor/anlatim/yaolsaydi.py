@@ -582,7 +582,7 @@ class Dunya(Sahne):
         px_km = iz.olcek / 111.32          # 1 km kaç piksel
         x0, y0 = iz.p(0.0, 0.0)
         gorus_km = self.w / max(px_km, 1e-9)
-        for katman, (km, hiz, alfa) in enumerate(((2600.0, 38.0, 0.75), (1500.0, 75.0, 0.45))):
+        for katman, (km, hiz, alfa) in enumerate(((2600.0, 38.0, 0.50), (1500.0, 75.0, 0.28))):
             km = max(km, gorus_km * (1.6 if katman == 0 else 1.1))   # geniş kadrajda döşeme tekrarı görünmesin
             olc = km * px_km / bulut.get_width()
             kx = x0 + t * hiz * px_km + katman * 333

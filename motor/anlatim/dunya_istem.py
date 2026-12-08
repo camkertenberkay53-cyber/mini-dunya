@@ -163,6 +163,9 @@ def denetle(sahneler: list[dict], bicim: str) -> list[str]:
                     h.append(f"sahne {i}: cümle uzun: '{str(c.get('metin'))[:50]}'")
             if s.get("madalyonlar"):
                 h.append(f"sahne {i}: bu kanalda 'madalyonlar' (resim) YOK — çıkar")
+            if not s.get("devletler") or not any(s.get(k) for k in ("savas", "rota", "buyume", "sehirler", "oklar")):
+                h.append(f"sahne {i}: çizimli 'harita' boş kalıyor — 'devletler' (renkli ülkeler) + savas/rota/buyume/"
+                         "sehirler'den en az biri olsun")
             continue
         n = sum(1 for k in HAREKETLI if s.get(k))
         noktalar = [d.get("konum") for a in ("noktalar", "toplar", "rozetler") for d in (s.get(a) or []) if d.get("konum")]
