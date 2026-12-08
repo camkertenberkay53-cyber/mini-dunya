@@ -1,0 +1,2673 @@
+{
+ "baslik": "Kayı Boyundan Cihan İmparatorluğuna: Osmanlı Devleti'nin Kuruluşu",
+ "aciklama": "15-20 dakikalık bu tarih belgeseli, Söğüt ve Bitinya kırsalında filizlenen Osmanlı Beyliği'nin kökenlerini, bağımsızlık tartışmalarını, devletleşme aşamalarını ve 1453'e kadar uzanan kuruluş sürecini mercek altına almaktadır.",
+ "sahneler": [
+  {
+   "tur": "kanca",
+   "vurgu_metni": "TAHTINI BIRAKIP KAÇTI",
+   "gorsel_istemi": "Dramatic cinematic wide shot of an abandoned Seljuk throne in Konya, dusty sunlight beaming through cracked palace arches, fallen royal banners on the stone floor, dark ominous atmosphere.",
+   "anlatim": [
+    {
+     "metin": "1299'da III. Alaeddin Keykubad'ın kaçmak zorunda kalması ile Anadolu Selçuklu Devleti yöneticisiz kaldı.",
+     "kartlar": [
+      "C1"
+     ]
+    }
+   ]
+  },
+  {
+   "tur": "harita",
+   "harita_turu": "savas",
+   "yil": 1071,
+   "kamera": {
+    "merkez": [
+     36.0,
+     39.0
+    ],
+    "genislik_km": 2000
+   },
+   "devletler": [
+    {
+     "ad": "Bizans",
+     "rakip": true,
+     "yayilma_merkezi": "İstanbul"
+    },
+    {
+     "ad": "Selçuklu",
+     "rakip": false,
+     "yayilma_merkezi": "Konya"
+    }
+   ],
+   "savas": {
+    "yer": "Malazgirt",
+    "taraflar": [
+     "Bizans",
+     "Selçuklu"
+    ],
+    "kazanan": "Selçuklu",
+    "etiket": "Malazgirt 1071"
+   },
+   "sehirler": [
+    {
+     "ad": "Malazgirt",
+     "vurgu": true,
+     "konum": [
+      42.54,
+      39.14
+     ]
+    }
+   ],
+   "anlatim": [
+    {
+     "metin": "Oysa 1071 yılındaki Malazgirt Muharebesi sonrasında Anadolu coğrafyası, batıda Bizans İmparatorluğu ile merkezî platodaki Türkiye Selçukluları arasında nispeten dengeli bölünmüştü.",
+     "kartlar": [
+      "C37"
+     ]
+    }
+   ]
+  },
+  {
+   "tur": "harita",
+   "harita_turu": "savas",
+   "yil": 1243,
+   "egim": true,
+   "kamera": {
+    "merkez": [
+     39.8,
+     39.9
+    ],
+    "genislik_km": 1400
+   },
+   "devletler": [
+    {
+     "ad": "Selçuklu",
+     "rakip": false,
+     "yayilma_merkezi": "Konya"
+    }
+   ],
+   "savas": {
+    "yer": "Köse Dağ",
+    "taraflar": [
+     "Selçuklu"
+    ],
+    "kazanan": "Selçuklu",
+    "etiket": "Köse Dağ 1243"
+   },
+   "isaretler": [
+    {
+     "ikon": "savas",
+     "yer": "Köse Dağ",
+     "etiket": "Moğol İstilası"
+    }
+   ],
+   "anlatim": [
+    {
+     "metin": "1243 Kösedağ Muharebesi ile gelen yıkıcı Moğol istilası, Selçuklu ordusunu bozguna uğratarak Anadolu'daki kurulu düzeni darmadağın etti.",
+     "kartlar": [
+      "C38"
+     ]
+    }
+   ]
+  },
+  {
+   "tur": "harita",
+   "harita_turu": "rota",
+   "yil": 1261,
+   "kamera": {
+    "merkez": [
+     33.0,
+     40.0
+    ],
+    "genislik_km": 1500
+   },
+   "kamera_son": {
+    "merkez": [
+     29.5,
+     40.5
+    ],
+    "genislik_km": 700
+   },
+   "devletler": [
+    {
+     "ad": "Bizans",
+     "rakip": true,
+     "yayilma_merkezi": "İstanbul"
+    }
+   ],
+   "rotalar": [
+    {
+     "yol": [
+      "Ahlat",
+      "Erzincan",
+      "Söğüt"
+     ],
+     "ikon": "atli",
+     "etiket": "Kayı Göç Yolu",
+     "tur": "rota"
+    }
+   ],
+   "sehirler": [
+    {
+     "ad": "Ahlat",
+     "vurgu": false,
+     "konum": [
+      42.49,
+      38.75
+     ]
+    },
+    {
+     "ad": "Erzincan",
+     "vurgu": false,
+     "konum": [
+      39.49,
+      39.75
+     ]
+    },
+    {
+     "ad": "Söğüt",
+     "vurgu": true,
+     "konum": [
+      30.01,
+      40.01
+     ]
+    }
+   ],
+   "anlatim": [
+    {
+     "metin": "Moğol saldırıları sonucu Kaya Alp'in oğlu Süleyman Şah, Horasan'dan 50.000 kişi ile Erzincan ve Ahlat yakınlarına 1224 yılında gelmiştir.",
+     "kartlar": [
+      "C8"
+     ]
+    },
+    {
+     "metin": "Palaiologos hanedanının 1261'de Konstantinopolis'i geri alması, Bizans'ın dikkatini Anadolu sınırından uzaklaştırdı.",
+     "kartlar": [
+      "C38"
+     ]
+    }
+   ]
+  },
+  {
+   "tur": "harita",
+   "harita_turu": "konum",
+   "yil": 1300,
+   "kamera": {
+    "merkez": [
+     30.2,
+     40.2
+    ],
+    "genislik_km": 500
+   },
+   "devletler": [
+    {
+     "ad": "Osmanlı",
+     "rakip": false,
+     "yayilma_merkezi": "Söğüt"
+    },
+    {
+     "ad": "Bizans",
+     "rakip": true,
+     "yayilma_merkezi": "İstanbul"
+    }
+   ],
+   "sehirler": [
+    {
+     "ad": "Söğüt",
+     "vurgu": true,
+     "konum": [
+      30.01,
+      40.01
+     ]
+    },
+    {
+     "ad": "Bilecik",
+     "vurgu": false,
+     "konum": [
+      29.98,
+      40.14
+     ]
+    }
+   ],
+   "isaretler": [
+    {
+     "ikon": "kale",
+     "yer": "Söğüt",
+     "etiket": "Kayı Uç Bölgesi"
+    }
+   ],
+   "madalyonlar": [
+    {
+     "yer": "Söğüt",
+     "gorsel_istemi": "Close up portrait of Osman Gazi gazing forward with quiet determination under a fur börk hat, campfire glow on his face.",
+     "etiket": "Söğüt, 1300"
+    }
+   ],
+   "anlatim": [
+    {
+     "metin": "1258 yılında dünyaya gelen en küçük oğul Osman, 1300 yılı civarında Bitinya'nın kuzeybatısındaki Söğüt kasabası çevresinde konargöçer aşiretlerin başına geçti.",
+     "kartlar": [
+      "C10",
+      "C47"
+     ]
+    },
+    {
+     "metin": "Avusturyalı tarihçi Paul Wittek'in 1938 yılında ortaya attığı meşhur gaza tezine göre erken dönem devleti gayrimüslimlere karşı yürütülen kutsal cihat ideolojisi üzerine şekillenmişti.",
+     "kartlar": [
+      "C4"
+     ]
+    }
+   ]
+  },
+  {
+   "tur": "harita",
+   "harita_turu": "karsilastirma",
+   "yil": 1300,
+   "kamera": {
+    "merkez": [
+     29.8,
+     40.5
+    ],
+    "genislik_km": 650
+   },
+   "devletler": [
+    {
+     "ad": "Osmanlı",
+     "rakip": false,
+     "yayilma_merkezi": "Söğüt"
+    },
+    {
+     "ad": "Bizans",
+     "rakip": true,
+     "yayilma_merkezi": "İstanbul"
+    }
+   ],
+   "sehirler": [
+    {
+     "ad": "Söğüt",
+     "vurgu": true,
+     "konum": [
+      30.01,
+      40.01
+     ]
+    },
+    {
+     "ad": "İstanbul",
+     "vurgu": true,
+     "konum": [
+      28.97,
+      41.0
+     ]
+    }
+   ],
+   "rotalar": [
+    {
+     "yol": [
+      "Söğüt",
+      "İstanbul"
+     ],
+     "ikon": "ordu",
+     "etiket": "Gaza Akınları Hattı",
+     "tur": "ok"
+    }
+   ],
+   "isaretler": [
+    {
+     "ikon": "bayrak",
+     "yer": "Söğüt",
+     "etiket": "Osmanlı Uç Beyliği"
+    }
+   ],
+   "anlatim": [
+    {
+     "metin": "Peki, 1261 yılında başkentini geri alan Bizans Doğu sınırlarını savunmayı bırakmasaydı, bugün Anadolu ve Balkan haritası nasıl görünürdü?",
+     "kartlar": [
+      "C38"
+     ]
+    }
+   ]
+  },
+  {
+   "tur": "harita",
+   "harita_turu": "rota",
+   "yil": 1284,
+   "kamera": {
+    "merkez": [
+     29.9,
+     40.0
+    ],
+    "genislik_km": 350
+   },
+   "devletler": [
+    {
+     "ad": "Bizans",
+     "rakip": true,
+     "yayilma_merkezi": "Bursa"
+    },
+    {
+     "ad": "Osmanlı",
+     "rakip": false,
+     "yayilma_merkezi": "Söğüt"
+    }
+   ],
+   "sehirler": [
+    {
+     "ad": "Söğüt",
+     "vurgu": false,
+     "konum": [
+      30.18,
+      40.02
+     ]
+    },
+    {
+     "ad": "Kulaca Hisar",
+     "vurgu": true,
+     "konum": [
+      29.62,
+      40.03
+     ]
+    }
+   ],
+   "rotalar": [
+    {
+     "yol": [
+      "Söğüt",
+      "Kulaca Hisar"
+     ],
+     "ikon": "atli",
+     "etiket": "1284 Akını",
+     "tur": "ok"
+    }
+   ],
+   "isaretler": [
+    {
+     "ikon": "kale",
+     "yer": "Kulaca Hisar",
+     "etiket": "Kulaca Hisar Fethi"
+    }
+   ],
+   "anlatim": [
+    {
+     "metin": "Babasının ölümü üzerine 1281'de aşiretin başına geçen Osman Gazi, Bizans'a karşı fetihlere girişti.",
+     "kartlar": [
+      "C11"
+     ]
+    },
+    {
+     "metin": "Bölge tekfurlarının çaresiz bakışları arasında, Bizans mülkü olan Kulaca Hisar 1284 yılında ele geçirildi.",
+     "kartlar": [
+      "C11"
+     ]
+    }
+   ]
+  },
+  {
+   "tur": "harita",
+   "harita_turu": "kusatma",
+   "yil": 1298,
+   "egim": true,
+   "kamera": {
+    "merkez": [
+     30.1,
+     39.8
+    ],
+    "genislik_km": 300
+   },
+   "devletler": [
+    {
+     "ad": "Bizans",
+     "rakip": true,
+     "yayilma_merkezi": "Bursa"
+    },
+    {
+     "ad": "Osmanlı",
+     "rakip": false,
+     "yayilma_merkezi": "Karacahisar"
+    }
+   ],
+   "sehirler": [
+    {
+     "ad": "Karacahisar",
+     "vurgu": true,
+     "konum": [
+      30.45,
+      39.75
+     ]
+    },
+    {
+     "ad": "Bilecik",
+     "vurgu": true,
+     "konum": [
+      29.98,
+      40.14
+     ]
+    }
+   ],
+   "kusatma": {
+    "yer": "Karacahisar",
+    "kusatan": "Osmanlı",
+    "sonuc": "dustu",
+    "etiket": "1288 Fethi"
+   },
+   "isaretler": [
+    {
+     "ikon": "kale",
+     "yer": "Bilecik",
+     "etiket": "1298 Bilecik"
+    }
+   ],
+   "anlatim": [
+    {
+     "metin": "Bizans sınır kaleleri art arda düşüyor; 1288 yılında Karacahisar, ardından 1298 senesinde Bilecik Türkmenlerin eline geçiyordu.",
+     "kartlar": [
+      "C12"
+     ]
+    }
+   ]
+  },
+  {
+   "tur": "zaman",
+   "yil_damgasi": 1299,
+   "kart_basligi": "Devletin Kuruluş Tartışması",
+   "olaylar": [
+    {
+     "yil": 1281,
+     "etiket": "Osman Gazi Yönetimde",
+     "ikon": "tac"
+    },
+    {
+     "yil": 1299,
+     "etiket": "Geleneksel İstiklal İddiası",
+     "ikon": "bayrak"
+    },
+    {
+     "yil": 1301,
+     "etiket": "Yenişehir Fethi",
+     "ikon": "kale"
+    },
+    {
+     "yil": 1302,
+     "etiket": "Koyunhisar (Bapheus) Zaferi",
+     "ikon": "savas"
+    }
+   ],
+   "anlatim": [
+    {
+     "metin": "1299 yılına gelindiğinde, Selçuklu Sultanı Üçüncü Alaeddin Keykubad'ın kaçmasıyla Anadolu Selçuklu Devleti yöneticisiz kaldı.",
+     "kartlar": [
+      "C1"
+     ]
+    },
+    {
+     "metin": "Aşıkpaşazade gibi Osmanlı tarihçileri Osman Gazi'nin aynı yıl bağımsızlık ilan ettiğini yazsa da bu tarih sembolik kabul edilir.",
+     "kartlar": [
+      "C2",
+      "C5",
+      "C13",
+      "C34"
+     ]
+    },
+    {
+     "metin": "Klasik tarih yazımında beyliğin başlangıcı sayılan 1299 tarihi, dönemin hiçbir somut olayıyla doğrudan uyuşmamaktadır.",
+     "kartlar": [
+      "C2",
+      "C5"
+     ]
+    }
+   ]
+  },
+  {
+   "tur": "harita",
+   "harita_turu": "konum",
+   "yil": 1301,
+   "kamera": {
+    "merkez": [
+     29.65,
+     40.3
+    ],
+    "genislik_km": 280
+   },
+   "devletler": [
+    {
+     "ad": "Bizans",
+     "rakip": true,
+     "yayilma_merkezi": "İznik"
+    },
+    {
+     "ad": "Osmanlı",
+     "rakip": false,
+     "yayilma_merkezi": "Yenişehir"
+    }
+   ],
+   "sehirler": [
+    {
+     "ad": "Yenişehir",
+     "vurgu": true,
+     "konum": [
+      29.65,
+      40.26
+     ]
+    },
+    {
+     "ad": "İznik",
+     "vurgu": true,
+     "konum": [
+      29.72,
+      40.43
+     ]
+    }
+   ],
+   "isaretler": [
+    {
+     "ikon": "kale",
+     "yer": "Yenişehir",
+     "etiket": "1301 Yenişehir Alındı"
+    }
+   ],
+   "bilgi_karti": {
+    "ust": "BİTİNYA KITLIĞI",
+    "baslik": "İZNİK KUŞATILDI",
+    "alt": "Bizans'ın kadim başkenti tecrit edildi",
+    "deger": "1301",
+    "ikon": "kale",
+    "cumle": 0
+   },
+   "anlatim": [
+    {
+     "metin": "Osman Gazi 1301'de Yenişehir'i ele geçirdi.",
+     "kartlar": [
+      "C14",
+      "C48"
+     ]
+    }
+   ]
+  },
+  {
+   "tur": "harita",
+   "harita_turu": "savas",
+   "yil": 1302,
+   "egim": true,
+   "kamera": {
+    "merkez": [
+     29.5,
+     40.65
+    ],
+    "genislik_km": 240
+   },
+   "devletler": [
+    {
+     "ad": "Bizans",
+     "rakip": true,
+     "yayilma_merkezi": "İstanbul"
+    },
+    {
+     "ad": "Osmanlı",
+     "rakip": false,
+     "yayilma_merkezi": "Yenişehir"
+    }
+   ],
+   "sehirler": [
+    {
+     "ad": "Koyunhisar",
+     "vurgu": true,
+     "konum": [
+      29.58,
+      40.7
+     ]
+    },
+    {
+     "ad": "İstanbul",
+     "vurgu": false,
+     "konum": [
+      28.97,
+      41.0
+     ]
+    }
+   ],
+   "rotalar": [
+    {
+     "yol": [
+      "İstanbul",
+      "Koyunhisar"
+     ],
+     "ikon": "ordu",
+     "etiket": "Mouzalon İlerlemesi",
+     "tur": "ok"
+    },
+    {
+     "yol": [
+      "Koyunhisar",
+      "İstanbul"
+     ],
+     "ikon": "atli",
+     "etiket": "Bizans Ricatı",
+     "tur": "rota"
+    }
+   ],
+   "savas": {
+    "yer": "Koyunhisar",
+    "taraflar": [
+     "Osmanlı",
+     "Bizans"
+    ],
+    "kazanan": "Osmanlı",
+    "etiket": "Bapheus Muharebesi 1302"
+   },
+   "isaretler": [
+    {
+     "ikon": "savas",
+     "yer": "Koyunhisar",
+     "etiket": "1302 Çarpışma"
+    }
+   ],
+   "anlatim": [
+    {
+     "metin": "1301 veya 1302 yılında Bizans ordusu ile Koyunhisar (Bapheus) Muharebesi yapıldı.",
+     "kartlar": [
+      "C2",
+      "C14",
+      "C48"
+     ]
+    },
+    {
+     "metin": "Bu muharebe, Bizans ile yapılan ilk silahlı çarpışma olarak bilinmektedir.",
+     "kartlar": [
+      "C14",
+      "C48"
+     ]
+    }
+   ]
+  },
+  {
+   "tur": "alinti",
+   "yil_damgasi": 1302,
+   "metin": "Osman'ın kazandığı Bapheus Zaferi, ona hanedan kurucusu karizmasını sağladı; bu nedenle beyliğin gerçek kuruluşu 1302'dir.",
+   "kaynak": "Prof. Dr. Halil İnalcık",
+   "anlatim": [
+    {
+     "metin": "Tarihçi Halil İnalcık, Pahimeres'in tanıklığına dayanarak beyliğin gerçek çıkış noktasının 1302 Koyunhisar Zaferi olduğunu ortaya koymuştur.",
+     "kartlar": [
+      "C2"
+     ]
+    },
+    {
+     "metin": "Bu zafer sayesinde Osman'ın etrafında toplanan savaşçı sayısı arttı.",
+     "kartlar": [
+      "C2",
+      "C48"
+     ]
+    }
+   ]
+  },
+  {
+   "tur": "dunya",
+   "kamera": {
+    "merkez": [
+     29.5,
+     40.5
+    ],
+    "genislik_km": 900
+   },
+   "ulkeler": [
+    {
+     "iso": "TR"
+    },
+    {
+     "iso": "GR"
+    }
+   ],
+   "ordular": [
+    {
+     "iso": "TR",
+     "konum": [
+      29.8,
+      40.2
+     ],
+     "hedef": [
+      28.9,
+      41.0
+     ],
+     "sayi": 10
+    }
+   ],
+   "toplar": [
+    {
+     "iso": "TR",
+     "konum": [
+      30.0,
+      39.9
+     ],
+     "ifade": "kararli",
+     "sapka": "asker"
+    },
+    {
+     "iso": "GR",
+     "konum": [
+      28.5,
+      41.1
+     ],
+     "ifade": "uzgun",
+     "sapka": "yok"
+    }
+   ],
+   "anlatim": [
+    {
+     "metin": "Peki, 1302'de Bizans imparatorluk ordusu Koyunhisar Muharebesi'ni kazansaydı, bugün dünya haritası nasıl görünürdü?",
+     "kartlar": [
+      "C2",
+      "C48"
+     ]
+    }
+   ]
+  },
+  {
+   "tur": "harita",
+   "harita_turu": "kusatma",
+   "egim": true,
+   "yil": 1326,
+   "kamera": {
+    "merkez": [
+     29.06,
+     40.18
+    ],
+    "genislik_km": 380
+   },
+   "devletler": [
+    {
+     "ad": "Osmanlı",
+     "rakip": false,
+     "yayilma_merkezi": "Bursa"
+    },
+    {
+     "ad": "Bizans",
+     "rakip": true,
+     "yayilma_merkezi": "İstanbul"
+    }
+   ],
+   "sehirler": [
+    {
+     "ad": "Bursa",
+     "vurgu": true,
+     "konum": [
+      29.06,
+      40.18
+     ]
+    },
+    {
+     "ad": "Mudanya",
+     "konum": [
+      28.88,
+      40.37
+     ]
+    }
+   ],
+   "kusatma": {
+    "yer": "Bursa",
+    "kusatan": "Osmanlı",
+    "sonuc": "dustu",
+    "etiket": "Bursa'nın Düşüşü, 1326"
+   },
+   "madalyonlar": [
+    {
+     "yer": "Bursa",
+     "gorsel_istemi": "Surrender of the Byzantine garrison of Bursa to young Orhan Gazi outside the high stone citadel, cinematic lighting.",
+     "etiket": "Bursa, 1326"
+    }
+   ],
+   "anlatim": [
+    {
+     "metin": "1321'de Mudanya ele geçirildi ve ardından Bursa Kuşatması yaşandı.",
+     "kartlar": [
+      "C15"
+     ]
+    },
+    {
+     "metin": "1326'da babasının ölümü ile beyliğin başına geçen Orhan Gazi, aynı yıl Bursa'yı fethederek başkent yaptı.",
+     "kartlar": [
+      "C15",
+      "C16",
+      "C50"
+     ]
+    },
+    {
+     "metin": "Orhan Gazi, beyliğin başına geçmeden önce Yarhisar tekfurunun kızı Holofira ile evlendi.",
+     "kartlar": [
+      "C16"
+     ]
+    }
+   ]
+  },
+  {
+   "tur": "harita",
+   "harita_turu": "savas",
+   "egim": true,
+   "yil": 1329,
+   "kamera": {
+    "merkez": [
+     29.25,
+     40.85
+    ],
+    "genislik_km": 340
+   },
+   "devletler": [
+    {
+     "ad": "Osmanlı",
+     "rakip": false,
+     "yayilma_merkezi": "Bursa"
+    },
+    {
+     "ad": "Bizans",
+     "rakip": true,
+     "yayilma_merkezi": "İstanbul"
+    }
+   ],
+   "savas": {
+    "yer": "Maltepe",
+    "taraflar": [
+     "Osmanlı",
+     "Bizans"
+    ],
+    "kazanan": "Osmanlı",
+    "etiket": "Maltepe (Pelekanon) Muharebesi, 1329"
+   },
+   "sehirler": [
+    {
+     "ad": "İznik",
+     "konum": [
+      29.72,
+      40.43
+     ]
+    },
+    {
+     "ad": "Maltepe",
+     "vurgu": true,
+     "konum": [
+      29.13,
+      40.92
+     ]
+    }
+   ],
+   "bilgi_karti": {
+    "ust": "MALTEPE (PELEKANON)",
+    "baslik": "MEYDAN SAVAŞI",
+    "alt": "Bizans imparatorluk ordusu karşı kıyıda",
+    "deger": "1329",
+    "ikon": "savas",
+    "cumle": 1
+   },
+   "anlatim": [
+    {
+     "metin": "İki taraf 1329 yılında Maltepe Muharebesi'nde karşılaştı ve savaşın kazananı kesin bir üstünlükle Osmanlılar oldu.",
+     "kartlar": [
+      "C17"
+     ]
+    }
+   ]
+  },
+  {
+   "tur": "harita",
+   "harita_turu": "rota",
+   "yil": 1337,
+   "kamera": {
+    "merkez": [
+     29.5,
+     40.6
+    ],
+    "genislik_km": 420
+   },
+   "devletler": [
+    {
+     "ad": "Osmanlı",
+     "rakip": false,
+     "yayilma_merkezi": "Bursa"
+    },
+    {
+     "ad": "Bizans",
+     "rakip": true,
+     "yayilma_merkezi": "İstanbul"
+    }
+   ],
+   "sehirler": [
+    {
+     "ad": "İznik",
+     "vurgu": true,
+     "konum": [
+      29.72,
+      40.43
+     ]
+    },
+    {
+     "ad": "İzmit",
+     "vurgu": true,
+     "konum": [
+      29.92,
+      40.76
+     ]
+    }
+   ],
+   "rotalar": [
+    {
+     "yol": [
+      "Bursa",
+      "İznik",
+      "İzmit"
+     ],
+     "ikon": "ordu",
+     "etiket": "Kocaeli Fethi",
+     "tur": "ok"
+    }
+   ],
+   "anlatim": [
+    {
+     "metin": "Maltepe hezimetiyle Kocaeli Yarımadası'nın fethi tamamlandı ve Bizans'ın Anadolu toprakları ile olan karasal bağlantısı tamamen kesildi.",
+     "kartlar": [
+      "C17"
+     ]
+    },
+    {
+     "metin": "1331'de İznik, 1337'de ise İzmit ele geçirildi.",
+     "kartlar": [
+      "C18",
+      "C50"
+     ]
+    }
+   ]
+  },
+  {
+   "tur": "kart",
+   "kart_basligi": "Devlet Teşkilatlanması ve Kurumsal Yapı",
+   "ogeler": [
+    {
+     "ikon": "defter",
+     "etiket": "Selçuklu İdari Modeli"
+    },
+    {
+     "ikon": "altin",
+     "etiket": "Kendi Adına Sikke Basımı"
+    },
+    {
+     "ikon": "top",
+     "etiket": "Kuşatma Taktikleri Uzmanlığı"
+    },
+    {
+     "ikon": "tapinak",
+     "etiket": "Farsça Bürokratik Belgeler"
+    }
+   ],
+   "anlatim": [
+    {
+     "metin": "Osmanlılar yönetimde Anadolu Selçuklularını model aldılar ve 1324 yılından itibaren Selçuklu üslubunda Farsça resmî bürokratik belgeler üretmeye başladılar.",
+     "kartlar": [
+      "C41",
+      "C51"
+     ]
+    },
+    {
+     "metin": "Aynı dönemde ordu teşkilatında İlhanlı askeri tecrübesi benimsenirken, sikke basma ve surları düşüren kuşatma taktikleri geliştirildi.",
+     "kartlar": [
+      "C41",
+      "C51"
+     ]
+    }
+   ]
+  },
+  {
+   "tur": "gorsel",
+   "gorsel_istemi": "Medieval Islamic scholars in long scholarly robes and fine turbans gathered around an open illuminated manuscript in the courtyard of a newly built stone medrese, soft sunlight.",
+   "etiket": "İznik Medresesi, 1331",
+   "anlatim": [
+    {
+     "metin": "Orhan'ın 1324 tarihli bir belgede kendisini 'Dinin Savaşçısı' olarak nitelemesi, İslam ve Fars kültürünün kimlikteki yerini gösterir.",
+     "kartlar": [
+      "C39"
+     ]
+    },
+    {
+     "metin": "Yeni fethedilen topraklarda adalet mekanizmasını kurmak amacıyla doğudan İslam uleması ve kadılar davet edildi.",
+     "kartlar": [
+      "C52"
+     ]
+    },
+    {
+     "metin": "Devletin kurumsal eğitim ihtiyacını karşılamak üzere ilk Osmanlı medresesi 1331 senesinde İznik'te kapılarını açtı.",
+     "kartlar": [
+      "C52"
+     ]
+    }
+   ]
+  },
+  {
+   "tur": "harita",
+   "harita_turu": "buyume",
+   "yil": 1337,
+   "kamera": {
+    "merkez": [
+     29.4,
+     40.4
+    ],
+    "genislik_km": 520
+   },
+   "devletler": [
+    {
+     "ad": "Osmanlı",
+     "rakip": false,
+     "yayilma_merkezi": "Bursa"
+    },
+    {
+     "ad": "Bizans",
+     "rakip": true,
+     "yayilma_merkezi": "İstanbul"
+    }
+   ],
+   "buyume": {
+    "devlet": "Osmanlı",
+    "yillar": [
+     1326,
+     1331,
+     1337
+    ]
+   },
+   "isaretler": [
+    {
+     "ikon": "kale",
+     "yer": "Bursa",
+     "etiket": "Başkent Bursa (1326)"
+    },
+    {
+     "ikon": "tapinak",
+     "yer": "İznik",
+     "etiket": "İlk Medrese (1331)"
+    },
+    {
+     "ikon": "kale",
+     "yer": "İzmit",
+     "etiket": "İzmit'in Fethi (1337)"
+    }
+   ],
+   "anlatim": [
+    {
+     "metin": "Osman Gazi devrinde henüz gelişmiş kuşatma teknikleri bulunmadığından askerî faaliyetler çoğunlukla akınlarla sınırlı kalmıştı.",
+     "kartlar": [
+      "C49"
+     ]
+    },
+    {
+     "metin": "Orhan Gazi idaresinde Bursa ve Bitinya'nın geri kalan büyük kasabaları fethedildi.",
+     "kartlar": [
+      "C50",
+      "C51"
+     ]
+    }
+   ]
+  },
+  {
+   "tur": "gorsel",
+   "gorsel_istemi": "Cinematic dramatic view from the Byzantine city walls looking across the Bosphorus Strait towards Asia, dark war banners visible on distant hills under twilight sky.",
+   "etiket": "Marmara'da Kapanan Kapılar",
+   "anlatim": [
+    {
+     "metin": "Peki, 1329'da Bizans imparatorluk ordusu Maltepe Muharebesi'ni kazanıp İznik'i kurtarsaydı, bugün Marmara çevresinde nasıl bir harita oluşurdu?",
+     "kartlar": [
+      "C17"
+     ]
+    }
+   ]
+  },
+  {
+   "tur": "harita",
+   "harita_turu": "rota",
+   "baslik": {
+    "no": "4",
+    "metin": "Rumeli'ye Geçiş ve Balkanlar'da Yayılma"
+   },
+   "yil": 1345,
+   "kamera": {
+    "merkez": [
+     27.3,
+     40.0
+    ],
+    "genislik_km": 480
+   },
+   "devletler": [
+    {
+     "ad": "Osmanlı",
+     "rakip": false,
+     "yayilma_merkezi": "Bursa"
+    },
+    {
+     "ad": "Bizans",
+     "rakip": true,
+     "yayilma_merkezi": "İstanbul"
+    }
+   ],
+   "sehirler": [
+    {
+     "ad": "Balıkesir",
+     "vurgu": true,
+     "konum": [
+      27.88,
+      39.64
+     ]
+    },
+    {
+     "ad": "Çanakkale",
+     "vurgu": true,
+     "konum": [
+      26.41,
+      40.15
+     ]
+    }
+   ],
+   "rotalar": [
+    {
+     "yol": [
+      "Bursa",
+      "Balıkesir",
+      "Çanakkale"
+     ],
+     "ikon": "atli",
+     "etiket": "Karesi İntikali",
+     "tur": "ok"
+    }
+   ],
+   "isaretler": [
+    {
+     "ikon": "sancak",
+     "yer": "Balıkesir",
+     "etiket": "Karesi İlhakı 1345"
+    }
+   ],
+   "anlatim": [
+    {
+     "metin": "1345 yılına gelindiğinde Karesioğulları Beyliği doğrudan Osmanlı topraklarına dahil edildi.",
+     "kartlar": [
+      "C19",
+      "C53"
+     ]
+    },
+    {
+     "metin": "Karesi'nin fethi, Avrupa'ya tüm potansiyel geçiş noktalarını Osmanlı idaresinin kontrolüne verdi.",
+     "kartlar": [
+      "C53"
+     ]
+    }
+   ]
+  },
+  {
+   "tur": "gorsel",
+   "gorsel_istemi": "Dimly lit council chamber in Blachernae Palace Constantinople, Byzantine ministers and generals arguing passionately around a marble table, maps unrolled, John VI Kantakouzenos standing overwhelmed with hand on his temple, dramatic shadows",
+   "etiket": "Konstantinopolis Sarayı, 1346",
+   "anlatim": [
+    {
+     "metin": "İoannis Kantakuzenos, meşru imparator Beşinci İoannis Paleologos'u tahttan devirmek adına Osmanlı hükümdarı Orhan Gazi'den yardım istemek zorunda kaldı.",
+     "kartlar": [
+      "C20",
+      "C54"
+     ]
+    },
+    {
+     "metin": "1346'da kızını Orhan Gazi ile evlendiren Kantakuzenos, 1347'de Bizans tahtına ortak imparator olarak geçti.",
+     "kartlar": [
+      "C20",
+      "C54",
+      "C55"
+     ]
+    }
+   ]
+  },
+  {
+   "tur": "harita",
+   "harita_turu": "konum",
+   "egim": true,
+   "yil": 1353,
+   "kamera": {
+    "merkez": [
+     26.75,
+     40.45
+    ],
+    "genislik_km": 360
+   },
+   "devletler": [
+    {
+     "ad": "Osmanlı",
+     "rakip": false,
+     "yayilma_merkezi": "Bursa"
+    },
+    {
+     "ad": "Bizans",
+     "rakip": true,
+     "yayilma_merkezi": "İstanbul"
+    }
+   ],
+   "sehirler": [
+    {
+     "ad": "Gelibolu",
+     "vurgu": true,
+     "konum": [
+      26.67,
+      40.41
+     ]
+    },
+    {
+     "ad": "Çimpe",
+     "vurgu": true,
+     "konum": [
+      26.78,
+      40.5
+     ]
+    }
+   ],
+   "isaretler": [
+    {
+     "ikon": "kale",
+     "yer": "Çimpe",
+     "etiket": "Çimpe Kalesi 1353"
+    }
+   ],
+   "madalyonlar": [
+    {
+     "yer": "Çimpe",
+     "gorsel_istemi": "Fortified stone battlements of Tzympe Castle overlooking the sea waters of Dardanelles, red flags flapping in wind, armed guards standing watch",
+     "etiket": "Çimpe Kalesi"
+    }
+   ],
+   "bilgi_karti": {
+    "ust": "RUMELİ'DE İLK ÜS",
+    "baslik": "ÇİMPE KALESİ",
+    "alt": "Bizans yardımlara karşılık kaleyi üs verdi",
+    "deger": "1353",
+    "ikon": "kale",
+    "cumle": 0
+   },
+   "anlatim": [
+    {
+     "metin": "Ortak imparatorluk devrinde Kantakuzenos, Osmanlı askerlerinin 1352 yılında Gelibolu Yarımadası'na akınlar düzenlemesine izin vermek zorunda kaldı.",
+     "kartlar": [
+      "C55"
+     ]
+    },
+    {
+     "metin": "Bizans'a yardımların karşılığı olarak 1353'te Çimpe Kalesi verildi.",
+     "kartlar": [
+      "C21",
+      "C55"
+     ]
+    }
+   ]
+  },
+  {
+   "tur": "gorsel",
+   "gorsel_istemi": "Young Ottoman prince Murad riding alongside his older brother Prince Süleyman on galloping horses through open grassy plains of Thrace, banner men holding spears behind, dramatic sunrise casting long shadows across European soil",
+   "etiket": "Rumeli Seferleri, 1350'ler",
+   "anlatim": [
+    {
+     "metin": "Murad Hüdevandigâr olarak da bilinen Şehzade Murad, tahta çıkmadan önce 1350'li yıllarda ağabeyi Süleyman ile Rumeli akınlarına katıldı.",
+     "kartlar": [
+      "C23"
+     ]
+    }
+   ]
+  },
+  {
+   "tur": "harita",
+   "harita_turu": "kusatma",
+   "yil": 1356,
+   "kamera": {
+    "merkez": [
+     27.8,
+     41.0
+    ],
+    "genislik_km": 420
+   },
+   "devletler": [
+    {
+     "ad": "Osmanlı",
+     "rakip": false,
+     "yayilma_merkezi": "Bursa"
+    },
+    {
+     "ad": "Bizans",
+     "rakip": true,
+     "yayilma_merkezi": "İstanbul"
+    }
+   ],
+   "sehirler": [
+    {
+     "ad": "İstanbul",
+     "vurgu": true,
+     "konum": [
+      28.97,
+      41.0
+     ]
+    },
+    {
+     "ad": "Tekirdağ",
+     "vurgu": false,
+     "konum": [
+      27.51,
+      40.97
+     ]
+    }
+   ],
+   "kusatma": {
+    "yer": "İstanbul",
+    "kusatan": "Osmanlı",
+    "sonuc": "dayandi",
+    "etiket": "Abluka Altında Başkent"
+   },
+   "anlatim": [
+    {
+     "metin": "Bizans İmparatoru Beşinci İoannis, 1356'da Trakya'daki kayıplarını tanıyan elverişsiz bir antlaşma imzalamak zorunda kaldı.",
+     "kartlar": [
+      "C56"
+     ]
+    },
+    {
+     "metin": "Konstantinopolis'in hayatta kalması surlara, Osmanlı donanmasının yokluğuna ve Murad'ın 1356 antlaşmasına uyma isteğine bağlıydı.",
+     "kartlar": [
+      "C60"
+     ]
+    }
+   ]
+  },
+  {
+   "tur": "harita",
+   "harita_turu": "savas",
+   "egim": true,
+   "yil": 1363,
+   "kamera": {
+    "merkez": [
+     26.6,
+     41.67
+    ],
+    "genislik_km": 360
+   },
+   "devletler": [
+    {
+     "ad": "Osmanlı",
+     "rakip": false,
+     "yayilma_merkezi": "Bursa"
+    },
+    {
+     "ad": "Bizans",
+     "rakip": true,
+     "yayilma_merkezi": "İstanbul"
+    }
+   ],
+   "sehirler": [
+    {
+     "ad": "Edirne",
+     "vurgu": true,
+     "konum": [
+      26.55,
+      41.67
+     ]
+    }
+   ],
+   "savas": {
+    "yer": "Edirne",
+    "taraflar": [
+     "Osmanlı",
+     "Bizans"
+    ],
+    "kazanan": "Osmanlı",
+    "etiket": "Sazlıdere Muharebesi 1363"
+   },
+   "rotalar": [
+    {
+     "yol": [
+      "Çimpe",
+      "Edirne"
+     ],
+     "ikon": "ordu",
+     "etiket": "Kuzey Seferi",
+     "tur": "ok"
+    }
+   ],
+   "isaretler": [
+    {
+     "ikon": "tac",
+     "yer": "Edirne",
+     "etiket": "Yeni Başkent Edirne 1363"
+    }
+   ],
+   "anlatim": [
+    {
+     "metin": "Orhan Gazi'nin 1362 yılında vefat etmesi üzerine tahta geçen Birinci Murad, Balkan içlerine doğru büyük taarruzunu başlattı.",
+     "kartlar": [
+      "C22",
+      "C57"
+     ]
+    },
+    {
+     "metin": "1363'te Bizans ile yapılan Sazlıdere Muharebesi sonrasında Edirne fethedildi.",
+     "kartlar": [
+      "C24",
+      "C58"
+     ]
+    },
+    {
+     "metin": "Birinci Murad fethettiği bu kentin adını Edirne olarak değiştirdi ve 1363 senesinde devletin yeni başkenti ilan etti.",
+     "kartlar": [
+      "C58",
+      "C59"
+     ]
+    }
+   ]
+  },
+  {
+   "tur": "kart",
+   "kart_basligi": "Balkan İlerlemesinin Dinamikleri",
+   "ogeler": [
+    {
+     "ikon": "kale",
+     "etiket": "Çimpe Üssü (1353)"
+    },
+    {
+     "ikon": "tac",
+     "etiket": "Başkent Edirne (1363)"
+    },
+    {
+     "ikon": "top",
+     "etiket": "Kuşatma Ustalığı"
+    },
+    {
+     "ikon": "harita",
+     "etiket": "Sırbistan Sınırları"
+    }
+   ],
+   "anlatim": [
+    {
+     "metin": "1362-1389 yılları arasında Birinci Murad döneminde Osmanlı orduları kale kuşatma tekniklerinde tamamen ustalaştı.",
+     "kartlar": [
+      "C44"
+     ]
+    },
+    {
+     "metin": "Sonraki 50 yıl boyunca Osmanlılar Balkanlar'da geniş arazileri fethederek günümüz Sırbistan topraklarına kadar ulaştılar.",
+     "kartlar": [
+      "C6"
+     ]
+    }
+   ]
+  },
+  {
+   "tur": "dunya",
+   "kamera": {
+    "merkez": [
+     25.0,
+     41.5
+    ],
+    "genislik_km": 1400
+   },
+   "ulkeler": [
+    {
+     "iso": "TR"
+    },
+    {
+     "iso": "GR"
+    },
+    {
+     "iso": "BG"
+    },
+    {
+     "iso": "RS"
+    }
+   ],
+   "toplar": [
+    {
+     "iso": "TR",
+     "konum": [
+      26.6,
+      41.5
+     ],
+     "ifade": "kararli",
+     "sapka": "asker"
+    },
+    {
+     "iso": "GR",
+     "konum": [
+      23.7,
+      38.0
+     ],
+     "ifade": "uzgun",
+     "sapka": "yok"
+    }
+   ],
+   "anlatim": [
+    {
+     "metin": "Peki, Kantakuzenos iç savaşta Osmanlı askerlerinden yardım istemeseydi, bugün Balkanlar'ın siyasi haritası nasıl şekillenirdi?",
+     "kartlar": [
+      "C20",
+      "C54",
+      "C55"
+     ]
+    }
+   ]
+  },
+  {
+   "tur": "harita",
+   "harita_turu": "savas",
+   "baslik": {
+    "no": "5",
+    "metin": "I. Murad ve Balkan Hâkimiyeti"
+   },
+   "yil": 1364,
+   "kamera": {
+    "merkez": [
+     26.0,
+     41.6
+    ],
+    "genislik_km": 600
+   },
+   "devletler": [
+    {
+     "ad": "Osmanlı",
+     "rakip": false,
+     "yayilma_merkezi": "Edirne"
+    },
+    {
+     "ad": "Sırbistan",
+     "rakip": true,
+     "yayilma_merkezi": "Belgrad"
+    }
+   ],
+   "savas": {
+    "yer": "Sırpsındığı",
+    "taraflar": [
+     "Osmanlı",
+     "Haçlı"
+    ],
+    "kazanan": "Osmanlı",
+    "etiket": "Sırpsındığı Zaferi 1364"
+   },
+   "sehirler": [
+    {
+     "ad": "Edirne",
+     "vurgu": true,
+     "konum": [
+      26.55,
+      41.67
+     ]
+    }
+   ],
+   "rotalar": [
+    {
+     "yol": [
+      "Belgrad",
+      "Sırpsındığı"
+     ],
+     "ikon": "atli",
+     "etiket": "Müttefik Haçlı Ordusu",
+     "tur": "ok"
+    }
+   ],
+   "isaretler": [
+    {
+     "ikon": "savas",
+     "yer": "Sırpsındığı",
+     "etiket": "1364 Sırpsındığı"
+    }
+   ],
+   "anlatim": [
+    {
+     "metin": "1364 yılında Osmanlı ordusu ile Haçlı birliği karşı karşıya geldi.",
+     "kartlar": [
+      "C24",
+      "C25"
+     ]
+    },
+    {
+     "metin": "Osmanlı ordusu ile Haçlı birliği arasında 1364 yılında meydana gelen Sırpsındığı Muharebesi, kesin bir Osmanlı zaferiyle neticelendi.",
+     "kartlar": [
+      "C25"
+     ]
+    }
+   ]
+  },
+  {
+   "tur": "harita",
+   "harita_turu": "savas",
+   "yil": 1371,
+   "kamera": {
+    "merkez": [
+     25.8,
+     41.5
+    ],
+    "genislik_km": 500
+   },
+   "devletler": [
+    {
+     "ad": "Osmanlı",
+     "rakip": false,
+     "yayilma_merkezi": "Edirne"
+    },
+    {
+     "ad": "Sırbistan",
+     "rakip": true,
+     "yayilma_merkezi": "Üsküp"
+    }
+   ],
+   "savas": {
+    "yer": "Çirmen",
+    "taraflar": [
+     "Osmanlı",
+     "Sırp"
+    ],
+    "kazanan": "Osmanlı",
+    "etiket": "Çirmen 1371"
+   },
+   "isaretler": [
+    {
+     "ikon": "savas",
+     "yer": "Çirmen",
+     "etiket": "Çirmen 1371"
+    }
+   ],
+   "rotalar": [
+    {
+     "yol": [
+      "Üsküp",
+      "Çirmen"
+     ],
+     "ikon": "ordu",
+     "etiket": "Sırp Karşı Taarruzu",
+     "tur": "ok"
+    }
+   ],
+   "anlatim": [
+    {
+     "metin": "Sırpsındığı hezimetinin intikamını almak isteyen Sırplar, 1371 yılında kuvvetlerini toplayarak bir kez daha Osmanlıların karşısına çıktılar.",
+     "kartlar": [
+      "C26"
+     ]
+    },
+    {
+     "metin": "1371'de Sırplarla savaşan Osmanlılar bir kez daha zafer elde ettiler.",
+     "kartlar": [
+      "C26"
+     ]
+    }
+   ]
+  },
+  {
+   "tur": "kart",
+   "kart_basligi": "PENÇİK SİSTEMİ (1376 Sonrası)",
+   "ogeler": [
+    {
+     "ikon": "asker",
+     "etiket": "Savaş Esirleri"
+    },
+    {
+     "ikon": "vergi",
+     "etiket": "Beşte Bir Hisse"
+    },
+    {
+     "ikon": "ferman",
+     "etiket": "Çandarlı Kara Halil"
+    },
+    {
+     "ikon": "sancak",
+     "etiket": "Devlet Ordusu"
+    }
+   ],
+   "anlatim": [
+    {
+     "metin": "Hızla genişleyen fetih sahalarında Çandarlı ailesinin başı Kara Halil, 1376'dan sonra Sultan Birinci Murad'ı kurumsal bir adıma sevk etti.",
+     "kartlar": [
+      "C42"
+     ]
+    },
+    {
+     "metin": "1376'dan sonra Murad I, savaşta alınan esirler üzerine pençik adı verilen beşte bir oranında vergi koymaya teşvik edildi.",
+     "kartlar": [
+      "C42"
+     ]
+    }
+   ]
+  },
+  {
+   "tur": "harita",
+   "harita_turu": "savas",
+   "yil": 1386,
+   "kamera": {
+    "merkez": [
+     21.4,
+     43.1
+    ],
+    "genislik_km": 500
+   },
+   "devletler": [
+    {
+     "ad": "Osmanlı",
+     "rakip": false,
+     "yayilma_merkezi": "Filibe"
+    },
+    {
+     "ad": "Sırbistan",
+     "rakip": true,
+     "yayilma_merkezi": "Kruşevaç"
+    }
+   ],
+   "savas": {
+    "yer": "Ploşnik",
+    "taraflar": [
+     "Osmanlı",
+     "Sırp"
+    ],
+    "kazanan": "Sırbistan",
+    "etiket": "Ploşnik Çarpışması"
+   },
+   "rotalar": [
+    {
+     "yol": [
+      "Kruşevaç",
+      "Ploşnik"
+     ],
+     "ikon": "atli",
+     "etiket": "Sırp Savunması",
+     "tur": "ok"
+    }
+   ],
+   "anlatim": [
+    {
+     "metin": "Fakat Sırp direnişi bütünüyle tükenmemişti; kaynaklara göre 1386 veya 1387 senesinde Ploşnik Muharebesi'nde Osmanlı birlikleri başarısız oldu.",
+     "kartlar": [
+      "C27",
+      "C33"
+     ]
+    }
+   ]
+  },
+  {
+   "tur": "harita",
+   "harita_turu": "savas",
+   "egim": true,
+   "yil": 1389,
+   "kamera": {
+    "merkez": [
+     21.15,
+     42.65
+    ],
+    "genislik_km": 400
+   },
+   "devletler": [
+    {
+     "ad": "Osmanlı",
+     "rakip": false,
+     "yayilma_merkezi": "Üsküp"
+    },
+    {
+     "ad": "Sırbistan",
+     "rakip": true,
+     "yayilma_merkezi": "Priştine"
+    }
+   ],
+   "savas": {
+    "yer": "Kosova Ovası",
+    "taraflar": [
+     "Osmanlı",
+     "Sırp"
+    ],
+    "kazanan": "Osmanlı",
+    "etiket": "I. Kosova Muharebesi 1389"
+   },
+   "rotalar": [
+    {
+     "yol": [
+      "Priştine",
+      "Kosova Ovası"
+     ],
+     "ikon": "ordu",
+     "etiket": "Sırp ve Müttefik Ordusu",
+     "tur": "ok"
+    },
+    {
+     "yol": [
+      "Üsküp",
+      "Kosova Ovası"
+     ],
+     "ikon": "ordu",
+     "etiket": "I. Murad Ordusu",
+     "tur": "ok"
+    }
+   ],
+   "buyuk_yazi": {
+    "yazi": "1389 KOSOVA",
+    "ust": "BALKANLARIN DÖNÜM NOKTASI",
+    "cumle": 0
+   },
+   "anlatim": [
+    {
+     "metin": "İki tarafın orduları 1389 yılında Birinci Kosova Muharebesi sahasında karşı karşıya geldiler.",
+     "kartlar": [
+      "C28"
+     ]
+    }
+   ]
+  },
+  {
+   "tur": "dunya",
+   "kamera": {
+    "merkez": [
+     21.5,
+     43.5
+    ],
+    "genislik_km": 1400
+   },
+   "ulkeler": [
+    {
+     "iso": "RS"
+    },
+    {
+     "iso": "MK"
+    },
+    {
+     "iso": "BG"
+    }
+   ],
+   "toplar": [
+    {
+     "iso": "RS",
+     "konum": [
+      20.8,
+      44.2
+     ],
+     "ifade": "uzgun",
+     "sapka": "asker"
+    }
+   ],
+   "anlatim": [
+    {
+     "metin": "Peki, 1389 yılında Kosova Muharebesi'ni Sırp ittifakı kazansaydı, bugün Güneydoğu Avrupa'nın sınırları nasıl çizilirdi?",
+     "kartlar": [
+      "C28"
+     ]
+    }
+   ]
+  },
+  {
+   "tur": "gorsel",
+   "baslik": {
+    "no": "6",
+    "metin": "Fetret Devri ve Yeniden Doğuş"
+   },
+   "karakter": "Anadolu Beyi",
+   "etiket": "Karamanoğlu Karargâhı",
+   "gorsel_istemi": "Medium shot of a proud Anatolian Turkmen bey pacing inside his tent by candlelight, grimacing as he examines a map of captured ancestral lands, deep shadows and warm ember glow.",
+   "anlatim": [
+    {
+     "metin": "Sultan Birinci Murad'ın oğlu Yıldırım Bayezid, başta Karamanoğulları olmak üzere çoğu Türkmen beyliğini ortadan kaldırmıştı.",
+     "kartlar": [
+      "C29"
+     ]
+    }
+   ]
+  },
+  {
+   "tur": "harita",
+   "harita_turu": "savas",
+   "yil": 1402,
+   "egim": true,
+   "kamera": {
+    "merkez": [
+     32.85,
+     39.93
+    ],
+    "genislik_km": 650
+   },
+   "devletler": [
+    {
+     "ad": "Osmanlı",
+     "rakip": false,
+     "yayilma_merkezi": "Bursa"
+    },
+    {
+     "ad": "Timurlu",
+     "rakip": true,
+     "yayilma_merkezi": "Semerkant"
+    }
+   ],
+   "sehirler": [
+    {
+     "ad": "Ankara",
+     "vurgu": true,
+     "konum": [
+      32.85,
+      39.93
+     ]
+    },
+    {
+     "ad": "Bursa",
+     "vurgu": false,
+     "konum": [
+      29.06,
+      40.18
+     ]
+    }
+   ],
+   "rotalar": [
+    {
+     "yol": [
+      "Bursa",
+      "Ankara"
+     ],
+     "ikon": "ordu",
+     "etiket": "Bayezid Seferi",
+     "tur": "ok"
+    }
+   ],
+   "isaretler": [
+    {
+     "ikon": "bayrak",
+     "yer": "Ankara",
+     "etiket": "Saf Değişimi 1402"
+    }
+   ],
+   "savas": {
+    "yer": "Ankara",
+    "taraflar": [
+     "Osmanlı",
+     "Timurlu"
+    ],
+    "kazanan": "Timurlu",
+    "etiket": "Ankara Savaşı 1402"
+   },
+   "buyuk_yazi": {
+    "yazi": "1402 ANKARA",
+    "ust": "ÇUBUK OVASI",
+    "cumle": 0
+   },
+   "anlatim": [
+    {
+     "metin": "Ankara Savaşı 1402 yılında gerçekleşti.",
+     "kartlar": [
+      "C30"
+     ]
+    },
+    {
+     "metin": "Ankara Savaşı (1402) sırasında askerler, Timur ordusunda bulunan eski beylerinin yanına geçtiler.",
+     "kartlar": [
+      "C30"
+     ]
+    }
+   ]
+  },
+  {
+   "tur": "gorsel",
+   "karakter": "Yıldırım Bayezid",
+   "etiket": "Esaretin Ardından",
+   "gorsel_istemi": "Dramatic wide shot of the ruined Ottoman camp after the battle of Ankara in 1402, broken banners in the dust, smoke rising over barren hills under a twilight sky.",
+   "anlatim": [
+    {
+     "metin": "1360-1403 yılları arasında yaşayan I. Bayezid, savaşın ardından vefat etti.",
+     "kartlar": [
+      "C29",
+      "C46"
+     ]
+    }
+   ]
+  },
+  {
+   "tur": "harita",
+   "harita_turu": "rota",
+   "yil": 1402,
+   "kamera": {
+    "merkez": [
+     30.5,
+     40.5
+    ],
+    "genislik_km": 950
+   },
+   "devletler": [
+    {
+     "ad": "Osmanlı",
+     "rakip": false,
+     "yayilma_merkezi": "Edirne"
+    }
+   ],
+   "sehirler": [
+    {
+     "ad": "Edirne",
+     "vurgu": true,
+     "konum": [
+      26.55,
+      41.67
+     ]
+    },
+    {
+     "ad": "Bursa",
+     "vurgu": true,
+     "konum": [
+      29.06,
+      40.18
+     ]
+    },
+    {
+     "ad": "Amasya",
+     "vurgu": true,
+     "konum": [
+      35.83,
+      40.65
+     ]
+    },
+    {
+     "ad": "Ankara",
+     "vurgu": false,
+     "konum": [
+      32.85,
+      39.93
+     ]
+    }
+   ],
+   "rotalar": [
+    {
+     "yol": [
+      "Ankara",
+      "Edirne"
+     ],
+     "ikon": "atli",
+     "etiket": "Süleyman Çelebi",
+     "tur": "ok"
+    },
+    {
+     "yol": [
+      "Ankara",
+      "Amasya"
+     ],
+     "ikon": "suvari",
+     "etiket": "Mehmed Çelebi",
+     "tur": "ok"
+    }
+   ],
+   "isaretler": [
+    {
+     "ikon": "tac",
+     "yer": "Edirne",
+     "etiket": "Süleyman Çelebi"
+    },
+    {
+     "ikon": "kale",
+     "yer": "Amasya",
+     "etiket": "Mehmed Çelebi"
+    }
+   ],
+   "anlatim": [
+    {
+     "metin": "İlk Osmanlı tarihini kaleme alan Ahmedi'nin eseri, Bayezid'in ölümünden sonra oğlu Süleyman Çelebi için yazıldı.",
+     "kartlar": [
+      "C46"
+     ]
+    },
+    {
+     "metin": "Şehzadeler arasında taht kavgası dönemi başladı.",
+     "kartlar": [
+      "C31",
+      "C46"
+     ]
+    }
+   ]
+  },
+  {
+   "tur": "kart",
+   "kart_basligi": "FETRET DEVRİ BUHRANI",
+   "ogeler": [
+    {
+     "ikon": "savas",
+     "etiket": "Şehzade Savaşları"
+    },
+    {
+     "ikon": "bayrak",
+     "etiket": "Beyliklerin Canlanışı"
+    },
+    {
+     "ikon": "tac",
+     "etiket": "Bölünmüş Meşruiyet"
+    },
+    {
+     "ikon": "kale",
+     "etiket": "Yıkılan Şehirler"
+    }
+   ],
+   "anlatim": [
+    {
+     "metin": "Fetret Devri adı verilen bu dönemde kardeşler, devleti tek başına yönetmek için amansızca savaştı.",
+     "kartlar": [
+      "C31"
+     ]
+    }
+   ]
+  },
+  {
+   "tur": "harita",
+   "harita_turu": "konum",
+   "yil": 1413,
+   "kamera": {
+    "merkez": [
+     29.0,
+     40.5
+    ],
+    "genislik_km": 800
+   },
+   "devletler": [
+    {
+     "ad": "Osmanlı",
+     "rakip": false,
+     "yayilma_merkezi": "Bursa"
+    }
+   ],
+   "sehirler": [
+    {
+     "ad": "Edirne",
+     "vurgu": true,
+     "konum": [
+      26.55,
+      41.67
+     ]
+    },
+    {
+     "ad": "Bursa",
+     "vurgu": true,
+     "konum": [
+      29.06,
+      40.18
+     ]
+    },
+    {
+     "ad": "Amasya",
+     "vurgu": false,
+     "konum": [
+      35.83,
+      40.65
+     ]
+    }
+   ],
+   "rotalar": [
+    {
+     "yol": [
+      "Amasya",
+      "Bursa",
+      "Edirne"
+     ],
+     "ikon": "ordu",
+     "etiket": "Mehmed'in Birleştirme Seferi",
+     "tur": "ok"
+    }
+   ],
+   "isaretler": [
+    {
+     "ikon": "tac",
+     "yer": "Edirne",
+     "etiket": "I. Mehmed Saltanatı 1413"
+    }
+   ],
+   "sayac": {
+    "deger": "1413",
+    "etiket": "Birlik Yılı",
+    "ikon": "tac"
+   },
+   "madalyonlar": [
+    {
+     "yer": "Edirne",
+     "gorsel_istemi": "Portrait of young Sultan Mehmed I sitting on a gilded throne wearing magnificent Ottoman robes and looking resolute.",
+     "etiket": "I. Çelebi Mehmed"
+    }
+   ],
+   "bilgi_karti": {
+    "ust": "FETRET SONU",
+    "baslik": "TEK HÜKÜMDAR",
+    "alt": "Birlik yeniden kuruldu",
+    "deger": "1413",
+    "ikon": "tac",
+    "cumle": 0
+   },
+   "anlatim": [
+    {
+     "metin": "1413'e kadar süren bu dönem, I. Çelebi Mehmed'in kardeşlerini ortadan kaldırıp birliği sağlamasıyla sona erdi.",
+     "kartlar": [
+      "C31"
+     ]
+    },
+    {
+     "metin": "Kardeşlerini ortadan kaldıran Çelebi Mehmed, 1413 senesinde Osmanlı Devleti'nin birliğini yeniden sağladı.",
+     "kartlar": [
+      "C31"
+     ]
+    },
+    {
+     "metin": "1413 ile 1421 yılları arasında padişahlık yapan sultan, dağılmış idareyi tekrar derledi.",
+     "kartlar": [
+      "C31"
+     ]
+    }
+   ]
+  },
+  {
+   "tur": "zaman",
+   "olaylar": [
+    {
+     "yil": 1402,
+     "etiket": "Ankara Savaşı",
+     "ikon": "savas"
+    },
+    {
+     "yil": 1403,
+     "etiket": "Bayezid'in Vefatı",
+     "ikon": "tac"
+    },
+    {
+     "yil": 1413,
+     "etiket": "Fetretin Sonu",
+     "ikon": "kale"
+    },
+    {
+     "yil": 1421,
+     "etiket": "II. Murad Tahtta",
+     "ikon": "sultan"
+    },
+    {
+     "yil": 1451,
+     "etiket": "II. Mehmed'in Cülusu",
+     "ikon": "tac"
+    }
+   ],
+   "anlatim": [
+    {
+     "metin": "Osmanlı İmparatorluğu'nda 1300 ile 1600 yılları arası Klasik Çağ olarak adlandırılır.",
+     "kartlar": [
+      "C3"
+     ]
+    },
+    {
+     "metin": "1421-1444 ve 1446-1451 yıllarında hüküm süren II. Murad 1451'de öldü.",
+     "kartlar": [
+      "C32"
+     ]
+    },
+    {
+     "metin": "1451 senesinde İkinci Mehmed ikinci defa tahta geçtiğinde Osmanlı, kuruluş evresini tamamlamıştı.",
+     "kartlar": [
+      "C32"
+     ]
+    }
+   ]
+  },
+  {
+   "tur": "dunya",
+   "kamera": {
+    "merkez": [
+     35.0,
+     39.0
+    ],
+    "genislik_km": 2000
+   },
+   "ulkeler": [
+    {
+     "iso": "TR"
+    }
+   ],
+   "toplar": [
+    {
+     "iso": "TR",
+     "konum": [
+      32.85,
+      39.93
+     ],
+     "ifade": "kararli",
+     "sapka": "asker"
+    }
+   ],
+   "anlatim": [
+    {
+     "metin": "1402 Ankara Savaşı'nda Türkmen beyleri saf değiştirmeseydi, bugünün Anadolu ve Balkan haritası nasıl şekillenirdi?",
+     "kartlar": [
+      "C30"
+     ]
+    }
+   ]
+  },
+  {
+   "tur": "gorsel",
+   "baslik": {
+    "no": "7",
+    "metin": "Sonuç: 1453'ün Eşiğinde Bir İmparatorluk"
+   },
+   "karakter": "Konstantin",
+   "gorsel_istemi": "Inside the dimly lit Blachernae palace room in Constantinople, Emperor Constantine XI staring at ancient parchment maps on a massive oak table, surrounded by worried Byzantine noblemen and Latin mercenaries in iron armor, torchlight, cinematic atmosphere.",
+   "etiket": "Konstantinopolis, 1453",
+   "anlatim": [
+    {
+     "metin": "1356 antlaşması kente ikmal izni vermiş ve Konstantinopolis'in efsanevi surları şimdiye dek kenti ayakta tutmuştu.",
+     "kartlar": [
+      "C56",
+      "C60"
+     ]
+    }
+   ]
+  },
+  {
+   "tur": "harita",
+   "harita_turu": "konum",
+   "yil": 1444,
+   "kamera": {
+    "merkez": [
+     26.4,
+     40.2
+    ],
+    "genislik_km": 400
+   },
+   "devletler": [
+    {
+     "ad": "Osmanlı",
+     "rakip": false,
+     "yayilma_merkezi": "Edirne"
+    },
+    {
+     "ad": "Bizans",
+     "rakip": true,
+     "yayilma_merkezi": "İstanbul"
+    }
+   ],
+   "sehirler": [
+    {
+     "ad": "Çanakkale",
+     "vurgu": true,
+     "konum": [
+      26.4,
+      40.15
+     ]
+    }
+   ],
+   "isaretler": [
+    {
+     "ikon": "top",
+     "yer": "Çanakkale",
+     "etiket": "Kıyı Bataryaları 1444"
+    }
+   ],
+   "madalyonlar": [
+    {
+     "yer": "Çanakkale",
+     "gorsel_istemi": "Early bronze Ottoman shore battery cannons firing across the narrow Dardanelles strait at passing Crusader ships, black powder smoke, maritime battle, dramatic view.",
+     "etiket": "Boğaz Kıyı Savunması"
+    }
+   ],
+   "bilgi_karti": {
+    "ust": "BOĞAZ HATTI",
+    "baslik": "TOPLAR SAHNEDE",
+    "alt": "Haçlı ablukası kıyı bataryalarıyla yarıldı",
+    "deger": "1444",
+    "ikon": "top",
+    "cumle": 1
+   },
+   "anlatim": [
+    {
+     "metin": "1444 yılında Çanakkale Boğazı'ndaki Haçlı ablukası, kıyılara yerleştirilen sahil bataryalarının ateş gücüyle aşılmıştı.",
+     "kartlar": [
+      "C45"
+     ]
+    }
+   ]
+  },
+  {
+   "tur": "zaman",
+   "yil_damgasi": 1451,
+   "olaylar": [
+    {
+     "yil": 1299,
+     "etiket": "Geleneksel Kuruluş",
+     "ikon": "tac"
+    },
+    {
+     "yil": 1444,
+     "etiket": "II. Mehmed 1. Dönem",
+     "ikon": "sultan"
+    },
+    {
+     "yil": 1446,
+     "etiket": "II. Murad'ın Dönüşü",
+     "ikon": "tac"
+    },
+    {
+     "yil": 1451,
+     "etiket": "II. Mehmed 2. Dönem",
+     "ikon": "sultan"
+    },
+    {
+     "yil": 1453,
+     "etiket": "Kostantiniyye Fethi",
+     "ikon": "kale"
+    }
+   ],
+   "anlatim": [
+    {
+     "metin": "1444 ile 1446 arasındaki ilk saltanatının ardından II. Murad tahta dönmüş, devleti 1451 yılına kadar idare etmişti.",
+     "kartlar": [
+      "C32"
+     ]
+    },
+    {
+     "metin": "Fatih Sultan Mehmet, 1451 ile 1481 yılları arasında padişahlık yaptı.",
+     "kartlar": [
+      "C32",
+      "C36"
+     ]
+    }
+   ]
+  },
+  {
+   "tur": "gorsel",
+   "karakter": "II. Mehmed",
+   "gorsel_istemi": "Young Sultan Mehmed II riding a white warhorse through the Roman Gate into conquered Constantinople, surrounded by Janissaries, looking up with solemn triumph at the majestic Hagia Sophia in the distance, warm golden sunlight penetrating dust, cinematic masterpiece.",
+   "etiket": "Kostantiniyye, 29 Mayıs 1453",
+   "anlatim": [
+    {
+     "metin": "Kostantiniyye 29 Mayıs 1453 tarihinde fethedildi.",
+     "kartlar": [
+      "C7",
+      "C36"
+     ]
+    },
+    {
+     "metin": "Kentin düşüşü, beylik kimliğinin resmen terk edildiği ve evrensel bir imparatorluğun doğduğu tarihi dönüm noktası oldu.",
+     "kartlar": [
+      "C36"
+     ]
+    }
+   ]
+  },
+  {
+   "tur": "kart",
+   "kart_basligi": "Gaza Savaşçısından Cihan Hükümdarına",
+   "ogeler": [
+    {
+     "ikon": "tac",
+     "etiket": "İmparatorluk Hâkimiyeti"
+    },
+    {
+     "ikon": "ferman",
+     "etiket": "Klasik Çağ Teşkilatı"
+    },
+    {
+     "ikon": "vergi",
+     "etiket": "Pençik Uygulaması Değişimi"
+    },
+    {
+     "ikon": "kale",
+     "etiket": "Başkent Kostantiniyye"
+    }
+   ],
+   "anlatim": [
+    {
+     "metin": "1453 yılındaki fetihten kısa bir süre sonra İkinci Mehmed, beşte bir esir vergisi olan pençik uygulamasını kaldırdı.",
+     "kartlar": [
+      "C42",
+      "C43"
+     ]
+    },
+    {
+     "metin": "Bu karar, Osmanlı hükümdarının artık basit bir sınır savaşçısı değil, bir imparatorluğun hükümdarı olduğunu gösteriyordu.",
+     "kartlar": [
+      "C43"
+     ]
+    }
+   ]
+  },
+  {
+   "tur": "harita",
+   "harita_turu": "buyume",
+   "yil": 1453,
+   "kamera": {
+    "merkez": [
+     29.0,
+     41.0
+    ],
+    "genislik_km": 1500
+   },
+   "devletler": [
+    {
+     "ad": "Osmanlı",
+     "rakip": false,
+     "yayilma_merkezi": "İstanbul"
+    }
+   ],
+   "sehirler": [
+    {
+     "ad": "İstanbul",
+     "vurgu": true,
+     "konum": [
+      28.97,
+      41.01
+     ]
+    },
+    {
+     "ad": "Bursa",
+     "vurgu": false,
+     "konum": [
+      29.06,
+      40.18
+     ]
+    },
+    {
+     "ad": "Edirne",
+     "vurgu": false,
+     "konum": [
+      26.55,
+      41.67
+     ]
+    }
+   ],
+   "buyume": {
+    "devlet": "Osmanlı",
+    "yillar": [
+     1300,
+     1362,
+     1400,
+     1453
+    ]
+   },
+   "buyuk_yazi": {
+    "yazi": "1299 - 1453",
+    "ust": "KURULUŞ DÖNEMİ TAMAMLANDI",
+    "cumle": 0
+   },
+   "anlatim": [
+    {
+     "metin": "Tarihçilere göre yaklaşık 1299 senesinde başlayan Osmanlı Beyliği dönemi, 1453'te kentin fethiyle nihayete erdi.",
+     "kartlar": [
+      "C7",
+      "C35"
+     ]
+    },
+    {
+     "metin": "Osmanlı İmparatorluğu kuruluş dönemi (1299-1453), devletin beylikten imparatorluğa dönüştüğü dönem olarak kabul edilir.",
+     "kartlar": [
+      "C7",
+      "C36"
+     ]
+    }
+   ]
+  },
+  {
+   "tur": "dunya",
+   "kamera": {
+    "merkez": [
+     28.97,
+     41.01
+    ],
+    "genislik_km": 1200
+   },
+   "ulkeler": [
+    {
+     "iso": "TR"
+    },
+    {
+     "iso": "GR"
+    }
+   ],
+   "toplar": [
+    {
+     "iso": "TR",
+     "konum": [
+      29.5,
+      40.5
+     ],
+     "ifade": "kararli",
+     "sapka": "asker"
+    },
+    {
+     "iso": "GR",
+     "konum": [
+      23.7,
+      38.0
+     ],
+     "ifade": "saskin",
+     "sapka": "yok"
+    }
+   ],
+   "anlatim": [
+    {
+     "metin": "Konstantinopolis surları aşılamasaydı ve Bizans varlığını korusaydı, günümüz Doğu Avrupa ve Türkiye haritası nasıl şekillenirdi?",
+     "kartlar": []
+    }
+   ]
+  }
+ ],
+ "bolumler": [
+  {
+   "no": 1,
+   "ad": "Giriş: Anadolu'da Çöken Denge ve Uçtaki Kıvılcım",
+   "ilk_sahne": 0
+  },
+  {
+   "no": 2,
+   "ad": "Osman Gazi ve Beyliğin Doğuşu (1299-1302 Tartışması)",
+   "ilk_sahne": 10
+  },
+  {
+   "no": 3,
+   "ad": "Orhan Gazi: Beylikten Teşkilatlı Devlete",
+   "ilk_sahne": 21
+  },
+  {
+   "no": 4,
+   "ad": "Rumeli'ye Geçiş ve Balkanlar'da Yayılma",
+   "ilk_sahne": 30
+  },
+  {
+   "no": 5,
+   "ad": "I. Murad ve Balkan Hâkimiyeti",
+   "ilk_sahne": 40
+  },
+  {
+   "no": 6,
+   "ad": "Fetret Devri ve Yeniden Doğuş",
+   "ilk_sahne": 49
+  },
+  {
+   "no": 7,
+   "ad": "Sonuç: 1453'ün Eşiğinde Bir İmparatorluk",
+   "ilk_sahne": 59
+  }
+ ],
+ "_dikey": false
+}

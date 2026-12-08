@@ -1,0 +1,407 @@
+{
+ "konu": "Osmanlı Devleti'nin kuruluşu",
+ "format": "uzun",
+ "kimlik": "u-2026-12-09-osmanli-devleti-nin-kurulusu",
+ "motor": "anlatim",
+ "notlar": [
+  "haritalar: ['savas', 'savas', 'rota', 'konum', 'rota', 'rota', 'kusatma', 'konum', 'savas', 'kusatma', 'savas', 'rota', 'buyume', 'rota', 'konum', 'kusatma', 'savas', 'savas', 'savas', 'savas', 'savas', 'savas', 'rota', 'rota', 'konum', 'buyume']",
+  "anlatım temposu 13.5 → 14.0 kr/sn (%3 hızlandırıldı)",
+  "süre 663.4 sn (hedef 840-1260)"
+ ],
+ "tarz": "karma",
+ "cesitlilik": {
+  "kanca": "karar",
+  "aci": "kaybeden",
+  "kapanis": "olmasaydi"
+ },
+ "dil": "tr",
+ "dogrulama": [
+  "düzeltildi: '1299 yılında Sultan III. Alaeddin Keykubad tahtını' → '1299'da III. Alaeddin Keykubad'ın kaçmak zorunda k' (Kart C1'de Sultan'ın kaçmasıyla 'Anadolu arkasında devasa bi)",
+  "çıkarıldı: 'Konstantinopolis saraylarında oturan Bizans yöneticileri içi' (Kartlarda Bizans yöneticilerinin çöküşü sınır boylarında baş)",
+  "çıkarıldı: 'Merkezi idaresini büsbütün yitiren Selçuklu Devleti, artık u' (Kartlarda Selçuklu Devleti'nin uç bölgelerdeki akıncı Türkme)",
+  "çıkarıldı: 'Bizanslılar doğu sınırlarını tahkim edip savunurken, Selçukl' (Kart C37 ve C38'de Selçuklu sultanlarının Anadolu içlerinde )",
+  "çıkarıldı: 'Hudut boyundaki Bizans tekfurları, Selçuklularla paylaştıkla' (Kartlarda Bizans tekfurlarının dengenin sonsuza kadar sürece)",
+  "çıkarıldı: 'Fakat Doğu'nun derinliklerinde patlak veren devasa bir kasır' (Kartlarda yer almayan edebi/spekülatif anlatım.)",
+  "çıkarıldı: 'Merkezi otoritenin çöküşüyle birlikte, Moğol tahakkümünden k' (Kartlarda Moğol tahakkümünden kaçan Türkmenlerin batı hudutl)",
+  "düzeltildi: 'Tarihî rivayetlere göre Moğol tazyiki karşısında K' → 'Moğol saldırıları sonucu Kaya Alp'in oğlu Süleyman' (Kart C8'de Süleyman Şah'ın 'kalabalık topluluklar' değil, '5)",
+  "düzeltildi: 'Öte yandan Bizans Palaiologos Hanedanı 1261 yılınd' → 'Palaiologos hanedanının 1261'de Konstantinopolis'i' (Kart C38'de Bizans'ın 'dikkatini tamamen batıya çevirip Anad)",
+  "çıkarıldı: 'Bizans'ın doğu hudutlarındaki bu savunma zaafı, yurt arayan ' (Kartlarda savunma zaafının göçebeler için Bitinya toprakları)",
+  "çıkarıldı: 'Bizans garnizonlarının ilgisizliği ve boşalan kaleler, uç bo' (Kartlarda Bizans garnizonlarının ilgisizliği ve boşalan kale)",
+  "çıkarıldı: 'Sınır boylarındaki bu yüksek gaza ülküsü, doğudan akıp gelen' (Kartlarda gaza ülküsünün doğudan akıp gelen savaşçıları hızl)",
+  "çıkarıldı: 'Bizans tekfurları ise uçtaki bu küçük Türkmen obasının, kökl' (Kartlarda Bizans tekfurlarının obanın cihan devletine dönüşe)",
+  "çıkarıldı: 'Böylece çöken Selçuklu nizamının küllerinden, Bizans'ın yanı' (Kartlarda yer almayan dramatik/yorumlayıcı iddia.)",
+  "çıkarıldı: 'Bizans İmparatoru İkinci Andronikos, Anadolu'daki Türkmen ak' (Kartlarda İkinci Andronikos'un Türkmen akınlarını durdurmak )",
+  "çıkarıldı: 'Konstantinopolis sarayının vakanüvisi Georgios Pahimeres, do' (Kartlarda Georgios Pahimeres'in doğu sınırındaki felaketi de)",
+  "çıkarıldı: 'İmparatorluk elitlerine göre huduttaki bu hareket, alışılage' (Kartlarda imparatorluk elitlerinin huduttaki hareketi basit )",
+  "düzeltildi: '1281 yılında babasının vefatıyla aşiretin başına g' → 'Babasının ölümü üzerine 1281'de aşiretin başına ge' (Kart C11 ve C49'da Bizans'ın iç kısımlarına doğru amansız hü)",
+  "çıkarıldı: 'Yerel Bizans beyleri olan tekfurlar, başkentten hiçbir yardı' (Kartlarda tekfurların başkentten yardım alamadığı için savun)",
+  "çıkarıldı: 'Tekfurlar için bu kayıplar yalnızca birer kale değil, Doğu R' (Kartlarda tekfurların bu kayıpları Doğu Roma'nın hâkimiyetin)",
+  "çıkarıldı: 'Uç boyundaki bu durdurulamaz genişleme, Bizans valileri aras' (Kartlarda Bizans valileri arasında derin korku ve panik dalg)",
+  "düzeltildi: 'Osman Gazi 1301 yılında Yenişehir'i zaptederek imp' → 'Osman Gazi 1301'de Yenişehir'i ele geçirdi.' (Kart C14'te Osman Gazi'nin 1301'de Yenişehir'i ele geçirdiği)",
+  "çıkarıldı: 'İznik halkının açlık ve abluka altında feryat etmesi üzerine' (Kartlarda İznik halkının açlık ve abluka altında feryat etti)",
+  "düzeltildi: '1302 yılında Komutan Mouzalon idaresindeki düzenli' → '1301 veya 1302 yılında Bizans ordusu ile Koyunhisa' (Kart C2, C14 ve C48'de Bizans ordusunun başında 'Komutan Mou)",
+  "düzeltildi: 'Bu çarpışma, Osmanlılar ile Bizans imparatorluk or' → 'Bu muharebe, Bizans ile yapılan ilk silahlı çarpış' (Kart C14'te 'ilk resmî meydan savaşı' değil, 'Bizans ile yap)",
+  "çıkarıldı: 'Hafif Türkmen süvarilerinin şiddetli hücumu karşısında Bizan' (Kartlarda hafif Türkmen süvarilerinin hücumuyla hatların yar)",
+  "çıkarıldı: 'Bizans komutanları için bu mağlubiyet, Doğu Roma'nın Bitinya' (Kartlarda Bizans komutanlarının Bitinya ovalarındaki askerî )",
+  "çıkarıldı: 'Konstantinopolis sarayı artık Asya kapılarının kilitlendiğin' (Kartlarda Konstantinopolis sarayının Asya kapılarının kilitl)",
+  "düzeltildi: 'Bu muazzam başarı sayesinde Osman Gazi'nin etrafın' → 'Bu zafer sayesinde Osman'ın etrafında toplanan sav' (Kart C48'de beyliğin 'gerçek bir hanedana dönüştüğü' ifadesi)",
+  "çıkarıldı: 'Koyunhisar yenilgisiyle sarsılan Bizans, Bitinya'yı gözden ç' (Kartlarda Bizans'ın Bitinya'yı gözden çıkarıp Marmara kıyıla)",
+  "çıkarıldı: 'Bursa Tekfuru kentin anahtarlarını teslim etmeye karar verdi' (Kartlarda Bursa Tekfuru'nun kentin anahtarlarını teslim etme)",
+  "düzeltildi: '1321'de Mudanya limanının düşmesiyle deniz bağlant' → '1321'de Mudanya ele geçirildi ve ardından Bursa Ku' (Kart C15'te 1321'de Mudanya'nın ele geçirildiği ve Bursa Kuş)",
+  "düzeltildi: '1326 yılında babasının ölümü üzerine beyliğin başı' → '1326'da babasının ölümü ile beyliğin başına geçen ' (Kart C16 ve C50'de Bursa'nın 'açlıkla tükenerek teslim alınd)",
+  "düzeltildi: 'Orhan Gazi daha tahta geçmeden önce Yarhisar tekfu' → 'Orhan Gazi, beyliğin başına geçmeden önce Yarhisar' (Kart C16'da 'yerel Hristiyan aristokrasiyle akrabalık bağı k)",
+  "çıkarıldı: 'Konstantinopolis sarayı için Bursa sıradan bir kale değil, A' (Kartlarda Bursa'nın Asya eyaletlerinin kalbi ve en zengin ip)",
+  "çıkarıldı: 'İmparatorluk elitleri, asırlardır ellerinde tuttukları bu ka' (Kartlarda Bizans elitlerinin tüm Bitinya'nın silinip gideceğ)",
+  "çıkarıldı: 'Kuşatma altındaki İznik'i kurtarmak isteyen Bizans idaresi, ' (Kartlarda Bizans idaresinin İznik'i kurtarmak için imparator)",
+  "düzeltildi: 'Kurtarılma ümidini tamamen yitiren İznik 1331'de, ' → '1331'de İznik, 1337'de ise İzmit ele geçirildi.' (Kart C18'de kurtarılma ümidinin tamamen yitirildiği veya İzm)",
+  "çıkarıldı: 'Artık sadece akınlar yapan göçebe bir aşiret değil, idari ay' (Kartlarda yer almayan yorum ve anlatım.)",
+  "düzeltildi: 'Orhan Gazi'nin 1324 tarihli vakfiyesinde kendisini' → 'Orhan'ın 1324 tarihli bir belgede kendisini 'Dinin' (Kart C39'da 'vakfiyesinde' değil, 'land grant' (toprak bağış)",
+  "düzeltildi: 'Fakat Orhan Gazi devrinde uygulanan planlı kuşatma' → 'Orhan Gazi idaresinde Bursa ve Bitinya'nın geri ka' (Kart C50'de 'uygulanan planlı kuşatma yöntemleri sayesinde' )",
+  "çıkarıldı: 'Bursa, İznik ve İzmit ekseninde kurulan bu sağlam bürokratik' (Kartlarda bu bürokratik düzenin Bizans'ın Anadolu'daki varlı)",
+  "çıkarıldı: 'Doğu Roma için karşı kıyıda yükselen bu teşkilatlı güç, başk' (Kartlarda Doğu Roma için karşı kıyıda yükselen gücün başkent)",
+  "çıkarıldı: 'Bizans tahtını ele geçirmek isteyen İoannis Kantakuzenos, im' (Kartlarda Kantakuzenos'un 'en ölümcül karara imza attığı' yo)",
+  "düzeltildi: 'Bu ilhak hamlesi, Avrupa kıtasına uzanan bütün geç' → 'Karesi'nin fethi, Avrupa'ya tüm potansiyel geçiş n' (Kart C53'te 'bütün geçiş noktalarını' değil, 'Avrupa'ya tüm )",
+  "çıkarıldı: 'Konstantinopolis sarayı artık karşı kıyıda sadece bir beylik' (Kartlarda Konstantinopolis sarayının boğazlara hükmeden deva)",
+  "çıkarıldı: 'Bizans taht kavgası imparatorluk kurumlarını felç etmiş, Kon' (Kartlarda Bizans taht kavgasının kurumları felç edip sarayı )",
+  "düzeltildi: '1346 yılında kızını Orhan Gazi ile evlendirerek it' → '1346'da kızını Orhan Gazi ile evlendiren Kantakuze' (Kart C20 ve C54-55'te Kantakuzenos'un 1347'de Bizans tahtına)",
+  "düzeltildi: 'Bizans iç siyasetinde sağlanan askerî yardımların ' → 'Bizans'a yardımların karşılığı olarak 1353'te Çimp' (Kart C21 ve C55'e göre Çimpe Kalesi 1353 veya 1354'te verilm)",
+  "çıkarıldı: 'İmparatorluk bürokrasisi bu kaleyi geçici bir garnizon zanne' (Kartlarda Bizans bürokrasisinin bu kaleyi geçici garnizon za)",
+  "çıkarıldı: 'Rumeli'deki bu üs, Osmanlı hanedanının yeni fetih sahası hâl' (Kartlarda kalenin Balkanlar'a açılan ana kapı olduğu yorumu )",
+  "çıkarıldı: 'Bizans köylüleri ve kasabaları, başkentin çağırdığı bu yeni ' (Kartlarda Bizans köylüleri ve kasabalarının savunmasız ve sa)",
+  "düzeltildi: 'İç savaşın galibi olan Bizans İmparatoru Beşinci İ' → 'Bizans İmparatoru Beşinci İoannis, 1356'da Trakya'' (Kart C56'da V. İoannis'in 'iç savaşın galibi olduğu' belirti)",
+  "düzeltildi: 'Konstantinopolis'in hayatta kalması ise efsanevi ş' → 'Konstantinopolis'in hayatta kalması surlara, Osman' (Kart C60'ta 'donanma eksikliğine' değil, 'bir Osmanlı donanm)",
+  "düzeltildi: '1363 yılında Bizans kuvvetleriyle yapılan Sazlıder' → '1363'te Bizans ile yapılan Sazlıdere Muharebesi so' (Kart C24 ve C58'de Hadrianopolis'in (Edirne) fethi 1362 (C58)",
+  "çıkarıldı: 'Trakya ve Balkanlar, Bizans'ın arka bahçesi olmaktan çıkıp y' (Kartlarda Trakya ve Balkanlar'ın Bizans'ın arka bahçesi olma)",
+  "çıkarıldı: 'Bizans imparatorluk elitleri tahtı kazanmak uğruna Avrupa ka' (Kartlarda Bizans elitlerinin müttefiklerinin efendilere dönü)",
+  "çıkarıldı: 'Günü kurtarmak amacıyla verilen Çimpe Kalesi kararı, Doğu Ro' (Kartlarda Doğu Roma'nın Rumeli üzerindeki egemenliğinin ebed)",
+  "çıkarıldı: 'Sırp prensi Lazar, Türk ordusunu Kosova'da karşılayıp durdur' (Kartlarda Sırp prensi Lazar'ın Türk ordusunu Kosova'da karşı)",
+  "düzeltildi: 'Trakya elden çıkınca telaşa kapılan Balkan Hristiy' → '1364 yılında Osmanlı ordusu ile Haçlı birliği karş' (Kart C25'te Balkan Hristiyanlarının telaşa kapılıp ordu topl)",
+  "çıkarıldı: 'Gece baskınına uğrayan müttefik birlikler Meriç sularında bo' (Kartlarda gece baskınına uğrayan müttefik birliklerin Meriç )",
+  "çıkarıldı: 'Balkan derebeyleri için bu yenilgi, yabancı addettikleri gaz' (Kartlarda Balkan derebeylerinin gazileri ilk şok olarak görd)",
+  "çıkarıldı: 'Savunma hatları sarsılan yerel hanedanlar, akıncıların manev' (Kartlarda yerel hanedanların akıncıların manevra hızı ve dis)",
+  "düzeltildi: '1371 yılındaki bu çarpışmada Osmanlılar bir defa d' → '1371'de Sırplarla savaşan Osmanlılar bir kez daha ' (Kart C26'da 'Sırp asilzadelerinin direncini kırdı' ifadesi y)",
+  "çıkarıldı: 'Bu ikinci yıkımla birlikte Sırp krallığının güney kanadı çök' (Kartlarda Sırp krallığının güney kanadının çöktüğü bilgisi y)",
+  "düzeltildi: 'Savaşta alınan esirlerin beşte birinin doğrudan de' → '1376'dan sonra Murad I, savaşta alınan esirler üze' (Kart C42'de pençikin Murad I tarafından uygulandığı teşvik e)",
+  "çıkarıldı: 'Kaybeden krallıkların esir düşen evlatları, bu teşkilat vası' (Kart C42'de esirlerin ordunun merkez vurucu gücüne dönüştürü)",
+  "çıkarıldı: 'Ploşnik hezimeti, Osmanlı ordusunun yenilmez olmadığını göst' (Kartlarda Ploşnik hezimetinin Balkan krallarını son ve büyük)",
+  "çıkarıldı: 'Prens Lazar, yaklaşan Osmanlı fırtınasını kendi sarayında be' (Kartlarda Prens Lazar'ın fırtınayı sarayında beklemek yerine)",
+  "çıkarıldı: 'Balkan soyluları, bağımsızlıklarını ve ata topraklarını koru' (Kartlarda Balkan soylularının son askerlerine kadar bu çağrı)",
+  "çıkarıldı: 'Gün boyu süren kanlı boğuşmanın ardından Sırp ittifakı ağır ' (Kart C28'de gün boyu süren kanlı boğuşma ve Sırp ittifakının)",
+  "çıkarıldı: 'Sultan Birinci Murad savaş alanında hayatını kaybetse de bu ' (Kart C28'de Sultan Birinci Murad'ın savaş alanında hayatını )",
+  "çıkarıldı: 'Kosova hezimetiyle Sırp soylularının direnme iradesi çöktü v' (Kartlarda Kosova ile Sırp soylularının direnme iradesinin çö)",
+  "çıkarıldı: 'Yıldırım Bayezid, doğudan gelen devasa bozkır ordusunu meyda' (Kartlarda Bayezid'in bozkır ordusunu meydanda karşılama kara)",
+  "çıkarıldı: 'Anadolu'daki kadim Türkmen hanedanları için Osmanlı yayılmas' (Kartlarda yer almayan dramatik anlatım.)",
+  "çıkarıldı: 'Yurtları Osmanlı topraklarına katılan mağlup beyler, bu aman' (Kartlarda mağlup beylerin intikam fırsatını kolladıkları ifa)",
+  "düzeltildi: 'Beklenen tarihi hesaplaşma 1402 yılında Ankara Sav' → 'Ankara Savaşı 1402 yılında gerçekleşti.' (Kart C30'da Ankara Savaşı (1402) geçer; 'Çubuk Ovası' kartla)",
+  "düzeltildi: 'Osmanlı ordusuna zorla katılmış olan Anadolu asker' → 'Ankara Savaşı (1402) sırasında askerler, Timur ord' (Kart C30'da 'Osmanlı ordusuna zorla katılmış olan Anadolu as)",
+  "çıkarıldı: 'Eski beylerine koşan Türkmen askerlerinin bu hamlesi, Osmanl' (Kartlarda bu hamlenin Osmanlı ordusunun merkezini savunmasız)",
+  "düzeltildi: '1360 ile 1403 yılları arasında yaşayan Birinci Bay' → '1360-1403 yılları arasında yaşayan I. Bayezid, sav' (Kart C29 ve C46'da Bayezid'in 'keder içinde vefat ettiği' ya)",
+  "çıkarıldı: 'Eski yurtlarına kavuşan Türkmen beyleri zafer kutlarken, Osm' (Kartlarda beylerin zafer kutladığı ve hanedanın en karanlık )",
+  "çıkarıldı: 'Kudretli hükümdarın ölümüyle geride kalan geniş coğrafyada t' (Kartlarda tahtın bütünüyle sahipsiz kaldığı ifadesi yer alma)",
+  "düzeltildi: 'İlk Osmanlı tarihini kaleme alan şair Ahmedi'nin e' → 'İlk Osmanlı tarihini kaleme alan Ahmedi'nin eseri,' (Kart C46'da Ahmedi'nin ilk Osmanlı tarihini yazdığı ve eseri)",
+  "düzeltildi: 'Amasya'ya sığınan Mehmed Çelebi ve öteki kardeşler' → 'Şehzadeler arasında taht kavgası dönemi başladı.' (Kart C31'de Mehmed Çelebi'nin Amasya'ya sığındığı bilgisi ye)",
+  "çıkarıldı: 'Devletin başkentleri ve sancakları, şehzadelerin orduları ar' (Kartlarda başkentlerin sürekli el değiştiren bir enkaza dönü)",
+  "çıkarıldı: 'Her şehzade kendini tek meşru varis ilan ederken Osmanlı ida' (Kartlarda her şehzadenin kendini tek meşru varis ilan ettiği)",
+  "çıkarıldı: 'Anadolu beyleri ise bağımsızlıklarını korumak amacıyla şehza' (Kartlarda Anadolu beylerinin şehzadeler arasındaki nifaktan )",
+  "düzeltildi: '1413 yılına kadar süren bu buhran, Birinci Çelebi ' → '1413'e kadar süren bu dönem, I. Çelebi Mehmed'in k' (Kart C31'de Mehmed'in 'Edirne'de tahtı ele geçirdiği' yazmaz)",
+  "çıkarıldı: 'Devletin kurucusu sayılan Çelebi Mehmed, kaybedilmiş Türkmen' (Kart C31'de Çelebi Mehmed'in 'devletin kurucusu sayıldığı' v)",
+  "çıkarıldı: 'Bağımsızlığını kazandığını düşünen yerel beyler için Ankara ' (Kartlarda yerel beyler için Ankara zaferinin getirdiği rahat)",
+  "çıkarıldı: 'Osmanlı hanedanı, yok oluşun eşiğinden dönerek yeniden teşki' (Kartlarda hanedanın yok oluşun eşiğinden döndüğü ifadesi yer)",
+  "düzeltildi: '1300 ile 1600 yılları arasına yayılan klasik çağ, ' → 'Osmanlı İmparatorluğu'nda 1300 ile 1600 yılları ar' (Kart C3'te 'Klasik Çağ (1300-1600)' geçer ancak 'en çetin va)",
+  "düzeltildi: '1421'de tahta oturan İkinci Murad, 1451'de ölene d' → '1421-1444 ve 1446-1451 yıllarında hüküm süren II. ' (Kart C32'de II. Murad'ın saltanat yılları (1421-1444, 1446-1)",
+  "çıkarıldı: 'Bizans İmparatoru son bir kararla teslim teklifini reddedip ' (Kartlarda Bizans İmparatoru'nun teslim teklifini reddedip su)",
+  "çıkarıldı: 'Bizans sarayında bekleyenler için yaklaşan ordu, sadece bir ' (Kartlarda Bizans sarayındakilerin orduyu varoluşsal felaket )",
+  "çıkarıldı: 'Fakat Osmanlı donanmasının eksikliğine güvenen Bizans savunm' (Kartlarda 'güvencelerin artık tamamen tükendiği' yorumu yer )",
+  "çıkarıldı: 'Bizanslı gözlemciler, Osmanlıların kale savunmasında ve top ' (Kartlarda Bizanslı gözlemcilerin Osmanlıların gücünü daha ön)",
+  "çıkarıldı: '1451'de İkinci Mehmed'in ikinci kez padişah olması, surların' (Kartlarda Bizans elçilerinde derin bir panik yarattığı bilgi)",
+  "düzeltildi: '1451 ile 1481 yılları arasında hüküm sürecek genç ' → 'Fatih Sultan Mehmet, 1451 ile 1481 yılları arasınd' (Kartlarda genç padişahın başkenti fethetmeyi tek hedef yaptı)",
+  "çıkarıldı: 'İmparatorluk muhafızları surlardan baktığında, ufku kaplayan' (Kartlarda muhafızların ufku kaplayan devasa toplarla yüzleşt)",
+  "çıkarıldı: 'Bizans'ın kadim başkenti karadan ve denizden sarılmış, Osman' (Kartlarda kentin karadan ve denizden sarıldığı gibi kuşatma )",
+  "çıkarıldı: 'Kuşatmayı yarmak için çırpınan Bizans soyluları, batıdan bek' (Kartlarda Bizans soylularının batıdan yardım gelmeyeceğini a)",
+  "düzeltildi: '29 Mayıs 1453 sabahı son hücum dalgası surları aşt' → 'Kostantiniyye 29 Mayıs 1453 tarihinde fethedildi.' (Kart C7'de Kostantiniyye'nin fethinin 29 Mayıs 1453 olduğu b)",
+  "çıkarıldı: 'Bizans tarafı için bu yıkım bir çağın sonuyken, Osmanlılar i' (Kartlarda yer almayan felsefi/tarihsel yorum.)",
+  "düzeltildi: 'Bu karar, Osmanlı padişahının artık basit bir uç g' → 'Bu karar, Osmanlı hükümdarının artık basit bir sın' (Kart C43'te 'cihan hükümdarı' değil, 'the sovereign of an em)",
+  "çıkarıldı: 'Böylece devletin idari felsefesi, fetihten sonra tamamen imp' (Kartlarda idari felsefenin imparatorluk çapında merkezi bir )",
+  "düzeltildi: 'Kabul edilen anlatıya göre 1299 ile 1453 arasındak' → 'Osmanlı İmparatorluğu kuruluş dönemi (1299-1453), ' (Kart C7 ve C36'da kuruluş döneminin 1299-1453 olduğu ve 1453)",
+  "çıkarıldı: 'Bizans'ın kaybettiği miras üzerine kurulan bu kudretli nizam' (Kartlarda 'üç kıtaya uzanacak yeni bir çağı başlattı' ifades)",
+  "19 sahne cümlesi kalmadığı için çıkarıldı"
+ ],
+ "tamamlanan_konumlar": 19,
+ "atilan_ogeler": [
+  "sahne 3 devletler: {\"ad\": \"Selçuklu\", \"rakip\": false, \"yayilma_merkezi\": \"Konya → 'Selçuklu' 1300 sınır verisinde yok",
+  "sahne 5 devletler: {\"ad\": \"Osmanlı\", \"rakip\": false, \"yayilma_merkezi\": \"Söğüt\" → 'Osmanlı' 1279 sınır verisinde yok",
+  "sahne 6 devletler: {\"ad\": \"Osmanlı\", \"rakip\": false, \"yayilma_merkezi\": \"Söğüt\" → 'Osmanlı' 1279 sınır verisinde yok",
+  "sahne 7 devletler: {\"ad\": \"Osmanlı\", \"rakip\": false, \"yayilma_merkezi\": \"Söğüt\" → 'Osmanlı' 1300 sınır verisinde yok",
+  "sahne 8 devletler: {\"ad\": \"Osmanlı\", \"rakip\": false, \"yayilma_merkezi\": \"Karaca → 'Osmanlı' 1300 sınır verisinde yok",
+  "sahne 10 devletler: {\"ad\": \"Osmanlı\", \"rakip\": false, \"yayilma_merkezi\": \"Yenişe → 'Osmanlı' 1279 sınır verisinde yok",
+  "sahne 11 devletler: {\"ad\": \"Osmanlı\", \"rakip\": false, \"yayilma_merkezi\": \"Yenişe → 'Osmanlı' 1279 sınır verisinde yok",
+  "sahne 29 devletler: {\"ad\": \"Sırbistan\", \"rakip\": true, \"yayilma_merkezi\": \"Belgr → 'Sırbistan' 1300 sınır verisinde yok",
+  "sahne 30 devletler: {\"ad\": \"Sırbistan\", \"rakip\": true, \"yayilma_merkezi\": \"Üsküp → 'Sırbistan' 1300 sınır verisinde yok",
+  "sahne 32 devletler: {\"ad\": \"Sırbistan\", \"rakip\": true, \"yayilma_merkezi\": \"Kruşe → 'Sırbistan' 1400 sınır verisinde yok",
+  "sahne 33 devletler: {\"ad\": \"Sırbistan\", \"rakip\": true, \"yayilma_merkezi\": \"Prişt → 'Sırbistan' 1400 sınır verisinde yok"
+ ],
+ "ses_modeli": "gemini-2.5-flash-preview-tts",
+ "ses_motoru": [
+  "gemini"
+ ],
+ "resim": {
+  "planli": 9,
+  "uretilen": 9
+ },
+ "duzen": {
+  "gorsel": 0.16,
+  "harita": 0.53,
+  "infografik": 0.3
+ },
+ "ses_temposu": {
+  "once": 13.54,
+  "sonra": 13.99,
+  "hedef": 14.0
+ },
+ "_tempo_orani": 1.033778410958904,
+ "sure_sn": 663.36,
+ "klip": {
+  "adet": 9,
+  "ekran_sn": 97.4,
+  "oran": 0.13
+ },
+ "sinir_kaynaklari": [
+  {
+   "devlet": "Bizans",
+   "kaynak": "Byzantine Empire",
+   "sinir_yili": 1100
+  },
+  {
+   "devlet": "Selçuklu",
+   "kaynak": "Seljuk Empire",
+   "sinir_yili": 1100
+  },
+  {
+   "devlet": "Bizans",
+   "kaynak": "Byzantine Empire",
+   "sinir_yili": 1279
+  },
+  {
+   "devlet": "Bizans",
+   "kaynak": "Byzantine Empire",
+   "sinir_yili": 1300
+  },
+  {
+   "devlet": "Bizans",
+   "kaynak": "Byzantine Empire",
+   "sinir_yili": 1300
+  },
+  {
+   "devlet": "Bizans",
+   "kaynak": "Byzantine Empire",
+   "sinir_yili": 1279
+  },
+  {
+   "devlet": "Bizans",
+   "kaynak": "Byzantine Empire",
+   "sinir_yili": 1279
+  },
+  {
+   "devlet": "Bizans",
+   "kaynak": "Byzantine Empire",
+   "sinir_yili": 1300
+  },
+  {
+   "devlet": "Bizans",
+   "kaynak": "Byzantine Empire",
+   "sinir_yili": 1300
+  },
+  {
+   "devlet": "Osmanlı",
+   "kaynak": "Ottoman Empire",
+   "sinir_yili": 1400
+  },
+  {
+   "devlet": "Bizans",
+   "kaynak": "Byzantine Empire",
+   "sinir_yili": 1300
+  },
+  {
+   "devlet": "Osmanlı",
+   "kaynak": "Ottoman Empire",
+   "sinir_yili": 1400
+  },
+  {
+   "devlet": "Bizans",
+   "kaynak": "Byzantine Empire",
+   "sinir_yili": 1300
+  },
+  {
+   "devlet": "Osmanlı",
+   "kaynak": "Ottoman Empire",
+   "sinir_yili": 1400
+  },
+  {
+   "devlet": "Bizans",
+   "kaynak": "Byzantine Empire",
+   "sinir_yili": 1300
+  },
+  {
+   "devlet": "Osmanlı",
+   "kaynak": "Ottoman Empire",
+   "sinir_yili": 1400
+  },
+  {
+   "devlet": "Bizans",
+   "kaynak": "Byzantine Empire",
+   "sinir_yili": 1300
+  },
+  {
+   "buyume": "Osmanlı",
+   "sinir_yillari": [
+    1400,
+    1400,
+    1400
+   ]
+  },
+  {
+   "devlet": "Osmanlı",
+   "kaynak": "Ottoman Empire",
+   "sinir_yili": 1400
+  },
+  {
+   "devlet": "Bizans",
+   "kaynak": "Byzantine Empire",
+   "sinir_yili": 1300
+  },
+  {
+   "devlet": "Osmanlı",
+   "kaynak": "Ottoman Empire",
+   "sinir_yili": 1400
+  },
+  {
+   "devlet": "Bizans",
+   "kaynak": "Byzantine Empire",
+   "sinir_yili": 1400
+  },
+  {
+   "devlet": "Osmanlı",
+   "kaynak": "Ottoman Empire",
+   "sinir_yili": 1400
+  },
+  {
+   "devlet": "Bizans",
+   "kaynak": "Byzantine Empire",
+   "sinir_yili": 1400
+  },
+  {
+   "devlet": "Osmanlı",
+   "kaynak": "Ottoman Empire",
+   "sinir_yili": 1400
+  },
+  {
+   "devlet": "Bizans",
+   "kaynak": "Byzantine Empire",
+   "sinir_yili": 1400
+  },
+  {
+   "devlet": "Osmanlı",
+   "kaynak": "Ottoman Empire",
+   "sinir_yili": 1400
+  },
+  {
+   "devlet": "Osmanlı",
+   "kaynak": "Ottoman Empire",
+   "sinir_yili": 1400
+  },
+  {
+   "devlet": "Osmanlı",
+   "kaynak": "Ottoman Empire",
+   "sinir_yili": 1400
+  },
+  {
+   "devlet": "Osmanlı",
+   "kaynak": "Ottoman Empire",
+   "sinir_yili": 1400
+  },
+  {
+   "devlet": "Osmanlı",
+   "kaynak": "Ottoman Empire",
+   "sinir_yili": 1400
+  },
+  {
+   "devlet": "Timurlu",
+   "kaynak": "Timurid Empire",
+   "sinir_yili": 1400
+  },
+  {
+   "devlet": "Osmanlı",
+   "kaynak": "Ottoman Empire",
+   "sinir_yili": 1400
+  },
+  {
+   "devlet": "Osmanlı",
+   "kaynak": "Ottoman Empire",
+   "sinir_yili": 1400
+  },
+  {
+   "devlet": "Osmanlı",
+   "kaynak": "Ottoman Empire",
+   "sinir_yili": 1400
+  },
+  {
+   "devlet": "Bizans",
+   "kaynak": "Byzantine Empire",
+   "sinir_yili": 1400
+  },
+  {
+   "devlet": "Osmanlı",
+   "kaynak": "Ottoman Empire",
+   "sinir_yili": 1492
+  },
+  {
+   "buyume": "Osmanlı",
+   "sinir_yillari": [
+    1400,
+    1400,
+    1492
+   ]
+  }
+ ],
+ "kalite_hatalari": [],
+ "gecti": true,
+ "mp4": {
+  "yol": "/tmp/otonom_cikti/video/u-2026-12-09-osmanli-devleti-nin-kurulusu.mp4",
+  "boyut": 395210410
+ },
+ "bolumler": [
+  {
+   "baslik": "Giriş: Anadolu'da Çöken Denge ve Uçtaki Kıvılcım",
+   "bas_sn": 0.0
+  },
+  {
+   "baslik": "Osman Gazi ve Beyliğin Doğuşu (1299-1302 Tartışması)",
+   "bas_sn": 140.0
+  },
+  {
+   "baslik": "Orhan Gazi: Beylikten Teşkilatlı Devlete",
+   "bas_sn": 295.2
+  },
+  {
+   "baslik": "Rumeli'ye Geçiş ve Balkanlar'da Yayılma",
+   "bas_sn": 432.6
+  },
+  {
+   "baslik": "I. Murad ve Balkan Hâkimiyeti",
+   "bas_sn": 546.6
+  },
+  {
+   "baslik": "Fetret Devri ve Yeniden Doğuş",
+   "bas_sn": 0.0
+  },
+  {
+   "baslik": "Sonuç: 1453'ün Eşiğinde Bir İmparatorluk",
+   "bas_sn": 0.0
+  }
+ ],
+ "sure_toplam_sn": 4801.8,
+ "maliyet": {
+  "usd": 2.6697,
+  "tl": 133.49
+ }
+}
