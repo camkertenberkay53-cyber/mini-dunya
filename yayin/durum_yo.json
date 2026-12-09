@@ -260,6 +260,13 @@
   "video": "s-2026-12-10-gundem.mp4",
   "video_id": "nmLS91P3KDI"
  },
+ "s-2026-12-10-p2-haritalar-turkiye-yi-kucuk-gosteriyor-gercek-boy": {
+  "deneme": 1,
+  "durum": "hata",
+  "guncelleme": "2026-12-09T14:53:14+00:00",
+  "kimlik": "s-2026-12-10-p2-haritalar-turkiye-yi-kucuk-gosteriyor-gercek-boy",
+  "neden": "kurgu: failure; rapor var: Gemini ön ödemeli bakiyesi bitti (HTTP 402) — AI Studio'dan bakiye yüklenmeli"
+ },
  "s-2026-12-10-turkiye-ile-yunanistan-in-askeri-gucu-karsilasti": {
   "cesitlilik": {
    "aci": "miras",
