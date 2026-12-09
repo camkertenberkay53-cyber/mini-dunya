@@ -186,11 +186,30 @@
   "video_id": "h9FuI343OZw"
  },
  "s-2026-12-10-catalhoyuk": {
+  "cesitlilik": {
+   "aci": "miras",
+   "kanca": "paradoks",
+   "kapanis": "en"
+  },
   "deneme": 1,
-  "durum": "hata",
-  "guncelleme": "2026-12-09T13:48:51+00:00",
+  "durum": "yuklendi",
+  "gercek_konu": "Çatalhöyük",
+  "gizlilik": "private",
+  "guncelleme": "2026-12-09T14:03:49+00:00",
+  "gundem": null,
+  "kanca": "Kullanım süresi 80 yıl gibi görünen kerpiç evler, 9000 yıllık bir şehir haritasını bugüne nasıl taşıdı?",
   "kimlik": "s-2026-12-10-catalhoyuk",
-  "neden": "kurgu: failure; rapor var: 'list' object has no attribute 'get'"
+  "maliyet": {
+   "tl": 35.91,
+   "usd": 0.7181
+  },
+  "neden": "kurgu: failure; rapor var: 'list' object has no attribute 'get'",
+  "publishAt": "2026-12-10T12:00:00Z",
+  "sure_sn": 58.52,
+  "tarz": "karma",
+  "url": "https://youtu.be/HV8kr6bdnlM",
+  "video": "s-2026-12-10-catalhoyuk.mp4",
+  "video_id": "HV8kr6bdnlM"
  },
  "s-2026-12-10-gobekli-tepe": {
   "cesitlilik": {
