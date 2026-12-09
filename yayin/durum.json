@@ -235,6 +235,13 @@
   "video": "s-2026-12-10-gobekli-tepe.mp4",
   "video_id": "9crWAH2XfDw"
  },
+ "s-2026-12-10-hititler": {
+  "deneme": 1,
+  "durum": "hata",
+  "guncelleme": "2026-12-09T15:03:07+00:00",
+  "kimlik": "s-2026-12-10-hititler",
+  "neden": "kurgu: failure; rapor var: Gemini ön ödemeli bakiyesi bitti (HTTP 402) — AI Studio'dan bakiye yüklenmeli"
+ },
  "s-2026-12-10-p1-hititler": {
   "deneme": 3,
   "durum": "hata",
