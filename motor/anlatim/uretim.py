@@ -29,9 +29,9 @@ import numpy as np
 import soundfile as sf
 
 KOK = Path(__file__).resolve().parents[2]
-# Faz-126: Shorts 32-48 sn — Shorts akışı izleme/kaydırma oranı ve tekrar izlemeyle dağıtılır; kısa video daha çok
-# tamamlanır ve döner (kanalın en iyi Shorts'u %101 ortalama izlenme). Eskiden 40-58 sn / 85-115 kelime.
-BICIM = {"shorts": {"w": 1080, "h": 1920, "hedef_sn": (32, 48), "kelime": (72, 100), "sahne": (6, 10), "ai_gorsel": 8},
+# Faz-127: Shorts 45-75 sn — rakip analizi (Haritalogy: 1,5 ayda 22 bin abone; Shorts'ları 56-102 sn): uzunluk
+# değil, sıkı yapı (numaralı sebepler + sürekli hareket) izlenme tutuyor. Faz-126'daki 32-48 sn geri alındı.
+BICIM = {"shorts": {"w": 1080, "h": 1920, "hedef_sn": (45, 75), "kelime": (100, 160), "sahne": (8, 14), "ai_gorsel": 10},
          "uzun": {"w": 1920, "h": 1080, "hedef_sn": (840, 1260), "kelime": (2000, 2900), "sahne": (60, 110), "ai_gorsel": 48}}
 # Faz-82: kurgu düzeni — anlatım süresinin (kelime) yarısı dönem resmi (kanca + 'gorsel'), yarısı harita; kart/zaman/
 # karşılaştırma/alıntı gibi infografikler en çok %15 (harita payından düşer). Shorts ve uzun için aynı kural.
@@ -160,6 +160,9 @@ Her sahneye isteğe bağlı "baslik": {"no": "1", "metin": "Defter"} (bölüm/a�
 
 
 KANCA_KURALLARI = """İZLEYİCİYİ TUTMA TEKNİKLERİ (zorunlu):
+- Faz-127 YAPI: konu bir "neden/nasıl" sorusuysa cevabı 2-4 NUMARALI sebep/adımla ver ("Birincisi coğrafya…",
+  "İkincisi…"); her sebebin başında ekranda büyük numaralı yazı (ör. "1. COĞRAFYA"). İzleyici kaç sebep kaldığını
+  bildiği için sonuna kadar izler. Mümkünse bir TÜRKİYE KIYASI ver (alan/nüfus/mesafe İstanbul ya da Türkiye ile).
 - Faz-122/123 AÇILIŞ: UZUN belgeselde ekrandaki ilk büyük yazı (kanca_yazi / vurgu_metni) mümkünse "TARİH · YER"
   biçiminde olsun (ör. "29 AĞUSTOS 1526 · MOHAÇ"). SHORTS'ta ilk büyük yazı kısa bir MERAK SORUSU olsun (kanalda en
   çok izlenen Shorts'ların hepsi soruyla açıldı: "Tahta kanatlarla Boğaz'ı uçarak geçebilir mi?").
@@ -302,7 +305,7 @@ def _senaryo_istemi_ham(konu: str, ara: dict, bicim: str, bolum: dict | None = N
     b = BICIM[bicim]
     kartlar = "\n".join(f"{k['id']} [{k['guven']}]: {k['iddia']}" for k in ara["kartlar"])
     if bicim == "shorts":
-        uzunluk = (f"EN ÇOK {b['kelime'][1]} kelime (video 60 saniyeyi GEÇMEMELİ); toplam {b['kelime'][0]}-{b['kelime'][1]} kelime (≈{b['hedef_sn'][0]}-{b['hedef_sn'][1]} sn), "
+        uzunluk = (f"EN ÇOK {b['kelime'][1]} kelime (video 80 saniyeyi GEÇMEMELİ); toplam {b['kelime'][0]}-{b['kelime'][1]} kelime (≈{b['hedef_sn'][0]}-{b['hedef_sn'][1]} sn), "
                    f"{b['sahne'][0]}-{b['sahne'][1]} sahne, sahne başına 1-3 kısa cümle (cümle en çok 16 kelime). "
                    "İLK cümle merak uyandıran güçlü bir kanca (soru ya da şaşırtıcı bilgi), SON cümle akılda kalan bir "
                    f"kapanış. İlk sahne 'kanca'. Sonra 2 'gorsel' sahnesi ve 4-5 'harita' (anlatımın ~%60'ı harita; her biri farklı harita_turu). "
@@ -1032,7 +1035,7 @@ def gorselleri_uret(sen: dict, konu: str, cikti: Path, en_cok: int, uretici=None
 
 # ====================================================================== ses, altyazı, kurgu
 
-SHORTS_EN_COK_SN = 59.5
+SHORTS_EN_COK_SN = 89.5   # Faz-127: Shorts 3 dk'ya kadar olabilir; hedef 45-75 sn, güvenlik sınırı 90 sn
 
 
 # Faz-88b: anlatım temposu (karakter/sn). Gemini ağır okursa hafifçe hızlandırılır (perde değişmez); belgesel
@@ -1082,7 +1085,7 @@ def kalite_kapisi(rapor: dict, sen: dict) -> list[str]:
     if kanca is not None and not kanca.get("dosya"):
         h.append("kanca resmi üretilemedi")
     if rapor.get("format") == "shorts" and (rapor.get("sure_sn") or 0) > SHORTS_EN_COK_SN + 0.5:
-        h.append(f"Shorts {rapor['sure_sn']:.0f} sn — 60 sn sınırını aşıyor (senaryo yeniden yazılacak)")
+        h.append(f"Shorts {rapor['sure_sn']:.0f} sn — {SHORTS_EN_COK_SN + 0.5:.0f} sn sınırını aşıyor (senaryo yeniden yazılacak)")
     r = rapor.get("resim") or {}
     if r.get("planli") and r.get("uretilen", 0) < 0.5 * r["planli"]:
         h.append(f"resimlerin çoğu üretilemedi ({r.get('uretilen')}/{r['planli']})")
@@ -1469,14 +1472,14 @@ def uret(konu: str, bicim: str, kimlik: str, is_kok: Path, cikti: Path, g=None, 
     rapor["notlar"] += tempo_ayarla(cs, sureler, bicim, rapor)
     cs, sahne_sure = zamanla(cs, sureler, len(sen["sahneler"]))
     toplam = sum(sahne_sure)
-    if bicim == "shorts" and toplam > SHORTS_EN_COK_SN:   # Faz-84: Shorts 60 sn'yi geçmez — en çok %12 hızlandır
+    if bicim == "shorts" and toplam > SHORTS_EN_COK_SN:   # Faz-84/127: Shorts sınırı geçmez — en çok %12 hızlandır
         oran = toplam / (SHORTS_EN_COK_SN - 1.0)
         if oran * rapor.get("_tempo_orani", 1.0) <= 1.15:   # tempo + 60 sn: toplam en çok %15
             for v in sureler.values():
                 v["sure_sn"] = hizlandir(Path(v["wav"]), oran)
             cs, sahne_sure = zamanla(cs, sureler, len(sen["sahneler"]))
             toplam = sum(sahne_sure)
-            rapor["notlar"].append(f"anlatım %{(oran - 1) * 100:.0f} hızlandırıldı (60 sn sınırı)")
+            rapor["notlar"].append(f"anlatım %{(oran - 1) * 100:.0f} hızlandırıldı (Shorts süre sınırı)")
     rapor["sure_sn"] = round(toplam, 2)
     lo, hi = b["hedef_sn"]
     if not lo * 0.8 <= toplam <= hi * 1.25:

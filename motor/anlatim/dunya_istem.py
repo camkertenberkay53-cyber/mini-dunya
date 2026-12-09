@@ -117,18 +117,17 @@ def istem(konu: str, ara: dict, bicim: str, ek: str = "", bolum: dict | None = N
     from motor.anlatim.cizim import kanal
     kartlar = "\n".join(f"{k['id']} [{k['guven']}]: {k['iddia']}" for k in ara["kartlar"])
     if bicim == "shorts":
-        uzunluk = ("Toplam 85-115 kelime (≈40-55 sn; 60 saniyeyi GEÇME), 7-11 'dunya' sahnesi, sahne başına 1-2 KISA "
-                   "cümle (cümle en çok 15 kelime). İLK cümle güçlü kanca (soru ya da şok edici bilgi). DÖNGÜ (tekrar izlenme "
-                   "kanalın en güçlü sinyali): SON cümle ilk cümlenin sorusuna bağlanan yarım bir cümle ya da cevabı "
-                   "ilk cümlede saklı bir soru olsun; video baştan başlayınca akış kesintisiz devam etsin (ör. son: "
-                   "'…ve işte bu yüzden', ilk: 'Oymyakon'da gölge bile donar.'). Kapanışta veda/abone çağrısı YOK.")
-    elif bolum:   # uzun video: bölüm bölüm yazılır (uretim._uzun_senaryo)
-        uzunluk = (f"BU BÖLÜM: {int(bolum['kelime'] * 0.85)}-{bolum['kelime']} kelime (EN ÇOK {bolum['kelime']}; video 10-12 dk "
-                   f"sürmeli, uzatma), 8-14 sahne, sahne başına 2-3 cümle (EN ÇOK 3) (cümle en "
-                   "çok 24 kelime). Bölümün ilk sahnesinde 'baslik' (bölüm adı, kısa) ve 'etiket' olsun. Anlatım bir "
-                   "belgesel anlatıcısı gibi akıcı: neden-sonuç, şaşırtıcı ayrıntı, 'peki sonra ne oldu?' merakı.\n"
-                   f"BÖLÜM {bolum['no']}/{bolum['toplam']}: {bolum['ad']} — {bolum['ozet']}\n"
-                   f"Önceki bölümler (tekrar etme): {'; '.join(taslak or []) or '-'}")
+        uzunluk = ("Toplam 100-160 kelime (≈45-75 sn; 80 saniyeyi GEÇME), 8-14 'dunya' sahnesi, sahne başına 1-2 KISA "
+                   "cümle (cümle en çok 15 kelime). Faz-127 (1,5 ayda 22 bin aboneye ulaşan rakip kanaldan dersler):\n"
+                   "  • AÇILIŞ: ilk sahnede büyük yazı kısa bir merak kancası ('BİLİYOR MUYDUN?', 'GİZLİ KOMŞU', 'ENKLAV' "
+                   "gibi 1-3 kelime) ve hedef ülke parlak bayrakla; mümkünse KONTRAST: çevresi tek düz renk (renk), hedef "
+                   "farklı — göz ilk karede hedefi bulsun. İlk cümle şaşırtıcı iddia ya da soru.\n"
+                   "  • YAPI: cevabı 2-4 NUMARALI sebep/örnekle ver; her birinin başında büyük yazı ('1. COĞRAFYA', "
+                   "'2. PAHALI İŞGAL'). Her 2-3 sn yeni bir görsel olay (zoom, ok, rozet, bayrak dolması, işaret).\n"
+                   "  • TÜRKİYE BAĞI (zorunlu, kartlardan): Türkiye/İstanbul ile kıyas (alan, nüfus, mesafe: 'nüfusu "
+                   "İstanbul'un onda biri'), Türkçedeki adı/kökeni ya da Osmanlı/Türk tarihiyle bağlantısı.\n"
+                   "  • KAPANIŞ: son sahnede büyük yazıyla izleyiciye YORUMDA cevaplayacağı, tartışma açan bir soru ('EN "
+                   "TUHAF SINIR HANGİSİ?', 'SENCE BAŞKA VAR MI?'); son cümle aynı soruyu sorar. Veda/abone çağrısı YOK.")
     else:
         uzunluk = ("Toplam 900-1300 kelime (≈7-10 dk), 30-50 'dunya' sahnesi, sahne başına 1-3 cümle; bölümler arasında "
                    "'etiket' değişsin.")
