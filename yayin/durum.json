@@ -185,6 +185,13 @@
   "video": "s-2026-12-09-yeniceri-ocagi.mp4",
   "video_id": "h9FuI343OZw"
  },
+ "s-2026-12-10-catalhoyuk": {
+  "deneme": 1,
+  "durum": "hata",
+  "guncelleme": "2026-12-09T13:48:51+00:00",
+  "kimlik": "s-2026-12-10-catalhoyuk",
+  "neden": "kurgu: failure; rapor var: 'list' object has no attribute 'get'"
+ },
  "s-2026-12-10-gobekli-tepe": {
   "cesitlilik": {
    "aci": "teknoloji",
