@@ -165,6 +165,29 @@ def seri_bul(havuz: dict, konu_ya_da_slug: str) -> dict | None:
     return None
 
 
+PARCA_ON = "@parca:"   # Faz-126: iki bölümlü Shorts — konu '@parca:<1|2>:<konu>'
+
+
+def gercek_konu(konu: str) -> str:
+    return konu.split(":", 2)[2] if str(konu).startswith(PARCA_ON) else konu
+
+
+def parca2_adayi(durum: dict, out: list, tarih, saat: str, havuz: dict | None = None) -> tuple[str, str] | None:
+    """Dün aynı saatteki iki bölümlü slot 1. bölümse (durumda ya da bu koşuda üretilen görevlerde) bugün 2. bölüm."""
+    dun = (tarih - timedelta(days=1)).isoformat()
+    on = f"s-{dun}-p1-"
+    for g in out:
+        if g["kimlik"].startswith(on) and g["yayin_tarihi_saati"].startswith(f"{dun}T{saat}"):
+            return f"{PARCA_ON}2:{gercek_konu(g['konu'])}", "p2-" + g["kimlik"][len(on):]
+    for k, v in durum.items():
+        if k.startswith(on) and v.get("durum") != "hata":
+            sl = k[len(on):]
+            g = next((x for _, x in konular(havuz or {}, "shorts") if _slug(x) == sl), None) \
+                or gercek_konu(str(v.get("konu") or sl))
+            return f"{PARCA_ON}2:{g}", "p2-" + sl
+    return None
+
+
 TUREV_ON = "@uzun:"   # Faz-122: uzun videodan türeyen Shorts — konu '@uzun:<uzun görev kimliği>:<açı no>'
 
 
@@ -257,7 +280,10 @@ def otomatik_gorevler(t: dict, durum: dict, havuz: dict, simdi: datetime) -> lis
             sa = sa if isinstance(sa, dict) else {"saat": sa}
             if sa.get("baslangic") and tarih.isoformat() < str(sa["baslangic"]):
                 continue
-            slotlar.append(("shorts", "s", sa["saat"], sa.get("tarz"), sa.get("konu_kaynagi")))
+            kay = sa.get("konu_kaynagi")
+            if sa.get("iki_parca") and tarih.isoformat() >= str(sa["iki_parca"]):
+                kay = "iki_parca"   # Faz-126: iki bölümlü hikâye (1. bölüm merakta bırakır → takip)
+            slotlar.append(("shorts", "s", sa["saat"], sa.get("tarz"), kay))
         slotlar.append(("uzun", "u", o.get("uzun_saati", "19:00"), o.get("uzun_tarz"), None))
         sayac = {}
         for mod, kisa, saat, slot_tarz, kaynak in slotlar:
@@ -277,8 +303,11 @@ def otomatik_gorevler(t: dict, durum: dict, havuz: dict, simdi: datetime) -> lis
             yd = None
             hepsi = set().union(*kullanilan.values())
             tv = turev_adayi(durum, hepsi) if kaynak == "uzun_turev" and not mevcut else None
+            p2 = parca2_adayi(durum, out, tarih, saat, havuz) if kaynak == "iki_parca" and not mevcut else None
             if kaynak == "gundem" and not mevcut:   # Faz-96: konu üretim anında gündemden seçilir (gundem.py)
                 konu, slug = GUNDEM_KONU, "gundem"
+            elif p2:   # Faz-126: dünkü 1. bölümün devamı
+                konu, slug = p2
             elif tv:   # Faz-122: uzun belgeselin bir anı Shorts olur (araştırma hazır, maliyet düşük)
                 konu, slug = tv
                 kullanilan[mod].add(slug)
@@ -289,6 +318,10 @@ def otomatik_gorevler(t: dict, durum: dict, havuz: dict, simdi: datetime) -> lis
                     i, uz = slug[1:].split("-", 1)
                     u = next((k for k in durum if k.startswith("u-") and k[13:].startswith(uz)), None)
                     konu = f"{TUREV_ON}{u}:{i}" if u else konu
+                m_ = re.match(r"p([12])-(.+)", slug)
+                if m_:   # iki bölümlü hikâye: konu havuzdan yeniden kurulur
+                    gk = next((x for _, x in konular(havuz, mod) if _slug(x) == m_.group(2)), m_.group(2))
+                    konu = f"{PARCA_ON}{m_.group(1)}:{gk}"
             else:
                 # Faz-83: bir konu Shorts'ta ya da uzunda kullanıldıysa diğerinde de tekrar edilmez (art arda aynı konu yok)
                 hepsi = set().union(*kullanilan.values())
@@ -301,11 +334,13 @@ def otomatik_gorevler(t: dict, durum: dict, havuz: dict, simdi: datetime) -> lis
                     continue
                 slug = _slug(konu)
                 kullanilan[mod].add(slug)
+                if kaynak == "iki_parca" and not yd:   # 1. bölüm: yarın aynı saatte 2. bölüm
+                    konu, slug = f"{PARCA_ON}1:{konu}", f"p1-{slug}"[:60]
             out.append({"kimlik": on + slug, "konu": konu, "mod": mod, "diller": ["tr"], "durum": "bekliyor",
                         **({"tarz": slot_tarz} if slot_tarz else {}),
                         "yayin_tarihi_saati": f"{tarih.isoformat()}T{saat}:00+03:00",
                         "gorsel_motoru": o.get("gorsel_motoru", "sinematik"), "otomatik": True,
-                        "kategori": kategori(havuz, mod, konu),
+                        "kategori": kategori(havuz, mod, gercek_konu(konu)),
                         "yildonumu": (yd[1] if yd else
                                       next((anma_metni(*v) for k_, v in yildonumleri(havuz).items()
                                             if _slug(k_) == slug), ""))})
