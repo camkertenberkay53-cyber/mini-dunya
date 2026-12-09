@@ -5,6 +5,7 @@ tr:
   takvim: yayin_takvimi.yaml
   havuz: konu_havuzu.yaml
   durum: yayin/durum.json
+  performans: yayin/kanal_performans_ozeti.json      # Faz-123: tema başarısı → günün 2. Shorts'u
   tarz: karma          # harita %60 + hareketli resim %20 + fal video %20; 18:00 Shorts slotu yalnız harita
   dil: tr
 en:
@@ -19,5 +20,6 @@ yo:
   takvim: kanallar/yo/yayin_takvimi.yaml
   havuz: kanallar/yo/konu_havuzu.yaml
   durum: yayin/durum_yo.json
+  performans: yayin/kanal_performans_ozeti_yo.json
   tarz: dunya          # resim/klip yok — maliyet: senaryo + seslendirme
   dil: tr

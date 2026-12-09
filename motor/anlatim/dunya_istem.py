@@ -118,8 +118,10 @@ def istem(konu: str, ara: dict, bicim: str, ek: str = "", bolum: dict | None = N
     kartlar = "\n".join(f"{k['id']} [{k['guven']}]: {k['iddia']}" for k in ara["kartlar"])
     if bicim == "shorts":
         uzunluk = ("Toplam 85-115 kelime (≈40-55 sn; 60 saniyeyi GEÇME), 7-11 'dunya' sahnesi, sahne başına 1-2 KISA "
-                   "cümle (cümle en çok 15 kelime). İLK cümle güçlü kanca (soru ya da şok edici bilgi). DÖNGÜ: SON cümle "
-                   "ilk cümleye geri bağlansın.")
+                   "cümle (cümle en çok 15 kelime). İLK cümle güçlü kanca (soru ya da şok edici bilgi). DÖNGÜ (tekrar izlenme "
+                   "kanalın en güçlü sinyali): SON cümle ilk cümlenin sorusuna bağlanan yarım bir cümle ya da cevabı "
+                   "ilk cümlede saklı bir soru olsun; video baştan başlayınca akış kesintisiz devam etsin (ör. son: "
+                   "'…ve işte bu yüzden', ilk: 'Oymyakon'da gölge bile donar.'). Kapanışta veda/abone çağrısı YOK.")
     elif bolum:   # uzun video: bölüm bölüm yazılır (uretim._uzun_senaryo)
         uzunluk = (f"BU BÖLÜM: {int(bolum['kelime'] * 0.85)}-{bolum['kelime']} kelime (EN ÇOK {bolum['kelime']}; video 10-12 dk "
                    f"sürmeli, uzatma), 8-14 sahne, sahne başına 2-3 cümle (EN ÇOK 3) (cümle en "

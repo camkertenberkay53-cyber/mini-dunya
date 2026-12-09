@@ -111,11 +111,13 @@ jobs:
           else
             echo "uydu-doku dalı yok — dış kaynaktan indirilecek"
           fi
-      - name: Yayın durumu (gündem konusu tekrar etmesin)
-        if: ${{ inputs.kanal == 'yo' }}
+      - name: "Yayın durumu ve performans özeti (gündem tekrarı, benzerlik denetimi, geri besleme — Faz-123)"
         run: |
           mkdir -p yayin
-          git fetch -q origin yayin-durumu 2>/dev/null && git show origin/yayin-durumu:yayin/durum_yo.json > yayin/durum_yo.json 2>/dev/null || echo '{}' > yayin/durum_yo.json
+          git fetch -q origin yayin-durumu 2>/dev/null || true
+          for f in durum.json durum_yo.json kanal_performans_ozeti.json kanal_performans_ozeti_yo.json; do
+            git show "origin/yayin-durumu:yayin/$f" > "yayin/$f" 2>/dev/null || echo '{}' > "yayin/$f"
+          done
       - name: "Uzun belgesel türevleri (Faz-122: türev Shorts araştırmayı yeniden kullanır)"
         if: ${{ startsWith(inputs.konu, '@uzun:') }}
         run: |
@@ -135,6 +137,7 @@ jobs:
           FAL_KEY: ${{ secrets.FAL_KEY || secrets.FALL_SECRET_AI }}   # Faz-84: varsa klipler fal Hailuo ile (ucuz); yoksa Gemini Omni
           KLIP_KALITE: ${{ vars.KLIP_KALITE || '' }}
           ANMA: ${{ inputs.yildonumu || '' }}       # 'iyi' → tüm klipler yüksek kalite
+          KANAL_PERFORMANS_OZETI: ${{ inputs.kanal == 'yo' && 'yayin/kanal_performans_ozeti_yo.json' || 'yayin/kanal_performans_ozeti.json' }}
           OPENALEX_API_KEY: ${{ secrets.OPENALEX_API_KEY }}
           KONU: ${{ inputs.konu || 'Yavuz Sultan Selim''in Mısır Seferi' }}
         run: |

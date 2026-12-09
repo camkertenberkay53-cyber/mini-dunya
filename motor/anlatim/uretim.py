@@ -158,8 +158,9 @@ Her sahneye isteğe bağlı "baslik": {"no": "1", "metin": "Defter"} (bölüm/a�
 
 
 KANCA_KURALLARI = """İZLEYİCİYİ TUTMA TEKNİKLERİ (zorunlu):
-- Faz-122 AÇILIŞ: ekrandaki ilk büyük yazı (kanca_yazi / vurgu_metni) mümkünse "TARİH · YER" biçiminde olsun
-  (ör. "29 AĞUSTOS 1526 · MOHAÇ", "1071 · MALAZGİRT") — izleyici ilk saniyede nerede ve ne zamanda olduğunu bilir.
+- Faz-122/123 AÇILIŞ: UZUN belgeselde ekrandaki ilk büyük yazı (kanca_yazi / vurgu_metni) mümkünse "TARİH · YER"
+  biçiminde olsun (ör. "29 AĞUSTOS 1526 · MOHAÇ"). SHORTS'ta ilk büyük yazı kısa bir MERAK SORUSU olsun (kanalda en
+  çok izlenen Shorts'ların hepsi soruyla açıldı: "Tahta kanatlarla Boğaz'ı uçarak geçebilir mi?").
 - İlk 2 saniye: "kanca" sahnesi. Kanca cümlesi ya belirli bir ANIN sahnesi (tarih + yer + kişi), ya şaşırtıcı bir sonuç ("Bir yıl içinde 250 yıllık bir devlet yok oldu"),
   ya bir çelişki ("Sayıca az olan ordu, üç kat büyüğünü nasıl yendi?"), ya da doğrudan bir soru olmalı. Selamlama,
   "bu videoda" gibi girişler YASAK.
@@ -228,9 +229,19 @@ KAPANIS_SORULARI = [
 ]
 
 
+def kanca_havuzu(bicim: str) -> list[tuple[str, str]]:
+    """Faz-123 (kanal verisi): Shorts'ta en çok izlenen üç kancanın üçü de SORU — Shorts'ta sahneyle açılış yok, soru
+    iki kat ağırlıklı; sahneyle (soğuk) açılış uzun belgesellerde."""
+    if bicim == "shorts":
+        soru = [k for k in KANCA_TARZLARI if k[0] == "soru"]
+        return [k for k in KANCA_TARZLARI if k[0] != "sahne"] + soru
+    return list(KANCA_TARZLARI)
+
+
 def cesitlilik(konu: str, bicim: str) -> dict:
     h = int(hashlib.sha256(f"{konu}|{bicim}".encode()).hexdigest(), 16)
-    k, a, q = (KANCA_TARZLARI[h % len(KANCA_TARZLARI)], ANLATI_ACILARI[(h // 8) % len(ANLATI_ACILARI)],
+    kh = kanca_havuzu(bicim)
+    k, a, q = (kh[h % len(kh)], ANLATI_ACILARI[(h // 8) % len(ANLATI_ACILARI)],
                KAPANIS_SORULARI[(h // 64) % len(KAPANIS_SORULARI)])
     return {"kanca": k[0], "aci": a[0], "kapanis": q[0], "_metin": (k[1], a[1], q[1])}
 
@@ -557,7 +568,8 @@ def bolum_kurali(bolum: dict | None) -> str:
 
 
 def _sahneli_senaryo(g, konu, ara, bicim, bolum=None, ozetler=None) -> dict:
-    istem = senaryo_istemi(konu, ara, bicim, bolum, ozetler) + anma_ek(bolum) + bolum_kurali(bolum) + _TUREV_ODAK
+    istem = (senaryo_istemi(konu, ara, bicim, bolum, ozetler) + anma_ek(bolum) + bolum_kurali(bolum) + _TUREV_ODAK
+             + geri_besleme_ek(bicim, bolum) + _BENZERLIK_EK)
     sen = _gemini_json(g, istem, "anlatim_senaryo", {"bolum": (bolum or {}).get("no")})
     if isinstance(sen, list):   # Faz-115c: üst düzey JSON dizi gelirse sarılır
         sen = {"sahneler": sen}
@@ -708,6 +720,51 @@ def harita_yalniz_duzelt(sen: dict) -> list[str]:
         sahneler[i] = yedek
         notlar.append(f"sahne {i + 1}: '{s.get('tur')}' → harita (yalnız harita formatı)")
     return notlar
+
+
+_BENZERLIK_EK = ""   # Faz-123: kanca son videolara çok benzediyse yeniden yazımda eklenen uyarı
+
+
+def geri_besleme_ek(bicim: str, bolum: dict | None = None) -> str:
+    """Faz-123: kanalın performans özetinden en iyi kancalar (kalıp örneği) — Shorts'ta ve uzunun giriş bölümünde."""
+    if bolum and str(bolum.get("no")) != "1":
+        return ""
+    try:
+        from motor.studyo import analitik_geri_besleme as ag
+        return ag.istem_kurali()
+    except Exception:   # noqa: BLE001
+        return ""
+
+
+def _normal(m: str) -> str:
+    tr = str.maketrans("çğıöşüâîûÇĞİÖŞÜÂÎÛ", "cgiosuaiucgiosuaiu")
+    return " ".join(re.sub(r"[^a-z0-9 ]+", " ", str(m).translate(tr).lower()).split())
+
+
+def benzerlik(sen: dict, durum_yolu: Path | None = None, son: int = 40) -> tuple[float, str]:
+    """Faz-123: 'özgün olmayan / tekrarlayan içerik' sigortası — yeni videonun kancası (ilk cümle) son videoların
+    kancalarına ne kadar benziyor? Dönüş: (en yüksek oran 0..1, en benzer kanca)."""
+    import difflib
+    yol = Path(durum_yolu or os.environ.get("YAYIN_DURUM") or "yayin/durum.json")
+    try:
+        durum = json.loads(yol.read_text()) if yol.exists() else {}
+    except (OSError, ValueError):
+        return 0.0, ""
+    ilk = next((c.get("metin") for s_ in sen.get("sahneler") or [] for c in s_.get("anlatim") or []), "") or ""
+    yeni = _normal(ilk)
+    if not yeni:
+        return 0.0, ""
+    eski = [v.get("kanca") for k, v in sorted(durum.items(), key=lambda kv: str(kv[1].get("guncelleme") or kv[0]))
+            if v.get("kanca")][-son:]
+    en, hangi = 0.0, ""
+    for e in eski:
+        o = difflib.SequenceMatcher(None, yeni, _normal(e)).ratio()
+        if o > en:
+            en, hangi = o, e
+    return round(en, 2), hangi
+
+
+BENZERLIK_ESIGI = 0.72
 
 
 _TUREV_ODAK = ""   # Faz-122: türev Shorts'ta senaryo istemine eklenen odak (uret başında sıfırlanır)
@@ -1271,8 +1328,9 @@ def uret(konu: str, bicim: str, kimlik: str, is_kok: Path, cikti: Path, g=None, 
             gb.write_text(json.dumps(gundem_bilgi, ensure_ascii=False))
         konu = gundem_bilgi["konu"]
         log(f"gündem konusu: {konu} ({gundem_bilgi.get('gundem') or gundem_bilgi.get('neden')})")
-    global _TUREV_ODAK
+    global _TUREV_ODAK, _BENZERLIK_EK
     _TUREV_ODAK = ""
+    _BENZERLIK_EK = ""
     turev = None
     if konu.strip().startswith("@uzun:"):   # Faz-122: uzun belgeselden türeyen Shorts — araştırma yeniden kullanılır
         turev = turev_yukle(konu.strip())
@@ -1315,6 +1373,15 @@ def uret(konu: str, bicim: str, kimlik: str, is_kok: Path, cikti: Path, g=None, 
                 raise AnlatimHatasi("anahtar", "GEMINI_API_KEY yok")
             g = ou.gemini(anahtar, 900.0 if bicim == "shorts" else 3000.0)   # uzun: 8+ bölüm çağrısı
         sen = senaryo_uret(g, konu, ara, bicim)
+        oran, eski = benzerlik(sen)
+        if bicim == "shorts" and oran >= BENZERLIK_ESIGI:   # Faz-123: kanalda tekrar eden kanca — bir kez yeniden yaz
+            log(f"kanca son videolardan birine çok benziyor (%{oran * 100:.0f}: '{eski[:60]}') → yeniden yazım")
+            _BENZERLIK_EK = (f"\n\nÖZGÜNLÜK: kanaldaki şu kancaya çok benzeyen bir açılış YAZMA: “{eski}”. Farklı bir "
+                             "açılış kalıbı, farklı kelimeler ve farklı bir merak noktası seç.")
+            sen = senaryo_uret(g, konu, ara, bicim)
+            _BENZERLIK_EK = ""
+            oran, eski = benzerlik(sen)
+        rapor["kanca_benzerligi"] = {"oran": oran, "en_benzer": eski[:120]}
         rapor["dogrulama"] = dogrula(g, sen, ara)   # Faz-97: her cümle kartlarla karşılaştırılır (hatalı bilgi yok)
         sen["_dikey"] = h > w
         (is_ / "anlatim_senaryo.json").write_text(json.dumps(sen, ensure_ascii=False, indent=1))

@@ -106,11 +106,14 @@ def konular(havuz: dict, mod: str) -> list[tuple[str | None, str]]:
     return [(None, x) for x in v]
 
 
-def aday_sirasi(havuz: dict, mod: str, tarih, kullanilan: set | None = None) -> list[tuple[str | None, str]]:
+def aday_sirasi(havuz: dict, mod: str, tarih, kullanilan: set | None = None,
+                en_iyi: bool = False) -> list[tuple[str | None, str]]:
     """O günün teması önce (haftalik_tema), sonra diğer temalar sırayla (tema boşalırsa yayın aksamaz).
     Faz-122: uzun videolarda SERİLER önce — başlanmış serinin sıradaki bölümü, sonra sıradaki seri (izleyici seriyi
     sırayla izler, oynatma listesi dolar)."""
     tema = ((havuz.get("haftalik_tema") or {}).get(mod) or {}).get(tarih.isoweekday())
+    if en_iyi and mod == "shorts":   # Faz-123: günün ikinci Shorts'u en çok izlenen temadan (veri varsa)
+        tema = en_iyi_tema(havuz, tarih) or tema
     hepsi = konular(havuz, mod)
     sira = [c for c in hepsi if c[0] == tema] + [c for c in hepsi if c[0] != tema]
     if mod != "uzun" or not havuz.get("seriler"):
@@ -125,6 +128,26 @@ def aday_sirasi(havuz: dict, mod: str, tarih, kullanilan: set | None = None) -> 
             if c and c not in once:
                 once.append(c)
     return once + [c for c in sira if c not in once]
+
+
+def en_iyi_tema(havuz: dict, tarih) -> str | None:
+    """Faz-123: performans özetine göre (havuz['_tema_puan']: {tema: ort_izlenme}) en iyi iki Shorts temasından biri
+    (gün sırasına göre dönüşümlü — tek temaya kilitlenip tekdüzeleşmesin). Günün kendi teması zaten öyleyse None."""
+    puan = havuz.get("_tema_puan") or {}
+    gecerli = {k for k, _ in konular(havuz, "shorts")}
+    iyi = sorted((t for t in puan if t in gecerli), key=lambda t: -puan[t])[:2]
+    if not iyi:
+        return None
+    return iyi[tarih.toordinal() % len(iyi)]
+
+
+def performans_oku(yol: Path | None) -> dict:
+    """kanal_performans_ozeti(.json) → {tema: ort_izlenme}; yoksa {}."""
+    try:
+        o = json.loads(Path(yol).read_text()) if yol and Path(yol).exists() else {}
+    except (OSError, ValueError):
+        return {}
+    return {t: float(v.get("ort_izlenme") or 0) for t, v in (o.get("temalar") or {}).items()}
 
 
 def seriler(havuz: dict) -> list[tuple[str, list[str]]]:
@@ -272,7 +295,7 @@ def otomatik_gorevler(t: dict, durum: dict, havuz: dict, simdi: datetime) -> lis
                 # Faz-85: o gün (uzunda ±3 gün) yıldönümü olan konu önce; yıldönümlü konular başka günde seçilmez
                 yd = yildonumu_adayi(havuz, mod, tarih, hepsi, 3 if mod == "uzun" else 0)
                 ayrilan = {_slug(x) for x in yildonumleri(havuz)}
-                konu = yd[0] if yd else next((x for _, x in aday_sirasi(havuz, mod, tarih, hepsi)
+                konu = yd[0] if yd else next((x for _, x in aday_sirasi(havuz, mod, tarih, hepsi, en_iyi=(si == 1))
                                               if _slug(x) not in hepsi and _slug(x) not in ayrilan), None)
                 if konu is None:
                     continue
@@ -361,7 +384,9 @@ def siradaki_coklu(kayit: dict, simdi: datetime | None = None) -> dict | None:
         durum = durum_oku(dp) if dp.exists() else {}
         if yukleme_siniri_bekle(durum, simdi):   # Faz-105: YouTube yükleme sınırı — 24 saat üretme (boşa maliyet)
             continue
-        g = siradaki(t, durum, simdi, havuz_oku(Path(k["havuz"])))
+        havuz = havuz_oku(Path(k["havuz"]))
+        havuz["_tema_puan"] = performans_oku(Path(k["performans"])) if k.get("performans") else {}
+        g = siradaki(t, durum, simdi, havuz)
         if g:
             adaylar.append(dict(g, kanal=kod, tarz=g.get("tarz") or k.get("tarz", "karma"), dil=k.get("dil", "tr"),
                                 durum_dosyasi=str(dp)))
