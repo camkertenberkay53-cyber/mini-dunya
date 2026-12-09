@@ -93,3 +93,19 @@ def test_istemde_diyalog_kurali():
     from motor.anlatim import dunya_istem as di
     x = di.istem("Türkiye ile Yunanistan savaşsa", {"kartlar": [{"id": "C1", "guven": "kesin", "iddia": "x"}]}, "shorts")
     assert '"konusan"' in x and "KONUŞAN COUNTRYBALL" in x
+
+
+def test_tarih_sahnesi_ciddi_uslup(monkeypatch):
+    """Faz-121: Tarih Sahnesi istemi ciddi tarih üslubu taşır, countryball sunmaz; dünya sahnesinde pop sesi yok."""
+    monkeypatch.setenv("ANLATIM_TARZ", "karma")
+    x = ur.senaryo_istemi("Mohaç Savaşı", {"kartlar": [{"id": "C1", "guven": "kesin", "iddia": "x"}]}, "shorts")
+    assert "TARİH KANALI" in x and "Espri" in x
+    assert '"toplar"' not in ur.ortak_araclar_istemi("shorts")
+    from motor.anlatim import yaolsaydi as yo
+    d = yo.Dunya.__new__(yo.Dunya)
+    d.s, d.sure = {"_ciddi": True}, 5.0
+    d.toplar, d.noktalar, d.rozetler, d.oklar, d.ordular = [], [{"bas": 1.0}], [], [], []
+    d.isgal = d.tasi = d.carpisma = None
+    assert [t for _, t in d._ses_olaylari()] == ["vuus"]
+    d.s = {}
+    assert "pop" in [t for _, t in d._ses_olaylari()]
