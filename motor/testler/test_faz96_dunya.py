@@ -239,3 +239,13 @@ def test_bilgi_karti_buyuk_yazi_ordular_cizilir():
     for t in (0.8, 2.0, 4.0):
         sc.ciz(cairo.Context(cairo.ImageSurface(cairo.FORMAT_RGB24, 270, 480)), t)
     assert sc.ordular and sc.ordular[0]["iso"] == "TR"
+
+
+def test_bozuk_json_bir_kez_daha_istenir():
+    from motor.anlatim import uretim
+    class G:
+        n = 0
+        def tamamla(self, istem, adim, b):
+            G.n += 1
+            return '{"a": 1 "b": 2}' if G.n == 1 else '{"a": 1, "b": 2}'
+    assert uretim._gemini_json(G(), "x", "y") == {"a": 1, "b": 2} and G.n == 2
