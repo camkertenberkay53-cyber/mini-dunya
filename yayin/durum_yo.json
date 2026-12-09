@@ -292,11 +292,11 @@
   "video_id": "qgc-zATwUsw"
  },
  "s-2026-12-10-turkiye-nin-askeri-gucu-dunyada-kacinci-sirada": {
-  "deneme": 1,
+  "deneme": 2,
   "durum": "hata",
-  "guncelleme": "2026-12-09T15:14:04+00:00",
+  "guncelleme": "2026-12-09T15:26:44+00:00",
   "kimlik": "s-2026-12-10-turkiye-nin-askeri-gucu-dunyada-kacinci-sirada",
-  "neden": "kurgu: failure; rapor var: Gemini ön ödemeli bakiyesi bitti (HTTP 402) — AI Studio'dan bakiye yüklenmeli"
+  "neden": "kurgu: failure; rapor var: Gemini kotası bu koşuda daha önce aşıldı (HTTP 429); anlatim_senaryo için istek gönderilmedi (mock'a geçilmez)"
  },
  "s-2026-12-10-yunanistan-komsularina-saldirsaydi-ne-olurdu": {
   "deneme": 3,
