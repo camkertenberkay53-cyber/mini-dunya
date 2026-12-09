@@ -973,7 +973,8 @@ def cumleler(sen: dict) -> list[dict]:
     out = []
     for i, s in enumerate(sen["sahneler"]):
         for c in s["anlatim"]:
-            out.append({"id": f"S{len(out) + 1}", "metin": c["metin"].strip(), "kartlar": c.get("kartlar") or [], "sahne": i})
+            out.append({"id": f"S{len(out) + 1}", "metin": c["metin"].strip(), "kartlar": c.get("kartlar") or [], "sahne": i,
+                        **({"konusan": c["konusan"]} if c.get("konusan") else {})})
     return out
 
 
@@ -992,6 +993,53 @@ def zamanla(cs: list[dict], sureler: dict, n_sahne: int) -> tuple[list[dict], li
         sonraki = next((c["bas"] for c in cs if c["sahne"] > j), t + 0.8)
         sahne_sure[j] = sonraki - bas
     return cs, sahne_sure
+
+
+def konusma_zarfi(cs: list[dict], sureler: dict, toplam: float, fps: int = 30) -> list[float]:
+    """Faz-120: dudak senkronu — anlatım sesinin kare başına (30/sn) 0..1 açıklık zarfı. Cümle başına normalize
+    (kısık cümlede de ağız açılır), hafif yumuşatma; sessiz yerler 0."""
+    n = int(math.ceil(toplam * fps)) + fps
+    z_ = np.zeros(n, np.float32)
+    for c in cs:
+        try:
+            x, sr = sf.read(str(sureler[c["id"]]["wav"]), dtype="float32")
+        except Exception:   # noqa: BLE001 — sesi okunamayan cümlede ağız kapalı kalır
+            continue
+        if x.ndim > 1:
+            x = x.mean(axis=1)
+        p = max(1, sr // fps)
+        m = len(x) // p
+        if m == 0:
+            continue
+        e = np.sqrt((x[: m * p].reshape(m, p) ** 2).mean(axis=1))
+        ref = float(np.percentile(e, 90)) + 1e-6
+        e = np.clip((e / ref - 0.12) / 0.88, 0, 1) ** 0.8
+        e = np.convolve(e, np.array([0.25, 0.5, 0.25], np.float32), mode="same")
+        b = int(round(c["bas"] * fps))
+        k = min(len(e), n - b)
+        if k > 0:
+            z_[b:b + k] = np.maximum(z_[b:b + k], e[:k])
+    return [round(float(v), 2) for v in z_]
+
+
+def konusmacilari_duzelt(sen: dict) -> list[str]:
+    """Faz-120: 'konusan' yalnız o sahnede countryball'ı olan bir ülke olabilir; değilse alan silinir (anlatıcı
+    okur). İlk cümle her zaman anlatıcı (kanca)."""
+    notlar, ilk = [], True
+    for i, s_ in enumerate(sen.get("sahneler") or [], 1):
+        toplar = {str(d.get("iso") or "").upper() for d in s_.get("toplar") or []}
+        for c in s_.get("anlatim") or []:
+            k = c.get("konusan")
+            if k is not None:
+                k = str(k).strip().upper()
+                if ilk or k in ("", "ANLATICI", "NARRATOR") or k not in toplar:
+                    c.pop("konusan", None)
+                    if k not in ("", "ANLATICI", "NARRATOR"):
+                        notlar.append(f"sahne {i}: konuşan '{k}' sahnede top değil — anlatıcıya verildi")
+                else:
+                    c["konusan"] = k
+            ilk = False
+    return notlar
 
 
 def ses_karisimi(cs: list[dict], sureler: dict, toplam: float, yol: Path, efektler=None) -> None:
@@ -1207,8 +1255,12 @@ def uret(konu: str, bicim: str, kimlik: str, is_kok: Path, cikti: Path, g=None, 
         raise AnlatimHatasi("on_kapi", f"senaryo {toplam_kelime} kelime (üst sınır {ust}) — video hedeften çok uzun "
                                        "olacak; ses/resim/render maliyeti harcanmadan durduruldu")
     # 5) seslendirme — Faz-87c: görsel/klipten ÖNCE: ses başarısız olursa pahalı görsellere para harcanmaz
+    if tarz() == "dunya":   # Faz-120: iki sesli diyalog — geçersiz konuşmacılar anlatıcıya
+        rapor["notlar"] += konusmacilari_duzelt(sen)
     cs = cumleler(sen)
-    girdi = [{"id": c["id"], "metin": c["metin"]} for c in cs]
+    girdi = [{"id": c["id"], "metin": c["metin"], **({"konusan": c["konusan"]} if c.get("konusan") else {})}
+             for c in cs]
+    rapor["diyalog_cumle"] = sum(1 for c in cs if c.get("konusan"))
     sureler = None
     if olc_fn is None and seslendirme.tercih() == "gemini" and os.environ.get("GEMINI_API_KEY"):
         try:   # Faz-84: tutarlı ses — büyük parçalar, tek model, anormal süre denetimi
@@ -1271,6 +1323,19 @@ def uret(konu: str, bicim: str, kimlik: str, is_kok: Path, cikti: Path, g=None, 
             if ic:
                 sb = ic[0]["bas"] if j else 0.0
                 s["_cumle_anlari"] = [round(c["bas"] - sb, 2) for c in ic]
+    zarf = konusma_zarfi(cs, sureler, toplam, FPS)   # Faz-120: konuşan countryball (dudak senkronu)
+    diyalog = any(c.get("konusan") for c in cs)
+    for j, s in enumerate(sen["sahneler"]):
+        if s.get("tur") == "dunya" and s.get("toplar"):
+            ic = [c for c in cs if c["sahne"] == j]
+            if ic:
+                sb = ic[0]["bas"] if j else 0.0
+                k0 = int(sb * FPS)
+                son = (ic[-1]["bas"] + ic[-1]["sure"] + 1.0 - sb)
+                s["_ses_zarfi"] = zarf[k0:k0 + int(son * FPS) + FPS]
+                s["_konusma"] = [{"bas": round(c["bas"] - sb, 2), "son": round(c["bas"] - sb + c["sure"], 2),
+                                  **({"konusan": c["konusan"]} if c.get("konusan") else {})} for c in ic]
+                s["_diyalog"] = diyalog
     from motor.anlatim import yaolsaydi  # noqa: F401,E402 — 'dunya' sahne türünü kaydeder (Faz-112: iki kanalda)
     liste = [{"spec": s, "sure": d} for s, d in zip(sen["sahneler"], sahne_sure) if d > 0]
     sessiz = is_ / "goruntu.mp4"

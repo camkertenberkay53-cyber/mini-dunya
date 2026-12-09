@@ -52,6 +52,15 @@ KONU_TURLERI = """BİÇİMİ KONUYA GÖRE SEÇ (birini):
 - NASIL OLDU: bir sınırın/ülkenin/şehrin kısa hikâyesi (oklar, boyama, takvim)."""
 
 
+DIYALOG = """- KONUŞAN COUNTRYBALL'LAR (kanalın imzası, iki ses): anlatıcı bilgiyi verir; sahnedeki countryball'lar araya
+  kendi sesleriyle kısa tepki repliği girer. Bir cümleyi top söylüyorsa o cümleye "konusan": "<ISO>" yaz (ISO, AYNI
+  sahnenin 'toplar' listesinde olmalı). Kurallar: cümlelerin yaklaşık %20-35'i replik (uzun videoda %15-25); İLK
+  cümle her zaman anlatıcının kancası; replik birinci tekil ve KISA (3-10 kelime): şaşkınlık, itiraz, övünme, espri
+  ("Hey, o ada benim!", "Ciddi misin, 70 gün mü?"); replikte yeni rakam/iddia verirsen o da kartlardan olmalı ve
+  'kartlar' alanını taşımalı. 'X ile Y savaşsa' / 'ya olsaydı' videolarında iki ülke topu karşılıklı atışsın.
+  Topları alay konusu yapma, halklara hakaret yok; Türkiye topu sevimli ve özgüvenli."""
+
+
 HARITA_KARMA = """İKİ SAHNE TÜRÜNÜ HARMANLA (ekran hiç durağan kalmasın):
 - "dunya": uydu dünya haritası + countryball'lar + işaret/rozet/ok (yukarıdaki alanlar). İLK sahne her zaman "dunya".
 - "harita": ÇİZİMLİ TARİH HARİTASI (dağlar, nehirler, devlet renkleri, ORDU BLOKLARI yürür ve ÇARPIŞIR, kavisli
@@ -150,6 +159,7 @@ KURALLAR:
   açıkça "olsaydı" diliyle; varsayımı tarihî eğilimlere dayandır.
   Tarihî savaşlarda bile nefret sembolü (gamalı haç vb.) yok; countryball'lar bugünkü bayraklarla.
 - Konum [boylam, enlem] doğru olsun (Oymyakon [143.2, 63.46]); ISO kodları doğru olsun.
+{DIYALOG}
 {KILAVUZ}
 
 ARAŞTIRMA KARTLARI:
@@ -159,7 +169,7 @@ YANIT: yalnız JSON:
 {{"baslik": "video başlığı (Türkçe, en çok 70 karakter; kanalın en çok izlenen başlık kalıbı: şaşırtıcı gerçek ya da soru + 1-2 emoji, örn. «Haritalar Türkiye'yi Küçük Gösteriyor! 🤯 Gerçek Boyutu», «Hatay Neden 1939'da Türkiye'ye Katıldı? 🇹🇷»; Türkiye bağlantısı varsa öne çıkar; iddia kartlarla doğru olmalı, yalan vaat yok)",
   "aciklama": "2-3 cümlelik YouTube açıklaması",
   "sahneler": [{{"tur": "dunya", "etiket": "…", "baslik": "…", "ulkeler": [...], "toplar": [...],
-                 "anlatim": [{{"metin": "…", "kartlar": ["C3"]}}]}}]}}"""
+                 "anlatim": [{{"metin": "…", "kartlar": ["C3"]}}, {{"metin": "…", "konusan": "TR"}}]}}]}}"""
 
 
 def denetle(sahneler: list[dict], bicim: str) -> list[str]:
