@@ -1199,6 +1199,13 @@ def uret(konu: str, bicim: str, kimlik: str, is_kok: Path, cikti: Path, g=None, 
     rapor["tamamlanan_konumlar"] = len(konumlari_tamamla(sen, g, is_ / "konumlar.json"))
     rapor["atilan_ogeler"] = sahneleri_dogrula(sen, w, h)
     rapor["notlar"] += haritalari_zenginlestir(sen)
+    # Faz-117: ÖN KAPI — ses/resim/render (asıl maliyet) başlamadan süre tahmini; hedefin çok üstündeyse dur
+    toplam_kelime = sum(len(str(c.get("metin") or "").split()) for s_ in sen["sahneler"] for c in s_.get("anlatim") or [])
+    ust = BICIM[bicim]["kelime"][1]
+    rapor["kelime"] = toplam_kelime
+    if toplam_kelime > ust * 1.3:
+        raise AnlatimHatasi("on_kapi", f"senaryo {toplam_kelime} kelime (üst sınır {ust}) — video hedeften çok uzun "
+                                       "olacak; ses/resim/render maliyeti harcanmadan durduruldu")
     # 5) seslendirme — Faz-87c: görsel/klipten ÖNCE: ses başarısız olursa pahalı görsellere para harcanmaz
     cs = cumleler(sen)
     girdi = [{"id": c["id"], "metin": c["metin"]} for c in cs]
