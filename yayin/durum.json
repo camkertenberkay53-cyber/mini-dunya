@@ -159,6 +159,13 @@
   "video": "s-2026-12-09-timar-sistemi.mp4",
   "video_id": "fdQ_3UknT4c"
  },
+ "s-2026-12-09-yeniceri-ocagi": {
+  "deneme": 1,
+  "durum": "hata",
+  "guncelleme": "2026-12-09T12:20:51+00:00",
+  "kimlik": "s-2026-12-09-yeniceri-ocagi",
+  "neden": "kurgu: failure; rapor var: 'list' object has no attribute 'get'"
+ },
  "u-2026-12-08-malazgirt-meydan-muharebesi": {
   "cesitlilik": {
    "aci": "kaybeden",
