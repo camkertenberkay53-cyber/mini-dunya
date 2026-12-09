@@ -180,11 +180,11 @@
   "video_id": "5PLzGziNBGg"
  },
  "s-2026-12-09-turkiye-nin-en-yaygin-isimleri-aslinda-hangi-dil": {
-  "deneme": 1,
+  "deneme": 2,
   "durum": "hata",
-  "guncelleme": "2026-12-08T17:40:45+00:00",
-  "kimlik": "",
-  "neden": "kurgu: failure; rapor yok"
+  "guncelleme": "2026-12-09T11:47:20+00:00",
+  "kimlik": "s-2026-12-09-turkiye-nin-en-yaygin-isimleri-aslinda-hangi-dil",
+  "neden": "kurgu: failure; rapor var: 'list' object has no attribute 'get'"
  },
  "u-2026-12-08-araba-nasil-icat-edildi-ve-dunyaya-nasil-yayildi": {
   "cesitlilik": {
