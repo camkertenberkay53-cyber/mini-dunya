@@ -277,7 +277,9 @@ def ortak_araclar_istemi(bicim: str) -> str:
     import re as _re
     bloklar = _re.split(r'\n(?=- ")', di.KILAVUZ)
     # Faz-121: Tarih Sahnesi ciddi tarih kanalı — countryball (sevimli top karakter) bu kanalda yok
-    alanlar = "\n".join(b_ for b_ in bloklar if b_.startswith(('- "kamera"', '- "ulkeler"', '- "isgal"', '- "ordular"')))
+    alanlar = "\n".join(b_ for b_ in bloklar if b_.startswith(('- "kamera"', '- "ulkeler"', '- "isgal"', '- "ordular"',
+                                                              '- "gorunum"', '- "efekt"', '- "damga"', '- "belge"',
+                                                              '- "foto"', '- "yakin"')))
     return ("\n\nEK ANİMASYON ARAÇLARI (kanallar arası ortak; videoyu tek tip yapma, harmanla):\n"
             "- Her 'harita' sahnesine eklenebilir: \"bilgi_karti\": {\"ust\": \"MOHAÇ\", \"baslik\": \"SAVAŞ BAŞLAR\", "
             "\"alt\": \"29 Ağustos · Osmanlı ordusu ovaya iner\", \"deger\": \"1526\", \"ikon\": \"kilic\", \"cumle\": 0} "
@@ -1517,6 +1519,14 @@ def uret(konu: str, bicim: str, kimlik: str, is_kok: Path, cikti: Path, g=None, 
                 s["_konusma"] = [{"bas": round(c["bas"] - sb, 2), "son": round(c["bas"] - sb + c["sure"], 2),
                                   **({"konusan": c["konusan"]} if c.get("konusan") else {})} for c in ic]
                 s["_diyalog"] = diyalog
+    from motor.anlatim import gorsel_paket as gp_   # Faz-128: fotoğraf (Commons) + uydudan yere iniş (Sentinel-2)
+    try:
+        rapor["gorsel_atif"] = gp_.on_hazirlik(sen)
+    except Exception as e:   # noqa: BLE001 — indirme sorunu videoyu düşürmez (öğe atlanır)
+        rapor["gorsel_atif"] = []
+        rapor["notlar"].append(f"görsel paket indirilemedi: {str(e)[:120]}")
+    rapor["foto_sayisi"] = sum(1 for s_ in sen["sahneler"] for f in s_.get("foto") or [] if f.get("_dosya"))
+    rapor["yakin_sayisi"] = sum(1 for s_ in sen["sahneler"] if (s_.get("yakin") or {}).get("_katmanlar"))
     from motor.anlatim import yaolsaydi  # noqa: F401,E402 — 'dunya' sahne türünü kaydeder (Faz-112: iki kanalda)
     liste = [{"spec": s, "sure": d} for s, d in zip(sen["sahneler"], sahne_sure) if d > 0]
     sessiz = is_ / "goruntu.mp4"
@@ -1544,7 +1554,8 @@ def uret(konu: str, bicim: str, kimlik: str, is_kok: Path, cikti: Path, g=None, 
         except Exception as e:   # noqa: BLE001
             rapor["notlar"].append(f"kapak üretilemedi: {e}")
     # 7) yayın sözleşmesi (yayin_isi.py bunları okur)
-    senaryo_yayin = {"baslik": sen.get("baslik"), "aciklama": sen.get("aciklama") or "", "atif": cg.ATIF + " " + IKON_ATIF,
+    senaryo_yayin = {"baslik": sen.get("baslik"), "aciklama": sen.get("aciklama") or "", "atif": cg.ATIF + " " + IKON_ATIF
+                     + ("\nGörseller: " + "; ".join(rapor.get("gorsel_atif") or []) if rapor.get("gorsel_atif") else ""),
                      "kaynakca": kaynakca(cs, ara),
                      "kanca": "S1", "cumleler": [{"id": c["id"], "metin": c["metin"], "kartlar": c["kartlar"]} for c in cs]}
     (is_ / "senaryo.json").write_text(json.dumps(senaryo_yayin, ensure_ascii=False, indent=1))
