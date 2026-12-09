@@ -11,8 +11,9 @@ haftalik_tema:
     4: askeri_guc
     5: alternatif_tarih
     6: harita_tarihi
-    7: karsilastir
+    7: tuhaf_cografya          # Faz-127: rakibin kanıtlanmış nişi (tuhaf sınırlar, adlar, haritadaki gizler)
 oynatma_listesi:
+  tuhaf_cografya: Haritadaki Tuhaflıklar
   dunyanin_en: Dünyanın En…
   ya_olsaydi: Ya Olsaydı?
   askeri_guc: Askerî Güç ve Savaş Senaryoları
@@ -28,6 +29,24 @@ oynatma_listesi:
   kesifler_icatlar: İcatlar ve Keşifler
   buyuk_olaylar: Dünyayı Değiştiren Olaylar
 shorts:
+  # Faz-127: harita merakları — neden/nasıl sorusu + numaralı sebepler + Türkiye kıyası
+  tuhaf_cografya:
+  - Kaliningrad Rusya'dan neden ayrı duruyor
+  - Şili neden bu kadar uzun ve ince
+  - Baarle kasabasında iki ülke iç içe
+  - Nahçıvan neden Azerbaycan'ın geri kalanından ayrı
+  - Afrika sınırları neden cetvelle çizilmiş gibi düz
+  - Mısır'ın nüfusu neden yalnız Nil kıyısında
+  - Kanada nüfusunun çoğu neden ABD sınırına yakın
+  - Lesotho bir ülkenin tamamen içinde kalan ülke
+  - Vatikan dünyanın en küçük ülkesi nasıl oldu
+  - Hatay 1939'da Türkiye'ye nasıl katıldı
+  - Alaska neden ABD'nin oldu
+  - Grönland neden Danimarka'ya bağlı
+  - Panama Kanalı dünyayı nasıl kısalttı
+  - Rusya neden sıcak denizlere inmek istedi
+  - Endonezya'nın 17 bin adası nasıl yönetiliyor
+  - Bir ülkenin iki başkenti olabilir mi Güney Afrika
   dunyanin_en:
   - Dünyanın en soğuk köyü Oymyakon
   - Dünyanın en sıcak yeri Ölüm Vadisi

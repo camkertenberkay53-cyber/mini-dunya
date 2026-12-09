@@ -43,7 +43,7 @@ def test_slot_sayilari():
 
 
 def test_kisa_shorts_ve_parca_istemi():
-    assert ur.BICIM["shorts"]["hedef_sn"] == (32, 48) and ur.BICIM["shorts"]["kelime"] == (72, 100)
+    assert ur.BICIM["shorts"]["hedef_sn"] == (45, 75) and ur.BICIM["shorts"]["kelime"] == (100, 160)   # Faz-127
     assert "sonucu SÖYLEMEDEN" in ur.parca_odagi(1) and "(1. Bölüm)" in ur.parca_odagi(1)
     assert "Dün o anda kalmıştık" in ur.parca_odagi(2)
 

@@ -70,7 +70,7 @@ def test_benzerlik(tmp_path):
 
 def test_bilgi_topu_dongu_kurali():
     x = di.istem("Oymyakon", {"kartlar": [{"id": "C1", "guven": "kesin", "iddia": "x"}]}, "shorts")
-    assert "tekrar izlenme" in x and "abone çağrısı YOK" in x
+    assert "YORUMDA" in x and "abone çağrısı YOK" in x and "TÜRKİYE BAĞI" in x   # Faz-127: kapanış = yorum sorusu
 
 
 def test_bozuk_json_bir_kez_daha_sorulur():
