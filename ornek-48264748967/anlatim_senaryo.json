@@ -1,0 +1,343 @@
+{
+ "baslik": "Ermenistan Haritasındaki İsimler Nereden Geliyor? 🗺️🤔",
+ "aciklama": "20. yüzyılın başında Ermenistan coğrafyasındaki yer adlarının kökeni neydi? Göçler ve kararnameler haritayı nasıl değiştirdi? Alternatif bir tarih senaryosuyla inceliyoruz.",
+ "sahneler": [
+  {
+   "tur": "dunya",
+   "etiket": "YER ADLARI | KÖKEN",
+   "baslik": "Ermenistan haritasındaki isimler neden sürekli değişti?",
+   "kamera": {
+    "merkez": [
+     44.5,
+     40.1
+    ],
+    "genislik_km": 1200
+   },
+   "ulkeler": [
+    {
+     "iso": "AM"
+    }
+   ],
+   "noktalar": [
+    {
+     "konum": [
+      44.5,
+      40.1
+     ],
+     "etiket": "Erivan",
+     "deger": "İsimler",
+     "ikon": "sehir",
+     "renk": "#ff9900"
+    }
+   ],
+   "anlatim": [
+    {
+     "metin": "Ermenistan haritasındaki bu sınırlar ve isimler neden sürekli değişti?",
+     "kartlar": []
+    }
+   ]
+  },
+  {
+   "tur": "harita",
+   "harita_turu": "rota",
+   "etiket": "TÜRKÇE İSİMLER | 20. YÜZYIL",
+   "kamera": {
+    "merkez": [
+     44.5,
+     40.1
+    ],
+    "genislik_km": 3000
+   },
+   "devletler": [
+    {
+     "ad": "Osmanlı",
+     "rakip": false,
+     "yayilma_merkezi": "İstanbul"
+    }
+   ],
+   "rotalar": [
+    {
+     "yol": [
+      [
+       40.0,
+       39.0
+      ],
+      [
+       44.5,
+       40.1
+      ]
+     ],
+     "ikon": "insan",
+     "etiket": "Göç",
+     "tur": "rota"
+    }
+   ],
+   "ordular": [
+    {
+     "iso": "TR",
+     "konum": [
+      40.0,
+      39.0
+     ],
+     "hedef": [
+      44.5,
+      40.1
+     ],
+     "sayi": 5
+    }
+   ],
+   "anlatim": [
+    {
+     "metin": "20. yüzyılın başında buradaki 2.310 yer adından 2.000'i aslında Türkçe kökenliydi.",
+     "kartlar": [
+      "C1",
+      "C12"
+     ]
+    }
+   ]
+  },
+  {
+   "tur": "dunya",
+   "etiket": "GÖÇ | 1828",
+   "kamera": {
+    "merkez": [
+     40.0,
+     45.0
+    ],
+    "genislik_km": 8000
+   },
+   "ulkeler": [
+    {
+     "iso": "RU"
+    },
+    {
+     "iso": "AM"
+    }
+   ],
+   "tasi": {
+    "iso": "RU",
+    "hedef": [
+     44.5,
+     40.1
+    ]
+   },
+   "toplar": [
+    {
+     "iso": "AM",
+     "konum": [
+      44.5,
+      40.1
+     ],
+     "ifade": "mutlu",
+     "sapka": "yok"
+    }
+   ],
+   "anlatim": [
+    {
+     "metin": "1828'den sonra Rusya'nın kışkırtmasıyla bölgeye büyük göçler başladı.",
+     "kartlar": [
+      "C27"
+     ]
+    },
+    {
+     "metin": "Yeni evimiz burası!",
+     "konusan": "AM",
+     "kartlar": [
+      "C27"
+     ]
+    }
+   ]
+  },
+  {
+   "tur": "harita",
+   "harita_turu": "buyume",
+   "etiket": "DEĞİŞİM | 1924-1930",
+   "kamera": {
+    "merkez": [
+     44.5,
+     40.1
+    ],
+    "genislik_km": 1500
+   },
+   "devletler": [
+    {
+     "ad": "Ermenistan",
+     "rakip": false,
+     "yayilma_merkezi": "Erivan"
+    }
+   ],
+   "buyume": {
+    "devlet": "Ermenistan",
+    "yillar": [
+     1924,
+     1930
+    ]
+   },
+   "anlatim": [
+    {
+     "metin": "Toprak ve kaynaklar daraldıkça, 1924 ile 1930 arasında 80 yer adı değiştirildi.",
+     "kartlar": [
+      "C14"
+     ]
+    }
+   ]
+  },
+  {
+   "tur": "dunya",
+   "etiket": "KARARNAME | 1935",
+   "kamera": {
+    "merkez": [
+     44.5,
+     40.1
+    ],
+    "genislik_km": 4000
+   },
+   "ulkeler": [
+    {
+     "iso": "AM"
+    }
+   ],
+   "bilgi_karti": {
+    "ust": "ERMENİSTAN SSC",
+    "baslik": "RESMİ KARAR",
+    "alt": "İsimler siliniyor",
+    "deger": "1935",
+    "ikon": "defter",
+    "cumle": 0
+   },
+   "anlatim": [
+    {
+     "metin": "1935'teki resmi kararla bu kültürel silme operasyonu yeniden başladı.",
+     "kartlar": [
+      "C15",
+      "C22"
+     ]
+    }
+   ]
+  },
+  {
+   "tur": "harita",
+   "harita_turu": "savas",
+   "etiket": "YENİ GÖÇ | 1946",
+   "kamera": {
+    "merkez": [
+     44.5,
+     40.1
+    ],
+    "genislik_km": 2500
+   },
+   "devletler": [
+    {
+     "ad": "Ermenistan",
+     "rakip": false,
+     "yayilma_merkezi": "Erivan"
+    },
+    {
+     "ad": "Azerbaycan",
+     "rakip": true,
+     "yayilma_merkezi": "Bakü"
+    }
+   ],
+   "savas": {
+    "yer": "Erivan",
+    "taraflar": [
+     "Ermenistan",
+     "Azerbaycan"
+    ],
+    "kazanan": "Ermenistan",
+    "etiket": "Nüfus Baskısı"
+   },
+   "carpisma": [
+    44.5,
+    40.1
+   ],
+   "anlatim": [
+    {
+     "metin": "İkinci Dünya Savaşı sonrası dışarıdan 90 bin kişi daha getirildi.",
+     "kartlar": [
+      "C16",
+      "C18"
+     ]
+    }
+   ]
+  },
+  {
+   "tur": "dunya",
+   "etiket": "SÜRGÜN | 1948",
+   "kamera": {
+    "merkez": [
+     47.0,
+     40.0
+    ],
+    "genislik_km": 1000
+   },
+   "ulkeler": [
+    {
+     "iso": "AZ"
+    }
+   ],
+   "buyuk_yazi": {
+    "yazi": "100.000 SÜRGÜN",
+    "ust": "KÜR-ARAZ",
+    "cumle": 0
+   },
+   "toplar": [
+    {
+     "iso": "AZ",
+     "konum": [
+      47.0,
+      40.0
+     ],
+     "ifade": "uzgun",
+     "sapka": "yok"
+    }
+   ],
+   "anlatim": [
+    {
+     "metin": "Nüfus artınca 1948-1950 yılları arasında 100 bin Azerbaycan Türkü Kür-Araz'a sürüldü.",
+     "kartlar": [
+      "C19",
+      "C20"
+     ]
+    },
+    {
+     "metin": "Bize yer kalmadı!",
+     "konusan": "AZ",
+     "kartlar": [
+      "C19"
+     ]
+    }
+   ]
+  },
+  {
+   "tur": "dunya",
+   "etiket": "ALTERNATİF TARİH",
+   "kamera": {
+    "merkez": [
+     44.5,
+     40.1
+    ],
+    "genislik_km": 6000
+   },
+   "ulkeler": [
+    {
+     "iso": "AM"
+    },
+    {
+     "iso": "AZ"
+    }
+   ],
+   "isgal": {
+    "saldiran": "AZ",
+    "hedef": "AM"
+   },
+   "anlatim": [
+    {
+     "metin": "Peki ya bu kaynak savaşı ve sürgünler büyük ihtimalle hiç yaşanmasaydı,",
+     "kartlar": []
+    }
+   ]
+  }
+ ],
+ "_dikey": true
+}

@@ -1,0 +1,95 @@
+{
+ "konu": "Türkiye'nin en yaygın isimleri aslında hangi dilden geliyor",
+ "format": "shorts",
+ "kimlik": "ornek-48264748967",
+ "motor": "anlatim",
+ "notlar": [
+  "haritalar: ['rota', 'buyume', 'savas']",
+  "anlatım temposu 12.1 → 13.0 kr/sn (%8 hızlandırıldı)"
+ ],
+ "tarz": "dunya",
+ "cesitlilik": {
+  "kanca": "harita",
+  "aci": "ekonomi",
+  "kapanis": "olmasaydi"
+ },
+ "dil": "tr",
+ "arama": [
+  "Türkçe adlar",
+  "Türkiye'de en çok kullanılan adlar listesi",
+  "Etimoloji"
+ ],
+ "kanca_benzerligi": {
+  "oran": 0.47,
+  "en_benzer": "Haritadaki bu kadim ticaret rotaları neden binlerce yıldır bitmeyen çatışmalarla çizildi?"
+ },
+ "dogrulama": [
+  "düzeltildi: '1935'teki resmi kararla bu kültürel silme operasyo' → '1935'teki resmi kararla bu kültürel silme operasyo' (Kartlara göre yer adlarını değiştirme süreci 1935'te hızlanm)",
+  "düzeltildi: 'Nüfus artınca 1948'de 100 bin Azerbaycan Türkü Kür' → 'Nüfus artınca 1948-1950 yılları arasında 100 bin A' (Kartlara göre 100 bin Azerbaycan Türkü sadece 1948'de değil,)"
+ ],
+ "tamamlanan_konumlar": 1,
+ "atilan_ogeler": [
+  "sahne 4 devletler: {\"ad\": \"Ermenistan\", \"rakip\": false, \"yayilma_merkezi\": \"Eri → 'Ermenistan' 1530 sınır verisinde yok",
+  "sahne 6 devletler: {\"ad\": \"Ermenistan\", \"rakip\": false, \"yayilma_merkezi\": \"Eri → 'Ermenistan' 1530 sınır verisinde yok",
+  "sahne 6 devletler: {\"ad\": \"Azerbaycan\", \"rakip\": true, \"yayilma_merkezi\": \"Bakü → 'Azerbaycan' 1530 sınır verisinde yok"
+ ],
+ "kelime": 87,
+ "diyalog_cumle": 2,
+ "ses_modeli": "gemini-2.5-pro-preview-tts",
+ "ses_motoru": [
+  "gemini"
+ ],
+ "gorunum": "canli",
+ "resim": {
+  "planli": 0,
+  "uretilen": 0
+ },
+ "duzen": {
+  "gorsel": 0.0,
+  "harita": 0.38,
+  "infografik": 0.62
+ },
+ "ses_temposu": {
+  "once": 12.07,
+  "sonra": 13.02,
+  "hedef": 15.0
+ },
+ "_tempo_orani": 1.08,
+ "sure_sn": 50.42,
+ "klip": {
+  "adet": 0,
+  "ekran_sn": 0,
+  "oran": 0.0
+ },
+ "yazi_cakismasi": 0,
+ "uydu_doku": {
+  "ad": "nasa_21600",
+  "genislik": 16384
+ },
+ "sinir_kaynaklari": [
+  {
+   "devlet": "Osmanlı",
+   "kaynak": "Ottoman Empire",
+   "sinir_yili": 1500
+  },
+  {
+   "buyume": "Ermenistan",
+   "sinir_yillari": [
+    1920,
+    1930
+   ]
+  }
+ ],
+ "kalite_hatalari": [],
+ "gecti": true,
+ "mp4": {
+  "yol": "/tmp/otonom_cikti/video/ornek-48264748967.mp4",
+  "boyut": 44378177
+ },
+ "bolumler": null,
+ "sure_toplam_sn": 722.6,
+ "maliyet": {
+  "usd": 0.3191,
+  "tl": 15.96
+ }
+}
