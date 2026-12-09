@@ -1,0 +1,98 @@
+{
+ "konu": "Türkiye ile Yunanistan'ın askerî gücü karşılaştırması savaşsalar ne olurdu",
+ "format": "shorts",
+ "kimlik": "s-2026-12-10-turkiye-ile-yunanistan-in-askeri-gucu-karsilasti",
+ "motor": "anlatim",
+ "notlar": [
+  "haritalar: ['rota', 'savas', 'buyume']",
+  "anlatım temposu 11.7 → 12.7 kr/sn (%8 hızlandırıldı)"
+ ],
+ "tarz": "dunya",
+ "cesitlilik": {
+  "kanca": "sonbas",
+  "aci": "miras",
+  "kapanis": "olmasaydi"
+ },
+ "dil": "tr",
+ "arama": [
+  "Türkiye-Yunanistan ilişkileri",
+  "Türk Silahlı Kuvvetleri",
+  "Yunanistan Silahlı Kuvvetleri"
+ ],
+ "kanca_benzerligi": {
+  "oran": 0.32,
+  "en_benzer": "Tarihin en başında Türkler ile İngilizler tamamen yer değiştirseydi ne olurdu?"
+ },
+ "dogrulama": [
+  "çıkarıldı: '2026 itibarıyla Türkiye sayı bakımından dünyanın 9. büyük gü' (Kartta 'Türkiye' ve 'büyük gücü' ifadeleri yer almıyor; ilgi)",
+  "1 sahne cümlesi kalmadığı için çıkarıldı"
+ ],
+ "tamamlanan_konumlar": 1,
+ "atilan_ogeler": [
+  "sahne 3 devletler: {\"ad\": \"Türkiye\", \"rakip\": false} → 'Türkiye' 1530 sınır verisinde yok",
+  "sahne 3 devletler: {\"ad\": \"Yunanistan\", \"rakip\": true} → 'Yunanistan' 1530 sınır verisinde yok",
+  "sahne 5 devletler: {\"ad\": \"Türkiye\", \"rakip\": false} → 'Türkiye' 1530 sınır verisinde yok",
+  "sahne 5 devletler: {\"ad\": \"Yunanistan\", \"rakip\": true} → 'Yunanistan' 1530 sınır verisinde yok",
+  "sahne 8 buyume: {\"devlet\": \"Türkiye\", \"yillar\": [1920, 1923]} → büyüme için en az 2 yılın sınırı bulunamadı"
+ ],
+ "kelime": 93,
+ "diyalog_cumle": 2,
+ "ses_modeli": "gemini-2.5-pro-preview-tts",
+ "ses_motoru": [
+  "gemini"
+ ],
+ "gorunum": "canli",
+ "resim": {
+  "planli": 0,
+  "uretilen": 0
+ },
+ "duzen": {
+  "gorsel": 0.0,
+  "harita": 0.27,
+  "infografik": 0.73
+ },
+ "ses_temposu": {
+  "once": 11.73,
+  "sonra": 12.65,
+  "hedef": 15.0
+ },
+ "_tempo_orani": 1.08,
+ "sure_sn": 57.45,
+ "klip": {
+  "adet": 0,
+  "ekran_sn": 0,
+  "oran": 0.0
+ },
+ "gorsel_atif": [],
+ "foto_sayisi": 0,
+ "yakin_sayisi": 0,
+ "yazi_cakismasi": 0,
+ "uydu_doku": {
+  "ad": "nasa_21600",
+  "genislik": 16384
+ },
+ "sinir_kaynaklari": [
+  {
+   "devlet": "Türkiye",
+   "kaynak": "Turkey",
+   "sinir_yili": 1930
+  },
+  {
+   "devlet": "Yunanistan",
+   "kaynak": "Greece",
+   "sinir_yili": 1920
+  }
+ ],
+ "kalite_hatalari": [],
+ "gecti": true,
+ "mp4": {
+  "yol": "/tmp/otonom_cikti/video/s-2026-12-10-turkiye-ile-yunanistan-in-askeri-gucu-karsilasti.mp4",
+  "boyut": 54130553
+ },
+ "bolumler": null,
+ "sure_toplam_sn": 1079.4,
+ "maliyet": {
+  "usd": 0.3334,
+  "tl": 16.67
+ }
+}

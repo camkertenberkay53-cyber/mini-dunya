@@ -1,0 +1,369 @@
+{
+ "baslik": "Türkiye ve Yunanistan Savaşsa Ne Olurdu? 🇹🇷🇬🇷",
+ "aciklama": "Türkiye ile Yunanistan arasında olası bir savaş senaryosunu askeri güç, coğrafya ve tarihi antlaşmalar üzerinden inceliyoruz. Sence Ege'de sınırlar değişir miydi?",
+ "sahneler": [
+  {
+   "tur": "dunya",
+   "etiket": "TÜRKİYE - YUNANİSTAN | YA OLSAYDI",
+   "baslik": "KİM KAZANIR?",
+   "kamera": {
+    "merkez": [
+     28.0,
+     39.0
+    ],
+    "genislik_km": 3000
+   },
+   "ulkeler": [
+    {
+     "iso": "TR"
+    },
+    {
+     "iso": "GR",
+     "renk": "#ff0000"
+    }
+   ],
+   "efekt": {
+    "tur": "yangin",
+    "ulkeler": [
+     "TR",
+     "GR"
+    ],
+    "cumle": 0
+   },
+   "anlatim": [
+    {
+     "metin": "Türkiye ve Yunanistan bugün savaşsaydı, büyük ihtimalle Türkiye kazanırdı ama Ege kilitlenirdi."
+    }
+   ]
+  },
+  {
+   "tur": "dunya",
+   "etiket": "TÜRKİYE - YUNANİSTAN | YA OLSAYDI",
+   "kamera": {
+    "merkez": [
+     23.7,
+     37.9
+    ],
+    "genislik_km": 1000
+   },
+   "ulkeler": [
+    {
+     "iso": "TR"
+    },
+    {
+     "iso": "GR"
+    }
+   ],
+   "toplar": [
+    {
+     "iso": "GR",
+     "konum": [
+      23.7,
+      37.9
+     ],
+     "ifade": "kizgin",
+     "sapka": "asker"
+    }
+   ],
+   "anlatim": [
+    {
+     "metin": "Hadi canım, o kadar kolay mı?",
+     "konusan": "GR"
+    },
+    {
+     "metin": "Peki nasıl? Geri saralım."
+    }
+   ]
+  },
+  {
+   "tur": "harita",
+   "harita_turu": "rota",
+   "etiket": "TÜRKİYE - YUNANİSTAN | YA OLSAYDI",
+   "kamera": {
+    "merkez": [
+     30.0,
+     39.0
+    ],
+    "genislik_km": 2500
+   },
+   "devletler": [
+    {
+     "ad": "Türkiye",
+     "rakip": false
+    },
+    {
+     "ad": "Yunanistan",
+     "rakip": true
+    }
+   ],
+   "rotalar": [
+    {
+     "yol": [
+      [
+       32.0,
+       39.0
+      ],
+      [
+       26.0,
+       38.0
+      ]
+     ],
+     "ikon": "ordu",
+     "etiket": "Birlikler",
+     "tur": "ok"
+    }
+   ],
+   "anlatim": [
+    {
+     "metin": "Sadece 2022'de 4 ordu ve 9 kolorduya sahipti.",
+     "kartlar": [
+      "C30"
+     ]
+    }
+   ]
+  },
+  {
+   "tur": "dunya",
+   "etiket": "TÜRKİYE - YUNANİSTAN | YA OLSAYDI",
+   "kamera": {
+    "merkez": [
+     35.0,
+     39.0
+    ],
+    "genislik_km": 4000
+   },
+   "ulkeler": [
+    {
+     "iso": "TR"
+    }
+   ],
+   "tasi": {
+    "iso": "GR",
+    "hedef": [
+     35.0,
+     39.0
+    ]
+   },
+   "toplar": [
+    {
+     "iso": "TR",
+     "konum": [
+      38.0,
+      39.0
+     ],
+     "ifade": "mutlu",
+     "sapka": "yok"
+    }
+   ],
+   "anlatim": [
+    {
+     "metin": "Yunanistan'ı Türkiye'nin üstüne taşıyalım; coğrafi derinlik farkı devasa."
+    },
+    {
+     "metin": "İçimde kayboldun komşu!",
+     "konusan": "TR"
+    }
+   ]
+  },
+  {
+   "tur": "harita",
+   "harita_turu": "savas",
+   "etiket": "TÜRKİYE - YUNANİSTAN | YA OLSAYDI",
+   "kamera": {
+    "merkez": [
+     26.0,
+     38.0
+    ],
+    "genislik_km": 1200
+   },
+   "devletler": [
+    {
+     "ad": "Türkiye",
+     "rakip": false
+    },
+    {
+     "ad": "Yunanistan",
+     "rakip": true
+    }
+   ],
+   "savas": {
+    "yer": "Ege Denizi",
+    "taraflar": [
+     "Türkiye",
+     "Yunanistan"
+    ],
+    "kazanan": "Türkiye",
+    "etiket": "Adalar Krizi"
+   },
+   "buyuk_yazi": {
+    "yazi": "2. SİLAHLI ADALAR",
+    "ust": "EGE DENİZİ",
+    "cumle": 0
+   },
+   "anlatim": [
+    {
+     "metin": "Yunanistan 1974'ten beri Türkiye kıyısındaki adaları askerileştiriyor.",
+     "kartlar": [
+      "C21"
+     ]
+    }
+   ]
+  },
+  {
+   "tur": "dunya",
+   "etiket": "TÜRKİYE - YUNANİSTAN | YA OLSAYDI",
+   "kamera": {
+    "merkez": [
+     27.0,
+     36.0
+    ],
+    "genislik_km": 2000
+   },
+   "ulkeler": [
+    {
+     "iso": "TR"
+    },
+    {
+     "iso": "GR"
+    }
+   ],
+   "noktalar": [
+    {
+     "konum": [
+      27.0,
+      36.0
+     ],
+     "etiket": "NAVTEX",
+     "deger": "2026",
+     "ikon": "gemi",
+     "renk": "#ff0000"
+    }
+   ],
+   "anlatim": [
+    {
+     "metin": "Ekim 2026'daki NAVTEX krizi gibi olaylar denizde sıcak çatışma riski taşıyor.",
+     "kartlar": [
+      "C1"
+     ]
+    }
+   ]
+  },
+  {
+   "tur": "dunya",
+   "etiket": "TÜRKİYE - YUNANİSTAN | YA OLSAYDI",
+   "kamera": {
+    "merkez": [
+     25.0,
+     41.0
+    ],
+    "genislik_km": 1500
+   },
+   "ulkeler": [
+    {
+     "iso": "TR"
+    },
+    {
+     "iso": "GR"
+    }
+   ],
+   "rozetler": [
+    {
+     "ikon": "insan",
+     "deger": "Müftü Krizi",
+     "konum": [
+      25.0,
+      41.0
+     ],
+     "renk": "#ff0000"
+    }
+   ],
+   "anlatim": [
+    {
+     "metin": "Batı Trakya'daki Türk azınlığın müftü sorunu da tansiyonu hep canlı tutuyor.",
+     "kartlar": [
+      "C3"
+     ]
+    }
+   ]
+  },
+  {
+   "tur": "harita",
+   "harita_turu": "buyume",
+   "etiket": "TÜRKİYE - YUNANİSTAN | YA OLSAYDI",
+   "gorunum": "eski",
+   "yil": "1923",
+   "kamera": {
+    "merkez": [
+     28.0,
+     39.0
+    ],
+    "genislik_km": 3000
+   },
+   "devletler": [
+    {
+     "ad": "Türkiye",
+     "rakip": false
+    },
+    {
+     "ad": "Yunanistan",
+     "rakip": true
+    }
+   ],
+   "buyume": {
+    "devlet": "Türkiye",
+    "yillar": [
+     1920,
+     1923
+    ]
+   },
+   "anlatim": [
+    {
+     "metin": "Bugünkü gergin sınırlarımız aslında 1923 Lozan Antlaşması'nın günümüze kalan izleridir.",
+     "kartlar": [
+      "C15"
+     ]
+    }
+   ]
+  },
+  {
+   "tur": "dunya",
+   "etiket": "TÜRKİYE - YUNANİSTAN | YA OLSAYDI",
+   "kamera": {
+    "merkez": [
+     28.0,
+     39.0
+    ],
+    "genislik_km": 4000
+   },
+   "ulkeler": [
+    {
+     "iso": "TR"
+    },
+    {
+     "iso": "GR"
+    }
+   ],
+   "isgal": {
+    "saldiran": "TR",
+    "hedef": "GR"
+   },
+   "buyuk_yazi": {
+    "yazi": "LOZAN OLMASAYDI?",
+    "ust": "ALTERNATİF TARİH",
+    "cumle": 1
+   },
+   "anlatim": [
+    {
+     "metin": "Olası bir savaşta bu sınırlar değişirdi."
+    },
+    {
+     "metin": "Peki 1923'te Lozan imzalanmasaydı harita nasıl olurdu?",
+     "kartlar": [
+      "C15"
+     ]
+    }
+   ]
+  }
+ ],
+ "_dikey": true
+}
