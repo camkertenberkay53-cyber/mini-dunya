@@ -1,0 +1,47 @@
+1
+00:00:00,350 --> 00:00:04,286
+Haritalar yalan söyler! Büyük görünen aslında çok daha küçüktür.
+
+2
+00:00:04,406 --> 00:00:09,821
+1569'da Mercator'un çizdiği haritada kutuplara gidildikçe ülkeler devleşir.
+
+3
+00:00:09,941 --> 00:00:13,579
+80. enlemde harita ölçeği tam 6 katına çıkar!
+
+4
+00:00:13,699 --> 00:00:18,615
+Örneğin devasa görünen Grönland, Güney Amerika'nın neredeyse onda biri kadardır.
+
+5
+00:00:18,735 --> 00:00:20,375
+Nasıl bu kadar küçüldüm?
+
+6
+00:00:20,495 --> 00:00:23,841
+Peki Türkiye haritada neden bu kadar küçük görünüyor?
+
+7
+00:00:23,961 --> 00:00:27,489
+Ekvatora daha yakın olduğumuz için harita bizi sıkıştırıyor.
+
+8
+00:00:27,609 --> 00:00:32,052
+Türkiye'nin şeklini Avrupa'nın kuzeyine, İngiltere'nin üzerine taşıyalım.
+
+9
+00:00:32,172 --> 00:00:34,112
+Avrupa'yı kapladım!
+
+10
+00:00:34,232 --> 00:00:39,576
+Ülkemizin doğusu ile batısı arasında tam 76 dakikalık zaman farkı vardır.
+
+11
+00:00:39,696 --> 00:00:46,663
+Coğrafi merkezimiz ise Yozgat'ın Eşrefpaşa / Çandır mevkiinde, 1343 metre rakımdadır.
+
+12
+00:00:46,783 --> 00:00:51,873
+Büyük görünenin küçüldüğü bu haritada, sence en tuhaf yanılgı hangisi?

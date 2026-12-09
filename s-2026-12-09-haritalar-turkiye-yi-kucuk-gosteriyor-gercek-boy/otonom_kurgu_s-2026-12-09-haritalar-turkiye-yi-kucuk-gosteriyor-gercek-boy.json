@@ -1,0 +1,83 @@
+{
+ "konu": "Haritalar Türkiye'yi küçük gösteriyor, gerçek boyutu Londra'dan Varşova'ya",
+ "format": "shorts",
+ "kimlik": "s-2026-12-09-haritalar-turkiye-yi-kucuk-gosteriyor-gercek-boy",
+ "motor": "anlatim",
+ "notlar": [
+  "haritalar: []",
+  "anlatım temposu 13.3 → 14.4 kr/sn (%8 hızlandırıldı)"
+ ],
+ "tarz": "dunya",
+ "cesitlilik": {
+  "kanca": "paradoks",
+  "aci": "cografya",
+  "kapanis": "en"
+ },
+ "dil": "tr",
+ "arama": [
+  "Mercator projeksiyonu",
+  "Türkiye coğrafyası",
+  "Harita projeksiyonu"
+ ],
+ "kanca_benzerligi": {
+  "oran": 0.43,
+  "en_benzer": "Bazen en küçük görünenler, en büyük gerçeği saklar."
+ },
+ "dogrulama": [
+  "çıkarıldı: 'Sınırlarımız Londra'dan ta Polonya'nın başkenti Varşova'ya k' (Kartlarda Londra, Polonya veya Varşova gibi şehir ve ülke is)",
+  "düzeltildi: 'Coğrafi merkezimiz ise Yozgat'ta, 1343 metre rakım' → 'Coğrafi merkezimiz ise Yozgat'ın Eşrefpaşa / Çandı' (Kartlarda coğrafi merkezin bir 'tepe' olduğu belirtilmemişti)"
+ ],
+ "tamamlanan_konumlar": 0,
+ "atilan_ogeler": [],
+ "kelime": 96,
+ "diyalog_cumle": 2,
+ "ses_modeli": "gemini-2.5-pro-preview-tts",
+ "ses_motoru": [
+  "gemini"
+ ],
+ "gorunum": "gece",
+ "resim": {
+  "planli": 0,
+  "uretilen": 0
+ },
+ "duzen": {
+  "gorsel": 0.0,
+  "harita": 0.0,
+  "infografik": 1.0
+ },
+ "ses_temposu": {
+  "once": 13.33,
+  "sonra": 14.36,
+  "hedef": 15.0
+ },
+ "_tempo_orani": 1.08,
+ "sure_sn": 52.79,
+ "klip": {
+  "adet": 0,
+  "ekran_sn": 0,
+  "oran": 0.0
+ },
+ "gorsel_atif": [
+  "EOxCloudless https://cloudless.eox.at by EOX IT Services GmbH (Contains modified Copernicus Sentinel data 2016 & 2017), CC BY 4.0"
+ ],
+ "foto_sayisi": 0,
+ "yakin_sayisi": 1,
+ "yazi_cakismasi": 4,
+ "uydu_doku": {
+  "ad": "nasa_21600",
+  "genislik": 16384
+ },
+ "sinir_kaynaklari": [],
+ "kalite_hatalari": [],
+ "gecti": true,
+ "mp4": {
+  "yol": "/tmp/otonom_cikti/video/s-2026-12-09-haritalar-turkiye-yi-kucuk-gosteriyor-gercek-boy.mp4",
+  "boyut": 51071719
+ },
+ "bolumler": null,
+ "sure_toplam_sn": 931.4,
+ "maliyet": {
+  "usd": 0.3061,
+  "tl": 15.3
+ }
+}

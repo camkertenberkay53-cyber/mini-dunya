@@ -1,0 +1,292 @@
+{
+ "baslik": "Haritalar Türkiye'yi Küçük Gösteriyor! 🤯 Gerçek Boyutu",
+ "aciklama": "Haritalardaki kutup yanılgısı yüzünden Türkiye olduğundan çok daha küçük görünüyor. Peki Türkiye'yi Avrupa'nın üzerine taşırsak ne olur? Gerçek boyutumuz Londra'dan Varşova'ya kadar uzanıyor!",
+ "sahneler": [
+  {
+   "tur": "dunya",
+   "etiket": "HARİTA | YANILGI",
+   "baslik": "BİLİYOR MUYDUN?",
+   "kamera": {
+    "merkez": [
+     35.0,
+     39.0
+    ],
+    "genislik_km": 4000
+   },
+   "ulkeler": [
+    {
+     "iso": "TR"
+    }
+   ],
+   "anlatim": [
+    {
+     "metin": "Haritalar yalan söyler! Büyük görünen aslında çok daha küçüktür."
+    }
+   ]
+  },
+  {
+   "tur": "dunya",
+   "etiket": "HARİTA | YANILGI",
+   "buyuk_yazi": {
+    "yazi": "1. KUTUP YANILGISI",
+    "ust": "MERCATOR",
+    "cumle": 0
+   },
+   "ulkeler": [
+    {
+     "iso": "GL"
+    }
+   ],
+   "anlatim": [
+    {
+     "metin": "1569'da Mercator'un çizdiği haritada kutuplara gidildikçe ülkeler devleşir.",
+     "kartlar": [
+      "C1"
+     ]
+    }
+   ]
+  },
+  {
+   "tur": "dunya",
+   "etiket": "HARİTA | YANILGI",
+   "bilgi_karti": {
+    "ust": "ÖLÇEK",
+    "baslik": "6 KAT BÜYÜME",
+    "alt": "80. Enlem",
+    "deger": "6x",
+    "ikon": "harita",
+    "cumle": 0
+   },
+   "noktalar": [
+    {
+     "konum": [
+      -40.0,
+      80.0
+     ],
+     "etiket": "80. Enlem",
+     "deger": "6x",
+     "ikon": "rekor",
+     "renk": "#ff0000"
+    }
+   ],
+   "anlatim": [
+    {
+     "metin": "80. enlemde harita ölçeği tam 6 katına çıkar!",
+     "kartlar": [
+      "C3"
+     ]
+    }
+   ]
+  },
+  {
+   "tur": "dunya",
+   "etiket": "HARİTA | YANILGI",
+   "tasi": {
+    "iso": "GL",
+    "hedef": [
+     -60.0,
+     -10.0
+    ]
+   },
+   "toplar": [
+    {
+     "iso": "GL",
+     "konum": [
+      -40.0,
+      70.0
+     ],
+     "ifade": "saskin",
+     "sapka": "yok"
+    }
+   ],
+   "anlatim": [
+    {
+     "metin": "Örneğin devasa görünen Grönland, Güney Amerika'nın neredeyse onda biri kadardır.",
+     "kartlar": [
+      "C29"
+     ]
+    },
+    {
+     "metin": "Nasıl bu kadar küçüldüm?",
+     "konusan": "GL"
+    }
+   ]
+  },
+  {
+   "tur": "dunya",
+   "etiket": "HARİTA | GERÇEK BOYUT",
+   "buyuk_yazi": {
+    "yazi": "2. GERÇEK BOYUT",
+    "ust": "TÜRKİYE",
+    "cumle": 0
+   },
+   "ulkeler": [
+    {
+     "iso": "TR"
+    }
+   ],
+   "anlatim": [
+    {
+     "metin": "Peki Türkiye haritada neden bu kadar küçük görünüyor?"
+    }
+   ]
+  },
+  {
+   "tur": "dunya",
+   "etiket": "HARİTA | GERÇEK BOYUT",
+   "oklar": [
+    {
+     "yol": [
+      [
+       35.0,
+       0.0
+      ],
+      [
+       35.0,
+       39.0
+      ]
+     ],
+     "ikon": "ulasim",
+     "renk": "#ff0000"
+    }
+   ],
+   "anlatim": [
+    {
+     "metin": "Ekvatora daha yakın olduğumuz için harita bizi sıkıştırıyor.",
+     "kartlar": [
+      "C30"
+     ]
+    }
+   ]
+  },
+  {
+   "tur": "dunya",
+   "etiket": "HARİTA | GERÇEK BOYUT",
+   "tasi": {
+    "iso": "TR",
+    "hedef": [
+     -0.12,
+     51.5
+    ]
+   },
+   "kamera": {
+    "merkez": [
+     10.0,
+     50.0
+    ],
+    "genislik_km": 3000
+   },
+   "anlatim": [
+    {
+     "metin": "Türkiye'nin şeklini Avrupa'nın kuzeyine, İngiltere'nin üzerine taşıyalım."
+    }
+   ]
+  },
+  {
+   "tur": "dunya",
+   "etiket": "HARİTA | GERÇEK BOYUT",
+   "isgal": {
+    "saldiran": "TR",
+    "hedef": "GB"
+   },
+   "toplar": [
+    {
+     "iso": "TR",
+     "konum": [
+      10.0,
+      52.0
+     ],
+     "ifade": "mutlu",
+     "sapka": "yok"
+    }
+   ],
+   "anlatim": [
+    {
+     "metin": "Avrupa'yı kapladım!",
+     "konusan": "TR"
+    }
+   ]
+  },
+  {
+   "tur": "dunya",
+   "etiket": "HARİTA | GERÇEK BOYUT",
+   "rozetler": [
+    {
+     "ikon": "saat",
+     "deger": "76 Dk",
+     "konum": [
+      35.0,
+      39.0
+     ],
+     "renk": "#ff9900"
+    }
+   ],
+   "kamera": {
+    "merkez": [
+     35.0,
+     39.0
+    ],
+    "genislik_km": 2000
+   },
+   "anlatim": [
+    {
+     "metin": "Ülkemizin doğusu ile batısı arasında tam 76 dakikalık zaman farkı vardır.",
+     "kartlar": [
+      "C15"
+     ]
+    }
+   ]
+  },
+  {
+   "tur": "dunya",
+   "etiket": "HARİTA | GERÇEK BOYUT",
+   "yakin": {
+    "konum": [
+     35.487361,
+     39.245472
+    ]
+   },
+   "noktalar": [
+    {
+     "konum": [
+      35.487361,
+      39.245472
+     ],
+     "etiket": "Yozgat",
+     "deger": "1343m",
+     "ikon": "sehir",
+     "renk": "#ff0000"
+    }
+   ],
+   "anlatim": [
+    {
+     "metin": "Coğrafi merkezimiz ise Yozgat'ın Eşrefpaşa / Çandır mevkiinde, 1343 metre rakımdadır.",
+     "kartlar": [
+      "C23"
+     ]
+    }
+   ]
+  },
+  {
+   "tur": "dunya",
+   "etiket": "HARİTA | YANILGI",
+   "damga": {
+    "yazi": "EN TUHAF HANGİSİ?",
+    "cumle": 0
+   },
+   "kamera": {
+    "merkez": [
+     0.0,
+     20.0
+    ],
+    "genislik_km": 12000
+   },
+   "anlatim": [
+    {
+     "metin": "Büyük görünenin küçüldüğü bu haritada, sence en tuhaf yanılgı hangisi?"
+    }
+   ]
+  }
+ ],
+ "_dikey": true
+}
