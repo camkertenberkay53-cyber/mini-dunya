@@ -116,6 +116,15 @@ jobs:
         run: |
           mkdir -p yayin
           git fetch -q origin yayin-durumu 2>/dev/null && git show origin/yayin-durumu:yayin/durum_yo.json > yayin/durum_yo.json 2>/dev/null || echo '{}' > yayin/durum_yo.json
+      - name: "Uzun belgesel türevleri (Faz-122: türev Shorts araştırmayı yeniden kullanır)"
+        if: ${{ startsWith(inputs.konu, '@uzun:') }}
+        run: |
+          mkdir -p yayin
+          git fetch -q origin yayin-durumu 2>/dev/null || exit 0
+          for f in $(git ls-tree --name-only origin/yayin-durumu yayin/ | grep '/turev_'); do
+            git show "origin/yayin-durumu:$f" > "$f"
+          done
+          ls -la yayin/
       - name: Kimlik
         id: kimlik
         env: {YK: "${{ inputs.yayin_kimligi }}"}

@@ -11,6 +11,7 @@ from __future__ import annotations
 
 import json
 import os
+import re
 import shutil
 import subprocess
 import sys
@@ -40,19 +41,87 @@ def _kanal_listeleri() -> dict:
         return {}
 
 
+def _havuz(havuz_yolu: Path | None = None) -> dict:
+    return kq.havuz_oku(havuz_yolu or Path(os.environ.get("KONU_HAVUZU") or "konu_havuzu.yaml"))
+
+
+def _seri(kimlik: str, havuz: dict) -> dict | None:
+    """Görevin serisi (Faz-122). Türev Shorts ('t2-<uzun slug>') kendi uzun videosunun serisinde sayılır."""
+    slug = kimlik[13:] if len(kimlik) > 13 else ""
+    m = re.match(r"t\d+-(.+)", slug)
+    if not m and not kimlik.startswith("u-"):   # havuzdan sıradan Shorts seriye girmez (seri = uzunlar + türevleri)
+        return None
+    if m:
+        return next((kq.seri_bul(havuz, k) for _, ks in kq.seriler(havuz) for k in ks
+                     if kq._slug(k).startswith(m.group(1))), None)
+    return kq.seri_bul(havuz, slug) if slug else None
+
+
 def oynatma_listeleri(bicim: str, kimlik: str, havuz_yolu: Path | None = None) -> list[str]:
-    """Biçim listesi + (varsa) temanın listesi (konu_havuzu.yaml → oynatma_listesi)."""
+    """Biçim listesi + (varsa) temanın listesi (konu_havuzu.yaml → oynatma_listesi) + (varsa) serinin listesi."""
     adlar = [_kanal_listeleri().get(bicim) or BICIM_LISTESI.get(bicim, BICIM_LISTESI["shorts"])]
-    havuz_yolu = havuz_yolu or Path(os.environ.get("KONU_HAVUZU") or "konu_havuzu.yaml")
     try:
-        havuz = kq.havuz_oku(havuz_yolu)
+        havuz = _havuz(havuz_yolu)
         tema = kq.kategori(havuz, bicim, kimlik[13:]) if len(kimlik) > 13 else None
         ek = (havuz.get("oynatma_listesi") or {}).get(tema)
         if ek and ek not in adlar:
             adlar.append(ek)
+        seri = _seri(kimlik, havuz)
+        if seri and seri["ad"] not in adlar:
+            adlar.append(seri["ad"])
     except Exception:   # noqa: BLE001
         pass
     return adlar
+
+
+def _seri_adlari() -> set:
+    try:
+        return {ad for ad, _ in kq.seriler(_havuz())}
+    except Exception:   # noqa: BLE001
+        return set()
+
+
+def seri_metni(gorev: str, durum: dict, havuz_yolu: Path | None = None) -> str:
+    """Faz-122: açıklamaya seri satırı — 'Seri: X (2/5)' + yayındaki önceki bölümün bağlantısı."""
+    try:
+        havuz = _havuz(havuz_yolu)
+        seri = _seri(gorev, havuz)
+    except Exception:   # noqa: BLE001
+        return ""
+    if not seri:
+        return ""
+    satir = [f"📚 {seri['ad']} serisi ({seri['no']}/{seri['toplam']})"]
+    if seri["no"] > 1 and not re.match(r"t\d+-", gorev[13:]):
+        onceki = kq._slug(seri["konular"][seri["no"] - 2])
+        url = next((v.get("url") for k, v in durum.items() if k.startswith("u-") and k[13:] == onceki
+                    and v.get("durum") == "yuklendi" and v.get("url")), None)
+        if url:
+            satir.append(f"◀ Önceki bölüm: {url}")
+    return "\n".join(satir)
+
+
+def turev_acilari(sen: dict, en_cok: int = 4) -> list[dict]:
+    """Uzun belgeselin Shorts'a dönüşecek açıları: giriş dışındaki bölümler (ad + özet), en çok en_cok."""
+    b = [x for x in sen.get("bolumler") or [] if str(x.get("no")) != "1" and x.get("ad")]
+    return [{"ad": x["ad"], "ozet": x.get("ozet") or ""} for x in b[:en_cok]]
+
+
+def turev_yaz(gorev: str, is_: Path, durum_yolu: Path) -> int:
+    """Faz-122: yüklenen uzun belgeselin araştırması + bölüm açıları durum dalına (yayin/turev_<görev>.json);
+    kuyruk bunlardan Shorts üretir (araştırma yeniden yapılmaz). Dönüş: açı sayısı."""
+    try:
+        sen = json.loads((is_ / "anlatim_senaryo.json").read_text())
+        ara = json.loads((is_ / "arastirma.json").read_text())
+        konu = json.loads((is_ / "konu.json").read_text()) if (is_ / "konu.json").exists() else {}
+    except (OSError, ValueError):
+        return 0
+    acilar = turev_acilari(sen)
+    if not acilar:
+        return 0
+    yol = Path(durum_yolu).parent / f"turev_{gorev}.json"
+    yol.write_text(json.dumps({"konu": konu.get("konu") or sen.get("baslik") or gorev, "baslik": sen.get("baslik"),
+                               "acilar": acilar, "arastirma": ara}, ensure_ascii=False))
+    return len(acilar)
 
 
 def son_uzun_url(durum: dict, simdi: datetime | None = None) -> str:
@@ -101,6 +170,14 @@ def isle(gorev: str, kimlik: str, kurgu_sonucu: str, cikti: Path, is_kok: Path, 
     konu = json.loads((is_ / "konu.json").read_text()) if (is_ / "konu.json").exists() else {}
     if gorev.startswith("s-"):   # Faz-92: Shorts açıklamasında yayındaki en son uzun videoya bağlantı
         os.environ["ILGILI_UZUN_URL"] = son_uzun_url(kq.durum_oku(Path(durum_yolu)))
+        m = re.match(r"t\d+-(.+)", gorev[13:])
+        if m:   # Faz-122: türev Shorts kendi uzun belgeseline bağlanır
+            du = kq.durum_oku(Path(durum_yolu))
+            url = next((v.get("url") for k, v in du.items() if k.startswith("u-") and k[13:].startswith(m.group(1))
+                        and v.get("url")), None)
+            if url:
+                os.environ["ILGILI_UZUN_URL"] = url
+    os.environ["SERI_METNI"] = seri_metni(gorev, kq.durum_oku(Path(durum_yolu)))
     kapak = next((p for p in (cikti / "video" / f"{kimlik}_thumbnail.jpg", cikti / "video" / f"{kimlik}_thumbnail.png")
                   if p.exists() and p.stat().st_size <= yt.KAPAK_EN_COK_BAYT), None)
     g = None
@@ -119,11 +196,18 @@ def isle(gorev: str, kimlik: str, kurgu_sonucu: str, cikti: Path, is_kok: Path, 
     if y["durum"] == "yuklendi":
         listeler = oynatma_listeleri(k.get("format", "shorts"), gorev)   # tema konu kimliğinden (gorev) okunur
         try:   # Faz-83: biçim + tema listesine ekle; hata yüklemeyi bozmaz, rapora yazılır
-            y["oynatma_listeleri"] = yt.listelere_ekle(y["video_id"], listeler)
+            y["oynatma_listeleri"] = yt.listelere_ekle(y["video_id"], listeler, olustur=_seri_adlari())
         except Exception as e:   # noqa: BLE001
             y["oynatma_listeleri"] = f"hata: {str(e)[:200]}"
         (cikti / "youtube_yukleme.json").write_text(json.dumps(y, ensure_ascii=False, indent=1))
-        kq.guncelle(durum_yolu, gorev, "yuklendi", {x: y.get(x) for x in ("video_id", "url", "publishAt", "gizlilik")})
+        ek = {}
+        if gorev.startswith("u-") and k.get("tarz") != "dunya":   # Faz-122: Tarih Sahnesi uzunu → Shorts türevleri
+            try:
+                ek["turev"] = turev_yaz(gorev, is_, Path(durum_yolu))
+            except Exception as e:   # noqa: BLE001 — türev yazılamazsa yükleme bozulmaz
+                y["turev_hatasi"] = str(e)[:200]
+        kq.guncelle(durum_yolu, gorev, "yuklendi", {**{x: y.get(x) for x in ("video_id", "url", "publishAt", "gizlilik")},
+                                                     **ek})
     elif y["durum"] == "hata":
         kq.guncelle(durum_yolu, gorev, "hata", {"neden": f"yükleme: {y.get('neden')}"})
     else:   # atlandi: üretildi ama yüklenmedi (yayın kapalı / kimlik yok) — tekrar üretilmez

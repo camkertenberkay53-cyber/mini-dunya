@@ -158,7 +158,9 @@ Her sahneye isteğe bağlı "baslik": {"no": "1", "metin": "Defter"} (bölüm/a�
 
 
 KANCA_KURALLARI = """İZLEYİCİYİ TUTMA TEKNİKLERİ (zorunlu):
-- İlk 2 saniye: "kanca" sahnesi. Kanca cümlesi ya şaşırtıcı bir sonuç ("Bir yıl içinde 250 yıllık bir devlet yok oldu"),
+- Faz-122 AÇILIŞ: ekrandaki ilk büyük yazı (kanca_yazi / vurgu_metni) mümkünse "TARİH · YER" biçiminde olsun
+  (ör. "29 AĞUSTOS 1526 · MOHAÇ", "1071 · MALAZGİRT") — izleyici ilk saniyede nerede ve ne zamanda olduğunu bilir.
+- İlk 2 saniye: "kanca" sahnesi. Kanca cümlesi ya belirli bir ANIN sahnesi (tarih + yer + kişi), ya şaşırtıcı bir sonuç ("Bir yıl içinde 250 yıllık bir devlet yok oldu"),
   ya bir çelişki ("Sayıca az olan ordu, üç kat büyüğünü nasıl yendi?"), ya da doğrudan bir soru olmalı. Selamlama,
   "bu videoda" gibi girişler YASAK.
 - Açık döngü: ilk 10 saniyede bir soru bırak, cevabını sona sakla ("ama asıl şaşırtıcı olan sonradan geldi").
@@ -202,6 +204,11 @@ KANCA_TARZLARI = [
     ("efsane", "yaygın bir EFSANEYİ söyleyip 'gerçek farklı' diye aç (yalnız kartlarla doğrulanabiliyorsa)"),
     ("harita", "bir HARİTA bilmecesiyle aç (bu sınır/rota neden böyle?)"),
     ("gun", "tek bir GÜNÜN/anın dünyayı değiştirmesiyle aç"),
+    # Faz-122: belgesel 'soğuk açılış' — tarih kanallarının en güçlü açılışı; listede iki kez (daha sık seçilir)
+    ("sahne", "SAHNEYLE (soğuk açılış) aç: belirli bir AN — tarih + yer + kişi ('29 Ağustos 1526 sabahı. Mohaç Ovası. "
+              "Kanuni'nin ordusu bataklığın kıyısında bekliyor.'), sonra o anın büyük sorusu"),
+    ("sahne", "SAHNEYLE (soğuk açılış) aç: olayın en gergin ANI — tarih + yer + kişi, kısa ve görsel cümlelerle; "
+              "ardından bu ana nasıl gelindiği sorusu"),
 ]
 ANLATI_ACILARI = [
     ("cografya", "coğrafyanın (dağ, nehir, boğaz, bozkır) sonucu nasıl belirlediği"),
@@ -215,7 +222,7 @@ ANLATI_ACILARI = [
 ]
 KAPANIS_SORULARI = [
     ("haklı", "'Sence kim haklıydı?' türünden taraf seçtiren"),
-    ("sen", "'Sen olsan ne yapardın?' türünden izleyiciyi yerine koyan"),
+    ("sen", "'Siz o gün orada olsaydınız hangi kararı verirdiniz?' türünden izleyiciyi yerine koyan"),
     ("olmasaydi", "'Bu olmasaydı harita nasıl olurdu?' türünden alternatif tarih"),
     ("en", "'Sence en büyük hata/etken hangisiydi?' türünden seçtiren"),
 ]
@@ -518,7 +525,7 @@ def senaryo_uret(g, konu: str, ara: dict, bicim: str) -> dict:
                "sonraki": [f"{x.get('ad')}: {x.get('ozet')}" for x in bolumler[i:]],
                "yazilan": " ".join(c.get("metin", "") for s_ in sen["sahneler"] for c in s_.get("anlatim") or [])}
         s = _sahneli_senaryo(g, konu, ara, "uzun", bol, ozetler)
-        sen["bolumler"].append({"no": i, "ad": bol["ad"], "ilk_sahne": len(sen["sahneler"])})
+        sen["bolumler"].append({"no": i, "ad": bol["ad"], "ozet": bol["ozet"], "ilk_sahne": len(sen["sahneler"])})
         sen["sahneler"] += s["sahneler"]
         ozetler.append(f"{bol['ad']}: {bol['ozet']}")
     for s_ in sen["sahneler"][1:]:   # Faz-85b: bölümler kendi 'kanca'sını koyabiliyor — yalnız ilk sahne kanca kalır
@@ -550,7 +557,7 @@ def bolum_kurali(bolum: dict | None) -> str:
 
 
 def _sahneli_senaryo(g, konu, ara, bicim, bolum=None, ozetler=None) -> dict:
-    istem = senaryo_istemi(konu, ara, bicim, bolum, ozetler) + anma_ek(bolum) + bolum_kurali(bolum)
+    istem = senaryo_istemi(konu, ara, bicim, bolum, ozetler) + anma_ek(bolum) + bolum_kurali(bolum) + _TUREV_ODAK
     sen = _gemini_json(g, istem, "anlatim_senaryo", {"bolum": (bolum or {}).get("no")})
     if isinstance(sen, list):   # Faz-115c: üst düzey JSON dizi gelirse sarılır
         sen = {"sahneler": sen}
@@ -701,6 +708,30 @@ def harita_yalniz_duzelt(sen: dict) -> list[str]:
         sahneler[i] = yedek
         notlar.append(f"sahne {i + 1}: '{s.get('tur')}' → harita (yalnız harita formatı)")
     return notlar
+
+
+_TUREV_ODAK = ""   # Faz-122: türev Shorts'ta senaryo istemine eklenen odak (uret başında sıfırlanır)
+TUREV_KLASOR = Path(os.environ.get("TUREV_KLASOR") or "yayin")
+
+
+def turev_dosyasi(uzun_gorev: str) -> Path:
+    return TUREV_KLASOR / f"turev_{uzun_gorev}.json"
+
+
+def turev_yukle(konu: str) -> dict:
+    """'@uzun:<uzun görev>:<açı no>' → {"konu", "odak", "arastirma", "uzun", "aci"} (yayin/turev_<görev>.json)."""
+    try:
+        _, gorev, no = konu.split(":", 2)
+        veri = json.loads(turev_dosyasi(gorev).read_text())
+        aci = veri["acilar"][int(no) - 1]
+    except (ValueError, OSError, KeyError, IndexError) as e:
+        raise AnlatimHatasi("turev", f"uzun belgesel türevi bulunamadı ({konu}): {e}") from None
+    odak = (f"\n\nBU SHORTS, kanaldaki '{veri.get('baslik') or veri['konu']}' belgeselinden TEK BİR ANI anlatır: "
+            f"«{aci['ad']}» — {aci['ozet']}. Konunun tamamını özetleme; yalnız bu anı, kendi başına anlaşılır, "
+            "sahneyle açılan ve merak bırakan bir hikâye olarak anlat. Son cümle, olayın devamının kanaldaki tam "
+            "belgeselde anlatıldığını ölçülü biçimde hatırlatsın.")
+    return {"konu": f"{veri['konu']}: {aci['ad']}", "odak": odak, "arastirma": veri["arastirma"],
+            "uzun": gorev, "aci": aci["ad"]}
 
 
 def anma_ek(bolum: dict | None = None) -> str:
@@ -1007,6 +1038,32 @@ def zamanla(cs: list[dict], sureler: dict, n_sahne: int) -> tuple[list[dict], li
     return cs, sahne_sure
 
 
+def kaynakca(cs: list[dict], ara: dict, en_cok: int = 8) -> list[dict]:
+    """Faz-122: açıklamaya 'Kaynaklar' — videoda GERÇEKTEN kullanılan kartların kaynakları, en çok kullanılandan
+    başlayarak (kitap/makale önce, ansiklopedi sonra). Dönüş: [{"baslik", "url"}]."""
+    kart = {k["id"]: k for k in ara.get("kartlar") or []}
+    kaynak = {k["id"]: k for k in ara.get("kaynaklar") or []}
+    sayac: dict[str, int] = {}
+    for c in cs:
+        for kid in c.get("kartlar") or []:
+            for kn in (kart.get(kid) or {}).get("kaynaklar") or []:
+                sayac[kn] = sayac.get(kn, 0) + 1
+    sira = sorted(sayac, key=lambda x: ((kaynak.get(x) or {}).get("tur") == "ansiklopedi", -sayac[x], x))
+    out, gorulen = [], set()
+    for kn in sira:
+        k = kaynak.get(kn)
+        if not k or not str(k.get("baslik") or "").strip():
+            continue
+        anahtar = (k.get("url") or k["baslik"]).strip().lower()
+        if anahtar in gorulen:
+            continue
+        gorulen.add(anahtar)
+        out.append({"baslik": str(k["baslik"]).strip()[:120], "url": str(k.get("url") or "").strip()})
+        if len(out) >= en_cok:
+            break
+    return out
+
+
 def konusma_zarfi(cs: list[dict], sureler: dict, toplam: float, fps: int = 30) -> list[float]:
     """Faz-120: dudak senkronu — anlatım sesinin kare başına (30/sn) 0..1 açıklık zarfı. Cümle başına normalize
     (kısık cümlede de ağız açılır), hafif yumuşatma; sessiz yerler 0."""
@@ -1214,8 +1271,19 @@ def uret(konu: str, bicim: str, kimlik: str, is_kok: Path, cikti: Path, g=None, 
             gb.write_text(json.dumps(gundem_bilgi, ensure_ascii=False))
         konu = gundem_bilgi["konu"]
         log(f"gündem konusu: {konu} ({gundem_bilgi.get('gundem') or gundem_bilgi.get('neden')})")
+    global _TUREV_ODAK
+    _TUREV_ODAK = ""
+    turev = None
+    if konu.strip().startswith("@uzun:"):   # Faz-122: uzun belgeselden türeyen Shorts — araştırma yeniden kullanılır
+        turev = turev_yukle(konu.strip())
+        konu = turev["konu"]
+        _TUREV_ODAK = turev["odak"]
+        if not (is_ / "arastirma.json").exists():
+            (is_ / "arastirma.json").write_text(json.dumps(turev["arastirma"], ensure_ascii=False, indent=1))
+        log(f"uzun belgeselden Shorts: {konu}")
     from motor.anlatim.cizim import dil
     rapor = {"konu": konu, "format": bicim, "kimlik": kimlik, "motor": "anlatim", "notlar": [], "tarz": tarz(),
+             **({"turev": {k: turev[k] for k in ("uzun", "aci")}} if turev else {}),
              "cesitlilik": {k: v for k, v in cesitlilik(konu, bicim).items() if not k.startswith("_")},
              "dil": dil(), **({"gundem": gundem_bilgi} if gundem_bilgi else {})}
     t0 = time.time()
@@ -1380,6 +1448,7 @@ def uret(konu: str, bicim: str, kimlik: str, is_kok: Path, cikti: Path, g=None, 
             rapor["notlar"].append(f"kapak üretilemedi: {e}")
     # 7) yayın sözleşmesi (yayin_isi.py bunları okur)
     senaryo_yayin = {"baslik": sen.get("baslik"), "aciklama": sen.get("aciklama") or "", "atif": cg.ATIF + " " + IKON_ATIF,
+                     "kaynakca": kaynakca(cs, ara),
                      "kanca": "S1", "cumleler": [{"id": c["id"], "metin": c["metin"], "kartlar": c["kartlar"]} for c in cs]}
     (is_ / "senaryo.json").write_text(json.dumps(senaryo_yayin, ensure_ascii=False, indent=1))
     (is_ / "konu.json").write_text(json.dumps({"baslik": sen.get("baslik") or konu, "konu": konu}, ensure_ascii=False))

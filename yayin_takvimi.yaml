@@ -19,7 +19,8 @@ otomatik:
   # Faz-119 (kullanıcı kararı, 9 Ara): Shorts öncelikli dönem — günde 3 Shorts, uzun belgesel 2 haftada bir pazar
   # ve ucuz/animasyonlu (çizimli harita + uydu; resim/klip yok ≈ 25-45 TL; eskiden 130-310 TL)
   shorts_saatleri:
-    - {saat: "12:00", tarz: harita, baslangic: "2026-12-10"}
+    # Faz-122: 12:00 slotu önce son uzun belgeselin bir anını Shorts yapar (araştırma hazır; açı kalmadıysa havuz)
+    - {saat: "12:00", tarz: harita, baslangic: "2026-12-10", konu_kaynagi: uzun_turev}
     - "15:00"
     - {saat: "18:00", tarz: harita, baslangic: "2026-12-07"}
   uzun_saati: "19:00"

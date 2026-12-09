@@ -10,6 +10,8 @@ python3 -m motor.studyo.kuyruk_yoneticisi guncelle --kimlik K --yeni-durum ureti
 """
 from __future__ import annotations
 
+import re
+
 import argparse
 import json
 import os
@@ -104,11 +106,56 @@ def konular(havuz: dict, mod: str) -> list[tuple[str | None, str]]:
     return [(None, x) for x in v]
 
 
-def aday_sirasi(havuz: dict, mod: str, tarih) -> list[tuple[str | None, str]]:
-    """O günün teması önce (haftalik_tema), sonra diğer temalar sırayla (tema boşalırsa yayın aksamaz)."""
+def aday_sirasi(havuz: dict, mod: str, tarih, kullanilan: set | None = None) -> list[tuple[str | None, str]]:
+    """O günün teması önce (haftalik_tema), sonra diğer temalar sırayla (tema boşalırsa yayın aksamaz).
+    Faz-122: uzun videolarda SERİLER önce — başlanmış serinin sıradaki bölümü, sonra sıradaki seri (izleyici seriyi
+    sırayla izler, oynatma listesi dolar)."""
     tema = ((havuz.get("haftalik_tema") or {}).get(mod) or {}).get(tarih.isoweekday())
     hepsi = konular(havuz, mod)
-    return [c for c in hepsi if c[0] == tema] + [c for c in hepsi if c[0] != tema]
+    sira = [c for c in hepsi if c[0] == tema] + [c for c in hepsi if c[0] != tema]
+    if mod != "uzun" or not havuz.get("seriler"):
+        return sira
+    kul = kullanilan or set()
+    once = []
+    sl = seriler(havuz)
+    basli = [x for x in sl if any(_slug(k) in kul for k in x[1])]
+    for _, ks in basli + [x for x in sl if x not in basli]:
+        for k in ks:
+            c = next((c for c in hepsi if c[1] == k), None)
+            if c and c not in once:
+                once.append(c)
+    return once + [c for c in sira if c not in once]
+
+
+def seriler(havuz: dict) -> list[tuple[str, list[str]]]:
+    """Faz-122: konu_havuzu.yaml 'seriler': {seri adı: [konu, ...]} (sıralı)."""
+    return [(str(ad), [str(k) for k in ks or []]) for ad, ks in (havuz.get("seriler") or {}).items()]
+
+
+def seri_bul(havuz: dict, konu_ya_da_slug: str) -> dict | None:
+    """Konunun serisi: {"ad", "no" (1'den), "toplam", "konular"}; seride değilse None."""
+    s = _slug(konu_ya_da_slug)
+    for ad, ks in seriler(havuz):
+        for i, k in enumerate(ks):
+            if _slug(k) == s:
+                return {"ad": ad, "no": i + 1, "toplam": len(ks), "konular": ks}
+    return None
+
+
+TUREV_ON = "@uzun:"   # Faz-122: uzun videodan türeyen Shorts — konu '@uzun:<uzun görev kimliği>:<açı no>'
+
+
+def turev_adayi(durum: dict, kullanilan: set) -> tuple[str, str] | None:
+    """Yüklenmiş uzun videolardan (durum 'turev': açı sayısı) henüz Shorts'a çevrilmemiş ilk açı → (konu, slug).
+    En yeni uzun önce (izleyiciyi taze belgesele yönlendirir)."""
+    uzunlar = sorted((k for k, v in durum.items() if k.startswith("u-") and v.get("durum") == "yuklendi"
+                      and int(v.get("turev") or 0) > 0), reverse=True)
+    for u in uzunlar:
+        for i in range(int(durum[u]["turev"])):
+            slug = f"t{i + 1}-{u[13:]}"[:48]
+            if slug not in kullanilan:
+                return f"{TUREV_ON}{u}:{i + 1}", slug
+    return None
 
 
 def yildonumleri(havuz: dict) -> dict[str, tuple[str, int]]:
@@ -205,18 +252,27 @@ def otomatik_gorevler(t: dict, durum: dict, havuz: dict, simdi: datetime) -> lis
                                key=lambda k: (str(durum[k].get("publishAt") or ""), k))
             mevcut = mevcutlar[si] if si < len(mevcutlar) else None
             yd = None
+            hepsi = set().union(*kullanilan.values())
+            tv = turev_adayi(durum, hepsi) if kaynak == "uzun_turev" and not mevcut else None
             if kaynak == "gundem" and not mevcut:   # Faz-96: konu üretim anında gündemden seçilir (gundem.py)
                 konu, slug = GUNDEM_KONU, "gundem"
+            elif tv:   # Faz-122: uzun belgeselin bir anı Shorts olur (araştırma hazır, maliyet düşük)
+                konu, slug = tv
+                kullanilan[mod].add(slug)
             elif mevcut:
                 slug = mevcut[len(on):]
                 konu = next((x for _, x in konular(havuz, mod) if _slug(x) == slug), durum[mevcut].get("konu") or slug)
+                if re.match(r"t\d+-", slug):   # türev Shorts: konu uzun görevinden yeniden kurulur
+                    i, uz = slug[1:].split("-", 1)
+                    u = next((k for k in durum if k.startswith("u-") and k[13:].startswith(uz)), None)
+                    konu = f"{TUREV_ON}{u}:{i}" if u else konu
             else:
                 # Faz-83: bir konu Shorts'ta ya da uzunda kullanıldıysa diğerinde de tekrar edilmez (art arda aynı konu yok)
                 hepsi = set().union(*kullanilan.values())
                 # Faz-85: o gün (uzunda ±3 gün) yıldönümü olan konu önce; yıldönümlü konular başka günde seçilmez
                 yd = yildonumu_adayi(havuz, mod, tarih, hepsi, 3 if mod == "uzun" else 0)
                 ayrilan = {_slug(x) for x in yildonumleri(havuz)}
-                konu = yd[0] if yd else next((x for _, x in aday_sirasi(havuz, mod, tarih)
+                konu = yd[0] if yd else next((x for _, x in aday_sirasi(havuz, mod, tarih, hepsi)
                                               if _slug(x) not in hepsi and _slug(x) not in ayrilan), None)
                 if konu is None:
                     continue
