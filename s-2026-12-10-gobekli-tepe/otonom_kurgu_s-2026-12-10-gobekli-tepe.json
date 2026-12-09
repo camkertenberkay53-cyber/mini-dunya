@@ -1,0 +1,77 @@
+{
+ "konu": "Göbekli Tepe",
+ "format": "shorts",
+ "kimlik": "s-2026-12-10-gobekli-tepe",
+ "motor": "anlatim",
+ "notlar": [
+  "haritalar: ['konum', 'alan_goster', 'konum', 'rota', 'buyume', 'ticaret', 'alan_goster', 'karsilastirma']",
+  "anlatım temposu 14.3 → 15.0 kr/sn (%5 hızlandırıldı)"
+ ],
+ "tarz": "harita",
+ "cesitlilik": {
+  "kanca": "soru",
+  "aci": "teknoloji",
+  "kapanis": "en"
+ },
+ "dil": "tr",
+ "arama": [
+  "Göbeklitepe",
+  "Klaus Schmidt (arkeolog)",
+  "Çanak Çömleksiz Neolitik"
+ ],
+ "kanca_benzerligi": {
+  "oran": 0.47,
+  "en_benzer": "751 yılında dünyanın iki devi, Orta Asya'nın hâkimiyeti için karşı karşıya geldi."
+ },
+ "dogrulama": [
+  "düzeltildi: 'Çapı 150 metre olan bu kırmızı topraklı alan, sıra' → 'Çapı 150 metre kadar olan bu kırmızı topraklı alan' (Kartta alanın çapının '150 metre kadar' olduğu belirtilmişti)",
+  "düzeltildi: 'Kazı başkanı Klaus Schmidt'e göre, tonlarca ağırlı' → 'Kazı başkanı Klaus Schmidt ve ekibine göre, tonlar' (Kartta bu düşüncenin kazı başkanı Klaus Schmidt 've ekibi'ne)",
+  "düzeltildi: 'Dikilitaşları yarım kilometre taşımak ve yapıları ' → 'Dikilitaşları yarım kilometreye yakın taşımak ve y' (Kartta mesafenin 'yarım kilometreye yakın' olduğu belirtilmi)",
+  "düzeltildi: 'Merkezdeki taşlar, ana kayada açılan 50 santimetre' → 'C yapısındaki merkez dikilitaşlar, ana kayada açıl' (Kartta bu durumun 'C yapısındaki' merkez dikilitaşlar için g)"
+ ],
+ "tamamlanan_konumlar": 3,
+ "atilan_ogeler": [],
+ "kelime": 132,
+ "diyalog_cumle": 0,
+ "ses_modeli": "gemini-2.5-pro-preview-tts",
+ "ses_motoru": [
+  "gemini"
+ ],
+ "resim": {
+  "planli": 0,
+  "uretilen": 0
+ },
+ "duzen": {
+  "gorsel": 0.0,
+  "harita": 1.0,
+  "infografik": 0.0
+ },
+ "ses_temposu": {
+  "once": 14.34,
+  "sonra": 14.99,
+  "hedef": 15.0
+ },
+ "_tempo_orani": 1.046048632218845,
+ "sure_sn": 68.32,
+ "klip": {
+  "adet": 0,
+  "ekran_sn": 0,
+  "oran": 0.0
+ },
+ "gorsel_atif": [],
+ "foto_sayisi": 0,
+ "yakin_sayisi": 0,
+ "sinir_kaynaklari": [],
+ "kalite_hatalari": [],
+ "gecti": true,
+ "mp4": {
+  "yol": "/tmp/otonom_cikti/video/s-2026-12-10-gobekli-tepe.mp4",
+  "boyut": 38289795
+ },
+ "bolumler": null,
+ "sure_toplam_sn": 447.7,
+ "maliyet": {
+  "usd": 0.2291,
+  "tl": 11.46
+ }
+}

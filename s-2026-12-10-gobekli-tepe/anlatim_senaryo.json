@@ -1,0 +1,290 @@
+{
+ "baslik": "Göbekli Tepe: İnsanlık 10.000 Yıl Önce Nasıl Bir Araya Geldi?",
+ "aciklama": "Tekerleğin bile olmadığı bir dönemde, tonlarca ağırlıktaki taşlar nasıl taşındı? Göbekli Tepe'nin inşası ve insanlık tarihindeki devasa organizasyonun sırları.",
+ "karakterler": [
+  {
+   "ad": "Klaus Schmidt",
+   "tarif": "Middle-aged man, short white hair, round glasses, wearing a beige archaeologist vest and a wide-brimmed hat, dusty environment"
+  }
+ ],
+ "sahneler": [
+  {
+   "tur": "harita",
+   "harita_turu": "konum",
+   "kanca_yazi": "YÜZLERCE KİŞİ NASIL TOPLANDI?",
+   "kure_acilis": true,
+   "kamera": {
+    "merkez": [
+     38.922,
+     37.223
+    ],
+    "genislik_km": 2000
+   },
+   "kamera_son": {
+    "merkez": [
+     38.922,
+     37.223
+    ],
+    "genislik_km": 500
+   },
+   "isaretler": [
+    {
+     "ikon": "tapinak",
+     "yer": "Göbekli Tepe",
+     "etiket": "MÖ 9500"
+    }
+   ],
+   "anlatim": [
+    {
+     "metin": "İnsanlık, devasa yapıları inşa etmek için yüzlerce kişiyi nasıl bir araya getirdi?",
+     "kartlar": [
+      "C10"
+     ]
+    }
+   ]
+  },
+  {
+   "tur": "harita",
+   "harita_turu": "alan_goster",
+   "kamera": {
+    "merkez": [
+     38.922,
+     37.223
+    ],
+    "genislik_km": 100
+   },
+   "isaretler": [
+    {
+     "ikon": "harita",
+     "yer": "Şanlıurfa",
+     "etiket": "1963 Keşfi"
+    }
+   ],
+   "anlatim": [
+    {
+     "metin": "1963 yılında İstanbul ve Chicago Üniversiteleri, Şanlıurfa yakınlarında bir tepe keşfetti.",
+     "kartlar": [
+      "C6"
+     ]
+    }
+   ]
+  },
+  {
+   "tur": "harita",
+   "harita_turu": "konum",
+   "kamera": {
+    "merkez": [
+     38.922,
+     37.223
+    ],
+    "genislik_km": 5
+   },
+   "isaretler": [
+    {
+     "ikon": "bayrak",
+     "yer": "Göbekli Tepe",
+     "etiket": "150m Çap"
+    }
+   ],
+   "anlatim": [
+    {
+     "metin": "Çapı 150 metre kadar olan bu kırmızı topraklı alan, sıradan bir yerleşim değildi.",
+     "kartlar": [
+      "C5"
+     ]
+    }
+   ]
+  },
+  {
+   "tur": "harita",
+   "harita_turu": "rota",
+   "buyuk_yazi": {
+    "yazi": "1. İŞ GÜCÜ",
+    "ust": "GÖBEKLİ TEPE",
+    "cumle": 0
+   },
+   "kamera": {
+    "merkez": [
+     38.922,
+     37.223
+    ],
+    "genislik_km": 2
+   },
+   "rotalar": [
+    {
+     "yol": [
+      [
+       38.915,
+       37.22
+      ],
+      [
+       38.922,
+       37.223
+      ]
+     ],
+     "ikon": "yuruyus",
+     "etiket": "0.5 km",
+     "tur": "rota"
+    }
+   ],
+   "anlatim": [
+    {
+     "metin": "Kazı başkanı Klaus Schmidt ve ekibine göre, tonlarca ağırlıktaki taşları işlemek oldukça zordu.",
+     "kartlar": [
+      "C10"
+     ]
+    },
+    {
+     "metin": "Dikilitaşları yarım kilometreye yakın taşımak ve yapıları kurmak için en az 500 kişi gerekiyordu.",
+     "kartlar": [
+      "C10"
+     ]
+    }
+   ]
+  },
+  {
+   "tur": "harita",
+   "harita_turu": "buyume",
+   "buyuk_yazi": {
+    "yazi": "2. MİMARİ",
+    "ust": "YAPI İNŞASI",
+    "cumle": 0
+   },
+   "kamera": {
+    "merkez": [
+     38.922,
+     37.223
+    ],
+    "genislik_km": 1
+   },
+   "serpistir": {
+    "devlet": "Göbekli Tepe",
+    "adet": 300,
+    "ikon": "kule"
+   },
+   "anlatim": [
+    {
+     "metin": "Jeofizik araştırmaları, alanda 300'e yakın dikilitaşın kullanıldığını göstermektedir.",
+     "kartlar": [
+      "C7"
+     ]
+    },
+    {
+     "metin": "C yapısındaki merkez dikilitaşlar, ana kayada açılan 50 santimetrelik oyuklara küçük taşlar ve balçıkla sabitlenmişti.",
+     "kartlar": [
+      "C8"
+     ]
+    }
+   ]
+  },
+  {
+   "tur": "harita",
+   "harita_turu": "ticaret",
+   "buyuk_yazi": {
+    "yazi": "3. BESLENME",
+    "ust": "AV PARTİLERİ",
+    "cumle": 0
+   },
+   "kamera": {
+    "merkez": [
+     38.922,
+     37.223
+    ],
+    "genislik_km": 10
+   },
+   "rotalar": [
+    {
+     "yol": [
+      [
+       38.85,
+       37.2
+      ],
+      [
+       38.922,
+       37.223
+      ]
+     ],
+     "ikon": "kervan",
+     "etiket": "Erzak",
+     "tur": "ticaret"
+    }
+   ],
+   "sayac": {
+    "deger": "100.000",
+    "etiket": "Kemik",
+    "ikon": "koyun"
+   },
+   "anlatim": [
+    {
+     "metin": "Alanda bulunan hayvan kemiği parçalarının sayısı 100 bini geçmektedir.",
+     "kartlar": [
+      "C11"
+     ]
+    }
+   ]
+  },
+  {
+   "tur": "harita",
+   "harita_turu": "alan_goster",
+   "yil_damgasi": -8000,
+   "kamera": {
+    "merkez": [
+     38.922,
+     37.223
+    ],
+    "genislik_km": 5
+   },
+   "isaretler": [
+    {
+     "ikon": "kale",
+     "yer": "Göbekli Tepe",
+     "etiket": "Terk Edildi"
+    }
+   ],
+   "anlatim": [
+    {
+     "metin": "MÖ 8000 yılına kadar kült merkezi olarak kullanılan alan, sonrasında tamamen terk edildi.",
+     "kartlar": [
+      "C4"
+     ]
+    }
+   ]
+  },
+  {
+   "tur": "harita",
+   "harita_turu": "karsilastirma",
+   "kamera": {
+    "merkez": [
+     39.1,
+     37.15
+    ],
+    "genislik_km": 80
+   },
+   "isaretler": [
+    {
+     "ikon": "tapinak",
+     "yer": "Karahantepe",
+     "etiket": "2019"
+    },
+    {
+     "ikon": "tapinak",
+     "yer": "Göbekli Tepe",
+     "etiket": "1963"
+    }
+   ],
+   "anlatim": [
+    {
+     "metin": "2019'da Karahantepe'nin incelenmesiyle, bu devasa organizasyonun bölgede tek olmadığı anlaşıldı.",
+     "kartlar": [
+      "C13"
+     ]
+    },
+    {
+     "metin": "Peki sizce insanları bir araya getiren en büyük etken inanç mıydı, yoksa korunma mı?",
+     "kartlar": []
+    }
+   ]
+  }
+ ],
+ "_dikey": true
+}
