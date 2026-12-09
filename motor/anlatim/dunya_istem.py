@@ -32,6 +32,18 @@ KILAVUZ = """SAHNE TÜRÜ (tek tür): "tur": "dunya" — uydu görüntülü dün
 - "noktalar": [{"konum": [boylam, enlem], "etiket": "Oymyakon", "deger": "-71,2 °C", "ikon": "kar|sicak|soguk|sehir|
   nufus|deprem|hayvan|bitki|rekor|para|ev|ulasim", "renk": "#hex"}] — yer işareti + değer (dünyanın en … yeri).
 - "rozetler": [{"ikon": "tank|insan|para|...", "deger": "2.700", "konum": [boylam, enlem], "renk": "#hex"}].
+- "gorunum": "eski" — Faz-128: sepya/bej ESKİ HARİTA görünümü (tarihî dönem sahneleri); "yil": "1815" köşede yıl
+  çipi (tarih/dönem değişince). Günümüz sahnelerinde kullanma.
+- "efekt": {"tur": "yangin", "ulkeler": ["DE", "FR", ...], "cumle": 0} — ülkeler koyu kırmızıya boğulur, üstünde
+  titreyen alevler (savaşın sardığı bölge). KONTRAST için hedef ülkeyi "ulkeler"de farklı düz renkle ver.
+- "damga": {"yazi": "HEPSİ ÇÖKTÜ", "cumle": 1} — kırmızı lastik damga ekrana basılır (1-3 kelime, sonuç/hüküm).
+- "belge": {"baslik": "İŞGAL PLANI", "alt": "Tannenbaum Harekâtı, 1940", "cumle": 0} — eski kâğıt belge kartı
+  (gerçek bir belge/plan/antlaşma adı; alt satır kesin bilgi). Aynı sahnede bilgi_karti/buyuk_yazi YOK.
+- "foto": [{"ara": "Swiss Alps military bunker", "konum": [boylam, enlem], "alt": "Alp sığınakları", "cumle": 1}] —
+  haritaya iğnelenmiş GERÇEK fotoğraf (Wikimedia Commons'tan otomatik; "ara" İNGİLİZCE, somut arama: yer, yapı,
+  manzara, nesne, harita, belge). İNSAN/portre fotoğrafı İSTEME. Sahne başına en çok 2, videoda en çok 4.
+- "yakin": {"konum": [boylam, enlem]} — UYDUDAN YERE İNİŞ: kamera hedefe ~10 km'ye iner (gerçek uydu görüntüsü;
+  küçük ada, kasaba, sınır noktası, baraj, kanal için). Videoda en çok 2 sahne; o sahnede "kamera_son" verme.
 - "sira": {"no": 3, "baslik": "Filipinler", "alt": "yıllık ortalama deprem", "deger": "1471", "renk": "#hex"} —
   SIRALAMA videolarında her sahne bir sıra (5'ten 1'e geri sayım); ilgili ülke "ulkeler"de boyanır.
 - "takvim": {"bas": 1, "son": 70, "etiket": "GÜN"} — sayarak artan gün/yıl sayacı (ne kadar sürerdi?).
@@ -88,6 +100,10 @@ TEKNIKLER = {   # Faz-111: elimizdeki bütün animasyon teknikleri — her video
     "oklar": "yol/rota oku + araç simgesi (oklar)", "sira": "geri sayım halkası (sira)",
     "takvim": "akan tarih/sayaç (takvim)", "rozetler": "simgeli değer rozetleri (rozetler)",
     "harita": "çizimli tarih haritası sahnesi (tur: harita — ordular çarpışır, rota, büyüme)",
+    # Faz-128 görsel paket
+    "yakin": "uydudan yere iniş (yakin)", "foto": "haritaya iğnelenmiş gerçek fotoğraf (foto)",
+    "belge": "eski kâğıt belge kartı (belge)", "damga": "kırmızı damga (damga)",
+    "efekt": "yanan bölge efekti (efekt: yangin)", "gorunum": "eski harita görünümü + yıl çipi (gorunum: eski)",
 }
 
 

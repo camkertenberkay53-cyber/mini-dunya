@@ -30,6 +30,7 @@ from PIL import Image
 
 from motor.anlatim import cizim as z
 from motor.anlatim import cografya as cg
+from motor.anlatim import gorsel_paket as gp
 from motor.anlatim import harita_fx as fx
 from motor.anlatim.sahneler import Sahne
 
@@ -430,6 +431,18 @@ class Dunya(Sahne):
         k1 = s.get("kamera_son") or {}
         self.k_son = {"merkez": tuple(k1.get("merkez") or self.k_bas["merkez"]),
                       "genislik_km": max(1300.0, float(k1.get("genislik_km") or self.k_bas["genislik_km"] * 0.72))}
+        # Faz-128: 'yakin' — Sentinel-2 katmanları indirildiyse kamera hedefe ~14 km'ye iner (uydudan yere)
+        yk = s.get("yakin") or {}
+        self.yakin = None
+        if yk.get("konum") and yk.get("_katmanlar"):
+            try:
+                self.yakin = {"konum": (float(yk["konum"][0]), float(yk["konum"][1])), "katman": [
+                    dict(k, yuzey=z.pil_yuzey(Image.open(k["dosya"]).convert("RGBA")),
+                         esik=gp.yakin_esik(tuple(k["sinir"]), w / h)) for k in yk["_katmanlar"]]}
+                son = min([gp.YAKIN_SON_KM] + [k["esik"][1] * 0.95 for k in self.yakin["katman"]])
+                self.k_son = {"merkez": self.yakin["konum"], "genislik_km": son}
+            except Exception:   # noqa: BLE001 — bozuk mozaik: normal kamera
+                self.yakin = None
         self.k = math.cos(math.radians((self.k_bas["merkez"][1] + self.k_son["merkez"][1]) / 2))
         for kam in (self.k_bas, self.k_son):   # Faz-97: kutbun ötesi (boş/siyah bant) kadraja girmesin
             sn = cg.Izdusum(kam["merkez"], kam["genislik_km"], w, h, self.k).sinir(0.0)
@@ -477,6 +490,34 @@ class Dunya(Sahne):
         self.sira = s.get("sira")
         self.ordular = [dict(o, iso=str(o["iso"]).upper(), bas=self._an(i, 0.6) + 0.2)
                         for i, o in enumerate(s.get("ordular") or []) if o.get("iso") and o.get("konum")]
+        # Faz-128: görsel paket öğeleri
+        self.gorunum = s.get("gorunum")
+        self.yil = str(s.get("yil") or "").strip()
+        ef = s.get("efekt") or {}
+        self.yangin = None
+        if ef.get("tur") == "yangin" and ef.get("ulkeler"):
+            geolar = []
+            for iso in ef["ulkeler"][:12]:
+                try:
+                    geolar.append(ulke(iso)["geo"])
+                except (ValueError, KeyError):
+                    pass
+            if geolar:
+                self.yangin = {"geolar": geolar, "noktalar": gp.alev_noktalari(geolar, 4),
+                               "bas": self._an(int(ef.get("cumle", 0)), 0.3)}
+        dm = s.get("damga") or {}
+        self.damga = dict(dm, bas=self._an(int(dm.get("cumle", 1)), 1.0)) if dm.get("yazi") else None
+        bl = s.get("belge") or {}
+        self.belge = dict(bl, bas=self._an(int(bl.get("cumle", 0)), 0.5)) if bl.get("baslik") else None
+        self.fotolar = []
+        for i, f in enumerate(list(s.get("foto") or [])[:3]):
+            if f.get("_dosya") and f.get("konum"):
+                try:
+                    self.fotolar.append(dict(f, bas=self._an(int(f.get("cumle", i)), 0.6 + i),
+                                             yuzey=gp._gorsel_yuzey(f["_dosya"], int(330 * self.u)),
+                                             aci=(-0.07, 0.06, -0.04)[i]))
+                except Exception:   # noqa: BLE001
+                    pass
         self._zamanla()
         # Faz-120: konuşan countryball — anlatım sesinin zarfı (30/sn, sahne zamanı) ve cümle konuşmacıları
         self.ses_zarfi = list(s.get("_ses_zarfi") or [])
@@ -501,6 +542,15 @@ class Dunya(Sahne):
             out.append((self.tasi["bas"], "vuus"))
         if self.carpisma:
             out.append((self.c_bas, "carpisma"))
+        yangin, damga_, belge_ = getattr(self, "yangin", None), getattr(self, "damga", None), getattr(self, "belge", None)
+        if yangin:
+            out.append((yangin["bas"], "gumbur"))
+        if damga_:
+            out.append((damga_["bas"], "darbe"))
+        for f in getattr(self, "fotolar", []) + ([belge_] if belge_ else []):
+            out.append((f["bas"], "vuus"))
+        if getattr(self, "yakin", None):
+            out.append((self.sure * 0.45, "vuus"))
         k = self.s.get("bilgi_karti")
         if k:
             out.append((self._an(int(k.get("cumle", 0)), 0.4), "darbe"))
@@ -614,12 +664,17 @@ class Dunya(Sahne):
     def _iz(self, t):
         a = z.sinus(min(1.0, t / self.sure))
         iz = cg.ara_izdusum(self.k_bas, self.k_son, a, self.w, self.h, self.k)
+        if getattr(self, "yakin", None):   # Faz-128: merkez hedefe genişlikten ÖNCE varır (katman kenarı görünmez)
+            fc = z.yumusak(min(1.0, 3.0 * a))
+            (l0, b0), (l1, b1) = self.k_bas["merkez"], self.k_son["merkez"]
+            gk = iz.w / iz.olcek * 111.32
+            return cg.Izdusum((l0 + (l1 - l0) * fc, b0 + (b1 - b0) * fc), gk, self.w, self.h, self.k)
         gk = iz.w / iz.olcek * 111.32   # sürekli el kamerası nefesi
         d = gk * 0.008 / 111.32
         lon, lat = iz.lon0 + math.sin(t * 0.9) * d / max(0.3, self.k), iz.lat0 + math.cos(t * 0.7) * d * 0.7
         # Faz-107: kamera takibi — yeni beliren öğeye doğru yumuşak kayış + hafif yaklaşma (her öğe bir 'kamera vuruşu')
         yak = 0.0
-        for bas, elon, elat in getattr(self, "olaylar", []):
+        for bas, elon, elat in ([] if getattr(self, "yakin", None) else getattr(self, "olaylar", [])):
             if t < bas:
                 break
             f = z.yumusak(min(1.0, (t - bas) / 1.2))
@@ -676,6 +731,56 @@ class Dunya(Sahne):
         ctx.get_source().set_filter(cairo.FILTER_GOOD)
         ctx.paint()
         ctx.restore()
+
+    def _yakin_ciz(self, ctx, iz):
+        """Faz-128: Sentinel-2 katmanları kadraj daraldıkça sırayla belirir (uydudan yere iniş)."""
+        if not self.yakin:
+            return
+        gk = iz.w / iz.olcek * 111.32
+        for k in self.yakin["katman"]:
+            bas_km, tam_km = k["esik"]
+            a = max(0.0, min(1.0, (bas_km - gk) / max(1e-6, bas_km - tam_km)))
+            if a <= 0:
+                continue
+            lon0, lat0, lon1, lat1 = k["sinir"]
+            x0, y0 = iz.p(lon0, lat1)
+            x1, y1 = iz.p(lon1, lat0)
+            sw, sh = k["yuzey"].get_width(), k["yuzey"].get_height()
+            ctx.save()
+            ctx.translate(x0, y0)
+            ctx.scale((x1 - x0) / sw, (y1 - y0) / sh)
+            ctx.set_source_surface(k["yuzey"], 0, 0)
+            ctx.get_source().set_filter(cairo.FILTER_GOOD)
+            ctx.paint_with_alpha(z.yumusak(a))
+            ctx.restore()
+            self._yakin_gorunur = max(getattr(self, "_yakin_gorunur", 0.0), a)
+        if getattr(self, "_yakin_gorunur", 0.0) > 0.05:   # lisans atfı görüntünün üstünde, okunur
+            ys = z.yazi(gp.S2_EKRAN, int(22 * self.u), "orta", (1, 1, 1))
+            x, y = self.w - ys.get_width() - 24 * self.u, self.h * 0.855
+            ctx.set_source_rgba(0, 0, 0, 0.45)
+            ctx.rectangle(x - 10 * self.u, y - 6 * self.u, ys.get_width() + 20 * self.u, ys.get_height() + 12 * self.u)
+            ctx.fill()
+            ctx.set_source_surface(ys, x, y)
+            ctx.paint()
+        self._yakin_gorunur = 0.0
+
+    def _yangin_ciz(self, ctx, iz, t):
+        """Faz-128: 'efekt: yangin' — ülkeler koyu kırmızıya boğulur, üstünde titreyen alevler (savaşın sardığı bölge)."""
+        if not self.yangin:
+            return
+        a = z.aralik(t, self.yangin["bas"], 1.2)
+        if a <= 0:
+            return
+        ctx.save()
+        for g in self.yangin["geolar"]:
+            self._geo_yol(ctx, iz, g)
+        ctx.set_source_rgba(0.40, 0.02, 0.02, 0.72 * a)
+        ctx.fill()
+        ctx.restore()
+        pts = [iz.p(*p) for p in self.yangin["noktalar"]]
+        for x, y in pts:
+            fx.parilti(ctx, x, y, 60 * self.u, (1.0, 0.45, 0.1), 0.35 * a)
+        gp.alevler(ctx, pts, self.u, t, a)
 
     def _bulut_ciz(self, ctx, iz, t):
         """Faz-101: haritanın üstünde süzülen bulutlar + yere düşen gölgeleri (harita hiç donuk durmasın). Bulutlar
@@ -784,7 +889,9 @@ class Dunya(Sahne):
 
     def _odak(self, iz):
         """Sahnenin odak noktası (ekran): ilk işaret → ilk top → ilk rozet → ilk ülke → kamera merkezi (işaret sabit
-        durur; top/rozet çakışma önleyiciyle kayabilir)."""
+        durur; top/rozet çakışma önleyiciyle kayabilir). Faz-128: yakınlaşmada odak yere inilen hedeftir."""
+        if getattr(self, "yakin", None):
+            return iz.p(*self.yakin["konum"])
         for liste in (self.noktalar, self.toplar, self.rozetler):
             for d in liste:
                 if d.get("konum"):
@@ -1107,7 +1214,68 @@ class Dunya(Sahne):
             bas = self._an(int(b.get("cumle", 0)), 0.3)
             if bas - 0.2 <= t <= bas + 3.2:
                 out.append((w * 0.04, h * 0.36 - 110 * u, w * 0.96, h * 0.36 + 90 * u))
+        out += [k_ for k_ in self._paket_kutulari(t) if k_]
         return out
+
+    def _paket_kutulari(self, t):
+        """Faz-128: yıl çipi, belge, damga ve fotoğrafların ekran alanı (etiketler bunlardan kaçar). Yerleri sabit:
+        yıl sol üst; belge üst orta; damga orta; fotoğraflar sağ/sol üst köşelerde sırayla."""
+        u, w, h = self.u, self.w, self.h
+        out = []
+        if self.yil:
+            out.append((w * 0.05, h * 0.105, w * 0.05 + (len(self.yil) * 40 + 56) * u, h * 0.105 + 98 * u))
+        if self.belge and t >= self.belge["bas"] - 0.2:
+            kw = w * 0.66
+            out.append((w / 2 - kw / 2 - 20 * u, h * 0.30 - kw * 0.31 - 20 * u, w / 2 + kw / 2 + 20 * u,
+                        h * 0.30 + kw * 0.31 + 30 * u))
+        if self.damga and t >= self.damga["bas"] - 0.2:
+            out.append((w * 0.1, h * 0.29 - 110 * u, w * 0.9, h * 0.29 + 110 * u))
+        for i, f in enumerate(self.fotolar):
+            if t >= f["bas"] - 0.2:
+                fw, fh = f["yuzey"].get_width() + 32 * u, f["yuzey"].get_height() + 90 * u
+                cx, cy = self._foto_yeri(i, fw, fh)
+                out.append((cx - fw / 2 - 20 * u, cy - fh / 2 - 20 * u, cx + fw / 2 + 20 * u, cy + fh / 2 + 24 * u))
+        return out
+
+    def _foto_yeri(self, i, fw, fh):
+        """Belge yoksa fotoğraflar üst köşelerde; belge varsa altyazı bandının hemen üstünde (üst üste binmesin)."""
+        u, w, h = self.u, self.w, self.h
+        x = (w - fw / 2 - 40 * u) if i % 2 == 0 else (fw / 2 + 40 * u)
+        if self.belge:
+            y = h * 0.735 - fh / 2 - 26 * u - (i // 2) * (fh * 0.5)
+        else:
+            y = h * 0.14 + fh / 2 + 70 * u + (i // 2) * (fh * 0.5)
+        return x, y
+
+    def _paket_ciz(self, ctx, iz, t):
+        """Faz-128: fotoğraf, belge, damga, yıl çipi (yer ayrıldıktan sonra, üst katmanda)."""
+        u, w, h = self.u, self.w, self.h
+        for i, f in enumerate(self.fotolar):
+            a = z.aralik(t, f["bas"], 0.5)
+            if a <= 0:
+                continue
+            fw, fh = f["yuzey"].get_width() + 32 * u, f["yuzey"].get_height() + 90 * u
+            cx, cy = self._foto_yeri(i, fw, fh)
+            px, py = iz.p(*f["konum"])   # iğne ipi: fotoğrafın yere bakan kenarından yerine
+            ctx.new_path()
+            ctx.move_to(cx, cy - fh / 2 + 10 * u if py < cy else cy + fh / 2 - 10 * u)
+            ctx.line_to(px, py)
+            ctx.set_source_rgba(1, 1, 1, 0.8 * a)
+            ctx.set_line_width(2.5 * u)
+            ctx.set_dash([8 * u, 6 * u], 0)
+            ctx.stroke()
+            ctx.set_dash([], 0)
+            ctx.arc(px, py, 9 * u, 0, 2 * math.pi)
+            ctx.set_source_rgba(0.9, 0.15, 0.15, a)
+            ctx.fill()
+            gp.polaroid(ctx, f["yuzey"], cx, cy, u, a, f["aci"], str(f.get("alt") or "")[:26])
+        if self.belge:
+            a = z.aralik(t, self.belge["bas"], 0.5)
+            gp.belge(ctx, w / 2, h * 0.30, u, w * 0.66, self.belge["baslik"], self.belge.get("alt", ""), a)
+        if self.damga:
+            gp.damga(ctx, w / 2, h * 0.29, u, z.buyuk(str(self.damga["yazi"]))[:18], z.aralik(t, self.damga["bas"], 0.5))
+        if self.yil:
+            gp.yil_cipi(ctx, w * 0.05, h * 0.105, u, self.yil, z.aralik(t, 0.15, 0.4))
 
     def _bilgi_karti(self, ctx, t):
         """Faz-110: koyu bilgi kartı (çok izlenen kanalların imzası) — solda simge, üstte bölge, kırmızı başlık bandı,
@@ -1344,14 +1512,23 @@ class Dunya(Sahne):
         if sars:
             ctx.translate(math.sin(t * 90) * sars, math.cos(t * 77) * sars)
         self._zemin_ciz(ctx, iz)
+        self._yakin_ciz(ctx, iz)
         self._stil_ortu(ctx)
+        if self.gorunum == "eski":
+            gp.eski_gorunum(ctx, self.w, self.h)
         self._harita_katmani(ctx, iz, t)
         self._bulut_ciz(ctx, iz, t)
         self._odak_isigi(ctx, iz, t)
+        soluk = 1.0
+        if self.yakin:   # Faz-128: yere inerken ülke dolguları çekilir, uydu görüntüsü görünür (sınır çizgisi kalır)
+            gk = iz.w / iz.olcek * 111.32
+            soluk = max(0.0, min(1.0, (gk - 120.0) / 380.0))
         for d in self.ulkeler:
             if self.tasi and d["iso"] == self.tasi["iso"]:
                 continue
-            self._ulke_ciz(ctx, iz, d, t)
+            if soluk > 0.02:
+                self._ulke_ciz(ctx, iz, d, t, alfa=soluk)
+        self._yangin_ciz(ctx, iz, t)
         self._isgal_ciz(ctx, iz, t)
         self._ordu_ciz(ctx, iz, t)
         if self.tasi:   # ülke şekli kayarak hedefe gider (başta yerinde parlar, iz bırakır)
@@ -1431,6 +1608,7 @@ class Dunya(Sahne):
                 x, y = self._yerlestir(x, y, ww, hh)
             self._hap(ctx, x, y, str(rz.get("deger", "")), rz.get("ikon"), _renk(rz.get("renk"), SARI), 38, a)
         self._ping(ctx, iz, t)
+        self._paket_ciz(ctx, iz, t)
         self._konum_kuresi(ctx, t)
         self._pirilti(ctx, t)
         fx.isik_supurme(ctx, self.w, self.h, u, t, periyot=3.2, alfa=0.22)
