@@ -516,8 +516,14 @@ def duzen_denetle(sahneler: list[dict], bicim: str | None = None) -> list[str]:
 
 
 def _gemini_json(g, istem: str, adim: str, baglam: dict | None = None):
+    """Faz-124: model bozuk JSON döndürürse (eksik virgül vb.) bir kez daha sorulur — tüm video düşmesin."""
     import otonom_uret as ou
-    return ou.json_ayikla(g.tamamla(istem, adim, baglam or {}))
+    try:
+        return ou.json_ayikla(g.tamamla(istem, adim, baglam or {}))
+    except ValueError as e:   # JSONDecodeError bir ValueError
+        log(f"{adim}: bozuk JSON ({str(e)[:80]}) → bir kez daha")
+        return ou.json_ayikla(g.tamamla(istem + "\n\nYANITIN YALNIZ GEÇERLİ JSON OLSUN (virgüller, tırnaklar eksiksiz).",
+                                        adim + "_tekrar", baglam or {}))
 
 
 def senaryo_uret(g, konu: str, ara: dict, bicim: str) -> dict:

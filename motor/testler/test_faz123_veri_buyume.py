@@ -71,3 +71,18 @@ def test_benzerlik(tmp_path):
 def test_bilgi_topu_dongu_kurali():
     x = di.istem("Oymyakon", {"kartlar": [{"id": "C1", "guven": "kesin", "iddia": "x"}]}, "shorts")
     assert "tekrar izlenme" in x and "abone çağrısı YOK" in x
+
+
+def test_bozuk_json_bir_kez_daha_sorulur():
+    """Faz-124: 'Expecting , delimiter' gibi bozuk JSON'da video düşmez; adım '_tekrar' ile yeniden sorulur."""
+    class G:
+        def __init__(self):
+            self.adimlar = []
+
+        def tamamla(self, istem, adim, baglam):
+            self.adimlar.append(adim)
+            return '{"a": 1 "b": 2}' if len(self.adimlar) == 1 else '{"a": 1, "b": 2}'
+
+    g = G()
+    assert ur._gemini_json(g, "x", "anlatim_onarim") == {"a": 1, "b": 2}
+    assert g.adimlar == ["anlatim_onarim", "anlatim_onarim_tekrar"]
