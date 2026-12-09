@@ -150,6 +150,38 @@ def performans_oku(yol: Path | None) -> dict:
     return {t: float(v.get("ort_izlenme") or 0) for t, v in (o.get("temalar") or {}).items()}
 
 
+def _tr_saat(v: dict) -> str | None:
+    try:
+        t = datetime.fromisoformat(str(v.get("publishAt")).replace("Z", "+00:00"))
+    except ValueError:
+        return None
+    return t.astimezone(TR).strftime("%H:%M")
+
+
+def slot_eslestir(durum: dict, tarih, slotlar: list) -> dict:
+    """Faz-126: o günün durum kayıtları slotlara önce YAYIN SAATİYLE eşlenir (gün ortasına yeni saat eklenince kayıtlar
+    kaymasın); saati olmayan/eşleşmeyen kayıtlar kalan slotlara sırayla. Dönüş: {(mod, slot sırası): kimlik}."""
+    out = {}
+    for mod, kisa in (("shorts", "s"), ("uzun", "u")):
+        saatler = [sl[2] for sl in slotlar if sl[0] == mod]
+        on = f"{kisa}-{tarih.isoformat()}-"
+        kayit = sorted((k for k in durum if k.startswith(on)),
+                       key=lambda k: (str(durum[k].get("publishAt") or "~"), k))
+        bos = list(range(len(saatler)))
+        kalan = []
+        for k in kayit:
+            sa = _tr_saat(durum[k])
+            i = next((i for i in bos if saatler[i] == sa), None)
+            if i is None:
+                kalan.append(k)
+            else:
+                out[(mod, i)] = k
+                bos.remove(i)
+        for k, i in zip(kalan, list(bos)):
+            out[(mod, i)] = k
+    return out
+
+
 def seriler(havuz: dict) -> list[tuple[str, list[str]]]:
     """Faz-122: konu_havuzu.yaml 'seriler': {seri adı: [konu, ...]} (sıralı)."""
     return [(str(ad), [str(k) for k in ks or []]) for ad, ks in (havuz.get("seriler") or {}).items()]
@@ -286,6 +318,7 @@ def otomatik_gorevler(t: dict, durum: dict, havuz: dict, simdi: datetime) -> lis
             slotlar.append(("shorts", "s", sa["saat"], sa.get("tarz"), kay))
         slotlar.append(("uzun", "u", o.get("uzun_saati", "19:00"), o.get("uzun_tarz"), None))
         sayac = {}
+        eslesme = slot_eslestir(durum, tarih, slotlar)
         for mod, kisa, saat, slot_tarz, kaynak in slotlar:
             if mod == "uzun" and tarih.isoweekday() not in o.get("uzun_gunler", [3, 7]):
                 continue
@@ -297,9 +330,7 @@ def otomatik_gorevler(t: dict, durum: dict, havuz: dict, simdi: datetime) -> lis
                 continue
             on = f"{kisa}-{tarih.isoformat()}-"
             si = sayac[mod] = sayac.get(mod, -1) + 1
-            mevcutlar = sorted((k for k in durum if k.startswith(on)),
-                               key=lambda k: (str(durum[k].get("publishAt") or ""), k))
-            mevcut = mevcutlar[si] if si < len(mevcutlar) else None
+            mevcut = eslesme.get((mod, si))
             yd = None
             hepsi = set().union(*kullanilan.values())
             tv = turev_adayi(durum, hepsi) if kaynak == "uzun_turev" and not mevcut else None
@@ -358,6 +389,7 @@ def birlestir(t: dict, durum: dict, havuz: dict | None = None, simdi: datetime |
     for g in gorevler:
         d = durum.get(g["kimlik"], {})
         out.append({"diller": ["tr"], "gorsel_motoru": "sinematik", **g, **d,
+                    "kimlik": g["kimlik"],   # Faz-126: durum kaydındaki boş 'kimlik' görev kimliğini ezmesin
                     "durum": d.get("durum", g.get("durum", "bekliyor")), "deneme": d.get("deneme", 0)})
     return out
 
