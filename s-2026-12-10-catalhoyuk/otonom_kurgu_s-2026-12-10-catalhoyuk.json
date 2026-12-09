@@ -1,0 +1,74 @@
+{
+ "konu": "Çatalhöyük",
+ "format": "shorts",
+ "kimlik": "s-2026-12-10-catalhoyuk",
+ "motor": "anlatim",
+ "notlar": [
+  "haritalar: ['konum', 'buyume', 'karsilastirma', 'rota']",
+  "anlatım temposu 12.6 → 13.6 kr/sn (%8 hızlandırıldı)"
+ ],
+ "tarz": "karma",
+ "cesitlilik": {
+  "kanca": "paradoks",
+  "aci": "miras",
+  "kapanis": "en"
+ },
+ "dil": "tr",
+ "kanca_benzerligi": {
+  "oran": 0.4,
+  "en_benzer": "Koca bir krallık tek bir günde haritadan silinebilir mi?"
+ },
+ "dogrulama": [
+  "düzeltildi: 'Ömrü sadece 80 yıl olan kerpiç evler, 9000 yıllık ' → 'Kullanım süresi 80 yıl gibi görünen kerpiç evler, ' (Kartta konutların kullanım süresinin '80 yıl gibi göründüğü')",
+  "düzeltildi: 'Doğu Höyük zamanla 12.5 hektarlık devasa bir alana' → 'Doğu Höyük zamanla yaklaşık 12.5 hektarlık devasa ' (Kartta alan ve yükseklik için 'about' (yaklaşık) ifadesi yer)"
+ ],
+ "tamamlanan_konumlar": 0,
+ "atilan_ogeler": [
+  "sahne 3 buyume: {\"devlet\": \"Çatalhöyük\", \"yillar\": [7400, 7000, 6500, 6200]} → büyüme için en az 2 yılın sınırı bulunamadı",
+  "sahne 3 devletler: {\"ad\": \"Çatalhöyük\", \"rakip\": false, \"yayilma_merkezi\": \"Çat → 'Çatalhöyük' 1530 sınır verisinde yok",
+  "sahne 5 devletler: {\"ad\": \"Doğu Höyük\", \"rakip\": false, \"yayilma_merkezi\": \"Çat → 'Doğu Höyük' 1530 sınır verisinde yok"
+ ],
+ "kelime": 112,
+ "diyalog_cumle": 0,
+ "ses_modeli": "gemini-2.5-pro-preview-tts",
+ "ses_motoru": [
+  "gemini"
+ ],
+ "resim": {
+  "planli": 3,
+  "uretilen": 3
+ },
+ "duzen": {
+  "gorsel": 0.39,
+  "harita": 0.5,
+  "infografik": 0.11
+ },
+ "ses_temposu": {
+  "once": 12.63,
+  "sonra": 13.63,
+  "hedef": 15.0
+ },
+ "_tempo_orani": 1.08,
+ "sure_sn": 58.52,
+ "klip": {
+  "adet": 2,
+  "ekran_sn": 17.4,
+  "oran": 0.22
+ },
+ "gorsel_atif": [],
+ "foto_sayisi": 0,
+ "yakin_sayisi": 0,
+ "sinir_kaynaklari": [],
+ "kalite_hatalari": [],
+ "gecti": true,
+ "mp4": {
+  "yol": "/tmp/otonom_cikti/video/s-2026-12-10-catalhoyuk.mp4",
+  "boyut": 38716926
+ },
+ "bolumler": null,
+ "sure_toplam_sn": 722.1,
+ "maliyet": {
+  "usd": 0.7181,
+  "tl": 35.91
+ }
+}

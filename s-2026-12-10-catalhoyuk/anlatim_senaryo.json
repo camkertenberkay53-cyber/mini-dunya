@@ -1,0 +1,245 @@
+{
+ "baslik": "Çatalhöyük: 80 Yıllık Evlerin 9000 Yıllık Sırrı",
+ "aciklama": "Milattan önce 7000 yıllarında kurulan Çatalhöyük, dünyanın bilinen en eski şehir planına ve eşsiz inanç ritüellerine ev sahipliği yapıyor. Ömrü sadece 80 yıl olan kerpiç evler, bu devasa tarihi günümüze nasıl taşıdı?",
+ "karakterler": [
+  {
+   "ad": "Neolitik İnsan",
+   "tarif": "Neolithic era Anatolian human, wearing simple woven garments and animal skins, weathered face, dark hair."
+  }
+ ],
+ "sahneler": [
+  {
+   "tur": "kanca",
+   "gorsel_istemi": "Cinematic wide shot, interior of a Neolithic mudbrick house, a large ancient city map painted on the wall, dramatic lighting, dust motes.",
+   "vurgu_metni": "9000 YILLIK HARİTA",
+   "anlatim": [
+    {
+     "metin": "Kullanım süresi 80 yıl gibi görünen kerpiç evler, 9000 yıllık bir şehir haritasını bugüne nasıl taşıdı?",
+     "kartlar": [
+      "C3",
+      "C4"
+     ]
+    }
+   ]
+  },
+  {
+   "tur": "harita",
+   "harita_turu": "konum",
+   "kamera": {
+    "merkez": [
+     32.82,
+     37.66
+    ],
+    "genislik_km": 300
+   },
+   "sehirler": [
+    {
+     "ad": "Konya",
+     "vurgu": true,
+     "konum": [
+      32.48,
+      37.87
+     ]
+    },
+    {
+     "ad": "Çumra",
+     "vurgu": false,
+     "konum": [
+      32.77,
+      37.57
+     ]
+    }
+   ],
+   "isaretler": [
+    {
+     "ikon": "tapinak",
+     "yer": "Çatalhöyük",
+     "etiket": "Kutsal Mekan"
+    }
+   ],
+   "madalyonlar": [
+    {
+     "yer": "Çatalhöyük",
+     "gorsel_istemi": "Ancient wall painting showing a town plan, Neolithic era",
+     "etiket": "Kent Planı, 1963"
+    }
+   ],
+   "anlatim": [
+    {
+     "metin": "MÖ 7000 yıllarında Konya Ovası'nda kurulan Çatalhöyük, insanlık tarihinin en büyük sırlarından birini saklıyordu.",
+     "kartlar": [
+      "C2",
+      "C18"
+     ]
+    }
+   ]
+  },
+  {
+   "tur": "harita",
+   "harita_turu": "buyume",
+   "kamera": {
+    "merkez": [
+     32.82,
+     37.66
+    ],
+    "genislik_km": 50
+   },
+   "devletler": [
+    {
+     "ad": "Çatalhöyük",
+     "rakip": false,
+     "yayilma_merkezi": "Çatalhöyük"
+    }
+   ],
+   "buyume": {
+    "devlet": "Çatalhöyük",
+    "yillar": [
+     7400,
+     7000,
+     6500,
+     6200
+    ]
+   },
+   "buyuk_yazi": {
+    "yazi": "1. MİMARİ",
+    "ust": "ÜST ÜSTE ŞEHİR",
+    "cumle": 0
+   },
+   "anlatim": [
+    {
+     "metin": "7400 ile 6200 yılları arasında tam 18 yerleşim katmanı üst üste inşa edilmişti.",
+     "kartlar": [
+      "C26"
+     ]
+    }
+   ]
+  },
+  {
+   "tur": "gorsel",
+   "gorsel_istemi": "Close up of a burnt Neolithic room, a well-preserved bull head and horns attached to the wall, dramatic shadows, ash.",
+   "hareket": true,
+   "hareket_istemi": "flickering firelight on the bull horns",
+   "etiket": "Bina 52",
+   "buyuk_yazi": {
+    "yazi": "2. İNANÇ",
+    "ust": "RİTÜELİN İZİ",
+    "cumle": 0
+   },
+   "anlatim": [
+    {
+     "metin": "Bina 52 olarak bilinen yapının yanan odasında, bütün halde bir boğa başı bulundu.",
+     "kartlar": [
+      "C6"
+     ]
+    }
+   ]
+  },
+  {
+   "tur": "harita",
+   "harita_turu": "karsilastirma",
+   "kamera": {
+    "merkez": [
+     32.82,
+     37.66
+    ],
+    "genislik_km": 10
+   },
+   "devletler": [
+    {
+     "ad": "Doğu Höyük",
+     "rakip": false,
+     "yayilma_merkezi": "Çatalhöyük",
+     "alan_goster": true
+    }
+   ],
+   "sayac": {
+    "deger": "20 metre",
+    "etiket": "Yükseklik",
+    "ikon": "kule"
+   },
+   "anlatim": [
+    {
+     "metin": "Doğu Höyük zamanla yaklaşık 12.5 hektarlık devasa bir alana ve yaklaşık 20 metre yüksekliğe ulaştı.",
+     "kartlar": [
+      "C8"
+     ]
+    }
+   ]
+  },
+  {
+   "tur": "harita",
+   "harita_turu": "rota",
+   "kamera": {
+    "merkez": [
+     15.0,
+     45.0
+    ],
+    "genislik_km": 4000
+   },
+   "rotalar": [
+    {
+     "yol": [
+      "Londra",
+      "İstanbul",
+      "Konya"
+     ],
+     "ikon": "kervan",
+     "etiket": "Kazı Ekipleri",
+     "tur": "rota"
+    }
+   ],
+   "anlatim": [
+    {
+     "metin": "1958'deki keşfin ardından, 1993'te başlayan uluslararası kazılar bu antik kentin sınırlarını tüm dünyaya gösterdi.",
+     "kartlar": [
+      "C21",
+      "C22"
+     ]
+    }
+   ]
+  },
+  {
+   "tur": "dunya",
+   "kamera": {
+    "merkez": [
+     35.0,
+     39.0
+    ],
+    "genislik_km": 2000
+   },
+   "ulkeler": [
+    {
+     "iso": "TR"
+    }
+   ],
+   "damga": {
+    "yazi": "DÜNYA MİRASI",
+    "cumle": 0
+   },
+   "anlatim": [
+    {
+     "metin": "Bu eşsiz miras, 2012 yılında UNESCO tarafından Dünya Miras Listesi'ne dahil edildi.",
+     "kartlar": [
+      "C20"
+     ]
+    }
+   ]
+  },
+  {
+   "tur": "gorsel",
+   "gorsel_istemi": "Cinematic portrait of a Neolithic person looking at a mudbrick wall, fading into modern times, mysterious atmosphere.",
+   "karakter": "Neolitik İnsan",
+   "hareket": true,
+   "hareket_istemi": "slowly turning head towards the camera",
+   "anlatim": [
+    {
+     "metin": "80 yıllık evlerin 9000 yıl yaşamasını sağlayan sence mimari deha mı yoksa inanç ritüelleri miydi?",
+     "kartlar": [
+      "C3"
+     ]
+    }
+   ]
+  }
+ ],
+ "_dikey": true
+}
