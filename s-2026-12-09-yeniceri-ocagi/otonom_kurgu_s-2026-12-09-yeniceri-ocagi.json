@@ -1,0 +1,117 @@
+{
+ "konu": "Yeniçeri Ocağı",
+ "format": "shorts",
+ "kimlik": "s-2026-12-09-yeniceri-ocagi",
+ "motor": "anlatim",
+ "notlar": [
+  "haritalar: ['buyume', 'karsilastirma', 'konum', 'rota', 'kamera', 'savas', 'alan_goster', 'konum']",
+  "anlatım temposu 12.7 → 13.7 kr/sn (%8 hızlandırıldı)"
+ ],
+ "tarz": "harita",
+ "cesitlilik": {
+  "kanca": "gun",
+  "aci": "lider",
+  "kapanis": "sen"
+ },
+ "dil": "tr",
+ "arama": [
+  "Yeniçeri Ocağı",
+  "Devşirme",
+  "Vaka-i Hayriye"
+ ],
+ "kanca_benzerligi": {
+  "oran": 0.47,
+  "en_benzer": "Koca bir krallık tek bir günde haritadan silinebilir mi?"
+ },
+ "dogrulama": [
+  "düzeltildi: 'Avrupa'nın ilk daimi ordusu olan Yeniçeriler, yüzy' → 'Avrupa'nın ilk modern daimi ordusu olan Yeniçerile' (Kartlarda Yeniçerilerin Avrupa'nın 'ilk daimi ordusu' değil,)",
+  "düzeltildi: 'Tahta yeni çıkan Sultan II. Mahmud, bu isyanın acı' → 'Tahta yeni çıkan Sultan II. Mahmud, 1807 isyanının' (Kartlara göre II. Mahmud bir önceki cümlede geçen 1808 baskı)",
+  "düzeltildi: 'Dönemin tarihçileri onları köşe başı kabadayıları ' → 'Dönemin vakanüvislerinden Esad Efendi onları köşe ' (Kartlarda bu tanımlamaları yapanın genel olarak 'dönemin tar)",
+  "düzeltildi: 'Başkentte sayıları 10.000'i bulan isyancı yeniçeri' → 'Başkentte sayıları birkaç bini bulan isyancı yeniç' (Kartlara göre 10.000 şehirdeki toplam yeniçeri sayısıdır; is)",
+  "çıkarıldı: 'Topçu ateşiyle kışlaları yerle bir edilen ocak, kanlı bir şe' (Kartlarda topçu ateşi kullanıldığına veya kışlaların yerle b)",
+  "çıkarıldı: '400 yıllık bir efsane, devletin bekası için tek günde tarihe' (Kartlarda ocağın tam olarak 400 yıllık olduğuna veya 'tek gü)",
+  "1 sahne cümlesi kalmadığı için çıkarıldı"
+ ],
+ "tamamlanan_konumlar": 1,
+ "atilan_ogeler": [
+  "sahne 6 devletler: {\"ad\": \"Yeniçeriler\", \"rakip\": true, \"yayilma_merkezi\": \"Etm → 'Yeniçeriler' 1900 sınır verisinde yok"
+ ],
+ "kelime": 134,
+ "diyalog_cumle": 0,
+ "ses_modeli": "gemini-2.5-pro-preview-tts",
+ "ses_motoru": [
+  "gemini"
+ ],
+ "resim": {
+  "planli": 0,
+  "uretilen": 0
+ },
+ "duzen": {
+  "gorsel": 0.0,
+  "harita": 1.0,
+  "infografik": 0.0
+ },
+ "ses_temposu": {
+  "once": 12.71,
+  "sonra": 13.71,
+  "hedef": 15.0
+ },
+ "_tempo_orani": 1.08,
+ "sure_sn": 71.32,
+ "klip": {
+  "adet": 0,
+  "ekran_sn": 0,
+  "oran": 0.0
+ },
+ "gorsel_atif": [],
+ "foto_sayisi": 0,
+ "yakin_sayisi": 0,
+ "sinir_kaynaklari": [
+  {
+   "devlet": "Osmanlı",
+   "kaynak": "Ottoman Empire",
+   "sinir_yili": 1815
+  },
+  {
+   "buyume": "Osmanlı",
+   "sinir_yillari": [
+    1400,
+    1492,
+    1500,
+    1650
+   ]
+  },
+  {
+   "devlet": "Osmanlı",
+   "kaynak": "Ottoman Empire",
+   "sinir_yili": 1650
+  },
+  {
+   "devlet": "Habsburg",
+   "kaynak": "Holy Roman Empire",
+   "sinir_yili": 1650
+  },
+  {
+   "devlet": "Osmanlı",
+   "kaynak": "Ottoman Empire",
+   "sinir_yili": 1815
+  },
+  {
+   "devlet": "Osmanlı",
+   "kaynak": "Ottoman Empire",
+   "sinir_yili": 1815
+  }
+ ],
+ "kalite_hatalari": [],
+ "gecti": true,
+ "mp4": {
+  "yol": "/tmp/otonom_cikti/video/s-2026-12-09-yeniceri-ocagi.mp4",
+  "boyut": 47483733
+ },
+ "bolumler": null,
+ "sure_toplam_sn": 530.6,
+ "maliyet": {
+  "usd": 0.2246,
+  "tl": 11.23
+ }
+}

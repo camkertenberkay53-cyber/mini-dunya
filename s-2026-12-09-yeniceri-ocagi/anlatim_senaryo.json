@@ -1,0 +1,331 @@
+{
+ "baslik": "Yeniçeri Ocağı'nın Sonu: 400 Yıllık Ordu Nasıl Yok Edildi?",
+ "aciklama": "Osmanlı İmparatorluğu'nun vurucu gücü olan Yeniçeri Ocağı, 1826 yılında Sultan II. Mahmud tarafından tek bir günde nasıl ortadan kaldırıldı? Vaka-i Hayriye'nin perde arkası.",
+ "karakterler": [
+  {
+   "ad": "II. Mahmud",
+   "tarif": "Sultan Mahmud II, wearing a dark red traditional Ottoman kaftan and a majestic turban, with a stern, patient, and determined expression, dark beard."
+  }
+ ],
+ "sahneler": [
+  {
+   "tur": "harita",
+   "harita_turu": "buyume",
+   "kure_acilis": true,
+   "kanca_yazi": "TEK GÜNDE YOK OLDULAR",
+   "yil": 1826,
+   "kamera": {
+    "merkez": [
+     28.9784,
+     41.0082
+    ],
+    "genislik_km": 3000
+   },
+   "devletler": [
+    {
+     "ad": "Osmanlı",
+     "rakip": false,
+     "yayilma_merkezi": "İstanbul"
+    }
+   ],
+   "buyume": {
+    "devlet": "Osmanlı",
+    "yillar": [
+     1362,
+     1453,
+     1520,
+     1683
+    ]
+   },
+   "anlatim": [
+    {
+     "metin": "400 yıllık yenilmez bir ordu, kendi devleti tarafından tek bir günde nasıl yok edildi?",
+     "kartlar": [
+      "C1",
+      "C28"
+     ]
+    }
+   ]
+  },
+  {
+   "tur": "harita",
+   "harita_turu": "karsilastirma",
+   "yil": 1683,
+   "kamera": {
+    "merkez": [
+     20.0,
+     40.0
+    ],
+    "genislik_km": 4000
+   },
+   "devletler": [
+    {
+     "ad": "Osmanlı",
+     "rakip": false,
+     "yayilma_merkezi": "İstanbul"
+    },
+    {
+     "ad": "Habsburg",
+     "rakip": true,
+     "yayilma_merkezi": "Viyana"
+    }
+   ],
+   "alan_goster": true,
+   "anlatim": [
+    {
+     "metin": "Avrupa'nın ilk modern daimi ordusu olan Yeniçeriler, yüzyıllar boyunca Osmanlı'nın vurucu gücüydü.",
+     "kartlar": [
+      "C28"
+     ]
+    }
+   ]
+  },
+  {
+   "tur": "harita",
+   "harita_turu": "konum",
+   "yil": 1808,
+   "kamera": {
+    "merkez": [
+     28.9784,
+     41.0082
+    ],
+    "genislik_km": 500
+   },
+   "sehirler": [
+    {
+     "ad": "İstanbul",
+     "vurgu": true,
+     "konum": [
+      28.9784,
+      41.0082
+     ]
+    }
+   ],
+   "isaretler": [
+    {
+     "ikon": "savas",
+     "yer": "İstanbul",
+     "etiket": "Baskın 1808"
+    }
+   ],
+   "anlatim": [
+    {
+     "metin": "Ancak 1808'de patlak veren kanlı bir baskın, her şeyi değiştirdi.",
+     "kartlar": [
+      "C2"
+     ]
+    },
+    {
+     "metin": "Tahta yeni çıkan Sultan II. Mahmud, 1807 isyanının acı sonuçlarını asla unutmadı.",
+     "kartlar": [
+      "C13",
+      "C17"
+     ]
+    }
+   ]
+  },
+  {
+   "tur": "harita",
+   "harita_turu": "rota",
+   "yil": 1650,
+   "kamera": {
+    "merkez": [
+     35.0,
+     39.0
+    ],
+    "genislik_km": 2000
+   },
+   "sayac": {
+    "deger": "50.000 asker",
+    "etiket": "Yeniçeri Mevcudu",
+    "ikon": "asker"
+   },
+   "rotalar": [
+    {
+     "yol": [
+      "İstanbul",
+      "Edirne",
+      "Belgrad"
+     ],
+     "ikon": "ordu",
+     "etiket": "Siyaset",
+     "tur": "rota"
+    }
+   ],
+   "anlatim": [
+    {
+     "metin": "1650'lerde sayıları 50.000'e ulaşan ocak, artık savaşmaktan çok siyasete karışıyordu.",
+     "kartlar": [
+      "C16"
+     ]
+    },
+    {
+     "metin": "Dönemin vakanüvislerinden Esad Efendi onları köşe başı kabadayıları olarak tanımlamıştı.",
+     "kartlar": [
+      "C3"
+     ]
+    }
+   ]
+  },
+  {
+   "tur": "harita",
+   "harita_turu": "kamera",
+   "yil": 1826,
+   "kamera": {
+    "merkez": [
+     28.9784,
+     41.0082
+    ],
+    "genislik_km": 1000
+   },
+   "kamera_son": {
+    "merkez": [
+     28.9784,
+     41.0082
+    ],
+    "genislik_km": 300
+   },
+   "isaretler": [
+    {
+     "ikon": "sultan",
+     "yer": "İstanbul",
+     "etiket": "II. Mahmud"
+    }
+   ],
+   "anlatim": [
+    {
+     "metin": "II. Mahmud, 1826 Haziran ayına kadar sabırla bekledi.",
+     "kartlar": [
+      "C17",
+      "C18"
+     ]
+    },
+    {
+     "metin": "Amacı, bu eski yapıyı ortadan kaldırıp modern bir ordu kurmaktı.",
+     "kartlar": [
+      "C14",
+      "C18"
+     ]
+    }
+   ]
+  },
+  {
+   "tur": "harita",
+   "harita_turu": "savas",
+   "yil": 1826,
+   "egim": true,
+   "kamera": {
+    "merkez": [
+     28.9784,
+     41.0082
+    ],
+    "genislik_km": 100
+   },
+   "devletler": [
+    {
+     "ad": "Osmanlı",
+     "rakip": false,
+     "yayilma_merkezi": "İstanbul"
+    },
+    {
+     "ad": "Yeniçeriler",
+     "rakip": true,
+     "yayilma_merkezi": "Etmeydanı"
+    }
+   ],
+   "savas": {
+    "yer": "İstanbul",
+    "taraflar": [
+     "Osmanlı",
+     "Yeniçeriler"
+    ],
+    "kazanan": "Osmanlı",
+    "etiket": "Vaka-i Hayriye"
+   },
+   "anlatim": [
+    {
+     "metin": "Başkentte sayıları birkaç bini bulan isyancı yeniçeriler, kasten açık bırakılan kapılardan tuzağa çekildi.",
+     "kartlar": [
+      "C20"
+     ]
+    }
+   ]
+  },
+  {
+   "tur": "harita",
+   "harita_turu": "alan_goster",
+   "yil": 1826,
+   "kamera": {
+    "merkez": [
+     35.0,
+     39.0
+    ],
+    "genislik_km": 1500
+   },
+   "devletler": [
+    {
+     "ad": "Osmanlı",
+     "rakip": false,
+     "yayilma_merkezi": "İstanbul"
+    }
+   ],
+   "isaretler": [
+    {
+     "ikon": "defter",
+     "yer": "İstanbul",
+     "etiket": "Kayıtların İmhası"
+    }
+   ],
+   "anlatim": [
+    {
+     "metin": "Sadece askerler değil, onlara ait resmî defterler ve hatta mezar taşları bile yok edildi.",
+     "kartlar": [
+      "C21"
+     ]
+    },
+    {
+     "metin": "Mehter takımı da bu büyük silinmeden payını aldı.",
+     "kartlar": [
+      "C15"
+     ]
+    }
+   ]
+  },
+  {
+   "tur": "harita",
+   "harita_turu": "konum",
+   "yil": 1826,
+   "kamera": {
+    "merkez": [
+     28.9784,
+     41.0082
+    ],
+    "genislik_km": 300
+   },
+   "sehirler": [
+    {
+     "ad": "İstanbul",
+     "vurgu": true,
+     "konum": [
+      28.9784,
+      41.0082
+     ]
+    }
+   ],
+   "isaretler": [
+    {
+     "ikon": "tac",
+     "yer": "İstanbul",
+     "etiket": "Mutlak Otorite"
+    }
+   ],
+   "anlatim": [
+    {
+     "metin": "Siz o gün tahtta olsaydınız, bu köklü orduyu yok etme kararını verir miydiniz?",
+     "kartlar": []
+    }
+   ]
+  }
+ ],
+ "_dikey": true
+}
