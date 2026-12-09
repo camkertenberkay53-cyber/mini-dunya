@@ -53,6 +53,7 @@ jobs:
           git show origin/yayin-durumu:yayin/durum_en.json > yayin/durum_en.json 2>/dev/null || echo '{}' > yayin/durum_en.json
           git show origin/yayin-durumu:yayin/durum_yo.json > yayin/durum_yo.json 2>/dev/null || echo '{}' > yayin/durum_yo.json
           git show origin/yayin-durumu:yayin/kanal_performans_ozeti.json > yayin/kanal_performans_ozeti.json 2>/dev/null || true
+          git show origin/yayin-durumu:yayin/kanal_performans_ozeti_yo.json > yayin/kanal_performans_ozeti_yo.json 2>/dev/null || true
       - name: Sağlık denetimi (Faz-83; günde bir kez 09:23 TR ya da elle — aksama varsa Issue açar/yorumlar)
         continue-on-error: true
         env: {GH_TOKEN: "${{ github.token }}"}
@@ -76,6 +77,20 @@ jobs:
         run: |
           if [ "${{ inputs.sadece_analitik }}" = "true" ] || [ "$(date -u +%u)" = "1" ]; then
             python3 -m motor.studyo.analitik_geri_besleme --durum yayin/durum.json --cikti yayin/kanal_performans_ozeti.json
+            python3 -m motor.studyo.yayin_isi --durum-yaz
+          fi
+      - name: "Bilgi Topu performans özeti (Faz-123; Pazartesi ya da elle)"
+        if: ${{ inputs.sadece_analitik || github.event_name == 'schedule' }}
+        continue-on-error: true
+        env:
+          YOUTUBE_CLIENT_ID: ${{ !secrets.YOUTUBE_EN_REFRESH_TOKEN && secrets.YT_CLIENT_ID || secrets.YOUTUBE_CLIENT_ID || secrets.YT_CLIENT_ID }}
+          YOUTUBE_CLIENT_SECRET: ${{ !secrets.YOUTUBE_EN_REFRESH_TOKEN && secrets.YT_CLIENT_SECRET || secrets.YOUTUBE_CLIENT_SECRET || secrets.YT_CLIENT_SECRET }}
+          YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_EN_REFRESH_TOKEN || secrets.YT_REFRESH_TOKEN_EN }}
+          KANAL_AYAR: kanallar/yo/config.yaml
+        run: |
+          if [ "${{ inputs.sadece_analitik }}" = "true" ] || [ "$(date -u +%u)" = "1" ]; then
+            python3 -m motor.studyo.analitik_geri_besleme --durum yayin/durum_yo.json --havuz kanallar/yo/konu_havuzu.yaml \
+              --cikti yayin/kanal_performans_ozeti_yo.json
             python3 -m motor.studyo.yayin_isi --durum-yaz
           fi
       - name: Çalışan üretim var mı

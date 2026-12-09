@@ -55,16 +55,47 @@ def ozet_kur(kayitlar: list[dict], istek=None, gun: int = 28, bugun: date | None
         if not x:
             continue
         t = tutma.get(x["id"], {}) if isinstance(tutma, dict) else {}
-        videolar.append({"video_id": x["id"], "konu": k.get("konu"), "mod": k.get("mod"), "kanca": k.get("kanca"),
+        videolar.append({"video_id": x["id"], "konu": k.get("konu") or k.get("gercek_konu") or (k.get("kimlik") or "")[13:] or None,
+                         "mod": k.get("mod") or ({"s": "shorts", "u": "uzun"}.get((k.get("kimlik") or " ")[0])),
+                         "tema": k.get("tema"), "kanca": k.get("kanca"),
                          "izlenme": int((x.get("statistics") or {}).get("viewCount", 0)),
                          "begeni": int((x.get("statistics") or {}).get("likeCount", 0)),
                          "ort_izlenme_yuzde": t.get("ort_izlenme_yuzde")})
     videolar.sort(key=lambda x: (-(x["ort_izlenme_yuzde"] or 0), -x["izlenme"]))
-    return {"durum": "tamam", "tarih": str(bugun), "gun": gun, "videolar": videolar,
+    return {"durum": "tamam", "tarih": str(bugun), "gun": gun, "videolar": videolar, "temalar": tema_puanlari(videolar),
             "en_iyi_kancalar": [x["kanca"] for x in videolar if x.get("kanca")][:3],
             "ort_izlenme_yuzde": (round(sum(x["ort_izlenme_yuzde"] or 0 for x in videolar) / len(videolar), 1)
                                   if videolar else None),
             **({"analytics_hatasi": tutma["_hata"]} if isinstance(tutma, dict) and "_hata" in tutma else {})}
+
+
+def tema_puanlari(videolar: list[dict], en_az: int = 2) -> dict:
+    """Faz-123: Shorts temalarının başarısı — tema başına ortalama izlenme (en az en_az video). Kuyruk, günün ikinci
+    Shorts'unda en iyi temayı seçer."""
+    gr: dict[str, list] = {}
+    for v in videolar:
+        if v.get("tema") and v.get("mod") == "shorts":
+            gr.setdefault(v["tema"], []).append(v)
+    out = {}
+    for t, vs in gr.items():
+        if len(vs) < en_az:
+            continue
+        yz = [v["ort_izlenme_yuzde"] for v in vs if v.get("ort_izlenme_yuzde") is not None]
+        out[t] = {"adet": len(vs), "ort_izlenme": round(sum(v["izlenme"] for v in vs) / len(vs), 1),
+                  "ort_izlenme_yuzde": round(sum(yz) / len(yz), 1) if yz else None}
+    return out
+
+
+def kayitlari_hazirla(durum: dict, havuz: dict | None) -> list[dict]:
+    """Durum girdilerine kimlik ve tema (konu havuzundaki kategori) eklenir."""
+    from motor.studyo import kuyruk_yoneticisi as kq
+    out = []
+    for k, v in durum.items():
+        x = dict(v, kimlik=k)
+        if havuz and k[:2] in ("s-", "u-") and len(k) > 13:
+            x["tema"] = kq.kategori(havuz, "shorts" if k[0] == "s" else "uzun", k[13:])
+        out.append(x)
+    return out
 
 
 def istem_kurali(yol: Path | None = None) -> str:
@@ -89,9 +120,16 @@ def main(argv=None) -> int:
     ap.add_argument("--durum", default="yayin/durum.json")
     ap.add_argument("--cikti", default=str(VARSAYILAN))
     ap.add_argument("--gun", type=int, default=28)
+    ap.add_argument("--havuz", default=os.environ.get("KONU_HAVUZU") or "konu_havuzu.yaml")
     a = ap.parse_args(argv)
     d = Path(a.durum)
-    kayitlar = list((json.loads(d.read_text()) if d.exists() else {}).values())
+    havuz = None
+    try:
+        from motor.studyo import kuyruk_yoneticisi as kq
+        havuz = kq.havuz_oku(Path(a.havuz)) if Path(a.havuz).exists() else None
+    except Exception:   # noqa: BLE001
+        havuz = None
+    kayitlar = kayitlari_hazirla(json.loads(d.read_text()) if d.exists() else {}, havuz)
     try:
         o = ozet_kur(kayitlar, gun=a.gun)
     except yt.YuklemeHatasi as e:
