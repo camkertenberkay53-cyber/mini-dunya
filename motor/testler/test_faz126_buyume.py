@@ -19,11 +19,9 @@ def _gorevler(takvim, havuz, durum=None):
 def test_iki_bolumlu_hikaye_ardisik_gunlerde():
     gs = _gorevler("yayin_takvimi.yaml", "konu_havuzu.yaml")
     p = {g["yayin_tarihi_saati"][:10]: g for g in gs if g["yayin_tarihi_saati"].endswith("T18:00:00+03:00")}
-    g12, g13 = p["2026-12-12"], p["2026-12-13"]
-    assert g12["konu"].startswith("@parca:1:") and "-p1-" in g12["kimlik"]
-    assert g13["konu"] == "@parca:2:" + g12["konu"].split(":", 2)[2] and "-p2-" in g13["kimlik"]
-    assert g12["kategori"] is not None
-    assert p["2026-12-11"]["konu"].startswith("@") is False   # iki_parca 12 Aralık'tan başlar
+    for a, b in (("2026-12-10", "2026-12-11"), ("2026-12-12", "2026-12-13")):   # 10 Aralık'tan dönüşümlü
+        assert p[a]["konu"].startswith("@parca:1:") and "-p1-" in p[a]["kimlik"] and p[a]["kategori"] is not None
+        assert p[b]["konu"] == "@parca:2:" + p[a]["konu"].split(":", 2)[2] and "-p2-" in p[b]["kimlik"]
 
 
 def test_ikinci_bolum_durumdan_kurulur():
@@ -48,3 +46,18 @@ def test_kisa_shorts_ve_parca_istemi():
     assert ur.BICIM["shorts"]["hedef_sn"] == (32, 48) and ur.BICIM["shorts"]["kelime"] == (72, 100)
     assert "sonucu SÖYLEMEDEN" in ur.parca_odagi(1) and "(1. Bölüm)" in ur.parca_odagi(1)
     assert "Dün o anda kalmıştık" in ur.parca_odagi(2)
+
+
+def test_saat_eslestirme_ve_bos_kimlik():
+    """Gün ortasına yeni saat eklenince kayıtlar kaymaz; durumdaki boş 'kimlik' görev kimliğini ezmez."""
+    t = kq.takvim_oku(KOK / "kanallar/yo/yayin_takvimi.yaml")
+    h = kq.havuz_oku(KOK / "kanallar/yo/konu_havuzu.yaml")
+    durum = {"s-2026-12-09-gundem": {"durum": "yuklendi", "publishAt": "2026-12-09T09:30:00Z"},
+             "s-2026-12-09-yarim-kalan": {"durum": "hata", "deneme": 1, "kimlik": ""}}
+    simdi = datetime(2026, 12, 9, 9, 15, tzinfo=timezone.utc)
+    gs = {g["yayin_tarihi_saati"][11:16]: g for g in kq.birlestir(t, durum, h, simdi)
+          if g["yayin_tarihi_saati"].startswith("2026-12-09")}
+    assert gs["12:30"]["kimlik"] == "s-2026-12-09-gundem"
+    assert gs["16:30"]["kimlik"] == "s-2026-12-09-yarim-kalan"
+    assert gs["18:30"]["konu"].startswith("@parca:1:")
+    assert kq.siradaki(t, durum, simdi, h)["kimlik"] == "s-2026-12-09-yarim-kalan"
