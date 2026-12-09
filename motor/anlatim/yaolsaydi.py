@@ -263,9 +263,10 @@ def bayrak_rengi(iso: str) -> tuple:
 
 # ----------------------------------------------------------------------------------------------------- countryball
 def countryball(ctx, iso: str, x: float, y: float, r: float, t: float, ifade: str = "mutlu", sapka: str = "yok",
-                bak: float = 0.0):
+                bak: float = 0.0, agiz: float | None = None):
     """Bayraklı top: gölge, bayrak dokusu, parlama, kalın kontur, ifadeye göre gözler, isteğe bağlı asker kaskı.
-    bak: göz bebeklerinin yatay bakış yönü (-1 sol … 1 sağ)."""
+    bak: göz bebeklerinin yatay bakış yönü (-1 sol … 1 sağ). agiz: None → ağızsız (küçük ordu topları);
+    0 → ifadeye göre kapalı ağız; 0..1 → konuşan ağız açıklığı (Faz-120 dudak senkronu)."""
     ctx.save()
     # zemin gölgesi
     ctx.save()
@@ -327,6 +328,8 @@ def countryball(ctx, iso: str, x: float, y: float, r: float, t: float, ifade: st
             ctx.move_to(ex - ew * 1.1 * sx * -1, ey - eh * 0.85)
             ctx.line_to(ex + ew * 1.1 * sx * -1, ey - eh * 1.3)
             ctx.stroke()
+    if agiz is not None:
+        _agiz_ciz(ctx, x, y, r, ifade, agiz)
     if sapka == "asker":   # yeşil-gri kask
         ctx.save()
         ctx.arc(x, y - r * 0.05, r * 1.04, math.pi * 1.08, math.pi * 1.92)
@@ -345,6 +348,53 @@ def countryball(ctx, iso: str, x: float, y: float, r: float, t: float, ifade: st
         ctx.set_source_rgb(0.22, 0.24, 0.17)
         ctx.stroke()
         ctx.restore()
+    ctx.restore()
+
+
+def _agiz_ciz(ctx, x, y, r, ifade, acik):
+    """Faz-120: countryball ağzı. Kapalıyken ifadeye göre çizgi (gülümseme/somurtma/düz/şaşkın 'o'), açıkken içi
+    koyu, dilli oval; açıklık ses zarfına göre."""
+    ax, ay = x, y + r * 0.40
+    ctx.save()
+    ctx.set_line_cap(cairo.LINE_CAP_ROUND)
+    lw = max(1.8, r * 0.06)
+    if acik < 0.08 and ifade != "saskin":
+        egri = {"mutlu": 0.10, "uzgun": -0.08, "kizgin": -0.03, "kararli": 0.0}.get(ifade, 0.06)
+        ctx.move_to(ax - r * 0.2, ay)
+        ctx.curve_to(ax - r * 0.06, ay + r * egri, ax + r * 0.06, ay + r * egri, ax + r * 0.2, ay)
+        ctx.set_source_rgb(0.05, 0.05, 0.05)
+        ctx.set_line_width(lw)
+        ctx.stroke()
+        ctx.restore()
+        return
+    a = max(acik, 0.35 if ifade == "saskin" else 0.0)
+    aw, ah = r * (0.16 + 0.08 * a), r * (0.05 + 0.24 * a)
+    ctx.save()
+    ctx.translate(ax, ay + ah * 0.35)
+    ctx.scale(aw, ah)
+    ctx.arc(0, 0, 1, 0, 2 * math.pi)
+    ctx.restore()
+    ctx.set_source_rgb(0.32, 0.04, 0.06)
+    ctx.fill_preserve()
+    ctx.save()
+    ctx.clip_preserve()
+    ctx.new_path()
+    ctx.save()
+    ctx.translate(ax, ay + ah * 1.05)
+    ctx.scale(aw * 0.75, ah * 0.55)
+    ctx.arc(0, 0, 1, 0, 2 * math.pi)
+    ctx.restore()
+    ctx.set_source_rgb(0.92, 0.38, 0.42)   # dil
+    ctx.fill()
+    ctx.restore()
+    ctx.save()
+    ctx.translate(ax, ay + ah * 0.35)
+    ctx.scale(aw, ah)
+    ctx.arc(0, 0, 1, 0, 2 * math.pi)
+    ctx.restore()
+    ctx.set_source_rgb(0.05, 0.05, 0.05)
+    ctx.set_line_width(lw)
+    ctx.stroke()
     ctx.restore()
 
 
@@ -428,6 +478,54 @@ class Dunya(Sahne):
         self.ordular = [dict(o, iso=str(o["iso"]).upper(), bas=self._an(i, 0.6) + 0.2)
                         for i, o in enumerate(s.get("ordular") or []) if o.get("iso") and o.get("konum")]
         self._zamanla()
+        # Faz-120: konuşan countryball — anlatım sesinin zarfı (30/sn, sahne zamanı) ve cümle konuşmacıları
+        self.ses_zarfi = list(s.get("_ses_zarfi") or [])
+        self.konusma = list(s.get("_konusma") or [])
+        self.diyalog = bool(s.get("_diyalog"))
+        self.sesler = self._ses_olaylari()
+
+    def _ses_olaylari(self):
+        """Faz-120: sahnenin efekt sesleri (sahne başına göre sn) — geçiş vuuşu, öğe pop'u, kart/yazı darbesi,
+        işgal gürlemesi, ordu davulu, çarpışma. efekt.yerlestir aynı türden sık olanları seyreltir."""
+        out = [(0.0, "vuus")]
+        for e in self.toplar + self.noktalar + self.rozetler:
+            out.append((e["bas"], "pop"))
+        for e in self.oklar:
+            out.append((e["bas"], "vuus"))
+        if self.isgal:
+            out.append((self.isgal["bas"], "gumbur"))
+        if self.ordular:
+            out.append((min(o["bas"] for o in self.ordular), "davul"))
+        if self.tasi:
+            out.append((self.tasi["bas"], "vuus"))
+        if self.carpisma:
+            out.append((self.c_bas, "carpisma"))
+        k = self.s.get("bilgi_karti")
+        if k:
+            out.append((self._an(int(k.get("cumle", 0)), 0.4), "darbe"))
+        b = self.s.get("buyuk_yazi")
+        if b and b.get("yazi"):
+            out.append((self._an(int(b.get("cumle", 0)), 0.3), "darbe"))
+        return [(max(0.0, t), tur) for t, tur in out if t < self.sure]
+
+    def _agiz(self, top, t, gorunen):
+        """Faz-120: topun ağız açıklığı 0..1 (konuşmuyorsa 0). Diyalog cümlesinde yalnız 'konusan' ülkenin topu;
+        diyalogsuz videoda anlatımı en son beliren top 'söyler'. Açıklık = o anki ses zarfı (dudak senkronu)."""
+        if not self.ses_zarfi or not self.konusma:
+            return 0.0
+        c = next((c for c in self.konusma if c["bas"] <= t < c["son"]), None)
+        if c is None:
+            return 0.0
+        kim = c.get("konusan")
+        if kim:
+            if str(kim).upper() != top["iso"].upper():
+                return 0.0
+        elif self.diyalog or not gorunen or top is not max(gorunen, key=lambda b: b["bas"]):
+            return 0.0
+        i = int(t * 30)
+        if not 0 <= i < len(self.ses_zarfi):
+            return 0.0
+        return max(0.0, min(1.0, float(self.ses_zarfi[i])))
 
     def _zamanla(self):
         """Faz-107: öğeler sahnenin cümlelerine YAYILIR (hepsi başta gelip sonra 6-7 sn donuk kalmasın) ve her öğenin
@@ -1310,18 +1408,20 @@ class Dunya(Sahne):
                     ctx.set_line_width(2.2 * u)
                     ctx.stroke()
                 self._hap(ctx, px, py, str(n[anahtar]), ikon, rk, boy, a_)
+        gorunen = [b for b in self.toplar if t >= b["bas"]]
         for i, b in enumerate(self.toplar):   # countryball'lar: zıplayarak gelir, hafif sallanır
             a = z.zipla(z.aralik(t, b["bas"], 0.5))
             if a <= 0:
                 continue
+            agiz = self._agiz(b, t, gorunen)
             x, y = iz.p(*b["konum"])
             r0 = float(b.get("boy", 62)) * u
             x, y = self._yerlestir(x, y, r0 * 2.3, r0 * 2.3)   # top, işaret/etiket/rozetin üstüne oturmaz
-            r = r0 * a
+            r = r0 * a * (1 + 0.05 * agiz)   # Faz-120: konuşurken hafifçe şişer
             y += math.sin(t * 3.1 + i) * 5 * u - abs(math.sin(t * 2.2 + i * 1.3)) * 12 * u   # Faz-101: canlı zıplama
-            fx.parilti(ctx, x, y, r * 2.2, (1, 0.9, 0.5), 0.25 * a)
+            fx.parilti(ctx, x, y, r * 2.2, (1, 0.9, 0.5), 0.25 * a + 0.2 * agiz)
             countryball(ctx, b["iso"], x, y, r, t + i, b.get("ifade", "mutlu"), b.get("sapka", "yok"),
-                        bak=math.sin(t * 0.8 + i) * 0.8)
+                        bak=math.sin(t * 0.8 + i) * 0.8, agiz=agiz)
         for rz in self.rozetler:
             a = z.aralik(t, rz["bas"], 0.45)
             x, y = iz.p(*rz["konum"])

@@ -6,7 +6,10 @@ from __future__ import annotations
 
 import numpy as np
 
-SEVIYE = {"harita": 0.10, "kure": 0.16, "davul": 0.22, "carpisma": 0.26, "top": 0.18}
+SEVIYE = {"harita": 0.10, "kure": 0.16, "davul": 0.22, "carpisma": 0.26, "top": 0.18,
+          # Faz-120: Bilgi Topu / dünya sahneleri — geçiş "vuuş", öğe "pop", kart/yazı "darbe", işgal "gümbür"
+          "vuus": 0.13, "pop": 0.11, "darbe": 0.20, "gumbur": 0.17}
+EN_AZ_ARALIK = {"top": 0.25, "pop": 0.18, "vuus": 0.45}
 
 
 def _gurultu(n, tohum):
@@ -83,8 +86,49 @@ def top(sr, tohum=5):
     return (patlama + gum).astype(np.float32)
 
 
+def vuus(sr, tohum=11):
+    """Hızlı geçiş süpürmesi: yükselip alçalan bant geçiren gürültü (sahne/kamera değişimi)."""
+    n = int(0.55 * sr)
+    t = np.linspace(0, 1, n, dtype=np.float32)
+    kesim = 500 + 5200 * np.sin(np.pi * t) ** 2
+    x = _alcak_gecir(_gurultu(n, tohum), kesim, sr)
+    x = x - _alcak_gecir(x, 350, sr)
+    return (x * np.clip(np.sin(np.pi * t), 0, 1) ** 2.2).astype(np.float32)
+
+
+def pop(sr, tohum=0):
+    """Kısa, tatlı 'pop' (öğe belirmesi): aşağı kayan sinüs + tık. Perde tohuma göre biraz değişir (tekdüze olmasın)."""
+    n = int(0.16 * sr)
+    t = np.arange(n) / sr
+    f0 = 620 * (1 + 0.12 * ((tohum % 5) - 2))
+    f = f0 * (1.9 * np.exp(-t * 45) + 1)
+    x = np.sin(2 * np.pi * np.cumsum(f) / sr) * np.exp(-t * 32)
+    x[: int(0.004 * sr)] += 0.5
+    return x.astype(np.float32)
+
+
+def darbe(sr, tohum=13):
+    """Sinematik vurgu darbesi (bilgi kartı / büyük yazı): derin gümleme + parlak tık + kısa kuyruk."""
+    n = int(1.0 * sr)
+    t = np.arange(n) / sr
+    gum = np.sin(2 * np.pi * (52 + 90 * np.exp(-t * 25)) * t) * np.exp(-t * 6)
+    tik = _alcak_gecir(_gurultu(n, tohum), 4000, sr) * np.exp(-t * 70) * 0.7
+    kuyruk = _alcak_gecir(_gurultu(n, tohum + 1), 900, sr) * np.exp(-t * 7) * 0.5
+    return (gum + tik + kuyruk).astype(np.float32)
+
+
+def gumbur(sr, tohum=17):
+    """İşgal/yayılma: 1,8 sn alçak gürleme (yavaş giriş, yavaş çıkış)."""
+    n = int(1.8 * sr)
+    t = np.linspace(0, 1, n, dtype=np.float32)
+    x = _alcak_gecir(_gurultu(n, tohum), 160, sr) * 5
+    x += 0.4 * np.sin(2 * np.pi * 38 * np.arange(n) / sr)
+    return (x * np.clip(np.sin(np.pi * t), 0, 1) ** 1.3).astype(np.float32)
+
+
 def uret(tur: str, sr: int, tohum: int = 0) -> np.ndarray:
-    f = {"harita": lambda: hisirti(sr, 0.8, 1 + tohum), "kure": lambda: kure(sr), "davul": lambda: davul(sr, 3 + tohum),
+    f = {"vuus": lambda: vuus(sr, 11 + tohum), "pop": lambda: pop(sr, tohum), "darbe": lambda: darbe(sr, 13 + tohum),
+         "gumbur": lambda: gumbur(sr, 17 + tohum), "harita": lambda: hisirti(sr, 0.8, 1 + tohum), "kure": lambda: kure(sr), "davul": lambda: davul(sr, 3 + tohum),
          "carpisma": lambda: carpisma(sr), "top": lambda: top(sr, 5 + tohum)}.get(tur)
     if f is None:
         return np.zeros(0, np.float32)
@@ -98,7 +142,7 @@ def yerlestir(n: int, sr: int, olaylar) -> np.ndarray:
     iz = np.zeros(n, np.float32)
     son = {}
     for i, (t, tur) in enumerate(sorted(olaylar)):
-        if t < 0 or t - son.get(tur, -9) < (0.25 if tur == "top" else 0.6):
+        if t < 0 or t - son.get(tur, -9) < EN_AZ_ARALIK.get(tur, 0.6):
             continue
         son[tur] = t
         x = uret(tur, sr, i % 7)

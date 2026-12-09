@@ -50,10 +50,29 @@ ESIK_DB = -38.0
 PENCERE = 0.02
 
 
+# Faz-120: iki sesli diyalog — 'konusan' (ülke ISO) taşıyan cümleleri o ülkenin countryball'ı kendi sesiyle söyler.
+# Ülkeler ilk konuşma sırasına göre bu seslerden birini alır (anlatıcının sesi hariç); tek model, ek ücret yok.
+TOP_SESLERI = ("Puck", "Fenrir", "Leda", "Orus", "Zephyr", "Kore")
+TOP_USLUBU = ("Bir çizgi film karakteri gibi konuş: kendi ülkesini canlandıran sevimli, enerjik, esprili bir "
+              "countryball. Doğal, canlı ve duygulu; abartısız Türkçe telaffuz. Metni AYNEN oku:")
+
+
+def konusmaci_sesleri(cs: list[dict], anlatici: str) -> dict:
+    """{ISO: ses} — ilk konuşma sırasına göre, anlatıcının sesiyle çakışmadan."""
+    havuz = [v for v in TOP_SESLERI if v.lower() != str(anlatici).lower()]
+    out = {}
+    for c in cs:
+        k = c.get("konusan")
+        if k and k not in out:
+            out[k] = havuz[len(out) % len(havuz)]
+    return out
+
+
 def _parcalar(cs: list[dict]) -> list[list[dict]]:
     out, cur = [], []
     for c in cs:
-        if cur and sum(len(x["metin"]) for x in cur) + len(c["metin"]) > PARCA_KR:
+        if cur and (sum(len(x["metin"]) for x in cur) + len(c["metin"]) > PARCA_KR
+                    or cur[-1].get("konusan") != c.get("konusan")):   # Faz-120: konuşmacı değişince yeni parça
             out.append(cur)
             cur = []
         cur.append(c)
@@ -148,7 +167,11 @@ def seslendir(cs: list[dict], is_: Path, istek=None, cfg: dict | None = None, uy
 def _tek_model(cs, klasor, sabit, ses, uslup, istek, gercek, uyku) -> dict:
     from motor.orkestrasyon import butce, maliyet
     out = {}
+    top_sesi = konusmaci_sesleri(cs, ses)
+    anlatici_ses, anlatici_uslup = ses, uslup
     for pi, parca in enumerate(_parcalar(cs)):
+        kim = parca[0].get("konusan")
+        ses, uslup = (top_sesi[kim], TOP_USLUBU) if kim else (anlatici_ses, anlatici_uslup)
         metin = " ".join(c["metin"].strip() for c in parca)
         ham = klasor / f"parca_{pi:03d}.wav"
         son_hata = None
@@ -197,5 +220,6 @@ def _tek_model(cs, klasor, sabit, ses, uslup, istek, gercek, uyku) -> dict:
         for c, y in zip(parca, bol(x, sr, [len(c["metin"]) for c in parca])):
             yol = klasor / f"{c['id']}.wav"
             sf.write(str(yol), y, sr)
-            out[c["id"]] = {"sure_sn": round(len(y) / sr, 3), "motor": "gemini", "wav": str(yol), "model": sabit}
+            out[c["id"]] = {"sure_sn": round(len(y) / sr, 3), "motor": "gemini", "wav": str(yol), "model": sabit,
+                            "ses": ses}
     return out

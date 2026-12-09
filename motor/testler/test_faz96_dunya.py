@@ -79,8 +79,8 @@ def test_gundem_slotu_ve_uzun_gunleri():
     kisa = [g for g in gun if g["mod"] == "shorts"]
     assert len(kisa) == 3 and kisa[0]["konu"] == "@gundem" and kisa[1]["konu"] != "@gundem"
     uzun = {g["yayin_tarihi_saati"][:10] for g in gs if g["mod"] != "shorts"}
-    # Faz-119: 2 haftada bir cuma (tek ISO haftası) — 11 Ara (50. hafta) yok, 18 Ara (51. hafta) var
-    assert uzun == {"2026-12-18"}
+    # Faz-120: Bilgi Topu'nda haftada 2 uzun (salı + cuma) — seyreltme yalnız Tarih Sahnesi'nde
+    assert uzun == {"2026-12-08", "2026-12-11", "2026-12-15", "2026-12-18", "2026-12-22"}
 
 
 def test_gundem_rss_ve_konu_secimi(monkeypatch):
