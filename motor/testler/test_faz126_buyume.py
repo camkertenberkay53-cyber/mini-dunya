@@ -1,0 +1,50 @@
+"""Faz-126: büyüme kolları — iki bölümlü Shorts, daha kısa Shorts, daha çok Shorts slotu."""
+from __future__ import annotations
+
+from datetime import datetime, timezone
+from pathlib import Path
+
+from motor.anlatim import uretim as ur
+from motor.studyo import kuyruk_yoneticisi as kq
+
+KOK = Path(__file__).resolve().parents[2]
+
+
+def _gorevler(takvim, havuz, durum=None):
+    t = kq.takvim_oku(KOK / takvim)
+    h = kq.havuz_oku(KOK / havuz)
+    return kq.otomatik_gorevler(t, durum or {}, h, datetime(2026, 12, 11, 6, tzinfo=timezone.utc))
+
+
+def test_iki_bolumlu_hikaye_ardisik_gunlerde():
+    gs = _gorevler("yayin_takvimi.yaml", "konu_havuzu.yaml")
+    p = {g["yayin_tarihi_saati"][:10]: g for g in gs if g["yayin_tarihi_saati"].endswith("T18:00:00+03:00")}
+    g12, g13 = p["2026-12-12"], p["2026-12-13"]
+    assert g12["konu"].startswith("@parca:1:") and "-p1-" in g12["kimlik"]
+    assert g13["konu"] == "@parca:2:" + g12["konu"].split(":", 2)[2] and "-p2-" in g13["kimlik"]
+    assert g12["kategori"] is not None
+    assert p["2026-12-11"]["konu"].startswith("@") is False   # iki_parca 12 Aralık'tan başlar
+
+
+def test_ikinci_bolum_durumdan_kurulur():
+    durum = {"s-2026-12-12-p1-mohac-meydan-muharebesi": {"durum": "yuklendi", "publishAt": "2026-12-12T15:00:00Z"}}
+    h = kq.havuz_oku(KOK / "konu_havuzu.yaml")
+    assert kq.parca2_adayi(durum, [], datetime(2026, 12, 13).date(), "18:00", h) == \
+        ("@parca:2:Mohaç Meydan Muharebesi", "p2-mohac-meydan-muharebesi")
+    durum["s-2026-12-12-p1-mohac-meydan-muharebesi"]["durum"] = "hata"
+    assert kq.parca2_adayi(durum, [], datetime(2026, 12, 13).date(), "18:00", h) is None
+
+
+def test_slot_sayilari():
+    tr = [g for g in _gorevler("yayin_takvimi.yaml", "konu_havuzu.yaml")
+          if g["mod"] == "shorts" and g["yayin_tarihi_saati"].startswith("2026-12-12")]
+    yo = [g for g in _gorevler("kanallar/yo/yayin_takvimi.yaml", "kanallar/yo/konu_havuzu.yaml")
+          if g["mod"] == "shorts" and g["yayin_tarihi_saati"].startswith("2026-12-12")]
+    assert len(tr) == 4 and len(yo) == 5
+    assert len({g["kimlik"] for g in tr + yo}) == 9
+
+
+def test_kisa_shorts_ve_parca_istemi():
+    assert ur.BICIM["shorts"]["hedef_sn"] == (32, 48) and ur.BICIM["shorts"]["kelime"] == (72, 100)
+    assert "sonucu SÖYLEMEDEN" in ur.parca_odagi(1) and "(1. Bölüm)" in ur.parca_odagi(1)
+    assert "Dün o anda kalmıştık" in ur.parca_odagi(2)

@@ -29,7 +29,9 @@ import numpy as np
 import soundfile as sf
 
 KOK = Path(__file__).resolve().parents[2]
-BICIM = {"shorts": {"w": 1080, "h": 1920, "hedef_sn": (40, 58), "kelime": (85, 115), "sahne": (7, 11), "ai_gorsel": 9},
+# Faz-126: Shorts 32-48 sn — Shorts akışı izleme/kaydırma oranı ve tekrar izlemeyle dağıtılır; kısa video daha çok
+# tamamlanır ve döner (kanalın en iyi Shorts'u %101 ortalama izlenme). Eskiden 40-58 sn / 85-115 kelime.
+BICIM = {"shorts": {"w": 1080, "h": 1920, "hedef_sn": (32, 48), "kelime": (72, 100), "sahne": (6, 10), "ai_gorsel": 8},
          "uzun": {"w": 1920, "h": 1080, "hedef_sn": (840, 1260), "kelime": (2000, 2900), "sahne": (60, 110), "ai_gorsel": 48}}
 # Faz-82: kurgu düzeni — anlatım süresinin (kelime) yarısı dönem resmi (kanca + 'gorsel'), yarısı harita; kart/zaman/
 # karşılaştırma/alıntı gibi infografikler en çok %15 (harita payından düşer). Shorts ve uzun için aynı kural.
@@ -781,6 +783,18 @@ def turev_dosyasi(uzun_gorev: str) -> Path:
     return TUREV_KLASOR / f"turev_{uzun_gorev}.json"
 
 
+def parca_odagi(no: int) -> str:
+    """Faz-126: iki bölümlü Shorts istemi. 1. bölüm arka plan → doruk anında keser; 2. bölüm 'dün kaldığımız yer'den
+    sonuca. Başlık sonuna '(1. Bölüm)' / '(2. Bölüm)'."""
+    if no == 1:
+        return ("\n\nİKİ BÖLÜMLÜ HİKÂYE — BU 1. BÖLÜM: olayın arka planını ve gerilimin yükselişini anlat; en kritik "
+                "anda, sonucu SÖYLEMEDEN kes. Son cümle merakta bıraksın ve kısaca '2. bölüm yarın' desin (döngü "
+                "kuralı bu bölümde yok). Başlığın sonuna ' (1. Bölüm)' ekle; başlık hikâyenin merak noktasını sorsun.")
+    return ("\n\nİKİ BÖLÜMLÜ HİKÂYE — BU 2. BÖLÜM: ilk cümle tek cümlelik bir hatırlatmayla dünkü kritik ana dönsün "
+            "('Dün o anda kalmıştık: …'); sonra olayın doruğunu, sonucunu ve etkisini anlat. 1. bölümün arka planını "
+            "tekrar ANLATMA. Başlığın sonuna ' (2. Bölüm)' ekle.")
+
+
 def turev_yukle(konu: str) -> dict:
     """'@uzun:<uzun görev>:<açı no>' → {"konu", "odak", "arastirma", "uzun", "aci"} (yayin/turev_<görev>.json)."""
     try:
@@ -1345,8 +1359,15 @@ def uret(konu: str, bicim: str, kimlik: str, is_kok: Path, cikti: Path, g=None, 
         if not (is_ / "arastirma.json").exists():
             (is_ / "arastirma.json").write_text(json.dumps(turev["arastirma"], ensure_ascii=False, indent=1))
         log(f"uzun belgeselden Shorts: {konu}")
+    parca = None
+    if konu.strip().startswith("@parca:"):   # Faz-126: iki bölümlü Shorts (1. bölüm merakta bırakır → takip)
+        _, no, konu = konu.strip().split(":", 2)
+        parca = int(no)
+        _TUREV_ODAK = parca_odagi(parca)
+        log(f"iki bölümlü hikâye: {parca}. bölüm — {konu}")
     from motor.anlatim.cizim import dil
     rapor = {"konu": konu, "format": bicim, "kimlik": kimlik, "motor": "anlatim", "notlar": [], "tarz": tarz(),
+             **({"parca": parca} if parca else {}),
              **({"turev": {k: turev[k] for k in ("uzun", "aci")}} if turev else {}),
              "cesitlilik": {k: v for k, v in cesitlilik(konu, bicim).items() if not k.startswith("_")},
              "dil": dil(), **({"gundem": gundem_bilgi} if gundem_bilgi else {})}

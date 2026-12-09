@@ -22,7 +22,10 @@ otomatik:
     # Faz-122: 12:00 slotu önce son uzun belgeselin bir anını Shorts yapar (araştırma hazır; açı kalmadıysa havuz)
     - {saat: "12:00", tarz: harita, baslangic: "2026-12-10", konu_kaynagi: uzun_turev}
     - "15:00"
-    - {saat: "18:00", tarz: harita, baslangic: "2026-12-07"}
+    # Faz-126 (büyüme): 18:00 iki bölümlü hikâye (1. bölüm bir gün, 2. bölüm ertesi gün aynı saatte) — takip ettirir
+    - {saat: "18:00", tarz: harita, baslangic: "2026-12-07", iki_parca: "2026-12-12"}
+    # Faz-126: 4. Shorts (ucuz harita ≈ 2-3 TL) — Shorts piyango bileti gibi: çok deneme = çok şans
+    - {saat: "20:30", tarz: harita, baslangic: "2026-12-12"}
   uzun_saati: "19:00"
   uzun_gunler: [7]            # ISO hafta günü: 7 = pazar
   uzun_hafta_araligi: 2
