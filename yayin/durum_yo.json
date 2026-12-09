@@ -292,9 +292,9 @@
   "video_id": "qgc-zATwUsw"
  },
  "s-2026-12-10-turkiye-nin-askeri-gucu-dunyada-kacinci-sirada": {
-  "deneme": 2,
+  "deneme": 3,
   "durum": "hata",
-  "guncelleme": "2026-12-09T15:26:44+00:00",
+  "guncelleme": "2026-12-09T15:32:16+00:00",
   "kimlik": "s-2026-12-10-turkiye-nin-askeri-gucu-dunyada-kacinci-sirada",
   "neden": "kurgu: failure; rapor var: Gemini kotası bu koşuda daha önce aşıldı (HTTP 429); anlatim_senaryo için istek gönderilmedi (mock'a geçilmez)"
  },
