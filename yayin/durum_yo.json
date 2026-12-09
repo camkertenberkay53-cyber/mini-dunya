@@ -179,6 +179,30 @@
   "video": "s-2026-12-09-gundem.mp4",
   "video_id": "5PLzGziNBGg"
  },
+ "s-2026-12-09-p1-haritalar-turkiye-yi-kucuk-gosteriyor-gercek-boy": {
+  "cesitlilik": {
+   "aci": "cografya",
+   "kanca": "paradoks",
+   "kapanis": "en"
+  },
+  "durum": "yuklendi",
+  "gercek_konu": "Haritalar Türkiye'yi küçük gösteriyor, gerçek boyutu Londra'dan Varşova'ya",
+  "gizlilik": "private",
+  "guncelleme": "2026-12-09T12:14:35+00:00",
+  "gundem": null,
+  "kanca": "Bazen en küçük görünenler, en büyük gerçeği saklar.",
+  "kimlik": "s-2026-12-09-p1-haritalar-turkiye-yi-kucuk-gosteriyor-gercek-boy",
+  "maliyet": {
+   "tl": 15.81,
+   "usd": 0.3162
+  },
+  "publishAt": "2026-12-09T15:30:00Z",
+  "sure_sn": 51.44,
+  "tarz": "dunya",
+  "url": "https://youtu.be/EMzbq3fUH2M",
+  "video": "s-2026-12-09-p1-haritalar-turkiye-yi-kucuk-gosteriyor-gercek-boy.mp4",
+  "video_id": "EMzbq3fUH2M"
+ },
  "s-2026-12-09-turkiye-nin-en-yaygin-isimleri-aslinda-hangi-dil": {
   "deneme": 3,
   "durum": "hata",
