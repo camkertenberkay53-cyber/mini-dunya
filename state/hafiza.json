@@ -741,6 +741,9 @@
   ],
   "2026-12-08": [
    "fikir"
+  ],
+  "2026-12-09": [
+   "fikir"
   ]
  },
  "en_bolumler": [
@@ -896,79 +899,9 @@
  "oynatma_en": {
   "Mini World · Season 1": "PLIvGBQws7jrw"
  },
- "_gun": 6,
+ "_gun": 7,
  "fikir_havuzu": {
   "tr": {
-   "2026-12-07": {
-    "sabah": {
-     "slot": "sabah",
-     "ad": "Ataş Teleferiğinin İlk Seferi",
-     "ana_karakter": "bulut",
-     "mekan": "zemin",
-     "nesne": "ataş",
-     "tehlike": "büyük bir titreşim",
-     "mekanizma": "yeni icat",
-     "ilk_saniye": "Bir ataşın gergin siyah bir kabloya sürtünürken çıkardığı metalik tiz cızırtı ve havada uçuşan mikro toz taneleri.",
-     "problem": "Televizyon sehpasının arkasındaki kör kablo kanyonunu aşmak için zemin çok tozlu ve aşırı uzaktır.",
-     "surpriz": "Ataş teleferik kabini devasa adaptörün yaydığı titreşimle beklenmedik şekilde rezonansa girip hızlanır.",
-     "cozum": "Bulut, lastik banttan yaptığı fren pabucunu kabloya bastırarak inişi dengeler.",
-     "final": "Teleferik hattı ilk kez başarıyla karşı kablo boğumuna kilitlenir ve hat güvene alınır.",
-     "final_turu": "tatmin",
-     "yenilik_puani": 9,
-     "izlenme_potansiyeli": 9
-    },
-    "oglen": {
-     "slot": "oglen",
-     "ad": "Kırmızı Fenerin Uyanışı",
-     "ana_karakter": "pire",
-     "mekan": "zemin",
-     "nesne": "pil",
-     "tehlike": "ışığın kapanması",
-     "mekanizma": "hata",
-     "ilk_saniye": "Pire'nin devasa yumuşak bir kumanda tuşunun üzerine popo üstü sert inişi.",
-     "problem": "Kablo kanyonu sehpa arkasında tamamen zifiri karanlığa bürünür, ekip ilerleyemez.",
-     "surpriz": "Pire'nin açma/kapama tuşuna zıplamasıyla kumandanın ucundaki kızılötesi LED parlak kızıl bir ışık saçar.",
-     "cozum": "Pire tuşun üzerinde ağırlığını korurken, çıkan yansıma ekibe kanyon boyunca kırmızı bir tünel açar.",
-     "final": "Karanlık kablo ormanı kırmızı ışık huzmeleriyle dev bir fener alayına döner.",
-     "final_turu": "sasirtici",
-     "yenilik_puani": 9,
-     "izlenme_potansiyeli": 10
-    },
-    "aksam": {
-     "slot": "aksam",
-     "ad": "Ağırlık Merkezi Operasyonu",
-     "ana_karakter": "tuna",
-     "mekan": "zemin",
-     "nesne": "lastik bant",
-     "tehlike": "kaygan yüzey",
-     "mekanizma": "takım çalışması",
-     "ilk_saniye": "Dört haritacının minik çizmelerinin tek bir ataş telinin ucuna sırayla basması.",
-     "problem": "Teleferik askısı kablo üzerindeki yapışkan bant artığına takılmıştır.",
-     "surpriz": "Lastik bant esnedikçe kabin sağa sola kontrolsüzce yalpalar.",
-     "cozum": "Tuna'nın 'Üç, iki, bir, zıpla!' komutuyla ekip senkronize bir yaylanma hareketi yaparak kabini kurtarır.",
-     "final": "Kanyonun en dik geçidi arkada kalır ve zafer haritaya işlenir.",
-     "final_turu": "tatmin",
-     "yenilik_puani": 8,
-     "izlenme_potansiyeli": 9
-    },
-    "gece": {
-     "slot": "gece",
-     "ad": "Gece Notları ve Çekmece Sırrı",
-     "ana_karakter": "nil",
-     "mekan": "cekmece",
-     "nesne": "yapışkan not",
-     "tehlike": "çekmecenin açılması",
-     "mekanizma": "merak",
-     "ilk_saniye": "Kumandanın hemen altındaki sehpa çekmecesinin aralığından dışarı sızan gümüşi bir parıltı.",
-     "problem": "Ses dalgaları sadece yukarıdan değil, çekmecenin içindeki bilinmeyen bir nesneden de yankılanmaktadır.",
-     "surpriz": "Aralıktan içeri bakan Nil, yarın keşfedilecek devasa bir madeni para koleksiyonunun yansımasını görür.",
-     "cozum": "Nil yapışkan notuna bu gizli parıltının koordinatlarını yazıp yarınki planın başına ekler.",
-     "final": "Ekip dinlenirken yarının büyük macerasının kapısı aralık kalır.",
-     "final_turu": "merak",
-     "yenilik_puani": 9,
-     "izlenme_potansiyeli": 9
-    }
-   },
    "2026-12-08": {
     "sabah": {
      "slot": "sabah",
@@ -1107,6 +1040,76 @@
      "final_turu": "sasirtici",
      "yenilik_puani": 9,
      "izlenme_potansiyeli": 9
+    }
+   },
+   "2026-12-10": {
+    "sabah": {
+     "slot": "sabah",
+     "ad": "Uçuşan Rotalar",
+     "ana_karakter": "bulut",
+     "mekan": "zemin",
+     "nesne": "yapışkan not",
+     "tehlike": "beklenmedik sıcaklık",
+     "mekanizma": "yeni icat",
+     "ilk_saniye": "Kaloriferin altından fışkıran sıcak havanın minik bir yapışkan notu aniden tavana doğru fırlatması.",
+     "problem": "Peteğin yaydığı sıcak hava dalgası harita kağıtlarını havalandırıp ekibin rotasını dağıtır.",
+     "surpriz": "Hava akımı düzensiz değil, petek ızgaralarının aralıklarına göre kusursuz bir ritimle yükselmektedir.",
+     "cozum": "Bulut, yapışkan notun yapışkan ucuna bir ataş ağırlık bağlayarak hava akımını ölçen dikey bir rüzgar gülü tasarlar.",
+     "final": "Harita rüzgara kapılmadan sabitlenir ve peteğin yükselen sıcak koridorları ilk kez haritaya işlenir.",
+     "final_turu": "tatmin",
+     "yenilik_puani": 8,
+     "izlenme_potansiyeli": 9
+    },
+    "oglen": {
+     "slot": "oglen",
+     "ad": "Izgarada Hava Sörfü",
+     "ana_karakter": "tuna",
+     "mekan": "zemin",
+     "nesne": "pipet",
+     "tehlike": "kaygan yüzey",
+     "mekanizma": "kaçış",
+     "ilk_saniye": "Tuna'nın petek ızgarasının boyalı kaygan sırtında pipet parçasıyla dengede durmaya çalışması.",
+     "problem": "Paraşüt ızgaraya takılır; alttan gelen fırın gibi sıcak hava Tuna'nın kaçışını zorlaştırır.",
+     "surpriz": "Pipetin içi boş gövdesi alttan gelen sıcak havayı bir itiş motoru gibi arkaya yönlendirir.",
+     "cozum": "Tuna pipeti ızgara oluklarına oturtup Benek'in yardımıyla serin kenara doğru hızla kayar.",
+     "final": "Izgaranın tehlikeli sıcak diliminden son saniyede havalanıp güvenli mesafeye süzülürler.",
+     "final_turu": "sasirtici",
+     "yenilik_puani": 9,
+     "izlenme_potansiyeli": 9
+    },
+    "aksam": {
+     "slot": "aksam",
+     "ad": "Havada Ters Rüzgar",
+     "ana_karakter": "pire",
+     "mekan": "zemin",
+     "nesne": "makarna",
+     "tehlike": "rüzgâr/vantilatör",
+     "mekanizma": "hata",
+     "ilk_saniye": "Planörün kuyruğuna asılı duran içi boş makarna parçasının ıslık çalarak dönmesi.",
+     "problem": "Pire'nin denge ağırlığı diye taktığı makarna boru planörün burnunu aşağı çeker.",
+     "surpriz": "Makarnanın içinden geçen hava akımı planöre jet motoru gibi ek bir itme gücü sağlar.",
+     "cozum": "Bulut makarnanın açısını düzelterek dalışı yatay bir hız rekoruna çevirir.",
+     "final": "Planör düşmek yerine süpürgelik girişine şimşek gibi girer.",
+     "final_turu": "komik",
+     "yenilik_puani": 8,
+     "izlenme_potansiyeli": 9
+    },
+    "gece": {
+     "slot": "gece",
+     "ad": "Peteğin Gece Ritmi",
+     "ana_karakter": "nil",
+     "mekan": "lonca",
+     "nesne": "ataş",
+     "tehlike": "büyük bir titreşim",
+     "mekanizma": "keşif",
+     "ilk_saniye": "Karanlık oyukta dinlenen ekibin etrafında 'Tık... tık... tık...' sesinin yankılanması.",
+     "problem": "Salondan gelen metalik tıkırtılar oyuğun duvarlarını sarsarak ekibin uyumasını engeller.",
+     "surpriz": "Tıkırtıların rastgele değil, kaloriferin soğuma döngüsüne ait matematiksel bir melodi olduğu anlaşılır.",
+     "cozum": "Nil bir ataşı oyuk duvarına saplayıp ses titreşimlerini nota gibi harita defterine kaydeder.",
+     "final": "Tıkırtıların salondaki dev boru labirentinin haritasını çıkaran bir kılavuz olduğu ortaya çıkar.",
+     "final_turu": "merak",
+     "yenilik_puani": 9,
+     "izlenme_potansiyeli": 8
     }
    }
   },
