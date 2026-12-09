@@ -6,20 +6,24 @@
    "kapanis": "olmasaydi"
   },
   "deneme": 3,
-  "durum": "hata",
+  "durum": "yuklendi",
   "gercek_konu": "Dünyanın en sıcak yeri Ölüm Vadisi",
-  "guncelleme": "2026-12-07T14:33:02+00:00",
+  "gizlilik": "private",
+  "guncelleme": "2026-12-09T06:08:22+00:00",
   "gundem": null,
-  "kanca": "1849–1850 kışında bir grup Amerikalı öncü altın arayışında buradan geçiyordu.",
-  "kimlik": "s-2026-12-07-dunyanin-en-sicak-yeri-olum-vadisi",
+  "kanca": "Çünkü deniz seviyesinin 86 metre altındaki Badwater Havzası, Kuzey Amerika'nın en alçak noktasıydı.",
+  "kimlik": "ornek-48238852213",
   "maliyet": {
-   "tl": 2.35,
-   "usd": 0.0471
+   "tl": 2.31,
+   "usd": 0.0461
   },
   "neden": "yükleme: HTTP 400: {\n  \"error\": {\n    \"code\": 400,\n    \"message\": \"The user has exceeded the number of videos they may upload.\",\n    \"errors\": [\n      {\n        \"message\": \"The user has exceeded the number of videos they may upload.\",\n        \"domain\": \"youtube.video\",\n        \"reason\": \"uploadLimitExceeded\"",
-  "sure_sn": 52.5,
+  "publishAt": "2026-12-09T11:30:00Z",
+  "sure_sn": 40.23,
   "tarz": "dunya",
-  "video": "s-2026-12-07-dunyanin-en-sicak-yeri-olum-vadisi.mp4"
+  "url": "https://youtu.be/T2b0xEL9sOI",
+  "video": "ornek-48238852213.mp4",
+  "video_id": "T2b0xEL9sOI"
  },
  "s-2026-12-07-dunyanin-en-soguk-koyu-oymyakon": {
   "cesitlilik": {
