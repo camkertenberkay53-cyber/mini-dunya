@@ -439,10 +439,40 @@ def yukleme_siniri_bekle(durum: dict, simdi: datetime | None = None, saat: float
     return False
 
 
+# Faz-129: Gemini bakiyesi bitince (402) ya da kota dolunca (429) her koşu yine para harcayıp düşüyordu (9 Aralık'ta
+# 21 başarısız koşu, ~250 TL). Bu hatalardan sonra TÜM kanallarda üretim bir süre durur (bakiye kanallar arası ortak).
+GEMINI_BEKLE = (("402", 6.0), ("bakiyesi bitti", 6.0), ("prepayment", 6.0), ("429", 1.0), ("kotası", 1.0))
+
+
+def gemini_bekle(durumlar: list[dict], simdi: datetime | None = None) -> str | None:
+    """Son bakiye/kota hatası bekleme süresi içindeyse nedeni döndürür (üretme), değilse None."""
+    simdi = simdi or datetime.now(timezone.utc)
+    for durum in durumlar:
+        for v in (durum or {}).values():
+            if not (isinstance(v, dict) and v.get("durum") == "hata"):
+                continue
+            neden = str(v.get("neden") or "")
+            saat = max((s for anahtar, s in GEMINI_BEKLE if anahtar in neden), default=0)
+            if not saat:
+                continue
+            try:
+                t = datetime.fromisoformat(str(v.get("guncelleme")))
+            except ValueError:
+                continue
+            if t.tzinfo is None:
+                t = t.replace(tzinfo=timezone.utc)
+            if (simdi - t).total_seconds() < saat * 3600:
+                return neden
+    return None
+
+
 def siradaki_coklu(kayit: dict, simdi: datetime | None = None) -> dict | None:
     """Faz-89: kanallar.yaml'daki her açık kanalın sıradaki görevi; yayın saati en erken olan seçilir. Görev kanal,
     tarz, dil ve durum dosyası bilgisini taşır."""
     adaylar = []
+    tum = [durum_oku(Path(k["durum"])) for k in (kayit or {}).values() if Path(k["durum"]).exists()]
+    if gemini_bekle(tum, simdi):   # Faz-129: bakiye/kota hatasından sonra üretim bekler (boşa koşu yok)
+        return None
     for kod, k in (kayit or {}).items():
         t = takvim_oku(Path(k["takvim"]))
         if not (t.get("otomatik") or {}).get("acik") and not t.get("gorevler"):
