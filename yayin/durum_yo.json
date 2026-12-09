@@ -285,11 +285,11 @@
   "video_id": "qgc-zATwUsw"
  },
  "s-2026-12-10-yunanistan-komsularina-saldirsaydi-ne-olurdu": {
-  "deneme": 2,
+  "deneme": 3,
   "durum": "hata",
-  "guncelleme": "2026-12-09T14:19:36+00:00",
+  "guncelleme": "2026-12-09T14:36:24+00:00",
   "kimlik": "s-2026-12-10-yunanistan-komsularina-saldirsaydi-ne-olurdu",
-  "neden": "kurgu: failure; rapor var: seslendirme: Gemini seslendirme tamamlanamadı: parça 6 seslendirilemedi: anormal süre (4.8 sn, 6.7 kr/sn)"
+  "neden": "kurgu: failure; rapor var: seslendirme: Gemini seslendirme tamamlanamadı: parça 3 seslendirilemedi: anormal süre (5.6 sn, 7.4 kr/sn)"
  },
  "u-2026-12-08-araba-nasil-icat-edildi-ve-dunyaya-nasil-yayildi": {
   "cesitlilik": {
