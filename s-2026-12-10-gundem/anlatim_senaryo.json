@@ -1,0 +1,287 @@
+{
+ "baslik": "Dünyayı Değiştiren Tek Bir Gün! 🤯 Gündem 21 Nedir?",
+ "aciklama": "1992'de Rio'da alınan kararlar küresel kaynakları ve ticareti nasıl şekillendirdi? Savaşların bedeli ve medyanın gücüyle değişen dünyamızın hikayesi.",
+ "sahneler": [
+  {
+   "tur": "dunya",
+   "etiket": "GÜNDEM 21 | 1992",
+   "baslik": "BİLİYOR MUYDUN?",
+   "kamera": {
+    "merkez": [
+     -50.0,
+     -15.0
+    ],
+    "genislik_km": 6000
+   },
+   "ulkeler": [
+    {
+     "iso": "BR",
+     "renk": "#009c3b"
+    }
+   ],
+   "toplar": [
+    {
+     "iso": "BR",
+     "konum": [
+      -55.0,
+      -10.0
+     ],
+     "ifade": "kararli",
+     "sapka": "yok"
+    }
+   ],
+   "anlatim": [
+    {
+     "metin": "Haziran 1992'de Rio de Janeiro'da Birleşmiş Milletler Çevre ve Kalkınma Konferansı yapıldı.",
+     "kartlar": [
+      "C12"
+     ]
+    },
+    {
+     "metin": "Dünya burada toplandı!",
+     "konusan": "BR"
+    }
+   ]
+  },
+  {
+   "tur": "harita",
+   "harita_turu": "rota",
+   "yil": "1992",
+   "etiket": "GÜNDEM 21 | 1992",
+   "kamera": {
+    "merkez": [
+     -50.0,
+     0.0
+    ],
+    "genislik_km": 8000
+   },
+   "devletler": [
+    {
+     "ad": "Brezilya",
+     "rakip": false,
+     "yayilma_merkezi": "Rio de Janeiro"
+    }
+   ],
+   "sehirler": [
+    {
+     "ad": "Rio de Janeiro",
+     "vurgu": true,
+     "konum": [
+      -43.17,
+      -22.9
+     ]
+    }
+   ],
+   "rotalar": [
+    {
+     "yol": [
+      [
+       -74.0,
+       40.7
+      ],
+      [
+       -43.17,
+       -22.9
+      ]
+     ],
+     "ikon": "gemi",
+     "etiket": "Zirve Yolu",
+     "tur": "rota"
+    }
+   ],
+   "buyuk_yazi": {
+    "yazi": "1. YENİ ROTA",
+    "ust": "YERYÜZÜ ZİRVESİ",
+    "cumle": 0
+   },
+   "anlatim": [
+    {
+     "metin": "Rio'da toplanan tarihi Yeryüzü Zirvesi, Gündem 21'i ortaya çıkardı.",
+     "kartlar": [
+      "C12"
+     ]
+    }
+   ]
+  },
+  {
+   "tur": "dunya",
+   "etiket": "SAVAŞIN BEDELİ",
+   "kamera": {
+    "merkez": [
+     15.0,
+     50.0
+    ],
+    "genislik_km": 4000
+   },
+   "efekt": {
+    "tur": "yangin",
+    "ulkeler": [
+     "DE",
+     "PL",
+     "FR"
+    ],
+    "cumle": 0
+   },
+   "sira": {
+    "no": 1,
+    "baslik": "Sivil Kayıp",
+    "alt": "20. Yüzyıl Sonu",
+    "deger": "%75",
+    "renk": "#ff0000"
+   },
+   "anlatim": [
+    {
+     "metin": "20. yüzyılın sonunda savaşlardaki sivil kayıp oranı yüzde 75'e yükselmişti.",
+     "kartlar": [
+      "C2"
+     ]
+    }
+   ]
+  },
+  {
+   "tur": "dunya",
+   "etiket": "MEDYA VE PARA",
+   "kamera": {
+    "merkez": [
+     -70.0,
+     10.0
+    ],
+    "genislik_km": 9000
+   },
+   "tasi": {
+    "iso": "US",
+    "hedef": [
+     -43.17,
+     -22.9
+    ]
+   },
+   "buyuk_yazi": {
+    "yazi": "3. MEDYA VE PARA",
+    "ust": "KÜRESEL TİCARET",
+    "cumle": 0
+   },
+   "anlatim": [
+    {
+     "metin": "Bu yeni çevreci ticareti kitlelere satmak büyük bir endüstriydi.",
+     "kartlar": [
+      "C9"
+     ]
+    }
+   ]
+  },
+  {
+   "tur": "dunya",
+   "etiket": "MEDYA VE PARA",
+   "kamera": {
+    "merkez": [
+     -95.0,
+     38.0
+    ],
+    "genislik_km": 5000
+   },
+   "bilgi_karti": {
+    "ust": "AMERİKA BİRLEŞİK DEVLETLERİ",
+    "baslik": "TELEVİZYON ÇAĞI",
+    "alt": "Günde 4 saat izlenme",
+    "deger": "%98",
+    "ikon": "ev",
+    "cumle": 0
+   },
+   "toplar": [
+    {
+     "iso": "US",
+     "konum": [
+      -100.0,
+      40.0
+     ],
+     "ifade": "mutlu",
+     "sapka": "yok"
+    }
+   ],
+   "anlatim": [
+    {
+     "metin": "ABD'de evlerin yüzde 98'inde televizyon vardı.",
+     "kartlar": [
+      "C7"
+     ]
+    },
+    {
+     "metin": "Herkes bizi izliyor!",
+     "konusan": "US"
+    }
+   ]
+  },
+  {
+   "tur": "dunya",
+   "etiket": "TÜRKİYE ETKİSİ",
+   "kamera": {
+    "merkez": [
+     10.0,
+     20.0
+    ],
+    "genislik_km": 12000
+   },
+   "ulkeler": [
+    {
+     "iso": "TR",
+     "renk": "#e30a17"
+    }
+   ],
+   "oklar": [
+    {
+     "yol": [
+      [
+       -43.17,
+       -22.9
+      ],
+      [
+       28.97,
+       41.0
+      ]
+     ],
+     "ikon": "defter",
+     "renk": "#00ff00"
+    }
+   ],
+   "toplar": [
+    {
+     "iso": "TR",
+     "konum": [
+      35.0,
+      39.0
+     ],
+     "ifade": "kararli",
+     "sapka": "yok"
+    }
+   ],
+   "anlatim": [
+    {
+     "metin": "Geleceği planlıyoruz!",
+     "konusan": "TR"
+    }
+   ]
+  },
+  {
+   "tur": "dunya",
+   "etiket": "KARAR SENİN",
+   "kamera": {
+    "merkez": [
+     -43.17,
+     -22.9
+    ],
+    "genislik_km": 3000
+   },
+   "buyuk_yazi": {
+    "yazi": "HANGİ KARARI VERİRDİN?",
+    "ust": "YORUMLARDA BULUŞALIM",
+    "cumle": 0
+   },
+   "anlatim": [
+    {
+     "metin": "Peki siz o gün Rio'da olsaydınız, dünyayı kurtarmak için hangi kararı verirdiniz?"
+    }
+   ]
+  }
+ ],
+ "_dikey": true
+}

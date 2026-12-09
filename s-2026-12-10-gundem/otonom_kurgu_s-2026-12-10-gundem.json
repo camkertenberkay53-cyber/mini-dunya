@@ -1,0 +1,86 @@
+{
+ "konu": "gundem",
+ "format": "shorts",
+ "kimlik": "s-2026-12-10-gundem",
+ "motor": "anlatim",
+ "notlar": [
+  "haritalar: ['rota']",
+  "anlatım temposu 13.0 → 14.0 kr/sn (%8 hızlandırıldı)"
+ ],
+ "tarz": "dunya",
+ "cesitlilik": {
+  "kanca": "gun",
+  "aci": "ekonomi",
+  "kapanis": "sen"
+ },
+ "dil": "tr",
+ "arama": [
+  "Gündem belirleme teorisi",
+  "Haber",
+  "Kitle iletişim araçları"
+ ],
+ "kanca_benzerligi": {
+  "oran": 0.4,
+  "en_benzer": "Bu fikir 1889'daki Birinci Pan-Amerikan Konferansı'nda tartışıldı."
+ },
+ "dogrulama": [
+  "düzeltildi: 'Haziran 1992'de yaşanan tek bir gün, küresel kayna' → 'Haziran 1992'de Rio de Janeiro'da Birleşmiş Millet' (Kartlarda konferansın 'tek bir gün' sürdüğü veya 'küresel ka)",
+  "çıkarıldı: 'Neden mi? Çünkü 20. yüzyılın sonundaki savaşlar her şeyi tük' (Kartlarda 20. yüzyılın sonundaki savaşların 'her şeyi tükett)",
+  "düzeltildi: 'Savaşlardaki sivil kayıp oranı yüzde 75'e fırlamış' → '20. yüzyılın sonunda savaşlardaki sivil kayıp oran' (Kartlarda savaşlar nedeniyle 'ekonominin ağır yara aldığı' b)",
+  "çıkarıldı: 'Gündem 21, nüfusu devasa olan İstanbul gibi Türk şehirlerini' (Kartlarda İstanbul veya Türk şehirleri ile ilgili hiçbir bil)",
+  "1 sahne cümlesi kalmadığı için çıkarıldı"
+ ],
+ "tamamlanan_konumlar": 0,
+ "atilan_ogeler": [
+  "sahne 2 devletler: {\"ad\": \"Brezilya\", \"rakip\": false, \"yayilma_merkezi\": \"Rio d → 'Brezilya' 1914 sınır verisinde yok"
+ ],
+ "kelime": 66,
+ "diyalog_cumle": 3,
+ "ses_modeli": "gemini-2.5-pro-preview-tts",
+ "ses_motoru": [
+  "gemini"
+ ],
+ "gorunum": "gece",
+ "resim": {
+  "planli": 0,
+  "uretilen": 0
+ },
+ "duzen": {
+  "gorsel": 0.0,
+  "harita": 0.14,
+  "infografik": 0.86
+ },
+ "ses_temposu": {
+  "once": 12.96,
+  "sonra": 13.97,
+  "hedef": 15.0
+ },
+ "_tempo_orani": 1.08,
+ "sure_sn": 37.08,
+ "klip": {
+  "adet": 0,
+  "ekran_sn": 0,
+  "oran": 0.0
+ },
+ "gorsel_atif": [],
+ "foto_sayisi": 0,
+ "yakin_sayisi": 0,
+ "yazi_cakismasi": 0,
+ "uydu_doku": {
+  "ad": "nasa_21600",
+  "genislik": 16384
+ },
+ "sinir_kaynaklari": [],
+ "kalite_hatalari": [],
+ "gecti": true,
+ "mp4": {
+  "yol": "/tmp/otonom_cikti/video/s-2026-12-10-gundem.mp4",
+  "boyut": 32341633
+ },
+ "bolumler": null,
+ "sure_toplam_sn": 753.8,
+ "maliyet": {
+  "usd": 0.333,
+  "tl": 16.65
+ }
+}
