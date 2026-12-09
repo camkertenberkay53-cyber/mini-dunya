@@ -488,8 +488,9 @@ class Dunya(Sahne):
         """Faz-120: sahnenin efekt sesleri (sahne başına göre sn) — geçiş vuuşu, öğe pop'u, kart/yazı darbesi,
         işgal gürlemesi, ordu davulu, çarpışma. efekt.yerlestir aynı türden sık olanları seyreltir."""
         out = [(0.0, "vuus")]
-        for e in self.toplar + self.noktalar + self.rozetler:
-            out.append((e["bas"], "pop"))
+        if not self.s.get("_ciddi"):   # Faz-121: ciddi tarih kanalında oyuncaklı 'pop' yok
+            for e in self.toplar + self.noktalar + self.rozetler:
+                out.append((e["bas"], "pop"))
         for e in self.oklar:
             out.append((e["bas"], "vuus"))
         if self.isgal:

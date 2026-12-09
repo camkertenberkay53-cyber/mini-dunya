@@ -237,20 +237,31 @@ def cesitlilik_istemi(konu: str, bicim: str) -> str:
             f"(olayı bu açıdan yorumla, kartların izin verdiği ölçüde 'neden' sorusuna cevap ver); {son}{q} soru.")
 
 
+# Faz-121 — Tarih Sahnesi bir TARİH kanalı: Bilgi Topu'nun eğlenceli/esprili dilinden ayrı, ciddi ve bilgi yoğun anlatım
+TARIH_USLUBU = """ÜSLUP (TARİH KANALI — zorunlu): ciddi, ağırbaşlı bir tarih belgeseli anlatıcısı gibi yaz.
+- Her cümle BİLGİ taşısın: kim, ne zaman, nerede, ne oldu, neden, sonucu ne oldu. Boş heyecan/dolgu cümlesi yok.
+- Espri, argo, sokak ağzı, 'vay be / inanılmaz / şok' gibi abartı, ünlem yağmuru ve emoji YOK; izleyiciyle laubali
+  'sen' konuşması yok (gerekirse ölçülü 'siz' ya da genel anlatım).
+- Merak, olayın kendisinden doğsun: çelişki, belirsiz sonuç, bilinmeyen ayrıntı — abartıyla değil.
+- Tarihî kişilere ve halklara saygılı, tarafsız dil; savaş ve ölüm ciddiyetle anlatılır, kahramanlık/düşmanlık
+  söylemi yok. Tartışmalı bilgide kaynak dili ('kroniklere göre', 'tarihçilerin çoğuna göre').
+- Dönem terimlerini doğru kullan ve kısaca açıkla (tımar, yeniçeri, beylik…); tarih ve sayıları kesin ver."""
+
+
 def ortak_araclar_istemi(bicim: str) -> str:
     """Faz-112: Bilgi Topu TV'nin animasyon araçları Tarih Sahnesi'nde de (iki kanal ortak, harmanlanarak)."""
     from motor.anlatim import dunya_istem as di
     import re as _re
     bloklar = _re.split(r'\n(?=- ")', di.KILAVUZ)
-    alanlar = "\n".join(b_ for b_ in bloklar if b_.startswith(('- "kamera"', '- "ulkeler"', '- "isgal"', '- "ordular"',
-                                                              '- "toplar"')))
+    # Faz-121: Tarih Sahnesi ciddi tarih kanalı — countryball (sevimli top karakter) bu kanalda yok
+    alanlar = "\n".join(b_ for b_ in bloklar if b_.startswith(('- "kamera"', '- "ulkeler"', '- "isgal"', '- "ordular"')))
     return ("\n\nEK ANİMASYON ARAÇLARI (kanallar arası ortak; videoyu tek tip yapma, harmanla):\n"
             "- Her 'harita' sahnesine eklenebilir: \"bilgi_karti\": {\"ust\": \"MOHAÇ\", \"baslik\": \"SAVAŞ BAŞLAR\", "
             "\"alt\": \"29 Ağustos · Osmanlı ordusu ovaya iner\", \"deger\": \"1526\", \"ikon\": \"kilic\", \"cumle\": 0} "
             "(önemli olay/rakam; videoda 1-3 kez) ve \"buyuk_yazi\": {\"yazi\": \"29 AĞUSTOS 1526\", \"ust\": "
             "\"MOHAÇ OVASI\", \"cumle\": 0} (çarpıcı tarih/söz; kartla aynı sahnede değil).\n"
-            f"- 'dunya' sahnesi (uydu görüntüsü + GÜNÜMÜZ bayraklı ülkeler, işgal yayılması, yürüyen ordular, "
-            f"countryball): YALNIZ olay günümüz coğrafyasına bağlanırken (\"bugün bu topraklar…\", \"günümüz "
+            f"- 'dunya' sahnesi (uydu görüntüsü + GÜNÜMÜZ bayraklı ülkeler, işgal yayılması, yürüyen ordular; "
+            f"countryball YOK): YALNIZ olay günümüz coğrafyasına bağlanırken (\"bugün bu topraklar…\", \"günümüz "
             f"sınırlarıyla\") — {'en çok 1' if bicim == 'shorts' else 'en çok 3'} sahne; tarihî devletleri günümüz "
             "bayrağıyla GÖSTERME. Alanları:\n" + alanlar)
 
@@ -313,6 +324,7 @@ KURALLAR:
 - Anlatım sade, canlı, {dil_adi}. Yıl, tarih ve sayıları RAKAMLA yaz (1516, 24 Ağustos 1516, 60.000); seslendirme
   doğru okur. Yazıyla yazılmış yıl/sayı ('bin beş yüz on altı') YASAK.
 - Görsel her cümlede bir şey anlatmalı: haritada hareket (rota/ok/yayılma), kartta simgeler, zaman çizelgesinde yıllar.
+{TARIH_USLUBU}
 {kilavuz}
 
 {kanca_k if (bicim == "shorts" or (bolum or {}).get("no") == "1") else "Bu bölümün ilk cümlesi de bölümü merak ettiren kısa bir kanca olsun."}
@@ -321,8 +333,8 @@ ARAŞTIRMA KARTLARI:
 {kartlar}
 
 YANIT: yalnız JSON:
-{{"baslik": "video başlığı ({dil_adi}, en çok 70 karakter, merak uyandıran)",
-  "aciklama": "2-3 cümlelik YouTube açıklaması",
+{{"baslik": "video başlığı ({dil_adi}, en çok 70 karakter; ciddi ve bilgi vaat eden: olay + yıl/yer ya da gerçek bir tarih sorusu, ör. «Mohaç 1526: Osmanlı Bir Ordunun 2 Saatte Yenilgisi», «Tımar Sistemi Osmanlı'yı Nasıl Ayakta Tuttu?»; en çok 1 emoji ya da hiç; abartı/yalan vaat yok)",
+  "aciklama": "2-3 cümlelik, bilgi veren YouTube açıklaması (konu, dönem, yer, sonuç)",
   "karakterler": [{{"ad": "kısa ad", "tarif": "İNGİLİZCE görünüş: yaş, yüz, sakal, kıyafet, renkler"}}],
   "sahneler": [{{"tur": "gorsel", ...görsel alanlar..., "anlatim": [{{"metin": "…", "kartlar": ["C3"]}}]}}]}}"""
 
@@ -1326,6 +1338,10 @@ def uret(konu: str, bicim: str, kimlik: str, is_kok: Path, cikti: Path, g=None, 
     zarf = konusma_zarfi(cs, sureler, toplam, FPS)   # Faz-120: konuşan countryball (dudak senkronu)
     diyalog = any(c.get("konusan") for c in cs)
     for j, s in enumerate(sen["sahneler"]):
+        if s.get("tur") == "dunya" and tarz() != "dunya":   # Faz-121: Tarih Sahnesi — konuşan top/pop sesi yok
+            s["_ciddi"] = True
+            s.pop("toplar", None)
+            continue
         if s.get("tur") == "dunya" and s.get("toplar"):
             ic = [c for c in cs if c["sahne"] == j]
             if ic:
