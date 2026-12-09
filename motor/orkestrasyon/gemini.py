@@ -253,6 +253,24 @@ class GeminiLLMProvider(LLMProvider):
                                    f"(mock'a geçilmez)", "kota", self.hatalar)
 
     def tamamla(self, istem: str, adim: str, baglam: dict) -> str:
+        """Faz-119: kalite bütçesi — GEMINI_PRO_ADIMLAR'daki adımlar (senaryo yazımı, onarım, doğrulama) önce
+        GEMINI_PRO_MODEL ile denenir; model yoksa/erişilemezse bir kez not edilip normal Flash sırasına dönülür."""
+        pro = os.environ.get("GEMINI_PRO_MODEL", "").strip()
+        adimlar = {a.strip() for a in os.environ.get("GEMINI_PRO_ADIMLAR", "").split(",") if a.strip()}
+        if not pro or getattr(self, "_pro_yok", False) or adim.removesuffix("_tekrar") not in adimlar \
+                or self.yedek_gecisi is not None:
+            return self._tamamla(istem, adim, baglam)
+        onceki = self.kullanilan_model
+        self.kullanilan_model = pro
+        try:
+            return self._tamamla(istem, adim, baglam)
+        finally:
+            if self.kullanilan_model != pro:
+                self._pro_yok = True
+                self._log(f"⚠ {adim}: {pro} kullanılamadı, Flash ile devam")
+            self.kullanilan_model = onceki
+
+    def _tamamla(self, istem: str, adim: str, baglam: dict) -> str:
         basliklar = {"Content-Type": "application/json", "x-goog-api-key": self.__anahtar}
         sorunlar, son_sinif = [], "bilinmiyor"
         etiket = adim + (f"/{baglam['bolum']}" if baglam.get("bolum") else "")

@@ -31,6 +31,7 @@ def test_gercek_takvim_ve_kanallar():
     t = k.takvim_oku(KOK / "yayin_takvimi.yaml")
     assert k.takvim_denetle(t) == []
     saatler = t["otomatik"]["shorts_saatleri"]
-    assert saatler[0] == "15:00" and saatler[1]["saat"] == "18:00" and saatler[1]["tarz"] == "harita"
+    assert saatler[0]["saat"] == "12:00" and saatler[1] == "15:00" and saatler[2]["saat"] == "18:00"   # Faz-119: 3 Shorts
+    assert t["otomatik"]["uzun_gunler"] == [7] and t["otomatik"]["uzun_hafta_araligi"] == 2
     kanallar = yaml.safe_load((KOK / "kanallar.yaml").read_text(encoding="utf-8"))
     assert kanallar["tr"]["tarz"] == "karma" and kanallar["en"]["tarz"] == "harita"

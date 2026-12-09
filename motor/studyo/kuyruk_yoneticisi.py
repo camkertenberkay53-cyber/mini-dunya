@@ -188,10 +188,14 @@ def otomatik_gorevler(t: dict, durum: dict, havuz: dict, simdi: datetime) -> lis
             if sa.get("baslangic") and tarih.isoformat() < str(sa["baslangic"]):
                 continue
             slotlar.append(("shorts", "s", sa["saat"], sa.get("tarz"), sa.get("konu_kaynagi")))
-        slotlar.append(("uzun", "u", o.get("uzun_saati", "19:00"), None, None))
+        slotlar.append(("uzun", "u", o.get("uzun_saati", "19:00"), o.get("uzun_tarz"), None))
         sayac = {}
         for mod, kisa, saat, slot_tarz, kaynak in slotlar:
             if mod == "uzun" and tarih.isoweekday() not in o.get("uzun_gunler", [3, 7]):
+                continue
+            # Faz-119: uzun video 2 haftada bir (uzun_hafta_araligi: 2) — Shorts öncelikli dönem
+            if mod == "uzun" and tarih.isocalendar()[1] % int(o.get("uzun_hafta_araligi", 1)) \
+                    != int(o.get("uzun_hafta_kalani", 0)) % int(o.get("uzun_hafta_araligi", 1)):
                 continue
             if (mod, tarih.isoformat()) in elle:
                 continue
