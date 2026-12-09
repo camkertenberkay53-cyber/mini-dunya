@@ -27,6 +27,8 @@ METIN_FIYAT = {
     "gemini-3.8-flash": _FLASH3, "gemini-3.7-flash": _FLASH3, "gemini-3.6-flash": _FLASH3,
     "gemini-flash-latest": _FLASH3,   # takma ad: yanıttaki modelVersion biliniyorsa o kullanılır
     "gemini-2.5-flash": {"girdi": 0.30, "cikti": 2.50},
+    # Faz-119: kalite bütçesi — Pro yalnız senaryo/onarım/doğrulamada (liste fiyatı tahmini; MALIYET_FIYATLARI ile düzelt)
+    "gemini-pro-latest": {"girdi": 2.50, "cikti": 15.0}, "gemini-3.1-pro": {"girdi": 2.50, "cikti": 15.0},
 }
 # Görsel: USD / görsel (çözünürlük ai_gorsel.BOYUT ile sabit: flash 2K, lite 1K)
 GORSEL_FIYAT = {"gemini-3.1-flash-image": 0.101, "gemini-3.1-flash-lite-image": 0.034}

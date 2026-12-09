@@ -16,11 +16,17 @@ otomatik:
   acik: true                 # Faz-82: otomatik yayın açık (kapatmak için false)
   # Faz-91 (kullanıcı kararı): günde 2 Shorts — 15:00 belirlenen sistem (harita %60 / görsel %20 / video %20),
   # 18:00 yalnız hareketli harita (maliyet: senaryo + ses ≈ 2-3 TL)
+  # Faz-119 (kullanıcı kararı, 9 Ara): Shorts öncelikli dönem — günde 3 Shorts, uzun belgesel 2 haftada bir pazar
+  # ve ucuz/animasyonlu (çizimli harita + uydu; resim/klip yok ≈ 25-45 TL; eskiden 130-310 TL)
   shorts_saatleri:
+    - {saat: "12:00", tarz: harita, baslangic: "2026-12-10"}
     - "15:00"
     - {saat: "18:00", tarz: harita, baslangic: "2026-12-07"}
   uzun_saati: "19:00"
-  uzun_gunler: [3, 7]         # ISO hafta günü: 3 = çarşamba, 7 = pazar
+  uzun_gunler: [7]            # ISO hafta günü: 7 = pazar
+  uzun_hafta_araligi: 2
+  uzun_hafta_kalani: 0        # çift ISO haftalar (13 Aralık 2026 = 50. hafta)
+  uzun_tarz: harita
   ileri_gun: 2
   gorsel_motoru: anlatim
 gorevler: []
