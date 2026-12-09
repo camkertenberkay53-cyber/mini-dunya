@@ -42,7 +42,9 @@ def videolar(durumlar: dict[str, dict], simdi: datetime, gun: int) -> list[dict]
                 out.append({"kanal": kanal, "kimlik": kimlik, "video_id": v["video_id"], "url": v.get("url"),
                             "bicim": "uzun" if kimlik.startswith("u-") else "shorts", "tarz": v.get("tarz") or "",
                             "yayin": z.astimezone(timezone(timedelta(hours=3))).strftime("%d.%m %H:%M"),
-                            "maliyet_tl": m.get("tl")})
+                            # Faz-129: aynı videonun başarısız denemelerinin parası da (bosa_tl) maliyetine eklenir
+                            "maliyet_tl": (round(float(m.get("tl") or 0) + float(v.get("bosa_tl") or 0), 2)
+                                           if m.get("tl") is not None or v.get("bosa_tl") else None)})
     return sorted(out, key=lambda x: x["yayin"])
 
 

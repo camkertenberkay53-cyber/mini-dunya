@@ -145,14 +145,23 @@ def isle(gorev: str, kimlik: str, kurgu_sonucu: str, cikti: Path, is_kok: Path, 
     if kg:   # Faz-69: teknik kalite geçmişi de durum dalına (durum_yaz yayin/*.json yazar)
         Path(durum_yolu).parent.mkdir(parents=True, exist_ok=True)
         shutil.copy2(kg, Path(durum_yolu).parent / "kalite_gecmisi.json")
+    if not rapor_yolu.exists():   # Faz-129: üretim düşünce kimlik çıktısı boş gelebiliyor; raporu adından bul
+        bulunan = sorted(Path(cikti).glob("otonom_kurgu_*.json"))
+        if len(bulunan) == 1:
+            rapor_yolu = bulunan[0]
     if kurgu_sonucu != "success" or not rapor_yolu.exists():
         neden = f"kurgu: {kurgu_sonucu}; rapor {'var' if rapor_yolu.exists() else 'yok'}"
+        ek = {}
         try:   # Faz-83: üretim raporundaki hata nedeni (ör. Gemini bakiyesi) uyarıda görünsün
-            hata = json.loads(rapor_yolu.read_text()).get("hata") if rapor_yolu.exists() else None
-            neden = f"{neden}: {hata}" if hata else neden
-        except ValueError:
+            r = json.loads(rapor_yolu.read_text()) if rapor_yolu.exists() else {}
+            neden = f"{neden}: {r['hata']}" if r.get("hata") else neden
+            tl = float((r.get("maliyet") or {}).get("tl") or 0)
+            if tl:   # Faz-129: başarısız koşunun parası da kayda geçer (rapor gerçek harcamayı göstersin)
+                eski = float(kq.durum_oku(Path(durum_yolu)).get(gorev, {}).get("bosa_tl") or 0)
+                ek["bosa_tl"] = round(eski + tl, 2)
+        except (ValueError, TypeError):
             pass
-        k = kq.guncelle(durum_yolu, gorev, "hata", {"neden": neden[:400], "kimlik": kimlik})
+        k = kq.guncelle(durum_yolu, gorev, "hata", {"neden": neden[:400], "kimlik": kimlik, **ek})
         return {"durum": "hata", "kuyruk": k}
     k = json.loads(rapor_yolu.read_text())
     if not k.get("gecti"):

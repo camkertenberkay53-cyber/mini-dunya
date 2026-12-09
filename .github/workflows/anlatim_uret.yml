@@ -68,8 +68,10 @@ env:
   # Faz-119 (kullanıcı kararı): uzun videodan tasarrufun yarısı kaliteye — senaryo/onarım/doğrulama Pro modelle,
   # seslendirme önce Pro TTS ile (erişilemezse Flash'a döner). Repo değişkenleriyle değiştirilebilir.
   GEMINI_PRO_MODEL: ${{ vars.GEMINI_PRO_MODEL || 'gemini-pro-latest' }}
-  GEMINI_PRO_ADIMLAR: anlatim_senaryo,anlatim_onarim,anlatim_taslak,dogrulama
-  GEMINI_TTS_MODELLERI: ${{ vars.GEMINI_TTS_MODELLERI || 'gemini-2.5-pro-preview-tts,gemini-3.8-flash-tts,gemini-3.1-flash-tts-preview,gemini-2.5-flash-preview-tts' }}
+  # Faz-129 (masraf): Pro model + Pro TTS yalnız uzun videoda. Shorts'ta Pro, Shorts başına maliyeti ~2,3 TL'den
+  # 11-16 TL'ye çıkarıyordu (9 Aralık); Shorts yine Flash ile üretilir.
+  GEMINI_PRO_ADIMLAR: ${{ inputs.mod == 'uzun' && 'anlatim_senaryo,anlatim_onarim,anlatim_taslak,dogrulama' || '' }}
+  GEMINI_TTS_MODELLERI: ${{ vars.GEMINI_TTS_MODELLERI || (inputs.mod == 'uzun' && 'gemini-2.5-pro-preview-tts,gemini-3.8-flash-tts,gemini-3.1-flash-tts-preview,gemini-2.5-flash-preview-tts' || 'gemini-3.8-flash-tts,gemini-3.1-flash-tts-preview,gemini-2.5-flash-preview-tts') }}
   ANLATIM_TARZ: ${{ inputs.tarz || 'karma' }}
   UYDU_ZORUNLU: ${{ inputs.tarz == 'dunya' && '1' || '' }}   # Faz-101: düşük çözünürlüklü uydu dokusuyla video üretilmez
   ANLATIM_DIL: ${{ inputs.dil || 'tr' }}

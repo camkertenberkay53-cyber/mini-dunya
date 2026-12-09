@@ -674,7 +674,11 @@ def dogrula(g, sen: dict, ara: dict) -> list[str]:
     except Exception as e:   # noqa: BLE001
         return [f"doğrulama yapılamadı: {type(e).__name__}"]
     notlar, sil = [], set()
-    for o in (y or {}).get("sorunlu") or []:
+    if isinstance(y, list):   # Faz-129: model bazen {"sorunlu": [...]} yerine doğrudan listeyi döndürüyor
+        y = {"sorunlu": y}
+    for o in (y if isinstance(y, dict) else {}).get("sorunlu") or []:
+        if not isinstance(o, dict):
+            continue
         try:
             n = int(o.get("no")) - 1
         except (TypeError, ValueError):
