@@ -208,14 +208,24 @@ def video_yukle(istek, token: str, video: Path, govde: dict, deneme: int = 3, uy
     raise YuklemeHatasi(f"video yüklenemedi: {son}")
 
 
-def listelere_ekle(video_id: str, adlar: list[str], istek=None) -> dict:
-    """Faz-83: videoyu adı verilen oynatma listelerine ekler (listeler kanal_hazirla ile açılır; yoksa atlanır)."""
+def listelere_ekle(video_id: str, adlar: list[str], istek=None, olustur: set | None = None) -> dict:
+    """Faz-83: videoyu adı verilen oynatma listelerine ekler (listeler kanal_hazirla ile açılır; yoksa atlanır).
+    Faz-122: 'olustur'daki adlar (seri/tema listeleri) yoksa herkese açık olarak açılır."""
     istek = istek or _istek
     token = erisim_jetonu(istek)
     d = istek("GET", f"{API}/playlists?part=snippet&mine=true&maxResults=50", token)
     kimlikler = {o["snippet"]["title"]: o["id"] for o in (d or {}).get("items") or []}
     out = {}
     for ad in adlar:
+        if ad not in kimlikler and ad in (olustur or set()):
+            try:
+                y = istek("POST", f"{API}/playlists?part=snippet,status", token, json_={
+                    "snippet": {"title": ad, "description": f"{ad} — bölümler sırayla.", "defaultLanguage": _dil()},
+                    "status": {"privacyStatus": "public"}})
+                kimlikler[ad] = y["id"]
+            except (YuklemeHatasi, KeyError, TypeError) as e:
+                out[ad] = f"liste açılamadı: {str(e)[:120]}"
+                continue
         if ad not in kimlikler:
             out[ad] = "liste yok"
             continue
@@ -230,6 +240,18 @@ def listelere_ekle(video_id: str, adlar: list[str], istek=None) -> dict:
         except YuklemeHatasi as e:
             out[ad] = f"hata: {str(e)[:120]}"
     return out
+
+
+def kaynakca_metni(kaynaklar) -> str:
+    """Faz-122: açıklamada 'Kaynaklar' bölümü (tarih izleyicisinde güven). Boşsa ''."""
+    satirlar = []
+    for k in kaynaklar or []:
+        b = str(k.get("baslik") or "").strip()
+        if b:
+            satirlar.append(f"• {b}" + (f" — {k['url']}" if k.get("url") else ""))
+    if not satirlar:
+        return ""
+    return ("\n\nSources:\n" if _dil() == "en" else "\n\nKaynaklar:\n") + "\n".join(satirlar)
 
 
 def _kanal_ayari(anahtar: str) -> str:
@@ -280,8 +302,10 @@ def yukle(video: Path, konu: str, mod: str, senaryo: dict | None = None, bolumle
         # Faz-92: Shorts → uzun video köprüsü ("ilgili video" alanı API'de yok; açıklamanın başına bağlantı)
         aciklama = ((("▶ Full documentary: " if _dil() == "en" else "▶ Tam belgesel: ") + ilgili + "\n\n" if ilgili else "")
                     + m["aciklama"] + ("\n\n" + bol if bol else "")
+                    + ("\n\n" + os.environ["SERI_METNI"].strip() if os.environ.get("SERI_METNI", "").strip() else "")
                     + ("\n\nMaps: historical borders are approximate (historical-basemaps, Natural Earth)." if _dil() == "en" else
                        "\n\nGörseller: yapay zekâ ile üretilmiş temsilî dönem sahneleri ve kamu malı/atıflı arşiv görselleri.")
+                    + kaynakca_metni((senaryo or {}).get("kaynakca"))
                     + ("\n" + senaryo["atif"] if senaryo and senaryo.get("atif") else "")
                     + ("\n\n" + _altbilgi() if _altbilgi() else ""))[:5000]   # Faz-81: harita/simge atıfları
         status = gizlilik(yayin_tarihi, simdi)

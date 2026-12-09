@@ -53,7 +53,8 @@ def test_kalite_kapisi():
 def test_oynatma_listesi_secimi():
     assert yayin_isi.oynatma_listeleri("shorts", "s-2026-12-07-mohac-meydan-muharebesi") == \
         ["Tek Dakikada Tarih (Shorts)", "Büyük Savaşlar"]
-    assert yayin_isi.oynatma_listeleri("uzun", "u-2026-12-09-fetret-devri") == ["Uzun Belgeseller", "Osmanlı Tarihi"]
+    assert yayin_isi.oynatma_listeleri("uzun", "u-2026-12-09-fetret-devri") == ["Uzun Belgeseller", "Osmanlı Tarihi",
+                                                                              "Osmanlı'nın Yükselişi"]   # Faz-122 seri
 
 
 def test_listelere_ekle_idempotent(monkeypatch):

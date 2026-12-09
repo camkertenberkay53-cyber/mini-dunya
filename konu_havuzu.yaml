@@ -60,6 +60,56 @@ oynatma_listesi:
   kurumlar: Osmanlı Tarihi
   osmanli: Osmanlı Tarihi
 
+# Faz-122 — SERİLER: uzun belgeseller seri seri ve sırayla yayınlanır (başlanmış serinin sıradaki bölümü önce).
+# Her seri kendi oynatma listesine girer (yoksa ilk yüklemede açılır); açıklamada "X serisi (2/5)" + önceki bölüm.
+# Konular 'uzun' listelerindeki adlarla AYNI yazılmalı.
+seriler:
+  "Osmanlı'nın Yükselişi":
+    - Osmanlı Devleti'nin kuruluşu
+    - Fetret Devri
+    - İstanbul'un fethi
+    - Yavuz Sultan Selim'in Mısır seferi
+    - Kanuni Sultan Süleyman dönemi
+  "Selçuklular":
+    - Büyük Selçuklu Devleti
+    - Malazgirt Meydan Muharebesi
+    - Anadolu Selçuklu Devleti
+    - Moğol İstilası ve Kösedağ
+  "Osmanlı'nın Büyük Savaşları":
+    - Mohaç Meydan Muharebesi
+    - Preveze Deniz Muharebesi
+    - İnebahtı Deniz Muharebesi
+    - Viyana Kuşatması (1683)
+    - Osmanlı-Safevi Savaşları
+    - Osmanlı-Rus Savaşları
+  "Bozkırın İmparatorlukları":
+    - Mete Han ve Asya Hunları
+    - Attila ve Avrupa Hunları
+    - Göktürk Kağanlığı
+    - Karahanlılar ve Türklerin İslamiyete geçişi
+    - Cengiz Han ve Moğol İmparatorluğu
+    - Altın Orda
+    - Timur ve Yıldırım Bayezid
+  "Osmanlı'nın Son Yüzyılı":
+    - Tanzimat dönemi
+    - II. Abdülhamid dönemi
+    - 93 Harbi
+    - Balkan Savaşları
+    - Çanakkale Savaşları
+    - Sarıkamış Harekâtı
+    - Kut'ül-Amare Kuşatması
+  "Kurtuluş Savaşı":
+    - Kurtuluş Savaşı
+    - Sakarya Meydan Muharebesi
+    - Büyük Taarruz
+    - Lozan Antlaşması
+  "Antik Dünya":
+    - Hititler
+    - Antik Mısır
+    - Pers İmparatorluğu
+    - Büyük İskender'in seferleri
+    - Roma İmparatorluğu'nun yükselişi
+
 shorts:
   savaslar:
     - Malazgirt Meydan Muharebesi
