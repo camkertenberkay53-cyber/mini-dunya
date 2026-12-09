@@ -291,6 +291,13 @@
   "video": "s-2026-12-10-turkiye-ile-yunanistan-in-askeri-gucu-karsilasti.mp4",
   "video_id": "qgc-zATwUsw"
  },
+ "s-2026-12-10-turkiye-nin-askeri-gucu-dunyada-kacinci-sirada": {
+  "deneme": 1,
+  "durum": "hata",
+  "guncelleme": "2026-12-09T15:14:04+00:00",
+  "kimlik": "s-2026-12-10-turkiye-nin-askeri-gucu-dunyada-kacinci-sirada",
+  "neden": "kurgu: failure; rapor var: Gemini ön ödemeli bakiyesi bitti (HTTP 402) — AI Studio'dan bakiye yüklenmeli"
+ },
  "s-2026-12-10-yunanistan-komsularina-saldirsaydi-ne-olurdu": {
   "deneme": 3,
   "durum": "hata",
