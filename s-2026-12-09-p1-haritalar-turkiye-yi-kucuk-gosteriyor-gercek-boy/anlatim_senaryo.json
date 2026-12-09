@@ -1,0 +1,383 @@
+{
+ "baslik": "Haritalar Türkiye'yi Küçük Gösteriyor! 🤯 Gerçek Boyutu (1. Bölüm)",
+ "aciklama": "Haritalardaki büyük yalanı ifşa ediyoruz! Türkiye aslında ne kadar büyük? Avrupa'nın kalbine taşırsak ne olur? İkinci bölüm yarın!",
+ "sahneler": [
+  {
+   "tur": "dunya",
+   "etiket": "HARİTA YALANI | GERÇEK BOYUT",
+   "baslik": "BÜYÜK YALAN!",
+   "kamera": {
+    "merkez": [
+     0,
+     20
+    ],
+    "genislik_km": 12000
+   },
+   "ulkeler": [
+    {
+     "iso": "TR",
+     "renk": "#ff0000"
+    },
+    {
+     "iso": "GL",
+     "renk": "#cccccc"
+    }
+   ],
+   "anlatim": [
+    {
+     "metin": "Bazen en küçük görünenler, en büyük gerçeği saklar."
+    }
+   ]
+  },
+  {
+   "tur": "dunya",
+   "etiket": "HARİTA YALANI | MERCATOR",
+   "kamera": {
+    "merkez": [
+     10,
+     50
+    ],
+    "genislik_km": 5000
+   },
+   "ulkeler": [
+    {
+     "iso": "BE"
+    }
+   ],
+   "buyuk_yazi": {
+    "yazi": "1. MERCATOR",
+    "ust": "SİSTEM",
+    "cumle": 0
+   },
+   "anlatim": [
+    {
+     "metin": "1569'da Gerardus Mercator bu sistemi kurdu.",
+     "kartlar": [
+      "C1"
+     ]
+    }
+   ]
+  },
+  {
+   "tur": "dunya",
+   "etiket": "HARİTA YALANI | MERCATOR",
+   "kamera": {
+    "merkez": [
+     -40,
+     20
+    ],
+    "genislik_km": 12000
+   },
+   "ulkeler": [
+    {
+     "iso": "BR"
+    }
+   ],
+   "tasi": {
+    "iso": "GL",
+    "hedef": [
+     -50,
+     -10
+    ]
+   },
+   "toplar": [
+    {
+     "iso": "GL",
+     "konum": [
+      -40,
+      70
+     ],
+     "ifade": "saskin",
+     "sapka": "yok"
+    }
+   ],
+   "anlatim": [
+    {
+     "metin": "7.7 milyon mil karelik Güney Amerika ile Grönland aynı boyda görünür!",
+     "kartlar": [
+      "C29"
+     ]
+    },
+    {
+     "metin": "Ben aslında o kadar büyük değilim!",
+     "konusan": "GL",
+     "kartlar": [
+      "C29"
+     ]
+    }
+   ]
+  },
+  {
+   "tur": "dunya",
+   "etiket": "HARİTA YALANI | ÖLÇEK",
+   "kamera": {
+    "merkez": [
+     0,
+     60
+    ],
+    "genislik_km": 6000
+   },
+   "ulkeler": [
+    {
+     "iso": "NO"
+    },
+    {
+     "iso": "SE"
+    }
+   ],
+   "damga": {
+    "yazi": "ÖLÇEK BOZULDU",
+    "cumle": 0
+   },
+   "anlatim": [
+    {
+     "metin": "Çünkü 60. paralelde harita ölçeği iki katına çıkar.",
+     "kartlar": [
+      "C2",
+      "C30"
+     ]
+    }
+   ]
+  },
+  {
+   "tur": "dunya",
+   "etiket": "TÜRKİYE | GERÇEK BOYUT",
+   "kamera": {
+    "merkez": [
+     35,
+     39
+    ],
+    "genislik_km": 4000
+   },
+   "ulkeler": [
+    {
+     "iso": "TR"
+    }
+   ],
+   "noktalar": [
+    {
+     "konum": [
+      26.0,
+      40.0
+     ],
+     "etiket": "Batı",
+     "deger": "Uç",
+     "ikon": "sehir",
+     "renk": "#ffffff"
+    },
+    {
+     "konum": [
+      44.0,
+      39.0
+     ],
+     "etiket": "Doğu",
+     "deger": "Uç",
+     "ikon": "sehir",
+     "renk": "#ff0000"
+    }
+   ],
+   "anlatim": [
+    {
+     "metin": "Peki haritalarda mütevazı duran Türkiye gerçekte ne kadar büyük?"
+    }
+   ]
+  },
+  {
+   "tur": "dunya",
+   "etiket": "TÜRKİYE | GERÇEK BOYUT",
+   "kamera": {
+    "merkez": [
+     35,
+     39
+    ],
+    "genislik_km": 2000
+   },
+   "ulkeler": [
+    {
+     "iso": "TR"
+    }
+   ],
+   "oklar": [
+    {
+     "yol": [
+      [
+       26.0,
+       40.0
+      ],
+      [
+       44.0,
+       39.0
+      ]
+     ],
+     "ikon": "ulasim",
+     "renk": "#ff0000"
+    }
+   ],
+   "toplar": [
+    {
+     "iso": "TR",
+     "konum": [
+      35,
+      39
+     ],
+     "ifade": "kararli",
+     "sapka": "yok"
+    }
+   ],
+   "anlatim": [
+    {
+     "metin": "Ülkenin doğusu ile batısı arasında tam 76 dakikalık zaman farkı var!",
+     "kartlar": [
+      "C15"
+     ]
+    },
+    {
+     "metin": "Güneş bile bende geç batar!",
+     "konusan": "TR"
+    }
+   ]
+  },
+  {
+   "tur": "dunya",
+   "etiket": "TÜRKİYE | MERKEZ",
+   "kamera": {
+    "merkez": [
+     35.48,
+     39.24
+    ],
+    "genislik_km": 1000
+   },
+   "ulkeler": [
+    {
+     "iso": "TR"
+    }
+   ],
+   "rozetler": [
+    {
+     "ikon": "sehir",
+     "deger": "1343 m",
+     "konum": [
+      35.48,
+      39.24
+     ],
+     "renk": "#ff0000"
+    }
+   ],
+   "bilgi_karti": {
+    "ust": "COĞRAFİ MERKEZ",
+    "baslik": "YOZGAT",
+    "alt": "Eşrefpaşa / Çandır",
+    "deger": "1343m",
+    "ikon": "sehir",
+    "cumle": 0
+   },
+   "anlatim": [
+    {
+     "metin": "Gerçek coğrafi merkez Yozgat'ta, 1343 metre rakımdadır.",
+     "kartlar": [
+      "C23"
+     ]
+    }
+   ]
+  },
+  {
+   "tur": "dunya",
+   "etiket": "TÜRKİYE | AVRUPA'DA",
+   "kamera": {
+    "merkez": [
+     10,
+     50
+    ],
+    "genislik_km": 3000
+   },
+   "ulkeler": [
+    {
+     "iso": "DE"
+    },
+    {
+     "iso": "PL"
+    }
+   ],
+   "tasi": {
+    "iso": "TR",
+    "hedef": [
+     10,
+     50
+    ]
+   },
+   "anlatim": [
+    {
+     "metin": "Türkiye'yi alıp Avrupa'nın kalbine taşıyalım."
+    }
+   ]
+  },
+  {
+   "tur": "dunya",
+   "etiket": "TÜRKİYE | AVRUPA'DA",
+   "kamera": {
+    "merkez": [
+     15,
+     50
+    ],
+    "genislik_km": 4000
+   },
+   "ulkeler": [
+    {
+     "iso": "TR"
+    }
+   ],
+   "efekt": {
+    "tur": "yangin",
+    "ulkeler": [
+     "DE",
+     "FR",
+     "PL"
+    ],
+    "cumle": 0
+   },
+   "toplar": [
+    {
+     "iso": "TR",
+     "konum": [
+      10,
+      50
+     ],
+     "ifade": "kararli",
+     "sapka": "yok"
+    }
+   ],
+   "anlatim": [
+    {
+     "metin": "Bu devasa bozkır ve dağlar Avrupa'nın kaderini nasıl değiştirirdi?"
+    }
+   ]
+  },
+  {
+   "tur": "dunya",
+   "etiket": "TÜRKİYE | AVRUPA'DA",
+   "kamera": {
+    "merkez": [
+     15,
+     50
+    ],
+    "genislik_km": 4000
+   },
+   "ulkeler": [
+    {
+     "iso": "TR"
+    }
+   ],
+   "buyuk_yazi": {
+    "yazi": "SENCE HANGİSİ?",
+    "ust": "YORUMLARDA BULUŞALIM",
+    "cumle": 0
+   },
+   "anlatim": [
+    {
+     "metin": "Sence en büyük etken coğrafya mı yoksa harita mıydı? İkinci bölüm yarın!"
+    }
+   ]
+  }
+ ],
+ "_dikey": true
+}

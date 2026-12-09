@@ -1,0 +1,82 @@
+{
+ "konu": "Haritalar Türkiye'yi küçük gösteriyor, gerçek boyutu Londra'dan Varşova'ya",
+ "format": "shorts",
+ "kimlik": "s-2026-12-09-p1-haritalar-turkiye-yi-kucuk-gosteriyor-gercek-boy",
+ "motor": "anlatim",
+ "notlar": [
+  "haritalar: []",
+  "anlatım temposu 12.2 → 13.2 kr/sn (%8 hızlandırıldı)"
+ ],
+ "tarz": "dunya",
+ "parca": 1,
+ "cesitlilik": {
+  "kanca": "paradoks",
+  "aci": "cografya",
+  "kapanis": "en"
+ },
+ "dil": "tr",
+ "arama": [
+  "Mercator projeksiyonu",
+  "Türkiye coğrafyası",
+  "Harita projeksiyonu"
+ ],
+ "kanca_benzerligi": {
+  "oran": 0.37,
+  "en_benzer": "Tarihin en başında Türkler ile İngilizler tamamen yer değiştirseydi ne olurdu?"
+ },
+ "dogrulama": [
+  "çıkarıldı: 'Uçları Londra'dan Varşova'ya uzanan dev bir coğrafya ortaya ' (Londra ve Varşova şehirleri veya Türkiye'nin Avrupa'daki izd)",
+  "1 sahne cümlesi kalmadığı için çıkarıldı"
+ ],
+ "tamamlanan_konumlar": 0,
+ "atilan_ogeler": [],
+ "kelime": 97,
+ "diyalog_cumle": 2,
+ "ses_modeli": "gemini-2.5-pro-preview-tts",
+ "ses_motoru": [
+  "gemini"
+ ],
+ "gorunum": "canli",
+ "resim": {
+  "planli": 0,
+  "uretilen": 0
+ },
+ "duzen": {
+  "gorsel": 0.0,
+  "harita": 0.0,
+  "infografik": 1.0
+ },
+ "ses_temposu": {
+  "once": 12.25,
+  "sonra": 13.2,
+  "hedef": 15.0
+ },
+ "_tempo_orani": 1.08,
+ "sure_sn": 51.44,
+ "klip": {
+  "adet": 0,
+  "ekran_sn": 0,
+  "oran": 0.0
+ },
+ "gorsel_atif": [],
+ "foto_sayisi": 0,
+ "yakin_sayisi": 0,
+ "yazi_cakismasi": 0,
+ "uydu_doku": {
+  "ad": "nasa_21600",
+  "genislik": 16384
+ },
+ "sinir_kaynaklari": [],
+ "kalite_hatalari": [],
+ "gecti": true,
+ "mp4": {
+  "yol": "/tmp/otonom_cikti/video/s-2026-12-09-p1-haritalar-turkiye-yi-kucuk-gosteriyor-gercek-boy.mp4",
+  "boyut": 53434690
+ },
+ "bolumler": null,
+ "sure_toplam_sn": 1098.5,
+ "maliyet": {
+  "usd": 0.3162,
+  "tl": 15.81
+ }
+}
