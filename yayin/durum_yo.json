@@ -284,6 +284,13 @@
   "video": "s-2026-12-10-turkiye-ile-yunanistan-in-askeri-gucu-karsilasti.mp4",
   "video_id": "qgc-zATwUsw"
  },
+ "s-2026-12-10-yunanistan-komsularina-saldirsaydi-ne-olurdu": {
+  "deneme": 1,
+  "durum": "hata",
+  "guncelleme": "2026-12-09T14:08:31+00:00",
+  "kimlik": "s-2026-12-10-yunanistan-komsularina-saldirsaydi-ne-olurdu",
+  "neden": "kurgu: failure; rapor var: 'list' object has no attribute 'get'"
+ },
  "u-2026-12-08-araba-nasil-icat-edildi-ve-dunyaya-nasil-yayildi": {
   "cesitlilik": {
    "aci": "ekonomi",
