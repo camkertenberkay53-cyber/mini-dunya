@@ -306,10 +306,10 @@
   "neden": "kurgu: failure; rapor var: seslendirme: Gemini seslendirme tamamlanamadı: parça 3 seslendirilemedi: anormal süre (5.6 sn, 7.4 kr/sn)"
  },
  "s-2026-12-11-fatih-istanbul-u-20-yil-once-fethetseydi-ne-olur": {
-  "bosa_tl": 12.98,
-  "deneme": 2,
+  "bosa_tl": 19.47,
+  "deneme": 3,
   "durum": "hata",
-  "guncelleme": "2026-12-10T09:39:56+00:00",
+  "guncelleme": "2026-12-10T18:38:51+00:00",
   "kimlik": "s-2026-12-11-fatih-istanbul-u-20-yil-once-fethetseydi-ne-olur",
   "neden": "kurgu: failure; rapor var: Gemini ön ödemeli bakiyesi bitti (HTTP 402) — AI Studio'dan bakiye yüklenmeli"
  },
