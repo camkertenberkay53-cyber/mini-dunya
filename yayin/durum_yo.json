@@ -412,5 +412,13 @@
   "url": "https://youtu.be/aUGk4zIxCM0",
   "video": "u-2026-12-08-araba-nasil-icat-edildi-ve-dunyaya-nasil-yayildi.mp4",
   "video_id": "aUGk4zIxCM0"
+ },
+ "u-2026-12-11-aya-ilk-ayak-basan-insanlar": {
+  "bosa_tl": 101.69,
+  "deneme": 1,
+  "durum": "hata",
+  "guncelleme": "2026-12-11T09:45:54+00:00",
+  "kimlik": "u-2026-12-11-aya-ilk-ayak-basan-insanlar",
+  "neden": "kurgu: failure; rapor var: Gemini süre bütçesi (900 sn) doldu; üretim durduruldu (mock'a geçilmez): gemini-pro-latest: zaman_asimi TimeoutError: The read operation timed out"
  }
 }
