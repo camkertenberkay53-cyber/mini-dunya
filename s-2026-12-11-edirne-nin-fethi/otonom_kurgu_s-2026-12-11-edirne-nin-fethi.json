@@ -1,0 +1,129 @@
+{
+ "konu": "Edirne'nin fethi",
+ "format": "shorts",
+ "kimlik": "s-2026-12-11-edirne-nin-fethi",
+ "motor": "anlatim",
+ "notlar": [
+  "haritalar: ['rota', 'rota', 'kusatma', 'savas', 'buyume']",
+  "anlatım temposu 13.7 → 14.8 kr/sn (%8 hızlandırıldı)"
+ ],
+ "tarz": "harita",
+ "cesitlilik": {
+  "kanca": "soru",
+  "aci": "kaybeden",
+  "kapanis": "en"
+ },
+ "dil": "tr",
+ "arama": [
+  "Edirne'nin Fethi",
+  "I. Murad",
+  "Sazlıdere Muharebesi"
+ ],
+ "kanca_benzerligi": {
+  "oran": 0.46,
+  "en_benzer": "Koca bir imparatorluğun kaderini tek bir günde kaybetmek nasıl bir histir?"
+ },
+ "dogrulama": [
+  "çıkarıldı: 'Bizans İmparatorluğu, Trakya'daki en güçlü kalesi Edirne'yi ' (Bizans'ın 'en güçlü kalesi' olduğu iddiası kartlarda yer alm)",
+  "düzeltildi: 'Fethin ardından Edirne başkent yapıldı ve bu unvan' → 'Alınmasından bir süre sonra başkent yapılan Edirne' (Kartlara göre Edirne fethin hemen ardından değil, 'alınmasın)",
+  "1 sahne cümlesi kalmadığı için çıkarıldı"
+ ],
+ "tamamlanan_konumlar": 4,
+ "atilan_ogeler": [],
+ "kelime": 75,
+ "diyalog_cumle": 0,
+ "ses_modeli": "gemini-3.8-flash-tts",
+ "ses_motoru": [
+  "gemini"
+ ],
+ "resim": {
+  "planli": 0,
+  "uretilen": 0
+ },
+ "duzen": {
+  "gorsel": 0.0,
+  "harita": 1.0,
+  "infografik": 0.0
+ },
+ "ses_temposu": {
+  "once": 13.72,
+  "sonra": 14.81,
+  "hedef": 15.0
+ },
+ "_tempo_orani": 1.08,
+ "sure_sn": 41.58,
+ "klip": {
+  "adet": 0,
+  "ekran_sn": 0,
+  "oran": 0.0
+ },
+ "gorsel_atif": [],
+ "foto_sayisi": 0,
+ "yakin_sayisi": 0,
+ "sinir_kaynaklari": [
+  {
+   "devlet": "Bizans",
+   "kaynak": "Byzantine Empire",
+   "sinir_yili": 1400
+  },
+  {
+   "devlet": "Osmanlı",
+   "kaynak": "Ottoman Empire",
+   "sinir_yili": 1400
+  },
+  {
+   "devlet": "Bizans",
+   "kaynak": "Byzantine Empire",
+   "sinir_yili": 1400
+  },
+  {
+   "devlet": "Osmanlı",
+   "kaynak": "Ottoman Empire",
+   "sinir_yili": 1400
+  },
+  {
+   "devlet": "Bizans",
+   "kaynak": "Byzantine Empire",
+   "sinir_yili": 1400
+  },
+  {
+   "devlet": "Osmanlı",
+   "kaynak": "Ottoman Empire",
+   "sinir_yili": 1400
+  },
+  {
+   "devlet": "Bizans",
+   "kaynak": "Byzantine Empire",
+   "sinir_yili": 1400
+  },
+  {
+   "devlet": "Osmanlı",
+   "kaynak": "Ottoman Empire",
+   "sinir_yili": 1400
+  },
+  {
+   "devlet": "Osmanlı",
+   "kaynak": "Ottoman Empire",
+   "sinir_yili": 1492
+  },
+  {
+   "buyume": "Osmanlı",
+   "sinir_yillari": [
+    1400,
+    1492
+   ]
+  }
+ ],
+ "kalite_hatalari": [],
+ "gecti": true,
+ "mp4": {
+  "yol": "/tmp/otonom_cikti/video/s-2026-12-11-edirne-nin-fethi.mp4",
+  "boyut": 28219927
+ },
+ "bolumler": null,
+ "sure_toplam_sn": 239.6,
+ "maliyet": {
+  "usd": 0.0371,
+  "tl": 1.85
+ }
+}

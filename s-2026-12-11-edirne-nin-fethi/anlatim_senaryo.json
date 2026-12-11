@@ -1,0 +1,314 @@
+{
+ "baslik": "Bizans Edirne'yi Nasıl Kaybetti? (1360'lar)",
+ "aciklama": "14. yüzyılda Bizans İmparatorluğu, Trakya'nın kalbi Adrianopolis'i Osmanlı akınlarına karşı nasıl kaybetti? Şehrin düşüşü ve fethin tartışmalı tarihi.",
+ "karakterler": [
+  {
+   "ad": "Bizans İmparatoru",
+   "tarif": "A middle-aged Byzantine emperor with dark trimmed beard, wearing ornate imperial silk garments and golden crown"
+  },
+  {
+   "ad": "Sultan Murad",
+   "tarif": "A determined 14th-century Ottoman sultan in rich caftan, white turban, and dignified beard"
+  }
+ ],
+ "sahneler": [
+  {
+   "tur": "harita",
+   "harita_turu": "rota",
+   "yil": 1359,
+   "kamera": {
+    "merkez": [
+     27.0,
+     40.5
+    ],
+    "genislik_km": 700
+   },
+   "devletler": [
+    {
+     "ad": "Bizans",
+     "rakip": true,
+     "yayilma_merkezi": "İstanbul"
+    },
+    {
+     "ad": "Osmanlı",
+     "rakip": false,
+     "yayilma_merkezi": "Bursa"
+    }
+   ],
+   "sehirler": [
+    {
+     "ad": "Foça",
+     "konum": [
+      26.75,
+      38.67
+     ]
+    },
+    {
+     "ad": "Kadıköy",
+     "konum": [
+      29.02,
+      40.99
+     ]
+    },
+    {
+     "ad": "İzmit",
+     "konum": [
+      29.92,
+      40.76
+     ]
+    }
+   ],
+   "rotalar": [
+    {
+     "yol": [
+      "Foça",
+      "Kadıköy",
+      "İzmit"
+     ],
+     "ikon": "gemi",
+     "etiket": "1359 Diplomasisi",
+     "tur": "rota"
+    }
+   ],
+   "anlatim": [
+    {
+     "metin": "Konstantinopolis yönetimi, Şehzade Halil'i korsanlardan kurtarmak için iki yıl boyunca Osmanlıyla barış içinde kaldı.",
+     "kartlar": [
+      "C19",
+      "C20",
+      "C22",
+      "C23"
+     ]
+    }
+   ]
+  },
+  {
+   "tur": "harita",
+   "harita_turu": "rota",
+   "yil": 1359,
+   "kamera": {
+    "merkez": [
+     26.8,
+     41.2
+    ],
+    "genislik_km": 500
+   },
+   "devletler": [
+    {
+     "ad": "Bizans",
+     "rakip": true,
+     "yayilma_merkezi": "İstanbul"
+    },
+    {
+     "ad": "Osmanlı",
+     "rakip": false,
+     "yayilma_merkezi": "Gelibolu"
+    }
+   ],
+   "sehirler": [
+    {
+     "ad": "Edirne",
+     "konum": [
+      26.55,
+      41.67
+     ]
+    },
+    {
+     "ad": "Gelibolu",
+     "konum": [
+      26.67,
+      40.41
+     ]
+    }
+   ],
+   "rotalar": [
+    {
+     "yol": [
+      "Gelibolu",
+      "Edirne"
+     ],
+     "ikon": "atli",
+     "etiket": "Akınlar 1359",
+     "tur": "ok"
+    }
+   ],
+   "anlatim": [
+    {
+     "metin": "Ancak Rumeli'deki Osmanlı kuvvetleri, 1359 yılından itibaren doğuya doğru sistemli akınlar başlattı.",
+     "kartlar": [
+      "C5"
+     ]
+    }
+   ]
+  },
+  {
+   "tur": "harita",
+   "harita_turu": "kusatma",
+   "yil": 1362,
+   "egim": true,
+   "kamera": {
+    "merkez": [
+     26.55,
+     41.67
+    ],
+    "genislik_km": 350
+   },
+   "devletler": [
+    {
+     "ad": "Bizans",
+     "rakip": true,
+     "yayilma_merkezi": "İstanbul"
+    },
+    {
+     "ad": "Osmanlı",
+     "rakip": false,
+     "yayilma_merkezi": "Edirne"
+    }
+   ],
+   "sehirler": [
+    {
+     "ad": "Edirne",
+     "vurgu": true,
+     "konum": [
+      26.55,
+      41.67
+     ]
+    }
+   ],
+   "kusatma": {
+    "yer": "Edirne",
+    "kusatan": "Osmanlı",
+    "sonuc": "dustu",
+    "etiket": "1360'lar Kuşatması"
+   },
+   "anlatim": [
+    {
+     "metin": "Tarihçilere göre şehir, 1361 ile 1371 yılları arasında I. Murad devrinde zaptedildi.",
+     "kartlar": [
+      "C4",
+      "C14",
+      "C16"
+     ]
+    }
+   ]
+  },
+  {
+   "tur": "harita",
+   "harita_turu": "savas",
+   "yil": 1371,
+   "egim": true,
+   "kamera": {
+    "merkez": [
+     26.2,
+     41.7
+    ],
+    "genislik_km": 400
+   },
+   "devletler": [
+    {
+     "ad": "Bizans",
+     "rakip": true,
+     "yayilma_merkezi": "İstanbul"
+    },
+    {
+     "ad": "Osmanlı",
+     "rakip": false,
+     "yayilma_merkezi": "Edirne"
+    }
+   ],
+   "sehirler": [
+    {
+     "ad": "Çirmen",
+     "vurgu": true,
+     "konum": [
+      26.2,
+      41.71
+     ]
+    },
+    {
+     "ad": "Edirne",
+     "konum": [
+      26.55,
+      41.67
+     ]
+    }
+   ],
+   "savas": {
+    "yer": "Çirmen",
+    "taraflar": [
+     "Osmanlı",
+     "Bizans"
+    ],
+    "kazanan": "Osmanlı",
+    "etiket": "Çirmen 1371"
+   },
+   "anlatim": [
+    {
+     "metin": "Bazı kaynaklara göre Sırp ordusu, Edirne'yi kurtarmak için 1371'de Çirmen Muharebesi'ne gelmişti.",
+     "kartlar": [
+      "C6",
+      "C24"
+     ]
+    }
+   ]
+  },
+  {
+   "tur": "harita",
+   "harita_turu": "buyume",
+   "yil": 1453,
+   "kamera": {
+    "merkez": [
+     27.5,
+     41.2
+    ],
+    "genislik_km": 900
+   },
+   "devletler": [
+    {
+     "ad": "Osmanlı",
+     "rakip": false,
+     "yayilma_merkezi": "Edirne"
+    }
+   ],
+   "sehirler": [
+    {
+     "ad": "Edirne",
+     "vurgu": true,
+     "konum": [
+      26.55,
+      41.67
+     ]
+    },
+    {
+     "ad": "İstanbul",
+     "vurgu": true,
+     "konum": [
+      28.97,
+      41.0
+     ]
+    }
+   ],
+   "buyume": {
+    "devlet": "Osmanlı",
+    "yillar": [
+     1361,
+     1453
+    ]
+   },
+   "anlatim": [
+    {
+     "metin": "Alınmasından bir süre sonra başkent yapılan Edirne, bu statüsünü 1453'e kadar sürdürdü.",
+     "kartlar": [
+      "C14",
+      "C18"
+     ]
+    },
+    {
+     "metin": "Bizans'ın Edirne'yi kaybetmesindeki en büyük hata diplomatik oyalanma mıydı, yoksa askeri yalnızlık mı?",
+     "kartlar": []
+    }
+   ]
+  }
+ ],
+ "_dikey": true
+}
