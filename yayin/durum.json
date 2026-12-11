@@ -249,6 +249,14 @@
   "kimlik": "s-2026-12-10-p1-hititler",
   "neden": "kurgu: failure; rapor var: Gemini ön ödemeli bakiyesi bitti (HTTP 402) — AI Studio'dan bakiye yüklenmeli"
  },
+ "s-2026-12-11-edirne-nin-fethi": {
+  "bosa_tl": 6.52,
+  "deneme": 1,
+  "durum": "hata",
+  "guncelleme": "2026-12-11T02:11:57+00:00",
+  "kimlik": "s-2026-12-11-edirne-nin-fethi",
+  "neden": "kurgu: failure; rapor var: Gemini ön ödemeli bakiyesi bitti (HTTP 402) — AI Studio'dan bakiye yüklenmeli"
+ },
  "u-2026-12-08-malazgirt-meydan-muharebesi": {
   "cesitlilik": {
    "aci": "kaybeden",
