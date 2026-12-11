@@ -414,11 +414,11 @@
   "video_id": "aUGk4zIxCM0"
  },
  "u-2026-12-11-aya-ilk-ayak-basan-insanlar": {
-  "bosa_tl": 196.27,
-  "deneme": 2,
+  "bosa_tl": 207.48,
+  "deneme": 3,
   "durum": "hata",
-  "guncelleme": "2026-12-11T10:03:39+00:00",
+  "guncelleme": "2026-12-11T10:07:13+00:00",
   "kimlik": "u-2026-12-11-aya-ilk-ayak-basan-insanlar",
-  "neden": "kurgu: failure; rapor var: Gemini süre bütçesi (900 sn) doldu; üretim durduruldu (mock'a geçilmez): gemini-pro-latest: zaman_asimi TimeoutError: The read operation timed out"
+  "neden": "kurgu: failure; rapor var: Gemini ön ödemeli bakiyesi bitti (HTTP 402) — AI Studio'dan bakiye yüklenmeli"
  }
 }
