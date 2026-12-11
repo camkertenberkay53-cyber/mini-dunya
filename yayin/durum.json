@@ -276,6 +276,30 @@
   "video": "s-2026-12-11-edirne-nin-fethi.mp4",
   "video_id": "xgcaEzxczdY"
  },
+ "s-2026-12-11-p1-rodos-kusatmasi-1522": {
+  "cesitlilik": {
+   "aci": "ekonomi",
+   "kanca": "karar",
+   "kapanis": "olmasaydi"
+  },
+  "durum": "yuklendi",
+  "gercek_konu": "Rodos Kuşatması (1522)",
+  "gizlilik": "private",
+  "guncelleme": "2026-12-11T09:06:50+00:00",
+  "gundem": null,
+  "kanca": "Sultan, Rodos'u almadan Suriye ve Mısır'ı idare etmenin imkânsız olduğunu düşünüyordu.",
+  "kimlik": "s-2026-12-11-p1-rodos-kusatmasi-1522",
+  "maliyet": {
+   "tl": 2.96,
+   "usd": 0.0593
+  },
+  "publishAt": "2026-12-11T15:00:00Z",
+  "sure_sn": 52.13,
+  "tarz": "harita",
+  "url": "https://youtu.be/8Y1xRkfuTG8",
+  "video": "s-2026-12-11-p1-rodos-kusatmasi-1522.mp4",
+  "video_id": "8Y1xRkfuTG8"
+ },
  "s-2026-12-11-yavuz-sultan-selim": {
   "cesitlilik": {
    "aci": "miras",
