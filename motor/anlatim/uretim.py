@@ -32,7 +32,9 @@ KOK = Path(__file__).resolve().parents[2]
 # Faz-127: Shorts 45-75 sn — rakip analizi (Haritalogy: 1,5 ayda 22 bin abone; Shorts'ları 56-102 sn): uzunluk
 # değil, sıkı yapı (numaralı sebepler + sürekli hareket) izlenme tutuyor. Faz-126'daki 32-48 sn geri alındı.
 BICIM = {"shorts": {"w": 1080, "h": 1920, "hedef_sn": (45, 75), "kelime": (100, 160), "sahne": (8, 14), "ai_gorsel": 10},
-         "uzun": {"w": 1920, "h": 1080, "hedef_sn": (840, 1260), "kelime": (2000, 2900), "sahne": (60, 110), "ai_gorsel": 48}}
+         # Faz-130 (kullanıcı kararı): uzun video 10-12 dk (önceden 14-21 dk). İzleyici ~2 dk'da çıkıyordu; 22 dk'lık
+         # videoda bu %10 izlenme oranı demek (algoritma cezası) ve maliyet 2,3 kat. 8 dk üstü → ara reklam hakkı korunur.
+         "uzun": {"w": 1920, "h": 1080, "hedef_sn": (600, 740), "kelime": (1350, 1600), "sahne": (40, 70), "ai_gorsel": 32}}
 # Faz-82: kurgu düzeni — anlatım süresinin (kelime) yarısı dönem resmi (kanca + 'gorsel'), yarısı harita; kart/zaman/
 # karşılaştırma/alıntı gibi infografikler en çok %15 (harita payından düşer). Shorts ve uzun için aynı kural.
 DUZEN = {"gorsel": (0.40, 0.60), "harita": (0.30, 0.60), "infografik": (0.0, 0.18)}
@@ -369,11 +371,12 @@ def taslak_istemi(konu: str, ara: dict) -> str:
     from motor.anlatim.cizim import dil
     dil_adi = "İngilizce (English)" if dil() == "en" else "Türkçe"
     tur_ = "merak/bilgi belgeseli (dünya haritası üstünde)" if tarz() == "dunya" else "tarih belgeseli"
-    return f"""{dil_adi} {tur_} (15-20 dk) için bölüm planı yaz (başlık ve bölüm adları {dil_adi}). Konu: {konu}.
+    return f"""{dil_adi} {tur_} (10-12 dk) için bölüm planı yaz (başlık ve bölüm adları {dil_adi}). Konu: {konu}.
 Yalnız bu kartlara dayan:
 {kartlar}
-YANIT yalnız JSON: {{"baslik": "…", "aciklama": "…", "bolumler": [{{"ad": "…", "ozet": "1-2 cümle"}}]}} (6-8 bölüm;
-ilki güçlü bir giriş/kanca, sonuncusu sonuç ve mirası)."""
+YANIT yalnız JSON: {{"baslik": "…", "aciklama": "…", "bolumler": [{{"ad": "…", "ozet": "1-2 cümle"}}]}} (5-6 bölüm;
+ilki güçlü bir giriş/kanca, sonuncusu sonuç ve mirası). Her bölüm bir SORUYA cevap versin ve bir sonraki bölümün
+sorusunu doğursun (izleyici "peki sonra ne oldu?" diye devam etsin)."""
 
 
 SAYI = re.compile(r"\d")
@@ -562,6 +565,17 @@ def senaryo_uret(g, konu: str, ara: dict, bicim: str) -> dict:
     return sen
 
 
+# Faz-130: uzun videoda izleyici ortalama ~2 dk'da çıkıyordu (%17-19 izlenme oranı). Hedef %35+: ilk 30 sn'de söz
+# verilen merak, her bölüm sonunda açık bırakılan bir soru (merak köprüsü), yavaş giriş/selamlama yok.
+ILK_30_SN = ("\n\nİLK 30 SANİYE KURALI: ilk ~70 kelimede selamlama, 'bu videoda…' ya da genel tarih girişi YOK. "
+             "En çarpıcı anla/çelişkiyle başla, sonra izleyiciye videonun sonunda neyi öğreneceğini somut bir SORUYLA "
+             "vaat et (cevabı verme). İlk 3 cümlede somut bir yer, yıl ya da kişi olsun.")
+IZLENME_KURALI = ("\n\nİZLENME KURALI: bölümü yeni bir merakla aç (tek cümle) ve bölümün SON cümlesini bir merak "
+                  "köprüsü yap — bir sonraki bölümün sorusunu sor ya da 'ama asıl şaşırtıcı olan henüz gelmedi' gibi "
+                  "bir sonraki gelişmeyi ima et; cevabı bu bölümde verme. (Son bölümde köprü yok: girişteki soruyu "
+                  "cevapla ve izleyiciye bir yorum sorusu sor.)")
+
+
 def bolum_kurali(bolum: dict | None) -> str:
     """Faz-115: uzun videoda giriş her şeyi özetliyor, sonra aynı bilgiler tekrar duyuluyordu. Giriş yalnız merak
     kurar; her bölüm yalnız kendi konusunu anlatır ve önceki bölümlerde söyleneni tekrar etmez."""
@@ -569,13 +583,13 @@ def bolum_kurali(bolum: dict | None) -> str:
         return ""
     sonraki = "\n".join(f"- {x}" for x in bolum.get("sonraki") or []) or "-"
     if str(bolum.get("no")) == "1":
-        return ("\n\nGİRİŞ BÖLÜMÜ KURALI (ÇOK ÖNEMLİ): yalnız MERAK kur — en çarpıcı soruyu/sahneyi aç, izleyiciye "
+        return (ILK_30_SN + "\n\nGİRİŞ BÖLÜMÜ KURALI (ÇOK ÖNEMLİ): yalnız MERAK kur — en çarpıcı soruyu/sahneyi aç, izleyiciye "
                 "neyi keşfedeceğini VAAT et; ama sonraki bölümlerin bilgilerini, sonuçlarını, tarihlerini ve rakamlarını "
                 "SÖYLEME (yoksa izleyici videonun geri kalanında aynı şeyleri ikinci kez duyar). Özet/ön izleme cümlesi "
                 f"yazma. En çok ~{max(120, int(bolum.get('kelime') or 200) // 2)} kelime.\nSonraki bölümler (bunları "
                 f"anlatma, yalnız merak uyandır):\n{sonraki}")
     yazilan = (bolum.get("yazilan") or "")[-2500:]
-    return ("\n\nTEKRAR YASAĞI: aşağıda şimdiye kadar söylenenler var — bu olguları, rakamları ve cümleleri TEKRAR "
+    return (IZLENME_KURALI + "\n\nTEKRAR YASAĞI: aşağıda şimdiye kadar söylenenler var — bu olguları, rakamları ve cümleleri TEKRAR "
             "ETME; yalnız bu bölümün yeni bilgisini anlat (gerekirse tek kısa cümleyle bağla).\nŞİMDİYE KADAR "
             f"ANLATILAN:\n{yazilan or '-'}\nSonraki bölümlerin konuları (onlara geçme):\n{sonraki}")
 
