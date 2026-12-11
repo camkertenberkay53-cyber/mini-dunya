@@ -1,0 +1,307 @@
+{
+ "baslik": "40 Kilometrede 17 Derece Fark! 🤯 İnanılmaz Mikroklimlar",
+ "aciklama": "Dünyanın en sıra dışı 5 mikroklima noktasını keşfedin! Denizden sadece birkaç kilometre içeride hava nasıl anında çöl sıcağına veya dondurucu soğuğa döner? İstanbul Boğazı'nın iki yakasındaki farklardan okyanus kıyılarına uzanan gizemli coğrafya hikâyesi.",
+ "sahneler": [
+  {
+   "tur": "dunya",
+   "etiket": "İKLİM | REKOR FARK",
+   "baslik": "40 KM'DE 17 DERECE FARK!",
+   "kamera": {
+    "merkez": [
+     -122.4,
+     37.7
+    ],
+    "genislik_km": 1800
+   },
+   "ulkeler": [
+    {
+     "iso": "US"
+    }
+   ],
+   "toplar": [
+    {
+     "iso": "US",
+     "konum": [
+      -118.0,
+      36.0
+     ],
+     "ifade": "saskin",
+     "sapka": "yok"
+    }
+   ],
+   "anlatim": [
+    {
+     "metin": "Evet, kıyıda mont giyerken içeride kavruluyoruz!",
+     "konusan": "US"
+    }
+   ]
+  },
+  {
+   "tur": "dunya",
+   "etiket": "MİKROKLİMA | 5. SIRA",
+   "kamera": {
+    "merkez": [
+     -122.4,
+     37.7
+    ],
+    "genislik_km": 800
+   },
+   "sira": {
+    "no": 5,
+    "baslik": "Kaliforniya Körfezi",
+    "alt": "Half Moon Bay - Tracy",
+    "deger": "17 °C Fark",
+    "renk": "#ff9900"
+   },
+   "noktalar": [
+    {
+     "konum": [
+      -122.43,
+      37.46
+     ],
+     "etiket": "Half Moon Bay",
+     "deger": "18 °C",
+     "ikon": "soguk",
+     "renk": "#3399ff"
+    },
+    {
+     "konum": [
+      -121.42,
+      37.73
+     ],
+     "etiket": "Tracy",
+     "deger": "35 °C",
+     "ikon": "sicak",
+     "renk": "#ff3300"
+    }
+   ],
+   "anlatim": [
+    {
+     "metin": "5 numarada Kaliforniya kıyısı 18 dereceyken, 80 kilometre içerideki Tracy tam 35 derecedir.",
+     "kartlar": [
+      "C6"
+     ]
+    }
+   ]
+  },
+  {
+   "tur": "dunya",
+   "etiket": "MİKROKLİMA | 4. SIRA",
+   "kamera": {
+    "merkez": [
+     -123.5,
+     40.8
+    ],
+    "genislik_km": 700
+   },
+   "sira": {
+    "no": 4,
+    "baslik": "Kuzey Kıyıları",
+    "alt": "Eureka - Willow Creek",
+    "deger": "Yılda 79 Kez Rekor",
+    "renk": "#33cc33"
+   },
+   "bilgi_karti": {
+    "ust": "KUZEY KALİFORNİYA",
+    "baslik": "REKOR FARKI",
+    "alt": "Birbirine 80 km'den yakın iki nokta",
+    "deger": "79 Kez",
+    "ikon": "rekor",
+    "cumle": 0
+   },
+   "anlatim": [
+    {
+     "metin": "4 numarada Willow Creek, kıyıdaki Eureka'nın sıcaklık rekorunu yılda 79 kez kırıyor.",
+     "kartlar": [
+      "C4",
+      "C5"
+     ]
+    }
+   ]
+  },
+  {
+   "tur": "dunya",
+   "etiket": "MİKROKLİMA | 3. SIRA",
+   "kamera": {
+    "merkez": [
+     -9.0,
+     39.3
+    ],
+    "genislik_km": 900
+   },
+   "sira": {
+    "no": 3,
+    "baslik": "Portekiz Sahili",
+    "alt": "Peniche - Santarém",
+    "deger": "10 °C Fark",
+    "renk": "#0099ff"
+   },
+   "noktalar": [
+    {
+     "konum": [
+      -9.38,
+      39.35
+     ],
+     "etiket": "Peniche",
+     "deger": "21 °C",
+     "ikon": "soguk",
+     "renk": "#00ffff"
+    },
+    {
+     "konum": [
+      -8.68,
+      39.23
+     ],
+     "etiket": "Santarém",
+     "deger": "31 °C",
+     "ikon": "sicak",
+     "renk": "#ff5500"
+    }
+   ],
+   "toplar": [
+    {
+     "iso": "PT",
+     "konum": [
+      -5.5,
+      39.3
+     ],
+     "ifade": "saskin",
+     "sapka": "yok"
+    }
+   ],
+   "anlatim": [
+    {
+     "metin": "3 numarada Portekiz'de 60 kilometrede hava sıcaklığı aniden 10 derece birden artabiliyor.",
+     "kartlar": [
+      "C7"
+     ]
+    }
+   ]
+  },
+  {
+   "tur": "dunya",
+   "etiket": "MİKROKLİMA | 2. SIRA",
+   "kamera": {
+    "merkez": [
+     -6.0,
+     36.8
+    ],
+    "genislik_km": 800
+   },
+   "sira": {
+    "no": 2,
+    "baslik": "Endülüs Hattı",
+    "alt": "Cádiz - Jerez",
+    "deger": "6 °C Fark",
+    "renk": "#ff3366"
+   },
+   "oklar": [
+    {
+     "yol": [
+      [
+       -6.28,
+       36.53
+      ],
+      [
+       -6.13,
+       36.68
+      ]
+     ],
+     "ikon": "ulasim",
+     "renk": "#ffcc00"
+    }
+   ],
+   "anlatim": [
+    {
+     "metin": "2 numarada İspanya Cádiz'de yaz ortalaması 27 dereceyken, komşusu Jerez 33 dereceye ulaşıyor.",
+     "kartlar": [
+      "C8"
+     ]
+    }
+   ]
+  },
+  {
+   "tur": "dunya",
+   "etiket": "MİKROKLİMA | 1. SIRA",
+   "kamera": {
+    "merkez": [
+     14.0,
+     47.5
+    ],
+    "genislik_km": 1000
+   },
+   "sira": {
+    "no": 1,
+    "baslik": "Gstettneralm Çukuru",
+    "alt": "Avusturya Soğuk Hava Havuzu",
+    "deger": "-53 °C",
+    "renk": "#0033cc"
+   },
+   "noktalar": [
+    {
+     "konum": [
+      15.05,
+      47.88
+     ],
+     "etiket": "Gstettneralm",
+     "deger": "-53 °C",
+     "ikon": "kar",
+     "renk": "#00ffff"
+    }
+   ],
+   "anlatim": [
+    {
+     "metin": "Zirvedeki Avusturya Gstettneralm çukurunda soğuk hava hapsolarak sıcaklığı eksi 53 dereceye düşürüyor!",
+     "kartlar": [
+      "C2"
+     ]
+    }
+   ]
+  },
+  {
+   "tur": "dunya",
+   "etiket": "TÜRKİYE | KIYAS",
+   "kamera": {
+    "merkez": [
+     29.0,
+     41.0
+    ],
+    "genislik_km": 1200
+   },
+   "ulkeler": [
+    {
+     "iso": "TR"
+    }
+   ],
+   "tasi": {
+    "iso": "TR",
+    "hedef": [
+     -120.0,
+     37.0
+    ]
+   },
+   "toplar": [
+    {
+     "iso": "TR",
+     "konum": [
+      34.0,
+      39.0
+     ],
+     "ifade": "mutlu",
+     "sapka": "yok"
+    }
+   ],
+   "anlatim": [
+    {
+     "metin": "Tıpkı İstanbul'da boğaz kıyısıyla iç ilçeler arasında hissettiğimiz bariz hava farkı gibi.",
+     "kartlar": []
+    },
+    {
+     "metin": "Bizde de bir yaka serinken diğeri yanıyor!",
+     "konusan": "TR"
+    }
+   ]
+  }
+ ],
+ "_dikey": true
+}

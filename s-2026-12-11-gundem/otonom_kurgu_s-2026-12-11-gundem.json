@@ -1,0 +1,89 @@
+{
+ "konu": "Dünyanın En Şaşırtıcı Mikroklimaya Sahip 5 Yeri",
+ "format": "shorts",
+ "kimlik": "s-2026-12-11-gundem",
+ "motor": "anlatim",
+ "notlar": [
+  "haritalar: []",
+  "sahne 1: konuşan 'US' sahnede top değil — anlatıcıya verildi",
+  "anlatım temposu 13.1 → 14.1 kr/sn (%8 hızlandırıldı)"
+ ],
+ "tarz": "dunya",
+ "cesitlilik": {
+  "kanca": "sayi",
+  "aci": "hata",
+  "kapanis": "sen"
+ },
+ "dil": "tr",
+ "gundem": {
+  "konu": "Dünyanın En Şaşırtıcı Mikroklimaya Sahip 5 Yeri",
+  "gundem": "hava durumu antalya",
+  "neden": "Antalya'da sıcak iklim beklenirken yaşanan sıra dışı don olayından yola çıkarak harita üzerinde aynı anda zıt iklimlerin yaşandığı ilginç coğrafyaları anlatmak."
+ },
+ "arama": [
+  "Mikroklima",
+  "İklim",
+  "Köppen iklim sınıflandırması"
+ ],
+ "kanca_benzerligi": {
+  "oran": 0.43,
+  "en_benzer": "Köyün okul müdürü havanın eksi 50 dereceye indiğini gördü ama okulu tatil etmedi."
+ },
+ "dogrulama": [
+  "çıkarıldı: 'Sadece 40 kilometrede havanın tam 17 derece ısındığını hiç d' (Kartlarda 40 kilometrede değil, Lakeport örneğinde yaklaşık )",
+  "düzeltildi: '2 numarada İspanya Cádiz'de deniz serinliği 27 der' → '2 numarada İspanya Cádiz'de yaz ortalaması 27 dere' (C8'e göre Jerez de la Frontera'nın yaz yüksek sıcaklığı 33 °)",
+  "çıkarıldı: 'Sadece 40 kilometrede 17 derece değişen bu yolda yaşasanız h' (Kartlarda 40 kilometrede 17 derece değiştiğine dair bir veri)",
+  "1 sahne cümlesi kalmadığı için çıkarıldı"
+ ],
+ "tamamlanan_konumlar": 0,
+ "atilan_ogeler": [],
+ "kelime": 87,
+ "diyalog_cumle": 1,
+ "ses_modeli": "gemini-3.8-flash-tts",
+ "ses_motoru": [
+  "gemini"
+ ],
+ "gorunum": "gece",
+ "resim": {
+  "planli": 0,
+  "uretilen": 0
+ },
+ "duzen": {
+  "gorsel": 0.0,
+  "harita": 0.0,
+  "infografik": 1.0
+ },
+ "ses_temposu": {
+  "once": 13.09,
+  "sonra": 14.13,
+  "hedef": 15.0
+ },
+ "_tempo_orani": 1.08,
+ "sure_sn": 47.33,
+ "klip": {
+  "adet": 0,
+  "ekran_sn": 0,
+  "oran": 0.0
+ },
+ "gorsel_atif": [],
+ "foto_sayisi": 0,
+ "yakin_sayisi": 0,
+ "yazi_cakismasi": 5,
+ "uydu_doku": {
+  "ad": "nasa_21600",
+  "genislik": 16384
+ },
+ "sinir_kaynaklari": [],
+ "kalite_hatalari": [],
+ "gecti": true,
+ "mp4": {
+  "yol": "/tmp/otonom_cikti/video/s-2026-12-11-gundem.mp4",
+  "boyut": 32612584
+ },
+ "bolumler": null,
+ "sure_toplam_sn": 480.4,
+ "maliyet": {
+  "usd": 0.0562,
+  "tl": 2.81
+ }
+}
