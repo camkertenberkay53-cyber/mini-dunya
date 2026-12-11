@@ -300,6 +300,14 @@
   "video": "s-2026-12-11-p1-rodos-kusatmasi-1522.mp4",
   "video_id": "8Y1xRkfuTG8"
  },
+ "s-2026-12-11-rodos-kusatmasi-1522": {
+  "bosa_tl": 6.49,
+  "deneme": 1,
+  "durum": "hata",
+  "guncelleme": "2026-12-11T16:40:29+00:00",
+  "kimlik": "s-2026-12-11-rodos-kusatmasi-1522",
+  "neden": "kurgu: failure; rapor var: Gemini ön ödemeli bakiyesi bitti (HTTP 402) — AI Studio'dan bakiye yüklenmeli"
+ },
  "s-2026-12-11-yavuz-sultan-selim": {
   "cesitlilik": {
    "aci": "miras",
