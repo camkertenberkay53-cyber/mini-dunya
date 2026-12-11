@@ -1,0 +1,95 @@
+{
+ "konu": "Rodos Kuşatması (1522)",
+ "format": "shorts",
+ "kimlik": "s-2026-12-11-p1-rodos-kusatmasi-1522",
+ "motor": "anlatim",
+ "notlar": [
+  "haritalar: ['ticaret', 'karsilastirma', 'rota', 'rota', 'rota', 'kusatma']",
+  "anlatım temposu 12.7 → 13.7 kr/sn (%8 hızlandırıldı)"
+ ],
+ "tarz": "harita",
+ "parca": 1,
+ "cesitlilik": {
+  "kanca": "karar",
+  "aci": "ekonomi",
+  "kapanis": "olmasaydi"
+ },
+ "dil": "tr",
+ "arama": [
+  "Rodos'un Fethi",
+  "I. Süleyman",
+  "Philippe Villiers de L'Isle-Adam"
+ ],
+ "kanca_benzerligi": {
+  "oran": 0.44,
+  "en_benzer": "Vali Umur Bey 1431'de sarp Balkan dağlarını tek bir defterle zapt etmeye karar verdi."
+ },
+ "dogrulama": [
+  "çıkarıldı: '1521'de Belgrad'ı alan Kanuni Sultan Süleyman, Akdeniz ticar' (Kartlarda 'tek bir stratejik karar verdi' veya 'ticaretini b)",
+  "düzeltildi: 'Sultan, Rodos alınmadan Suriye ve Mısır gelirlerin' → 'Sultan, Rodos'u almadan Suriye ve Mısır'ı idare et' (Kart C22'de Suriye ve Mısır'ın idaresinden bahsedilmekte olu)",
+  "çıkarıldı: 'Çünkü adadaki Hospitalier Şövalyeleri, Doğu Akdeniz deniz yo' (Kartlarda şövalyelerin 'Osmanlı tüccarlarına doğrudan tehdit)",
+  "düzeltildi: 'Donanmanın asıl bölümü 24 Haziran'da Villanova şat' → 'Donanmanın asıl bölümü 24 Haziran'da Villanova şat' (Kart C24'te 10.000 askerlik çıkarma yapıldığı yazılıdır anca)",
+  "1 sahne cümlesi kalmadığı için çıkarıldı"
+ ],
+ "tamamlanan_konumlar": 2,
+ "atilan_ogeler": [],
+ "kelime": 90,
+ "diyalog_cumle": 0,
+ "ses_modeli": "gemini-3.8-flash-tts",
+ "ses_motoru": [
+  "gemini"
+ ],
+ "resim": {
+  "planli": 0,
+  "uretilen": 0
+ },
+ "duzen": {
+  "gorsel": 0.0,
+  "harita": 1.0,
+  "infografik": 0.0
+ },
+ "ses_temposu": {
+  "once": 12.72,
+  "sonra": 13.71,
+  "hedef": 15.0
+ },
+ "_tempo_orani": 1.08,
+ "sure_sn": 52.13,
+ "klip": {
+  "adet": 0,
+  "ekran_sn": 0,
+  "oran": 0.0
+ },
+ "gorsel_atif": [],
+ "foto_sayisi": 0,
+ "yakin_sayisi": 0,
+ "sinir_kaynaklari": [
+  {
+   "devlet": "Osmanlı",
+   "kaynak": "Ottoman Empire",
+   "sinir_yili": 1500
+  },
+  {
+   "devlet": "Osmanlı",
+   "kaynak": "Ottoman Empire",
+   "sinir_yili": 1500
+  },
+  {
+   "devlet": "Osmanlı",
+   "kaynak": "Ottoman Empire",
+   "sinir_yili": 1500
+  }
+ ],
+ "kalite_hatalari": [],
+ "gecti": true,
+ "mp4": {
+  "yol": "/tmp/otonom_cikti/video/s-2026-12-11-p1-rodos-kusatmasi-1522.mp4",
+  "boyut": 35195186
+ },
+ "bolumler": null,
+ "sure_toplam_sn": 242.1,
+ "maliyet": {
+  "usd": 0.0593,
+  "tl": 2.96
+ }
+}
