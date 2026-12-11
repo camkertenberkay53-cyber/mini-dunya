@@ -1,0 +1,285 @@
+{
+ "baslik": "Yavuz Sultan Selim: 8 Yılda İmparatorluğu Nasıl İkiye Katladı?",
+ "aciklama": "1512-1520 yılları arasında hüküm süren Yavuz Sultan Selim'in doğu seferlerini, Çaldıran'dan Kahire'ye uzanan fetihlerini ve modern Orta Doğu sınırlarına etkisini inceliyoruz.",
+ "karakterler": [
+  {
+   "ad": "Yavuz Sultan Selim",
+   "tarif": "Middle-aged Ottoman sultan with a fierce gaze, short dark beard, imposing stature, wearing imperial red kaftan and an Ottoman turban"
+  }
+ ],
+ "sahneler": [
+  {
+   "tur": "kanca",
+   "vurgu_metni": "8 YILDA 2 KAT",
+   "gorsel_istemi": "Dramatic cinematic close-up of Sultan Selim I in war armor, sharp determined eyes, dramatic dark lighting, Ottoman army banners in the background",
+   "anlatim": [
+    {
+     "metin": "Sizce bir hükümdar sadece 8 yılda koca bir imparatorluğun sınırlarını nasıl ikiye katlayabilir?",
+     "kartlar": [
+      "C14",
+      "C25"
+     ]
+    }
+   ]
+  },
+  {
+   "tur": "gorsel",
+   "karakter": "Yavuz Sultan Selim",
+   "hareket": true,
+   "hareket_istemi": "Sultan Selim stands solemnly before his commanders as candle flames flicker in the war tent",
+   "gorsel_istemi": "Sultan Selim holding an imperial council inside an ornate military tent, warm candlelight reflecting on Ottoman armor, 16th century",
+   "etiket": "Edirne Divanı, 1514",
+   "anlatim": [
+    {
+     "metin": "1512'de tahta geçen Sultan Selim, doğudaki Şii Safevî tehlikesine karşı hızla harekete geçti.",
+     "kartlar": [
+      "C6"
+     ]
+    },
+    {
+     "metin": "1514 baharında ordusuyla İran seferine çıkarak bu kararını mektupla Şah İsmail'e bildirdi.",
+     "kartlar": [
+      "C7"
+     ]
+    }
+   ]
+  },
+  {
+   "tur": "harita",
+   "harita_turu": "savas",
+   "egim": true,
+   "yil": 1514,
+   "kamera": {
+    "merkez": [
+     44.0,
+     39.0
+    ],
+    "genislik_km": 1100
+   },
+   "devletler": [
+    {
+     "ad": "Osmanlı",
+     "rakip": false,
+     "yayilma_merkezi": "İstanbul"
+    },
+    {
+     "ad": "Safevi",
+     "rakip": true
+    }
+   ],
+   "savas": {
+    "yer": "Çaldıran",
+    "taraflar": [
+     "Osmanlı",
+     "Safevi"
+    ],
+    "kazanan": "Osmanlı",
+    "etiket": "Çaldıran 1514"
+   },
+   "anlatim": [
+    {
+     "metin": "Selim, oğlu Süleyman'ı 50 bin kişilik kuvvetle Anadolu'da güvenliği sağlaması için geride bıraktı.",
+     "kartlar": [
+      "C8"
+     ]
+    },
+    {
+     "metin": "1514 yılındaki Çaldıran Muharebesi'nde Şah İsmail'in ordusunu kesin bir yenilgiye uğrattı.",
+     "kartlar": [
+      "C17"
+     ]
+    }
+   ]
+  },
+  {
+   "tur": "harita",
+   "harita_turu": "rota",
+   "yil": 1516,
+   "kamera": {
+    "merkez": [
+     37.0,
+     36.5
+    ],
+    "genislik_km": 1400
+   },
+   "devletler": [
+    {
+     "ad": "Osmanlı",
+     "rakip": false,
+     "yayilma_merkezi": "İstanbul"
+    },
+    {
+     "ad": "Memlük",
+     "rakip": true
+    }
+   ],
+   "rotalar": [
+    {
+     "yol": [
+      "İstanbul",
+      "Halep"
+     ],
+     "ikon": "ordu",
+     "tur": "ok",
+     "etiket": "Mısır Seferi"
+    }
+   ],
+   "isaretler": [
+    {
+     "ikon": "savas",
+     "yer": "Mercidabık",
+     "etiket": "24 Ağustos 1516"
+    }
+   ],
+   "anlatim": [
+    {
+     "metin": "Ardından güneye yönelen Osmanlı ordusu, 1516 yılında Memlük Devleti üzerine yürüdü.",
+     "kartlar": [
+      "C18",
+      "C19"
+     ]
+    },
+    {
+     "metin": "24 Ağustos 1516 tarihindeki Mercidabık Muharebesi ile Suriye ve Levant kapıları tamamen açıldı.",
+     "kartlar": [
+      "C14",
+      "C18"
+     ]
+    }
+   ]
+  },
+  {
+   "tur": "gorsel",
+   "karakter": "Yavuz Sultan Selim",
+   "hareket": true,
+   "hareket_istemi": "Sultan Selim looks out across the vast desert dunes under the harsh blazing sun",
+   "gorsel_istemi": "Ottoman army marching through the Sinai desert under extreme heat, Sultan Selim on horseback leading the troops, cinematic lens flare",
+   "etiket": "Sina Çölü, 1517",
+   "anlatim": [
+    {
+     "metin": "Zorlu çöl şartlarını aşan padişah, 22 Ocak 1517'de Ridaniye'de Memlükleri bir kez daha yendi.",
+     "kartlar": [
+      "C18"
+     ]
+    }
+   ]
+  },
+  {
+   "tur": "harita",
+   "harita_turu": "kusatma",
+   "egim": true,
+   "yil": 1517,
+   "kamera": {
+    "merkez": [
+     31.2,
+     30.0
+    ],
+    "genislik_km": 800
+   },
+   "devletler": [
+    {
+     "ad": "Osmanlı",
+     "rakip": false
+    },
+    {
+     "ad": "Memlük",
+     "rakip": true
+    }
+   ],
+   "kusatma": {
+    "yer": "Kahire",
+    "kusatan": "Osmanlı",
+    "sonuc": "dustu",
+    "etiket": "Kahire, 1517"
+   },
+   "madalyonlar": [
+    {
+     "yer": "Kahire",
+     "gorsel_istemi": "Historic 16th century Citadel of Cairo under dramatic morning light",
+     "etiket": "Mısır'ın Fethi"
+    }
+   ],
+   "anlatim": [
+    {
+     "metin": "Kahire'nin düşüşüyle birlikte Mısır, Levant ve Hicaz bölgeleri tamamen Osmanlı idaresine girdi.",
+     "kartlar": [
+      "C14",
+      "C18"
+     ]
+    }
+   ]
+  },
+  {
+   "tur": "harita",
+   "harita_turu": "buyume",
+   "yil": 1520,
+   "kamera": {
+    "merkez": [
+     35.0,
+     33.0
+    ],
+    "genislik_km": 3600
+   },
+   "buyume": {
+    "devlet": "Osmanlı",
+    "yillar": [
+     1512,
+     1520
+    ]
+   },
+   "anlatim": [
+    {
+     "metin": "1512 ile 1520 arasındaki bu kısa saltanat, Orta Doğu'nun asırlar sürecek sınırlarını doğrudan belirledi.",
+     "kartlar": [
+      "C25",
+      "C28"
+     ]
+    },
+    {
+     "metin": "Padişah, 22 Eylül 1520 tarihinde vefat ettiğinde geride devasa bir imparatorluk bıraktı.",
+     "kartlar": [
+      "C23"
+     ]
+    }
+   ]
+  },
+  {
+   "tur": "dunya",
+   "kamera": {
+    "merkez": [
+     35.0,
+     32.0
+    ],
+    "genislik_km": 3000
+   },
+   "ulkeler": [
+    {
+     "iso": "TR"
+    },
+    {
+     "iso": "EG"
+    },
+    {
+     "iso": "SY"
+    }
+   ],
+   "damga": {
+    "yazi": "KALICI MİRAS",
+    "cumle": 0
+   },
+   "anlatim": [
+    {
+     "metin": "Bugün Türkiye, Suriye ve Mısır arasındaki tarihî ve kültürel bağlar işte bu 8 yılın eseridir.",
+     "kartlar": [
+      "C14"
+     ]
+    },
+    {
+     "metin": "Peki sizce Selim'in bu sert ve hızlı doğu siyaseti haklı bir zorunluluk muydu?",
+     "kartlar": []
+    }
+   ]
+  }
+ ],
+ "_dikey": true
+}

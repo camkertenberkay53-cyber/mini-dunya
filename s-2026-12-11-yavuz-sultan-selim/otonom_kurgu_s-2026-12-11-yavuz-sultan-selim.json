@@ -1,0 +1,105 @@
+{
+ "konu": "Yavuz Sultan Selim",
+ "format": "shorts",
+ "kimlik": "s-2026-12-11-yavuz-sultan-selim",
+ "motor": "anlatim",
+ "notlar": [
+  "haritalar: ['savas', 'rota', 'kusatma', 'buyume']",
+  "anlatım temposu 13.1 → 14.1 kr/sn (%8 hızlandırıldı)"
+ ],
+ "tarz": "karma",
+ "cesitlilik": {
+  "kanca": "soru",
+  "aci": "miras",
+  "kapanis": "haklı"
+ },
+ "dil": "tr",
+ "kanca_benzerligi": {
+  "oran": 0.48,
+  "en_benzer": "Koca bir imparatorluğun kaderini tek bir günde kaybetmek nasıl bir histir?"
+ },
+ "dogrulama": [],
+ "tamamlanan_konumlar": 0,
+ "atilan_ogeler": [],
+ "kelime": 166,
+ "diyalog_cumle": 0,
+ "ses_modeli": "gemini-3.8-flash-tts",
+ "ses_motoru": [
+  "gemini"
+ ],
+ "resim": {
+  "planli": 3,
+  "uretilen": 3
+ },
+ "duzen": {
+  "gorsel": 0.31,
+  "harita": 0.52,
+  "infografik": 0.17
+ },
+ "ses_temposu": {
+  "once": 13.11,
+  "sonra": 14.14,
+  "hedef": 15.0
+ },
+ "_tempo_orani": 1.08,
+ "sure_sn": 87.2,
+ "klip": {
+  "adet": 2,
+  "ekran_sn": 23.8,
+  "oran": 0.22
+ },
+ "gorsel_atif": [],
+ "foto_sayisi": 0,
+ "yakin_sayisi": 0,
+ "sinir_kaynaklari": [
+  {
+   "devlet": "Osmanlı",
+   "kaynak": "Ottoman Empire",
+   "sinir_yili": 1500
+  },
+  {
+   "devlet": "Safevi",
+   "kaynak": "Safavid Empire",
+   "sinir_yili": 1530
+  },
+  {
+   "devlet": "Osmanlı",
+   "kaynak": "Ottoman Empire",
+   "sinir_yili": 1500
+  },
+  {
+   "devlet": "Memlük",
+   "kaynak": "Mamluke Sultanate",
+   "sinir_yili": 1500
+  },
+  {
+   "devlet": "Osmanlı",
+   "kaynak": "Ottoman Empire",
+   "sinir_yili": 1500
+  },
+  {
+   "devlet": "Memlük",
+   "kaynak": "Mamluke Sultanate",
+   "sinir_yili": 1500
+  },
+  {
+   "buyume": "Osmanlı",
+   "sinir_yillari": [
+    1500,
+    1500
+   ]
+  }
+ ],
+ "kalite_hatalari": [],
+ "gecti": true,
+ "mp4": {
+  "yol": "/tmp/otonom_cikti/video/s-2026-12-11-yavuz-sultan-selim.mp4",
+  "boyut": 64117707
+ },
+ "bolumler": null,
+ "sure_toplam_sn": 739.7,
+ "maliyet": {
+  "usd": 0.5157,
+  "tl": 25.79
+ }
+}
