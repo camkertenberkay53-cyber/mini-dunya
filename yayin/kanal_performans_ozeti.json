@@ -1,94 +1,200 @@
 {
  "durum": "tamam",
- "tarih": "2026-12-07",
+ "tarih": "2026-12-11",
  "gun": 28,
  "videolar": [
   {
-   "video_id": "-MUBXiXUfxw",
-   "konu": null,
-   "mod": null,
-   "kanca": "Bir insan tahta kanatlarla koca İstanbul Boğazı'nı gerçekten uçarak geçebilir mi?",
-   "izlenme": 1172,
-   "begeni": 28,
-   "ort_izlenme_yuzde": 101.61
-  },
-  {
-   "video_id": "HRfivq2PDGU",
-   "konu": null,
-   "mod": null,
-   "kanca": "İmparatorluğun bütçesini ayakta tutan Mısır hazinesinin nasıl elden çıktığını biliyor musunuz?",
-   "izlenme": 945,
-   "begeni": 16,
-   "ort_izlenme_yuzde": 75.47
-  },
-  {
-   "video_id": "WKo6Kh9nV4o",
-   "konu": null,
-   "mod": null,
-   "kanca": "Koca bir krallık tek bir günde haritadan silinebilir mi?",
-   "izlenme": 1150,
-   "begeni": 9,
-   "ort_izlenme_yuzde": null
+   "video_id": "Bt-JI_eSm9o",
+   "konu": "Devşirme sistemi",
+   "mod": "shorts",
+   "tema": "kurumlar",
+   "kanca": "Sistemden ilk olarak 1438'deki yazılı kayıtlarda bahsedilmiştir, ancak muhtemelen daha önce başlamıştır.",
+   "izlenme": 1165,
+   "begeni": 11,
+   "ort_izlenme_yuzde": 114.32
   },
   {
    "video_id": "_H_l-UL6wfY",
-   "konu": null,
-   "mod": null,
+   "konu": "piri-reis-haritasi",
+   "mod": "shorts",
+   "tema": "ilginc",
    "kanca": "1513 yılında çizilen bu deri parçası dünyayı nasıl bu kadar doğru gösterebildi?",
-   "izlenme": 912,
+   "izlenme": 1176,
+   "begeni": 23,
+   "ort_izlenme_yuzde": 103.38000000000001
+  },
+  {
+   "video_id": "NLmXU0A8Pq4",
+   "konu": "kades-muharebesi",
+   "mod": "shorts",
+   "tema": "savaslar",
+   "kanca": "Tarihin en büyük savaş arabası çarpışmasında bir firavun nasıl tuzağa düşürüldü?",
+   "izlenme": 1297,
+   "begeni": 18,
+   "ort_izlenme_yuzde": 97.11
+  },
+  {
+   "video_id": "-JNgIDiLF0M",
+   "konu": "fatih-sultan-mehmet",
+   "mod": "shorts",
+   "tema": "hukumdarlar",
+   "kanca": "19 yaşındaki genç bir sultanın tüm dünyayı karşısına alması büyük bir delilik miydi?",
+   "izlenme": 1055,
+   "begeni": 15,
+   "ort_izlenme_yuzde": 93.53
+  },
+  {
+   "video_id": "-MUBXiXUfxw",
+   "konu": "hezarfen-ahmed-celebi",
+   "mod": "shorts",
+   "tema": "ilginc",
+   "kanca": "Bir insan tahta kanatlarla koca İstanbul Boğazı'nı gerçekten uçarak geçebilir mi?",
+   "izlenme": 1176,
+   "begeni": 29,
+   "ort_izlenme_yuzde": 89.75
+  },
+  {
+   "video_id": "R-HkOUXHOqY",
+   "konu": "talas-muharebesi",
+   "mod": "shorts",
+   "tema": "savaslar",
+   "kanca": "751 yılında dünyanın iki devi, Orta Asya'nın hâkimiyeti için karşı karşıya geldi.",
+   "izlenme": 1238,
+   "begeni": 11,
+   "ort_izlenme_yuzde": 89.26
+  },
+  {
+   "video_id": "HRfivq2PDGU",
+   "konu": "osmanli-misir-hazinesi",
+   "mod": "shorts",
+   "tema": "kurumlar",
+   "kanca": "İmparatorluğun bütçesini ayakta tutan Mısır hazinesinin nasıl elden çıktığını biliyor musunuz?",
+   "izlenme": 952,
+   "begeni": 17,
+   "ort_izlenme_yuzde": 85.89
+  },
+  {
+   "video_id": "WKo6Kh9nV4o",
+   "konu": "mohac-meydan-muharebesi",
+   "mod": "shorts",
+   "tema": "savaslar",
+   "kanca": "Koca bir krallık tek bir günde haritadan silinebilir mi?",
+   "izlenme": 1211,
+   "begeni": 9,
+   "ort_izlenme_yuzde": 81.35
+  },
+  {
+   "video_id": "kjCQyCtGdFs",
+   "konu": "Kanuni Sultan Süleyman",
+   "mod": "shorts",
+   "tema": "hukumdarlar",
+   "kanca": "Dünyanın en güçlü ordusu, devasa coğrafyaların çetin doğasına boyun eğebilir miydi?",
+   "izlenme": 1366,
+   "begeni": 9,
+   "ort_izlenme_yuzde": 49.95
+  },
+  {
+   "video_id": "iNVKpnvRkis",
+   "konu": "Osmanlı Devleti'nin kuruluşu",
+   "mod": "uzun",
+   "tema": "osmanli",
+   "kanca": "1299'da III. Alaeddin Keykubad'ın kaçmak zorunda kalması ile Anadolu Selçuklu Devleti yöneticisiz kaldı.",
+   "izlenme": 20,
+   "begeni": 0,
+   "ort_izlenme_yuzde": 17.01
+  },
+  {
+   "video_id": "h9FuI343OZw",
+   "konu": "Yeniçeri Ocağı",
+   "mod": "shorts",
+   "tema": "kurumlar",
+   "kanca": "400 yıllık yenilmez bir ordu, kendi devleti tarafından tek bir günde nasıl yok edildi?",
+   "izlenme": 1369,
    "begeni": 17,
    "ort_izlenme_yuzde": null
   },
   {
-   "video_id": "R-HkOUXHOqY",
-   "konu": null,
-   "mod": null,
-   "kanca": "751 yılında dünyanın iki devi, Orta Asya'nın hâkimiyeti için karşı karşıya geldi.",
-   "izlenme": 799,
-   "begeni": 9,
+   "video_id": "HV8kr6bdnlM",
+   "konu": "Çatalhöyük",
+   "mod": "shorts",
+   "tema": "antik_dunya",
+   "kanca": "Kullanım süresi 80 yıl gibi görünen kerpiç evler, 9000 yıllık bir şehir haritasını bugüne nasıl taşıdı?",
+   "izlenme": 1166,
+   "begeni": 22,
    "ort_izlenme_yuzde": null
   },
   {
-   "video_id": "NLmXU0A8Pq4",
-   "konu": null,
-   "mod": null,
-   "kanca": "Tarihin en büyük savaş arabası çarpışmasında bir firavun nasıl tuzağa düşürüldü?",
-   "izlenme": 631,
-   "begeni": 14,
+   "video_id": "fdQ_3UknT4c",
+   "konu": "Tımar sistemi",
+   "mod": "shorts",
+   "tema": "kurumlar",
+   "kanca": "Vali Umur Bey 1431'de sarp Balkan dağlarını tek bir defterle zapt etmeye karar verdi.",
+   "izlenme": 1153,
+   "begeni": 18,
    "ort_izlenme_yuzde": null
   },
   {
-   "video_id": "kjCQyCtGdFs",
-   "konu": null,
-   "mod": null,
-   "kanca": "Dünyanın en güçlü ordusu, devasa coğrafyaların çetin doğasına boyun eğebilir miydi?",
-   "izlenme": 3,
+   "video_id": "9crWAH2XfDw",
+   "konu": "Göbekli Tepe",
+   "mod": "shorts",
+   "tema": "antik_dunya",
+   "kanca": "İnsanlık, devasa yapıları inşa etmek için yüzlerce kişiyi nasıl bir araya getirdi?",
+   "izlenme": 553,
+   "begeni": 8,
+   "ort_izlenme_yuzde": null
+  },
+  {
+   "video_id": "k59XBgSEP4Q",
+   "konu": "Malazgirt Meydan Muharebesi",
+   "mod": "uzun",
+   "tema": "turk_dunya",
+   "kanca": "Koca bir imparatorluğun kaderini tek bir günde kaybetmek nasıl bir histir?",
+   "izlenme": 1,
    "begeni": 0,
    "ort_izlenme_yuzde": null
   },
   {
-   "video_id": "-JNgIDiLF0M",
-   "konu": null,
-   "mod": null,
-   "kanca": "19 yaşındaki genç bir sultanın tüm dünyayı karşısına alması büyük bir delilik miydi?",
-   "izlenme": 2,
-   "begeni": 0,
-   "ort_izlenme_yuzde": null
-  },
-  {
-   "video_id": "UPsaK8TQLBY",
-   "konu": null,
-   "mod": null,
-   "kanca": "Sadece 500 hanelik küçük bir boy, Avrasya bozkırlarının kaderini nasıl baştan yazdı?",
-   "izlenme": 2,
+   "video_id": "xgcaEzxczdY",
+   "konu": "Edirne'nin fethi",
+   "mod": "shorts",
+   "tema": "fetihler",
+   "kanca": "Konstantinopolis yönetimi, Şehzade Halil'i korsanlardan kurtarmak için iki yıl boyunca Osmanlıyla barış içinde kaldı.",
+   "izlenme": 0,
    "begeni": 0,
    "ort_izlenme_yuzde": null
   }
  ],
+ "temalar": {
+  "kurumlar": {
+   "adet": 4,
+   "ort_izlenme": 1159.8,
+   "ort_izlenme_yuzde": 100.1
+  },
+  "ilginc": {
+   "adet": 2,
+   "ort_izlenme": 1176.0,
+   "ort_izlenme_yuzde": 96.6
+  },
+  "savaslar": {
+   "adet": 3,
+   "ort_izlenme": 1248.7,
+   "ort_izlenme_yuzde": 89.2
+  },
+  "hukumdarlar": {
+   "adet": 2,
+   "ort_izlenme": 1210.5,
+   "ort_izlenme_yuzde": 71.7
+  },
+  "antik_dunya": {
+   "adet": 2,
+   "ort_izlenme": 859.5,
+   "ort_izlenme_yuzde": null
+  }
+ },
  "en_iyi_kancalar": [
-  "Bir insan tahta kanatlarla koca İstanbul Boğazı'nı gerçekten uçarak geçebilir mi?",
-  "İmparatorluğun bütçesini ayakta tutan Mısır hazinesinin nasıl elden çıktığını biliyor musunuz?",
-  "Koca bir krallık tek bir günde haritadan silinebilir mi?"
+  "Sistemden ilk olarak 1438'deki yazılı kayıtlarda bahsedilmiştir, ancak muhtemelen daha önce başlamıştır.",
+  "1513 yılında çizilen bu deri parçası dünyayı nasıl bu kadar doğru gösterebildi?",
+  "Tarihin en büyük savaş arabası çarpışmasında bir firavun nasıl tuzağa düşürüldü?"
  ],
- "ort_izlenme_yuzde": 19.7
+ "ort_izlenme_yuzde": 51.3
 }
