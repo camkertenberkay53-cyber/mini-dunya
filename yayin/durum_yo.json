@@ -313,6 +313,34 @@
   "kimlik": "s-2026-12-11-fatih-istanbul-u-20-yil-once-fethetseydi-ne-olur",
   "neden": "kurgu: failure; rapor var: Gemini ön ödemeli bakiyesi bitti (HTTP 402) — AI Studio'dan bakiye yüklenmeli"
  },
+ "s-2026-12-11-gundem": {
+  "cesitlilik": {
+   "aci": "hata",
+   "kanca": "sayi",
+   "kapanis": "sen"
+  },
+  "durum": "yuklendi",
+  "gercek_konu": "Dünyanın En Şaşırtıcı Mikroklimaya Sahip 5 Yeri",
+  "gizlilik": "private",
+  "guncelleme": "2026-12-11T08:31:01+00:00",
+  "gundem": {
+   "gundem": "hava durumu antalya",
+   "konu": "Dünyanın En Şaşırtıcı Mikroklimaya Sahip 5 Yeri",
+   "neden": "Antalya'da sıcak iklim beklenirken yaşanan sıra dışı don olayından yola çıkarak harita üzerinde aynı anda zıt iklimlerin yaşandığı ilginç coğrafyaları anlatmak."
+  },
+  "kanca": "Evet, kıyıda mont giyerken içeride kavruluyoruz!",
+  "kimlik": "s-2026-12-11-gundem",
+  "maliyet": {
+   "tl": 2.81,
+   "usd": 0.0562
+  },
+  "publishAt": "2026-12-11T09:30:00Z",
+  "sure_sn": 47.33,
+  "tarz": "dunya",
+  "url": "https://youtu.be/_w9c4ySLKu0",
+  "video": "s-2026-12-11-gundem.mp4",
+  "video_id": "_w9c4ySLKu0"
+ },
  "u-2026-12-08-araba-nasil-icat-edildi-ve-dunyaya-nasil-yayildi": {
   "cesitlilik": {
    "aci": "ekonomi",
