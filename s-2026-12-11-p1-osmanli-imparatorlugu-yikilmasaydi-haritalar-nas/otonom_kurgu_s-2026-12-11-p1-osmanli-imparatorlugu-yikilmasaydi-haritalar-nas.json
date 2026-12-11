@@ -1,0 +1,110 @@
+{
+ "konu": "Osmanlı İmparatorluğu yıkılmasaydı haritalar nasıl olurdu",
+ "format": "shorts",
+ "kimlik": "s-2026-12-11-p1-osmanli-imparatorlugu-yikilmasaydi-haritalar-nas",
+ "motor": "anlatim",
+ "notlar": [
+  "haritalar: ['rota', 'savas']",
+  "sahne 3: konuşan 'TR' sahnede top değil — anlatıcıya verildi",
+  "anlatım temposu 13.4 → 14.5 kr/sn (%8 hızlandırıldı)"
+ ],
+ "tarz": "dunya",
+ "parca": 1,
+ "cesitlilik": {
+  "kanca": "paradoks",
+  "aci": "zincir",
+  "kapanis": "haklı"
+ },
+ "dil": "tr",
+ "arama": [
+  "Osmanlı İmparatorluğu'nun parçalanması",
+  "Sevr Antlaşması",
+  "Sykes-Picot Anlaşması"
+ ],
+ "kanca_benzerligi": {
+  "oran": 0.4,
+  "en_benzer": "Bu fikir 1889'daki Birinci Pan-Amerikan Konferansı'nda tartışıldı."
+ },
+ "dogrulama": [
+  "düzeltildi: 'Bu antlaşma Türkiye topraklarını İtilaf Devletleri' → 'Bu antlaşma günümüz Türkiye topraklarının büyük bi' (C9 kartına göre Sevr Antlaşması günümüz Türkiye topraklarını)"
+ ],
+ "tamamlanan_konumlar": 0,
+ "atilan_ogeler": [],
+ "kelime": 163,
+ "diyalog_cumle": 1,
+ "ses_modeli": "gemini-3.8-flash-tts",
+ "ses_motoru": [
+  "gemini"
+ ],
+ "gorunum": "gece",
+ "resim": {
+  "planli": 0,
+  "uretilen": 0
+ },
+ "duzen": {
+  "gorsel": 0.0,
+  "harita": 0.25,
+  "infografik": 0.75
+ },
+ "ses_temposu": {
+  "once": 13.41,
+  "sonra": 14.46,
+  "hedef": 15.0
+ },
+ "_tempo_orani": 1.08,
+ "sure_sn": 89.09,
+ "klip": {
+  "adet": 0,
+  "ekran_sn": 0,
+  "oran": 0.0
+ },
+ "gorsel_atif": [
+  "Manufacture nationale de Sèvres, vue 003.jpg — Coyau, CC BY-SA 3.0 (Wikimedia Commons)"
+ ],
+ "foto_sayisi": 1,
+ "yakin_sayisi": 0,
+ "yazi_cakismasi": 0,
+ "uydu_doku": {
+  "ad": "nasa_21600",
+  "genislik": 16384
+ },
+ "sinir_kaynaklari": [
+  {
+   "devlet": "Osmanlı",
+   "kaynak": "Ottoman Empire",
+   "sinir_yili": 1914
+  },
+  {
+   "devlet": "İngiltere",
+   "kaynak": "United Kingdom of Great Britain and Ireland",
+   "sinir_yili": 1914
+  },
+  {
+   "devlet": "Fransa",
+   "kaynak": "France",
+   "sinir_yili": 1914
+  },
+  {
+   "devlet": "Osmanlı",
+   "kaynak": "Ottoman Empire",
+   "sinir_yili": 1914
+  },
+  {
+   "devlet": "Yunanistan",
+   "kaynak": "Greece",
+   "sinir_yili": 1914
+  }
+ ],
+ "kalite_hatalari": [],
+ "gecti": true,
+ "mp4": {
+  "yol": "/tmp/otonom_cikti/video/s-2026-12-11-p1-osmanli-imparatorlugu-yikilmasaydi-haritalar-nas.mp4",
+  "boyut": 69892893
+ },
+ "bolumler": null,
+ "sure_toplam_sn": 1017.3,
+ "maliyet": {
+  "usd": 0.0773,
+  "tl": 3.86
+ }
+}

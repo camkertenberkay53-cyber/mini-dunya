@@ -1,0 +1,424 @@
+{
+ "baslik": "Osmanlı Yıkılmasaydı Harita Nasıl Olurdu? 🌍 (1. Bölüm)",
+ "aciklama": "600 yıllık dev bir imparatorluk nasıl masa başında parçalandı? İstanbul'un işgalinden Sevr'e uzanan domino taşları ve Anadolu'nun direnişi! Merak edilen alternatif senaryonun 1. bölümü.",
+ "sahneler": [
+  {
+   "tur": "dunya",
+   "etiket": "GİZLİ PLANLAR | 1915",
+   "baslik": "DEV İMPARATORLUK NASIL BÖLÜNDÜ?",
+   "kamera": {
+    "merkez": [
+     35.0,
+     39.0
+    ],
+    "genislik_km": 4200
+   },
+   "ulkeler": [
+    {
+     "iso": "TR",
+     "renk": "#8B0000"
+    }
+   ],
+   "toplar": [
+    {
+     "iso": "TR",
+     "konum": [
+      32.8,
+      39.9
+     ],
+     "ifade": "kararli",
+     "sapka": "asker"
+    },
+    {
+     "iso": "GB",
+     "konum": [
+      28.0,
+      42.0
+     ],
+     "ifade": "kizgin",
+     "sapka": "yok"
+    }
+   ],
+   "anlatim": [
+    {
+     "metin": "Koskoca bir cihan imparatorluğu nasıl oldu da masa başında lime lime paylaşıldı?",
+     "kartlar": [
+      "C1",
+      "C18"
+     ]
+    },
+    {
+     "metin": "Bizim toprakları gizlice bölüşmüşler!",
+     "konusan": "TR",
+     "kartlar": [
+      "C18"
+     ]
+    }
+   ]
+  },
+  {
+   "tur": "harita",
+   "harita_turu": "rota",
+   "yil": 1915,
+   "kamera": {
+    "merkez": [
+     25.0,
+     42.0
+    ],
+    "genislik_km": 3500
+   },
+   "devletler": [
+    {
+     "ad": "Osmanlı",
+     "rakip": false,
+     "yayilma_merkezi": "İstanbul"
+    },
+    {
+     "ad": "İngiltere",
+     "rakip": true
+    },
+    {
+     "ad": "Fransa",
+     "rakip": true
+    }
+   ],
+   "rotalar": [
+    {
+     "yol": [
+      "Londra",
+      "Paris",
+      "İstanbul"
+     ],
+     "ikon": "gemi",
+     "etiket": "İtilaf Baskısı",
+     "tur": "ok"
+    }
+   ],
+   "anlatim": [
+    {
+     "metin": "1. GİZLİ PAZARLIK: İngiltere, Fransa ve İtalya daha 1915'te Osmanlı'yı parçalama planları yaptı.",
+     "kartlar": [
+      "C18"
+     ]
+    },
+    {
+     "metin": "Bu gizli anlaşmalar Ortadoğu'yu ateşe atacak domino taşlarını başlattı.",
+     "kartlar": [
+      "C18",
+      "C19"
+     ]
+    }
+   ]
+  },
+  {
+   "tur": "dunya",
+   "etiket": "İŞGAL | KASIM 1918",
+   "gorunum": "eski",
+   "kamera": {
+    "merkez": [
+     28.9,
+     41.0
+    ],
+    "genislik_km": 1200
+   },
+   "ulkeler": [
+    {
+     "iso": "TR",
+     "renk": "#444444"
+    }
+   ],
+   "ordular": [
+    {
+     "iso": "GB",
+     "konum": [
+      26.0,
+      40.0
+     ],
+     "hedef": [
+      28.9,
+      41.0
+     ],
+     "sayi": 8
+    }
+   ],
+   "efekt": {
+    "tur": "yangin",
+    "ulkeler": [
+     "TR"
+    ],
+    "cumle": 0
+   },
+   "anlatim": [
+    {
+     "metin": "2. BAŞKENTİN DÜŞÜŞÜ: Kasım 1918'de İngiliz, Fransız ve İtalyan orduları İstanbul'u resmen işgal etti.",
+     "kartlar": [
+      "C1",
+      "C20"
+     ]
+    },
+    {
+     "metin": "Payitaht kuşatıldı ama Türk milleti teslim olmadı!",
+     "konusan": "TR",
+     "kartlar": [
+      "C1",
+      "C20"
+     ]
+    }
+   ]
+  },
+  {
+   "tur": "dunya",
+   "etiket": "AKDENİZ | OCAK 1919",
+   "gorunum": "eski",
+   "kamera": {
+    "merkez": [
+     35.5,
+     37.0
+    ],
+    "genislik_km": 1500
+   },
+   "ulkeler": [
+    {
+     "iso": "FR"
+    }
+   ],
+   "rozetler": [
+    {
+     "ikon": "tank",
+     "deger": "1919",
+     "konum": [
+      34.6,
+      36.8
+     ],
+     "renk": "#002395"
+    }
+   ],
+   "ordular": [
+    {
+     "iso": "FR",
+     "konum": [
+      34.0,
+      35.0
+     ],
+     "hedef": [
+      35.3,
+      37.0
+     ],
+     "sayi": 6
+    }
+   ],
+   "anlatim": [
+    {
+     "metin": "Ocak 1919'da Fransız birlikleri Mersin, Osmaniye ve Adana'ya asker çıkarıp bölgeyi tuttu.",
+     "kartlar": [
+      "C8"
+     ]
+    },
+    {
+     "metin": "Anadolu içlerine doğru yeni bir işgal dalgası hızla yayıldı.",
+     "kartlar": [
+      "C8",
+      "C9"
+     ]
+    }
+   ]
+  },
+  {
+   "tur": "harita",
+   "harita_turu": "savas",
+   "yil": 1919,
+   "kamera": {
+    "merkez": [
+     27.1,
+     38.4
+    ],
+    "genislik_km": 1000
+   },
+   "devletler": [
+    {
+     "ad": "Osmanlı",
+     "rakip": false,
+     "yayilma_merkezi": "Ankara"
+    },
+    {
+     "ad": "Yunanistan",
+     "rakip": true
+    }
+   ],
+   "savas": {
+    "yer": "İzmir",
+    "taraflar": [
+     "Osmanlı",
+     "Yunanistan"
+    ],
+    "kazanan": "Yunanistan",
+    "etiket": "İzmir Çıkarması 1919"
+   },
+   "anlatim": [
+    {
+     "metin": "Paris Konferansı'nın onayıyla Yunan kuvvetleri 1919'da İzmir'e asker çıkardı.",
+     "kartlar": [
+      "C10"
+     ]
+    },
+    {
+     "metin": "Bu hamle Türk direnişini alevlendiren en büyük kıvılcım oldu.",
+     "kartlar": [
+      "C10",
+      "C12"
+     ]
+    }
+   ]
+  },
+  {
+   "tur": "dunya",
+   "etiket": "SEVR | AĞUSTOS 1920",
+   "kamera": {
+    "merkez": [
+     2.2,
+     48.8
+    ],
+    "genislik_km": 1600
+   },
+   "ulkeler": [
+    {
+     "iso": "FR"
+    }
+   ],
+   "foto": [
+    {
+     "ara": "Manufacture nationale de Sevres porcelain factory",
+     "konum": [
+      2.2,
+      48.8
+     ],
+     "alt": "Sevr Fabrikası",
+     "cumle": 0
+    }
+   ],
+   "buyuk_yazi": {
+    "yazi": "10 AĞUSTOS 1920",
+    "ust": "SEVR ANTLAŞMASI",
+    "cumle": 0
+   },
+   "anlatim": [
+    {
+     "metin": "10 Ağustos 1920'de Fransa'daki bir porselen fabrikasında Sevr Antlaşması imzalandı.",
+     "kartlar": [
+      "C9",
+      "C13"
+     ]
+    },
+    {
+     "metin": "Bu antlaşma günümüz Türkiye topraklarının büyük bir kısmını İtilaf Devletleri arasında paylaştırıyordu.",
+     "kartlar": [
+      "C9",
+      "C14"
+     ]
+    }
+   ]
+  },
+  {
+   "tur": "dunya",
+   "etiket": "ORTADOĞU | 1920",
+   "kamera": {
+    "merkez": [
+     38.0,
+     33.0
+    ],
+    "genislik_km": 3000
+   },
+   "ulkeler": [
+    {
+     "iso": "SY"
+    },
+    {
+     "iso": "IL"
+    }
+   ],
+   "noktalar": [
+    {
+     "konum": [
+      35.2,
+      31.7
+     ],
+     "etiket": "Filistin",
+     "deger": "İngiliz Mandası",
+     "ikon": "ev",
+     "renk": "#ff9900"
+    }
+   ],
+   "damga": {
+    "yazi": "HARİTALAR ÇİZİLDİ",
+    "cumle": 1
+   },
+   "anlatim": [
+    {
+     "metin": "San Remo'da Filistin İngiltere'ye bırakıldı, Fransızlar Suriye Kralı Faysal'ı Şam'dan kovdu.",
+     "kartlar": [
+      "C2",
+      "C17"
+     ]
+    },
+    {
+     "metin": "Osmanlı çökerken asırlık topraklar cetvelle çizilen sınırlarla paramparça edildi.",
+     "kartlar": [
+      "C1",
+      "C9"
+     ]
+    }
+   ]
+  },
+  {
+   "tur": "dunya",
+   "etiket": "BÜYÜK SORU | ANKARA",
+   "kamera": {
+    "merkez": [
+     32.8,
+     39.9
+    ],
+    "genislik_km": 2400
+   },
+   "ulkeler": [
+    {
+     "iso": "TR"
+    }
+   ],
+   "toplar": [
+    {
+     "iso": "TR",
+     "konum": [
+      32.8,
+      39.9
+     ],
+     "ifade": "kararli",
+     "sapka": "asker"
+    }
+   ],
+   "bilgi_karti": {
+    "ust": "DÖNÜM NOKTASI",
+    "baslik": "YA YIKILMASAYDI?",
+    "alt": "2. Bölüm Yarın Yayında!",
+    "deger": "1923",
+    "ikon": "tank",
+    "cumle": 1
+   },
+   "anlatim": [
+    {
+     "metin": "Peki ya Osmanlı bu ölümcül çemberi kırıp yıkılmasaydı dünya haritası nasıl görünürdü?",
+     "kartlar": [
+      "C12",
+      "C14"
+     ]
+    },
+    {
+     "metin": "Tüm dengeleri değiştirecek nefes kesici senaryo ve yanıtlar 2. bölümde, yarın!",
+     "kartlar": [
+      "C12"
+     ]
+    }
+   ]
+  }
+ ],
+ "_dikey": true
+}
