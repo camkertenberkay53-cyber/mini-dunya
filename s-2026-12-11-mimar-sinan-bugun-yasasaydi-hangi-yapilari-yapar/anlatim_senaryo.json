@@ -1,0 +1,282 @@
+{
+ "baslik": "Mimar Sinan Bugün Yaşasaydı Ne İnşa Ederdi? 🏗️📐",
+ "aciklama": "Osmanlı'nın başmimarı Koca Sinan günümüz teknolojisiyle karşılaşsaydı nasıl devasa eserler tasarlardı? Askerî mühendislikten su kemerlerine ve gökdelenlere uzanan domino etkisini inceliyoruz.",
+ "sahneler": [
+  {
+   "tur": "dunya",
+   "etiket": "YA OLSAYDI | MİMAR SİNAN",
+   "baslik": "SİNAN BUGÜN YAŞASAYDI?",
+   "kamera": {
+    "merkez": [
+     28.97,
+     41.01
+    ],
+    "genislik_km": 1500
+   },
+   "ulkeler": [
+    {
+     "iso": "TR"
+    }
+   ],
+   "toplar": [
+    {
+     "iso": "TR",
+     "konum": [
+      28.97,
+      41.01
+     ],
+     "ifade": "kararli",
+     "sapka": "yok"
+    }
+   ],
+   "anlatim": [
+    {
+     "metin": "Mimar Sinan bugün yaşasaydı hangi modern yapıları tasarlardı?",
+     "kartlar": [
+      "C16"
+     ]
+    },
+    {
+     "metin": "Benim kubbem gökdelenleri kıskandırırdı!",
+     "konusan": "TR"
+    }
+   ]
+  },
+  {
+   "tur": "dunya",
+   "etiket": "1. MÜHENDİSLİK | KÖPRÜLER",
+   "kamera": {
+    "merkez": [
+     28.0,
+     46.5
+    ],
+    "genislik_km": 2500
+   },
+   "ulkeler": [
+    {
+     "iso": "RO",
+     "renk": "#2e4057"
+    },
+    {
+     "iso": "MD",
+     "renk": "#2e4057"
+    }
+   ],
+   "oklar": [
+    {
+     "yol": [
+      [
+       28.9,
+       41.0
+      ],
+      [
+       28.2,
+       46.5
+      ]
+     ],
+     "ikon": "ulasim",
+     "renk": "#e74c3c"
+    }
+   ],
+   "buyuk_yazi": {
+    "yazi": "1. KÖPRÜLER VE HIZ",
+    "ust": "PRUT NEHRİ 1538",
+    "cumle": 0
+   },
+   "anlatim": [
+    {
+     "metin": "1538 Karaboğdan Seferinde bataklık Prut Nehri'ne günlerce köprü kurulamamıştı.",
+     "kartlar": [
+      "C6"
+     ]
+    },
+    {
+     "metin": "Sinan'ın köprüyü hızla kurması tüm kariyerini tetikleyen ilk domino taşı oldu.",
+     "kartlar": [
+      "C6",
+      "C7"
+     ]
+    }
+   ]
+  },
+  {
+   "tur": "dunya",
+   "etiket": "2. DEVASA ALTYAPI | SU",
+   "kamera": {
+    "merkez": [
+     28.9,
+     41.2
+    ],
+    "genislik_km": 800
+   },
+   "ulkeler": [
+    {
+     "iso": "TR"
+    }
+   ],
+   "rozetler": [
+    {
+     "ikon": "ulasim",
+     "deger": "55 km",
+     "konum": [
+      28.8,
+      41.2
+     ],
+     "renk": "#3498db"
+    }
+   ],
+   "anlatim": [
+    {
+     "metin": "Bugün yaşasaydı kıtalararası dev tüp geçitler ve megapol altyapıları inşa ederdi.",
+     "kartlar": [
+      "C11",
+      "C22"
+     ]
+    }
+   ]
+  },
+  {
+   "tur": "dunya",
+   "etiket": "3. ÇEVRECİ DÖNÜŞÜM | ENERJİ",
+   "kamera": {
+    "merkez": [
+     15.0,
+     50.0
+    ],
+    "genislik_km": 5000
+   },
+   "ulkeler": [
+    {
+     "iso": "DE",
+     "renk": "#34495e"
+    },
+    {
+     "iso": "FR",
+     "renk": "#34495e"
+    }
+   ],
+   "bilgi_karti": {
+    "ust": "KÜRESEL EMİSYON",
+    "baslik": "BİNA SEKTÖRÜ",
+    "alt": "Enerji tüketimi %80-90",
+    "deger": "%50",
+    "ikon": "ev",
+    "cumle": 0
+   },
+   "efekt": {
+    "tur": "yangin",
+    "ulkeler": [
+     "DE",
+     "FR"
+    ],
+    "cumle": 0
+   },
+   "anlatim": [
+    {
+     "metin": "Günümüzde binalar sera gazı emisyonlarının yaklaşık yüzde 50'sinden sorumludur.",
+     "kartlar": [
+      "C30"
+     ]
+    },
+    {
+     "metin": "Kandil islerini mürekkebe dönüştüren dehasıyla Sinan, sıfır karbonlu akıllı yapılar yapardı.",
+     "kartlar": [
+      "C15",
+      "C30"
+     ]
+    }
+   ]
+  },
+  {
+   "tur": "dunya",
+   "etiket": "4. GÖKDELENLER | REKOR",
+   "kamera": {
+    "merkez": [
+     26.55,
+     41.67
+    ],
+    "genislik_km": 1200
+   },
+   "ulkeler": [
+    {
+     "iso": "TR"
+    }
+   ],
+   "noktalar": [
+    {
+     "konum": [
+      26.55,
+      41.67
+     ],
+     "etiket": "Selimiye",
+     "deger": "83 m",
+     "ikon": "rekor",
+     "renk": "#e67e22"
+    }
+   ],
+   "foto": [
+    {
+     "ara": "Selimiye Mosque Edirne minarets",
+     "konum": [
+      26.55,
+      41.67
+     ],
+     "alt": "Selimiye Camii",
+     "cumle": 0
+    }
+   ],
+   "anlatim": [
+    {
+     "metin": "Günümüzde 70'in üzerinde ülkede yükselen gökdelenlerin en dayanıklı ve estetik olanını çizerdi.",
+     "kartlar": [
+      "C25",
+      "C28"
+     ]
+    }
+   ]
+  },
+  {
+   "tur": "dunya",
+   "etiket": "KARAR | SEN OLSAYDIN?",
+   "baslik": "HANGİSİNİ İSTERDİN?",
+   "kamera": {
+    "merkez": [
+     28.97,
+     41.01
+    ],
+    "genislik_km": 1500
+   },
+   "ulkeler": [
+    {
+     "iso": "TR"
+    }
+   ],
+   "toplar": [
+    {
+     "iso": "TR",
+     "konum": [
+      28.97,
+      41.01
+     ],
+     "ifade": "kararli",
+     "sapka": "yok"
+    }
+   ],
+   "buyuk_yazi": {
+    "yazi": "HANGİ PROJE?",
+    "ust": "SİNAN'IN YENİ ESERİ",
+    "cumle": 0
+   },
+   "anlatim": [
+    {
+     "metin": "Peki Mimar Sinan bugün yaşasaydı ona megakent köprüsü mü yoksa gökdelen mi çizdirirdiniz?",
+     "kartlar": [
+      "C11",
+      "C25"
+     ]
+    }
+   ]
+  }
+ ],
+ "_dikey": true
+}

@@ -1,0 +1,84 @@
+{
+ "konu": "Mimar Sinan bugün yaşasaydı hangi yapıları yapardı",
+ "format": "shorts",
+ "kimlik": "s-2026-12-11-mimar-sinan-bugun-yasasaydi-hangi-yapilari-yapar",
+ "motor": "anlatim",
+ "notlar": [
+  "haritalar: []",
+  "anlatım temposu 13.9 → 14.9 kr/sn (%8 hızlandırıldı)"
+ ],
+ "tarz": "dunya",
+ "cesitlilik": {
+  "kanca": "soru",
+  "aci": "zincir",
+  "kapanis": "sen"
+ },
+ "dil": "tr",
+ "arama": [
+  "Mimar Sinan",
+  "Parametrik tasarım",
+  "Gökdelen"
+ ],
+ "kanca_benzerligi": {
+  "oran": 0.41,
+  "en_benzer": "Haritadaki bu tuhaf rota neden Pekin saraylarından başlayıp Paris sokaklarına kadar uzanıyor?"
+ },
+ "dogrulama": [
+  "çıkarıldı: 'Bu başarıyla başmimar olunca tam 55 kilometrelik dev su keme' (C22'deki 55 km'lik sistemin hemen başmimar olunca kurulduğu )",
+  "çıkarıldı: 'Selimiye'de 83 metrelik İslam dünyasının en yüksek minareler' (C24 minarelerden bahsetse de 'Selimiye' adı araştırma kartla)",
+  "düzeltildi: 'Günümüzde 70 ülkede yükselen gökdelenlerin en daya' → 'Günümüzde 70'in üzerinde ülkede yükselen gökdelenl' (C25 ve C28'e göre gökdelenler '70 ülkede' değil, '70'in üzer)"
+ ],
+ "tamamlanan_konumlar": 0,
+ "atilan_ogeler": [],
+ "kelime": 88,
+ "diyalog_cumle": 1,
+ "ses_modeli": "gemini-3.8-flash-tts",
+ "ses_motoru": [
+  "gemini"
+ ],
+ "gorunum": "gece",
+ "resim": {
+  "planli": 0,
+  "uretilen": 0
+ },
+ "duzen": {
+  "gorsel": 0.0,
+  "harita": 0.0,
+  "infografik": 1.0
+ },
+ "ses_temposu": {
+  "once": 13.87,
+  "sonra": 14.95,
+  "hedef": 15.0
+ },
+ "_tempo_orani": 1.08,
+ "sure_sn": 48.57,
+ "klip": {
+  "adet": 0,
+  "ekran_sn": 0,
+  "oran": 0.0
+ },
+ "gorsel_atif": [
+  "20120604 Edirne view from the top of the Minaret of Selimiye Mosque Edirne Turkey Panoramic.jpg — User:Ggia, CC BY-SA 3.0 (Wikimedia Commons)"
+ ],
+ "foto_sayisi": 1,
+ "yakin_sayisi": 0,
+ "yazi_cakismasi": 0,
+ "uydu_doku": {
+  "ad": "nasa_21600",
+  "genislik": 16384
+ },
+ "sinir_kaynaklari": [],
+ "kalite_hatalari": [],
+ "gecti": true,
+ "mp4": {
+  "yol": "/tmp/otonom_cikti/video/s-2026-12-11-mimar-sinan-bugun-yasasaydi-hangi-yapilari-yapar.mp4",
+  "boyut": 41284705
+ },
+ "bolumler": null,
+ "sure_toplam_sn": 525.1,
+ "maliyet": {
+  "usd": 0.0389,
+  "tl": 1.94
+ }
+}
