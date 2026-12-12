@@ -389,6 +389,14 @@
   "video": "s-2026-12-11-p1-osmanli-imparatorlugu-yikilmasaydi-haritalar-nas.mp4",
   "video_id": "kdK9fY3JC80"
  },
+ "s-2026-12-12-hatay-neden-1939-da-turkiye-ye-katildi": {
+  "bosa_tl": 6.54,
+  "deneme": 1,
+  "durum": "hata",
+  "guncelleme": "2026-12-12T01:40:47+00:00",
+  "kimlik": "s-2026-12-12-hatay-neden-1939-da-turkiye-ye-katildi",
+  "neden": "kurgu: failure; rapor var: Gemini ön ödemeli bakiyesi bitti (HTTP 402) — AI Studio'dan bakiye yüklenmeli"
+ },
  "u-2026-12-08-araba-nasil-icat-edildi-ve-dunyaya-nasil-yayildi": {
   "cesitlilik": {
    "aci": "ekonomi",
