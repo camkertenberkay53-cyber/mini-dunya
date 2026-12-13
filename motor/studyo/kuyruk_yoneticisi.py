@@ -27,6 +27,7 @@ GECISLER = {"bekliyor": {"uretilen", "hata"}, "uretilen": {"uretilen", "yuklendi
 MODLAR = ("shorts", "uzun")
 DILLER = ("tr", "en", "es", "ar")
 EN_COK_DENEME = 3
+EN_COK_DENEME_UZUN = 2   # Faz-131: başarısız uzun deneme pahalı (10-100 TL); en çok 2 deneme
 KACAN_SAAT = 6.0   # Faz-80: yayın saati bundan fazla geçmiş 'bekliyor' görev atlanır (eski görevler birden yüklenmez)
 TR = timezone(timedelta(hours=3))
 
@@ -399,7 +400,8 @@ def siradaki(t: dict, durum: dict, simdi: datetime | None = None, havuz: dict | 
     on = timedelta(hours=float(t.get("uretim_on_suresi_saat", 30)))
     kacan = timedelta(hours=KACAN_SAAT)
     aday = [g for g in birlestir(t, durum, havuz, simdi)
-            if (g["durum"] == "bekliyor" or (g["durum"] == "hata" and g["deneme"] < EN_COK_DENEME))
+            if (g["durum"] == "bekliyor" or (g["durum"] == "hata" and g["deneme"] < (EN_COK_DENEME_UZUN if str(g["kimlik"]).startswith("u-")
+                                                                 else EN_COK_DENEME)))
             and -kacan <= datetime.fromisoformat(g["yayin_tarihi_saati"]) - simdi <= on]
     aday.sort(key=lambda g: (datetime.fromisoformat(g["yayin_tarihi_saati"]), g["kimlik"]))
     return aday[0] if aday else None
