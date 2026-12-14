@@ -413,6 +413,14 @@
   "kimlik": "s-2026-12-13-kaliningrad-rusya-dan-neden-ayri-duruyor",
   "neden": "kurgu: failure; rapor var: Gemini ön ödemeli bakiyesi bitti (HTTP 402) — AI Studio'dan bakiye yüklenmeli"
  },
+ "s-2026-12-14-dunyanin-en-kalabalik-sehri-tokyo": {
+  "bosa_tl": 6.54,
+  "deneme": 1,
+  "durum": "hata",
+  "guncelleme": "2026-12-14T18:49:28+00:00",
+  "kimlik": "s-2026-12-14-dunyanin-en-kalabalik-sehri-tokyo",
+  "neden": "kurgu: failure; rapor var: Gemini ön ödemeli bakiyesi bitti (HTTP 402) — AI Studio'dan bakiye yüklenmeli"
+ },
  "s-2026-12-14-dunyanin-en-uzak-adasi-tristan-da-cunha": {
   "bosa_tl": 13.04,
   "deneme": 2,
