@@ -414,10 +414,10 @@
   "neden": "kurgu: failure; rapor var: Gemini ön ödemeli bakiyesi bitti (HTTP 402) — AI Studio'dan bakiye yüklenmeli"
  },
  "s-2026-12-14-dunyanin-en-uzak-adasi-tristan-da-cunha": {
-  "bosa_tl": 6.52,
-  "deneme": 1,
+  "bosa_tl": 13.04,
+  "deneme": 2,
   "durum": "hata",
-  "guncelleme": "2026-12-14T01:54:36+00:00",
+  "guncelleme": "2026-12-14T09:48:14+00:00",
   "kimlik": "s-2026-12-14-dunyanin-en-uzak-adasi-tristan-da-cunha",
   "neden": "kurgu: failure; rapor var: Gemini ön ödemeli bakiyesi bitti (HTTP 402) — AI Studio'dan bakiye yüklenmeli"
  },
