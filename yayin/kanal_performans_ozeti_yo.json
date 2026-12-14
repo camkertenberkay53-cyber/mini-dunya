@@ -1,108 +1,8 @@
 {
  "durum": "tamam",
- "tarih": "2026-12-11",
+ "tarih": "2026-12-14",
  "gun": 28,
  "videolar": [
-  {
-   "video_id": "aMk-5m3ZHC8",
-   "konu": "Türkler ile İngilizler yer değiştirseydi ne olurdu",
-   "mod": "shorts",
-   "tema": "ya_olsaydi",
-   "kanca": "Tarihin en başında Türkler ile İngilizler tamamen yer değiştirseydi ne olurdu?",
-   "izlenme": 1106,
-   "begeni": 6,
-   "ort_izlenme_yuzde": 98.76
-  },
-  {
-   "video_id": "5PLzGziNBGg",
-   "konu": "Dünyanın En Çok Kar Yağan 5 Şehri",
-   "mod": "shorts",
-   "tema": null,
-   "kanca": "1902 kışında bir tatbikata çıkan 210 askerden tam 199'u dondurucu kara yenik düştü.",
-   "izlenme": 1210,
-   "begeni": 5,
-   "ort_izlenme_yuzde": 66.91
-  },
-  {
-   "video_id": "iw_yiCQaBT4",
-   "konu": "Dünyanın En Uzun Kesintisiz Otoyolu",
-   "mod": "shorts",
-   "tema": null,
-   "kanca": "Bu fikir 1889'daki Birinci Pan-Amerikan Konferansı'nda tartışıldı.",
-   "izlenme": 1148,
-   "begeni": 3,
-   "ort_izlenme_yuzde": 54.67999999999999
-  },
-  {
-   "video_id": "lN0qBoCrOZc",
-   "konu": "Dünyanın en soğuk köyü Oymyakon",
-   "mod": "shorts",
-   "tema": "dunyanin_en",
-   "kanca": "Köyün okul müdürü havanın eksi 50 dereceye indiğini gördü ama okulu tatil etmedi.",
-   "izlenme": 1351,
-   "begeni": 6,
-   "ort_izlenme_yuzde": 53.18999999999999
-  },
-  {
-   "video_id": "n1NCLN8DBAM",
-   "konu": "Rus İmparatorluğu haritada nasıl bu kadar büyüdü",
-   "mod": "shorts",
-   "tema": null,
-   "kanca": "1650'lerde Yenisey doğusundaki bazı yerli halkların yüzde 80'i salgınlar yüzünden yok oldu.",
-   "izlenme": 1318,
-   "begeni": 6,
-   "ort_izlenme_yuzde": 51.66
-  },
-  {
-   "video_id": "aUGk4zIxCM0",
-   "konu": "Araba nasıl icat edildi ve dünyaya nasıl yayıldı",
-   "mod": "uzun",
-   "tema": "kesifler_icatlar",
-   "kanca": "Haritadaki bu tuhaf rota neden Pekin saraylarından başlayıp Paris sokaklarına kadar uzanıyor?",
-   "izlenme": 134,
-   "begeni": 0,
-   "ort_izlenme_yuzde": 19.39
-  },
-  {
-   "video_id": "T2b0xEL9sOI",
-   "konu": "Dünyanın en sıcak yeri Ölüm Vadisi",
-   "mod": "shorts",
-   "tema": "dunyanin_en",
-   "kanca": "Çünkü deniz seviyesinin 86 metre altındaki Badwater Havzası, Kuzey Amerika'nın en alçak noktasıydı.",
-   "izlenme": 1128,
-   "begeni": 2,
-   "ort_izlenme_yuzde": null
-  },
-  {
-   "video_id": "nmLS91P3KDI",
-   "konu": "gundem",
-   "mod": "shorts",
-   "tema": null,
-   "kanca": "Haziran 1992'de Rio de Janeiro'da Birleşmiş Milletler Çevre ve Kalkınma Konferansı yapıldı.",
-   "izlenme": 677,
-   "begeni": 1,
-   "ort_izlenme_yuzde": null
-  },
-  {
-   "video_id": "3ehwGjf6XH0",
-   "konu": "Haritalar Türkiye'yi küçük gösteriyor, gerçek boyutu Londra'dan Varşova'ya",
-   "mod": "shorts",
-   "tema": "turkiye_merak",
-   "kanca": "Haritalar yalan söyler! Büyük görünen aslında çok daha küçüktür.",
-   "izlenme": 24,
-   "begeni": 0,
-   "ort_izlenme_yuzde": null
-  },
-  {
-   "video_id": "EMzbq3fUH2M",
-   "konu": "Haritalar Türkiye'yi küçük gösteriyor, gerçek boyutu Londra'dan Varşova'ya",
-   "mod": "shorts",
-   "tema": null,
-   "kanca": "Bazen en küçük görünenler, en büyük gerçeği saklar.",
-   "izlenme": 4,
-   "begeni": 0,
-   "ort_izlenme_yuzde": null
-  },
   {
    "video_id": "qgc-zATwUsw",
    "konu": "Türkiye ile Yunanistan'ın askerî gücü karşılaştırması savaşsalar ne olurdu",
@@ -111,20 +11,150 @@
    "kanca": "Türkiye ve Yunanistan bugün savaşsaydı, büyük ihtimalle Türkiye kazanırdı ama Ege kilitlenirdi.",
    "izlenme": 2,
    "begeni": 0,
-   "ort_izlenme_yuzde": null
+   "ort_izlenme_yuzde": 109.41000000000001
+  },
+  {
+   "video_id": "3ehwGjf6XH0",
+   "konu": "Haritalar Türkiye'yi küçük gösteriyor, gerçek boyutu Londra'dan Varşova'ya",
+   "mod": "shorts",
+   "tema": "turkiye_merak",
+   "kanca": "Haritalar yalan söyler! Büyük görünen aslında çok daha küçüktür.",
+   "izlenme": 29,
+   "begeni": 0,
+   "ort_izlenme_yuzde": 101.86999999999999
+  },
+  {
+   "video_id": "EMzbq3fUH2M",
+   "konu": "Haritalar Türkiye'yi küçük gösteriyor, gerçek boyutu Londra'dan Varşova'ya",
+   "mod": "shorts",
+   "tema": null,
+   "kanca": "Bazen en küçük görünenler, en büyük gerçeği saklar.",
+   "izlenme": 6,
+   "begeni": 0,
+   "ort_izlenme_yuzde": 79.69
+  },
+  {
+   "video_id": "aMk-5m3ZHC8",
+   "konu": "Türkler ile İngilizler yer değiştirseydi ne olurdu",
+   "mod": "shorts",
+   "tema": "ya_olsaydi",
+   "kanca": "Tarihin en başında Türkler ile İngilizler tamamen yer değiştirseydi ne olurdu?",
+   "izlenme": 1254,
+   "begeni": 6,
+   "ort_izlenme_yuzde": 55.45
+  },
+  {
+   "video_id": "iw_yiCQaBT4",
+   "konu": "Dünyanın En Uzun Kesintisiz Otoyolu",
+   "mod": "shorts",
+   "tema": null,
+   "kanca": "Bu fikir 1889'daki Birinci Pan-Amerikan Konferansı'nda tartışıldı.",
+   "izlenme": 1150,
+   "begeni": 3,
+   "ort_izlenme_yuzde": 55.26
+  },
+  {
+   "video_id": "lN0qBoCrOZc",
+   "konu": "Dünyanın en soğuk köyü Oymyakon",
+   "mod": "shorts",
+   "tema": "dunyanin_en",
+   "kanca": "Köyün okul müdürü havanın eksi 50 dereceye indiğini gördü ama okulu tatil etmedi.",
+   "izlenme": 1360,
+   "begeni": 6,
+   "ort_izlenme_yuzde": 53.2
+  },
+  {
+   "video_id": "n1NCLN8DBAM",
+   "konu": "Rus İmparatorluğu haritada nasıl bu kadar büyüdü",
+   "mod": "shorts",
+   "tema": null,
+   "kanca": "1650'lerde Yenisey doğusundaki bazı yerli halkların yüzde 80'i salgınlar yüzünden yok oldu.",
+   "izlenme": 1413,
+   "begeni": 6,
+   "ort_izlenme_yuzde": 51
+  },
+  {
+   "video_id": "5PLzGziNBGg",
+   "konu": "Dünyanın En Çok Kar Yağan 5 Şehri",
+   "mod": "shorts",
+   "tema": null,
+   "kanca": "1902 kışında bir tatbikata çıkan 210 askerden tam 199'u dondurucu kara yenik düştü.",
+   "izlenme": 1225,
+   "begeni": 5,
+   "ort_izlenme_yuzde": 50.07
+  },
+  {
+   "video_id": "T2b0xEL9sOI",
+   "konu": "Dünyanın en sıcak yeri Ölüm Vadisi",
+   "mod": "shorts",
+   "tema": "dunyanin_en",
+   "kanca": "Çünkü deniz seviyesinin 86 metre altındaki Badwater Havzası, Kuzey Amerika'nın en alçak noktasıydı.",
+   "izlenme": 1176,
+   "begeni": 2,
+   "ort_izlenme_yuzde": 47.39
+  },
+  {
+   "video_id": "kdK9fY3JC80",
+   "konu": "Osmanlı İmparatorluğu yıkılmasaydı haritalar nasıl olurdu",
+   "mod": "shorts",
+   "tema": null,
+   "kanca": "Koskoca bir cihan imparatorluğu nasıl oldu da masa başında lime lime paylaşıldı?",
+   "izlenme": 1131,
+   "begeni": 8,
+   "ort_izlenme_yuzde": 43.03
+  },
+  {
+   "video_id": "GFHoNRQT5-Q",
+   "konu": "Mimar Sinan bugün yaşasaydı hangi yapıları yapardı",
+   "mod": "shorts",
+   "tema": "alternatif_tarih",
+   "kanca": "Mimar Sinan bugün yaşasaydı hangi modern yapıları tasarlardı?",
+   "izlenme": 1019,
+   "begeni": 7,
+   "ort_izlenme_yuzde": 42.5
+  },
+  {
+   "video_id": "nmLS91P3KDI",
+   "konu": "gundem",
+   "mod": "shorts",
+   "tema": null,
+   "kanca": "Haziran 1992'de Rio de Janeiro'da Birleşmiş Milletler Çevre ve Kalkınma Konferansı yapıldı.",
+   "izlenme": 996,
+   "begeni": 5,
+   "ort_izlenme_yuzde": 41.4
+  },
+  {
+   "video_id": "_w9c4ySLKu0",
+   "konu": "Dünyanın En Şaşırtıcı Mikroklimaya Sahip 5 Yeri",
+   "mod": "shorts",
+   "tema": null,
+   "kanca": "Evet, kıyıda mont giyerken içeride kavruluyoruz!",
+   "izlenme": 1015,
+   "begeni": 7,
+   "ort_izlenme_yuzde": 34.55
+  },
+  {
+   "video_id": "aUGk4zIxCM0",
+   "konu": "Araba nasıl icat edildi ve dünyaya nasıl yayıldı",
+   "mod": "uzun",
+   "tema": "kesifler_icatlar",
+   "kanca": "Haritadaki bu tuhaf rota neden Pekin saraylarından başlayıp Paris sokaklarına kadar uzanıyor?",
+   "izlenme": 143,
+   "begeni": 0,
+   "ort_izlenme_yuzde": 19.21
   }
  ],
  "temalar": {
   "dunyanin_en": {
    "adet": 2,
-   "ort_izlenme": 1239.5,
-   "ort_izlenme_yuzde": 53.2
+   "ort_izlenme": 1268.0,
+   "ort_izlenme_yuzde": 50.3
   }
  },
  "en_iyi_kancalar": [
-  "Tarihin en başında Türkler ile İngilizler tamamen yer değiştirseydi ne olurdu?",
-  "1902 kışında bir tatbikata çıkan 210 askerden tam 199'u dondurucu kara yenik düştü.",
-  "Bu fikir 1889'daki Birinci Pan-Amerikan Konferansı'nda tartışıldı."
+  "Türkiye ve Yunanistan bugün savaşsaydı, büyük ihtimalle Türkiye kazanırdı ama Ege kilitlenirdi.",
+  "Haritalar yalan söyler! Büyük görünen aslında çok daha küçüktür.",
+  "Bazen en küçük görünenler, en büyük gerçeği saklar."
  ],
- "ort_izlenme_yuzde": 31.3
+ "ort_izlenme_yuzde": 56.0
 }
