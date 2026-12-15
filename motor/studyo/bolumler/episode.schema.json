@@ -92,7 +92,31 @@
           "exclusiveMinimum": 0,
           "maximum": 3600
         }
-      }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": { "aspect_ratio": { "const": "16:9" } },
+            "required": ["aspect_ratio"]
+          },
+          "then": {
+            "properties": {
+              "duration_seconds": { "minimum": 900, "maximum": 1200 }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": { "aspect_ratio": { "const": "9:16" } },
+            "required": ["aspect_ratio"]
+          },
+          "then": {
+            "properties": {
+              "duration_seconds": { "maximum": 60 }
+            }
+          }
+        }
+      ]
     },
     "style": {
       "type": "object",

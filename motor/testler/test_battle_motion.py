@@ -62,6 +62,27 @@ def test_cavalry_motion_decelerates_smoothly_after_impact():
     assert abs((after - at_end) / 0.2 - exit_speed) < 1e-6
     assert before < at_start < at_end < after
 
+def test_invalid_cavalry_motion_parameters_fail_closed_before_and_after_impact():
+    from motor.sahne3d.yonetmen import suvari_hucum_mesafesi
+
+    assert suvari_hucum_mesafesi(1.0, 2.0, -1.0, 2.0, 0.3) == 0.0
+    assert suvari_hucum_mesafesi(1.0, 2.0, 8.0, -1.0, 0.3) == 0.0
+    assert suvari_hucum_mesafesi(1.0, 2.0, 8.0, 2.0, 0.0) == 0.0
+
+
+def test_blender_cavalry_helper_rejects_invalid_speed_before_impact():
+    import ast
+    from pathlib import Path
+
+    source = Path(__file__).parents[1] / "sahne3d" / "blender_sahne.py"
+    tree = ast.parse(source.read_text(encoding="utf-8"))
+    helper = next(node for node in tree.body if isinstance(node, ast.FunctionDef)
+                  and node.name == "suvari_hucum_mesafesi")
+    module = ast.Module(body=[helper], type_ignores=[])
+    namespace = {}
+    exec(compile(module, str(source), "exec"), namespace)
+    assert namespace["suvari_hucum_mesafesi"](1.0, 2.0, -1.0, 2.0, 0.3) == 0.0
+
 
 def test_cavalry_blender_scene_uses_smooth_impact_deceleration():
     import ast

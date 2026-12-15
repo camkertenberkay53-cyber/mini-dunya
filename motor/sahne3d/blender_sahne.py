@@ -2025,10 +2025,10 @@ def kamera_yonetmeni(ozne: Ozne, arazi):
 
 def suvari_hucum_mesafesi(t, t_kirilma, hiz_giris, hiz_cikis=2.0, fren_suresi=0.3):
     """Kırılma sonrası yumuşak frenleme; bağımsız Blender betiği için yerel yardımcı."""
-    if t <= t_kirilma:
-        return hiz_giris * max(0.0, t)
     if hiz_giris < 0 or hiz_cikis < 0 or fren_suresi <= 0:
         return 0.0
+    if t <= t_kirilma:
+        return hiz_giris * max(0.0, t)
     dt = t - t_kirilma
     fren = min(dt, fren_suresi)
     fren_mesafesi = hiz_giris * fren + 0.5 * (hiz_cikis - hiz_giris) * fren * fren / fren_suresi
