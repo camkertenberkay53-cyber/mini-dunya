@@ -513,6 +513,14 @@
   "video": "s-2026-12-15-p2-dunyanin-en-kalabalik-adasi-java.mp4",
   "video_id": "Zgooqdm3f7M"
  },
+ "s-2026-12-16-gundem": {
+  "bosa_tl": 2.71,
+  "deneme": 1,
+  "durum": "hata",
+  "guncelleme": "2026-12-15T19:12:49+00:00",
+  "kimlik": "s-2026-12-16-gundem",
+  "neden": "kurgu: failure; rapor var: seslendirme: Gemini seslendirme tamamlanamadı: parça 6 seslendirilemedi: anormal süre (24.2 sn, 2.9 kr/sn)"
+ },
  "s-2026-12-16-turk-sandigin-markalardan-hangileri-hala-turk": {
   "cesitlilik": {
    "aci": "ekonomi",
