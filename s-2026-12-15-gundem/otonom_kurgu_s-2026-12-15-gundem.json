@@ -1,0 +1,86 @@
+{
+ "konu": "Dünyanın En Çok Altın Rezervine Sahip 5 Ülkesi",
+ "format": "shorts",
+ "kimlik": "s-2026-12-15-gundem",
+ "motor": "anlatim",
+ "notlar": [
+  "haritalar: []",
+  "anlatım temposu 13.9 → 15.0 kr/sn (%8 hızlandırıldı)"
+ ],
+ "tarz": "dunya",
+ "cesitlilik": {
+  "kanca": "sayi",
+  "aci": "hata",
+  "kapanis": "haklı"
+ },
+ "dil": "tr",
+ "gundem": {
+  "konu": "Dünyanın En Çok Altın Rezervine Sahip 5 Ülkesi",
+  "gundem": "altın",
+  "neden": "Yoğun altın aramalarından yola çıkarak dünya haritası üzerinde en büyük yer altı altın rezervlerine sahip dev ülkelerin coğrafi dağılımı görselleştirilebilir."
+ },
+ "arama": [
+  "Altın rezervi",
+  "Resmî altın rezervleri",
+  "Döviz rezervi"
+ ],
+ "kanca_benzerligi": {
+  "oran": 0.36,
+  "en_benzer": "Köyün okul müdürü havanın eksi 50 dereceye indiğini gördü ama okulu tatil etmedi."
+ },
+ "dogrulama": [
+  "düzeltildi: '2008 küresel finans krizinden sonra altına olan ra' → '2008 küresel finans krizinden sonra altına olan ra' (Kart C11'de 'katlandı' değil, 'daha fazla rağbet görmeye baş)",
+  "düzeltildi: 'Türkiye'de de İstanbul Altın Borsası, finansal kri' → 'Türkiye'de de İstanbul Altın Borsasının krizdeki f' (Kart C12'de 'her zaman kritik önemdedir' değil, 'önemi ve ge)"
+ ],
+ "tamamlanan_konumlar": 0,
+ "atilan_ogeler": [],
+ "kelime": 109,
+ "diyalog_cumle": 2,
+ "ses_modeli": "gemini-3.8-flash-tts",
+ "ses_motoru": [
+  "gemini"
+ ],
+ "gorunum": "gece",
+ "resim": {
+  "planli": 0,
+  "uretilen": 0
+ },
+ "duzen": {
+  "gorsel": 0.0,
+  "harita": 0.0,
+  "infografik": 1.0
+ },
+ "ses_temposu": {
+  "once": 13.88,
+  "sonra": 14.96,
+  "hedef": 15.0
+ },
+ "_tempo_orani": 1.08,
+ "sure_sn": 55.6,
+ "klip": {
+  "adet": 0,
+  "ekran_sn": 0,
+  "oran": 0.0
+ },
+ "gorsel_atif": [],
+ "foto_sayisi": 0,
+ "yakin_sayisi": 0,
+ "yazi_cakismasi": 0,
+ "uydu_doku": {
+  "ad": "nasa_21600",
+  "genislik": 16384
+ },
+ "sinir_kaynaklari": [],
+ "kalite_hatalari": [],
+ "gecti": true,
+ "mp4": {
+  "yol": "/tmp/otonom_cikti/video/s-2026-12-15-gundem.mp4",
+  "boyut": 45695298
+ },
+ "bolumler": null,
+ "sure_toplam_sn": 698.4,
+ "maliyet": {
+  "usd": 0.0567,
+  "tl": 2.83
+ }
+}
