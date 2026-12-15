@@ -1,0 +1,336 @@
+{
+ "baslik": "Türk Sandığın Markalar Gerçekte Kimin? 🇹🇷💸",
+ "aciklama": "Yıllardır Türk bildiğimiz dev şirketler ve markalar gerçekten kime ait? Küresel ticaret yolları, doğrudan yabancı yatırımlar ve hisse devirlerinin ardındaki sırları inceliyoruz.",
+ "sahneler": [
+  {
+   "tur": "dunya",
+   "etiket": "MÜLKİYET | GİRİŞ",
+   "baslik": "KİMİN BU MARKALAR?",
+   "kamera": {
+    "merkez": [
+     35.0,
+     39.0
+    ],
+    "genislik_km": 3000
+   },
+   "ulkeler": [
+    {
+     "iso": "TR"
+    }
+   ],
+   "toplar": [
+    {
+     "iso": "TR",
+     "konum": [
+      35.0,
+      39.0
+     ],
+     "ifade": "saskin",
+     "sapka": "yok"
+    }
+   ],
+   "anlatim": [
+    {
+     "metin": "Türk sandığın kaç dev marka aslında yabancı sermayenin elinde, hiç düşündün mü?"
+    },
+    {
+     "metin": "Nasıl yani, hepsi bizim değil mi?",
+     "konusan": "TR"
+    }
+   ]
+  },
+  {
+   "tur": "dunya",
+   "etiket": "TİCARET | KURAL 1",
+   "kamera": {
+    "merkez": [
+     25.0,
+     45.0
+    ],
+    "genislik_km": 4000
+   },
+   "ulkeler": [
+    {
+     "iso": "TR"
+    }
+   ],
+   "buyuk_yazi": {
+    "yazi": "1. %51 KURALI",
+    "ust": "KONTROL KİMDE?",
+    "cumle": 0
+   },
+   "rozetler": [
+    {
+     "ikon": "para",
+     "deger": "%51",
+     "konum": [
+      35.0,
+      39.0
+     ],
+     "renk": "#27ae60"
+    }
+   ],
+   "anlatim": [
+    {
+     "metin": "Dar anlamda mülkiyet devrinde yönetimin geçmesi için en az yüzde 51 pay gerekir.",
+     "kartlar": [
+      "C1"
+     ]
+    },
+    {
+     "metin": "Fakat bazen yüzde 51'in altındaki bir hisse bile yönetimi ele geçirmeye yeterlidir.",
+     "kartlar": [
+      "C2"
+     ]
+    }
+   ]
+  },
+  {
+   "tur": "dunya",
+   "etiket": "TARİH | DÖNÜŞÜM",
+   "kamera": {
+    "merkez": [
+     20.0,
+     48.0
+    ],
+    "genislik_km": 5000
+   },
+   "gorunum": "eski",
+   "ulkeler": [
+    {
+     "iso": "DE",
+     "renk": "#d4ac0d"
+    }
+   ],
+   "belge": {
+    "baslik": "ÖZELLEŞTİRME",
+    "alt": "Yabancı Payı ve Kaynak Akışı",
+    "cumle": 0
+   },
+   "anlatim": [
+    {
+     "metin": "Tarihte bazı ülkelerde özelleştirilen işletmelerin yüzde 80'inden fazlası yabancı sermayeye satıldı.",
+     "kartlar": [
+      "C4"
+     ]
+    }
+   ]
+  },
+  {
+   "tur": "dunya",
+   "etiket": "KAYNAKLAR | YATIRIM",
+   "kamera": {
+    "merkez": [
+     15.0,
+     48.0
+    ],
+    "genislik_km": 3500
+   },
+   "ulkeler": [
+    {
+     "iso": "FR"
+    },
+    {
+     "iso": "DE"
+    },
+    {
+     "iso": "GB"
+    }
+   ],
+   "buyuk_yazi": {
+    "yazi": "2. SERMAYE GÖÇÜ",
+    "ust": "TİCARET YOLLARI",
+    "cumle": 0
+   },
+   "noktalar": [
+    {
+     "konum": [
+      2.35,
+      48.85
+     ],
+     "etiket": "Fransa",
+     "deger": "Lider",
+     "ikon": "para",
+     "renk": "#2980b9"
+    }
+   ],
+   "anlatim": [
+    {
+     "metin": "Avrupa'da hızla büyüyen girişimlerin yüzde 60'ından fazlası kıta dışındaki alıcılarca devralınıyor.",
+     "kartlar": [
+      "C15"
+     ]
+    },
+    {
+     "metin": "Örneğin Fransa, 2020'de İngiltere ve Almanya'yı geçerek Avrupa'nın en büyük doğrudan yatırım hedefi oldu.",
+     "kartlar": [
+      "C14"
+     ]
+    }
+   ]
+  },
+  {
+   "tur": "dunya",
+   "etiket": "KÜRESEL | ROTA",
+   "kamera": {
+    "merkez": [
+     -40.0,
+     35.0
+    ],
+    "genislik_km": 10000
+   },
+   "ulkeler": [
+    {
+     "iso": "US"
+    },
+    {
+     "iso": "CN"
+    }
+   ],
+   "oklar": [
+    {
+     "yol": [
+      [
+       116.4,
+       39.9
+      ],
+      [
+       -77.0,
+       38.9
+      ]
+     ],
+     "ikon": "ulasim",
+     "renk": "#f39c12"
+    }
+   ],
+   "anlatim": [
+    {
+     "metin": "1992'den en az 2023'e kadar doğrudan yabancı yatırımın iki ana rotası Amerika ve Çin oldu.",
+     "kartlar": [
+      "C13"
+     ]
+    }
+   ]
+  },
+  {
+   "tur": "dunya",
+   "etiket": "DEVLER | PAZAR",
+   "kamera": {
+    "merkez": [
+     -98.0,
+     38.0
+    ],
+    "genislik_km": 6000
+   },
+   "ulkeler": [
+    {
+     "iso": "US"
+    }
+   ],
+   "bilgi_karti": {
+    "ust": "KÜRESEL SERMAYE",
+    "baslik": "YATIRIM HACMİ",
+    "alt": "Tarihsel Maliyet Esası",
+    "deger": "5,86 Trilyon $",
+    "ikon": "para",
+    "cumle": 0
+   },
+   "anlatim": [
+    {
+     "metin": "Amerika Birleşik Devletleri'ndeki yabancı yatırım stoku 2025 sonunda 5,86 trilyon dolara ulaştı.",
+     "kartlar": [
+      "C26"
+     ]
+    },
+    {
+     "metin": "En büyük pay ise 776 milyar dolarla Japonya'ya ait.",
+     "kartlar": [
+      "C27"
+     ]
+    }
+   ]
+  },
+  {
+   "tur": "dunya",
+   "etiket": "ASYA | DEĞİŞİM",
+   "kamera": {
+    "merkez": [
+     80.0,
+     25.0
+    ],
+    "genislik_km": 5000
+   },
+   "ulkeler": [
+    {
+     "iso": "IN"
+    },
+    {
+     "iso": "CN"
+    }
+   ],
+   "buyuk_yazi": {
+    "yazi": "3. YENİ MERKEZ",
+    "ust": "DOĞUYA DOĞRU",
+    "cumle": 0
+   },
+   "noktalar": [
+    {
+     "konum": [
+      77.2,
+      28.6
+     ],
+     "etiket": "Hindistan",
+     "deger": "1 Numara",
+     "ikon": "rekor",
+     "renk": "#e67e22"
+    }
+   ],
+   "anlatim": [
+    {
+     "metin": "Hindistan, 2015 yılında Çin ve Amerika'yı geride bırakarak doğrudan yatırımda küresel zirveye yerleşti.",
+     "kartlar": [
+      "C23"
+     ]
+    }
+   ]
+  },
+  {
+   "tur": "dunya",
+   "etiket": "TARTIŞMA | KARAR",
+   "kamera": {
+    "merkez": [
+     35.0,
+     39.0
+    ],
+    "genislik_km": 2500
+   },
+   "ulkeler": [
+    {
+     "iso": "TR"
+    }
+   ],
+   "buyuk_yazi": {
+    "yazi": "KİM KAZANDI?",
+    "ust": "YERLİ Mİ, KÜRESEL Mİ?",
+    "cumle": 0
+   },
+   "toplar": [
+    {
+     "iso": "TR",
+     "konum": [
+      35.0,
+      39.0
+     ],
+     "ifade": "kararli",
+     "sapka": "yok"
+    }
+   ],
+   "anlatim": [
+    {
+     "metin": "Sence markalarımızın yabancı sermayeye devredilmesindeki en büyük etken sermaye yetersizliği miydi, küreselleşme baskısı mı?"
+    }
+   ]
+  }
+ ],
+ "_dikey": true
+}

@@ -1,0 +1,78 @@
+{
+ "konu": "Türk sandığın markalardan hangileri hâlâ Türk",
+ "format": "shorts",
+ "kimlik": "s-2026-12-16-turk-sandigin-markalardan-hangileri-hala-turk",
+ "motor": "anlatim",
+ "notlar": [
+  "haritalar: []",
+  "anlatım temposu 13.7 → 14.8 kr/sn (%8 hızlandırıldı)"
+ ],
+ "tarz": "dunya",
+ "cesitlilik": {
+  "kanca": "soru",
+  "aci": "ekonomi",
+  "kapanis": "en"
+ },
+ "dil": "tr",
+ "arama": [
+  "Türkiye merkezli şirketler listesi",
+  "Doğrudan yabancı yatırım",
+  "Özelleştirme"
+ ],
+ "kanca_benzerligi": {
+  "oran": 0.38,
+  "en_benzer": "Çünkü deniz seviyesinin 86 metre altındaki Badwater Havzası, Kuzey Amerika'nın en alçak noktasıydı."
+ },
+ "dogrulama": [],
+ "tamamlanan_konumlar": 0,
+ "atilan_ogeler": [],
+ "kelime": 142,
+ "diyalog_cumle": 1,
+ "ses_modeli": "gemini-3.8-flash-tts",
+ "ses_motoru": [
+  "gemini"
+ ],
+ "gorunum": "gece",
+ "resim": {
+  "planli": 0,
+  "uretilen": 0
+ },
+ "duzen": {
+  "gorsel": 0.0,
+  "harita": 0.0,
+  "infografik": 1.0
+ },
+ "ses_temposu": {
+  "once": 13.71,
+  "sonra": 14.8,
+  "hedef": 15.0
+ },
+ "_tempo_orani": 1.08,
+ "sure_sn": 73.04,
+ "klip": {
+  "adet": 0,
+  "ekran_sn": 0,
+  "oran": 0.0
+ },
+ "gorsel_atif": [],
+ "foto_sayisi": 0,
+ "yakin_sayisi": 0,
+ "yazi_cakismasi": 0,
+ "uydu_doku": {
+  "ad": "nasa_21600",
+  "genislik": 16384
+ },
+ "sinir_kaynaklari": [],
+ "kalite_hatalari": [],
+ "gecti": true,
+ "mp4": {
+  "yol": "/tmp/otonom_cikti/video/s-2026-12-16-turk-sandigin-markalardan-hangileri-hala-turk.mp4",
+  "boyut": 60420291
+ },
+ "bolumler": null,
+ "sure_toplam_sn": 811.0,
+ "maliyet": {
+  "usd": 0.0526,
+  "tl": 2.63
+ }
+}
