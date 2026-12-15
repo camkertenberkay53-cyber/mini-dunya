@@ -444,6 +444,30 @@
   "video": "s-2026-12-16-kapikulu-suvarileri.mp4",
   "video_id": "yBgvJWwDasQ"
  },
+ "s-2026-12-16-p1-akincilar": {
+  "cesitlilik": {
+   "aci": "hata",
+   "kanca": "sayi",
+   "kapanis": "olmasaydi"
+  },
+  "durum": "yuklendi",
+  "gercek_konu": "Akıncılar",
+  "gizlilik": "private",
+  "guncelleme": "2026-12-15T20:01:46+00:00",
+  "gundem": null,
+  "kanca": "1402 Ankara Savaşı'nda Mihaloğlu Mahmud Bey, babası ve dedesiyle birlikte savaş meydanında şehit düştü.",
+  "kimlik": "s-2026-12-16-p1-akincilar",
+  "maliyet": {
+   "tl": 3.75,
+   "usd": 0.0751
+  },
+  "publishAt": "2026-12-16T15:00:00Z",
+  "sure_sn": 27.45,
+  "tarz": "harita",
+  "url": "https://youtu.be/2Rx-gmdTs5E",
+  "video": "s-2026-12-16-p1-akincilar.mp4",
+  "video_id": "2Rx-gmdTs5E"
+ },
  "s-2026-12-16-pelekanon-muharebesi": {
   "cesitlilik": {
    "aci": "cografya",
