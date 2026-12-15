@@ -420,6 +420,30 @@
   "video": "s-2026-12-15-yildirim-bayezid.mp4",
   "video_id": "1Ezdp--bIF0"
  },
+ "s-2026-12-16-akincilar": {
+  "cesitlilik": {
+   "aci": "hata",
+   "kanca": "sayi",
+   "kapanis": "olmasaydi"
+  },
+  "durum": "yuklendi",
+  "gercek_konu": "Akıncılar",
+  "gizlilik": "private",
+  "guncelleme": "2026-12-15T20:29:57+00:00",
+  "gundem": null,
+  "kanca": "1437 yılında sadece tek bir seferden 70.000 esirle dönen akıncılar, nasıl bir günde silindi?",
+  "kimlik": "s-2026-12-16-akincilar",
+  "maliyet": {
+   "tl": 9.78,
+   "usd": 0.1955
+  },
+  "publishAt": "2026-12-16T17:30:00Z",
+  "sure_sn": 88.65,
+  "tarz": "harita",
+  "url": "https://youtu.be/tW7gJUAzpdU",
+  "video": "s-2026-12-16-akincilar.mp4",
+  "video_id": "tW7gJUAzpdU"
+ },
  "s-2026-12-16-kapikulu-suvarileri": {
   "cesitlilik": {
    "aci": "cografya",
