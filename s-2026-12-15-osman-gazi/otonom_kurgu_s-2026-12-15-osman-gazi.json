@@ -1,0 +1,115 @@
+{
+ "konu": "Osman Gazi",
+ "format": "shorts",
+ "kimlik": "s-2026-12-15-osman-gazi",
+ "motor": "anlatim",
+ "notlar": [
+  "haritalar: ['konum', 'kusatma', 'ticaret', 'savas', 'rota', 'kusatma', 'buyume']",
+  "anlatım temposu 13.6 → 14.6 kr/sn (%8 hızlandırıldı)"
+ ],
+ "tarz": "harita",
+ "cesitlilik": {
+  "kanca": "sonbas",
+  "aci": "ekonomi",
+  "kapanis": "olmasaydi"
+ },
+ "dil": "tr",
+ "arama": [
+  "Osman Gazi",
+  "Osmanlı Beyliği",
+  "Koyunhisar Muharebesi"
+ ],
+ "kanca_benzerligi": {
+  "oran": 0.49,
+  "en_benzer": "Koca bir imparatorluğun kaderini tek bir günde kaybetmek nasıl bir histir?"
+ },
+ "dogrulama": [],
+ "tamamlanan_konumlar": 3,
+ "atilan_ogeler": [
+  "sahne 1 devletler: {\"ad\": \"Osmanlı\", \"rakip\": false, \"yayilma_merkezi\": \"Söğüt\" → 'Osmanlı' 1279 sınır verisinde yok",
+  "sahne 2 devletler: {\"ad\": \"Osmanlı\", \"rakip\": false} → 'Osmanlı' 1300 sınır verisinde yok",
+  "sahne 3 devletler: {\"ad\": \"Osmanlı\", \"rakip\": false} → 'Osmanlı' 1279 sınır verisinde yok",
+  "sahne 4 devletler: {\"ad\": \"Osmanlı\", \"rakip\": false} → 'Osmanlı' 1279 sınır verisinde yok",
+  "sahne 5 devletler: {\"ad\": \"Osmanlı\", \"rakip\": false} → 'Osmanlı' 1279 sınır verisinde yok",
+  "sahne 7 buyume: {\"devlet\": \"Osmanlı\", \"yillar\": [1299, 1302, 1326]} → büyüme için en az 2 yılın sınırı bulunamadı"
+ ],
+ "kelime": 142,
+ "diyalog_cumle": 0,
+ "ses_modeli": "gemini-3.8-flash-tts",
+ "ses_motoru": [
+  "gemini"
+ ],
+ "resim": {
+  "planli": 0,
+  "uretilen": 0
+ },
+ "duzen": {
+  "gorsel": 0.0,
+  "harita": 1.0,
+  "infografik": 0.0
+ },
+ "ses_temposu": {
+  "once": 13.56,
+  "sonra": 14.63,
+  "hedef": 15.0
+ },
+ "_tempo_orani": 1.08,
+ "sure_sn": 79.03,
+ "klip": {
+  "adet": 0,
+  "ekran_sn": 0,
+  "oran": 0.0
+ },
+ "gorsel_atif": [],
+ "foto_sayisi": 0,
+ "yakin_sayisi": 0,
+ "sinir_kaynaklari": [
+  {
+   "devlet": "Bizans",
+   "kaynak": "Byzantine Empire",
+   "sinir_yili": 1300
+  },
+  {
+   "devlet": "Bizans",
+   "kaynak": "Byzantine Empire",
+   "sinir_yili": 1279
+  },
+  {
+   "devlet": "Bizans",
+   "kaynak": "Byzantine Empire",
+   "sinir_yili": 1300
+  },
+  {
+   "devlet": "Bizans",
+   "kaynak": "Byzantine Empire",
+   "sinir_yili": 1300
+  },
+  {
+   "devlet": "Osmanlı",
+   "kaynak": "Ottoman Empire",
+   "sinir_yili": 1400
+  },
+  {
+   "devlet": "Bizans",
+   "kaynak": "Byzantine Empire",
+   "sinir_yili": 1300
+  },
+  {
+   "devlet": "Osmanlı",
+   "kaynak": "Ottoman Empire",
+   "sinir_yili": 1400
+  }
+ ],
+ "kalite_hatalari": [],
+ "gecti": true,
+ "mp4": {
+  "yol": "/tmp/otonom_cikti/video/s-2026-12-15-osman-gazi.mp4",
+  "boyut": 45035371
+ },
+ "bolumler": null,
+ "sure_toplam_sn": 428.9,
+ "maliyet": {
+  "usd": 0.0582,
+  "tl": 2.91
+ }
+}
