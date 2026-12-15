@@ -1,0 +1,122 @@
+{
+ "konu": "Kapıkulu süvarileri",
+ "format": "shorts",
+ "kimlik": "s-2026-12-16-kapikulu-suvarileri",
+ "motor": "anlatim",
+ "notlar": [
+  "haritalar: ['konum', 'rota', 'karsilastirma', 'rota', 'savas', 'kusatma', 'buyume', 'rota']",
+  "anlatım temposu 12.2 → 13.1 kr/sn (%8 hızlandırıldı)"
+ ],
+ "tarz": "harita",
+ "cesitlilik": {
+  "kanca": "efsane",
+  "aci": "cografya",
+  "kapanis": "haklı"
+ },
+ "dil": "tr",
+ "arama": [
+  "Kapıkulu süvarileri",
+  "Kapıkulu Ocağı",
+  "Sipahi"
+ ],
+ "kanca_benzerligi": {
+  "oran": 0.35,
+  "en_benzer": "Sizce bir hükümdar sadece 8 yılda koca bir imparatorluğun sınırlarını nasıl ikiye katlayabilir?"
+ },
+ "dogrulama": [
+  "düzeltildi: 'Doğu bozkırlarında tüfekli atlılar önem kazanınca,' → 'Avrupa ordularında tüfek kullanan süvariler yaygın' (C13'te tüfekli süvarilerin yaygınlaştığı yer 'Avrupa ordular)"
+ ],
+ "tamamlanan_konumlar": 0,
+ "atilan_ogeler": [
+  "sahne 7 buyume: {\"devlet\": \"Osmanlı\", \"yillar\": [1826]} → büyüme için en az 2 yılın sınırı bulunamadı"
+ ],
+ "kelime": 123,
+ "diyalog_cumle": 0,
+ "ses_modeli": "gemini-3.8-flash-tts",
+ "ses_motoru": [
+  "gemini"
+ ],
+ "resim": {
+  "planli": 0,
+  "uretilen": 0
+ },
+ "duzen": {
+  "gorsel": 0.0,
+  "harita": 1.0,
+  "infografik": 0.0
+ },
+ "ses_temposu": {
+  "once": 12.16,
+  "sonra": 13.12,
+  "hedef": 15.0
+ },
+ "_tempo_orani": 1.08,
+ "sure_sn": 77.39,
+ "klip": {
+  "adet": 0,
+  "ekran_sn": 0,
+  "oran": 0.0
+ },
+ "gorsel_atif": [],
+ "foto_sayisi": 0,
+ "yakin_sayisi": 0,
+ "sinir_kaynaklari": [
+  {
+   "devlet": "Osmanlı",
+   "kaynak": "Ottoman Empire",
+   "sinir_yili": 1600
+  },
+  {
+   "devlet": "Osmanlı",
+   "kaynak": "Ottoman Empire",
+   "sinir_yili": 1530
+  },
+  {
+   "devlet": "Safevi",
+   "kaynak": "Safavid Empire",
+   "sinir_yili": 1530
+  },
+  {
+   "devlet": "Osmanlı",
+   "kaynak": "Ottoman Empire",
+   "sinir_yili": 1600
+  },
+  {
+   "devlet": "Osmanlı",
+   "kaynak": "Ottoman Empire",
+   "sinir_yili": 1600
+  },
+  {
+   "devlet": "Osmanlı",
+   "kaynak": "Ottoman Empire",
+   "sinir_yili": 1600
+  },
+  {
+   "devlet": "Osmanlı",
+   "kaynak": "Ottoman Empire",
+   "sinir_yili": 1600
+  },
+  {
+   "devlet": "Osmanlı",
+   "kaynak": "Ottoman Empire",
+   "sinir_yili": 1815
+  },
+  {
+   "devlet": "Osmanlı",
+   "kaynak": "Ottoman Empire",
+   "sinir_yili": 1815
+  }
+ ],
+ "kalite_hatalari": [],
+ "gecti": true,
+ "mp4": {
+  "yol": "/tmp/otonom_cikti/video/s-2026-12-16-kapikulu-suvarileri.mp4",
+  "boyut": 61343639
+ },
+ "bolumler": null,
+ "sure_toplam_sn": 422.0,
+ "maliyet": {
+  "usd": 0.0681,
+  "tl": 3.4
+ }
+}
