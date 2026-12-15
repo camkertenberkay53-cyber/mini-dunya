@@ -389,6 +389,34 @@
   "video": "s-2026-12-11-p1-osmanli-imparatorlugu-yikilmasaydi-haritalar-nas.mp4",
   "video_id": "kdK9fY3JC80"
  },
+ "s-2026-12-15-gundem": {
+  "cesitlilik": {
+   "aci": "hata",
+   "kanca": "sayi",
+   "kapanis": "haklı"
+  },
+  "durum": "yuklendi",
+  "gercek_konu": "Dünyanın En Çok Altın Rezervine Sahip 5 Ülkesi",
+  "gizlilik": "public",
+  "guncelleme": "2026-12-15T15:08:31+00:00",
+  "gundem": {
+   "gundem": "altın",
+   "konu": "Dünyanın En Çok Altın Rezervine Sahip 5 Ülkesi",
+   "neden": "Yoğun altın aramalarından yola çıkarak dünya haritası üzerinde en büyük yer altı altın rezervlerine sahip dev ülkelerin coğrafi dağılımı görselleştirilebilir."
+  },
+  "kanca": "İkinci Dünya Savaşı bittiğinde ABD, dünyadaki resmi para altınının tam yüzde yetmiş beşine sahipti.",
+  "kimlik": "s-2026-12-15-gundem",
+  "maliyet": {
+   "tl": 2.83,
+   "usd": 0.0567
+  },
+  "publishAt": null,
+  "sure_sn": 55.6,
+  "tarz": "dunya",
+  "url": "https://youtu.be/tra2fqs7vZ8",
+  "video": "s-2026-12-15-gundem.mp4",
+  "video_id": "tra2fqs7vZ8"
+ },
  "u-2026-12-08-araba-nasil-icat-edildi-ve-dunyaya-nasil-yayildi": {
   "cesitlilik": {
    "aci": "ekonomi",
