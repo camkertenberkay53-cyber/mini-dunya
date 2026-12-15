@@ -515,11 +515,30 @@
  },
  "s-2026-12-16-gundem": {
   "bosa_tl": 2.71,
+  "cesitlilik": {
+   "aci": "ekonomi",
+   "kanca": "gun",
+   "kapanis": "sen"
+  },
   "deneme": 1,
-  "durum": "hata",
-  "guncelleme": "2026-12-15T19:12:49+00:00",
+  "durum": "yuklendi",
+  "gercek_konu": "gundem",
+  "gizlilik": "private",
+  "guncelleme": "2026-12-15T19:28:47+00:00",
+  "gundem": null,
+  "kanca": "Haziran 1992'de tek bir zirve küresel gündemi ve kaynakları tamamen değiştirdi.",
   "kimlik": "s-2026-12-16-gundem",
-  "neden": "kurgu: failure; rapor var: seslendirme: Gemini seslendirme tamamlanamadı: parça 6 seslendirilemedi: anormal süre (24.2 sn, 2.9 kr/sn)"
+  "maliyet": {
+   "tl": 4.42,
+   "usd": 0.0885
+  },
+  "neden": "kurgu: failure; rapor var: seslendirme: Gemini seslendirme tamamlanamadı: parça 6 seslendirilemedi: anormal süre (24.2 sn, 2.9 kr/sn)",
+  "publishAt": "2026-12-16T09:30:00Z",
+  "sure_sn": 47.24,
+  "tarz": "dunya",
+  "url": "https://youtu.be/AgglINcbTds",
+  "video": "s-2026-12-16-gundem.mp4",
+  "video_id": "AgglINcbTds"
  },
  "s-2026-12-16-turk-sandigin-markalardan-hangileri-hala-turk": {
   "cesitlilik": {
