@@ -1,0 +1,82 @@
+{
+ "konu": "gundem",
+ "format": "shorts",
+ "kimlik": "s-2026-12-16-gundem",
+ "motor": "anlatim",
+ "notlar": [
+  "haritalar: []",
+  "anlatım temposu 13.2 → 14.2 kr/sn (%8 hızlandırıldı)"
+ ],
+ "tarz": "dunya",
+ "cesitlilik": {
+  "kanca": "gun",
+  "aci": "ekonomi",
+  "kapanis": "sen"
+ },
+ "dil": "tr",
+ "arama": [
+  "Gündem belirleme teorisi",
+  "Haber",
+  "Kitle iletişimi"
+ ],
+ "kanca_benzerligi": {
+  "oran": 0.51,
+  "en_benzer": "Haziran 1992'de Rio de Janeiro'da Birleşmiş Milletler Çevre ve Kalkınma Konferansı yapıldı."
+ },
+ "dogrulama": [
+  "çıkarıldı: '15. yüzyılda Stanisław, Töton Şövalyelerine karşı savaşı ilk' (C16 Stanisław'ın eserinin adil savaşa adanmış ilk eser olduğ)",
+  "düzeltildi: 'Bugün Amerikan hanelerinin %98'i günde ortalama 4 ' → 'Bugün Amerikan hanelerinin %98'inde televizyon bul' (C7 hanelerin %98'inde televizyon bulunduğunu, hanelerin deği)",
+  "1 sahne cümlesi kalmadığı için çıkarıldı"
+ ],
+ "tamamlanan_konumlar": 0,
+ "atilan_ogeler": [],
+ "kelime": 89,
+ "diyalog_cumle": 2,
+ "ses_modeli": "gemini-3.1-flash-tts-preview",
+ "ses_motoru": [
+  "gemini"
+ ],
+ "gorunum": "altin",
+ "resim": {
+  "planli": 0,
+  "uretilen": 0
+ },
+ "duzen": {
+  "gorsel": 0.0,
+  "harita": 0.0,
+  "infografik": 1.0
+ },
+ "ses_temposu": {
+  "once": 13.21,
+  "sonra": 14.24,
+  "hedef": 15.0
+ },
+ "_tempo_orani": 1.08,
+ "sure_sn": 47.24,
+ "klip": {
+  "adet": 0,
+  "ekran_sn": 0,
+  "oran": 0.0
+ },
+ "gorsel_atif": [],
+ "foto_sayisi": 0,
+ "yakin_sayisi": 0,
+ "yazi_cakismasi": 0,
+ "uydu_doku": {
+  "ad": "nasa_21600",
+  "genislik": 16384
+ },
+ "sinir_kaynaklari": [],
+ "kalite_hatalari": [],
+ "gecti": true,
+ "mp4": {
+  "yol": "/tmp/otonom_cikti/video/s-2026-12-16-gundem.mp4",
+  "boyut": 37474468
+ },
+ "bolumler": null,
+ "sure_toplam_sn": 758.2,
+ "maliyet": {
+  "usd": 0.0885,
+  "tl": 4.42
+ }
+}
