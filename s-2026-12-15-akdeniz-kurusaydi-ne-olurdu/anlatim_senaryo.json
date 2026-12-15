@@ -1,0 +1,382 @@
+{
+ "baslik": "Akdeniz Kurusaydı Ne Olurdu? Çılgın Atlantropa Planı! 🌊⚠️",
+ "aciklama": "Dünya okyanuslarının %0,7'sini oluşturan Akdeniz tamamen kurutulsaydı harita nasıl değişirdi? 1928'deki çılgın Atlantropa projesini ve Türkiye'ye etkilerini inceliyoruz.",
+ "sahneler": [
+  {
+   "tur": "dunya",
+   "etiket": "YA OLSAYDI | ATLANTROPA",
+   "baslik": "AKDENİZ KURUSAYDI NE OLURDU?",
+   "kamera": {
+    "merkez": [
+     15.0,
+     36.0
+    ],
+    "genislik_km": 5000
+   },
+   "ulkeler": [
+    {
+     "iso": "TR"
+    },
+    {
+     "iso": "GR",
+     "renk": "#2a52be"
+    },
+    {
+     "iso": "IT",
+     "renk": "#2a52be"
+    }
+   ],
+   "toplar": [
+    {
+     "iso": "TR",
+     "konum": [
+      32.0,
+      39.0
+     ],
+     "ifade": "saskin",
+     "sapka": "yok"
+    }
+   ],
+   "anlatim": [
+    {
+     "metin": "Dünya okyanuslarının yüzde 0,7'sini oluşturan Akdeniz aniden kurusaydı harita nasıl görünürdü?",
+     "kartlar": [
+      "C13"
+     ]
+    }
+   ]
+  },
+  {
+   "tur": "dunya",
+   "etiket": "TARİHSEL PLAN | 1928",
+   "kamera": {
+    "merkez": [
+     -3.0,
+     42.0
+    ],
+    "genislik_km": 3000
+   },
+   "ulkeler": [
+    {
+     "iso": "DE"
+    },
+    {
+     "iso": "ES"
+    },
+    {
+     "iso": "MA"
+    }
+   ],
+   "toplar": [
+    {
+     "iso": "DE",
+     "konum": [
+      10.0,
+      51.0
+     ],
+     "ifade": "kararli",
+     "sapka": "yok"
+    }
+   ],
+   "belge": {
+    "baslik": "ATLANTROPA PROJESİ",
+    "alt": "Herman Sörgel · 1928 Planı"
+   },
+   "anlatim": [
+    {
+     "metin": "1928 yılında Herman Sörgel, Atlantropa projesiyle Akdeniz'i kurutmayı resmen teklif etti.",
+     "kartlar": [
+      "C3",
+      "C12"
+     ]
+    },
+    {
+     "metin": "Avrupa ile Afrika'yı birleştirecektik!",
+     "konusan": "DE",
+     "kartlar": [
+      "C3",
+      "C10"
+     ]
+    }
+   ]
+  },
+  {
+   "tur": "harita",
+   "harita_turu": "rota",
+   "yil": 1928,
+   "kamera": {
+    "merkez": [
+     12.0,
+     36.0
+    ],
+    "genislik_km": 3500
+   },
+   "devletler": [
+    {
+     "ad": "Osmanlı",
+     "rakip": false,
+     "yayilma_merkezi": "İstanbul"
+    }
+   ],
+   "sehirler": [
+    {
+     "ad": "Cebelitarık",
+     "vurgu": true,
+     "konum": [
+      -5.35,
+      36.14
+     ]
+    },
+    {
+     "ad": "Çanakkale",
+     "vurgu": true,
+     "konum": [
+      26.4,
+      40.15
+     ]
+    }
+   ],
+   "rotalar": [
+    {
+     "yol": [
+      "Cebelitarık",
+      "Çanakkale"
+     ],
+     "ikon": "gemi",
+     "etiket": "Baraj Kuşağı",
+     "tur": "ok"
+    }
+   ],
+   "anlatim": [
+    {
+     "metin": "1. CEBELİTARIK VE ÇANAKKALE BARAJLA TUTULACAKTI.",
+     "kartlar": [
+      "C12"
+     ]
+    },
+    {
+     "metin": "Cebelitarık ve Çanakkale boğazlarına kurulacak dev barajlarla su 200 metre alçaltılacaktı.",
+     "kartlar": [
+      "C7",
+      "C12"
+     ]
+    }
+   ]
+  },
+  {
+   "tur": "dunya",
+   "etiket": "2. DEV ÇUKURLAR VE ÇÖLLER",
+   "kamera": {
+    "merkez": [
+     21.5,
+     36.5
+    ],
+    "genislik_km": 2000
+   },
+   "ulkeler": [
+    {
+     "iso": "IT"
+    },
+    {
+     "iso": "GR"
+    }
+   ],
+   "noktalar": [
+    {
+     "konum": [
+      21.13,
+      36.56
+     ],
+     "etiket": "Kalipso Çukuru",
+     "deger": "5267 m",
+     "ikon": "sicak",
+     "renk": "#c0392b"
+    }
+   ],
+   "toplar": [
+    {
+     "iso": "IT",
+     "konum": [
+      15.0,
+      39.5
+     ],
+     "ifade": "kizgin",
+     "sapka": "yok"
+    }
+   ],
+   "anlatim": [
+    {
+     "metin": "Akdeniz'in 5267 metrelik Kalipso Çukuru gibi devasa tuz çölleri ortaya çıkardı.",
+     "kartlar": [
+      "C15"
+     ]
+    },
+    {
+     "metin": "Bütün limanlarımız ve ticaretimiz kururdu!",
+     "konusan": "IT",
+     "kartlar": [
+      "C7"
+     ]
+    }
+   ]
+  },
+  {
+   "tur": "harita",
+   "harita_turu": "buyume",
+   "yil": 1930,
+   "kamera": {
+    "merkez": [
+     15.0,
+     36.0
+    ],
+    "genislik_km": 4000
+   },
+   "devletler": [
+    {
+     "ad": "Roma",
+     "rakip": false,
+     "yayilma_merkezi": "Roma"
+    }
+   ],
+   "buyume": {
+    "devlet": "Roma",
+    "yillar": [
+     1928,
+     1935,
+     1945,
+     1952
+    ]
+   },
+   "anlatim": [
+    {
+     "metin": "2. YENİ KARALAR AÇILACAKTI.",
+     "kartlar": [
+      "C3",
+      "C7"
+     ]
+    },
+    {
+     "metin": "Sörgel ölümüne kadar bu yeni toprakların Avrupa ve Afrika'yı bağlayacağını savundu.",
+     "kartlar": [
+      "C3",
+      "C10"
+     ]
+    }
+   ]
+  },
+  {
+   "tur": "dunya",
+   "etiket": "3. TARİHİN İZİ | MESSİNİYEN",
+   "kamera": {
+    "merkez": [
+     18.0,
+     34.0
+    ],
+    "genislik_km": 3800
+   },
+   "ulkeler": [
+    {
+     "iso": "EG"
+    },
+    {
+     "iso": "LY"
+    }
+   ],
+   "damga": {
+    "yazi": "1000 M ÇÖKÜŞ"
+   },
+   "anlatim": [
+    {
+     "metin": "Messiniyen tuz krizinde Akdeniz gerçekten kurumuş, tabanı 1000 metreden fazla çökmüştü.",
+     "kartlar": [
+      "C6"
+     ]
+    }
+   ]
+  },
+  {
+   "tur": "dunya",
+   "etiket": "TÜRKİYE BAĞI | KIYAS",
+   "kamera": {
+    "merkez": [
+     30.0,
+     37.0
+    ],
+    "genislik_km": 2200
+   },
+   "ulkeler": [
+    {
+     "iso": "TR"
+    }
+   ],
+   "tasi": {
+    "iso": "TR",
+    "hedef": [
+     18.0,
+     35.0
+    ]
+   },
+   "bilgi_karti": {
+    "ust": "ALAN KIYASI",
+    "baslik": "2.500.000 KM²",
+    "alt": "Türkiye'nin 3 katından fazla",
+    "deger": "3x TR",
+    "ikon": "ulasim"
+   },
+   "anlatim": [
+    {
+     "metin": "Akdeniz, yaklaşık 2.500.000 kilometrekare yüzölçümüne sahiptir.",
+     "kartlar": [
+      "C13"
+     ]
+    }
+   ]
+  },
+  {
+   "tur": "dunya",
+   "etiket": "KAPANIŞ | SENİN FİKRİN?",
+   "kamera": {
+    "merkez": [
+     20.0,
+     37.0
+    ],
+    "genislik_km": 4200
+   },
+   "ulkeler": [
+    {
+     "iso": "TR"
+    },
+    {
+     "iso": "DE"
+    },
+    {
+     "iso": "IT"
+    }
+   ],
+   "toplar": [
+    {
+     "iso": "TR",
+     "konum": [
+      31.0,
+      39.0
+     ],
+     "ifade": "kararli",
+     "sapka": "asker"
+    }
+   ],
+   "buyuk_yazi": {
+    "yazi": "EN BÜYÜK HATA MIYDI?",
+    "ust": "ATLANTROPA MI DOĞA MI?"
+   },
+   "anlatim": [
+    {
+     "metin": "Sence okyanusların yüzde 0,7'sini kurutmak tarihin en büyük çılgınlığı mı olurdu?",
+     "kartlar": [
+      "C13"
+     ]
+    }
+   ]
+  }
+ ],
+ "_dikey": true
+}
