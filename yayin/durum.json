@@ -396,6 +396,30 @@
   "video": "s-2026-12-15-p2-i-kosova-muharebesi.mp4",
   "video_id": "HQLovrsgkhg"
  },
+ "s-2026-12-15-yildirim-bayezid": {
+  "cesitlilik": {
+   "aci": "cografya",
+   "kanca": "soru",
+   "kapanis": "sen"
+  },
+  "durum": "yuklendi",
+  "gercek_konu": "Yıldırım Bayezid",
+  "gizlilik": "public",
+  "guncelleme": "2026-12-15T18:24:36+00:00",
+  "gundem": null,
+  "kanca": "İki kıtayı titreten bir hükümdarın kaderini ordular mı belirledi, yoksa adım attığı coğrafya mı?",
+  "kimlik": "s-2026-12-15-yildirim-bayezid",
+  "maliyet": {
+   "tl": 2.44,
+   "usd": 0.0488
+  },
+  "publishAt": null,
+  "sure_sn": 66.17,
+  "tarz": "harita",
+  "url": "https://youtu.be/1Ezdp--bIF0",
+  "video": "s-2026-12-15-yildirim-bayezid.mp4",
+  "video_id": "1Ezdp--bIF0"
+ },
  "u-2026-12-08-malazgirt-meydan-muharebesi": {
   "cesitlilik": {
    "aci": "kaybeden",
