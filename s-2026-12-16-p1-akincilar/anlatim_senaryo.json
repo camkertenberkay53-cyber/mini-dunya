@@ -1,0 +1,227 @@
+{
+ "baslik": "Akıncıların Sonu: Bir Köprüde Biten 300 Yıllık Ocak (1. Bölüm)",
+ "aciklama": "Balkan akınlarının öncüsü Mihaloğulları ve Osmanlı akıncı ocağı, 1595 yılındaki Eflak Seferi'nde tarihin en kritik tuzağına doğru sürüklendi. Tuna kıyısında kurulan köprü bir orduyu nasıl yok etti?",
+ "karakterler": [
+  {
+   "ad": "Koca Sinan Paşa",
+   "tarif": "Elderly Ottoman grand vizier in his 70s, long white beard, wearing an elaborate fur-lined kaftan and an imperial turban, stern and determined expression."
+  },
+  {
+   "ad": "Mihaloğlu Akıncısı",
+   "tarif": "Ottoman light cavalry raider, rugged face, wearing leather armor, wolf pelt across his shoulders, holding a composite bow and short spear."
+  }
+ ],
+ "sahneler": [
+  {
+   "tur": "harita",
+   "harita_turu": "savas",
+   "yil": 1402,
+   "egim": true,
+   "kamera": {
+    "merkez": [
+     32.85,
+     39.93
+    ],
+    "genislik_km": 600
+   },
+   "devletler": [
+    {
+     "ad": "Osmanlı",
+     "rakip": false,
+     "yayilma_merkezi": "Bursa"
+    },
+    {
+     "ad": "Timurlu",
+     "rakip": true,
+     "yayilma_merkezi": "Semerkant"
+    }
+   ],
+   "savas": {
+    "yer": "Ankara",
+    "taraflar": [
+     "Osmanlı",
+     "Timurlu"
+    ],
+    "kazanan": "Timurlu",
+    "etiket": "Ankara Savaşı 1402"
+   },
+   "anlatim": [
+    {
+     "metin": "1402 Ankara Savaşı'nda Mihaloğlu Mahmud Bey, babası ve dedesiyle birlikte savaş meydanında şehit düştü.",
+     "kartlar": [
+      "C7"
+     ]
+    }
+   ]
+  },
+  {
+   "tur": "harita",
+   "harita_turu": "karsilastirma",
+   "yil": 1573,
+   "kamera": {
+    "merkez": [
+     26.0,
+     42.0
+    ],
+    "genislik_km": 900
+   },
+   "devletler": [
+    {
+     "ad": "Osmanlı",
+     "rakip": false,
+     "yayilma_merkezi": "İstanbul",
+     "alan_goster": true
+    }
+   ],
+   "sehirler": [
+    {
+     "ad": "Filibe",
+     "vurgu": true,
+     "konum": [
+      24.75,
+      42.14
+     ]
+    },
+    {
+     "ad": "Üsküdar",
+     "vurgu": true,
+     "konum": [
+      29.02,
+      41.02
+     ]
+    }
+   ],
+   "isaretler": [
+    {
+     "ikon": "defter",
+     "yer": "Filibe",
+     "etiket": "Muafiyet 1573"
+    }
+   ],
+   "anlatim": [
+    {
+     "metin": "Fakat 1573'te Filibe'deki bazı köyler Üsküdar'daki imaret vakfına devredilince akıncı verme mükellefiyetinden muaf tutuldu.",
+     "kartlar": [
+      "C1"
+     ]
+    }
+   ]
+  },
+  {
+   "tur": "harita",
+   "harita_turu": "kusatma",
+   "yil": 1595,
+   "kamera": {
+    "merkez": [
+     26.0,
+     44.0
+    ],
+    "genislik_km": 700
+   },
+   "kamera_son": {
+    "merkez": [
+     25.96,
+     43.88
+    ],
+    "genislik_km": 400
+   },
+   "devletler": [
+    {
+     "ad": "Osmanlı",
+     "rakip": false,
+     "yayilma_merkezi": "İstanbul"
+    }
+   ],
+   "sehirler": [
+    {
+     "ad": "Yergöğü",
+     "vurgu": true,
+     "konum": [
+      25.96,
+      43.88
+     ]
+    },
+    {
+     "ad": "Bükreş",
+     "vurgu": true,
+     "konum": [
+      26.1,
+      44.43
+     ]
+    }
+   ],
+   "kusatma": {
+    "yer": "Yergöğü",
+    "kusatan": "Osmanlı",
+    "sonuc": "dayandi",
+    "etiket": "Eflak Seferi 1595"
+   },
+   "anlatim": [
+    {
+     "metin": "1595 yılında Koca Sinan Paşa komutasındaki Osmanlı ordusu Eflak Seferi'ne çıktı.",
+     "kartlar": [
+      "C5"
+     ]
+    }
+   ]
+  },
+  {
+   "tur": "harita",
+   "harita_turu": "rota",
+   "yil": 1595,
+   "egim": true,
+   "kamera": {
+    "merkez": [
+     25.96,
+     43.88
+    ],
+    "genislik_km": 300
+   },
+   "devletler": [
+    {
+     "ad": "Osmanlı",
+     "rakip": false,
+     "yayilma_merkezi": "İstanbul"
+    }
+   ],
+   "sehirler": [
+    {
+     "ad": "Yergöğü",
+     "vurgu": true,
+     "konum": [
+      25.96,
+      43.88
+     ]
+    }
+   ],
+   "rotalar": [
+    {
+     "yol": [
+      "Bükreş",
+      "Yergöğü"
+     ],
+     "ikon": "ordu",
+     "etiket": "Geri Çekilme",
+     "tur": "rota"
+    }
+   ],
+   "isaretler": [
+    {
+     "ikon": "kale",
+     "yer": "Yergöğü",
+     "etiket": "Tuna Köprüsü"
+    }
+   ],
+   "anlatim": [
+    {
+     "metin": "Sefer dönüşünde ordu, Yergöğü mevkiinde Tuna Nehri üzerine kurulan köprüden geçmek zorundaydı.",
+     "kartlar": [
+      "C5",
+      "C6"
+     ]
+    }
+   ]
+  }
+ ],
+ "_dikey": true
+}
