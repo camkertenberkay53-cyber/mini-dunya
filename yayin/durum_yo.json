@@ -389,54 +389,6 @@
   "video": "s-2026-12-11-p1-osmanli-imparatorlugu-yikilmasaydi-haritalar-nas.mp4",
   "video_id": "kdK9fY3JC80"
  },
- "s-2026-12-12-hatay-neden-1939-da-turkiye-ye-katildi": {
-  "bosa_tl": 13.08,
-  "deneme": 2,
-  "durum": "hata",
-  "guncelleme": "2026-12-12T09:10:42+00:00",
-  "kimlik": "s-2026-12-12-hatay-neden-1939-da-turkiye-ye-katildi",
-  "neden": "kurgu: failure; rapor var: Gemini ön ödemeli bakiyesi bitti (HTTP 402) — AI Studio'dan bakiye yüklenmeli"
- },
- "s-2026-12-12-kibris-neden-ikiye-bolundu": {
-  "bosa_tl": 6.52,
-  "deneme": 1,
-  "durum": "hata",
-  "guncelleme": "2026-12-12T18:10:36+00:00",
-  "kimlik": "s-2026-12-12-kibris-neden-ikiye-bolundu",
-  "neden": "kurgu: failure; rapor var: Gemini ön ödemeli bakiyesi bitti (HTTP 402) — AI Studio'dan bakiye yüklenmeli"
- },
- "s-2026-12-13-kaliningrad-rusya-dan-neden-ayri-duruyor": {
-  "bosa_tl": 13.02,
-  "deneme": 2,
-  "durum": "hata",
-  "guncelleme": "2026-12-13T09:34:55+00:00",
-  "kimlik": "s-2026-12-13-kaliningrad-rusya-dan-neden-ayri-duruyor",
-  "neden": "kurgu: failure; rapor var: Gemini ön ödemeli bakiyesi bitti (HTTP 402) — AI Studio'dan bakiye yüklenmeli"
- },
- "s-2026-12-14-dunyanin-en-kalabalik-sehri-tokyo": {
-  "bosa_tl": 6.54,
-  "deneme": 1,
-  "durum": "hata",
-  "guncelleme": "2026-12-14T18:49:28+00:00",
-  "kimlik": "s-2026-12-14-dunyanin-en-kalabalik-sehri-tokyo",
-  "neden": "kurgu: failure; rapor var: Gemini ön ödemeli bakiyesi bitti (HTTP 402) — AI Studio'dan bakiye yüklenmeli"
- },
- "s-2026-12-14-dunyanin-en-uzak-adasi-tristan-da-cunha": {
-  "bosa_tl": 13.04,
-  "deneme": 2,
-  "durum": "hata",
-  "guncelleme": "2026-12-14T09:48:14+00:00",
-  "kimlik": "s-2026-12-14-dunyanin-en-uzak-adasi-tristan-da-cunha",
-  "neden": "kurgu: failure; rapor var: Gemini ön ödemeli bakiyesi bitti (HTTP 402) — AI Studio'dan bakiye yüklenmeli"
- },
- "s-2026-12-15-dunya-donmeyi-biraksaydi-ne-olurdu": {
-  "bosa_tl": 12.88,
-  "deneme": 2,
-  "durum": "hata",
-  "guncelleme": "2026-12-15T08:41:25+00:00",
-  "kimlik": "s-2026-12-15-dunya-donmeyi-biraksaydi-ne-olurdu",
-  "neden": "kurgu: failure; rapor var: Gemini ön ödemeli bakiyesi bitti (HTTP 402) — AI Studio'dan bakiye yüklenmeli"
- },
  "u-2026-12-08-araba-nasil-icat-edildi-ve-dunyaya-nasil-yayildi": {
   "cesitlilik": {
    "aci": "ekonomi",
@@ -460,13 +412,5 @@
   "url": "https://youtu.be/aUGk4zIxCM0",
   "video": "u-2026-12-08-araba-nasil-icat-edildi-ve-dunyaya-nasil-yayildi.mp4",
   "video_id": "aUGk4zIxCM0"
- },
- "u-2026-12-11-aya-ilk-ayak-basan-insanlar": {
-  "bosa_tl": 207.48,
-  "deneme": 3,
-  "durum": "hata",
-  "guncelleme": "2026-12-11T10:07:13+00:00",
-  "kimlik": "u-2026-12-11-aya-ilk-ayak-basan-insanlar",
-  "neden": "kurgu: failure; rapor var: Gemini ön ödemeli bakiyesi bitti (HTTP 402) — AI Studio'dan bakiye yüklenmeli"
  }
 }
