@@ -1,0 +1,112 @@
+{
+ "konu": "I. Kosova Muharebesi",
+ "format": "shorts",
+ "kimlik": "s-2026-12-15-p2-i-kosova-muharebesi",
+ "motor": "anlatim",
+ "notlar": [
+  "haritalar: ['konum', 'rota', 'savas', 'rota', 'buyume']",
+  "anlatım temposu 14.0 → 15.0 kr/sn (%7 hızlandırıldı)"
+ ],
+ "tarz": "harita",
+ "parca": 2,
+ "cesitlilik": {
+  "kanca": "sayi",
+  "aci": "lider",
+  "kapanis": "haklı"
+ },
+ "dil": "tr",
+ "arama": [
+  "I. Kosova Muharebesi",
+  "I. Murad",
+  "Lazar Hrebelyanoviç"
+ ],
+ "kanca_benzerligi": {
+  "oran": 0.42,
+  "en_benzer": "Dünyanın en güçlü ordusu, devasa coğrafyaların çetin doğasına boyun eğebilir miydi?"
+ },
+ "dogrulama": [
+  "çıkarıldı: 'Çatışmanın sonunda hem Sultan I. Murad hem de Prens Lazar ha' (Prens Lazar'ın savaşta öldüğü kartlarda geçmemektedir (yalnı)",
+  "çıkarıldı: 'Tarihçilere göre I. Murad, meydanda can veren tek Osmanlı pa' (I. Murad'ın meydanda can veren 'tek Osmanlı padişahı' olduğu)",
+  "1 sahne cümlesi kalmadığı için çıkarıldı"
+ ],
+ "tamamlanan_konumlar": 4,
+ "atilan_ogeler": [
+  "sahne 1 devletler: {\"ad\": \"Sırbistan\", \"rakip\": true, \"yayilma_merkezi\": \"Kruse → 'Sırbistan' 1400 sınır verisinde yok",
+  "sahne 3 devletler: {\"ad\": \"Sırbistan\", \"rakip\": true, \"yayilma_merkezi\": \"Kruse → 'Sırbistan' 1400 sınır verisinde yok",
+  "sahne 5 buyume: {\"devlet\": \"Osmanlı\", \"yillar\": [1389]} → büyüme için en az 2 yılın sınırı bulunamadı"
+ ],
+ "kelime": 95,
+ "diyalog_cumle": 0,
+ "ses_modeli": "gemini-3.8-flash-tts",
+ "ses_motoru": [
+  "gemini"
+ ],
+ "resim": {
+  "planli": 0,
+  "uretilen": 0
+ },
+ "duzen": {
+  "gorsel": 0.0,
+  "harita": 1.0,
+  "infografik": 0.0
+ },
+ "ses_temposu": {
+  "once": 14.01,
+  "sonra": 14.98,
+  "hedef": 15.0
+ },
+ "_tempo_orani": 1.070567867036011,
+ "sure_sn": 50.31,
+ "klip": {
+  "adet": 0,
+  "ekran_sn": 0,
+  "oran": 0.0
+ },
+ "gorsel_atif": [],
+ "foto_sayisi": 0,
+ "yakin_sayisi": 0,
+ "sinir_kaynaklari": [
+  {
+   "devlet": "Osmanlı",
+   "kaynak": "Ottoman Empire",
+   "sinir_yili": 1400
+  },
+  {
+   "devlet": "Osmanlı",
+   "kaynak": "Ottoman Empire",
+   "sinir_yili": 1400
+  },
+  {
+   "devlet": "Osmanlı",
+   "kaynak": "Ottoman Empire",
+   "sinir_yili": 1400
+  },
+  {
+   "devlet": "Osmanlı",
+   "kaynak": "Ottoman Empire",
+   "sinir_yili": 1400
+  },
+  {
+   "devlet": "Macaristan",
+   "kaynak": "Kingdom of Hungary",
+   "sinir_yili": 1400
+  },
+  {
+   "devlet": "Osmanlı",
+   "kaynak": "Ottoman Empire",
+   "sinir_yili": 1400
+  }
+ ],
+ "kalite_hatalari": [],
+ "gecti": true,
+ "mp4": {
+  "yol": "/tmp/otonom_cikti/video/s-2026-12-15-p2-i-kosova-muharebesi.mp4",
+  "boyut": 37525043
+ },
+ "bolumler": null,
+ "sure_toplam_sn": 271.6,
+ "maliyet": {
+  "usd": 0.0425,
+  "tl": 2.12
+ }
+}
