@@ -1,0 +1,83 @@
+{
+ "konu": "Dünya dönmeyi bıraksaydı ne olurdu",
+ "format": "shorts",
+ "kimlik": "s-2026-12-15-dunya-donmeyi-biraksaydi-ne-olurdu",
+ "motor": "anlatim",
+ "notlar": [
+  "haritalar: []",
+  "anlatım temposu 12.2 → 13.2 kr/sn (%8 hızlandırıldı)"
+ ],
+ "tarz": "dunya",
+ "cesitlilik": {
+  "kanca": "sayi",
+  "aci": "teknoloji",
+  "kapanis": "haklı"
+ },
+ "dil": "tr",
+ "arama": [
+  "Dünya'nın dönüşü",
+  "Coriolis kuvveti",
+  "Eylemsizlik momenti"
+ ],
+ "kanca_benzerligi": {
+  "oran": 0.34,
+  "en_benzer": "1902 kışında bir tatbikata çıkan 210 askerden tam 199'u dondurucu kara yenik düştü."
+ },
+ "dogrulama": [
+  "düzeltildi: 'Şu an ekvatorda saatte tam 1.674 kilometre hızla u' → 'Şu an ekvatorda saatte yaklaşık 1.674,7 kilometre ' (C14 ve C15'e göre ekvatordaki hız 'tam 1.674 km/h' değil, ya)",
+  "düzeltildi: '45 derece enleminde hız 1.184 kilometre; İstanbul ' → '45 derece enleminde dönüş hızı yaklaşık 1.184,2 ki' (İstanbul'un 45 derece enleminde olduğuna veya süpersonik fır)",
+  "çıkarıldı: 'Dünya saatte 1.674 kilometre hızla dursa sence kutuptakiler ' (C14'e göre hız tam 1.674 değil yaklaşık 1.674,7 km/h'dir ve )",
+  "1 sahne cümlesi kalmadığı için çıkarıldı"
+ ],
+ "tamamlanan_konumlar": 0,
+ "atilan_ogeler": [],
+ "kelime": 98,
+ "diyalog_cumle": 3,
+ "ses_modeli": "gemini-3.8-flash-tts",
+ "ses_motoru": [
+  "gemini"
+ ],
+ "gorunum": "altin",
+ "resim": {
+  "planli": 0,
+  "uretilen": 0
+ },
+ "duzen": {
+  "gorsel": 0.0,
+  "harita": 0.0,
+  "infografik": 1.0
+ },
+ "ses_temposu": {
+  "once": 12.24,
+  "sonra": 13.2,
+  "hedef": 15.0
+ },
+ "_tempo_orani": 1.08,
+ "sure_sn": 54.47,
+ "klip": {
+  "adet": 0,
+  "ekran_sn": 0,
+  "oran": 0.0
+ },
+ "gorsel_atif": [],
+ "foto_sayisi": 0,
+ "yakin_sayisi": 0,
+ "yazi_cakismasi": 0,
+ "uydu_doku": {
+  "ad": "nasa_21600",
+  "genislik": 16384
+ },
+ "sinir_kaynaklari": [],
+ "kalite_hatalari": [],
+ "gecti": true,
+ "mp4": {
+  "yol": "/tmp/otonom_cikti/video/s-2026-12-15-dunya-donmeyi-biraksaydi-ne-olurdu.mp4",
+  "boyut": 47128120
+ },
+ "bolumler": null,
+ "sure_toplam_sn": 533.9,
+ "maliyet": {
+  "usd": 0.0551,
+  "tl": 2.76
+ }
+}

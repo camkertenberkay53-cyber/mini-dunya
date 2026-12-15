@@ -1,0 +1,323 @@
+{
+ "baslik": "Dünya Dönmeyi Bıraksaydı Ne Olurdu? 🌍💥",
+ "aciklama": "Dünya ekvatorda tam 1.674 km hızla dönüyor! Peki bu dev hız aniden dursa ne olurdu? Ali Kuşçu'dan kutup sığınaklarına inanılmaz kıyamet senaryosu.",
+ "sahneler": [
+  {
+   "tur": "dunya",
+   "etiket": "DÜNYA | HIZ REKORU",
+   "baslik": "DÜNYA BİR ANDA DURSAYDI?",
+   "kamera": {
+    "merkez": [
+     0.0,
+     0.0
+    ],
+    "genislik_km": 11000
+   },
+   "ulkeler": [
+    {
+     "iso": "EC",
+     "renk": "#e74c3c"
+    }
+   ],
+   "toplar": [
+    {
+     "iso": "EC",
+     "konum": [
+      -78.5,
+      -0.2
+     ],
+     "ifade": "saskin",
+     "sapka": "yok"
+    }
+   ],
+   "anlatim": [
+    {
+     "metin": "Şu an ekvatorda saatte yaklaşık 1.674,7 kilometre hızla uzayda dönüyorsun!",
+     "kartlar": [
+      "C14",
+      "C15"
+     ]
+    }
+   ]
+  },
+  {
+   "tur": "dunya",
+   "etiket": "SAVRULMA | ATALET ETKİSİ",
+   "kamera": {
+    "merkez": [
+     20.0,
+     5.0
+    ],
+    "genislik_km": 6000
+   },
+   "ulkeler": [
+    {
+     "iso": "BR"
+    },
+    {
+     "iso": "CD"
+    }
+   ],
+   "toplar": [
+    {
+     "iso": "BR",
+     "konum": [
+      -50.0,
+      -10.0
+     ],
+     "ifade": "saskin",
+     "sapka": "yok"
+    }
+   ],
+   "damga": {
+    "yazi": "SÜPER SİLAH GİBİ",
+    "cumle": 0
+   },
+   "anlatim": [
+    {
+     "metin": "1. İNANILMAZ FIRLAMA: Dünya aniden dursa, fizik kuralları acımasız bir silaha dönüşürdü.",
+     "kartlar": [
+      "C8",
+      "C14"
+     ]
+    },
+    {
+     "metin": "Hey, kemerleri bağlamayı unuttuk galiba!",
+     "konusan": "BR"
+    }
+   ]
+  },
+  {
+   "tur": "dunya",
+   "etiket": "TÜRKİYE | SAVRULMA FARKI",
+   "kamera": {
+    "merkez": [
+     35.0,
+     39.0
+    ],
+    "genislik_km": 2400
+   },
+   "ulkeler": [
+    {
+     "iso": "TR"
+    }
+   ],
+   "toplar": [
+    {
+     "iso": "TR",
+     "konum": [
+      32.8,
+      39.9
+     ],
+     "ifade": "kararli",
+     "sapka": "asker"
+    }
+   ],
+   "noktalar": [
+    {
+     "konum": [
+      28.9,
+      41.0
+     ],
+     "etiket": "İstanbul",
+     "deger": "~1.200 km/s",
+     "ikon": "ulasim",
+     "renk": "#f1c40f"
+    }
+   ],
+   "anlatim": [
+    {
+     "metin": "45 derece enleminde dönüş hızı yaklaşık 1.184,2 kilometreye düşer.",
+     "kartlar": [
+      "C16"
+     ]
+    },
+    {
+     "metin": "Sakin olun, durumu kontrol altına alıyoruz!",
+     "konusan": "TR"
+    }
+   ]
+  },
+  {
+   "tur": "dunya",
+   "etiket": "TARİH | BİLİM TEKNOLOJİSİ",
+   "kamera": {
+    "merkez": [
+     55.0,
+     38.0
+    ],
+    "genislik_km": 3500
+   },
+   "gorunum": "eski",
+   "yil": "1450",
+   "ulkeler": [
+    {
+     "iso": "UZ"
+    },
+    {
+     "iso": "IR"
+    }
+   ],
+   "oklar": [
+    {
+     "yol": [
+      [
+       66.9,
+       39.6
+      ],
+      [
+       35.0,
+       39.0
+      ]
+     ],
+     "ikon": "insan",
+     "renk": "#3498db"
+    }
+   ],
+   "anlatim": [
+    {
+     "metin": "Semerkant ve Meraga'da Ali Kuşçu ile Tusi, Kopernik'ten önce bu dönüşü tartışmıştı.",
+     "kartlar": [
+      "C19",
+      "C20"
+     ]
+    }
+   ]
+  },
+  {
+   "tur": "dunya",
+   "etiket": "GÜN DÖNGÜSÜ | ZAMAN",
+   "kamera": {
+    "merkez": [
+     0.0,
+     20.0
+    ],
+    "genislik_km": 9000
+   },
+   "ulkeler": [
+    {
+     "iso": "DZ"
+    },
+    {
+     "iso": "NE"
+    }
+   ],
+   "bilgi_karti": {
+    "ust": "GÜN DÖNGÜSÜ",
+    "baslik": "6 AY GÜNDÜZ",
+    "alt": "Güneş yılına bağlı kalır",
+    "deger": "86.400 sn yok",
+    "ikon": "sicak",
+    "cumle": 0
+   },
+   "anlatim": [
+    {
+     "metin": "2. SONSUZ GÜNDÜZ VE GECE: 86.400 saniyelik gün biter, altı ay kavurucu gündüz yaşanırdı.",
+     "kartlar": [
+      "C2",
+      "C5"
+     ]
+    }
+   ]
+  },
+  {
+   "tur": "dunya",
+   "etiket": "KUTUPLAR | SIFIR NOKTASI",
+   "kamera": {
+    "merkez": [
+     15.0,
+     75.0
+    ],
+    "genislik_km": 4000
+   },
+   "ulkeler": [
+    {
+     "iso": "NO"
+    }
+   ],
+   "rozetler": [
+    {
+     "ikon": "kar",
+     "deger": "0 km/s",
+     "konum": [
+      15.0,
+      80.0
+     ],
+     "renk": "#00bcd4"
+    }
+   ],
+   "isgal": {
+    "saldiran": "NO",
+    "hedef": "SE"
+   },
+   "anlatim": [
+    {
+     "metin": "3. KUTUP TAKTİĞİ: Dönüş hızı kutuplarda sıfır olduğundan, en güvenli sığınak orası olurdu.",
+     "kartlar": [
+      "C9",
+      "C14"
+     ]
+    }
+   ]
+  },
+  {
+   "tur": "dunya",
+   "etiket": "ZAMAN REKORU | 2022",
+   "kamera": {
+    "merkez": [
+     2.35,
+     48.85
+    ],
+    "genislik_km": 2200
+   },
+   "ulkeler": [
+    {
+     "iso": "FR"
+    }
+   ],
+   "noktalar": [
+    {
+     "konum": [
+      2.35,
+      48.85
+     ],
+     "etiket": "Foucault Sarkacı",
+     "deger": "1851",
+     "ikon": "rekor",
+     "renk": "#9b59b6"
+    }
+   ],
+   "toplar": [
+    {
+     "iso": "FR",
+     "konum": [
+      4.0,
+      46.0
+     ],
+     "ifade": "mutlu",
+     "sapka": "yok"
+    }
+   ],
+   "buyuk_yazi": {
+    "yazi": "1,59 MS HIZLI!",
+    "ust": "29 HAZİRAN 2022",
+    "cumle": 0
+   },
+   "anlatim": [
+    {
+     "metin": "Neyse ki Dünya durmuyor; aksine 2022'de günü 1,59 milisaniye daha hızlı tamamladı!",
+     "kartlar": [
+      "C1",
+      "C12",
+      "C24"
+     ]
+    },
+    {
+     "metin": "Sarkacım bile bu hıza yetişemiyor!",
+     "konusan": "FR"
+    }
+   ]
+  }
+ ],
+ "_dikey": true
+}
