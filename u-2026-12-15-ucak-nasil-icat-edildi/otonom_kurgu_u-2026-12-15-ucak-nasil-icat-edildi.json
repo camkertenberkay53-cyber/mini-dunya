@@ -1,0 +1,195 @@
+{
+ "konu": "Uçak nasıl icat edildi",
+ "format": "uzun",
+ "kimlik": "u-2026-12-15-ucak-nasil-icat-edildi",
+ "motor": "anlatim",
+ "notlar": [
+  "haritalar: ['rota', 'rota', 'rota', 'savas', 'buyume', 'rota', 'rota', 'savas', 'kusatma', 'buyume', 'rota', 'rota', 'savas', 'buyume', 'rota', 'karsilastirma', 'rota', 'kusatma', 'rota', 'buyume', 'savas', 'rota', 'buyume', 'rota', 'buyume']",
+  "sahne 63: konuşan 'US' sahnede top değil — anlatıcıya verildi",
+  "anlatım temposu 13.4 → 14.0 kr/sn (%4 hızlandırıldı)"
+ ],
+ "tarz": "dunya",
+ "cesitlilik": {
+  "kanca": "sonbas",
+  "aci": "kaybeden",
+  "kapanis": "haklı"
+ },
+ "dil": "tr",
+ "arama": [
+  "Wright Kardeşler",
+  "Uçak",
+  "Havacılık tarihi"
+ ],
+ "kanca_benzerligi": {
+  "oran": 0.33,
+  "en_benzer": "Tarihin en başında Türkler ile İngilizler tamamen yer değiştirseydi ne olurdu?"
+ },
+ "dogrulama": [
+  "düzeltildi: 'Ancak 1903'teki insanlı denemede hava taşıtı fırla' → 'Ancak 1903'teki denemede hava taşıtı fırlatma anın' (Kartlarda Potomac Nehri bilgisi yer almamaktadır.)",
+  "düzeltildi: 'Smithsonian ve Chanute tarafından toplanan 50 fark' → 'Chanute tarafından belirlenen 50 farklı Smeaton ka' (Kartlara göre Smeaton katsayılarını toplayan/tanımlayan Smit)",
+  "düzeltildi: '1902 planöründe kanat eğim oranını 1'e 24'e düşüre' → '1902 planöründe kanat eğim oranını 1'e 24'e düşüre' (C14 ve C15'e göre 1902 planörü taşıma sorununu kökünden çözm)",
+  "düzeltildi: 'Mart 1903'te Wright'lar gövdeyi değil, uçağı yönle' → 'Mart 1903'te Wright'lar gövdeyi değil, uçuş yüzeyl' (C46'ya göre Mart 1903'te patent başvurusu yazılmıştır, paten)",
+  "düzeltildi: 'Avrupa'da Félix du Temple buhar gücüyle geliştirdi' → 'Buhar gücüyle geliştirilen araçla 1874'te 100 metr' (C28 ve C29'da 'Félix du Temple' adı geçmemektedir.)",
+  "düzeltildi: '1878'de Iowa'da babalarının getirdiği bambu heliko' → '1878'de Iowa'da babalarının getirdiği oyuncak heli' (C5 ve C8'de oyuncağın bambu olduğu bilgisi bulunmamaktadır.)",
+  "düzeltildi: 'Aynı yıllarda Paris'te Alphonse Pénaud kauçuk moto' → 'Aynı yıllarda Paris'te Alphonse Pénaud model uçağı' (C31'de kauçuk motorlu olduğu bilgisi yer almamaktadır.)",
+  "düzeltildi: '1902'deki üçüncü planörle binlerce süzülüş yapıp h' → '1902'deki üçüncü planörle yeni hesaplamaları kulla' (C15 ve C26'da 1902 planörüyle 'binlerce süzülüş' yapıldığı v)",
+  "çıkarıldı: 'Dayton'a çekilen kısa telgrafta Noel için eve dönecekleri ve' (Kartlarda Dayton'a çekilen telgraftan veya Noel için eve dön)",
+  "çıkarıldı: 'Wilbur Wright 1908'de Atlas Okyanusu'nu aşarak Fransa semala' (Kartlarda Wilbur Wright'ın 1908'de Atlas Okyanusu'nu aşarak )",
+  "1 sahne cümlesi kalmadığı için çıkarıldı"
+ ],
+ "tamamlanan_konumlar": 2,
+ "atilan_ogeler": [
+  "sahne 4 devletler: {\"ad\": \"ABD\", \"rakip\": false, \"yayilma_merkezi\": \"Washington → 'ABD' 1960 sınır verisinde yok",
+  "sahne 4 rotalar: {\"yol\": [\"Washington\", \"Potomac\"], \"ikon\": \"ucak\", \"etiket\": → 'Potomac' konumu bilinmiyor (konum: [boylam, enlem] verilmeli)",
+  "sahne 12 devletler: {\"ad\": \"ABD\", \"rakip\": false, \"yayilma_merkezi\": \"Washington → 'ABD' 1960 sınır verisinde yok",
+  "sahne 15 devletler: {\"ad\": \"Smithsonian\", \"rakip\": true, \"yayilma_merkezi\": \"Was → 'Smithsonian' 1960 sınır verisinde yok",
+  "sahne 15 devletler: {\"ad\": \"Wrightlar\", \"rakip\": false, \"yayilma_merkezi\": \"Kitt → 'Wrightlar' 1960 sınır verisinde yok",
+  "sahne 18 buyume: {\"devlet\": \"ABD Havacılığı\", \"yillar\": [1903, 1904, 1905]} → büyüme için en az 2 yılın sınırı bulunamadı",
+  "sahne 18 devletler: {\"ad\": \"ABD Havacılığı\", \"rakip\": false, \"yayilma_merkezi\":  → 'ABD Havacılığı' 1960 sınır verisinde yok",
+  "sahne 21 devletler: {\"ad\": \"ABD\", \"rakip\": false, \"yayilma_merkezi\": \"Dayton\"} → 'ABD' 1960 sınır verisinde yok",
+  "sahne 26 devletler: {\"ad\": \"ABD\", \"rakip\": false, \"yayilma_merkezi\": \"Washington → 'ABD' 1960 sınır verisinde yok",
+  "sahne 26 devletler: {\"ad\": \"Smithsonian\", \"rakip\": true, \"yayilma_merkezi\": \"Pot → 'Smithsonian' 1960 sınır verisinde yok",
+  "sahne 29 kusatma: {\"yer\": \"Potomac\", \"kusatan\": \"ABD\", \"sonuc\": \"dustu\", \"etik → 'Potomac' konumu bilinmiyor (konum: [boylam, enlem] verilmeli)",
+  "sahne 29 devletler: {\"ad\": \"ABD\", \"rakip\": false, \"yayilma_merkezi\": \"Potomac\"} → 'ABD' 1960 sınır verisinde yok",
+  "sahne 31 buyume: {\"devlet\": \"ABD\", \"yillar\": [1899, 1900, 1901, 1902]} → büyüme için en az 2 yılın sınırı bulunamadı",
+  "sahne 31 devletler: {\"ad\": \"ABD\", \"rakip\": false, \"yayilma_merkezi\": \"Dayton\"} → 'ABD' 1960 sınır verisinde yok",
+  "sahne 32 devletler: {\"ad\": \"ABD\", \"rakip\": false, \"yayilma_merkezi\": \"Chicago\"} → 'ABD' 1960 sınır verisinde yok",
+  "sahne 35 devletler: {\"ad\": \"ABD\", \"rakip\": false, \"yayilma_merkezi\": \"Washington → 'ABD' 1960 sınır verisinde yok",
+  "sahne 37 devletler: {\"ad\": \"Wrightlar\", \"rakip\": false, \"yayilma_merkezi\": \"Kitt → 'Wrightlar' 1960 sınır verisinde yok",
+  "sahne 37 devletler: {\"ad\": \"Rüzgar\", \"rakip\": true, \"yayilma_merkezi\": \"Atlantik → 'Rüzgar' 1960 sınır verisinde yok",
+  "sahne 39 buyume: {\"devlet\": \"ABD\", \"yillar\": [1900, 1902, 1903]} → büyüme için en az 2 yılın sınırı bulunamadı",
+  "sahne 39 devletler: {\"ad\": \"ABD\", \"rakip\": false, \"yayilma_merkezi\": \"Washington → 'ABD' 1960 sınır verisinde yok",
+  "sahne 43 devletler: {\"ad\": \"ABD\", \"rakip\": false, \"yayilma_merkezi\": \"Dayton\"} → 'ABD' 1800 sınır verisinde yok",
+  "sahne 48 devletler: {\"ad\": \"ABD\", \"rakip\": false, \"yayilma_merkezi\": \"Dayton\"} → 'ABD' 1815 sınır verisinde yok",
+  "sahne 52 devletler: {\"ad\": \"ABD\", \"rakip\": false, \"yayilma_merkezi\": \"Dayton\"} → 'ABD' 1960 sınır verisinde yok",
+  "sahne 54 buyume: {\"devlet\": \"ABD\", \"yillar\": [1900, 1902]} → büyüme için en az 2 yılın sınırı bulunamadı",
+  "sahne 54 devletler: {\"ad\": \"ABD\", \"rakip\": false, \"yayilma_merkezi\": \"Dayton\"} → 'ABD' 1960 sınır verisinde yok",
+  "sahne 60 rotalar: {\"yol\": [\"Dayton\", \"Kill Devil Hills\"], \"ikon\": \"kervan\", \"e → 'Kill Devil Hills' konumu bilinmiyor (konum: [boylam, enlem] verilmeli)",
+  "sahne 65 buyume: {\"devlet\": \"Osmanlı\", \"yillar\": [1899, 1901, 1902, 1903]} → büyüme için en az 2 yılın sınırı bulunamadı",
+  "sahne 72 devletler: {\"ad\": \"ABD\", \"rakip\": false, \"yayilma_merkezi\": \"Washington → 'ABD' 1960 sınır verisinde yok",
+  "sahne 74 buyume: {\"devlet\": \"ABD\", \"yillar\": [1903, 1904, 1905]} → büyüme için en az 2 yılın sınırı bulunamadı",
+  "sahne 74 devletler: {\"ad\": \"ABD\", \"rakip\": false, \"yayilma_merkezi\": \"Dayton\"} → 'ABD' 1960 sınır verisinde yok"
+ ],
+ "kelime": 1494,
+ "diyalog_cumle": 20,
+ "ses_modeli": "gemini-3.8-flash-tts",
+ "ses_motoru": [
+  "gemini"
+ ],
+ "gorunum": "altin",
+ "resim": {
+  "planli": 0,
+  "uretilen": 0
+ },
+ "duzen": {
+  "gorsel": 0.0,
+  "harita": 0.28,
+  "infografik": 0.72
+ },
+ "ses_temposu": {
+  "once": 13.4,
+  "sonra": 13.98,
+  "hedef": 14.0
+ },
+ "_tempo_orani": 1.0447464250821565,
+ "sure_sn": 821.53,
+ "klip": {
+  "adet": 0,
+  "ekran_sn": 0,
+  "oran": 0.0
+ },
+ "gorsel_atif": [
+  "EOxCloudless https://cloudless.eox.at by EOX IT Services GmbH (Contains modified Copernicus Sentinel data 2016 & 2017), CC BY 4.0"
+ ],
+ "foto_sayisi": 0,
+ "yakin_sayisi": 1,
+ "yazi_cakismasi": 90,
+ "uydu_doku": {
+  "ad": "nasa_21600",
+  "genislik": 16384
+ },
+ "sinir_kaynaklari": [
+  {
+   "devlet": "Fransa",
+   "kaynak": "France",
+   "sinir_yili": 1880
+  },
+  {
+   "devlet": "İngiltere",
+   "kaynak": "United Kingdom of Great Britain and Ireland",
+   "sinir_yili": 1880
+  },
+  {
+   "devlet": "Fransa",
+   "kaynak": "France",
+   "sinir_yili": 1880
+  },
+  {
+   "devlet": "Fransa",
+   "kaynak": "France",
+   "sinir_yili": 1880
+  },
+  {
+   "devlet": "İngiltere",
+   "kaynak": "United Kingdom of Great Britain and Ireland",
+   "sinir_yili": 1880
+  },
+  {
+   "devlet": "Osmanlı",
+   "kaynak": "Ottoman Empire",
+   "sinir_yili": 1900
+  },
+  {
+   "devlet": "Habsburg",
+   "kaynak": "Austria Hungary",
+   "sinir_yili": 1900
+  },
+  {
+   "devlet": "Osmanlı",
+   "kaynak": "Ottoman Empire",
+   "sinir_yili": 1900
+  },
+  {
+   "devlet": "Osmanlı",
+   "kaynak": "Ottoman Empire",
+   "sinir_yili": 1900
+  }
+ ],
+ "kalite_hatalari": [],
+ "gecti": true,
+ "mp4": {
+  "yol": "/tmp/otonom_cikti/video/u-2026-12-15-ucak-nasil-icat-edildi.mp4",
+  "boyut": 497777205
+ },
+ "bolumler": [
+  {
+   "baslik": "Giriş: İnsanlık Gökyüzüne Nasıl Adım Attı?",
+   "bas_sn": 0.0
+  },
+  {
+   "baslik": "Dayton'dan Çıkan İki Kardeş: Wright'ları Uçuş Fikrine Ne İtti?",
+   "bas_sn": 260.7
+  },
+  {
+   "baslik": "Rüzgârın Peşinde: Kitty Hawk'taki İlk Planör Testleri Neden Başarısız Oldu?",
+   "bas_sn": 400.6
+  },
+  {
+   "baslik": "Hesaplaşma ve Yenilik: Üç Eksenli Kontrol Nasıl Doğdu?",
+   "bas_sn": 469.2
+  },
+  {
+   "baslik": "17 Aralık 1903: Motorlu Uçuş Mucizesi Nasıl Gerçekleşti?",
+   "bas_sn": 581.1
+  },
+  {
+   "baslik": "Sonuç ve Miras: Bir İcat Dünyayı Nasıl Birbirine Bağladı?",
+   "bas_sn": 746.7
+  }
+ ],
+ "sure_toplam_sn": 6314.4,
+ "maliyet": {
+  "usd": 0.7339,
+  "tl": 36.7
+ }
+}

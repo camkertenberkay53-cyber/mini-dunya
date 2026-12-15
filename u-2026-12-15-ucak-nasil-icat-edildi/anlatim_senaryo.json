@@ -1,0 +1,3888 @@
+{
+ "baslik": "Gökyüzünün Fethi: Uçak Nasıl İcat Edildi?",
+ "aciklama": "Dünya haritası üzerinde Paris'ten Dayton'a ve Kitty Hawk kıyılarına uzanan, Wright Kardeşler ve öncüllerinin motorlu uçuşu gerçeğe dönüştürme mücadelesini anlatan belgesel bölüm planı.",
+ "sahneler": [
+  {
+   "tur": "dunya",
+   "etiket": "GİRİŞ | ŞOK SONUÇ",
+   "baslik": "70 BİN DOLARLIK SUYA ÇAKILIŞ!",
+   "kamera": {
+    "merkez": [
+     -77.03,
+     38.89
+    ],
+    "genislik_km": 2400
+   },
+   "ulkeler": [
+    {
+     "iso": "US"
+    }
+   ],
+   "toplar": [
+    {
+     "iso": "US",
+     "konum": [
+      -77.03,
+      38.89
+     ],
+     "ifade": "uzgun",
+     "sapka": "yok"
+    }
+   ],
+   "damga": {
+    "yazi": "SUYA ÇAKILDI",
+    "cumle": 1
+   },
+   "anlatim": [
+    {
+     "metin": "1903 yılında gökleri fethedenler devletin dev bütçeli profesörleri değil, arka sokaktaki iki bisiklet tamircisi oldu!",
+     "kartlar": [
+      "C6",
+      "C35",
+      "C36"
+     ]
+    },
+    {
+     "metin": "Peki arkasında koca bir ordu olan seçkin bir kurum nasıl oldu da saniyeler içinde sulara gömüldü?",
+     "kartlar": [
+      "C24",
+      "C35"
+     ]
+    }
+   ]
+  },
+  {
+   "tur": "dunya",
+   "etiket": "GİRİŞ | YARIŞ",
+   "kamera": {
+    "merkez": [
+     -80.5,
+     37.5
+    ],
+    "genislik_km": 1800
+   },
+   "ulkeler": [
+    {
+     "iso": "US"
+    }
+   ],
+   "bilgi_karti": {
+    "ust": "BÜYÜK YARIŞ",
+    "baslik": "GÖKLERİN HÂKİMİ KİM?",
+    "alt": "Smithsonian vs Wright Kardeşler",
+    "deger": "1903",
+    "ikon": "ucak",
+    "cumle": 0
+   },
+   "anlatim": [
+    {
+     "metin": "Havacılık tarihinin bu en acımasız yarışında kaybedenler nerede hata yapmıştı?",
+     "kartlar": [
+      "C24",
+      "C27",
+      "C35"
+     ]
+    }
+   ]
+  },
+  {
+   "tur": "dunya",
+   "etiket": "KAYBEDENLER | DEV BÜTÇE",
+   "gorunum": "eski",
+   "kamera": {
+    "merkez": [
+     -77.02,
+     38.88
+    ],
+    "genislik_km": 1200
+   },
+   "ulkeler": [
+    {
+     "iso": "US"
+    }
+   ],
+   "belge": {
+    "baslik": "SAVAŞ BAKANLIĞI FONU",
+    "alt": "Aerodrome İnsanlı Uçuş Projesi",
+    "cumle": 0
+   },
+   "toplar": [
+    {
+     "iso": "US",
+     "konum": [
+      -75.5,
+      38.2
+     ],
+     "ifade": "kararli",
+     "sapka": "asker"
+    }
+   ],
+   "anlatim": [
+    {
+     "metin": "Smithsonian Enstitüsü Sekreteri Samuel Langley, insanlı uçuş projesi için arkasına devleti almıştı.",
+     "kartlar": [
+      "C32",
+      "C35"
+     ]
+    },
+    {
+     "metin": "ABD Savaş Bakanlığı 50.000 dolar, Smithsonian ise 20.000 dolar hibe ederek gökyüzü zaferini bekliyordu.",
+     "kartlar": [
+      "C35"
+     ]
+    }
+   ]
+  },
+  {
+   "tur": "harita",
+   "harita_turu": "rota",
+   "yil": 1896,
+   "kamera": {
+    "merkez": [
+     -77.04,
+     38.88
+    ],
+    "genislik_km": 600
+   },
+   "devletler": [
+    {
+     "ad": "ABD",
+     "rakip": false,
+     "yayilma_merkezi": "Washington"
+    }
+   ],
+   "sehirler": [
+    {
+     "ad": "Washington",
+     "vurgu": true,
+     "konum": [
+      -77.04,
+      38.88
+     ]
+    }
+   ],
+   "rotalar": [
+    {
+     "yol": [
+      "Washington",
+      "Potomac"
+     ],
+     "ikon": "ucak",
+     "etiket": "1.280 m",
+     "tur": "rota"
+    }
+   ],
+   "sayac": {
+    "deger": "70.000 $",
+    "etiket": "Devlet Fonu",
+    "ikon": "altin"
+   },
+   "anlatim": [
+    {
+     "metin": "Langley'nin buharlı pilotsuz modeli Aerodrome No.VI, Kasım 1896'da 1.280 metre uçarak 1 dakikadan fazla havada kalmıştı.",
+     "kartlar": [
+      "C34",
+      "C35"
+     ]
+    }
+   ]
+  },
+  {
+   "tur": "dunya",
+   "etiket": "KAYBEDENLER | BÜYÜK HÜSRAN",
+   "gorunum": "eski",
+   "kamera": {
+    "merkez": [
+     -77.04,
+     38.8
+    ],
+    "genislik_km": 800
+   },
+   "ulkeler": [
+    {
+     "iso": "US"
+    }
+   ],
+   "toplar": [
+    {
+     "iso": "US",
+     "konum": [
+      -77.04,
+      38.8
+     ],
+     "ifade": "kizgin",
+     "sapka": "yok"
+    }
+   ],
+   "carpisma": [
+    -77.03,
+    38.82
+   ],
+   "anlatim": [
+    {
+     "metin": "Ancak 1903'teki denemede hava taşıtı fırlatma anında suya çakıldı ve tüm umutlar battı!",
+     "kartlar": [
+      "C24"
+     ]
+    },
+    {
+     "metin": "Bütün o servet nasıl saniyeler içinde heba oldu?",
+     "konusan": "US",
+     "kartlar": [
+      "C24",
+      "C35"
+     ]
+    }
+   ]
+  },
+  {
+   "tur": "dunya",
+   "etiket": "WRIGHT KARDEŞLER | ÇOCUKLUK",
+   "gorunum": "eski",
+   "kamera": {
+    "merkez": [
+     -85.5,
+     40.0
+    ],
+    "genislik_km": 1500
+   },
+   "ulkeler": [
+    {
+     "iso": "US"
+    }
+   ],
+   "noktalar": [
+    {
+     "konum": [
+      -85.25,
+      39.9
+     ],
+     "etiket": "Millville",
+     "deger": "Wilbur (1867)",
+     "ikon": "ev",
+     "renk": "#d83b01"
+    },
+    {
+     "konum": [
+      -84.19,
+      39.75
+     ],
+     "etiket": "Dayton",
+     "deger": "Orville (1871)",
+     "ikon": "ev",
+     "renk": "#0078d4"
+    }
+   ],
+   "anlatim": [
+    {
+     "metin": "Tam o yıllarda Wilbur 1867'de Millville Indiana'da, Orville ise 1871'de Dayton Ohio'da dünyaya geldi.",
+     "kartlar": [
+      "C1",
+      "C3"
+     ]
+    },
+    {
+     "metin": "Piskopos babalarının kilise görevleri nedeniyle aile kalıcı olarak Dayton'a dönene dek tam 12 kez taşındı.",
+     "kartlar": [
+      "C7",
+      "C43"
+     ]
+    }
+   ]
+  },
+  {
+   "tur": "dunya",
+   "etiket": "WRIGHT KARDEŞLER | İLK İLHAM",
+   "gorunum": "eski",
+   "kamera": {
+    "merkez": [
+     -91.66,
+     41.97
+    ],
+    "genislik_km": 1200
+   },
+   "ulkeler": [
+    {
+     "iso": "US"
+    }
+   ],
+   "rozetler": [
+    {
+     "ikon": "ulasim",
+     "deger": "1878",
+     "konum": [
+      -91.66,
+      41.97
+     ],
+     "renk": "#ffaa44"
+    }
+   ],
+   "toplar": [
+    {
+     "iso": "US",
+     "konum": [
+      -90.0,
+      41.5
+     ],
+     "ifade": "mutlu",
+     "sapka": "yok"
+    }
+   ],
+   "anlatim": [
+    {
+     "metin": "1878'de Cedar Rapids Iowa'da yaşarken babaları iki küçük oğluna oyuncak bir helikopter getirdi.",
+     "kartlar": [
+      "C5",
+      "C8"
+     ]
+    },
+    {
+     "metin": "Bu dönen minik oyuncak, iki kardeşin zihninde göklerin kapısını sonsuza dek araladı.",
+     "kartlar": [
+      "C5"
+     ]
+    }
+   ]
+  },
+  {
+   "tur": "dunya",
+   "etiket": "BİSİKLETTEN GÖKLERE | ATÖLYE",
+   "gorunum": "eski",
+   "kamera": {
+    "merkez": [
+     -84.19,
+     39.75
+    ],
+    "genislik_km": 900
+   },
+   "ulkeler": [
+    {
+     "iso": "US"
+    }
+   ],
+   "belge": {
+    "baslik": "WRIGHT CYCLE COMPANY",
+    "alt": "Bisiklet İmalat ve Tamiri, Dayton",
+    "cumle": 0
+   },
+   "toplar": [
+    {
+     "iso": "US",
+     "konum": [
+      -84.19,
+      39.75
+     ],
+     "ifade": "kararli",
+     "sapka": "yok"
+    }
+   ],
+   "anlatim": [
+    {
+     "metin": "Aralık 1892'de açtıkları bisiklet dükkânında 1896'dan itibaren kendi markalarını üretmeye başladılar.",
+     "kartlar": [
+      "C52"
+     ]
+    },
+    {
+     "metin": "1890'dan beri kuşların süzülüşünü inceleyen iki usta, bisikletten kazandıkları parayı uçuş deneylerine yatırıyordu.",
+     "kartlar": [
+      "C36",
+      "C52"
+     ]
+    }
+   ]
+  },
+  {
+   "tur": "harita",
+   "harita_turu": "rota",
+   "yil": 1899,
+   "kamera": {
+    "merkez": [
+     10.0,
+     50.0
+    ],
+    "genislik_km": 2500
+   },
+   "devletler": [
+    {
+     "ad": "Fransa",
+     "rakip": false,
+     "yayilma_merkezi": "Paris"
+    },
+    {
+     "ad": "İngiltere",
+     "rakip": false,
+     "yayilma_merkezi": "Londra"
+    }
+   ],
+   "sehirler": [
+    {
+     "ad": "Paris",
+     "vurgu": true,
+     "konum": [
+      2.35,
+      48.85
+     ]
+    },
+    {
+     "ad": "Londra",
+     "vurgu": true,
+     "konum": [
+      -0.12,
+      51.5
+     ]
+    }
+   ],
+   "rotalar": [
+    {
+     "yol": [
+      "Paris",
+      "Londra"
+     ],
+     "ikon": "ucak",
+     "etiket": "Aerodinamik Fikirler",
+     "tur": "rota"
+    }
+   ],
+   "isaretler": [
+    {
+     "ikon": "defter",
+     "yer": "Paris",
+     "etiket": "Pénaud 1871"
+    }
+   ],
+   "anlatim": [
+    {
+     "metin": "Avrupa'da Alphonse Pénaud 1871'de Paris'te model uçağını 11 saniyede 40 metre uçurmuştu.",
+     "kartlar": [
+      "C31"
+     ]
+    },
+    {
+     "metin": "George Cayley ise aerodinamiğin temel taşıma ve sürükleme kavramlarını formüle etmişti.",
+     "kartlar": [
+      "C20"
+     ]
+    }
+   ]
+  },
+  {
+   "tur": "dunya",
+   "etiket": "AVRUPA DERSİ | KONTROL EKSİĞİ",
+   "gorunum": "eski",
+   "kamera": {
+    "merkez": [
+     -1.5,
+     52.5
+    ],
+    "genislik_km": 1500
+   },
+   "ulkeler": [
+    {
+     "iso": "GB"
+    }
+   ],
+   "toplar": [
+    {
+     "iso": "GB",
+     "konum": [
+      -1.5,
+      52.5
+     ],
+     "ifade": "uzgun",
+     "sapka": "yok"
+    }
+   ],
+   "carpisma": [
+    -1.5,
+    52.5
+   ],
+   "anlatim": [
+    {
+     "metin": "İngiliz araştırmacı Percy Pilcher 1899'da motorlu bir prototip yapmasına rağmen planör kazasında hayatını kaybetti.",
+     "kartlar": [
+      "C23",
+      "C55"
+     ]
+    },
+    {
+     "metin": "Wright kardeşler bu trajediden kritik bir ders çıkardı: Uçmak için motordan önce pilot kontrolü şarttı!",
+     "kartlar": [
+      "C55"
+     ]
+    }
+   ]
+  },
+  {
+   "tur": "dunya",
+   "etiket": "BİLGİ AKIŞI | SMITHSONIAN",
+   "gorunum": "eski",
+   "kamera": {
+    "merkez": [
+     -80.0,
+     39.0
+    ],
+    "genislik_km": 2000
+   },
+   "ulkeler": [
+    {
+     "iso": "US"
+    }
+   ],
+   "oklar": [
+    {
+     "yol": [
+      [
+       -77.03,
+       38.89
+      ],
+      [
+       -84.19,
+       39.75
+      ]
+     ],
+     "ikon": "ulasim",
+     "renk": "#ffaa00"
+    }
+   ],
+   "toplar": [
+    {
+     "iso": "US",
+     "konum": [
+      -84.19,
+      39.75
+     ],
+     "ifade": "mutlu",
+     "sapka": "yok"
+    }
+   ],
+   "anlatim": [
+    {
+     "metin": "Smithsonian Enstitüsü, Lilienthal tablolarını ve rüzgâr tüneli verilerini daha 1895'te bizzat Wright kardeşlere göndermişti.",
+     "kartlar": [
+      "C37"
+     ]
+    },
+    {
+     "metin": "Yani Langley ve bürokratlar, ileride kendilerini yenecek bisiklet ustalarına kendi elleriyle cephane vermişti!",
+     "kartlar": [
+      "C35",
+      "C37"
+     ]
+    }
+   ]
+  },
+  {
+   "tur": "harita",
+   "harita_turu": "rota",
+   "yil": 1900,
+   "kamera": {
+    "merkez": [
+     -80.0,
+     37.0
+    ],
+    "genislik_km": 1400
+   },
+   "devletler": [
+    {
+     "ad": "ABD",
+     "rakip": false,
+     "yayilma_merkezi": "Washington"
+    }
+   ],
+   "sehirler": [
+    {
+     "ad": "Dayton",
+     "vurgu": true,
+     "konum": [
+      -84.19,
+      39.75
+     ]
+    },
+    {
+     "ad": "Kitty Hawk",
+     "vurgu": true,
+     "konum": [
+      -75.67,
+      36.06
+     ]
+    }
+   ],
+   "rotalar": [
+    {
+     "yol": [
+      "Dayton",
+      "Kitty Hawk"
+     ],
+     "ikon": "atli",
+     "etiket": "Gizli Deney Rotası",
+     "tur": "rota"
+    }
+   ],
+   "isaretler": [
+    {
+     "ikon": "bayrak",
+     "yer": "Kitty Hawk",
+     "etiket": "Deney Sahası"
+    }
+   ],
+   "anlatim": [
+    {
+     "metin": "1900 yılında iki kardeş, insanlı süzülüş deneyleri için Kuzey Karolina'daki Kitty Hawk kumullarına ulaştı.",
+     "kartlar": [
+      "C57"
+     ]
+    },
+    {
+     "metin": "Bu ıssız kıyı hem düzenli deniz rüzgârı sağlıyor hem de basının meraklı gözlerinden onları koruyordu.",
+     "kartlar": [
+      "C58"
+     ]
+    }
+   ]
+  },
+  {
+   "tur": "dunya",
+   "etiket": "İLK DENEY | YANLIŞ TEORİLER",
+   "gorunum": "eski",
+   "kamera": {
+    "merkez": [
+     -75.7,
+     36.0
+    ],
+    "genislik_km": 800
+   },
+   "ulkeler": [
+    {
+     "iso": "US"
+    }
+   ],
+   "rozetler": [
+    {
+     "ikon": "ulasim",
+     "deger": "%50 Taşıma",
+     "konum": [
+      -75.7,
+      36.0
+     ],
+     "renk": "#d83b01"
+    }
+   ],
+   "toplar": [
+    {
+     "iso": "US",
+     "konum": [
+      -75.8,
+      36.1
+     ],
+     "ifade": "saskin",
+     "sapka": "yok"
+    }
+   ],
+   "anlatim": [
+    {
+     "metin": "Fakat ilk planörleri umdukları taşıma gücünün yarısını bile sağlayamadı.",
+     "kartlar": [
+      "C25",
+      "C60"
+     ]
+    },
+    {
+     "metin": "Chanute tarafından belirlenen 50 farklı Smeaton katsayısı bile birbirini tutmuyordu.",
+     "kartlar": [
+      "C11",
+      "C37"
+     ]
+    }
+   ]
+  },
+  {
+   "tur": "dunya",
+   "etiket": "BİLİME BAŞKALDIRI | YENİ KANAT",
+   "gorunum": "eski",
+   "kamera": {
+    "merkez": [
+     -84.19,
+     39.75
+    ],
+    "genislik_km": 1100
+   },
+   "ulkeler": [
+    {
+     "iso": "US"
+    }
+   ],
+   "belge": {
+    "baslik": "AERODİNAMİK RAPORU",
+    "alt": "1902 Kanat Eğimi ve Rüzgâr Tüneli",
+    "cumle": 0
+   },
+   "toplar": [
+    {
+     "iso": "US",
+     "konum": [
+      -84.19,
+      39.75
+     ],
+     "ifade": "kararli",
+     "sapka": "yok"
+    }
+   ],
+   "anlatim": [
+    {
+     "metin": "Eski teorileri tamamen çöpe atan kardeşler, kendi rüzgâr tünellerini kurarak yeni kanat profilleri test ettiler.",
+     "kartlar": [
+      "C14",
+      "C26"
+     ]
+    },
+    {
+     "metin": "1902 planöründe kanat eğim oranını 1'e 24'e düşürerek daha düz bir kanat profili kullandılar.",
+     "kartlar": [
+      "C14"
+     ]
+    }
+   ]
+  },
+  {
+   "tur": "harita",
+   "harita_turu": "savas",
+   "yil": 1903,
+   "kamera": {
+    "merkez": [
+     -77.0,
+     37.5
+    ],
+    "genislik_km": 1200
+   },
+   "devletler": [
+    {
+     "ad": "Smithsonian",
+     "rakip": true,
+     "yayilma_merkezi": "Washington"
+    },
+    {
+     "ad": "Wrightlar",
+     "rakip": false,
+     "yayilma_merkezi": "Kitty Hawk"
+    }
+   ],
+   "sehirler": [
+    {
+     "ad": "Washington",
+     "vurgu": true,
+     "konum": [
+      -77.04,
+      38.88
+     ]
+    },
+    {
+     "ad": "Kitty Hawk",
+     "vurgu": true,
+     "konum": [
+      -75.67,
+      36.06
+     ]
+    }
+   ],
+   "savas": {
+    "yer": "Kitty Hawk",
+    "taraflar": [
+     "Smithsonian",
+     "Wrightlar"
+    ],
+    "kazanan": "Wrightlar",
+    "etiket": "Havacılık Yarışı 1903"
+   },
+   "anlatim": [
+    {
+     "metin": "Göklerin hâkimiyeti için verilen bu yarışta bir tarafta devletin desteklediği Langley, diğer tarafta iki bisiklet ustası vardı.",
+     "kartlar": [
+      "C27",
+      "C35"
+     ]
+    },
+    {
+     "metin": "Mart 1903'te Wright'lar gövdeyi değil, uçuş yüzeylerini kontrol eden sistem için patent başvurusu yazdılar.",
+     "kartlar": [
+      "C45",
+      "C46"
+     ]
+    }
+   ]
+  },
+  {
+   "tur": "dunya",
+   "etiket": "TARİHİ GÜN | 17 ARALIK 1903",
+   "kamera": {
+    "merkez": [
+     -75.67,
+     36.02
+    ],
+    "genislik_km": 600
+   },
+   "ulkeler": [
+    {
+     "iso": "US"
+    }
+   ],
+   "bilgi_karti": {
+    "ust": "KILL DEVIL HILLS",
+    "baslik": "İLK MOTORLU UÇUŞ",
+    "alt": "12 saniye · 37 metre mesafe",
+    "deger": "17 Aralık 1903",
+    "ikon": "ucak",
+    "cumle": 0
+   },
+   "toplar": [
+    {
+     "iso": "US",
+     "konum": [
+      -75.67,
+      36.02
+     ],
+     "ifade": "mutlu",
+     "sapka": "yok"
+    }
+   ],
+   "anlatim": [
+    {
+     "metin": "17 Aralık 1903 sabahı saat 10:35'te Orville Wright kumların üzerinden motorlu Flyer ile havalandı.",
+     "kartlar": [
+      "C6",
+      "C17"
+     ]
+    },
+    {
+     "metin": "İlk uçuş 12 saniye sürdü, 37 metre yol alındı ve yer hızı saatte yalnızca 10.9 kilometreydi.",
+     "kartlar": [
+      "C17"
+     ]
+    }
+   ]
+  },
+  {
+   "tur": "dunya",
+   "etiket": "ZAFER ANI | REKOR SÜRE",
+   "kamera": {
+    "merkez": [
+     -75.67,
+     36.02
+    ],
+    "genislik_km": 600
+   },
+   "ulkeler": [
+    {
+     "iso": "US"
+    }
+   ],
+   "rozetler": [
+    {
+     "ikon": "ulasim",
+     "deger": "260 m / 59 sn",
+     "konum": [
+      -75.67,
+      36.02
+     ],
+     "renk": "#107c41"
+    }
+   ],
+   "toplar": [
+    {
+     "iso": "US",
+     "konum": [
+      -75.7,
+      36.0
+     ],
+     "ifade": "mutlu",
+     "sapka": "yok"
+    }
+   ],
+   "anlatim": [
+    {
+     "metin": "O günkü dördüncü denemede Wilbur uçağı tam 59 saniye havada tuttu ve 260 metreye ulaştı!",
+     "kartlar": [
+      "C2"
+     ]
+    },
+    {
+     "metin": "İnsanlık tarihinde havadan ağır motorlu bir araçla ilk kontrollü uçuş nihayet başarılmıştı.",
+     "kartlar": [
+      "C6",
+      "C30"
+     ]
+    }
+   ]
+  },
+  {
+   "tur": "harita",
+   "harita_turu": "buyume",
+   "yil": 1905,
+   "kamera": {
+    "merkez": [
+     -80.0,
+     39.0
+    ],
+    "genislik_km": 1800
+   },
+   "devletler": [
+    {
+     "ad": "ABD Havacılığı",
+     "rakip": false,
+     "yayilma_merkezi": "Dayton"
+    }
+   ],
+   "sehirler": [
+    {
+     "ad": "Kitty Hawk",
+     "vurgu": true,
+     "konum": [
+      -75.67,
+      36.06
+     ]
+    },
+    {
+     "ad": "Dayton",
+     "vurgu": true,
+     "konum": [
+      -84.19,
+      39.75
+     ]
+    }
+   ],
+   "buyume": {
+    "devlet": "ABD Havacılığı",
+    "yillar": [
+     1903,
+     1904,
+     1905
+    ]
+   },
+   "anlatim": [
+    {
+     "metin": "Kardeşler 1904'te Flyer II ile ilk daireyi çizdi, 1905'te ise ilk tam pratik uçak olan Wright Flyer III'ü geliştirdi.",
+     "kartlar": [
+      "C45"
+     ]
+    },
+    {
+     "metin": "Böylece bisiklet atölyesinde başlayan fikir, hızla genişleyen küresel bir havacılık çağına dönüştü.",
+     "kartlar": [
+      "C45",
+      "C52"
+     ]
+    }
+   ]
+  },
+  {
+   "tur": "dunya",
+   "etiket": "MİRAS | KÜRESEL GÖKYÜZÜ",
+   "kamera": {
+    "merkez": [
+     15.0,
+     30.0
+    ],
+    "genislik_km": 12000
+   },
+   "ulkeler": [
+    {
+     "iso": "US"
+    },
+    {
+     "iso": "TR"
+    },
+    {
+     "iso": "FR"
+    }
+   ],
+   "bilgi_karti": {
+    "ust": "BUGÜNKÜ DÜNYA",
+    "baslik": "KÜRESEL HAVACILIK",
+    "alt": "Yılda 4 milyardan fazla yolcu",
+    "deger": "4 Milyar+",
+    "ikon": "ucak",
+    "cumle": 0
+   },
+   "toplar": [
+    {
+     "iso": "TR",
+     "konum": [
+      35.0,
+      39.0
+     ],
+     "ifade": "mutlu",
+     "sapka": "yok"
+    }
+   ],
+   "anlatim": [
+    {
+     "metin": "Bugün ticari havacılık yılda 4 milyardan fazla yolcuyu ve 200 milyar ton-kilometreden fazla kargoyu taşıyor.",
+     "kartlar": [
+      "C18"
+     ]
+    },
+    {
+     "metin": "Sence gökleri fethetmeyi dev bütçeli devlet projesi mi hak ediyordu, yoksa kendi teorisini yazan iki bisikletçi mi?",
+     "kartlar": [
+      "C6",
+      "C35"
+     ]
+    }
+   ]
+  },
+  {
+   "tur": "dunya",
+   "etiket": "GÖKLERİN PEŞİNDE | İLK ADIM",
+   "baslik": "İki Bisikletçi Dünyayı Nasıl Uçurdu? ✈️",
+   "kamera": {
+    "merkez": [
+     -84.19,
+     39.75
+    ],
+    "genislik_km": 4000
+   },
+   "ulkeler": [
+    {
+     "iso": "US"
+    }
+   ],
+   "toplar": [
+    {
+     "iso": "US",
+     "konum": [
+      -84.19,
+      39.75
+     ],
+     "ifade": "kararli",
+     "sapka": "yok"
+    }
+   ],
+   "noktalar": [
+    {
+     "konum": [
+      -85.25,
+      39.9
+     ],
+     "etiket": "Millville",
+     "ikon": "ev",
+     "renk": "#3b82f6"
+    }
+   ],
+   "anlatim": [
+    {
+     "metin": "İnsanlığın kaderini değiştiren Wilbur 1867'de Millville Indiana'da, küçük kardeşi Orville ise 1871'de Ohio Dayton'da dünyaya geldi.",
+     "kartlar": [
+      "C1",
+      "C3"
+     ]
+    },
+    {
+     "metin": "Biz sadece basit iki bisiklet ustasıyız!",
+     "konusan": "US"
+    }
+   ]
+  },
+  {
+   "tur": "harita",
+   "harita_turu": "rota",
+   "yil": 1884,
+   "kamera": {
+    "merkez": [
+     -86.0,
+     40.5
+    ],
+    "genislik_km": 1500
+   },
+   "devletler": [
+    {
+     "ad": "ABD",
+     "rakip": false,
+     "yayilma_merkezi": "Dayton"
+    }
+   ],
+   "sehirler": [
+    {
+     "ad": "Cedar Rapids",
+     "vurgu": false,
+     "konum": [
+      -91.66,
+      41.97
+     ]
+    },
+    {
+     "ad": "Dayton",
+     "vurgu": true,
+     "konum": [
+      -84.19,
+      39.75
+     ]
+    }
+   ],
+   "rotalar": [
+    {
+     "yol": [
+      "Cedar Rapids",
+      "Dayton"
+     ],
+     "ikon": "kervan",
+     "etiket": "12 Kez Taşınma",
+     "tur": "rota"
+    }
+   ],
+   "isaretler": [
+    {
+     "ikon": "bayrak",
+     "yer": "Dayton",
+     "etiket": "Kalıcı Dönüş 1884"
+    }
+   ],
+   "anlatim": [
+    {
+     "metin": "Piskopos babalarının kilise görevleri sebebiyle 12 kez taşınan aile, 1884'te nihayet kalıcı olarak Dayton'a yerleşti.",
+     "kartlar": [
+      "C7",
+      "C43"
+     ]
+    }
+   ]
+  },
+  {
+   "tur": "dunya",
+   "etiket": "İLK KIVILCIM | OYUNCAK",
+   "kamera": {
+    "merkez": [
+     -91.66,
+     41.97
+    ],
+    "genislik_km": 2500
+   },
+   "gorunum": "eski",
+   "yil": "1878",
+   "ulkeler": [
+    {
+     "iso": "US"
+    }
+   ],
+   "toplar": [
+    {
+     "iso": "US",
+     "konum": [
+      -88.0,
+      41.97
+     ],
+     "ifade": "saskin",
+     "sapka": "yok"
+    }
+   ],
+   "noktalar": [
+    {
+     "konum": [
+      -91.66,
+      41.97
+     ],
+     "etiket": "Cedar Rapids",
+     "ikon": "ulasim",
+     "renk": "#10b981"
+    }
+   ],
+   "anlatim": [
+    {
+     "metin": "1878'de babalarının eve getirdiği küçük bir oyuncak helikopter iki kardeşin aklını başından aldı.",
+     "kartlar": [
+      "C5",
+      "C8"
+     ]
+    },
+    {
+     "metin": "Bu küçük pervane havada süzülüyor!",
+     "konusan": "US"
+    }
+   ]
+  },
+  {
+   "tur": "dunya",
+   "etiket": "YENİ ATILIMLAR | BASKI VE MATBAA",
+   "kamera": {
+    "merkez": [
+     -84.19,
+     39.75
+    ],
+    "genislik_km": 1600
+   },
+   "gorunum": "eski",
+   "yil": "1889",
+   "ulkeler": [
+    {
+     "iso": "US"
+    }
+   ],
+   "toplar": [
+    {
+     "iso": "US",
+     "konum": [
+      -86.5,
+      39.75
+     ],
+     "ifade": "kararli",
+     "sapka": "yok"
+    }
+   ],
+   "noktalar": [
+    {
+     "konum": [
+      -84.19,
+      39.75
+     ],
+     "etiket": "Dayton Baskı",
+     "ikon": "para",
+     "renk": "#6366f1"
+    }
+   ],
+   "anlatim": [
+    {
+     "metin": "Orville liseden ayrılıp Wilbur'la kendi baskı makinelerini kurarak 1889'da matbaacılık işine girdi.",
+     "kartlar": [
+      "C9"
+     ]
+    },
+    {
+     "metin": "Nisan 1890'da çıkardıkları gazete ise sadece 4 ay sürdü.",
+     "kartlar": [
+      "C51"
+     ]
+    }
+   ]
+  },
+  {
+   "tur": "harita",
+   "harita_turu": "rota",
+   "yil": 1874,
+   "kamera": {
+    "merkez": [
+     2.35,
+     48.85
+    ],
+    "genislik_km": 1800
+   },
+   "devletler": [
+    {
+     "ad": "Fransa",
+     "rakip": false,
+     "yayilma_merkezi": "Paris"
+    }
+   ],
+   "sehirler": [
+    {
+     "ad": "Paris",
+     "vurgu": true,
+     "konum": [
+      2.35,
+      48.85
+     ]
+    }
+   ],
+   "rotalar": [
+    {
+     "yol": [
+      "Paris",
+      "Brest"
+     ],
+     "ikon": "gemi",
+     "etiket": "Deneme Uçuşu",
+     "tur": "ok"
+    }
+   ],
+   "isaretler": [
+    {
+     "ikon": "kale",
+     "yer": "Paris",
+     "etiket": "Buharlı Sıçrama"
+    }
+   ],
+   "anlatim": [
+    {
+     "metin": "Buhar gücüyle geliştirilen araçla 1874'te 100 metre yükselip 200 metre yol alınmıştı.",
+     "kartlar": [
+      "C21",
+      "C28",
+      "C29"
+     ]
+    }
+   ]
+  },
+  {
+   "tur": "dunya",
+   "etiket": "KAYIPLAR VE ENGELLER | TRAJEDİ",
+   "kamera": {
+    "merkez": [
+     -1.5,
+     52.5
+    ],
+    "genislik_km": 2500
+   },
+   "gorunum": "eski",
+   "yil": "1899",
+   "ulkeler": [
+    {
+     "iso": "GB",
+     "renk": "#dc2626"
+    }
+   ],
+   "toplar": [
+    {
+     "iso": "GB",
+     "konum": [
+      -1.5,
+      52.5
+     ],
+     "ifade": "uzgun",
+     "sapka": "yok"
+    }
+   ],
+   "damga": {
+    "yazi": "KAZA RAPORU",
+    "cumle": 0
+   },
+   "anlatim": [
+    {
+     "metin": "1899'da motorlu hava taşıtı prototipini tamamlayan araştırmacı, aracını deneyemeden planör kazasında öldü.",
+     "kartlar": [
+      "C23"
+     ]
+    },
+    {
+     "metin": "Bu durum çalışmaları 1900'lerdeki benzinli motor çağına kadar geciktirdi.",
+     "kartlar": [
+      "C22"
+     ]
+    }
+   ]
+  },
+  {
+   "tur": "harita",
+   "harita_turu": "savas",
+   "yil": 1896,
+   "kamera": {
+    "merkez": [
+     -77.03,
+     38.9
+    ],
+    "genislik_km": 1200
+   },
+   "egim": true,
+   "devletler": [
+    {
+     "ad": "ABD",
+     "rakip": false,
+     "yayilma_merkezi": "Washington"
+    },
+    {
+     "ad": "Smithsonian",
+     "rakip": true,
+     "yayilma_merkezi": "Potomac"
+    }
+   ],
+   "sehirler": [
+    {
+     "ad": "Washington",
+     "vurgu": true,
+     "konum": [
+      -77.03,
+      38.9
+     ]
+    }
+   ],
+   "savas": {
+    "yer": "Washington",
+    "taraflar": [
+     "ABD",
+     "Smithsonian"
+    ],
+    "kazanan": "ABD",
+    "etiket": "Aerodrome V Denemesi"
+   },
+   "isaretler": [
+    {
+     "ikon": "savas",
+     "yer": "Washington",
+     "etiket": "1006 m Uçuş"
+    }
+   ],
+   "anlatim": [
+    {
+     "metin": "Langley'nin buharlı Aerodrome No.V modeli 1006 metre uçarken, Kasım 1896'daki No.VI modeli 1280 metreye ulaştı.",
+     "kartlar": [
+      "C33",
+      "C34"
+     ]
+    }
+   ]
+  },
+  {
+   "tur": "dunya",
+   "etiket": "DEVLET DESTEĞİ | DEV FONLAR",
+   "kamera": {
+    "merkez": [
+     -77.03,
+     38.9
+    ],
+    "genislik_km": 2000
+   },
+   "gorunum": "eski",
+   "yil": "1898",
+   "ulkeler": [
+    {
+     "iso": "US"
+    }
+   ],
+   "toplar": [
+    {
+     "iso": "US",
+     "konum": [
+      -79.5,
+      38.9
+     ],
+     "ifade": "mutlu",
+     "sapka": "yok"
+    }
+   ],
+   "bilgi_karti": {
+    "ust": "DEVLET DESTEĞİ",
+    "baslik": "70.000 DOLAR",
+    "alt": "Savaş Bakanlığı ve Smithsonian Fonu",
+    "deger": "$70.000",
+    "ikon": "para",
+    "cumle": 0
+   },
+   "anlatim": [
+    {
+     "metin": "ABD Savaş Bakanlığı 50.000 dolar, Smithsonian Enstitüsü ise 20.000 dolar destek vererek insanlı uçuş yarışını başlattı.",
+     "kartlar": [
+      "C35"
+     ]
+    },
+    {
+     "metin": "Devletin tüm gücü arkamızda!",
+     "konusan": "US"
+    }
+   ]
+  },
+  {
+   "tur": "dunya",
+   "etiket": "ERKEN İDDİALAR | GUSTAVE WHITEHEAD",
+   "kamera": {
+    "merkez": [
+     -73.2,
+     41.17
+    ],
+    "genislik_km": 2200
+   },
+   "gorunum": "eski",
+   "yil": "1901",
+   "ulkeler": [
+    {
+     "iso": "US"
+    }
+   ],
+   "toplar": [
+    {
+     "iso": "US",
+     "konum": [
+      -70.0,
+      41.17
+     ],
+     "ifade": "saskin",
+     "sapka": "yok"
+    }
+   ],
+   "noktalar": [
+    {
+     "konum": [
+      -73.2,
+      41.17
+     ],
+     "etiket": "Bridgeport",
+     "deger": "11.300 m",
+     "ikon": "ulasim",
+     "renk": "#8b5cf6"
+    }
+   ],
+   "anlatim": [
+    {
+     "metin": "Alman Gustave Whitehead'in Ağustos 1901'de ve Ocak 1902'de Connecticut'ta 11.300 metrelik uçuşlar yaptığı iddia edilmişti.",
+     "kartlar": [
+      "C38"
+     ]
+    }
+   ]
+  },
+  {
+   "tur": "harita",
+   "harita_turu": "kusatma",
+   "yil": 1903,
+   "kamera": {
+    "merkez": [
+     -77.04,
+     38.88
+    ],
+    "genislik_km": 800
+   },
+   "devletler": [
+    {
+     "ad": "ABD",
+     "rakip": false,
+     "yayilma_merkezi": "Potomac"
+    }
+   ],
+   "sehirler": [
+    {
+     "ad": "Potomac",
+     "vurgu": true,
+     "konum": [
+      -77.04,
+      38.88
+     ]
+    }
+   ],
+   "kusatma": {
+    "yer": "Potomac",
+    "kusatan": "ABD",
+    "sonuc": "dustu",
+    "etiket": "Langley Denemesi 1903"
+   },
+   "anlatim": [
+    {
+     "metin": "Langley'nin 1903'teki iki büyük denemesinde hava taşıtları fırlatıldıktan hemen sonra doğrudan suya çakıldı.",
+     "kartlar": [
+      "C24"
+     ]
+    }
+   ]
+  },
+  {
+   "tur": "dunya",
+   "etiket": "BİSİKLET LABORATUVARI | YENİ YOL",
+   "kamera": {
+    "merkez": [
+     -84.19,
+     39.75
+    ],
+    "genislik_km": 1500
+   },
+   "gorunum": "eski",
+   "yil": "1899",
+   "ulkeler": [
+    {
+     "iso": "US"
+    }
+   ],
+   "toplar": [
+    {
+     "iso": "US",
+     "konum": [
+      -87.0,
+      39.75
+     ],
+     "ifade": "kararli",
+     "sapka": "yok"
+    }
+   ],
+   "belge": {
+    "baslik": "KANAT BÜKME DENEYİ",
+    "alt": "27 Temmuz 1899 Çift Kanatlı Uçurtma",
+    "cumle": 0
+   },
+   "anlatim": [
+    {
+     "metin": "Wright kardeşler 27 Temmuz 1899'da 1.5 metre açıklığındaki uçurtmayla kanat bükme yöntemini kanıtladılar.",
+     "kartlar": [
+      "C56"
+     ]
+    },
+    {
+     "metin": "Uçağı dengede tutmanın sırrı kanatları bükmekte!",
+     "konusan": "US"
+    }
+   ]
+  },
+  {
+   "tur": "harita",
+   "harita_turu": "buyume",
+   "yil": 1900,
+   "kamera": {
+    "merkez": [
+     -80.0,
+     38.0
+    ],
+    "genislik_km": 2500
+   },
+   "devletler": [
+    {
+     "ad": "ABD",
+     "rakip": false,
+     "yayilma_merkezi": "Dayton"
+    }
+   ],
+   "sehirler": [
+    {
+     "ad": "Dayton",
+     "vurgu": true,
+     "konum": [
+      -84.19,
+      39.75
+     ]
+    },
+    {
+     "ad": "Kitty Hawk",
+     "vurgu": true,
+     "konum": [
+      -75.66,
+      36.01
+     ]
+    }
+   ],
+   "buyume": {
+    "devlet": "ABD",
+    "yillar": [
+     1899,
+     1900,
+     1901,
+     1902
+    ]
+   },
+   "anlatim": [
+    {
+     "metin": "Kardeşler 1900'de bisiklet tekerleğine dikey profil ve 90 derece açıyla plaka takarak hava direncini ölçtüler.",
+     "kartlar": [
+      "C12"
+     ]
+    }
+   ]
+  },
+  {
+   "tur": "harita",
+   "harita_turu": "rota",
+   "yil": 1901,
+   "kamera": {
+    "merkez": [
+     -80.5,
+     39.0
+    ],
+    "genislik_km": 2200
+   },
+   "devletler": [
+    {
+     "ad": "ABD",
+     "rakip": false,
+     "yayilma_merkezi": "Chicago"
+    }
+   ],
+   "sehirler": [
+    {
+     "ad": "Chicago",
+     "vurgu": false,
+     "konum": [
+      -87.62,
+      41.87
+     ]
+    },
+    {
+     "ad": "Kitty Hawk",
+     "vurgu": true,
+     "konum": [
+      -75.66,
+      36.01
+     ]
+    }
+   ],
+   "rotalar": [
+    {
+     "yol": [
+      "Chicago",
+      "Kitty Hawk"
+     ],
+     "ikon": "atli",
+     "etiket": "Chanute Ziyareti",
+     "tur": "rota"
+    }
+   ],
+   "isaretler": [
+    {
+     "ikon": "defter",
+     "yer": "Kitty Hawk",
+     "etiket": "Planör Gözlemi"
+    }
+   ],
+   "anlatim": [
+    {
+     "metin": "Octave Chanute 1901 ile 1903 arasında her sezon kampa gelerek süzülüş denemelerini bizzat inceledi.",
+     "kartlar": [
+      "C59"
+     ]
+    }
+   ]
+  },
+  {
+   "tur": "dunya",
+   "etiket": "TARİHÎ AN | KILL DEVIL HILLS",
+   "kamera": {
+    "merkez": [
+     -75.66,
+     36.01
+    ],
+    "genislik_km": 1200
+   },
+   "gorunum": "eski",
+   "yil": "1903",
+   "ulkeler": [
+    {
+     "iso": "US"
+    }
+   ],
+   "toplar": [
+    {
+     "iso": "US",
+     "konum": [
+      -78.5,
+      36.01
+     ],
+     "ifade": "kararli",
+     "sapka": "yok"
+    }
+   ],
+   "noktalar": [
+    {
+     "konum": [
+      -75.66,
+      36.01
+     ],
+     "etiket": "Kill Devil Hills",
+     "ikon": "ulasim",
+     "renk": "#ef4444"
+    }
+   ],
+   "anlatim": [
+    {
+     "metin": "17 Aralık 1903'te Wright kardeşler motorlu Flyer ile insanlık tarihinin ilk kontrollü uçuşunu gerçekleştirdi.",
+     "kartlar": [
+      "C6",
+      "C30",
+      "C44"
+     ]
+    },
+    {
+     "metin": "Tarihi değiştirdik!",
+     "konusan": "US"
+    }
+   ]
+  },
+  {
+   "tur": "dunya",
+   "etiket": "HESAPLAŞMA | YENİ PLAN",
+   "baslik": "UÇAK NASIL İCAT EDİLDİ?",
+   "kamera": {
+    "merkez": [
+     -84.19,
+     39.75
+    ],
+    "genislik_km": 2400
+   },
+   "ulkeler": [
+    {
+     "iso": "US"
+    }
+   ],
+   "toplar": [
+    {
+     "iso": "US",
+     "konum": [
+      -80.5,
+      40.0
+     ],
+     "ifade": "kararli",
+     "sapka": "yok"
+    }
+   ],
+   "noktalar": [
+    {
+     "konum": [
+      -84.19,
+      39.75
+     ],
+     "etiket": "Dayton",
+     "deger": "1902",
+     "ikon": "ulasim"
+    }
+   ],
+   "anlatim": [
+    {
+     "metin": "Eski teorilerin yetersiz kaldığını anlayan Wright kardeşler, kitaplardaki yanlış katsayıları çöpe atarak kendi aerodinamik formüllerini geliştirdi.",
+     "kartlar": [
+      "C14"
+     ]
+    },
+    {
+     "metin": "Bütün hesapları baştan yapıyoruz!",
+     "konusan": "US"
+    }
+   ]
+  },
+  {
+   "tur": "harita",
+   "harita_turu": "rota",
+   "yil": 1902,
+   "kamera": {
+    "merkez": [
+     -80.0,
+     37.8
+    ],
+    "genislik_km": 1800
+   },
+   "devletler": [
+    {
+     "ad": "ABD",
+     "rakip": false,
+     "yayilma_merkezi": "Washington"
+    }
+   ],
+   "sehirler": [
+    {
+     "ad": "Dayton",
+     "vurgu": true,
+     "konum": [
+      -84.19,
+      39.75
+     ]
+    },
+    {
+     "ad": "Kitty Hawk",
+     "vurgu": true,
+     "konum": [
+      -75.7,
+      36.06
+     ]
+    }
+   ],
+   "rotalar": [
+    {
+     "yol": [
+      "Dayton",
+      "Kitty Hawk"
+     ],
+     "ikon": "kervan",
+     "etiket": "Planör Sevkiyatı",
+     "tur": "rota"
+    }
+   ],
+   "anlatim": [
+    {
+     "metin": "Dayton'daki atölyede üretilen yeni parçalar, gizli denemelerin yapılacağı rüzgârlı kumullara doğru yola çıkarıldı.",
+     "kartlar": [
+      "C26",
+      "C57"
+     ]
+    }
+   ]
+  },
+  {
+   "tur": "dunya",
+   "etiket": "KANAT TASARIMI | YENİ FORMÜL",
+   "gorunum": "eski",
+   "yil": "1902",
+   "kamera": {
+    "merkez": [
+     -75.7,
+     36.06
+    ],
+    "genislik_km": 1500
+   },
+   "ulkeler": [
+    {
+     "iso": "US"
+    }
+   ],
+   "bilgi_karti": {
+    "ust": "1902 PLANÖRÜ",
+    "baslik": "KAVİS: 1/24",
+    "alt": "Daha düz profil · Geniş kanat",
+    "deger": "1902",
+    "ikon": "ulasim",
+    "cumle": 0
+   },
+   "anlatim": [
+    {
+     "metin": "1902 planörünün kanat kavisi 1'e 24 oranına indirilerek daha düz ve dengeli bir profil oluşturuldu.",
+     "kartlar": [
+      "C14"
+     ]
+    },
+    {
+     "metin": "Bu ince kavis havada süzülmeyi inanılmaz derecede kolaylaştırdı."
+    }
+   ]
+  },
+  {
+   "tur": "harita",
+   "harita_turu": "savas",
+   "yil": 1902,
+   "egim": true,
+   "kamera": {
+    "merkez": [
+     -75.67,
+     36.01
+    ],
+    "genislik_km": 600
+   },
+   "devletler": [
+    {
+     "ad": "Wrightlar",
+     "rakip": false,
+     "yayilma_merkezi": "Kitty Hawk"
+    },
+    {
+     "ad": "Rüzgar",
+     "rakip": true,
+     "yayilma_merkezi": "Atlantik"
+    }
+   ],
+   "savas": {
+    "yer": "Kitty Hawk",
+    "taraflar": [
+     "Wrightlar",
+     "Rüzgar"
+    ],
+    "kazanan": "Wrightlar",
+    "etiket": "Rüzgar Mücadelesi"
+   },
+   "anlatim": [
+    {
+     "metin": "Ancak 1902 planörü sert yan rüzgârlarda dönüş yaparken spiral çizip yere çakılma tehlikesiyle karşılaştı.",
+     "kartlar": [
+      "C15"
+     ]
+    }
+   ]
+  },
+  {
+   "tur": "dunya",
+   "etiket": "KONTROL DEVRİMİ | ÜÇ EKSEN",
+   "kamera": {
+    "merkez": [
+     -77.03,
+     38.9
+    ],
+    "genislik_km": 2200
+   },
+   "ulkeler": [
+    {
+     "iso": "US"
+    }
+   ],
+   "belge": {
+    "baslik": "PATENT BAŞVURUSU",
+    "alt": "Mart 1903 · Üç Eksenli Kontrol Sistemi",
+    "cumle": 0
+   },
+   "toplar": [
+    {
+     "iso": "US",
+     "konum": [
+      -73.0,
+      40.5
+     ],
+     "ifade": "mutlu",
+     "sapka": "yok"
+    }
+   ],
+   "anlatim": [
+    {
+     "metin": "Kardeşler kuyruk dümenini kanat bükmeyle birleştirerek pilotun uçağı üç eksende yönetmesini sağlayan patent başvurusunu Mart 1903'te yaptı.",
+     "kartlar": [
+      "C45",
+      "C46"
+     ]
+    },
+    {
+     "metin": "Artık gökyüzü tamamen kontrolümüzde!",
+     "konusan": "US"
+    }
+   ]
+  },
+  {
+   "tur": "harita",
+   "harita_turu": "buyume",
+   "yil": 1903,
+   "kamera": {
+    "merkez": [
+     -79.0,
+     38.0
+    ],
+    "genislik_km": 2000
+   },
+   "devletler": [
+    {
+     "ad": "ABD",
+     "rakip": false,
+     "yayilma_merkezi": "Washington"
+    }
+   ],
+   "buyume": {
+    "devlet": "ABD",
+    "yillar": [
+     1900,
+     1902,
+     1903
+    ]
+   },
+   "anlatim": [
+    {
+     "metin": "Yıllar süren sessiz denemelerin ardından kardeşler, kontrol mekanizmasını kusursuz hale getirip büyük finale hazırlandı.",
+     "kartlar": [
+      "C27",
+      "C47"
+     ]
+    }
+   ]
+  },
+  {
+   "tur": "dunya",
+   "etiket": "MOTORUN GÜCÜ | BÜYÜK MERAK",
+   "kamera": {
+    "merkez": [
+     -75.67,
+     36.01
+    ],
+    "genislik_km": 1200
+   },
+   "ulkeler": [
+    {
+     "iso": "US"
+    }
+   ],
+   "toplar": [
+    {
+     "iso": "US",
+     "konum": [
+      -78.5,
+      36.5
+     ],
+     "ifade": "kararli",
+     "sapka": "yok"
+    }
+   ],
+   "rozetler": [
+    {
+     "ikon": "ulasim",
+     "deger": "1903",
+     "konum": [
+      -73.5,
+      35.5
+     ],
+     "renk": "#10b981"
+    }
+   ],
+   "anlatim": [
+    {
+     "metin": "Havada dengede durmayı çözen iki usta, şimdi bu hafif gövdeye benzinli bir motor ekleyecekti.",
+     "kartlar": [
+      "C27"
+     ]
+    },
+    {
+     "metin": "Peki kumullarda bekleyen bu makine motor gücüyle havalanabilecek miydi?"
+    }
+   ]
+  },
+  {
+   "tur": "dunya",
+   "etiket": "GİRİŞ | GÖKYÜZÜ RÜYASI",
+   "baslik": "UÇAK NASIL İCAT EDİLDİ?",
+   "kamera": {
+    "merkez": [
+     -84.19,
+     39.75
+    ],
+    "genislik_km": 4200
+   },
+   "ulkeler": [
+    {
+     "iso": "US"
+    }
+   ],
+   "toplar": [
+    {
+     "iso": "US",
+     "konum": [
+      -84.19,
+      39.75
+     ],
+     "ifade": "kararli",
+     "sapka": "yok"
+    }
+   ],
+   "anlatim": [
+    {
+     "metin": "İnsanoğlu binlerce yıl kuşlara imrenerek baktı, peki gökyüzünü ilk kim fethetti?",
+     "kartlar": [
+      "C36"
+     ]
+    },
+    {
+     "metin": "Cevap Dayton'daki küçük atölyemizde gizli!",
+     "konusan": "US"
+    }
+   ]
+  },
+  {
+   "tur": "dunya",
+   "etiket": "KÖKENLER | İKİ KARDEŞ",
+   "gorunum": "eski",
+   "kamera": {
+    "merkez": [
+     -85.0,
+     39.9
+    ],
+    "genislik_km": 1800
+   },
+   "ulkeler": [
+    {
+     "iso": "US"
+    }
+   ],
+   "noktalar": [
+    {
+     "konum": [
+      -85.25,
+      39.9
+     ],
+     "etiket": "Millville",
+     "deger": "1867",
+     "ikon": "sehir",
+     "renk": "#10b981"
+    },
+    {
+     "konum": [
+      -84.19,
+      39.75
+     ],
+     "etiket": "Dayton",
+     "deger": "1871",
+     "ikon": "sehir",
+     "renk": "#f59e0b"
+    }
+   ],
+   "anlatim": [
+    {
+     "metin": "Wilbur 1867'de Indiana'da, kardeşi Orville ise 1871'de Ohio'da doğdu.",
+     "kartlar": [
+      "C1",
+      "C3"
+     ]
+    }
+   ]
+  },
+  {
+   "tur": "harita",
+   "harita_turu": "rota",
+   "yil": "1878",
+   "kamera": {
+    "merkez": [
+     -88.0,
+     40.5
+    ],
+    "genislik_km": 2400
+   },
+   "devletler": [
+    {
+     "ad": "ABD",
+     "rakip": false,
+     "yayilma_merkezi": "Dayton"
+    }
+   ],
+   "sehirler": [
+    {
+     "ad": "Cedar Rapids",
+     "vurgu": true,
+     "konum": [
+      -91.66,
+      41.97
+     ]
+    },
+    {
+     "ad": "Dayton",
+     "vurgu": true,
+     "konum": [
+      -84.19,
+      39.75
+     ]
+    }
+   ],
+   "rotalar": [
+    {
+     "yol": [
+      "Dayton",
+      "Cedar Rapids"
+     ],
+     "ikon": "kervan",
+     "etiket": "Göç Rotaları",
+     "tur": "rota"
+    }
+   ],
+   "anlatim": [
+    {
+     "metin": "Piskopos babalarının görevi sebebiyle aile şehir şehir gezerek tam 12 kez taşındı.",
+     "kartlar": [
+      "C7",
+      "C43"
+     ]
+    }
+   ]
+  },
+  {
+   "tur": "dunya",
+   "etiket": "ÇOCUKLUK | OYUNCAK HELİKOPTER",
+   "kamera": {
+    "merkez": [
+     -91.66,
+     41.97
+    ],
+    "genislik_km": 1500
+   },
+   "ulkeler": [
+    {
+     "iso": "US"
+    }
+   ],
+   "toplar": [
+    {
+     "iso": "US",
+     "konum": [
+      -91.66,
+      41.97
+     ],
+     "ifade": "mutlu",
+     "sapka": "yok"
+    }
+   ],
+   "rozetler": [
+    {
+     "ikon": "ulasim",
+     "deger": "1878",
+     "konum": [
+      -88.0,
+      42.0
+     ],
+     "renk": "#3b82f6"
+    }
+   ],
+   "anlatim": [
+    {
+     "metin": "1878'de Iowa'da babalarının getirdiği oyuncak helikopter iki çocuğun aklına uçma fikrini kazıdı.",
+     "kartlar": [
+      "C5",
+      "C8"
+     ]
+    }
+   ]
+  },
+  {
+   "tur": "harita",
+   "harita_turu": "karsilastirma",
+   "yil": "1871",
+   "kamera": {
+    "merkez": [
+     2.35,
+     48.85
+    ],
+    "genislik_km": 2800
+   },
+   "devletler": [
+    {
+     "ad": "Fransa",
+     "rakip": false,
+     "yayilma_merkezi": "Paris"
+    }
+   ],
+   "sehirler": [
+    {
+     "ad": "Paris",
+     "vurgu": true,
+     "konum": [
+      2.35,
+      48.85
+     ]
+    }
+   ],
+   "anlatim": [
+    {
+     "metin": "Aynı yıllarda Paris'te Alphonse Pénaud model uçağıyla 11 saniyede 40 metre uçmuştu.",
+     "kartlar": [
+      "C31"
+     ]
+    }
+   ]
+  },
+  {
+   "tur": "dunya",
+   "etiket": "AERODİNAMİK | İNGİLİZ MİRASI",
+   "kamera": {
+    "merkez": [
+     -1.5,
+     53.0
+    ],
+    "genislik_km": 2200
+   },
+   "ulkeler": [
+    {
+     "iso": "GB"
+    }
+   ],
+   "bilgi_karti": {
+    "ust": "AERODİNAMİK",
+    "baslik": "GEORGE CAYLEY",
+    "alt": "Taşıma ve sürükleme ilkeleri",
+    "deger": "50 Yıl",
+    "ikon": "ulasim",
+    "cumle": 0
+   },
+   "anlatim": [
+    {
+     "metin": "İngiltere'de George Cayley elli yıl çalışarak taşıma ve sürükleme gibi temel kavramları kanıtlamıştı.",
+     "kartlar": [
+      "C20"
+     ]
+    }
+   ]
+  },
+  {
+   "tur": "dunya",
+   "etiket": "TİCARET | BİSİKLET AŞKI",
+   "kamera": {
+    "merkez": [
+     -84.19,
+     39.75
+    ],
+    "genislik_km": 1600
+   },
+   "ulkeler": [
+    {
+     "iso": "US"
+    }
+   ],
+   "toplar": [
+    {
+     "iso": "US",
+     "konum": [
+      -84.19,
+      39.75
+     ],
+     "ifade": "kararli",
+     "sapka": "yok"
+    }
+   ],
+   "rozetler": [
+    {
+     "ikon": "ulasim",
+     "deger": "1892",
+     "konum": [
+      -80.5,
+      39.75
+     ],
+     "renk": "#10b981"
+    }
+   ],
+   "anlatim": [
+    {
+     "metin": "1892'de bisiklet tamirine başlayan Wright'lar 1896'da kendi markalarını üretmeye girişti.",
+     "kartlar": [
+      "C52"
+     ]
+    },
+    {
+     "metin": "Hassas mekanik bizim en büyük gücümüz!",
+     "konusan": "US"
+    }
+   ]
+  },
+  {
+   "tur": "harita",
+   "harita_turu": "rota",
+   "yil": "1895",
+   "kamera": {
+    "merkez": [
+     -80.0,
+     39.0
+    ],
+    "genislik_km": 2000
+   },
+   "devletler": [
+    {
+     "ad": "ABD",
+     "rakip": false,
+     "yayilma_merkezi": "Dayton"
+    }
+   ],
+   "sehirler": [
+    {
+     "ad": "Washington",
+     "vurgu": true,
+     "konum": [
+      -77.03,
+      38.9
+     ]
+    },
+    {
+     "ad": "Dayton",
+     "vurgu": true,
+     "konum": [
+      -84.19,
+      39.75
+     ]
+    }
+   ],
+   "rotalar": [
+    {
+     "yol": [
+      "Washington",
+      "Dayton"
+     ],
+     "ikon": "kervan",
+     "etiket": "Gizli Raporlar",
+     "tur": "ok"
+    }
+   ],
+   "anlatim": [
+    {
+     "metin": "Smithsonian Enstitüsü 1895'te Lilienthal'in aerodinamik tablolarını kardeşlerin atölyesine postaladı.",
+     "kartlar": [
+      "C37"
+     ]
+    }
+   ]
+  },
+  {
+   "tur": "dunya",
+   "etiket": "GÖZLEM | KUŞLARIN SIRRI",
+   "kamera": {
+    "merkez": [
+     -84.19,
+     39.75
+    ],
+    "genislik_km": 1200
+   },
+   "ulkeler": [
+    {
+     "iso": "US"
+    }
+   ],
+   "bilgi_karti": {
+    "ust": "DAYTON 1890",
+    "baslik": "KUŞ GÖZLEMİ",
+    "alt": "Denge için kanat bükme hareketi",
+    "deger": "3 Eksen",
+    "ikon": "ulasim",
+    "cumle": 0
+   },
+   "anlatim": [
+    {
+     "metin": "1890'dan itibaren kuşları izleyerek havadaki dönüşün kanat bükmeyle sağlandığını keşfettiler.",
+     "kartlar": [
+      "C36"
+     ]
+    }
+   ]
+  },
+  {
+   "tur": "harita",
+   "harita_turu": "kusatma",
+   "yil": "1899",
+   "kamera": {
+    "merkez": [
+     -1.0,
+     52.5
+    ],
+    "genislik_km": 1800
+   },
+   "devletler": [
+    {
+     "ad": "İngiltere",
+     "rakip": false,
+     "yayilma_merkezi": "Londra"
+    }
+   ],
+   "sehirler": [
+    {
+     "ad": "Market Harborough",
+     "vurgu": true,
+     "konum": [
+      -0.92,
+      52.48
+     ]
+    }
+   ],
+   "kusatma": {
+    "yer": "Market Harborough",
+    "kusatan": "İngiltere",
+    "sonuc": "dustu",
+    "etiket": "Planör Kazası 1899"
+   },
+   "anlatim": [
+    {
+     "metin": "İngiliz Percy Pilcher 1899'da planör kazasında ölünce kardeşler dengeye odaklandı.",
+     "kartlar": [
+      "C55"
+     ]
+    }
+   ]
+  },
+  {
+   "tur": "dunya",
+   "etiket": "BİLGİ | İKİ KATLI KANAT",
+   "gorunum": "eski",
+   "kamera": {
+    "merkez": [
+     -87.62,
+     41.87
+    ],
+    "genislik_km": 2500
+   },
+   "ulkeler": [
+    {
+     "iso": "US"
+    }
+   ],
+   "belge": {
+    "baslik": "CHANUTE MODELİ",
+    "alt": "1896 Çift Kanat Planör Sistemi",
+    "cumle": 0
+   },
+   "anlatim": [
+    {
+     "metin": "Chicago'da denenmiş Chanute-Herring çift kanat tasarımını örnek alarak kendi modellerine uyarladılar.",
+     "kartlar": [
+      "C60"
+     ]
+    }
+   ]
+  },
+  {
+   "tur": "harita",
+   "harita_turu": "rota",
+   "yil": "1900",
+   "kamera": {
+    "merkez": [
+     -80.0,
+     37.5
+    ],
+    "genislik_km": 2200
+   },
+   "devletler": [
+    {
+     "ad": "ABD",
+     "rakip": false,
+     "yayilma_merkezi": "Dayton"
+    }
+   ],
+   "sehirler": [
+    {
+     "ad": "Dayton",
+     "vurgu": true,
+     "konum": [
+      -84.19,
+      39.75
+     ]
+    },
+    {
+     "ad": "Kitty Hawk",
+     "vurgu": true,
+     "konum": [
+      -75.67,
+      36.01
+     ]
+    }
+   ],
+   "rotalar": [
+    {
+     "yol": [
+      "Dayton",
+      "Kitty Hawk"
+     ],
+     "ikon": "kervan",
+     "etiket": "Deney Seferi",
+     "tur": "rota"
+    }
+   ],
+   "anlatim": [
+    {
+     "metin": "1900 yılında basın mensuplarından uzak durup sakin çalışmak için rüzgârlı Kitty Hawk'a geçtiler.",
+     "kartlar": [
+      "C57",
+      "C58"
+     ]
+    }
+   ]
+  },
+  {
+   "tur": "dunya",
+   "etiket": "HESAP | KAOS VE ŞÜPHE",
+   "kamera": {
+    "merkez": [
+     -84.19,
+     39.75
+    ],
+    "genislik_km": 3000
+   },
+   "ulkeler": [
+    {
+     "iso": "US"
+    }
+   ],
+   "toplar": [
+    {
+     "iso": "US",
+     "konum": [
+      -84.19,
+      39.75
+     ],
+     "ifade": "saskin",
+     "sapka": "yok"
+    }
+   ],
+   "rozetler": [
+    {
+     "ikon": "rekor",
+     "deger": "50 Değer",
+     "konum": [
+      -80.0,
+      39.75
+     ],
+     "renk": "#8b5cf6"
+    }
+   ],
+   "anlatim": [
+    {
+     "metin": "Literatürdeki Smeaton hava direnci katsayısında elli farklı değer olduğunu görüp tüm kitapları reddettiler.",
+     "kartlar": [
+      "C11",
+      "C14"
+     ]
+    },
+    {
+     "metin": "Eski formüllere artık asla güvenemeyiz!",
+     "konusan": "US"
+    }
+   ]
+  },
+  {
+   "tur": "harita",
+   "harita_turu": "buyume",
+   "yil": "1902",
+   "kamera": {
+    "merkez": [
+     -78.0,
+     37.0
+    ],
+    "genislik_km": 2600
+   },
+   "devletler": [
+    {
+     "ad": "ABD",
+     "rakip": false,
+     "yayilma_merkezi": "Dayton"
+    }
+   ],
+   "buyume": {
+    "devlet": "ABD",
+    "yillar": [
+     1900,
+     1902
+    ]
+   },
+   "anlatim": [
+    {
+     "metin": "1902'deki üçüncü planörle yeni hesaplamaları kullanarak süzülüş denemeleri yaptılar.",
+     "kartlar": [
+      "C26",
+      "C47"
+     ]
+    }
+   ]
+  },
+  {
+   "tur": "dunya",
+   "etiket": "GELECEK | BÜYÜK DÖNÜM",
+   "kamera": {
+    "merkez": [
+     -75.67,
+     36.01
+    ],
+    "genislik_km": 1400
+   },
+   "ulkeler": [
+    {
+     "iso": "US"
+    }
+   ],
+   "damga": {
+    "yazi": "MOTOR ZAMANI",
+    "cumle": 0
+   },
+   "anlatim": [
+    {
+     "metin": "Denge sorununu çözen kardeşler hafif bir benzin motorunu tezgâha koyarak tarihin akışını değiştirmeye hazırdı.",
+     "kartlar": [
+      "C27"
+     ]
+    }
+   ]
+  },
+  {
+   "tur": "dunya",
+   "etiket": "GİRİŞ | İLK MOTORLU UÇUŞ",
+   "baslik": "UÇAK NASIL İCAT EDİLDİ?",
+   "kamera": {
+    "merkez": [
+     -75.67,
+     36.01
+    ],
+    "genislik_km": 2800
+   },
+   "ulkeler": [
+    {
+     "iso": "US"
+    }
+   ],
+   "toplar": [
+    {
+     "iso": "US",
+     "konum": [
+      -76.2,
+      36.6
+     ],
+     "ifade": "kararli",
+     "sapka": "yok"
+    }
+   ],
+   "rozetler": [
+    {
+     "ikon": "ulasim",
+     "deger": "1903",
+     "konum": [
+      -74.5,
+      35.5
+     ],
+     "renk": "#ff9900"
+    }
+   ],
+   "anlatim": [
+    {
+     "metin": "1903 kışında Kuzey Karolina kıyılarında insanlık tarihinin seyrini sonsuza dek değiştiren bir an yaşandı.",
+     "kartlar": [
+      "C6",
+      "C27"
+     ]
+    },
+    {
+     "metin": "Bugün gökleri fethediyoruz!",
+     "konusan": "US"
+    }
+   ]
+  },
+  {
+   "tur": "harita",
+   "harita_turu": "savas",
+   "yil": "1903",
+   "kamera": {
+    "merkez": [
+     -77.1,
+     38.85
+    ],
+    "genislik_km": 900
+   },
+   "devletler": [
+    {
+     "ad": "Osmanlı",
+     "rakip": false
+    },
+    {
+     "ad": "Habsburg",
+     "rakip": true
+    }
+   ],
+   "savas": {
+    "yer": "Potomac",
+    "taraflar": [
+     "Osmanlı",
+     "Habsburg"
+    ],
+    "kazanan": "Osmanlı",
+    "etiket": "Havacılık Yarışı 1903"
+   },
+   "anlatim": [
+    {
+     "metin": "Göklerin hâkimi olmak isteyen dev bütçeli rakipler başkent semalarında kıyasıya bir yarışa girmişti.",
+     "kartlar": [
+      "C35"
+     ]
+    },
+    {
+     "metin": "Peki milyonluk yatırımlar gökyüzüne hükmetmeye yetecek miydi?",
+     "kartlar": [
+      "C24",
+      "C35"
+     ]
+    }
+   ]
+  },
+  {
+   "tur": "dunya",
+   "etiket": "RAKİPLER | BÜYÜK YARIŞ",
+   "kamera": {
+    "merkez": [
+     -77.03,
+     38.9
+    ],
+    "genislik_km": 1500
+   },
+   "ulkeler": [
+    {
+     "iso": "US"
+    }
+   ],
+   "bilgi_karti": {
+    "ust": "SAMUEL LANGLEY",
+    "baslik": "DEVLET DESTEĞİ",
+    "alt": "Savaş Bakanlığı ve Smithsonian Fonu",
+    "deger": "70.000 $",
+    "ikon": "para",
+    "cumle": 0
+   },
+   "noktalar": [
+    {
+     "konum": [
+      -77.03,
+      38.9
+     ],
+     "etiket": "Potomac",
+     "deger": "1903",
+     "ikon": "ulasim",
+     "renk": "#ff3333"
+    }
+   ],
+   "anlatim": [
+    {
+     "metin": "ABD Savaş Bakanlığı 50 bin, Smithsonian Enstitüsü ise 20 bin dolar fon sağlayarak Langley'nin arkasında durdu.",
+     "kartlar": [
+      "C35"
+     ]
+    },
+    {
+     "metin": "Ancak bu devasa bütçeli makineler 1903'teki iki denemede de fırlatıldıktan hemen sonra sulara gömüldü.",
+     "kartlar": [
+      "C24"
+     ]
+    }
+   ]
+  },
+  {
+   "tur": "dunya",
+   "etiket": "TARTIŞMA | DİĞER İDDİALAR",
+   "kamera": {
+    "merkez": [
+     -73.2,
+     41.2
+    ],
+    "genislik_km": 1800
+   },
+   "gorunum": "eski",
+   "yil": "1901",
+   "ulkeler": [
+    {
+     "iso": "US"
+    }
+   ],
+   "belge": {
+    "baslik": "UÇUŞ İDDİALARI",
+    "alt": "Gustave Whitehead / Connecticut Denemeleri",
+    "cumle": 0
+   },
+   "toplar": [
+    {
+     "iso": "US",
+     "konum": [
+      -72.5,
+      41.5
+     ],
+     "ifade": "saskin",
+     "sapka": "yok"
+    }
+   ],
+   "anlatim": [
+    {
+     "metin": "Aynı dönemde Gustave Whitehead'in buharlı aracıyla Connecticut semalarında uçtuğu öne sürülse de bu kayıtlar hep tartışmalı kaldı.",
+     "kartlar": [
+      "C38"
+     ]
+    },
+    {
+     "metin": "Resmi ve kesin kanıtlar nerede?",
+     "konusan": "US"
+    }
+   ]
+  },
+  {
+   "tur": "harita",
+   "harita_turu": "rota",
+   "yil": "1903",
+   "kamera": {
+    "merkez": [
+     -80.0,
+     37.5
+    ],
+    "genislik_km": 1600
+   },
+   "devletler": [
+    {
+     "ad": "Osmanlı",
+     "rakip": false
+    }
+   ],
+   "rotalar": [
+    {
+     "yol": [
+      "Dayton",
+      "Kill Devil Hills"
+     ],
+     "ikon": "kervan",
+     "etiket": "Parça Sevkiyatı",
+     "tur": "rota"
+    }
+   ],
+   "anlatim": [
+    {
+     "metin": "Wright Kardeşler Dayton'da ürettikleri hafif parçaları gizlice doğu kıyısına doğru taşıdılar.",
+     "kartlar": [
+      "C6",
+      "C27"
+     ]
+    },
+    {
+     "metin": "Kasırgalı sahil gizli denemeler için en güvenli sığınaktı.",
+     "kartlar": [
+      "C6",
+      "C58"
+     ]
+    }
+   ]
+  },
+  {
+   "tur": "dunya",
+   "etiket": "TASARIM | WRIGHT FLYER",
+   "kamera": {
+    "merkez": [
+     -75.67,
+     36.01
+    ],
+    "genislik_km": 900
+   },
+   "ulkeler": [
+    {
+     "iso": "US"
+    }
+   ],
+   "rozetler": [
+    {
+     "ikon": "ulasim",
+     "deger": "Anhedral",
+     "konum": [
+      -75.2,
+      36.2
+     ],
+     "renk": "#0088cc"
+    }
+   ],
+   "toplar": [
+    {
+     "iso": "US",
+     "konum": [
+      -76.1,
+      35.8
+     ],
+     "ifade": "kararli",
+     "sapka": "yok"
+    }
+   ],
+   "anlatim": [
+    {
+     "metin": "1903 Flyer modelinin kanatları, ani yan rüzgârlardan daha az etkilenmesi için bilinçli olarak aşağı sarkık yapıldı.",
+     "kartlar": [
+      "C10"
+     ]
+    },
+    {
+     "metin": "Dengesiz görünebilir ama fırtınaya kafa tutacak!",
+     "konusan": "US"
+    }
+   ]
+  },
+  {
+   "tur": "dunya",
+   "etiket": "BÜYÜK GÜN | 17 ARALIK 1903",
+   "kamera": {
+    "merkez": [
+     -75.67,
+     36.01
+    ],
+    "genislik_km": 700
+   },
+   "ulkeler": [
+    {
+     "iso": "US"
+    }
+   ],
+   "buyuk_yazi": {
+    "yazi": "17 ARALIK 1903",
+    "ust": "KILL DEVIL HILLS",
+    "cumle": 0
+   },
+   "noktalar": [
+    {
+     "konum": [
+      -75.67,
+      36.01
+     ],
+     "etiket": "Uçuş Kampı",
+     "deger": "Dondurucu Rüzgâr",
+     "ikon": "soguk",
+     "renk": "#00ccff"
+    }
+   ],
+   "anlatim": [
+    {
+     "metin": "Tarihler 17 Aralık 1903'ü gösterdiğinde Kitty Hawk'ın dört mil güneyindeki Kill Devil Hills tepelerinde dondurucu bir rüzgar esiyordu.",
+     "kartlar": [
+      "C6"
+     ]
+    },
+    {
+     "metin": "Kardeşler son kontrolleri tamamlayıp ahşap pervaneleri çevirdiler.",
+     "kartlar": [
+      "C6",
+      "C17"
+     ]
+    }
+   ]
+  },
+  {
+   "tur": "dunya",
+   "etiket": "İLK UÇUŞ | ORVILLE HAVADA",
+   "kamera": {
+    "merkez": [
+     -75.67,
+     36.01
+    ],
+    "genislik_km": 800
+   },
+   "ulkeler": [
+    {
+     "iso": "US"
+    }
+   ],
+   "bilgi_karti": {
+    "ust": "SAAT 10:35",
+    "baslik": "İLK BAŞARILI UÇUŞ",
+    "alt": "Orville Wright pilot koltuğunda",
+    "deger": "12 Saniye",
+    "ikon": "ulasim",
+    "cumle": 0
+   },
+   "oklar": [
+    {
+     "yol": [
+      [
+       -75.7,
+       36.0
+      ],
+      [
+       -75.64,
+       36.02
+      ]
+     ],
+     "ikon": "ucak",
+     "renk": "#00ff88"
+    }
+   ],
+   "anlatim": [
+    {
+     "metin": "Saat tam 10.35'te Orville'in kontrolündeki Wright Flyer rayların üzerinden gökyüzüne doğru tırmandı.",
+     "kartlar": [
+      "C17",
+      "C39"
+     ]
+    },
+    {
+     "metin": "İşte havalandım, uçuyorum!",
+     "konusan": "US"
+    }
+   ]
+  },
+  {
+   "tur": "dunya",
+   "etiket": "REKOR | İLK MESAFE",
+   "kamera": {
+    "merkez": [
+     -75.67,
+     36.01
+    ],
+    "genislik_km": 600
+   },
+   "yakin": {
+    "konum": [
+     -75.67,
+     36.01
+    ]
+   },
+   "ulkeler": [
+    {
+     "iso": "US"
+    }
+   ],
+   "noktalar": [
+    {
+     "konum": [
+      -75.67,
+      36.01
+     ],
+     "etiket": "İlk Mesafe",
+     "deger": "37 Metre",
+     "ikon": "rekor",
+     "renk": "#ff8800"
+    }
+   ],
+   "rozetler": [
+    {
+     "ikon": "rekor",
+     "deger": "10,9 km/s",
+     "konum": [
+      -75.63,
+      36.03
+     ],
+     "renk": "#ffaa00"
+    }
+   ],
+   "anlatim": [
+    {
+     "metin": "Bu ilk uçuş sadece 12 saniye sürdü ve makine saatte 10,9 kilometre yer hızına ulaşarak 37 metre yol katetti.",
+     "kartlar": [
+      "C17"
+     ]
+    },
+    {
+     "metin": "O tarihi an, sahildeki fotoğraf makinesinin deklanşörüyle dünya tarihine kazındı.",
+     "kartlar": [
+      "C17"
+     ]
+    }
+   ]
+  },
+  {
+   "tur": "harita",
+   "harita_turu": "buyume",
+   "yil": "1903",
+   "kamera": {
+    "merkez": [
+     -75.67,
+     36.01
+    ],
+    "genislik_km": 800
+   },
+   "devletler": [
+    {
+     "ad": "Osmanlı",
+     "rakip": false
+    }
+   ],
+   "buyume": {
+    "devlet": "Osmanlı",
+    "yillar": [
+     1899,
+     1901,
+     1902,
+     1903
+    ]
+   },
+   "anlatim": [
+    {
+     "metin": "Yıllar süren denemeler adım adım genişleyerek en sonunda kum tepelerinin üzerinde mutlak zafere ulaştı.",
+     "kartlar": [
+      "C27",
+      "C47"
+     ]
+    },
+    {
+     "metin": "Her uçuş bir öncekinden çok daha uzun ve kararlı olacaktı.",
+     "kartlar": [
+      "C2",
+      "C6"
+     ]
+    }
+   ]
+  },
+  {
+   "tur": "dunya",
+   "etiket": "DENEMELER | SIRAYLA UÇUŞ",
+   "kamera": {
+    "merkez": [
+     -75.67,
+     36.01
+    ],
+    "genislik_km": 950
+   },
+   "ulkeler": [
+    {
+     "iso": "US"
+    }
+   ],
+   "toplar": [
+    {
+     "iso": "US",
+     "konum": [
+      -75.55,
+      36.05
+     ],
+     "ifade": "mutlu",
+     "sapka": "yok"
+    }
+   ],
+   "oklar": [
+    {
+     "yol": [
+      [
+       -75.72,
+       35.98
+      ],
+      [
+       -75.62,
+       36.04
+      ]
+     ],
+     "ikon": "ucak",
+     "renk": "#3388ff"
+    }
+   ],
+   "anlatim": [
+    {
+     "metin": "Kardeşler dümene nöbetleşe geçerek soğuk sahilde denemelerine devam ettiler.",
+     "kartlar": [
+      "C2",
+      "C6"
+     ]
+    },
+    {
+     "metin": "Şimdi sıra bende Wilbur!",
+     "konusan": "US"
+    }
+   ]
+  },
+  {
+   "tur": "dunya",
+   "etiket": "ZİRVE ANI | DÖRDÜNCÜ DENEME",
+   "kamera": {
+    "merkez": [
+     -75.67,
+     36.01
+    ],
+    "genislik_km": 1100
+   },
+   "ulkeler": [
+    {
+     "iso": "US"
+    }
+   ],
+   "takvim": {
+    "bas": 12,
+    "son": 59,
+    "etiket": "SANİYE"
+   },
+   "noktalar": [
+    {
+     "konum": [
+      -75.67,
+      36.01
+     ],
+     "etiket": "Son Uçuş",
+     "deger": "260 m",
+     "ikon": "rekor",
+     "renk": "#ff0055"
+    }
+   ],
+   "anlatim": [
+    {
+     "metin": "O günkü dördüncü ve son denemede havada kalış süresi tam 59 saniyeye yükseldi.",
+     "kartlar": [
+      "C2"
+     ]
+    },
+    {
+     "metin": "Uçak rüzgara meydan okuyarak 260 metrelik mesafeyi geride bıraktı.",
+     "kartlar": [
+      "C2"
+     ]
+    }
+   ]
+  },
+  {
+   "tur": "dunya",
+   "etiket": "BAŞARI | DÖNÜM NOKTASI",
+   "kamera": {
+    "merkez": [
+     -75.67,
+     36.01
+    ],
+    "genislik_km": 1300
+   },
+   "ulkeler": [
+    {
+     "iso": "US"
+    }
+   ],
+   "damga": {
+    "yazi": "TARİH YAZILDI",
+    "cumle": 0
+   },
+   "toplar": [
+    {
+     "iso": "US",
+     "konum": [
+      -75.6,
+      36.1
+     ],
+     "ifade": "kararli",
+     "sapka": "yok"
+    }
+   ],
+   "rozetler": [
+    {
+     "ikon": "rekor",
+     "deger": "İlk Uçak",
+     "konum": [
+      -75.3,
+      35.9
+     ],
+     "renk": "#00cc88"
+    }
+   ],
+   "anlatim": [
+    {
+     "metin": "Tarihte ilk defa motorlu ve havadan ağır bir hava taşıtı, insan kumandasında kesintisiz ve dengeli bir uçuş gerçekleştirdi.",
+     "kartlar": [
+      "C6",
+      "C30"
+     ]
+    },
+    {
+     "metin": "Bunu başaran ilk kişiler biziz!",
+     "konusan": "US"
+    }
+   ]
+  },
+  {
+   "tur": "dunya",
+   "etiket": "BELGE | ZAFERİN İLANI",
+   "kamera": {
+    "merkez": [
+     -80.5,
+     38.0
+    ],
+    "genislik_km": 2400
+   },
+   "gorunum": "eski",
+   "yil": "1903",
+   "ulkeler": [
+    {
+     "iso": "US"
+    }
+   ],
+   "belge": {
+    "baslik": "TELGRAF MESAJI",
+    "alt": "Dört Başarılı Uçuş Tamamlandı",
+    "cumle": 0
+   },
+   "noktalar": [
+    {
+     "konum": [
+      -84.19,
+      39.75
+     ],
+     "etiket": "Dayton",
+     "deger": "Müjdeli Telgraf",
+     "ikon": "ev",
+     "renk": "#ffbb00"
+    }
+   ],
+   "anlatim": [
+    {
+     "metin": "Dünyanın henüz tam farkında olmadığı bu olay, gökyüzünün kapılarını ardına kadar açtı.",
+     "kartlar": [
+      "C6",
+      "C44"
+     ]
+    }
+   ]
+  },
+  {
+   "tur": "dunya",
+   "etiket": "MERAK KÖPRÜSÜ | GELECEK BÖLÜM",
+   "kamera": {
+    "merkez": [
+     -30.0,
+     35.0
+    ],
+    "genislik_km": 9500
+   },
+   "ulkeler": [
+    {
+     "iso": "US"
+    }
+   ],
+   "toplar": [
+    {
+     "iso": "US",
+     "konum": [
+      -74.0,
+      38.0
+     ],
+     "ifade": "kararli",
+     "sapka": "yok"
+    }
+   ],
+   "oklar": [
+    {
+     "yol": [
+      [
+       -75.0,
+       36.0
+      ],
+      [
+       -10.0,
+       48.0
+      ]
+     ],
+     "ikon": "ucak",
+     "renk": "#ffaa00"
+    }
+   ],
+   "anlatim": [
+    {
+     "metin": "Peki bu 59 saniyelik mucize, sonraki yıllarda kıtaları aşarak dünyayı birleştiren dev bir havacılık ağına nasıl evrilecekti?",
+     "kartlar": [
+      "C18",
+      "C45"
+     ]
+    },
+    {
+     "metin": "Asıl fırtına şimdi kopacak!",
+     "konusan": "US"
+    }
+   ]
+  },
+  {
+   "tur": "dunya",
+   "etiket": "HAVACILIK | İLK DÖNEMEÇ",
+   "baslik": "59 SANİYEDEN SONRA DÜNYA NASIL DEĞİŞTİ?",
+   "kamera": {
+    "merkez": [
+     -76.0,
+     36.5
+    ],
+    "genislik_km": 3000
+   },
+   "ulkeler": [
+    {
+     "iso": "US"
+    }
+   ],
+   "toplar": [
+    {
+     "iso": "US",
+     "konum": [
+      -80.5,
+      36.5
+     ],
+     "ifade": "kararli",
+     "sapka": "yok"
+    }
+   ],
+   "noktalar": [
+    {
+     "konum": [
+      -75.66,
+      36.01
+     ],
+     "etiket": "Kill Devil Hills",
+     "deger": "1903 Zaferi",
+     "ikon": "ulasim",
+     "renk": "#2b8a3e"
+    }
+   ],
+   "anlatim": [
+    {
+     "metin": "Kill Devil Hills tepelerindeki o kısa zafer, göklerin kapısını tamamen aralayan yeni bir devrin ilk adımıydı.",
+     "kartlar": [
+      "C6"
+     ]
+    },
+    {
+     "metin": "Daha yeni başlıyoruz!",
+     "konusan": "US"
+    }
+   ]
+  },
+  {
+   "tur": "harita",
+   "harita_turu": "rota",
+   "yil": "1903",
+   "kamera": {
+    "merkez": [
+     -80.0,
+     38.0
+    ],
+    "genislik_km": 1500
+   },
+   "devletler": [
+    {
+     "ad": "ABD",
+     "rakip": false,
+     "yayilma_merkezi": "Washington"
+    }
+   ],
+   "sehirler": [
+    {
+     "ad": "Kitty Hawk",
+     "vurgu": true,
+     "konum": [
+      -75.66,
+      36.01
+     ]
+    },
+    {
+     "ad": "Dayton",
+     "vurgu": true,
+     "konum": [
+      -84.19,
+      39.75
+     ]
+    }
+   ],
+   "rotalar": [
+    {
+     "yol": [
+      "Kitty Hawk",
+      "Dayton"
+     ],
+     "ikon": "kervan",
+     "etiket": "Atölyeye Dönüş",
+     "tur": "rota"
+    }
+   ],
+   "anlatim": [
+    {
+     "metin": "Kardeşler kum tepelerindeki çadırlarını toplayıp Ohio'daki bisiklet atölyelerine yeni bir hedefle geri döndüler.",
+     "kartlar": [
+      "C44",
+      "C52"
+     ]
+    }
+   ]
+  },
+  {
+   "tur": "dunya",
+   "etiket": "PATENT | KONTROL SİSTEMİ",
+   "kamera": {
+    "merkez": [
+     -77.03,
+     38.9
+    ],
+    "genislik_km": 1600
+   },
+   "ulkeler": [
+    {
+     "iso": "US"
+    }
+   ],
+   "belge": {
+    "baslik": "ABD PATENTİ",
+    "alt": "Mart 1903 · Kanat Bükme & Üç Eksenli Kontrol",
+    "cumle": 0
+   },
+   "toplar": [
+    {
+     "iso": "US",
+     "konum": [
+      -81.0,
+      38.0
+     ],
+     "ifade": "mutlu",
+     "sapka": "yok"
+    }
+   ],
+   "anlatim": [
+    {
+     "metin": "Mart 1903'te yazılan patent başvuruları, hava aracının yüzeylerini yönlendiren aerodinamik kontrol sistemini tescilliyordu.",
+     "kartlar": [
+      "C46"
+     ]
+    },
+    {
+     "metin": "Pilot kontrolü olmadan uçuş bir kör dövüşüdür."
+    }
+   ]
+  },
+  {
+   "tur": "harita",
+   "harita_turu": "buyume",
+   "yil": "1904",
+   "kamera": {
+    "merkez": [
+     -84.1,
+     39.8
+    ],
+    "genislik_km": 600
+   },
+   "devletler": [
+    {
+     "ad": "ABD",
+     "rakip": false,
+     "yayilma_merkezi": "Dayton"
+    }
+   ],
+   "sehirler": [
+    {
+     "ad": "Huffman Prairie",
+     "vurgu": true,
+     "konum": [
+      -84.06,
+      39.8
+     ]
+    }
+   ],
+   "buyume": {
+    "devlet": "ABD",
+    "yillar": [
+     1903,
+     1904,
+     1905
+    ]
+   },
+   "anlatim": [
+    {
+     "metin": "1904'te Wright Flyer II ile tarihin ilk tam daire uçuşunu yapan kardeşler, 1905'te ilk pratik uçak olan Flyer III'ü inşa ettiler.",
+     "kartlar": [
+      "C45"
+     ]
+    }
+   ]
+  },
+  {
+   "tur": "dunya",
+   "etiket": "MÜHENDİSLİK | KONTROL",
+   "kamera": {
+    "merkez": [
+     -84.19,
+     39.75
+    ],
+    "genislik_km": 2000
+   },
+   "ulkeler": [
+    {
+     "iso": "US"
+    }
+   ],
+   "bilgi_karti": {
+    "ust": "HAVACILIK DEVRİMİ",
+    "baslik": "3 EKSENLİ DENGE",
+    "alt": "Uçağı yönlendiren kontrol mekanizması",
+    "deger": "1905",
+    "ikon": "ulasim",
+    "cumle": 0
+   },
+   "toplar": [
+    {
+     "iso": "US",
+     "konum": [
+      -88.5,
+      40.0
+     ],
+     "ifade": "kararli",
+     "sapka": "yok"
+    }
+   ],
+   "anlatim": [
+    {
+     "metin": "Onların en büyük icadı, pilotun hava aracını üç eksende güvenle yönetmesini ve dengesini korumasını sağlayan sistemdi.",
+     "kartlar": [
+      "C45"
+     ]
+    },
+    {
+     "metin": "Denge her şeydir!",
+     "konusan": "US"
+    }
+   ]
+  },
+  {
+   "tur": "dunya",
+   "etiket": "YARIŞ | RESMİ UÇUŞ",
+   "kamera": {
+    "merkez": [
+     -76.0,
+     42.0
+    ],
+    "genislik_km": 2200
+   },
+   "ulkeler": [
+    {
+     "iso": "US"
+    },
+    {
+     "iso": "CA"
+    }
+   ],
+   "toplar": [
+    {
+     "iso": "CA",
+     "konum": [
+      -78.0,
+      44.5
+     ],
+     "ifade": "kararli",
+     "sapka": "yok"
+    },
+    {
+     "iso": "US",
+     "konum": [
+      -73.5,
+      40.5
+     ],
+     "ifade": "saskin",
+     "sapka": "yok"
+    }
+   ],
+   "noktalar": [
+    {
+     "konum": [
+      -77.2,
+      42.4
+     ],
+     "etiket": "Hammondsport",
+     "deger": "4 Haziran 1908",
+     "ikon": "ulasim",
+     "renk": "#f59f00"
+    }
+   ],
+   "anlatim": [
+    {
+     "metin": "Aynı dönemde Glenn H. Curtiss, 4 Haziran 1908'de ABD semalarında resmi olarak kayıtlara geçen halka açık ilk uçuşunu yaptı.",
+     "kartlar": [
+      "C40"
+     ]
+    },
+    {
+     "metin": "Yarışa ben de katıldım!",
+     "konusan": "CA"
+    }
+   ]
+  },
+  {
+   "tur": "dunya",
+   "etiket": "GÜNÜMÜZ | KÜRESEL GÖKLER",
+   "kamera": {
+    "merkez": [
+     15.0,
+     30.0
+    ],
+    "genislik_km": 11000
+   },
+   "ulkeler": [
+    {
+     "iso": "US"
+    },
+    {
+     "iso": "TR"
+    }
+   ],
+   "toplar": [
+    {
+     "iso": "TR",
+     "konum": [
+      35.24,
+      38.96
+     ],
+     "ifade": "mutlu",
+     "sapka": "yok"
+    }
+   ],
+   "rozetler": [
+    {
+     "ikon": "insan",
+     "deger": "> 4 Milyar",
+     "konum": [
+      -5.0,
+      42.0
+     ],
+     "renk": "#2b8a3e"
+    }
+   ],
+   "anlatim": [
+    {
+     "metin": "Bugün ticari havacılık yılda 4 milyardan fazla yolcu taşırken, 200 milyar ton-kilometreyi aşkın kargoyu kıtalar arasında dolaştırıyor.",
+     "kartlar": [
+      "C18"
+     ]
+    },
+    {
+     "metin": "Peki insanoğlunun bir sonraki kanat çırpışı hangi yabancı gezegenin atmosferinde gerçekleşecek?"
+    }
+   ]
+  }
+ ],
+ "bolumler": [
+  {
+   "no": 1,
+   "ad": "Giriş: İnsanlık Gökyüzüne Nasıl Adım Attı?",
+   "ozet": "Paris'te Alphonse Pénaud'nun dengeli model uçağı uçurmasından Samuel Langley'in buhar güçlü denemelerine kadar dünya genelinde gökleri fethetme yarışı nasıl başladı? Peki, bu yarışta sahneye çıkacak olan Dayton'lu iki bisiklet ustası kimdi?",
+   "ilk_sahne": 0
+  },
+  {
+   "no": 2,
+   "ad": "Dayton'dan Çıkan İki Kardeş: Wright'ları Uçuş Fikrine Ne İtti?",
+   "ozet": "İndiana ve Ohio'da büyüyen Wilbur ve Orville Wright, çocukluklarında babalarının getirdiği oyuncak bir helikopterden ve kuşların süzülüşünden ilham alarak havacılık araştırmalarına nasıl adım attılar? Ancak havadaki dengeyi ve kontrolü sağlamak için ilk olarak neyi test etmeleri gerekiyordu?",
+   "ilk_sahne": 19
+  },
+  {
+   "no": 3,
+   "ad": "Rüzgârın Peşinde: Kitty Hawk'taki İlk Planör Testleri Neden Başarısız Oldu?",
+   "ozet": "1900'de Kuzey Karolina'daki Kitty Hawk kumullarına giden kardeşler, Lilienthal ve Smeaton verilerine dayanan ilk planörlerinin umdukları taşıma gücünü sağlayamadığını ve kontrol sorunları yaşadığını nasıl keşfettiler? Bu eski aerodinamik hesaplamalar çöpe atıldıktan sonra çözüm nasıl bulunacaktı?",
+   "ilk_sahne": 33
+  },
+  {
+   "no": 4,
+   "ad": "Hesaplaşma ve Yenilik: Üç Eksenli Kontrol Nasıl Doğdu?",
+   "ozet": "Önceki verileri bir kenara bırakan kardeşler, 1902'de inşa ettikleri yeni planör ve geliştirdikleri üç eksenli kontrol sistemiyle havada yönelme ve denge sorununu nasıl çözdüler? Kontrol mekanizması tamamlanan bu araca bir motor eklenince ne olacaktı?",
+   "ilk_sahne": 40
+  },
+  {
+   "no": 5,
+   "ad": "17 Aralık 1903: Motorlu Uçuş Mucizesi Nasıl Gerçekleşti?",
+   "ozet": "Kill Devil Hills kumullarında Wright Flyer ile havalanan Orville ve Wilbur, 12 saniyelik ilk uçuştan 59 saniyede 260 metreye ulaşan son denemelerine kadar motorlu ve kontrollü ilk uçuşu nasıl başardılar? Peki, Kitty Hawk'taki bu tarihi an dünyayı ve modern havacılığı nasıl değiştirdi?",
+   "ilk_sahne": 55
+  },
+  {
+   "no": 6,
+   "ad": "Sonuç ve Miras: Bir İcat Dünyayı Nasıl Birbirine Bağladı?",
+   "ozet": "Wright Kardeşler'in 1904 ve 1905'te geliştirdikleri pratik uçak modelleri ve patentli kontrol sistemleri, havacılığı milyarlarca yolcu ve tonlarca kargo taşıyan küresel bir ağa nasıl dönüştürdü? İnsanlığın bin yıllık gökyüzü hayali gerçeğe dönüşerek arkasında nasıl bir miras bıraktı?",
+   "ilk_sahne": 70
+  }
+ ],
+ "_dikey": false
+}
