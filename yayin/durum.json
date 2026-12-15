@@ -340,6 +340,30 @@
   "kimlik": "s-2026-12-13-yildirim-bayezid",
   "neden": "kurgu: failure; rapor var: Gemini ön ödemeli bakiyesi bitti (HTTP 402) — AI Studio'dan bakiye yüklenmeli"
  },
+ "s-2026-12-15-osman-gazi": {
+  "cesitlilik": {
+   "aci": "ekonomi",
+   "kanca": "sonbas",
+   "kapanis": "olmasaydi"
+  },
+  "durum": "yuklendi",
+  "gercek_konu": "Osman Gazi",
+  "gizlilik": "public",
+  "guncelleme": "2026-12-15T14:53:11+00:00",
+  "gundem": null,
+  "kanca": "Üç kıtaya hükmedecek devasa bir imparatorluk, Söğüt merkezli küçücük bir uç beyliğinden nasıl doğdu?",
+  "kimlik": "s-2026-12-15-osman-gazi",
+  "maliyet": {
+   "tl": 2.91,
+   "usd": 0.0582
+  },
+  "publishAt": null,
+  "sure_sn": 79.03,
+  "tarz": "harita",
+  "url": "https://youtu.be/Yzf7MJsmrCM",
+  "video": "s-2026-12-15-osman-gazi.mp4",
+  "video_id": "Yzf7MJsmrCM"
+ },
  "u-2026-12-08-malazgirt-meydan-muharebesi": {
   "cesitlilik": {
    "aci": "kaybeden",
