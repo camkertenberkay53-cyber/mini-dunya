@@ -1,0 +1,115 @@
+{
+ "konu": "Yıldırım Bayezid",
+ "format": "shorts",
+ "kimlik": "s-2026-12-15-yildirim-bayezid",
+ "motor": "anlatim",
+ "notlar": [
+  "haritalar: ['konum', 'buyume', 'savas', 'rota', 'savas', 'konum']",
+  "anlatım temposu 12.8 → 13.8 kr/sn (%8 hızlandırıldı)"
+ ],
+ "tarz": "harita",
+ "cesitlilik": {
+  "kanca": "soru",
+  "aci": "cografya",
+  "kapanis": "sen"
+ },
+ "dil": "tr",
+ "arama": [
+  "I. Bayezid",
+  "Ankara Muharebesi",
+  "Niğbolu Muharebesi"
+ ],
+ "kanca_benzerligi": {
+  "oran": 0.41,
+  "en_benzer": "Koca bir imparatorluğun kaderini tek bir günde kaybetmek nasıl bir histir?"
+ },
+ "dogrulama": [
+  "çıkarıldı: 'Denizle çevrili Boğaz coğrafyası aşılamayınca, 1394'te İstan' (C18'e göre Bayezid İstanbul'u 1394'te yeniden sıkı bir kuşat)",
+  "çıkarıldı: '1402'de Anadolu'ya giren Timur, yerel beylikleri de safların' (C21'e göre Timur yerel Türk beyliklerini 1400 yılında saflar)",
+  "düzeltildi: '28 Temmuz 1402'de Ankara yakınlarındaki susuz Çubu' → '28 Temmuz 1402'de Ankara yakınlarındaki Çubuk Ovas' ('susuz' ifadesi kartlarda yer almamaktadır.)",
+  "2 sahne cümlesi kalmadığı için çıkarıldı"
+ ],
+ "tamamlanan_konumlar": 2,
+ "atilan_ogeler": [],
+ "kelime": 120,
+ "diyalog_cumle": 0,
+ "ses_modeli": "gemini-3.8-flash-tts",
+ "ses_motoru": [
+  "gemini"
+ ],
+ "resim": {
+  "planli": 0,
+  "uretilen": 0
+ },
+ "duzen": {
+  "gorsel": 0.0,
+  "harita": 1.0,
+  "infografik": 0.0
+ },
+ "ses_temposu": {
+  "once": 12.83,
+  "sonra": 13.84,
+  "hedef": 15.0
+ },
+ "_tempo_orani": 1.08,
+ "sure_sn": 66.17,
+ "klip": {
+  "adet": 0,
+  "ekran_sn": 0,
+  "oran": 0.0
+ },
+ "gorsel_atif": [],
+ "foto_sayisi": 0,
+ "yakin_sayisi": 0,
+ "sinir_kaynaklari": [
+  {
+   "devlet": "Osmanlı",
+   "kaynak": "Ottoman Empire",
+   "sinir_yili": 1400
+  },
+  {
+   "buyume": "Osmanlı",
+   "sinir_yillari": [
+    1400,
+    1400
+   ]
+  },
+  {
+   "devlet": "Osmanlı",
+   "kaynak": "Ottoman Empire",
+   "sinir_yili": 1400
+  },
+  {
+   "devlet": "Macaristan",
+   "kaynak": "Kingdom of Hungary",
+   "sinir_yili": 1400
+  },
+  {
+   "devlet": "Timurlu",
+   "kaynak": "Timurid Empire",
+   "sinir_yili": 1400
+  },
+  {
+   "devlet": "Osmanlı",
+   "kaynak": "Ottoman Empire",
+   "sinir_yili": 1400
+  },
+  {
+   "devlet": "Timurlu",
+   "kaynak": "Timurid Empire",
+   "sinir_yili": 1400
+  }
+ ],
+ "kalite_hatalari": [],
+ "gecti": true,
+ "mp4": {
+  "yol": "/tmp/otonom_cikti/video/s-2026-12-15-yildirim-bayezid.mp4",
+  "boyut": 39747326
+ },
+ "bolumler": null,
+ "sure_toplam_sn": 334.5,
+ "maliyet": {
+  "usd": 0.0488,
+  "tl": 2.44
+ }
+}
