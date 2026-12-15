@@ -11,12 +11,16 @@ from motor.studyo import yayin_isi as yi
 KOK = Path(__file__).resolve().parents[2]
 
 
-def test_shorts_pro_kullanmaz():
+def test_pro_model_kapali():   # Faz-131: Pro hiçbir videoda yok
     s = (KOK / ".github/workflows/anlatim_uret.yml").read_text()
     satir = next(l for l in s.splitlines() if l.strip().startswith("GEMINI_PRO_ADIMLAR:"))
-    assert "inputs.mod == 'uzun'" in satir and "|| ''" in satir
+    assert satir.split(":", 1)[1].strip() in ("''", '""')
     tts = next(l for l in s.splitlines() if l.strip().startswith("GEMINI_TTS_MODELLERI:"))
-    assert tts.count("2.5-pro-preview-tts") == 1 and "inputs.mod == 'uzun'" in tts
+    assert "pro" not in tts.replace("vars.", "")
+
+
+def test_uzun_en_cok_iki_deneme():
+    assert kq.EN_COK_DENEME_UZUN == 2 < kq.EN_COK_DENEME
 
 
 class G:
