@@ -1,0 +1,373 @@
+{
+ "baslik": "Dev Ülkeyi Yenen Küçük Ada: Java! 🇮🇩 (2. Bölüm)",
+ "aciklama": "Endonezya'nın devasa topraklarına rağmen nüfusun çoğunluğu neden küçücük Java adasında toplandı? Tarihî ticaret yolları, bereketli dağlar ve şaşırtıcı nüfus yoğunluğunu keşfedin.",
+ "sahneler": [
+  {
+   "tur": "dunya",
+   "etiket": "JAVA | BÜYÜK ÇELİŞKİ",
+   "baslik": "KÜÇÜK ADA DEV ÜLKEYE KARŞI!",
+   "kamera": {
+    "merkez": [
+     110.0,
+     -7.5
+    ],
+    "genislik_km": 3500
+   },
+   "ulkeler": [
+    {
+     "iso": "ID",
+     "renk": "#2b5c8f"
+    }
+   ],
+   "toplar": [
+    {
+     "iso": "ID",
+     "konum": [
+      110.0,
+      -7.2
+     ],
+     "ifade": "saskin",
+     "sapka": "yok"
+    }
+   ],
+   "anlatim": [
+    {
+     "metin": "Dün o anda kalmıştık: Dev adalar boş dururken herkes buraya sıkışmıştı.",
+     "kartlar": [
+      "C7",
+      "C18"
+     ]
+    },
+    {
+     "metin": "Bütün ada tıklım tıklım doldu!",
+     "konusan": "ID"
+    }
+   ]
+  },
+  {
+   "tur": "harita",
+   "harita_turu": "ticaret",
+   "yil": "1850",
+   "kamera": {
+    "merkez": [
+     108.0,
+     -6.0
+    ],
+    "genislik_km": 2800
+   },
+   "devletler": [
+    {
+     "ad": "Osmanlı",
+     "rakip": false,
+     "yayilma_merkezi": "İstanbul"
+    }
+   ],
+   "sehirler": [
+    {
+     "ad": "Cava",
+     "vurgu": true,
+     "konum": [
+      106.8,
+      -6.2
+     ]
+    }
+   ],
+   "rotalar": [
+    {
+     "yol": [
+      "İstanbul",
+      "Kahire",
+      "Cava"
+     ],
+     "ikon": "gemi",
+     "etiket": "Baharat Yolu",
+     "tur": "ticaret"
+    }
+   ],
+   "sayac": {
+    "deger": "Baharat ve Ticaret",
+    "etiket": "Zenginlik Kaynağı",
+    "ikon": "altin"
+   },
+   "anlatim": [
+    {
+     "metin": "1. ZENGİN TİCARET: Baharat yollarının kalbi bu ada, tüccarlara devasa servetler kazandırdı.",
+     "kartlar": [
+      "C3",
+      "C28"
+     ]
+    }
+   ]
+  },
+  {
+   "tur": "dunya",
+   "etiket": "COĞRAFYA | VERİMLİ DAĞLAR",
+   "gorunum": "eski",
+   "kamera": {
+    "merkez": [
+     110.5,
+     -7.4
+    ],
+    "genislik_km": 1400
+   },
+   "ulkeler": [
+    {
+     "iso": "ID"
+    }
+   ],
+   "noktalar": [
+    {
+     "konum": [
+      110.4,
+      -7.5
+     ],
+     "etiket": "Sıradağlar",
+     "deger": ">3000 m",
+     "ikon": "bitki",
+     "renk": "#27ae60"
+    }
+   ],
+   "anlatim": [
+    {
+     "metin": "2. BEREKETLİ TOPRAKLAR: Boyu 1000 kilometreyi bulan adada 3000 metreyi aşan dağlar vardır.",
+     "kartlar": [
+      "C8",
+      "C9"
+     ]
+    },
+    {
+     "metin": "Kuzeydeki verimli vadiler tarımsal zenginlikle devasa bir nüfusu beslemeyi başardı.",
+     "kartlar": [
+      "C8"
+     ]
+    }
+   ]
+  },
+  {
+   "tur": "harita",
+   "harita_turu": "rota",
+   "yil": "1945",
+   "kamera": {
+    "merkez": [
+     108.0,
+     -7.0
+    ],
+    "genislik_km": 2200
+   },
+   "devletler": [
+    {
+     "ad": "Osmanlı",
+     "rakip": false,
+     "yayilma_merkezi": "İstanbul"
+    }
+   ],
+   "sehirler": [
+    {
+     "ad": "Cakarta",
+     "vurgu": true,
+     "konum": [
+      106.8,
+      -6.2
+     ]
+    }
+   ],
+   "rotalar": [
+    {
+     "yol": [
+      "Cakarta",
+      "Cava"
+     ],
+     "ikon": "ordu",
+     "etiket": "Bağımsızlık Gücü",
+     "tur": "ok"
+    }
+   ],
+   "sayac": {
+    "deger": "17 Ağustos 1945",
+    "etiket": "Bağımsızlık",
+    "ikon": "bayrak"
+   },
+   "anlatim": [
+    {
+     "metin": "3. SİYASİ MERKEZ: Ahmed Sukarno 17 Ağustos 1945'te bağımsızlığı ilan etti.",
+     "kartlar": [
+      "C5"
+     ]
+    }
+   ]
+  },
+  {
+   "tur": "dunya",
+   "etiket": "NÜFUS | DEVASA PAY",
+   "kamera": {
+    "merkez": [
+     110.0,
+     -7.3
+    ],
+    "genislik_km": 1600
+   },
+   "ulkeler": [
+    {
+     "iso": "ID"
+    }
+   ],
+   "sira": {
+    "no": 1,
+    "baslik": "Cava Adası",
+    "alt": "Nüfus Payı",
+    "deger": "%60",
+    "renk": "#e74c3c"
+   },
+   "rozetler": [
+    {
+     "ikon": "insan",
+     "deger": "60 Milyon",
+     "konum": [
+      112.0,
+      -7.8
+     ],
+     "renk": "#f39c12"
+    }
+   ],
+   "anlatim": [
+    {
+     "metin": "Bugün Endonezya nüfusunun neredeyse yüzde 60'ı sadece bu adada yaşıyor.",
+     "kartlar": [
+      "C18",
+      "C26"
+     ]
+    },
+    {
+     "metin": "Yaklaşık 60 milyon insan ise ana dil olarak Cavaca konuşuyor.",
+     "kartlar": [
+      "C10",
+      "C27"
+     ]
+    }
+   ]
+  },
+  {
+   "tur": "dunya",
+   "etiket": "ŞEHİRLEŞME | DÖNÜŞÜM",
+   "kamera": {
+    "merkez": [
+     107.0,
+     -6.5
+    ],
+    "genislik_km": 800
+   },
+   "ulkeler": [
+    {
+     "iso": "ID"
+    }
+   ],
+   "bilgi_karti": {
+    "ust": "CAVA ADASI",
+    "baslik": "ŞEHİRLEŞME ORANI",
+    "alt": "Hızla büyüyen metropoller",
+    "deger": "%65",
+    "ikon": "ev",
+    "cumle": 0
+   },
+   "anlatim": [
+    {
+     "metin": "Adanın yüzde 65'i tamamen şehirleşti; kıyılarda sıcaklık 34 dereceye çıkıyor.",
+     "kartlar": [
+      "C12",
+      "C14"
+     ]
+    }
+   ]
+  },
+  {
+   "tur": "dunya",
+   "etiket": "KIYASLAMA | TÜRKİYE",
+   "kamera": {
+    "merkez": [
+     70.0,
+     15.0
+    ],
+    "genislik_km": 8500
+   },
+   "ulkeler": [
+    {
+     "iso": "ID"
+    },
+    {
+     "iso": "TR"
+    }
+   ],
+   "toplar": [
+    {
+     "iso": "TR",
+     "konum": [
+      35.0,
+      39.0
+     ],
+     "ifade": "saskin",
+     "sapka": "yok"
+    }
+   ],
+   "tasi": {
+    "iso": "TR",
+    "hedef": [
+     110.0,
+     -7.5
+    ]
+   },
+   "anlatim": [
+    {
+     "metin": "O kadar insan oraya nasıl sığdı?",
+     "konusan": "TR"
+    }
+   ]
+  },
+  {
+   "tur": "dunya",
+   "etiket": "KARAR | SONUÇ",
+   "kamera": {
+    "merkez": [
+     110.0,
+     -7.5
+    ],
+    "genislik_km": 2500
+   },
+   "ulkeler": [
+    {
+     "iso": "ID"
+    }
+   ],
+   "toplar": [
+    {
+     "iso": "ID",
+     "konum": [
+      110.0,
+      -7.5
+     ],
+     "ifade": "kararli",
+     "sapka": "yok"
+    }
+   ],
+   "damga": {
+    "yazi": "REKOR NÜFUS",
+    "cumle": 0
+   },
+   "anlatim": [
+    {
+     "metin": "Kaynakların ve ticaretin bu adaya akması, ülkenin kaderini tamamen değiştirdi.",
+     "kartlar": [
+      "C7",
+      "C18"
+     ]
+    },
+    {
+     "metin": "Siz o gün orada bir tüccar olsaydınız hangi adaya yerleşirdiniz?",
+     "kartlar": [
+      "C18"
+     ]
+    }
+   ]
+  }
+ ],
+ "_dikey": true
+}

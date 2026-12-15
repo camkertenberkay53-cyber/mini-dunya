@@ -1,0 +1,94 @@
+{
+ "konu": "Dünyanın en kalabalık adası Java",
+ "format": "shorts",
+ "kimlik": "s-2026-12-15-p2-dunyanin-en-kalabalik-adasi-java",
+ "motor": "anlatim",
+ "notlar": [
+  "haritalar: ['ticaret', 'rota']",
+  "anlatım temposu 12.4 → 13.4 kr/sn (%8 hızlandırıldı)"
+ ],
+ "tarz": "dunya",
+ "parca": 2,
+ "cesitlilik": {
+  "kanca": "paradoks",
+  "aci": "ekonomi",
+  "kapanis": "sen"
+ },
+ "dil": "tr",
+ "arama": [
+  "Cava (ada)",
+  "Nüfuslarına göre adalar listesi",
+  "Endonezya"
+ ],
+ "kanca_benzerligi": {
+  "oran": 0.38,
+  "en_benzer": "Haritadaki bu kadim ticaret rotaları neden binlerce yıldır bitmeyen çatışmalarla çizildi?"
+ },
+ "dogrulama": [
+  "düzeltildi: '3. SİYASİ MERKEZ: Ahmed Sukarno 17 Ağustos 1945'te' → '3. SİYASİ MERKEZ: Ahmed Sukarno 17 Ağustos 1945'te' (Bağımsızlığın bu adada (Java'da) ilan edildiği bilgisi kartl)",
+  "düzeltildi: 'Tam 60 milyon insan ise ana dil olarak Cavaca konu' → 'Yaklaşık 60 milyon insan ise ana dil olarak Cavaca' (C10 ve C27'de 60 milyonun kesin/tam değil, 'yaklaşık' olduğu)",
+  "çıkarıldı: 'Bu küçük adanın nüfusu, koskoca Türkiye'nin neredeyse iki ka' (Türkiye ile karşılaştırma kartlarda bulunmamaktadır.)"
+ ],
+ "tamamlanan_konumlar": 2,
+ "atilan_ogeler": [],
+ "kelime": 118,
+ "diyalog_cumle": 2,
+ "ses_modeli": "gemini-3.8-flash-tts",
+ "ses_motoru": [
+  "gemini"
+ ],
+ "gorunum": "gece",
+ "resim": {
+  "planli": 0,
+  "uretilen": 0
+ },
+ "duzen": {
+  "gorsel": 0.0,
+  "harita": 0.19,
+  "infografik": 0.81
+ },
+ "ses_temposu": {
+  "once": 12.39,
+  "sonra": 13.36,
+  "hedef": 15.0
+ },
+ "_tempo_orani": 1.08,
+ "sure_sn": 64.12,
+ "klip": {
+  "adet": 0,
+  "ekran_sn": 0,
+  "oran": 0.0
+ },
+ "gorsel_atif": [],
+ "foto_sayisi": 0,
+ "yakin_sayisi": 0,
+ "yazi_cakismasi": 0,
+ "uydu_doku": {
+  "ad": "nasa_21600",
+  "genislik": 16384
+ },
+ "sinir_kaynaklari": [
+  {
+   "devlet": "Osmanlı",
+   "kaynak": "Ottoman Empire",
+   "sinir_yili": 1815
+  },
+  {
+   "devlet": "Osmanlı",
+   "kaynak": "Ottoman Sultanate",
+   "sinir_yili": 1920
+  }
+ ],
+ "kalite_hatalari": [],
+ "gecti": true,
+ "mp4": {
+  "yol": "/tmp/otonom_cikti/video/s-2026-12-15-p2-dunyanin-en-kalabalik-adasi-java.mp4",
+  "boyut": 45654425
+ },
+ "bolumler": null,
+ "sure_toplam_sn": 529.2,
+ "maliyet": {
+  "usd": 0.0596,
+  "tl": 2.98
+ }
+}
