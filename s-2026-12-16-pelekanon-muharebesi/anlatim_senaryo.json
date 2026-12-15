@@ -1,0 +1,328 @@
+{
+ "baslik": "Pelekanon 1329: Bizans'ın Anadolu'daki Son Çırpınışı",
+ "aciklama": "1329 yılında Bizans İmparatoru III. Andronikos ile Orhan Gazi Pelekanon'da karşı karşıya geldi. Bu muharebe, Bizans'ın Anadolu'daki varlığını geri dönülemez biçimde sona erdirdi.",
+ "karakterler": [
+  {
+   "ad": "Orhan Gazi",
+   "tarif": "A 45-year-old Ottoman ruler, medium build, trimmed dark beard, wearing 14th-century leather armor over wool tunic and a turban, calm and watchful gaze"
+  },
+  {
+   "ad": "III. Andronikos",
+   "tarif": "A Byzantine emperor in his early 30s, short dark hair, refined features, wearing ornate gilded scale armor and imperial purple mantle, tense expression"
+  }
+ ],
+ "sahneler": [
+  {
+   "tur": "kanca",
+   "gorsel_istemi": "Dramatic clash of medieval warriors in rugged hilly terrain, Byzantine emperor in ornate golden armor looking shocked as Ottoman horse archers surround the ridge, cinematic lighting, ultra-realistic",
+   "vurgu_metni": "BİZANS'IN SON HAMLESİ",
+   "anlatim": [
+    {
+     "metin": "Koskoca bir imparatorluk, kendi başkentinin hemen yanı başındaki küçük bir beyliği neden durduramadı?",
+     "kartlar": [
+      "C1",
+      "C5"
+     ]
+    }
+   ]
+  },
+  {
+   "tur": "harita",
+   "harita_turu": "konum",
+   "yil": 1328,
+   "egim": true,
+   "kamera": {
+    "merkez": [
+     29.5,
+     40.8
+    ],
+    "genislik_km": 350
+   },
+   "kamera_son": {
+    "merkez": [
+     29.6,
+     40.6
+    ],
+    "genislik_km": 200
+   },
+   "devletler": [
+    {
+     "ad": "Bizans",
+     "rakip": true,
+     "yayilma_merkezi": "İstanbul"
+    },
+    {
+     "ad": "Osmanlı",
+     "rakip": false,
+     "yayilma_merkezi": "Bursa"
+    }
+   ],
+   "sehirler": [
+    {
+     "ad": "İznik",
+     "vurgu": true,
+     "konum": [
+      29.72,
+      40.43
+     ]
+    },
+    {
+     "ad": "İstanbul",
+     "vurgu": false,
+     "konum": [
+      28.97,
+      41.0
+     ]
+    }
+   ],
+   "isaretler": [
+    {
+     "ikon": "kale",
+     "yer": "İznik",
+     "etiket": "Kuşatma Altında"
+    }
+   ],
+   "buyuk_yazi": {
+    "yazi": "1328 BİTHYNİA",
+    "ust": "DARALAN ÇEMBER",
+    "cumle": 0
+   },
+   "anlatim": [
+    {
+     "metin": "1328'de Bizans'ın Anadolu'daki varlığı, başkente 150 kilometre mesafedeki dar bir hatta sıkışmıştı.",
+     "kartlar": [
+      "C5"
+     ]
+    }
+   ]
+  },
+  {
+   "tur": "gorsel",
+   "karakter": "III. Andronikos",
+   "hareket": true,
+   "hareket_istemi": "The young Byzantine emperor in gilded armor stares intently at a war map surrounded by advisors",
+   "gorsel_istemi": "Byzantine Emperor Andronikos III standing over a military map table in Constantinople, candlelit war council, wearing purple cape and polished bronze plate armor, serious atmosphere",
+   "etiket": "Konstantinopolis, Mayıs 1329",
+   "anlatim": [
+    {
+     "metin": "İmparator III. Andronikos ve İoannis Kantakouzenos, toplayabildikleri 4.000 kişilik orduyla Mayıs 1329'da harekete geçti.",
+     "kartlar": [
+      "C2",
+      "C6"
+     ]
+    }
+   ]
+  },
+  {
+   "tur": "harita",
+   "harita_turu": "rota",
+   "yil": 1329,
+   "kamera": {
+    "merkez": [
+     29.35,
+     40.85
+    ],
+    "genislik_km": 120
+   },
+   "devletler": [
+    {
+     "ad": "Bizans",
+     "rakip": true,
+     "yayilma_merkezi": "İstanbul"
+    },
+    {
+     "ad": "Osmanlı",
+     "rakip": false,
+     "yayilma_merkezi": "Bursa"
+    }
+   ],
+   "sehirler": [
+    {
+     "ad": "Flokren",
+     "vurgu": true,
+     "konum": [
+      29.35,
+      40.82
+     ]
+    }
+   ],
+   "rotalar": [
+    {
+     "yol": [
+      "İstanbul",
+      "Flokren"
+     ],
+     "ikon": "ordu",
+     "etiket": "İmparatorun Yürüyüşü",
+     "tur": "rota"
+    }
+   ],
+   "bilgi_karti": {
+    "ust": "KARARGAH",
+    "baslik": "FLOKREN KIYISI",
+    "alt": "Darıca-Tuzla hattında ordugâh",
+    "deger": "1329",
+    "ikon": "bayrak",
+    "cumle": 0
+   },
+   "anlatim": [
+    {
+     "metin": "İmparator kendisine sahilde Flokren kasabasını karargâh yaptı.",
+     "kartlar": [
+      "C2"
+     ]
+    }
+   ]
+  },
+  {
+   "tur": "harita",
+   "harita_turu": "savas",
+   "yil": 1329,
+   "egim": true,
+   "kamera": {
+    "merkez": [
+     29.35,
+     40.85
+    ],
+    "genislik_km": 80
+   },
+   "devletler": [
+    {
+     "ad": "Bizans",
+     "rakip": true,
+     "yayilma_merkezi": "İstanbul"
+    },
+    {
+     "ad": "Osmanlı",
+     "rakip": false,
+     "yayilma_merkezi": "Bursa"
+    }
+   ],
+   "savas": {
+    "yer": "Pelekanon",
+    "taraflar": [
+     "Bizans",
+     "Osmanlı"
+    ],
+    "kazanan": "Osmanlı",
+    "etiket": "10-11 Haziran 1329"
+   },
+   "sehirler": [
+    {
+     "ad": "Pelekanon",
+     "vurgu": true,
+     "konum": [
+      29.35,
+      40.84
+     ]
+    }
+   ],
+   "rotalar": [
+    {
+     "yol": [
+      "Pelekanon",
+      "Flokren"
+     ],
+     "ikon": "okcu",
+     "etiket": "300 Atlı Okçu",
+     "tur": "ok"
+    }
+   ],
+   "anlatim": [
+    {
+     "metin": "10 Haziran günü Orhan Bey, kardeşi Pazarlı'nın da yer aldığı saflardan 300 atlı okçuyu tepe aşağı yolladı.",
+     "kartlar": [
+      "C7",
+      "C10"
+     ]
+    },
+    {
+     "metin": "Amaç Bizans'ı tepeye çekmekti; imparatorluk birlikleri bu okçuları püskürtse de daha fazla ilerlemek istemedi.",
+     "kartlar": [
+      "C7"
+     ]
+    },
+    {
+     "metin": "11 Haziran 1329'da süren şiddetli çatışmalar Bizans ordusunun kesin yenilgisiyle son buldu.",
+     "kartlar": [
+      "C1",
+      "C4"
+     ]
+    }
+   ]
+  },
+  {
+   "tur": "harita",
+   "harita_turu": "buyume",
+   "yil": 1337,
+   "kamera": {
+    "merkez": [
+     29.5,
+     40.5
+    ],
+    "genislik_km": 300
+   },
+   "buyume": {
+    "devlet": "Osmanlı",
+    "yillar": [
+     1329,
+     1331,
+     1337
+    ]
+   },
+   "devletler": [
+    {
+     "ad": "Osmanlı",
+     "rakip": false,
+     "yayilma_merkezi": "Bursa"
+    }
+   ],
+   "sehirler": [
+    {
+     "ad": "İznik",
+     "vurgu": true,
+     "konum": [
+      29.72,
+      40.43
+     ]
+    },
+    {
+     "ad": "İzmit",
+     "vurgu": true,
+     "konum": [
+      29.92,
+      40.76
+     ]
+    }
+   ],
+   "anlatim": [
+    {
+     "metin": "Bu zaferle Bizans, Anadolu'daki şehirlerini kurtarma umudunu tamamen kaybetti.",
+     "kartlar": [
+      "C4"
+     ]
+    },
+    {
+     "metin": "Osmanlılar 1331'de İznik'i, ardından 1337'de İzmit'i ve Karesi Beyliği'ni alarak Bithynia fethini tamamladı.",
+     "kartlar": [
+      "C8",
+      "C9"
+     ]
+    }
+   ]
+  },
+  {
+   "tur": "gorsel",
+   "hareket": false,
+   "gorsel_istemi": "Panoramic view of the ancient stone walls of Nicaea (Iznik) under dusk sky, Ottoman standards raised over the towers, peaceful yet historic atmosphere",
+   "etiket": "İznik Surları, 1331",
+   "anlatim": [
+    {
+     "metin": "Siz o gün Bizans imparatorunun yerinde olsaydınız, bu tepe tuzağına karşı ne yapardınız?",
+     "kartlar": []
+    }
+   ]
+  }
+ ],
+ "_dikey": true
+}

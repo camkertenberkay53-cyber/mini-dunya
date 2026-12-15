@@ -1,0 +1,119 @@
+{
+ "konu": "Pelekanon Muharebesi",
+ "format": "shorts",
+ "kimlik": "s-2026-12-16-pelekanon-muharebesi",
+ "motor": "anlatim",
+ "notlar": [
+  "haritalar: ['konum', 'rota', 'savas', 'buyume']",
+  "anlatım temposu 12.9 → 13.9 kr/sn (%8 hızlandırıldı)"
+ ],
+ "tarz": "karma",
+ "cesitlilik": {
+  "kanca": "paradoks",
+  "aci": "cografya",
+  "kapanis": "sen"
+ },
+ "dil": "tr",
+ "kanca_benzerligi": {
+  "oran": 0.5,
+  "en_benzer": "Üç kıtaya hükmedecek devasa bir imparatorluk, Söğüt merkezli küçücük bir uç beyliğinden nasıl doğdu?"
+ },
+ "dogrulama": [
+  "çıkarıldı: 'Orhan Bey'in İznik'i kuşatması, sarayda büyük bir panik dalg' (Kartlarda Orhan Bey'in İznik'i kuşatmasının sarayda 'büyük b)",
+  "düzeltildi: 'Bizans ordusu sahildeki Flokren kasabasına karargâ' → 'İmparator kendisine sahilde Flokren kasabasını kar' (Kartlarda 'coğrafi üstünlüğü ele geçirmek istedi' ifadesi bu)",
+  "çıkarıldı: 'Ancak araziyi mükemmel kullanan Orhan Bey, tepeleri tutarak ' (Kartlarda Orhan Bey'in araziyi mükemmel kullandığı ve inisiy)",
+  "düzeltildi: 'Amaç Bizans'ı tepeye çekmekti; imparatorluk birlik' → 'Amaç Bizans'ı tepeye çekmekti; imparatorluk birlik' (C7'ye göre Bizans birlikleri geri çekilmemiş, okçuları püskü)",
+  "düzeltildi: 'Osmanlılar 1331'de İznik'i, ardından 1337'de İzmit' → 'Osmanlılar 1331'de İznik'i, ardından 1337'de İzmit' (C9'a göre Bithynia ve kuzeybatı Anadolu fethinin tamamlanmas)",
+  "çıkarıldı: 'Tepeleri iyi savunan küçük bir beylik, koca imparatorluğu kı' (Kartlarda imparatorluğun kıyıya sıkıştırılıp yenildiği bilgi)",
+  "1 sahne cümlesi kalmadığı için çıkarıldı"
+ ],
+ "tamamlanan_konumlar": 2,
+ "atilan_ogeler": [],
+ "kelime": 124,
+ "diyalog_cumle": 0,
+ "ses_modeli": "gemini-3.8-flash-tts",
+ "ses_motoru": [
+  "gemini"
+ ],
+ "resim": {
+  "planli": 3,
+  "uretilen": 3
+ },
+ "duzen": {
+  "gorsel": 0.32,
+  "harita": 0.68,
+  "infografik": 0.0
+ },
+ "ses_temposu": {
+  "once": 12.88,
+  "sonra": 13.88,
+  "hedef": 15.0
+ },
+ "_tempo_orani": 1.08,
+ "sure_sn": 71.78,
+ "klip": {
+  "adet": 2,
+  "ekran_sn": 17.4,
+  "oran": 0.21
+ },
+ "gorsel_atif": [],
+ "foto_sayisi": 0,
+ "yakin_sayisi": 0,
+ "sinir_kaynaklari": [
+  {
+   "devlet": "Bizans",
+   "kaynak": "Byzantine Empire",
+   "sinir_yili": 1300
+  },
+  {
+   "devlet": "Osmanlı",
+   "kaynak": "Ottoman Empire",
+   "sinir_yili": 1400
+  },
+  {
+   "devlet": "Bizans",
+   "kaynak": "Byzantine Empire",
+   "sinir_yili": 1300
+  },
+  {
+   "devlet": "Osmanlı",
+   "kaynak": "Ottoman Empire",
+   "sinir_yili": 1400
+  },
+  {
+   "devlet": "Bizans",
+   "kaynak": "Byzantine Empire",
+   "sinir_yili": 1300
+  },
+  {
+   "devlet": "Osmanlı",
+   "kaynak": "Ottoman Empire",
+   "sinir_yili": 1400
+  },
+  {
+   "devlet": "Osmanlı",
+   "kaynak": "Ottoman Empire",
+   "sinir_yili": 1400
+  },
+  {
+   "buyume": "Osmanlı",
+   "sinir_yillari": [
+    1400,
+    1400,
+    1400
+   ]
+  }
+ ],
+ "kalite_hatalari": [],
+ "gecti": true,
+ "mp4": {
+  "yol": "/tmp/otonom_cikti/video/s-2026-12-16-pelekanon-muharebesi.mp4",
+  "boyut": 46879446
+ },
+ "bolumler": null,
+ "sure_toplam_sn": 444.7,
+ "maliyet": {
+  "usd": 0.4262,
+  "tl": 21.31
+ }
+}
