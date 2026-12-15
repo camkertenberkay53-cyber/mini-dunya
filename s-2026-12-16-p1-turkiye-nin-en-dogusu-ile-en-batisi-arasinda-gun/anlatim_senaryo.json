@@ -1,0 +1,277 @@
+{
+ "baslik": "Güneş Türkiye'de Kaç Dakika Farkla Doğar? ☀️ (1. Bölüm)",
+ "aciklama": "Türkiye'nin en doğusu ile en batısı arasında güneşin doğuşu neden aynı anda gerçekleşmez? 1941'de alınan kararlar, ticaret yolları ve tam 76 dakikalık coğrafi farkın ardındaki sırlar ilk bölümde!",
+ "sahneler": [
+  {
+   "tur": "dunya",
+   "etiket": "ZAMAN FARKI | BAŞLANGIÇ",
+   "baslik": "76 DAKİKALIK SIR!",
+   "kamera": {
+    "merkez": [
+     35.24,
+     38.96
+    ],
+    "genislik_km": 2800
+   },
+   "ulkeler": [
+    {
+     "iso": "TR"
+    }
+   ],
+   "toplar": [
+    {
+     "iso": "TR",
+     "konum": [
+      35.0,
+      39.0
+     ],
+     "ifade": "kararli"
+    }
+   ],
+   "anlatim": [
+    {
+     "metin": "Sınırlarımızı tam yedi parçaya bölüyoruz!",
+     "konusan": "TR",
+     "kartlar": [
+      "C1"
+     ]
+    }
+   ]
+  },
+  {
+   "tur": "dunya",
+   "etiket": "COĞRAFYA | 1. BÖLGELER",
+   "kamera": {
+    "merkez": [
+     32.85,
+     39.93
+    ],
+    "genislik_km": 1500
+   },
+   "ulkeler": [
+    {
+     "iso": "TR",
+     "renk": "#e74c3c"
+    }
+   ],
+   "buyuk_yazi": {
+    "yazi": "1. COĞRAFYA KONGRESİ",
+    "ust": "ANKARA · 1941",
+    "cumle": 0
+   },
+   "anlatim": [
+    {
+     "metin": "1. COĞRAFYA adımıyla Ankara'da toplanan heyet, ülkeyi 7 ana coğrafi bölgeye ayırdı.",
+     "kartlar": [
+      "C1",
+      "C15"
+     ]
+    }
+   ]
+  },
+  {
+   "tur": "dunya",
+   "etiket": "TİCARET | 2. PAHALI YOLLAR",
+   "kamera": {
+    "merkez": [
+     35.0,
+     39.0
+    ],
+    "genislik_km": 2400
+   },
+   "ulkeler": [
+    {
+     "iso": "TR"
+    }
+   ],
+   "oklar": [
+    {
+     "yol": [
+      [
+       26.0,
+       40.0
+      ],
+      [
+       35.0,
+       39.0
+      ],
+      [
+       44.5,
+       39.5
+      ]
+     ],
+     "ikon": "ulasim",
+     "renk": "#f39c12"
+    }
+   ],
+   "buyuk_yazi": {
+    "yazi": "2. TİCARET VE ZAMAN",
+    "ust": "DOĞU - BATI HATTI",
+    "cumle": 0
+   },
+   "anlatim": [
+    {
+     "metin": "2. TİCARET akışında tarlalar, fabrikalar ve limanlar için zaman en değerli sermayeydi.",
+     "kartlar": [
+      "C11"
+     ]
+    }
+   ]
+  },
+  {
+   "tur": "dunya",
+   "etiket": "ZAMAN FARKI | MERİDYENLER",
+   "kamera": {
+    "merkez": [
+     35.5,
+     39.0
+    ],
+    "genislik_km": 1800
+   },
+   "ulkeler": [
+    {
+     "iso": "TR"
+    }
+   ],
+   "bilgi_karti": {
+    "ust": "MERİDYEN FARKI",
+    "baslik": "19 MERİDYEN",
+    "alt": "Her meridyen 4 dakika sürer",
+    "deger": "19 x 4",
+    "ikon": "ulasim",
+    "cumle": 0
+   },
+   "anlatim": [
+    {
+     "metin": "Çünkü batı ile doğu ucu arasında tam 19 meridyenlik mesafe bulunuyor.",
+     "kartlar": [
+      "C11"
+     ]
+    }
+   ]
+  },
+  {
+   "tur": "dunya",
+   "etiket": "DOĞUŞ | HESAP",
+   "kamera": {
+    "merkez": [
+     36.0,
+     39.0
+    ],
+    "genislik_km": 2000
+   },
+   "ulkeler": [
+    {
+     "iso": "TR"
+    }
+   ],
+   "takvim": {
+    "bas": 1,
+    "son": 76,
+    "etiket": "DAKİKA"
+   },
+   "toplar": [
+    {
+     "iso": "TR",
+     "konum": [
+      42.0,
+      39.0
+     ],
+     "ifade": "saskin"
+    }
+   ],
+   "anlatim": [
+    {
+     "metin": "Bu hesapla Türkiye'nin doğusu ile batısı arasında tam 76 dakikalık fark doğar.",
+     "kartlar": [
+      "C2",
+      "C11"
+     ]
+    },
+    {
+     "metin": "Güneş doğuda 76 dakika erken mi doğuyor?",
+     "konusan": "TR",
+     "kartlar": [
+      "C2"
+     ]
+    }
+   ]
+  },
+  {
+   "tur": "dunya",
+   "etiket": "BATI SINIRI | İNİŞ",
+   "kamera": {
+    "merkez": [
+     26.0,
+     40.0
+    ],
+    "genislik_km": 600
+   },
+   "ulkeler": [
+    {
+     "iso": "TR"
+    }
+   ],
+   "yakin": {
+    "konum": [
+     26.0,
+     40.1
+    ]
+   },
+   "anlatim": [
+    {
+     "metin": "279 kilometrekarelik yüzölçümüyle Gökçeada Türkiye'nin en büyük adasıdır.",
+     "kartlar": [
+      "C22"
+     ]
+    }
+   ]
+  },
+  {
+   "tur": "dunya",
+   "etiket": "KAYNAKLAR | GERİLİM",
+   "kamera": {
+    "merkez": [
+     35.24,
+     38.96
+    ],
+    "genislik_km": 2600
+   },
+   "ulkeler": [
+    {
+     "iso": "TR"
+    }
+   ],
+   "damga": {
+    "yazi": "KRİTİK KARAR",
+    "cumle": 0
+   },
+   "toplar": [
+    {
+     "iso": "TR",
+     "konum": [
+      35.0,
+      39.0
+     ],
+     "ifade": "kararli"
+    }
+   ],
+   "anlatim": [
+    {
+     "metin": "Enerji, ticaret ve mesai saatleri bu devasa zaman ayrımından nasıl etkilendi?",
+     "kartlar": [
+      "C2",
+      "C11"
+     ]
+    },
+    {
+     "metin": "Tek bir kararın doğurduğu ekonomik sonuçlar neydi; 2. bölüm yarın!",
+     "kartlar": [
+      "C1"
+     ]
+    }
+   ]
+  }
+ ],
+ "_dikey": true
+}

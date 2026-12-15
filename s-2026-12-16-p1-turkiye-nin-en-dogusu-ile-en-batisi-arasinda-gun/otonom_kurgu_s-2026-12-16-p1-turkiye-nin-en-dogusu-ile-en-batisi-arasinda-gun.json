@@ -1,0 +1,87 @@
+{
+ "konu": "Türkiye'nin en doğusu ile en batısı arasında güneş kaç dakika farkla doğar",
+ "format": "shorts",
+ "kimlik": "s-2026-12-16-p1-turkiye-nin-en-dogusu-ile-en-batisi-arasinda-gun",
+ "motor": "anlatim",
+ "notlar": [
+  "haritalar: []",
+  "sahne 1: konuşan 'TR' sahnede top değil — anlatıcıya verildi",
+  "anlatım temposu 13.2 → 14.2 kr/sn (%8 hızlandırıldı)"
+ ],
+ "tarz": "dunya",
+ "parca": 1,
+ "cesitlilik": {
+  "kanca": "karar",
+  "aci": "ekonomi",
+  "kapanis": "en"
+ },
+ "dil": "tr",
+ "arama": [
+  "Türkiye coğrafyası",
+  "Meridyen",
+  "Yerel saat"
+ ],
+ "kanca_benzerligi": {
+  "oran": 0.42,
+  "en_benzer": "1902 kışında bir tatbikata çıkan 210 askerden tam 199'u dondurucu kara yenik düştü."
+ },
+ "dogrulama": [
+  "çıkarıldı: '1941 yılında bir kongre başkanı tek bir kararla haritayı mas' (Kartlarda kongre başkanının tek bir kararla haritayı masaya )",
+  "çıkarıldı: 'Iğdır'da güneş parıldarken batı sahilleri hâlâ karanlığa göm' (Kartlarda Iğdır'a veya Iğdır'da güneşin doğuşuna dair herhan)",
+  "düzeltildi: '279 kilometrekarelik Gökçeada ise güneşi en son ka' → '279 kilometrekarelik yüzölçümüyle Gökçeada Türkiye' (Gökçeada'nın 279 km² olduğu kartlarda (C22) yer alsa da güne)",
+  "1 sahne cümlesi kalmadığı için çıkarıldı"
+ ],
+ "tamamlanan_konumlar": 0,
+ "atilan_ogeler": [],
+ "kelime": 88,
+ "diyalog_cumle": 1,
+ "ses_modeli": "gemini-3.1-flash-tts-preview",
+ "ses_motoru": [
+  "gemini"
+ ],
+ "gorunum": "canli",
+ "resim": {
+  "planli": 0,
+  "uretilen": 0
+ },
+ "duzen": {
+  "gorsel": 0.0,
+  "harita": 0.0,
+  "infografik": 1.0
+ },
+ "ses_temposu": {
+  "once": 13.21,
+  "sonra": 14.24,
+  "hedef": 15.0
+ },
+ "_tempo_orani": 1.08,
+ "sure_sn": 45.28,
+ "klip": {
+  "adet": 0,
+  "ekran_sn": 0,
+  "oran": 0.0
+ },
+ "gorsel_atif": [
+  "EOxCloudless https://cloudless.eox.at by EOX IT Services GmbH (Contains modified Copernicus Sentinel data 2016 & 2017), CC BY 4.0"
+ ],
+ "foto_sayisi": 0,
+ "yakin_sayisi": 1,
+ "yazi_cakismasi": 0,
+ "uydu_doku": {
+  "ad": "nasa_21600",
+  "genislik": 16384
+ },
+ "sinir_kaynaklari": [],
+ "kalite_hatalari": [],
+ "gecti": true,
+ "mp4": {
+  "yol": "/tmp/otonom_cikti/video/s-2026-12-16-p1-turkiye-nin-en-dogusu-ile-en-batisi-arasinda-gun.mp4",
+  "boyut": 43300077
+ },
+ "bolumler": null,
+ "sure_toplam_sn": 607.7,
+ "maliyet": {
+  "usd": 0.0557,
+  "tl": 2.79
+ }
+}
