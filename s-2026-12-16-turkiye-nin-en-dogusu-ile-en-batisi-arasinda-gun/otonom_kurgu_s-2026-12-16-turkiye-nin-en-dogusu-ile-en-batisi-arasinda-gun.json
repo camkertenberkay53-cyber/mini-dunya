@@ -1,0 +1,82 @@
+{
+ "konu": "Türkiye'nin en doğusu ile en batısı arasında güneş kaç dakika farkla doğar",
+ "format": "shorts",
+ "kimlik": "s-2026-12-16-turkiye-nin-en-dogusu-ile-en-batisi-arasinda-gun",
+ "motor": "anlatim",
+ "notlar": [
+  "haritalar: []",
+  "anlatım temposu 12.4 → 13.4 kr/sn (%8 hızlandırıldı)"
+ ],
+ "tarz": "dunya",
+ "cesitlilik": {
+  "kanca": "karar",
+  "aci": "ekonomi",
+  "kapanis": "en"
+ },
+ "dil": "tr",
+ "arama": [
+  "Türkiye coğrafyası",
+  "Meridyen",
+  "Yerel saat"
+ ],
+ "kanca_benzerligi": {
+  "oran": 0.41,
+  "en_benzer": "Haritalar yalan söyler! Büyük görünen aslında çok daha küçüktür."
+ },
+ "dogrulama": [
+  "düzeltildi: '2. BATI LİMANLARI: Ülkenin 279 kilometrekarelik en' → '2. BATI LİMANLARI: Ülkenin 279 kilometrekarelik en' (Gökçeada'nın güneşi en son gördüğü iddiası kartlarda yer alm)"
+ ],
+ "tamamlanan_konumlar": 0,
+ "atilan_ogeler": [],
+ "kelime": 89,
+ "diyalog_cumle": 2,
+ "ses_modeli": "gemini-3.1-flash-tts-preview",
+ "ses_motoru": [
+  "gemini"
+ ],
+ "gorunum": "gece",
+ "resim": {
+  "planli": 0,
+  "uretilen": 0
+ },
+ "duzen": {
+  "gorsel": 0.0,
+  "harita": 0.0,
+  "infografik": 1.0
+ },
+ "ses_temposu": {
+  "once": 12.39,
+  "sonra": 13.37,
+  "hedef": 15.0
+ },
+ "_tempo_orani": 1.08,
+ "sure_sn": 48.17,
+ "klip": {
+  "adet": 0,
+  "ekran_sn": 0,
+  "oran": 0.0
+ },
+ "gorsel_atif": [
+  "EOxCloudless https://cloudless.eox.at by EOX IT Services GmbH (Contains modified Copernicus Sentinel data 2016 & 2017), CC BY 4.0"
+ ],
+ "foto_sayisi": 0,
+ "yakin_sayisi": 1,
+ "yazi_cakismasi": 0,
+ "uydu_doku": {
+  "ad": "nasa_21600",
+  "genislik": 16384
+ },
+ "sinir_kaynaklari": [],
+ "kalite_hatalari": [],
+ "gecti": true,
+ "mp4": {
+  "yol": "/tmp/otonom_cikti/video/s-2026-12-16-turkiye-nin-en-dogusu-ile-en-batisi-arasinda-gun.mp4",
+  "boyut": 45121603
+ },
+ "bolumler": null,
+ "sure_toplam_sn": 725.6,
+ "maliyet": {
+  "usd": 0.1047,
+  "tl": 5.24
+ }
+}

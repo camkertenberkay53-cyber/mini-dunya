@@ -1,0 +1,312 @@
+{
+ "baslik": "Güneş Türkiye'de Kaç Dakika Farkla Doğar? ☀️ 76 Dakika Gizemi!",
+ "aciklama": "Bir kervan liderinin tek bir kararı ticaret saatlerini baştan yazdı! Türkiye'nin doğusu ile batısı arasındaki 76 dakikalık güneş farkını ve kaynakların akışını keşfedin.",
+ "sahneler": [
+  {
+   "tur": "dunya",
+   "etiket": "ZAMAN | TÜCCARIN KARARI",
+   "baslik": "76 DAKİKALIK GÜNEŞ FARKI!",
+   "kamera": {
+    "merkez": [
+     35.2,
+     39.0
+    ],
+    "genislik_km": 8500
+   },
+   "ulkeler": [
+    {
+     "iso": "TR"
+    }
+   ],
+   "toplar": [
+    {
+     "iso": "TR",
+     "konum": [
+      35.0,
+      39.0
+     ],
+     "ifade": "kararli",
+     "sapka": "yok"
+    }
+   ],
+   "anlatim": [
+    {
+     "metin": "Tarihî bir tüccar, tüm kervanı ilk gün ışığıyla yola çıkarma kararı aldı.",
+     "kartlar": []
+    }
+   ]
+  },
+  {
+   "tur": "dunya",
+   "etiket": "HESAP | 19 MERİDYEN",
+   "kamera": {
+    "merkez": [
+     35.0,
+     39.0
+    ],
+    "genislik_km": 2800
+   },
+   "ulkeler": [
+    {
+     "iso": "TR"
+    }
+   ],
+   "oklar": [
+    {
+     "yol": [
+      [
+       44.8,
+       39.7
+      ],
+      [
+       26.0,
+       40.0
+      ]
+     ],
+     "ikon": "ulasim",
+     "renk": "#e74c3c"
+    }
+   ],
+   "bilgi_karti": {
+    "ust": "ZAMAN FARKI",
+    "baslik": "19 MERİDYEN × 4 DK",
+    "alt": "Iğdır'dan Çanakkale'ye",
+    "deger": "76 DAKİKA",
+    "ikon": "para",
+    "cumle": 0
+   },
+   "toplar": [
+    {
+     "iso": "TR",
+     "konum": [
+      35.0,
+      39.0
+     ],
+     "ifade": "saskin",
+     "sapka": "yok"
+    }
+   ],
+   "anlatim": [
+    {
+     "metin": "Doğu ve batı ucu arasında 19 meridyenden kaynaklanan 76 dakikalık fark vardır.",
+     "kartlar": [
+      "C1",
+      "C3"
+     ]
+    },
+    {
+     "metin": "Tam bir saat on altı dakika fark!",
+     "konusan": "TR"
+    }
+   ]
+  },
+  {
+   "tur": "dunya",
+   "etiket": "BATI SINIRI | GÖKÇEADA",
+   "kamera": {
+    "merkez": [
+     25.9,
+     40.2
+    ],
+    "genislik_km": 700
+   },
+   "yakin": {
+    "konum": [
+     25.8,
+     40.2
+    ]
+   },
+   "ulkeler": [
+    {
+     "iso": "TR"
+    }
+   ],
+   "noktalar": [
+    {
+     "konum": [
+      25.8,
+      40.2
+     ],
+     "etiket": "Gökçeada",
+     "deger": "279 km²",
+     "ikon": "ulasim",
+     "renk": "#3498db"
+    }
+   ],
+   "damga": {
+    "yazi": "EN SON BATI",
+    "cumle": 0
+   },
+   "anlatim": [
+    {
+     "metin": "2. BATI LİMANLARI: Ülkenin 279 kilometrekarelik en büyük adası Gökçeada'dır.",
+     "kartlar": [
+      "C22"
+     ]
+    }
+   ]
+  },
+  {
+   "tur": "dunya",
+   "etiket": "TİCARET | PAZAR DENGESİ",
+   "kamera": {
+    "merkez": [
+     35.5,
+     39.0
+    ],
+    "genislik_km": 3600
+   },
+   "ulkeler": [
+    {
+     "iso": "TR"
+    }
+   ],
+   "takvim": {
+    "bas": 1,
+    "son": 76,
+    "etiket": "DAKİKA"
+   },
+   "rozetler": [
+    {
+     "ikon": "para",
+     "deger": "76 Dk",
+     "konum": [
+      35.5,
+      39.0
+     ],
+     "renk": "#2ecc71"
+    }
+   ],
+   "anlatim": [
+    {
+     "metin": "3. TİCARİ AKIŞ: Bu 76 dakikalık süre, ticaret kervanlarının altın saatlerini belirlerdi.",
+     "kartlar": [
+      "C1",
+      "C3"
+     ]
+    }
+   ]
+  },
+  {
+   "tur": "dunya",
+   "etiket": "COĞRAFYA | 7 BÖLGE",
+   "kamera": {
+    "merkez": [
+     35.0,
+     39.0
+    ],
+    "genislik_km": 2600
+   },
+   "ulkeler": [
+    {
+     "iso": "TR"
+    }
+   ],
+   "belge": {
+    "baslik": "COĞRAFYA KONGRESİ",
+    "alt": "Ankara, 6-21 Haziran 1941",
+    "cumle": 0
+   },
+   "anlatim": [
+    {
+     "metin": "1941 Birinci Coğrafya Kongresi'nde Türkiye tam 7 ana coğrafi bölgeye ayrılmıştır.",
+     "kartlar": [
+      "C2",
+      "C15"
+     ]
+    }
+   ]
+  },
+  {
+   "tur": "dunya",
+   "etiket": "KAYNAKLAR | ALAN",
+   "kamera": {
+    "merkez": [
+     35.0,
+     39.0
+    ],
+    "genislik_km": 3200
+   },
+   "tasi": {
+    "iso": "TR",
+    "hedef": [
+     35.0,
+     39.0
+    ]
+   },
+   "toplar": [
+    {
+     "iso": "TR",
+     "konum": [
+      32.0,
+      39.0
+     ],
+     "ifade": "mutlu",
+     "sapka": "yok"
+    }
+   ],
+   "rozetler": [
+    {
+     "ikon": "rekor",
+     "deger": "783.562 km²",
+     "konum": [
+      38.0,
+      39.0
+     ],
+     "renk": "#e67e22"
+    }
+   ],
+   "anlatim": [
+    {
+     "metin": "Türkiye, 783.562 kilometrekarelik izdüşüm alanıyla devasa bir ticaret ağı oluşturur.",
+     "kartlar": [
+      "C12"
+     ]
+    },
+    {
+     "metin": "Topraklarım çok değerli!",
+     "konusan": "TR"
+    }
+   ]
+  },
+  {
+   "tur": "dunya",
+   "etiket": "KAPANIŞ | KARAR VE ETKEN",
+   "kamera": {
+    "merkez": [
+     35.0,
+     39.0
+    ],
+    "genislik_km": 4200
+   },
+   "ulkeler": [
+    {
+     "iso": "TR"
+    }
+   ],
+   "toplar": [
+    {
+     "iso": "TR",
+     "konum": [
+      35.0,
+      39.0
+     ],
+     "ifade": "kararli",
+     "sapka": "yok"
+    }
+   ],
+   "buyuk_yazi": {
+    "yazi": "HANGİ ETKEN?",
+    "ust": "ZAMAN MI COĞRAFYA MI?",
+    "cumle": 0
+   },
+   "anlatim": [
+    {
+     "metin": "Tüccarın o ilk kararı gibi, sence ticareti en çok etkileyen etken hangisiydi?",
+     "kartlar": []
+    }
+   ]
+  }
+ ],
+ "_dikey": true
+}
