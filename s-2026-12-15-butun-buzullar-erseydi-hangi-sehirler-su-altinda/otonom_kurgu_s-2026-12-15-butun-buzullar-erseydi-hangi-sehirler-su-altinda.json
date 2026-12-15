@@ -1,0 +1,86 @@
+{
+ "konu": "Bütün buzullar erseydi hangi şehirler su altında kalırdı",
+ "format": "shorts",
+ "kimlik": "s-2026-12-15-butun-buzullar-erseydi-hangi-sehirler-su-altinda",
+ "motor": "anlatim",
+ "notlar": [
+  "haritalar: ['rota']",
+  "anlatım temposu 12.7 → 13.7 kr/sn (%8 hızlandırıldı)"
+ ],
+ "tarz": "dunya",
+ "cesitlilik": {
+  "kanca": "karar",
+  "aci": "hata",
+  "kapanis": "sen"
+ },
+ "dil": "tr",
+ "arama": [
+  "Deniz seviyesi yükselmesi",
+  "Buzul erimesi",
+  "Küresel ısınma"
+ ],
+ "kanca_benzerligi": {
+  "oran": 0.35,
+  "en_benzer": "Köyün okul müdürü havanın eksi 50 dereceye indiğini gördü ama okulu tatil etmedi."
+ },
+ "dogrulama": [
+  "çıkarıldı: 'Bir liderin emisyonları durdurmama kararı, okyanusları tam 6' (Kartlarda 65 metreye dair bir bilgi yoktur.)",
+  "düzeltildi: 'Bende Doğu tarafı bile tek başına 53 metre demek!' → 'Doğu tarafı bile tek başına 53,3 metre yükseltecek' (C4'e göre Doğu Antarktika Buz Levhası deniz seviyesini 53 me)",
+  "1 sahne cümlesi kalmadığı için çıkarıldı"
+ ],
+ "tamamlanan_konumlar": 2,
+ "atilan_ogeler": [
+  "sahne 4 devletler: {\"ad\": \"Hindistan\", \"rakip\": false, \"yayilma_merkezi\": \"Yeni → 'Hindistan' 1945 sınır verisinde yok"
+ ],
+ "kelime": 96,
+ "diyalog_cumle": 2,
+ "ses_modeli": "gemini-3.8-flash-tts",
+ "ses_motoru": [
+  "gemini"
+ ],
+ "gorunum": "gece",
+ "resim": {
+  "planli": 0,
+  "uretilen": 0
+ },
+ "duzen": {
+  "gorsel": 0.0,
+  "harita": 0.1,
+  "infografik": 0.9
+ },
+ "ses_temposu": {
+  "once": 12.72,
+  "sonra": 13.71,
+  "hedef": 15.0
+ },
+ "_tempo_orani": 1.08,
+ "sure_sn": 51.52,
+ "klip": {
+  "adet": 0,
+  "ekran_sn": 0,
+  "oran": 0.0
+ },
+ "gorsel_atif": [
+  "Greenland Ice Sheet (16007979306).jpg — NASA Earth RIght Now, Public domain (Wikimedia Commons)"
+ ],
+ "foto_sayisi": 1,
+ "yakin_sayisi": 0,
+ "yazi_cakismasi": 0,
+ "uydu_doku": {
+  "ad": "nasa_21600",
+  "genislik": 16384
+ },
+ "sinir_kaynaklari": [],
+ "kalite_hatalari": [],
+ "gecti": true,
+ "mp4": {
+  "yol": "/tmp/otonom_cikti/video/s-2026-12-15-butun-buzullar-erseydi-hangi-sehirler-su-altinda.mp4",
+  "boyut": 39984248
+ },
+ "bolumler": null,
+ "sure_toplam_sn": 694.0,
+ "maliyet": {
+  "usd": 0.0538,
+  "tl": 2.69
+ }
+}

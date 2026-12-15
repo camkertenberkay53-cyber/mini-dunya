@@ -1,0 +1,326 @@
+{
+ "baslik": "Tüm Buzullar Erirse İstanbul ve Dünya Batacak mı? 🌊🤯",
+ "aciklama": "Gezegendeki tüm buzullar erirse denizler tam 65 metre yükselebilir! Asya kıyılarından Türkiye sahillerine kadar harita baştan yazılırken, dünyayı bekleyen bu senaryoya yakından bakıyoruz.",
+ "sahneler": [
+  {
+   "tur": "dunya",
+   "etiket": "KUTUPLAR | DEV DEPOLAR",
+   "kamera": {
+    "merkez": [
+     80.0,
+     -75.0
+    ],
+    "genislik_km": 5500
+   },
+   "ulkeler": [
+    {
+     "iso": "AQ"
+    }
+   ],
+   "rozetler": [
+    {
+     "ikon": "sicak",
+     "deger": "58,3 m",
+     "konum": [
+      80.0,
+      -72.0
+     ],
+     "renk": "#3498db"
+    }
+   ],
+   "toplar": [
+    {
+     "iso": "AQ",
+     "konum": [
+      60.0,
+      -75.0
+     ],
+     "ifade": "kizgin",
+     "sapka": "yok"
+    }
+   ],
+   "anlatim": [
+    {
+     "metin": "1. TEHLİKE: Antarktika küresel denizleri 58,3 metre yükseltecek devasa buz tutar.",
+     "kartlar": [
+      "C1"
+     ]
+    },
+    {
+     "metin": "Doğu tarafı bile tek başına 53,3 metre yükseltecek kadar buz tutar.",
+     "konusan": "AQ",
+     "kartlar": [
+      "C4"
+     ]
+    }
+   ]
+  },
+  {
+   "tur": "dunya",
+   "etiket": "KUZEY | GRÖNLAND",
+   "kamera": {
+    "merkez": [
+     -42.0,
+     72.0
+    ],
+    "genislik_km": 3200
+   },
+   "ulkeler": [
+    {
+     "iso": "GL"
+    }
+   ],
+   "foto": [
+    {
+     "ara": "Greenland ice sheet melt water",
+     "konum": [
+      -40.0,
+      70.0
+     ],
+     "alt": "Grönland erimesi",
+     "cumle": 0
+    }
+   ],
+   "anlatim": [
+    {
+     "metin": "2. TEHLİKE: Grönland erirse sulara tek başına 7,4 metre ilave eder.",
+     "kartlar": [
+      "C1",
+      "C5"
+     ]
+    }
+   ]
+  },
+  {
+   "tur": "dunya",
+   "etiket": "TEHLİKELİ BÖLGE | ASYA",
+   "kamera": {
+    "merkez": [
+     100.0,
+     20.0
+    ],
+    "genislik_km": 4800
+   },
+   "ulkeler": [
+    {
+     "iso": "CN"
+    },
+    {
+     "iso": "BD"
+    },
+    {
+     "iso": "VN"
+    }
+   ],
+   "efekt": {
+    "tur": "yangin",
+    "ulkeler": [
+     "BD",
+     "VN"
+    ],
+    "cumle": 0
+   },
+   "noktalar": [
+    {
+     "konum": [
+      90.35,
+      23.68
+     ],
+     "etiket": "Bangladeş",
+     "deger": "Risk Altında",
+     "ikon": "sehir",
+     "renk": "#e74c3c"
+    }
+   ],
+   "anlatim": [
+    {
+     "metin": "3. RİSK: Sular altında kalacak insanların yüzde 70'i Asya'daki sekiz ülkede yaşıyor.",
+     "kartlar": [
+      "C13"
+     ]
+    }
+   ]
+  },
+  {
+   "tur": "harita",
+   "harita_turu": "rota",
+   "yil": 2024,
+   "kamera": {
+    "merkez": [
+     70.0,
+     0.0
+    ],
+    "genislik_km": 5000
+   },
+   "devletler": [
+    {
+     "ad": "Hindistan",
+     "rakip": false,
+     "yayilma_merkezi": "Yeni Delhi"
+    }
+   ],
+   "sehirler": [
+    {
+     "ad": "Tokyo",
+     "vurgu": true,
+     "konum": [
+      139.69,
+      35.68
+     ]
+    },
+    {
+     "ad": "Cakarta",
+     "vurgu": true,
+     "konum": [
+      106.84,
+      -6.2
+     ]
+    }
+   ],
+   "rotalar": [
+    {
+     "yol": [
+      "Tokyo",
+      "Cakarta"
+     ],
+     "ikon": "gemi",
+     "etiket": "Okyanus Akıntısı",
+     "tur": "rota"
+    }
+   ],
+   "anlatim": [
+    {
+     "metin": "Isınan akıntılar iki bin metreden derine inip tüm okyanusu genişletiyor.",
+     "kartlar": [
+      "C3",
+      "C11"
+     ]
+    }
+   ]
+  },
+  {
+   "tur": "dunya",
+   "etiket": "TÜRKİYE | AKDENİZ VE MARMARA",
+   "kamera": {
+    "merkez": [
+     29.0,
+     41.0
+    ],
+    "genislik_km": 1200
+   },
+   "ulkeler": [
+    {
+     "iso": "TR"
+    }
+   ],
+   "toplar": [
+    {
+     "iso": "TR",
+     "konum": [
+      29.0,
+      39.5
+     ],
+     "ifade": "saskin",
+     "sapka": "yok"
+    }
+   ],
+   "noktalar": [
+    {
+     "konum": [
+      28.97,
+      41.0
+     ],
+     "etiket": "İstanbul Boğazı",
+     "deger": "Su Altı Riski",
+     "ikon": "ulasim",
+     "renk": "#e74c3c"
+    }
+   ],
+   "anlatim": [
+    {
+     "metin": "Böyle bir felakette İstanbul kıyıları ve sahil şeritleri sulara gömülürdü.",
+     "kartlar": [
+      "C1"
+     ]
+    },
+    {
+     "metin": "Tarihi yarımadamız adaya dönüşür, kıyılarımız silinirdi!",
+     "konusan": "TR"
+    }
+   ]
+  },
+  {
+   "tur": "dunya",
+   "etiket": "GELECEK | SENARYOLAR",
+   "kamera": {
+    "merkez": [
+     20.0,
+     45.0
+    ],
+    "genislik_km": 4000
+   },
+   "ulkeler": [
+    {
+     "iso": "DE"
+    },
+    {
+     "iso": "FR"
+    }
+   ],
+   "bilgi_karti": {
+    "ust": "IPCC TAHMİNİ",
+    "baslik": "EMİSYON SENARYOSU",
+    "alt": "Yüksek salınımda tehlike katlanıyor",
+    "deger": "52-98 cm",
+    "ikon": "sicak",
+    "cumle": 0
+   },
+   "anlatim": [
+    {
+     "metin": "Emisyonlar çok yüksek kalırsa deniz seviyesi yüzyıl sonuna dek doksan sekiz santimetre yükselebilir.",
+     "kartlar": [
+      "C9",
+      "C12"
+     ]
+    }
+   ]
+  },
+  {
+   "tur": "dunya",
+   "etiket": "SON KARAR | SEN OLSAN?",
+   "kamera": {
+    "merkez": [
+     35.0,
+     39.0
+    ],
+    "genislik_km": 3000
+   },
+   "ulkeler": [
+    {
+     "iso": "TR"
+    }
+   ],
+   "toplar": [
+    {
+     "iso": "TR",
+     "konum": [
+      35.0,
+      39.0
+     ],
+     "ifade": "kararli",
+     "sapka": "yok"
+    }
+   ],
+   "damga": {
+    "yazi": "SENİN SEÇİMİN?",
+    "cumle": 0
+   },
+   "anlatim": [
+    {
+     "metin": "Siz o gün zirvede karar verici bir lider olsaydınız hangi kararı alırdınız?"
+    }
+   ]
+  }
+ ],
+ "_dikey": true
+}
