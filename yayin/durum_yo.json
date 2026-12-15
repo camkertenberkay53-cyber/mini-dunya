@@ -512,5 +512,13 @@
   "url": "https://youtu.be/aUGk4zIxCM0",
   "video": "u-2026-12-08-araba-nasil-icat-edildi-ve-dunyaya-nasil-yayildi.mp4",
   "video_id": "aUGk4zIxCM0"
+ },
+ "u-2026-12-15-ucak-nasil-icat-edildi": {
+  "bosa_tl": 23.46,
+  "deneme": 1,
+  "durum": "hata",
+  "guncelleme": "2026-12-15T16:23:14+00:00",
+  "kimlik": "u-2026-12-15-ucak-nasil-icat-edildi",
+  "neden": "kurgu: failure; rapor var: on_kapi: senaryo 2399 kelime (üst sınır 1550) — video hedeften çok uzun olacak; ses/resim/render maliyeti harcanmadan durduruldu"
  }
 }
