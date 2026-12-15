@@ -540,6 +540,30 @@
   "video": "s-2026-12-16-gundem.mp4",
   "video_id": "AgglINcbTds"
  },
+ "s-2026-12-16-nahcivan-i-azerbaycan-a-baglayan-42-kilometrelik": {
+  "cesitlilik": {
+   "aci": "zincir",
+   "kanca": "gun",
+   "kapanis": "en"
+  },
+  "durum": "yuklendi",
+  "gercek_konu": "Nahçıvan'ı Azerbaycan'a bağlayan 42 kilometrelik Zengezur yolu neden kapalı",
+  "gizlilik": "private",
+  "guncelleme": "2026-12-15T19:53:37+00:00",
+  "gundem": null,
+  "kanca": "10 Kasım 2020 günü imzalanan tek bir bildiri Kafkasya'daki tüm dengeleri sarstı.",
+  "kimlik": "s-2026-12-16-nahcivan-i-azerbaycan-a-baglayan-42-kilometrelik",
+  "maliyet": {
+   "tl": 3.16,
+   "usd": 0.0633
+  },
+  "publishAt": "2026-12-16T13:30:00Z",
+  "sure_sn": 55.59,
+  "tarz": "dunya",
+  "url": "https://youtu.be/uMUtDKtu6JA",
+  "video": "s-2026-12-16-nahcivan-i-azerbaycan-a-baglayan-42-kilometrelik.mp4",
+  "video_id": "uMUtDKtu6JA"
+ },
  "s-2026-12-16-turk-sandigin-markalardan-hangileri-hala-turk": {
   "cesitlilik": {
    "aci": "ekonomi",
