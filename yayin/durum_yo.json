@@ -515,10 +515,29 @@
  },
  "u-2026-12-15-ucak-nasil-icat-edildi": {
   "bosa_tl": 23.46,
+  "cesitlilik": {
+   "aci": "kaybeden",
+   "kanca": "sonbas",
+   "kapanis": "haklı"
+  },
   "deneme": 1,
-  "durum": "hata",
-  "guncelleme": "2026-12-15T16:23:14+00:00",
+  "durum": "yuklendi",
+  "gercek_konu": "Uçak nasıl icat edildi",
+  "gizlilik": "public",
+  "guncelleme": "2026-12-15T18:15:03+00:00",
+  "gundem": null,
+  "kanca": "1903 yılında gökleri fethedenler devletin dev bütçeli profesörleri değil, arka sokaktaki iki bisiklet tamircisi oldu!",
   "kimlik": "u-2026-12-15-ucak-nasil-icat-edildi",
-  "neden": "kurgu: failure; rapor var: on_kapi: senaryo 2399 kelime (üst sınır 1550) — video hedeften çok uzun olacak; ses/resim/render maliyeti harcanmadan durduruldu"
+  "maliyet": {
+   "tl": 36.7,
+   "usd": 0.7339
+  },
+  "neden": "kurgu: failure; rapor var: on_kapi: senaryo 2399 kelime (üst sınır 1550) — video hedeften çok uzun olacak; ses/resim/render maliyeti harcanmadan durduruldu",
+  "publishAt": null,
+  "sure_sn": 821.53,
+  "tarz": "dunya",
+  "url": "https://youtu.be/gsfHeOLQe_k",
+  "video": "u-2026-12-15-ucak-nasil-icat-edildi.mp4",
+  "video_id": "gsfHeOLQe_k"
  }
 }
