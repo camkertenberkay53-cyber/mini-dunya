@@ -638,6 +638,34 @@
   "video": "s-2026-12-16-turkiye-nin-en-dogusu-ile-en-batisi-arasinda-gun.mp4",
   "video_id": "1042GWooVrg"
  },
+ "s-2026-12-17-gundem": {
+  "cesitlilik": {
+   "aci": "kaybeden",
+   "kanca": "paradoks",
+   "kapanis": "olmasaydi"
+  },
+  "durum": "yuklendi",
+  "gercek_konu": "Dünyanın En Uzun ve Derin 5 Metro Ağı",
+  "gizlilik": "private",
+  "guncelleme": "2026-12-16T22:01:32+00:00",
+  "gundem": {
+   "gundem": "m12 metro durakları",
+   "konu": "Dünyanın En Uzun ve Derin 5 Metro Ağı",
+   "neden": "Yeni açılacak metro hattı gündeminden yola çıkarak dünya haritasında en devasa ve en derin yeraltı metro ağlarını görselleştirmek ilgi çekicidir."
+  },
+  "kanca": "Bazen ilk başlayanlar en geride kalır, devasa sistemler ise küçücük bir tünelden doğar.",
+  "kimlik": "s-2026-12-17-gundem",
+  "maliyet": {
+   "tl": 3.42,
+   "usd": 0.0683
+  },
+  "publishAt": "2026-12-17T09:30:00Z",
+  "sure_sn": 68.11,
+  "tarz": "dunya",
+  "url": "https://youtu.be/ZDh9IPlHdcc",
+  "video": "s-2026-12-17-gundem.mp4",
+  "video_id": "ZDh9IPlHdcc"
+ },
  "s-2026-12-17-turkiye-ile-iran-savassa-ne-olurdu-askeri-guc-ka": {
   "cesitlilik": {
    "aci": "kaybeden",
