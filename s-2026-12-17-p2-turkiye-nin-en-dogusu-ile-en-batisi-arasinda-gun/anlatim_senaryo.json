@@ -1,0 +1,315 @@
+{
+ "baslik": "Türkiye'de Güneş Kaç Dakika Farkla Doğar? ☀️ (2. Bölüm)",
+ "aciklama": "Türkiye'nin doğusu ile batısı arasındaki 76 dakikalık zaman farkı ticaretten enerji kaynaklarına hayatı nasıl şekillendiriyor? 1941'deki tarihi kongreden bugünün mega barajlarına uzanan coğrafi gerçeği keşfedin.",
+ "sahneler": [
+  {
+   "tur": "dunya",
+   "etiket": "GÜNEŞ | ZAMAN FARKI",
+   "baslik": "76 DAKİKALIK KARAR!",
+   "kamera": {
+    "merkez": [
+     35.24,
+     38.96
+    ],
+    "genislik_km": 2400
+   },
+   "ulkeler": [
+    {
+     "iso": "TR"
+    }
+   ],
+   "toplar": [
+    {
+     "iso": "TR",
+     "konum": [
+      35.24,
+      39.0
+     ],
+     "ifade": "kararli",
+     "sapka": "yok"
+    }
+   ],
+   "anlatim": [
+    {
+     "metin": "Dün o anda kalmıştık: Türkiye'nin doğusu ve batısı arasında tam 76 dakikalık fark var.",
+     "kartlar": [
+      "C1",
+      "C3"
+     ]
+    },
+    {
+     "metin": "Güneş bende erken doğar!",
+     "konusan": "TR"
+    }
+   ]
+  },
+  {
+   "tur": "dunya",
+   "etiket": "COĞRAFYA | MERİDYENLER",
+   "kamera": {
+    "merkez": [
+     35.0,
+     39.0
+    ],
+    "genislik_km": 1800
+   },
+   "ulkeler": [
+    {
+     "iso": "TR",
+     "renk": "#e11d48"
+    }
+   ],
+   "bilgi_karti": {
+    "ust": "MERİDYEN HESABI",
+    "baslik": "19 MERİDYEN FARKI",
+    "alt": "Her meridyen 4 dakika sürer",
+    "deger": "76 Dk",
+    "ikon": "ulasim",
+    "cumle": 0
+   },
+   "anlatim": [
+    {
+     "metin": "1. MERİDYEN ETKİSİ: İki uç arasında tam 19 meridyen uzanır.",
+     "kartlar": [
+      "C3"
+     ]
+    }
+   ]
+  },
+  {
+   "tur": "dunya",
+   "etiket": "KONGRE | 1941",
+   "kamera": {
+    "merkez": [
+     32.85,
+     39.93
+    ],
+    "genislik_km": 1200
+   },
+   "ulkeler": [
+    {
+     "iso": "TR"
+    }
+   ],
+   "belge": {
+    "baslik": "BİRİNCİ COĞRAFYA KONGRESİ",
+    "alt": "Ankara, 6-21 Haziran 1941",
+    "cumle": 0
+   },
+   "anlatim": [
+    {
+     "metin": "2. STRATEJİK BÖLGELER: 1941 Birinci Coğrafya Kongresi'nde ülke 7 ana bölgeye ayrıldı.",
+     "kartlar": [
+      "C2",
+      "C19"
+     ]
+    }
+   ]
+  },
+  {
+   "tur": "dunya",
+   "etiket": "COĞRAFİ MERKEZ | YOZGAT",
+   "kamera": {
+    "merkez": [
+     35.48,
+     39.24
+    ],
+    "genislik_km": 800
+   },
+   "yakin": {
+    "konum": [
+     35.487,
+     39.245
+    ]
+   },
+   "noktalar": [
+    {
+     "konum": [
+      35.487,
+      39.245
+     ],
+     "etiket": "Çandır, Yozgat",
+     "deger": "1.343 m",
+     "ikon": "rekor",
+     "renk": "#f59e0b"
+    }
+   ],
+   "anlatim": [
+    {
+     "metin": "Hesaplanan coğrafi merkez ise Yozgat'ın Çandır ilçesinde, tam 1.343 metre rakımdadır.",
+     "kartlar": [
+      "C12"
+     ]
+    }
+   ]
+  },
+  {
+   "tur": "dunya",
+   "etiket": "TİCARET | DOĞAL KAYNAKLAR",
+   "kamera": {
+    "merkez": [
+     39.0,
+     41.0
+    ],
+    "genislik_km": 1500
+   },
+   "ulkeler": [
+    {
+     "iso": "TR"
+    }
+   ],
+   "rozetler": [
+    {
+     "ikon": "para",
+     "deger": "%82 İhracat",
+     "konum": [
+      38.5,
+      40.8
+     ],
+     "renk": "#10b981"
+    }
+   ],
+   "oklar": [
+    {
+     "yol": [
+      [
+       39.0,
+       41.0
+      ],
+      [
+       28.9,
+       41.0
+      ]
+     ],
+     "ikon": "ulasim",
+     "renk": "#10b981"
+    }
+   ],
+   "anlatim": [
+    {
+     "metin": "3. TİCARET VE GELİR: Karadeniz'in fındığı dünya ihracatının yüzde 82'sini karşılar.",
+     "kartlar": [
+      "C7"
+     ]
+    },
+    {
+     "metin": "Doğudan batıya uzanan ticaret ağları bu zaman farkıyla her gün akar.",
+     "kartlar": [
+      "C1"
+     ]
+    }
+   ]
+  },
+  {
+   "tur": "dunya",
+   "etiket": "ENERJİ | ÜRETİM",
+   "kamera": {
+    "merkez": [
+     41.7,
+     40.7
+    ],
+    "genislik_km": 900
+   },
+   "ulkeler": [
+    {
+     "iso": "TR"
+    }
+   ],
+   "takvim": {
+    "bas": 1,
+    "son": 76,
+    "etiket": "DAKİKA"
+   },
+   "noktalar": [
+    {
+     "konum": [
+      41.68,
+      40.76
+     ],
+     "etiket": "Yusufeli Barajı",
+     "deger": "540 MW",
+     "ikon": "ulasim",
+     "renk": "#3b82f6"
+    }
+   ],
+   "anlatim": [
+    {
+     "metin": "Çoruh üzerindeki devasa Yusufeli Barajı tamamlandığında 540 megavat kurulu güce sahip olacaktır.",
+     "kartlar": [
+      "C27"
+     ]
+    }
+   ]
+  },
+  {
+   "tur": "dunya",
+   "etiket": "HESAP | SONUÇ",
+   "kamera": {
+    "merkez": [
+     35.24,
+     38.96
+    ],
+    "genislik_km": 2000
+   },
+   "ulkeler": [
+    {
+     "iso": "TR"
+    }
+   ],
+   "damga": {
+    "yazi": "76 DAKİKA",
+    "cumle": 0
+   },
+   "anlatim": [
+    {
+     "metin": "İşte 783 bin kilometrekarelik Türkiye'de güneşin yolculuğu tam 76 dakika sürer.",
+     "kartlar": [
+      "C1",
+      "C18"
+     ]
+    }
+   ]
+  },
+  {
+   "tur": "dunya",
+   "etiket": "KAPANIŞ | SENİN GÖRÜŞÜN",
+   "kamera": {
+    "merkez": [
+     35.24,
+     38.96
+    ],
+    "genislik_km": 2200
+   },
+   "ulkeler": [
+    {
+     "iso": "TR"
+    }
+   ],
+   "toplar": [
+    {
+     "iso": "TR",
+     "konum": [
+      35.24,
+      39.0
+     ],
+     "ifade": "saskin",
+     "sapka": "yok"
+    }
+   ],
+   "buyuk_yazi": {
+    "yazi": "ENGELLİ Mİ AVANTAJ MI?",
+    "ust": "TARTIŞMA",
+    "cumle": 0
+   },
+   "anlatim": [
+    {
+     "metin": "Sence doğu ile batı arasındaki bu fark ticarette en büyük avantaj mı yoksa engel mi?",
+     "kartlar": [
+      "C1"
+     ]
+    }
+   ]
+  }
+ ],
+ "_dikey": true
+}
