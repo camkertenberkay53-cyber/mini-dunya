@@ -588,6 +588,30 @@
   "video": "s-2026-12-17-p2-akincilar.mp4",
   "video_id": "CZhQWRkyqvo"
  },
+ "s-2026-12-17-p2-rodos-kusatmasi-1522": {
+  "cesitlilik": {
+   "aci": "ekonomi",
+   "kanca": "karar",
+   "kapanis": "olmasaydi"
+  },
+  "durum": "yuklendi",
+  "gercek_konu": "Rodos Kuşatması (1522)",
+  "gizlilik": "private",
+  "guncelleme": "2026-12-16T13:03:45+00:00",
+  "gundem": null,
+  "kanca": "Dün o anda kalmıştık: Kanuni Sultan Süleyman, Doğu Akdeniz ticaretini güvenceye almak için Rodos'u hedef seçti.",
+  "kimlik": "s-2026-12-17-p2-rodos-kusatmasi-1522",
+  "maliyet": {
+   "tl": 3.26,
+   "usd": 0.0652
+  },
+  "publishAt": "2026-12-17T12:00:00Z",
+  "sure_sn": 62.65,
+  "tarz": "harita",
+  "url": "https://youtu.be/wes-UJfi_fQ",
+  "video": "s-2026-12-17-p2-rodos-kusatmasi-1522.mp4",
+  "video_id": "wes-UJfi_fQ"
+ },
  "s-2026-12-17-truva": {
   "cesitlilik": {
    "aci": "cografya",
