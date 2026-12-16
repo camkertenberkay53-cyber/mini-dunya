@@ -1,35 +1,43 @@
 1
-00:00:00,350 --> 00:00:05,001
-Tarihî bir tüccar, tüm kervanı ilk gün ışığıyla yola çıkarma kararı aldı.
+00:00:00,350 --> 00:00:07,394
+Bir tüccarın kervanını seher vaktinde çıkarma kararı, devasa bir zaman farkını başlatır.
 
 2
-00:00:05,121 --> 00:00:10,887
-Doğu ve batı ucu arasında 19 meridyenden kaynaklanan 76 dakikalık fark vardır.
+00:00:07,514 --> 00:00:11,053
+1. COĞRAFYA: Doğu ile batı ucu arasında tam 19 meridyen uzanır.
 
 3
-00:00:11,007 --> 00:00:13,250
-Tam bir saat on altı dakika fark!
+00:00:11,173 --> 00:00:16,653
+Her meridyen 4 dakikadır ve toplam fark 76 dakikayı bulur.
 
 4
-00:00:13,370 --> 00:00:19,661
-2. BATI LİMANLARI: Ülkenin 279 kilometrekarelik en büyük adası Gökçeada'dır.
+00:00:16,773 --> 00:00:23,836
+2. TİCARET VE MERKEZ: Ülkenin bilimsel coğrafi merkezi Yozgat Çandır'da 1.343 metre rakımdadır.
 
 5
-00:00:19,781 --> 00:00:26,903
-3. TİCARİ AKIŞ: Bu 76 dakikalık süre, ticaret kervanlarının altın saatlerini belirlerdi.
+00:00:23,956 --> 00:00:26,227
+Kervanlar tam bu ortada dinlenirdi!
 
 6
-00:00:27,023 --> 00:00:33,171
-1941 Birinci Coğrafya Kongresi'nde Türkiye tam 7 ana coğrafi bölgeye ayrılmıştır.
+00:00:26,347 --> 00:00:32,959
+3. BÖLGESEL DÜZEN: 1941 Birinci Coğrafya Kongresi ülkeyi yedi ana bölgeye ayırdı.
 
 7
-00:00:33,291 --> 00:00:40,358
-Türkiye, 783.562 kilometrekarelik izdüşüm alanıyla devasa bir ticaret ağı oluşturur.
+00:00:33,079 --> 00:00:39,743
+Sahillerin uzunluğu 8.333 kilometredir ve zengin ticaret batı limanlarına doğru akar.
 
 8
-00:00:40,478 --> 00:00:42,108
-Topraklarım çok değerli!
+00:00:39,863 --> 00:00:46,934
+En büyük ada 279 kilometrekarelik Gökçeada'da güneş doğarken, Iğdır çoktan aydınlanmıştır.
 
 9
-00:00:42,228 --> 00:00:47,250
-Tüccarın o ilk kararı gibi, sence ticareti en çok etkileyen etken hangisiydi?
+00:00:47,054 --> 00:00:54,483
+İzdüşüm alanı 783.562 kilometrekare olan Türkiye'de tüm piyasalar ortak saatle çalışır.
+
+10
+00:00:54,603 --> 00:00:56,527
+Güneşi erkenden karşılıyoruz!
+
+11
+00:00:56,647 --> 00:01:03,074
+Tüccarın yola çıkma kararı düşünülürse, sence en büyük etken coğrafya mı yoksa ticaret yolları mı?
