@@ -1,0 +1,265 @@
+{
+ "baslik": "Türkiye ile İran Karşı Karşıya Gelseydi? ⚔️🇮🇷🇹🇷",
+ "aciklama": "Bölgenin iki köklü gücü Türkiye ve İran karşı karşıya gelseydi ne olurdu? Sahadaki gerilimlerin, vekil güçlerin ve ittifakların olası senaryolarını kaybeden eksenin gözünden inceliyoruz.",
+ "sahneler": [
+  {
+   "tur": "dunya",
+   "etiket": "DENGE | ZITLIK",
+   "baslik": "DEVLERİN SAVAŞINDA KİM KAYBEDERDİ?",
+   "kamera": {
+    "merkez": [
+     44.0,
+     36.0
+    ],
+    "genislik_km": 3500
+   },
+   "ulkeler": [
+    {
+     "iso": "IR",
+     "renk": "#2e7d32"
+    },
+    {
+     "iso": "TR"
+    }
+   ],
+   "toplar": [
+    {
+     "iso": "IR",
+     "konum": [
+      51.0,
+      35.5
+     ],
+     "ifade": "kararli",
+     "sapka": "asker"
+    },
+    {
+     "iso": "TR",
+     "konum": [
+      35.0,
+      39.0
+     ],
+     "ifade": "kararli",
+     "sapka": "asker"
+    }
+   ],
+   "anlatim": [
+    {
+     "metin": "Bazen en geniş sınırlara sahip güç, sahada en hızlı sıkışan tarafa dönüşebilir."
+    }
+   ]
+  },
+  {
+   "tur": "dunya",
+   "etiket": "VEKİL SAVAŞI | IRAK & SURİYE",
+   "kamera": {
+    "merkez": [
+     43.5,
+     35.5
+    ],
+    "genislik_km": 1800
+   },
+   "ulkeler": [
+    {
+     "iso": "IR"
+    },
+    {
+     "iso": "IQ",
+     "renk": "#37474f"
+    },
+    {
+     "iso": "SY",
+     "renk": "#37474f"
+    }
+   ],
+   "oklar": [
+    {
+     "yol": [
+      [
+       47.0,
+       34.0
+      ],
+      [
+       43.0,
+       36.0
+      ]
+     ],
+     "ikon": "asker",
+     "renk": "#e53935"
+    }
+   ],
+   "toplar": [
+    {
+     "iso": "IR",
+     "konum": [
+      47.5,
+      34.5
+     ],
+     "ifade": "kizgin",
+     "sapka": "asker"
+    },
+    {
+     "iso": "TR",
+     "konum": [
+      41.0,
+      37.5
+     ],
+     "ifade": "kararli",
+     "sapka": "asker"
+    }
+   ],
+   "buyuk_yazi": {
+    "yazi": "1. ÇEVRELEME",
+    "ust": "VEKİL GÜÇLER",
+    "cumle": 0
+   },
+   "anlatim": [
+    {
+     "metin": "1. ÇEVRELEME: Tahran milisleriyle Ankara'nın üslerini hedef alsa da stratejik derinliğini hızla yitirirdi.",
+     "kartlar": [
+      "C17",
+      "C18"
+     ]
+    },
+    {
+     "metin": "Bölgedeki nüfuzumu sonuna kadar korurum!",
+     "konusan": "IR"
+    }
+   ]
+  },
+  {
+   "tur": "dunya",
+   "etiket": "SAVUNMA | NATO ETKİSİ",
+   "kamera": {
+    "merkez": [
+     37.5,
+     38.5
+    ],
+    "genislik_km": 2000
+   },
+   "ulkeler": [
+    {
+     "iso": "TR"
+    }
+   ],
+   "rozetler": [
+    {
+     "ikon": "asker",
+     "deger": "NATO KALKANI",
+     "konum": [
+      37.0,
+      38.0
+     ],
+     "renk": "#1565c0"
+    }
+   ],
+   "toplar": [
+    {
+     "iso": "TR",
+     "konum": [
+      34.0,
+      39.0
+     ],
+     "ifade": "kararli",
+     "sapka": "asker"
+    }
+   ],
+   "anlatim": [
+    {
+     "metin": "2. HAVA ÜSTÜNLÜĞÜ: Türkiye'deki NATO füze kalkanı İran füzelerini erkenden bertaraf edebilirdi.",
+     "kartlar": [
+      "C12",
+      "C19"
+     ]
+    },
+    {
+     "metin": "Hava sahamızı aşmak hiç kolay değil!",
+     "konusan": "TR"
+    }
+   ]
+  },
+  {
+   "tur": "dunya",
+   "etiket": "KAFKASLAR | KORİDOR KİLİDİ",
+   "kamera": {
+    "merkez": [
+     46.5,
+     39.5
+    ],
+    "genislik_km": 1500
+   },
+   "ulkeler": [
+    {
+     "iso": "AZ"
+    },
+    {
+     "iso": "IR"
+    }
+   ],
+   "noktalar": [
+    {
+     "konum": [
+      46.0,
+      39.0
+     ],
+     "etiket": "Zengezur Hattı",
+     "deger": "Baskı",
+     "ikon": "ulasim",
+     "renk": "#fbc02d"
+    }
+   ],
+   "toplar": [
+    {
+     "iso": "IR",
+     "konum": [
+      48.0,
+      37.5
+     ],
+     "ifade": "uzgun",
+     "sapka": "asker"
+    }
+   ],
+   "anlatim": [
+    {
+     "metin": "3. KAFKAS CEPHESİ: Türkiye ile Azerbaycan'ın bağladığı hat İran'ı kuzeyden de kıskaca alırdı.",
+     "kartlar": [
+      "C21",
+      "C27"
+     ]
+    }
+   ]
+  },
+  {
+   "tur": "dunya",
+   "etiket": "FİNAL | BÜYÜK YANILGI",
+   "kamera": {
+    "merkez": [
+     45.0,
+     36.0
+    ],
+    "genislik_km": 3000
+   },
+   "ulkeler": [
+    {
+     "iso": "TR"
+    },
+    {
+     "iso": "IR"
+    }
+   ],
+   "buyuk_yazi": {
+    "yazi": "EN BÜYÜK HATA NE?",
+    "ust": "SEN SEÇ",
+    "cumle": 1
+   },
+   "anlatim": [
+    {
+     "metin": "Büyük görünen sınırlarına güvenen bir ordu için bu senaryo felaketle sonuçlanırdı."
+    },
+    {
+     "metin": "Sence İran cephesinde en büyük stratejik hata vekil güçler mi yoksa yalnızlaşmak mı olurdu?"
+    }
+   ]
+  }
+ ],
+ "_dikey": true
+}
