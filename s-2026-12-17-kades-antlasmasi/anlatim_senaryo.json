@@ -1,0 +1,369 @@
+{
+ "baslik": "Kadeş MÖ 1274: Firavun Ramses Neden Geri Çekildi?",
+ "aciklama": "MÖ 1274'te tarihin en büyük savaş arabası muharebesinde durdurulan Firavun II. Ramses'in Suriye harekâtı ve ardından MÖ 1258'de imzalanan tarihin ilk barış antlaşmasının stratejik analizi.",
+ "karakterler": [
+  {
+   "ad": "Ramses II",
+   "tarif": "Ancient Egyptian pharaoh in golden chariot armor, wearing blue Khepresh crown, athletic build, determined eyes."
+  },
+  {
+   "ad": "Hattusili III",
+   "tarif": "Hittite Great King in bronze lamellar armor with conical bronze helmet, dark beard, calculating expression."
+  }
+ ],
+ "sahneler": [
+  {
+   "tur": "harita",
+   "harita_turu": "rota",
+   "kure_acilis": true,
+   "kanca_yazi": "KAZANILMAYAN BİR ZAFER Mİ?",
+   "yil": -1274,
+   "kamera": {
+    "merkez": [
+     33.5,
+     30.5
+    ],
+    "genislik_km": 1400
+   },
+   "kamera_son": {
+    "merkez": [
+     36.5,
+     34.5
+    ],
+    "genislik_km": 700
+   },
+   "devletler": [
+    {
+     "ad": "Mısır",
+     "rakip": false,
+     "yayilma_merkezi": "Thebes"
+    },
+    {
+     "ad": "Hitit",
+     "rakip": true,
+     "yayilma_merkezi": "Hattuşa"
+    }
+   ],
+   "sehirler": [
+    {
+     "ad": "Kadeş",
+     "vurgu": true,
+     "konum": [
+      36.52,
+      34.56
+     ]
+    }
+   ],
+   "rotalar": [
+    {
+     "yol": [
+      "Thebes",
+      "Kadeş"
+     ],
+     "ikon": "ordu",
+     "etiket": "Mısır Seferi",
+     "tur": "ok"
+    }
+   ],
+   "anlatim": [
+    {
+     "metin": "Sizce tüm gücüyle sefere çıkan bir firavun, zafer iddia ettiği topraklardan neden apar topar geri çekilir?",
+     "kartlar": []
+    },
+    {
+     "metin": "MÖ 1274 yılında İkinci Ramses, Suriye'deki Orontes Nehri üzerinde kurulu Kadeş şehrini işgal etmek için yürüdü.",
+     "kartlar": [
+      "C1",
+      "C3"
+     ]
+    }
+   ]
+  },
+  {
+   "tur": "harita",
+   "harita_turu": "savas",
+   "egim": true,
+   "yil": -1274,
+   "kamera": {
+    "merkez": [
+     36.52,
+     34.56
+    ],
+    "genislik_km": 400
+   },
+   "devletler": [
+    {
+     "ad": "Mısır",
+     "rakip": false
+    },
+    {
+     "ad": "Hitit",
+     "rakip": true
+    }
+   ],
+   "savas": {
+    "yer": "Kadeş",
+    "taraflar": [
+     "Mısır",
+     "Hitit"
+    ],
+    "kazanan": "Hitit",
+    "etiket": "Kadeş Muharebesi (MÖ 1274)"
+   },
+   "isaretler": [
+    {
+     "ikon": "savas",
+     "yer": "Kadeş",
+     "etiket": "Tarihin En Büyük Araba Savaşı"
+    }
+   ],
+   "anlatim": [
+    {
+     "metin": "Eski çağların en çok savaş arabası kullanılan muharebesinde Mısır ordusu, Hitit savunması tarafından tamamen durduruldu.",
+     "kartlar": [
+      "C1",
+      "C3",
+      "C7"
+     ]
+    },
+    {
+     "metin": "İstila planı çöken Ramses, Kadeş şehrini ele geçiremeyerek ordusunu geri çekmek zorunda kaldı.",
+     "kartlar": [
+      "C1",
+      "C3"
+     ]
+    }
+   ]
+  },
+  {
+   "tur": "harita",
+   "harita_turu": "kusatma",
+   "yil": -1274,
+   "kamera": {
+    "merkez": [
+     36.52,
+     34.56
+    ],
+    "genislik_km": 300
+   },
+   "kusatma": {
+    "yer": "Kadeş",
+    "kusatan": "Mısır",
+    "sonuc": "dayandi",
+    "etiket": "Kadeş Direnişi"
+   },
+   "isaretler": [
+    {
+     "ikon": "kale",
+     "yer": "Kadeş",
+     "etiket": "Düşmeyen Kadeş"
+    }
+   ],
+   "anlatim": [
+    {
+     "metin": "Mısır tapınak duvarlarına büyük bir zafer gibi nakşedilse de askerî hedef hiçbir zaman gerçekleşmedi.",
+     "kartlar": [
+      "C18",
+      "C27"
+     ]
+    },
+    {
+     "metin": "Kadeş düşmedi; stratejik denge Hititler lehine bozulmadan kaldı.",
+     "kartlar": [
+      "C1",
+      "C3"
+     ]
+    }
+   ]
+  },
+  {
+   "tur": "harita",
+   "harita_turu": "karsilastirma",
+   "yil": -1259,
+   "kamera": {
+    "merkez": [
+     34.5,
+     34.0
+    ],
+    "genislik_km": 1600
+   },
+   "devletler": [
+    {
+     "ad": "Mısır",
+     "rakip": false,
+     "alan_goster": true
+    },
+    {
+     "ad": "Hitit",
+     "rakip": true,
+     "alan_goster": true
+    }
+   ],
+   "anlatim": [
+    {
+     "metin": "Yıllar boyu süren yıpratıcı çatışmalar iki tarafı da tüketti.",
+     "kartlar": [
+      "C21",
+      "C28"
+     ]
+    },
+    {
+     "metin": "Yaklaşık MÖ 1259 yılında İkinci Ramses ile Hitit Kralı Üçüncü Hattuşili barış masasına oturdu.",
+     "kartlar": [
+      "C17",
+      "C30"
+     ]
+    }
+   ]
+  },
+  {
+   "tur": "harita",
+   "harita_turu": "konum",
+   "yil": -1258,
+   "kamera": {
+    "merkez": [
+     34.0,
+     35.0
+    ],
+    "genislik_km": 1300
+   },
+   "devletler": [
+    {
+     "ad": "Hitit",
+     "rakip": true
+    },
+    {
+     "ad": "Mısır",
+     "rakip": false
+    }
+   ],
+   "sehirler": [
+    {
+     "ad": "Hattuşa",
+     "vurgu": true,
+     "konum": [
+      34.61,
+      40.01
+     ]
+    },
+    {
+     "ad": "Thebes",
+     "vurgu": true,
+     "konum": [
+      32.65,
+      25.72
+     ]
+    }
+   ],
+   "isaretler": [
+    {
+     "ikon": "ferman",
+     "yer": "Hattuşa",
+     "etiket": "Barış Antlaşması"
+    }
+   ],
+   "anlatim": [
+    {
+     "metin": "Ramses'in hükümdarlığının 21. yılında, yani MÖ 1258'de onaylanan antlaşma tarihe geçti.",
+     "kartlar": [
+      "C4",
+      "C20"
+     ]
+    },
+    {
+     "metin": "Kadeş Antlaşması, Hitit İmparatorluğu 80 yıl sonra çökene kadar yürürlükte kaldı.",
+     "kartlar": [
+      "C4",
+      "C20"
+     ]
+    }
+   ]
+  },
+  {
+   "tur": "harita",
+   "harita_turu": "rota",
+   "yil": 1906,
+   "kamera": {
+    "merkez": [
+     34.61,
+     40.01
+    ],
+    "genislik_km": 800
+   },
+   "sehirler": [
+    {
+     "ad": "Boğazkale",
+     "vurgu": true,
+     "konum": [
+      34.61,
+      40.01
+     ]
+    }
+   ],
+   "isaretler": [
+    {
+     "ikon": "defter",
+     "yer": "Boğazkale",
+     "etiket": "10.000 Kil Tablet"
+    }
+   ],
+   "rotalar": [
+    {
+     "yol": [
+      "İstanbul",
+      "Boğazkale"
+     ],
+     "ikon": "kervan",
+     "etiket": "1906 Kazıları",
+     "tur": "rota"
+    }
+   ],
+   "anlatim": [
+    {
+     "metin": "1906 yılında Türkiye'deki Boğazkale kazılarında Hugo Winckler, bu metnin çivi yazılı kopyasını buldu.",
+     "kartlar": [
+      "C19",
+      "C24",
+      "C26"
+     ]
+    }
+   ]
+  },
+  {
+   "tur": "harita",
+   "harita_turu": "konum",
+   "yil": -1258,
+   "kamera": {
+    "merkez": [
+     35.0,
+     33.0
+    ],
+    "genislik_km": 1500
+   },
+   "devletler": [
+    {
+     "ad": "Mısır",
+     "rakip": false
+    },
+    {
+     "ad": "Hitit",
+     "rakip": true
+    }
+   ],
+   "isaretler": [
+    {
+     "ikon": "tac",
+     "yer": "Thebes",
+     "etiket": "Geri Adım"
+    }
+   ],
+   "anlatim": [
+    {
+     "metin": "Siz o gün firavunun yerinde olsaydınız savaşı sürdürür müydünüz, yoksa barışa imza mı atardınız?",
+     "kartlar": []
+    }
+   ]
+  }
+ ],
+ "_dikey": true
+}
