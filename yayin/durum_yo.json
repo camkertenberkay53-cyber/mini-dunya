@@ -662,6 +662,30 @@
   "video": "s-2026-12-17-avrupa-nin-en-guclu-5-ordusu.mp4",
   "video_id": "iD0HOqOOzOA"
  },
+ "s-2026-12-17-dunyanin-en-buyuk-donanmalari": {
+  "cesitlilik": {
+   "aci": "teknoloji",
+   "kanca": "gun",
+   "kapanis": "en"
+  },
+  "durum": "yuklendi",
+  "gercek_konu": "Dünyanın en büyük donanmaları",
+  "gizlilik": "private",
+  "guncelleme": "2026-12-16T22:47:59+00:00",
+  "gundem": null,
+  "kanca": "14 Kasım 1910 günü gemiden kalkan ilk uçak, denizlerin kaderini tamamen değiştirdi.",
+  "kimlik": "s-2026-12-17-dunyanin-en-buyuk-donanmalari",
+  "maliyet": {
+   "tl": 3.73,
+   "usd": 0.0746
+  },
+  "publishAt": "2026-12-17T18:30:00Z",
+  "sure_sn": 54.35,
+  "tarz": "dunya",
+  "url": "https://youtu.be/kJbrEAAyGqI",
+  "video": "s-2026-12-17-dunyanin-en-buyuk-donanmalari.mp4",
+  "video_id": "kJbrEAAyGqI"
+ },
  "s-2026-12-17-gundem": {
   "cesitlilik": {
    "aci": "kaybeden",
