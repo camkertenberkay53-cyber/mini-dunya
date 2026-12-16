@@ -15,3 +15,6 @@ def test_merak_kurallari():
     assert "İLK 30 SANİYE" in ilk and "GİRİŞ BÖLÜMÜ" in ilk
     orta = u.bolum_kurali({"no": "3", "kelime": 260, "sonraki": ["D: o"], "yazilan": "x"})
     assert "merak köprüsü" in orta and "TEKRAR YASAĞI" in orta
+def test_shorts_en_cok_3_resim():
+    from motor.anlatim import uretim as u
+    assert u.BICIM["shorts"]["ai_gorsel"] == 3

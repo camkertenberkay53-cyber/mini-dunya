@@ -402,7 +402,7 @@ def test_klip_kurguya_uyarlanip_yerlesir(tmp_path):
 
 def test_takvim_sablonu_haftada_7_shorts_2_uzun():
     t = kq.takvim_oku(KOK / "yayin_takvimi.yaml")
-    o = kq.haftalik_ozet(t)
+    o = kq.haftalik_ozet({**t, "gorevler": []})   # tek seferlik elle eklenen görevler şablona dahil değil
     assert o["plan"] == {"shorts": 14, "uzun": 2}   # Faz-91: günde 2 Shorts and o["uyarilar"] == []
     assert all(x == {"shorts": 7, "uzun": 2} for x in o["haftalar"].values())
     assert all(set(g) >= {"konu", "mod", "yayin_tarihi_saati", "diller", "durum"} for g in t["gorevler"])
