@@ -1,0 +1,437 @@
+{
+ "baslik": "Dünyanın En Dev Metroları! İstanbul Tünel'in İntikamı 🚇🇹🇷",
+ "aciklama": "Yerin metrelerce altındaki devasa metro ağlarını yarışta geride kalanların gözünden inceliyoruz! Dünyanın ilk metro öncülerinden olan İstanbul Tünel'den devasa Pekin ve Moskova hatlarına uzanan inanılmaz bir yeraltı yarışı.",
+ "sahneler": [
+  {
+   "tur": "dunya",
+   "etiket": "YERALTI | BÜYÜK YARIŞ",
+   "baslik": "KÜÇÜK TÜNEL DEVLERİ NASIL BAŞLATTI?",
+   "kamera": {
+    "merkez": [
+     28.97,
+     41.01
+    ],
+    "genislik_km": 2000
+   },
+   "ulkeler": [
+    {
+     "iso": "TR"
+    }
+   ],
+   "toplar": [
+    {
+     "iso": "TR",
+     "konum": [
+      32.5,
+      39.5
+     ],
+     "ifade": "kararli",
+     "sapka": "yok"
+    }
+   ],
+   "noktalar": [
+    {
+     "konum": [
+      28.97,
+      41.01
+     ],
+     "etiket": "İstanbul Tünel",
+     "deger": "1875",
+     "ikon": "ulasim",
+     "renk": "#E74C3C"
+    }
+   ],
+   "anlatim": [
+    {
+     "metin": "Bazen ilk başlayanlar en geride kalır, devasa sistemler ise küçücük bir tünelden doğar.",
+     "kartlar": [
+      "C28"
+     ]
+    },
+    {
+     "metin": "1875'te dünyanın ikinci metrosu bendim!",
+     "konusan": "TR",
+     "kartlar": [
+      "C28"
+     ]
+    }
+   ]
+  },
+  {
+   "tur": "harita",
+   "harita_turu": "rota",
+   "yil": 1875,
+   "kamera": {
+    "merkez": [
+     15.0,
+     48.0
+    ],
+    "genislik_km": 3500
+   },
+   "devletler": [
+    {
+     "ad": "Osmanlı",
+     "rakip": false,
+     "yayilma_merkezi": "İstanbul"
+    }
+   ],
+   "sehirler": [
+    {
+     "ad": "Londra",
+     "vurgu": true,
+     "konum": [
+      -0.12,
+      51.5
+     ]
+    },
+    {
+     "ad": "İstanbul",
+     "vurgu": true,
+     "konum": [
+      28.97,
+      41.01
+     ]
+    }
+   ],
+   "rotalar": [
+    {
+     "yol": [
+      "Londra",
+      "İstanbul"
+     ],
+     "ikon": "ordu",
+     "etiket": "Metro Çağı",
+     "tur": "rota"
+    }
+   ],
+   "anlatim": [
+    {
+     "metin": "Londra 1863'te ilk metroyla öncülük ettiğinde Osmanlı hemen arkasından Tünel ile yetişmişti.",
+     "kartlar": [
+      "C28"
+     ]
+    }
+   ]
+  },
+  {
+   "tur": "dunya",
+   "etiket": "ZİRVE DEĞİŞİMİ | PEKİN",
+   "kamera": {
+    "merkez": [
+     116.4,
+     39.9
+    ],
+    "genislik_km": 3500
+   },
+   "ulkeler": [
+    {
+     "iso": "CN"
+    }
+   ],
+   "toplar": [
+    {
+     "iso": "CN",
+     "konum": [
+      116.4,
+      39.9
+     ],
+     "ifade": "mutlu",
+     "sapka": "yok"
+    }
+   ],
+   "bilgi_karti": {
+    "ust": "DÜNYA LİDERİ",
+    "baslik": "PEKİN METROSU",
+    "alt": "Aralık 2023 rekoru",
+    "deger": "1. SIRA",
+    "ikon": "ulasim",
+    "cumle": 0
+   },
+   "anlatim": [
+    {
+     "metin": "1. Şanghay liderliği kaybetti ve Aralık 2023'te Pekin hat uzunluğu bakımından dünyanın en uzun metrosu oldu.",
+     "kartlar": [
+      "C6"
+     ]
+    },
+    {
+     "metin": "Artık zirve tamamen benim!",
+     "konusan": "CN",
+     "kartlar": [
+      "C6"
+     ]
+    }
+   ]
+  },
+  {
+   "tur": "dunya",
+   "etiket": "DEVASA BÜYÜME | ÇİN",
+   "kamera": {
+    "merkez": [
+     116.4,
+     39.9
+    ],
+    "genislik_km": 1200
+   },
+   "ulkeler": [
+    {
+     "iso": "CN"
+    }
+   ],
+   "oklar": [
+    {
+     "yol": [
+      [
+       116.1,
+       39.9
+      ],
+      [
+       116.7,
+       39.9
+      ]
+     ],
+     "ikon": "ulasim",
+     "renk": "#F1C40F"
+    }
+   ],
+   "rozetler": [
+    {
+     "ikon": "ulasim",
+     "deger": "53.4 km",
+     "konum": [
+      116.6,
+      39.95
+     ],
+     "renk": "#E67E22"
+    }
+   ],
+   "anlatim": [
+    {
+     "metin": "Oysa 2002 öncesinde Pekin'de sadece iki metro hattı vardı.",
+     "kartlar": [
+      "C7"
+     ]
+    },
+    {
+     "metin": "Bugün yalnız Hat 6 bile 53,4 kilometre uzunluğa ulaşıyor.",
+     "kartlar": [
+      "C13"
+     ]
+    }
+   ]
+  },
+  {
+   "tur": "dunya",
+   "etiket": "DERİNLİK VE HIZ | MOSKOVA",
+   "kamera": {
+    "merkez": [
+     37.61,
+     55.75
+    ],
+    "genislik_km": 2000
+   },
+   "ulkeler": [
+    {
+     "iso": "RU"
+    }
+   ],
+   "toplar": [
+    {
+     "iso": "RU",
+     "konum": [
+      42.0,
+      56.5
+     ],
+     "ifade": "kararli",
+     "sapka": "asker"
+    }
+   ],
+   "foto": [
+    {
+     "ara": "Moscow Metro station interior architecture",
+     "konum": [
+      37.61,
+      55.75
+     ],
+     "alt": "Moskova Metro İstasyonu",
+     "cumle": 0
+    }
+   ],
+   "anlatim": [
+    {
+     "metin": "2. Moskova Metrosu, kesintisiz 19,5 saat çalışır.",
+     "kartlar": [
+      "C18"
+     ]
+    }
+   ]
+  },
+  {
+   "tur": "dunya",
+   "etiket": "HIZ REKORU | MOSKOVA",
+   "kamera": {
+    "merkez": [
+     37.61,
+     55.75
+    ],
+    "genislik_km": 1400
+   },
+   "ulkeler": [
+    {
+     "iso": "RU"
+    }
+   ],
+   "rozetler": [
+    {
+     "ikon": "ulasim",
+     "deger": "90 sn",
+     "konum": [
+      37.8,
+      55.85
+     ],
+     "renk": "#2ECC71"
+    }
+   ],
+   "buyuk_yazi": {
+    "yazi": "90 SANİYE ARALIK",
+    "ust": "DÜNYA LİDERİ SIKLIK",
+    "cumle": 0
+   },
+   "anlatim": [
+    {
+     "metin": "Yoğun saatlerde tren aralığı 90 saniyeye inerek dünya lideri olur.",
+     "kartlar": [
+      "C18",
+      "C20",
+      "C24"
+     ]
+    },
+    {
+     "metin": "Kimse peronda beklemek istemez!",
+     "konusan": "RU",
+     "kartlar": [
+      "C20"
+     ]
+    }
+   ]
+  },
+  {
+   "tur": "dunya",
+   "etiket": "KARŞILAŞTIRMA | NEW YORK",
+   "kamera": {
+    "merkez": [
+     -74.0,
+     40.71
+    ],
+    "genislik_km": 3000
+   },
+   "ulkeler": [
+    {
+     "iso": "US"
+    }
+   ],
+   "toplar": [
+    {
+     "iso": "US",
+     "konum": [
+      -74.0,
+      40.71
+     ],
+     "ifade": "uzgun",
+     "sapka": "yok"
+    }
+   ],
+   "bilgi_karti": {
+    "ust": "HIZ KIYASI",
+    "baslik": "NEW YORK YAVAŞ KALDI",
+    "alt": "40 km/s ortalama hız",
+    "deger": "40 km/s",
+    "ikon": "ulasim",
+    "cumle": 0
+   },
+   "anlatim": [
+    {
+     "metin": "Moskova trenleri 47 km ortalama hıza çıkarken, New York metrosu 40 km'de kaldı.",
+     "kartlar": [
+      "C26",
+      "C27"
+     ]
+    }
+   ]
+  },
+  {
+   "tur": "harita",
+   "harita_turu": "buyume",
+   "yil": 2017,
+   "kamera": {
+    "merkez": [
+     20.0,
+     30.0
+    ],
+    "genislik_km": 6000
+   },
+   "buyume": {
+    "devlet": "Osmanlı",
+    "yillar": [
+     1875,
+     1950,
+     2017
+    ]
+   },
+   "sayac": {
+    "deger": "180 Metro",
+    "etiket": "Dünya Geneli",
+    "ikon": "ulasim"
+   },
+   "anlatim": [
+    {
+     "metin": "Aralık 2017 itibarıyla dünyada 56 ülkede yaklaşık 180 metro sistemi kuruldu.",
+     "kartlar": [
+      "C29"
+     ]
+    }
+   ]
+  },
+  {
+   "tur": "dunya",
+   "etiket": "KAPANIŞ | YERALTI GÜCÜ",
+   "kamera": {
+    "merkez": [
+     28.97,
+     41.01
+    ],
+    "genislik_km": 3000
+   },
+   "ulkeler": [
+    {
+     "iso": "TR"
+    }
+   ],
+   "toplar": [
+    {
+     "iso": "TR",
+     "konum": [
+      32.0,
+      39.0
+     ],
+     "ifade": "saskin",
+     "sapka": "yok"
+    }
+   ],
+   "buyuk_yazi": {
+    "yazi": "METROLAR OLMASAYDI?",
+    "ust": "ŞEHİRLER NASIL OLURDU?",
+    "cumle": 0
+   },
+   "anlatim": [
+    {
+     "metin": "İstanbul'un minik tüneliyle başlayan bu yeraltı yarışı hiç olmasaydı sence şehirler nasıl görünürdü?",
+     "kartlar": [
+      "C28"
+     ]
+    }
+   ]
+  }
+ ],
+ "_dikey": true
+}
