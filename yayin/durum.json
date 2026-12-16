@@ -540,6 +540,30 @@
   "video": "s-2026-12-17-enderun-mektebi.mp4",
   "video_id": "mbNrpjwTB2Q"
  },
+ "s-2026-12-17-kades-antlasmasi": {
+  "cesitlilik": {
+   "aci": "kaybeden",
+   "kanca": "soru",
+   "kapanis": "sen"
+  },
+  "durum": "yuklendi",
+  "gercek_konu": "Kadeş Antlaşması",
+  "gizlilik": "private",
+  "guncelleme": "2026-12-16T11:59:35+00:00",
+  "gundem": null,
+  "kanca": "Sizce tüm gücüyle sefere çıkan bir firavun, zafer iddia ettiği topraklardan neden apar topar geri çekilir?",
+  "kimlik": "s-2026-12-17-kades-antlasmasi",
+  "maliyet": {
+   "tl": 3.69,
+   "usd": 0.0737
+  },
+  "publishAt": "2026-12-17T17:30:00Z",
+  "sure_sn": 82.62,
+  "tarz": "harita",
+  "url": "https://youtu.be/TIzxAhBSk6Q",
+  "video": "s-2026-12-17-kades-antlasmasi.mp4",
+  "video_id": "TIzxAhBSk6Q"
+ },
  "s-2026-12-17-p2-akincilar": {
   "cesitlilik": {
    "aci": "hata",
