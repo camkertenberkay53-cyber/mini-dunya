@@ -690,6 +690,30 @@
   "video": "s-2026-12-17-gundem.mp4",
   "video_id": "ZDh9IPlHdcc"
  },
+ "s-2026-12-17-p2-turkiye-nin-en-dogusu-ile-en-batisi-arasinda-gun": {
+  "cesitlilik": {
+   "aci": "ekonomi",
+   "kanca": "karar",
+   "kapanis": "en"
+  },
+  "durum": "yuklendi",
+  "gercek_konu": "Türkiye'nin en doğusu ile en batısı arasında güneş kaç dakika farkla doğar",
+  "gizlilik": "private",
+  "guncelleme": "2026-12-16T22:33:12+00:00",
+  "gundem": null,
+  "kanca": "Dün o anda kalmıştık: Türkiye'nin doğusu ve batısı arasında tam 76 dakikalık fark var.",
+  "kimlik": "s-2026-12-17-p2-turkiye-nin-en-dogusu-ile-en-batisi-arasinda-gun",
+  "maliyet": {
+   "tl": 2.9,
+   "usd": 0.0581
+  },
+  "publishAt": "2026-12-17T15:30:00Z",
+  "sure_sn": 58.36,
+  "tarz": "dunya",
+  "url": "https://youtu.be/rySodKEBU4g",
+  "video": "s-2026-12-17-p2-turkiye-nin-en-dogusu-ile-en-batisi-arasinda-gun.mp4",
+  "video_id": "rySodKEBU4g"
+ },
  "s-2026-12-17-turkiye-ile-iran-savassa-ne-olurdu-askeri-guc-ka": {
   "cesitlilik": {
    "aci": "kaybeden",
