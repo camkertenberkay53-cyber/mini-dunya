@@ -1,0 +1,194 @@
+{
+ "baslik": "Enderun Mektebi: Sarayın 500 Yıllık Sırrı",
+ "aciklama": "Osmanlı Devleti'nin en kritik yöneticilerini ve sanatkârlarını yetiştiren Enderun Mektebi'nin yaklaşık 500 yıllık serüveni, devşirme sisteminin çözülüşü ve 1908'deki nihai kapanışı.",
+ "karakterler": [
+  {
+   "ad": "Enderunlu Zabıt",
+   "tarif": "A young 19th-century Ottoman officer, mid-20s, wearing an Asakir-i Mansure-i Muhammediyye military uniform, deep red fez, serious expression, trimmed beard"
+  }
+ ],
+ "sahneler": [
+  {
+   "tur": "kanca",
+   "vurgu_metni": "1826: TEK BİR KARAR",
+   "gorsel_istemi": "Dramatic cinematic close-up of a shattered traditional Ottoman quill and open ledger in Topkapi Palace, moody atmospheric light, dramatic shadows",
+   "anlatim": [
+    {
+     "metin": "1826'da tek bir kararla yüzlerce yıllık bir saray okulu ordu kışlasına çevrilebilir miydi?",
+     "kartlar": [
+      "C4"
+     ]
+    }
+   ]
+  },
+  {
+   "tur": "gorsel",
+   "etiket": "Enderun Odaları, 16. Yüzyıl",
+   "gorsel_istemi": "Young Ottoman palace pages diligently studying manuscripts and architectural drafts in a sunlit classical Ottoman hall, rich silk kaftans",
+   "hareket": true,
+   "hareket_istemi": "Sunlight streams through stained glass windows while students quietly read and take notes",
+   "anlatim": [
+    {
+     "metin": "Yaklaşık 500 yıllık mazisi bulunan Enderun Mektebi'nin en önemli misyonu, üst düzey yönetici yetiştirmekti.",
+     "kartlar": [
+      "C7"
+     ]
+    }
+   ]
+  },
+  {
+   "tur": "harita",
+   "harita_turu": "rota",
+   "yil": 1650,
+   "kamera": {
+    "merkez": [
+     26.0,
+     41.5
+    ],
+    "genislik_km": 1200
+   },
+   "devletler": [
+    {
+     "ad": "Osmanlı",
+     "rakip": false,
+     "yayilma_merkezi": "İstanbul"
+    }
+   ],
+   "rotalar": [
+    {
+     "yol": [
+      "Edirne",
+      "İstanbul"
+     ],
+     "ikon": "yuruyus",
+     "etiket": "Öğrenci Akışı",
+     "tur": "rota"
+    }
+   ],
+   "anlatim": [
+    {
+     "metin": "Miller'a göre üç Enderun kolejinde 1000 ile 2000, saraydaysa yaklaşık 300 talebe bulunuyordu.",
+     "kartlar": [
+      "C5"
+     ]
+    }
+   ]
+  },
+  {
+   "tur": "gorsel",
+   "etiket": "Çözülme Dönemi, 18. Yüzyıl",
+   "gorsel_istemi": "A thoughtful senior Ottoman scholar looking despondently at unmaintained rolls of parchment and faded palace registers",
+   "hareket": true,
+   "hareket_istemi": "The scholar gently runs his hand over a dusty wooden table in a dimly lit library",
+   "anlatim": [
+    {
+     "metin": "Ancak 18. yüzyıl sonlarında devşirme sisteminin bozulmasıyla kurum ağır bir darbe aldı.",
+     "kartlar": [
+      "C4"
+     ]
+    }
+   ]
+  },
+  {
+   "tur": "harita",
+   "harita_turu": "buyume",
+   "yil": 1826,
+   "kamera": {
+    "merkez": [
+     29.0,
+     40.5
+    ],
+    "genislik_km": 800
+   },
+   "buyume": {
+    "devlet": "Osmanlı",
+    "yillar": [
+     1700,
+     1800,
+     1826
+    ]
+   },
+   "isaretler": [
+    {
+     "ikon": "ordu",
+     "yer": "İstanbul",
+     "etiket": "Mansûre Ordusu"
+    }
+   ],
+   "bilgi_karti": {
+    "ust": "1826 DÖNÜMÜ",
+    "baslik": "SUBAY SEVKİYATI",
+    "alt": "Enderun talebeleri orduya katıldı",
+    "deger": "1826",
+    "ikon": "kilic",
+    "cumle": 0
+   },
+   "anlatim": [
+    {
+     "metin": "1826'da Yeniçeri Ocağı kaldırılınca, kurulan Mansûre ordusunun subayları Enderun'dan seçildi ve sistem sarsıldı.",
+     "kartlar": [
+      "C4"
+     ]
+    }
+   ]
+  },
+  {
+   "tur": "gorsel",
+   "etiket": "Enderunlu Zabıt, 1826",
+   "karakter": "Enderunlu Zabıt",
+   "gorsel_istemi": "Young Ottoman officer in new red fez and dark Western-style military uniform holding a sword, somber palace courtyard in background",
+   "hareket": true,
+   "hareket_istemi": "The young officer slowly grips his scabbard and looks towards the distant horizon",
+   "anlatim": [
+    {
+     "metin": "Enderun mensuplarına göre bu ani kararla beş asırlık devlet aklı alelacele cepheye sürülmüştü.",
+     "kartlar": [
+      "C4",
+      "C7"
+     ]
+    }
+   ]
+  },
+  {
+   "tur": "harita",
+   "harita_turu": "karsilastirma",
+   "yil": 1908,
+   "kamera": {
+    "merkez": [
+     28.98,
+     41.01
+    ],
+    "genislik_km": 400
+   },
+   "devletler": [
+    {
+     "ad": "Osmanlı",
+     "rakip": false,
+     "yayilma_merkezi": "İstanbul"
+    }
+   ],
+   "isaretler": [
+    {
+     "ikon": "bayrak",
+     "yer": "İstanbul",
+     "etiket": "1908 Kapanış"
+    }
+   ],
+   "anlatim": [
+    {
+     "metin": "Mektep çeşitli değişikliklere uğramakla beraber Osmanlı Devleti'nin son zamanlarına kadar (1908) varlığını sürdürdü.",
+     "kartlar": [
+      "C3"
+     ]
+    },
+    {
+     "metin": "Sizce 1826'daki bu karar devleti kurtaran bir reform muydu, yoksa idare hafızasını yok eden bir tasfiye mi?",
+     "kartlar": [
+      "C4"
+     ]
+    }
+   ]
+  }
+ ],
+ "_dikey": true
+}

@@ -1,0 +1,91 @@
+{
+ "konu": "Enderun Mektebi",
+ "format": "shorts",
+ "kimlik": "s-2026-12-17-enderun-mektebi",
+ "motor": "anlatim",
+ "notlar": [
+  "haritalar: ['rota', 'buyume', 'karsilastirma']",
+  "anlatım temposu 12.9 → 13.9 kr/sn (%8 hızlandırıldı)"
+ ],
+ "tarz": "karma",
+ "cesitlilik": {
+  "kanca": "gun",
+  "aci": "kaybeden",
+  "kapanis": "haklı"
+ },
+ "dil": "tr",
+ "kanca_benzerligi": {
+  "oran": 0.46,
+  "en_benzer": "Sizce bir hükümdar sadece 8 yılda koca bir imparatorluğun sınırlarını nasıl ikiye katlayabilir?"
+ },
+ "dogrulama": [
+  "çıkarıldı: 'Sarayda hizmet veren yaklaşık 2000 kişilik ehl-i hiref sanat' (C1 kartında saray sanatkârlarının başı ve korumadan sorumlu )",
+  "çıkarıldı: 'Enderun hazinesi ve kıymetli saray eşyalarının korunmasından' (C1 kartında hazine ve kıymetli eşyaların korunmasından sorum)",
+  "düzeltildi: 'Mektep türlü değişimlerle varlığını sürdürse de 19' → 'Mektep çeşitli değişikliklere uğramakla beraber Os' (C3 kartı okulun Osmanlı Devleti'nin son zamanlarına kadar (1)",
+  "1 sahne cümlesi kalmadığı için çıkarıldı"
+ ],
+ "tamamlanan_konumlar": 0,
+ "atilan_ogeler": [],
+ "kelime": 108,
+ "diyalog_cumle": 0,
+ "ses_modeli": "gemini-3.8-flash-tts",
+ "ses_motoru": [
+  "gemini"
+ ],
+ "resim": {
+  "planli": 4,
+  "uretilen": 4
+ },
+ "duzen": {
+  "gorsel": 0.48,
+  "harita": 0.52,
+  "infografik": 0.0
+ },
+ "ses_temposu": {
+  "once": 12.88,
+  "sonra": 13.89,
+  "hedef": 15.0
+ },
+ "_tempo_orani": 1.08,
+ "sure_sn": 60.12,
+ "klip": {
+  "adet": 2,
+  "ekran_sn": 17.4,
+  "oran": 0.26
+ },
+ "gorsel_atif": [],
+ "foto_sayisi": 0,
+ "yakin_sayisi": 0,
+ "sinir_kaynaklari": [
+  {
+   "devlet": "Osmanlı",
+   "kaynak": "Ottoman Empire",
+   "sinir_yili": 1650
+  },
+  {
+   "buyume": "Osmanlı",
+   "sinir_yillari": [
+    1700,
+    1800,
+    1815
+   ]
+  },
+  {
+   "devlet": "Osmanlı",
+   "kaynak": "Ottoman Empire",
+   "sinir_yili": 1900
+  }
+ ],
+ "kalite_hatalari": [],
+ "gecti": true,
+ "mp4": {
+  "yol": "/tmp/otonom_cikti/video/s-2026-12-17-enderun-mektebi.mp4",
+  "boyut": 37926744
+ },
+ "bolumler": null,
+ "sure_toplam_sn": 475.5,
+ "maliyet": {
+  "usd": 0.4294,
+  "tl": 21.47
+ }
+}
