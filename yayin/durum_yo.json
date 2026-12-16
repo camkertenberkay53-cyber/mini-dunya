@@ -638,6 +638,30 @@
   "video": "s-2026-12-16-turkiye-nin-en-dogusu-ile-en-batisi-arasinda-gun.mp4",
   "video_id": "1042GWooVrg"
  },
+ "s-2026-12-17-avrupa-nin-en-guclu-5-ordusu": {
+  "cesitlilik": {
+   "aci": "lider",
+   "kanca": "efsane",
+   "kapanis": "haklı"
+  },
+  "durum": "yuklendi",
+  "gercek_konu": "Avrupa'nın en güçlü 5 ordusu",
+  "gizlilik": "private",
+  "guncelleme": "2026-12-16T22:17:57+00:00",
+  "gundem": null,
+  "kanca": "Yaygın bir efsaneye göre Avrupa, tek vücut devasa bir ortak orduya sahiptir.",
+  "kimlik": "s-2026-12-17-avrupa-nin-en-guclu-5-ordusu",
+  "maliyet": {
+   "tl": 3.64,
+   "usd": 0.0728
+  },
+  "publishAt": "2026-12-17T13:30:00Z",
+  "sure_sn": 81.57,
+  "tarz": "dunya",
+  "url": "https://youtu.be/iD0HOqOOzOA",
+  "video": "s-2026-12-17-avrupa-nin-en-guclu-5-ordusu.mp4",
+  "video_id": "iD0HOqOOzOA"
+ },
  "s-2026-12-17-gundem": {
   "cesitlilik": {
    "aci": "kaybeden",
