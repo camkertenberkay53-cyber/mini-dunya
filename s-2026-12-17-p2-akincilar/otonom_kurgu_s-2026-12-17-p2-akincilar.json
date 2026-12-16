@@ -1,0 +1,115 @@
+{
+ "konu": "Akıncılar",
+ "format": "shorts",
+ "kimlik": "s-2026-12-17-p2-akincilar",
+ "motor": "anlatim",
+ "notlar": [
+  "haritalar: ['konum', 'rota', 'savas', 'rota', 'buyume']",
+  "anlatım temposu 13.8 → 14.9 kr/sn (%8 hızlandırıldı)"
+ ],
+ "tarz": "harita",
+ "parca": 2,
+ "cesitlilik": {
+  "kanca": "sayi",
+  "aci": "hata",
+  "kapanis": "olmasaydi"
+ },
+ "dil": "tr",
+ "arama": [
+  "Akıncı",
+  "Mihaloğulları",
+  "Deli (asker)"
+ ],
+ "kanca_benzerligi": {
+  "oran": 0.5,
+  "en_benzer": "Dün o anda kalmıştık: 20.000 kişilik bir ittifak, 30.000 askere boyun eğecek miydi?"
+ },
+ "dogrulama": [
+  "düzeltildi: 'Yüzlerce yıllık akıncı ocağının kaderi işte bu ahş' → 'Yüzlerce yıllık akıncı ocağının kaderi işte bu köp' (Köprünün ahşap olduğuna dair kartlarda bir bilgi yoktur.)",
+  "düzeltildi: 'Koca Sinan Paşa komutasındaki birlikler Eflak Sefe' → 'Koca Sinan Paşa komutasındaki Osmanlı ordusu Eflak' (Birliklerin 'güneye doğru' çekildiğine dair kartlarda yön bi)",
+  "düzeltildi: 'Nehrin kuzeyinde sıkışan akıncı süvarileri karşıya' → 'Tuna üzerinden çekilen akıncılar köprüyü geçerken ' (Akıncıların 'nehrin kuzeyinde sıkıştığı' kartlarda yer almam)",
+  "çıkarıldı: 'Bu tek stratejik hata, yüzyıllardır sınırları koruyan akıncı' (Yenilginin bir 'stratejik hata' olduğu veya akıncıların 'yüz)",
+  "1 sahne cümlesi kalmadığı için çıkarıldı"
+ ],
+ "tamamlanan_konumlar": 3,
+ "atilan_ogeler": [
+  "sahne 3 devletler: {\"ad\": \"Eflak\", \"rakip\": true} → 'Eflak' 1530 sınır verisinde yok"
+ ],
+ "kelime": 84,
+ "diyalog_cumle": 0,
+ "ses_modeli": "gemini-3.8-flash-tts",
+ "ses_motoru": [
+  "gemini"
+ ],
+ "resim": {
+  "planli": 0,
+  "uretilen": 0
+ },
+ "duzen": {
+  "gorsel": 0.0,
+  "harita": 1.0,
+  "infografik": 0.0
+ },
+ "ses_temposu": {
+  "once": 13.84,
+  "sonra": 14.92,
+  "hedef": 15.0
+ },
+ "_tempo_orani": 1.08,
+ "sure_sn": 45.26,
+ "klip": {
+  "adet": 0,
+  "ekran_sn": 0,
+  "oran": 0.0
+ },
+ "gorsel_atif": [],
+ "foto_sayisi": 0,
+ "yakin_sayisi": 0,
+ "sinir_kaynaklari": [
+  {
+   "devlet": "Osmanlı",
+   "kaynak": "Ottoman Empire",
+   "sinir_yili": 1600
+  },
+  {
+   "devlet": "Osmanlı",
+   "kaynak": "Ottoman Empire",
+   "sinir_yili": 1600
+  },
+  {
+   "devlet": "Osmanlı",
+   "kaynak": "Ottoman Empire",
+   "sinir_yili": 1600
+  },
+  {
+   "devlet": "Osmanlı",
+   "kaynak": "Ottoman Empire",
+   "sinir_yili": 1600
+  },
+  {
+   "devlet": "Osmanlı",
+   "kaynak": "Ottoman Empire",
+   "sinir_yili": 1600
+  },
+  {
+   "buyume": "Osmanlı",
+   "sinir_yillari": [
+    1400,
+    1500,
+    1600
+   ]
+  }
+ ],
+ "kalite_hatalari": [],
+ "gecti": true,
+ "mp4": {
+  "yol": "/tmp/otonom_cikti/video/s-2026-12-17-p2-akincilar.mp4",
+  "boyut": 34931375
+ },
+ "bolumler": null,
+ "sure_toplam_sn": 240.8,
+ "maliyet": {
+  "usd": 0.0525,
+  "tl": 2.62
+ }
+}
