@@ -1,0 +1,355 @@
+{
+ "baslik": "Dünyanın En Büyük Donanmaları! ⚓ O Gün Her Şey Değişti 🤯",
+ "aciklama": "Deniz savaşlarının kaderini değiştiren kritik teknolojik sıçramalar ve süper güçlerin devasa donanma yarışı! Çanakkale Boğazı'ndan Pasifik'e uzanan çekişmede en ölümcül koz hangisi?",
+ "sahneler": [
+  {
+   "tur": "dunya",
+   "etiket": "DÖNÜM NOKTASI | İLK UÇUŞ",
+   "baslik": "TEK BİR GÜN HER ŞEYİ DEĞİŞTİRDİ!",
+   "kamera": {
+    "merkez": [
+     -76.0,
+     37.0
+    ],
+    "genislik_km": 2000
+   },
+   "ulkeler": [
+    {
+     "iso": "US"
+    }
+   ],
+   "toplar": [
+    {
+     "iso": "US",
+     "konum": [
+      -82.0,
+      36.0
+     ],
+     "ifade": "kararli",
+     "sapka": "asker"
+    }
+   ],
+   "noktalar": [
+    {
+     "konum": [
+      -76.3,
+      36.95
+     ],
+     "etiket": "Norfolk 1910",
+     "deger": "İlk Uçuş",
+     "ikon": "ulasim"
+    }
+   ],
+   "anlatim": [
+    {
+     "metin": "14 Kasım 1910 günü gemiden kalkan ilk uçak, denizlerin kaderini tamamen değiştirdi.",
+     "kartlar": [
+      "C27"
+     ]
+    },
+    {
+     "metin": "Artık okyanusların yeni efendisi gökler oldu!",
+     "konusan": "US"
+    }
+   ]
+  },
+  {
+   "tur": "harita",
+   "harita_turu": "savas",
+   "yil": 1941,
+   "kamera": {
+    "merkez": [
+     -157.9,
+     21.3
+    ],
+    "genislik_km": 1200
+   },
+   "devletler": [
+    {
+     "ad": "Osmanlı",
+     "rakip": false,
+     "yayilma_merkezi": "Tokyo"
+    }
+   ],
+   "sehirler": [
+    {
+     "ad": "Pearl Harbor",
+     "vurgu": true,
+     "konum": [
+      -157.95,
+      21.35
+     ]
+    }
+   ],
+   "rotalar": [
+    {
+     "yol": [
+      "Tokyo",
+      "Pearl Harbor"
+     ],
+     "ikon": "ucak",
+     "etiket": "380 Uçak",
+     "tur": "ok"
+    }
+   ],
+   "savas": {
+    "yer": "Pearl Harbor",
+    "taraflar": [
+     "Osmanlı",
+     "Memlük"
+    ],
+    "kazanan": "Osmanlı",
+    "etiket": "Baskın 1941"
+   },
+   "anlatim": [
+    {
+     "metin": "1941'de yaklaşık 380 uçakla yapılan baskın, savaş dengesini kökten sarstı.",
+     "kartlar": [
+      "C15"
+     ]
+    }
+   ]
+  },
+  {
+   "tur": "dunya",
+   "etiket": "TEKNOLOJİ | 1. NÜKLEER GÜÇ",
+   "kamera": {
+    "merkez": [
+     -98.0,
+     38.0
+    ],
+    "genislik_km": 4500
+   },
+   "ulkeler": [
+    {
+     "iso": "US"
+    }
+   ],
+   "buyuk_yazi": {
+    "yazi": "1. NÜKLEER REAKTÖR",
+    "ust": "SINIRSIZ MENZİL",
+    "cumle": 0
+   },
+   "rozetler": [
+    {
+     "ikon": "gemi",
+     "deger": "11 Süper Gemi",
+     "konum": [
+      -88.0,
+      33.0
+     ],
+     "renk": "#0055ff"
+    }
+   ],
+   "anlatim": [
+    {
+     "metin": "İlk büyük fark nükleer güç oldu; Amerika tam 11 nükleer gemi yürütüyor.",
+     "kartlar": [
+      "C1",
+      "C5"
+     ]
+    }
+   ]
+  },
+  {
+   "tur": "dunya",
+   "etiket": "KARŞILAŞTIRMA | GÜVERTE ALANI",
+   "kamera": {
+    "merkez": [
+     -40.0,
+     30.0
+    ],
+    "genislik_km": 8500
+   },
+   "ulkeler": [
+    {
+     "iso": "US"
+    },
+    {
+     "iso": "GB"
+    },
+    {
+     "iso": "FR"
+    }
+   ],
+   "tasi": {
+    "iso": "GB",
+    "hedef": [
+     -68.0,
+     26.0
+    ]
+   },
+   "toplar": [
+    {
+     "iso": "US",
+     "konum": [
+      -85.0,
+      32.0
+     ],
+     "ifade": "mutlu",
+     "sapka": "asker"
+    }
+   ],
+   "bilgi_karti": {
+    "ust": "PİST ÜSTÜNLÜĞÜ",
+    "baslik": "DÜNYANIN İKİ KATI",
+    "alt": "Tüm rakiplerin toplamından fazla güverte",
+    "deger": "2X",
+    "ikon": "ucak",
+    "cumle": 0
+   },
+   "anlatim": [
+    {
+     "metin": "Amerikan uçak gemisi güverteleri, 2015'te dünyadaki tüm ülkelerin toplam pistinin iki katından fazlaydı.",
+     "kartlar": [
+      "C1"
+     ]
+    },
+    {
+     "metin": "Her birimiz seksen savaş uçağı taşıyoruz!",
+     "konusan": "US"
+    }
+   ]
+  },
+  {
+   "tur": "dunya",
+   "etiket": "TEKNOLOJİ | 2. SÜRAT FARKI",
+   "kamera": {
+    "merkez": [
+     -65.0,
+     28.0
+    ],
+    "genislik_km": 2800
+   },
+   "noktalar": [
+    {
+     "konum": [
+      -65.0,
+      28.0
+     ],
+     "etiket": "Gerald R. Ford",
+     "deger": "100.000 Ton",
+     "ikon": "rekor",
+     "renk": "#ffaa00"
+    }
+   ],
+   "belge": {
+    "baslik": "HIZ DOKTRİNİ",
+    "alt": "30+ knot (56 km/s) kaçış sürati",
+    "cumle": 0
+   },
+   "anlatim": [
+    {
+     "metin": "İkinci etken hız; nükleer denizaltılardan kaçmak için elli altı kilometre sürat gerekiyor.",
+     "kartlar": [
+      "C3",
+      "C25"
+     ]
+    }
+   ]
+  },
+  {
+   "tur": "dunya",
+   "etiket": "TEKNOLOJİ | 3. GİZLİ TEHDİT",
+   "kamera": {
+    "merkez": [
+     115.0,
+     30.0
+    ],
+    "genislik_km": 4000
+   },
+   "ulkeler": [
+    {
+     "iso": "CN"
+    }
+   ],
+   "toplar": [
+    {
+     "iso": "CN",
+     "konum": [
+      110.0,
+      34.0
+     ],
+     "ifade": "kararli",
+     "sapka": "asker"
+    }
+   ],
+   "sira": {
+    "no": 1,
+    "baslik": "Çin Filosu",
+    "alt": "Toplam Denizaltı",
+    "deger": "68",
+    "renk": "#ff3333"
+   },
+   "anlatim": [
+    {
+     "metin": "Üçüncü silah derinliklerde saklı; Çin tam altmış sekiz denizaltılık dev filoya ulaştı.",
+     "kartlar": [
+      "C10"
+     ]
+    },
+    {
+     "metin": "On iki nükleer denizaltımız nöbette!",
+     "konusan": "CN"
+    }
+   ]
+  },
+  {
+   "tur": "dunya",
+   "etiket": "KAPANIŞ | KARAR SENİN",
+   "kamera": {
+    "merkez": [
+     15.0,
+     30.0
+    ],
+    "genislik_km": 10000
+   },
+   "ulkeler": [
+    {
+     "iso": "US"
+    },
+    {
+     "iso": "CN"
+    },
+    {
+     "iso": "TR"
+    }
+   ],
+   "toplar": [
+    {
+     "iso": "TR",
+     "konum": [
+      35.0,
+      39.0
+     ],
+     "ifade": "kararli",
+     "sapka": "asker"
+    },
+    {
+     "iso": "US",
+     "konum": [
+      -80.0,
+      35.0
+     ],
+     "ifade": "saskin",
+     "sapka": "asker"
+    }
+   ],
+   "buyuk_yazi": {
+    "yazi": "HANGİSİ DAHA ETKİLİ?",
+    "ust": "UÇAK GEMİSİ Mİ, DENİZALTI MI?",
+    "cumle": 0
+   },
+   "anlatim": [
+    {
+     "metin": "1910'da başlayan bu teknoloji yarışında sence en belirleyici etken hangisi?",
+     "kartlar": [
+      "C10",
+      "C27"
+     ]
+    }
+   ]
+  }
+ ],
+ "_dikey": true
+}

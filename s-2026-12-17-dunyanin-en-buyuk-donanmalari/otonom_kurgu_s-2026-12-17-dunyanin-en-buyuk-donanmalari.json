@@ -1,0 +1,90 @@
+{
+ "konu": "Dünyanın en büyük donanmaları",
+ "format": "shorts",
+ "kimlik": "s-2026-12-17-dunyanin-en-buyuk-donanmalari",
+ "motor": "anlatim",
+ "notlar": [
+  "haritalar: ['rota']",
+  "anlatım temposu 12.6 → 13.6 kr/sn (%8 hızlandırıldı)"
+ ],
+ "tarz": "dunya",
+ "cesitlilik": {
+  "kanca": "gun",
+  "aci": "teknoloji",
+  "kapanis": "en"
+ },
+ "dil": "tr",
+ "arama": [
+  "Hizmetteki donanma gemisi sayılarına göre ülkelerin listesi",
+  "Amerika Birleşik Devletleri Donanması",
+  "Halk Kurtuluş Ordusu Deniz Kuvvetleri"
+ ],
+ "kanca_benzerligi": {
+  "oran": 0.52,
+  "en_benzer": "Haziran 1992'de tek bir zirve küresel gündemi ve kaynakları tamamen değiştirdi."
+ },
+ "dogrulama": [
+  "çıkarıldı: 'Bu havacılık teknolojisi çok geçmeden 1915'te Çanakkale Boğa' (C14'te geminin 1914'te denize indiği ve Çanakkale Cephesinde)",
+  "düzeltildi: 'Amerikan uçak gemisi güverteleri, dünyadaki tüm ül' → 'Amerikan uçak gemisi güverteleri, 2015'te dünyadak' (C1'e göre güverte alanı tüm diğer ülkelerin toplamının iki k)",
+  "1 sahne cümlesi kalmadığı için çıkarıldı"
+ ],
+ "tamamlanan_konumlar": 0,
+ "atilan_ogeler": [
+  "sahne 2 savas: {\"yer\": \"Pearl Harbor\", \"taraflar\": [\"Osmanlı\", \"Memlük\"], \" → 'Pearl Harbor' konumu bilinmiyor (konum: [boylam, enlem] verilmeli)"
+ ],
+ "kelime": 98,
+ "diyalog_cumle": 3,
+ "ses_modeli": "gemini-3.8-flash-tts",
+ "ses_motoru": [
+  "gemini"
+ ],
+ "gorunum": "gece",
+ "resim": {
+  "planli": 0,
+  "uretilen": 0
+ },
+ "duzen": {
+  "gorsel": 0.0,
+  "harita": 0.1,
+  "infografik": 0.9
+ },
+ "ses_temposu": {
+  "once": 12.57,
+  "sonra": 13.56,
+  "hedef": 15.0
+ },
+ "_tempo_orani": 1.08,
+ "sure_sn": 54.35,
+ "klip": {
+  "adet": 0,
+  "ekran_sn": 0,
+  "oran": 0.0
+ },
+ "gorsel_atif": [],
+ "foto_sayisi": 0,
+ "yakin_sayisi": 0,
+ "yazi_cakismasi": 0,
+ "uydu_doku": {
+  "ad": "nasa_21600",
+  "genislik": 16384
+ },
+ "sinir_kaynaklari": [
+  {
+   "devlet": "Osmanlı",
+   "kaynak": "Ottoman Sultanate",
+   "sinir_yili": 1920
+  }
+ ],
+ "kalite_hatalari": [],
+ "gecti": true,
+ "mp4": {
+  "yol": "/tmp/otonom_cikti/video/s-2026-12-17-dunyanin-en-buyuk-donanmalari.mp4",
+  "boyut": 40923320
+ },
+ "bolumler": null,
+ "sure_toplam_sn": 689.3,
+ "maliyet": {
+  "usd": 0.0746,
+  "tl": 3.73
+ }
+}
