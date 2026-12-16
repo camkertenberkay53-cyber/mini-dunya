@@ -1,0 +1,420 @@
+{
+ "baslik": "Avrupa Ordusu Bir Efsane mi? 🪖 Gerçek Güç Dengesi!",
+ "aciklama": "Avrupa'nın tek vücut dev bir ortak orduya sahip olduğu efsanesi doğru mu? Liderlerin bağımsız kararları, NATO savunma harcamaları ve Türkiye'nin ittifaktaki kilit rolünü inceliyoruz.",
+ "sahneler": [
+  {
+   "tur": "dunya",
+   "etiket": "AVRUPA | SAVUNMA EFSANESİ",
+   "baslik": "AVRUPA SÜPER ORDUSU GERÇEK Mİ?",
+   "kamera": {
+    "merkez": [
+     15.0,
+     50.0
+    ],
+    "genislik_km": 4500
+   },
+   "ulkeler": [
+    {
+     "iso": "FR"
+    },
+    {
+     "iso": "DE"
+    }
+   ],
+   "toplar": [
+    {
+     "iso": "FR",
+     "konum": [
+      2.35,
+      48.85
+     ],
+     "ifade": "kararli",
+     "sapka": "asker"
+    }
+   ],
+   "anlatim": [
+    {
+     "metin": "Yaygın bir efsaneye göre Avrupa, tek vücut devasa bir ortak orduya sahiptir."
+    },
+    {
+     "metin": "Oysa gerçek çok farklı ve tamamen liderlerin bağımsız siyasi kararlarıyla şekilleniyor.",
+     "kartlar": [
+      "C7"
+     ]
+    }
+   ]
+  },
+  {
+   "tur": "dunya",
+   "etiket": "GÜÇ DENGESİ | NATO HARCAMALARI",
+   "kamera": {
+    "merkez": [
+     20.0,
+     48.0
+    ],
+    "genislik_km": 5500
+   },
+   "ulkeler": [
+    {
+     "iso": "FR"
+    },
+    {
+     "iso": "DE"
+    },
+    {
+     "iso": "IT"
+    },
+    {
+     "iso": "TR"
+    }
+   ],
+   "rozetler": [
+    {
+     "ikon": "para",
+     "deger": "%70+",
+     "konum": [
+      10.0,
+      52.0
+     ],
+     "renk": "#1E88E5"
+    }
+   ],
+   "toplar": [
+    {
+     "iso": "TR",
+     "konum": [
+      32.85,
+      39.93
+     ],
+     "ifade": "mutlu",
+     "sapka": "asker"
+    }
+   ],
+   "anlatim": [
+    {
+     "metin": "Tüm NATO üyelerinin askerî harcamaları dünyadaki toplam savunma harcamalarının %70'inden fazladır.",
+     "kartlar": [
+      "C6"
+     ]
+    },
+    {
+     "metin": "Biz de bu devasa ittifakın en kritik gücüyüz!",
+     "konusan": "TR"
+    }
+   ]
+  },
+  {
+   "tur": "dunya",
+   "etiket": "1. LİDER KARARLARI | FRANSA",
+   "kamera": {
+    "merkez": [
+     2.35,
+     46.5
+    ],
+    "genislik_km": 2400
+   },
+   "ulkeler": [
+    {
+     "iso": "FR"
+    }
+   ],
+   "bilgi_karti": {
+    "ust": "FRANSA",
+    "baslik": "KOMUTADAN ÇEKİLME",
+    "alt": "Yabancı askerlerin ayrılması istendi",
+    "deger": "1966",
+    "ikon": "asker",
+    "cumle": 0
+   },
+   "toplar": [
+    {
+     "iso": "FR",
+     "konum": [
+      2.35,
+      48.85
+     ],
+     "ifade": "kararli",
+     "sapka": "asker"
+    }
+   ],
+   "anlatim": [
+    {
+     "metin": "1966'da Fransa liderliği tüm kuvvetlerini NATO'nun bütünleşik komutasından çekme kararı aldı.",
+     "kartlar": [
+      "C10"
+     ]
+    },
+    {
+     "metin": "Kendi bağımsız nükleer caydırıcılığımızı kendimiz kurarız!",
+     "konusan": "FR",
+     "kartlar": [
+      "C7"
+     ]
+    }
+   ]
+  },
+  {
+   "tur": "harita",
+   "harita_turu": "rota",
+   "yil": "1959",
+   "kamera": {
+    "merkez": [
+     8.0,
+     41.0
+    ],
+    "genislik_km": 2800
+   },
+   "devletler": [
+    {
+     "ad": "Fransa",
+     "rakip": false,
+     "yayilma_merkezi": "Paris"
+    }
+   ],
+   "sehirler": [
+    {
+     "ad": "Toulon",
+     "vurgu": true,
+     "konum": [
+      5.93,
+      43.12
+     ]
+    }
+   ],
+   "rotalar": [
+    {
+     "yol": [
+      "Toulon",
+      "Cezayir"
+     ],
+     "ikon": "gemi",
+     "etiket": "Akdeniz Filosu",
+     "tur": "rota"
+    }
+   ],
+   "anlatim": [
+    {
+     "metin": "Şubat 1959'da Fransa, Akdeniz'deki donanma filosunu NATO komutasından tek taraflı geri aldı.",
+     "kartlar": [
+      "C1"
+     ]
+    },
+    {
+     "metin": "Fransız liderler ulusal güvenliği ittifak kararlarına bırakmak istemedi.",
+     "kartlar": [
+      "C7"
+     ]
+    }
+   ]
+  },
+  {
+   "tur": "dunya",
+   "etiket": "2. HEDEF KUVVET | 60.000 ASKER",
+   "kamera": {
+    "merkez": [
+     12.0,
+     52.0
+    ],
+    "genislik_km": 2800
+   },
+   "ulkeler": [
+    {
+     "iso": "DE"
+    },
+    {
+     "iso": "BE"
+    }
+   ],
+   "buyuk_yazi": {
+    "yazi": "2. HEDEF 60.000",
+    "ust": "KATILIMCI ÜLKELER GÜCÜ",
+    "cumle": 0
+   },
+   "ordular": [
+    {
+     "iso": "DE",
+     "konum": [
+      10.0,
+      51.0
+     ],
+     "hedef": [
+      13.0,
+      52.0
+     ],
+     "sayi": 8
+    }
+   ],
+   "anlatim": [
+    {
+     "metin": "Avrupa girişimleri yalnızca katılımcı devletlerden 60.000 askerlik bir kara gücü oluşturmayı amaçladı.",
+     "kartlar": [
+      "C2"
+     ]
+    },
+    {
+     "metin": "Bu güç 2025'te hazır olsa da sevkiyatı liderlerin oy birliğine bağlıdır.",
+     "kartlar": [
+      "C3"
+     ]
+    }
+   ]
+  },
+  {
+   "tur": "harita",
+   "harita_turu": "karsilastirma",
+   "yil": "1991",
+   "kamera": {
+    "merkez": [
+     35.0,
+     55.0
+    ],
+    "genislik_km": 4000
+   },
+   "devletler": [
+    {
+     "ad": "Sovyetler Birliği",
+     "rakip": true,
+     "yayilma_merkezi": "Moskova",
+     "alan_goster": true
+    }
+   ],
+   "sehirler": [
+    {
+     "ad": "Moskova",
+     "vurgu": true,
+     "konum": [
+      37.61,
+      55.75
+     ]
+    }
+   ],
+   "isaretler": [
+    {
+     "ikon": "bayrak",
+     "yer": "Moskova",
+     "etiket": "Dağılma 1991"
+    }
+   ],
+   "anlatim": [
+    {
+     "metin": "1991'de Sovyetler Birliği dağılınca liderlerin askeri stratejileri ve ittifak planları kökten değişti.",
+     "kartlar": [
+      "C14"
+     ]
+    }
+   ]
+  },
+  {
+   "tur": "dunya",
+   "etiket": "SAVUNMA GÜCÜ | KÜÇÜK BİRLİKLER",
+   "kamera": {
+    "merkez": [
+     24.0,
+     55.0
+    ],
+    "genislik_km": 2600
+   },
+   "ulkeler": [
+    {
+     "iso": "LT"
+    }
+   ],
+   "noktalar": [
+    {
+     "konum": [
+      23.88,
+      54.9
+     ],
+     "etiket": "Litvanya",
+     "deger": "8 Uçak",
+     "ikon": "ulasim",
+     "renk": "#00C853"
+    }
+   ],
+   "oklar": [
+    {
+     "yol": [
+      [
+       2.35,
+       48.85
+      ],
+      [
+       23.88,
+       54.9
+      ]
+     ],
+     "ikon": "ucak",
+     "renk": "#FFD600"
+    }
+   ],
+   "anlatim": [
+    {
+     "metin": "Devasa ordular yerine, Litvanya'da 2014'te sekize çıkarılan çok uluslu jetler konuşlandırıldı.",
+     "kartlar": [
+      "C11"
+     ]
+    }
+   ]
+  },
+  {
+   "tur": "dunya",
+   "etiket": "KARAR ANI | GELECEK",
+   "kamera": {
+    "merkez": [
+     18.0,
+     48.0
+    ],
+    "genislik_km": 4500
+   },
+   "ulkeler": [
+    {
+     "iso": "FR"
+    },
+    {
+     "iso": "DE"
+    },
+    {
+     "iso": "TR"
+    }
+   ],
+   "toplar": [
+    {
+     "iso": "FR",
+     "konum": [
+      2.35,
+      48.85
+     ],
+     "ifade": "kararli",
+     "sapka": "asker"
+    },
+    {
+     "iso": "TR",
+     "konum": [
+      32.85,
+      39.93
+     ],
+     "ifade": "kararli",
+     "sapka": "asker"
+    }
+   ],
+   "buyuk_yazi": {
+    "yazi": "KİM HAKLIYDI?",
+    "ust": "ORTAK ORDU MU, MİLLÎ GÜÇ MÜ?",
+    "cumle": 1
+   },
+   "anlatim": [
+    {
+     "metin": "Görüldüğü gibi birleşik bir Avrupa süper ordusu efsanesi liderlerin bağımsızlık kararlarını aşamadı.",
+     "kartlar": [
+      "C3",
+      "C7"
+     ]
+    },
+    {
+     "metin": "Sence kendi ordusunu bağımsız tutmak isteyen liderler mi haklıydı?"
+    }
+   ]
+  }
+ ],
+ "_dikey": true
+}

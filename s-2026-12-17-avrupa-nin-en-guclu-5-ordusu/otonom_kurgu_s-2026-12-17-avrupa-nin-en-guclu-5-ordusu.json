@@ -1,0 +1,86 @@
+{
+ "konu": "Avrupa'nın en güçlü 5 ordusu",
+ "format": "shorts",
+ "kimlik": "s-2026-12-17-avrupa-nin-en-guclu-5-ordusu",
+ "motor": "anlatim",
+ "notlar": [
+  "haritalar: ['rota', 'karsilastirma']",
+  "anlatım temposu 13.6 → 14.7 kr/sn (%8 hızlandırıldı)"
+ ],
+ "tarz": "dunya",
+ "cesitlilik": {
+  "kanca": "efsane",
+  "aci": "lider",
+  "kapanis": "haklı"
+ },
+ "dil": "tr",
+ "arama": [
+  "Askerî güce göre ülkeler listesi",
+  "Avrupa Birliği Silahlı Kuvvetleri",
+  "NATO"
+ ],
+ "kanca_benzerligi": {
+  "oran": 0.4,
+  "en_benzer": "Bir tüccarın kervanını seher vaktinde çıkarma kararı, devasa bir zaman farkını başlatır."
+ },
+ "dogrulama": [],
+ "tamamlanan_konumlar": 1,
+ "atilan_ogeler": [
+  "sahne 6 devletler: {\"ad\": \"Sovyetler Birliği\", \"rakip\": true, \"yayilma_merkezi\" → 'Sovyetler Birliği' 1914 sınır verisinde yok"
+ ],
+ "kelime": 146,
+ "diyalog_cumle": 2,
+ "ses_modeli": "gemini-3.8-flash-tts",
+ "ses_motoru": [
+  "gemini"
+ ],
+ "gorunum": "gece",
+ "resim": {
+  "planli": 0,
+  "uretilen": 0
+ },
+ "duzen": {
+  "gorsel": 0.0,
+  "harita": 0.22,
+  "infografik": 0.78
+ },
+ "ses_temposu": {
+  "once": 13.63,
+  "sonra": 14.69,
+  "hedef": 15.0
+ },
+ "_tempo_orani": 1.08,
+ "sure_sn": 81.57,
+ "klip": {
+  "adet": 0,
+  "ekran_sn": 0,
+  "oran": 0.0
+ },
+ "gorsel_atif": [],
+ "foto_sayisi": 0,
+ "yakin_sayisi": 0,
+ "yazi_cakismasi": 0,
+ "uydu_doku": {
+  "ad": "nasa_21600",
+  "genislik": 16384
+ },
+ "sinir_kaynaklari": [
+  {
+   "devlet": "Fransa",
+   "kaynak": "France",
+   "sinir_yili": 1945
+  }
+ ],
+ "kalite_hatalari": [],
+ "gecti": true,
+ "mp4": {
+  "yol": "/tmp/otonom_cikti/video/s-2026-12-17-avrupa-nin-en-guclu-5-ordusu.mp4",
+  "boyut": 72739914
+ },
+ "bolumler": null,
+ "sure_toplam_sn": 800.5,
+ "maliyet": {
+  "usd": 0.0728,
+  "tl": 3.64
+ }
+}
