@@ -1,0 +1,320 @@
+{
+ "baslik": "Rodos 1522: Akdeniz Ticaretinin Kaderini Değiştiren Karar (2. Bölüm)",
+ "aciklama": "Kanuni Sultan Süleyman 1522 yılında Doğu Akdeniz ticaret yollarının güvenliğini sağlamak için Rodos Kuşatması'nı başlattı. Altı aylık çetin mücadelenin ardından Hospitalier Şövalyeleri adayı teslim etti.",
+ "karakterler": [
+  {
+   "ad": "Kanuni Sultan Süleyman",
+   "tarif": "Ottoman Sultan in his late twenties, serious bearded face, wearing an ornate white turban with a ruby jewel and luxurious kaftan"
+  }
+ ],
+ "sahneler": [
+  {
+   "tur": "harita",
+   "harita_turu": "konum",
+   "yil": 1522,
+   "kure_acilis": true,
+   "kanca_yazi": "TEK BİR KARAR: RODOS",
+   "kamera": {
+    "merkez": [
+     28.22,
+     36.44
+    ],
+    "genislik_km": 1400
+   },
+   "devletler": [
+    {
+     "ad": "Osmanlı",
+     "rakip": false,
+     "yayilma_merkezi": "İstanbul"
+    }
+   ],
+   "sehirler": [
+    {
+     "ad": "Rodos",
+     "vurgu": true,
+     "konum": [
+      28.22,
+      36.44
+     ]
+    }
+   ],
+   "isaretler": [
+    {
+     "ikon": "tac",
+     "yer": "Rodos",
+     "etiket": "Süleyman'ın Kararı"
+    }
+   ],
+   "anlatim": [
+    {
+     "metin": "Dün o anda kalmıştık: Kanuni Sultan Süleyman, Doğu Akdeniz ticaretini güvenceye almak için Rodos'u hedef seçti.",
+     "kartlar": [
+      "C1",
+      "C22"
+     ]
+    }
+   ]
+  },
+  {
+   "tur": "harita",
+   "harita_turu": "rota",
+   "yil": 1522,
+   "kamera": {
+    "merkez": [
+     28.5,
+     38.5
+    ],
+    "genislik_km": 900
+   },
+   "devletler": [
+    {
+     "ad": "Osmanlı",
+     "rakip": false,
+     "yayilma_merkezi": "İstanbul"
+    }
+   ],
+   "sehirler": [
+    {
+     "ad": "İstanbul",
+     "vurgu": true,
+     "konum": [
+      28.97,
+      41.0
+     ]
+    },
+    {
+     "ad": "Rodos",
+     "vurgu": true,
+     "konum": [
+      28.22,
+      36.44
+     ]
+    }
+   ],
+   "rotalar": [
+    {
+     "yol": [
+      "İstanbul",
+      "Rodos"
+     ],
+     "ikon": "gemi",
+     "etiket": "Mustafa Paşa Filosu",
+     "tur": "ok"
+    }
+   ],
+   "baslik": {
+    "no": "2",
+    "metin": "Sefer Başlıyor"
+   },
+   "anlatim": [
+    {
+     "metin": "Haziran 1522'de Mustafa Paşa komutasındaki Osmanlı donanması İstanbul'dan hareket ederek adaya ulaştı.",
+     "kartlar": [
+      "C9",
+      "C23",
+      "C29"
+     ]
+    }
+   ]
+  },
+  {
+   "tur": "harita",
+   "harita_turu": "savas",
+   "yil": 1522,
+   "kamera": {
+    "merkez": [
+     28.1,
+     36.3
+    ],
+    "genislik_km": 400
+   },
+   "devletler": [
+    {
+     "ad": "Osmanlı",
+     "rakip": false,
+     "yayilma_merkezi": "İstanbul"
+    }
+   ],
+   "sehirler": [
+    {
+     "ad": "Rodos",
+     "vurgu": true,
+     "konum": [
+      28.22,
+      36.44
+     ]
+    }
+   ],
+   "savas": {
+    "yer": "Villanova",
+    "taraflar": [
+     "Osmanlı",
+     "Hospitalier"
+    ],
+    "kazanan": "Osmanlı",
+    "etiket": "İlk Çıkarma"
+   },
+   "anlatim": [
+    {
+     "metin": "24 Haziran'da Villanova açıklarına demir atan donanma, kıyıya 10.000 askerlik bir çıkarma yaptı.",
+     "kartlar": [
+      "C24"
+     ]
+    }
+   ]
+  },
+  {
+   "tur": "harita",
+   "harita_turu": "kusatma",
+   "yil": 1522,
+   "egim": true,
+   "kamera": {
+    "merkez": [
+     28.22,
+     36.44
+    ],
+    "genislik_km": 300
+   },
+   "sehirler": [
+    {
+     "ad": "Rodos",
+     "vurgu": true,
+     "konum": [
+      28.22,
+      36.44
+     ]
+    }
+   ],
+   "kusatma": {
+    "yer": "Rodos",
+    "kusatan": "Osmanlı",
+    "sonuc": "dustu",
+    "etiket": "Kuşatma 1522"
+   },
+   "isaretler": [
+    {
+     "ikon": "top",
+     "yer": "Rodos",
+     "etiket": "58 Kuşatma Topu"
+    }
+   ],
+   "anlatim": [
+    {
+     "metin": "Ağır savunma hatlarına karşı Osmanlı ordusu 58 kuşatma ve 12 havan topu mevzilendirdi.",
+     "kartlar": [
+      "C3"
+     ]
+    },
+    {
+     "metin": "Ağustos ayında Mısır'dan gelen takviye barut ve 3.000 askerle kuşatmanın şiddeti iyice arttı.",
+     "kartlar": [
+      "C26"
+     ]
+    }
+   ]
+  },
+  {
+   "tur": "harita",
+   "harita_turu": "konum",
+   "yil": 1522,
+   "kamera": {
+    "merkez": [
+     28.22,
+     36.44
+    ],
+    "genislik_km": 350
+   },
+   "devletler": [
+    {
+     "ad": "Osmanlı",
+     "rakip": false,
+     "yayilma_merkezi": "İstanbul"
+    }
+   ],
+   "sehirler": [
+    {
+     "ad": "Rodos",
+     "vurgu": true,
+     "konum": [
+      28.22,
+      36.44
+     ]
+    }
+   ],
+   "isaretler": [
+    {
+     "ikon": "bayrak",
+     "yer": "Rodos",
+     "etiket": "20 Aralık Teslim"
+    }
+   ],
+   "anlatim": [
+    {
+     "metin": "Altı aylık direnişin ardından şövalyeler 20 Aralık 1522'de teslim anlaşmasını imzalamak zorunda kaldı.",
+     "kartlar": [
+      "C13",
+      "C21",
+      "C30"
+     ]
+    },
+    {
+     "metin": "Şartlara göre kaleyi 4.000 yeniçeri devralırken, şövalyeler gemilerle Girit'e doğru adayı terk etti.",
+     "kartlar": [
+      "C4",
+      "C7"
+     ]
+    }
+   ]
+  },
+  {
+   "tur": "harita",
+   "harita_turu": "buyume",
+   "yil": 1522,
+   "kamera": {
+    "merkez": [
+     28.0,
+     36.0
+    ],
+    "genislik_km": 2000
+   },
+   "buyume": {
+    "devlet": "Osmanlı",
+    "yillar": [
+     1521,
+     1522
+    ]
+   },
+   "devletler": [
+    {
+     "ad": "Osmanlı",
+     "rakip": false,
+     "yayilma_merkezi": "İstanbul"
+    }
+   ],
+   "sehirler": [
+    {
+     "ad": "Rodos",
+     "vurgu": true,
+     "konum": [
+      28.22,
+      36.44
+     ]
+    }
+   ],
+   "anlatim": [
+    {
+     "metin": "Böylece Kanuni, Doğu Akdeniz ticaret yollarının mutlak kontrolünü tek bir stratejik kararla sağladı.",
+     "kartlar": [
+      "C1",
+      "C14"
+     ]
+    },
+    {
+     "metin": "Sizce Kanuni bu seferi yapmasaydı, Doğu Akdeniz'in ticaret haritası bugün nasıl şekillenirdi?",
+     "kartlar": []
+    }
+   ]
+  }
+ ],
+ "_dikey": true
+}
