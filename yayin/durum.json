@@ -516,6 +516,30 @@
   "video": "s-2026-12-16-pelekanon-muharebesi.mp4",
   "video_id": "EZFA8Rt1tC0"
  },
+ "s-2026-12-17-truva": {
+  "cesitlilik": {
+   "aci": "cografya",
+   "kanca": "harita",
+   "kapanis": "haklı"
+  },
+  "durum": "yuklendi",
+  "gercek_konu": "Truva",
+  "gizlilik": "private",
+  "guncelleme": "2026-12-16T04:05:53+00:00",
+  "gundem": null,
+  "kanca": "Çanakkale Boğazı'nın girişindeki bu küçük tepe, neden binlerce yıl boyunca orduların hedefi oldu?",
+  "kimlik": "s-2026-12-17-truva",
+  "maliyet": {
+   "tl": 2.25,
+   "usd": 0.045
+  },
+  "publishAt": "2026-12-17T09:00:00Z",
+  "sure_sn": 65.76,
+  "tarz": "harita",
+  "url": "https://youtu.be/89kpne9tDSw",
+  "video": "s-2026-12-17-truva.mp4",
+  "video_id": "89kpne9tDSw"
+ },
  "u-2026-12-08-malazgirt-meydan-muharebesi": {
   "cesitlilik": {
    "aci": "kaybeden",
