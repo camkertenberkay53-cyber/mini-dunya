@@ -33,4 +33,13 @@ otomatik:
   uzun_tarz: harita
   ileri_gun: 2
   gorsel_motoru: anlatim
-gorevler: []
+gorevler:
+  # Rodos Kuşatması 1. bölüm 11 Aralık'ta çıktı; 2. bölüm bakiye kesintisinde kaçtı → tek seferlik ek slot
+  - kimlik: s-2026-12-17-p2-rodos-kusatmasi-1522
+    konu: "@parca:2:Rodos Kuşatması (1522)"
+    mod: shorts
+    diller: [tr]
+    durum: bekliyor
+    tarz: harita
+    gorsel_motoru: anlatim
+    yayin_tarihi_saati: "2026-12-17T15:00:00+03:00"
