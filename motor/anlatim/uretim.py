@@ -31,7 +31,9 @@ import soundfile as sf
 KOK = Path(__file__).resolve().parents[2]
 # Faz-127: Shorts 45-75 sn — rakip analizi (Haritalogy: 1,5 ayda 22 bin abone; Shorts'ları 56-102 sn): uzunluk
 # değil, sıkı yapı (numaralı sebepler + sürekli hareket) izlenme tutuyor. Faz-126'daki 32-48 sn geri alındı.
-BICIM = {"shorts": {"w": 1080, "h": 1920, "hedef_sn": (45, 75), "kelime": (100, 160), "sahne": (8, 14), "ai_gorsel": 10},
+# Faz-132 (masraf): Shorts'ta en çok 3 AI resmi (önceden 10). Resimli Tarih Sahnesi Shorts'ları 21-24 TL'ye çıkıyordu
+# (resim başına ~2 TL); harita/fotoğraf/uydu katmanları (ücretsiz) görsel çeşitliliği zaten sağlıyor.
+BICIM = {"shorts": {"w": 1080, "h": 1920, "hedef_sn": (45, 75), "kelime": (100, 160), "sahne": (8, 14), "ai_gorsel": 3},
          # Faz-130 (kullanıcı kararı): uzun video 10-12 dk (önceden 14-21 dk). İzleyici ~2 dk'da çıkıyordu; 22 dk'lık
          # videoda bu %10 izlenme oranı demek (algoritma cezası) ve maliyet 2,3 kat. 8 dk üstü → ara reklam hakkı korunur.
          "uzun": {"w": 1920, "h": 1080, "hedef_sn": (600, 740), "kelime": (1350, 1600), "sahne": (40, 70), "ai_gorsel": 32}}
