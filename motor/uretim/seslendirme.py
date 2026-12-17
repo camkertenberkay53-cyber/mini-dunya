@@ -253,10 +253,16 @@ def _gemini_istek(metin: str, ses: str, uslup: str, wav: Path) -> str:
                                  {"model": model, "input": [{"type": "user_input", "content": [icerik]}],
                                   "response_format": {"type": "audio"},
                                   "generation_config": {"speech_config": [{"voice": ses}]}}))
+        # Faz-133: üslup talimatı metnin içinde gönderilince model talimatı da sesli okuyabiliyordu ("…bu üslupla
+        # seslendir…" — Kapıkulu Süvarileri Shorts'u). Talimat artık sistem talimatında; okunacak metin yalnız metin.
         govdeler.append(("g", f"{GEMINI_TABAN}/models/{model}:generateContent",
-                         {"contents": [{"parts": [{"text": _tts_istemi(uslup, metin)}]}],
+                         {"systemInstruction": {"parts": [{"text": _tts_istemi(uslup, "(kullanıcının metni)")}]},
+                          "contents": [{"parts": [{"text": metin}]}],
                           "generationConfig": {"responseModalities": ["AUDIO"], "speechConfig": {
                               "voiceConfig": {"prebuiltVoiceConfig": {"voiceName": ses}}}}}))
+        # sistem talimatını kabul etmeyen model için: üslupsuz düz metin (talimat yine metne KONMAZ)
+        govdeler.append(("g", govdeler[-1][1], {k_: v_ for k_, v_ in govdeler[-1][2].items()
+                                                if k_ != "systemInstruction"}))
         for tur, url, govde in govdeler:
             try:
                 y = json.loads(_http(url, govde, {"x-goog-api-key": k}, zaman_asimi=180))
