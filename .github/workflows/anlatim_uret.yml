@@ -71,6 +71,13 @@ env:
   GUC_NEHRI: ${{ vars.GUC_NEHRI || '1' }}
   OLCEK_TELESKOP: ${{ vars.OLCEK_TELESKOP || '1' }}
   FIZIK_SIM: ${{ vars.FIZIK_SIM || '1' }}
+  GORUNMEZ_DUNYA: ${{ vars.GORUNMEZ_DUNYA || '0' }}
+  ALTERNATIF_GELECEK: ${{ vars.ALTERNATIF_GELECEK || '0' }}
+  CANLI_AKIS: ${{ vars.CANLI_AKIS || '0' }}
+  COK_OLCEK_PANEL: ${{ vars.COK_OLCEK_PANEL || '0' }}
+  ZAMAN_KATMANLARI: ${{ vars.ZAMAN_KATMANLARI || '0' }}
+  STRATEJI_LAB: ${{ vars.STRATEJI_LAB || '0' }}
+  KAYIP_SEHIR: ${{ vars.KAYIP_SEHIR || '0' }}
   MASA_DEKOR_DIR: /tmp/motor_onbellek/masa
   MOTOR_TTS: ${{ vars.MOTOR_TTS || 'gemini' }}
   # Faz-119 (kullanıcı kararı): uzun videodan tasarrufun yarısı kaliteye — senaryo/onarım/doğrulama Pro modelle,

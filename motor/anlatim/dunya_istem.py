@@ -114,7 +114,7 @@ def harita_ek() -> str:
     except Exception:   # noqa: BLE001
         return ""
 
-VERI_TURLERI = ("nokta", "olcek", "yazi", "teleskop", "fizik")   # Faz-136, Faz-144 teleskop, Faz-145 fizik
+VERI_TURLERI = ("nokta", "olcek", "yazi", "teleskop", "fizik", "gorunmez", "alternatif", "akis", "panel")   # Faz-148
 DUNYA_TURLERI = ("dunya", "harita", "arsiv", "kure") + VERI_TURLERI   # Faz-137 arşiv, Faz-140 küre
 
 TELESKOP_ISTEM = """- "tur": "teleskop" — ÖLÇEK TELESKOBU (Faz-144; çok farklı büyüklükleri — insan→dağ→gezegen→yıldız, hücre→insan,
@@ -220,6 +220,9 @@ def istem(konu: str, ara: dict, bicim: str, ek: str = "", bolum: dict | None = N
         harita_bolumu += "\n" + TELESKOP_ISTEM
     if fizik_acik():
         harita_bolumu += "\n" + FIZIK_ISTEM
+    from motor.anlatim import gz_ortak as _gz
+    if _gz.istem("dunya"):
+        harita_bolumu += "\n" + _gz.istem("dunya")
     import zlib
     if harita_bolumu and zlib.crc32(konu.encode()) % 3 == 0:   # Faz-104: tarih dışı konularda da ara sıra çizimli harita
         harita_bolumu += ("\nBU VİDEODA (konu tarih olmasa da) en az 1 çizimli 'harita' sahnesi kullan: 'rota' (nehir, "

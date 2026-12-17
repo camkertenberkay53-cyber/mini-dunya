@@ -1,0 +1,219 @@
+"""Faz-148: Görsel Zekâ 2 sahneleri için ortak parçalar (zemin, başlık, çip, kart, harita tabanı, anahtarlar)."""
+from __future__ import annotations
+
+import math
+import os
+from functools import lru_cache
+
+import cairo
+import numpy as np
+
+from motor.anlatim import cizim as z
+
+ANAHTARLAR = {   # tur → anahtar (varsayılan kapalı; örnekler onaylanınca açılır)
+    "gorunmez": "GORUNMEZ_DUNYA", "alternatif": "ALTERNATIF_GELECEK", "akis": "CANLI_AKIS",
+    "panel": "COK_OLCEK_PANEL", "zaman_katman": "ZAMAN_KATMANLARI", "strateji": "STRATEJI_LAB",
+    "kayip_sehir": "KAYIP_SEHIR",
+}
+
+
+def acik(tur: str) -> bool:
+    return os.environ.get(ANAHTARLAR[tur], "0") == "1"
+
+
+def zemin(ctx, w, h, ust=(0.04, 0.06, 0.10), alt=(0.0, 0.01, 0.03)):
+    u_, a_ = z.zemin_renkleri(ust, alt, 0.02)
+    g = cairo.LinearGradient(0, 0, 0, h)
+    g.add_color_stop_rgb(0, *u_)
+    g.add_color_stop_rgb(1, *a_)
+    ctx.set_source(g)
+    ctx.paint()
+
+
+def baslik(ctx, sahne, t, metin, y_oran=None):
+    if not metin:
+        return
+    u = sahne.u
+    ys = z.yazi(z.buyuk(str(metin)), int(48 * u), "kalin", (1, 1, 1), en_genis=int(sahne.w * 0.9), golge=int(3 * u))
+    y = sahne.h * (y_oran or (0.075 if sahne.dikey else 0.07))
+    z.yuzey_ciz(ctx, ys, sahne.w / 2, y, z.cikis(z.aralik(t, 0.05, 0.4)))
+
+
+def cip(ctx, x, y, metin, renk, u, boy=16, a=1.0):
+    ys = z.yazi(metin, int(boy * u), "kalin", (0.05, 0.05, 0.08))
+    cw, ch = ys.get_width() + 20 * u, ys.get_height() + 10 * u
+    r = ch / 2
+    ctx.new_sub_path()
+    ctx.arc(x + cw - r, y + r, r, -math.pi / 2, math.pi / 2)
+    ctx.arc(x + r, y + r, r, math.pi / 2, 3 * math.pi / 2)
+    ctx.close_path()
+    ctx.set_source_rgba(*renk, 0.95 * a)
+    ctx.fill()
+    z.yuzey_ciz(ctx, ys, x + cw / 2, y + ch / 2, a)
+    return cw
+
+
+def cipler(ctx, sahne, liste, y=None):
+    """[(metin, renk)] — ortalanmış çip satırı."""
+    u = sahne.u
+    gen = [z.yazi(m, int(16 * u), "kalin", (0, 0, 0)).get_width() + 30 * u for m, _ in liste]
+    x = sahne.w / 2 - sum(gen) / 2
+    y = y if y is not None else sahne.h * (0.115 if sahne.dikey else 0.11)
+    for (m, r), g_ in zip(liste, gen):
+        cip(ctx, x, y, m, r, u)
+        x += g_
+
+
+MODEL = (1.0, 0.74, 0.30)
+BELGE = (0.40, 0.85, 0.55)
+VARSAYIM = (1.0, 0.55, 0.45)
+TEMSILI = (0.70, 0.70, 0.80)
+VERI = (0.55, 0.80, 1.0)
+
+
+def satirlar(ctx, sahne, satir, y, boy=16, renk=(0.78, 0.82, 0.9), a=0.9):
+    u = sahne.u
+    for s in satir:
+        ys = z.yazi(s, int(boy * u), "duz", renk, en_genis=int(sahne.w * 0.9))
+        z.yuzey_ciz(ctx, ys, sahne.w / 2, y + ys.get_height() / 2, a)
+        y += ys.get_height() + 5 * u
+    return y
+
+
+def yuzey(bgr: np.ndarray, alfa: np.ndarray | None = None) -> cairo.ImageSurface:
+    h, w = bgr.shape[:2]
+    a = np.full((h, w), 255, np.uint8) if alfa is None else alfa
+    b = bgr.astype(np.uint16) * a[..., None] // 255   # önçarpımlı alfa
+    buf = np.dstack([b.astype(np.uint8), a]).tobytes()
+    return cairo.ImageSurface.create_for_data(bytearray(buf), cairo.FORMAT_ARGB32, w, h, w * 4)
+
+
+@lru_cache(maxsize=8)
+def kara_kirp(lon0, lat0, lon1, lat1, w, h) -> np.ndarray:
+    """Eşdikdörtgen kara oranı (0..1), istenen kutuya kırpılıp boyutlandırılmış (Natural Earth 10m)."""
+    import cv2
+    from motor.anlatim import kure_sahnesi as ks
+    k = ks.kara_orani()
+    TH, TW = k.shape
+    x0, x1 = int((lon0 + 180) / 360 * TW), int(math.ceil((lon1 + 180) / 360 * TW))
+    y0, y1 = int((90 - lat1) / 180 * TH), int(math.ceil((90 - lat0) / 180 * TH))
+    parca = k[max(0, y0):min(TH, y1), max(0, x0):min(TW, x1)].astype(np.float32)
+    return cv2.resize(parca, (w, h), interpolation=cv2.INTER_LINEAR)
+
+
+class Harita:
+    """Basit eşdikdörtgen projeksiyon: (lon, lat) → kutu içi piksel."""
+
+    def __init__(self, bolge, kutu):
+        self.lon0, self.lat0, self.lon1, self.lat1 = bolge
+        self.x, self.y, self.w, self.h = kutu
+
+    def xy(self, lon, lat):
+        return (self.x + (lon - self.lon0) / (self.lon1 - self.lon0) * self.w,
+                self.y + (self.lat1 - lat) / (self.lat1 - self.lat0) * self.h)
+
+    def taban(self, ctx, kara=(0.20, 0.22, 0.24), deniz=(0.05, 0.09, 0.15), kiyi=(0.55, 0.62, 0.7), cozunurluk=1.0):
+        w, h = int(self.w * cozunurluk), int(self.h * cozunurluk)
+        k = kara_kirp(self.lon0, self.lat0, self.lon1, self.lat1, w, h)
+        renk = np.array(deniz[::-1]) * (1 - k[..., None]) + np.array(kara[::-1]) * k[..., None]
+        kenar = np.clip(1 - np.abs(k - 0.5) * 2, 0, 1) ** 2
+        renk = renk * (1 - kenar[..., None]) + np.array(kiyi[::-1]) * kenar[..., None]
+        s = yuzey((np.clip(renk, 0, 1) * 255).astype(np.uint8))
+        ctx.save()
+        ctx.translate(self.x, self.y)
+        ctx.scale(self.w / w, self.h / h)
+        ctx.set_source_surface(s, 0, 0)
+        ctx.paint()
+        ctx.restore()
+
+
+def yay(ctx, p0, p1, egim=0.25, ilerleme=1.0, adim=40):
+    """İki nokta arası kavisli çizgi (ilerleme 0..1 kadarını çizer)."""
+    (x0, y0), (x1, y1) = p0, p1
+    mx, my = (x0 + x1) / 2, (y0 + y1) / 2
+    nx, ny = -(y1 - y0), (x1 - x0)
+    cx, cy = mx + nx * egim, my + ny * egim
+    n = max(2, int(adim * ilerleme))
+    for i in range(n + 1):
+        q = i / adim
+        if q > ilerleme:
+            break
+        x = (1 - q) ** 2 * x0 + 2 * (1 - q) * q * cx + q * q * x1
+        y = (1 - q) ** 2 * y0 + 2 * (1 - q) * q * cy + q * q * y1
+        (ctx.move_to if i == 0 else ctx.line_to)(x, y)
+    return cx, cy
+
+
+# ------------------------------------------------------------------ istem + denetim (anahtarlı)
+ISTEMLER = {
+    "gorunmez": """- "tur": "gorunmez" — GÖRÜNMEYEN DÜNYA (Faz-148; gözle görülmeyeni fizikle çizer; videoda en çok 1):
+  {"tur": "gorunmez", "model": "manyetik|ic_yapi|yolculuk", "baslik": "DÜNYAYI KORUYAN GÖRÜNMEZ KALKAN"} —
+  manyetik: dipol alan çizgileri + Güneş rüzgârı + manyetopoz; ic_yapi: PREM katmanlarıyla kesit; yolculuk: uzaydan
+  çekirdeğe. Değerleri kod verir; anlatımda yuvarlak söyle ('çekirdek yaklaşık 3.500 km yarıçaplı').""",
+    "alternatif": """- "tur": "alternatif" — ALTERNATİF GELECEK (Faz-148; 'şu farklı olsaydı?' sorusunu aynı modeli farklı
+  değerlerle koşturup yan yana gösterir): {"tur": "alternatif", "model": "eksen_egikligi|gun_uzunlugu", "baslik":
+  "EKSEN EĞİKLİĞİ DEĞİŞSEYDİ?", "degerler": [0, 23.44, 45, 90]} — ekranda "MODEL HESABI / İKLİM DEĞİL" yazar; bunu
+  kesin iklim tahmini gibi anlatma ('Güneş'ten gelen enerji böyle dağılırdı').""",
+    "akis": """- "tur": "akis" — CANLI DÜNYA AKIŞI (Faz-148; GERÇEK veri): {"tur": "akis", "model": "ucus|nufus",
+  "baslik": "DÜNYANIN HAVA YOLU AĞI", "odak": "IST"} — ucus: OpenFlights 2014 rota ağı (odak IATA kodu verilirse o
+  merkezin bağlantıları sayılır); nufus: Natural Earth kent nüfusları. Rakamları ekrandaki veriyle aynı söyle.""",
+    "panel": """- "tur": "panel" — ÇOK ÖLÇEKLİ EŞ ZAMANLI GÖRÜNTÜ (Faz-148; aynı olayın 2-3 ölçeği aynı anda):
+  {"tur": "panel", "baslik": "BİR DEPREM ÜÇ ÖLÇEKTE", "paneller": [{"etiket": "Bölge", "tur": "fizik", "model":
+  "deprem", ...}, {"etiket": "Deniz", "tur": "fizik", "model": "tsunami", ...}, {"etiket": "Gezegen içi", "tur":
+  "gorunmez", "model": "ic_yapi"}]} — her panel geçerli bir sahne; videoda en çok 1.""",
+    "zaman_katman": """- "tur": "zaman_katman" — ZAMAN KATMANLARI (Faz-148; aynı coğrafya, sabit kamera, yüzyıllar katman katman):
+  {"tur": "zaman_katman", "baslik": "İSTANBUL KİMİN ELİNDEYDİ?", "bolge": [18, 34, 46, 47], "yillar": [1100, 1300,
+  1400, 1500], "devletler": ["Bizans", "Osmanlı"], "odak": {"ad": "İstanbul", "lon": 28.98, "lat": 41.01,
+  "sahipler": {"1100": "Bizans", "1453": "Osmanlı"}, "kaynak": "k2"}} — sınırlar tarihî veriden; odak sahipleri
+  kaynak kartından (vermezsen veriden hesaplanır, belirsizse 'belirsiz' yazar).""",
+    "strateji": """- "tur": "strateji" — STRATEJİ LABORATUVARI (Faz-148; sefer/savaş katman katman: arazi → ordular → ikmal →
+  kararlar): {"tur": "strateji", "baslik": "...", "bolge": [batı, güney, doğu, kuzey], "taraflar": [{"ad": "Osmanlı",
+  "renk": "#c0392b"}, ...], "ordular": [{"ad", "taraf": 0, "lon", "lat", "hedef": [lon, lat], "kanit":
+  "belgeli|varsayim", "kaynak": "k1"}], "ikmal": [{"taraf", "yol": [[lon, lat], ...], "kanit", "kaynak"}],
+  "kararlar": [{"metin", "lon", "lat", "kanit", "kaynak"}]} — HER öğede kanit ZORUNLU: belgeli yalnız kaynak kartıyla;
+  yorum ve 'olsaydı' seçenekleri 'varsayim'. Ekranda kesin ayrışır.""",
+    "kayip_sehir": """- "tur": "kayip_sehir" — KAYIP ŞEHİR REKONSTRÜKSİYONU (Faz-148; 2.5D eğik bakış, belgeli konumlar):
+  {"tur": "kayip_sehir", "sehir": "konstantinopolis", "yil": 1450, "baslik": "1453'TE KONSTANTİNOPOLİS",
+  "vurgu": ["Theodosius Kara Surları", "Ayasofya", "Galata Kulesi"]} — şehir paketleri: """,
+}
+KANAL_TURLERI = {"dunya": ("gorunmez", "alternatif", "akis", "panel"), "tarih": ("zaman_katman", "strateji", "kayip_sehir")}
+
+
+def istem(kanal: str) -> str:
+    parca = []
+    for tur in KANAL_TURLERI[kanal]:
+        if acik(tur):
+            metin = ISTEMLER[tur]
+            if tur == "kayip_sehir":
+                from motor.anlatim import kayip_sehir as ks
+                p = ks.paketler()
+                metin += "; ".join(f"{k} (yapılar: " + ", ".join(y["ad"] for y in v["yapilar"] + v["surlar"]) + ")"
+                                   for k, v in p.items()) + ". Paket dışı şehir YOK."
+            parca.append(metin)
+    return "\n".join(parca)
+
+
+def denetle(sahneler_: list[dict], kimlikler: set) -> list[str]:
+    from motor.anlatim import strateji
+    h = strateji.denetle(sahneler_, kimlikler)
+    for i, s_ in enumerate(sahneler_, 1):
+        t_ = s_.get("tur")
+        if t_ == "zaman_katman":
+            od = s_.get("odak") or {}
+            if od.get("sahipler") and od.get("kaynak") not in kimlikler:
+                h.append(f"sahne {i}: zaman katmanı odak sahipleri kaynak kartı olmadan — 'kaynak' ver ya da sahipleri sil")
+        elif t_ == "kayip_sehir":
+            from motor.anlatim import kayip_sehir as ks
+            p = ks.paketler().get(str(s_.get("sehir")))
+            if not p:
+                h.append(f"sahne {i}: kayıp şehir '{s_.get('sehir')}' paketi yok (yalnız: {', '.join(ks.paketler())})")
+            else:
+                adlar = {y["ad"] for y in p["yapilar"] + p["surlar"]}
+                yanlis = [v for v in s_.get("vurgu") or [] if v not in adlar]
+                if yanlis:
+                    h.append(f"sahne {i}: kayıp şehirde bilinmeyen yapı {yanlis[:3]} — yalnız paketteki adlar")
+        elif t_ == "panel":
+            if not 2 <= len(s_.get("paneller") or []) <= 4:
+                h.append(f"sahne {i}: panel sahnesi 2-4 panel ister")
+            h += [f"sahne {i}/panel: {x}" for x in denetle(s_.get("paneller") or [], kimlikler)]
+    return h
