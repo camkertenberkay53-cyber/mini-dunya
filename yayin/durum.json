@@ -1553,6 +1553,138 @@
   "video": "s-2026-12-18-girit-in-fethi.mp4",
   "video_id": "w9px3WZq-Jc"
  },
+ "s-2026-12-18-ii-kosova-muharebesi": {
+  "cesitlilik": {
+   "aci": "hata",
+   "kanca": "sonbas",
+   "kapanis": "en"
+  },
+  "durum": "yuklendi",
+  "gercek_konu": "II. Kosova Muharebesi",
+  "gizlilik": "private",
+  "gorsel_birlesim": {
+   "cerceve": "masa",
+   "dekor": "masa_9x16_17e4967489.jpg",
+   "dekor_tohum": 853746,
+   "doku": "gren",
+   "gecis": "capraz",
+   "gecis_sn": 0.35,
+   "kamera": "sabit",
+   "palet": "gece",
+   "yazi": "garamond",
+   "yon": 0
+  },
+  "gorsel_imza": [
+   "kanca",
+   "harita:bilgi_karti",
+   "gorsel",
+   "harita:savas",
+   "harita:savas",
+   "harita:isaretler",
+   "harita:buyume"
+  ],
+  "gorsel_kimlik": {
+   "animasyon": [
+    "bilgi_karti",
+    "buyume",
+    "gorsel",
+    "harita",
+    "isaretler",
+    "kanca",
+    "rotalar",
+    "savas"
+   ],
+   "kamera": [
+    "yok",
+    "yaklas",
+    "yok",
+    "sabit",
+    "sabit",
+    "sabit",
+    "sabit"
+   ],
+   "sahne": [
+    "kanca",
+    "harita:bilgi_karti",
+    "gorsel",
+    "harita:savas",
+    "harita:savas",
+    "harita:isaretler",
+    "harita:buyume"
+   ],
+   "varlik": [
+    "ikon:ordu",
+    "ikon:tac"
+   ],
+   "zemin": [
+    "gorunum:gece",
+    "aile:gorsel",
+    "aile:harita",
+    "aile:kanca",
+    "palet:gece",
+    "yazi:garamond",
+    "gecis:capraz",
+    "kameradili:sabit",
+    "doku:gren",
+    "cerceve:masa",
+    "dekor:masa_9x16_17e4967489.jpg"
+   ]
+  },
+  "guncelleme": "2026-12-17T14:23:28+00:00",
+  "gundem": null,
+  "kanca": "Balkanlar'daki Osmanlı hakimiyetini tek bir meydan savaşıyla kesinleştiren o kritik fırsat neydi?",
+  "kare_izi": [
+   "1a5533a6c2c7bec9|75442f49528a9336363d3b72|6f455456444e3f3e3b3b213b3322312f",
+   "1a5db3a2c2d7aec9|6d493243578a8a3c3b373a78|6b434e55454c4e3b3d3f233a3123302e",
+   "1a57b9b2c2979e89|77463d404887983b3e364660|6a444c55464558393e3d273631252f2c",
+   "1a55b9b2a6a7be89|7044453d448d9c34313e4a64|6b44525048464f3e40382b3432242f2d",
+   "65a908086b2a0c89|a54b454b376765324e4b485f|526662287339493b343e2f2138223631",
+   "1a47c3868e97be89|b12a2c303774b6393548396e|864c3c4c504b2648442521443725372f",
+   "1a13c3928eb7be89|b23229333a6ac138343d3375|81433e4f4d4c2c484c2728413424352d",
+   "1a53c3928e97bc89|b3312c2f3970b23d3943366e|81473c4c4d4f2b454c2629423323362d",
+   "3a53c3928e95bc89|b1322a373871b03440423b68|7e46404d4d4f2b444b242e423323352c",
+   "3a13c3838e97be89|b6302932396fb2403e383b68|80463d4b4c4c2d464a2430433323342e",
+   "3253d3a38eb7bec9|b436272f3975ab433b3f3869|804a3e4a4e4e2a44482332453322342f",
+   "3253d3a3aab7bac9|9f3c2d303b73b6353d3c3776|7945414d495730424b292e3f3121352c",
+   "3243f3b3aeb7bcc9|a7332b2f3979b73541442f6f|784439464864454049262f3e3020332a",
+   "3253f3b3aeb7bec9|a137292d446eb73c34453772|79453a4749603c414927313e3021332b",
+   "1262b296346a3ec9|78483d51556b93403c31396f|5c594d3e5a40463936465b30291c2a25",
+   "5235aaaaccbcaec9|774e514a5d6c7a3e3d3a3d62|665a4a46394748412f485544261b2723",
+   "1237a8aac6d2bc49|703f445458678c3a40413b6f|695e4c4b4144523e3350333a261d2d23",
+   "1237a8aaa6baae49|783f3d4757729932413d3f6a|6f68544e3f465f392825303c29253128",
+   "339bc7d79d8fbd49|ae3938333c68c73539383162|ba39413f393f1958370f235e36283b3b",
+   "3233a3ce969bbc49|81362f363a74bc404a413c69|7946514a54582b4242102f4136243630",
+   "3233b3a6969fbe49|964038363e60a7434845316c|804a5f4444453544440d23423a273a34",
+   "3239b3a6969fbe49|923d343b3866ac40444a346b|8044624643453244440d24423c283a35",
+   "3a3307ae969fbe49|8637302e307fb53b364e4277|704651584c30284b4c0f2f473b283b35",
+   "3a33abae969fbc49|87422e2e3972a33b3a52417b|7a424b4c474132494b0f24463c293e36",
+   "3a3383ae969fbc49|8a39352e3a759d3c404b3e7e|7b3f534d463e2c4c490f23483d293d37",
+   "3237b38b9697be49|933c34404780cb353a382a51|8d404e5645311e43481b1e4b40293c3a",
+   "3a33b34bb297be09|93352e3f476bcf3b383b296a|824256533e362947491e26493b263735",
+   "3a33938ba28fae09|8e313040417acc402f3c2f67|7f3f5d5141303146472624453a253634",
+   "3a3b138baa8fae09|94352c3c4d77ca3b34323264|7f3b5d54452d3446452625433b253634",
+   "323b93abaa8fae09|96342c3a4777c73e39333463|813b6050442d3646462624423b253633",
+   "322b279e9537ae09|7d4137323c5daa393e4d3e8a|84393c5544212157452f374140273b3b",
+   "3233279e95b7be19|7842362e4553b5384144408f|863c3c5043231f54433337433f273d3b",
+   "3233279a95b7be19|7f383b32415aa5463d454783|883a3d5144201f514434354441273b3c",
+   "3a37279a95b7be19|803f34354a59aa3f3c423a8a|863a3c57461b1a504538324441283f3b",
+   "3233279a95a5ae19|8341343740629e413d423f87|873d3e5143191750473a384442283c3c",
+   "3233079699a5ae19|883e393837669a4237464682|893f3e514018125049393a4342283d3d"
+  ],
+  "kimlik": "s-2026-12-18-ii-kosova-muharebesi",
+  "maliyet": {
+   "tl": 21.77,
+   "usd": 0.4353
+  },
+  "ozgunluk_puani": 68,
+  "publishAt": "2026-12-18T12:00:00Z",
+  "sure_sn": 54.33,
+  "tarz": "karma",
+  "tema": "gece",
+  "url": "https://youtu.be/iMRsNKd6K2Q",
+  "video": "s-2026-12-18-ii-kosova-muharebesi.mp4",
+  "video_id": "iMRsNKd6K2Q"
+ },
  "s-2026-12-18-p1-kibris-in-fethi": {
   "cesitlilik": {
    "aci": "hata",
