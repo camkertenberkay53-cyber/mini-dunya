@@ -93,6 +93,12 @@ def deprem_coz(spec: dict) -> list[dict]:
 def model_karti(spec: dict) -> dict:
     """Rapor + ekran için: model adı, denklemler, varsayımlar, girdiler, çıktılar."""
     m = spec.get("model")
+    if m == "tsunami_harita":   # Faz-147: gerçek deniz tabanında 2B sığ su simülasyonu
+        from motor.anlatim import tsunami_sim
+        try:
+            return tsunami_sim.model_karti(spec)
+        except tsunami_sim.TsunamiHatasi as e:
+            raise FizikHatasi(str(e)) from e
     if m == "tsunami":
         r = tsunami_coz(spec)
         return {"model": "tsunami", "kaynak": spec.get("kaynak"),
@@ -117,8 +123,10 @@ def model_karti(spec: dict) -> dict:
 
 def denetle(sahneler_: list[dict], kimlikler: set) -> list[str]:
     h = []
+    from motor.anlatim import tsunami_sim
+    h += tsunami_sim.denetle(sahneler_, kimlikler)   # pahalı simülasyon denetimde koşmaz; yalnız alan denetimi
     for i, s_ in enumerate(sahneler_, 1):
-        if s_.get("tur") != "fizik":
+        if s_.get("tur") != "fizik" or s_.get("model") == "tsunami_harita":
             continue
         try:
             model_karti(s_)
@@ -339,8 +347,15 @@ class Fizik(sahneler.Sahne):
         z.yuzey_ciz(ctx, lj, w / 2, cy + R + 30 * u, 0.85)
 
 
+def fizik_sahnesi(spec, w, h, sure):
+    if spec.get("model") == "tsunami_harita":
+        from motor.anlatim import tsunami_sim
+        return tsunami_sim.TsunamiHarita(spec, w, h, sure)
+    return Fizik(spec, w, h, sure)
+
+
 def kaydet():
-    sahneler.TURLER.setdefault("fizik", Fizik)
+    sahneler.TURLER.setdefault("fizik", fizik_sahnesi)
 
 
 kaydet()
