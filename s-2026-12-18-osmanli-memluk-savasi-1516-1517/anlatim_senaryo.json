@@ -1,0 +1,247 @@
+{
+ "baslik": "Osmanlı-Memlûk Savaşı: 267 Yıllık Devlet Nasıl Yıkıldı?",
+ "aciklama": "1516-1517 Mısır Seferi ile Osmanlı İmparatorluğu'nun Memlûk Sultanlığı'nı ortadan kaldırarak Orta Doğu'ya hâkim oluşunun stratejik dönüm noktaları.",
+ "karakterler": [
+  {
+   "ad": "I. Selim",
+   "tarif": "Middle-aged Ottoman sultan, stern expression, intense gaze, large white turban with red finial, dark ornate kaftan with fur lining"
+  },
+  {
+   "ad": "Kansu Gavri",
+   "tarif": "Elderly Mamluk sultan, grey beard, opulent ceremonial turban, golden Islamic brigandine armor, resolute posture"
+  }
+ ],
+ "sahneler": [
+  {
+   "tur": "harita",
+   "harita_turu": "rota",
+   "kure_acilis": true,
+   "kanca_yazi": "267 YILLIK SULTANLIK NASIL YIKILDI?",
+   "yil": 1516,
+   "kamera": {
+    "merkez": [
+     35.0,
+     32.0
+    ],
+    "genislik_km": 2400
+   },
+   "devletler": [
+    {
+     "ad": "Osmanlı",
+     "rakip": false,
+     "yayilma_merkezi": "İstanbul"
+    },
+    {
+     "ad": "Memlük",
+     "rakip": true,
+     "yayilma_merkezi": "Kahire"
+    }
+   ],
+   "rotalar": [
+    {
+     "yol": [
+      "İstanbul",
+      "Konya",
+      "Halep"
+     ],
+     "ikon": "ordu",
+     "etiket": "1516 Seferi",
+     "tur": "ok"
+    }
+   ],
+   "isaretler": [
+    {
+     "ikon": "savas",
+     "yer": "Halep",
+     "etiket": "Hedef: Suriye"
+    }
+   ],
+   "anlatim": [
+    {
+     "metin": "267 yıllık köklü bir imparatorluk, tek bir taktik hata yüzünden sadece birkaç ayda yıkılabilir mi?",
+     "kartlar": [
+      "C18",
+      "C27"
+     ],
+     "anlam": "neden"
+    }
+   ]
+  },
+  {
+   "tur": "arsiv",
+   "ara": "Sultan Selim I portrait miniature",
+   "tip": "portre",
+   "baslik": "YAVUZ SULTAN SELİM",
+   "alt": "Osmanlı Minyatürü, 16. yüzyıl",
+   "anlatim": [
+    {
+     "metin": "1516 yılında I. Selim, ordusuyla Memlûk Sultanlığı'na karşı büyük Suriye ve Mısır seferine çıktı.",
+     "kartlar": [
+      "C3",
+      "C15"
+     ],
+     "anlam": "olay"
+    }
+   ]
+  },
+  {
+   "tur": "zaman",
+   "olaylar": [
+    {
+     "yil": 1485,
+     "etiket": "Çukurova Savaşları",
+     "ikon": "savas"
+    },
+    {
+     "yil": 1514,
+     "etiket": "Çaldıran Muharebesi",
+     "ikon": "bayrak"
+    },
+    {
+     "yil": 1516,
+     "etiket": "Büyük Mısır Seferi",
+     "ikon": "ordu"
+    }
+   ],
+   "anlatim": [
+    {
+     "metin": "İki devlet arasında II. Bayezid devrinden beri süren sınır çekişmeleri, er geç kesin bir hesaplaşmayı doğuracaktı.",
+     "kartlar": [
+      "C7",
+      "C11",
+      "C14"
+     ],
+     "anlam": "sure"
+    }
+   ]
+  },
+  {
+   "tur": "harita",
+   "harita_turu": "kusatma",
+   "yil": 1517,
+   "kamera": {
+    "merkez": [
+     31.25,
+     30.05
+    ],
+    "genislik_km": 280
+   },
+   "kusatma": {
+    "yer": "Kahire",
+    "kusatan": "Osmanlı",
+    "sonuc": "dustu",
+    "etiket": "Kahire Düştü (1517)"
+   },
+   "sehirler": [
+    {
+     "ad": "Kahire",
+     "vurgu": true,
+     "konum": [
+      31.23,
+      30.04
+     ]
+    }
+   ],
+   "anlatim": [
+    {
+     "metin": "1517'de Ridaniye yenilgisinin ardından Kahire düştü; yakalanan son Memlûk sultanı Tomanbay idam edildi.",
+     "kartlar": [
+      "C4",
+      "C22"
+     ],
+     "anlam": "degisim"
+    }
+   ]
+  },
+  {
+   "tur": "kart",
+   "kart_basligi": "SEFERİN ASKERÎ VE SİYASÎ BİLANÇOSU",
+   "ogeler": [
+    {
+     "ikon": "asker",
+     "etiket": "2.000 İtaatsiz Esir İdamı"
+    },
+    {
+     "ikon": "tac",
+     "etiket": "267 Yıllık Saltanatın Sonu"
+    },
+    {
+     "ikon": "harita",
+     "etiket": "Kutsal Toprakların Osmanlıya Geçişi"
+    }
+   ],
+   "anlatim": [
+    {
+     "metin": "Savaş sonunda itaat etmeyen 2000 kadar Memlûk askeri idam edilirken Mısır tamamen ilhak edildi.",
+     "kartlar": [
+      "C1",
+      "C2",
+      "C18"
+     ],
+     "anlam": "buyukluk"
+    }
+   ]
+  },
+  {
+   "tur": "harita",
+   "harita_turu": "buyume",
+   "yil": 1517,
+   "kamera": {
+    "merkez": [
+     35.0,
+     28.0
+    ],
+    "genislik_km": 3000
+   },
+   "devletler": [
+    {
+     "ad": "Osmanlı",
+     "rakip": false,
+     "yayilma_merkezi": "İstanbul"
+    }
+   ],
+   "buyume": {
+    "devlet": "Osmanlı",
+    "yillar": [
+     1515,
+     1517
+    ]
+   },
+   "sehirler": [
+    {
+     "ad": "Kudüs",
+     "vurgu": true,
+     "konum": [
+      35.21,
+      31.76
+     ]
+    },
+    {
+     "ad": "Kahire",
+     "vurgu": true,
+     "konum": [
+      31.23,
+      30.04
+     ]
+    }
+   ],
+   "anlatim": [
+    {
+     "metin": "Böylece Suriye, Kudüs ve Mısır Osmanlı sınırlarına dahil edilerek 267 yıllık devlet haritadan tamamen silindi.",
+     "kartlar": [
+      "C18",
+      "C21",
+      "C27"
+     ],
+     "anlam": "degisim"
+    },
+    {
+     "metin": "Memlûkler sabit hat kurma hatasını yapmayıp meydanda kalsaydı, bugün Orta Doğu haritası nasıl görünürdü?",
+     "kartlar": [],
+     "anlam": "neden"
+    }
+   ]
+  }
+ ],
+ "_dikey": true
+}
