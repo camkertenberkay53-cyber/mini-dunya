@@ -1,0 +1,393 @@
+{
+ "baslik": "Girit 1645-1669: Bir Ada İçin 25 Yıl",
+ "aciklama": "Osmanlı İmparatorluğu ile Venedik Cumhuriyeti arasında Doğu Akdeniz egemenliği için süren 25 yıllık Girit mücadelesi ve tarihin en uzun kuşatması olan Kandiye.",
+ "karakterler": [
+  {
+   "ad": "Morosini",
+   "tarif": "Mid-40s Venetian commander, austere sharp face, trimmed grey beard, 17th-century ornate steel cuirass, deep crimson sash, looking resolute"
+  }
+ ],
+ "sahneler": [
+  {
+   "tur": "harita",
+   "harita_turu": "karsilastirma",
+   "yil": 1645,
+   "kure_acilis": true,
+   "kanca_yazi": "DEVLET BİR ADAYA KARŞI",
+   "kamera": {
+    "merkez": [
+     25.0,
+     37.0
+    ],
+    "genislik_km": 1800
+   },
+   "kamera_son": {
+    "merkez": [
+     24.8,
+     35.3
+    ],
+    "genislik_km": 800
+   },
+   "devletler": [
+    {
+     "ad": "Osmanlı",
+     "rakip": false,
+     "yayilma_merkezi": "İstanbul"
+    },
+    {
+     "ad": "Venedik",
+     "rakip": true
+    }
+   ],
+   "alan_goster": true,
+   "anlatim": [
+    {
+     "metin": "Üç kıtaya hükmeden koca Osmanlı İmparatorluğu, küçücük bir adayı almak için 25 yıl savaşır mıydı?",
+     "kartlar": [
+      "C23"
+     ],
+     "anlam": "karsilastirma"
+    },
+    {
+     "metin": "Osmanlı Devleti 1645 yılında Sultan İbrahim döneminde Girit seferine karar verdi.",
+     "kartlar": [
+      "C23"
+     ],
+     "anlam": "olay"
+    }
+   ]
+  },
+  {
+   "tur": "harita",
+   "harita_turu": "kusatma",
+   "yil": 1645,
+   "egim": true,
+   "kamera": {
+    "merkez": [
+     24.02,
+     35.51
+    ],
+    "genislik_km": 400
+   },
+   "devletler": [
+    {
+     "ad": "Osmanlı",
+     "rakip": false
+    },
+    {
+     "ad": "Venedik",
+     "rakip": true
+    }
+   ],
+   "sehirler": [
+    {
+     "ad": "Hanya",
+     "vurgu": true,
+     "konum": [
+      24.02,
+      35.51
+     ]
+    }
+   ],
+   "kusatma": {
+    "yer": "Hanya",
+    "kusatan": "Osmanlı",
+    "sonuc": "dustu",
+    "etiket": "Hanya 1645"
+   },
+   "anlatim": [
+    {
+     "metin": "Hanya Kalesi 56 günlük zorlu bir kuşatmanın ardından 22 Ağustos'ta Osmanlıların eline geçti.",
+     "kartlar": [
+      "C11"
+     ],
+     "anlam": "olay"
+    }
+   ]
+  },
+  {
+   "tur": "harita",
+   "harita_turu": "rota",
+   "yil": 1646,
+   "kamera": {
+    "merkez": [
+     26.0,
+     38.5
+    ],
+    "genislik_km": 900
+   },
+   "devletler": [
+    {
+     "ad": "Osmanlı",
+     "rakip": false
+    },
+    {
+     "ad": "Venedik",
+     "rakip": true
+    }
+   ],
+   "rotalar": [
+    {
+     "yol": [
+      "Çanakkale",
+      "Girit"
+     ],
+     "ikon": "gemi",
+     "etiket": "Abluka Hattı",
+     "tur": "ok"
+    }
+   ],
+   "isaretler": [
+    {
+     "ikon": "savas",
+     "yer": "Çanakkale",
+     "etiket": "Boğaz Ablukası 1646"
+    }
+   ],
+   "anlatim": [
+    {
+     "metin": "Venedik 1646'da Çanakkale Boğazı'nı ablukaya alarak adadaki Türk askerinin lojistiğini kesmeyi planladı.",
+     "kartlar": [
+      "C6",
+      "C15"
+     ],
+     "anlam": "neden"
+    }
+   ]
+  },
+  {
+   "tur": "karsilastirma",
+   "baslik": {
+    "no": "1",
+    "metin": "Donanma Kayıpları"
+   },
+   "ogeler": [
+    {
+     "etiket": "Batan/Yanan Kadırga",
+     "deger": 34,
+     "ikon": "gemi"
+    },
+    {
+     "etiket": "Batan/Yanan Kalyon",
+     "deger": 22,
+     "ikon": "gemi"
+    }
+   ],
+   "anlatim": [
+    {
+     "metin": "1656 yılındaki Boğaz Muharebesi'nde Osmanlı donanması onlarca kadırga ve kalyonunu kaybederek felakete sürüklendi.",
+     "kartlar": [
+      "C7",
+      "C8"
+     ],
+     "anlam": "buyukluk"
+    }
+   ]
+  },
+  {
+   "tur": "arsiv",
+   "ara": "Francesco Morosini portrait",
+   "tip": "portre",
+   "baslik": "FRANCESCO MOROSINI",
+   "alt": "Venedik Başkomutanı",
+   "anlatim": [
+    {
+     "metin": "Venedik başkomutanı Morosini, Papalık ve müttefik donanmalarının desteğiyle Kandiye Kalesi'nde sarsılmaz bir savunma kurdu.",
+     "kartlar": [
+      "C21",
+      "C28"
+     ],
+     "anlam": "tanim"
+    }
+   ]
+  },
+  {
+   "tur": "zaman",
+   "baslik": {
+    "no": "2",
+    "metin": "21 Yıllık Kuşatma"
+   },
+   "olaylar": [
+    {
+     "yil": 1648,
+     "etiket": "Kuşatma Başlangıcı",
+     "ikon": "kale"
+    },
+    {
+     "yil": 1666,
+     "etiket": "Tophane Kurulumu",
+     "ikon": "top"
+    },
+    {
+     "yil": 1669,
+     "etiket": "Kandiye'nin Düşüşü",
+     "ikon": "bayrak"
+    }
+   ],
+   "anlatim": [
+    {
+     "metin": "1648'de başlayan Kandiye Kuşatması, tam 21 yıl sürerek tarihin en uzun kuşatmalarından biri oldu.",
+     "kartlar": [
+      "C5"
+     ],
+     "anlam": "sure"
+    }
+   ]
+  },
+  {
+   "tur": "strateji",
+   "baslik": "KANDİYE TAHKİMATI VE İKMAL",
+   "bolge": [
+    24.9,
+    35.2,
+    25.3,
+    35.4
+   ],
+   "taraflar": [
+    {
+     "ad": "Osmanlı",
+     "renk": "#c0392b"
+    },
+    {
+     "ad": "Venedik",
+     "renk": "#2980b9"
+    }
+   ],
+   "ordular": [
+    {
+     "ad": "Osmanlı Ordusu",
+     "taraf": 0,
+     "lon": 25.13,
+     "lat": 35.32,
+     "hedef": [
+      25.13,
+      35.33
+     ],
+     "kanit": "belgeli",
+     "kaynak": "C21"
+    }
+   ],
+   "ikmal": [
+    {
+     "taraf": 0,
+     "yol": [
+      [
+       25.1,
+       35.3
+      ],
+      [
+       25.13,
+       35.32
+      ]
+     ],
+     "kanit": "belgeli",
+     "kaynak": "C1"
+    }
+   ],
+   "kararlar": [
+    {
+     "metin": "Adaya tophane kurulması",
+     "lon": 25.12,
+     "lat": 35.31,
+     "kanit": "belgeli",
+     "kaynak": "C1"
+    }
+   ],
+   "anlatim": [
+    {
+     "metin": "Kuşatmayı kırabilmek için Osmanlılar 1666'da doğrudan Girit Adası'na özel bir tophane tesisi kurdu.",
+     "kartlar": [
+      "C1"
+     ],
+     "anlam": "olay"
+    }
+   ]
+  },
+  {
+   "tur": "harita",
+   "harita_turu": "kusatma",
+   "yil": 1669,
+   "egim": true,
+   "kamera": {
+    "merkez": [
+     25.13,
+     35.33
+    ],
+    "genislik_km": 300
+   },
+   "devletler": [
+    {
+     "ad": "Osmanlı",
+     "rakip": false
+    },
+    {
+     "ad": "Venedik",
+     "rakip": true
+    }
+   ],
+   "sehirler": [
+    {
+     "ad": "Kandiye",
+     "vurgu": true,
+     "konum": [
+      25.13,
+      35.33
+     ]
+    }
+   ],
+   "kusatma": {
+    "yer": "Kandiye",
+    "kusatan": "Osmanlı",
+    "sonuc": "dustu",
+    "etiket": "Kandiye 1669"
+   },
+   "anlatim": [
+    {
+     "metin": "1669'da Kandiye düştü; Venedik 1204'ten beri elinde tuttuğu bu Doğu Akdeniz üssünü kaybetti.",
+     "kartlar": [
+      "C10",
+      "C18"
+     ],
+     "anlam": "degisim"
+    }
+   ]
+  },
+  {
+   "tur": "harita",
+   "harita_turu": "buyume",
+   "yil": 1669,
+   "kamera": {
+    "merkez": [
+     25.0,
+     36.5
+    ],
+    "genislik_km": 1500
+   },
+   "devletler": [
+    {
+     "ad": "Osmanlı",
+     "rakip": false,
+     "yayilma_merkezi": "İstanbul"
+    }
+   ],
+   "buyume": {
+    "devlet": "Osmanlı",
+    "yillar": [
+     1645,
+     1669
+    ]
+   },
+   "anlatim": [
+    {
+     "metin": "Devasa imparatorluk küçük bir ada için 25 yıl harcadı; peki bu direnç olmasaydı Akdeniz haritası nasıl şekillenirdi?",
+     "kartlar": [
+      "C10",
+      "C23"
+     ],
+     "anlam": "karsilastirma"
+    }
+   ]
+  }
+ ],
+ "_dikey": true
+}
