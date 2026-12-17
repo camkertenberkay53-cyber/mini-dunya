@@ -1,0 +1,102 @@
+{
+ "konu": "Osmanlı İmparatorluğu yıkılmasaydı haritalar nasıl olurdu",
+ "format": "shorts",
+ "kimlik": "s-2026-12-18-osmanli-imparatorlugu-yikilmasaydi-haritalar-nas",
+ "motor": "anlatim",
+ "notlar": [
+  "haritalar: ['savas', 'rota']",
+  "anlatım temposu 13.0 → 14.1 kr/sn (%8 hızlandırıldı)"
+ ],
+ "tarz": "dunya",
+ "cesitlilik": {
+  "kanca": "paradoks",
+  "aci": "zincir",
+  "kapanis": "haklı"
+ },
+ "dil": "tr",
+ "arama": [
+  "Osmanlı İmparatorluğu'nun dağılması",
+  "Sykes-Picot Anlaşması",
+  "Sevr Antlaşması"
+ ],
+ "kanca_benzerligi": {
+  "oran": 0.46,
+  "en_benzer": "Bazen ilk başlayanlar en geride kalır, devasa sistemler ise küçücük bir tünelden doğar."
+ },
+ "dogrulama": [
+  "düzeltildi: '1516'da Mercidabık zaferiyle Yavuz Sultan Selim bö' → '1516'da Mercidabık zaferiyle Yavuz Sultan Selim bö' (C16 ve C17'ye göre Selim I 1516'da Memlûk idari bölünüşünü k)",
+  "düzeltildi: '1864 Tanzimat reformlarıyla Halep, Şam ve Kudüs do' → '1864 Tanzimat reformlarıyla eyaletler Suriye Vilay' (C7, C11, C12 ve C21'e göre 1864 Tanzimat reformlarıyla eyale)"
+ ],
+ "tamamlanan_konumlar": 0,
+ "atilan_ogeler": [],
+ "kelime": 119,
+ "diyalog_cumle": 1,
+ "ses_modeli": "gemini-3.8-flash-tts",
+ "ses_motoru": [
+  "gemini"
+ ],
+ "gorunum": "canli",
+ "resim": {
+  "planli": 0,
+  "uretilen": 0
+ },
+ "duzen": {
+  "gorsel": 0.0,
+  "harita": 0.19,
+  "infografik": 0.81
+ },
+ "ses_temposu": {
+  "once": 13.05,
+  "sonra": 14.07,
+  "hedef": 15.0
+ },
+ "_tempo_orani": 1.08,
+ "sure_sn": 65.37,
+ "klip": {
+  "adet": 0,
+  "ekran_sn": 0,
+  "oran": 0.0
+ },
+ "gorsel_atif": [],
+ "foto_sayisi": 0,
+ "yakin_sayisi": 0,
+ "yazi_cakismasi": 7,
+ "uydu_doku": {
+  "ad": "nasa_21600",
+  "genislik": 16384
+ },
+ "sinir_kaynaklari": [
+  {
+   "devlet": "Osmanlı",
+   "kaynak": "Ottoman Empire",
+   "sinir_yili": 1500
+  },
+  {
+   "devlet": "Memlük",
+   "kaynak": "Mamluke Sultanate",
+   "sinir_yili": 1500
+  },
+  {
+   "devlet": "Osmanlı",
+   "kaynak": "Ottoman Empire",
+   "sinir_yili": 1500
+  },
+  {
+   "devlet": "Memlük",
+   "kaynak": "Mamluke Sultanate",
+   "sinir_yili": 1500
+  }
+ ],
+ "kalite_hatalari": [],
+ "gecti": true,
+ "mp4": {
+  "yol": "/tmp/otonom_cikti/video/s-2026-12-18-osmanli-imparatorlugu-yikilmasaydi-haritalar-nas.mp4",
+  "boyut": 60008517
+ },
+ "bolumler": null,
+ "sure_toplam_sn": 519.3,
+ "maliyet": {
+  "usd": 0.0662,
+  "tl": 3.31
+ }
+}
