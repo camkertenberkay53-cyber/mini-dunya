@@ -7,7 +7,7 @@ from __future__ import annotations
 
 HAREKETLI = ("ulkeler", "toplar", "oklar", "tasi", "rozetler", "takvim", "noktalar", "sira", "carpisma", "isgal", "ordular", "bilgi_karti", "buyuk_yazi")
 
-KILAVUZ = """SAHNE TÜRÜ (tek tür): "tur": "dunya" — uydu görüntülü dünya haritası üstünde canlı animasyon. Alanlar:
+KILAVUZ = """SAHNE TÜRÜ: "tur": "dunya" — uydu görüntülü dünya haritası üstünde canlı animasyon. Alanlar:
 - "etiket": üstte küçük konu çipi "KONU | ALT BAŞLIK" (ör. "DEPREM | EN ÇOK", "TAKAS | TÜRK – İNGİLİZ"); her sahnede
   aynı ya da bölüme göre değişen kısa çip.
 - "baslik": YALNIZ ilk sahnede, ekranda büyük kanca yazısı (en çok 7 kelime, soru ya da şok edici iddia).
@@ -53,7 +53,20 @@ Ekranda her 2-3 saniyede yeni bir şey olsun: kamera başka yere gitsin, yeni ü
 KAMERA ÇEŞİTLİLİĞİ (zorunlu): sahneler aynı yerde DURMAZ. Üç ölçeği karıştır — dünya/kıta (8000-15000 km),
 bölge/ülke (2000-5000 km), yakın plan (600-1500 km); yan yana iki sahnenin kamerası farklı olsun. Karşılaştırma ve
 'ya olsaydı'da başka ülkelere, okyanuslara, kıtalara git (ör. 'Türkiye'yi oraya koyalım', 'Kanada ile kıyasla').
-YERLEŞİM: aynı konuma en çok bir 'nokta'; top ve rozetleri noktadan en az 3-4 derece uzağa koy (üst üste binmesin)."""
+YERLEŞİM: aynı konuma en çok bir 'nokta'; top ve rozetleri noktadan en az 3-4 derece uzağa koy (üst üste binmesin).
+
+VERİ SAHNELERİ (Faz-136 — harita DIŞI, koyu modern zemin; video yalnız harita olmasın). Bilgiyi içeriğine göre sun:
+- "tur": "nokta" — ORAN/DAĞILIM anlatırken (yüzde, "100 kişiden kaçı", nüfus payı): {"tur": "nokta", "baslik":
+  "DÜNYA 100 KİŞİ OLSAYDI", "birim": "1 nokta = 80 milyon kişi", "gruplar": [{"etiket": "Asya", "deger": 59},
+  {"etiket": "Afrika", "deger": 18}]} — 100 nokta gruplara ayrılır (2-5 grup, değerler gerçek ve kaynaklı).
+- "tur": "olcek" — BÜYÜKLÜK KARŞILAŞTIRMASI (yükseklik, uzunluk, alan, hız, sayı): {"tur": "olcek", "baslik":
+  "EN YÜKSEK YAPILAR", "birim": "m", "ogeler": [{"etiket": "Eyfel", "deger": 330}, {"etiket": "Burj Halife",
+  "deger": 828}]} — 2-5 öğe sırayla büyür; oran çok büyükse otomatik daire (alan) olur.
+- "tur": "yazi" — ÇARPICI TEK BİLGİ (rakam, tarih, sonuç): {"tur": "yazi", "satirlar": ["1 SAATTE", "1.670 KM"],
+  "vurgu": 1, "alt": "Dünya ekvatorda bu hızla döner"} — 1-3 satır büyük yazı vurularak gelir.
+Veri sahnelerinde de "anlatim" cümleleri olur; ekrandaki rakam cümlede söylenen rakamla AYNI olmalı.
+KARIŞIM: Shorts'ta en az 1, uzun videoda en az 3 veri sahnesi; art arda iki veri sahnesi koyma (araya harita gir);
+her videoda farklı veri sahnesi türü öne çıksın."""
 
 KONU_TURLERI = """BİÇİMİ KONUYA GÖRE SEÇ (birini):
 - YA OLSAYDI: varsayımsal soru ("Türkler ile İngilizler yer değiştirse?", "Dünya dönmeyi dursaydı?"). Varsayım
@@ -93,7 +106,12 @@ def harita_ek() -> str:
     except Exception:   # noqa: BLE001
         return ""
 
+VERI_TURLERI = ("nokta", "olcek", "yazi")   # Faz-136
+DUNYA_TURLERI = ("dunya", "harita") + VERI_TURLERI
+
 TEKNIKLER = {   # Faz-111: elimizdeki bütün animasyon teknikleri — her video farklı bir harman öne çıkarır
+    "nokta": "nokta-veri oran sahnesi (tur: nokta)", "olcek": "ölçek karşılaştırması (tur: olcek)",
+    "yazi": "kinetik büyük yazı (tur: yazi)",
     "isgal": "bayrak yayılması (isgal)", "ordular": "yürüyen bayraklı ordu birlikleri (ordular)",
     "bilgi_karti": "koyu bilgi kartı (bilgi_karti)", "buyuk_yazi": "ekran ortası büyük yazı (buyuk_yazi)",
     "tasi": "ülkeyi başka yere taşıma (tasi)", "carpisma": "iki topun çarpışması (carpisma)",
@@ -110,9 +128,9 @@ TEKNIKLER = {   # Faz-111: elimizdeki bütün animasyon teknikleri — her video
 def kullanilan_teknikler(sahneler: list[dict]) -> set:
     k = set()
     for s in sahneler:
-        if s.get("tur") == "harita":
-            k.add("harita")
-        k |= {t for t in TEKNIKLER if t != "harita" and s.get(t)}
+        if s.get("tur") in ("harita",) + VERI_TURLERI:
+            k.add(s["tur"])
+        k |= {t for t in TEKNIKLER if t not in ("harita",) + VERI_TURLERI and s.get(t)}
         k |= {t for t in ("ulkeler", "toplar", "noktalar") if s.get(t)}
     return k
 
@@ -196,9 +214,16 @@ def denetle(sahneler: list[dict], bicim: str) -> list[str]:
         isolar = set(yo.ulke_verisi())
     except Exception:   # noqa: BLE001 — veri inmezse ISO denetimi atlanır (render zaten hata verir)
         isolar = None
-    yanlis = [i for i, s in enumerate(sahneler, 1) if s.get("tur") not in ("dunya", "harita")]
+    yanlis = [i for i, s in enumerate(sahneler, 1) if s.get("tur") not in DUNYA_TURLERI]
     if yanlis:
-        h.append(f"dünya biçimi: sahne {yanlis[:6]} geçersiz — sahneler yalnız 'dunya' ya da 'harita' olabilir")
+        h.append(f"dünya biçimi: sahne {yanlis[:6]} geçersiz — sahneler yalnız {', '.join(DUNYA_TURLERI)} olabilir")
+    veri = [i for i, s in enumerate(sahneler) if s.get("tur") in VERI_TURLERI]   # Faz-136: harita dışı veri sahneleri
+    gerek_veri = 1 if bicim == "shorts" else max(3, len(sahneler) // 8)
+    if len(sahneler) >= 5 and len(veri) < gerek_veri:
+        h.append(f"yalnız {len(veri)} veri sahnesi var — en az {gerek_veri} ekle (oran → 'nokta', büyüklük → 'olcek', "
+                 "çarpıcı rakam → 'yazi'); video yalnız harita olmasın")
+    if any(b - a == 1 for a, b in zip(veri, veri[1:])):
+        h.append("iki veri sahnesi art arda — araya bir harita sahnesi koy")
     if sahneler and sahneler[0].get("tur") != "dunya":
         h.append("ilk sahne 'dunya' olmalı (büyük kanca yazısı 'baslik' ile)")
     if sahneler and not sahneler[0].get("baslik"):
