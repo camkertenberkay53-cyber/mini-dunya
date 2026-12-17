@@ -636,6 +636,30 @@
   "video": "s-2026-12-17-truva.mp4",
   "video_id": "89kpne9tDSw"
  },
+ "s-2026-12-18-ii-kosova-muharebesi": {
+  "cesitlilik": {
+   "aci": "hata",
+   "kanca": "sonbas",
+   "kapanis": "en"
+  },
+  "durum": "yuklendi",
+  "gercek_konu": "II. Kosova Muharebesi",
+  "gizlilik": "private",
+  "guncelleme": "2026-12-17T06:43:16+00:00",
+  "gundem": null,
+  "kanca": "Balkanlar'ı Osmanlı'dan geri alma hayali, 1448'de tek bir meydanda ebediyen nasıl söndü?",
+  "kimlik": "s-2026-12-18-ii-kosova-muharebesi",
+  "maliyet": {
+   "tl": 21.24,
+   "usd": 0.4248
+  },
+  "publishAt": "2026-12-18T12:00:00Z",
+  "sure_sn": 69.14,
+  "tarz": "karma",
+  "url": "https://youtu.be/_QbNMXXS9kI",
+  "video": "s-2026-12-18-ii-kosova-muharebesi.mp4",
+  "video_id": "_QbNMXXS9kI"
+ },
  "s-2026-12-18-rodos-kusatmasi-1522": {
   "cesitlilik": {
    "aci": "ekonomi",
