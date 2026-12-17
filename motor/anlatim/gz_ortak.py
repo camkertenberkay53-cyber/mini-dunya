@@ -228,7 +228,10 @@ def oncelik(kanal: str) -> str:
     return ("İMZA TEKNİKLERİ ZORUNLU (kullanıcı kararı: iki kanalda bütün Shorts ve uzun videolar bu tekniklerle "
             "üretilir): her Shorts'ta en az 1, uzun videonun her bölümünde en az 1 (tek parça uzun videoda en az 2) imza "
             "sahnesi kullan: " + ", ".join(f'"{t}"' for t in acik_) + ". Konuya en uyanı seç, videonun en çarpıcı anına "
-            "koy; değerleri kaynak kartlarından ya da imza sahnesinin kendi kataloğundan/verisinden al.")
+            "koy; değerleri kaynak kartlarından ya da imza sahnesinin kendi kataloğundan/verisinden al. MECAZ YASAK: "
+            "bilim sahnesi (gorunmez / astronomi / deprem_lab / fay3b) yalnız o fiziksel konu GERÇEKTEN anlatılıyorsa "
+            "kullanılır — ör. savunma bütçesi için 'manyetik kalkan' YANLIŞ; o durumda akis / panel / alternatif / "
+            "teleskop gibi konuya uyanı seç. strateji bölgesi en az ~3°×2° (kale/şehir tek başına değil, çevresiyle).")
 
 
 def imza_denetle(sahneler_: list[dict], bicim: str, kanal: str, bolum_mu: bool = False) -> list[str]:
@@ -245,6 +248,49 @@ def imza_denetle(sahneler_: list[dict], bicim: str, kanal: str, bolum_mu: bool =
     return []
 
 
+def imza_eksik_mi(hatalar: list[str]) -> bool:
+    return any(str(x).startswith("imza tekniği eksik") for x in hatalar or [])
+
+
+def imza_yedek_tarih(sahneler_: list[dict], yil_varsayilan: int = 1500) -> str | None:
+    """Faz-153: Gemini iki turda da imza sahnesi eklemediyse (Tarih kanalı) en geniş açılı ara harita sahnesi
+    ZAMAN KATMANLARI'na çevrilir: aynı bölge, sabit kamera, yüzyıllar. Sınırlar tarihî veriden çizilir; odak/sahip
+    iddiası EKLENMEZ (uydurma yok). Anlatım korunur. Değişiklik notu döner, uygun sahne yoksa None."""
+    if "zaman_katman" not in imza_acik("tarih"):
+        return None
+    adaylar = [(i, s_) for i, s_ in enumerate(sahneler_) if s_.get("tur") == "harita" and i > 0
+               and isinstance(s_.get("kamera"), dict) and (s_["kamera"].get("merkez") or [None])[0] is not None]
+    if not adaylar:
+        adaylar = [(i, s_) for i, s_ in enumerate(sahneler_) if s_.get("tur") == "harita"
+                   and isinstance(s_.get("kamera"), dict) and s_["kamera"].get("merkez")]
+    if not adaylar:
+        return None
+    i, s_ = max(adaylar, key=lambda a: (float(a[1]["kamera"].get("genislik_km") or 0), a[0]))
+    k = s_["kamera"]
+    try:
+        lon, lat = float(k["merkez"][0]), float(k["merkez"][1])
+        gen = min(max(float(k.get("genislik_km") or 1600), 900.0), 4200.0)
+        yil = int(s_.get("yil") or yil_varsayilan)
+    except (TypeError, ValueError, IndexError, KeyError):
+        return None
+    import math as _m
+    dy = gen / 111.0 * 0.5
+    dx = dy / max(_m.cos(_m.radians(lat)), 0.3)
+    devletler = []
+    for h_ in [s_] + [x for x in sahneler_ if x.get("tur") == "harita"]:   # tüm haritalardaki taraflar (rakipler dahil)
+        for d in h_.get("devletler") or []:
+            ad = str(d.get("ad") if isinstance(d, dict) else d).strip()
+            if ad and ad not in devletler:
+                devletler.append(ad)
+    devletler = devletler[:4]
+    yeni = {"tur": "zaman_katman", "baslik": "AYNI TOPRAK, FARKLI YÜZYILLAR",
+            "bolge": [round(lon - dx, 2), round(lat - dy, 2), round(lon + dx, 2), round(lat + dy, 2)],
+            "yillar": sorted({yil - 200, yil - 100, yil, yil + 100}), "devletler": devletler,
+            "anlatim": s_.get("anlatim") or [], "_imza_yedek": True}
+    sahneler_[i] = yeni
+    return f"imza yedeği: sahne {i + 1} (harita) → zaman_katman {yeni['yillar']}"
+
+
 def istem(kanal: str) -> str:
     parca = [oncelik(kanal)] if oncelik(kanal) else []
     for tur in KANAL_TURLERI[kanal]:
@@ -259,6 +305,37 @@ def istem(kanal: str) -> str:
     return "\n".join(parca)
 
 
+KONU_ANAHTAR = {   # Faz-153: bilim imzaları mecaz olamaz — sahne anlatımı gerçekten o fiziksel konuyu anlatmalı
+    "gorunmez:manyetik": ("manyet", "güneş rüzg", "kutup ışı", "aurora", "radyasyon", "pusula", "kozmik", "parçacık"),
+    "gorunmez:ic_yapi": ("çekirdek", "manto", "kabuk", "iç yapı", "magma", "sismik", "katman", "derinlik"),
+    "astronomi": ("güneş", "gündüz", "gece", "mevsim", "ekinoks", "gündönüm", "yörünge", "eksen", "doğ", "bat",
+                  "saat", "ay ", "yıldız", "gezegen"),
+    "deprem_lab": ("deprem", "fay", "sarsıntı", "büyüklü", "sismik", "kırıl", "artçı"),
+    "fay3b": ("deprem", "fay", "sarsıntı", "büyüklü", "sismik", "kırıl", "zemin"),
+}
+
+
+def _kucuk(m: str) -> str:
+    return str(m).replace("I", "ı").replace("İ", "i").lower()
+
+
+def konu_uyumu(s_: dict) -> str | None:
+    t_ = s_.get("tur")
+    if t_ == "gorunmez":
+        model = s_.get("model") or "manyetik"
+        anahtar = KONU_ANAHTAR["gorunmez:ic_yapi"] + KONU_ANAHTAR["gorunmez:manyetik"] if model == "yolculuk" \
+            else KONU_ANAHTAR.get(f"gorunmez:{model}", KONU_ANAHTAR["gorunmez:manyetik"])
+    elif t_ in KONU_ANAHTAR:
+        anahtar = KONU_ANAHTAR[t_]
+    else:
+        return None
+    metin = _kucuk(" ".join(str(c.get("metin") or "") for c in s_.get("anlatim") or []) + " " + str(s_.get("baslik") or ""))
+    if not metin.strip() or any(a in metin for a in anahtar):
+        return None
+    return (f"'{t_}' sahnesi anlatımla ilgisiz (mecaz kullanım yasak: ör. savunma bütçesi için manyetik kalkan) — "
+            "bu sahneyi konuya gerçekten uyan bir imza türüne çevir (akis / panel / alternatif / teleskop ...)")
+
+
 def denetle(sahneler_: list[dict], kimlikler: set) -> list[str]:
     from motor.anlatim import deprem_lab, fay3b, sehir_katman, strateji
     h = strateji.denetle(sahneler_, kimlikler) + deprem_lab.denetle(sahneler_, kimlikler) + \
@@ -270,6 +347,9 @@ def denetle(sahneler_: list[dict], kimlikler: set) -> list[str]:
                 h.append(f"sahne {i}: sehir3b '{s_.get('sehir')}' paketi yok")
     for i, s_ in enumerate(sahneler_, 1):
         t_ = s_.get("tur")
+        uy = konu_uyumu(s_)
+        if uy:
+            h.append(f"sahne {i}: {uy}")
         if t_ == "zaman_katman":
             od = s_.get("odak") or {}
             if od.get("sahipler") and od.get("kaynak") not in kimlikler:

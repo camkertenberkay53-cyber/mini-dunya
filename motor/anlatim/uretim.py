@@ -804,6 +804,28 @@ def _sahneli_senaryo(g, konu, ara, bicim, bolum=None, ozetler=None) -> dict:
         if len(h2) > len(h):
             sen2, h2 = sen, h
         sen = sen2
+        from motor.anlatim import gz_ortak as _gz
+        if _gz.imza_eksik_mi(h2):   # Faz-153: imza zorunlu — tek odaklı ikinci onarım, sonra (Tarih) yedek çevirme
+            imz = [x for x in h2 if x.startswith("imza tekniği eksik")]
+            log(f"imza kapısı: {imz[0][:120]} → hedefli onarım")
+            sen3 = _gemini_json(g, istem + "\n\nTEK DÜZELTME: aşağıdaki senaryoya, istemdeki İMZA TEKNİKLERİ listesinden "
+                                "konuya en uygun sahne(ler)i EKLE ya da mevcut bir sahneyi o türe ÇEVİR (" + imz[0]
+                                + "). Anlatım cümlelerini, kart kimliklerini ve diğer sahneleri değiştirme; aynı JSON "
+                                "biçimi.\n\nSENARYO:\n" + json.dumps(sen, ensure_ascii=False)[:12000],
+                                "anlatim_imza", {"bolum": (bolum or {}).get("no")})
+            if isinstance(sen3, list):
+                sen3 = {"sahneler": sen3}
+            if isinstance(sen3, dict) and sen3.get("sahneler"):
+                h3 = senaryo_denetle(sen3, ara, bicim, bolum_mu=bolum is not None,
+                                     hedef_kelime=(bolum or {}).get("kelime"))
+                if not _gz.imza_eksik_mi(h3) and len(h3) <= len(h2) + 1:
+                    sen, h2 = sen3, h3
+                    log("imza kapısı: hedefli onarım tuttu")
+            if _gz.imza_eksik_mi(h2) and tarz() != "dunya":
+                not_ = _gz.imza_yedek_tarih(sen.get("sahneler") or [], int(sen.get("yil") or 1500))
+                log(f"imza kapısı: {not_ or 'yedek uygulanamadı'}")
+                if not_:
+                    h2 = [x for x in h2 if not x.startswith("imza tekniği eksik")]
         kritik = [x for x in h2 if "bilinmeyen kart" in x or "kaynak kartı" in x or "sahneler yok" in x
                   or "yazıyla" in x]
         if kritik:   # kaynaksız iddia içeren cümleler çıkarılır (uydurma yayınlanmaz)
