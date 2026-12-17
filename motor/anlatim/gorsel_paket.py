@@ -153,12 +153,62 @@ def commons_foto(sorgu: str, getir=_get, api=None) -> tuple[Path, str] | None:
     return None
 
 
+ESER_SERBEST = re.compile(r"^(cc0|public domain|pd\b|pd-)", re.I)   # Faz-137: arşiv eseri yalnız kamu malı
+ESER_FOTO = re.compile(r"(selfie|\b(19[5-9]\d|20\d\d)\b)", re.I)   # 1950 sonrası görünen eser atlanır
+
+
+def commons_eser(sorgu: str, getir=_get, api=None) -> tuple[Path, str] | None:
+    """Faz-137: arşiv eseri (tarihî portre, minyatür, ferman, gravür, eski harita) — YALNIZ kamu malı (PD/CC0).
+    Kişi tasviri serbest (tarihî tablo/eski fotoğraf), ama başlığında/açıklamasında 1950 sonrası yıl geçenler atlanır."""
+    q = urllib.parse.urlencode({"action": "query", "format": "json", "generator": "search", "gsrnamespace": 6,
+                                "gsrsearch": f"{sorgu} filetype:bitmap", "gsrlimit": 15, "prop": "imageinfo",
+                                "iiprop": "url|extmetadata|size|mime", "iiurlwidth": 1400})
+    try:
+        if api:
+            d = api(f"{COMMONS_API}?{q}")
+        else:
+            req = urllib.request.Request(f"{COMMONS_API}?{q}", headers={"User-Agent": UA})
+            with urllib.request.urlopen(req, timeout=25) as r:
+                d = json.loads(r.read().decode())
+    except Exception:   # noqa: BLE001
+        return None
+    for p in sorted((d.get("query") or {}).get("pages", {}).values(), key=lambda p: p.get("index", 99)):
+        ii = (p.get("imageinfo") or [{}])[0]
+        md = ii.get("extmetadata") or {}
+        lis = _temiz((md.get("LicenseShortName") or {}).get("value"))
+        baslik = p.get("title", "")
+        aciklama = _temiz((md.get("ImageDescription") or {}).get("value"))[:300]
+        if not lis or not ESER_SERBEST.match(lis):
+            continue
+        if ESER_FOTO.search(baslik) or ESER_FOTO.search(aciklama):
+            continue
+        if ii.get("mime") not in ("image/jpeg", "image/png") or int(ii.get("width") or 0) < 600:
+            continue
+        url = ii.get("thumburl") or ii.get("url")
+        yol = getir(url, ONBELLEK / "eser" / (hashlib.sha1(url.encode()).hexdigest()[:16] + ".jpg"))
+        if yol is None:
+            continue
+        sanatci = _temiz((md.get("Artist") or {}).get("value"))[:80] or "bilinmiyor"
+        return yol, f"{baslik.replace('File:', '')} — {sanatci}, {lis} (Wikimedia Commons)"
+    return None
+
+
 def on_hazirlik(sen: dict, getir=_get, api=None) -> list[str]:
     """Render'dan önce: 'foto' ve 'yakin' öğelerinin dosyalarını indirir (spec'e '_dosya' / '_katmanlar' yazar).
     Dönüş: açıklamaya eklenecek atıflar."""
     atif = []
     foto_hak, yakin_hak = 4, 2   # videoda en çok 4 fotoğraf, 2 yere iniş
+    eser_hak = 10                 # Faz-137: arşiv eseri sahnesi (video başına)
     for s in sen.get("sahneler") or []:
+        if s.get("tur") == "arsiv":   # Faz-137: tarihî portre / minyatür / ferman (kamu malı)
+            if eser_hak > 0 and s.get("ara"):
+                eser_hak -= 1
+                r = commons_eser(str(s["ara"]), getir, api)
+                if r:
+                    s["_dosya"], a = str(r[0]), r[1]
+                    if a not in atif:
+                        atif.append(a)
+            continue
         if s.get("tur") != "dunya":
             continue
         if s.get("belge") and (s.get("bilgi_karti") or s.get("buyuk_yazi")):   # aynı alan: belge çıkar

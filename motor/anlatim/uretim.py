@@ -52,7 +52,8 @@ EKONOMIK_MODEL = {"uzun": True, "shorts": "hepsi"}   # Faz-84b: Shorts'ta kanca 
 FPS = 30
 CUMLE_ARASI = 0.12   # Faz-84: parçalı seslendirmede cümle sonu duraklaması zaten sesin içinde
 IKON_ATIF = "Simge yazarları: Lorc, Delapouite ve diğerleri. Yazı tipleri: Cardo, Poppins (OFL)."
-SAHNE_TURLERI = ("kanca", "harita", "kart", "zaman", "karsilastirma", "gorsel", "alinti", "dunya", "nokta", "olcek", "yazi")
+SAHNE_TURLERI = ("kanca", "harita", "kart", "zaman", "karsilastirma", "gorsel", "alinti", "dunya", "nokta", "olcek", "yazi",
+                 "arsiv")
 
 
 def log(m: str) -> None:
@@ -200,9 +201,16 @@ ferman, kitabe). İlk sahne 'harita': "kanca_yazi" (ekranda büyük çıkan 3-6 
 (kusatma), sefer rotası, ticaret yolu, devlet karşılaştırması (alan_goster).
 SAHNE KARIŞIMI ZORUNLU: sahnelerin en çok %60'ı (uzunda %50'si) harita; Shorts'ta en az 3, uzunda en az 4 farklı
 sahne türü. Hangi türün nerede kullanılacağını İÇERİK belirler: tarih/sıra → zaman, sayı/güç → karsilastirma,
-kurum/düzen → kart, tarihî söz → alinti, yer/hareket → harita. Her videoda aynı sırayı kullanma."""
+kurum/düzen → kart, tarihî söz → alinti, yer/hareket → harita, KİŞİ/ESER/BELGE → arsiv. Her videoda aynı sırayı
+kullanma.
+ARŞİV SAHNESİ (Faz-137 — kanalı belgesel yapan tür; Shorts'ta 1-2, uzunda 3-6): gerçek tarihî eser — padişah/komutan
+portresi, Osmanlı minyatürü, ferman/antlaşma metni, gravür, eski harita. {"tur": "arsiv", "ara": "<Wikimedia Commons
+İngilizce arama: kişi/eser + sanatçı/yıl, ör. 'Mehmed II portrait Gentile Bellini', 'Siege of Vienna 1529
+Ottoman miniature', 'Treaty of Karlowitz 1699 document'>", "tip": "portre|minyatur|belge|gravur|harita",
+"baslik": "FATİH SULTAN MEHMET", "alt": "Gentile Bellini, 1480"}. Yalnız 1900 öncesi kişi/olay (eser kamu malı
+olmalı); 'alt' eserin gerçek sanatçısı/tarihi ya da belgenin gerçek adı — bilmiyorsan yalnız dönem yaz, UYDURMA."""
 
-HARITA_TURLERI = ("harita", "zaman", "karsilastirma", "kart", "alinti")
+HARITA_TURLERI = ("harita", "zaman", "karsilastirma", "kart", "alinti", "arsiv")
 HARITA_ORANI_EN_COK = {"shorts": 0.60, "uzun": 0.50}
 EN_AZ_TUR = {"shorts": 3, "uzun": 4}
 
@@ -1690,6 +1698,8 @@ def uret(konu: str, bicim: str, kimlik: str, is_kok: Path, cikti: Path, g=None, 
     rapor["yakin_sayisi"] = sum(1 for s_ in sen["sahneler"] if (s_.get("yakin") or {}).get("_katmanlar"))
     from motor.anlatim import yaolsaydi  # noqa: F401,E402 — 'dunya' sahne türünü kaydeder (Faz-112: iki kanalda)
     from motor.anlatim import veri_sahneleri  # noqa: F401,E402 — Faz-136: nokta / olcek / yazi
+    from motor.anlatim import arsiv_sahnesi  # noqa: F401,E402 — Faz-137: tarihî eser (portre/minyatür/ferman)
+    rapor["arsiv_sayisi"] = sum(1 for s_ in sen["sahneler"] if s_.get("tur") == "arsiv" and s_.get("_dosya"))
     liste = [{"spec": s, "sure": d} for s, d in zip(sen["sahneler"], sahne_sure) if d > 0]
     sessiz = is_ / "goruntu.mp4"
     if tarz() == "dunya":
