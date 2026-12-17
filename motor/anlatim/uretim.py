@@ -76,12 +76,49 @@ def tarz() -> str:
 def dunya_istemi(konu: str, ara: dict, bicim: str, bolum: dict | None = None, taslak: list | None = None) -> str:
     from motor.anlatim import dunya_istem
     ek = cesitlilik_istemi(konu, bicim) if (bicim == "shorts" or (bolum or {}).get("no") in (None, 1, "1")) else ""
-    return dunya_istem.istem(konu, ara, bicim, ek, bolum, taslak)
+    return dunya_istem.istem(konu, ara, bicim, ek + "\n\n" + GORSEL_CESITLILIK, bolum, taslak)
 
 
 def dunya_denetle(sahneler: list[dict], bicim: str) -> list[str]:
     from motor.anlatim import dunya_istem
     return dunya_istem.denetle(sahneler, bicim)
+
+
+GORSEL_CESITLILIK = """GÖRSEL ÇEŞİTLİLİK (her video farklı görünmeli; tekrar eden görüntü izleyiciyi kaçırır):
+- Kamera her sahnede FARKLI bir kadraj kursun: ölçeği değiştir (kıta ~6000 km → bölge ~1500 km → şehir ~300 km), ya
+  da başka bir yere geç. Aynı merkez ve aynı ölçek iki sahneden fazla art arda GELMEZ.
+- Aynı efekt/kart türü (belge, damga, bilgi kartı, büyük yazı) art arda iki sahnede kullanılmaz; 'belge' Shorts'ta en
+  çok 1, uzun videoda en çok 3 kez.
+- Kamera hareketini çeşitlendir: yakınlaşma, uzaklaşma, kayma (kamera_son ile); hepsi aynı yöne gitmesin."""
+
+
+def kadraj(s: dict) -> tuple[float, float, float] | None:
+    """Faz-134: sahnenin son kamera kadrajı (boylam, enlem, genişlik km) — tekrar denetimi için."""
+    k = s.get("kamera_son") or (s.get("kamera") or {}).get("son") or s.get("kamera") or {}
+    m, g = k.get("merkez"), k.get("genislik_km")
+    try:
+        return float(m[0]), float(m[1]), float(g)
+    except (TypeError, ValueError, IndexError, KeyError):
+        return None
+
+
+def kadraj_tekrari(sahneler: list[dict]) -> list[str]:
+    """Aynı kadraj (merkez ~1,5° ve genişlik ±%35 içinde) üç sahne art arda → hata; 'belge' art arda → hata."""
+    h, seri, onceki = [], 1, None
+    for i, s in enumerate(sahneler, 1):
+        k = kadraj(s)
+        if k and onceki and abs(k[0] - onceki[0]) < 1.5 and abs(k[1] - onceki[1]) < 1.5 \
+                and 0.65 < k[2] / max(1.0, onceki[2]) < 1.55:
+            seri += 1
+            if seri == 3:
+                h.append(f"sahne {i}: aynı kadraj üç sahne art arda ({k[2]:.0f} km, {k[1]:.1f}°K {k[0]:.1f}°D) — "
+                         "ölçeği değiştir ya da başka yere geç (GÖRSEL ÇEŞİTLİLİK)")
+        else:
+            seri = 1
+        onceki = k or onceki
+        if i > 1 and s.get("belge") and sahneler[i - 2].get("belge"):
+            h.append(f"sahne {i}: 'belge' art arda iki sahnede — birini başka bir öğeyle değiştir")
+    return h
 
 
 def gorselsiz() -> bool:
@@ -116,7 +153,7 @@ def harita_kilavuzu() -> str:
     tut = [p for p in parcalar[1:] if p.startswith('- "harita"')]
     son = parcalar[-1].split("\nSimge adları", 1)
     ek = ("\nSimge adları" + son[1]) if len(son) == 2 else ""
-    return (HARITA_YALNIZ + "\n\nSAHNE TÜRÜ (tek tür): \"tur\": \"harita\". Sahneler birbirinden farklı harita "
+    return (HARITA_YALNIZ + "\n\n" + GORSEL_CESITLILIK + "\n\nSAHNE TÜRÜ (tek tür): \"tur\": \"harita\". Sahneler birbirinden farklı harita "
             "hareketleriyle çeşitlenir (buyume / savas / kusatma / rota / ticaret / alan_goster / kamera).\n"
             + "\n".join(tut) + ek)
 
@@ -395,6 +432,7 @@ def senaryo_denetle(sen: dict, ara: dict, bicim: str, bolum_mu: bool = False, he
         return ["sahneler yok"]
     kelime = 0
     onceki, ust_uste = None, 0
+    h += kadraj_tekrari(sahneler)   # Faz-134: iki kanal için görsel tekrar denetimi
     if tarz() == "dunya":   # Faz-96: dünya biçimi kendi kuralları + ortak kart/sayı denetimleri
         h += dunya_denetle(sahneler, bicim)
     elif tarz() == "harita":   # Faz-89: yalnız harita formatı
@@ -800,6 +838,16 @@ def benzerlik(sen: dict, durum_yolu: Path | None = None, son: int = 40) -> tuple
 BENZERLIK_ESIGI = 0.72
 
 
+def video_sirasi(durum_yolu: Path | None = None) -> int:
+    """Faz-134: kanalın bugüne kadar ürettiği video sayısı (görsel tema/stil sırası için; art arda farklı)."""
+    yol = Path(durum_yolu or os.environ.get("YAYIN_DURUM") or "yayin/durum.json")
+    try:
+        d = json.loads(yol.read_text()) if yol.exists() else {}
+    except (OSError, ValueError):
+        return 0
+    return sum(1 for v in d.values() if isinstance(v, dict) and v.get("durum") in ("yuklendi", "uretildi"))
+
+
 _TUREV_ODAK = ""   # Faz-122: türev Shorts'ta senaryo istemine eklenen odak (uret başında sıfırlanır)
 TUREV_KLASOR = Path(os.environ.get("TUREV_KLASOR") or "yayin")
 
@@ -1106,6 +1154,12 @@ def kalite_kapisi(rapor: dict, sen: dict) -> list[str]:
     kanca = next((x for x in sen["sahneler"] if x.get("tur") == "kanca"), None)
     if kanca is not None and not kanca.get("dosya"):
         h.append("kanca resmi üretilemedi")
+    gt = rapor.get("gorsel_tekrar") or {}
+    if gt.get("tekrar_orani") is not None:   # Faz-134: aynı görüntü videoda defalarca dönüyorsa yayınlanmaz
+        from motor.anlatim import gorsel_denetim as _gd
+        sinir = _gd.TEKRAR_EN_COK.get(rapor.get("format") or "shorts", 0.35)
+        if gt["tekrar_orani"] > sinir:
+            h.append(f"görüntü tekrarı %{gt['tekrar_orani'] * 100:.0f} (sınır %{sinir * 100:.0f}) — aynı kadraj tekrar ediyor")
     if rapor.get("format") == "shorts" and (rapor.get("sure_sn") or 0) > SHORTS_EN_COK_SN + 0.5:
         h.append(f"Shorts {rapor['sure_sn']:.0f} sn — {SHORTS_EN_COK_SN + 0.5:.0f} sn sınırını aşıyor (senaryo yeniden yazılacak)")
     r = rapor.get("resim") or {}
@@ -1478,13 +1532,16 @@ def uret(konu: str, bicim: str, kimlik: str, is_kok: Path, cikti: Path, g=None, 
         rapor["notlar"] += harita_yalniz_duzelt(sen)
     if tarz() == "dunya":   # Faz-103: karma — çizimli haritada madalyon (resim) yok; dunya/harita dışı tür kalmasın
         import zlib
-        stil = os.environ.get("DUNYA_STIL") or ("canli", "gece", "altin", "gece")[zlib.crc32(kimlik.encode()) % 4]
+        stil = os.environ.get("DUNYA_STIL") or ("canli", "gece", "altin")[video_sirasi() % 3]   # Faz-134: art arda aynı değil
         rapor["gorunum"] = stil   # Faz-109: video başına görünüm çeşitliliği (gece ağırlıklı: çok izlenen tarz)
         for s_ in sen["sahneler"]:
             s_.setdefault("_stil", stil)
             if s_.get("tur") == "harita":
                 s_.pop("madalyonlar", None)
         sen["sahneler"] = [s_ for s_ in sen["sahneler"] if s_.get("tur") in ("dunya", "harita")] or sen["sahneler"]
+    if tarz() != "dunya":   # Faz-134: harita teması video başına döner (art arda iki video aynı görünmez)
+        from motor.anlatim import cizim as _cz
+        rapor["tema"] = _cz.tema_uygula(_cz.TEMA_SIRASI[video_sirasi() % len(_cz.TEMA_SIRASI)])
     planli_resim = sum(1 for s in sen["sahneler"] if s.get("tur") in GORSEL_TURLERI)
     if not gorselsiz():   # Faz-89/96: harita ve dünya biçimlerinde resim yok (maliyet: senaryo + ses)
         rapor["notlar"] += gorselleri_uret(sen, konu, is_, b["ai_gorsel"], ekonomik=EKONOMIK_MODEL[bicim])
@@ -1559,6 +1616,11 @@ def uret(konu: str, bicim: str, kimlik: str, is_kok: Path, cikti: Path, g=None, 
         rapor["uydu_doku"] = dict(_yo.DOKU_KAYNAK)   # Faz-101: hangi uydu dokusu (net: nasa_21600 / ssc_8k)
         if _yo.CAKISMA:
             log(f"UYARI yazı çakışması: {len(_yo.CAKISMA)} saniyede örtüşen etiket")
+    try:   # Faz-134: görüntü tekrar ölçümü (kalite kapısı aşırı tekrarı durdurur)
+        from motor.anlatim import gorsel_denetim
+        rapor["gorsel_tekrar"] = gorsel_denetim.olc(sessiz, bicim)
+    except Exception as e:   # noqa: BLE001 — ölçüm yapılamazsa video düşmez
+        rapor["notlar"].append(f"görsel tekrar ölçülemedi: {str(e)[:100]}")
     rapor["sinir_kaynaklari"] = r["raporlar"]
     if r.get("harita_denetim"):
         rapor["harita_denetim"] = r["harita_denetim"]

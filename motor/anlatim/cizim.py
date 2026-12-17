@@ -26,6 +26,33 @@ RENK = {
     "nehir": (0.42, 0.62, 0.70), "murekkep": (0.16, 0.12, 0.09), "kagit": (0.95, 0.91, 0.82), "beyaz": (1, 1, 1),
     "vurgu": (0.74, 0.16, 0.15), "altin": (0.86, 0.66, 0.22),
 }
+# Faz-134: video başına harita teması (her video aynı parşömen-petrol görünmesin). Sıra kanal kayıt sayısına göre
+# döner → art arda iki video asla aynı temada olmaz. Devlet renkleri her temada kara tonundan ayrışır.
+TEMALAR = {
+    "parsomen": dict(RENK),
+    "gece": {"deniz_ust": (0.055, 0.085, 0.150), "deniz_alt": (0.025, 0.040, 0.085), "deniz_kiyi": (0.25, 0.42, 0.58),
+             "kara": (0.235, 0.255, 0.300), "kara_golge": (0.165, 0.180, 0.215), "kiyi": (0.62, 0.74, 0.86),
+             "nehir": (0.34, 0.56, 0.78)},
+    "murekkep": {"deniz_ust": (0.835, 0.865, 0.860), "deniz_alt": (0.770, 0.810, 0.810), "deniz_kiyi": (0.62, 0.68, 0.70),
+                 "kara": (0.975, 0.960, 0.915), "kara_golge": (0.880, 0.850, 0.780), "kiyi": (0.14, 0.12, 0.11),
+                 "nehir": (0.40, 0.52, 0.62)},
+    "zumrut": {"deniz_ust": (0.070, 0.230, 0.360), "deniz_alt": (0.035, 0.145, 0.250), "deniz_kiyi": (0.45, 0.70, 0.76),
+               "kara": (0.600, 0.690, 0.500), "kara_golge": (0.460, 0.550, 0.370), "kiyi": (0.20, 0.27, 0.17),
+               "nehir": (0.36, 0.62, 0.78)},
+    "bozkir": {"deniz_ust": (0.200, 0.290, 0.320), "deniz_alt": (0.135, 0.205, 0.235), "deniz_kiyi": (0.55, 0.66, 0.64),
+               "kara": (0.830, 0.700, 0.500), "kara_golge": (0.690, 0.555, 0.360), "kiyi": (0.40, 0.27, 0.15),
+               "nehir": (0.40, 0.58, 0.64)},
+}
+TEMA_SIRASI = ("parsomen", "gece", "bozkir", "murekkep", "zumrut")
+
+
+def tema_uygula(ad: str) -> str:
+    ad = ad if ad in TEMALAR else "parsomen"
+    RENK.update(TEMALAR["parsomen"])
+    RENK.update(TEMALAR[ad])
+    return ad
+
+
 # Faz-92: renk körlüğüne uygun — kırmızının rakibi yeşil değil mavi (kırmızı-yeşil karışmaz)
 DEVLET_RENKLERI = [(0.70, 0.16, 0.15), (0.14, 0.40, 0.66), (0.80, 0.56, 0.16), (0.36, 0.25, 0.55), (0.15, 0.42, 0.58),
                    (0.55, 0.30, 0.18), (0.48, 0.52, 0.20), (0.62, 0.22, 0.42)]

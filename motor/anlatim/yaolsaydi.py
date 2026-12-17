@@ -951,10 +951,21 @@ class Dunya(Sahne):
             ctx.set_source_rgba(0.08, 0.02, 0.0, 0.18)
             ctx.paint()
 
+    def _yakin_soluklugu(self, iz, geo, dx=0.0, dy=0.0) -> float:
+        """Faz-134: ülke ekrandan çok büyükse (kamera ülkenin içine yakınlaşmış) dolgu soluklaşır. Bayrak dolgusu
+        yakın planda ekranı düz renk/yıldızla kaplıyor, şehir noktası boşlukta duruyor gibi görünüyordu (Uçak
+        videosu: ABD bayrağının içinde 'Millville')."""
+        b0 = geo.bounds
+        x0, y0 = iz.p(b0[0] + dx, b0[3] + dy)
+        x1, y1 = iz.p(b0[2] + dx, b0[1] + dy)
+        oran = max(abs(x1 - x0) / max(1.0, self.w), abs(y1 - y0) / max(1.0, self.h))
+        return min(1.0, max(0.15, 1.0 - (oran - 1.1) * 0.85))   # ekranın 1,1 katına kadar tam; ~2 katta %15
+
     def _ulke_ciz(self, ctx, iz, d, t, dx=0.0, dy=0.0, alfa=1.0):
         a = z.cikis(z.aralik(t, d["bas"], 0.6)) * alfa
         if a <= 0:
             return
+        a *= self._yakin_soluklugu(iz, d["geo"], dx, dy)
         c = d["geo"].representative_point()
         cx, cy = iz.p(c.x + dx, c.y + dy)
         sc = 0.92 + 0.08 * z.zipla(min(1.0, a))   # hafif büyüyerek oturma
