@@ -179,8 +179,25 @@ ISTEMLER = {
 KANAL_TURLERI = {"dunya": ("gorunmez", "alternatif", "akis", "panel"), "tarih": ("zaman_katman", "strateji", "kayip_sehir")}
 
 
+IMZA = {   # kanalın imza teknikleri (kullanıcı kararı 17 Aralık: yeni tekniklerle videolar öncelikli)
+    "dunya": [("teleskop", "OLCEK_TELESKOP"), ("fizik", "FIZIK_SIM"), ("gorunmez", "GORUNMEZ_DUNYA"),
+              ("alternatif", "ALTERNATIF_GELECEK"), ("akis", "CANLI_AKIS"), ("panel", "COK_OLCEK_PANEL")],
+    "tarih": [("nehir", "GUC_NEHRI"), ("zaman_katman", "ZAMAN_KATMANLARI"), ("strateji", "STRATEJI_LAB"),
+              ("kayip_sehir", "KAYIP_SEHIR")],
+}
+
+
+def oncelik(kanal: str) -> str:
+    acik_ = [t for t, a in IMZA[kanal] if os.environ.get(a, "0") == "1"]
+    if not acik_:
+        return ""
+    return ("İMZA TEKNİKLERİ ÖNCELİKLİ (kanalı diğerlerinden ayıran anlatım): bu videoda konuya UYAN en az 1 (uzun "
+            "videoda en az 2) imza sahnesi kullan: " + ", ".join(f'"{t}"' for t in acik_) + ". Konuya uymuyorsa "
+            "zorlama; uyan varsa mutlaka kullan ve videonun en çarpıcı anına koy.")
+
+
 def istem(kanal: str) -> str:
-    parca = []
+    parca = [oncelik(kanal)] if oncelik(kanal) else []
     for tur in KANAL_TURLERI[kanal]:
         if acik(tur):
             metin = ISTEMLER[tur]
