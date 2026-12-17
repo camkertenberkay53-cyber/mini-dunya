@@ -1,0 +1,32 @@
+[
+ {
+  "dosya": "masa_9x16_ce3ef35027.jpg",
+  "oran": "9:16",
+  "orta_dis": 0.629,
+  "model": "gemini-3.1-flash-image",
+  "istem": "Top-down flat lay photograph of an antique desk made of polished mahogany. soft cool daylight from a window on the right. Props arranged ONLY along the outer edges and corners of the frame: an astrolabe, stacked antique books, a feather quill, a small brass oil lamp. The CENTER of the desk (about two thirds of the frame) is completely EMPTY bare wood surface — no paper, no map, no objects, no text in the center. Photorealistic, high detail, cinematic, subtle film grain. No people, no hands, no letters, no writing, no watermark.",
+  "ahsap": 2,
+  "isik": 1,
+  "takim": 3
+ },
+ {
+  "dosya": "masa_9x16_17e4967489.jpg",
+  "oran": "9:16",
+  "orta_dis": 0.772,
+  "model": "gemini-3.1-flash-image",
+  "istem": "Top-down flat lay photograph of an antique desk made of dark walnut wood with deep grain. warm candlelight from the upper left, deep shadows. Props arranged ONLY along the outer edges and corners of the frame: chess pieces, an old pocket watch, a magnifying glass, a dried rose, a leather pouch. The CENTER of the desk (about two thirds of the frame) is completely EMPTY bare wood surface — no paper, no map, no objects, no text in the center. Photorealistic, high detail, cinematic, subtle film grain. No people, no hands, no letters, no writing, no watermark.",
+  "ahsap": 0,
+  "isik": 0,
+  "takim": 4
+ },
+ {
+  "dosya": "masa_9x16_567d317a8f.jpg",
+  "oran": "9:16",
+  "orta_dis": 0.793,
+  "model": "gemini-3.1-flash-image",
+  "istem": "Top-down flat lay photograph of an antique desk made of dark walnut wood with deep grain. warm brass desk lamp light from the top, cozy glow. Props arranged ONLY along the outer edges and corners of the frame: chess pieces, an old pocket watch, a magnifying glass, a dried rose, a leather pouch. The CENTER of the desk (about two thirds of the frame) is completely EMPTY bare wood surface — no paper, no map, no objects, no text in the center. Photorealistic, high detail, cinematic, subtle film grain. No people, no hands, no letters, no writing, no watermark.",
+  "ahsap": 0,
+  "isik": 2,
+  "takim": 4
+ }
+]
