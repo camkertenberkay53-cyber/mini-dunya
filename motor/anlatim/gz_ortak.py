@@ -14,6 +14,7 @@ ANAHTARLAR = {   # tur → anahtar (varsayılan kapalı; örnekler onaylanınca 
     "gorunmez": "GORUNMEZ_DUNYA", "alternatif": "ALTERNATIF_GELECEK", "akis": "CANLI_AKIS",
     "panel": "COK_OLCEK_PANEL", "zaman_katman": "ZAMAN_KATMANLARI", "strateji": "STRATEJI_LAB",
     "kayip_sehir": "KAYIP_SEHIR",
+    "astronomi": "ASTRONOMI_SIM", "deprem_lab": "DEPREM_LAB", "sehir_katman": "SEHIR_KATMAN",   # Faz-149
 }
 
 
@@ -172,18 +173,33 @@ ISTEMLER = {
   "belgeli|varsayim", "kaynak": "k1"}], "ikmal": [{"taraf", "yol": [[lon, lat], ...], "kanit", "kaynak"}],
   "kararlar": [{"metin", "lon", "lat", "kanit", "kaynak"}]} — HER öğede kanit ZORUNLU: belgeli yalnız kaynak kartıyla;
   yorum ve 'olsaydı' seçenekleri 'varsayim'. Ekranda kesin ayrışır.""",
+    "sehir_katman": """- "tur": "sehir_katman" — KATMANLI ŞEHİR REKONSTRÜKSİYONU (Faz-149; aynı şehir dönem dönem; yapılar
+  kaynak verisine göre yükselir/yıkılır/dönüşür; kesinlik 3 kademe ve tarih belirsizliği ekranda):
+  {"tur": "sehir_katman", "sehir": "konstantinopolis", "baslik": "BİR ŞEHRİN 1300 YILI", "donemler": [330, 560,
+  1200, 1453, 1500, 1620]} — paket dışı şehir YOK; anlatım dönemlerle aynı sırada ilerlesin.""",
     "kayip_sehir": """- "tur": "kayip_sehir" — KAYIP ŞEHİR REKONSTRÜKSİYONU (Faz-148; 2.5D eğik bakış, belgeli konumlar):
   {"tur": "kayip_sehir", "sehir": "konstantinopolis", "yil": 1450, "baslik": "1453'TE KONSTANTİNOPOLİS",
   "vurgu": ["Theodosius Kara Surları", "Ayasofya", "Galata Kulesi"]} — şehir paketleri: """,
+    "astronomi": """- "tur": "astronomi" — ASTRONOMİK MEVSİM SİMÜLATÖRÜ (Faz-149; Güneş'in konumu hesaplanır, küre gerçek
+  ışıkla aydınlanır, gece tarafında gerçek kent ışıkları): {"tur": "astronomi", "model": "gun|yil|karsilastirma",
+  "baslik": "MEVSİMLER NASIL OLUŞUR?", "tarih": "06-21", "egimler": [23.44], "merkez": [30, 25]} — gun: o tarihte
+  24 saat (gece-gündüz sınırı döner); yil: bir yıl akar (kutup gecesi/gündüzü); karsilastirma: 2-4 eğiklik aynı
+  saatte yan yana. Gündüz süreleri ekranda hesaplanır; anlatımda yuvarlak söyle.""",
+    "deprem_lab": """- "tur": "deprem_lab" — SENKRON DEPREM LABORATUVARI (Faz-149; tek kaynak tek saat: yer altı kesiti →
+  yüzey haritası, altta sismogramlar): {"tur": "deprem_lab", "baslik": "...", "buyukluk": 7.4, "derinlik_km": 15,
+  "istasyonlar": [{"ad": "İstanbul", "mesafe_km": 90, "yon": 290}], "kaynak": "k2"} — 1-4 istasyon; büyüklük,
+  derinlik ve mesafeler KAYNAK KARTINDAN; varış süreleri ve kırılma uzunluğu kodla hesaplanır (model, kesin değil).""",
 }
-KANAL_TURLERI = {"dunya": ("gorunmez", "alternatif", "akis", "panel"), "tarih": ("zaman_katman", "strateji", "kayip_sehir")}
+KANAL_TURLERI = {"dunya": ("gorunmez", "alternatif", "akis", "panel", "astronomi", "deprem_lab"),
+                 "tarih": ("zaman_katman", "strateji", "kayip_sehir", "sehir_katman")}
 
 
 IMZA = {   # kanalın imza teknikleri (kullanıcı kararı 17 Aralık: yeni tekniklerle videolar öncelikli)
     "dunya": [("teleskop", "OLCEK_TELESKOP"), ("fizik", "FIZIK_SIM"), ("gorunmez", "GORUNMEZ_DUNYA"),
-              ("alternatif", "ALTERNATIF_GELECEK"), ("akis", "CANLI_AKIS"), ("panel", "COK_OLCEK_PANEL")],
+              ("alternatif", "ALTERNATIF_GELECEK"), ("akis", "CANLI_AKIS"), ("panel", "COK_OLCEK_PANEL"),
+              ("astronomi", "ASTRONOMI_SIM"), ("deprem_lab", "DEPREM_LAB")],
     "tarih": [("nehir", "GUC_NEHRI"), ("zaman_katman", "ZAMAN_KATMANLARI"), ("strateji", "STRATEJI_LAB"),
-              ("kayip_sehir", "KAYIP_SEHIR")],
+              ("kayip_sehir", "KAYIP_SEHIR"), ("sehir_katman", "SEHIR_KATMAN")],
 }
 
 
@@ -211,8 +227,9 @@ def istem(kanal: str) -> str:
 
 
 def denetle(sahneler_: list[dict], kimlikler: set) -> list[str]:
-    from motor.anlatim import strateji
-    h = strateji.denetle(sahneler_, kimlikler)
+    from motor.anlatim import deprem_lab, sehir_katman, strateji
+    h = strateji.denetle(sahneler_, kimlikler) + deprem_lab.denetle(sahneler_, kimlikler) + \
+        sehir_katman.denetle(sahneler_, kimlikler)
     for i, s_ in enumerate(sahneler_, 1):
         t_ = s_.get("tur")
         if t_ == "zaman_katman":

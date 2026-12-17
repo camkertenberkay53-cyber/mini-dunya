@@ -78,6 +78,9 @@ env:
   ZAMAN_KATMANLARI: ${{ vars.ZAMAN_KATMANLARI || '1' }}
   STRATEJI_LAB: ${{ vars.STRATEJI_LAB || '1' }}
   KAYIP_SEHIR: ${{ vars.KAYIP_SEHIR || '1' }}
+  ASTRONOMI_SIM: ${{ vars.ASTRONOMI_SIM || '0' }}
+  DEPREM_LAB: ${{ vars.DEPREM_LAB || '0' }}
+  SEHIR_KATMAN: ${{ vars.SEHIR_KATMAN || '0' }}
   MASA_DEKOR_DIR: /tmp/motor_onbellek/masa
   MOTOR_TTS: ${{ vars.MOTOR_TTS || 'gemini' }}
   # Faz-119 (kullanıcı kararı): uzun videodan tasarrufun yarısı kaliteye — senaryo/onarım/doğrulama Pro modelle,

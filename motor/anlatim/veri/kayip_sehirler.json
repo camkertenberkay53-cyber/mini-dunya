@@ -291,7 +291,23 @@
     "yapim": 537,
     "tur": "kubbe",
     "konum": "yerinde",
-    "yuk": 55
+    "yuk": 55,
+    "kesinlik": "yerinde",
+    "kaynak": "Prokopios, De Aedificiis; yapı ayakta",
+    "donusum": [
+     {
+      "yil": 1453,
+      "not": "camiye çevrildi"
+     },
+     {
+      "yil": 1934,
+      "not": "müze"
+     },
+     {
+      "yil": 2020,
+      "not": "yeniden cami"
+     }
+    ]
    },
    {
     "ad": "Hipodrom",
@@ -300,7 +316,10 @@
     "yapim": 330,
     "tur": "meydan",
     "konum": "yerinde",
-    "yuk": 8
+    "yuk": 8,
+    "kesinlik": "kalinti",
+    "belirsizlik_m": 60,
+    "kaynak": "Dikilitaş ve Yılanlı Sütun yerinde; arena bugün meydan"
    },
    {
     "ad": "Büyük Saray",
@@ -310,7 +329,14 @@
     "yikim": 1204,
     "tur": "saray",
     "konum": "yaklasik",
-    "yuk": 20
+    "yuk": 20,
+    "kesinlik": "kalinti",
+    "belirsizlik_m": 200,
+    "kaynak": "Büyük Saray Mozaik Müzesi kazıları; 1204 sonrası terk edildi",
+    "yikim_aralik": [
+     1204,
+     1300
+    ]
    },
    {
     "ad": "Yerebatan Sarnıcı",
@@ -319,7 +345,9 @@
     "yapim": 532,
     "tur": "sarnic",
     "konum": "yerinde",
-    "yuk": 4
+    "yuk": 4,
+    "kesinlik": "yerinde",
+    "kaynak": "yapı ayakta"
    },
    {
     "ad": "Konstantin Sütunu",
@@ -328,7 +356,9 @@
     "yapim": 330,
     "tur": "sutun",
     "konum": "yerinde",
-    "yuk": 35
+    "yuk": 35,
+    "kesinlik": "yerinde",
+    "kaynak": "Çemberlitaş, yapı ayakta"
    },
    {
     "ad": "Valens Su Kemeri",
@@ -337,7 +367,9 @@
     "yapim": 378,
     "tur": "kemer",
     "konum": "yerinde",
-    "yuk": 29
+    "yuk": 29,
+    "kesinlik": "yerinde",
+    "kaynak": "Bozdoğan Kemeri, yapı ayakta"
    },
    {
     "ad": "Altın Kapı",
@@ -346,7 +378,9 @@
     "yapim": 390,
     "tur": "kapi",
     "konum": "yerinde",
-    "yuk": 20
+    "yuk": 20,
+    "kesinlik": "yerinde",
+    "kaynak": "Yedikule'de ayakta"
    },
    {
     "ad": "Theodosius Limanı",
@@ -355,7 +389,15 @@
     "yapim": 390,
     "tur": "liman",
     "konum": "yaklasik",
-    "yuk": 3
+    "yuk": 3,
+    "kesinlik": "kalinti",
+    "belirsizlik_m": 250,
+    "kaynak": "Yenikapı kazıları (2004-2013): 37 batık gemi",
+    "yikim_aralik": [
+     1000,
+     1200
+    ],
+    "yikim_not": "zamanla doldu (tarih tartışmalı)"
    },
    {
     "ad": "Julianus Limanı",
@@ -364,7 +406,10 @@
     "yapim": 362,
     "tur": "liman",
     "konum": "yaklasik",
-    "yuk": 3
+    "yuk": 3,
+    "kesinlik": "kaynak",
+    "belirsizlik_m": 300,
+    "kaynak": "yazılı kaynaklarda Sophia/Kontoskalion limanı; konum tartışmalı"
    },
    {
     "ad": "Pantokrator Manastırı",
@@ -373,7 +418,9 @@
     "yapim": 1136,
     "tur": "kubbe",
     "konum": "yerinde",
-    "yuk": 25
+    "yuk": 25,
+    "kesinlik": "yerinde",
+    "kaynak": "Zeyrek Camii olarak ayakta"
    },
    {
     "ad": "Kariye (Khora)",
@@ -382,7 +429,9 @@
     "yapim": 1081,
     "tur": "kubbe",
     "konum": "yerinde",
-    "yuk": 18
+    "yuk": 18,
+    "kesinlik": "yerinde",
+    "kaynak": "yapı ayakta; mozaikler 1315-1321"
    },
    {
     "ad": "Galata Kulesi",
@@ -391,7 +440,9 @@
     "yapim": 1348,
     "tur": "kule",
     "konum": "yerinde",
-    "yuk": 63
+    "yuk": 63,
+    "kesinlik": "yerinde",
+    "kaynak": "Cenevizliler, 1348"
    },
    {
     "ad": "Fatih Camii",
@@ -400,7 +451,9 @@
     "yapim": 1470,
     "tur": "kubbe",
     "konum": "yerinde",
-    "yuk": 26
+    "yuk": 26,
+    "kesinlik": "yerinde",
+    "kaynak": "1470; 1766 depreminden sonra yeniden yapıldı"
    },
    {
     "ad": "Topkapı Sarayı",
@@ -409,7 +462,13 @@
     "yapim": 1478,
     "tur": "saray",
     "konum": "yerinde",
-    "yuk": 15
+    "yuk": 15,
+    "kesinlik": "yerinde",
+    "kaynak": "yapımı 1459-1478",
+    "yapim_aralik": [
+     1459,
+     1478
+    ]
    },
    {
     "ad": "Süleymaniye",
@@ -418,9 +477,81 @@
     "yapim": 1557,
     "tur": "kubbe",
     "konum": "yerinde",
-    "yuk": 53
+    "yuk": 53,
+    "kesinlik": "yerinde",
+    "kaynak": "Mimar Sinan, 1557"
+   },
+   {
+    "ad": "Havariyun Kilisesi",
+    "lon": 28.9497,
+    "lat": 41.0195,
+    "yapim": 550,
+    "yikim": 1461,
+    "tur": "kubbe",
+    "konum": "yaklasik",
+    "yuk": 30,
+    "kesinlik": "kaynak",
+    "belirsizlik_m": 120,
+    "kaynak": "Justinianus dönemi yeniden yapım (550); yerine Fatih Camii yapıldı",
+    "yerine": "Fatih Camii"
+   },
+   {
+    "ad": "Tekfur Sarayı",
+    "lon": 28.9406,
+    "lat": 41.0335,
+    "yapim": 1290,
+    "yapim_aralik": [
+     1261,
+     1310
+    ],
+    "tur": "saray",
+    "konum": "yerinde",
+    "yuk": 14,
+    "kesinlik": "yerinde",
+    "kaynak": "Blakherna saray kompleksinin parçası; yapım tarihi tartışmalı"
+   },
+   {
+    "ad": "Sultanahmet Camii",
+    "lon": 28.9768,
+    "lat": 41.0054,
+    "yapim": 1616,
+    "yapim_aralik": [
+     1609,
+     1616
+    ],
+    "tur": "kubbe",
+    "konum": "yerinde",
+    "yuk": 43,
+    "kesinlik": "yerinde",
+    "kaynak": "Sedefkâr Mehmed Ağa, 1609-1616"
    }
   ],
-  "kaynakca": "Yapım yılları: yapıların bilinen inşa/açılış yılları (Ayasofya 537, Valens Kemeri 378, Galata Kulesi 1348, Fatih Camii 1470, Süleymaniye 1557); konumlar bugünkü yerlerinden."
+  "kaynakca": "Yapım yılları: yapıların bilinen inşa/açılış yılları (Ayasofya 537, Valens Kemeri 378, Galata Kulesi 1348, Fatih Camii 1470, Süleymaniye 1557); konumlar bugünkü yerlerinden.",
+  "donemler": [
+   {
+    "yil": 330,
+    "ad": "Konstantin: yeni başkent"
+   },
+   {
+    "yil": 560,
+    "ad": "Justinianus"
+   },
+   {
+    "yil": 1200,
+    "ad": "Haçlı yağmasından önce"
+   },
+   {
+    "yil": 1453,
+    "ad": "Fetih"
+   },
+   {
+    "yil": 1500,
+    "ad": "Osmanlı başkenti"
+   },
+   {
+    "yil": 1620,
+    "ad": "Klasik Osmanlı"
+   }
+  ]
  }
 }

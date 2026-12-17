@@ -96,8 +96,16 @@ class KayipSehir(sahneler.Sahne):
         if not self.p:
             return
         kam = self._kamera(t)
-        # deniz
         ctx.save()
+        self._taban(ctx, t, kam)
+        self._yapilar_ve_etiketler(ctx, t, kam)
+        ctx.restore()
+        self._ust_yazilar(ctx, t)
+
+    def _taban(self, ctx, t, kam):
+        """Deniz, karalar, surlar (Faz-149: katmanlı rekonstrüksiyon da kullanır)."""
+        w, h, u = self.w, self.h, self.u
+        # deniz
         x0, y0 = self._xy(self.lon0, self.lat1, 0, kam)
         x1, y1 = self._xy(self.lon1, self.lat0, 0, kam)
         g = cairo.LinearGradient(0, y0, 0, y1)
@@ -130,7 +138,7 @@ class KayipSehir(sahneler.Sahne):
                 nokta = kara["nokta"] if kara else None
             if not nokta:
                 continue
-            vurgulu = s["ad"] in self.vurgu and self._etkin(s["ad"], t) > 0
+            vurgulu = s["ad"] in getattr(self, "vurgu", []) and self._etkin(s["ad"], t) > 0
             yuk = 12 if s.get("kiyi") else 20
             ctx.set_line_join(cairo.LINE_JOIN_ROUND)
             for i, (a, b) in enumerate(zip(nokta, nokta[1:] + ([nokta[0]] if s.get("kiyi") else []))):
@@ -157,6 +165,8 @@ class KayipSehir(sahneler.Sahne):
                         ctx.rectangle(bx - kw, ty, 2 * kw, by - ty)
                         ctx.set_source_rgb(0.72, 0.66, 0.55)
                         ctx.fill()
+    def _yapilar_ve_etiketler(self, ctx, t, kam):
+        w, h, u = self.w, self.h, self.u
         # yapılar (güneyden kuzeye: öndekiler sonra)
         for y in sorted(self.yapilar, key=lambda y: -y["lat"]):
             self._yapi(ctx, y, t, kam)
@@ -185,7 +195,9 @@ class KayipSehir(sahneler.Sahne):
             yerinde = yap.get("konum") == "yerinde"
             go.cip(ctx, ex - 70 * u, ey + 34 * u, "BUGÜN YERİNDE" if yerinde else "YAKLAŞIK KONUM",
                    go.BELGE if yerinde else go.TEMSILI, u, boy=13, a=a)
-        ctx.restore()
+
+    def _ust_yazilar(self, ctx, t):
+        w, h, u = self.w, self.h, self.u
         go.baslik(ctx, self, t, self.s.get("baslik"))
         go.cipler(ctx, self, [("REKONSTRÜKSİYON", go.MODEL), ("KIYI TEMSİLİ", go.TEMSILI),
                               ("YÜKSEKLİK ×4", go.VERI)])
