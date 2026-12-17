@@ -1272,14 +1272,6 @@
   "video": "s-2026-12-16-turkiye-nin-en-dogusu-ile-en-batisi-arasinda-gun.mp4",
   "video_id": "1042GWooVrg"
  },
- "s-2026-12-17-avrupa-nin-en-guclu-5-ordusu": {
-  "bosa_tl": 4.52,
-  "deneme": 1,
-  "durum": "hata",
-  "guncelleme": "2026-12-17T12:37:29+00:00",
-  "kimlik": "s-2026-12-17-avrupa-nin-en-guclu-5-ordusu",
-  "neden": "kurgu: failure; rapor var: Gemini kotası bu koşuda daha önce aşıldı (HTTP 429); anlatim_senaryo için istek gönderilmedi (mock'a geçilmez)"
- },
  "s-2026-12-17-gundem": {
   "cesitlilik": {
    "aci": "kaybeden",
