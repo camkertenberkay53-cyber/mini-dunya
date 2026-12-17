@@ -90,3 +90,21 @@ def test_anahtar_ve_istem(monkeypatch):
     d, t = di.istem("x", ara, "shorts"), u.harita_kilavuzu()
     assert "ASTRONOMİK MEVSİM" in d and "SENKRON DEPREM" in d and "KATMANLI ŞEHİR" in t
     assert '"astronomi"' in gz_ortak.oncelik("dunya") and '"sehir_katman"' in gz_ortak.oncelik("tarih")
+
+
+def test_imza_zorunlulugu(monkeypatch):
+    from motor.anlatim import uretim as u
+    for _, a in gz_ortak.IMZA["tarih"] + gz_ortak.IMZA["dunya"]:
+        monkeypatch.delenv(a, raising=False)
+    assert gz_ortak.imza_denetle([{"tur": "harita"}], "shorts", "tarih") == []      # hepsi kapalıyken şart yok
+    monkeypatch.setenv("ZAMAN_KATMANLARI", "1")
+    assert gz_ortak.imza_denetle([{"tur": "harita"}], "shorts", "tarih")
+    assert gz_ortak.imza_denetle([{"tur": "zaman_katman"}], "shorts", "tarih") == []
+    assert gz_ortak.imza_denetle([{"tur": "zaman_katman"}], "uzun", "tarih")         # tek parça uzun: en az 2
+    assert gz_ortak.imza_denetle([{"tur": "zaman_katman"}], "uzun", "tarih", bolum_mu=True) == []
+    monkeypatch.setenv("ASTRONOMI_SIM", "1")
+    assert gz_ortak.imza_denetle([{"tur": "panel", "paneller": [{"tur": "astronomi"}]}], "shorts", "dunya") == []
+    ara = {"kartlar": [{"id": "k1", "guven": "dogrulanmis", "iddia": "x"}]}
+    sen = {"sahneler": [{"tur": "harita", "kanca_yazi": "x", "anlatim": [{"metin": "a", "kartlar": [], "anlam": "olay"}]}]}
+    assert any("imza tekniği eksik" in x for x in u.senaryo_denetle(sen, ara, "shorts"))
+    assert "ZORUNLU" in gz_ortak.oncelik("tarih")

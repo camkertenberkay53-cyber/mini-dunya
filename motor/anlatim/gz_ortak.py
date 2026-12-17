@@ -203,13 +203,36 @@ IMZA = {   # kanalın imza teknikleri (kullanıcı kararı 17 Aralık: yeni tekn
 }
 
 
+def imza_acik(kanal: str) -> list[str]:
+    return [t for t, a in IMZA[kanal] if os.environ.get(a, "0") == "1"]
+
+
+def imza_en_az(bicim: str, bolum_mu: bool = False) -> int:
+    return 1 if (bicim == "shorts" or bolum_mu) else 2
+
+
 def oncelik(kanal: str) -> str:
-    acik_ = [t for t, a in IMZA[kanal] if os.environ.get(a, "0") == "1"]
+    acik_ = imza_acik(kanal)
     if not acik_:
         return ""
-    return ("İMZA TEKNİKLERİ ÖNCELİKLİ (kanalı diğerlerinden ayıran anlatım): bu videoda konuya UYAN en az 1 (uzun "
-            "videoda en az 2) imza sahnesi kullan: " + ", ".join(f'"{t}"' for t in acik_) + ". Konuya uymuyorsa "
-            "zorlama; uyan varsa mutlaka kullan ve videonun en çarpıcı anına koy.")
+    return ("İMZA TEKNİKLERİ ZORUNLU (kullanıcı kararı: iki kanalda bütün Shorts ve uzun videolar bu tekniklerle "
+            "üretilir): her Shorts'ta en az 1, uzun videonun her bölümünde en az 1 (tek parça uzun videoda en az 2) imza "
+            "sahnesi kullan: " + ", ".join(f'"{t}"' for t in acik_) + ". Konuya en uyanı seç, videonun en çarpıcı anına "
+            "koy; değerleri kaynak kartlarından ya da imza sahnesinin kendi kataloğundan/verisinden al.")
+
+
+def imza_denetle(sahneler_: list[dict], bicim: str, kanal: str, bolum_mu: bool = False) -> list[str]:
+    """Faz-150: imza sahnesi zorunluluğu (açık teknik varsa)."""
+    acik_ = imza_acik(kanal)
+    if not acik_:
+        return []
+    n = sum(1 for s_ in sahneler_ if s_.get("tur") in acik_
+            or (s_.get("tur") == "panel" and any(p.get("tur") in acik_ for p in s_.get("paneller") or [])))
+    gerek = imza_en_az(bicim, bolum_mu)
+    if n < gerek:
+        return [f"imza tekniği eksik: {n} var, en az {gerek} gerekli — konuya uyan birini ekle: "
+                + ", ".join(acik_)]
+    return []
 
 
 def istem(kanal: str) -> str:

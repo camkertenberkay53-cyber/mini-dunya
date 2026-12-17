@@ -566,6 +566,7 @@ def senaryo_denetle(sen: dict, ara: dict, bicim: str, bolum_mu: bool = False, he
     h += _fz.denetle(sahneler, kimlikler)   # Faz-145: fizik modeli girdileri aralıkta ve kaynaklı
     from motor.anlatim import gz_ortak as _gz
     h += _gz.denetle(sahneler, kimlikler)   # Faz-148: strateji kanıtları, zaman katmanı, kayıp şehir, panel
+    h += _gz.imza_denetle(sahneler, bicim, "dunya" if tarz() == "dunya" else "tarih", bolum_mu)   # Faz-150
     for i, s_ in enumerate(sahneler, 1):   # Faz-143: güç nehri verisi kaynaklı ve güven seviyeli olmalı
         if s_.get("tur") != "nehir":
             continue
