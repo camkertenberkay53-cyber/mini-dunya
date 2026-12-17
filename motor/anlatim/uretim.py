@@ -124,8 +124,9 @@ def kadraj_tekrari(sahneler: list[dict]) -> list[str]:
 # Faz-135: GÖRSEL HAFIZA — her videonun görsel imzası (sahne jetonları dizisi) durum kaydına yazılır; yeni senaryo
 # son videoların imzalarıyla karşılaştırılır. Yalnız renk/yakınlık değişimi yeni sahne sayılmaz: jeton = sahne türü +
 # baskın anlatım öğesi (ör. 'harita:savas', 'dunya:ordular', 'zaman', 'kart').
-OGE_SIRASI = ("savas", "kusatma", "buyume", "ticaret", "alan_goster", "ordular", "isgal", "rotalar", "belge", "foto",
-              "yakin", "damga", "ulkeler", "toplar", "bilgi_karti", "buyuk_yazi", "sayac", "isaretler")
+# ayırt edici öğeler önce; her sahnede bulunan genel öğeler (ülkeler, işaretler) en sonda
+OGE_SIRASI = ("savas", "kusatma", "buyume", "ticaret", "alan_goster", "ordular", "isgal", "belge", "foto", "yakin",
+              "damga", "toplar", "bilgi_karti", "buyuk_yazi", "sayac", "rotalar", "isaretler", "ulkeler")
 HAFIZA_SON = 10
 HAFIZA_BENZERLIK_ESIGI = 0.70
 
