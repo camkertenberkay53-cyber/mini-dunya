@@ -274,9 +274,15 @@ def kategori(havuz: dict, mod: str, konu_ya_da_slug: str) -> str | None:
     return next((k for k, x in konular(havuz, mod) if _slug(x) == s), None)
 
 
+def _cekirdek(slug: str) -> str:
+    """Faz-133: iki bölümlü görevlerin 'p1-'/'p2-' öneki konu tekrarını engellemiyordu (Akıncılar hem iki bölüm hem
+    tek Shorts olarak çıktı)."""
+    return slug[3:] if slug[:3] in ("p1-", "p2-") else slug
+
+
 def havuz_durumu(havuz: dict, durum: dict) -> dict:
     """Tema başına kalan (kullanılmamış) konu sayısı — azalınca uyarı için."""
-    kullanilan = {k[13:] for k in durum if k[:2] in ("s-", "u-") and len(k) > 13}
+    kullanilan = {_cekirdek(k[13:]) for k in durum if k[:2] in ("s-", "u-") and len(k) > 13}
     out = {}
     for mod in MODLAR:
         for k, x in konular(havuz, mod):
@@ -297,10 +303,10 @@ def otomatik_gorevler(t: dict, durum: dict, havuz: dict, simdi: datetime) -> lis
     elle = {(g["mod"], datetime.fromisoformat(g["yayin_tarihi_saati"]).astimezone(TR).date().isoformat())
             for g in t.get("gorevler") or []}
     for g in t.get("gorevler") or []:
-        kullanilan[g["mod"]].add(_slug(g["konu"]))
+        kullanilan[g["mod"]].add(_slug(gercek_konu(g["konu"])))
     for k, v in durum.items():
         if k[:2] in ("s-", "u-") and len(k) > 13:
-            kullanilan["shorts" if k[0] == "s" else "uzun"].add(k[13:])
+            kullanilan["shorts" if k[0] == "s" else "uzun"].add(_cekirdek(k[13:]))
     bugun = simdi.astimezone(TR).date()
     out = []
     for gun in range(-1, int(o.get("ileri_gun", 3)) + 1):

@@ -140,6 +140,118 @@ def bol(x: np.ndarray, sr: int, uzunluklar: list[int]) -> list[np.ndarray]:
     return [x[int(a * sr): int(b * sr)] for a, b in zip(noktalar, noktalar[1:])]
 
 
+# Faz-133: dinleyerek denetim. Bir Tarih Sahnesi Shorts'unda ses bozuk çıktı ve yayınlandı (izleyici "yapay zekâ
+# istemi" diye yorum yaptı). Her parça yerel Whisper (ücretsiz, CPU) ile yazıya çevrilir ve metinle karşılaştırılır:
+# eksik okuma (kapsam düşük) ya da fazladan konuşma (ör. üslup talimatının sesli okunması) → parça yeniden üretilir;
+# 3 denemede düzelmezse iş hata verir, bozuk sesli video YAYINLANMAZ.
+ASR_KAPSAM_EN_AZ = 0.70     # metnin en az %70'i duyulmalı
+ASR_FAZLA_EN_COK = 0.20     # duyulanın en çok %20'si metinde olmayan konuşma olabilir
+ASR_PENCERE_SN = 25.0       # Whisper 30 sn'den uzun sesi tek seferde çözemez
+_ASR = {}
+
+
+def _tanici():
+    if "r" not in _ASR:
+        try:
+            import glob
+            import sherpa_onnx
+            d = Path(os.environ.get("PIPER_MODELS") or Path(__file__).resolve().parents[2] / "models") \
+                / "sherpa-onnx-whisper-base"
+            enc = (glob.glob(f"{d}/*encoder.int8.onnx") or glob.glob(f"{d}/*encoder.onnx"))[0]
+            dec = (glob.glob(f"{d}/*decoder.int8.onnx") or glob.glob(f"{d}/*decoder.onnx"))[0]
+            tok = glob.glob(f"{d}/*tokens.txt")[0]
+            _ASR["r"] = sherpa_onnx.OfflineRecognizer.from_whisper(encoder=enc, decoder=dec, tokens=tok, language="tr",
+                                                                   task="transcribe", num_threads=2)
+        except Exception:   # noqa: BLE001 — model/kütüphane yoksa (testler, yerel) denetim atlanır
+            _ASR["r"] = None
+    return _ASR["r"]
+
+
+def yaziya_cevir(x: np.ndarray, sr: int) -> str | None:
+    r = _tanici()
+    if r is None:
+        return None
+    toplam, parcalar, bas = len(x) / sr, [], 0.0
+    while toplam - bas > ASR_PENCERE_SN:   # uzun sesi sessizliklerden ≤25 sn pencerelere böl
+        aday = [(a + b) / 2 for a, b in _sessizlikler(x, sr, 0.12) if bas + 8 < (a + b) / 2 <= bas + ASR_PENCERE_SN]
+        son = max(aday) if aday else bas + ASR_PENCERE_SN
+        parcalar.append((bas, son))
+        bas = son
+    parcalar.append((bas, toplam))
+    yazi = []
+    for a, b in parcalar:
+        st = r.create_stream()
+        st.accept_waveform(sr, np.asarray(x[int(a * sr): int(b * sr)], np.float32))
+        r.decode_stream(st)
+        yazi.append(st.result.text.strip())
+    return " ".join(yazi)
+
+
+_BIR = ("", "bir", "iki", "üç", "dört", "beş", "altı", "yedi", "sekiz", "dokuz")
+_ON = ("", "on", "yirmi", "otuz", "kırk", "elli", "altmış", "yetmiş", "seksen", "doksan")
+
+
+def sayi_yazi(n: int) -> str:
+    """Türkçe okunuş (0..999999): 1453 → 'bin dört yüz elli üç' (Whisper rakam yazar, metin yazıyla olabilir)."""
+    if n == 0:
+        return "sıfır"
+    out = []
+    if n >= 1000:
+        b = n // 1000
+        out.append("bin" if b == 1 else f"{sayi_yazi(b)} bin")
+        n %= 1000
+    if n >= 100:
+        y = n // 100
+        out.append("yüz" if y == 1 else f"{_BIR[y]} yüz")
+        n %= 100
+    if n >= 10:
+        out.append(_ON[n // 10])
+        n %= 10
+    if n:
+        out.append(_BIR[n])
+    return " ".join(out)
+
+
+def _sade(t: str) -> str:
+    import re
+    t = t.replace(".", "")   # 1.500 → 1500
+    t = re.sub(r"\d{1,6}", lambda m: sayi_yazi(int(m.group(0))), t).lower().replace("i̇", "i")
+    return re.sub(r"[^\wçğıöşü]", "", t)
+
+
+ASR_EKLENTI_EN_COK = 18     # duyulanda metinde olmayan en uzun kesintisiz parça (harf) — ör. sesli okunan talimat
+
+
+def asr_olc(beklenen: str, duyulan: str) -> tuple[float, float, int]:
+    """(kapsam, fazla, eklenti): metnin duyulan oranı, duyulanın metinde olmayan oranı ve duyulandaki metinde
+    olmayan en uzun kesintisiz parça (harf düzeyinde hizalama)."""
+    import difflib
+    a, b = _sade(beklenen), _sade(duyulan)
+    bloklar = [k for k in difflib.SequenceMatcher(None, a, b, autojunk=False).get_matching_blocks() if k.size]
+    m = sum(k.size for k in bloklar)
+    bosluk, onceki = 0, 0
+    for k in bloklar:
+        if k.size >= 4:   # kısa rastlantısal eşleşmeler boşluğu bölmesin
+            bosluk = max(bosluk, k.b - onceki)
+            onceki = k.b + k.size
+    bosluk = max(bosluk, len(b) - onceki) if bloklar else len(b)
+    return m / max(1, len(a)), 1 - m / max(1, len(b)), bosluk
+
+
+def asr_denetle(x: np.ndarray, sr: int, metin: str) -> str | None:
+    """Sorun varsa açıklama, yoksa (ya da denetim yapılamıyorsa) None."""
+    if os.environ.get("ASR_DENETIM", "1") == "0":
+        return None
+    duyulan = yaziya_cevir(x, sr)
+    if duyulan is None:
+        return None
+    kapsam, fazla, eklenti = asr_olc(metin, duyulan)
+    if kapsam < ASR_KAPSAM_EN_AZ or fazla > ASR_FAZLA_EN_COK or eklenti > ASR_EKLENTI_EN_COK:
+        return (f"dinleme denetimi: kapsam {kapsam:.2f}, fazla {fazla:.2f}, eklenti {eklenti} — "
+                f"duyulan: {duyulan[:90]}")
+    return None
+
+
 def seslendir(cs: list[dict], is_: Path, istek=None, cfg: dict | None = None, uyku=None) -> dict:
     """cs: [{'id','metin'}]. Gemini ile parça parça, tek model. Başarısız olursa RuntimeError (çağıran yedeğe düşer)."""
     from motor.orkestrasyon import butce, maliyet
@@ -212,6 +324,11 @@ def _tek_model(cs, klasor, sabit, ses, uslup, istek, gercek, uyku) -> dict:
             hiz = len(metin) / max(0.1, len(x) / sr)
             if not HIZ_ARALIGI[0] <= hiz <= HIZ_ARALIGI[1]:
                 son_hata = f"anormal süre ({len(x) / sr:.1f} sn, {hiz:.1f} kr/sn)"
+                continue
+            sorun = asr_denetle(x, sr, metin) if (gercek or os.environ.get("ASR_DENETIM") == "zorla") else None
+            if sorun:   # Faz-133: bozuk/yanlış okunan parça yeniden üretilir
+                print(f"[seslendir] parça {pi + 1} deneme {deneme}: {sorun}", flush=True)
+                son_hata = sorun
                 continue
             sabit = model or sabit
             break
