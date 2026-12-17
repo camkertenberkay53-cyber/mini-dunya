@@ -95,4 +95,6 @@ def test_faz95_harita_az_hareketli_ve_ust_uste_kurali(monkeypatch):
     c = [{"metin": "a", "kartlar": []}] * 3
     sen = {"sahneler": [{"tur": "harita", "kanca_yazi": "x", "sayac": {"deger": "1"}, "anlatim": c}] * 5}
     h = u.senaryo_denetle(sen, ARA, "shorts")
-    assert any("az hareketli" in x for x in h) and not any("üst üste" in x for x in h)
+    # Faz-135: harita formatı artık karışık — 5 harita üst üste ve tek tür hata
+    assert any("az hareketli" in x for x in h) and any("üst üste" in x for x in h)
+    assert any("oranı" in x for x in h)

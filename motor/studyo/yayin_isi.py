@@ -175,7 +175,9 @@ def isle(gorev: str, kimlik: str, kurgu_sonucu: str, cikti: Path, is_kok: Path, 
                                                  # Faz-92: haftalık rapor için maliyet, tarz, süre ve çeşitlilik seçimi
                                                  "maliyet": k.get("maliyet"), "tarz": k.get("tarz"),
                                                  "sure_sn": k.get("sure_sn"), "cesitlilik": k.get("cesitlilik"),
-                                                 "gercek_konu": k.get("konu"), "gundem": k.get("gundem")})
+                                                 "gercek_konu": k.get("konu"), "gundem": k.get("gundem"),
+                                                 # Faz-135: görsel hafıza (sahne jetonları) + harita teması
+                                                 "gorsel_imza": k.get("gorsel_imza"), "tema": k.get("tema")})
     konu = json.loads((is_ / "konu.json").read_text()) if (is_ / "konu.json").exists() else {}
     if gorev.startswith("s-"):   # Faz-92: Shorts açıklamasında yayındaki en son uzun videoya bağlantı
         os.environ["ILGILI_UZUN_URL"] = son_uzun_url(kq.durum_oku(Path(durum_yolu)))
