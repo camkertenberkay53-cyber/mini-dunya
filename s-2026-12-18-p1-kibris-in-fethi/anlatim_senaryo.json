@@ -1,0 +1,236 @@
+{
+ "baslik": "Kıbrıs 1570: Doğu Akdeniz'in Kilidi Nasıl Kırıldı? (1. Bölüm)",
+ "aciklama": "1570 yılında Osmanlı İmparatorluğu, zengin ticaret merkezi Venedik idaresindeki Kıbrıs adasına yöneldi. Lefkoşa ve Gazimağusa kuşatmalarıyla başlayan çetin seferin ilk perdesi.",
+ "karakterler": [
+  {
+   "ad": "II. Selim",
+   "tarif": "Ottoman Sultan in his late forties, regal presence, trimmed beard, ornate caftan and imperial turban."
+  },
+  {
+   "ad": "Marco Antonio Bragadin",
+   "tarif": "Venetian commander, mid-forties, short beard, wearing steel plate armor with a crimson sash."
+  }
+ ],
+ "sahneler": [
+  {
+   "tur": "harita",
+   "harita_turu": "konum",
+   "kure_acilis": true,
+   "kanca_yazi": "160 BİN NÜFUSLU STRATEJİK ADA",
+   "yil": 1570,
+   "kamera": {
+    "merkez": [
+     33.0,
+     35.0
+    ],
+    "genislik_km": 1400
+   },
+   "kamera_son": {
+    "merkez": [
+     33.3,
+     35.1
+    ],
+    "genislik_km": 600
+   },
+   "devletler": [
+    {
+     "ad": "Osmanlı",
+     "rakip": false,
+     "yayilma_merkezi": "İstanbul"
+    },
+    {
+     "ad": "Venedik",
+     "rakip": true,
+     "yayilma_merkezi": "Venedik"
+    }
+   ],
+   "isaretler": [
+    {
+     "ikon": "bugday",
+     "yer": "Lefkoşa",
+     "etiket": "Pamuk ve Şeker"
+    }
+   ],
+   "sehirler": [
+    {
+     "ad": "Lefkoşa",
+     "vurgu": true,
+     "konum": [
+      33.36,
+      35.17
+     ]
+    }
+   ],
+   "anlatim": [
+    {
+     "metin": "16. yüzyılda 160.000 nüfusa ve verimli topraklara sahip zengin Kıbrıs, Venedik idaresindeydi.",
+     "kartlar": [
+      "C15",
+      "C16"
+     ]
+    }
+   ]
+  },
+  {
+   "tur": "arsiv",
+   "ara": "Sultan Selim II portrait miniature Nakkaş Osman",
+   "tip": "minyatur",
+   "baslik": "II. SELİM",
+   "alt": "Nakkaş Osman, 16. yüzyıl",
+   "anlatim": [
+    {
+     "metin": "1566 yılında tahta çıkan II. Selim, önceliğini bu stratejik adanın fethine verdi.",
+     "kartlar": [
+      "C3"
+     ]
+    }
+   ]
+  },
+  {
+   "tur": "harita",
+   "harita_turu": "rota",
+   "yil": 1570,
+   "kamera": {
+    "merkez": [
+     33.5,
+     35.0
+    ],
+    "genislik_km": 400
+   },
+   "sehirler": [
+    {
+     "ad": "Larnaka",
+     "vurgu": true,
+     "konum": [
+      33.63,
+      34.92
+     ]
+    },
+    {
+     "ad": "Lefkoşa",
+     "vurgu": true,
+     "konum": [
+      33.36,
+      35.17
+     ]
+    }
+   ],
+   "rotalar": [
+    {
+     "yol": [
+      "Larnaka",
+      "Lefkoşa"
+     ],
+     "ikon": "ordu",
+     "etiket": "İleri Harekât",
+     "tur": "ok"
+    }
+   ],
+   "anlatim": [
+    {
+     "metin": "3 Temmuz günü Larnaka'ya çıkan Osmanlı birlikleri hızla başkent Lefkoşa'ya yöneldi.",
+     "kartlar": [
+      "C20"
+     ]
+    }
+   ]
+  },
+  {
+   "tur": "harita",
+   "harita_turu": "kusatma",
+   "egim": true,
+   "yil": 1570,
+   "kamera": {
+    "merkez": [
+     33.36,
+     35.17
+    ],
+    "genislik_km": 250
+   },
+   "kusatma": {
+    "yer": "Lefkoşa",
+    "kusatan": "Osmanlı",
+    "sonuc": "dustu",
+    "etiket": "Lefkoşa Kuşatması, 1570"
+   },
+   "sehirler": [
+    {
+     "ad": "Lefkoşa",
+     "vurgu": true,
+     "konum": [
+      33.36,
+      35.17
+     ]
+    }
+   ],
+   "anlatim": [
+    {
+     "metin": "22 Temmuz'da başlayan Lefkoşa kuşatması 9 Eylül gününe kadar 7 hafta sürdü.",
+     "kartlar": [
+      "C21"
+     ]
+    }
+   ]
+  },
+  {
+   "tur": "karsilastirma",
+   "ogeler": [
+    {
+     "etiket": "Venedik Savunması",
+     "deger": 8500,
+     "ikon": "asker"
+    },
+    {
+     "etiket": "Osmanlı Ordusu",
+     "deger": 200000,
+     "ikon": "asker"
+    }
+   ],
+   "anlatim": [
+    {
+     "metin": "Sıradaki hedef Gazimağusa'da 8.500 savunmacı, zamanla 200.000 askere ulaşan Osmanlı ordusunu bekliyordu.",
+     "kartlar": [
+      "C23",
+      "C24"
+     ]
+    }
+   ]
+  },
+  {
+   "tur": "harita",
+   "harita_turu": "kusatma",
+   "egim": true,
+   "yil": 1570,
+   "kamera": {
+    "merkez": [
+     33.94,
+     35.12
+    ],
+    "genislik_km": 300
+   },
+   "kusatma": {
+    "yer": "Gazimağusa",
+    "kusatan": "Osmanlı",
+    "sonuc": "dayandi",
+    "etiket": "Gazimağusa Kuşatması, 1570"
+   },
+   "isaretler": [
+    {
+     "ikon": "kale",
+     "yer": "Gazimağusa",
+     "etiket": "15 Eylül 1570"
+    }
+   ],
+   "anlatim": [
+    {
+     "metin": "15 Eylül 1570'te kale önüne gelen ordu, komutan Bragadin'in amansız direnişiyle karşılaştı.",
+     "kartlar": [
+      "C22",
+      "C24"
+     ]
+    }
+   ]
+  }
+ ],
+ "_dikey": true
+}
