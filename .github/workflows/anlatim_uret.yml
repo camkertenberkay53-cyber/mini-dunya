@@ -68,9 +68,9 @@ env:
   GORSEL_KIMLIK: ${{ vars.GORSEL_KIMLIK || '1' }}
   # Faz-141: Tarih Sahnesi kâşif masası çerçevesi (dekorlar 'masa-dekor' dalında) — kullanıcı onayıyla AÇIK.
   MASA_CERCEVE: ${{ vars.MASA_CERCEVE || '1' }}
-  GUC_NEHRI: ${{ vars.GUC_NEHRI || '0' }}
-  OLCEK_TELESKOP: ${{ vars.OLCEK_TELESKOP || '0' }}
-  FIZIK_SIM: ${{ vars.FIZIK_SIM || '0' }}
+  GUC_NEHRI: ${{ vars.GUC_NEHRI || '1' }}
+  OLCEK_TELESKOP: ${{ vars.OLCEK_TELESKOP || '1' }}
+  FIZIK_SIM: ${{ vars.FIZIK_SIM || '1' }}
   MASA_DEKOR_DIR: /tmp/motor_onbellek/masa
   MOTOR_TTS: ${{ vars.MOTOR_TTS || 'gemini' }}
   # Faz-119 (kullanıcı kararı): uzun videodan tasarrufun yarısı kaliteye — senaryo/onarım/doğrulama Pro modelle,
