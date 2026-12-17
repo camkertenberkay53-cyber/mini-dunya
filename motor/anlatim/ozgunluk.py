@@ -76,7 +76,9 @@ def kimlik(sen: dict, rapor: dict | None = None) -> dict:
     gorunum = rapor.get("tema") or rapor.get("gorunum") or ""
     aileler = sorted({str(s.get("tur")) for s in sahneler})
     return {"sahne": u.gorsel_imza(sen), "animasyon": sorted(anim), "kamera": [_kamera_sinifi(s) for s in sahneler],
-            "varlik": sorted(varlik)[:60], "zemin": [f"gorunum:{gorunum}"] + [f"aile:{a}" for a in aileler]}
+            "varlik": sorted(varlik)[:60], "zemin": [f"gorunum:{gorunum}"] + [f"aile:{a}" for a in aileler]
+            + (__import__("motor.anlatim.gorsel_kimlik", fromlist=["jetonlar"]).jetonlar(rapor["gorsel_birlesim"])
+               if rapor.get("gorsel_birlesim") else [])}
 
 
 # ----------------------------------------------------------------------------------------- kare izleri
