@@ -42,3 +42,21 @@ def test_akis_hedefli_onarim_sonra_yedek(monkeypatch):
     sen = ur._sahneli_senaryo(None, "konu", {"kartlar": []}, "shorts")
     assert cagri == ["anlatim_senaryo", "anlatim_onarim", "anlatim_imza"]
     assert any(s_["tur"] == "zaman_katman" for s_ in sen["sahneler"])
+
+
+def test_mecaz_bilim_sahnesi_yakalanir():
+    yanlis = {"tur": "gorunmez", "model": "manyetik", "baslik": "SAVUNMA VE CAYDIRICILIK KALKANI",
+              "anlatim": [{"metin": "Devasa savunma harcamaları Avrupa üzerinde görünmez bir caydırıcılık kalkanı oluşturur."}]}
+    dogru = {"tur": "gorunmez", "model": "manyetik", "baslik": "GÖRÜNMEZ KALKAN",
+             "anlatim": [{"metin": "Güneş rüzgârını Dünya'nın manyetik alanı saptırır."}]}
+    assert g.konu_uyumu(yanlis) and g.konu_uyumu(dogru) is None
+    assert any("mecaz" in x for x in g.denetle([yanlis], set()))
+    assert g.konu_uyumu({"tur": "deprem_lab", "anlatim": [{"metin": "1999 depreminde fay 7,6 büyüklüğünde kırıldı."}]}) is None
+
+
+def test_strateji_dar_bolge_acilir():
+    from motor.anlatim import strateji as st
+    b = st.bolge_genislet((24.9, 35.2, 25.3, 35.4))   # Girit Shorts'undaki Kandiye kutusu
+    assert b[2] - b[0] >= 2.6 - 1e-9 and b[3] - b[1] >= 1.7 - 1e-9
+    assert abs((b[0] + b[2]) / 2 - 25.1) < 1e-6 and abs((b[1] + b[3]) / 2 - 35.3) < 1e-6
+    assert st.bolge_genislet((14, 42, 24, 49)) == (14, 42, 24, 49)

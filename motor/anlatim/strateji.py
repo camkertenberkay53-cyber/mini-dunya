@@ -58,6 +58,21 @@ def arazi(bolge: tuple):
     return bolgeler, zirveler
 
 
+EN_AZ_GEN, EN_AZ_YUK = 2.6, 1.7   # derece — daha dar kutuda arazi/kıyı verisi seyrek, kare boş kalıyordu (Faz-153)
+
+
+def bolge_genislet(b: tuple) -> tuple:
+    """Faz-153: kale/şehir ölçeğinde (ör. 0,4°×0,2°) verilen bölge, merkez korunarak okunur ölçeğe açılır."""
+    b0, b1, b2, b3 = b
+    if b2 < b0:
+        b0, b2 = b2, b0
+    if b3 < b1:
+        b1, b3 = b3, b1
+    cx, cy = (b0 + b2) / 2, (b1 + b3) / 2
+    gx, gy = max(b2 - b0, EN_AZ_GEN), max(b3 - b1, EN_AZ_YUK)
+    return (round(cx - gx / 2, 3), round(cy - gy / 2, 3), round(cx + gx / 2, 3), round(cy + gy / 2, 3))
+
+
 class Strateji(sahneler.Sahne):
     def __init__(self, spec, w, h, sure):
         super().__init__(spec, w, h, sure)
@@ -65,6 +80,7 @@ class Strateji(sahneler.Sahne):
             self.bolge = tuple(float(v) for v in spec["bolge"])
         except (KeyError, TypeError, ValueError):
             self.bolge = (14, 40, 30, 48)
+        self.bolge = bolge_genislet(self.bolge)
         self.taraflar = []
         for i, t in enumerate((spec.get("taraflar") or [])[:4]):
             self.taraflar.append((str(t.get("ad") or f"Taraf {i + 1}"),

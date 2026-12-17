@@ -228,7 +228,10 @@ def oncelik(kanal: str) -> str:
     return ("İMZA TEKNİKLERİ ZORUNLU (kullanıcı kararı: iki kanalda bütün Shorts ve uzun videolar bu tekniklerle "
             "üretilir): her Shorts'ta en az 1, uzun videonun her bölümünde en az 1 (tek parça uzun videoda en az 2) imza "
             "sahnesi kullan: " + ", ".join(f'"{t}"' for t in acik_) + ". Konuya en uyanı seç, videonun en çarpıcı anına "
-            "koy; değerleri kaynak kartlarından ya da imza sahnesinin kendi kataloğundan/verisinden al.")
+            "koy; değerleri kaynak kartlarından ya da imza sahnesinin kendi kataloğundan/verisinden al. MECAZ YASAK: "
+            "bilim sahnesi (gorunmez / astronomi / deprem_lab / fay3b) yalnız o fiziksel konu GERÇEKTEN anlatılıyorsa "
+            "kullanılır — ör. savunma bütçesi için 'manyetik kalkan' YANLIŞ; o durumda akis / panel / alternatif / "
+            "teleskop gibi konuya uyanı seç. strateji bölgesi en az ~3°×2° (kale/şehir tek başına değil, çevresiyle).")
 
 
 def imza_denetle(sahneler_: list[dict], bicim: str, kanal: str, bolum_mu: bool = False) -> list[str]:
@@ -302,6 +305,37 @@ def istem(kanal: str) -> str:
     return "\n".join(parca)
 
 
+KONU_ANAHTAR = {   # Faz-153: bilim imzaları mecaz olamaz — sahne anlatımı gerçekten o fiziksel konuyu anlatmalı
+    "gorunmez:manyetik": ("manyet", "güneş rüzg", "kutup ışı", "aurora", "radyasyon", "pusula", "kozmik", "parçacık"),
+    "gorunmez:ic_yapi": ("çekirdek", "manto", "kabuk", "iç yapı", "magma", "sismik", "katman", "derinlik"),
+    "astronomi": ("güneş", "gündüz", "gece", "mevsim", "ekinoks", "gündönüm", "yörünge", "eksen", "doğ", "bat",
+                  "saat", "ay ", "yıldız", "gezegen"),
+    "deprem_lab": ("deprem", "fay", "sarsıntı", "büyüklü", "sismik", "kırıl", "artçı"),
+    "fay3b": ("deprem", "fay", "sarsıntı", "büyüklü", "sismik", "kırıl", "zemin"),
+}
+
+
+def _kucuk(m: str) -> str:
+    return str(m).replace("I", "ı").replace("İ", "i").lower()
+
+
+def konu_uyumu(s_: dict) -> str | None:
+    t_ = s_.get("tur")
+    if t_ == "gorunmez":
+        model = s_.get("model") or "manyetik"
+        anahtar = KONU_ANAHTAR["gorunmez:ic_yapi"] + KONU_ANAHTAR["gorunmez:manyetik"] if model == "yolculuk" \
+            else KONU_ANAHTAR.get(f"gorunmez:{model}", KONU_ANAHTAR["gorunmez:manyetik"])
+    elif t_ in KONU_ANAHTAR:
+        anahtar = KONU_ANAHTAR[t_]
+    else:
+        return None
+    metin = _kucuk(" ".join(str(c.get("metin") or "") for c in s_.get("anlatim") or []) + " " + str(s_.get("baslik") or ""))
+    if not metin.strip() or any(a in metin for a in anahtar):
+        return None
+    return (f"'{t_}' sahnesi anlatımla ilgisiz (mecaz kullanım yasak: ör. savunma bütçesi için manyetik kalkan) — "
+            "bu sahneyi konuya gerçekten uyan bir imza türüne çevir (akis / panel / alternatif / teleskop ...)")
+
+
 def denetle(sahneler_: list[dict], kimlikler: set) -> list[str]:
     from motor.anlatim import deprem_lab, fay3b, sehir_katman, strateji
     h = strateji.denetle(sahneler_, kimlikler) + deprem_lab.denetle(sahneler_, kimlikler) + \
@@ -313,6 +347,9 @@ def denetle(sahneler_: list[dict], kimlikler: set) -> list[str]:
                 h.append(f"sahne {i}: sehir3b '{s_.get('sehir')}' paketi yok")
     for i, s_ in enumerate(sahneler_, 1):
         t_ = s_.get("tur")
+        uy = konu_uyumu(s_)
+        if uy:
+            h.append(f"sahne {i}: {uy}")
         if t_ == "zaman_katman":
             od = s_.get("odak") or {}
             if od.get("sahipler") and od.get("kaynak") not in kimlikler:
