@@ -170,6 +170,22 @@ def hafiza_denetle(sen: dict, durum_yolu: Path | None = None) -> list[str]:
     if en >= HAFIZA_BENZERLIK_ESIGI:
         return [f"görsel hafıza: sahne dizilimi önceki bir videoya %{en * 100:.0f} benziyor ({hangi[2:12]}) — "
                 "sahne türlerini ve sırasını değiştir; aynı anlatım öğelerini aynı sırayla kullanma"]
+    # Faz-138: çok katmanlı karşılaştırma (sahne dizilimi + animasyon öğeleri + kamera dili)
+    from motor.anlatim import ozgunluk as oz
+    k = oz.kimlik(sen)
+    en, hangi, katman = 0.0, "", {}
+    for kk, v in [(kk, v) for kk, v in durum.items() if isinstance(v, dict) and v.get("gorsel_kimlik")][-HAFIZA_SON:]:
+        e = v["gorsel_kimlik"]
+        b = {"sahne": oz._dizi(k["sahne"], e.get("sahne")), "animasyon": oz._jaccard(k["animasyon"], e.get("animasyon")),
+             "kamera": oz._dizi(k["kamera"], e.get("kamera"))}
+        t = 0.45 * b["sahne"] + 0.30 * b["animasyon"] + 0.25 * b["kamera"]
+        if t > en:
+            en, hangi, katman = t, kk, b
+    if en >= HAFIZA_BENZERLIK_ESIGI:
+        ad = {"sahne": "sahne dizilimi", "animasyon": "animasyon öğeleri", "kamera": "kamera hareketleri"}
+        yuksek = [f"{ad[x]} %{v * 100:.0f}" for x, v in sorted(katman.items(), key=lambda kv: -kv[1]) if v >= 0.6]
+        return [f"görsel hafıza: önceki bir videoya %{en * 100:.0f} benziyor ({hangi[2:12]}; {', '.join(yuksek)}) — "
+                "farklı animasyon öğeleri ve farklı kamera hareketleri (yaklaş/uzaklaş/kay) kullan, sırayı değiştir"]
     return []
 
 
@@ -1745,6 +1761,19 @@ def uret(konu: str, bicim: str, kimlik: str, is_kok: Path, cikti: Path, g=None, 
         bolumler = [{"baslik": bl["ad"], "bas_sn": round(bas.get(bl["ilk_sahne"], 0.0) if i else 0.0, 1)}
                     for i, bl in enumerate(sen["bolumler"])]
     rapor["gorsel_imza"] = gorsel_imza(sen)   # Faz-135: görsel hafızaya yazılır (yayin_isi → durum)
+    try:   # Faz-138: görsel özgünlük raporu (son 10 videoyla; ölçüm modu — yayını durdurmaz)
+        from motor.anlatim import ozgunluk as oz
+        yeni = {"kimlik": oz.kimlik(sen, rapor), "kare": oz.kare_izleri_video(sessiz, bicim)}
+        o = oz.ozgunluk(yeni, oz.gecmis_oku())
+        rapor.update(gorsel_kimlik=yeni["kimlik"], kare_izi=yeni["kare"],
+                     ozgunluk={"puan": o["puan"], "karsilastirilan": o["karsilastirilan"],
+                               "en_benzer": o["en_benzer"][:1]})
+        (Path(cikti) / f"ozgunluk_{kimlik}.md").write_text(oz.rapor_md(kimlik, o, yeni))
+        if o["puan"] < oz.UYARI_PUANI:
+            rapor["notlar"].append(f"görsel özgünlük düşük: {o['puan']}/100 (en benzer: "
+                                   f"{(o['en_benzer'] or [{}])[0].get('video')})")
+    except Exception as e:   # noqa: BLE001 — ölçüm yapılamazsa video düşmez
+        rapor["notlar"].append(f"özgünlük ölçülemedi: {str(e)[:100]}")
     rapor["kalite_hatalari"] = kalite_kapisi(rapor, sen)
     gecti = (mp4.exists() and mp4.stat().st_size > 100_000 and lo * 0.6 <= toplam <= hi * 1.4
              and not rapor["kalite_hatalari"])
