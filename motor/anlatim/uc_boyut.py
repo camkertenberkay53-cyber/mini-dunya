@@ -15,8 +15,10 @@ from dataclasses import dataclass, field
 import cairo
 import numpy as np
 
-ISIK = np.array([-0.45, -0.55, 0.70])
+ISIK = np.array([-0.62, -0.48, 0.48])   # yüzeyden GÜNEŞE doğru (güneybatı, alçak ikindi güneşi)
 ISIK = ISIK / np.linalg.norm(ISIK)
+GUNES_RENK = np.array([1.0, 0.86, 0.66])   # sıcak ışık
+GOLGE_RENK = np.array([0.55, 0.62, 0.80])  # gök yansıması (gölge tarafı soğuk)
 
 
 @dataclass
@@ -80,7 +82,7 @@ class Sahne3B:
         nn = np.linalg.norm(n, axis=1)
         n = n / np.maximum(nn, 1e-9)[:, None]
         bakis = np.einsum("ij,ij->i", n, P0 - kam.konum)
-        lam = np.clip(-(n @ ISIK), 0, 1)
+        lam = np.clip(n @ ISIK, 0, 1)
         dmin = np.minimum.reduceat(d, bas)
         dort = np.add.reduceat(d, bas) / np.array(sayi)
         sira = []
@@ -95,7 +97,8 @@ class Sahne3B:
         for dd, k in sira:
             y = self.yuzler[k]
             e = ek[bas[k]:bas[k] + sayi[k]]
-            r = np.array(y.renk) * (0.42 + 0.58 * lam[k]) + y.parlak * np.array([1.0, 0.85, 0.55]) * 0.5
+            r = np.array(y.renk) * (GOLGE_RENK * 0.50 + GUNES_RENK * 0.70 * lam[k]) \
+                + y.parlak * np.array([1.0, 0.85, 0.55]) * 0.5
             pus = min(0.85, (max(dd - y.derin_ek, 0) / pus_mesafe) ** 1.3)
             r = np.clip(r * (1 - pus) + pr * pus, 0, 1)
             ctx.new_path()
@@ -211,7 +214,14 @@ def zemin_isin(kam: Kamera, w: int, h: int, maske, kutu, renk_kara, renk_deniz, 
     iy = np.clip(((y1 - py) / (y1 - y0) * mh).astype(np.int64), 0, mh - 1)
     icinde = sonlu & (px >= x0) & (px <= x1) & (py >= y0) & (py <= y1)
     kara = icinde & maske[iy, ix]
-    renk = np.where(kara[..., None], np.array(renk_kara), np.array(renk_deniz))
+    # deniz: güneşe bakan yönde parıltı (yansıyan ışın · güneş) + hafif dalga dokusu; kara: renk oynaması
+    yans = yon * np.array([1, 1, -1.0])
+    yans = yans / np.linalg.norm(yans, axis=-1, keepdims=True)
+    parilti = np.clip(yans @ ISIK, 0, 1) ** 18
+    dalga = 0.92 + 0.08 * np.sin(px / 37.0 + py / 53.0) * np.sin(py / 29.0 - px / 71.0)
+    deniz = np.array(renk_deniz) * dalga[..., None] + np.array([1.0, 0.85, 0.6]) * parilti[..., None] * 0.9
+    kara_r = np.array(renk_kara) * (0.94 + 0.06 * np.sin(px / 140.0) * np.cos(py / 110.0))[..., None]
+    renk = np.where(kara[..., None], kara_r, deniz)
     mesafe = np.where(np.isfinite(t), t, 1e9)
     pus = np.clip((mesafe / pus_mesafe) ** 1.2, 0, 0.9)[..., None]
     renk = renk * (1 - pus) + np.array(gok_ufuk) * pus
@@ -222,3 +232,42 @@ def zemin_isin(kam: Kamera, w: int, h: int, maske, kutu, renk_kara, renk_deniz, 
     bgr = (np.clip(renk[..., ::-1], 0, 1) * 255).astype(np.uint8)
     bgr = cv2.resize(bgr, (w, h), interpolation=cv2.INTER_LINEAR)
     return np.dstack([bgr, np.full((h, w), 255, np.uint8)])
+
+
+def kirma_cati(x, y, z0, w, d, h, renk, aci=0.0, **k):
+    """Kırma (dört yöne eğimli) çatı: mahya uzun kenar boyunca."""
+    c, s_ = math.cos(math.radians(aci)), math.sin(math.radians(aci))
+    def p(a, b, zz):
+        return np.array([x + a * c - b * s_, y + a * s_ + b * c, zz])
+    if w < d:
+        w, d = d, w
+        c, s_ = -s_, c
+    m = max(0.0, w / 2 - d / 2)
+    A, B, C, D = p(-w / 2, -d / 2, z0), p(w / 2, -d / 2, z0), p(w / 2, d / 2, z0), p(-w / 2, d / 2, z0)
+    M1, M2 = p(-m, 0, z0 + h), p(m, 0, z0 + h)
+    return [Yuz(np.array([A, B, M2, M1]), renk, **k), Yuz(np.array([C, D, M1, M2]), renk, **k),
+            Yuz(np.array([B, C, M2]), renk, **k), Yuz(np.array([D, A, M1]), renk, **k)]
+
+
+def golge(x, y, w, d, h, aci=0.0, alfa=0.38):
+    """Güneşe göre yere düşen gölge (kutunun taban + tavan izdüşümünün dış zarfı)."""
+    c, s_ = math.cos(math.radians(aci)), math.sin(math.radians(aci))
+    ox, oy = -ISIK[0] / ISIK[2] * h, -ISIK[1] / ISIK[2] * h
+    kose = [(x + a * c - b * s_, y + a * s_ + b * c) for a, b in
+            ((-w / 2, -d / 2), (w / 2, -d / 2), (w / 2, d / 2), (-w / 2, d / 2))]
+    pts = kose + [(px + ox, py + oy) for px, py in kose]
+    # dış zarf (gift wrapping; 8 nokta)
+    pts = sorted(set(pts))
+    def cross(o, a, b):
+        return (a[0] - o[0]) * (b[1] - o[1]) - (a[1] - o[1]) * (b[0] - o[0])
+    alt, ust = [], []
+    for q in pts:
+        while len(alt) >= 2 and cross(alt[-2], alt[-1], q) <= 0:
+            alt.pop()
+        alt.append(q)
+    for q in reversed(pts):
+        while len(ust) >= 2 and cross(ust[-2], ust[-1], q) <= 0:
+            ust.pop()
+        ust.append(q)
+    zarf = alt[:-1] + ust[:-1]
+    return Yuz(np.array([[q[0], q[1], 0.3] for q in zarf]), (0.05, 0.06, 0.10), alfa=alfa, derin_ek=5e6)

@@ -48,6 +48,25 @@ def xy(lon, lat):
     return ((lon - MERKEZ[0]) * 111320 * math.cos(math.radians(MERKEZ[1])), (lat - MERKEZ[1]) * 110574)
 
 
+# Mese (ana cadde) güzergâhı — yaklaşık (Milion → Konstantin Forumu → Tauri Forumu → Philadelphion → Altın Kapı / Charisius)
+MESE = [(28.9763, 41.0084), (28.9713, 41.0086), (28.9640, 41.0105), (28.9535, 41.0128), (28.9440, 41.0110),
+        (28.9330, 41.0040), (28.9227, 40.9934)]
+MESE_KOL = [(28.9535, 41.0128), (28.9420, 41.0230), (28.9333, 41.0313)]
+FORUMLAR = [("Konstantin Forumu", 28.9713, 41.0086, "daire", 330), ("Tauri (Theodosius) Forumu", 28.9640, 41.0105,
+                                                                     "dikdortgen", 393)]
+
+
+def _yol_uzakligi(px, py, yol):
+    en = 1e9
+    for (a, b), (c, d) in zip(yol, yol[1:]):
+        ax, ay = xy(a, b)
+        bx, by = xy(c, d)
+        vx, vy = bx - ax, by - ay
+        t = max(0.0, min(1.0, ((px - ax) * vx + (py - ay) * vy) / (vx * vx + vy * vy + 1e-9)))
+        en = min(en, math.hypot(px - ax - t * vx, py - ay - t * vy))
+    return en
+
+
 def _icinde(px, py, poli):
     ic = False
     n = len(poli)
@@ -61,7 +80,8 @@ def _icinde(px, py, poli):
 
 @lru_cache(maxsize=2)
 def konutlar(sehir="konstantinopolis"):
-    """Sur içi konut adayları: (x, y, w, d, h, aci, yas) — yas: çekirdeğe uzaklıktan (0 merkez → 1 uç) TEMSİLÎ."""
+    """Sur içi parseller → evler: [(x, y, w, d, h, aci, yas, r, bahce)] — yas: çekirdeğe uzaklık (0..1), r: rastgele.
+    Her parsel 2-3 eve bölünür (farklı yükseklik), bir kısmı bahçe/ağaçlık (TEMSİLÎ doku)."""
     p = ks.paketler()[sehir]
     yarimada = [xy(*q) for q in next(k for k in p["karalar"] if k["ad"] == "Tarihî yarımada")["nokta"]]
     anit = [xy(y["lon"], y["lat"]) for y in p["yapilar"]]
@@ -70,16 +90,26 @@ def konutlar(sehir="konstantinopolis"):
     out = []
     xs = [q[0] for q in yarimada]
     ys = [q[1] for q in yarimada]
-    for gx in np.arange(min(xs), max(xs), 72):
-        for gy in np.arange(min(ys), max(ys), 72):
-            px, py = gx + rng.uniform(-8, 8), gy + rng.uniform(-8, 8)   # mahalle adası (sokaklarla ayrılmış)
+    for gx in np.arange(min(xs), max(xs), 64):
+        for gy in np.arange(min(ys), max(ys), 64):
+            px, py = gx + rng.uniform(-6, 6), gy + rng.uniform(-6, 6)
             if not _icinde(px, py, yarimada):
                 continue
             if min(math.hypot(px - a, py - b) for a, b in anit) < 95:
                 continue
-            uz = math.hypot(px - cekirdek[0], py - cekirdek[1])
-            out.append((px, py, rng.uniform(40, 58), rng.uniform(40, 58), rng.uniform(7, 14), rng.uniform(-12, 12),
-                        min(1.0, uz / 5200), rng.random()))
+            if min(_yol_uzakligi(px, py, MESE), _yol_uzakligi(px, py, MESE_KOL)) < 34:
+                continue
+            uz = min(1.0, math.hypot(px - cekirdek[0], py - cekirdek[1]) / 5200)
+            ac = rng.uniform(-10, 10)
+            r = rng.random()
+            bahce = rng.random() < 0.10
+            n = int(rng.integers(2, 4))
+            for k in range(n):   # parseli eve böl (uzun kenar boyunca)
+                ww = 46 / n
+                ox = -23 + ww * (k + 0.5)
+                c, s_ = math.cos(math.radians(ac)), math.sin(math.radians(ac))
+                out.append((px + ox * c, py + ox * s_, ww - 3, rng.uniform(26, 44), rng.uniform(6, 15), ac, uz, r,
+                            bahce))
     return out
 
 
@@ -133,14 +163,23 @@ def anit_modeli(ad, x, y, b, yil, ilerleme=1.0):
             Y += ub.kutu(px, py, 0, 5, 6, 25 * b, (0.74, 0.62, 0.48), aci=70)
         Y += ub.duvar((x - 455 * math.cos(a), y - 455 * math.sin(a)), (x + 455 * math.cos(a), y + 455 * math.sin(a)),
                       22 * b, 6, 3 * b, (0.74, 0.62, 0.48))
-    elif ad == "Hipodrom":
+    elif ad == "Hipodrom":   # ≈ 450 × 130 m, kuzeyde kapı, güneyde yarım daire (sphendone); basamaklı tribün
         a = math.radians(-40)
-        c, s = math.cos(a), math.sin(a)
-        for dy in (-60, 60):
-            p0 = (x - 225 * c - dy * s, y - 225 * s + dy * c)
-            p1 = (x + 225 * c - dy * s, y + 225 * s + dy * c)
-            Y += ub.duvar(p0, p1, 0, 14, 10 * b, (0.82, 0.76, 0.64))
-        Y += ub.silindir(x + 40 * c, y + 40 * s, 0, 1.5, 25 * b, (0.70, 0.55, 0.45), dilim=4)   # Dikilitaş
+        c, s_ = math.cos(a), math.sin(a)
+        def t_(u, v):
+            return (x + u * c - v * s_, y + u * s_ + v * c)
+        for kat in range(3):
+            yuk = (4 + kat * 4) * b
+            gen = 65 - kat * 7
+            for v in (-gen, gen):
+                Y += ub.duvar(t_(-190, v), t_(170, v), 0, 7, yuk, (0.88, 0.82, 0.68))
+            for k in range(10):   # sphendone (güney ucu yarım daire)
+                f0, f1 = -math.pi / 2 + math.pi * k / 10, -math.pi / 2 + math.pi * (k + 1) / 10
+                Y += ub.duvar(t_(-190 - gen * math.cos(f0), gen * math.sin(f0)),
+                              t_(-190 - gen * math.cos(f1), gen * math.sin(f1)), 0, 7, yuk, (0.88, 0.82, 0.68))
+        Y += ub.duvar(t_(-150, 0), t_(130, 0), 0, 6, 1.5, (0.80, 0.75, 0.65))   # spina
+        Y += ub.kutu(*t_(-20, 0), 0, 3, 3, 25 * b, (0.70, 0.55, 0.45))           # Dikilitaş
+        Y += ub.silindir(*t_(20, 0), 0, 1.2, 8 * b, (0.45, 0.40, 0.30), dilim=6)  # Yılanlı Sütun
     elif ad in ("Büyük Saray", "Topkapı Sarayı"):
         rng = np.random.default_rng(len(ad))
         for i in range(7):
@@ -220,8 +259,8 @@ class Sehir3B(sahneler.Sahne):
     def _kamera(self, t):
         x, y, bw, bh = self.dz["ana"]
         odak = (bh if self.dikey else bw) * (1.05 if self.dikey else 0.9)
-        gx, gy = xy(28.962, 41.0115)
-        genel = dict(hedef=(gx, gy, 0), yaw=30 + 8 * math.sin(t * 0.12), pitch=34, uzaklik=3300)
+        gx, gy = xy(28.966, 41.0105)
+        genel = dict(hedef=(gx, gy, 0), yaw=32 + 10 * math.sin(t * 0.12), pitch=29, uzaklik=2500)
         son = self.sure - self.son_yakin
         if self.yakin and t > son - 0.4:
             yap = next((y for y in self.p["yapilar"] if y["ad"] == self.yakin), None)
@@ -229,7 +268,7 @@ class Sehir3B(sahneler.Sahne):
                 hx, hy = xy(yap["lon"], yap["lat"])
                 q = z.yumusak(min(1.0, (t - son + 0.4) / 2.2))
                 genel = dict(hedef=(gx + (hx - gx) * q, gy + (hy - gy) * q, 25 * q),
-                             yaw=32 + 30 * q + 6 * max(0.0, t - son) * q, pitch=34 - 6 * q, uzaklik=3300 - 2880 * q)
+                             yaw=32 + 30 * q + 6 * max(0.0, t - son) * q, pitch=29 - 3 * q, uzaklik=2500 - 2000 * q)
         return ub.Kamera(merkez=(x + bw / 2, y + bh * 0.52), odak=odak, **genel)
 
     def ciz(self, ctx, t):
@@ -268,12 +307,57 @@ class Sehir3B(sahneler.Sahne):
                 S.yuzler += ub.duvar(a, b, 0, 4, 8 * deniz_b, SUR)
         # mahalle dokusu (TEMSİLÎ yoğunluk: dönemin nüfus tahmini; çekirdekten dışa)
         yog = self._yogunluk(yil)
-        for px, py, kw, kd, kh, ac, yas, r in self.konut:
+        for px, py, kw, kd, kh, ac, yas, r, bahce in self.konut:
             if yas > yog or r > 0.55 + 0.45 * yog:
+                if yas <= yog + 0.15 or bahce:   # boşalan ya da dış mahalle: bostan/ağaçlık (TEMSİLÎ)
+                    if (px * 7 + py * 3) % 5 < 1.2:
+                        S.yuzler += ub.koni(px, py, 0, 6, 9, (0.30, 0.42, 0.22), dilim=6)
                 continue
-            ton = 0.9 + 0.2 * r
-            S.yuzler += ub.kutu(px, py, 0, kw, kd, kh, (0.86 * ton, 0.80 * ton, 0.70 * ton),
-                                cati=(0.72 * ton, 0.38 * ton, 0.26 * ton), aci=ac)
+            if bahce:
+                S.yuzler += ub.koni(px, py, 0, 7, 11, (0.28, 0.40, 0.20), dilim=6)
+                continue
+            ton = 0.88 + 0.22 * ((px * 13 + py * 7) % 1.0)
+            S.ekle(ub.golge(px, py, kw, kd, kh + 4, ac))
+            S.yuzler += ub.kutu(px, py, 0, kw, kd, kh, (0.90 * ton, 0.84 * ton, 0.72 * ton), aci=ac)[:4]
+            S.yuzler += ub.kirma_cati(px, py, kh, kw + 1.5, kd + 1.5, 4.5, (0.74 * ton, 0.40 * ton, 0.27 * ton), aci=ac)
+        # Mese caddesi + revaklar ve forumlar (YAKLAŞIK güzergâh)
+        if yil >= 330:
+            for yol in (MESE, MESE_KOL):
+                for (a, b), (c, d) in zip(yol, yol[1:]):
+                    p0, p1 = xy(a, b), xy(c, d)
+                    S.yuzler += ub.duvar(p0, p1, 0, 22, 0.4, (0.86, 0.82, 0.72))
+                    L = math.dist(p0, p1)
+                    for k in range(int(L // 40)):   # revak sütunları (iki yanda)
+                        q = (k + 0.5) * 40 / L
+                        cx, cy = p0[0] + (p1[0] - p0[0]) * q, p0[1] + (p1[1] - p0[1]) * q
+                        nx, ny = -(p1[1] - p0[1]) / L * 12, (p1[0] - p0[0]) / L * 12
+                        for sx in (1, -1):
+                            S.yuzler += ub.kutu(cx + sx * nx, cy + sx * ny, 0, 2, 2, 7, (0.92, 0.9, 0.84))[:4]
+            for ad, lo, la, bicim, yp in FORUMLAR:
+                if yil < yp:
+                    continue
+                fx, fy = xy(lo, la)
+                if bicim == "daire":
+                    for k in range(24):
+                        a0, a1 = 2 * math.pi * k / 24, 2 * math.pi * (k + 1) / 24
+                        S.yuzler += ub.duvar((fx + 60 * math.cos(a0), fy + 60 * math.sin(a0)),
+                                             (fx + 60 * math.cos(a1), fy + 60 * math.sin(a1)), 0, 6, 8,
+                                             (0.92, 0.88, 0.78))
+                else:
+                    S.yuzler += ub.kutu(fx, fy, 0, 150, 100, 0.5, (0.88, 0.84, 0.74))[4:]
+                    for dx in (-75, 75):
+                        S.yuzler += ub.duvar((fx + dx, fy - 50), (fx + dx, fy + 50), 0, 6, 9, (0.92, 0.88, 0.78))
+        # gemiler (TEMSİLÎ): Marmara ve Haliç'te, yavaş hareket
+        rng = np.random.default_rng(11)
+        for k in range(14):
+            lo = 28.93 + 0.07 * rng.random()
+            la = 41.000 - 0.006 * rng.random() if k < 9 else 41.024 + 0.004 * rng.random()
+            gx, gy = xy(lo, la)
+            gx += (t * 6 * (1 if k % 2 else -1)) % 300
+            S.yuzler += ub.kutu(gx, gy, 0, 26, 7, 3, (0.40, 0.28, 0.18))
+            S.ekle(ub.Yuz(np.array([[gx - 1, gy, 3], [gx + 1, gy, 3], [gx, gy + 0.3, 20]]), (0.95, 0.92, 0.82),
+                          alfa=0.95))
+            S.ekle(ub.Yuz(np.array([[gx - 9, gy, 4], [gx + 6, gy, 4], [gx, gy, 19]]), (0.96, 0.93, 0.84), alfa=0.95))
         # anıtlar: yükselme / çöküş
         onceki = self.donemler[i - 1] if i > 0 else self.donemler[0] - 1
         yeni = set(sk.degisim(self.p, onceki, self.donemler[i])["yeni"])
