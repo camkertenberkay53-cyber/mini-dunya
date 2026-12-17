@@ -55,7 +55,7 @@ IKON_ATIF = "Simge yazarları: Lorc, Delapouite ve diğerleri. Yazı tipleri: Ca
 SAHNE_TURLERI = ("kanca", "harita", "kart", "zaman", "karsilastirma", "gorsel", "alinti", "dunya", "nokta", "olcek", "yazi",
                  "arsiv", "kure", "nehir", "teleskop", "fizik",
                  "gorunmez", "alternatif", "akis", "panel", "zaman_katman", "strateji", "kayip_sehir",
-                 "astronomi", "deprem_lab", "sehir_katman")
+                 "astronomi", "deprem_lab", "sehir_katman", "fay3b", "sehir3b")
 
 
 def log(m: str) -> None:
@@ -231,7 +231,7 @@ Ottoman miniature', 'Treaty of Karlowitz 1699 document'>", "tip": "portre|minyat
 olmalı); 'alt' eserin gerçek sanatçısı/tarihi ya da belgenin gerçek adı — bilmiyorsan yalnız dönem yaz, UYDURMA."""
 
 HARITA_TURLERI = ("harita", "zaman", "karsilastirma", "kart", "alinti", "arsiv", "nehir", "zaman_katman", "strateji",
-                  "kayip_sehir", "sehir_katman")
+                  "kayip_sehir", "sehir_katman", "sehir3b")
 HARITA_ORANI_EN_COK = {"shorts": 0.60, "uzun": 0.50}
 EN_AZ_TUR = {"shorts": 3, "uzun": 4}
 
@@ -1774,7 +1774,7 @@ def uret(konu: str, bicim: str, kimlik: str, is_kok: Path, cikti: Path, g=None, 
     from motor.anlatim import guc_nehri  # noqa: F401,E402 — Faz-143: güç nehri
     from motor.anlatim import olcek_teleskobu as _ot  # noqa: E402 — Faz-144: ölçek teleskobu
     from motor.anlatim import (gorunmez, alternatif, akis_motoru, cok_olcek, zaman_katman, strateji,  # noqa: F401,E402
-                               kayip_sehir, astronomi, deprem_lab, sehir_katman)   # Faz-148/149
+                               kayip_sehir, astronomi, deprem_lab, sehir_katman, fay3b, sehir3b)   # Faz-148/149/151
     rapor["olcek_hesap"] = [_ot.hesap_kaydi(s_) for s_ in sen["sahneler"] if s_.get("tur") == "teleskop"]
     from motor.anlatim import fizik_sahnesi as _fz  # noqa: E402 — Faz-145: fizik simülasyonu + model kartı
     rapor["fizik_model"] = []

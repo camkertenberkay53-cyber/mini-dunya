@@ -18,7 +18,8 @@ from motor.anlatim import gz_ortak as go
 from motor.anlatim import sahneler
 
 PANEL_TURLERI = ("fizik", "teleskop", "kure", "akis", "gorunmez", "alternatif", "nokta", "olcek", "yazi", "nehir",
-                 "zaman_katman", "strateji", "kayip_sehir", "astronomi", "deprem_lab", "sehir_katman")
+                 "zaman_katman", "strateji", "kayip_sehir", "astronomi", "deprem_lab", "sehir_katman", "fay3b",
+                 "sehir3b")
 
 
 def kutular(n, w, h, dikey, u):
