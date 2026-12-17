@@ -65,6 +65,9 @@ VERİ SAHNELERİ (Faz-136 — harita DIŞI, koyu modern zemin; video yalnız har
 - "tur": "yazi" — ÇARPICI TEK BİLGİ (rakam, tarih, sonuç): {"tur": "yazi", "satirlar": ["1 SAATTE", "1.670 KM"],
   "vurgu": 1, "alt": "Dünya ekvatorda bu hızla döner"} — 1-3 satır büyük yazı vurularak gelir.
 Veri sahnelerinde de "anlatim" cümleleri olur; ekrandaki rakam cümlede söylenen rakamla AYNI olmalı.
+- "tur": "arsiv" — TARİHÎ KİŞİ/ESER (1900 öncesi): {"tur": "arsiv", "ara": "Wright brothers first flight 1903" gibi
+  Wikimedia Commons İngilizce arama, "tip": "portre|minyatur|belge|gravur|harita", "baslik": "WRIGHT KARDEŞLER",
+  "alt": "Kitty Hawk, 1903"} — gerçek eser ekranda belgesel çerçevesiyle; tarih konusunda 1-2 kez.
 KARIŞIM: Shorts'ta en az 1, uzun videoda en az 3 veri sahnesi; art arda iki veri sahnesi koyma (araya harita gir);
 her videoda farklı veri sahnesi türü öne çıksın."""
 
@@ -107,7 +110,7 @@ def harita_ek() -> str:
         return ""
 
 VERI_TURLERI = ("nokta", "olcek", "yazi")   # Faz-136
-DUNYA_TURLERI = ("dunya", "harita") + VERI_TURLERI
+DUNYA_TURLERI = ("dunya", "harita", "arsiv") + VERI_TURLERI   # Faz-137: tarih konularında arşiv eseri
 
 TEKNIKLER = {   # Faz-111: elimizdeki bütün animasyon teknikleri — her video farklı bir harman öne çıkarır
     "nokta": "nokta-veri oran sahnesi (tur: nokta)", "olcek": "ölçek karşılaştırması (tur: olcek)",
