@@ -2166,6 +2166,14 @@
   "video": "s-2026-12-18-osmanli-imparatorlugu-yikilmasaydi-haritalar-nas.mp4",
   "video_id": "Zhis_Lz2dXc"
  },
+ "s-2026-12-18-p1-osmanli-viyana-yi-alsaydi-avrupa-nasil-olurdu": {
+  "bosa_tl": 4.3,
+  "deneme": 1,
+  "durum": "hata",
+  "guncelleme": "2026-12-17T10:09:53+00:00",
+  "kimlik": "s-2026-12-18-p1-osmanli-viyana-yi-alsaydi-avrupa-nasil-olurdu",
+  "neden": "kurgu: failure; rapor var: seslendirme: Gemini seslendirme tamamlanamadı: tüm TTS modellerinin kotası dolu — gemini-3.8-flash-tts: parça 4: RuntimeError: Gemini TTS başarısız: gemini-3.8-flash-tts/g: HTTPError: HTTP Error 429: Too Many Requests | gemini-3.1-flash-tts-previe"
+ },
  "u-2026-12-08-araba-nasil-icat-edildi-ve-dunyaya-nasil-yayildi": {
   "cesitlilik": {
    "aci": "ekonomi",
