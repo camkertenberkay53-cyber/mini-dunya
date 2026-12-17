@@ -762,6 +762,34 @@
   "video": "s-2026-12-17-turkiye-ile-iran-savassa-ne-olurdu-askeri-guc-ka.mp4",
   "video_id": "oUzGnsRIHJM"
  },
+ "s-2026-12-18-gundem": {
+  "cesitlilik": {
+   "aci": "lider",
+   "kanca": "efsane",
+   "kapanis": "en"
+  },
+  "durum": "yuklendi",
+  "gercek_konu": "Dünyanın En Zengin 5 Ülkesi Aslında Haritada Ne Kadar Yer Kaplar?",
+  "gizlilik": "private",
+  "guncelleme": "2026-12-17T05:40:15+00:00",
+  "gundem": {
+   "gundem": "G20",
+   "konu": "Dünyanın En Zengin 5 Ülkesi Aslında Haritada Ne Kadar Yer Kaplar?",
+   "neden": "G20 gündeminden yola çıkarak dünya ekonomisini domine eden en büyük güçlerin coğrafi boyutları ve sınırları harita üzerinde şaşırtıcı oranlarla görselleştirilebilir."
+  },
+  "kanca": "En zengin ülkelerin haritada devasa yer kapladığı sanılır, ancak gerçek tamamen farklıdır!",
+  "kimlik": "s-2026-12-18-gundem",
+  "maliyet": {
+   "tl": 2.86,
+   "usd": 0.0573
+  },
+  "publishAt": "2026-12-18T09:30:00Z",
+  "sure_sn": 52.08,
+  "tarz": "dunya",
+  "url": "https://youtu.be/4VMPUoOh3cY",
+  "video": "s-2026-12-18-gundem.mp4",
+  "video_id": "4VMPUoOh3cY"
+ },
  "s-2026-12-18-osmanli-imparatorlugu-yikilmasaydi-haritalar-nas": {
   "cesitlilik": {
    "aci": "zincir",
