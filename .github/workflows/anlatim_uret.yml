@@ -81,6 +81,8 @@ env:
   ASTRONOMI_SIM: ${{ vars.ASTRONOMI_SIM || '1' }}
   DEPREM_LAB: ${{ vars.DEPREM_LAB || '1' }}
   SEHIR_KATMAN: ${{ vars.SEHIR_KATMAN || '1' }}
+  FAY_3B: ${{ vars.FAY_3B || '0' }}
+  SEHIR_3B: ${{ vars.SEHIR_3B || '0' }}
   MASA_DEKOR_DIR: /tmp/motor_onbellek/masa
   MOTOR_TTS: ${{ vars.MOTOR_TTS || 'gemini' }}
   # Faz-119 (kullanıcı kararı): uzun videodan tasarrufun yarısı kaliteye — senaryo/onarım/doğrulama Pro modelle,

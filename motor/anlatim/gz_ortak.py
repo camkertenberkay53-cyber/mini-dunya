@@ -15,6 +15,7 @@ ANAHTARLAR = {   # tur → anahtar (varsayılan kapalı; örnekler onaylanınca 
     "panel": "COK_OLCEK_PANEL", "zaman_katman": "ZAMAN_KATMANLARI", "strateji": "STRATEJI_LAB",
     "kayip_sehir": "KAYIP_SEHIR",
     "astronomi": "ASTRONOMI_SIM", "deprem_lab": "DEPREM_LAB", "sehir_katman": "SEHIR_KATMAN",   # Faz-149
+    "fay3b": "FAY_3B", "sehir3b": "SEHIR_3B",   # Faz-151
 }
 
 
@@ -189,17 +190,26 @@ ISTEMLER = {
   yüzey haritası, altta sismogramlar): {"tur": "deprem_lab", "baslik": "...", "buyukluk": 7.4, "derinlik_km": 15,
   "istasyonlar": [{"ad": "İstanbul", "mesafe_km": 90, "yon": 290}], "kaynak": "k2"} — 1-4 istasyon; büyüklük,
   derinlik ve mesafeler KAYNAK KARTINDAN; varış süreleri ve kırılma uzunluğu kodla hesaplanır (model, kesin değil).""",
+    "fay3b": """- "tur": "fay3b" — 3B FAY KIRILMASI (Faz-151; fay düzlemi, kırılma cephesi, kayma dağılımı, zemin büyütmesi;
+  dikey veri kartları): {"tur": "fay3b", "baslik": "...", "buyukluk": 7.4, "derinlik_km": 15, "yon": "iki|tek",
+  "gozlenen": {"kirilma_km": 145, "kayma_m": 5, "kaynak": "k2"}, "zeminler": [{"ad": "Adapazarı ovası", "vs": 250,
+  "x_km": -30}], "kaynak": "k1"} — kırılma uzunluğu/kayma Wells & Coppersmith ile HESAPLANIR; gözlenen değer
+  kaynak kartıyla verilirse ÖLÇÜLMÜŞ olarak yanında gösterilir. Büyüklük 5,5-9.""",
+    "sehir3b": """- "tur": "sehir3b" — TARİHÎ ŞEHİR ZAMAN MAKİNESİ 3B (Faz-151; perspektif kamera, surlar/kuleler/kapılar,
+  anıtlar ölçülü, mahalle dokusu temsilî; dönemler aynı noktadan karşılaştırılır):
+  {"tur": "sehir3b", "sehir": "konstantinopolis", "baslik": "KONSTANTİNOPOLİS: 1300 YIL", "donemler": [330, 560,
+  1200, 1453, 1500, 1620], "yakin": "Ayasofya"} — paket dışı şehir yok; uzun videoda 20-30 sn ayır.""",
 }
-KANAL_TURLERI = {"dunya": ("gorunmez", "alternatif", "akis", "panel", "astronomi", "deprem_lab"),
-                 "tarih": ("zaman_katman", "strateji", "kayip_sehir", "sehir_katman")}
+KANAL_TURLERI = {"dunya": ("gorunmez", "alternatif", "akis", "panel", "astronomi", "deprem_lab", "fay3b"),
+                 "tarih": ("zaman_katman", "strateji", "kayip_sehir", "sehir_katman", "sehir3b")}
 
 
 IMZA = {   # kanalın imza teknikleri (kullanıcı kararı 17 Aralık: yeni tekniklerle videolar öncelikli)
     "dunya": [("teleskop", "OLCEK_TELESKOP"), ("fizik", "FIZIK_SIM"), ("gorunmez", "GORUNMEZ_DUNYA"),
               ("alternatif", "ALTERNATIF_GELECEK"), ("akis", "CANLI_AKIS"), ("panel", "COK_OLCEK_PANEL"),
-              ("astronomi", "ASTRONOMI_SIM"), ("deprem_lab", "DEPREM_LAB")],
+              ("astronomi", "ASTRONOMI_SIM"), ("deprem_lab", "DEPREM_LAB"), ("fay3b", "FAY_3B")],
     "tarih": [("nehir", "GUC_NEHRI"), ("zaman_katman", "ZAMAN_KATMANLARI"), ("strateji", "STRATEJI_LAB"),
-              ("kayip_sehir", "KAYIP_SEHIR"), ("sehir_katman", "SEHIR_KATMAN")],
+              ("kayip_sehir", "KAYIP_SEHIR"), ("sehir_katman", "SEHIR_KATMAN"), ("sehir3b", "SEHIR_3B")],
 }
 
 
@@ -250,9 +260,14 @@ def istem(kanal: str) -> str:
 
 
 def denetle(sahneler_: list[dict], kimlikler: set) -> list[str]:
-    from motor.anlatim import deprem_lab, sehir_katman, strateji
+    from motor.anlatim import deprem_lab, fay3b, sehir_katman, strateji
     h = strateji.denetle(sahneler_, kimlikler) + deprem_lab.denetle(sahneler_, kimlikler) + \
-        sehir_katman.denetle(sahneler_, kimlikler)
+        sehir_katman.denetle(sahneler_, kimlikler) + fay3b.denetle(sahneler_, kimlikler)
+    for i, s_ in enumerate(sahneler_, 1):
+        if s_.get("tur") == "sehir3b":
+            from motor.anlatim import kayip_sehir as _ks
+            if str(s_.get("sehir")) not in _ks.paketler():
+                h.append(f"sahne {i}: sehir3b '{s_.get('sehir')}' paketi yok")
     for i, s_ in enumerate(sahneler_, 1):
         t_ = s_.get("tur")
         if t_ == "zaman_katman":

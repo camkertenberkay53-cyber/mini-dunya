@@ -115,7 +115,7 @@ def harita_ek() -> str:
         return ""
 
 VERI_TURLERI = ("nokta", "olcek", "yazi", "teleskop", "fizik", "gorunmez", "alternatif", "akis", "panel",
-                "astronomi", "deprem_lab")   # Faz-148, Faz-149
+                "astronomi", "deprem_lab", "fay3b")   # Faz-148, Faz-149, Faz-151
 DUNYA_TURLERI = ("dunya", "harita", "arsiv", "kure") + VERI_TURLERI   # Faz-137 arşiv, Faz-140 küre
 
 TELESKOP_ISTEM = """- "tur": "teleskop" — ÖLÇEK TELESKOBU (Faz-144; çok farklı büyüklükleri — insan→dağ→gezegen→yıldız, hücre→insan,
