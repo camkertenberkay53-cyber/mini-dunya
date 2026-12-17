@@ -90,7 +90,9 @@ GORSEL_CESITLILIK = """GÖRSEL ÇEŞİTLİLİK (her video farklı görünmeli; t
   da başka bir yere geç. Aynı merkez ve aynı ölçek iki sahneden fazla art arda GELMEZ.
 - Aynı efekt/kart türü (belge, damga, bilgi kartı, büyük yazı) art arda iki sahnede kullanılmaz; 'belge' Shorts'ta en
   çok 1, uzun videoda en çok 3 kez.
-- Kamera hareketini çeşitlendir: yakınlaşma, uzaklaşma, kayma (kamera_son ile); hepsi aynı yöne gitmesin."""
+- Kamera hareketini çeşitlendir: yakınlaşma, uzaklaşma, kayma (kamera_son ile); hepsi aynı yöne gitmesin.
+
+""" + __import__("motor.anlatim.anlamsal", fromlist=["ISTEM"]).ISTEM
 
 
 def kadraj(s: dict) -> tuple[float, float, float] | None:
@@ -538,6 +540,8 @@ def senaryo_denetle(sen: dict, ara: dict, bicim: str, bolum_mu: bool = False, he
     kelime = 0
     onceki, ust_uste = None, 0
     h += kadraj_tekrari(sahneler)   # Faz-134: iki kanal için görsel tekrar denetimi
+    from motor.anlatim import anlamsal   # Faz-142: anlam ↔ görsel uyumu + sahne devamlılığı
+    h += anlamsal.denetle(sahneler, bicim)
     if not bolum_mu:   # Faz-135: görsel hafıza (önceki videolarla karşılaştırma)
         h += hafiza_denetle({"sahneler": sahneler})
     if tarz() == "dunya":   # Faz-96: dünya biçimi kendi kuralları + ortak kart/sayı denetimleri
@@ -1637,6 +1641,9 @@ def uret(konu: str, bicim: str, kimlik: str, is_kok: Path, cikti: Path, g=None, 
     rapor["ses_motoru"] = sorted(motorlar)
     if tarz() == "harita":   # Faz-89: onarımdan sonra kalan harita dışı sahne haritaya çevrilir (resim üretilmez)
         rapor["notlar"] += harita_yalniz_duzelt(sen)
+    from motor.anlatim import anlamsal as _an   # Faz-142: anlama göre kamera niyeti + anlamsal plan (rapor)
+    rapor["notlar"] += _an.kamera_uygula(sen["sahneler"])
+    rapor["anlamsal_plan"] = [{k: v for k, v in p_.items() if k != "cumle_anlamlari"} for p_ in _an.plan(sen["sahneler"])]
     birlesim = None
     if os.environ.get("GORSEL_KIMLIK", "0") == "1":   # Faz-139: görsel kimlik üreteci (açma-kapama anahtarı)
         from motor.anlatim import gorsel_kimlik as gk
