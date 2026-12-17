@@ -1685,6 +1685,141 @@
   "video": "s-2026-12-18-ii-kosova-muharebesi.mp4",
   "video_id": "iMRsNKd6K2Q"
  },
+ "s-2026-12-18-osmanli-memluk-savasi-1516-1517": {
+  "cesitlilik": {
+   "aci": "hata",
+   "kanca": "soru",
+   "kapanis": "olmasaydi"
+  },
+  "durum": "yuklendi",
+  "gercek_konu": "Osmanlı-Memlük Savaşı (1516-1517)",
+  "gizlilik": "private",
+  "gorsel_birlesim": {
+   "cerceve": "masa",
+   "dekor": "masa_9x16_567d317a8f.jpg",
+   "dekor_tohum": 240739,
+   "doku": "temiz",
+   "gecis": "kayma",
+   "gecis_sn": 0.36,
+   "kamera": "nefes",
+   "palet": "uret:765338",
+   "yazi": "belgesel",
+   "yon": 3
+  },
+  "gorsel_imza": [
+   "harita:rotalar",
+   "arsiv",
+   "zaman",
+   "harita:kusatma",
+   "kart",
+   "harita:buyume"
+  ],
+  "gorsel_kimlik": {
+   "animasyon": [
+    "arsiv",
+    "buyume",
+    "harita",
+    "isaretler",
+    "kart",
+    "kusatma",
+    "rotalar",
+    "zaman"
+   ],
+   "kamera": [
+    "sabit",
+    "yok",
+    "yok",
+    "sabit",
+    "yok",
+    "sabit"
+   ],
+   "sahne": [
+    "harita:rotalar",
+    "arsiv",
+    "zaman",
+    "harita:kusatma",
+    "kart",
+    "harita:buyume"
+   ],
+   "varlik": [
+    "eser:sultan selim i portrait miniature",
+    "ikon:asker",
+    "ikon:bayrak",
+    "ikon:harita",
+    "ikon:ordu",
+    "ikon:savas",
+    "ikon:tac"
+   ],
+   "zemin": [
+    "gorunum:uret:765338",
+    "aile:arsiv",
+    "aile:harita",
+    "aile:kart",
+    "aile:zaman",
+    "palet:uret",
+    "yazi:belgesel",
+    "gecis:kayma",
+    "kameradili:nefes",
+    "doku:temiz",
+    "cerceve:masa",
+    "dekor:masa_9x16_567d317a8f.jpg"
+   ]
+  },
+  "guncelleme": "2026-12-17T14:31:14+00:00",
+  "gundem": null,
+  "kanca": "267 yıllık köklü bir imparatorluk, tek bir taktik hata yüzünden sadece birkaç ayda yıkılabilir mi?",
+  "kare_izi": [
+   "a8633d9ea7b69786|8130334c4e72973d3d4f2e78|8765584e40214b4a361e0e343c312446",
+   "ac332cbb93398f86|72302b3a3a9c983f3e4e496b|744d54574a3351423b1730283b2e2342",
+   "8e632db991198f86|7c2e33343b84a43640584370|68413b4f44436b383b2c4c27352a223c",
+   "c61bc1b3b3b99b86|6f342e3b3a89912d47674a71|7a43494a506a3d32383335213529233a",
+   "860b41b3b3b99b86|6b2e37383f908828456d4a74|7944474d4d62393239343722372b243c",
+   "862b0f8f8ea69f86|da38302a3272a625313e3676|b336317d5f05054e400808335342335c",
+   "8e2b3aaf8ea28f82|d3282c2e377eac2b2f3e3673|a9353072551a1d483a0808385141315b",
+   "8e2b3aa79ea68b82|d22f272f3982a62b3440316f|a9353073551a1d483a0808375142315a",
+   "8e2b3b978fb28f82|c73a23313881ab2b313e2f74|a8353074541b1d483a08083751423158",
+   "8e2b3baf8eba8f82|ca382232387aae302e423072|a8353075541b1e483a08083651423258",
+   "8e4b0e9b8abe8f82|e132252b3678b82334462d64|a95c3b75550702473c04053751433357",
+   "8e4b0a9a9ab68f86|e42b262b3676bc2337423063|ab613d74530902453b04053750423256",
+   "8e4b0eca8ab68f86|e0292a2c3679bc2337482d5e|9e5b3a6d5735113f370405334a3e2f50",
+   "864b16ca8abe8f82|e7252e273679bc2c33492d55|9c5c3a6e5332103d370f0832493d2e4e",
+   "8e4b16cacaae8f86|dc2a2b243683b82a37422e5e|985b396c5032103c371c0b32483d2e4d",
+   "4833333c963a4f86|8133292e3f8fc13644494554|84635b5a3d3a543c350810373b302140",
+   "c431333e963f4f86|74312f32378cca31454b4061|886760573e3b503e35090e303a302040",
+   "4e2333be9eb68f86|92312f343b86b3373b46485c|8b5e595e442d433f3c0b0d3240332544",
+   "483b33be9eb68f86|8b353334398abd343e483b5a|885f655c412a3e3f3c0b0c3340342544",
+   "4c2b32be9ebe8f86|8e2f34353886bd3741403a61|88676c5c41293d3d3a0b0c323e322443",
+   "da5e76727af84386|8c3e3a4a4b8ab3352d2c256d|3e41ab8106134d31171b4b334e43254c",
+   "6c690f5393b38386|7b3331303da2972e2a393da4|6c5d5c594c28134d412c1f403d352440",
+   "6c690f579f938386|7432352e3bab92312c3741a1|6a5d595649261d4c3f2b28453b34223e",
+   "6c6b0f578f9b8386|7234343039a89c2e293c3ba3|6a5c5b5649271d4b3e2a29453b33223e",
+   "64690f578fbb8386|6d35352f35ac9a312e3440a2|6a5c5a5649281d4b3e2a29453b33223e",
+   "683333339b0a4e86|7a352d3630959d3e3e4e5265|8c6a5a5d41361c2c350e3b383b302445",
+   "58333733990a4e86|7d3432323187a6413e494a71|8e65585a43401f29340e3b383a2e2443",
+   "5c333733990a0e86|872c31352e8aa2443b4b4a6f|9167585c43361d2a350c3b393a2f2444",
+   "58333333990a8e86|892d2f34378b9a3b454a4a6d|8e63575e4036202c350d3b3a3b2f2545",
+   "5c333333990a8e86|92322d3439819d433e4b4867|915f545c453e212b340f3a373b2e2545",
+   "5d333733911a8e86|8e312f3535809d4837514c65|945d545d4739172c35113c373c2e2647",
+   "54333733911a8e06|803b2b343f7b94453c534674|945b536042301d2d35113b3b3d302648",
+   "543313539c0a8706|93362f30417d90473e514861|925a535e453a252c340e353f3b2d2345",
+   "542333339d0a8606|95382e313c7d95453f514462|955c515f452e262c350e35403d2e2347",
+   "1d231333991a8e06|8a3a2f323e7793404154466f|96554c5f452a252e371037413f30254b",
+   "1c231353991a8e06|943b26333d7b91414053456b|95534a5e4a36232d3511363e3d2f244a"
+  ],
+  "kimlik": "s-2026-12-18-osmanli-memluk-savasi-1516-1517",
+  "maliyet": {
+   "tl": 3.25,
+   "usd": 0.065
+  },
+  "ozgunluk_puani": 75,
+  "publishAt": "2026-12-18T17:30:00Z",
+  "sure_sn": 53.88,
+  "tarz": "harita",
+  "tema": "uret:765338",
+  "url": "https://youtu.be/YP_wco0nuh8",
+  "video": "s-2026-12-18-osmanli-memluk-savasi-1516-1517.mp4",
+  "video_id": "YP_wco0nuh8"
+ },
  "s-2026-12-18-p1-kibris-in-fethi": {
   "cesitlilik": {
    "aci": "hata",
