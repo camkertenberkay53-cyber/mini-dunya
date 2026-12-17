@@ -1,0 +1,89 @@
+{
+ "konu": "Dünyanın En Zengin 5 Ülkesi Aslında Haritada Ne Kadar Yer Kaplar?",
+ "format": "shorts",
+ "kimlik": "s-2026-12-18-gundem",
+ "motor": "anlatim",
+ "notlar": [
+  "haritalar: []",
+  "anlatım temposu 13.7 → 14.8 kr/sn (%8 hızlandırıldı)"
+ ],
+ "tarz": "dunya",
+ "cesitlilik": {
+  "kanca": "efsane",
+  "aci": "lider",
+  "kapanis": "en"
+ },
+ "dil": "tr",
+ "gundem": {
+  "konu": "Dünyanın En Zengin 5 Ülkesi Aslında Haritada Ne Kadar Yer Kaplar?",
+  "gundem": "G20",
+  "neden": "G20 gündeminden yola çıkarak dünya ekonomisini domine eden en büyük güçlerin coğrafi boyutları ve sınırları harita üzerinde şaşırtıcı oranlarla görselleştirilebilir."
+ },
+ "arama": [
+  "Kişi başına nominal GSYİH'ye göre ülkeler listesi",
+  "Ülkelere göre yüzölçümü listesi",
+  "Mercator projeksiyonu"
+ ],
+ "kanca_benzerligi": {
+  "oran": 0.4,
+  "en_benzer": "Bazen ilk başlayanlar en geride kalır, devasa sistemler ise küçücük bir tünelden doğar."
+ },
+ "dogrulama": [
+  "düzeltildi: 'Lüksemburg ve Hollanda gibi liderler bilinçli poli' → 'Sekiz ana geçiş ekonomisi, dünyadaki özel amaçlı i' (Kartlara göre %85'ten fazlası sekiz ana geçiş ekonomisinde t)",
+  "çıkarıldı: 'İrlanda liderlerinin hamlesiyle 2015'te GSYİH, ülkenin millî' (İrlanda liderlerinin hamlesiyle fırladığı iddiası kartlarda )",
+  "çıkarıldı: 'Bu küresel merkezlerin birçoğu haritada Türkiye ve İstanbul'' (Türkiye ve İstanbul kartlarda yer almamaktadır.)"
+ ],
+ "tamamlanan_konumlar": 0,
+ "atilan_ogeler": [],
+ "kelime": 98,
+ "diyalog_cumle": 3,
+ "ses_modeli": "gemini-3.8-flash-tts",
+ "ses_motoru": [
+  "gemini"
+ ],
+ "gorunum": "canli",
+ "resim": {
+  "planli": 0,
+  "uretilen": 0
+ },
+ "duzen": {
+  "gorsel": 0.0,
+  "harita": 0.0,
+  "infografik": 1.0
+ },
+ "ses_temposu": {
+  "once": 13.69,
+  "sonra": 14.77,
+  "hedef": 15.0
+ },
+ "_tempo_orani": 1.08,
+ "sure_sn": 52.08,
+ "klip": {
+  "adet": 0,
+  "ekran_sn": 0,
+  "oran": 0.0
+ },
+ "gorsel_atif": [
+  "EOxCloudless https://cloudless.eox.at by EOX IT Services GmbH (Contains modified Copernicus Sentinel data 2016 & 2017), CC BY 4.0"
+ ],
+ "foto_sayisi": 0,
+ "yakin_sayisi": 1,
+ "yazi_cakismasi": 0,
+ "uydu_doku": {
+  "ad": "nasa_21600",
+  "genislik": 16384
+ },
+ "sinir_kaynaklari": [],
+ "kalite_hatalari": [],
+ "gecti": true,
+ "mp4": {
+  "yol": "/tmp/otonom_cikti/video/s-2026-12-18-gundem.mp4",
+  "boyut": 53042765
+ },
+ "bolumler": null,
+ "sure_toplam_sn": 855.6,
+ "maliyet": {
+  "usd": 0.0573,
+  "tl": 2.86
+ }
+}

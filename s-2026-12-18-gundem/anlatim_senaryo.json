@@ -1,0 +1,330 @@
+{
+ "baslik": "Dünyanın En Zengin Ülkeleri Haritada Nerede? 💸🌍",
+ "aciklama": "Zengin ülkelerin haritada devasa yer kapladığı düşünülür ancak gerçek bambaşka! Küresel sermayeyi yöneten geçiş ekonomileri haritada adeta birer nokta gibi. Mercator haritasının yanıltıcı ölçeği ve liderlerin vergi tercihleriyle haritanın gizli gücünü keşfedin.",
+ "sahneler": [
+  {
+   "tur": "dunya",
+   "etiket": "EKONOMİ | YANILGI",
+   "baslik": "ZENGİNLİK HARİTADA BÜYÜK MÜDÜR?",
+   "kamera": {
+    "merkez": [
+     10.0,
+     30.0
+    ],
+    "genislik_km": 11000
+   },
+   "ulkeler": [
+    {
+     "iso": "TR",
+     "renk": "#e74c3c"
+    }
+   ],
+   "toplar": [
+    {
+     "iso": "TR",
+     "konum": [
+      35.24,
+      38.96
+     ],
+     "ifade": "saskin",
+     "sapka": "yok"
+    }
+   ],
+   "anlatim": [
+    {
+     "metin": "En zengin ülkelerin haritada devasa yer kapladığı sanılır, ancak gerçek tamamen farklıdır!",
+     "kartlar": [
+      "C1",
+      "C2"
+     ]
+    },
+    {
+     "metin": "Nasıl yani, haritadaki o devler zengin değil mi?",
+     "konusan": "TR"
+    }
+   ]
+  },
+  {
+   "tur": "dunya",
+   "etiket": "HARİTA | MERCATOR",
+   "kamera": {
+    "merkez": [
+     15.0,
+     52.0
+    ],
+    "genislik_km": 4500
+   },
+   "ulkeler": [
+    {
+     "iso": "IE"
+    },
+    {
+     "iso": "NL"
+    },
+    {
+     "iso": "LU"
+    }
+   ],
+   "buyuk_yazi": {
+    "yazi": "1. HARİTA ALDATMACASI",
+    "ust": "MERCATOR PROJEKSİYONU",
+    "cumle": 0
+   },
+   "anlatim": [
+    {
+     "metin": "1569'da Gerardus Mercator'un geliştirdiği projeksiyonda kuzeye çıktıkça ülkeler aşırı devasa görünür.",
+     "kartlar": [
+      "C3",
+      "C4",
+      "C5"
+     ]
+    }
+   ]
+  },
+  {
+   "tur": "dunya",
+   "etiket": "SERMAYE | MERKEZLER",
+   "kamera": {
+    "merkez": [
+     5.5,
+     50.5
+    ],
+    "genislik_km": 1500
+   },
+   "ulkeler": [
+    {
+     "iso": "LU"
+    },
+    {
+     "iso": "NL"
+    }
+   ],
+   "buyuk_yazi": {
+    "yazi": "2. GEÇİŞ EKONOMİSİ",
+    "ust": "LİDERLERİN VERGİ HAMLESİ",
+    "cumle": 0
+   },
+   "anlatim": [
+    {
+     "metin": "Sekiz ana geçiş ekonomisi, dünyadaki özel amaçlı işletmelere yapılan yatırımların yüzde 85'inden fazlasına ev sahipliği yapar.",
+     "kartlar": [
+      "C1",
+      "C2"
+     ]
+    }
+   ]
+  },
+  {
+   "tur": "dunya",
+   "etiket": "AVRUPA | İRLANDA",
+   "kamera": {
+    "merkez": [
+     -8.0,
+     53.4
+    ],
+    "genislik_km": 1200
+   },
+   "ulkeler": [
+    {
+     "iso": "IE"
+    }
+   ],
+   "bilgi_karti": {
+    "ust": "İRLANDA",
+    "baslik": "MİLLÎ GELİR FARKI",
+    "alt": "GSYİH Millî Gelirin %143'ü",
+    "deger": "%143",
+    "ikon": "para",
+    "cumle": 0
+   },
+   "toplar": [
+    {
+     "iso": "IE",
+     "konum": [
+      -8.0,
+      53.4
+     ],
+     "ifade": "mutlu",
+     "sapka": "yok"
+    }
+   ],
+   "anlatim": [
+    {
+     "metin": "Rakamlarımız küresel devlerin kârlarıyla dolup taşıyor!",
+     "konusan": "IE"
+    }
+   ]
+  },
+  {
+   "tur": "dunya",
+   "etiket": "ASYA | SİNGAPUR",
+   "kamera": {
+    "merkez": [
+     103.8,
+     1.35
+    ],
+    "genislik_km": 800
+   },
+   "yakin": {
+    "konum": [
+     103.8,
+     1.35
+    ]
+   },
+   "ulkeler": [
+    {
+     "iso": "SG"
+    }
+   ],
+   "anlatim": [
+    {
+     "metin": "Sekiz ana geçiş merkezinden Singapur ise haritada neredeyse tek bir piksel kadardır.",
+     "kartlar": [
+      "C1",
+      "C2"
+     ]
+    }
+   ]
+  },
+  {
+   "tur": "dunya",
+   "etiket": "KIYASLAMA | ALAN",
+   "kamera": {
+    "merkez": [
+     20.0,
+     45.0
+    ],
+    "genislik_km": 4000
+   },
+   "ulkeler": [
+    {
+     "iso": "TR"
+    },
+    {
+     "iso": "LU"
+    },
+    {
+     "iso": "NL"
+    }
+   ],
+   "tasi": {
+    "iso": "LU",
+    "hedef": [
+     35.24,
+     38.96
+    ]
+   },
+   "toplar": [
+    {
+     "iso": "TR",
+     "konum": [
+      35.24,
+      38.96
+     ],
+     "ifade": "kararli",
+     "sapka": "yok"
+    }
+   ],
+   "damga": {
+    "yazi": "NOKTA KADAR",
+    "cumle": 0
+   },
+   "anlatim": [
+    {
+     "metin": "Biz devasa bir coğrafyayız, onlar ise minik!",
+     "konusan": "TR"
+    }
+   ]
+  },
+  {
+   "tur": "dunya",
+   "etiket": "VERGİ | GEÇİŞ",
+   "kamera": {
+    "merkez": [
+     -40.0,
+     25.0
+    ],
+    "genislik_km": 8000
+   },
+   "noktalar": [
+    {
+     "konum": [
+      -64.6,
+      18.4
+     ],
+     "etiket": "Virgin Adaları",
+     "deger": "%85 Pay",
+     "ikon": "para",
+     "renk": "#2ecc71"
+    },
+    {
+     "konum": [
+      -64.75,
+      32.3
+     ],
+     "etiket": "Bermuda",
+     "deger": "Finans",
+     "ikon": "para",
+     "renk": "#2ecc71"
+    }
+   ],
+   "rozetler": [
+    {
+     "ikon": "para",
+     "deger": "%85",
+     "konum": [
+      -70.0,
+      25.0
+     ],
+     "renk": "#f1c40f"
+    }
+   ],
+   "anlatim": [
+    {
+     "metin": "Bermuda ve Cayman Adaları gibi ada yönetimleri tamamen vergi avantajlarıyla sermaye çeker.",
+     "kartlar": [
+      "C1",
+      "C2"
+     ]
+    }
+   ]
+  },
+  {
+   "tur": "dunya",
+   "etiket": "KAPANIŞ | KARAR",
+   "kamera": {
+    "merkez": [
+     20.0,
+     30.0
+    ],
+    "genislik_km": 10000
+   },
+   "ulkeler": [
+    {
+     "iso": "TR"
+    },
+    {
+     "iso": "IE"
+    },
+    {
+     "iso": "SG"
+    }
+   ],
+   "buyuk_yazi": {
+    "yazi": "COĞRAFYA MI VERGİ POLİTİKASI MI?",
+    "ust": "EN BÜYÜK ETKEN",
+    "cumle": 0
+   },
+   "anlatim": [
+    {
+     "metin": "Zenginlik haritadaki büyüklükte değil; sence en büyük etken coğrafya mı yoksa vergi politikası mı?",
+     "kartlar": [
+      "C1",
+      "C2"
+     ]
+    }
+   ]
+  }
+ ],
+ "_dikey": true
+}
