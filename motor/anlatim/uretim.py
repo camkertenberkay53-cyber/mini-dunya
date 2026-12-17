@@ -53,7 +53,7 @@ FPS = 30
 CUMLE_ARASI = 0.12   # Faz-84: parçalı seslendirmede cümle sonu duraklaması zaten sesin içinde
 IKON_ATIF = "Simge yazarları: Lorc, Delapouite ve diğerleri. Yazı tipleri: Cardo, Poppins (OFL)."
 SAHNE_TURLERI = ("kanca", "harita", "kart", "zaman", "karsilastirma", "gorsel", "alinti", "dunya", "nokta", "olcek", "yazi",
-                 "arsiv", "kure")
+                 "arsiv", "kure", "nehir")
 
 
 def log(m: str) -> None:
@@ -228,9 +228,22 @@ Ottoman miniature', 'Treaty of Karlowitz 1699 document'>", "tip": "portre|minyat
 "baslik": "FATİH SULTAN MEHMET", "alt": "Gentile Bellini, 1480"}. Yalnız 1900 öncesi kişi/olay (eser kamu malı
 olmalı); 'alt' eserin gerçek sanatçısı/tarihi ya da belgenin gerçek adı — bilmiyorsan yalnız dönem yaz, UYDURMA."""
 
-HARITA_TURLERI = ("harita", "zaman", "karsilastirma", "kart", "alinti", "arsiv")
+HARITA_TURLERI = ("harita", "zaman", "karsilastirma", "kart", "alinti", "arsiv", "nehir")
 HARITA_ORANI_EN_COK = {"shorts": 0.60, "uzun": 0.50}
 EN_AZ_TUR = {"shorts": 3, "uzun": 4}
+
+
+NEHIR_ISTEM = """GÜÇ NEHRİ (Faz-143 — onlarca/yüzlerce yıllık güç dengesi, büyüme, çöküş; videoda en çok 1): {"tur": "nehir",
+"baslik": "OSMANLI NASIL BÜYÜDÜ?", "yil_bas": 1300, "yil_son": 1700, "gosterge": "alan", "devletler": ["Osmanlı",
+"Bizans", "Memlük", "Safevi"], "olaylar": [{"yil": 1453, "etiket": "İstanbul'un fethi", "devlet": "Osmanlı"}]} —
+devletler zaman içinde akan şeritler; yüzölçümü sınır verisinden KODLA hesaplanır (sen sayı verme). "nufus" /
+"ekonomi" / "ordu" göstergesi YALNIZ kaynak kartında değer varsa: "veri": [{"devlet": "Osmanlı", "yil": 1600,
+"deger": 22, "guven": "olculmus|yaklasik|tahmin|belirsiz", "kaynak": "<kart id>"}]; kaynaksız değer ÇİZİLMEZ."""
+
+
+def nehir_acik() -> bool:
+    """Faz-143: güç nehri anahtarı (GUC_NEHRI=1) — örnekler onaylanana dek kapalı."""
+    return os.environ.get("GUC_NEHRI", "0") == "1"
 
 
 def harita_kilavuzu() -> str:
@@ -239,8 +252,10 @@ def harita_kilavuzu() -> str:
     tut = [p for p in parcalar[1:] if p.startswith(tuple(f'- "{t}"' for t in HARITA_TURLERI))]
     son = parcalar[-1].split("\nSimge adları", 1)
     ek = ("\nSimge adları" + son[1]) if len(son) == 2 else ""
-    return (HARITA_YALNIZ + "\n\n" + GORSEL_CESITLILIK + "\n\nSAHNE TÜRLERİ: \"tur\": "
-            + " / ".join(f'"{t}"' for t in HARITA_TURLERI) + ". Harita sahneleri birbirinden farklı harita "
+    turler = [t for t in HARITA_TURLERI if t != "nehir" or nehir_acik()]
+    return (HARITA_YALNIZ + ("\n" + NEHIR_ISTEM if nehir_acik() else "") + "\n\n" + GORSEL_CESITLILIK
+            + "\n\nSAHNE TÜRLERİ: \"tur\": "
+            + " / ".join(f'"{t}"' for t in turler) + ". Harita sahneleri birbirinden farklı harita "
             "hareketleriyle çeşitlenir (buyume / savas / kusatma / rota / ticaret / alan_goster / kamera).\n"
             + "\n".join(tut) + ek)
 
@@ -539,6 +554,17 @@ def senaryo_denetle(sen: dict, ara: dict, bicim: str, bolum_mu: bool = False, he
         return ["sahneler yok"]
     kelime = 0
     onceki, ust_uste = None, 0
+    for i, s_ in enumerate(sahneler, 1):   # Faz-143: güç nehri verisi kaynaklı ve güven seviyeli olmalı
+        if s_.get("tur") != "nehir":
+            continue
+        for d in s_.get("veri") or []:
+            if d.get("kaynak") not in kimlikler:
+                h.append(f"sahne {i}: güç nehri değeri ({d.get('devlet')} {d.get('yil')}) kaynak kartı olmadan — "
+                         "kaynaksız değer çizilmez; ya kaynak kartı ver ya kaldır")
+            if d.get("guven") not in ("olculmus", "yaklasik", "tahmin", "belirsiz"):
+                h.append(f"sahne {i}: güç nehri değerinde 'guven' yok (olculmus / yaklasik / tahmin / belirsiz)")
+        if s_.get("gosterge", "alan") != "alan" and not s_.get("veri"):
+            h.append(f"sahne {i}: '{s_.get('gosterge')}' göstergesi için kaynaklı 'veri' yok — gosterge 'alan' yap")
     h += kadraj_tekrari(sahneler)   # Faz-134: iki kanal için görsel tekrar denetimi
     from motor.anlatim import anlamsal   # Faz-142: anlam ↔ görsel uyumu + sahne devamlılığı
     h += anlamsal.denetle(sahneler, bicim)
@@ -1732,6 +1758,10 @@ def uret(konu: str, bicim: str, kimlik: str, is_kok: Path, cikti: Path, g=None, 
     from motor.anlatim import veri_sahneleri  # noqa: F401,E402 — Faz-136: nokta / olcek / yazi
     from motor.anlatim import arsiv_sahnesi  # noqa: F401,E402 — Faz-137: tarihî eser (portre/minyatür/ferman)
     from motor.anlatim import kure_sahnesi  # noqa: F401,E402 — Faz-140: illüstrasyon küre + akış
+    from motor.anlatim import guc_nehri  # noqa: F401,E402 — Faz-143: güç nehri
+    for s_ in sen["sahneler"]:   # güç nehri yalnız araştırma kartındaki kaynaklı değerleri çizer
+        if s_.get("tur") == "nehir":
+            s_["_kaynaklar"] = [k_["id"] for k_ in ara.get("kartlar") or []]
     rapor["arsiv_sayisi"] = sum(1 for s_ in sen["sahneler"] if s_.get("tur") == "arsiv" and s_.get("_dosya"))
     liste = [{"spec": s, "sure": d} for s, d in zip(sen["sahneler"], sahne_sure) if d > 0]
     sessiz = is_ / "goruntu.mp4"
