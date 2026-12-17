@@ -1,0 +1,426 @@
+{
+ "konstantinopolis": {
+  "ad": "Konstantinopolis",
+  "bolge": [
+   28.905,
+   40.985,
+   29.035,
+   41.048
+  ],
+  "not": "Kıyı çizgileri bugünkü dolgusuz kıyıdan elle sadeleştirilmiştir (TEMSİLÎ, yaklaşık). Sur hattı kapıların bugünkü konumlarından geçer (YAKLAŞIK). 'yerinde' yapılar bugün ayakta olup konumu ölçülebilen yapılardır.",
+  "karalar": [
+   {
+    "ad": "Tarihî yarımada",
+    "nokta": [
+     [
+      28.9227,
+      40.9925
+     ],
+     [
+      28.9372,
+      40.9995
+     ],
+     [
+      28.952,
+      41.004
+     ],
+     [
+      28.965,
+      41.003
+     ],
+     [
+      28.976,
+      41.003
+     ],
+     [
+      28.983,
+      41.0045
+     ],
+     [
+      28.988,
+      41.011
+     ],
+     [
+      28.987,
+      41.0175
+     ],
+     [
+      28.979,
+      41.018
+     ],
+     [
+      28.972,
+      41.019
+     ],
+     [
+      28.962,
+      41.0232
+     ],
+     [
+      28.951,
+      41.03
+     ],
+     [
+      28.944,
+      41.04
+     ],
+     [
+      28.9418,
+      41.042
+     ],
+     [
+      28.938,
+      41.04
+     ],
+     [
+      28.9333,
+      41.0313
+     ],
+     [
+      28.9206,
+      41.0187
+     ],
+     [
+      28.9175,
+      41.012
+     ],
+     [
+      28.9179,
+      41.0055
+     ],
+     [
+      28.9205,
+      40.9985
+     ]
+    ]
+   },
+   {
+    "ad": "Galata",
+    "nokta": [
+     [
+      28.94,
+      41.048
+     ],
+     [
+      28.945,
+      41.044
+     ],
+     [
+      28.954,
+      41.036
+     ],
+     [
+      28.965,
+      41.029
+     ],
+     [
+      28.974,
+      41.023
+     ],
+     [
+      28.98,
+      41.023
+     ],
+     [
+      28.986,
+      41.027
+     ],
+     [
+      28.993,
+      41.033
+     ],
+     [
+      29.0,
+      41.04
+     ],
+     [
+      29.005,
+      41.048
+     ]
+    ]
+   },
+   {
+    "ad": "Üsküdar kıyısı",
+    "nokta": [
+     [
+      29.035,
+      40.985
+     ],
+     [
+      29.023,
+      40.99
+     ],
+     [
+      29.015,
+      41.0
+     ],
+     [
+      29.01,
+      41.01
+     ],
+     [
+      29.012,
+      41.02
+     ],
+     [
+      29.015,
+      41.03
+     ],
+     [
+      29.02,
+      41.04
+     ],
+     [
+      29.035,
+      41.048
+     ]
+    ]
+   },
+   {
+    "ad": "Surların dışı (Trakya)",
+    "nokta": [
+     [
+      28.905,
+      40.985
+     ],
+     [
+      28.916,
+      40.985
+     ],
+     [
+      28.9227,
+      40.9925
+     ],
+     [
+      28.9205,
+      40.9985
+     ],
+     [
+      28.9179,
+      41.0055
+     ],
+     [
+      28.9175,
+      41.012
+     ],
+     [
+      28.9206,
+      41.0187
+     ],
+     [
+      28.9333,
+      41.0313
+     ],
+     [
+      28.938,
+      41.04
+     ],
+     [
+      28.9418,
+      41.042
+     ],
+     [
+      28.935,
+      41.048
+     ],
+     [
+      28.905,
+      41.048
+     ]
+    ]
+   }
+  ],
+  "surlar": [
+   {
+    "ad": "Theodosius Kara Surları",
+    "yapim": 413,
+    "konum": "yaklasik",
+    "nokta": [
+     [
+      28.9227,
+      40.9934
+     ],
+     [
+      28.9205,
+      40.9985
+     ],
+     [
+      28.9179,
+      41.0055
+     ],
+     [
+      28.9175,
+      41.012
+     ],
+     [
+      28.9206,
+      41.0187
+     ],
+     [
+      28.9333,
+      41.0313
+     ],
+     [
+      28.9406,
+      41.0337
+     ],
+     [
+      28.9418,
+      41.0393
+     ],
+     [
+      28.944,
+      41.0415
+     ]
+    ],
+    "kaynak": "kara surları ve kapıları bugün ayakta (UNESCO İstanbul Tarihî Alanları)"
+   },
+   {
+    "ad": "Deniz surları (Haliç ve Marmara)",
+    "yapim": 439,
+    "konum": "yaklasik",
+    "kiyi": "Tarihî yarımada",
+    "kaynak": "kalıntılar kısmen ayakta; hat temsilî kıyı boyunca"
+   }
+  ],
+  "yapilar": [
+   {
+    "ad": "Ayasofya",
+    "lon": 28.9802,
+    "lat": 41.0086,
+    "yapim": 537,
+    "tur": "kubbe",
+    "konum": "yerinde",
+    "yuk": 55
+   },
+   {
+    "ad": "Hipodrom",
+    "lon": 28.975,
+    "lat": 41.0059,
+    "yapim": 330,
+    "tur": "meydan",
+    "konum": "yerinde",
+    "yuk": 8
+   },
+   {
+    "ad": "Büyük Saray",
+    "lon": 28.977,
+    "lat": 41.0035,
+    "yapim": 330,
+    "yikim": 1204,
+    "tur": "saray",
+    "konum": "yaklasik",
+    "yuk": 20
+   },
+   {
+    "ad": "Yerebatan Sarnıcı",
+    "lon": 28.9779,
+    "lat": 41.0084,
+    "yapim": 532,
+    "tur": "sarnic",
+    "konum": "yerinde",
+    "yuk": 4
+   },
+   {
+    "ad": "Konstantin Sütunu",
+    "lon": 28.9713,
+    "lat": 41.0086,
+    "yapim": 330,
+    "tur": "sutun",
+    "konum": "yerinde",
+    "yuk": 35
+   },
+   {
+    "ad": "Valens Su Kemeri",
+    "lon": 28.9555,
+    "lat": 41.0156,
+    "yapim": 378,
+    "tur": "kemer",
+    "konum": "yerinde",
+    "yuk": 29
+   },
+   {
+    "ad": "Altın Kapı",
+    "lon": 28.9227,
+    "lat": 40.9935,
+    "yapim": 390,
+    "tur": "kapi",
+    "konum": "yerinde",
+    "yuk": 20
+   },
+   {
+    "ad": "Theodosius Limanı",
+    "lon": 28.9505,
+    "lat": 41.004,
+    "yapim": 390,
+    "tur": "liman",
+    "konum": "yaklasik",
+    "yuk": 3
+   },
+   {
+    "ad": "Julianus Limanı",
+    "lon": 28.969,
+    "lat": 41.003,
+    "yapim": 362,
+    "tur": "liman",
+    "konum": "yaklasik",
+    "yuk": 3
+   },
+   {
+    "ad": "Pantokrator Manastırı",
+    "lon": 28.9561,
+    "lat": 41.0197,
+    "yapim": 1136,
+    "tur": "kubbe",
+    "konum": "yerinde",
+    "yuk": 25
+   },
+   {
+    "ad": "Kariye (Khora)",
+    "lon": 28.9391,
+    "lat": 41.0312,
+    "yapim": 1081,
+    "tur": "kubbe",
+    "konum": "yerinde",
+    "yuk": 18
+   },
+   {
+    "ad": "Galata Kulesi",
+    "lon": 28.9741,
+    "lat": 41.0256,
+    "yapim": 1348,
+    "tur": "kule",
+    "konum": "yerinde",
+    "yuk": 63
+   },
+   {
+    "ad": "Fatih Camii",
+    "lon": 28.9497,
+    "lat": 41.0195,
+    "yapim": 1470,
+    "tur": "kubbe",
+    "konum": "yerinde",
+    "yuk": 26
+   },
+   {
+    "ad": "Topkapı Sarayı",
+    "lon": 28.9834,
+    "lat": 41.0115,
+    "yapim": 1478,
+    "tur": "saray",
+    "konum": "yerinde",
+    "yuk": 15
+   },
+   {
+    "ad": "Süleymaniye",
+    "lon": 28.9639,
+    "lat": 41.0162,
+    "yapim": 1557,
+    "tur": "kubbe",
+    "konum": "yerinde",
+    "yuk": 53
+   }
+  ],
+  "kaynakca": "Yapım yılları: yapıların bilinen inşa/açılış yılları (Ayasofya 537, Valens Kemeri 378, Galata Kulesi 1348, Fatih Camii 1470, Süleymaniye 1557); konumlar bugünkü yerlerinden."
+ }
+}

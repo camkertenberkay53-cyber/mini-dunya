@@ -17,7 +17,7 @@ FONT = KOK / "assets" / "fonts" / "anlatim"
 IKON = KOK / "assets" / "ikonlar"
 YAZI = {"baslik": FONT / "Cardo-Bold.ttf", "serif": FONT / "Cardo-Regular.ttf", "italik": FONT / "Cardo-Italic.ttf",
         "donem": FONT / "Cinzel.ttf",
-        "kalin": FONT / "Poppins-Bold.ttf", "orta": FONT / "Poppins-Medium.ttf", "duz": FONT / "Poppins-Regular.ttf"}
+        "kalin": FONT / "Poppins-Bold.ttf", "orta": FONT / "Poppins-Medium.ttf", "duz": FONT / "Poppins-Regular.ttf", "formul": FONT / "EBGaramond-VF.ttf", "formul_kalin": FONT / "EBGaramond-VF.ttf"}
 
 # Palet: sıcak parşömen kara, derin petrol mavisi deniz; devletler için doygun ama uyumlu tonlar
 RENK = {
@@ -210,10 +210,24 @@ def yuzey_ciz(ctx: cairo.Context, s: cairo.ImageSurface, x: float, y: float, alf
     ctx.restore()
 
 
+@lru_cache(maxsize=32)
+def _cmap(yol: str) -> frozenset:
+    try:
+        from fontTools.ttLib import TTFont
+        return frozenset(TTFont(yol).getBestCmap())
+    except Exception:   # noqa: BLE001 — fontTools yoksa denetim atlanır
+        return frozenset()
+
+
+def _kapsar(yol: str, metin: str) -> bool:
+    c = _cmap(yol)
+    return not c or all(ord(k) in c for k in metin if not k.isspace())
+
+
 @lru_cache(maxsize=64)
 def _font(tur: str, boy: int) -> ImageFont.FreeTypeFont:
     yol = YAZI[tur]
-    agirlik = YAZI_AGIRLIK.get(tur)
+    agirlik = YAZI_AGIRLIK.get(tur) or {"formul": 500, "formul_kalin": 700}.get(tur)
     f = ImageFont.truetype(str(yol), boy)
     if tur == "donem" and agirlik is None and str(yol).endswith("Cinzel.ttf"):
         agirlik = 700   # Faz-87: Cinzel değişken font — kalın kesit (dönem harita yazıları)
@@ -244,7 +258,7 @@ YAZI_KITLERI = {
                "orta": _VF("Oswald-VF.ttf", 500), "duz": _VF("Montserrat-VF.ttf", 400)},
 }
 _YAZI_VARSAYILAN = dict(YAZI)
-YAZI_AGIRLIK: dict = {}
+YAZI_AGIRLIK: dict = {"formul": 500, "formul_kalin": 700}
 
 
 def yazi_kiti_uygula(ad: str) -> str:
@@ -265,6 +279,8 @@ def yazi_kiti_uygula(ad: str) -> str:
 def yazi(metin: str, boy: int, tur: str = "kalin", renk=(1, 1, 1), kontur: int = 0, kontur_renk=(0, 0, 0),
          golge: int = 0, harf_araligi: int = 0, en_genis: int = 0) -> cairo.ImageSurface:
     """Metin → yüzey (kenar çizgisi, yumuşak gölge, harf aralığı, en_genis piksele satır kırma)."""
+    if tur in YAZI and not _kapsar(str(YAZI[tur]), metin):   # Faz-148: eksik glif (φ, δ, ₀, →…) → kare kutu çıkmasın
+        tur = "formul_kalin" if tur in ("kalin", "baslik", "manset") else "formul"
     f = _font(tur, boy)
     satirlar = [metin]
     if en_genis:

@@ -53,7 +53,8 @@ FPS = 30
 CUMLE_ARASI = 0.12   # Faz-84: parçalı seslendirmede cümle sonu duraklaması zaten sesin içinde
 IKON_ATIF = "Simge yazarları: Lorc, Delapouite ve diğerleri. Yazı tipleri: Cardo, Poppins (OFL)."
 SAHNE_TURLERI = ("kanca", "harita", "kart", "zaman", "karsilastirma", "gorsel", "alinti", "dunya", "nokta", "olcek", "yazi",
-                 "arsiv", "kure", "nehir", "teleskop", "fizik")
+                 "arsiv", "kure", "nehir", "teleskop", "fizik",
+                 "gorunmez", "alternatif", "akis", "panel", "zaman_katman", "strateji", "kayip_sehir")
 
 
 def log(m: str) -> None:
@@ -228,7 +229,8 @@ Ottoman miniature', 'Treaty of Karlowitz 1699 document'>", "tip": "portre|minyat
 "baslik": "FATİH SULTAN MEHMET", "alt": "Gentile Bellini, 1480"}. Yalnız 1900 öncesi kişi/olay (eser kamu malı
 olmalı); 'alt' eserin gerçek sanatçısı/tarihi ya da belgenin gerçek adı — bilmiyorsan yalnız dönem yaz, UYDURMA."""
 
-HARITA_TURLERI = ("harita", "zaman", "karsilastirma", "kart", "alinti", "arsiv", "nehir")
+HARITA_TURLERI = ("harita", "zaman", "karsilastirma", "kart", "alinti", "arsiv", "nehir", "zaman_katman", "strateji",
+                  "kayip_sehir")
 HARITA_ORANI_EN_COK = {"shorts": 0.60, "uzun": 0.50}
 EN_AZ_TUR = {"shorts": 3, "uzun": 4}
 
@@ -252,8 +254,11 @@ def harita_kilavuzu() -> str:
     tut = [p for p in parcalar[1:] if p.startswith(tuple(f'- "{t}"' for t in HARITA_TURLERI))]
     son = parcalar[-1].split("\nSimge adları", 1)
     ek = ("\nSimge adları" + son[1]) if len(son) == 2 else ""
-    turler = [t for t in HARITA_TURLERI if t != "nehir" or nehir_acik()]
-    return (HARITA_YALNIZ + ("\n" + NEHIR_ISTEM if nehir_acik() else "") + "\n\n" + GORSEL_CESITLILIK
+    from motor.anlatim import gz_ortak as _gz
+    turler = [t for t in HARITA_TURLERI if (t != "nehir" or nehir_acik())
+              and (t not in _gz.ANAHTARLAR or _gz.acik(t))]
+    return (HARITA_YALNIZ + ("\n" + NEHIR_ISTEM if nehir_acik() else "")
+            + ("\n" + _gz.istem("tarih") if _gz.istem("tarih") else "") + "\n\n" + GORSEL_CESITLILIK
             + "\n\nSAHNE TÜRLERİ: \"tur\": "
             + " / ".join(f'"{t}"' for t in turler) + ". Harita sahneleri birbirinden farklı harita "
             "hareketleriyle çeşitlenir (buyume / savas / kusatma / rota / ticaret / alan_goster / kamera).\n"
@@ -558,6 +563,8 @@ def senaryo_denetle(sen: dict, ara: dict, bicim: str, bolum_mu: bool = False, he
     h += _ot.denetle(sahneler, kimlikler)   # Faz-144: ölçek teleskobu birim/boyut/oran/kaynak denetimi
     from motor.anlatim import fizik_sahnesi as _fz
     h += _fz.denetle(sahneler, kimlikler)   # Faz-145: fizik modeli girdileri aralıkta ve kaynaklı
+    from motor.anlatim import gz_ortak as _gz
+    h += _gz.denetle(sahneler, kimlikler)   # Faz-148: strateji kanıtları, zaman katmanı, kayıp şehir, panel
     for i, s_ in enumerate(sahneler, 1):   # Faz-143: güç nehri verisi kaynaklı ve güven seviyeli olmalı
         if s_.get("tur") != "nehir":
             continue
@@ -1764,6 +1771,8 @@ def uret(konu: str, bicim: str, kimlik: str, is_kok: Path, cikti: Path, g=None, 
     from motor.anlatim import kure_sahnesi  # noqa: F401,E402 — Faz-140: illüstrasyon küre + akış
     from motor.anlatim import guc_nehri  # noqa: F401,E402 — Faz-143: güç nehri
     from motor.anlatim import olcek_teleskobu as _ot  # noqa: E402 — Faz-144: ölçek teleskobu
+    from motor.anlatim import (gorunmez, alternatif, akis_motoru, cok_olcek, zaman_katman, strateji,  # noqa: F401,E402
+                               kayip_sehir)   # Faz-148: Görsel Zekâ 2 sahneleri
     rapor["olcek_hesap"] = [_ot.hesap_kaydi(s_) for s_ in sen["sahneler"] if s_.get("tur") == "teleskop"]
     from motor.anlatim import fizik_sahnesi as _fz  # noqa: E402 — Faz-145: fizik simülasyonu + model kartı
     rapor["fizik_model"] = []

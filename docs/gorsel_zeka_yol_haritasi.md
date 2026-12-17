@@ -19,7 +19,14 @@ Doğruluk kuralları:
 | 144 | Ölçek Teleskobu (oranlar kodda; ÖLÇEKLİ / YAKLAŞIK / TEMSİLİ çipleri) | #143 | `OLCEK_TELESKOP` |
 | 145 | Fizik simülasyonları — tsunami kesiti, deprem P/S | #144 | `FIZIK_SIM` |
 | 146 | Evren Ölçek Motoru: protondan evrene 23 kaynaklı nesne, gerçek çizimler, mikro → yeryüzü → uzay yolculuğu | #145 | `OLCEK_TELESKOP` |
-| 147 | Gerçek tsunami: Natural Earth deniz tabanında 2B sığ su denklemleri, saatlik varış cepheleri | bu PR | `FIZIK_SIM` |
+| 147 | Gerçek tsunami: Natural Earth deniz tabanında 2B sığ su denklemleri, saatlik varış cepheleri | #146 | `FIZIK_SIM` |
+| 148 | Görünmeyen Dünya (dipol alan, manyetopoz, PREM iç yapı) | #148 | `GORUNMEZ_DUNYA` |
+| 148 | Alternatif Gelecek (eksen eğikliği → güneş ışınımı / gün uzunluğu dalları) | #148 | `ALTERNATIF_GELECEK` |
+| 148 | Canlı Akış (OpenFlights 2014 uçuş ağı, Natural Earth kent nüfusu — gerçek veri) | #148 | `CANLI_AKIS` |
+| 148 | Çok Ölçekli panel (aynı saatte 2-4 sahne) | #148 | `COK_OLCEK_PANEL` |
+| 148 | Zaman Katmanları (sabit kamera, sınır kesitleri, odak noktası sahipliği) | #148 | `ZAMAN_KATMANLARI` |
+| 148 | Strateji Laboratuvarı (arazi / ordular / ikmal / kararlar; BELGELİ – VARSAYIM) | #148 | `STRATEJI_LAB` |
+| 148 | Kayıp Şehir (Konstantinopolis paketi; 2.5D eğik bakış, yıl filtresi) | #148 | `KAYIP_SEHIR` |
 
 ## Bekleyenler
 

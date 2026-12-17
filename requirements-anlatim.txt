@@ -2,3 +2,4 @@
 pycairo
 shapely
 cairosvg
+fonttools
