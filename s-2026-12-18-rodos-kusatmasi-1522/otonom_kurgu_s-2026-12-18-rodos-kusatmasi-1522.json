@@ -1,0 +1,91 @@
+{
+ "konu": "Rodos Kuşatması (1522)",
+ "format": "shorts",
+ "kimlik": "s-2026-12-18-rodos-kusatmasi-1522",
+ "motor": "anlatim",
+ "notlar": [
+  "haritalar: ['ticaret', 'konum', 'rota', 'kusatma', 'rota', 'savas', 'rota', 'buyume']",
+  "anlatım temposu 12.9 → 13.9 kr/sn (%8 hızlandırıldı)"
+ ],
+ "tarz": "harita",
+ "cesitlilik": {
+  "kanca": "karar",
+  "aci": "ekonomi",
+  "kapanis": "olmasaydi"
+ },
+ "dil": "tr",
+ "arama": [
+  "Rodos'un Fethi",
+  "I. Süleyman",
+  "Philippe Villiers de L'Isle-Adam"
+ ],
+ "kanca_benzerligi": {
+  "oran": 0.52,
+  "en_benzer": "Dün o anda kalmıştık: Kanuni Sultan Süleyman, Doğu Akdeniz ticaretini güvenceye almak için Rodos'u hedef seçti."
+ },
+ "dogrulama": [
+  "düzeltildi: '1522'de genç padişah Kanuni Sultan Süleyman, Doğu ' → '1522'de Kanuni Sultan Süleyman, Hospitalier Şövaly' (\"genç\" ve \"ticaretini kilitleyen\" kartlarda yer almayan ekle)",
+  "düzeltildi: 'Padişaha göre Rodos alınmadan, İstanbul ile zengin' → 'Padişaha göre Rodos alınmadan, Suriye ve Mısır'ı i' (\"İstanbul ile\" ve \"denizden\" ifadeleri kartlarda bulunmamakt)",
+  "düzeltildi: '26 Haziran'da adaya varan kuvvetler, 58 kuşatma ve' → 'Merkez ve kanatlar arasında 58 kuşatma ve 12 havan' (Kuvvetlerin 26 Haziran'da adaya varıp surları dövmeye başlad)",
+  "düzeltildi: 'Ağustos ayında Mısır'dan ulaşan barut ve 3.000 kiş' → '9 Ağustos'ta Mısır'dan gelen erzak, barut ve 3.000' (\"yıpranan kuşatmanın seyrini hızlandırdı\" kartlarda geçmez, )"
+ ],
+ "tamamlanan_konumlar": 1,
+ "atilan_ogeler": [
+  "sahne 6 devletler: {\"ad\": \"Hospitalier\", \"rakip\": true} → 'Hospitalier' 1600 sınır verisinde yok",
+  "sahne 8 buyume: {\"devlet\": \"Osmanlı\", \"yillar\": [1522]} → büyüme için en az 2 yılın sınırı bulunamadı"
+ ],
+ "kelime": 100,
+ "diyalog_cumle": 0,
+ "ses_modeli": "gemini-3.8-flash-tts",
+ "ses_motoru": [
+  "gemini"
+ ],
+ "resim": {
+  "planli": 0,
+  "uretilen": 0
+ },
+ "duzen": {
+  "gorsel": 0.0,
+  "harita": 1.0,
+  "infografik": 0.0
+ },
+ "ses_temposu": {
+  "once": 12.88,
+  "sonra": 13.9,
+  "hedef": 15.0
+ },
+ "_tempo_orani": 1.08,
+ "sure_sn": 56.65,
+ "klip": {
+  "adet": 0,
+  "ekran_sn": 0,
+  "oran": 0.0
+ },
+ "gorsel_atif": [],
+ "foto_sayisi": 0,
+ "yakin_sayisi": 0,
+ "sinir_kaynaklari": [
+  {
+   "devlet": "Osmanlı",
+   "kaynak": "Ottoman Empire",
+   "sinir_yili": 1500
+  },
+  {
+   "devlet": "Osmanlı",
+   "kaynak": "Ottoman Empire",
+   "sinir_yili": 1500
+  }
+ ],
+ "kalite_hatalari": [],
+ "gecti": true,
+ "mp4": {
+  "yol": "/tmp/otonom_cikti/video/s-2026-12-18-rodos-kusatmasi-1522.mp4",
+  "boyut": 39497818
+ },
+ "bolumler": null,
+ "sure_toplam_sn": 268.3,
+ "maliyet": {
+  "usd": 0.0452,
+  "tl": 2.26
+ }
+}
