@@ -64,8 +64,8 @@ env:
   PIPER_MODELS: ${{ github.workspace }}/models
   ANLATIM_COGRAFYA: /tmp/motor_onbellek/cografya
   HAFTALIK_LIMIT_TL: ${{ vars.HAFTALIK_LIMIT_TL || '' }}
-  # Faz-139: görsel kimlik üreteci (palet, yazı tipi, geçiş, kamera dili, doku). Kullanıcı örnekleri onaylayınca '1'.
-  GORSEL_KIMLIK: ${{ vars.GORSEL_KIMLIK || '0' }}
+  # Faz-139: görsel kimlik üreteci (palet, yazı tipi, geçiş, kamera dili, doku) — kullanıcı onayıyla AÇIK (17 Aralık).
+  GORSEL_KIMLIK: ${{ vars.GORSEL_KIMLIK || '1' }}
   MOTOR_TTS: ${{ vars.MOTOR_TTS || 'gemini' }}
   # Faz-119 (kullanıcı kararı): uzun videodan tasarrufun yarısı kaliteye — senaryo/onarım/doğrulama Pro modelle,
   # seslendirme önce Pro TTS ile (erişilemezse Flash'a döner). Repo değişkenleriyle değiştirilebilir.
