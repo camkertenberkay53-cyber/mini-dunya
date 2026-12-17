@@ -245,6 +245,49 @@ def imza_denetle(sahneler_: list[dict], bicim: str, kanal: str, bolum_mu: bool =
     return []
 
 
+def imza_eksik_mi(hatalar: list[str]) -> bool:
+    return any(str(x).startswith("imza tekniği eksik") for x in hatalar or [])
+
+
+def imza_yedek_tarih(sahneler_: list[dict], yil_varsayilan: int = 1500) -> str | None:
+    """Faz-153: Gemini iki turda da imza sahnesi eklemediyse (Tarih kanalı) en geniş açılı ara harita sahnesi
+    ZAMAN KATMANLARI'na çevrilir: aynı bölge, sabit kamera, yüzyıllar. Sınırlar tarihî veriden çizilir; odak/sahip
+    iddiası EKLENMEZ (uydurma yok). Anlatım korunur. Değişiklik notu döner, uygun sahne yoksa None."""
+    if "zaman_katman" not in imza_acik("tarih"):
+        return None
+    adaylar = [(i, s_) for i, s_ in enumerate(sahneler_) if s_.get("tur") == "harita" and i > 0
+               and isinstance(s_.get("kamera"), dict) and (s_["kamera"].get("merkez") or [None])[0] is not None]
+    if not adaylar:
+        adaylar = [(i, s_) for i, s_ in enumerate(sahneler_) if s_.get("tur") == "harita"
+                   and isinstance(s_.get("kamera"), dict) and s_["kamera"].get("merkez")]
+    if not adaylar:
+        return None
+    i, s_ = max(adaylar, key=lambda a: (float(a[1]["kamera"].get("genislik_km") or 0), a[0]))
+    k = s_["kamera"]
+    try:
+        lon, lat = float(k["merkez"][0]), float(k["merkez"][1])
+        gen = min(max(float(k.get("genislik_km") or 1600), 900.0), 4200.0)
+        yil = int(s_.get("yil") or yil_varsayilan)
+    except (TypeError, ValueError, IndexError, KeyError):
+        return None
+    import math as _m
+    dy = gen / 111.0 * 0.5
+    dx = dy / max(_m.cos(_m.radians(lat)), 0.3)
+    devletler = []
+    for h_ in [s_] + [x for x in sahneler_ if x.get("tur") == "harita"]:   # tüm haritalardaki taraflar (rakipler dahil)
+        for d in h_.get("devletler") or []:
+            ad = str(d.get("ad") if isinstance(d, dict) else d).strip()
+            if ad and ad not in devletler:
+                devletler.append(ad)
+    devletler = devletler[:4]
+    yeni = {"tur": "zaman_katman", "baslik": "AYNI TOPRAK, FARKLI YÜZYILLAR",
+            "bolge": [round(lon - dx, 2), round(lat - dy, 2), round(lon + dx, 2), round(lat + dy, 2)],
+            "yillar": sorted({yil - 200, yil - 100, yil, yil + 100}), "devletler": devletler,
+            "anlatim": s_.get("anlatim") or [], "_imza_yedek": True}
+    sahneler_[i] = yeni
+    return f"imza yedeği: sahne {i + 1} (harita) → zaman_katman {yeni['yillar']}"
+
+
 def istem(kanal: str) -> str:
     parca = [oncelik(kanal)] if oncelik(kanal) else []
     for tur in KANAL_TURLERI[kanal]:
