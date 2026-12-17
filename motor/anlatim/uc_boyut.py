@@ -193,7 +193,7 @@ def zemin_cokgen(noktalar_xy, z, renk, alfa=0.999, **k):
 
 
 def zemin_isin(kam: Kamera, w: int, h: int, maske, kutu, renk_kara, renk_deniz, gok_ust, gok_ufuk, pus_mesafe=16000.0,
-               olcek=4):
+               olcek=4, ayrinti=False):
     """Yer düzlemi (z=0) ışın izleme ile: her ekran pikseli için kamera ışını yere değdiği noktada kara/deniz
     maskesine bakar. Yakın planda bile yer kaybolmaz (çokgen kırpma sorunu yok). maske: (H,W) bool, kutu: (x0,y0,x1,y1) m.
     Dönüş: BGRA uint8 (h, w, 4)."""
@@ -231,7 +231,15 @@ def zemin_isin(kam: Kamera, w: int, h: int, maske, kutu, renk_kara, renk_deniz, 
     renk = np.where(gok[..., None], gok_renk, renk)
     bgr = (np.clip(renk[..., ::-1], 0, 1) * 255).astype(np.uint8)
     bgr = cv2.resize(bgr, (w, h), interpolation=cv2.INTER_LINEAR)
-    return np.dstack([bgr, np.full((h, w), 255, np.uint8)])
+    bgra = np.dstack([bgr, np.full((h, w), 255, np.uint8)])
+    if not ayrinti:
+        return bgra
+    # derinlik ve yer koordinatı da tam çözünürlükte (hızlı çizicinin derinlik tamponu + gölge testi için)
+    tt = cv2.resize(np.where(sonlu, t, 1e30).astype(np.float32), (w, h), interpolation=cv2.INTER_LINEAR)
+    tt = np.where(tt > 1e28, np.inf, tt)
+    PX = cv2.resize(px.astype(np.float32), (w, h), interpolation=cv2.INTER_LINEAR)
+    PY = cv2.resize(py.astype(np.float32), (w, h), interpolation=cv2.INTER_LINEAR)
+    return bgra, tt, PX, PY
 
 
 def kirma_cati(x, y, z0, w, d, h, renk, aci=0.0, **k):
@@ -270,4 +278,4 @@ def golge(x, y, w, d, h, aci=0.0, alfa=0.38):
             ust.pop()
         ust.append(q)
     zarf = alt[:-1] + ust[:-1]
-    return Yuz(np.array([[q[0], q[1], 0.3] for q in zarf]), (0.05, 0.06, 0.10), alfa=alfa, derin_ek=5e6)
+    return Yuz(np.array([[q[0], q[1], 0.3] for q in zarf]), (0.05, 0.06, 0.10), alfa=alfa, derin_ek=5e6, etiket="golge")

@@ -19,6 +19,7 @@ kesik çizgili iz bırakır; sonda Ayasofya'ya yakın plan.
 from __future__ import annotations
 
 import math
+import os
 from functools import lru_cache
 
 import cairo
@@ -281,10 +282,6 @@ class Sehir3B(sahneler.Sahne):
             yil, i = float(self.donemler[-1]), len(self.donemler) - 1
         kam = self._kamera(t)
         # gökyüzü + kara/deniz: yer düzlemi ışın izleme (yakın planda da kaybolmaz)
-        zem = ub.zemin_isin(kam, int(w), int(h), self.maske, self.mkutu, (0.66, 0.61, 0.47), (0.16, 0.33, 0.46),
-                            (0.32, 0.48, 0.70), (0.88, 0.82, 0.72))
-        ctx.set_source_surface(go.yuzey(zem[..., :3]), 0, 0)
-        ctx.paint()
         S = ub.Sahne3B()
 
         hal = {y["ad"]: sk.durum(y, yil) for y in self.p["yapilar"]}
@@ -377,7 +374,23 @@ class Sehir3B(sahneler.Sahne):
         if 1440 <= yil <= 1460:
             a, b = xy(28.9840, 41.0165), xy(28.9770, 41.0225)
             S.yuzler += ub.duvar(a, b, 0, 3, 2, (0.15, 0.15, 0.15))
-        S.ciz(ctx, kam, pus_renk=(0.80, 0.80, 0.82), pus_mesafe=16000, u=u)
+        zemin = dict(maske=self.maske, kutu=self.mkutu, kara=(0.66, 0.61, 0.47), deniz=(0.16, 0.33, 0.46),
+                     gok_ust=(0.32, 0.48, 0.70), gok_ufuk=(0.88, 0.82, 0.72), pus=16000.0)
+        img = None
+        if os.environ.get("HIZLI_3B", "1") == "1":   # Faz-152: C rasterleyici + gölge haritası + SSAO
+            from motor.anlatim import hizli3b
+            img = hizli3b.ciz(S, kam, int(w), int(h), zemin=zemin, golge_merkez=np.array([*kam.hedef[:2], 0.0]),
+                              golge_yaricap=min(4200.0, kam.uzaklik * 1.6 + 300))
+        if img is not None:
+            ctx.set_source_surface(go.yuzey(img[..., :3]), 0, 0)
+            ctx.paint()
+            hizli3b.saydamlar(S).ciz(ctx, kam, pus_renk=(0.80, 0.80, 0.82), pus_mesafe=16000, u=u)
+        else:   # yedek yol: ressam algoritması
+            zem = ub.zemin_isin(kam, int(w), int(h), self.maske, self.mkutu, zemin["kara"], zemin["deniz"],
+                                zemin["gok_ust"], zemin["gok_ufuk"])
+            ctx.set_source_surface(go.yuzey(zem[..., :3]), 0, 0)
+            ctx.paint()
+            S.ciz(ctx, kam, pus_renk=(0.80, 0.80, 0.82), pus_mesafe=16000, u=u)
         self._etiketler(ctx, t, yil, i, kam, hal)
         self._ust(ctx, t, yil, i, hal)
 
