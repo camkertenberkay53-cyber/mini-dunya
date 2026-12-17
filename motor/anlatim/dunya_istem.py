@@ -123,7 +123,12 @@ TELESKOP_ISTEM = """- "tur": "teleskop" — ÖLÇEK TELESKOBU (Faz-144; çok far
   "deger": 1.7, "birim": "m", "kaynak": "k1"}, {"ad": "Dünya (çap)", "deger": 12742, "birim": "km", "kaynak": "k3",
   "guven": "yaklasik"}]} — 2-6 nesne, HEPSİ AYNI boyutta (çap ile alanı karıştırma); birimler: nm µm mm cm m km au
   ışık yılı / m² km² hektar / l m³ km³. Oranı SEN HESAPLAMA, kod hesaplar ve ekrana yazar; anlatımda oran söyleyeceksen
-  yuvarlak ve doğru söyle ('yaklaşık 109 kat'). Her değer bir kaynak kartından; kaynakta yaklaşıksa "guven": "yaklasik"."""
+  yuvarlak ve doğru söyle ('yaklaşık 109 kat'). Her değer bir kaynak kartından; kaynakta yaklaşıksa "guven": "yaklasik".
+  EVREN ÖLÇEK KATALOĞU (Faz-146 — ÖNCE BUNU KULLAN; doğrulanmış değer + kaynak + gerçekçi çizim hazır, kart gerekmez):
+  {"katalog": "<kimlik>"} yaz, değer yazma. Kimlikler: """ + __import__("motor.anlatim.evren_katalog",
+    fromlist=["x"]).katalog_istemi() + """. Atomdan galaksiye yolculuk için 4-8 katalog nesnesi seç (ör. proton,
+  hidrojen_atomu, virus, alyuvar, insan / insan, everest, dunya, gunes, dunya_yorungesi, proxima, samanyolu, evren);
+  katalog dışı nesne gerekiyorsa kaynak kartıyla değer ver. Sahne süresi nesne başına ≈2 sn olacak kadar anlatım yaz."""
 
 
 FIZIK_ISTEM = """- "tur": "fizik" — FİZİK SİMÜLASYONU (Faz-145; doğa olayının NASIL işlediğini gösterir; videoda en çok 1). Kod
