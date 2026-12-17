@@ -18,7 +18,7 @@ def _sen(n_kelime=110, ilk="kanca"):
     """Düzenli örnek (Faz-88 düzeni): yarısı sinematik sahne, yarısı harita."""
     metin = " ".join(["kelime"] * (n_kelime // 6))
     turler = [ilk, "harita", "gorsel", "harita", "harita"]   # Faz-90: ~%60 harita, ~%40 sahne
-    return {"sahneler": [{"tur": t, "anlatim": [{"metin": metin, "kartlar": []}],
+    return {"sahneler": [{"tur": t, "anlatim": [{"metin": metin, "kartlar": [], "anlam": "tanim"}],
                           **({"rotalar": [{"yol": ["İstanbul", "Bursa"]}]} if t == "harita" else {})} for t in turler]}
 
 
