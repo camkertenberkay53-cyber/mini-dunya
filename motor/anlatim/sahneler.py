@@ -1510,8 +1510,9 @@ class Zaman(Sahne):
     def ciz(self, ctx, t):
         w, h, u = self.w, self.h, self.u
         g = cairo.LinearGradient(0, 0, 0, h)
-        g.add_color_stop_rgb(0, 0.13, 0.11, 0.10)
-        g.add_color_stop_rgb(1, 0.22, 0.16, 0.12)
+        _u, _a = z.zemin_renkleri((0.13, 0.11, 0.10), (0.22, 0.16, 0.12), 0.0)   # Faz-139: videonun paleti
+        g.add_color_stop_rgb(0, *_u)
+        g.add_color_stop_rgb(1, *_a)
         ctx.set_source(g)
         ctx.paint()
         ctx.set_source_surface(self.doku, 0, 0)
@@ -1585,8 +1586,9 @@ class Karsilastirma(Sahne):
     def ciz(self, ctx, t):
         w, h, u = self.w, self.h, self.u
         g = cairo.LinearGradient(0, 0, 0, h)
-        g.add_color_stop_rgb(0, 0.12, 0.16, 0.20)
-        g.add_color_stop_rgb(1, 0.08, 0.10, 0.13)
+        _u, _a = z.zemin_renkleri((0.12, 0.16, 0.20), (0.08, 0.10, 0.13), 0.05)   # Faz-139: videonun paleti
+        g.add_color_stop_rgb(0, *_u)
+        g.add_color_stop_rgb(1, *_a)
         ctx.set_source(g)
         ctx.paint()
         ctx.set_source_surface(self.doku, 0, 0)
@@ -1772,7 +1774,7 @@ class Alinti(Sahne):
 
     def ciz(self, ctx, t):
         w, h, u = self.w, self.h, self.u
-        ctx.set_source_rgb(0.16, 0.12, 0.09)
+        ctx.set_source_rgb(*z.zemin_renkleri((0.16, 0.12, 0.09), (0.16, 0.12, 0.09), -0.04)[0])   # Faz-139
         ctx.paint()
         ctx.set_source_surface(self.doku, 0, 0)
         ctx.paint_with_alpha(0.12)

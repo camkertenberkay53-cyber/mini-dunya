@@ -46,9 +46,52 @@ TEMALAR = {
 TEMA_SIRASI = ("parsomen", "gece", "bozkir", "murekkep", "zumrut")
 
 
+def palet_uret(tohum: int) -> dict:
+    """Faz-139: tohumdan harita paleti (5 sabit temanın ötesi). İki aile: açık kara (kum/okr/zeytin/gri) + koyu-orta
+    deniz ya da koyu kara + çok koyu deniz. Devlet renkleri (doygun, orta açıklık) her iki ailede kara tonundan ayrışır."""
+    import colorsys
+    import random
+    r = random.Random(tohum)
+    hls = lambda h, l, s: tuple(round(x, 3) for x in colorsys.hls_to_rgb(h % 1, l, s))
+    # deniz tonu mora kaymaz (rakip devlet rengi mor; karışmasın): camgöbeği…lacivert
+    deniz_h = r.choice([r.uniform(0.50, 0.57), r.uniform(0.57, 0.63), r.uniform(0.44, 0.50)])
+    kara_h = r.choice([r.uniform(0.05, 0.10), r.uniform(0.10, 0.16), r.uniform(0.18, 0.30), r.uniform(0.55, 0.62),
+                       r.uniform(0.02, 0.05)])   # kiremit…okr…zeytin…arduvaz
+    if r.random() < 0.6:   # açık kara
+        kl, ks = r.uniform(0.74, 0.90), r.uniform(0.18, 0.55)
+        dl, ds = r.uniform(0.18, 0.40), r.uniform(0.25, 0.65)
+        kiyi = hls(kara_h, 0.28, 0.35)
+        mod = "acik"
+    else:   # koyu kara
+        kl, ks = r.uniform(0.20, 0.28), r.uniform(0.08, 0.25)
+        dl, ds = r.uniform(0.05, 0.10), r.uniform(0.30, 0.55)
+        kiyi = hls(deniz_h, 0.72, 0.45)
+        mod = "koyu"
+    return {"deniz_ust": hls(deniz_h, dl, ds), "deniz_alt": hls(deniz_h, max(0.03, dl - 0.07), ds),
+            "deniz_kiyi": hls(deniz_h, min(0.85, dl + 0.35), ds * 0.6), "kara": hls(kara_h, kl, ks),
+            "kara_golge": hls(kara_h, kl - 0.12, ks), "kiyi": kiyi, "nehir": hls(deniz_h, 0.55, 0.45),
+            "_ad": f"{mod}-{int(deniz_h * 100)}-{int(kara_h * 100)}"}
+
+
+def zemin_renkleri(ust, alt, kayma: float = 0.0):
+    """Faz-139: harita dışı sahnelerin (zaman, karşılaştırma, alıntı) koyu zemini videonun paletinden türer; varsayılan
+    temada eski renkler aynen kalır. Hep koyu (açık yazı okunur)."""
+    if all(RENK[k] == TEMALAR["parsomen"][k] for k in ("deniz_ust", "kara")):
+        return ust, alt
+    import colorsys
+    h, _, s_ = colorsys.rgb_to_hls(*RENK["deniz_alt"])
+    h2, _, s2 = colorsys.rgb_to_hls(*RENK["kara"])
+    hh = (h if s_ >= s2 else h2) + kayma
+    return colorsys.hls_to_rgb(hh % 1, 0.15, min(0.45, s_ + 0.1)), colorsys.hls_to_rgb(hh % 1, 0.07, min(0.5, s_ + 0.1))
+
+
 def tema_uygula(ad: str) -> str:
-    ad = ad if ad in TEMALAR else "parsomen"
     RENK.update(TEMALAR["parsomen"])
+    if ad.startswith("uret:"):   # Faz-139: üretilmiş palet ('uret:<tohum>')
+        p = palet_uret(int(ad[5:]))
+        RENK.update({k: v for k, v in p.items() if not k.startswith("_")})
+        return ad
+    ad = ad if ad in TEMALAR else "parsomen"
     RENK.update(TEMALAR[ad])
     return ad
 
@@ -169,13 +212,53 @@ def yuzey_ciz(ctx: cairo.Context, s: cairo.ImageSurface, x: float, y: float, alf
 
 @lru_cache(maxsize=64)
 def _font(tur: str, boy: int) -> ImageFont.FreeTypeFont:
-    f = ImageFont.truetype(str(YAZI[tur]), boy)
-    if tur == "donem":   # Faz-87: Cinzel değişken font — kalın kesit (dönem harita yazıları)
+    yol = YAZI[tur]
+    agirlik = YAZI_AGIRLIK.get(tur)
+    f = ImageFont.truetype(str(yol), boy)
+    if tur == "donem" and agirlik is None and str(yol).endswith("Cinzel.ttf"):
+        agirlik = 700   # Faz-87: Cinzel değişken font — kalın kesit (dönem harita yazıları)
+    if agirlik is not None:
         try:
-            f.set_variation_by_axes([700])
-        except Exception:   # noqa: BLE001 — eski FreeType: varsayılan kalınlık
+            f.set_variation_by_axes([agirlik])
+        except Exception:   # noqa: BLE001 — eski FreeType / sabit font: varsayılan kalınlık
             pass
     return f
+
+
+# Faz-139: video başına YAZI TİPİ KİTİ (görsel kimlik üreteci). Hepsi OFL (assets/fonts/anlatim/OFL-*.txt), Türkçe
+# harflerin tamamı var. (dosya, değişken font ağırlığı)
+_VF = lambda ad, w=None: (FONT / ad, w)
+YAZI_KITLERI = {
+    "klasik": {},   # Cardo + Cinzel + Poppins (varsayılan)
+    "belgesel": {"baslik": _VF("PlayfairDisplay-VF.ttf", 700), "serif": _VF("Lora-VF.ttf", 400),
+                 "italik": _VF("Lora-Italic-VF.ttf", 400), "donem": _VF("PlayfairDisplay-VF.ttf", 800),
+                 "kalin": _VF("Montserrat-VF.ttf", 700), "orta": _VF("Montserrat-VF.ttf", 500),
+                 "duz": _VF("Montserrat-VF.ttf", 400)},
+    "garamond": {"baslik": _VF("EBGaramond-VF.ttf", 700), "serif": _VF("EBGaramond-VF.ttf", 400),
+                 "italik": _VF("EBGaramond-Italic-VF.ttf", 400), "donem": _VF("EBGaramond-VF.ttf", 800),
+                 "kalin": _VF("Oswald-VF.ttf", 600), "orta": _VF("Oswald-VF.ttf", 500),
+                 "duz": _VF("Montserrat-VF.ttf", 400)},
+    "modern": {"baslik": _VF("SpaceGrotesk-VF.ttf", 700), "kalin": _VF("SpaceGrotesk-VF.ttf", 700),
+               "orta": _VF("SpaceGrotesk-VF.ttf", 500), "duz": _VF("SpaceGrotesk-VF.ttf", 400)},
+    "manset": {"baslik": _VF("BebasNeue-Regular.ttf"), "kalin": _VF("Oswald-VF.ttf", 700),
+               "orta": _VF("Oswald-VF.ttf", 500), "duz": _VF("Montserrat-VF.ttf", 400)},
+}
+_YAZI_VARSAYILAN = dict(YAZI)
+YAZI_AGIRLIK: dict = {}
+
+
+def yazi_kiti_uygula(ad: str) -> str:
+    ad = ad if ad in YAZI_KITLERI else "klasik"
+    YAZI.clear()
+    YAZI.update(_YAZI_VARSAYILAN)
+    YAZI_AGIRLIK.clear()
+    for tur, (yol, w) in YAZI_KITLERI[ad].items():
+        YAZI[tur] = yol
+        if w is not None:
+            YAZI_AGIRLIK[tur] = w
+    _font.cache_clear()
+    yazi.cache_clear()
+    return ad
 
 
 @lru_cache(maxsize=512)

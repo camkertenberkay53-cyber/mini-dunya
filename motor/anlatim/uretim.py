@@ -1637,9 +1637,16 @@ def uret(konu: str, bicim: str, kimlik: str, is_kok: Path, cikti: Path, g=None, 
     rapor["ses_motoru"] = sorted(motorlar)
     if tarz() == "harita":   # Faz-89: onarımdan sonra kalan harita dışı sahne haritaya çevrilir (resim üretilmez)
         rapor["notlar"] += harita_yalniz_duzelt(sen)
+    birlesim = None
+    if os.environ.get("GORSEL_KIMLIK", "0") == "1":   # Faz-139: görsel kimlik üreteci (açma-kapama anahtarı)
+        from motor.anlatim import gorsel_kimlik as gk
+        _aile = "dunya" if tarz() == "dunya" else "tarih"
+        birlesim = gk.sec(_aile, kimlik, gk.gecmis())
+        gk.uygula(birlesim, _aile)
+        rapor["gorsel_birlesim"] = birlesim
     if tarz() == "dunya":   # Faz-103: karma — çizimli haritada madalyon (resim) yok; dunya/harita dışı tür kalmasın
-        import zlib
-        stil = os.environ.get("DUNYA_STIL") or ("canli", "gece", "altin")[video_sirasi() % 3]   # Faz-134: art arda aynı değil
+        stil = os.environ.get("DUNYA_STIL") or (birlesim or {}).get("palet") \
+            or ("canli", "gece", "altin")[video_sirasi() % 3]   # Faz-134: art arda aynı değil
         rapor["gorunum"] = stil   # Faz-109: video başına görünüm çeşitliliği (gece ağırlıklı: çok izlenen tarz)
         for s_ in sen["sahneler"]:
             s_.setdefault("_stil", stil)
@@ -1647,7 +1654,9 @@ def uret(konu: str, bicim: str, kimlik: str, is_kok: Path, cikti: Path, g=None, 
                 s_.pop("madalyonlar", None)
         from motor.anlatim import dunya_istem as _di, veri_sahneleri  # noqa: F401 — Faz-136: veri sahneleri kaydı
         sen["sahneler"] = [s_ for s_ in sen["sahneler"] if s_.get("tur") in _di.DUNYA_TURLERI] or sen["sahneler"]
-    if tarz() != "dunya":   # Faz-134: harita teması video başına döner (art arda iki video aynı görünmez)
+    if tarz() != "dunya" and birlesim:   # Faz-139: palet kimlik üretecinden (uygula'da uygulandı)
+        rapor["tema"] = birlesim["palet"]
+    elif tarz() != "dunya":   # Faz-134: harita teması video başına döner (art arda iki video aynı görünmez)
         from motor.anlatim import cizim as _cz
         rapor["tema"] = _cz.tema_uygula(_cz.TEMA_SIRASI[video_sirasi() % len(_cz.TEMA_SIRASI)])
     planli_resim = sum(1 for s in sen["sahneler"] if s.get("tur") in GORSEL_TURLERI)

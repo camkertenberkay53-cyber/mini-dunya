@@ -950,6 +950,18 @@ class Dunya(Sahne):
             ctx.paint()
             ctx.set_source_rgba(0.08, 0.02, 0.0, 0.18)
             ctx.paint()
+        elif self.stil == "sepya":   # Faz-139: soluk, sıcak arşiv tonu
+            ctx.set_operator(cairo.OPERATOR_SATURATION)
+            ctx.set_source_rgba(0.5, 0.5, 0.5, 0.55)
+            ctx.paint()
+            ctx.set_operator(cairo.OPERATOR_OVER)
+            ctx.set_source_rgba(0.55, 0.38, 0.18, 0.18)
+            ctx.paint()
+        elif self.stil == "buz":   # Faz-139: soğuk, parlak kutup tonu
+            ctx.set_operator(cairo.OPERATOR_SOFT_LIGHT)
+            ctx.set_source_rgba(0.55, 0.80, 1.0, 0.55)
+            ctx.paint()
+            ctx.set_operator(cairo.OPERATOR_OVER)
 
     def _yakin_soluklugu(self, iz, geo, dx=0.0, dy=0.0) -> float:
         """Faz-134: ülke ekrandan çok büyükse (kamera ülkenin içine yakınlaşmış) dolgu soluklaşır. Bayrak dolgusu

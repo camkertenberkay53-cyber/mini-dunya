@@ -194,7 +194,8 @@ def isle(gorev: str, kimlik: str, kurgu_sonucu: str, cikti: Path, is_kok: Path, 
                                                  "gorsel_imza": k.get("gorsel_imza"), "tema": k.get("tema"),
                                                  # Faz-138: görsel hafıza 2.0 + özgünlük puanı
                                                  "gorsel_kimlik": k.get("gorsel_kimlik"), "kare_izi": k.get("kare_izi"),
-                                                 "ozgunluk_puani": (k.get("ozgunluk") or {}).get("puan")})
+                                                 "ozgunluk_puani": (k.get("ozgunluk") or {}).get("puan"),
+                                                 "gorsel_birlesim": k.get("gorsel_birlesim")})   # Faz-139
     kare_izi_budama(Path(durum_yolu))
     konu = json.loads((is_ / "konu.json").read_text()) if (is_ / "konu.json").exists() else {}
     if gorev.startswith("s-"):   # Faz-92: Shorts açıklamasında yayındaki en son uzun videoya bağlantı
