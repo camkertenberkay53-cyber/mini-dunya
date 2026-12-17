@@ -44,7 +44,8 @@ def videolar(durumlar: dict[str, dict], simdi: datetime, gun: int) -> list[dict]
                             "yayin": z.astimezone(timezone(timedelta(hours=3))).strftime("%d.%m %H:%M"),
                             # Faz-129: aynı videonun başarısız denemelerinin parası da (bosa_tl) maliyetine eklenir
                             "maliyet_tl": (round(float(m.get("tl") or 0) + float(v.get("bosa_tl") or 0), 2)
-                                           if m.get("tl") is not None or v.get("bosa_tl") else None)})
+                                           if m.get("tl") is not None or v.get("bosa_tl") else None),
+                            "ozgunluk": v.get("ozgunluk_puani")})   # Faz-138: görsel özgünlük puanı
     return sorted(out, key=lambda x: x["yayin"])
 
 
@@ -80,7 +81,8 @@ def _s(x, bicim="{:,}"):
 def markdown(satirlar: list[dict], ozet: dict, uyari: str | None) -> str:
     m = [f"# Haftalık kanal raporu ({ozet['bas']} – {ozet['son']})", "",
          f"**{ozet['video']} video · {_s(ozet['izlenme'])} izlenme · {_s(ozet['abone'])} yeni abone · "
-         f"maliyet {_s(ozet['maliyet_tl'], '{:.1f}')} TL**", "",
+         f"maliyet {_s(ozet['maliyet_tl'], '{:.1f}')} TL**"
+         + (f" · görsel özgünlük ort. **{ozet['ozgunluk_ort']}/100**" if ozet.get("ozgunluk_ort") is not None else ""), "",
          "| Yayın | Kanal | Biçim | Tarz | İzlenme | Ort. izlenme % | Ort. süre (sn) | Beğeni | Yorum | Abone | Maliyet (TL) | Video |",
          "|---|---|---|---|---:|---:|---:|---:|---:|---:|---:|---|"]
     for r in satirlar:
@@ -121,6 +123,8 @@ def rapor(durumlar: dict[str, dict], istek=None, simdi: datetime | None = None, 
             "abone": sum(v["abone"] or 0 for v in vs) if an else None,
             "en_iyi": en["kimlik"] if en and en["izlenme"] else None,
             "izlenme_basi_kurus": round(mal * 100 / izl, 2) if izl else None}
+    oz_ = [v["ozgunluk"] for v in vs if v.get("ozgunluk") is not None]   # Faz-138
+    ozet["ozgunluk_ort"] = round(sum(oz_) / len(oz_)) if oz_ else None
     return markdown(vs, ozet, uyari), {"ozet": ozet, "videolar": vs, "uyari": uyari}
 
 

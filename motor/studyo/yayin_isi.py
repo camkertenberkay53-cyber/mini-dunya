@@ -137,6 +137,20 @@ def son_uzun_url(durum: dict, simdi: datetime | None = None) -> str:
     return max(adaylar)[1] if adaylar else ""
 
 
+KARE_IZI_TUT = 30   # Faz-138: kare izleri yalnız son 30 videoda tutulur (durum dosyası şişmesin)
+
+
+def kare_izi_budama(durum_yolu: Path, tut: int = KARE_IZI_TUT) -> None:
+    d = kq.durum_oku(durum_yolu) if Path(durum_yolu).exists() else {}
+    izli = sorted((k for k, v in d.items() if isinstance(v, dict) and v.get("kare_izi")),
+                  key=lambda k: str(d[k].get("guncelleme")))
+    if len(izli) <= tut:
+        return
+    for k in izli[:-tut]:
+        d[k].pop("kare_izi", None)
+    Path(durum_yolu).write_text(json.dumps(d, ensure_ascii=False, indent=1, sort_keys=True) + "\n")
+
+
 def isle(gorev: str, kimlik: str, kurgu_sonucu: str, cikti: Path, is_kok: Path, yayin_tarihi: str | None,
          durum_yolu: Path = DURUM, yukle=None) -> dict:
     yukle = yukle or yt.yukle
@@ -177,7 +191,11 @@ def isle(gorev: str, kimlik: str, kurgu_sonucu: str, cikti: Path, is_kok: Path, 
                                                  "sure_sn": k.get("sure_sn"), "cesitlilik": k.get("cesitlilik"),
                                                  "gercek_konu": k.get("konu"), "gundem": k.get("gundem"),
                                                  # Faz-135: görsel hafıza (sahne jetonları) + harita teması
-                                                 "gorsel_imza": k.get("gorsel_imza"), "tema": k.get("tema")})
+                                                 "gorsel_imza": k.get("gorsel_imza"), "tema": k.get("tema"),
+                                                 # Faz-138: görsel hafıza 2.0 + özgünlük puanı
+                                                 "gorsel_kimlik": k.get("gorsel_kimlik"), "kare_izi": k.get("kare_izi"),
+                                                 "ozgunluk_puani": (k.get("ozgunluk") or {}).get("puan")})
+    kare_izi_budama(Path(durum_yolu))
     konu = json.loads((is_ / "konu.json").read_text()) if (is_ / "konu.json").exists() else {}
     if gorev.startswith("s-"):   # Faz-92: Shorts açıklamasında yayındaki en son uzun videoya bağlantı
         os.environ["ILGILI_UZUN_URL"] = son_uzun_url(kq.durum_oku(Path(durum_yolu)))

@@ -188,7 +188,7 @@ jobs:
           aralik=$(( d > 120 ? d / 48 : 2 ))   # Shorts: 2 sn'de bir; uzun: ~48 kare
           mkdir -p /tmp/kontrol/$K
           ffmpeg -v error -y -i "$f" -vf "fps=1/$aralik,scale=240:-2,drawtext=text='%{pts\:hms}':x=4:y=4:fontsize=14:fontcolor=yellow:box=1:boxcolor=black@0.6,tile=8x6" -frames:v 2 -q:v 4 "/tmp/kontrol/$K/kareler_%02d.jpg"
-          cp "$IS/$K"/anlatim_senaryo.json "$CIKTI"/video/*.srt "$CIKTI"/otonom_kurgu_*.json /tmp/kontrol/$K/ 2>/dev/null || true
+          cp "$IS/$K"/anlatim_senaryo.json "$CIKTI"/video/*.srt "$CIKTI"/otonom_kurgu_*.json "$CIKTI"/ozgunluk_*.md /tmp/kontrol/$K/ 2>/dev/null || true
           git fetch -q --depth 1 origin kontrol-kareleri 2>/dev/null && git worktree add -q /tmp/kk origin/kontrol-kareleri 2>/dev/null || { mkdir -p /tmp/kk && git -C /tmp/kk init -q; }
           cd /tmp/kk && git checkout -q -B kontrol-kareleri
           ls -1d */ 2>/dev/null | head -n -30 | xargs -r rm -rf   # son 30 video tutulur
