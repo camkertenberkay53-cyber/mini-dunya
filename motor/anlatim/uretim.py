@@ -53,7 +53,7 @@ FPS = 30
 CUMLE_ARASI = 0.12   # Faz-84: parçalı seslendirmede cümle sonu duraklaması zaten sesin içinde
 IKON_ATIF = "Simge yazarları: Lorc, Delapouite ve diğerleri. Yazı tipleri: Cardo, Poppins (OFL)."
 SAHNE_TURLERI = ("kanca", "harita", "kart", "zaman", "karsilastirma", "gorsel", "alinti", "dunya", "nokta", "olcek", "yazi",
-                 "arsiv")
+                 "arsiv", "kure")
 
 
 def log(m: str) -> None:
@@ -126,7 +126,7 @@ def kadraj_tekrari(sahneler: list[dict]) -> list[str]:
 # son videoların imzalarıyla karşılaştırılır. Yalnız renk/yakınlık değişimi yeni sahne sayılmaz: jeton = sahne türü +
 # baskın anlatım öğesi (ör. 'harita:savas', 'dunya:ordular', 'zaman', 'kart').
 # ayırt edici öğeler önce; her sahnede bulunan genel öğeler (ülkeler, işaretler) en sonda
-OGE_SIRASI = ("savas", "kusatma", "buyume", "ticaret", "alan_goster", "ordular", "isgal", "belge", "foto", "yakin",
+OGE_SIRASI = ("akis", "savas", "kusatma", "buyume", "ticaret", "alan_goster", "ordular", "isgal", "belge", "foto", "yakin",
               "damga", "toplar", "bilgi_karti", "buyuk_yazi", "sayac", "rotalar", "isaretler", "ulkeler")
 HAFIZA_SON = 10
 HAFIZA_BENZERLIK_ESIGI = 0.70
@@ -1724,6 +1724,7 @@ def uret(konu: str, bicim: str, kimlik: str, is_kok: Path, cikti: Path, g=None, 
     from motor.anlatim import yaolsaydi  # noqa: F401,E402 — 'dunya' sahne türünü kaydeder (Faz-112: iki kanalda)
     from motor.anlatim import veri_sahneleri  # noqa: F401,E402 — Faz-136: nokta / olcek / yazi
     from motor.anlatim import arsiv_sahnesi  # noqa: F401,E402 — Faz-137: tarihî eser (portre/minyatür/ferman)
+    from motor.anlatim import kure_sahnesi  # noqa: F401,E402 — Faz-140: illüstrasyon küre + akış
     rapor["arsiv_sayisi"] = sum(1 for s_ in sen["sahneler"] if s_.get("tur") == "arsiv" and s_.get("_dosya"))
     liste = [{"spec": s, "sure": d} for s, d in zip(sen["sahneler"], sahne_sure) if d > 0]
     sessiz = is_ / "goruntu.mp4"

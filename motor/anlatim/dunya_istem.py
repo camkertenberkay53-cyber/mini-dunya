@@ -65,6 +65,11 @@ VERİ SAHNELERİ (Faz-136 — harita DIŞI, koyu modern zemin; video yalnız har
 - "tur": "yazi" — ÇARPICI TEK BİLGİ (rakam, tarih, sonuç): {"tur": "yazi", "satirlar": ["1 SAATTE", "1.670 KM"],
   "vurgu": 1, "alt": "Dünya ekvatorda bu hızla döner"} — 1-3 satır büyük yazı vurularak gelir.
 Veri sahnelerinde de "anlatim" cümleleri olur; ekrandaki rakam cümlede söylenen rakamla AYNI olmalı.
+- "tur": "kure" — İLLÜSTRASYON DÜNYA (Faz-140; küresel konu, iklim, rüzgâr, akıntı, kıtalar arası karşılaştırma):
+  {"tur": "kure", "merkez": [35, 39], "merkez_son": [-20, 25], "ulkeler": [{"iso": "TR", "etiket": "Türkiye",
+  "renk": "#e74c3c"}], "akis": "ruzgar|akinti" (isteğe bağlı), "baslik": "DÜNYANIN RÜZGÂRLARI",
+  "panel": [{"baslik": "EN HIZLI", "deger": "408 km/sa"}]} — dönen 3B küre (iklim renkli kara, akan çizgiler, cam
+  panel). Videoda en çok 2; uydu haritası ('dunya') ile yan yana iki sahne olmasın.
 - "tur": "arsiv" — TARİHÎ KİŞİ/ESER (1900 öncesi): {"tur": "arsiv", "ara": "Wright brothers first flight 1903" gibi
   Wikimedia Commons İngilizce arama, "tip": "portre|minyatur|belge|gravur|harita", "baslik": "WRIGHT KARDEŞLER",
   "alt": "Kitty Hawk, 1903"} — gerçek eser ekranda belgesel çerçevesiyle; tarih konusunda 1-2 kez.
@@ -110,11 +115,11 @@ def harita_ek() -> str:
         return ""
 
 VERI_TURLERI = ("nokta", "olcek", "yazi")   # Faz-136
-DUNYA_TURLERI = ("dunya", "harita", "arsiv") + VERI_TURLERI   # Faz-137: tarih konularında arşiv eseri
+DUNYA_TURLERI = ("dunya", "harita", "arsiv", "kure") + VERI_TURLERI   # Faz-137 arşiv, Faz-140 küre
 
 TEKNIKLER = {   # Faz-111: elimizdeki bütün animasyon teknikleri — her video farklı bir harman öne çıkarır
     "nokta": "nokta-veri oran sahnesi (tur: nokta)", "olcek": "ölçek karşılaştırması (tur: olcek)",
-    "yazi": "kinetik büyük yazı (tur: yazi)",
+    "yazi": "kinetik büyük yazı (tur: yazi)", "kure": "dönen illüstrasyon küre + akış (tur: kure)",
     "isgal": "bayrak yayılması (isgal)", "ordular": "yürüyen bayraklı ordu birlikleri (ordular)",
     "bilgi_karti": "koyu bilgi kartı (bilgi_karti)", "buyuk_yazi": "ekran ortası büyük yazı (buyuk_yazi)",
     "tasi": "ülkeyi başka yere taşıma (tasi)", "carpisma": "iki topun çarpışması (carpisma)",
@@ -131,9 +136,9 @@ TEKNIKLER = {   # Faz-111: elimizdeki bütün animasyon teknikleri — her video
 def kullanilan_teknikler(sahneler: list[dict]) -> set:
     k = set()
     for s in sahneler:
-        if s.get("tur") in ("harita",) + VERI_TURLERI:
+        if s.get("tur") in ("harita", "kure") + VERI_TURLERI:
             k.add(s["tur"])
-        k |= {t for t in TEKNIKLER if t not in ("harita",) + VERI_TURLERI and s.get(t)}
+        k |= {t for t in TEKNIKLER if t not in ("harita", "kure") + VERI_TURLERI and s.get(t)}
         k |= {t for t in ("ulkeler", "toplar", "noktalar") if s.get(t)}
     return k
 
@@ -227,6 +232,8 @@ def denetle(sahneler: list[dict], bicim: str) -> list[str]:
                  "çarpıcı rakam → 'yazi'); video yalnız harita olmasın")
     if any(b - a == 1 for a, b in zip(veri, veri[1:])):
         h.append("iki veri sahnesi art arda — araya bir harita sahnesi koy")
+    if sum(1 for s in sahneler if s.get("tur") == "kure") > 2:   # Faz-140
+        h.append("'kure' sahnesi en çok 2 olabilir")
     if sahneler and sahneler[0].get("tur") != "dunya":
         h.append("ilk sahne 'dunya' olmalı (büyük kanca yazısı 'baslik' ile)")
     if sahneler and not sahneler[0].get("baslik"):
