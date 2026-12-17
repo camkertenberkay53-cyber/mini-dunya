@@ -15,11 +15,13 @@ GECIS_SN = 0.35
 GECISLER = ("capraz", "sil", "murekkep", "kayma", "yakinlas")
 KAMERA_DILLERI = ("sabit", "itis", "suzulme", "nefes")
 DOKULAR = ("temiz", "gren", "kagit", "vinyet", "isik")
-DIL = {"gecis": "capraz", "kamera": "sabit", "doku": "temiz", "gecis_sn": GECIS_SN, "yon": 0}
+DIL = {"gecis": "capraz", "kamera": "sabit", "doku": "temiz", "gecis_sn": GECIS_SN, "yon": 0, "cerceve": "tam",
+       "dekor": None}
 
 
 def ayarla(dil: dict | None) -> dict:
-    DIL.update({"gecis": "capraz", "kamera": "sabit", "doku": "temiz", "gecis_sn": GECIS_SN, "yon": 0})
+    DIL.update({"gecis": "capraz", "kamera": "sabit", "doku": "temiz", "gecis_sn": GECIS_SN, "yon": 0,
+                "cerceve": "tam", "dekor": None})
     DIL.update({k: v for k, v in (dil or {}).items() if k in DIL})
     return dict(DIL)
 
@@ -91,6 +93,56 @@ def _gecis(ctx, yeni, eski, w, h, p, tohum):
         ctx.set_source_surface(eski, 0, 0)
         ctx.paint_with_alpha(1 - p)
     del math
+
+
+# ------------------------------------------------------------------ Faz-141: kâşif masası çerçevesi
+MASA_OLCEK = {"dikey": 0.76, "yatay": 0.80}   # sahnenin masadaki kâğıt boyutu (ekran oranı)
+
+
+def _dekor_yuzeyi(yol, w, h):
+    from PIL import Image
+    from motor.anlatim import cizim as z
+    im = Image.open(yol).convert("RGB")
+    o = max(w / im.width, h / im.height) * 1.08   # Ken Burns payı
+    im = im.resize((int(im.width * o) + 1, int(im.height * o) + 1), Image.LANCZOS)
+    return z.pil_yuzey(im.convert("RGBA"))
+
+
+def _kagit_ciz(ctx, sahne, w, h, cx, cy, olc, aci, alfa=1.0):
+    """Sahne karesini masadaki kâğıt olarak çizer: yumuşak gölge, eskimiş kâğıt kenarı, hafif dönüş."""
+    import math
+    pw, ph = w * olc, h * olc
+    kenar = 10 * min(w, h) / 1080
+    ctx.save()
+    ctx.translate(cx, cy)
+    ctx.rotate(math.radians(aci))
+    for k, a_ in ((26, 0.10), (16, 0.14), (8, 0.20)):   # yumuşak gölge
+        ctx.set_source_rgba(0, 0, 0, a_ * alfa)
+        ctx.rectangle(-pw / 2 - kenar + k * 0.6, -ph / 2 - kenar + k, pw + 2 * kenar, ph + 2 * kenar)
+        ctx.fill()
+    ctx.set_source_rgba(0.93, 0.88, 0.76, alfa)   # kâğıt kenarı (paspartu)
+    ctx.rectangle(-pw / 2 - kenar, -ph / 2 - kenar, pw + 2 * kenar, ph + 2 * kenar)
+    ctx.fill()
+    ctx.translate(-pw / 2, -ph / 2)
+    ctx.scale(olc, olc)
+    ctx.set_source_surface(sahne, 0, 0)
+    ctx.get_source().set_filter(cairo.FILTER_GOOD)
+    ctx.paint_with_alpha(alfa)
+    ctx.restore()
+
+
+def _masa_zemini(ctx, dekor, w, h, t_video, toplam):
+    import math
+    p = t_video / max(1.0, toplam)
+    o = 1.0 + 0.05 * p
+    dx = math.sin(t_video * 0.05) * 0.015 * w
+    ctx.save()
+    ctx.translate(w / 2 + dx, h / 2)
+    ctx.scale(o, o)
+    ctx.translate(-dekor.get_width() / 2, -dekor.get_height() / 2)
+    ctx.set_source_surface(dekor, 0, 0)
+    ctx.paint()
+    ctx.restore()
 
 
 def _kamera_olcegi(t_sahne, sure):
@@ -180,7 +232,17 @@ def render(sahne_listesi: list[dict], cikti: Path, w: int, h: int, fps: int = 30
     yeni_k = cairo.ImageSurface(cairo.FORMAT_ARGB32, w, h)
     ctx4 = cairo.Context(yeni_k)
     ctx, ctx2, ctx3 = cairo.Context(yuzey), cairo.Context(ara), cairo.Context(sahne_k)
-    duz = DIL["gecis"] == "capraz" and DIL["kamera"] == "sabit"   # eski yol (bire bir aynı çıktı)
+    masa = None
+    if DIL.get("cerceve") == "masa" and DIL.get("dekor"):
+        try:
+            masa = _dekor_yuzeyi(DIL["dekor"], w, h)
+        except Exception as e:   # noqa: BLE001 — dekor okunamazsa tam ekran
+            log(f"  masa dekoru okunamadı: {e}")
+    duz = DIL["gecis"] == "capraz" and DIL["kamera"] == "sabit" and masa is None   # eski yol (bire bir aynı çıktı)
+    m_olc = MASA_OLCEK["dikey" if h > w else "yatay"]
+    m_cy = h * (0.405 if h > w else 0.47)
+    import random as _r
+    m_aci = [(_r.Random(i * 7 + 3).uniform(-1.8, 1.8)) for i in range(len(nesneler))]
     doku = _dokular(w, h)
     baslangic = [0.0]
     for _, d in nesneler:
@@ -220,7 +282,23 @@ def render(sahne_listesi: list[dict], cikti: Path, w: int, h: int, fps: int = 30
                     hctx.set_source_surface(sahne_k, 0, 0)
                     hctx.paint()
                     hctx.restore()
-                if j > 0 and gecen < gsn:
+                if masa is not None:   # Faz-141: kâşif masası — sahne masadaki kâğıt; geçişte kâğıt kayar
+                    _masa_zemini(ctx, masa, w, h, t, toplam)
+                    if j > 0 and gecen < max(gsn, 0.6):
+                        g_ = gecen / max(gsn, 0.6)
+                        g_ = 1 - (1 - g_) ** 3
+                        onceki, od = nesneler[j - 1]
+                        _kare(onceki, od + gecen, od, ara, ctx2)
+                        _kare(n, gecen, d, yeni_k, ctx4)
+                        yon = -1 if j % 2 else 1
+                        _kagit_ciz(ctx, ara, w, h, w / 2 + yon * g_ * w * 1.05, m_cy, m_olc,
+                                   m_aci[j - 1] + yon * 6 * g_)
+                        _kagit_ciz(ctx, yeni_k, w, h, w / 2 - yon * (1 - g_) * w * 1.05, m_cy, m_olc,
+                                   m_aci[j] - yon * 6 * (1 - g_))
+                    else:
+                        _kare(n, gecen, d, yeni_k, ctx4)
+                        _kagit_ciz(ctx, yeni_k, w, h, w / 2, m_cy, m_olc, m_aci[j])
+                elif j > 0 and gecen < gsn:
                     onceki, od = nesneler[j - 1]
                     _kare(onceki, od + gecen, od, ara, ctx2)
                     _kare(n, gecen, d, yeni_k, ctx4)

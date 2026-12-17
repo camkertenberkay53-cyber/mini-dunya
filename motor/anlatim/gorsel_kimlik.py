@@ -73,17 +73,34 @@ def sec(aile: str, kimlik: str, onceki: list[dict] | None = None) -> dict:
     secim = next((b for b in adaylar if _anahtar(b) not in kullanilan and fark(b) >= EN_AZ_FARK),
                  next((b for b in adaylar if _anahtar(b) not in kullanilan), adaylar[0]))
     secim["yon"] = r.randrange(4)
+    # Faz-141: Tarih Sahnesi kâşif masası (anahtar açık + dekor varsa; uygula'da yönelime göre dekor seçilir)
+    secim["cerceve"] = "masa" if (aile != "dunya" and os.environ.get("MASA_CERCEVE", "0") == "1"
+                                  and r.random() < 0.6) else "tam"
+    secim["dekor_tohum"] = r.randrange(10 ** 6)
     secim["gecis_sn"] = round(r.uniform(0.35, 0.6), 2) if secim["gecis"] != "capraz" else 0.35
     return secim
 
 
-def uygula(b: dict, aile: str) -> None:
+def dekorlar(dikey: bool) -> list[str]:
+    d = Path(os.environ.get("MASA_DEKOR_DIR") or "/tmp/motor_onbellek/masa")
+    return sorted(str(p) for p in d.glob(f"masa_{'9x16' if dikey else '16x9'}_*.jpg")) if d.exists() else []
+
+
+def uygula(b: dict, aile: str, dikey: bool = True) -> None:
     from motor.anlatim import cizim as z
     from motor.anlatim import video
     z.yazi_kiti_uygula(b["yazi"])
     if aile != "dunya":
         z.tema_uygula(b["palet"])
-    video.ayarla({k: b[k] for k in ("gecis", "kamera", "doku", "yon", "gecis_sn")})
+    dil = {k: b[k] for k in ("gecis", "kamera", "doku", "yon", "gecis_sn")}
+    if b.get("cerceve") == "masa":
+        liste = dekorlar(dikey)
+        if liste:
+            dil.update(cerceve="masa", dekor=liste[int(b.get("dekor_tohum", 0)) % len(liste)])
+            b["dekor"] = Path(dil["dekor"]).name
+        else:
+            b["cerceve"] = "tam"   # bu yönelimde dekor yok
+    video.ayarla(dil)
 
 
 def sifirla() -> None:
@@ -96,4 +113,4 @@ def sifirla() -> None:
 
 def jetonlar(b: dict) -> list[str]:
     return [f"palet:{_aile(b['palet'])}", f"yazi:{b['yazi']}", f"gecis:{b['gecis']}", f"kameradili:{b['kamera']}",
-            f"doku:{b['doku']}"]
+            f"doku:{b['doku']}", f"cerceve:{b.get('cerceve', 'tam')}"] + ([f"dekor:{b['dekor']}"] if b.get("dekor") else [])

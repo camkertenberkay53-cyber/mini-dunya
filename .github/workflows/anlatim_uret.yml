@@ -66,6 +66,9 @@ env:
   HAFTALIK_LIMIT_TL: ${{ vars.HAFTALIK_LIMIT_TL || '' }}
   # Faz-139: görsel kimlik üreteci (palet, yazı tipi, geçiş, kamera dili, doku) — kullanıcı onayıyla AÇIK (17 Aralık).
   GORSEL_KIMLIK: ${{ vars.GORSEL_KIMLIK || '1' }}
+  # Faz-141: Tarih Sahnesi kâşif masası çerçevesi (dekor kütüphanesi 'masa-dekor' dalında). Onaydan sonra '1'.
+  MASA_CERCEVE: ${{ vars.MASA_CERCEVE || '0' }}
+  MASA_DEKOR_DIR: /tmp/motor_onbellek/masa
   MOTOR_TTS: ${{ vars.MOTOR_TTS || 'gemini' }}
   # Faz-119 (kullanıcı kararı): uzun videodan tasarrufun yarısı kaliteye — senaryo/onarım/doğrulama Pro modelle,
   # seslendirme önce Pro TTS ile (erişilemezse Flash'a döner). Repo değişkenleriyle değiştirilebilir.
@@ -115,6 +118,15 @@ jobs:
             echo "doku: $(git show origin/uydu-doku:KAYNAK.txt)"; ls -la /tmp/motor_onbellek/yaolsaydi/
           else
             echo "uydu-doku dalı yok — dış kaynaktan indirilecek"
+          fi
+      - name: "Kâşif masası dekorları (Faz-141)"
+        run: |
+          mkdir -p /tmp/motor_onbellek/masa
+          if git fetch -q --depth 1 origin masa-dekor 2>/dev/null; then
+            for f in $(git ls-tree --name-only FETCH_HEAD | grep '\.jpg$'); do git show FETCH_HEAD:"$f" > /tmp/motor_onbellek/masa/"$f"; done
+            ls /tmp/motor_onbellek/masa | wc -l
+          else
+            echo "masa-dekor dalı yok — kâşif masası kullanılmaz"
           fi
       - name: "Yayın durumu ve performans özeti (gündem tekrarı, benzerlik denetimi, geri besleme — Faz-123)"
         run: |
