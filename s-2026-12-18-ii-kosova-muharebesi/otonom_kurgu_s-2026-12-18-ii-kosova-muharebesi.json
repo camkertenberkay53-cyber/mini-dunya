@@ -1,0 +1,118 @@
+{
+ "konu": "II. Kosova Muharebesi",
+ "format": "shorts",
+ "kimlik": "s-2026-12-18-ii-kosova-muharebesi",
+ "motor": "anlatim",
+ "notlar": [
+  "haritalar: ['rota', 'konum', 'savas', 'kusatma']",
+  "sahne 6 görsel: resim sınırı (3) doldu",
+  "sahne 6: dönem görseli yok → harita sahnesiyle sürdü",
+  "anlatım temposu 13.3 → 14.4 kr/sn (%8 hızlandırıldı)"
+ ],
+ "tarz": "karma",
+ "cesitlilik": {
+  "kanca": "sonbas",
+  "aci": "hata",
+  "kapanis": "en"
+ },
+ "dil": "tr",
+ "kanca_benzerligi": {
+  "oran": 0.41,
+  "en_benzer": "1437 yılında sadece tek bir seferden 70.000 esirle dönen akıncılar, nasıl bir günde silindi?"
+ },
+ "dogrulama": [
+  "çıkarıldı: 'Fakat müttefiklerini beklemeden hızla ilerlemeyi seçerek en ' (Hunyadi'nin müttefiklerini beklemeden ilerleyerek 'en büyük )",
+  "düzeltildi: 'Hunyadi savaş meydanından kaçarken Osmanlı ordusu ' → 'Savaş Osmanlı ordusunun kesin zaferiyle sonuçlandı' (Hunyadi'nin savaş meydanından kaçtığı bilgisi kartlarda yer )"
+ ],
+ "tamamlanan_konumlar": 3,
+ "atilan_ogeler": [],
+ "kelime": 122,
+ "diyalog_cumle": 0,
+ "ses_modeli": "gemini-3.8-flash-tts",
+ "ses_motoru": [
+  "gemini"
+ ],
+ "resim": {
+  "planli": 3,
+  "uretilen": 2
+ },
+ "duzen": {
+  "gorsel": 0.19,
+  "harita": 0.81,
+  "infografik": 0.0
+ },
+ "ses_temposu": {
+  "once": 13.34,
+  "sonra": 14.38,
+  "hedef": 15.0
+ },
+ "_tempo_orani": 1.08,
+ "sure_sn": 69.14,
+ "klip": {
+  "adet": 2,
+  "ekran_sn": 17.4,
+  "oran": 0.22
+ },
+ "gorsel_atif": [],
+ "foto_sayisi": 0,
+ "yakin_sayisi": 0,
+ "sinir_kaynaklari": [
+  {
+   "devlet": "Osmanlı",
+   "kaynak": "Ottoman Empire",
+   "sinir_yili": 1492
+  },
+  {
+   "devlet": "Macaristan",
+   "kaynak": "Imperial Hungary",
+   "sinir_yili": 1492
+  },
+  {
+   "devlet": "Osmanlı",
+   "kaynak": "Ottoman Empire",
+   "sinir_yili": 1492
+  },
+  {
+   "devlet": "Osmanlı",
+   "kaynak": "Ottoman Empire",
+   "sinir_yili": 1492
+  },
+  {
+   "devlet": "Macaristan",
+   "kaynak": "Imperial Hungary",
+   "sinir_yili": 1492
+  },
+  {
+   "devlet": "Osmanlı",
+   "kaynak": "Ottoman Empire",
+   "sinir_yili": 1492
+  },
+  {
+   "devlet": "Macaristan",
+   "kaynak": "Imperial Hungary",
+   "sinir_yili": 1492
+  },
+  {
+   "devlet": "Osmanlı",
+   "kaynak": "Ottoman Empire",
+   "sinir_yili": 1492
+  },
+  {
+   "devlet": "Bizans",
+   "kaynak": "Byzantine Empire",
+   "sinir_yili": 1400
+  }
+ ],
+ "kalite_hatalari": [],
+ "gecti": true,
+ "mp4": {
+  "yol": "/tmp/otonom_cikti/video/s-2026-12-18-ii-kosova-muharebesi.mp4",
+  "boyut": 53310969
+ },
+ "bolumler": null,
+ "sure_toplam_sn": 450.9,
+ "maliyet": {
+  "usd": 0.4248,
+  "tl": 21.24
+ }
+}
