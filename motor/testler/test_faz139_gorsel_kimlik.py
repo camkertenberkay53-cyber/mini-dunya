@@ -81,3 +81,30 @@ def test_varsayilan_temada_zemin_degismez():
         assert u_ != (0.1, 0.1, 0.1) and max(u_) < 0.35   # koyu kalır (açık yazı okunur)
     finally:
         z.tema_uygula("parsomen")
+
+
+def test_kasif_masasi_cercevesi(tmp_path, monkeypatch):
+    from PIL import Image
+    Image.new("RGB", (90, 160), (90, 60, 30)).save(tmp_path / "masa_9x16_abc.jpg")
+    monkeypatch.setenv("MASA_DEKOR_DIR", str(tmp_path))
+    monkeypatch.setenv("MASA_CERCEVE", "1")
+    secimler = [gk.sec("tarih", f"k{i}") for i in range(20)]
+    assert any(b["cerceve"] == "masa" for b in secimler) and any(b["cerceve"] == "tam" for b in secimler)
+    assert all(gk.sec("dunya", f"k{i}")["cerceve"] == "tam" for i in range(10))   # Bilgi Topu'nda masa yok
+    b = next(b for b in secimler if b["cerceve"] == "masa")
+    try:
+        gk.uygula(dict(b), "tarih", dikey=False)          # yatay dekor yok → tam ekran
+        assert video.DIL["cerceve"] == "tam"
+        gk.uygula(b, "tarih", dikey=True)
+        assert video.DIL["cerceve"] == "masa" and b["dekor"] == "masa_9x16_abc.jpg"
+        assert "cerceve:masa" in gk.jetonlar(b)
+        from motor.anlatim import sahneler as sh, veri_sahneleri  # noqa: F401
+        from pathlib import Path
+        r = video.render([{"spec": {"tur": "yazi", "satirlar": ["A"]}, "sure": 0.5},
+                          {"spec": {"tur": "yazi", "satirlar": ["B"]}, "sure": 0.8}], tmp_path / "v.mp4", 90, 160, 10,
+                         log=lambda *a: None)
+        assert r["kare"] == 13 and (tmp_path / "v.mp4").stat().st_size > 500
+    finally:
+        gk.sifirla()
+    monkeypatch.setenv("MASA_CERCEVE", "0")
+    assert all(gk.sec("tarih", f"k{i}")["cerceve"] == "tam" for i in range(10))

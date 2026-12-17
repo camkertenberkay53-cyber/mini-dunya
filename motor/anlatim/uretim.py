@@ -1642,7 +1642,7 @@ def uret(konu: str, bicim: str, kimlik: str, is_kok: Path, cikti: Path, g=None, 
         from motor.anlatim import gorsel_kimlik as gk
         _aile = "dunya" if tarz() == "dunya" else "tarih"
         birlesim = gk.sec(_aile, kimlik, gk.gecmis())
-        gk.uygula(birlesim, _aile)
+        gk.uygula(birlesim, _aile, dikey=(bicim == "shorts"))
         rapor["gorsel_birlesim"] = birlesim
     if tarz() == "dunya":   # Faz-103: karma — çizimli haritada madalyon (resim) yok; dunya/harita dışı tür kalmasın
         stil = os.environ.get("DUNYA_STIL") or (birlesim or {}).get("palet") \
