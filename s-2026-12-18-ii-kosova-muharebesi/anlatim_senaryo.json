@@ -1,26 +1,25 @@
 {
  "baslik": "II. Kosova 1448: Haçlıların Balkanlar'daki Son Umudu",
- "aciklama": "1448 yılında II. Kosova Meydan Muharebesi ile Osmanlılar, Haçlı ittifakının Balkanlar'daki son direnişini kırdı. János Hunyadi önderliğindeki ordunun yenilgisi, 1453 İstanbul kuşatmasının önünü açtı.",
+ "aciklama": "1448 yılında II. Kosova Meydan Muharebesi ile Osmanlı İmparatorluğu, Haçlı tehdidine kesin bir darbe vurdu. János Hunyadi önderliğindeki ordunun yenilgisi ve 1453 İstanbul fethine uzanan süreç inceleniyor.",
  "karakterler": [
   {
    "ad": "Hunyadi",
-   "tarif": "Mid-40s European general, determined weather-beaten face, short trimmed brown beard, wearing heavy steel plate armor with Hungarian heraldry, crimson cape."
+   "tarif": "Middle-aged European commander in polished plate armor, firm stern expression, short dark hair, bearing Hungarian heraldry"
   },
   {
    "ad": "Murad II",
-   "tarif": "Middle-aged Ottoman Sultan, dignified expression, dark beard, wearing an elaborate imperial turban and a fur-lined kaftan over lamellar armor."
+   "tarif": "Mature Ottoman Sultan with a dignified grey beard, wearing an imperial white turban, crimson kaftan, and gold-embroidered robes"
   }
  ],
  "sahneler": [
   {
    "tur": "kanca",
-   "vurgu_metni": "BALKANLAR'IN KADERİ",
-   "gorsel_istemi": "Dramatic cinematic close-up of a shattered Crusader shield and broken banner lying in the mud of Kosovo Field, smoke drifting, grim battlefield atmosphere, hyper-realistic, 8k.",
+   "vurgu_metni": "BALKANLAR'DA SON HESAPLAŞMA",
+   "gorsel_istemi": "Dramatic cinematic depiction of a foggy battlefield strewn with war wagons and banners at dawn, intense historic atmosphere",
    "anlatim": [
     {
-     "metin": "Balkanlar'ı Osmanlı'dan geri alma hayali, 1448'de tek bir meydanda ebediyen nasıl söndü?",
+     "metin": "Balkanlar'daki Osmanlı hakimiyetini tek bir meydan savaşıyla kesinleştiren o kritik fırsat neydi?",
      "kartlar": [
-      "C2",
       "C10",
       "C11"
      ]
@@ -33,17 +32,17 @@
    "yil": 1448,
    "kamera": {
     "merkez": [
-     20.5,
-     43.5
+     20.8,
+     43.8
     ],
-    "genislik_km": 1100
+    "genislik_km": 700
    },
    "kamera_son": {
     "merkez": [
      21.1,
      42.6
     ],
-    "genislik_km": 600
+    "genislik_km": 400
    },
    "devletler": [
     {
@@ -57,35 +56,57 @@
      "yayilma_merkezi": "Buda"
     }
    ],
+   "sehirler": [
+    {
+     "ad": "Semendire",
+     "konum": [
+      20.93,
+      44.66
+     ]
+    },
+    {
+     "ad": "Kosova Ovası",
+     "vurgu": true,
+     "konum": [
+      21.15,
+      42.65
+     ]
+    }
+   ],
    "rotalar": [
     {
      "yol": [
-      "Kovin",
-      "Priştine"
+      "Semendire",
+      "Kosova Ovası"
      ],
-     "ikon": "atli",
-     "etiket": "Hunyadi Ordusu",
+     "ikon": "ordu",
+     "etiket": "Hunyadi'nin İlerleyişi",
      "tur": "ok"
     }
    ],
-   "buyuk_yazi": {
-    "yazi": "1448 SEFERİ",
-    "ust": "TUNA GEÇİLİYOR",
+   "bilgi_karti": {
+    "ust": "EYLÜL 1448",
+    "baslik": "TUNA'YI GEÇİŞ",
+    "alt": "Hunyadi ordusuyla ilerliyor",
+    "deger": "1448",
+    "ikon": "ordu",
     "cumle": 0
    },
    "anlatim": [
     {
-     "metin": "Macar naibi János Hunyadi, Varna rövanşı için Eylül 1448'de Tuna'yı aşarak ilerledi.",
+     "metin": "1444 Varna yenilgisinin intikamını almak isteyen Macar naibi János Hunyadi, 1448 Eylülünde Tuna'yı geçti.",
      "kartlar": [
+      "C12",
       "C13",
       "C21"
      ]
     },
     {
-     "metin": "Yanında Eflak destekçileri ve paralı askerlerle 24.000 kişilik bir ordu vardı.",
+     "metin": "Hunyadi, tahminen 24.000 kişilik ordusuna Eflak kuvvetlerini de katarak Kosova Ovası'na ulaştı.",
      "kartlar": [
       "C15",
-      "C20"
+      "C20",
+      "C23"
      ]
     }
    ]
@@ -94,73 +115,14 @@
    "tur": "gorsel",
    "karakter": "Hunyadi",
    "hareket": true,
-   "hareket_istemi": "Hunyadi sits atop his armored warhorse, raising a steel gauntlet while his banners flutter against a cold autumn sky.",
-   "gorsel_istemi": "Medium shot of János Hunyadi on an armored warhorse, cold autumn morning, holding command baton, steel plate armor glinting, war wagons in distant background.",
+   "hareket_istemi": "Hunyadi looks over battle maps beside armored war wagons under a gloomy sky",
    "etiket": "János Hunyadi, 1448",
+   "gorsel_istemi": "Medium shot of János Hunyadi conferring with generals beside fortified war wagons mounted with small cannons, authentic medieval armors",
    "anlatim": [
     {
-     "metin": "Hunyadi, Osmanlı ordusunu karşılamak için 40.000'den fazla askere ihtiyacı olduğunu hesaplamıştı.",
+     "metin": "Haçlıların asıl gücü, üzerlerinde toplar bulunan yüzlerce korugan savaş arabasıydı.",
      "kartlar": [
-      "C24"
-     ]
-    }
-   ]
-  },
-  {
-   "tur": "harita",
-   "harita_turu": "konum",
-   "yil": 1448,
-   "kamera": {
-    "merkez": [
-     21.15,
-     42.65
-    ],
-    "genislik_km": 400
-   },
-   "devletler": [
-    {
-     "ad": "Osmanlı",
-     "rakip": false
-    }
-   ],
-   "sehirler": [
-    {
-     "ad": "Kosova Ovası",
-     "vurgu": true,
-     "konum": [
-      21.12,
-      42.63
-     ]
-    }
-   ],
-   "isaretler": [
-    {
-     "ikon": "savas",
-     "yer": "Kosova Ovası",
-     "etiket": "Kosova Ovası, 1448"
-    }
-   ],
-   "madalyonlar": [
-    {
-     "yer": "Kosova Ovası",
-     "gorsel_istemi": "Historical depiction of Sultan Murad II conferring with Ottoman pashas in a military tent.",
-     "etiket": "II. Murad Karargâhı"
-    }
-   ],
-   "anlatim": [
-    {
-     "metin": "İki ordu, 1389'daki Birinci Kosova Muharebesi'nin gerçekleştiği aynı ovada yeniden karşılaştı.",
-     "kartlar": [
-      "C2",
-      "C22",
-      "C23"
-     ]
-    },
-    {
-     "metin": "Sultan II. Murad komutasındaki Osmanlı kuvvetleri ise tahminen 40.000 askeri aşıyordu.",
-     "kartlar": [
-      "C16",
-      "C23"
+      "C17"
      ]
     }
    ]
@@ -172,51 +134,46 @@
    "yil": 1448,
    "kamera": {
     "merkez": [
-     21.12,
-     42.63
+     21.15,
+     42.65
     ],
-    "genislik_km": 300
+    "genislik_km": 350
    },
    "devletler": [
     {
      "ad": "Osmanlı",
-     "rakip": false
+     "rakip": false,
+     "yayilma_merkezi": "Edirne"
     },
     {
      "ad": "Macaristan",
-     "rakip": true
+     "rakip": true,
+     "yayilma_merkezi": "Buda"
     }
    ],
    "savas": {
-    "yer": "Kosova Ovası",
+    "yer": "Kosova",
     "taraflar": [
      "Osmanlı",
      "Macaristan"
     ],
     "kazanan": "Osmanlı",
-    "etiket": "17-20 Ekim 1448"
+    "etiket": "II. Kosova 1448"
    },
-   "bilgi_karti": {
-    "ust": "II. KOSOVA",
-    "baslik": "MEYDAN SAVAŞI",
-    "alt": "Top arabaları ve süvari hücumu",
-    "deger": "1448",
-    "ikon": "savas",
-    "cumle": 0
-   },
+   "madalyonlar": [
+    {
+     "yer": "Kosova",
+     "gorsel_istemi": "Clash of Ottoman janissaries and European knights in heavy armor on the battlefield",
+     "etiket": "17-20 Ekim 1448"
+    }
+   ],
    "anlatim": [
     {
-     "metin": "17 Ekim'de başlayan savaşta Macarlar, toplarla donatılmış savaş arabalarına güveniyordu.",
+     "metin": "En az 40.000 kişilik Osmanlı ordusu, 17 Ekim 1448'de ovada düşmanı karşıladı.",
      "kartlar": [
       "C2",
-      "C17"
-     ]
-    },
-    {
-     "metin": "Ancak Osmanlı savunmasını yaramayan Haçlı hatları, üç günlük şiddetli çatışmayla çöktü.",
-     "kartlar": [
-      "C2",
-      "C10"
+      "C16",
+      "C23"
      ]
     }
    ]
@@ -225,12 +182,12 @@
    "tur": "gorsel",
    "karakter": "Murad II",
    "hareket": true,
-   "hareket_istemi": "Murad II watches the distant smoke of the battlefield with calm authority as his guard lowers victorious banners.",
-   "gorsel_istemi": "Cinematic wide shot of Sultan Murad II on horseback overlooking the captured battleground at twilight, dust settling, victorious Ottoman ranks in background.",
-   "etiket": "Sultan II. Murad Zaferi",
+   "hareket_istemi": "Sultan Murad II calmly oversees his victorious troops from horseback, flags waving",
+   "etiket": "Sultan II. Murad",
+   "gorsel_istemi": "Sultan Murad II on horseback in ornate ceremonial armor watching the battlefield as Ottoman banners flutter, cinematic lighting",
    "anlatim": [
     {
-     "metin": "Savaş Osmanlı ordusunun kesin zaferiyle sonuçlandı.",
+     "metin": "Hunyadi çekilmek zorunda kaldı ve Haçlı ittifakı kesin bir hezimete uğradı.",
      "kartlar": [
       "C10",
       "C25"
@@ -240,14 +197,14 @@
   },
   {
    "tur": "harita",
-   "harita_turu": "kusatma",
+   "harita_turu": "konum",
    "yil": 1453,
    "kamera": {
     "merkez": [
      28.97,
-     41.01
+     41.0
     ],
-    "genislik_km": 700
+    "genislik_km": 500
    },
    "devletler": [
     {
@@ -261,25 +218,62 @@
      "yayilma_merkezi": "İstanbul"
     }
    ],
-   "kusatma": {
-    "yer": "İstanbul",
-    "kusatan": "Osmanlı",
-    "sonuc": "dustu",
-    "etiket": "Konstantinopolis 1453"
-   },
+   "sehirler": [
+    {
+     "ad": "İstanbul",
+     "vurgu": true,
+     "konum": [
+      28.97,
+      41.0
+     ]
+    }
+   ],
+   "isaretler": [
+    {
+     "ikon": "tac",
+     "yer": "İstanbul",
+     "etiket": "1453 Hedefi"
+    }
+   ],
    "anlatim": [
     {
-     "metin": "Bu zaferle Haçlı tehdidi bitince, II. Mehmed 1453'te Konstantinopolis'i kuşatmakta serbest kaldı.",
+     "metin": "Balkan tehdidinin kırılması, tahta geçecek olan II. Mehmed'e 1453'te İstanbul'u kuşatma fırsatı sundu.",
      "kartlar": [
-      "C18"
+      "C18",
+      "C27"
      ]
-    },
+    }
+   ]
+  },
+  {
+   "tur": "harita",
+   "harita_turu": "buyume",
+   "yil": 1448,
+   "kamera": {
+    "merkez": [
+     23.0,
+     42.5
+    ],
+    "genislik_km": 1100
+   },
+   "buyume": {
+    "devlet": "Osmanlı",
+    "yillar": [
+     1448,
+     1453
+    ]
+   },
+   "devletler": [
     {
-     "metin": "Balkanlar'ı geri alma umudunu söndüren asıl etken sence Hunyadi'nin aceleciliği miydi, yoksa Osmanlı gücü mü?",
-     "kartlar": [
-      "C11",
-      "C24"
-     ]
+     "ad": "Osmanlı",
+     "rakip": false,
+     "yayilma_merkezi": "Edirne"
+    }
+   ],
+   "anlatim": [
+    {
+     "metin": "Balkanlar'ı kesinleştiren bu dönüm noktasında sence en büyük etken neydi; Hunyadi'nin aceleciliği mi, yoksa Osmanlı savaş taktiği mi?",
+     "kartlar": []
     }
    ]
   }

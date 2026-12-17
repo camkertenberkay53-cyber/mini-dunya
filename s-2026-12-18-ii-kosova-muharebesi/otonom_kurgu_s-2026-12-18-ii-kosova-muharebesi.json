@@ -4,10 +4,10 @@
  "kimlik": "s-2026-12-18-ii-kosova-muharebesi",
  "motor": "anlatim",
  "notlar": [
-  "haritalar: ['rota', 'konum', 'savas', 'kusatma']",
-  "sahne 6 görsel: resim sınırı (3) doldu",
-  "sahne 6: dönem görseli yok → harita sahnesiyle sürdü",
-  "anlatım temposu 13.3 → 14.4 kr/sn (%8 hızlandırıldı)"
+  "haritalar: ['rota', 'savas', 'konum', 'buyume']",
+  "sahne 5 görsel: resim sınırı (3) doldu",
+  "sahne 5: dönem görseli yok → harita sahnesiyle sürdü",
+  "anlatım temposu 13.6 → 14.7 kr/sn (%8 hızlandırıldı)"
  ],
  "tarz": "karma",
  "cesitlilik": {
@@ -17,45 +17,124 @@
  },
  "dil": "tr",
  "kanca_benzerligi": {
-  "oran": 0.41,
-  "en_benzer": "1437 yılında sadece tek bir seferden 70.000 esirle dönen akıncılar, nasıl bir günde silindi?"
+  "oran": 0.42,
+  "en_benzer": "751 yılında dünyanın iki devi, Orta Asya'nın hâkimiyeti için karşı karşıya geldi."
  },
  "dogrulama": [
-  "çıkarıldı: 'Fakat müttefiklerini beklemeden hızla ilerlemeyi seçerek en ' (Hunyadi'nin müttefiklerini beklemeden ilerleyerek 'en büyük )",
-  "düzeltildi: 'Hunyadi savaş meydanından kaçarken Osmanlı ordusu ' → 'Savaş Osmanlı ordusunun kesin zaferiyle sonuçlandı' (Hunyadi'nin savaş meydanından kaçtığı bilgisi kartlarda yer )"
+  "düzeltildi: 'Sultan II. Murad komutasındaki 40.000 kişilik Osma' → 'En az 40.000 kişilik Osmanlı ordusu, 17 Ekim 1448'' (Sultan II. Murad'ın adı ve ordunun 40.000 kişi olduğu kesin )",
+  "çıkarıldı: 'Üç gün süren çetin muharebede Osmanlı merkezini yaramayan Ha' (Muharebe kartlara göre 17-20 Ekim tarihleri arasında gerçekl)",
+  "çıkarıldı: 'Böylece Balkanlar'daki Osmanlı hakimiyeti tartışmasız hale g' (Balkanlar'daki hakimiyetin tartışmasız hale geldiği ve 'Haçl)"
  ],
- "tamamlanan_konumlar": 3,
+ "tamamlanan_konumlar": 2,
  "atilan_ogeler": [],
- "kelime": 122,
+ "kelime": 102,
  "diyalog_cumle": 0,
  "ses_modeli": "gemini-3.8-flash-tts",
  "ses_motoru": [
   "gemini"
  ],
+ "anlamsal_plan": [
+  {
+   "sahne": 1,
+   "tur": "kanca",
+   "anlam": "olay",
+   "fiil_uyumu": null,
+   "kamera_niyeti": "yaklas",
+   "kamera": "yok"
+  },
+  {
+   "sahne": 2,
+   "tur": "harita",
+   "anlam": "hareket",
+   "fiil_uyumu": true,
+   "kamera_niyeti": "takip",
+   "kamera": "yaklas"
+  },
+  {
+   "sahne": 3,
+   "tur": "gorsel",
+   "anlam": "olay",
+   "fiil_uyumu": null,
+   "kamera_niyeti": "yaklas",
+   "kamera": "yok"
+  },
+  {
+   "sahne": 4,
+   "tur": "harita",
+   "anlam": "olay",
+   "fiil_uyumu": null,
+   "kamera_niyeti": "yaklas",
+   "kamera": "sabit"
+  },
+  {
+   "sahne": 5,
+   "tur": "gorsel",
+   "anlam": "tanim",
+   "fiil_uyumu": null,
+   "kamera_niyeti": "serbest",
+   "kamera": "yok"
+  },
+  {
+   "sahne": 6,
+   "tur": "harita",
+   "anlam": "olay",
+   "fiil_uyumu": null,
+   "kamera_niyeti": "yaklas",
+   "kamera": "sabit"
+  },
+  {
+   "sahne": 7,
+   "tur": "harita",
+   "anlam": "olay",
+   "fiil_uyumu": null,
+   "kamera_niyeti": "yaklas",
+   "kamera": "sabit"
+  }
+ ],
+ "gorsel_birlesim": {
+  "palet": "gece",
+  "yazi": "garamond",
+  "gecis": "capraz",
+  "kamera": "sabit",
+  "doku": "gren",
+  "yon": 0,
+  "cerceve": "masa",
+  "dekor_tohum": 853746,
+  "gecis_sn": 0.35,
+  "dekor": "masa_9x16_17e4967489.jpg"
+ },
+ "tema": "gece",
  "resim": {
   "planli": 3,
   "uretilen": 2
  },
  "duzen": {
-  "gorsel": 0.19,
-  "harita": 0.81,
+  "gorsel": 0.22,
+  "harita": 0.78,
   "infografik": 0.0
  },
  "ses_temposu": {
-  "once": 13.34,
-  "sonra": 14.38,
+  "once": 13.62,
+  "sonra": 14.69,
   "hedef": 15.0
  },
  "_tempo_orani": 1.08,
- "sure_sn": 69.14,
+ "sure_sn": 54.33,
  "klip": {
   "adet": 2,
   "ekran_sn": 17.4,
-  "oran": 0.22
+  "oran": 0.23
  },
  "gorsel_atif": [],
  "foto_sayisi": 0,
  "yakin_sayisi": 0,
+ "olcek_hesap": [],
+ "fizik_model": [],
+ "arsiv_sayisi": 0,
+ "gorsel_tekrar": {
+  "kare": 36,
+  "tekrar_orani": 0.139
+ },
  "sinir_kaynaklari": [
   {
    "devlet": "Osmanlı",
@@ -65,11 +144,6 @@
   {
    "devlet": "Macaristan",
    "kaynak": "Imperial Hungary",
-   "sinir_yili": 1492
-  },
-  {
-   "devlet": "Osmanlı",
-   "kaynak": "Ottoman Empire",
    "sinir_yili": 1492
   },
   {
@@ -101,18 +175,140 @@
    "devlet": "Bizans",
    "kaynak": "Byzantine Empire",
    "sinir_yili": 1400
+  },
+  {
+   "devlet": "Osmanlı",
+   "kaynak": "Ottoman Empire",
+   "sinir_yili": 1492
+  },
+  {
+   "buyume": "Osmanlı",
+   "sinir_yillari": [
+    1492,
+    1492
+   ]
   }
  ],
+ "gorsel_imza": [
+  "kanca",
+  "harita:bilgi_karti",
+  "gorsel",
+  "harita:savas",
+  "harita:savas",
+  "harita:isaretler",
+  "harita:buyume"
+ ],
+ "gorsel_kimlik": {
+  "sahne": [
+   "kanca",
+   "harita:bilgi_karti",
+   "gorsel",
+   "harita:savas",
+   "harita:savas",
+   "harita:isaretler",
+   "harita:buyume"
+  ],
+  "animasyon": [
+   "bilgi_karti",
+   "buyume",
+   "gorsel",
+   "harita",
+   "isaretler",
+   "kanca",
+   "rotalar",
+   "savas"
+  ],
+  "kamera": [
+   "yok",
+   "yaklas",
+   "yok",
+   "sabit",
+   "sabit",
+   "sabit",
+   "sabit"
+  ],
+  "varlik": [
+   "ikon:ordu",
+   "ikon:tac"
+  ],
+  "zemin": [
+   "gorunum:gece",
+   "aile:gorsel",
+   "aile:harita",
+   "aile:kanca",
+   "palet:gece",
+   "yazi:garamond",
+   "gecis:capraz",
+   "kameradili:sabit",
+   "doku:gren",
+   "cerceve:masa",
+   "dekor:masa_9x16_17e4967489.jpg"
+  ]
+ },
+ "kare_izi": [
+  "1a5533a6c2c7bec9|75442f49528a9336363d3b72|6f455456444e3f3e3b3b213b3322312f",
+  "1a5db3a2c2d7aec9|6d493243578a8a3c3b373a78|6b434e55454c4e3b3d3f233a3123302e",
+  "1a57b9b2c2979e89|77463d404887983b3e364660|6a444c55464558393e3d273631252f2c",
+  "1a55b9b2a6a7be89|7044453d448d9c34313e4a64|6b44525048464f3e40382b3432242f2d",
+  "65a908086b2a0c89|a54b454b376765324e4b485f|526662287339493b343e2f2138223631",
+  "1a47c3868e97be89|b12a2c303774b6393548396e|864c3c4c504b2648442521443725372f",
+  "1a13c3928eb7be89|b23229333a6ac138343d3375|81433e4f4d4c2c484c2728413424352d",
+  "1a53c3928e97bc89|b3312c2f3970b23d3943366e|81473c4c4d4f2b454c2629423323362d",
+  "3a53c3928e95bc89|b1322a373871b03440423b68|7e46404d4d4f2b444b242e423323352c",
+  "3a13c3838e97be89|b6302932396fb2403e383b68|80463d4b4c4c2d464a2430433323342e",
+  "3253d3a38eb7bec9|b436272f3975ab433b3f3869|804a3e4a4e4e2a44482332453322342f",
+  "3253d3a3aab7bac9|9f3c2d303b73b6353d3c3776|7945414d495730424b292e3f3121352c",
+  "3243f3b3aeb7bcc9|a7332b2f3979b73541442f6f|784439464864454049262f3e3020332a",
+  "3253f3b3aeb7bec9|a137292d446eb73c34453772|79453a4749603c414927313e3021332b",
+  "1262b296346a3ec9|78483d51556b93403c31396f|5c594d3e5a40463936465b30291c2a25",
+  "5235aaaaccbcaec9|774e514a5d6c7a3e3d3a3d62|665a4a46394748412f485544261b2723",
+  "1237a8aac6d2bc49|703f445458678c3a40413b6f|695e4c4b4144523e3350333a261d2d23",
+  "1237a8aaa6baae49|783f3d4757729932413d3f6a|6f68544e3f465f392825303c29253128",
+  "339bc7d79d8fbd49|ae3938333c68c73539383162|ba39413f393f1958370f235e36283b3b",
+  "3233a3ce969bbc49|81362f363a74bc404a413c69|7946514a54582b4242102f4136243630",
+  "3233b3a6969fbe49|964038363e60a7434845316c|804a5f4444453544440d23423a273a34",
+  "3239b3a6969fbe49|923d343b3866ac40444a346b|8044624643453244440d24423c283a35",
+  "3a3307ae969fbe49|8637302e307fb53b364e4277|704651584c30284b4c0f2f473b283b35",
+  "3a33abae969fbc49|87422e2e3972a33b3a52417b|7a424b4c474132494b0f24463c293e36",
+  "3a3383ae969fbc49|8a39352e3a759d3c404b3e7e|7b3f534d463e2c4c490f23483d293d37",
+  "3237b38b9697be49|933c34404780cb353a382a51|8d404e5645311e43481b1e4b40293c3a",
+  "3a33b34bb297be09|93352e3f476bcf3b383b296a|824256533e362947491e26493b263735",
+  "3a33938ba28fae09|8e313040417acc402f3c2f67|7f3f5d5141303146472624453a253634",
+  "3a3b138baa8fae09|94352c3c4d77ca3b34323264|7f3b5d54452d3446452625433b253634",
+  "323b93abaa8fae09|96342c3a4777c73e39333463|813b6050442d3646462624423b253633",
+  "322b279e9537ae09|7d4137323c5daa393e4d3e8a|84393c5544212157452f374140273b3b",
+  "3233279e95b7be19|7842362e4553b5384144408f|863c3c5043231f54433337433f273d3b",
+  "3233279a95b7be19|7f383b32415aa5463d454783|883a3d5144201f514434354441273b3c",
+  "3a37279a95b7be19|803f34354a59aa3f3c423a8a|863a3c57461b1a504538324441283f3b",
+  "3233279a95a5ae19|8341343740629e413d423f87|873d3e5143191750473a384442283c3c",
+  "3233079699a5ae19|883e393837669a4237464682|893f3e514018125049393a4342283d3d"
+ ],
+ "ozgunluk": {
+  "puan": 68,
+  "karsilastirilan": 10,
+  "en_benzer": [
+   {
+    "video": "s-2026-12-16-pelekanon-muharebesi",
+    "sahne": 0.263,
+    "animasyon": 0.889,
+    "kamera": 0.875,
+    "varlik": 0.2,
+    "zemin": 0.25,
+    "kare": 0.0,
+    "toplam": 0.318
+   }
+  ]
+ },
  "kalite_hatalari": [],
  "gecti": true,
  "mp4": {
   "yol": "/tmp/otonom_cikti/video/s-2026-12-18-ii-kosova-muharebesi.mp4",
-  "boyut": 53310969
+  "boyut": 64670069
  },
  "bolumler": null,
- "sure_toplam_sn": 450.9,
+ "sure_toplam_sn": 555.4,
  "maliyet": {
-  "usd": 0.4248,
-  "tl": 21.24
+  "usd": 0.4353,
+  "tl": 21.77
  }
 }
