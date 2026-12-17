@@ -1713,6 +1713,109 @@
   "video": "s-2026-12-18-ii-kosova-muharebesi.mp4",
   "video_id": "_QbNMXXS9kI"
  },
+ "s-2026-12-18-p1-kibris-in-fethi": {
+  "cesitlilik": {
+   "aci": "hata",
+   "kanca": "sayi",
+   "kapanis": "sen"
+  },
+  "durum": "yuklendi",
+  "gercek_konu": "Kıbrıs'ın fethi",
+  "gizlilik": "private",
+  "gorsel_birlesim": null,
+  "gorsel_imza": [
+   "harita:isaretler",
+   "arsiv",
+   "harita:rotalar",
+   "harita:kusatma",
+   "karsilastirma",
+   "harita:kusatma"
+  ],
+  "gorsel_kimlik": {
+   "animasyon": [
+    "arsiv",
+    "harita",
+    "isaretler",
+    "karsilastirma",
+    "kusatma",
+    "rotalar"
+   ],
+   "kamera": [
+    "yaklas",
+    "yok",
+    "sabit",
+    "sabit",
+    "yok",
+    "sabit"
+   ],
+   "sahne": [
+    "harita:isaretler",
+    "arsiv",
+    "harita:rotalar",
+    "harita:kusatma",
+    "karsilastirma",
+    "harita:kusatma"
+   ],
+   "varlik": [
+    "eser:sultan selim ii portrait miniature nakkaş osman",
+    "ikon:asker",
+    "ikon:bugday",
+    "ikon:kale",
+    "ikon:ordu"
+   ],
+   "zemin": [
+    "gorunum:murekkep",
+    "aile:arsiv",
+    "aile:harita",
+    "aile:karsilastirma"
+   ]
+  },
+  "guncelleme": "2026-12-17T09:58:05+00:00",
+  "gundem": null,
+  "kanca": "16. yüzyılda 160.000 nüfusa ve verimli topraklara sahip zengin Kıbrıs, Venedik idaresindeydi.",
+  "kare_izi": [
+   "d8fcfa57737b6731|4b212542519bdd4138603d43|316c834223827a99010a1e5f151b1211",
+   "938a3cb171eaf07a|4c565a4f486ea5524843353d|6a61553f625e66372132371518223a25",
+   "310f7935666ab252|732d505c3462a64045544453|572a27253d55651030525a67231e4a50",
+   "240cf93465ca3272|683e59553e65ac4a3b463455|3d2724263c5a642516446a62263e4b51",
+   "4ac5f8b4650deaf7|5e59565e4d608c4632433562|372411223b565c3a143d646c30553f59",
+   "aae569690bd45b28|8d3d17555740fc572e4e3427|2c2b2b2e34b1c234312a29312f2e2d2a",
+   "aae569690bd45b28|8d3c16565c3dfc5333493628|2b2a2a2d32b6cb33302928302e2d2c2a",
+   "aae569690bd45b28|8d3c16555c3dfc5333493628|2b2a2a2d32b6cb33302928302e2d2c2a",
+   "aae569690bd45b28|8d3c16565c3dfc5333493628|2b2a2a2d32b6cb33302928302e2d2c2a",
+   "7833d6352508e3f8|43404162756f98644e4a3126|3c3a403b3a6164452d1e3e2637585030",
+   "1eb69c32340cc8ea|403751647272a65d4a3b342a|392d364141716d4f2e1e342f3a51402e",
+   "0eb39c32340cc8ec|3c404e5979779a654c3f3720|3c2d3541446f744f2e1b2f30384f3f2f",
+   "0eb3cc32b40dc8e4|343953646c82946d453d332f|3e2e353e3e70784f2f1b2f31364f4130",
+   "6c5574543dc8e4b2|6c383f4b5173b95f3c40323d|2827282629a0943f2d39491e23404d3e",
+   "ec70a8383d0cf4da|474446596c5c7b665a46463d|32393933397a8f4e4138423815283629",
+   "ec72b130122cf4db|514342626b5f6c695e4f3a37|31393a363b639d4c3f39413f1422392e",
+   "165eb4909ae4d259|68473e605742a8584b583d31|282224284159a84246393d302230524b",
+   "625291a0a12cb654|3a291f324f86ff4c2d2c2626|090a0909e6a9570591b26d090506061b",
+   "625291a0a82cb654|332122205796ff4c2327241d|08080807c39c4a047b96935f04050517",
+   "625291a0a82cb654|332122205796ff4c2327241d|08080807c39c4a047b96935f04050517",
+   "625291a0a82cb654|332122205796ff4c2327241d|08080807c39c4a047b96935f04050517",
+   "625291a0a82cb654|332122205796ff4c2327241d|08080807c39c4a047b96935f04050517",
+   "d023f4d469d4e8b4|6b363933558bb64e43443b44|262a29294488803f2b42471a26494d3d",
+   "da35686919e2e8b5|553d434c527ba04d474f3c47|27292b2f2da0aa312c2b342026484a3e",
+   "e8756831092ae8b4|46464863557285615245403a|2e373633368c9b483f313934192e322c",
+   "e07572310d2aecb4|503e445c5d65905d4d484d37|303b3a343671945042313c361930352c",
+   "f875e8390d2aecb5|4a3f5a686754746950444b35|2f3a39343870964e42313d371931352d"
+  ],
+  "kimlik": "s-2026-12-18-p1-kibris-in-fethi",
+  "maliyet": {
+   "tl": 2.37,
+   "usd": 0.0473
+  },
+  "ozgunluk_puani": 78,
+  "publishAt": "2026-12-18T15:00:00Z",
+  "sure_sn": 40.59,
+  "tarz": "harita",
+  "tema": "murekkep",
+  "url": "https://youtu.be/78s24bmUrno",
+  "video": "s-2026-12-18-p1-kibris-in-fethi.mp4",
+  "video_id": "78s24bmUrno"
+ },
  "s-2026-12-18-rodos-kusatmasi-1522": {
   "cesitlilik": {
    "aci": "ekonomi",
