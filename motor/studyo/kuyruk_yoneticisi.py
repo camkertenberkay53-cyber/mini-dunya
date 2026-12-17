@@ -474,6 +474,39 @@ def gemini_bekle(durumlar: list[dict], simdi: datetime | None = None) -> str | N
     return None
 
 
+# Faz-135: kullanıcı bütçesi — iki kanal toplam haftalık 500-700 TL. Varsayılan 650 TL (HAFTALIK_LIMIT_TL ile
+# değişir). Harcama, durum kayıtlarındaki gerçek maliyet + başarısız denemelerin parası (bosa_tl); hafta pazartesi
+# 00:00 (TR) başlar. Kalan bütçe uzun video için yetmezse yalnız Shorts üretilir; bitince üretim durur.
+VARSAYILAN_HAFTALIK_TL = 650.0
+UZUN_AYRILAN_TL = 120.0   # uzun video başlamadan en az bu kadar bütçe kalmalı
+
+
+def haftalik_limit() -> float:
+    try:
+        return float(os.environ.get("HAFTALIK_LIMIT_TL") or VARSAYILAN_HAFTALIK_TL)
+    except ValueError:
+        return VARSAYILAN_HAFTALIK_TL
+
+
+def haftalik_harcama(durumlar: list[dict], simdi: datetime | None = None) -> float:
+    simdi = (simdi or datetime.now(timezone.utc)).astimezone(TR)
+    bas = (simdi - timedelta(days=simdi.weekday())).replace(hour=0, minute=0, second=0, microsecond=0)
+    top = 0.0
+    for durum in durumlar:
+        for v in (durum or {}).values():
+            if not isinstance(v, dict):
+                continue
+            try:
+                t = datetime.fromisoformat(str(v.get("guncelleme")))
+            except ValueError:
+                continue
+            if t.tzinfo is None:
+                t = t.replace(tzinfo=timezone.utc)
+            if t >= bas:
+                top += float((v.get("maliyet") or {}).get("tl") or 0) + float(v.get("bosa_tl") or 0)
+    return round(top, 2)
+
+
 def siradaki_coklu(kayit: dict, simdi: datetime | None = None) -> dict | None:
     """Faz-89: kanallar.yaml'daki her açık kanalın sıradaki görevi; yayın saati en erken olan seçilir. Görev kanal,
     tarz, dil ve durum dosyası bilgisini taşır."""
@@ -495,6 +528,12 @@ def siradaki_coklu(kayit: dict, simdi: datetime | None = None) -> dict | None:
         if g:
             adaylar.append(dict(g, kanal=kod, tarz=g.get("tarz") or k.get("tarz", "karma"), dil=k.get("dil", "tr"),
                                 durum_dosyasi=str(dp)))
+    kalan = haftalik_limit() - haftalik_harcama(tum, simdi)   # Faz-135: haftalık bütçe kapısı
+    if kalan <= 0:
+        print(f"[kuyruk] haftalık bütçe doldu ({haftalik_limit():.0f} TL) — üretim pazartesiye kadar durur", file=sys.stderr, flush=True)
+        return None
+    if kalan < UZUN_AYRILAN_TL:
+        adaylar = [g for g in adaylar if g.get("mod") != "uzun"]
     adaylar.sort(key=lambda g: (datetime.fromisoformat(g["yayin_tarihi_saati"]), g["kanal"]))
     return adaylar[0] if adaylar else None
 

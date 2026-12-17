@@ -121,6 +121,57 @@ def kadraj_tekrari(sahneler: list[dict]) -> list[str]:
     return h
 
 
+# Faz-135: GÖRSEL HAFIZA — her videonun görsel imzası (sahne jetonları dizisi) durum kaydına yazılır; yeni senaryo
+# son videoların imzalarıyla karşılaştırılır. Yalnız renk/yakınlık değişimi yeni sahne sayılmaz: jeton = sahne türü +
+# baskın anlatım öğesi (ör. 'harita:savas', 'dunya:ordular', 'zaman', 'kart').
+# ayırt edici öğeler önce; her sahnede bulunan genel öğeler (ülkeler, işaretler) en sonda
+OGE_SIRASI = ("savas", "kusatma", "buyume", "ticaret", "alan_goster", "ordular", "isgal", "belge", "foto", "yakin",
+              "damga", "toplar", "bilgi_karti", "buyuk_yazi", "sayac", "rotalar", "isaretler", "ulkeler")
+HAFIZA_SON = 10
+HAFIZA_BENZERLIK_ESIGI = 0.70
+
+
+def sahne_jetonu(s: dict) -> str:
+    oge = next((k for k in OGE_SIRASI if s.get(k)), None)
+    return f"{s.get('tur')}:{oge}" if oge else str(s.get("tur"))
+
+
+def gorsel_imza(sen: dict) -> list[str]:
+    return [sahne_jetonu(s) for s in sen.get("sahneler") or []]
+
+
+def _ikili(imza: list[str]) -> set:
+    return {(a, b) for a, b in zip(imza, imza[1:])} | {(x,) for x in imza}
+
+
+def imza_benzerligi(a: list[str], b: list[str]) -> float:
+    x, y = _ikili(a), _ikili(b)
+    return len(x & y) / max(1, len(x | y))
+
+
+def hafiza_denetle(sen: dict, durum_yolu: Path | None = None) -> list[str]:
+    """Son HAFIZA_SON videonun imzasına fazla benzeyen sahne dizilimi → onarım."""
+    yol = Path(durum_yolu or os.environ.get("YAYIN_DURUM") or "yayin/durum.json")
+    try:
+        durum = json.loads(yol.read_text()) if yol.exists() else {}
+    except (OSError, ValueError):
+        return []
+    yeni = gorsel_imza(sen)
+    if len(yeni) < 4:
+        return []
+    eski = [(k, v["gorsel_imza"]) for k, v in sorted(durum.items(), key=lambda kv: str(kv[1].get("guncelleme")))
+            if isinstance(v, dict) and v.get("gorsel_imza")][-HAFIZA_SON:]
+    en, hangi = 0.0, ""
+    for k, im in eski:
+        o = imza_benzerligi(yeni, im)
+        if o > en:
+            en, hangi = o, k
+    if en >= HAFIZA_BENZERLIK_ESIGI:
+        return [f"görsel hafıza: sahne dizilimi önceki bir videoya %{en * 100:.0f} benziyor ({hangi[2:12]}) — "
+                "sahne türlerini ve sırasını değiştir; aynı anlatım öğelerini aynı sırayla kullanma"]
+    return []
+
+
 def gorselsiz() -> bool:
     """Faz-96: resim/klip üretilmeyen (yalnız ses maliyetli) biçimler: 'harita' ve 'dunya' (Ya Olsaydı / Dünyanın En)."""
     return tarz() in ("harita", "dunya")
@@ -141,21 +192,51 @@ def dil_yonergesi() -> str:
             "stay exactly as specified.\n")
 
 
-HARITA_YALNIZ = """YALNIZ HARİTA FORMATI (bu kanalın imzası): TÜM sahneler 'harita'. 'kanca', 'gorsel', 'kart', madalyon, resim
-YOK. İlk harita sahnesi "kanca_yazi" (ekranda büyük çıkan 3-6 kelimelik merak cümlesi) ve "kure_acilis": true taşır.
-Her harita sahnesi farklı ve hareketli: sınır büyümesi (buyume), savaş (savas), kuşatma (kusatma), sefer rotası,
-ticaret yolu, devlet karşılaştırması (alan_goster). Kamera geniş açıdan olayın yerine iner; cümleler haritada
-olanı sırayla anlatır."""
+HARITA_YALNIZ = """HARİTA AĞIRLIKLI FORMAT (Faz-135: yalnız harita değil — her video farklı görünmeli). Resim ('kanca', 'gorsel',
+madalyon) YOK; bunun yerine haritanın yanında ücretsiz anlatım sahneleri: 'zaman' (zaman çizelgesi), 'karsilastirma'
+(sayı/güç karşılaştırması), 'kart' (kurum/sistem/ordu yapısı, simgeli maddeler), 'alinti' (birincil kaynaktan söz,
+ferman, kitabe). İlk sahne 'harita': "kanca_yazi" (ekranda büyük çıkan 3-6 kelimelik merak cümlesi) ve
+"kure_acilis": true taşır. Harita sahneleri farklı ve hareketli: sınır büyümesi (buyume), savaş (savas), kuşatma
+(kusatma), sefer rotası, ticaret yolu, devlet karşılaştırması (alan_goster).
+SAHNE KARIŞIMI ZORUNLU: sahnelerin en çok %60'ı (uzunda %50'si) harita; Shorts'ta en az 3, uzunda en az 4 farklı
+sahne türü. Hangi türün nerede kullanılacağını İÇERİK belirler: tarih/sıra → zaman, sayı/güç → karsilastirma,
+kurum/düzen → kart, tarihî söz → alinti, yer/hareket → harita. Her videoda aynı sırayı kullanma."""
+
+HARITA_TURLERI = ("harita", "zaman", "karsilastirma", "kart", "alinti")
+HARITA_ORANI_EN_COK = {"shorts": 0.60, "uzun": 0.50}
+EN_AZ_TUR = {"shorts": 3, "uzun": 4}
+
 
 def harita_kilavuzu() -> str:
     """Faz-89: yalnız harita formatında kılavuzdan resim/kart türleri ÇIKARILIR (Gemini 'kanca'/'gorsel' yazmasın)."""
     parcalar = re.split(r'\n(?=- "\w+":)', SAHNE_KILAVUZU)
-    tut = [p for p in parcalar[1:] if p.startswith('- "harita"')]
+    tut = [p for p in parcalar[1:] if p.startswith(tuple(f'- "{t}"' for t in HARITA_TURLERI))]
     son = parcalar[-1].split("\nSimge adları", 1)
     ek = ("\nSimge adları" + son[1]) if len(son) == 2 else ""
-    return (HARITA_YALNIZ + "\n\n" + GORSEL_CESITLILIK + "\n\nSAHNE TÜRÜ (tek tür): \"tur\": \"harita\". Sahneler birbirinden farklı harita "
+    return (HARITA_YALNIZ + "\n\n" + GORSEL_CESITLILIK + "\n\nSAHNE TÜRLERİ: \"tur\": "
+            + " / ".join(f'"{t}"' for t in HARITA_TURLERI) + ". Harita sahneleri birbirinden farklı harita "
             "hareketleriyle çeşitlenir (buyume / savas / kusatma / rota / ticaret / alan_goster / kamera).\n"
             + "\n".join(tut) + ek)
+
+
+def sahne_karisimi(sahneler: list[dict], bicim: str, izinli: tuple, harita_turleri=("harita",)) -> list[str]:
+    """Faz-135: videoda tek tür hâkim olmasın — harita oranı sınırı + en az N farklı sahne türü."""
+    h = []
+    turler = [s.get("tur") for s in sahneler]
+    yanlis = [i for i, t in enumerate(turler, 1) if t not in izinli]
+    if yanlis:
+        h.append(f"sahne {yanlis[:6]}: tür bu kanalda yok — yalnız {', '.join(izinli)}")
+    n = len(turler)
+    if n >= 5:
+        oran = sum(1 for t in turler if t in harita_turleri) / n
+        sinir = HARITA_ORANI_EN_COK.get(bicim, 0.6)
+        if oran > sinir + 1e-9:
+            h.append(f"harita sahnesi oranı %{oran * 100:.0f} (en çok %{sinir * 100:.0f}) — bazı sahneleri içeriğine "
+                     "göre zaman / karsilastirma / kart / alinti yap")
+        cesit = len(set(turler))
+        if cesit < EN_AZ_TUR.get(bicim, 3):
+            h.append(f"yalnız {cesit} farklı sahne türü (en az {EN_AZ_TUR.get(bicim, 3)})")
+    return h
 
 
 
@@ -433,12 +514,14 @@ def senaryo_denetle(sen: dict, ara: dict, bicim: str, bolum_mu: bool = False, he
     kelime = 0
     onceki, ust_uste = None, 0
     h += kadraj_tekrari(sahneler)   # Faz-134: iki kanal için görsel tekrar denetimi
+    if not bolum_mu:   # Faz-135: görsel hafıza (önceki videolarla karşılaştırma)
+        h += hafiza_denetle({"sahneler": sahneler})
     if tarz() == "dunya":   # Faz-96: dünya biçimi kendi kuralları + ortak kart/sayı denetimleri
         h += dunya_denetle(sahneler, bicim)
-    elif tarz() == "harita":   # Faz-89: yalnız harita formatı
-        yanlis = [i for i, s in enumerate(sahneler, 1) if s.get("tur") != "harita"]
-        if yanlis:
-            h.append(f"yalnız harita formatı: sahne {yanlis[:6]} 'harita' değil — bütün sahneler 'harita' olmalı")
+    elif tarz() == "harita":   # Faz-89 → Faz-135: harita ağırlıklı, ücretsiz sahne türleriyle karışık
+        h += sahne_karisimi(sahneler, bicim, HARITA_TURLERI)   # uzunda her bölüm kendi içinde karışık
+        if not bolum_mu and sahneler[0].get("tur") != "harita":
+            h.append("ilk sahne 'harita' olmalı (kanca_yazi + kure_acilis)")
         if not bolum_mu and not sahneler[0].get("kanca_yazi"):
             h.append("ilk harita sahnesinde 'kanca_yazi' (3-6 kelimelik büyük merak cümlesi) yok")
     elif bicim == "shorts" and not bolum_mu and sahneler[0].get("tur") != "kanca":
@@ -458,7 +541,7 @@ def senaryo_denetle(sen: dict, ara: dict, bicim: str, bolum_mu: bool = False, he
         if tur == "kanca" and i > 1:
             h.append(f"sahne {i}: 'kanca' yalnız ilk sahne olabilir")
         ust_uste = ust_uste + 1 if tur == onceki else 1
-        if ust_uste > 3 and not gorselsiz():   # Faz-95: yalnız harita formatında bütün sahneler zaten harita
+        if ust_uste > 3 and tarz() != "dunya":   # Faz-135: harita formatı da artık karışık (dünya formatı ayrı denetlenir)
             h.append(f"sahne {i}: aynı tür ({tur}) üst üste 3'ten fazla")
         onceki = tur
         an = s.get("anlatim")
@@ -765,7 +848,7 @@ def harita_yalniz_duzelt(sen: dict) -> list[str]:
     sahneler = sen["sahneler"]
     haritalar = [i for i, s in enumerate(sahneler) if s.get("tur") == "harita"]
     for i, s in enumerate(sahneler):
-        if s.get("tur") == "harita":
+        if s.get("tur") in HARITA_TURLERI:   # Faz-135: ücretsiz türler (zaman/karşılaştırma/kart/alıntı) kalır
             continue
         kaynak = max((j for j in haritalar if j < i), default=None)
         if kaynak is None:
@@ -1649,6 +1732,7 @@ def uret(konu: str, bicim: str, kimlik: str, is_kok: Path, cikti: Path, g=None, 
             bas.setdefault(c["sahne"], c["bas"])
         bolumler = [{"baslik": bl["ad"], "bas_sn": round(bas.get(bl["ilk_sahne"], 0.0) if i else 0.0, 1)}
                     for i, bl in enumerate(sen["bolumler"])]
+    rapor["gorsel_imza"] = gorsel_imza(sen)   # Faz-135: görsel hafızaya yazılır (yayin_isi → durum)
     rapor["kalite_hatalari"] = kalite_kapisi(rapor, sen)
     gecti = (mp4.exists() and mp4.stat().st_size > 100_000 and lo * 0.6 <= toplam <= hi * 1.4
              and not rapor["kalite_hatalari"])
