@@ -47,3 +47,26 @@ def test_denetim_yoksa_atlanir(monkeypatch):
 def test_iki_bolumlu_konu_tekrar_secilmez():
     from motor.studyo import kuyruk_yoneticisi as kq
     assert kq._cekirdek("p1-akincilar") == "akincilar" == kq._cekirdek("p2-akincilar") == kq._cekirdek("akincilar")
+
+
+def test_uslup_talimati_okunacak_metne_konmaz(monkeypatch):
+    import base64
+    import json
+    from motor.uretim import seslendirme as sl
+    gonderilen = []
+
+    def http(url, govde, bas, zaman_asimi=0):
+        gonderilen.append(govde)
+        raise RuntimeError("geç")
+    monkeypatch.setenv("GEMINI_API_KEY", "x")
+    monkeypatch.setenv("GEMINI_TTS_MODELLERI", "gemini-2.5-flash-preview-tts")
+    monkeypatch.setattr(sl, "_http", http)
+    try:
+        sl._gemini_istek("Malazgirt 1071.", "Charon", "Belgesel anlatıcısı gibi oku.", __import__("pathlib").Path("/tmp/x.wav"))
+    except Exception:
+        pass
+    assert len(gonderilen) == 2
+    for g in gonderilen:
+        assert g["contents"][0]["parts"][0]["text"] == "Malazgirt 1071."
+    assert "Belgesel" in json.dumps(gonderilen[0]["systemInstruction"], ensure_ascii=False)
+    assert "systemInstruction" not in gonderilen[1]
