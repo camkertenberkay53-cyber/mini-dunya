@@ -4,8 +4,9 @@
  "kimlik": "s-2026-12-17-avrupa-nin-en-guclu-5-ordusu",
  "motor": "anlatim",
  "notlar": [
-  "haritalar: ['rota', 'karsilastirma']",
-  "anlatım temposu 13.6 → 14.7 kr/sn (%8 hızlandırıldı)"
+  "haritalar: ['rota']",
+  "anlamsal kamera: 2 sahneye anlama göre kamera hareketi verildi",
+  "anlatım temposu 14.3 → 15.0 kr/sn (%5 hızlandırıldı)"
  ],
  "tarz": "dunya",
  "cesitlilik": {
@@ -15,25 +16,103 @@
  },
  "dil": "tr",
  "arama": [
-  "Askerî güce göre ülkeler listesi",
+  "Askerî güçlerine göre ülkeler listesi",
   "Avrupa Birliği Silahlı Kuvvetleri",
   "NATO"
  ],
  "kanca_benzerligi": {
-  "oran": 0.4,
-  "en_benzer": "Bir tüccarın kervanını seher vaktinde çıkarma kararı, devasa bir zaman farkını başlatır."
+  "oran": 0.46,
+  "en_benzer": "Tarihin akışı, tek bir komutanın verdiği tek bir kararla baştan yazıldı."
  },
- "dogrulama": [],
- "tamamlanan_konumlar": 1,
- "atilan_ogeler": [
-  "sahne 6 devletler: {\"ad\": \"Sovyetler Birliği\", \"rakip\": true, \"yayilma_merkezi\" → 'Sovyetler Birliği' 1914 sınır verisinde yok"
+ "dogrulama": [
+  "çıkarıldı: '60 bin kişilik bu güç, Türkiye'nin tek başına sahip olduğu b' (Türkiye'nin ordu büyüklüğüyle karşılaştırma kartlarda yer al)",
+  "1 sahne cümlesi kalmadığı için çıkarıldı"
  ],
- "kelime": 146,
- "diyalog_cumle": 2,
+ "tamamlanan_konumlar": 2,
+ "atilan_ogeler": [],
+ "kelime": 114,
+ "diyalog_cumle": 1,
  "ses_modeli": "gemini-3.8-flash-tts",
  "ses_motoru": [
   "gemini"
  ],
+ "anlamsal_plan": [
+  {
+   "sahne": 1,
+   "tur": "dunya",
+   "anlam": "olay",
+   "fiil_uyumu": null,
+   "kamera_niyeti": "yaklas",
+   "kamera": "yaklas"
+  },
+  {
+   "sahne": 2,
+   "tur": "dunya",
+   "anlam": "degisim",
+   "fiil_uyumu": true,
+   "kamera_niyeti": "sabit",
+   "kamera": "yaklas"
+  },
+  {
+   "sahne": 3,
+   "tur": "olcek",
+   "anlam": "buyukluk",
+   "fiil_uyumu": true,
+   "kamera_niyeti": "uzaklas",
+   "kamera": "yok"
+  },
+  {
+   "sahne": 4,
+   "tur": "harita",
+   "anlam": "buyukluk",
+   "fiil_uyumu": true,
+   "kamera_niyeti": "uzaklas",
+   "kamera": "uzaklas"
+  },
+  {
+   "sahne": 5,
+   "tur": "dunya",
+   "anlam": "hareket",
+   "fiil_uyumu": true,
+   "kamera_niyeti": "takip",
+   "kamera": "sabit"
+  },
+  {
+   "sahne": 6,
+   "tur": "gorunmez",
+   "anlam": "tanim",
+   "fiil_uyumu": null,
+   "kamera_niyeti": "serbest",
+   "kamera": "yok"
+  },
+  {
+   "sahne": 7,
+   "tur": "dunya",
+   "anlam": "neden",
+   "fiil_uyumu": null,
+   "kamera_niyeti": "kay",
+   "kamera": "sabit"
+  },
+  {
+   "sahne": 8,
+   "tur": "dunya",
+   "anlam": "karsilastirma",
+   "fiil_uyumu": false,
+   "kamera_niyeti": "kay",
+   "kamera": "sabit"
+  }
+ ],
+ "gorsel_birlesim": {
+  "palet": "gece",
+  "yazi": "klasik",
+  "gecis": "kayma",
+  "kamera": "sabit",
+  "doku": "gren",
+  "yon": 0,
+  "cerceve": "tam",
+  "dekor_tohum": 90581,
+  "gecis_sn": 0.48
+ },
  "gorunum": "gece",
  "resim": {
   "planli": 0,
@@ -41,16 +120,16 @@
  },
  "duzen": {
   "gorsel": 0.0,
-  "harita": 0.22,
-  "infografik": 0.78
+  "harita": 0.17,
+  "infografik": 0.83
  },
  "ses_temposu": {
-  "once": 13.63,
-  "sonra": 14.69,
+  "once": 14.28,
+  "sonra": 14.96,
   "hedef": 15.0
  },
- "_tempo_orani": 1.08,
- "sure_sn": 81.57,
+ "_tempo_orani": 1.050505617977528,
+ "sure_sn": 62.06,
  "klip": {
   "adet": 0,
   "ekran_sn": 0,
@@ -59,10 +138,17 @@
  "gorsel_atif": [],
  "foto_sayisi": 0,
  "yakin_sayisi": 0,
+ "olcek_hesap": [],
+ "fizik_model": [],
+ "arsiv_sayisi": 0,
  "yazi_cakismasi": 0,
  "uydu_doku": {
   "ad": "nasa_21600",
   "genislik": 16384
+ },
+ "gorsel_tekrar": {
+  "kare": 41,
+  "tekrar_orani": 0.0
  },
  "sinir_kaynaklari": [
   {
@@ -71,16 +157,138 @@
    "sinir_yili": 1945
   }
  ],
+ "gorsel_imza": [
+  "dunya:toplar",
+  "dunya:belge",
+  "olcek",
+  "harita:sayac",
+  "dunya:ulkeler",
+  "gorunmez",
+  "dunya:damga",
+  "dunya:toplar"
+ ],
+ "gorsel_kimlik": {
+  "sahne": [
+   "dunya:toplar",
+   "dunya:belge",
+   "olcek",
+   "harita:sayac",
+   "dunya:ulkeler",
+   "gorunmez",
+   "dunya:damga",
+   "dunya:toplar"
+  ],
+  "animasyon": [
+   "belge",
+   "buyuk_yazi",
+   "damga",
+   "dunya",
+   "gorunmez",
+   "harita",
+   "olcek",
+   "rotalar",
+   "sayac",
+   "toplar",
+   "ulkeler"
+  ],
+  "kamera": [
+   "yaklas",
+   "yaklas",
+   "yok",
+   "uzaklas",
+   "sabit",
+   "yok",
+   "sabit",
+   "sabit"
+  ],
+  "varlik": [
+   "ikon:altin",
+   "ikon:gemi",
+   "ikon:ucak"
+  ],
+  "zemin": [
+   "gorunum:gece",
+   "aile:dunya",
+   "aile:gorunmez",
+   "aile:harita",
+   "aile:olcek",
+   "palet:gece",
+   "yazi:klasik",
+   "gecis:kayma",
+   "kameradili:sabit",
+   "doku:gren",
+   "cerceve:tam"
+  ]
+ },
+ "kare_izi": [
+  "71e9b490c4a63a67|512a474a57bcc73c4237302b|29cad33733342915393a2226231e282d",
+  "79e9e0f0f2d33369|4429365550b0df44472c2a3f|1bcddb3a2f56321029402a1e1c19212a",
+  "78f9a0f2b395b469|463133555baadb4a452d2932|23c3d23b254a341b344233231d1f1f1d",
+  "f92b68e1b293b23d|5c433e4a4990c0443e4c3337|25808738335e471951623f292321241e",
+  "f9f351f8d88d9191|5e3e404b47a38e464242503e|1479793040585a1d516651212421261b",
+  "1b321a8f9ad81f96|6a403b5b40989c43343e3757|b32d262183221d49663151422c142237",
+  "e8aabeeccc750cce|88262a322d91ff232e28234e|2f9da24c554b54581c2e2a1f1a181415",
+  "68aabeccc46148ce|9c27253b2496ff2a262c204a|2c9aa04b5648555b1a35281d21181414",
+  "68aa9e8cd4e8428e|9432233e339dff2330262b43|349d9a4a553b4b571638351f261c1119",
+  "68aabe84d5645252|9e2c2333308bff2b28302549|349997495d3f4a5a173b271e241e1816",
+  "698a9ea4d4e24a5e|a8282736319fff29262d2333|36a0994755424d5c1c33232123171917",
+  "e9aa9ea4e5e24a4a|9425242b3481ff2b2c2e274f|319e9d4b5c47515f1d34201d21171312",
+  "f0d46a0040c08000|420f0d1a4168ff3714081805|36ffff2c0a0b0a0a15490b0a06060606",
+  "f0d46602c4c08200|531717203b60ff4011152118|29ffff210708070743d1300a05040405",
+  "f0d4461ad3ca3600|5f2840433e56ff3f3d3d3039|158f921104056a512283a09c02020202",
+  "f0d49a1ad3ca1000|5e2840483955ff3f3e3e303a|158f921104056b5222839f9d02020202",
+  "32ac5b86483df0b8|4c40345c566dac5a6e363834|122b452a52604a5a4a3c810d2a346e12",
+  "11ae5b864851f098|4325375b527ed3595a38313d|15273d2844473b47566c8a1029426d11",
+  "11ae5b864959f8b8|3e33315b478dc16357432643|1425422e4a4f3c4556668811253c6912",
+  "ade3e5b43875e8e6|80342d323d588a5279594857|144316181e5d4a20527fab770b3d212e",
+  "dad6c64be2cce1ce|7f2b2d362d40bc3f74505964|3b1e1415385c2d1c55987177193a3539",
+  "61d134ba334df2e4|68303931305cac3d71494184|17472b133d54864a48614325095b483a",
+  "d55152bb3355f2f6|6532273d48508a416862517c|1e3c3716213e985d4f524d220a5b4b38",
+  "7935aaa068d2b264|514939484f81aa4243564146|27808c3c226c76372c523d181f1f1d1b",
+  "6937fae060d0b224|6143474f4c789d423d5d3647|23879b421d73632f215648191e1c1e1a",
+  "70b335e8e0d4b833|614346484a869343444b444a|1a8994471c666d29245b48171c202a1b",
+  "9393a909188aa9a8|85403f463375e33a2d373e45|d94846637f402306561f2e262a2a2202",
+  "d0c9bcbc8048701e|501921203482ff2b2219171c|74e5dc780a11543c30311f0301060908",
+  "d0c93c7c8048305e|56132020347eff2c221c1321|75e3da770b11573a35301f0303050807",
+  "d0c9bc3c804830ae|53171a293887ff2a201e1520|73e2da770c105b3a32311f0303060907",
+  "0a5bca4b189819fa|ae312c40395aff2c2c2d2a61|a97d5a31185741381a0865390806602e",
+  "b093bc64f8448899|4f4743464999ab4f3b403848|156b7a3a3b60703437455f26291c2815",
+  "f8b39ce4dcd89899|5444344b4595c0393f4a443d|0e627231386984363f45652a2717290c",
+  "f133d8ecdc948a98|5e373f5544a9a63b3f474433|0f66713033627341484d603526132310",
+  "717fb8e4dc828a38|58453d474caaa43f4241393f|0f656b3036666d4b404d61382a111c16",
+  "f3cbd4993cde77a7|3d38334b4f9cc2594c3c373e|12585c3047677134232a5e811a1c1633",
+  "f3c3d8503e6ed7d3|5a31324b4d93db46473a3735|0f5d59364f7c703128293991141b1c28",
+  "f3ab948e4dceb6e5|4e49325a4477ad5351443a48|1c736a3d5f2f272b282f529e1b281f34",
+  "73c74214174ffbd5|453f3c503e79bf49494c4052|1b776e42612d282b36302fa415212e32",
+  "f3a70b155fcf7dd1|554744534988a4474d4b412f|2074673b5e2428303b322da818243333",
+  "b3e34395cfcffd95|593c464b3a8ca94d47444248|28796837622d2533353031a11623312b"
+ ],
+ "ozgunluk": {
+  "puan": 80,
+  "karsilastirilan": 10,
+  "en_benzer": [
+   {
+    "video": "s-2026-12-15-p2-dunyanin-en-kalabalik-adasi-java",
+    "sahne": 0.25,
+    "animasyon": 0.583,
+    "kamera": 0.182,
+    "varlik": 0.25,
+    "zemin": 0.167,
+    "kare": 0.0,
+    "toplam": 0.197
+   }
+  ]
+ },
  "kalite_hatalari": [],
  "gecti": true,
  "mp4": {
   "yol": "/tmp/otonom_cikti/video/s-2026-12-17-avrupa-nin-en-guclu-5-ordusu.mp4",
-  "boyut": 72739914
+  "boyut": 74687312
  },
  "bolumler": null,
- "sure_toplam_sn": 800.5,
+ "sure_toplam_sn": 611.7,
  "maliyet": {
-  "usd": 0.0728,
-  "tl": 3.64
+  "usd": 0.0682,
+  "tl": 3.41
  }
 }
