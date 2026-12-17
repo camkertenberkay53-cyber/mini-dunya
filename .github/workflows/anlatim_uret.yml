@@ -19,7 +19,7 @@ jobs:
       - name: Dekor üret
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-        run: python3 -u -m motor.studyo.masa_dekor uret --adet "${{ inputs.konu }}" --oran "${{ inputs.mod }}" --cikti /tmp/dekor
+        run: python3 -u -m motor.studyo.masa_dekor uret --adet "${{ inputs.konu }}" --oran "${{ inputs.mod }}" --cikti /tmp/dekor --tohum "${{ inputs.mod == '16:9' && '13' || '11' }}"
       - name: masa-dekor dalına ekle
         run: |
           cd /tmp/dekor && ls -la
