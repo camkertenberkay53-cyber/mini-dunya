@@ -114,8 +114,22 @@ def harita_ek() -> str:
     except Exception:   # noqa: BLE001
         return ""
 
-VERI_TURLERI = ("nokta", "olcek", "yazi")   # Faz-136
+VERI_TURLERI = ("nokta", "olcek", "yazi", "teleskop")   # Faz-136, Faz-144 teleskop
 DUNYA_TURLERI = ("dunya", "harita", "arsiv", "kure") + VERI_TURLERI   # Faz-137 arşiv, Faz-140 küre
+
+TELESKOP_ISTEM = """- "tur": "teleskop" — ÖLÇEK TELESKOBU (Faz-144; çok farklı büyüklükleri — insan→dağ→gezegen→yıldız, hücre→insan,
+  ülke→kıta→okyanus — bir yakınlaşma yolculuğuyla göster; videoda en çok 1): {"tur": "teleskop", "baslik":
+  "EVRENDE NE KADAR KÜÇÜĞÜZ?", "boyut": "uzunluk|alan|hacim", "yon": "buyut|kucult", "nesneler": [{"ad": "İnsan",
+  "deger": 1.7, "birim": "m", "kaynak": "k1"}, {"ad": "Dünya (çap)", "deger": 12742, "birim": "km", "kaynak": "k3",
+  "guven": "yaklasik"}]} — 2-6 nesne, HEPSİ AYNI boyutta (çap ile alanı karıştırma); birimler: nm µm mm cm m km au
+  ışık yılı / m² km² hektar / l m³ km³. Oranı SEN HESAPLAMA, kod hesaplar ve ekrana yazar; anlatımda oran söyleyeceksen
+  yuvarlak ve doğru söyle ('yaklaşık 109 kat'). Her değer bir kaynak kartından; kaynakta yaklaşıksa "guven": "yaklasik"."""
+
+
+def teleskop_acik() -> bool:
+    """Faz-144: ölçek teleskobu anahtarı (OLCEK_TELESKOP=1) — örnek onaylanana dek kapalı."""
+    import os
+    return os.environ.get("OLCEK_TELESKOP", "0") == "1"
 
 TEKNIKLER = {   # Faz-111: elimizdeki bütün animasyon teknikleri — her video farklı bir harman öne çıkarır
     "nokta": "nokta-veri oran sahnesi (tur: nokta)", "olcek": "ölçek karşılaştırması (tur: olcek)",
@@ -174,6 +188,8 @@ def istem(konu: str, ara: dict, bicim: str, ek: str = "", bolum: dict | None = N
         uzunluk = ("Toplam 900-1300 kelime (≈7-10 dk), 30-50 'dunya' sahnesi, sahne başına 1-3 cümle; bölümler arasında "
                    "'etiket' değişsin.")
     harita_bolumu = harita_ek() + "\n" + teknik_karmasi(konu, bicim)
+    if teleskop_acik():
+        harita_bolumu += "\n" + TELESKOP_ISTEM
     import zlib
     if harita_bolumu and zlib.crc32(konu.encode()) % 3 == 0:   # Faz-104: tarih dışı konularda da ara sıra çizimli harita
         harita_bolumu += ("\nBU VİDEODA (konu tarih olmasa da) en az 1 çizimli 'harita' sahnesi kullan: 'rota' (nehir, "

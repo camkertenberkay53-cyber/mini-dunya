@@ -53,7 +53,7 @@ FPS = 30
 CUMLE_ARASI = 0.12   # Faz-84: parçalı seslendirmede cümle sonu duraklaması zaten sesin içinde
 IKON_ATIF = "Simge yazarları: Lorc, Delapouite ve diğerleri. Yazı tipleri: Cardo, Poppins (OFL)."
 SAHNE_TURLERI = ("kanca", "harita", "kart", "zaman", "karsilastirma", "gorsel", "alinti", "dunya", "nokta", "olcek", "yazi",
-                 "arsiv", "kure", "nehir")
+                 "arsiv", "kure", "nehir", "teleskop")
 
 
 def log(m: str) -> None:
@@ -554,6 +554,8 @@ def senaryo_denetle(sen: dict, ara: dict, bicim: str, bolum_mu: bool = False, he
         return ["sahneler yok"]
     kelime = 0
     onceki, ust_uste = None, 0
+    from motor.anlatim import olcek_teleskobu as _ot
+    h += _ot.denetle(sahneler, kimlikler)   # Faz-144: ölçek teleskobu birim/boyut/oran/kaynak denetimi
     for i, s_ in enumerate(sahneler, 1):   # Faz-143: güç nehri verisi kaynaklı ve güven seviyeli olmalı
         if s_.get("tur") != "nehir":
             continue
@@ -1759,6 +1761,8 @@ def uret(konu: str, bicim: str, kimlik: str, is_kok: Path, cikti: Path, g=None, 
     from motor.anlatim import arsiv_sahnesi  # noqa: F401,E402 — Faz-137: tarihî eser (portre/minyatür/ferman)
     from motor.anlatim import kure_sahnesi  # noqa: F401,E402 — Faz-140: illüstrasyon küre + akış
     from motor.anlatim import guc_nehri  # noqa: F401,E402 — Faz-143: güç nehri
+    from motor.anlatim import olcek_teleskobu as _ot  # noqa: E402 — Faz-144: ölçek teleskobu
+    rapor["olcek_hesap"] = [_ot.hesap_kaydi(s_) for s_ in sen["sahneler"] if s_.get("tur") == "teleskop"]
     for s_ in sen["sahneler"]:   # güç nehri yalnız araştırma kartındaki kaynaklı değerleri çizer
         if s_.get("tur") == "nehir":
             s_["_kaynaklar"] = [k_["id"] for k_ in ara.get("kartlar") or []]
