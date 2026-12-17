@@ -139,6 +139,12 @@ FIZIK_ISTEM = """- "tur": "fizik" — FİZİK SİMÜLASYONU (Faz-145; doğa olay
    yükselme Green yasası.
   {"tur": "fizik", "model": "deprem", "baslik": "DEPREM DALGALARI", "yerler": [{"ad": "İstanbul", "mesafe_km": 90}],
    "kaynak": "k4"} — P (6 km/s) ve S (3,5 km/s) dalgalarının yerlere varışı; 1-5 yer, mesafeler kartlardan.
+  {"tur": "fizik", "model": "tsunami_harita", "baslik": "1755 LİZBON TSUNAMİSİ", "bolge": [-25, 25, 5, 50],
+   "merkez": [-10.5, 36.5], "genlik_m": 5, "yaricap_km": 50, "sure_saat": 5, "yerler": [{"ad": "Lizbon",
+   "lon": -9.14, "lat": 38.72}], "kaynak": "k3"} — Faz-147: GERÇEK deniz tabanı üzerinde 2B sığ su simülasyonu;
+   dalga haritada yayılır, saatlik varış cepheleri ve yerlere varış süreleri hesaplanır. bolge [batı, güney, doğu,
+   kuzey] derece (2-90° geniş), merkez denizde; yerlerin koordinatları gerçek olmalı. Varış sürelerini kesin rakam
+   olarak SÖYLEME ('modelde yaklaşık yarım saat içinde'); gerçek tarihî kayıtlar kartlardan.
   Anlatımda rakam söyleyeceksen modelin çıktısıyla aynı ve yuvarlak söyle ('yaklaşık 700 km/sa')."""
 
 
