@@ -70,6 +70,7 @@ env:
   MASA_CERCEVE: ${{ vars.MASA_CERCEVE || '1' }}
   GUC_NEHRI: ${{ vars.GUC_NEHRI || '0' }}
   OLCEK_TELESKOP: ${{ vars.OLCEK_TELESKOP || '0' }}
+  FIZIK_SIM: ${{ vars.FIZIK_SIM || '0' }}
   MASA_DEKOR_DIR: /tmp/motor_onbellek/masa
   MOTOR_TTS: ${{ vars.MOTOR_TTS || 'gemini' }}
   # Faz-119 (kullanıcı kararı): uzun videodan tasarrufun yarısı kaliteye — senaryo/onarım/doğrulama Pro modelle,

@@ -114,7 +114,7 @@ def harita_ek() -> str:
     except Exception:   # noqa: BLE001
         return ""
 
-VERI_TURLERI = ("nokta", "olcek", "yazi", "teleskop")   # Faz-136, Faz-144 teleskop
+VERI_TURLERI = ("nokta", "olcek", "yazi", "teleskop", "fizik")   # Faz-136, Faz-144 teleskop, Faz-145 fizik
 DUNYA_TURLERI = ("dunya", "harita", "arsiv", "kure") + VERI_TURLERI   # Faz-137 arşiv, Faz-140 küre
 
 TELESKOP_ISTEM = """- "tur": "teleskop" — ÖLÇEK TELESKOBU (Faz-144; çok farklı büyüklükleri — insan→dağ→gezegen→yıldız, hücre→insan,
@@ -124,6 +124,23 @@ TELESKOP_ISTEM = """- "tur": "teleskop" — ÖLÇEK TELESKOBU (Faz-144; çok far
   "guven": "yaklasik"}]} — 2-6 nesne, HEPSİ AYNI boyutta (çap ile alanı karıştırma); birimler: nm µm mm cm m km au
   ışık yılı / m² km² hektar / l m³ km³. Oranı SEN HESAPLAMA, kod hesaplar ve ekrana yazar; anlatımda oran söyleyeceksen
   yuvarlak ve doğru söyle ('yaklaşık 109 kat'). Her değer bir kaynak kartından; kaynakta yaklaşıksa "guven": "yaklasik"."""
+
+
+FIZIK_ISTEM = """- "tur": "fizik" — FİZİK SİMÜLASYONU (Faz-145; doğa olayının NASIL işlediğini gösterir; videoda en çok 1). Kod
+  gerçek denklemlerle hesaplar, ekranda "BASİTLEŞTİRİLMİŞ MODEL" yazar; bunu GERÇEK BİR TAHMİN gibi anlatma ("basit
+  bir modelle bakalım", "yaklaşık olarak"). İki model:
+  {"tur": "fizik", "model": "tsunami", "baslik": "TSUNAMİ NEDEN KIYIDA BÜYÜR?", "derinlik_m": 4000, "genlik_m": 1,
+   "mesafe_km": 600, "kaynak": "k2"} — açık deniz derinliği/dalga yüksekliği/mesafe kartlardan; hız √(g·d), kıyıda
+   yükselme Green yasası.
+  {"tur": "fizik", "model": "deprem", "baslik": "DEPREM DALGALARI", "yerler": [{"ad": "İstanbul", "mesafe_km": 90}],
+   "kaynak": "k4"} — P (6 km/s) ve S (3,5 km/s) dalgalarının yerlere varışı; 1-5 yer, mesafeler kartlardan.
+  Anlatımda rakam söyleyeceksen modelin çıktısıyla aynı ve yuvarlak söyle ('yaklaşık 700 km/sa')."""
+
+
+def fizik_acik() -> bool:
+    """Faz-145: fizik simülasyonu anahtarı (FIZIK_SIM=1) — örnek onaylanana dek kapalı."""
+    import os
+    return os.environ.get("FIZIK_SIM", "0") == "1"
 
 
 def teleskop_acik() -> bool:
@@ -190,6 +207,8 @@ def istem(konu: str, ara: dict, bicim: str, ek: str = "", bolum: dict | None = N
     harita_bolumu = harita_ek() + "\n" + teknik_karmasi(konu, bicim)
     if teleskop_acik():
         harita_bolumu += "\n" + TELESKOP_ISTEM
+    if fizik_acik():
+        harita_bolumu += "\n" + FIZIK_ISTEM
     import zlib
     if harita_bolumu and zlib.crc32(konu.encode()) % 3 == 0:   # Faz-104: tarih dışı konularda da ara sıra çizimli harita
         harita_bolumu += ("\nBU VİDEODA (konu tarih olmasa da) en az 1 çizimli 'harita' sahnesi kullan: 'rota' (nehir, "
