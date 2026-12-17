@@ -52,7 +52,7 @@ EKONOMIK_MODEL = {"uzun": True, "shorts": "hepsi"}   # Faz-84b: Shorts'ta kanca 
 FPS = 30
 CUMLE_ARASI = 0.12   # Faz-84: parçalı seslendirmede cümle sonu duraklaması zaten sesin içinde
 IKON_ATIF = "Simge yazarları: Lorc, Delapouite ve diğerleri. Yazı tipleri: Cardo, Poppins (OFL)."
-SAHNE_TURLERI = ("kanca", "harita", "kart", "zaman", "karsilastirma", "gorsel", "alinti", "dunya")
+SAHNE_TURLERI = ("kanca", "harita", "kart", "zaman", "karsilastirma", "gorsel", "alinti", "dunya", "nokta", "olcek", "yazi")
 
 
 def log(m: str) -> None:
@@ -1621,7 +1621,8 @@ def uret(konu: str, bicim: str, kimlik: str, is_kok: Path, cikti: Path, g=None, 
             s_.setdefault("_stil", stil)
             if s_.get("tur") == "harita":
                 s_.pop("madalyonlar", None)
-        sen["sahneler"] = [s_ for s_ in sen["sahneler"] if s_.get("tur") in ("dunya", "harita")] or sen["sahneler"]
+        from motor.anlatim import dunya_istem as _di, veri_sahneleri  # noqa: F401 — Faz-136: veri sahneleri kaydı
+        sen["sahneler"] = [s_ for s_ in sen["sahneler"] if s_.get("tur") in _di.DUNYA_TURLERI] or sen["sahneler"]
     if tarz() != "dunya":   # Faz-134: harita teması video başına döner (art arda iki video aynı görünmez)
         from motor.anlatim import cizim as _cz
         rapor["tema"] = _cz.tema_uygula(_cz.TEMA_SIRASI[video_sirasi() % len(_cz.TEMA_SIRASI)])
@@ -1688,6 +1689,7 @@ def uret(konu: str, bicim: str, kimlik: str, is_kok: Path, cikti: Path, g=None, 
     rapor["foto_sayisi"] = sum(1 for s_ in sen["sahneler"] for f in s_.get("foto") or [] if f.get("_dosya"))
     rapor["yakin_sayisi"] = sum(1 for s_ in sen["sahneler"] if (s_.get("yakin") or {}).get("_katmanlar"))
     from motor.anlatim import yaolsaydi  # noqa: F401,E402 — 'dunya' sahne türünü kaydeder (Faz-112: iki kanalda)
+    from motor.anlatim import veri_sahneleri  # noqa: F401,E402 — Faz-136: nokta / olcek / yazi
     liste = [{"spec": s, "sure": d} for s, d in zip(sen["sahneler"], sahne_sure) if d > 0]
     sessiz = is_ / "goruntu.mp4"
     if tarz() == "dunya":
