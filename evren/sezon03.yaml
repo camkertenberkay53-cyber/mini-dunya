@@ -1,0 +1,229 @@
+sezon: 3
+ad: Çalışma Odası ve Göksel Küre Seferi
+ana_hikaye: Mutfaktaki ipuçlarını çözen haritacılar, ağır meşe kapının altından geçerek
+  çalışma odasını keşfe çıkar. Hedefleri, odanın en tepesinde parıldayan ve İlk Haritacı'nın
+  arkasında bıraktığı söylenen dönen pirinç küreye ulaşıp Büyük Ev'in dışına giden
+  gizli yolu haritalamaktır.
+gizem: Masa üzerindeki pirinç antika küre her gece kendiliğinden neden çeyrek tur
+  dönüyor ve kime gizli bir rota fısıldıyor?
+gizem_cozumu: Küre, Ela'nın çalışma masasındaki eski saatin mekanik sarkacına görünmez
+  bir misina teliyle bağlıdır; her gece saat tam on ikiyi vurduğunda küre döner ve
+  gölgesi duvardaki çatlağa düşerek evin bahçesine açılan havalandırma menfezini işaret
+  eder. Kürenin içinden çıkan İlk Haritacı mühürlü parşömen, Sezon 4 için 'Bahçe Geçidi'ni
+  müjdeler.
+karakter_yolculugu:
+  tuna: Sürekli tek başına öne atılıp zirveye ilk varan olma hırsını bırakır; gerçek
+    bir liderin ekibinin hızına uyum sağlaması gerektiğini öğrenir.
+  nil: Cetvelinin ve kusursuz ölçümlerinin yetersiz kaldığı devasa kitap yığınlarında,
+    hesaplar kadar anlık sezgilere ve doğaçlamaya güvenmeyi kabullenir.
+  bulut: Yükseklik korkusuyla yüzleşir; kendi tasarladığı ataş teleferiği ve kurutma
+    kâğıdı paraşütlerine güvenerek devasa masa boşluklarında ustalık kazanır.
+  pire: Durdurulamayan merakı ve bitmek bilmeyen sorularının aslında bir dikkatsizlik
+    değil, en gizli ipuçlarını ortaya çıkaran bir kaşif yeteneği olduğunu fark eder.
+gunler:
+- gun: 1
+  bolge: Meşe Eşik Geçidi
+  odak: tuna
+  sabah: Ekip, mutfaktan çalışma odasına açılan kalın ahşap kapının altındaki eşik
+    yarığından içeri sızar; Tuna makaralı kancasını parkenin derin çatlağına fırlatarak
+    geçiş yolunu kurar.
+  oglen: Pire ve Bulut, parke cilasının aşırı kaygan yüzeyinde düğme kapaklarıyla
+    kayma yarışı yaparken Paşa'nın pati sesini duyup bir terliğin altına gizlenir.
+  aksam: Tuna'nın sabırsızlığı yüzünden gerilen ip kopar; Nil son anda rulo haritayı
+    tutarak Tuna'yı boşluktan çeker ve eşiğin güvenli bir köşesini haritaya işlerler.
+  gece: Sessiz odada yankılanan tıkırtıları dinleyen Benek, kapı kenarında pirinçten
+    dökülmüş eski bir vida dişi bulur.
+  ipucu: Eşik tahtasına kazınmış, yukarıdaki masayı gösteren minik bir pusula oku
+    ve dişli izi.
+- gun: 2
+  bolge: Kablo Ormanı Boğazı
+  odak: bulut
+  sabah: Masa bacaklarına doğru ilerleyen ekip, çoklu prizden sarkan devasa kalın
+    siyah kabloların oluşturduğu sarmaşık ormanına dalar; Bulut ataşlardan kablo tırmanma
+    kancası üretir.
+  oglen: Pire, renkli şeritli bir internet kablosunu dev bir köprü sanıp üzerine zıplar
+    ve titreşimle sallanan kabloda akrobasi yapar.
+  aksam: Bulut'un kancası prizin kıvılcım çıkaran koruma plastiğine takılır; Nil'in
+    ölçtüğü güvenli statik rotayı kullanan Bulut sakin kalarak ekibi kablo düğümünden
+    yukarı çeker.
+  gece: Prizin arkasındaki tozlu oyukta uyuyan ekip, kabloların içinden geçen hafif
+    uğultunun ritmini dinler.
+  ipucu: Bir adaptörün arkasına yapıştırılmış, pirinç kürenin boylam çizgilerini gösteren
+    yarım bir çizim.
+- gun: 3
+  bolge: Çöp Kovası Kanyonu
+  odak: pire
+  sabah: Masa ayağına giden yolda dev bir metal sepet şeklinde yükselen çöp kovasının
+    etrafından dolaşmak için Pire buruşuk kâğıtlardan oluşan tepeye tırmanır.
+  oglen: Tuna, kovaya atılan bir gazoz kapağını kalkan yaparak yuvarlanan dev bir
+    silgi parçacığından Benek'i korur.
+  aksam: Pire, kâğıt yığınının tepesinde dengesini kaybedip kovanın içine düşer gibi
+    olur; ancak sırt çantasındaki silgi ipini savurarak masanın ilk ayağına tutunur
+    ve rotayı güvenceye alır.
+  gece: Kovanın kenarındaki metal ızgarada dinlenen Pire, aşağıdaki gölgeleri izlerken
+    Ela'nın yere düşürdüğü renkli ataşı inceler.
+  ipucu: Buruşuk bir sarı not kâğıdında yazılı olan 'Küre gölgeyi bekler' cümlesinin
+    parçalanmış kenarı.
+- gun: 4
+  bolge: Meşe Sütun (Masa Ayağı)
+  odak: nil
+  sabah: Ekip, çalışma masasının oymalı meşe ayağına tırmanışa başlar; Nil ahşaptaki
+    her derin oyuğu ve budak noktasını milimetrik olarak haritasına çizer.
+  oglen: Bulut, oymaların arasına sıkışmış eski bir fıstık kabuğunu mini bir dinlenme
+    kampına dönüştürür ve ekibe su damlası ikram eder.
+  aksam: Tuna hızla tırmanırken gevşek bir vernik kabuğunu kırar; Nil analitik zekasıyla
+    ağırlık merkezini hesaplayıp ekibi yan oymaya yönlendirerek düşmekten kurtarır.
+  gece: Masa ayağının orta boğumunda kurulan kampta Nil, cetvelini yıldız gibi parlayan
+    sokak lambası ışığına tutup eğimi ölçer.
+  ipucu: 'Verniğin altına kazınmış İlk Haritacı''nın gizli sembolü: Üçgen içinde bir
+    dişli çark.'
+- gun: 5
+  bolge: Döner Sandalye Yaylası
+  odak: tuna
+  sabah: Masa seviyesine ulaşmak için döner sandalyenin deri oturma yüzeyine hava
+    akımıyla atlayış yaparlar; Tuna liderlik hevesiyle ilk inişi yapar.
+  oglen: Pire, sandalyenin gözenekli deri minderinde trambolin gibi zıplarken sandalyenin
+    kolçağından sarkan ipliği salıncak yapar.
+  aksam: Tuna sandalyenin döner mekanizmasını fazla zorlayınca sandalye aniden yarım
+    tur döner; Tuna paniklemek yerine ekibi tek bir noktada toplayıp ağırlık dengesiyle
+    dönüşü durdurur.
+  gece: Koltuğun kumaş kıvrımlarında uykuya dalan Benek'in antenleri, sandalyenin
+    altındaki hidrolik borudan gelen hafif tıslamaya ritim tutar.
+  ipucu: Sandalye dikişinin arasına sıkıştırılmış, kürenin dönüş açısını belirten
+    90 derecelik bir açıölçer izi.
+- gun: 6
+  bolge: Çekmece Merdivenleri
+  odak: bulut
+  sabah: Sandalyeden masanın yarı açık çekmecesine geçiş için Bulut, kurşun kalem
+    ve paket lastiğinden katlanır bir seyyar köprü kurar.
+  oglen: Tuna ve Nil, çekmecenin içindeki ataş ve pul denizinde yürürken eski bir
+    madeni parayı basamak olarak kullanır.
+  aksam: Çekmece aniden rüzgârla biraz içeri kayar; Bulut'un köprüsü sıkışır ancak
+    Bulut sakin kalarak ataş yayını gevşetir ve çekmeceden masanın üst yüzeyine çıkış
+    tüneli açar.
+  gece: Çekmece kenarında dinlenen ekip, masanın üzerindeki devasa lamba ve kürenin
+    silüetini ilk kez yakından görür.
+  ipucu: Çekmecedeki ahşap bölmede bulunan, üzerinde saat kadranı ve küre resmi olan
+    minik pirinç bir anahtar pulu.
+- gun: 7
+  bolge: Klavye Bozkırı ve Tuş Vadisi
+  odak: pire
+  sabah: Masa tablasına ilk adımı atan haritacılar, devasa mekanik klavyenin yüksek
+    tuş blokları arasına girer; Pire tuşların yaylı yapısını görünce heyecanla koşmaya
+    başlar.
+  oglen: Bulut, 'Boşluk' tuşunun altına sığınak kurarken Nil tuşların harf düzenini
+    karmaşık bir labirent olarak haritasına aktarır.
+  aksam: Pire dev 'Enter' tuşuna basınca çıkan yüksek 'klik' sesi Paşa'yı odaya çeker;
+    Pire'nin pratik zekasıyla tuşların altındaki kablo kanalına gizlenen ekip sessizce
+    bekler ve haritayı tamamlar.
+  gece: Monitörün bekleme modundaki mavi LED ışığı klavye tuşlarına vururken Pire,
+    ışığın yansıdığı yönü hayranlıkla izler.
+  ipucu: Klavyenin 'H' ve 'K' tuşlarının arasındaki toz tabakasına kazınmış 'Haritacılar
+    Kuzeye' yazısı.
+- gun: 8
+  bolge: Mürekkep Kurutma Kâğıdı Çölü
+  odak: nil
+  sabah: Masada ilerleyen ekip, devasa bir deri sümen ve üzerindeki kalın mürekkep
+    kurutma kâğıdı alanına girer; zemin lifli ve emicidir.
+  oglen: Tuna, kurumuş mürekkep lekesini devasa bir gölet sanıp etrafından dolanma
+    emri verir; Benek lekenin üzerinden kayarak güvenli olduğunu kanıtlar.
+  aksam: Ela'nın masaya bıraktığı çay fincanının nemli tabanı zemini kayganlaştırır;
+    Nil milimetrik hesapla kuru lif hatlarını tespit ederek ekibi lekesiz bir yoldan
+    geçirir.
+  gece: Kurutma kâğıdının lifleri arasına gömülen ekip, masadaki devasa masa lambasının
+    metal gövdesinden yansıyan ısıyı hisseder.
+  ipucu: 'Kurutma kâğıdında tersten basılmış bir mühür izi: Kürenin altında saklı
+    bir kilit yuvası.'
+- gun: 9
+  bolge: Cetvel Asma Köprüsü
+  odak: bulut
+  sabah: Sümen ile kitap yığını arasındaki derin boşluğu aşmak için Bulut, 30 cm'lik
+    çelik bir cetveli iplerle gererek asma köprüye çevirir.
+  oglen: Pire, çelik cetvelin santimetre çizgilerini sayarak yürürken cetvelin hafifçe
+    esnemesiyle kıkırdayarak eğlenir.
+  aksam: Hafif bir pencere esintisi çelik cetveli titreştirmeye başlar; Bulut kendi
+    tasarladığı silgi takozunu cetvelin ucuna sıkıştırarak rezonansı durdurur ve ekibi
+    karşıya geçirir.
+  gece: Kitap yığınının eteklerinde kamp kuran Bulut, cetvelin parıltısına bakarak
+    kanca mekanizmasını yağlar.
+  ipucu: Cetvelin 12. santimetresine denk gelen hizada, İlk Haritacı'nın kazıdığı
+    minik bir işaret çentiği.
+- gun: 10
+  bolge: Ciltli Kitap Kanyonu
+  odak: tuna
+  sabah: Ekip, üst üste yığılmış devasa ansiklopedilerin sırtlarına tırmanışa geçer;
+    Tuna kabartmalı altın yaldızlı harfleri tırmanma basamağı olarak kullanır.
+  oglen: Nil, 'Coğrafya Atlası' cildinin kenarındaki bez şeridi inceler ve bunun eski
+    lonca kumaşlarına benzediğini fark eder.
+  aksam: Tuna zirveye ilk ulaşmak için aceleyle atılınca sayfaların arasından kayar;
+    ekibin kurduğu ip desteği sayesinde düşmeden tutunur ve takım çalışmasının önemini
+    kavrar.
+  gece: Kitapların cildinde açılan minik bir yırtıkta konaklayan haritacılar, eski
+    kâğıt kokusunun huzuruyla dinlenir.
+  ipucu: Atlasın sayfaları arasına sıkıştırılmış, kürenin tam altındaki kaidenin iç
+    planını gösteren eski bir eskiz.
+- gun: 11
+  bolge: Büyüteç Kubbesi Tepesi
+  odak: nil
+  sabah: Ansiklopedi tepesindeki pirinç saplı dev büyütecin cam yüzeyine varırlar;
+    Nil optik yansımaları ölçerek küreye giden en net rotayı inceler.
+  oglen: Pire, büyütecin altından geçip devasa görünen ayak parmaklarına bakıp gülerken
+    Benek'in görüntüsü büyüteçte dev bir canavara dönüşür.
+  aksam: Güneş ışığı büyüteçten geçip zemini ısıtmaya başladığında Nil, odağın yönünü
+    hesaplar ve ekibi gölge kanaldan geçirerek güvenli tepeye ulaştırır.
+  gece: Büyütecin pirinç çerçevesinin altına sığınan ekip, ay ışığının büyüteçten
+    süzülüp kürenin üzerine odaklanmasını izler.
+  ipucu: 'Büyüteç sapındaki pirinç bileziğe kazınmış bir saat yönü simgesi: ''Gece
+    yarısı dörtte bir dönüş''.'
+- gun: 12
+  bolge: Masa Lambası Yamacı
+  odak: pire
+  sabah: Küreye uzanan son büyük engel olan yeşil camlı antika masa lambasının spiral
+    metal boynuna Pire öncülüğünde tırmanılır.
+  oglen: Bulut, lambanın yay mekanizmasını inceleyerek acil durum için bir teleferik
+    hattı kurar.
+  aksam: Ela masaya gelip lambanın ipini çeker; aniden yanan ampulün sıcak dalgası
+    karşısında Pire hemen yeşil cam siperliğin arkasındaki gölgeye atlayıp ekibi oraya
+    çağırır.
+  gece: Sıcak yeşil camın arkasında güvenle dinlenen Pire, aşağıdaki devasa odayı
+    kuş bakışı izler.
+  ipucu: Lamba siperliğinin iç vidasına takılmış, kürenin gizli kilidini açacak üç
+    dişli çark parçası.
+- gun: 13
+  bolge: Pirinç Küre Kaidesi ve Dişli Çarklar
+  odak: bulut
+  sabah: Haritacılar lambadan kürenin pirinç kaidesine kayarak ulaşır; Bulut kaidenin
+    altındaki mekanik çarkları ve sarkaç telini inceler.
+  oglen: Tuna ve Nil, kaidenin etrafındaki enlem-boylam oymalarını kontrol ederken
+    döner aksamın dengesini ölçer.
+  aksam: Bulut, dün buldukları üç dişli çarkı kaidedeki eksik yuvalara yerleştirir;
+    mekanizma hafifçe klik sesi çıkararak yerine oturur ve kürenin kilidi gevşer.
+  gece: Kürenin altındaki gizli boşlukta sabahı bekleyen haritacılar, yarınki büyük
+    tırmanış için son hazırlıklarını yapar.
+  ipucu: 'Kaidenin iç yüzeyinde açıkça parlayan ''İlk Haritacı - Rota 3: Yeşil Vadi''ye
+    Açılan Pencere'' damgası.'
+- gun: 14
+  bolge: Göksel Küre Zirvesi ve Gizli Kapak
+  odak: tuna
+  sabah: Tuna önderliğinde ekip, dönen kürenin okyanus kabartmalarına tutunarak zirveye,
+    kuzey kutup noktasına tırmanışa geçer.
+  oglen: Nil ve Bulut, kürenin üzerindeki meridyen halkasını kullanarak Pire ve Benek'i
+    zirvedeki altın vidaya çeker.
+  aksam: Saat tam on ikide küre çeyrek tur döner; kürenin gölgesi duvardaki menfeze
+    düşerken Tuna zirvedeki pirinç kapağı açar. İçinden çıkan parşömen, Sezon 4'te
+    keşfedilecek olan evin arkasındaki 'Büyük Bahçe Geçidi' rotasını ortaya çıkarır.
+  gece: Zirvede rüzgârın hafif esintisini hisseden dört haritacı, yeni tamamlanan
+    haritayı gururla mühürleyip Lonca'ya dönüş planını yapar.
+  ipucu: 'Parşömenin altındaki son imza: ''Büyük Ev bitti, asıl dünya eşiğin ardında
+    başlıyor. — İlk Haritacı''.'
+uzun:
+  hafta1_pazar: 'Kablo Ormanından Masa Dağına: Haritacılar zemin seviyesindeki tehlikeleri,
+    priz kıvılcımlarını ve kaygan parke vadilerini aşarak çalışma masasının eteklerine
+    ulaşır. Tuna''nın aceleciliği ve Bulut''un doğaçlama ataş asansörü sayesinde ekip,
+    devasa klavye platosunda Paşa''nın sürpriz baskınından kıl payı kurtulup masanın
+    ilk etabını haritaya işlemeyi başarır.'
+  hafta2_pazar: 'Göksel Kürenin Sırrı: Masanın zirvesindeki ansiklopedi kanyonlarını
+    ve akkor lamba sıcağını geride bırakan ekip, dönen pirinç kürenin kaidesindeki
+    dişli bulmacasını çözer. Saat on ikiyi vurduğunda kürenin gizli bölmesi açılır;
+    İlk Haritacı''nın mirası olan bahçe haritası ortaya çıkarken, minik kahramanlarımız
+    tüm çalışma odasını tek bir dev haritada birleştirir.'
