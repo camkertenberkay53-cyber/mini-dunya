@@ -2571,5 +2571,13 @@
   "url": "https://youtu.be/gsfHeOLQe_k",
   "video": "u-2026-12-15-ucak-nasil-icat-edildi.mp4",
   "video_id": "gsfHeOLQe_k"
+ },
+ "u-2026-12-18-aya-ilk-ayak-basan-insanlar": {
+  "bosa_tl": 39.01,
+  "deneme": 1,
+  "durum": "hata",
+  "guncelleme": "2026-12-18T15:56:03+00:00",
+  "kimlik": "u-2026-12-18-aya-ilk-ayak-basan-insanlar",
+  "neden": "kurgu: failure; rapor var: module 'cairo' has no attribute 'OPERATOR_SATURATION'"
  }
 }
