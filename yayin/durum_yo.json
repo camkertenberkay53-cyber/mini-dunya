@@ -2039,10 +2039,10 @@
   "video_id": "2KVPnFKYHcU"
  },
  "s-2026-12-18-p1-kanuni-sultan-suleyman-malta-yi-alsaydi-ne-olurd": {
-  "bosa_tl": 3.26,
-  "deneme": 1,
+  "bosa_tl": 8.24,
+  "deneme": 2,
   "durum": "hata",
-  "guncelleme": "2026-12-18T15:28:19+00:00",
+  "guncelleme": "2026-12-18T15:34:58+00:00",
   "kimlik": "s-2026-12-18-p1-kanuni-sultan-suleyman-malta-yi-alsaydi-ne-olurd",
   "neden": "kurgu: failure; rapor var: module 'cairo' has no attribute 'OPERATOR_SATURATION'"
  },
