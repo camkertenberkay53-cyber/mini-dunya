@@ -350,6 +350,19 @@ def denetle(sahneler_: list[dict], kimlikler: set) -> list[str]:
         uy = konu_uyumu(s_)
         if uy:
             h.append(f"sahne {i}: {uy}")
+        if t_ == "nehir" and not s_.get("veri"):   # Faz-154: veri bulunmayan devletler sessizce düşüyordu
+            try:
+                from motor.anlatim import guc_nehri as _gn
+                y0, y1 = int(s_.get("yil_bas") or 0), int(s_.get("yil_son") or 0)
+                adlar = [str(d.get("ad") if isinstance(d, dict) else d) for d in s_.get("devletler") or []]
+                var = [a for a in adlar if _gn.alan_serisi(a, y0, y1)]
+                if len(var) < 2:
+                    yok = [a for a in adlar if a not in var]
+                    h.append(f"sahne {i}: nehir — sınır verisi yalnız {var or 'hiçbiri'} için var ({', '.join(yok)} "
+                             "verisi yok); veri bulunan en az 2 devlet ver (kısa ad dene: 'Tang', 'Bizans') ya da "
+                             "'veri' ile kaynak kartından değer ver")
+            except Exception:   # noqa: BLE001 — veri okunamazsa kapı karışmaz
+                pass
         if t_ == "zaman_katman":
             od = s_.get("odak") or {}
             if od.get("sahipler") and od.get("kaynak") not in kimlikler:
