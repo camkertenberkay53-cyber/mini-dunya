@@ -1,0 +1,303 @@
+{
+ "konu": "Orhun Yazıtları",
+ "format": "shorts",
+ "kimlik": "s-2026-12-19-orhun-yazitlari",
+ "motor": "anlatim",
+ "notlar": [
+  "haritalar: ['konum', 'konum', 'konum', 'rota', 'konum']",
+  "anlamsal kamera: 1 sahneye anlama göre kamera hareketi verildi",
+  "anlatım temposu 12.3 → 13.2 kr/sn (%8 hızlandırıldı)"
+ ],
+ "tarz": "harita",
+ "cesitlilik": {
+  "kanca": "karar",
+  "aci": "cografya",
+  "kapanis": "haklı"
+ },
+ "dil": "tr",
+ "arama": [
+  "Orhun Yazıtları",
+  "İkinci Doğu Göktürk Kağanlığı",
+  "Orhun alfabesi"
+ ],
+ "kanca_benzerligi": {
+  "oran": 0.37,
+  "en_benzer": "Dün o anda kalmıştık: 50.000 askerin feda edildiği bir ada seferi tek bir kaleye düğümlendi."
+ },
+ "dogrulama": [],
+ "tamamlanan_konumlar": 3,
+ "atilan_ogeler": [],
+ "kelime": 141,
+ "diyalog_cumle": 0,
+ "ses_modeli": "gemini-3.8-flash-tts",
+ "ses_motoru": [
+  "gemini"
+ ],
+ "anlamsal_plan": [
+  {
+   "sahne": 1,
+   "tur": "harita",
+   "anlam": "olay",
+   "fiil_uyumu": null,
+   "kamera_niyeti": "yaklas",
+   "kamera": "yaklas"
+  },
+  {
+   "sahne": 2,
+   "tur": "harita",
+   "anlam": "tanim",
+   "fiil_uyumu": null,
+   "kamera_niyeti": "serbest",
+   "kamera": "sabit"
+  },
+  {
+   "sahne": 3,
+   "tur": "kart",
+   "anlam": "buyukluk",
+   "fiil_uyumu": false,
+   "kamera_niyeti": "uzaklas",
+   "kamera": "yok"
+  },
+  {
+   "sahne": 4,
+   "tur": "harita",
+   "anlam": "olay",
+   "fiil_uyumu": null,
+   "kamera_niyeti": "yaklas",
+   "kamera": "yaklas"
+  },
+  {
+   "sahne": 5,
+   "tur": "zaman_katman",
+   "anlam": "hareket",
+   "fiil_uyumu": false,
+   "kamera_niyeti": "takip",
+   "kamera": "yok"
+  },
+  {
+   "sahne": 6,
+   "tur": "harita",
+   "anlam": "hareket",
+   "fiil_uyumu": true,
+   "kamera_niyeti": "takip",
+   "kamera": "sabit"
+  },
+  {
+   "sahne": 7,
+   "tur": "arsiv",
+   "anlam": "olay",
+   "fiil_uyumu": null,
+   "kamera_niyeti": "yaklas",
+   "kamera": "yok"
+  },
+  {
+   "sahne": 8,
+   "tur": "zaman",
+   "anlam": "sure",
+   "fiil_uyumu": true,
+   "kamera_niyeti": "sabit",
+   "kamera": "yok"
+  },
+  {
+   "sahne": 9,
+   "tur": "harita",
+   "anlam": "neden",
+   "fiil_uyumu": null,
+   "kamera_niyeti": "kay",
+   "kamera": "sabit"
+  }
+ ],
+ "gorsel_birlesim": {
+  "palet": "uret:240924",
+  "yazi": "garamond",
+  "gecis": "capraz",
+  "kamera": "sabit",
+  "doku": "gren",
+  "yon": 2,
+  "cerceve": "masa",
+  "dekor_tohum": 666079,
+  "gecis_sn": 0.35,
+  "dekor": "masa_9x16_54816ecf89.jpg"
+ },
+ "tema": "uret:240924",
+ "resim": {
+  "planli": 0,
+  "uretilen": 0
+ },
+ "duzen": {
+  "gorsel": 0.0,
+  "harita": 0.55,
+  "infografik": 0.45
+ },
+ "ses_temposu": {
+  "once": 12.26,
+  "sonra": 13.23,
+  "hedef": 15.0
+ },
+ "_tempo_orani": 1.08,
+ "sure_sn": 85.07,
+ "klip": {
+  "adet": 0,
+  "ekran_sn": 0,
+  "oran": 0.0
+ },
+ "gorsel_atif": [],
+ "foto_sayisi": 0,
+ "yakin_sayisi": 0,
+ "olcek_hesap": [],
+ "fizik_model": [],
+ "arsiv_sayisi": 0,
+ "gorsel_tekrar": {
+  "kare": 57,
+  "tekrar_orani": 0.281
+ },
+ "sinir_kaynaklari": [],
+ "gorsel_imza": [
+  "harita:isaretler",
+  "harita:isaretler",
+  "kart",
+  "harita:buyuk_yazi",
+  "zaman_katman",
+  "harita:rotalar",
+  "arsiv",
+  "zaman",
+  "harita:isaretler"
+ ],
+ "gorsel_kimlik": {
+  "sahne": [
+   "harita:isaretler",
+   "harita:isaretler",
+   "kart",
+   "harita:buyuk_yazi",
+   "zaman_katman",
+   "harita:rotalar",
+   "arsiv",
+   "zaman",
+   "harita:isaretler"
+  ],
+  "animasyon": [
+   "arsiv",
+   "buyuk_yazi",
+   "harita",
+   "isaretler",
+   "kart",
+   "rotalar",
+   "zaman",
+   "zaman_katman"
+  ],
+  "kamera": [
+   "yaklas",
+   "sabit",
+   "yok",
+   "yaklas",
+   "yok",
+   "sabit",
+   "yok",
+   "yok",
+   "sabit"
+  ],
+  "varlik": [
+   "eser:vilhelm thomsen linguist portrait",
+   "ikon:atli",
+   "ikon:bayrak",
+   "ikon:defter",
+   "ikon:ferman",
+   "ikon:harita",
+   "ikon:kale",
+   "ikon:tac"
+  ],
+  "zemin": [
+   "gorunum:uret:240924",
+   "aile:arsiv",
+   "aile:harita",
+   "aile:kart",
+   "aile:zaman",
+   "aile:zaman_katman",
+   "palet:uret",
+   "yazi:garamond",
+   "gecis:capraz",
+   "kameradili:sabit",
+   "doku:gren",
+   "cerceve:masa",
+   "dekor:masa_9x16_54816ecf89.jpg"
+  ]
+ },
+ "kare_izi": [
+  "ed980f8ba6179f97|75312d392d648a45485e4f95|615e57604b0c02332b2633694022277b",
+  "27293b338fab9797|742f25292d8e8c4537484dad|584d43534b2428363c12123358373794",
+  "277d3b338fa59797|76302c3033897c4839464daa|564846504c252b353d14103359373794",
+  "273d3333af839797|84362e3232757742394f46ae|553c40624e2721363e120f345b373997",
+  "272d33338f9d9797|6e322a3b2d7d783c3e5146bb|56413f6251241c363e100e345c3a3997",
+  "29b66d451d7d8597|7440274b2e8b824344594b6b|434a61731e2d1d40150d1e42633b3b91",
+  "272913330f1f8797|932c252f28698b3d445543af|603d305b531f1738440c0d3f5f3c3a9a",
+  "272d33330f3f8697|922d252e2a6d8c3a425144b0|603d305a531f1737440c0d415f3c3a99",
+  "272933370f2f8697|992d282e276a9237414d4aa9|603e305b541d1737450c0d425f3d3998",
+  "272933370f1f8697|a02c243328629537415449a0|603c305c531e1536450c0d435f3d3997",
+  "272d0f13132b9697|98331e2c3261853a405050b0|5d3e2c5452221235442319425d383394",
+  "272d0f15153b9697|9e321e2733638a36424952af|5b3d2a5450211835422222445c373290",
+  "4494505c5c4cd697|64372d423d68a2515b58435f|54433636254a483e49253f2f48312e78",
+  "3793893737339697|c92f282f2e4c8b383b4848a0|593a1f44502b2c463b21295653382b80",
+  "3797a73733339697|d92a28272b4a7c343d4642bb|5a3a204a5024264a3b14355654372e80",
+  "3787a71333339697|d732252827478132414242ba|573c214a4f2127493a103b5754362f80",
+  "b5c1b59393d79697|e5322a3f2765823750422c72|426a453c27332a4c323b0c4d4f2d3285",
+  "730e233fe32f9e97|85261c1f22a7b22d33423db6|443c355f270b0c53363b3971512d3088",
+  "730e233fe32f9e97|8a231f1e24a1b328383e3eb9|453d3561270c0d5534363371522d318a",
+  "730e23bfbf1b9e97|88231d2023a6b52339403bb8|443c34602c22255e2e1e216b512c3089",
+  "730e23bfbf339e97|8e211d2222a9b323354140b1|443c34602c22255e2e1e216b522c3189",
+  "672be5e387d99697|8e31474544536d384b5d4b7d|37402a48426532363e323e3d452d2c73",
+  "b78ca38d2be99e97|92333e41365d7e3347504c8b|4d2d41604e34182d423b3639502f3078",
+  "67d31b0b0b9b8e97|c6373c2f2a4967323e4a4fa9|5057375541122846420e36554e302f79",
+  "67b3170b1b9b8e97|b0383b382b4a7a313b4648b2|5758314c451421423d0f39575031307e",
+  "43a31b0b1b9b9697|cc2f34372b4a6939404547ad|56542c5642152c493a0f38544e302e7b",
+  "272b2b0f1f339e97|a8281f2424447d3b444f4ae6|52221c7c2b1714642805057468343ab2",
+  "272b2b070f339e97|b026221f2342833943504ae1|52221c7b2b1715642905057368333ab3",
+  "272b2b170f339e97|b123242022438437444e4cdf|53221c7b2b1715642905057369333bb3",
+  "272b2b170f139e97|ae232321233f8c32454e4ae4|53221b7b2b1715642905057269323bb3",
+  "272b2b371f339e97|ab24262020438b373e504ae4|54211b7b2b171564290505726a323bb3",
+  "27031b971b2f8e97|fa252a1b1e3c93413a445790|59432e762b05026327020372693137ae",
+  "27431b030b278e97|f12a22201b4591413c45578e|5a5032742a0503612602036f672f37ab",
+  "27434b0f1b278e97|f020281b1f409c403b464d99|574d306f2a230e5d25020369632c34a3",
+  "274343131b278e97|e422281c25419d3d3d40509e|53492e6a2b3f1a5923020364602a329c",
+  "274343131b278e97|e321252020429e3740464ea2|53482e692b401959240203636029329c",
+  "274343130b278e97|e2242521214697384046509e|53482e692a411959230203636129329c",
+  "374343134b2f8f97|d924272022469d3e3c41519f|52462d662840195723140b5f5f273199",
+  "3743430b4b378f97|dc232a1e22469c3d41445198|52462e66283f195823140b5f5f273199",
+  "374343174b2f8f97|dc25262022499d3742464f98|52452e66283f195823150b5e5f26319a",
+  "5df4af459d958597|8c4644322c8e7a3b3f524e61|2e4777741910173b120c1c736d333994",
+  "772d33332f8d8797|7e30343125887e393c4e40b5|5337526a4c2017363e0f0e3565313799",
+  "732d33132f859797|6d3636302c7b8242345245b9|5335506b4c1e19363e0f0e356631379b",
+  "732d33132f858797|6c3537312a7d823f384f41bd|5236506c4c1c1a373e0f0e346631379b",
+  "732d2333278d8797|763533342f7d783e3b563db3|5236516e4c1917373d0f0e356731389d",
+  "732d2313278d8797|7433353526807d3f3a5443b2|52354c6a4c191a383d100e356831389e",
+  "732c2313278d8f97|812d35322c8179423a5847a1|51374c6b4c181c383c110e346831389e",
+  "732d3b1b278f8797|7c2b2c3228877d3c3c504ab2|523947654d1420393d120e356a3138a0"
+ ],
+ "ozgunluk": {
+  "puan": 65,
+  "karsilastirilan": 10,
+  "en_benzer": [
+   {
+    "video": "s-2026-12-19-p2-kibris-in-fethi",
+    "sahne": 0.074,
+    "animasyon": 0.286,
+    "kamera": 0.636,
+    "varlik": 0.25,
+    "zemin": 0.316,
+    "kare": 0.479,
+    "toplam": 0.346
+   }
+  ]
+ },
+ "kalite_hatalari": [],
+ "gecti": true,
+ "mp4": {
+  "yol": "/tmp/otonom_cikti/video/s-2026-12-19-orhun-yazitlari.mp4",
+  "boyut": 89841270
+ },
+ "bolumler": null,
+ "sure_toplam_sn": 369.0,
+ "maliyet": {
+  "usd": 0.0748,
+  "tl": 3.74
+ }
+}

@@ -1,0 +1,317 @@
+{
+ "baslik": "Orhun Vadisi 732: Bozkırın Sessiz Taşları Nasıl Konuştu?",
+ "aciklama": "732 ve 735 yıllarında Orhun Vadisi'nin sert bozkırına dikilen yazıtlar, yüzyıllarca gizemini korudu. 1889'da bulunan bu taşlar, 1893'te çözülerek Türk tarihinin ilk yazılı belgelerini gün yüzüne çıkardı.",
+ "karakterler": [
+  {
+   "ad": "Vilhelm Thomsen",
+   "tarif": "Elderly Danish linguist with gray hair, round spectacles, serious scholarly expression, wearing late 19th-century academic European suit"
+  }
+ ],
+ "sahneler": [
+  {
+   "tur": "harita",
+   "harita_turu": "konum",
+   "kure_acilis": true,
+   "kanca_yazi": "BOZKIRIN SIRRI NEYDİ?",
+   "kamera": {
+    "merkez": [
+     102.83,
+     47.55
+    ],
+    "genislik_km": 2500
+   },
+   "kamera_son": {
+    "merkez": [
+     102.83,
+     47.55
+    ],
+    "genislik_km": 800
+   },
+   "sehirler": [
+    {
+     "ad": "Orhun Vadisi",
+     "vurgu": true,
+     "konum": [
+      102.83,
+      47.55
+     ]
+    }
+   ],
+   "isaretler": [
+    {
+     "ikon": "bayrak",
+     "yer": "Orhun Vadisi",
+     "etiket": "732 ve 735 Anıtları"
+    }
+   ],
+   "anlatim": [
+    {
+     "metin": "Bilge Kağan, 732'de kardeşi Kül Tigin adına diktirdiği taşla bozkırın ortasında tarihe konuşma kararı aldı.",
+     "kartlar": [
+      "C6"
+     ],
+     "anlam": "olay"
+    }
+   ]
+  },
+  {
+   "tur": "harita",
+   "harita_turu": "konum",
+   "egim": true,
+   "kamera": {
+    "merkez": [
+     102.83,
+     47.55
+    ],
+    "genislik_km": 400
+   },
+   "sehirler": [
+    {
+     "ad": "Ordu-Balık",
+     "vurgu": false,
+     "konum": [
+      102.63,
+      47.43
+     ]
+    },
+    {
+     "ad": "Erdene Zuu",
+     "vurgu": false,
+     "konum": [
+      102.84,
+      47.2
+     ]
+    }
+   ],
+   "isaretler": [
+    {
+     "ikon": "kale",
+     "yer": "Erdene Zuu",
+     "etiket": "80 km Kuzey"
+    }
+   ],
+   "anlatim": [
+    {
+     "metin": "Yazıtlar, sert bozkır ikliminde Ordu-Balık’ın 40 km kuzeybatısına, vadinin korunaklı tabanına yerleştirildi.",
+     "kartlar": [
+      "C3"
+     ],
+     "anlam": "tanim"
+    }
+   ]
+  },
+  {
+   "tur": "kart",
+   "kart_basligi": "ORHUN YAZITLARI",
+   "ogeler": [
+    {
+     "ikon": "harita",
+     "etiket": "62 Toplam Satır"
+    },
+    {
+     "ikon": "tac",
+     "etiket": "732 Kül Tigin"
+    },
+    {
+     "ikon": "ferman",
+     "etiket": "735 Bilge Kağan"
+    }
+   ],
+   "anlatim": [
+    {
+     "metin": "İki taştaki toplam 62 satır, asırlarca rüzgâra direnerek varlığını sürdürdü.",
+     "kartlar": [
+      "C2",
+      "C6"
+     ],
+     "anlam": "buyukluk"
+    }
+   ]
+  },
+  {
+   "tur": "harita",
+   "harita_turu": "konum",
+   "kamera": {
+    "merkez": [
+     102.83,
+     47.55
+    ],
+    "genislik_km": 2000
+   },
+   "isaretler": [
+    {
+     "ikon": "harita",
+     "yer": "Orhun Vadisi",
+     "etiket": "1889 Keşfi"
+    }
+   ],
+   "buyuk_yazi": {
+    "yazi": "1889 ORHUN VADİSİ",
+    "ust": "KEŞİF",
+    "cumle": 0
+   },
+   "anlatim": [
+    {
+     "metin": "Yazıtlar nihayet 1889 yılında Moğolistan'da, Orhun Vadisi'nde yeniden gün yüzüne çıkarıldı.",
+     "kartlar": [
+      "C5"
+     ],
+     "anlam": "olay"
+    }
+   ]
+  },
+  {
+   "tur": "zaman_katman",
+   "baslik": "AVRUPA DİL BİLİMİ VE ANITLAR",
+   "bolge": [
+    10,
+    45,
+    110,
+    60
+   ],
+   "yillar": [
+    1730,
+    1889,
+    1893
+   ],
+   "devletler": [],
+   "odak": {
+    "ad": "Orhun Vadisi",
+    "lon": 102.83,
+    "lat": 47.55,
+    "sahipler": {
+     "1889": "Keşif"
+    },
+    "kaynak": "C5"
+   },
+   "anlatim": [
+    {
+     "metin": "Daha önce 1730'da Strahlenberg'in Stockholm'de yayımladığı bilgiler, Sibirya ve bozkır hattındaki ilgiyi artırmıştı.",
+     "kartlar": [
+      "C8"
+     ],
+     "anlam": "hareket"
+    }
+   ]
+  },
+  {
+   "tur": "harita",
+   "harita_turu": "rota",
+   "kamera": {
+    "merkez": [
+     25.0,
+     58.0
+    ],
+    "genislik_km": 3500
+   },
+   "rotalar": [
+    {
+     "yol": [
+      "Helsinki",
+      "Sibirya"
+     ],
+     "ikon": "atli",
+     "etiket": "Fin Heyetleri",
+     "tur": "rota"
+    }
+   ],
+   "anlatim": [
+    {
+     "metin": "Bu merakla 1887 ve 1888'de Finlandiya'dan Sibirya'ya resmi araştırma heyetleri yollandı.",
+     "kartlar": [
+      "C9"
+     ],
+     "anlam": "hareket"
+    }
+   ]
+  },
+  {
+   "tur": "arsiv",
+   "ara": "Vilhelm Thomsen linguist portrait",
+   "tip": "portre",
+   "baslik": "VILHELM THOMSEN",
+   "alt": "Danimarkalı Dilbilimci, 1893",
+   "anlatim": [
+    {
+     "metin": "Danimarkalı dilbilimci Vilhelm Thomsen, 15 Aralık 1893'te Kopenhag'da runik yazıyı çözdüğünü bilim dünyasına duyurdu.",
+     "kartlar": [
+      "C7",
+      "C12"
+     ],
+     "anlam": "olay"
+    }
+   ]
+  },
+  {
+   "tur": "zaman",
+   "baslik": "METİNLERİN YAYIMLANMA SÜRECİ",
+   "olaylar": [
+    {
+     "yil": 1893,
+     "etiket": "Thomsen Şifreyi Çözdü",
+     "ikon": "defter"
+    },
+    {
+     "yil": 1894,
+     "etiket": "Radlof: Erste Lieferung",
+     "ikon": "ferman"
+    },
+    {
+     "yil": 1896,
+     "etiket": "Thomsen'in Büyük Eseri",
+     "ikon": "defter"
+    },
+    {
+     "yil": 1924,
+     "etiket": "Necib Asım: Orhun Abideleri",
+     "ikon": "ferman"
+    }
+   ],
+   "anlatim": [
+    {
+     "metin": "1894 Mart'ında Rus Türkolog Vasili Radlof aceleyle metinleri yayımlarken, Thomsen kapsamlı yapıtını 1896'da çıkardı.",
+     "kartlar": [
+      "C13",
+      "C15"
+     ],
+     "anlam": "sure"
+    },
+    {
+     "metin": "Türkiye'de ise anıtlar üzerine ilk kitap 1924 yılında Necib Asım tarafından yayımlandı.",
+     "kartlar": [
+      "C17"
+     ],
+     "anlam": "degisim"
+    }
+   ]
+  },
+  {
+   "tur": "harita",
+   "harita_turu": "konum",
+   "kamera": {
+    "merkez": [
+     102.83,
+     47.55
+    ],
+    "genislik_km": 1200
+   },
+   "isaretler": [
+    {
+     "ikon": "tac",
+     "yer": "Orhun Vadisi",
+     "etiket": "Bozkırın Hafızası"
+    }
+   ],
+   "anlatim": [
+    {
+     "metin": "Bilge Kağan'ın bin yıl önce aldığı bu karar olmasa, bu ses bozkırın rüzgârında büsbütün kaybolurdu; sence tarihi yaşatan taşa kazınan irade mi, yoksa onu çözen bilim insanları mı haklıydı?",
+     "kartlar": [
+      "C6"
+     ],
+     "anlam": "neden"
+    }
+   ]
+  }
+ ],
+ "_dikey": true
+}
