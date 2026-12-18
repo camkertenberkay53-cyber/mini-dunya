@@ -1,0 +1,62 @@
+[
+ {
+  "dosya": "masa_16x9_32073fc4a7.jpg",
+  "oran": "16:9",
+  "orta_dis": 0.611,
+  "model": "gemini-3.1-flash-image",
+  "istem": "Top-down flat lay photograph of an antique desk made of polished mahogany. warm brass desk lamp light from the top, cozy glow. Props arranged ONLY along the outer edges and corners of the frame: a vintage brass compass, a sextant, a rolled parchment scroll, an hourglass. The CENTER of the desk (about two thirds of the frame) is completely EMPTY bare wood surface — no paper, no map, no objects, no text in the center. Photorealistic, high detail, cinematic, subtle film grain. No people, no hands, no letters, no writing, no watermark.",
+  "ahsap": 2,
+  "isik": 2,
+  "takim": 1
+ },
+ {
+  "dosya": "masa_16x9_bf58945d8f.jpg",
+  "oran": "16:9",
+  "orta_dis": 0.831,
+  "model": "gemini-3.1-flash-image",
+  "istem": "Top-down flat lay photograph of an antique desk made of weathered oak planks. soft cool daylight from a window on the right. Props arranged ONLY along the outer edges and corners of the frame: a vintage brass compass, a sextant, a rolled parchment scroll, an hourglass. The CENTER of the desk (about two thirds of the frame) is completely EMPTY bare wood surface — no paper, no map, no objects, no text in the center. Photorealistic, high detail, cinematic, subtle film grain. No people, no hands, no letters, no writing, no watermark.",
+  "ahsap": 1,
+  "isik": 1,
+  "takim": 1
+ },
+ {
+  "dosya": "masa_16x9_6df11e49b8.jpg",
+  "oran": "16:9",
+  "orta_dis": 0.806,
+  "model": "gemini-3.1-flash-image",
+  "istem": "Top-down flat lay photograph of an antique desk made of aged olive wood. soft cool daylight from a window on the right. Props arranged ONLY along the outer edges and corners of the frame: a red wax seal stamp and sealing wax sticks, an old dagger with an ornate hilt, a few gold coins, a candle. The CENTER of the desk (about two thirds of the frame) is completely EMPTY bare wood surface — no paper, no map, no objects, no text in the center. Photorealistic, high detail, cinematic, subtle film grain. No people, no hands, no letters, no writing, no watermark.",
+  "ahsap": 4,
+  "isik": 1,
+  "takim": 2
+ },
+ {
+  "dosya": "masa_16x9_a8475f2e64.jpg",
+  "oran": "16:9",
+  "orta_dis": 0.724,
+  "model": "gemini-3.1-flash-image",
+  "istem": "Top-down flat lay photograph of an antique desk made of dark walnut wood with deep grain. golden late-afternoon sunbeam crossing diagonally. Props arranged ONLY along the outer edges and corners of the frame: a vintage brass compass, a sextant, a rolled parchment scroll, an hourglass. The CENTER of the desk (about two thirds of the frame) is completely EMPTY bare wood surface — no paper, no map, no objects, no text in the center. Photorealistic, high detail, cinematic, subtle film grain. No people, no hands, no letters, no writing, no watermark.",
+  "ahsap": 0,
+  "isik": 3,
+  "takim": 1
+ },
+ {
+  "dosya": "masa_16x9_0b3b877fd2.jpg",
+  "oran": "16:9",
+  "orta_dis": 0.814,
+  "model": "gemini-3.1-flash-image",
+  "istem": "Top-down flat lay photograph of an antique desk made of weathered oak planks. warm candlelight from the upper left, deep shadows. Props arranged ONLY along the outer edges and corners of the frame: a red wax seal stamp and sealing wax sticks, an old dagger with an ornate hilt, a few gold coins, a candle. The CENTER of the desk (about two thirds of the frame) is completely EMPTY bare wood surface — no paper, no map, no objects, no text in the center. Photorealistic, high detail, cinematic, subtle film grain. No people, no hands, no letters, no writing, no watermark.",
+  "ahsap": 1,
+  "isik": 0,
+  "takim": 2
+ },
+ {
+  "dosya": "masa_16x9_f925d3668a.jpg",
+  "oran": "16:9",
+  "orta_dis": 0.767,
+  "model": "gemini-3.1-flash-image",
+  "istem": "Top-down flat lay photograph of an antique desk made of rough dark pine boards. golden late-afternoon sunbeam crossing diagonally. Props arranged ONLY along the outer edges and corners of the frame: a vintage brass compass, a sextant, a rolled parchment scroll, an hourglass. The CENTER of the desk (about two thirds of the frame) is completely EMPTY bare wood surface — no paper, no map, no objects, no text in the center. Photorealistic, high detail, cinematic, subtle film grain. No people, no hands, no letters, no writing, no watermark.",
+  "ahsap": 3,
+  "isik": 3,
+  "takim": 1
+ }
+]
