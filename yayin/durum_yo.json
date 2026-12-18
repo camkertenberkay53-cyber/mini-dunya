@@ -2201,10 +2201,10 @@
   "neden": "kurgu: failure; rapor var: module 'cairo' has no attribute 'OPERATOR_SATURATION'"
  },
  "s-2026-12-19-gundem": {
-  "bosa_tl": 4.1,
-  "deneme": 1,
+  "bosa_tl": 7.43,
+  "deneme": 2,
   "durum": "hata",
-  "guncelleme": "2026-12-18T16:53:39+00:00",
+  "guncelleme": "2026-12-18T16:59:39+00:00",
   "kimlik": "s-2026-12-19-gundem",
   "neden": "kurgu: failure; rapor var: module 'cairo' has no attribute 'OPERATOR_SATURATION'"
  },
