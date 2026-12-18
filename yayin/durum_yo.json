@@ -2368,6 +2368,14 @@
   "video": "s-2026-12-19-hatay-neden-1939-da-turkiye-ye-katildi.mp4",
   "video_id": "ruEqW0tr6HQ"
  },
+ "s-2026-12-19-kibris-neden-ikiye-bolundu": {
+  "bosa_tl": 3.2,
+  "deneme": 1,
+  "durum": "hata",
+  "guncelleme": "2026-12-18T17:10:31+00:00",
+  "kimlik": "s-2026-12-19-kibris-neden-ikiye-bolundu",
+  "neden": "kurgu: failure; rapor var: seslendirme: Gemini seslendirme tamamlanamadı: parça 1 seslendirilemedi: dinleme denetimi: kapsam 0.78, fazla 0.12, eklenti 21 — duyulan: Akdenizin bu adasında başkenti ortadan ikiye bölen hat neden hala yerinde duruyor? 1968-19"
+ },
  "u-2026-12-08-araba-nasil-icat-edildi-ve-dunyaya-nasil-yayildi": {
   "cesitlilik": {
    "aci": "ekonomi",
