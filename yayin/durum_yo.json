@@ -2193,10 +2193,10 @@
   "video_id": "2bDgkWNbNlg"
  },
  "s-2026-12-18-roma-imparatorlugu-hic-yikilmasaydi-ne-olurdu": {
-  "bosa_tl": 7.43,
-  "deneme": 2,
+  "bosa_tl": 12.21,
+  "deneme": 3,
   "durum": "hata",
-  "guncelleme": "2026-12-18T16:25:43+00:00",
+  "guncelleme": "2026-12-18T16:31:49+00:00",
   "kimlik": "s-2026-12-18-roma-imparatorlugu-hic-yikilmasaydi-ne-olurdu",
   "neden": "kurgu: failure; rapor var: module 'cairo' has no attribute 'OPERATOR_SATURATION'"
  },
