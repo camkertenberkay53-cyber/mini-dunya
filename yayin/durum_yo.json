@@ -2038,6 +2038,14 @@
   "video": "s-2026-12-18-osmanli-birinci-dunya-savasi-na-girmeseydi-ne-ol.mp4",
   "video_id": "2KVPnFKYHcU"
  },
+ "s-2026-12-18-p1-kanuni-sultan-suleyman-malta-yi-alsaydi-ne-olurd": {
+  "bosa_tl": 3.26,
+  "deneme": 1,
+  "durum": "hata",
+  "guncelleme": "2026-12-18T15:28:19+00:00",
+  "kimlik": "s-2026-12-18-p1-kanuni-sultan-suleyman-malta-yi-alsaydi-ne-olurd",
+  "neden": "kurgu: failure; rapor var: module 'cairo' has no attribute 'OPERATOR_SATURATION'"
+ },
  "s-2026-12-18-p1-osmanli-viyana-yi-alsaydi-avrupa-nasil-olurdu": {
   "bosa_tl": 4.3,
   "cesitlilik": {
