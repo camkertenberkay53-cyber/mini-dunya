@@ -1,0 +1,334 @@
+{
+ "baslik": "Napolyon Amerika'yı Neden Ucuza Sattı? 🇺🇸🗺️",
+ "aciklama": "Napolyon Bonaparte koskoca Louisiana topraklarını ABD'ye neden sadece 15 milyon dolara sattı? Haiti isyanı, İngiliz donanması ve Türkiye'nin 2,7 katı büyüklüğündeki satışın perde arkası.",
+ "sahneler": [
+  {
+   "tur": "dunya",
+   "etiket": "TARİH | EFSANELER",
+   "baslik": "PARAYA MI SIKIŞMIŞTI?",
+   "kamera": {
+    "merkez": [
+     -95.0,
+     38.0
+    ],
+    "genislik_km": 5500
+   },
+   "kamera_son": {
+    "merkez": [
+     2.35,
+     48.85
+    ],
+    "genislik_km": 3000
+   },
+   "ulkeler": [
+    {
+     "iso": "US",
+     "renk": "#2b5797"
+    },
+    {
+     "iso": "FR",
+     "renk": "#b91d47"
+    }
+   ],
+   "toplar": [
+    {
+     "iso": "FR",
+     "konum": [
+      2.35,
+      48.85
+     ],
+     "ifade": "kararli",
+     "sapka": "asker"
+    }
+   ],
+   "anlatim": [
+    {
+     "metin": "Çoğu kişi Napolyon'un Louisiana'yı sadece nakit ihtiyacından sattığını sanır; fakat gerçek bambaşkaydı.",
+     "anlam": "tanim",
+     "kartlar": [
+      "C2",
+      "C5"
+     ]
+    },
+    {
+     "metin": "Göründüğünden çok daha derin hesaplarım vardı!",
+     "anlam": "olay",
+     "konusan": "FR"
+    }
+   ]
+  },
+  {
+   "tur": "harita",
+   "harita_turu": "rota",
+   "yil": "1801",
+   "kamera": {
+    "merkez": [
+     -72.5,
+     19.0
+    ],
+    "genislik_km": 2000
+   },
+   "devletler": [
+    {
+     "ad": "Fransa",
+     "rakip": false,
+     "yayilma_merkezi": "Paris"
+    }
+   ],
+   "sehirler": [
+    {
+     "ad": "Le Cap",
+     "vurgu": true,
+     "konum": [
+      -72.2,
+      19.75
+     ]
+    }
+   ],
+   "rotalar": [
+    {
+     "yol": [
+      "Brest",
+      "Le Cap"
+     ],
+     "ikon": "gemi",
+     "etiket": "Leclerc Seferi",
+     "tur": "ok"
+    }
+   ],
+   "isaretler": [
+    {
+     "ikon": "savas",
+     "yer": "Le Cap",
+     "etiket": "İsyan 1801"
+    }
+   ],
+   "anlatim": [
+    {
+     "metin": "1. İSYAN VE SALGIN: Napolyon 1801'de Toussaint Louverture idaresindeki Haiti'ye General Leclerc'i gönderdi.",
+     "anlam": "hareket",
+     "kartlar": [
+      "C1",
+      "C6"
+     ]
+    }
+   ]
+  },
+  {
+   "tur": "dunya",
+   "etiket": "ANTLAŞMA | PARİS",
+   "kamera": {
+    "merkez": [
+     2.35,
+     48.85
+    ],
+    "genislik_km": 1500
+   },
+   "belge": {
+    "baslik": "LOUISIANA SATIŞI",
+    "alt": "Paris Antlaşması · 30 Nisan 1803",
+    "cumle": 0
+   },
+   "ulkeler": [
+    {
+     "iso": "FR",
+     "renk": "#0055a5"
+    },
+    {
+     "iso": "US",
+     "renk": "#b22234"
+    }
+   ],
+   "toplar": [
+    {
+     "iso": "US",
+     "konum": [
+      2.1,
+      48.7
+     ],
+     "ifade": "mutlu",
+     "sapka": "yok"
+    }
+   ],
+   "anlatim": [
+    {
+     "metin": "30 Nisan 1803'te Paris'te Robert Livingston ve James Monroe ile tarihi antlaşma imzalandı.",
+     "anlam": "olay",
+     "kartlar": [
+      "C22"
+     ]
+    },
+    {
+     "metin": "Bütün bu vadi artık bizim!",
+     "anlam": "tanim",
+     "konusan": "US"
+    }
+   ]
+  },
+  {
+   "tur": "teleskop",
+   "baslik": "TOPRAK VE ÖLÇEK",
+   "boyut": "alan",
+   "yon": "buyut",
+   "nesneler": [
+    {
+     "ad": "Türkiye",
+     "deger": 783562,
+     "birim": "km²",
+     "kaynak": "C21",
+     "guven": "yaklasik"
+    },
+    {
+     "ad": "Louisiana Arazisi",
+     "deger": 2100000,
+     "birim": "km²",
+     "kaynak": "C21"
+    }
+   ],
+   "anlatim": [
+    {
+     "metin": "Satılan bu arazi yaklaşık 2.100.000 kilometrekareydi.",
+     "anlam": "karsilastirma",
+     "kartlar": [
+      "C21",
+      "C28"
+     ]
+    }
+   ]
+  },
+  {
+   "tur": "harita",
+   "harita_turu": "buyume",
+   "yil": "1803",
+   "kamera": {
+    "merkez": [
+     -96.0,
+     39.0
+    ],
+    "genislik_km": 4000
+   },
+   "devletler": [
+    {
+     "ad": "ABD",
+     "rakip": false,
+     "yayilma_merkezi": "Washington"
+    }
+   ],
+   "sehirler": [
+    {
+     "ad": "Washington",
+     "vurgu": true,
+     "konum": [
+      -77.03,
+      38.9
+     ]
+    }
+   ],
+   "buyume": {
+    "devlet": "ABD",
+    "yillar": [
+     1800,
+     1803
+    ]
+   },
+   "anlatim": [
+    {
+     "metin": "ABD toplam 15 milyon dolar ödeyerek yüzölçümünü bir anda ikiye katladı.",
+     "anlam": "degisim",
+     "kartlar": [
+      "C21",
+      "C23",
+      "C28"
+     ]
+    }
+   ]
+  },
+  {
+   "tur": "yazi",
+   "satirlar": [
+    "HEKTARI 7 CENT",
+    "15 MİLYON DOLAR"
+   ],
+   "vurgu": 0,
+   "alt": "Tarihin en karlı emlak antlaşması",
+   "anlatim": [
+    {
+     "metin": "Hektarı yalnızca 7 cente gelen bu devasa satış, Amerika'nın batıya yayılış kapısını açtı.",
+     "anlam": "buyukluk",
+     "kartlar": [
+      "C21",
+      "C23"
+     ]
+    }
+   ]
+  },
+  {
+   "tur": "dunya",
+   "etiket": "SONUÇ | STRATEJİ",
+   "kamera": {
+    "merkez": [
+     -40.0,
+     35.0
+    ],
+    "genislik_km": 8500
+   },
+   "kamera_son": {
+    "merkez": [
+     2.35,
+     48.85
+    ],
+    "genislik_km": 3000
+   },
+   "ulkeler": [
+    {
+     "iso": "FR",
+     "renk": "#0055a5"
+    },
+    {
+     "iso": "US",
+     "renk": "#b22234"
+    }
+   ],
+   "buyuk_yazi": {
+    "yazi": "HATA MI, TAKTİK Mİ?",
+    "ust": "NAPOLYON'UN KARARI",
+    "cumle": 0
+   },
+   "toplar": [
+    {
+     "iso": "FR",
+     "konum": [
+      2.35,
+      48.85
+     ],
+     "ifade": "kararli",
+     "sapka": "asker"
+    },
+    {
+     "iso": "US",
+     "konum": [
+      -77.0,
+      38.9
+     ],
+     "ifade": "mutlu",
+     "sapka": "yok"
+    }
+   ],
+   "anlatim": [
+    {
+     "metin": "Görüldüğü gibi sebep çaresizlik değil; Karayipler fiyaskosu ve İngiltere'ye karşı zorunlu bir liderlik kararıydı.",
+     "anlam": "neden",
+     "kartlar": [
+      "C6",
+      "C9"
+     ]
+    },
+    {
+     "metin": "Sence Napolyon'un bu satışı tarihin en büyük hatası mıydı, yoksa kaçınılmaz bir taktik mi?",
+     "anlam": "tanim"
+    }
+   ]
+  }
+ ],
+ "_dikey": true
+}
