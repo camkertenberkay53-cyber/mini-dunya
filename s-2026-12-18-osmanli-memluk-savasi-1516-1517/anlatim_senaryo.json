@@ -1,29 +1,32 @@
 {
- "baslik": "Osmanlı-Memlûk Savaşı: 267 Yıllık Devlet Nasıl Yıkıldı?",
- "aciklama": "1516-1517 Mısır Seferi ile Osmanlı İmparatorluğu'nun Memlûk Sultanlığı'nı ortadan kaldırarak Orta Doğu'ya hâkim oluşunun stratejik dönüm noktaları.",
+ "baslik": "Osmanlı-Memlük Savaşı: 250 Yıllık Devlet Nasıl Yıkıldı?",
+ "aciklama": "1516-1517 Osmanlı-Memlük Savaşı, Orta Doğu'daki dengeleri kökten değiştirdi. I. Selim'in seyyar sahra topları ve stratejik hamleleri 250 yıllık Memlük Sultanlığı'nı bir yılda nasıl tarih sahnesinden sildi?",
  "karakterler": [
   {
    "ad": "I. Selim",
-   "tarif": "Middle-aged Ottoman sultan, stern expression, intense gaze, large white turban with red finial, dark ornate kaftan with fur lining"
-  },
-  {
-   "ad": "Kansu Gavri",
-   "tarif": "Elderly Mamluk sultan, grey beard, opulent ceremonial turban, golden Islamic brigandine armor, resolute posture"
+   "tarif": "Middle-aged Ottoman sultan with a determined gaze, wearing an imperial white turban, dark green caftan trimmed with fur"
   }
  ],
  "sahneler": [
   {
    "tur": "harita",
-   "harita_turu": "rota",
+   "harita_turu": "konum",
    "kure_acilis": true,
-   "kanca_yazi": "267 YILLIK SULTANLIK NASIL YIKILDI?",
+   "kanca_yazi": "250 YILLIK DEVLET NASIL YIKILDI?",
    "yil": 1516,
    "kamera": {
     "merkez": [
      35.0,
-     32.0
+     33.0
     ],
     "genislik_km": 2400
+   },
+   "kamera_son": {
+    "merkez": [
+     36.0,
+     34.0
+    ],
+    "genislik_km": 1600
    },
    "devletler": [
     {
@@ -37,6 +40,60 @@
      "yayilma_merkezi": "Kahire"
     }
    ],
+   "isaretler": [
+    {
+     "ikon": "savas",
+     "yer": "Mercidabık",
+     "etiket": "Kritik Eşik 1516"
+    }
+   ],
+   "anlatim": [
+    {
+     "metin": "İki buçuk asırlık koca bir imparatorluk, yalnızca bir yıl içinde tamamen haritadan silinebilir miydi?",
+     "kartlar": [
+      "C10",
+      "C18"
+     ],
+     "anlam": "tanim"
+    }
+   ]
+  },
+  {
+   "tur": "arsiv",
+   "ara": "Sultan Selim I portrait",
+   "tip": "portre",
+   "baslik": "YAVUZ SULTAN SELİM",
+   "alt": "Osmanlı minyatürü, 16. yüzyıl",
+   "anlatim": [
+    {
+     "metin": "1491 barışından beri süren gerginlik, Osmanlı tahtındaki I. Selim ile yeni bir hesaplaşmaya dönüştü.",
+     "kartlar": [
+      "C5",
+      "C6",
+      "C14"
+     ],
+     "anlam": "neden"
+    }
+   ]
+  },
+  {
+   "tur": "harita",
+   "harita_turu": "rota",
+   "yil": 1516,
+   "kamera": {
+    "merkez": [
+     32.0,
+     39.0
+    ],
+    "genislik_km": 1500
+   },
+   "kamera_son": {
+    "merkez": [
+     37.0,
+     36.5
+    ],
+    "genislik_km": 900
+   },
    "rotalar": [
     {
      "yol": [
@@ -45,93 +102,69 @@
       "Halep"
      ],
      "ikon": "ordu",
-     "etiket": "1516 Seferi",
-     "tur": "ok"
-    }
-   ],
-   "isaretler": [
-    {
-     "ikon": "savas",
-     "yer": "Halep",
-     "etiket": "Hedef: Suriye"
+     "etiket": "I. Selim Seferi",
+     "tur": "rota"
     }
    ],
    "anlatim": [
     {
-     "metin": "267 yıllık köklü bir imparatorluk, tek bir taktik hata yüzünden sadece birkaç ayda yıkılabilir mi?",
-     "kartlar": [
-      "C18",
-      "C27"
-     ],
-     "anlam": "neden"
-    }
-   ]
-  },
-  {
-   "tur": "arsiv",
-   "ara": "Sultan Selim I portrait miniature",
-   "tip": "portre",
-   "baslik": "YAVUZ SULTAN SELİM",
-   "alt": "Osmanlı Minyatürü, 16. yüzyıl",
-   "anlatim": [
-    {
-     "metin": "1516 yılında I. Selim, ordusuyla Memlûk Sultanlığı'na karşı büyük Suriye ve Mısır seferine çıktı.",
+     "metin": "I. Selim, 1516 yazında ordusuyla Memlük Sultanlığı'na karşı sefere çıktı.",
      "kartlar": [
       "C3",
-      "C15"
+      "C12"
      ],
-     "anlam": "olay"
+     "anlam": "hareket"
     }
    ]
   },
   {
-   "tur": "zaman",
-   "olaylar": [
+   "tur": "karsilastirma",
+   "ogeler": [
     {
-     "yil": 1485,
-     "etiket": "Çukurova Savaşları",
-     "ikon": "savas"
+     "etiket": "Osmanlı Seyyar Sahra Topu",
+     "deger": 150,
+     "ikon": "top"
     },
     {
-     "yil": 1514,
-     "etiket": "Çaldıran Muharebesi",
-     "ikon": "bayrak"
-    },
-    {
-     "yil": 1516,
-     "etiket": "Büyük Mısır Seferi",
-     "ikon": "ordu"
+     "etiket": "Memlük Sahra Topu",
+     "deger": 0,
+     "ikon": "suvari"
     }
    ],
    "anlatim": [
     {
-     "metin": "İki devlet arasında II. Bayezid devrinden beri süren sınır çekişmeleri, er geç kesin bir hesaplaşmayı doğuracaktı.",
+     "metin": "Tüm dengeleri değiştiren asıl hamle, Osmanlı ordusunun merkezindeki 150 seyyar sahra topuydu.",
      "kartlar": [
-      "C7",
-      "C11",
-      "C14"
+      "C13"
      ],
-     "anlam": "sure"
+     "anlam": "karsilastirma"
     }
    ]
   },
   {
    "tur": "harita",
-   "harita_turu": "kusatma",
+   "harita_turu": "rota",
    "yil": 1517,
    "kamera": {
     "merkez": [
-     31.25,
-     30.05
+     33.0,
+     31.0
     ],
-    "genislik_km": 280
+    "genislik_km": 1200
    },
-   "kusatma": {
-    "yer": "Kahire",
-    "kusatan": "Osmanlı",
-    "sonuc": "dustu",
-    "etiket": "Kahire Düştü (1517)"
-   },
+   "rotalar": [
+    {
+     "yol": [
+      "Halep",
+      "Şam",
+      "Gazze",
+      "Kahire"
+     ],
+     "ikon": "ordu",
+     "etiket": "Kahire Yürüyüşü",
+     "tur": "ok"
+    }
+   ],
    "sehirler": [
     {
      "ad": "Kahire",
@@ -144,41 +177,44 @@
    ],
    "anlatim": [
     {
-     "metin": "1517'de Ridaniye yenilgisinin ardından Kahire düştü; yakalanan son Memlûk sultanı Tomanbay idam edildi.",
+     "metin": "1516 ve 1517'de Mercidabık ve Ridaniye muharebeleri sonucu Memlûk Devleti yıkıldı.",
      "kartlar": [
-      "C4",
-      "C22"
+      "C10",
+      "C18",
+      "C27"
      ],
-     "anlam": "degisim"
+     "anlam": "hareket"
     }
    ]
   },
   {
-   "tur": "kart",
-   "kart_basligi": "SEFERİN ASKERÎ VE SİYASÎ BİLANÇOSU",
-   "ogeler": [
+   "tur": "zaman",
+   "olaylar": [
     {
-     "ikon": "asker",
-     "etiket": "2.000 İtaatsiz Esir İdamı"
+     "yil": 1491,
+     "etiket": "Eski Sınırlar",
+     "ikon": "ferman"
     },
     {
-     "ikon": "tac",
-     "etiket": "267 Yıllık Saltanatın Sonu"
+     "yil": 1516,
+     "etiket": "Mercidabık",
+     "ikon": "savas"
     },
     {
-     "ikon": "harita",
-     "etiket": "Kutsal Toprakların Osmanlıya Geçişi"
+     "yil": 1517,
+     "etiket": "Memlük Devleti Yıkıldı",
+     "ikon": "tac"
     }
    ],
    "anlatim": [
     {
-     "metin": "Savaş sonunda itaat etmeyen 2000 kadar Memlûk askeri idam edilirken Mısır tamamen ilhak edildi.",
+     "metin": "Yirmi beş yıllık barış, teknolojik üstünlüğün belirlediği tek bir yılda kökten değişti.",
      "kartlar": [
-      "C1",
-      "C2",
-      "C18"
+      "C5",
+      "C6",
+      "C10"
      ],
-     "anlam": "buyukluk"
+     "anlam": "degisim"
     }
    ]
   },
@@ -189,56 +225,26 @@
    "kamera": {
     "merkez": [
      35.0,
-     28.0
+     31.0
     ],
-    "genislik_km": 3000
+    "genislik_km": 2200
    },
-   "devletler": [
-    {
-     "ad": "Osmanlı",
-     "rakip": false,
-     "yayilma_merkezi": "İstanbul"
-    }
-   ],
    "buyume": {
     "devlet": "Osmanlı",
     "yillar": [
-     1515,
+     1516,
      1517
     ]
    },
-   "sehirler": [
-    {
-     "ad": "Kudüs",
-     "vurgu": true,
-     "konum": [
-      35.21,
-      31.76
-     ]
-    },
-    {
-     "ad": "Kahire",
-     "vurgu": true,
-     "konum": [
-      31.23,
-      30.04
-     ]
-    }
-   ],
    "anlatim": [
     {
-     "metin": "Böylece Suriye, Kudüs ve Mısır Osmanlı sınırlarına dahil edilerek 267 yıllık devlet haritadan tamamen silindi.",
+     "metin": "Böylece 250 yıllık devlet silinirken Orta Doğu el değiştirdi; peki Memlükler top kullansaydı sonuç değişir miydi?",
      "kartlar": [
-      "C18",
-      "C21",
-      "C27"
+      "C10",
+      "C11",
+      "C16"
      ],
-     "anlam": "degisim"
-    },
-    {
-     "metin": "Memlûkler sabit hat kurma hatasını yapmayıp meydanda kalsaydı, bugün Orta Doğu haritası nasıl görünürdü?",
-     "kartlar": [],
-     "anlam": "neden"
+     "anlam": "tanim"
     }
    ]
   }
