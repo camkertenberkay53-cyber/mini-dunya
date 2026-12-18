@@ -805,11 +805,11 @@ def _sahneli_senaryo(g, konu, ara, bicim, bolum=None, ozetler=None) -> dict:
             sen2, h2 = sen, h
         sen = sen2
         from motor.anlatim import gz_ortak as _gz
-        if _gz.imza_eksik_mi(h2):   # Faz-153: imza zorunlu — tek odaklı ikinci onarım, sonra (Tarih) yedek çevirme
-            imz = [x for x in h2 if x.startswith("imza tekniği eksik")]
+        if _gz.imza_sorunu(h2):   # Faz-153/155: imza zorunlu + düz harita sınırı — hedefli ikinci onarım, sonra yedek
+            imz = [x for x in h2 if x.startswith(("imza tekniği eksik", "düz harita fazla"))]
             log(f"imza kapısı: {imz[0][:120]} → hedefli onarım")
             sen3 = _gemini_json(g, istem + "\n\nTEK DÜZELTME: aşağıdaki senaryoya, istemdeki İMZA TEKNİKLERİ listesinden "
-                                "konuya en uygun sahne(ler)i EKLE ya da mevcut bir sahneyi o türe ÇEVİR (" + imz[0]
+                                "konuya en uygun sahne(ler)i EKLE ya da mevcut düz harita sahnelerini o türlere ÇEVİR (" + " | ".join(imz)
                                 + "). Anlatım cümlelerini, kart kimliklerini ve diğer sahneleri değiştirme; aynı JSON "
                                 "biçimi.\n\nSENARYO:\n" + json.dumps(sen, ensure_ascii=False)[:12000],
                                 "anlatim_imza", {"bolum": (bolum or {}).get("no")})
@@ -818,13 +818,20 @@ def _sahneli_senaryo(g, konu, ara, bicim, bolum=None, ozetler=None) -> dict:
             if isinstance(sen3, dict) and sen3.get("sahneler"):
                 h3 = senaryo_denetle(sen3, ara, bicim, bolum_mu=bolum is not None,
                                      hedef_kelime=(bolum or {}).get("kelime"))
-                if not _gz.imza_eksik_mi(h3) and len(h3) <= len(h2) + 1:
+                _diger = lambda hs: [x for x in hs if not _gz.imza_sorunu([x])]   # noqa: E731
+                if sum(_gz.imza_sorunu([x]) for x in h3) < sum(_gz.imza_sorunu([x]) for x in h2) \
+                        and len(_diger(h3)) <= len(_diger(h2)) + 1:
                     sen, h2 = sen3, h3
                     log("imza kapısı: hedefli onarım tuttu")
             if _gz.imza_eksik_mi(h2) and tarz() != "dunya":
-                not_ = _gz.imza_yedek_tarih(sen.get("sahneler") or [], int(sen.get("yil") or 1500))
-                log(f"imza kapısı: {not_ or 'yedek uygulanamadı'}")
-                if not_:
+                notlar_ = _gz.imza_yedek_tarih_hepsi(sen.get("sahneler") or [],
+                                                     _gz.imza_en_az(bicim, bolum is not None),
+                                                     int(sen.get("yil") or 1500))
+                if not notlar_:   # hiç çevrilemediyse son çare tek sahne (kanca haritası dahil)
+                    n1 = _gz.imza_yedek_tarih(sen.get("sahneler") or [], int(sen.get("yil") or 1500))
+                    notlar_ = [n1] if n1 else []
+                log(f"imza kapısı: {'; '.join(notlar_) or 'yedek uygulanamadı'}")
+                if notlar_:
                     h2 = [x for x in h2 if not x.startswith("imza tekniği eksik")]
         kritik = [x for x in h2 if "bilinmeyen kart" in x or "kaynak kartı" in x or "sahneler yok" in x
                   or "yazıyla" in x]
