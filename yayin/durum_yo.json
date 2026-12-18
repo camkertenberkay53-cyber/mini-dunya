@@ -2573,10 +2573,10 @@
   "video_id": "gsfHeOLQe_k"
  },
  "u-2026-12-18-aya-ilk-ayak-basan-insanlar": {
-  "bosa_tl": 39.01,
-  "deneme": 1,
+  "bosa_tl": 73.13,
+  "deneme": 2,
   "durum": "hata",
-  "guncelleme": "2026-12-18T15:56:03+00:00",
+  "guncelleme": "2026-12-18T16:13:39+00:00",
   "kimlik": "u-2026-12-18-aya-ilk-ayak-basan-insanlar",
   "neden": "kurgu: failure; rapor var: module 'cairo' has no attribute 'OPERATOR_SATURATION'"
  }
