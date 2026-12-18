@@ -2504,6 +2504,14 @@
   "video": "s-2026-12-19-kibris-neden-ikiye-bolundu.mp4",
   "video_id": "R5S8QwaSDvU"
  },
+ "s-2026-12-19-p2-osmanli-viyana-yi-alsaydi-avrupa-nasil-olurdu": {
+  "bosa_tl": 3.67,
+  "deneme": 1,
+  "durum": "hata",
+  "guncelleme": "2026-12-18T17:31:39+00:00",
+  "kimlik": "s-2026-12-19-p2-osmanli-viyana-yi-alsaydi-avrupa-nasil-olurdu",
+  "neden": "kurgu: failure; rapor var: module 'cairo' has no attribute 'OPERATOR_SATURATION'"
+ },
  "u-2026-12-08-araba-nasil-icat-edildi-ve-dunyaya-nasil-yayildi": {
   "cesitlilik": {
    "aci": "ekonomi",
