@@ -1,0 +1,319 @@
+{
+ "konu": "Göktürk Kağanlığı",
+ "format": "shorts",
+ "kimlik": "s-2026-12-19-gokturk-kaganligi",
+ "motor": "anlatim",
+ "notlar": [
+  "haritalar: ['konum', 'buyume', 'kusatma', 'rota']",
+  "anlamsal kamera: 1 sahneye anlama göre kamera hareketi verildi",
+  "anlatım temposu 12.8 → 13.8 kr/sn (%8 hızlandırıldı)"
+ ],
+ "tarz": "harita",
+ "cesitlilik": {
+  "kanca": "sonbas",
+  "aci": "hata",
+  "kapanis": "olmasaydi"
+ },
+ "dil": "tr",
+ "arama": [
+  "Göktürkler",
+  "İkinci Doğu Göktürk Kağanlığı",
+  "Orhun Yazıtları"
+ ],
+ "kanca_benzerligi": {
+  "oran": 0.51,
+  "en_benzer": "Koca bir imparatorluğun kaderini tek bir günde kaybetmek nasıl bir histir?"
+ },
+ "dogrulama": [
+  "çıkarıldı: 'Fakat her şeyi değiştiren tek hata, 582 yılındaki taht çekiş' (582 yılındaki bölünmenin 'taht çekişmesi' veya 'tek hata' ol)",
+  "düzeltildi: 'Tam 52 yıl süren esaret döneminde Türk boyları Sar' → '639'da Taizong, yerleşik Türk halklarının Çelebi K' (Türk boylarının Sarı Irmak çevresine yerleştirilmesinin 52 y)",
+  "düzeltildi: '630'daki o tek iç bölünme yaşanmasaydı, Asya harit' → '582'deki o bölünme yaşanmasaydı, Asya haritası bug' (Kartlara göre bölünme 630'da değil, 582 yılında gerçekleşmiş)"
+ ],
+ "tamamlanan_konumlar": 4,
+ "atilan_ogeler": [
+  "sahne 1 devletler: {\"ad\": \"Doğu Göktürk\", \"rakip\": false, \"yayilma_merkezi\": \"Ö → 'Doğu Göktürk' 700 sınır verisinde yok",
+  "sahne 1 devletler: {\"ad\": \"Tang Hanedanlığı\", \"rakip\": true, \"yayilma_merkezi\": → 'Tang Hanedanlığı' 700 sınır verisinde yok",
+  "sahne 4 devletler: {\"ad\": \"Doğu Göktürk\", \"rakip\": false} → 'Doğu Göktürk' 600 sınır verisinde yok",
+  "sahne 4 devletler: {\"ad\": \"Sui Hanedanlığı\", \"rakip\": true} → 'Sui Hanedanlığı' 600 sınır verisinde yok"
+ ],
+ "kelime": 124,
+ "diyalog_cumle": 0,
+ "ses_modeli": "gemini-3.8-flash-tts",
+ "ses_motoru": [
+  "gemini"
+ ],
+ "anlamsal_plan": [
+  {
+   "sahne": 1,
+   "tur": "harita",
+   "anlam": "olay",
+   "fiil_uyumu": null,
+   "kamera_niyeti": "yaklas",
+   "kamera": "yaklas"
+  },
+  {
+   "sahne": 2,
+   "tur": "harita",
+   "anlam": "olay",
+   "fiil_uyumu": null,
+   "kamera_niyeti": "yaklas",
+   "kamera": "yaklas"
+  },
+  {
+   "sahne": 3,
+   "tur": "nehir",
+   "anlam": "degisim",
+   "fiil_uyumu": false,
+   "kamera_niyeti": "sabit",
+   "kamera": "yok"
+  },
+  {
+   "sahne": 4,
+   "tur": "harita",
+   "anlam": "hareket",
+   "fiil_uyumu": true,
+   "kamera_niyeti": "takip",
+   "kamera": "sabit"
+  },
+  {
+   "sahne": 5,
+   "tur": "strateji",
+   "anlam": "olay",
+   "fiil_uyumu": null,
+   "kamera_niyeti": "yaklas",
+   "kamera": "yok"
+  },
+  {
+   "sahne": 6,
+   "tur": "zaman",
+   "anlam": "sure",
+   "fiil_uyumu": true,
+   "kamera_niyeti": "sabit",
+   "kamera": "yok"
+  },
+  {
+   "sahne": 7,
+   "tur": "arsiv",
+   "anlam": "olay",
+   "fiil_uyumu": null,
+   "kamera_niyeti": "yaklas",
+   "kamera": "yok"
+  },
+  {
+   "sahne": 8,
+   "tur": "harita",
+   "anlam": "hareket",
+   "fiil_uyumu": true,
+   "kamera_niyeti": "takip",
+   "kamera": "sabit"
+  },
+  {
+   "sahne": 9,
+   "tur": "karsilastirma",
+   "anlam": "karsilastirma",
+   "fiil_uyumu": true,
+   "kamera_niyeti": "kay",
+   "kamera": "yok"
+  }
+ ],
+ "gorsel_birlesim": {
+  "palet": "zumrut",
+  "yazi": "klasik",
+  "gecis": "yakinlas",
+  "kamera": "nefes",
+  "doku": "isik",
+  "yon": 1,
+  "cerceve": "masa",
+  "dekor_tohum": 568118,
+  "gecis_sn": 0.51,
+  "dekor": "masa_9x16_ce3ef35027.jpg"
+ },
+ "tema": "zumrut",
+ "resim": {
+  "planli": 0,
+  "uretilen": 0
+ },
+ "duzen": {
+  "gorsel": 0.0,
+  "harita": 0.55,
+  "infografik": 0.45
+ },
+ "ses_temposu": {
+  "once": 12.8,
+  "sonra": 13.8,
+  "hedef": 15.0
+ },
+ "_tempo_orani": 1.08,
+ "sure_sn": 67.63,
+ "klip": {
+  "adet": 0,
+  "ekran_sn": 0,
+  "oran": 0.0
+ },
+ "gorsel_atif": [],
+ "foto_sayisi": 0,
+ "yakin_sayisi": 0,
+ "olcek_hesap": [],
+ "fizik_model": [],
+ "arsiv_sayisi": 0,
+ "gorsel_tekrar": {
+  "kare": 45,
+  "tekrar_orani": 0.044
+ },
+ "sinir_kaynaklari": [
+  {
+   "devlet": "Göktürk",
+   "kaynak": "Göktürks",
+   "sinir_yili": 600
+  }
+ ],
+ "gorsel_imza": [
+  "harita:isaretler",
+  "harita:buyume",
+  "nehir",
+  "harita:kusatma",
+  "strateji:ordular",
+  "zaman",
+  "arsiv",
+  "harita:rotalar",
+  "karsilastirma"
+ ],
+ "gorsel_kimlik": {
+  "sahne": [
+   "harita:isaretler",
+   "harita:buyume",
+   "nehir",
+   "harita:kusatma",
+   "strateji:ordular",
+   "zaman",
+   "arsiv",
+   "harita:rotalar",
+   "karsilastirma"
+  ],
+  "animasyon": [
+   "arsiv",
+   "buyume",
+   "harita",
+   "isaretler",
+   "karsilastirma",
+   "kusatma",
+   "nehir",
+   "ordular",
+   "rotalar",
+   "strateji",
+   "zaman"
+  ],
+  "kamera": [
+   "yaklas",
+   "yaklas",
+   "yok",
+   "sabit",
+   "yok",
+   "yok",
+   "yok",
+   "sabit",
+   "yok"
+  ],
+  "varlik": [
+   "eser:emperor taizong of tang court portrait yan liben",
+   "ikon:asker",
+   "ikon:atli",
+   "ikon:bayrak",
+   "ikon:kale",
+   "ikon:ordu",
+   "ikon:savas",
+   "ikon:suvari"
+  ],
+  "zemin": [
+   "gorunum:zumrut",
+   "aile:arsiv",
+   "aile:harita",
+   "aile:karsilastirma",
+   "aile:nehir",
+   "aile:strateji",
+   "aile:zaman",
+   "palet:zumrut",
+   "yazi:klasik",
+   "gecis:yakinlas",
+   "kameradili:nefes",
+   "doku:isik",
+   "cerceve:masa",
+   "dekor:masa_9x16_ce3ef35027.jpg"
+  ]
+ },
+ "kare_izi": [
+  "c62a26962c06cc91|613e43522a7e8f403e4f4e70|5e5a4f70631817484125364e462f241e",
+  "76332116263c8699|91443843379a7c3333373b81|634e443e59172a475f163451553f2d25",
+  "562b2516261e8299|8c423449309882372d394084|61493c435718294a60132b5e57413025",
+  "56732716261e8299|814d33493193872f2b364290|624d3d445916234d601220635a403126",
+  "5637371626368e99|894a3e463692762f29383e93|67482b406418204e651315655e41352b",
+  "76272b16163e8499|964840452a98812d2e37447a|674b2a46611b214d6711125e5e41332c",
+  "260f2b36162e8699|8d4d42472b8c902b31373c7d|68522948601b1c4f691114555f42322c",
+  "67073336162f8298|904c3a4838988533322a4371|6a542c46661e194d6912144c6042332b",
+  "932dc64b9b339a98|ab2f32483678994245382f6e|5e4143385a4d343d5e2b3f3347312c20",
+  "aea3cf0e2e268688|af3b363d32789b3a33323b7b|72503f625c3219355c2f243551392721",
+  "aea3ce0e2e228688|c63630372871943a3c30407f|735135675c32123a5d2f2234513a2923",
+  "a6b3c60e2e268688|a93c2f373e7a8d2f382c448f|754433546034183b5f322537543c2b25",
+  "a6a3ce162e268688|c5313131317a93363c313f7c|6b5236685d28173b5c33243551392a24",
+  "8623ce0e2e06c688|d133292f31798c3734383f81|685332685f29143b5d372337513a2a24",
+  "8623ce060c46c688|b1382f36497a8b312b313f8d|694b3752612f1c395e37273a523a2a24",
+  "de7656f6d515c789|dc442e2d265fa12f2b3a328e|3247637605183d6a08074d795f412d3b",
+  "a633260a32228689|dc2c1f282565fc2928242b7f|5c454888501415585c090a405d43372d",
+  "e633561632228689|d0322325276bfa2926232d82|543f43804e3037575509093a573e3329",
+  "63696d098647c789|da26212c285fad332e3037ad|6b8134206149100f564f101c5d4b3b36",
+  "832322331b1bc689|c3292d363088b3392b28337d|74482f466322234a640e16405f45382e",
+  "83273b170b3fce89|a62e343e3a7cad4039303171|6b4b3b615c2129405b141a365e40332a",
+  "833739130b3fc489|a728383d3c7dae40392f3371|6c4b3c625c1e333b5b1418355e413428",
+  "8337391b0f3fce89|9c32383d3982ab403d2c3372|694a3d645c1f313d5a1518355f403229",
+  "7a9eb2920303cc89|aa2d29242599b82f232131b7|5c4e578461382c5e4d02013549332a21",
+  "629eb2b22303cc89|ac2f29232696bb32202231b3|5d4e5785603c2e5d4c01013449322920",
+  "629eb2b20303cc89|b02e26232494ba33222233b4|5d4e568661382e5e4c0101344a322920",
+  "729eb2b623038c89|ac282828248fbf301f2633ba|5b4c558462372f674b01013449322820",
+  "964b02120a16c689|f4282a2e2a6edc2925263465|655e4692550a0551570405416442332b",
+  "964b12020a16c681|f0262b312b70d52f222c3662|67684b8f5309054f5504054063403129",
+  "964b420a0a16c689|e3292f2e2b73d22f22323763|606246865630104b5004053d5e3d2e27",
+  "964b42120206c689|dc282d2b2e74d12c2b32346b|5f6245855634104a4f05053d5f3c2e27",
+  "864b421a020ec689|d82229352373dc2c28343570|5b60428153330f484e190d3b5d3b2c26",
+  "964b4206020ec689|df202c32237fd1282b2e3a6c|5b60418054330f484d1a0d3b5d3b2c26",
+  "862f66160e228e89|aa292b322a85a22930333fab|5d2c289f591d18506009083f7045332f",
+  "860f46060e228e89|af252a3030819c30303045a6|5e2d279e5b1d184f6008083f7045322f",
+  "860f46060e228689|a52c28352b839c2f313243a9|5f2e269d5c1d184f5f08083f7045322f",
+  "4e6929e9e829ce89|9950352d3b5e9a2e303b459a|2e50645319434e0d0a405d14864f393f",
+  "8213333317238e89|ae392d412f86bc3527383767|704f2e51701a22375e11103a7146362d",
+  "a313331a1f0f8e89|aa35313c2e81ba35343d3a60|6e592b4c632033395b0e143b6d43342a",
+  "d9131b1b9e878e89|b7372a482872a13437403977|615444446c1b2b337e0e143d623d3027",
+  "d9131b1a8f878e88|a73f3f442872a03d36433569|695a494564172a33780f1439623c2f28",
+  "a62b82821e168e88|8f2f272b2282b93a293b32b7|582b238b7c44264c53020442643a2f2a",
+  "862b9a821e1e8e88|802a282a2590cb4128372fab|51282181785449524c01033d5d362b27",
+  "862b9a821e0e8e88|7c2e23282497c5432b3630ac|51282181785349524c01043d5e362b27",
+  "862b9a821e1e8e88|8328242c228cd533362d30b2|502721807a534a524c01043d5e362b27"
+ ],
+ "ozgunluk": {
+  "puan": 69,
+  "karsilastirilan": 10,
+  "en_benzer": [
+   {
+    "video": "s-2026-12-18-girit-in-fethi",
+    "sahne": 0.32,
+    "animasyon": 0.833,
+    "kamera": 0.7,
+    "varlik": 0.273,
+    "zemin": 0.238,
+    "kare": 0.0,
+    "toplam": 0.31
+   }
+  ]
+ },
+ "kalite_hatalari": [],
+ "gecti": true,
+ "mp4": {
+  "yol": "/tmp/otonom_cikti/video/s-2026-12-19-gokturk-kaganligi.mp4",
+  "boyut": 38708732
+ },
+ "bolumler": null,
+ "sure_toplam_sn": 491.3,
+ "maliyet": {
+  "usd": 0.0717,
+  "tl": 3.58
+ }
+}

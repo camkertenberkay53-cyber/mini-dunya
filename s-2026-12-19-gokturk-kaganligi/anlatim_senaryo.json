@@ -1,0 +1,400 @@
+{
+ "baslik": "Göktürk Kağanlığı: Bozkırın Devini Tek Hamlede Ne Yıktı?",
+ "aciklama": "552'de kurulan Göktürk Kağanlığı'nın yükselişi, 582 bölünmesi ve 630 Yinşan Muharebesi ile esarete sürüklenişinin belgesel anlatımı.",
+ "karakterler": [
+  {
+   "ad": "İl Kağan",
+   "tarif": "Middle-aged nomadic steppe ruler, weathered face, severe expression, wearing traditional fur-trimmed silk tunic, iron lamellar chest armor, holding a recurve composite bow"
+  },
+  {
+   "ad": "Tonyukuk",
+   "tarif": "Elderly Turkic statesman and strategist, wise gaze, grey pointed beard, wearing an embroidered nomad kaftan and felt hat"
+  }
+ ],
+ "sahneler": [
+  {
+   "tur": "harita",
+   "harita_turu": "konum",
+   "kure_acilis": true,
+   "kanca_yazi": "BOZKIRIN DEVİ NASIL ÇÖKTÜ?",
+   "yil": 630,
+   "kamera": {
+    "merkez": [
+     108.0,
+     41.5
+    ],
+    "genislik_km": 3200
+   },
+   "kamera_son": {
+    "merkez": [
+     111.0,
+     41.0
+    ],
+    "genislik_km": 1800
+   },
+   "devletler": [
+    {
+     "ad": "Doğu Göktürk",
+     "rakip": false,
+     "yayilma_merkezi": "Ötüken"
+    },
+    {
+     "ad": "Tang Hanedanlığı",
+     "rakip": true,
+     "yayilma_merkezi": "Chang'an"
+    }
+   ],
+   "isaretler": [
+    {
+     "ikon": "savas",
+     "yer": "Yinşan",
+     "etiket": "Yinşan Muharebesi 630"
+    }
+   ],
+   "anlatim": [
+    {
+     "metin": "630 yılında koca bir bozkır imparatorluğu, tek bir meydan savaşıyla Çin'e tamamen boyun eğdi.",
+     "anlam": "olay",
+     "kartlar": [
+      "C2",
+      "C11"
+     ]
+    },
+    {
+     "metin": "Peki Orta Asya'yı titreten Göktürkler bu noktaya nasıl geldi?",
+     "anlam": "neden",
+     "kartlar": []
+    }
+   ]
+  },
+  {
+   "tur": "harita",
+   "harita_turu": "buyume",
+   "yil": 552,
+   "kamera": {
+    "merkez": [
+     95.0,
+     46.0
+    ],
+    "genislik_km": 4500
+   },
+   "buyume": {
+    "devlet": "Göktürk",
+    "yillar": [
+     552,
+     570
+    ]
+   },
+   "devletler": [
+    {
+     "ad": "Göktürk",
+     "rakip": false,
+     "yayilma_merkezi": "Ötüken"
+    }
+   ],
+   "isaretler": [
+    {
+     "ikon": "bayrak",
+     "yer": "Ötüken",
+     "etiket": "Bağımsızlık 552"
+    }
+   ],
+   "anlatim": [
+    {
+     "metin": "Aşina boyu 552 yılında bağımsızlığını ilan ederek Rouran egemenliğine son verdi.",
+     "anlam": "olay",
+     "kartlar": [
+      "C1",
+      "C7"
+     ]
+    },
+    {
+     "metin": "Kısa sürede Moğol Platosu ve Orta Asya'yı kapsayan muazzam bir güç kurdular.",
+     "anlam": "degisim",
+     "kartlar": [
+      "C1",
+      "C3"
+     ]
+    }
+   ]
+  },
+  {
+   "tur": "nehir",
+   "baslik": "BOZKIRDA GÜÇ DENGESİ",
+   "yil_bas": 550,
+   "yil_son": 750,
+   "gosterge": "alan",
+   "devletler": [
+    "Göktürk",
+    "Tang Hanedanlığı",
+    "Uygur"
+   ],
+   "olaylar": [
+    {
+     "yil": 582,
+     "etiket": "İkiye Bölünme",
+     "devlet": "Göktürk"
+    },
+    {
+     "yil": 630,
+     "etiket": "Tang Hakimiyeti",
+     "devlet": "Tang Hanedanlığı"
+    },
+    {
+     "yil": 682,
+     "etiket": "İkinci Kağanlık",
+     "devlet": "Göktürk"
+    }
+   ],
+   "anlatim": [
+    {
+     "metin": "Devlet doğu ve batı olarak ikiye bölününce gücü hızla dağıldı.",
+     "anlam": "degisim",
+     "kartlar": [
+      "C3",
+      "C8"
+     ]
+    }
+   ]
+  },
+  {
+   "tur": "harita",
+   "harita_turu": "kusatma",
+   "egim": true,
+   "yil": 615,
+   "kamera": {
+    "merkez": [
+     112.8,
+     39.0
+    ],
+    "genislik_km": 1200
+   },
+   "devletler": [
+    {
+     "ad": "Doğu Göktürk",
+     "rakip": false
+    },
+    {
+     "ad": "Sui Hanedanlığı",
+     "rakip": true
+    }
+   ],
+   "sehirler": [
+    {
+     "ad": "Yen-Men",
+     "vurgu": true,
+     "konum": [
+      112.8,
+      39.0
+     ]
+    }
+   ],
+   "kusatma": {
+    "yer": "Yen-Men",
+    "kusatan": "Doğu Göktürk",
+    "sonuc": "dayandi",
+    "etiket": "Yen-Men Kuşatması 615"
+   },
+   "anlatim": [
+    {
+     "metin": "Buna rağmen 615'te Şipi Kağan, 100.000 süvariyle Sui İmparatoru'nu Yen-Men'de kuşattı.",
+     "anlam": "hareket",
+     "kartlar": [
+      "C9",
+      "C25"
+     ]
+    }
+   ]
+  },
+  {
+   "tur": "strateji",
+   "baslik": "630 YİNŞAN STRATEJİSİ",
+   "bolge": [
+    108.0,
+    39.0,
+    114.0,
+    43.0
+   ],
+   "taraflar": [
+    {
+     "ad": "Tang Hanedanlığı",
+     "renk": "#c0392b"
+    },
+    {
+     "ad": "Doğu Göktürk",
+     "renk": "#2980b9"
+    }
+   ],
+   "ordular": [
+    {
+     "ad": "Tang İttifak Ordusu",
+     "taraf": 0,
+     "lon": 110.5,
+     "lat": 39.8,
+     "hedef": [
+      111.5,
+      41.2
+     ],
+     "kanit": "belgeli",
+     "kaynak": "C11"
+    },
+    {
+     "ad": "İl Kağan Ordusu",
+     "taraf": 1,
+     "lon": 111.5,
+     "lat": 41.2,
+     "hedef": [
+      111.5,
+      41.2
+     ],
+     "kanit": "belgeli",
+     "kaynak": "C2"
+    }
+   ],
+   "kararlar": [
+    {
+     "metin": "Tang müttefik boylarla kuzeye yürüdü",
+     "lon": 111.0,
+     "lat": 40.5,
+     "kanit": "belgeli",
+     "kaynak": "C11"
+    }
+   ],
+   "anlatim": [
+    {
+     "metin": "Tang Hanedanlığı boylar arası ayrılıkları kışkırttı; 630'da İl Kağan esir düştü.",
+     "anlam": "olay",
+     "kartlar": [
+      "C2",
+      "C11"
+     ]
+    }
+   ]
+  },
+  {
+   "tur": "zaman",
+   "baslik": "ESARETTEN KURTULUŞA (52 YIL)",
+   "olaylar": [
+    {
+     "yil": 630,
+     "etiket": "Esaret Dönemi Başlar",
+     "ikon": "ordu"
+    },
+    {
+     "yil": 639,
+     "etiket": "Cieşeşuay İsyanı",
+     "ikon": "savas"
+    },
+    {
+     "yil": 682,
+     "etiket": "İlteriş Ayaklanması",
+     "ikon": "bayrak"
+    }
+   ],
+   "anlatim": [
+    {
+     "metin": "639'da Taizong, yerleşik Türk halklarının Çelebi Kağan'ı takip ederek Sarı Irmak'ın kuzeyine yerleşmesini emretti.",
+     "anlam": "sure",
+     "kartlar": [
+      "C4",
+      "C13",
+      "C29"
+     ]
+    }
+   ]
+  },
+  {
+   "tur": "arsiv",
+   "ara": "Emperor Taizong of Tang court portrait Yan Liben",
+   "tip": "portre",
+   "baslik": "İMPARATOR TAİZONG",
+   "alt": "Tang Hanedanlığı Dönemi, Saray Portresi",
+   "anlatim": [
+    {
+     "metin": "Aralık 681'de aralarında liderlerin de bulunduğu 54 Göktürk Çangan pazarında idam edildi.",
+     "anlam": "olay",
+     "kartlar": [
+      "C5",
+      "C16"
+     ]
+    }
+   ]
+  },
+  {
+   "tur": "harita",
+   "harita_turu": "rota",
+   "yil": 682,
+   "kamera": {
+    "merkez": [
+     111.0,
+     41.0
+    ],
+    "genislik_km": 1500
+   },
+   "sehirler": [
+    {
+     "ad": "Heişa",
+     "vurgu": true,
+     "konum": [
+      111.2,
+      41.1
+     ]
+    }
+   ],
+   "rotalar": [
+    {
+     "yol": [
+      "Heişa",
+      "Ötüken"
+     ],
+     "ikon": "suvari",
+     "etiket": "Diriliş Akını 682",
+     "tur": "ok"
+    }
+   ],
+   "isaretler": [
+    {
+     "ikon": "kale",
+     "yer": "Heişa",
+     "etiket": "Heişa'nın Fethi 682"
+    }
+   ],
+   "anlatim": [
+    {
+     "metin": "682'de İlteriş Kağan ve Tonyukuk Heişa Kalesi'ni fethederek istiklali yeniden kazandı.",
+     "anlam": "hareket",
+     "kartlar": [
+      "C17"
+     ]
+    }
+   ]
+  },
+  {
+   "tur": "karsilastirma",
+   "kart_basligi": "BOZKIRIN GÜÇ DENGESİ",
+   "ogeler": [
+    {
+     "etiket": "Doğu Kağanlığı (615)",
+     "deger": 100000,
+     "ikon": "atli"
+    },
+    {
+     "etiket": "İdam Edilen Liderler (681)",
+     "deger": 54,
+     "ikon": "asker"
+    }
+   ],
+   "anlatim": [
+    {
+     "metin": "582'deki o bölünme yaşanmasaydı, Asya haritası bugün nasıl şekillenirdi?",
+     "anlam": "karsilastirma",
+     "kartlar": [
+      "C2",
+      "C8"
+     ]
+    }
+   ]
+  }
+ ],
+ "_dikey": true
+}
