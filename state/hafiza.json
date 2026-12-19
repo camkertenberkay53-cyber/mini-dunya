@@ -771,6 +771,9 @@
   ],
   "2026-12-18": [
    "fikir"
+  ],
+  "2026-12-19": [
+   "fikir"
   ]
  },
  "en_bolumler": [
@@ -926,79 +929,9 @@
  "oynatma_en": {
   "Mini World · Season 1": "PLIvGBQws7jrw"
  },
- "_gun": 2,
+ "_gun": 3,
  "fikir_havuzu": {
   "tr": {
-   "2026-12-17": {
-    "sabah": {
-     "slot": "sabah",
-     "ad": "Fırıldaklı Kulenin Eşiğinde",
-     "ana_karakter": "tuna",
-     "mekan": "cekmece",
-     "nesne": "ataş",
-     "tehlike": "rüzgâr/vantilatör",
-     "mekanizma": "keşif",
-     "ilk_saniye": "Kamera devasa ahşap vitrinin oymalı kapağından hızla zum yaparak ataşı baston gibi tutan minicik Tuna'ya odaklanır.",
-     "problem": "Vitrin zirvesindeki pirinç kuleye giden tahta çatlak, rüzgâr yüzünden ekibin ilerlemesini zorlaştırır.",
-     "surpriz": "Aralıktan esen hava akımı dönen fırıldağı aşırı hızlandırıp tahtadaki tozu kaldırarak yolu görünmez kılar.",
-     "cozum": "Tuna bükülmüş ataşı ahşap çatlağa çapa gibi saplayıp fırıldağın rüzgâr tüneline karşı güvenli bir emniyet hattı kurar.",
-     "final": "Haritacılar hatta tutunarak fırıldaklı pirinç yapının hemen altındaki ilk basamağa sağ salim ulaşır.",
-     "final_turu": "tatmin",
-     "yenilik_puani": 8,
-     "izlenme_potansiyeli": 8
-    },
-    "oglen": {
-     "slot": "oglen",
-     "ad": "Mıknatıs ve Anahtar",
-     "ana_karakter": "nil",
-     "mekan": "cekmece",
-     "nesne": "mıknatıs",
-     "tehlike": "çekmecenin açılması",
-     "mekanizma": "zamanla yarış",
-     "ilk_saniye": "Vitrinin alt çekmecesinin aniden birkaç santim kayarak tüm yapıyı güçlü bir sarsıntıyla öne eğmesi.",
-     "problem": "Çekmece kayınca pirinç anahtar yuvasından çıkıp derin bir yarık arasına düşmek üzere kayar.",
-     "surpriz": "Fırıldak ters dönmeye başlayıp anahtarı çeken hava boşluğu yaratır.",
-     "cozum": "Nil küçük mıknatısı bir iple yarığa sarkıtarak anahtarı milisaniyeler kala çekip Tuna'ya fırlatır.",
-     "final": "Tuna anahtarı havada yakalar ve Nil'in hesapladığı milimetrik açıyla yuvasına yerleştirir.",
-     "final_turu": "tatmin",
-     "yenilik_puani": 9,
-     "izlenme_potansiyeli": 9
-    },
-    "aksam": {
-     "slot": "aksam",
-     "ad": "Pirinç Pusulanın Işıltısı",
-     "ana_karakter": "bulut",
-     "mekan": "cekmece",
-     "nesne": "pil",
-     "tehlike": "beklenmedik sıcaklık",
-     "mekanizma": "yeni icat",
-     "ilk_saniye": "Açılan çekmecenin içindeki pirinç pusula iğnesinin karanlıkta hafifçe fosforlu parlaması.",
-     "problem": "Balkon Haritası çekmecenin tabanına kuru reçineyle yapışmıştır, çekilirse yırtılacaktır.",
-     "surpriz": "Çekmecede unutulmuş saat pili küçük bir tel dokunuşuyla hafif bir ısı üretebilir.",
-     "cozum": "Bulut pili kısa devre yaparak teli ısıtır ve haritayı tutan reçineyi haritaya zarar vermeden eritir.",
-     "final": "Balkon Haritası sapasağlam çıkarılır; pusulanın ibresi doğrudan balkon kapısını gösterir.",
-     "final_turu": "tatmin",
-     "yenilik_puani": 9,
-     "izlenme_potansiyeli": 9
-    },
-    "gece": {
-     "slot": "gece",
-     "ad": "Kedinin Sessiz Adımları",
-     "ana_karakter": "pire",
-     "mekan": "zemin",
-     "nesne": "çay poşeti",
-     "tehlike": "evcil hayvanın yaklaşması",
-     "mekanizma": "kaçış",
-     "ilk_saniye": "Pire doğrudan kameraya bakıp parmağını ağzına götürür ve fısıldar: 'Şşt... Pofuduk dev devriyede!'",
-     "problem": "Evin kedisi vitrinin altından geçerek balkona doğru sessizce yürümektedir.",
-     "surpriz": "Kedi fırıldağın çıkardığı melodik tıkırtıyı duyunca başını yukarı kaldırıp esner ama ilgisini kaybeder.",
-     "cozum": "Pire nane kokulu kuru çay poşetini pervaz kenarına bırakır; kedi kokudan hoşlanmayıp uzaklaşır.",
-     "final": "Kedi oturma odasına döner; haritacılar bayrağın altında gece nöbetine güvenle başlar.",
-     "final_turu": "komik",
-     "yenilik_puani": 9,
-     "izlenme_potansiyeli": 10
-    }
-   },
    "2026-12-18": {
     "sabah": {
      "slot": "sabah",
@@ -1135,6 +1068,76 @@
      "cozum": "Pire çay poşetini kablonun ılık kavisinin hemen yanına sererek mükemmel ısıyı bulur.",
      "final": "Pire 'En güzel müzik buymuş' diye fısıldayıp gözlerini kapatır.",
      "final_turu": "tatmin",
+     "yenilik_puani": 8,
+     "izlenme_potansiyeli": 9
+    }
+   },
+   "2026-12-20": {
+    "sabah": {
+     "slot": "sabah",
+     "ad": "Yalpalayan Tepe",
+     "ana_karakter": "bulut",
+     "mekan": "zemin",
+     "nesne": "mantar tıpa",
+     "tehlike": "büyük bir titreşim",
+     "mekanizma": "kurtarma",
+     "ilk_saniye": "Dev çöp sepetinin metal tellerinin yerdeki her adımla tiz bir ses çıkararak titreşmesi.",
+     "problem": "Pire kâğıt piramidinin tepesinde mahsur kalmışken tüm yığın metal kovaya doğru eğilmektedir.",
+     "surpriz": "Mantar tıpa kâğıt yığınının altına sıkışarak dev bir takoz görevi görür.",
+     "cozum": "Bulut mantar tıpayı kâğıdın altına iterek yığının devrilmesini engeller.",
+     "final": "Pire dengesini koruyup tırmanışı tamamlar ve aşağıya el sallar.",
+     "final_turu": "tatmin",
+     "yenilik_puani": 8,
+     "izlenme_potansiyeli": 8
+    },
+    "oglen": {
+     "slot": "oglen",
+     "ad": "Kalkanın Dönüşü",
+     "ana_karakter": "tuna",
+     "mekan": "zemin",
+     "nesne": "bozuk para",
+     "tehlike": "büyük bir titreşim",
+     "mekanizma": "ters köşe",
+     "ilk_saniye": "Kameranın yuvarlanan silgi parçacığının devasa gölgesinden Tuna'nın kararlı yüzüne hızla odaklanması.",
+     "problem": "Şişe kapağı kalkanı ağır silgi darbesiyle geri kayıp Benek'i sıkıştırma riski taşır.",
+     "surpriz": "Yerdeki bozuk para kalkanın arka kenarını sabitleyen dev bir desteğe dönüşür.",
+     "cozum": "Tuna kalkanı paranın üzerine oturtarak eğimli bir rampa yapar; silgi rampadan yukarı sekip kovanın içine geri uçar.",
+     "final": "Tuna ve Benek birbirlerine bakıp kovanın içine giden silgiye kahkahayla gülerler.",
+     "final_turu": "komik",
+     "yenilik_puani": 9,
+     "izlenme_potansiyeli": 9
+    },
+    "aksam": {
+     "slot": "aksam",
+     "ad": "Kanyonun Üzerinde Gerilim",
+     "ana_karakter": "nil",
+     "mekan": "zemin",
+     "nesne": "kablo",
+     "tehlike": "kapının kapanması",
+     "mekanizma": "zamanla yarış",
+     "ilk_saniye": "Oda kapısının çarpmasıyla kâğıt tepesinin kovanın içine doğru çökmeye başlaması.",
+     "problem": "Pire kâğıtla birlikte düşmektedir ve kurtulmak için saniyeleri vardır.",
+     "surpriz": "Pire'nin savurduğu silgi ipi masa ayağındaki kablo bağına düğüm atar.",
+     "cozum": "Nil aşağıdan gerilim açısını hesaplayarak Pire'ye kendini ne zaman bırakacağını söyler; Pire masaya tutunur.",
+     "final": "Kovanın içi boş kâğıtla dolarken ana rota masa ayağında güvene alınmıştır.",
+     "final_turu": "tatmin",
+     "yenilik_puani": 8,
+     "izlenme_potansiyeli": 9
+    },
+    "gece": {
+     "slot": "gece",
+     "ad": "Izgaradaki Işıltı",
+     "ana_karakter": "pire",
+     "mekan": "zemin",
+     "nesne": "ataş",
+     "tehlike": "ışığın kapanması",
+     "mekanizma": "keşif",
+     "ilk_saniye": "Odanın ana ışığının kapanmasıyla metal çöp kovasının dev ızgarasında uzun mavi gölgelerin uzaması.",
+     "problem": "Karanlık çöktüğünde aşağıdaki zeminde hareket eden gölgeler ekibin geri dönüş yolunu belirsizleştirir.",
+     "surpriz": "Izgarada dinlenen Pire, aşağıda Ela'nın düşürdüğü neon pembe ataşın parladığını fark eder.",
+     "cozum": "Pire ataşın metal kıvrımını inceleyerek hem mükemmel bir tırmanma kancası hem de zemin için bir işaret feneri bulduğunu anlar.",
+     "final": "Pembe ataş, karanlık Çöp Kovası Kanyonu'nda yarının çıkış kapısını aydınlatır.",
+     "final_turu": "merak",
      "yenilik_puani": 8,
      "izlenme_potansiyeli": 9
     }
