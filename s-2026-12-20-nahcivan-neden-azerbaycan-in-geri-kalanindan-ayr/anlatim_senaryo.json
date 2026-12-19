@@ -1,0 +1,362 @@
+{
+ "baslik": "Nahçıvan Neden Azerbaycan'dan Ayrı Düştü? 🇦🇿🇹🇷",
+ "aciklama": "Nahçıvan neden Azerbaycan anakarasından kopuk kaldı? 13 Ekim 1921 Kars Antlaşması'ndan bugünkü Zengezur koridoru tartışmalarına Kafkasya sınırlarını şekillendiren kararları inceliyoruz.",
+ "sahneler": [
+  {
+   "tur": "dunya",
+   "etiket": "KAFKASYA | ENKLAV",
+   "baslik": "BU BÖLGE NEDEN AYRI?",
+   "kamera": {
+    "merkez": [
+     45.0,
+     39.5
+    ],
+    "genislik_km": 1100
+   },
+   "ulkeler": [
+    {
+     "iso": "AZ"
+    },
+    {
+     "iso": "AM",
+     "renk": "#2c3e50"
+    }
+   ],
+   "toplar": [
+    {
+     "iso": "AZ",
+     "konum": [
+      45.2,
+      39.2
+     ],
+     "ifade": "saskin"
+    }
+   ],
+   "anlatim": [
+    {
+     "metin": "13 Ekim 1921 günü atılan tek bir imza, Kafkasya haritasını bir asır boyunca kilitledi.",
+     "kartlar": [
+      "C2",
+      "C6"
+     ],
+     "anlam": "olay"
+    },
+    {
+     "metin": "Anakaramla aramda koca bir engel var!",
+     "konusan": "AZ",
+     "anlam": "tanim"
+    }
+   ]
+  },
+  {
+   "tur": "harita",
+   "harita_turu": "rota",
+   "yil": 1921,
+   "kamera": {
+    "merkez": [
+     44.0,
+     40.0
+    ],
+    "genislik_km": 700
+   },
+   "devletler": [
+    {
+     "ad": "Osmanlı",
+     "rakip": false,
+     "yayilma_merkezi": "Kars"
+    }
+   ],
+   "sehirler": [
+    {
+     "ad": "Kars",
+     "vurgu": true,
+     "konum": [
+      43.09,
+      40.6
+     ]
+    }
+   ],
+   "rotalar": [
+    {
+     "yol": [
+      "Kars",
+      "Nahçıvan"
+     ],
+     "ikon": "atli",
+     "etiket": "Diplomasi Hattı",
+     "tur": "rota"
+    }
+   ],
+   "isaretler": [
+    {
+     "ikon": "defter",
+     "yer": "Kars",
+     "etiket": "Kars Antlaşması 1921"
+    }
+   ],
+   "anlatim": [
+    {
+     "metin": "1. DİPLOMATİK KARAR: 1921 Kars Antlaşması'yla Nahçıvan, özerk kalarak Azerbaycan'a bağlandı.",
+     "kartlar": [
+      "C2",
+      "C6"
+     ],
+     "anlam": "neden"
+    }
+   ]
+  },
+  {
+   "tur": "dunya",
+   "etiket": "TARİH | DEMİRYOLU",
+   "gorunum": "eski",
+   "kamera": {
+    "merkez": [
+     45.2,
+     39.8
+    ],
+    "genislik_km": 1400
+   },
+   "kamera_son": {
+    "merkez": [
+     44.8,
+     39.4
+    ],
+    "genislik_km": 850
+   },
+   "ulkeler": [
+    {
+     "iso": "AM"
+    },
+    {
+     "iso": "AZ"
+    }
+   ],
+   "belge": {
+    "baslik": "KARS ANTLAŞMASI",
+    "alt": "13 Ekim 1921",
+    "cumle": 0
+   },
+   "toplar": [
+    {
+     "iso": "AZ",
+     "konum": [
+      45.1,
+      39.2
+     ],
+     "ifade": "uzgun"
+    }
+   ],
+   "anlatim": [
+    {
+     "metin": "2. KESİLEN YOLLAR: Sovyet döneminde işleyen demir yolları, 1990'ların başındaki çatışmalarla tamamen kapandı.",
+     "kartlar": [
+      "C3",
+      "C19"
+     ],
+     "anlam": "degisim"
+    }
+   ]
+  },
+  {
+   "tur": "yazi",
+   "satirlar": [
+    "1993 YILINDA",
+    "TÜRKİYE DE KATILDI"
+   ],
+   "vurgu": 1,
+   "alt": "Ermenistan'a karşı ulaşım blokajı başladı",
+   "anlatim": [
+    {
+     "metin": "Türkiye, 1993 yılında Ermenistan'a yönelik ulaşım blokajına katılarak sınırlarını kapattı.",
+     "kartlar": [
+      "C1",
+      "C16"
+     ],
+     "anlam": "olay"
+    }
+   ]
+  },
+  {
+   "tur": "harita",
+   "harita_turu": "savas",
+   "yil": 2020,
+   "egim": true,
+   "kamera": {
+    "merkez": [
+     46.8,
+     39.8
+    ],
+    "genislik_km": 500
+   },
+   "devletler": [
+    {
+     "ad": "Azerbaycan",
+     "rakip": false,
+     "yayilma_merkezi": "Bakü"
+    },
+    {
+     "ad": "Ermenistan",
+     "rakip": true,
+     "yayilma_merkezi": "Erivan"
+    }
+   ],
+   "sehirler": [
+    {
+     "ad": "Şuşa",
+     "vurgu": true,
+     "konum": [
+      46.75,
+      39.75
+     ]
+    }
+   ],
+   "savas": {
+    "yer": "Karabağ",
+    "taraflar": [
+     "Azerbaycan",
+     "Ermenistan"
+    ],
+    "kazanan": "Azerbaycan",
+    "etiket": "İkinci Karabağ Savaşı 2020"
+   },
+   "anlatim": [
+    {
+     "metin": "3. 44 GÜNLÜK SAVAŞ: 2020'de Azerbaycan ordusu 44 günde zafer kazanarak dengeleri kökten değiştirdi.",
+     "kartlar": [
+      "C21",
+      "C22"
+     ],
+     "anlam": "hareket"
+    }
+   ]
+  },
+  {
+   "tur": "alternatif",
+   "model": "gun_uzunlugu",
+   "baslik": "KORİDOR AÇILIRSA NE OLUR?",
+   "degerler": [
+    0,
+    23.44
+   ],
+   "anlatim": [
+    {
+     "metin": "Liderler, Nahçıvan ile anakarayı doğrudan birleştirecek Zengezur koridoru fikrini masaya getirdi.",
+     "kartlar": [
+      "C26",
+      "C27"
+     ],
+     "anlam": "neden"
+    }
+   ]
+  },
+  {
+   "tur": "harita",
+   "harita_turu": "karsilastirma",
+   "yil": 2020,
+   "kamera": {
+    "merkez": [
+     45.5,
+     39.5
+    ],
+    "genislik_km": 600
+   },
+   "devletler": [
+    {
+     "ad": "Azerbaycan",
+     "rakip": false,
+     "alan_goster": true,
+     "yayilma_merkezi": "Bakü"
+    },
+    {
+     "ad": "Ermenistan",
+     "rakip": true,
+     "alan_goster": true,
+     "yayilma_merkezi": "Erivan"
+    }
+   ],
+   "sehirler": [
+    {
+     "ad": "Nahçıvan",
+     "vurgu": true,
+     "konum": [
+      45.41,
+      39.21
+     ]
+    }
+   ],
+   "rotalar": [
+    {
+     "yol": [
+      "Bakü",
+      "Nahçıvan"
+     ],
+     "ikon": "kervan",
+     "etiket": "Zengezur Hattı",
+     "tur": "ok"
+    }
+   ],
+   "anlatim": [
+    {
+     "metin": "Bu hat, Türkiye ile Azerbaycan arasındaki kara mesafesini doğrudan birbirine bağlıyor.",
+     "kartlar": [
+      "C26"
+     ],
+     "anlam": "karsilastirma"
+    }
+   ]
+  },
+  {
+   "tur": "dunya",
+   "etiket": "GELECEK | HARİTA",
+   "kamera": {
+    "merkez": [
+     45.0,
+     39.5
+    ],
+    "genislik_km": 900
+   },
+   "ulkeler": [
+    {
+     "iso": "AZ"
+    },
+    {
+     "iso": "TR"
+    },
+    {
+     "iso": "AM"
+    }
+   ],
+   "toplar": [
+    {
+     "iso": "TR",
+     "konum": [
+      44.0,
+      39.8
+     ],
+     "ifade": "kararli"
+    }
+   ],
+   "buyuk_yazi": {
+    "yazi": "1921 OLMASAYDI?",
+    "ust": "HARİTA NASIL OLURDU?",
+    "cumle": 1
+   },
+   "anlatim": [
+    {
+     "metin": "Artık kesintisiz bir bağ hedefleniyor!",
+     "konusan": "TR",
+     "anlam": "tanim"
+    },
+    {
+     "metin": "13 Ekim 1921'deki o karar çıkmasaydı sence Kafkasya haritası bugün nasıl olurdu?",
+     "kartlar": [
+      "C2",
+      "C6"
+     ],
+     "anlam": "olay"
+    }
+   ]
+  }
+ ],
+ "_dikey": true
+}
