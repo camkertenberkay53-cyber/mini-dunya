@@ -1,0 +1,323 @@
+{
+ "baslik": "İstanbul Rasathanesi: 1580'de Yıkılan Bilim Merkezi",
+ "aciklama": "1575 yılında Takiyüddin tarafından kurulan ve dönemin en ileri gözlem araçlarına sahip olan İstanbul Rasathanesi'nin dramatik sonu.",
+ "karakterler": [
+  {
+   "ad": "Takiyüddin",
+   "tarif": "Middle-aged Ottoman scholar, grey beard, wearing dark robes and traditional 16th century Ottoman turban, holding astronomical instruments"
+  }
+ ],
+ "sahneler": [
+  {
+   "tur": "harita",
+   "harita_turu": "konum",
+   "kure_acilis": true,
+   "kanca_yazi": "NEDEN YIKILDI?",
+   "yil": 1575,
+   "kamera": {
+    "merkez": [
+     28.98,
+     41.03
+    ],
+    "genislik_km": 800
+   },
+   "kamera_son": {
+    "merkez": [
+     28.98,
+     41.03
+    ],
+    "genislik_km": 350
+   },
+   "devletler": [
+    {
+     "ad": "Osmanlı",
+     "rakip": false,
+     "yayilma_merkezi": "İstanbul"
+    }
+   ],
+   "sehirler": [
+    {
+     "ad": "İstanbul",
+     "vurgu": true,
+     "konum": [
+      28.98,
+      41.03
+     ]
+    }
+   ],
+   "isaretler": [
+    {
+     "ikon": "kule",
+     "yer": "İstanbul",
+     "etiket": "İstanbul Rasathanesi 1575"
+    }
+   ],
+   "anlatim": [
+    {
+     "metin": "1575 yılında Tophane sırtlarına kurulan bu devasa gözlemevi neden yalnızca beş yıl sonra haritadan silindi?",
+     "kartlar": [
+      "C5",
+      "C7"
+     ],
+     "anlam": "neden"
+    }
+   ]
+  },
+  {
+   "tur": "harita",
+   "harita_turu": "rota",
+   "yil": 1571,
+   "kamera": {
+    "merkez": [
+     33.5,
+     36.5
+    ],
+    "genislik_km": 1800
+   },
+   "kamera_son": {
+    "merkez": [
+     28.98,
+     41.03
+    ],
+    "genislik_km": 900
+   },
+   "devletler": [
+    {
+     "ad": "Osmanlı",
+     "rakip": false
+    }
+   ],
+   "sehirler": [
+    {
+     "ad": "Şam",
+     "vurgu": true,
+     "konum": [
+      36.29,
+      33.51
+     ]
+    },
+    {
+     "ad": "Kahire",
+     "vurgu": true,
+     "konum": [
+      31.23,
+      30.04
+     ]
+    },
+    {
+     "ad": "İstanbul",
+     "vurgu": true,
+     "konum": [
+      28.98,
+      41.03
+     ]
+    }
+   ],
+   "rotalar": [
+    {
+     "yol": [
+      "Şam",
+      "Kahire",
+      "İstanbul"
+     ],
+     "ikon": "atli",
+     "etiket": "Takiyüddin'in Yolculuğu",
+     "tur": "rota"
+    }
+   ],
+   "anlatim": [
+    {
+     "metin": "Şam ve Mısır'da tahsil gören Takiyüddin, 1571 yılında saray müneccimbaşılığına atandı.",
+     "kartlar": [
+      "C19",
+      "C25",
+      "C29"
+     ],
+     "anlam": "hareket"
+    }
+   ]
+  },
+  {
+   "tur": "arsiv",
+   "ara": "Taqi al-Din Istanbul observatory Ottoman miniature",
+   "tip": "minyatur",
+   "baslik": "İSTANBUL RASATHANESİ",
+   "alt": "Şehinşahnâme minyatürü, 1581 civarı",
+   "anlatim": [
+    {
+     "metin": "Sokullu Mehmet Paşa ve Hoca Sadettin'in desteğiyle III. Murad yeni bir zic hazırlaması için ferman verdi.",
+     "kartlar": [
+      "C8",
+      "C15",
+      "C26"
+     ],
+     "anlam": "olay"
+    }
+   ]
+  },
+  {
+   "tur": "zaman",
+   "yil_damgasi": 1580,
+   "olaylar": [
+    {
+     "yil": 1571,
+     "etiket": "Müneccimbaşılık",
+     "ikon": "tac"
+    },
+    {
+     "yil": 1575,
+     "etiket": "İnşaat Başlangıcı",
+     "ikon": "kule"
+    },
+    {
+     "yil": 1577,
+     "etiket": "Gözlemlerin Başlaması",
+     "ikon": "harita"
+    },
+    {
+     "yil": 1580,
+     "etiket": "Yıkım Fermanı",
+     "ikon": "top"
+    }
+   ],
+   "anlatim": [
+    {
+     "metin": "Gözlemevi 1575 ile 1580 yılları arasında açık kalarak gök cisimlerini kaydetti.",
+     "kartlar": [
+      "C7",
+      "C13"
+     ],
+     "anlam": "sure"
+    }
+   ]
+  },
+  {
+   "tur": "harita",
+   "harita_turu": "kusatma",
+   "egim": true,
+   "yil": 1580,
+   "kamera": {
+    "merkez": [
+     28.98,
+     41.03
+    ],
+    "genislik_km": 400
+   },
+   "devletler": [
+    {
+     "ad": "Osmanlı",
+     "rakip": false
+    }
+   ],
+   "kusatma": {
+    "yer": "İstanbul",
+    "kusatan": "Osmanlı",
+    "sonuc": "dustu",
+    "etiket": "Rasathanenin Yıkımı, 1580"
+   },
+   "anlatim": [
+    {
+     "metin": "Fakat Takiyüddin'in çabalarına rağmen gözlemevi 1580 yılında topa tutularak yıkılmıştır.",
+     "kartlar": [
+      "C9",
+      "C13",
+      "C24",
+      "C27"
+     ],
+     "anlam": "olay"
+    }
+   ]
+  },
+  {
+   "tur": "kart",
+   "yil_damgasi": 1580,
+   "baslik": {
+    "no": "1",
+    "metin": "YIKIMIN ETKİSİ"
+   },
+   "kart_basligi": "BİLİM TARİHİNDE BÜYÜK KIRILMA",
+   "ogeler": [
+    {
+     "ikon": "kule",
+     "etiket": "Dar-ü'r Rasad Yıkıldı"
+    },
+    {
+     "ikon": "harita",
+     "etiket": "Aletler ve Kayıtlar Kayboldu"
+    },
+    {
+     "ikon": "top",
+     "etiket": "Rasathane Çayıra Döndü"
+    }
+   ],
+   "anlatim": [
+    {
+     "metin": "Takiyüddin'in özenle kurduğu rasathane tamamen yok oldu ve geriye sadece boş bir mesire alanı kaldı.",
+     "kartlar": [
+      "C5",
+      "C12",
+      "C24"
+     ],
+     "anlam": "degisim"
+    }
+   ]
+  },
+  {
+   "tur": "harita",
+   "harita_turu": "konum",
+   "yil": 1580,
+   "kamera": {
+    "merkez": [
+     28.98,
+     41.03
+    ],
+    "genislik_km": 800
+   },
+   "kamera_son": {
+    "merkez": [
+     28.98,
+     41.03
+    ],
+    "genislik_km": 400
+   },
+   "devletler": [
+    {
+     "ad": "Osmanlı",
+     "rakip": false
+    }
+   ],
+   "sehirler": [
+    {
+     "ad": "İstanbul",
+     "vurgu": true,
+     "konum": [
+      28.98,
+      41.03
+     ]
+    }
+   ],
+   "isaretler": [
+    {
+     "ikon": "kule",
+     "yer": "İstanbul",
+     "etiket": "Yok Olan Rasathane"
+    }
+   ],
+   "damga": {
+    "yazi": "BİLİM DURDU",
+    "cumle": 0
+   },
+   "anlatim": [
+    {
+     "metin": "Peki Tophane sırtlarındaki bu rasathane yıkılmasaydı, Doğu ile Batı arasındaki bilim haritası nasıl şekillenirdi?",
+     "kartlar": [
+      "C5",
+      "C27"
+     ],
+     "anlam": "neden"
+    }
+   ]
+  }
+ ],
+ "_dikey": true
+}
