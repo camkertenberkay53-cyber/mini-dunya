@@ -1,0 +1,291 @@
+{
+ "konu": "Kaliningrad Rusya'dan neden ayrı duruyor",
+ "format": "shorts",
+ "kimlik": "s-2026-12-20-kaliningrad-rusya-dan-neden-ayri-duruyor",
+ "motor": "anlatim",
+ "notlar": [
+  "haritalar: ['rota']",
+  "anlamsal kamera: 2 sahneye anlama göre kamera hareketi verildi",
+  "anlatım temposu 13.2 → 14.2 kr/sn (%8 hızlandırıldı)"
+ ],
+ "tarz": "dunya",
+ "cesitlilik": {
+  "kanca": "sayi",
+  "aci": "lider",
+  "kapanis": "olmasaydi"
+ },
+ "dil": "tr",
+ "arama": [
+  "Kaliningrad Oblastı",
+  "Doğu Prusya",
+  "Potsdam Konferansı"
+ ],
+ "kanca_benzerligi": {
+  "oran": 0.38,
+  "en_benzer": "Dün o anda kalmıştık: Tek bir tüccar doğudan batıya sevkiyat saatini tek kararıyla değiştirdi."
+ },
+ "dogrulama": [
+  "düzeltildi: '15.125 kilometrekarelik alanıyla Kaliningrad, İsta' → 'Kaliningrad, 15.125 kilometrekarelik bir alana sah' (İstanbul'un yüzölçümünün neredeyse üç katı olduğu bilgisi ka)",
+  "düzeltildi: '2. LİDERLERİN MASASI: 1945 Potsdam Konferansı'nda ' → '1945 Potsdam Konferansı sonucu Doğu Prusya'nın kuz' (Stalin'in bizzat kattığı bilgisi kartlarda yer almamaktadır )",
+  "çıkarıldı: 'Sovyet liderliği Baltık Denizi'nde kışın donmayan stratejik ' (Sovyet liderliğinin kışın donmayan stratejik bir askeri lima)",
+  "çıkarıldı: '3. DAĞILMA: 1991'de Sovyetler çöküp Litvanya ile Belarus bağ' (1991'de Sovyetlerin çöküşü, Litvanya ve Belarus'un bağımsızl)",
+  "1 sahne cümlesi kalmadığı için çıkarıldı"
+ ],
+ "tamamlanan_konumlar": 1,
+ "atilan_ogeler": [
+  "sahne 3 devletler: {\"ad\": \"Töton Şövalyeleri\", \"rakip\": false, \"yayilma_merkezi → 'Töton Şövalyeleri' 1200 sınır verisinde yok"
+ ],
+ "kelime": 104,
+ "diyalog_cumle": 2,
+ "ses_modeli": "gemini-3.8-flash-tts",
+ "ses_motoru": [
+  "gemini"
+ ],
+ "anlamsal_plan": [
+  {
+   "sahne": 1,
+   "tur": "dunya",
+   "anlam": "buyukluk",
+   "fiil_uyumu": false,
+   "kamera_niyeti": "uzaklas",
+   "kamera": "uzaklas"
+  },
+  {
+   "sahne": 2,
+   "tur": "olcek",
+   "anlam": "karsilastirma",
+   "fiil_uyumu": true,
+   "kamera_niyeti": "kay",
+   "kamera": "yok"
+  },
+  {
+   "sahne": 3,
+   "tur": "harita",
+   "anlam": "olay",
+   "fiil_uyumu": null,
+   "kamera_niyeti": "yaklas",
+   "kamera": "yaklas"
+  },
+  {
+   "sahne": 4,
+   "tur": "dunya",
+   "anlam": "neden",
+   "fiil_uyumu": null,
+   "kamera_niyeti": "kay",
+   "kamera": "yaklas"
+  },
+  {
+   "sahne": 5,
+   "tur": "dunya",
+   "anlam": "tanim",
+   "fiil_uyumu": null,
+   "kamera_niyeti": "serbest",
+   "kamera": "yaklas"
+  },
+  {
+   "sahne": 6,
+   "tur": "alternatif",
+   "anlam": "degisim",
+   "fiil_uyumu": false,
+   "kamera_niyeti": "sabit",
+   "kamera": "yok"
+  },
+  {
+   "sahne": 7,
+   "tur": "dunya",
+   "anlam": "tanim",
+   "fiil_uyumu": null,
+   "kamera_niyeti": "serbest",
+   "kamera": "sabit"
+  },
+  {
+   "sahne": 8,
+   "tur": "dunya",
+   "anlam": "neden",
+   "fiil_uyumu": null,
+   "kamera_niyeti": "kay",
+   "kamera": "yaklas"
+  }
+ ],
+ "gorsel_birlesim": {
+  "palet": "canli",
+  "yazi": "modern",
+  "gecis": "sil",
+  "kamera": "itis",
+  "doku": "vinyet",
+  "yon": 0,
+  "cerceve": "tam",
+  "dekor_tohum": 927660,
+  "gecis_sn": 0.58
+ },
+ "gorunum": "canli",
+ "resim": {
+  "planli": 0,
+  "uretilen": 0
+ },
+ "duzen": {
+  "gorsel": 0.0,
+  "harita": 0.14,
+  "infografik": 0.86
+ },
+ "ses_temposu": {
+  "once": 13.21,
+  "sonra": 14.25,
+  "hedef": 15.0
+ },
+ "_tempo_orani": 1.08,
+ "sure_sn": 58.84,
+ "klip": {
+  "adet": 0,
+  "ekran_sn": 0,
+  "oran": 0.0
+ },
+ "gorsel_atif": [],
+ "foto_sayisi": 0,
+ "yakin_sayisi": 0,
+ "olcek_hesap": [],
+ "fizik_model": [],
+ "arsiv_sayisi": 0,
+ "yazi_cakismasi": 0,
+ "uydu_doku": {
+  "ad": "nasa_21600",
+  "genislik": 16384
+ },
+ "gorsel_tekrar": {
+  "kare": 39,
+  "tekrar_orani": 0.0
+ },
+ "sinir_kaynaklari": [],
+ "gorsel_imza": [
+  "dunya:toplar",
+  "olcek",
+  "harita:rotalar",
+  "dunya:belge",
+  "dunya:damga",
+  "alternatif",
+  "dunya:toplar",
+  "dunya:buyuk_yazi"
+ ],
+ "gorsel_kimlik": {
+  "sahne": [
+   "dunya:toplar",
+   "olcek",
+   "harita:rotalar",
+   "dunya:belge",
+   "dunya:damga",
+   "alternatif",
+   "dunya:toplar",
+   "dunya:buyuk_yazi"
+  ],
+  "animasyon": [
+   "alternatif",
+   "belge",
+   "buyuk_yazi",
+   "damga",
+   "dunya",
+   "harita",
+   "isaretler",
+   "olcek",
+   "rotalar",
+   "toplar",
+   "ulkeler"
+  ],
+  "kamera": [
+   "uzaklas",
+   "yok",
+   "yaklas",
+   "yaklas",
+   "yaklas",
+   "yok",
+   "sabit",
+   "yaklas"
+  ],
+  "varlik": [
+   "ikon:atli",
+   "ikon:kale",
+   "ikon:nufus"
+  ],
+  "zemin": [
+   "gorunum:canli",
+   "aile:alternatif",
+   "aile:dunya",
+   "aile:harita",
+   "aile:olcek",
+   "palet:canli",
+   "yazi:modern",
+   "gecis:sil",
+   "kameradili:itis",
+   "doku:vinyet",
+   "cerceve:tam"
+  ]
+ },
+ "kare_izi": [
+  "e8d98a9245ab6c8e|563f496158938c43434d3933|1f889c34412d2a432f463c3f2521303a",
+  "e8e15ada91517673|4a42454c4d7dbf4c4740403d|34a19a2c322d3629503735271a2e333f",
+  "69f13a4c45e7f379|413e444d5086a94d49495136|2c939d2d362b34353b3f2b3b1d273e3f",
+  "e98756c7a2f73bda|4e3f4551446bb34655564140|266e6b3e483b1a2636432b523533484c",
+  "e9c305cbc6f6ba52|4b39424a448d934a4f604644|2c695c324f3f1e1b2e45345b3b364a4b",
+  "e9e3c1c7e6b690da|4c363a4c5571b14650534e40|1e665d334641221f2d453c60373d4d4a",
+  "e9e3c0e262728aeb|50383c5853699c5847544c44|1965562a404e281e303e3d5f3a3e5150",
+  "d4f4c2a2a0cc8603|ff100a19333cff210c130faf|366f713cabcb03067692060405040405",
+  "d4c4a2acaccc5710|ff170a1a1755d11e0f121bb2|39694e2b8f9808075668815b03020203",
+  "2cfcf08c48e47168|7c30755f3c3f77394a4e5e56|040620207ac8580930d2a84903060802",
+  "9932a893469b8b46|5f466c7c575c5734584c3553|30315435856c7e433a310f17472f173b",
+  "38632811b2bac993|5b4a568551646f3c4640464a|293a61438c7c6c35363c1f1435201a2e",
+  "382a2c1193aa4c81|6a4346835d656a4340453c50|263a5b479b7a7735373d22142c1d1824",
+  "792b2511d39a4c89|5f3f4e855871703c454d344b|223b514d9e78783c3c3f2c15281d1917",
+  "392b2599d19acc88|633c42825b6778414c433457|204150539f7475413c3e2f14211a1816",
+  "f1ae9a9a91b6a77a|9b2c2c324476fe343e2e294f|2555623d56465d69382a2f2f292f2739",
+  "70a29ab207b7b34b|9a2729323b70ff363f392e45|3069663c674a5c61302b1b2e2324322d",
+  "b0a29aba8d15f37b|902b2d323767ff303837364c|3a6d663b6b4a5c65392a2320141d312f",
+  "b3aa8eba11596371|982d2a333283ff3337382c3f|406f6b3c614858603725332216262b25",
+  "32aa8aea32dce9e9|902a24313174ff3132302654|3b7877455d4d5a5f372723141c2a2721",
+  "73aa8a92084a6a55|9e212a303381ff332933214c|39868145614c586434241c151c25201a",
+  "b0a28a9a4818ca95|9729272c3570ff372734294c|398079495f516165342228171c1c1f18",
+  "31a28afa2408ccbc|902f243d3b92ff4128292947|3a837b45604e5a5f3d2422141d1b231d",
+  "f143a1f3761aeac9|453f38574e7695514b564c4d|1b60542e336137253e2f455b263e4d46",
+  "786bf18592c1c8c5|62343f584c848c50425f4536|1f807f3453511f17605a271926403b2b",
+  "f068d04c01e8cc00|3f0c140a309aff4e25331718|5dffff321242340b0821230804040404",
+  "f87898ccb1fccc00|48272e2b296cff4d2d303627|30a9a41b356c5044466f531802020202",
+  "c878b8ccbab6cc00|5b33382b387bff462d393e39|257a77152954704a3a57807a01010101",
+  "c878b8ccbab6cc00|5b2b3c2a3e7bff5035363d40|257472162a536f4c3a5a847e01010101",
+  "f068b8ccbafacc00|4d322f313a75ff473e39324e|267872172a526c4c395a867d01010101",
+  "f1cd55a5824148a7|754d495a4c6a9d47394c3a39|3283863a61482c223d5228223d302222",
+  "f1edd2c0a14546d6|5a4249564867ad543f464245|22878e3840502d225f542c1e33361e22",
+  "f1c34291a16546d5|4f4853585172c33b39423c3b|1f9289343e483222565a2b1e36312627",
+  "60e76290a1454cd4|554f4c54476ca1503a4d3d4a|178c89373e4b3b2159552d1e35342823",
+  "61ebe4d146596b6d|4936394c708c915b414f4336|12524c25307a602f3a403e4e232f464a",
+  "7163e0d0c319e9ad|4540393e588daf5c424b4438|0d5e5421418973323c3033511d313a30",
+  "f1c71bd3c1d99c4d|45444a4c4f7cb7534e423b36|167b6e374d321d2d48443c3c3d354c33",
+  "f1974daca62ab93d|503d4e404999a8434f483c3b|267e7e314e34344e54442e292f173832",
+  "f1973b2e2948a838|53414451466fb34340574f3d|327a722a35212d445845423d25294635"
+ ],
+ "ozgunluk": {
+  "puan": 72,
+  "karsilastirilan": 10,
+  "en_benzer": [
+   {
+    "video": "s-2026-12-18-p1-osmanli-viyana-yi-alsaydi-avrupa-nasil-olurdu",
+    "sahne": 0.19,
+    "animasyon": 0.692,
+    "kamera": 0.385,
+    "varlik": 0.143,
+    "zemin": 0.4,
+    "kare": 0.128,
+    "toplam": 0.28
+   }
+  ]
+ },
+ "kalite_hatalari": [],
+ "gecti": true,
+ "mp4": {
+  "yol": "/tmp/otonom_cikti/video/s-2026-12-20-kaliningrad-rusya-dan-neden-ayri-duruyor.mp4",
+  "boyut": 49200042
+ },
+ "bolumler": null,
+ "sure_toplam_sn": 611.7,
+ "maliyet": {
+  "usd": 0.0916,
+  "tl": 4.58
+ }
+}
