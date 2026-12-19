@@ -2521,6 +2521,127 @@
   "video": "s-2026-12-19-p2-kibris-in-fethi.mp4",
   "video_id": "mdRWlpg2NV8"
  },
+ "s-2026-12-20-hacova-muharebesi": {
+  "cesitlilik": {
+   "aci": "teknoloji",
+   "kanca": "soru",
+   "kapanis": "olmasaydi"
+  },
+  "durum": "yuklendi",
+  "gercek_konu": "Haçova Muharebesi",
+  "gizlilik": "private",
+  "gorsel_birlesim": {
+   "cerceve": "tam",
+   "dekor_tohum": 703196,
+   "doku": "temiz",
+   "gecis": "capraz",
+   "gecis_sn": 0.35,
+   "kamera": "sabit",
+   "palet": "murekkep",
+   "yazi": "belgesel",
+   "yon": 2
+  },
+  "gorsel_imza": [
+   "kanca",
+   "harita:rotalar",
+   "strateji:savas",
+   "harita:isaretler",
+   "harita:buyume"
+  ],
+  "gorsel_kimlik": {
+   "animasyon": [
+    "buyume",
+    "harita",
+    "isaretler",
+    "kanca",
+    "rotalar",
+    "savas",
+    "strateji"
+   ],
+   "kamera": [
+    "yok",
+    "yaklas",
+    "sabit",
+    "uzaklas",
+    "sabit"
+   ],
+   "sahne": [
+    "kanca",
+    "harita:rotalar",
+    "strateji:savas",
+    "harita:isaretler",
+    "harita:buyume"
+   ],
+   "varlik": [
+    "ikon:kale",
+    "ikon:ordu",
+    "ikon:savas"
+   ],
+   "zemin": [
+    "gorunum:murekkep",
+    "aile:harita",
+    "aile:kanca",
+    "aile:strateji",
+    "palet:murekkep",
+    "yazi:belgesel",
+    "gecis:capraz",
+    "kameradili:sabit",
+    "doku:temiz",
+    "cerceve:tam"
+   ]
+  },
+  "guncelleme": "2026-12-19T06:22:40+00:00",
+  "gundem": null,
+  "kanca": "Avrupa'nın yeni tüfek taktiği, Osmanlı ordusunu Haçova'da tamamen yok olmanın eşiğine mi getirdi?",
+  "kare_izi": [
+   "2d8a51acc94bacd1|4a4853574f69605a4c5c524d|393a3c3b5468755d334140392428231d",
+   "2f9af4a74d498cd1|574b475a7c6f693c44524d40|383a393c4d776e75304142322321231d",
+   "2fa674a2666d9bf4|6952485f4b5664524d595146|393a39524a6c4d363f5c563e26242421",
+   "2fb5702a4ec64816|534f4e5148557e5754575246|4040434653704a2c4544366527202226",
+   "4df0960f0f8ef017|3a554e715b546a505d71432d|073a340798334da684382e71072a2907",
+   "4682512b2c5c249a|5749455d4b57855d645d402f|2f291d213e403235434a96902735313b",
+   "8e8a9a020458759b|5d3a4342376f9365655e3544|3c2115164f424168504654531b426336",
+   "82a69c2a9454359a|5f3f45363c62906c66653542|363014165436426a4d5358591a3c592e",
+   "06a39f4e955865d2|6335453e406496675b623846|3e432016392034705a4b654f16495632",
+   "901fd68d6950c9e5|5638374e476ca15f4a573e53|493738401b193a3e3d576d363564473a",
+   "04f0ce2a31cd2a39|622c3f37416a8c5a6e6d374f|284f3414492f314147353c5332426962",
+   "85a2d28f28b94d2a|53313d3b397ca95b6556493f|2c2b18143e594d424d365e3c33494f64",
+   "e977538b2a984daa|53382743506fa85b5f613b45|2d382d1c5261474f4a2f5d392a3c3c4c",
+   "785f1b4fab000000|7c19292c2c51ff474b4f2640|4b676f49a55148892a2c302f04040404",
+   "785f1b4fab000000|7b1b272b2c4eff474d54253d|4b676f49a55148892a2c302f04040404",
+   "785f1b4fab000000|7a19292b2c4eff484c54253d|4b676f4aa55148882a2c302f04040404",
+   "785f1b4fab000000|771e262c2c46ff4852512540|4b666f48a55149892a2c302f04040404",
+   "785f1b4fab000000|771e272b2c46ff4852512540|4b676f48a55149892a2c302f04040404",
+   "785f1b4fab000000|771f272d2946ff485054253f|4b677044a55249892a2d302f04040404",
+   "785f1b4fab000000|771f272d2946ff485054253f|4b677044a55249892a2d302f04040404",
+   "4811a3ebc3c2ee9a|554249434b65834e6561424a|342b2c1a2546484a56571a422c446e6b",
+   "4832cde4c3cbe79a|623e443c3966836c6a58483e|2b282b17315d4f504d55263e2a406261",
+   "4872c8e4c2cdf7da|584e47363868786466674f3b|2a282c18316051554d5323352c445c63",
+   "4d20caee42c9b7dc|56493f3944658d62606a3c40|29292c1a2e5a545b4c51242b2e4c5865",
+   "4861cae6409c27d5|50483c413c639272624f4e41|252e2d193a6352585a4e2e1b2b57435d",
+   "48614ae6429c67d5|5e3c3f3f41639d575f6a3d3f|262c2d1a3965505a5c5133192a584059",
+   "5231dd238baa3c5d|523d3a42495d937d664a4b3b|2d423d21613e38405c352f4e2d2a5953",
+   "52f8de3a8b2a395c|5a3636403067966364644355|173d3b13463c423e45483f691c2f735d",
+   "51e8de388d2cb55a|633639373365936f67614349|1a413713603f46404e4d35491f297057",
+   "56f8cf19892fb53c|62362a43386b8d557a654e3f|1d433c14583a3c434d56264424287c5e",
+   "d3e8cf1985aeb43c|51363f433c5d7e6d5f7f3f4b|1f4540155b3b35424e521c3a2c2d7669",
+   "d3e8cf0994afb43a|55303f413d5293656e7d4637|204645165f3a2c454f52193131336674",
+   "c1f8cf1d8967b61a|57353b45386a89557c71403d|1c42471755362b445455192a38385989"
+  ],
+  "kimlik": "s-2026-12-20-hacova-muharebesi",
+  "maliyet": {
+   "tl": 12.11,
+   "usd": 0.2422
+  },
+  "ozgunluk_puani": 77,
+  "publishAt": "2026-12-20T12:00:00Z",
+  "sure_sn": 49.59,
+  "tarz": "karma",
+  "tema": "murekkep",
+  "url": "https://youtu.be/XoSQYEH3loQ",
+  "video": "s-2026-12-20-hacova-muharebesi.mp4",
+  "video_id": "XoSQYEH3loQ"
+ },
  "s-2026-12-20-ipek-yolu": {
   "cesitlilik": {
    "aci": "lider",
