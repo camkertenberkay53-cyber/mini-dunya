@@ -1,0 +1,252 @@
+{
+ "baslik": "Aynı Evde İki Ülke Yaşanır mı? 🤯 Baarle Gizemi (1. Bölüm)",
+ "aciklama": "Hollanda ve Belçika sınırındaki Baarle kasabası akıl almaz bir sınır labirentine sahip. Bu tarihi düğüm nasıl bir krize yol açtı? Yanıtı videomuzda!",
+ "sahneler": [
+  {
+   "tur": "dunya",
+   "etiket": "SINIRLAR | BAARLE",
+   "baslik": "AYNI EVDE İKİ ÜLKE YAŞANIR MI?",
+   "kamera": {
+    "merkez": [
+     4.93,
+     51.44
+    ],
+    "genislik_km": 1500
+   },
+   "ulkeler": [
+    {
+     "iso": "NL",
+     "renk": "#ff7f0e"
+    },
+    {
+     "iso": "BE"
+    }
+   ],
+   "toplar": [
+    {
+     "iso": "NL",
+     "konum": [
+      5.2,
+      52.1
+     ],
+     "ifade": "kizgin"
+    },
+    {
+     "iso": "BE",
+     "konum": [
+      4.3,
+      50.8
+     ],
+     "ifade": "kararli"
+    }
+   ],
+   "anlatim": [
+    {
+     "metin": "Bir odası Hollanda'da, diğer odası Belçika'da olan bir evde yaşamak nasıl olurdu?",
+     "anlam": "tanim"
+    },
+    {
+     "metin": "Bütün kasaba benim olmalıydı, bu parçalanmış harita tam bir felaket!",
+     "konusan": "NL",
+     "anlam": "olay"
+    }
+   ]
+  },
+  {
+   "tur": "teleskop",
+   "baslik": "KÜÇÜLEN PARÇALAR",
+   "boyut": "alan",
+   "yon": "kucult",
+   "nesneler": [
+    {
+     "ad": "Futbol Sahası",
+     "deger": 7140,
+     "birim": "m²",
+     "kaynak": "C6",
+     "guven": "yaklasik"
+    },
+    {
+     "ad": "H7 Parseli",
+     "deger": 2469,
+     "birim": "m²",
+     "kaynak": "C6"
+    }
+   ],
+   "anlatim": [
+    {
+     "metin": "Belçika'ya ait en küçük parsel olan H7, yalnızca 2.469 metrekaredir.",
+     "kartlar": [
+      "C6"
+     ],
+     "anlam": "buyukluk"
+    }
+   ]
+  },
+  {
+   "tur": "harita",
+   "harita_turu": "savas",
+   "yil": 1843,
+   "kamera": {
+    "merkez": [
+     5.69,
+     50.85
+    ],
+    "genislik_km": 600
+   },
+   "devletler": [
+    {
+     "ad": "Habsburg",
+     "rakip": true,
+     "yayilma_merkezi": "Viyana"
+    }
+   ],
+   "sehirler": [
+    {
+     "ad": "Maastricht",
+     "vurgu": true,
+     "konum": [
+      5.69,
+      50.85
+     ]
+    }
+   ],
+   "isaretler": [
+    {
+     "ikon": "defter",
+     "yer": "Maastricht",
+     "etiket": "1843 Antlaşması"
+    }
+   ],
+   "anlatim": [
+    {
+     "metin": "1843 Maastricht Antlaşması sınırları netleştirmeye çalıştı ama orta çağ karmaşasını tamamen çözemedi.",
+     "kartlar": [
+      "C3",
+      "C7"
+     ],
+     "anlam": "neden"
+    }
+   ]
+  },
+  {
+   "tur": "dunya",
+   "etiket": "COĞRAFYA | KIYAS",
+   "kamera": {
+    "merkez": [
+     15.0,
+     45.0
+    ],
+    "genislik_km": 3500
+   },
+   "ulkeler": [
+    {
+     "iso": "NL",
+     "renk": "#ff7f0e"
+    },
+    {
+     "iso": "TR"
+    }
+   ],
+   "tasi": {
+    "iso": "NL",
+    "hedef": [
+     32.0,
+     39.0
+    ]
+   },
+   "anlatim": [
+    {
+     "metin": "Zaten küçücük ülkemizin içinde bir de yabancı adacıklar kaldı!",
+     "konusan": "NL",
+     "anlam": "olay"
+    }
+   ]
+  },
+  {
+   "tur": "dunya",
+   "etiket": "GERGİNLİK | SALGIN",
+   "kamera": {
+    "merkez": [
+     4.93,
+     51.44
+    ],
+    "genislik_km": 40
+   },
+   "ulkeler": [
+    {
+     "iso": "NL"
+    },
+    {
+     "iso": "BE"
+    }
+   ],
+   "bilgi_karti": {
+    "ust": "PANDEMİ DÖNEMİ",
+    "baslik": "KAFELER KAPANDI",
+    "alt": "2020 yılındaki kriz",
+    "deger": "2020",
+    "ikon": "sehir",
+    "cumle": 0
+   },
+   "anlatim": [
+    {
+     "metin": "2020 yılında iki ülkenin salgın tedbirleri farklılaştı.",
+     "kartlar": [
+      "C4"
+     ],
+     "anlam": "degisim"
+    }
+   ]
+  },
+  {
+   "tur": "dunya",
+   "etiket": "KRİZ NOKTASI | KAOS",
+   "kamera": {
+    "merkez": [
+     4.93,
+     51.44
+    ],
+    "genislik_km": 5
+   },
+   "ordular": [
+    {
+     "iso": "NL",
+     "konum": [
+      4.92,
+      51.44
+     ],
+     "hedef": [
+      4.93,
+      51.44
+     ],
+     "sayi": 8
+    }
+   ],
+   "rozetler": [
+    {
+     "ikon": "ulasim",
+     "deger": "Yasak",
+     "konum": [
+      4.935,
+      51.442
+     ],
+     "renk": "#e74c3c"
+    }
+   ],
+   "damga": {
+    "yazi": "SINIR KİLİTLENDİ",
+    "cumle": 1
+   },
+   "anlatim": [
+    {
+     "metin": "Bir Belçikalı, metrelerce ötede açık olan bir Hollanda barına gidemiyordu.",
+     "kartlar": [
+      "C4"
+     ],
+     "anlam": "olay"
+    }
+   ]
+  }
+ ],
+ "_dikey": true
+}
