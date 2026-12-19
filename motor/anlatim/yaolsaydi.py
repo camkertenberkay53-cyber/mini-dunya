@@ -951,7 +951,7 @@ class Dunya(Sahne):
             ctx.set_source_rgba(0.08, 0.02, 0.0, 0.18)
             ctx.paint()
         elif self.stil == "sepya":   # Faz-139: soluk, sıcak arşiv tonu
-            ctx.set_operator(cairo.OPERATOR_SATURATION)
+            ctx.set_operator(getattr(cairo, "OPERATOR_HSL_SATURATION", cairo.OPERATOR_OVER))   # Faz-156: OPERATOR_SATURATION yok
             ctx.set_source_rgba(0.5, 0.5, 0.5, 0.55)
             ctx.paint()
             ctx.set_operator(cairo.OPERATOR_OVER)
