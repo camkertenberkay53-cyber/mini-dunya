@@ -230,10 +230,11 @@ def duz_en_cok(bicim: str, bolum_mu: bool = False) -> int:
 
 
 def oncelik(kanal: str) -> str:
+    from motor.studyo.konu_kurali import ISTEM_KURALI
     acik_ = imza_acik(kanal)
     if not acik_:
-        return ""
-    return ("İMZA TEKNİKLERİ ZORUNLU (kullanıcı kararı: iki kanalda bütün Shorts ve uzun videolar bu tekniklerle "
+        return "\n" + ISTEM_KURALI
+    return ISTEM_KURALI + "\n" + ("İMZA TEKNİKLERİ ZORUNLU (kullanıcı kararı: iki kanalda bütün Shorts ve uzun videolar bu tekniklerle "
             "üretilir): her Shorts'ta ve uzun videonun her bölümünde en az 2 (tek parça uzun videoda en az 4) imza "
             "sahnesi kullan; DÜZ HARİTA ('harita' / 'dunya') Shorts'ta en çok 2 (kanca dahil), bölümde en çok 3 — "
             "kullanıcı düz harita görmek istemiyor. İmza teknikleri: " + ", ".join(f'"{t}"' for t in acik_) + ". Konuya en uyanı seç, videonun en çarpıcı anına "
@@ -379,6 +380,7 @@ KONU_ANAHTAR = {   # Faz-153: bilim imzaları mecaz olamaz — sahne anlatımı 
     "gorunmez:ic_yapi": ("çekirdek", "manto", "kabuk", "iç yapı", "magma", "sismik", "katman", "derinlik"),
     "astronomi": ("güneş", "gündüz", "gece", "mevsim", "ekinoks", "gündönüm", "yörünge", "eksen", "doğ", "bat",
                   "saat", "ay ", "yıldız", "gezegen"),
+    "alternatif": ("eksen", "eğik", "mevsim", "gün uzun", "güneş", "yörünge", "dönme", "iklim"),
     "deprem_lab": ("deprem", "fay", "sarsıntı", "büyüklü", "sismik", "kırıl", "artçı"),
     "fay3b": ("deprem", "fay", "sarsıntı", "büyüklü", "sismik", "kırıl", "zemin"),
 }
