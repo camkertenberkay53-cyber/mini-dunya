@@ -67,7 +67,7 @@ env:
   # Faz-139: görsel kimlik üreteci (palet, yazı tipi, geçiş, kamera dili, doku) — kullanıcı onayıyla AÇIK (17 Aralık).
   GORSEL_KIMLIK: ${{ vars.GORSEL_KIMLIK || '1' }}
   # Faz-141: Tarih Sahnesi kâşif masası çerçevesi (dekorlar 'masa-dekor' dalında) — kullanıcı onayıyla AÇIK.
-  MASA_CERCEVE: ${{ vars.MASA_CERCEVE || '1' }}
+  MASA_CERCEVE: ${{ vars.MASA_CERCEVE || '0' }}   # Faz-158: kullanıcı beğenmedi — kapalı
   GUC_NEHRI: ${{ vars.GUC_NEHRI || '1' }}
   OLCEK_TELESKOP: ${{ vars.OLCEK_TELESKOP || '1' }}
   FIZIK_SIM: ${{ vars.FIZIK_SIM || '1' }}

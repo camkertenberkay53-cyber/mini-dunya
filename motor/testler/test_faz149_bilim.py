@@ -105,8 +105,9 @@ def test_imza_zorunlulugu(monkeypatch):
     assert gz_ortak.imza_denetle(iki, "uzun", "tarih")
     assert gz_ortak.imza_denetle(iki, "uzun", "tarih", bolum_mu=True) == []
     monkeypatch.setenv("ASTRONOMI_SIM", "1")
-    assert gz_ortak.imza_denetle([{"tur": "panel", "paneller": [{"tur": "astronomi"}]}, {"tur": "astronomi"}],
-                                 "shorts", "dunya") == []
+    assert gz_ortak.imza_denetle([{"tur": "panel", "paneller": [{"tur": "astronomi"}]}, {"tur": "astronomi"},
+                                  {"tur": "astronomi"}], "shorts", "dunya") == []          # Faz-158: Bilgi Topu en az 3
+    assert gz_ortak.imza_denetle([{"tur": "astronomi"}, {"tur": "astronomi"}], "shorts", "dunya")
     ara = {"kartlar": [{"id": "k1", "guven": "dogrulanmis", "iddia": "x"}]}
     sen = {"sahneler": [{"tur": "harita", "kanca_yazi": "x", "anlatim": [{"metin": "a", "kartlar": [], "anlam": "olay"}]}]}
     assert any("imza tekniği eksik" in x for x in u.senaryo_denetle(sen, ara, "shorts"))
