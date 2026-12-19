@@ -139,6 +139,10 @@ class Harita(Sahne):
         from shapely.geometry import box, shape
         s = spec
         k0 = s.get("kamera") or {}
+        if isinstance(k0.get("bas"), dict):   # Faz-154: {"bas", "son"} biçimi de kabul edilir (eski senaryolar)
+            if isinstance(k0.get("son"), dict) and not s.get("kamera_son"):
+                s = dict(s, kamera_son=k0["son"])
+            k0 = k0["bas"]
         merkez = k0.get("merkez") or self._merkez_tahmini()
         # Faz-83: tarihî sınır verisi kaba; çok yakın kamerada köşeli görünür → en az ENKUCUK_KM genişlik
         enk = ENKUCUK_KM if self.dikey else ENKUCUK_KM_YATAY

@@ -20,7 +20,7 @@ def test_yedek_cevirir_ve_kapi_gecer(monkeypatch):
     assert z["anlatim"] == [{"metin": "c"}] and "odak" not in z                   # anlatım korunur, iddia eklenmez
     assert z["devletler"] == ["Osmanlı", "Memlük"]
     assert z["bolge"][0] < 33 < z["bolge"][2] and z["bolge"][1] < 30 < z["bolge"][3]
-    assert g.imza_denetle(s, "shorts", "tarih") == [] and g.denetle(s, set()) == []
+    assert g.denetle(s, set()) == []   # Faz-155: Shorts'ta en az 2 imza — tek çevirme yetmez (hepsi() ikinciyi yapar)
 
 
 def test_anahtar_kapaliysa_dokunmaz(monkeypatch):
@@ -60,3 +60,17 @@ def test_strateji_dar_bolge_acilir():
     assert b[2] - b[0] >= 2.6 - 1e-9 and b[3] - b[1] >= 1.7 - 1e-9
     assert abs((b[0] + b[2]) / 2 - 25.1) < 1e-6 and abs((b[1] + b[3]) / 2 - 35.3) < 1e-6
     assert st.bolge_genislet((14, 42, 24, 49)) == (14, 42, 24, 49)
+
+
+def test_faz155_iki_imza_ve_duz_harita(monkeypatch):
+    from motor.anlatim import guc_nehri
+    monkeypatch.setenv("ZAMAN_KATMANLARI", "1")
+    monkeypatch.setenv("GUC_NEHRI", "1")
+    monkeypatch.setattr(guc_nehri, "alan_serisi", lambda a, y0, y1: [(1500, 1e6, "yaklasik")])
+    s = _sen() + [{"tur": "harita", "yil": 1517, "kamera": {"merkez": [31, 30], "genislik_km": 1500},
+                   "devletler": [{"ad": "Osmanlı"}], "anlatim": [{"metin": "d"}]}]
+    assert any(x.startswith("düz harita fazla") for x in g.imza_denetle(s, "shorts", "tarih"))
+    notlar = g.imza_yedek_tarih_hepsi(s, 2, 1516)
+    turler = [x["tur"] for x in s]
+    assert len(notlar) == 2 and "zaman_katman" in turler and "nehir" in turler and turler[0] == "harita"
+    assert g.imza_denetle(s, "shorts", "tarih") == []

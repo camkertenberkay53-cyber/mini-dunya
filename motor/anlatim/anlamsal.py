@@ -143,10 +143,11 @@ def kamera_uygula(sahneler: list[dict]) -> list[str]:
         except (KeyError, TypeError, ValueError):
             continue
         son = {"merkez": m, "genislik_km": g * {"yaklas": 0.55, "uzaklas": 1.8}.get(niyet, 1.0)}
-        if s.get("tur") == "harita":
-            s["kamera"] = {"bas": dict(bas), "son": son}
-        else:
-            s["kamera_son"] = son
+        # Faz-154: harita ve dünya sahneleri kamerayı "kamera" + "kamera_son" olarak okur. Eskiden harita için
+        # {"bas", "son"} yazılıyordu; Harita bunu tanımadığından merkez varsayılana (Akdeniz) düşüyor, harita
+        # karanlık/boş çiziliyordu (Göktürk Shorts'u 14–22 sn).
+        s["kamera"] = dict(bas)
+        s["kamera_son"] = son
         s["_kamera_niyeti"] = niyet
         say += 1
     if say:

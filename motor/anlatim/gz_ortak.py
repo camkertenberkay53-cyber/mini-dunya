@@ -218,7 +218,15 @@ def imza_acik(kanal: str) -> list[str]:
 
 
 def imza_en_az(bicim: str, bolum_mu: bool = False) -> int:
-    return 1 if (bicim == "shorts" or bolum_mu) else 2
+    # Faz-155 (kullanıcı: "düz haritalar görmek istemiyorum"): Shorts ve her bölümde en az 2, tek parça uzunda 4
+    return 2 if (bicim == "shorts" or bolum_mu) else 4
+
+
+DUZ_TURLER = ("harita", "dunya")   # imza tekniği olmayan düz harita / küre sahneleri
+
+
+def duz_en_cok(bicim: str, bolum_mu: bool = False) -> int:
+    return 2 if bicim == "shorts" else (3 if bolum_mu else 5)
 
 
 def oncelik(kanal: str) -> str:
@@ -226,8 +234,9 @@ def oncelik(kanal: str) -> str:
     if not acik_:
         return ""
     return ("İMZA TEKNİKLERİ ZORUNLU (kullanıcı kararı: iki kanalda bütün Shorts ve uzun videolar bu tekniklerle "
-            "üretilir): her Shorts'ta en az 1, uzun videonun her bölümünde en az 1 (tek parça uzun videoda en az 2) imza "
-            "sahnesi kullan: " + ", ".join(f'"{t}"' for t in acik_) + ". Konuya en uyanı seç, videonun en çarpıcı anına "
+            "üretilir): her Shorts'ta ve uzun videonun her bölümünde en az 2 (tek parça uzun videoda en az 4) imza "
+            "sahnesi kullan; DÜZ HARİTA ('harita' / 'dunya') Shorts'ta en çok 2 (kanca dahil), bölümde en çok 3 — "
+            "kullanıcı düz harita görmek istemiyor. İmza teknikleri: " + ", ".join(f'"{t}"' for t in acik_) + ". Konuya en uyanı seç, videonun en çarpıcı anına "
             "koy; değerleri kaynak kartlarından ya da imza sahnesinin kendi kataloğundan/verisinden al. MECAZ YASAK: "
             "bilim sahnesi (gorunmez / astronomi / deprem_lab / fay3b) yalnız o fiziksel konu GERÇEKTEN anlatılıyorsa "
             "kullanılır — ör. savunma bütçesi için 'manyetik kalkan' YANLIŞ; o durumda akis / panel / alternatif / "
@@ -242,17 +251,77 @@ def imza_denetle(sahneler_: list[dict], bicim: str, kanal: str, bolum_mu: bool =
     n = sum(1 for s_ in sahneler_ if s_.get("tur") in acik_
             or (s_.get("tur") == "panel" and any(p.get("tur") in acik_ for p in s_.get("paneller") or [])))
     gerek = imza_en_az(bicim, bolum_mu)
+    h = []
     if n < gerek:
-        return [f"imza tekniği eksik: {n} var, en az {gerek} gerekli — konuya uyan birini ekle: "
-                + ", ".join(acik_)]
-    return []
+        h.append(f"imza tekniği eksik: {n} var, en az {gerek} gerekli — konuya uyan birini ekle: " + ", ".join(acik_))
+    duz = sum(1 for s_ in sahneler_ if s_.get("tur") in DUZ_TURLER)
+    if duz > duz_en_cok(bicim, bolum_mu):
+        h.append(f"düz harita fazla: {duz} düz harita/küre sahnesi var, en çok {duz_en_cok(bicim, bolum_mu)} — "
+                 "fazlasını imza tekniğine çevir (aynı anlatım; ör. sefer → strateji, sınır değişimi → zaman_katman, "
+                 "güç karşılaştırması → nehir)")
+    return h
+
+
+def imza_sorunu(hatalar: list[str]) -> bool:
+    return any(str(x).startswith(("imza tekniği eksik", "düz harita fazla")) for x in hatalar or [])
 
 
 def imza_eksik_mi(hatalar: list[str]) -> bool:
     return any(str(x).startswith("imza tekniği eksik") for x in hatalar or [])
 
 
-def imza_yedek_tarih(sahneler_: list[dict], yil_varsayilan: int = 1500) -> str | None:
+def imza_yedek_tarih_hepsi(sahneler_: list[dict], gerek: int, yil_varsayilan: int = 1500) -> list[str]:
+    """Faz-155: imza sayısı 'gerek'e ulaşana kadar (en çok 2 çevirme) yedek uygular."""
+    notlar = []
+    for _ in range(2):
+        acik_ = imza_acik("tarih")
+        n = sum(1 for s_ in sahneler_ if s_.get("tur") in acik_)
+        if n >= gerek:
+            break
+        var_zk = any(s_.get("tur") == "zaman_katman" for s_ in sahneler_)
+        not_ = (imza_yedek_nehir(sahneler_, yil_varsayilan) if var_zk else None) \
+            or (None if var_zk else imza_yedek_tarih(sahneler_, yil_varsayilan, tek=False)) \
+            or imza_yedek_nehir(sahneler_, yil_varsayilan)
+        if not not_:
+            break
+        notlar.append(not_)
+    return notlar
+
+
+def imza_yedek_nehir(sahneler_: list[dict], yil_varsayilan: int = 1500) -> str | None:
+    """Faz-155: ara harita sahnesi → GÜÇ NEHRİ (tarafların yüzölçümü yüzyıllar boyunca; sınır verisinden).
+    Yalnız sınır verisi bulunan en az 2 taraf varsa uygulanır; anlatım korunur."""
+    if "nehir" not in imza_acik("tarih") or any(s_.get("tur") == "nehir" for s_ in sahneler_):
+        return None
+    adaylar = [(i, s_) for i, s_ in enumerate(sahneler_) if s_.get("tur") == "harita" and i > 0]
+    if not adaylar:
+        return None
+    i, s_ = adaylar[-1]
+    try:
+        yil = int(s_.get("yil") or yil_varsayilan)
+    except (TypeError, ValueError):
+        yil = yil_varsayilan
+    y0, y1 = yil - 150, yil + 150
+    adlar = []
+    for h_ in [x for x in sahneler_ if x.get("tur") == "harita"]:
+        for d in h_.get("devletler") or []:
+            ad = str(d.get("ad") if isinstance(d, dict) else d).strip()
+            if ad and ad not in adlar:
+                adlar.append(ad)
+    try:
+        from motor.anlatim import guc_nehri as _gn
+        adlar = [a for a in adlar if _gn.alan_serisi(a, y0, y1)][:4]
+    except Exception:   # noqa: BLE001
+        return None
+    if len(adlar) < 2:
+        return None
+    sahneler_[i] = {"tur": "nehir", "baslik": "GÜÇ DENGESİ: " + " · ".join(a.upper() for a in adlar[:3]),
+                    "yil_bas": y0, "yil_son": y1, "gosterge": "alan", "devletler": adlar,
+                    "anlatim": s_.get("anlatim") or [], "_imza_yedek": True}
+    return f"imza yedeği: sahne {i + 1} (harita) → nehir {adlar}"
+
+
+def imza_yedek_tarih(sahneler_: list[dict], yil_varsayilan: int = 1500, tek: bool = True) -> str | None:
     """Faz-153: Gemini iki turda da imza sahnesi eklemediyse (Tarih kanalı) en geniş açılı ara harita sahnesi
     ZAMAN KATMANLARI'na çevrilir: aynı bölge, sabit kamera, yüzyıllar. Sınırlar tarihî veriden çizilir; odak/sahip
     iddiası EKLENMEZ (uydurma yok). Anlatım korunur. Değişiklik notu döner, uygun sahne yoksa None."""
@@ -260,7 +329,7 @@ def imza_yedek_tarih(sahneler_: list[dict], yil_varsayilan: int = 1500) -> str |
         return None
     adaylar = [(i, s_) for i, s_ in enumerate(sahneler_) if s_.get("tur") == "harita" and i > 0
                and isinstance(s_.get("kamera"), dict) and (s_["kamera"].get("merkez") or [None])[0] is not None]
-    if not adaylar:
+    if not adaylar and tek:
         adaylar = [(i, s_) for i, s_ in enumerate(sahneler_) if s_.get("tur") == "harita"
                    and isinstance(s_.get("kamera"), dict) and s_["kamera"].get("merkez")]
     if not adaylar:
@@ -350,6 +419,19 @@ def denetle(sahneler_: list[dict], kimlikler: set) -> list[str]:
         uy = konu_uyumu(s_)
         if uy:
             h.append(f"sahne {i}: {uy}")
+        if t_ == "nehir" and not s_.get("veri"):   # Faz-154: veri bulunmayan devletler sessizce düşüyordu
+            try:
+                from motor.anlatim import guc_nehri as _gn
+                y0, y1 = int(s_.get("yil_bas") or 0), int(s_.get("yil_son") or 0)
+                adlar = [str(d.get("ad") if isinstance(d, dict) else d) for d in s_.get("devletler") or []]
+                var = [a for a in adlar if _gn.alan_serisi(a, y0, y1)]
+                if len(var) < 2:
+                    yok = [a for a in adlar if a not in var]
+                    h.append(f"sahne {i}: nehir — sınır verisi yalnız {var or 'hiçbiri'} için var ({', '.join(yok)} "
+                             "verisi yok); veri bulunan en az 2 devlet ver (kısa ad dene: 'Tang', 'Bizans') ya da "
+                             "'veri' ile kaynak kartından değer ver")
+            except Exception:   # noqa: BLE001 — veri okunamazsa kapı karışmaz
+                pass
         if t_ == "zaman_katman":
             od = s_.get("odak") or {}
             if od.get("sahipler") and od.get("kaynak") not in kimlikler:

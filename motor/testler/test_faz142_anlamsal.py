@@ -44,7 +44,7 @@ def test_kamera_niyeti_uygulanir():
          {"tur": "harita", "kamera": {"merkez": [30, 40], "genislik_km": 1000}, "kamera_son": {"merkez": [10, 40], "genislik_km": 900},
           "anlatim": [c("Sınır genişledi.", "degisim")]}]
     notlar = an.kamera_uygula(s)
-    assert s[0]["kamera"]["son"]["genislik_km"] == 550 and s[1]["kamera_son"]["genislik_km"] == 1800
+    assert s[0]["kamera_son"]["genislik_km"] == 550 and s[0]["kamera"]["merkez"] == [30, 40] and s[1]["kamera_son"]["genislik_km"] == 1800
     assert s[2]["kamera_son"]["merkez"] == [10, 40]   # modelin verdiği kamera korunur
     assert notlar and "2 sahneye" in notlar[0]
     p = an.plan(s)

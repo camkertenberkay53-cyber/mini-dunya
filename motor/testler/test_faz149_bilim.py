@@ -99,11 +99,14 @@ def test_imza_zorunlulugu(monkeypatch):
     assert gz_ortak.imza_denetle([{"tur": "harita"}], "shorts", "tarih") == []      # hepsi kapalıyken şart yok
     monkeypatch.setenv("ZAMAN_KATMANLARI", "1")
     assert gz_ortak.imza_denetle([{"tur": "harita"}], "shorts", "tarih")
-    assert gz_ortak.imza_denetle([{"tur": "zaman_katman"}], "shorts", "tarih") == []
-    assert gz_ortak.imza_denetle([{"tur": "zaman_katman"}], "uzun", "tarih")         # tek parça uzun: en az 2
-    assert gz_ortak.imza_denetle([{"tur": "zaman_katman"}], "uzun", "tarih", bolum_mu=True) == []
+    iki = [{"tur": "zaman_katman"}, {"tur": "zaman_katman"}]   # Faz-155: Shorts/bölüm en az 2, tek parça uzun 4
+    assert gz_ortak.imza_denetle(iki, "shorts", "tarih") == []
+    assert gz_ortak.imza_denetle([{"tur": "zaman_katman"}], "shorts", "tarih")
+    assert gz_ortak.imza_denetle(iki, "uzun", "tarih")
+    assert gz_ortak.imza_denetle(iki, "uzun", "tarih", bolum_mu=True) == []
     monkeypatch.setenv("ASTRONOMI_SIM", "1")
-    assert gz_ortak.imza_denetle([{"tur": "panel", "paneller": [{"tur": "astronomi"}]}], "shorts", "dunya") == []
+    assert gz_ortak.imza_denetle([{"tur": "panel", "paneller": [{"tur": "astronomi"}]}, {"tur": "astronomi"}],
+                                 "shorts", "dunya") == []
     ara = {"kartlar": [{"id": "k1", "guven": "dogrulanmis", "iddia": "x"}]}
     sen = {"sahneler": [{"tur": "harita", "kanca_yazi": "x", "anlatim": [{"metin": "a", "kartlar": [], "anlam": "olay"}]}]}
     assert any("imza tekniği eksik" in x for x in u.senaryo_denetle(sen, ara, "shorts"))
