@@ -2787,6 +2787,139 @@
   "video": "s-2026-12-20-ipek-yolu.mp4",
   "video_id": "XlB8bfQkWYU"
  },
+ "s-2026-12-20-istanbul-rasathanesi-takiyuddin": {
+  "cesitlilik": {
+   "aci": "kaybeden",
+   "kanca": "harita",
+   "kapanis": "olmasaydi"
+  },
+  "durum": "yuklendi",
+  "gercek_konu": "İstanbul Rasathanesi (Takiyüddin)",
+  "gizlilik": "private",
+  "gorsel_birlesim": {
+   "cerceve": "tam",
+   "dekor_tohum": 830038,
+   "doku": "vinyet",
+   "gecis": "sil",
+   "gecis_sn": 0.59,
+   "kamera": "sabit",
+   "palet": "gece",
+   "yazi": "klasik",
+   "yon": 2
+  },
+  "gorsel_imza": [
+   "harita:isaretler",
+   "harita:rotalar",
+   "arsiv",
+   "zaman",
+   "harita:kusatma",
+   "kart",
+   "harita:damga"
+  ],
+  "gorsel_kimlik": {
+   "animasyon": [
+    "arsiv",
+    "damga",
+    "harita",
+    "isaretler",
+    "kart",
+    "kusatma",
+    "rotalar",
+    "zaman"
+   ],
+   "kamera": [
+    "yaklas",
+    "yaklas",
+    "yok",
+    "yok",
+    "yaklas",
+    "yok",
+    "yaklas"
+   ],
+   "sahne": [
+    "harita:isaretler",
+    "harita:rotalar",
+    "arsiv",
+    "zaman",
+    "harita:kusatma",
+    "kart",
+    "harita:damga"
+   ],
+   "varlik": [
+    "eser:taqi al-din istanbul observatory ottoman miniature",
+    "ikon:atli",
+    "ikon:harita",
+    "ikon:kule",
+    "ikon:tac",
+    "ikon:top"
+   ],
+   "zemin": [
+    "gorunum:gece",
+    "aile:arsiv",
+    "aile:harita",
+    "aile:kart",
+    "aile:zaman",
+    "palet:gece",
+    "yazi:klasik",
+    "gecis:sil",
+    "kameradili:sabit",
+    "doku:vinyet",
+    "cerceve:tam"
+   ]
+  },
+  "guncelleme": "2026-12-19T11:52:12+00:00",
+  "gundem": null,
+  "kanca": "1575 yılında Tophane sırtlarına kurulan bu devasa gözlemevi neden yalnızca beş yıl sonra haritadan silindi?",
+  "kare_izi": [
+   "d4c1d9ca2c1b4873|5b3f3c5e4762a6595c4b373e|298683244269978a180c231d2528180a",
+   "ddf871f0b18fe927|3f342f5a4fb8ed53312a2333|1f303e2e229fab2f6f481b1225342938",
+   "dcd87170b111ec23|53232d425098ff3f3c432624|1b314e371da0a8256d45260c26302738",
+   "4e9bf174b118a433|5e2337434682ff423646183b|171925311d9bb22c7c482e0e3a392a3c",
+   "5cdb7574b318a433|5927384850b9d24c3a3c1d3b|1c21252b228aa8317d482e0f3d3a2c3d",
+   "5cda7170a318e433|55203e454a74ff4a3d432933|151825321da3b1297b492a0e393a2a3e",
+   "64509be2f340f0f8|563a2e715d89a24a354d393b|4f4d413e47593a31636a3e15153d4519",
+   "c966b4b06430bcde|5d3a38414789c75138513b39|2b442a2278845d2b406b5b2810123331",
+   "8dabe4a326d036f9|4d3c395c4d86b052503c3c3a|1a222628326c32277f8e783a192f3834",
+   "88fbe4a326f036f9|443c3d6a429aa9554a39373b|1e242725345f332a7c8e7b3a1a2e3638",
+   "b2b2cccc0bc472cd|531f20584d6dff4b27422c1b|26292827629eaf662e24222d282a2926",
+   "b2b3cccc1b8672cd|532124534f6eff4425442a19|25282726639eb36a2e22212c27292926",
+   "b2b3cccc1b8672cd|532124534f6eff4425442a19|25282726639eb36a2e22212c27292926",
+   "b2b3cccc1b8672cd|532124534f6eff4425442a19|25282726639eb36a2e22212c27292926",
+   "b2b3cccc1b8672cd|532124534f6eff4425442a19|25282726639eb36a2e22212c27292926",
+   "cb83d98bc89d6eb6|ad54054d443aff3c2c3c3724|8f5f28478269651c3e1a19171b1b1b53",
+   "cb83d98bc8956eb6|b02e165e2d4eff29512b2735|9e7f26418d8370142f1312111414143e",
+   "eb83d9c1c89f6ea6|8a281a464667ff4357192149|41340f1bc6b867087063501508080819",
+   "eb83d9c1c8c36ea6|852924404660ff4b561d224a|3a2e0d18afa35b079588571207070716",
+   "2670eba829307c3e|4e312f544e84a960584e3f36|2a392f1f6a945f475a454f110f15413b",
+   "d3a2e1d52c3098de|42342b424782bd6551643b38|3e58371f4d84503d583a531f1314403d",
+   "90a0e4942834bc9c|4e2d2d495195c343644e3831|486b4c206b814d39693040270f0d2029",
+   "b0ede69438143a95|4738444d5c7bb05558492d3a|435e46266b6b494071384532110e1c2d",
+   "b2e8a6167c36ed9c|522a41524a88ad5952562d39|41644b216d6b3e3d7732423412172126",
+   "72eacc17d3d371c8|522d37545e90b5573a344540|3f54523c3121262f619b682b26282826",
+   "72eacc17d4d471c8|5d2932485a93bb5938384541|3b4f4d382e1f242c5b8e7b5124262624",
+   "72eacc17d4d471c8|5d2932485a93bb5938384541|3b4f4d382e1f242c5b8e7b5124262624",
+   "72eacc17d4d471c8|5d2932485a93bb5938384541|3b4f4d382e1f242c5b8e7b5124262624",
+   "d2e8cc17d4d471e8|55262b4a50a2d6553731413f|404e4d3f2d1f232b598c7a5023252523",
+   "5d7a7170b198e923|452d355d51bed6433a352637|181f282a21a5a22c75502b102c3a2f43",
+   "4e5b7170b318ec23|61263a4a497bff4645422032|1519263319a3a922804c2a0e3b3c2c3e",
+   "4c5b7170b318a433|5b2a344e4176ff49373e264a|15182633179baa237c4e310f3f3b2c40",
+   "5c7af170b318ac33|52333d4f4e83f150333d2141|161c28321f919d26794a3011403c2e45",
+   "5c5a7170b31c6c33|592b32474b87ff443f332a38|1519263018a8a4237e492b0f3d3c2b43"
+  ],
+  "kimlik": "s-2026-12-20-istanbul-rasathanesi-takiyuddin",
+  "maliyet": {
+   "tl": 2.97,
+   "usd": 0.0595
+  },
+  "ozgunluk_puani": 74,
+  "publishAt": "2026-12-20T17:30:00Z",
+  "sure_sn": 51.05,
+  "tarz": "harita",
+  "tema": "gece",
+  "url": "https://youtu.be/pquvanJaIaU",
+  "video": "s-2026-12-20-istanbul-rasathanesi-takiyuddin.mp4",
+  "video_id": "pquvanJaIaU"
+ },
  "s-2026-12-20-p1-lagari-hasan-celebi": {
   "cesitlilik": {
    "aci": "lider",
