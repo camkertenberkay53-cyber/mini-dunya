@@ -11,7 +11,7 @@ BIYOM = {
         "dokular": [("aerial_grass_rock", 1 / 30.0), ("brown_mud_dry", 1 / 5.0), ("rocky_terrain_02", 1 / 8.0)],
         "renk_ayar": (1.05, 0.88),   # (doygunluk, parlaklık)
         "serpinti": [("grass_medium_02", 0.35, (0.8, 1.6)), ("dry_branches_medium_01", 0.01, (0.6, 1.2)),
-                     ("boulder_01", 0.0005, (0.2, 0.8)), ("namaqualand_boulder_02", 0.0006, (0.3, 1.0))],
+                     ("boulder_01", 0.00015, (0.12, 0.45)), ("namaqualand_boulder_02", 0.0002, (0.15, 0.5))],
         "hdri": ["kloofendal_48d_partly_cloudy_puresky", "qwantani_late_afternoon_puresky"],
     },
     "kiyi": {     # İstanbul / Akdeniz kıyısı
@@ -55,7 +55,7 @@ def gokyuzu(sc, biyom, gunes_yukseklik, gunes_yon_derece, guc=1.0):
         nt.links.new(sky.outputs["Color"], bg.inputs["Color"]); bg.inputs["Strength"].default_value = 0.25 * guc
     bpy.ops.object.light_add(type="SUN"); g = bpy.context.active_object
     g.rotation_euler = (math.radians(90 - gunes_yukseklik), 0, math.radians(gunes_yon_derece + 90))
-    g.data.energy = 3.0 * guc; g.data.angle = math.radians(1.0); g.data.color = (1.0, 0.92, 0.80)
+    g.data.energy = 4.5 * guc; g.data.angle = math.radians(1.0); g.data.color = (1.0, 0.92, 0.80)
     return {"hdri": bool(yol)}
 
 
@@ -94,8 +94,12 @@ def zemin_malzemesi(biyom, ad="zemin"):
     vc = N.new("ShaderNodeMath"); vc.operation = "MULTIPLY"; vc.inputs[1].default_value = b["renk_ayar"][1]
     L.new(lk.outputs[0], vc.inputs[0]); L.new(vc.outputs[0], hsv.inputs["Value"])
     L.new(hsv.outputs["Color"], bsdf.inputs["Base Color"])
-    if puruz is not None:
-        L.new(puruz, bsdf.inputs["Roughness"])
+    if puruz is not None:   # kuru bozkır: asla ıslak/parlak görünmesin (pürüzlülük en az 0,85)
+        pr = N.new("ShaderNodeMapRange"); pr.inputs[3].default_value = 0.85; pr.inputs[4].default_value = 1.0
+        L.new(puruz, pr.inputs[0]); L.new(pr.outputs[0], bsdf.inputs["Roughness"])
+    else:
+        bsdf.inputs["Roughness"].default_value = 0.95
+    bsdf.inputs["Specular IOR Level"].default_value = 0.2
     if normal is not None:
         L.new(normal, bsdf.inputs["Normal"])
     return m, len(katman)

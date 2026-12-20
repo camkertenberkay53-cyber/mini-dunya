@@ -172,17 +172,18 @@ for o in SABLON.values():
     o.location = (0, 0, -5000)   # şablonlar görünmez yerde (örnekleme kopyaları kullanılır)
 
 BLOKLAR = []
+SEL_Y = -220   # Selçuklu hilalinin merkezi (iki ordu arası ~550 m: kadrajda boş ova kalmasın)
 
 
-def birlik(sablon, cx, cy, sira, kolon, ara=1.5, aci=0.0, hareket=(0, 0), sancak=None):
+def birlik(sablon, cx, cy, sira, kolon, ara=1.5, aci=0.0, hareket=(0, 0), sancak=None, dagin=0.18, bosluk=0.04):
     BLOKLAR.append((cx + hareket[0] / 2, cy + hareket[1] / 2, max(sira, kolon) * ara * 0.6 + abs(hareket[1]) / 2 + 6))
     """Blok: vertex örnekleme. Her asker araziye oturur; hafif rastgele sapma (mekanik ızgara görünmesin)."""
     me = bpy.data.meshes.new("blok"); bm = bmesh.new(); rnd = random.Random(int(cx * 13 + cy * 7))
     ca, sa = math.cos(aci), math.sin(aci)
     for i in range(sira):
         for j in range(kolon):
-            x = (j - kolon / 2) * ara + rnd.gauss(0, ara * 0.18); y = (i - sira / 2) * ara + rnd.gauss(0, ara * 0.18)
-            if rnd.random() < 0.04: continue      # seyrek boşluklar
+            x = (j - kolon / 2) * ara + rnd.gauss(0, ara * dagin); y = (i - sira / 2) * ara + rnd.gauss(0, ara * dagin)
+            if rnd.random() < bosluk: continue      # seyrek boşluklar
             gx, gy = cx + x * ca - y * sa, cy + x * sa + y * ca
             bm.verts.new((x * ca - y * sa, x * sa + y * ca, zemin_z(gx, gy) - zemin_z(cx, cy)))
     bm.to_mesh(me); bm.free()
@@ -223,18 +224,18 @@ for m_ in (sancak_biz, sancak_sel):
 adet = 0
 # Bizans: merkezde derin piyade hattı (kuzey), kanatlarda atlı
 for k in range(-5, 6):
-    adet += birlik(SABLON["biz_piyade"], k * 95, 420, 16, 52, hareket=(0, -25), sancak=sancak_biz)
+    adet += birlik(SABLON["biz_piyade"], k * 95, 420, 16, 52, hareket=(0, -25), sancak=sancak_biz, dagin=0.24, bosluk=0.06)
 for s in (-1, 1):
     adet += birlik(SABLON["biz_atli"], s * 720, 380, 8, 40, ara=3.2, hareket=(0, -30))
 # Selçuklu: hilal düzeni — kanatlar ileri kıvrılır, atlılar hareket hâlinde
 for k in range(-6, 7):
     aci = -k * 0.11
-    yy = -380 + abs(k) ** 1.6 * 22
-    adet += birlik(SABLON["sel_atli"], k * 130, yy, 10, 30, ara=3.0, aci=aci, hareket=(k * 6, 40 + abs(k) * 6), sancak=sancak_sel)
+    yy = SEL_Y + abs(k) ** 1.6 * 22
+    adet += birlik(SABLON["sel_atli"], k * 130, yy, 10, 30, ara=3.0, aci=aci, hareket=(k * 6, 40 + abs(k) * 6), sancak=sancak_sel, dagin=0.55, bosluk=0.12)
 sonuc["asker"] = adet
 
 # bitki/kaya serpintisi: çekimin baktığı bölgede yoğun, dışa doğru seyrek; ordu bloklarının altı boş
-SERP = {"A": ((-200, -600), 1600, 0.35), "B": ((-450, -380), 650, 1.0), "C": ((20, 200), 700, 1.0)}
+SERP = {"A": ((-200, -600), 1600, 0.35), "B": ((-340, -20), 400, 1.0), "C": ((20, 200), 700, 1.0)}
 _m, _r, _k = SERP[CEKIM]
 sonuc["serpinti_tur"] = cevre.serpistir(sc, arazi, BIYOM, _m, _r, yogunluk_carpani=_k, tohum=3, dislama=BLOKLAR)
 sonuc["varliklar"] = varlik.KAYIT
@@ -242,21 +243,29 @@ sonuc["varliklar"] = varlik.KAYIT
 # toz: hareket eden Selçuklu atlılarının arkasında hacimsel toz (gürültülü yoğunluk, düşük adım sayısı)
 tm = bpy.data.materials.new("toz"); tm.use_nodes = True; tn = tm.node_tree
 tn.nodes.remove(tn.nodes["Principled BSDF"])
-tv = tn.nodes.new("ShaderNodeVolumePrincipled"); tv.inputs["Color"].default_value = (0.62, 0.52, 0.38, 1)
-tnz = tn.nodes.new("ShaderNodeTexNoise"); tnz.inputs["Scale"].default_value = 3.5; tnz.inputs["Detail"].default_value = 4
+tv = tn.nodes.new("ShaderNodeVolumePrincipled"); tv.inputs["Color"].default_value = (0.50, 0.40, 0.28, 1); tv.inputs["Absorption Color"].default_value = (0.35, 0.28, 0.2, 1)
+tnz = tn.nodes.new("ShaderNodeTexNoise"); tnz.inputs["Scale"].default_value = 5.0; tnz.inputs["Detail"].default_value = 8; tnz.inputs["Roughness"].default_value = 0.65
 tg = tn.nodes.new("ShaderNodeTexGradient"); tg.gradient_type = "SPHERICAL"
 tco = tn.nodes.new("ShaderNodeTexCoord"); tn.links.new(tco.outputs["Object"], tg.inputs["Vector"])
 tm2 = tn.nodes.new("ShaderNodeMath"); tm2.operation = "MULTIPLY"
-tn.links.new(tnz.outputs["Fac"], tm2.inputs[0]); tn.links.new(tg.outputs["Fac"], tm2.inputs[1])
-tm3 = tn.nodes.new("ShaderNodeMath"); tm3.operation = "MULTIPLY"; tm3.inputs[1].default_value = 0.06
-tn.links.new(tm2.outputs[0], tm3.inputs[0]); tn.links.new(tm3.outputs[0], tv.inputs["Density"])
+tnz.inputs["Distortion"].default_value = 0.6
+_nk = tn.nodes.new("ShaderNodeMapRange"); _nk.inputs[1].default_value = 0.42; _nk.inputs[2].default_value = 0.68
+tn.links.new(tnz.outputs["Fac"], _nk.inputs[0])   # gürültü eşiklenir → kenarlar yırtık, küme küme toz
+tn.links.new(_nk.outputs[0], tm2.inputs[0]); tn.links.new(tg.outputs["Fac"], tm2.inputs[1])
+tm3 = tn.nodes.new("ShaderNodeMath"); tm3.operation = "MULTIPLY"; tm3.inputs[1].default_value = 0.035
+_kt = tn.nodes.new("ShaderNodeMapRange"); _kt.inputs[1].default_value = 0.0; _kt.inputs[2].default_value = 1.0
+tn.links.new(tm2.outputs[0], _kt.inputs[0]); tn.links.new(_kt.outputs[0], tm3.inputs[0]); tn.links.new(tm3.outputs[0], tv.inputs["Density"])
 tn.links.new(tv.outputs[0], tn.nodes["Material Output"].inputs["Volume"])
+_tr = random.Random(11)
 for k in range(-6, 7):
-    yy = -380 + abs(k) ** 1.6 * 22 - 35
-    bpy.ops.mesh.primitive_ico_sphere_add(subdivisions=2, radius=1, location=(k * 130, yy, zemin_z(k * 130, yy) + 8))
-    tz = bpy.context.active_object; tz.scale = (85, 40, 22); tz.data.materials.append(tm)
-    tz.keyframe_insert("location", frame=1)
-    tz.location = (k * 130 + k * 6, yy + 40 + abs(k) * 6, tz.location.z); tz.keyframe_insert("location", frame=KARE)
+    for _ in range(3):   # her süvari bloğunun arkasında 3 düzensiz toz kümesi (aynı yumurta dizisi görünmesin)
+        x0 = k * 130 + _tr.uniform(-55, 55); yy = SEL_Y + abs(k) ** 1.6 * 22 - _tr.uniform(25, 70)
+        bpy.ops.mesh.primitive_ico_sphere_add(subdivisions=3, radius=1, location=(x0, yy, zemin_z(x0, yy) + _tr.uniform(4, 14)))
+        tz = bpy.context.active_object
+        tz.scale = (_tr.uniform(45, 95), _tr.uniform(25, 50), _tr.uniform(8, 18)); tz.rotation_euler.z = _tr.uniform(-0.5, 0.5)
+        tz.data.materials.append(tm); tz.keyframe_insert("location", frame=1)
+        tz.location = (x0 + k * 6, yy + 40 + abs(k) * 6 + _tr.uniform(-8, 8), tz.location.z + _tr.uniform(2, 8))
+        tz.keyframe_insert("location", frame=KARE)
 sc.cycles.volume_step_rate = 4.0; sc.cycles.volume_max_steps = 64
 
 # ---------------------------------------------------------------- 4. KAMERA (çekime göre)
@@ -269,8 +278,8 @@ if CEKIM == "A":     # geniş hava çekimi: güneyden ovaya alçalarak ilerleyi�
     kam.data.lens = 35
     yollar = [((-650, -2500, None, 420), (0, 60, None, -40)), ((-250, -1450, None, 160), (0, 40, None, -30))]
 elif CEKIM == "B":   # tele objektif: tozun içinden geçen süvari kanadı (sıkıştırılmış perspektif)
-    kam.data.lens = 85
-    yollar = [((-700, -470, None, 6), (-390, -255, None, 1)), ((-620, -420, None, 6), (-130, -300, None, 1))]
+    kam.data.lens = 50   # hücum eden süvari bloğunun önünden, alçak açı; arkasında toz duvarı
+    yollar = [((-300, 30, None, 2.5), (-400, -80, None, 3)), ((-315, 55, None, 2.0), (-395, -40, None, 4))]
 else:                # C: Bizans saflarının üstünden (diorama açısı) → yukarı kalkıp karşıdaki tozu gösterir
     kam.data.lens = 35
     yollar = [((70, 590, None, 55), (0, 425, None, 0)), ((40, 545, None, 42), (0, -120, None, -10))]
@@ -288,7 +297,7 @@ sc.render.engine = "CYCLES"; cy_ = sc.cycles
 cy_.samples = ORNEK; cy_.use_adaptive_sampling = True; cy_.adaptive_threshold = 0.04
 cy_.use_denoising = True; cy_.max_bounces = 4; cy_.diffuse_bounces = 2; cy_.glossy_bounces = 1
 cy_.transparent_max_bounces = 2; sc.render.use_persistent_data = True
-sc.view_settings.view_transform = "AgX"; sc.view_settings.look = "AgX - Punchy"; sc.view_settings.exposure = -1.1
+sc.view_settings.view_transform = "AgX"; sc.view_settings.look = "AgX - Punchy"; sc.view_settings.exposure = -0.45
 try:
     pr = bpy.context.preferences.addons["cycles"].preferences
     for tur in ("OPTIX", "CUDA"):
