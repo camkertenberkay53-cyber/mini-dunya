@@ -32,13 +32,17 @@ cx, cy = karo(LON0, LAT0, Z)
 x0, y0 = int(cx) - N // 2, int(cy) - N // 2
 yukseklik = None
 try:
-    from PIL import Image
     import numpy as np
     buyuk = np.zeros((256 * N, 256 * N), np.float32)
     for i in range(N):
         for j in range(N):
             url = f"https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{Z}/{x0 + i}/{y0 + j}.png"
-            im = np.asarray(Image.open(io.BytesIO(urllib.request.urlopen(url, timeout=30).read())).convert("RGB"), np.float32)
+            yol = f"/tmp/karo_{Z}_{x0 + i}_{y0 + j}.png"
+            open(yol, "wb").write(urllib.request.urlopen(url, timeout=30).read())
+            img = bpy.data.images.load(yol); img.colorspace_settings.name = "Non-Color"
+            px = np.empty(256 * 256 * 4, np.float32); img.pixels.foreach_get(px)
+            im = np.round(px.reshape(256, 256, 4)[::-1, :, :3] * 255.0)   # Blender satırları alttan üste
+            bpy.data.images.remove(img)
             buyuk[j * 256:(j + 1) * 256, i * 256:(i + 1) * 256] = im[..., 0] * 256 + im[..., 1] + im[..., 2] / 256 - 32768
     yukseklik = buyuk
     sonuc["arazi"] = "gercek (AWS terrarium z11)"

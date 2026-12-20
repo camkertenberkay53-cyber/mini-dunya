@@ -12,6 +12,8 @@ on:
 concurrency:
   group: kaggle-gpu
   cancel-in-progress: true
+permissions:
+  contents: write
 jobs:
   render:
     runs-on: ubuntu-latest
@@ -71,6 +73,15 @@ jobs:
           ls -la cikti
           cat cikti/kaggle_log.json 2>/dev/null | head -80 || true
           cat cikti/sonuc.json 2>/dev/null || true
+      - name: Çıktıyı kaggle-cikti dalına yaz
+        if: always()
+        run: |
+          git config user.name "mini-dunya-bot"; git config user.email "bot@users.noreply.github.com"
+          mkdir -p /tmp/k && cp -r cikti/. /tmp/k/ || true
+          git fetch -q origin kaggle-cikti && git checkout -q -B kaggle-cikti origin/kaggle-cikti || git checkout -q --orphan kaggle-cikti
+          git rm -rq --cached . >/dev/null 2>&1 || true
+          D="sonuc/$(date +%Y%m%d_%H%M)"; mkdir -p "$D" && cp -r /tmp/k/. "$D"/
+          git add "$D" && git commit -qm "kaggle çıktısı $D" && git push -q origin kaggle-cikti || echo "yazılamadı"
       - uses: actions/upload-artifact@v4
         if: always()
         with:

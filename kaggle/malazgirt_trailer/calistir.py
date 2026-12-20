@@ -16,10 +16,10 @@ kos(f"wget -q https://download.blender.org/release/Blender4.2/{dosya} -O /tmp/b.
 B = f"/tmp/{dosya[:-7]}/blender"
 kos("apt-get -qq install -y libegl1 libgl1 libxkbcommon0 libsm6 libxi6 libxrender1 >/dev/null 2>&1")
 open("/tmp/sahne.py", "w").write(r'''__SAHNE__''')
-KARE, OLCEK, ORNEK = 192, 84, 16
+KARE, OLCEK, ORNEK = 144, 67, 10
 for c in ("A", "B", "C"):
     t = time.time()
-    tek = "2,96,190" if MOD == "onizleme" else ""
+    tek = "2,72,142" if MOD == "onizleme" else ""
     rc, out, err = kos(f"{B} -b --factory-startup -noaudio --python /tmp/sahne.py -- /tmp/kare {c} {KARE} {OLCEK} {ORNEK} {tek}",
                        timeout=4 * 3600)
     log[c] = {"rc": rc, "sn": round(time.time() - t, 1), "son": [l for l in out.splitlines() if l.startswith(("kare", "SONUC"))][-4:],
@@ -28,7 +28,7 @@ for c in ("A", "B", "C"):
     if MOD == "tam":
         kos(f"ffmpeg -v error -y -framerate 24 -i /tmp/kare/{c}_%04d.jpg -vf scale=1920:1080:flags=lanczos "
             f"-c:v libx264 -crf 17 -preset medium -pix_fmt yuv420p {CALISMA}/cekim_{c}.mp4")
-        kos(f"cp /tmp/kare/{c}_0096.jpg {CALISMA}/")
+        kos(f"cp /tmp/kare/{c}_0072.jpg {CALISMA}/")
     else:
         kos(f"cp /tmp/kare/{c}_*.jpg {CALISMA}/")
     kos(f"cp /tmp/kare/sonuc_{c}.json {CALISMA}/")
