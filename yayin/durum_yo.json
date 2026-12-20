@@ -3346,6 +3346,142 @@
   "video": "s-2026-12-20-sili-neden-bu-kadar-uzun-ve-ince.mp4",
   "video_id": "w51ADdzyCKk"
  },
+ "s-2026-12-21-dunyanin-en-kalabalik-sehri-tokyo": {
+  "cesitlilik": {
+   "aci": "kaybeden",
+   "kanca": "sonbas",
+   "kapanis": "en"
+  },
+  "durum": "yuklendi",
+  "gercek_konu": "Dünyanın en kalabalık şehri Tokyo",
+  "gizlilik": "private",
+  "gorsel_birlesim": {
+   "cerceve": "tam",
+   "dekor_tohum": 49069,
+   "doku": "vinyet",
+   "gecis": "yakinlas",
+   "gecis_sn": 0.39,
+   "kamera": "suzulme",
+   "palet": "sepya",
+   "yazi": "klasik",
+   "yon": 0
+  },
+  "gorsel_imza": [
+   "dunya:toplar",
+   "harita:rotalar",
+   "deprem_lab",
+   "harita:savas",
+   "nokta",
+   "akis",
+   "dunya:toplar"
+  ],
+  "gorsel_kimlik": {
+   "animasyon": [
+    "akis",
+    "buyuk_yazi",
+    "deprem_lab",
+    "dunya",
+    "harita",
+    "isaretler",
+    "nokta",
+    "rotalar",
+    "savas",
+    "toplar",
+    "ulkeler"
+   ],
+   "kamera": [
+    "yaklas",
+    "sabit",
+    "yok",
+    "yaklas",
+    "yok",
+    "yok",
+    "yaklas"
+   ],
+   "sahne": [
+    "dunya:toplar",
+    "harita:rotalar",
+    "deprem_lab",
+    "harita:savas",
+    "nokta",
+    "akis",
+    "dunya:toplar"
+   ],
+   "varlik": [
+    "ikon:atli",
+    "ikon:nufus",
+    "ikon:tac"
+   ],
+   "zemin": [
+    "gorunum:sepya",
+    "aile:akis",
+    "aile:deprem_lab",
+    "aile:dunya",
+    "aile:harita",
+    "aile:nokta",
+    "palet:sepya",
+    "yazi:klasik",
+    "gecis:yakinlas",
+    "kameradili:suzulme",
+    "doku:vinyet",
+    "cerceve:tam"
+   ]
+  },
+  "guncelleme": "2026-12-20T08:58:28+00:00",
+  "gundem": null,
+  "kanca": "Tokyo 41 milyonluk rekor nüfusuyla bugün dünyanın en kalabalık metropolü.",
+  "kare_izi": [
+   "c0e1f8b1e158d444|4e3f3d5541b8cb3040432f30|47caaf47323644172e3a3017112c241a",
+   "e0e1f9f1b1b0723c|432f305a49c3f3423a331e2f|41c1ae442e49791636402c13130c1115",
+   "e8e9987130207c3d|4e3b3c5041a7da48383d2f33|3cb0a045283e9b163c4231150f0d1516",
+   "e0a9597330306c6d|4a3145463dabd8464138343e|3a8f97412a47b01e414634200c0e1110",
+   "e88990793120790d|3a3a524954afb64c35453137|327ea8421b3f9f37374b5615100e110e",
+   "e89850f9b130f02d|4c36485248abc83b3d393737|367db950325b87123b444c140c0d100a",
+   "2be88484ac8ecc4d|4f33477b4964753c4c68554b|0a2127099e564f688633717e0d16170d",
+   "e60dbae6a808cf26|744e967a436d662e372f2e4c|0f0b207c3a5d6378b47f521b0c080810",
+   "2e4df9e6a804c626|714e886b497975312b34324a|0908198a3c5f74819f7352200d080810",
+   "6e8dbd26a80cce23|6b4891645c6786223b2e3247|0a070e893f5e7b8e9e754d1d0d08080d",
+   "330675b7c00e4e83|78478e605364902a22302f59|150e0b4b4a6756b1a4814d231107070e",
+   "4c9cdacca01cd62b|874d7253447a8c35303a284c|0807525c3e938259a0684e090b080810",
+   "5c5ad4dd4129e7ab|866356773c5c7b332d3e325b|0807774d646bb325a65a3c1507080812",
+   "c4d4b49435f4f800|541313321d88ff121109112e|57dbd8745b4c5f2617110f0902030302",
+   "d4c4b4a431f04a00|4d15113c1f71ff1c140b142a|54d8d777594d5e271813120a02020202",
+   "dc69d4f441f83000|520a263b2a78ff2525341416|5deefd80134a461c1a221a0e03030303",
+   "dc69d4e831f83000|54161945417bff441c351a1e|58c6d3791847442019395e0d03030303",
+   "f8d4aab034bcdc26|5c41586d6586cb3c23282d2a|3352a1429191731632153b2a0a0c0f10",
+   "18f1c9b13306d20f|6436477557a6954f3b372429|2355731a6b8982267f1e22181b182b1e",
+   "99f0e9b93b0edacd|694945565286bd3f3443322d|1856721b5eabbb1f761522190f111919",
+   "98f494b8191750d2|702f49654f6cd64835453223|1b7c90295e6b96285c0f21191d18251f",
+   "9879b269e8b2c886|7f1514232bbfff3121190d38|51bad65f066f7c06054a500506060606",
+   "9c69b861acb0c886|560b1a3639b2ff402e1d121d|50b8d1640744610a055c780f06060606",
+   "9e69b871c8b0cc86|4b161c3c34b7ff382828111f|4599a95636445609456e6a0d05050505",
+   "9e69b871ccb0cc96|4e10283d3e88ff393726101d|479aab5737435209416e6c0d06050506",
+   "e033c8915dd00000|49161a2e2aa2ff2c2928271e|4fbac3543949472f293a433201010101",
+   "a833c8d159d00000|421f112f309cff323c342520|47aab44d3e574f3a303a433201010101",
+   "a833cad15bd00000|3e191f263a9cff443a2f2c19|43a4b04d3d564e432e39433e01010101",
+   "68a0d87143107435|534e585a558f7d4140463d3e|2667672c5996a12340311b1b13252919",
+   "69b3d8d0311ccc79|593c3d5649ada24e4135343c|25737126499dc22b3e2a27200e10190c",
+   "e8bb987133347833|6b44555d5483864850463129|2184932b2e4ed52049392c1a10182210",
+   "f929d87373304a0c|564a4f7352839c49473c2334|2783a133294abc38383327221a161813",
+   "696910f07064ee6d|5e4c565e407b96444d44373a|1c78aa2d2a57a130385a3d1b0d11171a",
+   "69d891b93116ea69|5b3c575c5982a2454439402d|297cb640414c7f1b455332210f111512",
+   "699cb0b12030a069|583b5e6f4e787b4f4a41403a|2271c248395581124a543b1f1111110c",
+   "699cd1baa220ad6d|6352506a57699244413b383d|2d7dad47344a6c1b475940231414190d"
+  ],
+  "kimlik": "s-2026-12-21-dunyanin-en-kalabalik-sehri-tokyo",
+  "maliyet": {
+   "tl": 3.99,
+   "usd": 0.0798
+  },
+  "ozgunluk_puani": 70,
+  "publishAt": "2026-12-21T13:30:00Z",
+  "sure_sn": 54.43,
+  "tarz": "dunya",
+  "tema": null,
+  "url": "https://youtu.be/vvxTWmwc3CY",
+  "video": "s-2026-12-21-dunyanin-en-kalabalik-sehri-tokyo.mp4",
+  "video_id": "vvxTWmwc3CY"
+ },
  "s-2026-12-21-dunyanin-en-uzak-adasi-tristan-da-cunha": {
   "bosa_tl": 2.63,
   "cesitlilik": {
