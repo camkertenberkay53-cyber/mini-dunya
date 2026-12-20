@@ -433,6 +433,14 @@ def denetle(sahneler_: list[dict], kimlikler: set) -> list[str]:
             except Exception:   # noqa: BLE001 — veri okunamazsa kapı karışmaz
                 pass
         if t_ == "zaman_katman":
+            try:   # Faz-160: veri dilimleri (1300, 1400 …) — istenen yıllar tek dilime düşerse sahne değişim göstermez
+                from motor.anlatim import cografya as _cg
+                dilim = {_cg.hb_yili(int(y)) for y in s_.get("yillar") or [] if str(y).lstrip("-").isdigit()}
+                if len(dilim) < 2:
+                    h.append(f"sahne {i}: zaman katmanı yılları tek veri dilimine düşüyor ({sorted(dilim)}) — "
+                             f"en az iki farklı dilim seç (kullanılabilir: {', '.join(map(str, _cg.HB_YILLAR[-26:]))})")
+            except (TypeError, ValueError):
+                pass
             od = s_.get("odak") or {}
             if od.get("sahipler") and od.get("kaynak") not in kimlikler:
                 h.append(f"sahne {i}: zaman katmanı odak sahipleri kaynak kartı olmadan — 'kaynak' ver ya da sahipleri sil")
