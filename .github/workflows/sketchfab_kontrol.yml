@@ -10,9 +10,9 @@ jobs:
     steps:
       - name: Token doğrula (token yazdırılmaz)
         env:
-          T: ${{ secrets.SKETCHFAB_API_TOKEN }}
+          T: ${{ secrets.SKETCHFAB }}
         run: |
-          if [ -z "$T" ]; then echo "SONUC: SKETCHFAB_API_TOKEN bulunamadı"; exit 1; fi
+          if [ -z "$T" ]; then echo "SONUC: SKETCHFAB bulunamadı"; exit 1; fi
           echo "token uzunluğu: ${#T}"
           kod=$(curl -s -o me.json -w '%{http_code}' -H "Authorization: Token $T" https://api.sketchfab.com/v3/me)
           echo "HTTP: $kod"
