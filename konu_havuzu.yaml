@@ -1,0 +1,377 @@
+# Faz-83 — yayın planı ve konu havuzu (Tarih Sahnesi).
+#
+# Kuyruk yöneticisi takvimi bu dosyadan kendisi doldurur: her gün o günün TEMASINDAN sıradaki KULLANILMAMIŞ konu
+# alınır (tema boşalırsa diğer temalardan sırayla). Aynı konu iki kez yayınlanmaz (yayin/durum.json kimliklerinden).
+# Konular araştırma sorgusu olarak da kullanılır: ansiklopedik adlar (Vikipedi madde başlığına yakın) tercih edilir.
+# Konu eklemek/çıkarmak/sırasını değiştirmek için bu dosyayı düzenleyin. Havuz azalınca (tema başına < 4) Otonom yayın
+# özetinde ve uyarı kaydında bildirilir.
+
+# ISO hafta günü → tema. Shorts her gün 15:00; uzun çarşamba ve pazar 20:00.
+haftalik_tema:
+  shorts: {1: savaslar, 2: hukumdarlar, 3: kurumlar, 4: antik_dunya, 5: fetihler, 6: turk_devletleri, 7: ilginc}
+  uzun: {3: osmanli, 7: turk_dunya}
+
+# Faz-85 — yıldönümleri: "Konu adı": "AA-GG YYYY". Bu konular sıradan günlerde SEÇİLMEZ (ayrılır); Shorts tam
+# yıldönümü günü, uzun video yıldönümüne ±3 gün içindeki uzun yayın gününde yayınlanır ve senaryo "tam N yıl önce
+# bugün" kancasıyla açılır. Aynı güne iki konu düşerse ilki o yıl, diğeri sonraki yıl. Yalnız yaygın kabul gören
+# tarihler (Türkçe kaynaklardaki miladi tarih) yazılır.
+yildonumleri:
+  İstanbul'un fethi: "05-29 1453"
+  Bursa'nın fethi: "04-06 1326"
+  Malazgirt Meydan Muharebesi: "08-26 1071"
+  Mohaç Meydan Muharebesi: "08-29 1526"
+  Preveze Deniz Muharebesi: "09-28 1538"
+  Çaldıran Savaşı: "08-23 1514"
+  Ankara Savaşı: "07-28 1402"
+  Otlukbeli Savaşı: "08-11 1473"
+  Kösedağ Muharebesi: "06-26 1243"
+  Niğbolu Muharebesi: "09-25 1396"
+  Varna Muharebesi: "11-10 1444"
+  Mercidabık Muharebesi: "08-24 1516"
+  Ridaniye Muharebesi: "01-22 1517"
+  Viyana Kuşatması (1683): "09-12 1683"
+  Sakarya Meydan Muharebesi: "09-13 1921"
+  Dumlupınar Meydan Muharebesi: "08-30 1922"
+  18 Mart 1915 Çanakkale Deniz Zaferi: "03-18 1915"
+  Kut'ül-Amare Kuşatması: "04-29 1916"
+  Dandanakan Muharebesi: "05-23 1040"
+  Miryokefalon Muharebesi: "09-17 1176"
+  İnebahtı Deniz Muharebesi: "10-07 1571"
+  Hıttin Muharebesi: "07-04 1187"
+  Ayn Calut Muharebesi: "09-03 1260"
+  Waterloo Muharebesi: "06-18 1815"
+  Hastings Muharebesi: "10-14 1066"
+  Belgrad Kuşatması (1521): "08-29 1521"
+  İznik'in fethi: "03-02 1331"
+  Selanik'in fethi (1430): "03-29 1430"
+  Tanzimat Fermanı: "11-03 1839"
+  Islahat Fermanı: "02-18 1856"
+  Kanun-i Esasi: "12-23 1876"
+  Yeniçeri Ocağı'nın kaldırılması: "06-15 1826"
+  Çanakkale Savaşları: "03-18 1915"
+  Büyük Taarruz: "08-26 1922"
+  Lozan Antlaşması: "07-24 1923"
+
+# Tema → YouTube oynatma listesi (biçim listesine ek olarak). Biçim listeleri: Shorts → "Tek Dakikada Tarih (Shorts)",
+# uzun → "Uzun Belgeseller".
+oynatma_listesi:
+  savaslar: Büyük Savaşlar
+  fetihler: Osmanlı Tarihi
+  kurumlar: Osmanlı Tarihi
+  osmanli: Osmanlı Tarihi
+
+# Faz-122 — SERİLER: uzun belgeseller seri seri ve sırayla yayınlanır (başlanmış serinin sıradaki bölümü önce).
+# Her seri kendi oynatma listesine girer (yoksa ilk yüklemede açılır); açıklamada "X serisi (2/5)" + önceki bölüm.
+# Konular 'uzun' listelerindeki adlarla AYNI yazılmalı.
+seriler:
+  "Osmanlı'nın Yükselişi":
+    - Osmanlı Devleti'nin kuruluşu
+    - Fetret Devri
+    - İstanbul'un fethi
+    - Yavuz Sultan Selim'in Mısır seferi
+    - Kanuni Sultan Süleyman dönemi
+  "Selçuklular":
+    - Büyük Selçuklu Devleti
+    - Malazgirt Meydan Muharebesi
+    - Anadolu Selçuklu Devleti
+    - Moğol İstilası ve Kösedağ
+  "Osmanlı'nın Büyük Savaşları":
+    - Mohaç Meydan Muharebesi
+    - Preveze Deniz Muharebesi
+    - İnebahtı Deniz Muharebesi
+    - Viyana Kuşatması (1683)
+    - Osmanlı-Safevi Savaşları
+    - Osmanlı-Rus Savaşları
+  "Bozkırın İmparatorlukları":
+    - Mete Han ve Asya Hunları
+    - Attila ve Avrupa Hunları
+    - Göktürk Kağanlığı
+    - Karahanlılar ve Türklerin İslamiyete geçişi
+    - Cengiz Han ve Moğol İmparatorluğu
+    - Altın Orda
+    - Timur ve Yıldırım Bayezid
+  "Osmanlı'nın Son Yüzyılı":
+    - Tanzimat dönemi
+    - II. Abdülhamid dönemi
+    - 93 Harbi
+    - Balkan Savaşları
+    - Çanakkale Savaşları
+    - Sarıkamış Harekâtı
+    - Kut'ül-Amare Kuşatması
+  "Kurtuluş Savaşı":
+    - Kurtuluş Savaşı
+    - Sakarya Meydan Muharebesi
+    - Büyük Taarruz
+    - Lozan Antlaşması
+  "Antik Dünya":
+    - Hititler
+    - Antik Mısır
+    - Pers İmparatorluğu
+    - Büyük İskender'in seferleri
+    - Roma İmparatorluğu'nun yükselişi
+
+shorts:
+  savaslar:
+    - Malazgirt Meydan Muharebesi
+    - Mohaç Meydan Muharebesi
+    - Preveze Deniz Muharebesi
+    - Çaldıran Savaşı
+    - Ankara Savaşı
+    - Otlukbeli Savaşı
+    - Kadeş Muharebesi
+    - Talas Muharebesi
+    - Dandanakan Muharebesi
+    - Miryokefalon Muharebesi
+    - Kösedağ Muharebesi
+    - Niğbolu Muharebesi
+    - Varna Muharebesi
+    - II. Kosova Muharebesi
+    - Mercidabık Muharebesi
+    - Ridaniye Muharebesi
+    - Viyana Kuşatması (1683)
+    - Haçova Muharebesi
+    - I. Kosova Muharebesi
+    - Sırpsındığı Muharebesi
+    - Pelekanon Muharebesi
+    - Sakarya Meydan Muharebesi
+    - Dumlupınar Meydan Muharebesi
+    - 18 Mart 1915 Çanakkale Deniz Zaferi
+    - Kut'ül-Amare Kuşatması
+    - Gaugamela Muharebesi
+    - Kannai Muharebesi
+    - Hıttin Muharebesi
+    - Ayn Calut Muharebesi
+    - İnebahtı Deniz Muharebesi
+    - Zenta Muharebesi
+    - Termopylai Muharebesi
+    - Hastings Muharebesi
+    - Waterloo Muharebesi
+  hukumdarlar:
+    - Fatih Sultan Mehmet
+    - Kanuni Sultan Süleyman
+    - Yavuz Sultan Selim
+    - Yıldırım Bayezid
+    - Osman Gazi
+    - Orhan Gazi
+    - I. Murad
+    - II. Murad
+    - IV. Murad
+    - III. Selim
+    - II. Mahmud
+    - II. Abdülhamid
+    - Alp Arslan
+    - Melikşah
+    - Tuğrul Bey
+    - Ahmed Sencer
+    - I. Kılıç Arslan
+    - I. Alaeddin Keykubad
+    - Timur
+    - Cengiz Han
+    - Mete Han
+    - Attila
+    - Bilge Kağan
+    - Babür Şah
+    - Selahaddin Eyyubi
+    - Büyük İskender
+    - Jül Sezar
+    - Şehzade Mustafa
+    - Hürrem Sultan
+    - Kösem Sultan
+  kurumlar:
+    - Osmanlı Mısır hazinesi
+    - Tımar sistemi
+    - Devşirme sistemi
+    - Yeniçeri Ocağı
+    - Yeniçeri Ocağı'nın kaldırılması
+    - Divan-ı Hümayun
+    - Kapıkulu süvarileri
+    - Akıncılar
+    - Enderun Mektebi
+    - Lale Devri
+    - Kafes usulü
+    - Vakıf sistemi
+    - Osmanlı kahvehaneleri
+    - Topkapı Sarayı
+    - Harem-i Hümayun
+    - Mehter takımı
+    - Tanzimat Fermanı
+    - Islahat Fermanı
+    - Kanun-i Esasi
+    - Düyun-u Umumiye
+    - Kapitülasyonlar
+    - Ahilik
+    - Menzil teşkilatı
+    - Sürre alayı
+    - Osmanlı donanması
+    - Osmanlı saray mutfağı
+  antik_dunya:
+    - Göbekli Tepe
+    - Çatalhöyük
+    - Hititler
+    - Truva
+    - Kadeş Antlaşması
+    - Babil
+    - Asur İmparatorluğu
+    - Giza piramitleri
+    - Batı Roma İmparatorluğu'nun çöküşü
+    - Pompeii
+    - Lidya Krallığı
+    - Persepolis
+    - Kartaca
+    - Çin Seddi
+    - Terracotta Ordusu
+    - İskenderiye Kütüphanesi
+    - Moğol İmparatorluğu
+    - Kara Ölüm
+    - Haçlı Seferleri
+    - Bizans İmparatorluğu
+    - Coğrafi Keşifler
+    - Vikingler
+    - Aztek İmparatorluğu
+    - İnka İmparatorluğu
+    - Fransız Devrimi
+    - Sanayi Devrimi
+  fetihler:
+    - İstanbul'un fethi
+    - Bursa'nın fethi
+    - Edirne'nin fethi
+    - Belgrad Kuşatması (1521)
+    - Rodos Kuşatması (1522)
+    - Kıbrıs'ın fethi
+    - Girit'in fethi
+    - Osmanlı-Memlük Savaşı (1516-1517)
+    - Viyana Kuşatması (1529)
+    - Irakeyn Seferi
+    - Trabzon'un fethi
+    - Otranto Seferi
+    - Osmanlı Hint Deniz Seferleri
+    - Barbaros Hayreddin Paşa
+    - Turgut Reis
+    - Piri Reis
+    - Seydi Ali Reis
+    - Kemal Reis
+    - İznik'in fethi
+    - Selanik'in fethi (1430)
+    - Kefe'nin fethi
+    - Estergon Kuşatması
+    - Zigetvar Kuşatması
+    - Malta Kuşatması (1565)
+    - Cezayir Eyaleti
+  turk_devletleri:
+    - Göktürk Kağanlığı
+    - Orhun Yazıtları
+    - Uygur Kağanlığı
+    - Asya Hun İmparatorluğu
+    - Avrupa Hun İmparatorluğu
+    - Hazar Kağanlığı
+    - Karahanlılar
+    - Gazneliler
+    - Büyük Selçuklu İmparatorluğu
+    - Anadolu Selçuklu Devleti
+    - Harezmşahlar
+    - Altın Orda
+    - Timurlular
+    - Babür İmparatorluğu
+    - Akkoyunlular
+    - Karakoyunlular
+    - Memlük Sultanlığı
+    - Kırım Hanlığı
+    - Danişmentliler
+    - Karamanoğulları
+    - Avarlar
+    - Peçenekler
+    - Kıpçaklar
+    - Tolunoğulları
+    - Ergenekon Destanı
+    - Kutadgu Bilig
+    - Divânu Lugâti't-Türk
+  ilginc:
+    - Piri Reis haritası
+    - İpek Yolu
+    - Hezârfen Ahmed Çelebi
+    - Lagari Hasan Çelebi
+    - İstanbul Rasathanesi (Takiyüddin)
+    - Evliya Çelebi
+    - Mimar Sinan
+    - Süleymaniye Camii
+    - Ayasofya
+    - Yerebatan Sarnıcı
+    - Kız Kulesi
+    - Derinkuyu Yeraltı Şehri
+    - Nemrut Dağı
+    - Efes Antik Kenti
+    - Antikythera düzeneği
+    - Truva atı
+    - Kâtip Çelebi
+    - Uluğ Bey
+    - İbn-i Sina
+    - Farabi
+    - Biruni
+    - Harezmi
+    - Matrakçı Nasuh
+    - Mevlânâ Celâleddîn-i Rûmî
+    - Yunus Emre
+    - Nasreddin Hoca
+    # Faz-123: kanal verisi — en çok izlenenler 'ilginç olay/gizem' Shorts'ları (Hezarfen %101, Mısır hazinesi %75)
+    - Gemilerin karadan yürütülmesi
+    - Rumeli Hisarı
+    - Galata Kulesi
+    - İbrahim Müteferrika matbaası
+    - Hicaz Demiryolu
+    - Don-Volga kanalı projesi
+    - Kitab-ı Bahriye
+    - Kapalıçarşı
+
+uzun:
+  osmanli:
+    - Osmanlı Devleti'nin kuruluşu
+    - İstanbul'un fethi
+    - Fetret Devri
+    - Yavuz Sultan Selim'in Mısır seferi
+    - Kanuni Sultan Süleyman dönemi
+    - Mohaç Meydan Muharebesi
+    - Preveze Deniz Muharebesi
+    - İnebahtı Deniz Muharebesi
+    - Viyana Kuşatması (1683)
+    - Kadınlar Saltanatı
+    - Lale Devri ve Patrona Halil İsyanı
+    - Yeniçeri Ocağı'nın tarihi
+    - Osmanlı-Safevi Savaşları
+    - Osmanlı-Rus Savaşları
+    - Tanzimat dönemi
+    - II. Abdülhamid dönemi
+    - 93 Harbi
+    - Balkan Savaşları
+    - Çanakkale Savaşları
+    - Sarıkamış Harekâtı
+    - Kut'ül-Amare Kuşatması
+    - Kurtuluş Savaşı
+    - Sakarya Meydan Muharebesi
+    - Büyük Taarruz
+    - Lozan Antlaşması
+  turk_dunya:
+    - Malazgirt Meydan Muharebesi
+    - Ankara Savaşı
+    - Çaldıran Savaşı
+    - Göktürk Kağanlığı
+    - Büyük Selçuklu Devleti
+    - Anadolu Selçuklu Devleti
+    - Moğol İstilası ve Kösedağ
+    - Timur ve Yıldırım Bayezid
+    - Haçlı Seferleri
+    - Bizans İmparatorluğu'nun son yüzyılı
+    - Roma İmparatorluğu'nun yükselişi
+    - Büyük İskender'in seferleri
+    - Hititler
+    - Mete Han ve Asya Hunları
+    - Attila ve Avrupa Hunları
+    - Karahanlılar ve Türklerin İslamiyete geçişi
+    - Gazneli Mahmud'un Hindistan seferleri
+    - Cengiz Han ve Moğol İmparatorluğu
+    - Harezmşahlar ve Moğollar
+    - Altın Orda
+    - Babür İmparatorluğu
+    - Memlük Sultanlığı
+    - Pers İmparatorluğu
+    - Antik Mısır
+    - Kara Ölüm

@@ -1,0 +1,91 @@
+name: Kaggle GPU render
+# Kaggle'ın ücretsiz GPU'sunda Blender çalıştırır (KAGGLE_API_TOKEN + KAGGLE_USERNAME gizli bilgileri).
+on:
+  push:
+    branches: [kaggle-gpu-test]
+    paths: ["kaggle/AKTIF"]   # yalnız iş seçimi değişince çalışır (kod düzeltmeleri render başlatmaz)
+  workflow_dispatch:
+    inputs:
+      is:
+        description: "kaggle/ altındaki iş klasörü"
+        default: "gpu_test"
+concurrency:
+  group: kaggle-gpu
+  cancel-in-progress: true
+permissions:
+  contents: write
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 330
+    env:
+      KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_API_TOKEN }}
+      KAGGLE_USERNAME: ${{ secrets.KAGGLE_USERNAME }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.11" }
+      - run: pip install -q "kaggle>=1.8.0" six
+      - name: Çekirdeği hazırla ve gönder
+        run: |
+          set -e
+          IS="${{ inputs.is }}"; MOD=""
+          if [ -z "$IS" ]; then read IS MOD < kaggle/AKTIF; fi
+          echo "iş: $IS mod: $MOD"
+          if [ "$IS" = "yok" ]; then echo "AKTIF=yok — iş yok"; echo "CEKIRDEK=" >> $GITHUB_ENV; exit 0; fi
+          KUL=$(echo "$KAGGLE_USERNAME" | tr '[:upper:]' '[:lower:]' | tr -d ' ')
+          if [ -z "$KUL" ]; then   # kullanıcı adı gizli bilgisi yoksa anahtardan öğren
+            KUL=$(python -c "from kaggle.api.kaggle_api_extended import KaggleApi as K; a=K(); a.authenticate(); print(a.config_values['username'])" | tail -1)
+          fi
+          echo "kullanıcı: $KUL"
+          SLUG="mini-dunya-$(echo $IS | tr '_' '-')"
+          mkdir -p /tmp/cekirdek
+          python - <<PY
+          s = open("kaggle/$IS/calistir.py").read()
+          s = s.replace("__SAHNE__", open("kaggle/$IS/sahne.py").read().replace("'''", '"""')).replace("__MOD__", "$MOD").replace("__VARLIK__", open("kaggle/ortak/varlik.py").read().replace("'''", '"""')).replace("__CEVRE__", open("kaggle/ortak/cevre.py").read().replace("'''", '"""')).replace("__BIRLIK__", open("kaggle/ortak/birlik.py").read().replace("'''", '"""'))
+          open("/tmp/cekirdek/kernel.py", "w").write(s)
+          import json
+          json.dump({"id": "$KUL/$SLUG", "title": "$SLUG", "code_file": "kernel.py", "language": "python",
+                     "kernel_type": "script", "is_private": True, "enable_gpu": True, "enable_internet": True,
+                     "dataset_sources": [], "competition_sources": [], "kernel_sources": []},
+                    open("/tmp/cekirdek/kernel-metadata.json", "w"))
+          PY
+          kaggle kernels push -p /tmp/cekirdek 2>&1 | tee /tmp/push.txt
+          if grep -qiE "error|denied|verif|not |invalid" /tmp/push.txt; then echo "::error::Kaggle gönderimi başarısız"; exit 1; fi
+          echo "CEKIRDEK=$KUL/$SLUG" >> $GITHUB_ENV
+      - name: Bitmesini bekle
+        if: env.CEKIRDEK != ''
+        run: |
+          for i in $(seq 1 620); do
+            S=$(kaggle kernels status "$CEKIRDEK" 2>&1)
+            echo "$(date +%H:%M:%S) $S"
+            echo "$S" | grep -qi "has status" || { echo "::error::çekirdek bulunamadı/durum okunamadı"; exit 1; }
+            case "$S" in
+              *COMPLETE*|*complete*) exit 0 ;;
+              *ERROR*|*error*|*CANCEL*|*cancel*) exit 0 ;;
+            esac
+            sleep 30
+          done
+          echo "zaman aşımı"; exit 1
+      - name: Çıktıyı indir
+        if: always()
+        run: |
+          mkdir -p cikti
+          kaggle kernels output "$CEKIRDEK" -p cikti || true
+          ls -la cikti
+          cat cikti/kaggle_log.json 2>/dev/null | head -80 || true
+          cat cikti/sonuc.json 2>/dev/null || true
+      - name: Çıktıyı kaggle-cikti dalına yaz
+        if: always()
+        run: |
+          git config user.name "mini-dunya-bot"; git config user.email "bot@users.noreply.github.com"
+          mkdir -p /tmp/k && cp -r cikti/. /tmp/k/ || true
+          git fetch -q origin kaggle-cikti && git checkout -q -B kaggle-cikti origin/kaggle-cikti || git checkout -q --orphan kaggle-cikti
+          git rm -rq --cached . >/dev/null 2>&1 || true
+          D="sonuc/$(date +%Y%m%d_%H%M)"; mkdir -p "$D" && cp -r /tmp/k/. "$D"/
+          git add "$D" && git commit -qm "kaggle çıktısı $D" && git push -q origin kaggle-cikti || echo "yazılamadı"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: kaggle-cikti
+          path: cikti/

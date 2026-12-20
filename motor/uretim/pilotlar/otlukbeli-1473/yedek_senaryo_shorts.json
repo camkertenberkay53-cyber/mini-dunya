@@ -1,0 +1,276 @@
+{
+ "aciklama": "Faz-77b yerel şablon senaryo: Gemini geçici hatada (503/429/zaman aşımı) ya da senaryo kapısı tükenince kullanılır. Yalnız bu pilotun doğrulanmış kartlarına (arastirma.json C1–C6) dayanır; aynı kapılardan geçer. '@1'..'@3' görsel yuvaları o koşuda indirilmiş lisanslı tarihî görsellerle doldurulur. 3D cümleler sahne3d (Blender) sahneleridir.",
+ "gorsel_sorgulari": [
+  {
+   "gorsel_id": "mehmed-ii",
+   "sahne": "Fatih Sultan Mehmed",
+   "sorgu": "Mehmed II portrait",
+   "yedek_sorgular": [
+    "Sultan Mehmed II Bellini",
+    "Mehmed the Conqueror miniature"
+   ],
+   "tur": "insan_portre",
+   "aciklama": "Fatih Sultan Mehmed portresi"
+  },
+  {
+   "gorsel_id": "uzun-hasan",
+   "sahne": "Uzun Hasan",
+   "sorgu": "Uzun Hasan",
+   "yedek_sorgular": [
+    "Aq Qoyunlu ruler",
+    "Uzun Hasan coin"
+   ],
+   "tur": "insan_portre",
+   "aciklama": "Akkoyunlu hükümdarı Uzun Hasan"
+  },
+  {
+   "gorsel_id": "osmanli-topcu",
+   "sahne": "Osmanlı top ve tüfekleri",
+   "sorgu": "Ottoman cannon 15th century",
+   "yedek_sorgular": [
+    "Ottoman artillery miniature",
+    "Janissaries miniature"
+   ],
+   "tur": "genel",
+   "aciklama": "Osmanlı topu ve topçuları"
+  },
+  {
+   "gorsel_id": "turkmen-suvari",
+   "sahne": "Akkoyunlu süvarisi",
+   "sorgu": "Turkoman cavalry miniature",
+   "yedek_sorgular": [
+    "Aq Qoyunlu miniature",
+    "Persian miniature 15th century battle"
+   ],
+   "tur": "cok_figurlu",
+   "aciklama": "Türkmen süvarileri minyatürü"
+  },
+  {
+   "gorsel_id": "anadolu-harita",
+   "sahne": "Anadolu",
+   "sorgu": "Anatolia historical map 15th century",
+   "yedek_sorgular": [
+    "Ottoman Empire 1481 map",
+    "Aq Qoyunlu map"
+   ],
+   "tur": "genel",
+   "aciklama": "Anadolu'nun tarihî haritası"
+  },
+  {
+   "gorsel_id": "osmanli-minyatur",
+   "sahne": "Osmanlı ordusu",
+   "sorgu": "Ottoman miniature battle",
+   "yedek_sorgular": [
+    "Ottoman army miniature",
+    "Hünername miniature"
+   ],
+   "tur": "cok_figurlu",
+   "aciklama": "Osmanlı ordusu minyatürü"
+  }
+ ],
+ "senaryo": {
+  "surum": 1,
+  "konu": "otlukbeli-1473",
+  "format": "shorts",
+  "baslik": "Otlukbeli: Topların Günü",
+  "ana_fikir": "Otlukbeli'de Uzun Hasan'ın süvarisi, Osmanlı top ve tüfeğine yenildi; Anadolu'nun birliği yolunda dönüm noktası.",
+  "kanca": "S1",
+  "final": "S10",
+  "cumleler": [
+   {
+    "id": "S1",
+    "metin": "İki Türk ordusu, tek kazanan.",
+    "kartlar": [
+     "C2"
+    ],
+    "amac": "kanca",
+    "niyet": {
+     "tur": "3d",
+     "mesafe": "uzak",
+     "aciklama": "İki ordu bozkırda karşı karşıya ilerliyor",
+     "sahne3d": {
+      "sahne": "A",
+      "set": "acik_arazi",
+      "aksiyon": "yuruyen_ordu",
+      "mekan": "Otlukbeli ovası, şafak",
+      "kamera": "kurulus_genis",
+      "hareket": "yanal süzülme"
+     }
+    }
+   },
+   {
+    "id": "S2",
+    "metin": "Bir yanda Fatih Sultan Mehmed, öbür yanda Akkoyunlu hükümdarı Uzun Hasan.",
+    "kartlar": [
+     "C2"
+    ],
+    "amac": "baglam",
+    "niyet": {
+     "tur": "gorsel25d",
+     "gorsel25d": {
+      "gorsel_id": "@1"
+     },
+     "aciklama": "@1"
+    }
+   },
+   {
+    "id": "S3",
+    "metin": "Uzun Hasan, ordusunun eksiğini bildiği için Venedik'ten top ve tüfek istedi.",
+    "kartlar": [
+     "C3"
+    ],
+    "amac": "baglam",
+    "niyet": {
+     "tur": "gorsel25d",
+     "gorsel25d": {
+      "gorsel_id": "@2"
+     },
+     "aciklama": "@2"
+    }
+   },
+   {
+    "id": "S4",
+    "metin": "11 Ağustos 1473'te iki ordu Tercan yakınlarında, Otlukbeli'de karşılaştı.",
+    "kartlar": [
+     "C1"
+    ],
+    "amac": "olay",
+    "niyet": {
+     "tur": "3d",
+     "mesafe": "uzak",
+     "aciklama": "Osmanlı kolu vadiden ilerliyor",
+     "metin_katmani": "11 Ağustos 1473 · Otlukbeli (Tercan)",
+     "sahne3d": {
+      "sahne": "B",
+      "set": "acik_arazi",
+      "aksiyon": "yuruyen_ordu",
+      "mekan": "Tercan yakınında dağlık vadi",
+      "kamera": "drone_gecis",
+      "hareket": "yüksekten ileri süzülme"
+     }
+    }
+   },
+   {
+    "id": "S5",
+    "metin": "Akkoyunlu ordusu ise ağırlıkla hızlı ve geleneksel süvari birliklerine dayanıyordu.",
+    "kartlar": [
+     "C4"
+    ],
+    "amac": "gerilim",
+    "niyet": {
+     "tur": "3d",
+     "mesafe": "orta",
+     "aciklama": "Akkoyunlu süvarileri dörtnala hücumda",
+     "sahne3d": {
+      "sahne": "C",
+      "set": "acik_arazi",
+      "aksiyon": "kosan_suvari",
+      "mekan": "kuru bozkır, toz bulutu",
+      "kamera": "yan_takip",
+      "hareket": "yandan takip"
+     }
+    }
+   },
+   {
+    "id": "S6",
+    "metin": "Süvari hızlıydı, ancak ateşli silahlar karşısında bu üstünlük yetersiz kaldı.",
+    "kartlar": [
+     "C4"
+    ],
+    "amac": "gerilim",
+    "niyet": {
+     "tur": "3d",
+     "mesafe": "uzak",
+     "aciklama": "Süvari dalgası ovada; geniş plan",
+     "sahne3d": {
+      "sahne": "C",
+      "set": "acik_arazi",
+      "aksiyon": "kosan_suvari",
+      "mekan": "ova, öğle ışığı",
+      "kamera": "yuksek_genis",
+      "hareket": "yüksekten süzülme"
+     }
+    }
+   },
+   {
+    "id": "S7",
+    "metin": "Ama savaşın kaderini Osmanlı top ve tüfekleri belirledi, hücum dağıldı.",
+    "kartlar": [
+     "C4"
+    ],
+    "amac": "gerilim",
+    "niyet": {
+     "tur": "gorsel25d",
+     "gorsel25d": {
+      "gorsel_id": "@3"
+     },
+     "aciklama": "@3"
+    }
+   },
+   {
+    "id": "S8",
+    "metin": "Venedik top ve topçu ustası göndermişti, ama bu yardım sonucu değiştirmedi.",
+    "kartlar": [
+     "C3",
+     "C5"
+    ],
+    "amac": "donum",
+    "niyet": {
+     "tur": "3d",
+     "mesafe": "orta",
+     "aciklama": "Yeniçeri hattı düzenli yürüyüşte",
+     "sahne3d": {
+      "sahne": "D",
+      "set": "acik_arazi",
+      "aksiyon": "yuruyen_ordu",
+      "mekan": "ovada Osmanlı hattı",
+      "kamera": "alcak_yaklasma",
+      "hareket": "alçaktan yaklaşma"
+     }
+    }
+   },
+   {
+    "id": "S9",
+    "metin": "Akkoyunlu ordusu sonunda dağıldı ve zafer Osmanlıların oldu.",
+    "kartlar": [
+     "C5"
+    ],
+    "amac": "donum",
+    "niyet": {
+     "tur": "3d",
+     "mesafe": "uzak",
+     "aciklama": "Dağılan süvariler ufka doğru çekiliyor",
+     "sahne3d": {
+      "sahne": "E",
+      "set": "acik_arazi",
+      "aksiyon": "kosan_suvari",
+      "mekan": "savaş sonrası ova, gün batımı",
+      "kamera": "arkadan_uzak",
+      "hareket": "sabit"
+     }
+    }
+   },
+   {
+    "id": "S10",
+    "metin": "Otlukbeli, Anadolu'nun birliği yolunda bir dönüm noktası sayılır.",
+    "kartlar": [
+     "C6"
+    ],
+    "amac": "final",
+    "niyet": {
+     "tur": "3d",
+     "mesafe": "uzak",
+     "aciklama": "Kapanış: Osmanlı ordusu ve sancaklar",
+     "sahne3d": {
+      "sahne": "E",
+      "set": "acik_arazi",
+      "aksiyon": "yuruyen_ordu",
+      "mekan": "gün batımında ordugâh",
+      "kamera": "yukselme",
+      "hareket": "yükselme"
+     }
+    }
+   }
+  ]
+ }
+}

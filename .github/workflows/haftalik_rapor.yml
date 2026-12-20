@@ -1,0 +1,65 @@
+# Faz-92 — haftalık kanal raporu (her pazartesi 09:17 TR): izlenme, beğeni, yorum, ortalama izlenme %, abone ve
+# video başı üretim maliyeti. Özet: koşunun Summary sayfası; geçmiş: 'yayin-durumu' dalında yayin/haftalik_rapor.json.
+name: Haftalık rapor
+
+on:
+  schedule:
+    - cron: "17 6 * * 1"
+  workflow_dispatch:
+    inputs:
+      gun: {description: "Kaç günlük", required: false, default: "7"}
+
+permissions:
+  contents: write
+  issues: write
+
+concurrency: {group: yayin-durumu, cancel-in-progress: false}
+
+jobs:
+  rapor:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.13"}
+      - run: pip install -q pyyaml
+      - name: Durum dosyaları
+        run: |
+          mkdir -p yayin
+          git fetch -q origin yayin-durumu 2>/dev/null || true
+          for f in durum.json durum_en.json durum_yo.json haftalik_rapor.json ypp_panosu.json; do
+            git show origin/yayin-durumu:yayin/$f > yayin/$f 2>/dev/null || rm -f yayin/$f
+          done
+      - name: Rapor
+        env:
+          YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID || secrets.YT_CLIENT_ID }}
+          YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET || secrets.YT_CLIENT_SECRET }}
+          YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN || secrets.YT_REFRESH_TOKEN }}
+        run: python3 -u -m motor.studyo.haftalik_rapor --gun "${{ inputs.gun || '7' }}"
+      - name: "Patron panosu — Tarih Sahnesi (Faz-125: para kazanma hedefi)"
+        continue-on-error: true
+        env:
+          YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID || secrets.YT_CLIENT_ID }}
+          YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET || secrets.YT_CLIENT_SECRET }}
+          YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN || secrets.YT_REFRESH_TOKEN }}
+        run: python3 -m motor.studyo.ypp_panosu --kanal "Tarih Sahnesi" --kanal-id UChCI1r2ZJBX3qrhxX0DfOqA --durum yayin/durum.json --rapor /tmp/pano.json
+      - name: "Patron panosu — Bilgi Topu"
+        continue-on-error: true
+        env:
+          YOUTUBE_CLIENT_ID: ${{ !secrets.YOUTUBE_EN_REFRESH_TOKEN && secrets.YT_CLIENT_ID || secrets.YOUTUBE_CLIENT_ID || secrets.YT_CLIENT_ID }}
+          YOUTUBE_CLIENT_SECRET: ${{ !secrets.YOUTUBE_EN_REFRESH_TOKEN && secrets.YT_CLIENT_SECRET || secrets.YOUTUBE_CLIENT_SECRET || secrets.YT_CLIENT_SECRET }}
+          YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_EN_REFRESH_TOKEN || secrets.YT_REFRESH_TOKEN_EN }}
+          KANAL_AYAR: kanallar/yo/config.yaml
+        run: python3 -m motor.studyo.ypp_panosu --kanal "Bilgi Topu" --kanal-id UCip2ub9dulOE3YeaAgv5R7A --durum yayin/durum_yo.json --rapor /tmp/pano.json
+      - name: Patron panosunu yayınla
+        if: always()
+        env: {GH_TOKEN: "${{ github.token }}"}
+        run: |
+          [ -s /tmp/pano.md ] || exit 0
+          cat /tmp/pano.md >> "$GITHUB_STEP_SUMMARY"
+          no=$(gh issue list --state open --search "Patron panosu in:title" --json number -q '.[0].number')
+          if [ -n "$no" ]; then gh issue comment "$no" --body-file /tmp/pano.md
+          else gh issue create --title "Patron panosu — para kazanma hedefi (haftalık)" --body-file /tmp/pano.md; fi
+      - name: Durum dalına yaz
+        run: python3 -c "from pathlib import Path; from motor.studyo.yayin_isi import durum_yaz; print(durum_yaz(Path('yayin'), 'haftalık rapor'))"

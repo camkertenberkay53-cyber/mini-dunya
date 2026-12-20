@@ -1,0 +1,41 @@
+# Faz-88b — zamanlanmış videonun yayın saatini değiştirir (yalnız henüz yayınlanmamış videolar).
+# Elle çalıştırılır.
+name: Yayın saati değiştir
+
+on:
+  workflow_dispatch:
+    inputs:
+      saat: {description: "Yeni yayın saati (ör. 2026-12-06T19:00:00+03:00)", required: true}
+      gorev: {description: "Kuyruk görev kimliği (ör. u-2026-12-06-gokturk-kaganligi)", required: true}
+
+permissions:
+  contents: write
+
+concurrency: {group: yayin-durumu, cancel-in-progress: false}
+
+jobs:
+  saat:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with: {fetch-depth: 0}
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.13"}
+      - run: pip install pyyaml
+      - name: Yayın durumu
+        run: |
+          mkdir -p yayin
+          git fetch -q origin yayin-durumu && git show origin/yayin-durumu:yayin/durum.json > yayin/durum.json
+          git config user.name "github-actions[bot]"
+          git config user.email "41898299+github-actions[bot]@users.noreply.github.com"
+      - name: Saati değiştir
+        env:
+          YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID || secrets.YT_CLIENT_ID }}
+          YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET || secrets.YT_CLIENT_SECRET }}
+          YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN || secrets.YT_REFRESH_TOKEN }}
+        run: python3 -u -m motor.studyo.yayin_saati --gorev "${{ inputs.gorev }}" --saat "${{ inputs.saat }}"
+      - name: Özet
+        if: always()
+        run: |
+          { echo '### Yayın saati'; echo '```json'; cat yayin_saati.json 2>/dev/null || echo '{"durum": "rapor yok"}'; echo '```'; } >> "$GITHUB_STEP_SUMMARY"

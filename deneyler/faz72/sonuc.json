@@ -1,0 +1,259 @@
+{
+ "video": "/tmp/mh/f72r/otlukbeli_f72_ornek.mp4",
+ "durum": "TAMAM",
+ "kalite_kontrol": {
+  "kritik": [],
+  "uyari": [
+   "donuk görüntü: 4.9 sn"
+  ],
+  "sure": 23.7,
+  "cozunurluk": "1080x1920",
+  "fps": 30.0,
+  "ses_ortalama_db": -19.2,
+  "ses_tepe_db": -4.5,
+  "siyah_bolum": 0,
+  "donuk_bolum": 1,
+  "gecti": true
+ },
+ "akis_sureleri_sn": {
+  "video": 23.7,
+  "audio": 23.68
+ },
+ "av_fark_sn": 0.02,
+ "ses": {
+  "clipping_ornek": 0,
+  "tepe": 0.845,
+  "katalog_efektleri": [
+   {
+    "cumle": "S1",
+    "kategori": "hook_impact",
+    "dosya": "cinematic_boom_hook_impact.wav",
+    "bas_sn": 0.02,
+    "sure_sn": 1.4,
+    "duzey_db": -16
+   },
+   {
+    "cumle": "S1",
+    "kategori": "riser",
+    "dosya": "riser_short_build.wav",
+    "bas_sn": 1.691,
+    "sure_sn": 1.691,
+    "duzey_db": -24
+   },
+   {
+    "cumle": "S2",
+    "kategori": "general_whoosh",
+    "dosya": "whoosh_transition.wav",
+    "bas_sn": 3.232,
+    "sure_sn": 0.7,
+    "duzey_db": -25
+   },
+   {
+    "cumle": "S3",
+    "kategori": "tension_drone",
+    "dosya": "low_drone_heartbeat.wav",
+    "bas_sn": 7.391,
+    "sure_sn": 3.797,
+    "duzey_db": -30
+   },
+   {
+    "cumle": "S4",
+    "kategori": "battle_clash",
+    "dosya": "sword_metal_clash.wav",
+    "bas_sn": 11.288,
+    "sure_sn": 3.0,
+    "duzey_db": -19
+   },
+   {
+    "cumle": "S4",
+    "kategori": "march_ambient",
+    "dosya": "horse_army_march.ogg",
+    "bas_sn": 11.188,
+    "sure_sn": 4.135,
+    "duzey_db": -30
+   },
+   {
+    "cumle": "S6",
+    "kategori": "outro_ambient",
+    "dosya": "calm_outro_ambience.wav",
+    "bas_sn": 19.195,
+    "sure_sn": 4.545,
+    "duzey_db": -31
+   },
+   {
+    "cumle": "S5",
+    "kategori": "break_hit",
+    "dosya": "braam_break_hit.wav",
+    "bas_sn": 15.323
+   }
+  ],
+  "yerlesik_atlanan": [
+   "S1",
+   "S2",
+   "S3",
+   "S4",
+   "S6"
+  ],
+  "yedek": [],
+  "yerlesik_sfx": [],
+  "dramatik_sessizlik_vd": [],
+  "kirilma": {
+   "cumle": "S5",
+   "olay_sn": 15.323,
+   "darbe_tepe_sn": 15.323,
+   "duck": {
+    "bas_sn": 15.323,
+    "son_sn": 15.773,
+    "kazanc": 0.06,
+    "geri_donus_sn": 15.923
+   },
+   "dosya": "braam_break_hit.wav"
+  },
+  "break_hit_olculen_tepe_sn": 15.307,
+  "break_hit_senkron_hatasi_ms": 16.2,
+  "duck_suresi_ms": 450
+ },
+ "gorsel": {
+  "cekimler": [
+   {
+    "cekim": "S1",
+    "sahne": "komutan",
+    "durum": "uygulandi",
+    "olcum": {
+     "ortalama_fark": 1.15,
+     "ayrinti_orani": 1.032
+    },
+    "profil": "neutral_cinematic",
+    "lut": "mini_dunya_neutral_cinematic.cube",
+    "guc": 0.5,
+    "overlay": null,
+    "opaklik": 0.0,
+    "grain_yedek": 2.5
+   },
+   {
+    "cekim": "S2",
+    "sahne": "harita",
+    "durum": "dokunulmadi"
+   },
+   {
+    "cekim": "S3",
+    "sahne": "gerilim",
+    "durum": "uygulandi",
+    "olcum": {
+     "ortalama_fark": 3.08,
+     "ayrinti_orani": 0.906
+    },
+    "profil": "cold_tension",
+    "lut": "mini_dunya_cold_tension.cube",
+    "guc": 0.6,
+    "overlay": "fog_mist_loop.mp4",
+    "opaklik": 0.15,
+    "grain_yedek": 0.0
+   },
+   {
+    "cekim": "S4",
+    "sahne": "savas",
+    "durum": "uygulandi",
+    "olcum": {
+     "ortalama_fark": 2.26,
+     "ayrinti_orani": 1.732
+    },
+    "profil": "historical_bronze",
+    "lut": "mini_dunya_historical_bronze.cube",
+    "guc": 0.7,
+    "overlay": "dust_particles_alpha.png",
+    "opaklik": 0.18,
+    "grain_yedek": 0.0
+   },
+   {
+    "cekim": "S5",
+    "sahne": "savas",
+    "durum": "uygulandi",
+    "olcum": {
+     "ortalama_fark": 2.46,
+     "ayrinti_orani": 1.167
+    },
+    "profil": "historical_bronze",
+    "lut": "mini_dunya_historical_bronze.cube",
+    "guc": 0.7,
+    "overlay": null,
+    "opaklik": 0.0,
+    "grain_yedek": 0.0
+   },
+   {
+    "cekim": "S6",
+    "sahne": "final",
+    "durum": "uygulandi",
+    "olcum": {
+     "ortalama_fark": 1.61,
+     "ayrinti_orani": 0.994
+    },
+    "profil": "neutral_cinematic",
+    "lut": "mini_dunya_neutral_cinematic.cube",
+    "guc": 0.25,
+    "overlay": null,
+    "opaklik": 0.0,
+    "grain_yedek": 0.0
+   }
+  ],
+  "kare_olcumu": [
+   {
+    "cekim": "S1",
+    "tur": "gorsel25d",
+    "efektli_ozgun_ortalama_fark": 1.31,
+    "efektsiz_ozgun_ortalama_fark": 0.91
+   },
+   {
+    "cekim": "S2",
+    "tur": "harita",
+    "efektli_ozgun_ortalama_fark": 0.06,
+    "efektsiz_ozgun_ortalama_fark": 0.06
+   },
+   {
+    "cekim": "S3",
+    "tur": "gorsel25d",
+    "efektli_ozgun_ortalama_fark": 2.95,
+    "efektsiz_ozgun_ortalama_fark": 1.17
+   },
+   {
+    "cekim": "S4",
+    "tur": "gorsel25d",
+    "efektli_ozgun_ortalama_fark": 2.3,
+    "efektsiz_ozgun_ortalama_fark": 0.96
+   },
+   {
+    "cekim": "S5",
+    "tur": "gorsel25d",
+    "efektli_ozgun_ortalama_fark": 2.36,
+    "efektsiz_ozgun_ortalama_fark": 0.92
+   },
+   {
+    "cekim": "S6",
+    "tur": "gorsel25d",
+    "efektli_ozgun_ortalama_fark": 1.76,
+    "efektsiz_ozgun_ortalama_fark": 1.05
+   }
+  ],
+  "harita_korundu": true
+ },
+ "dinleme": {
+  "S1": 1.0,
+  "S2": 0.981,
+  "S3": 0.956,
+  "S4": 0.978,
+  "S5": 0.917,
+  "S6": 0.938
+ },
+ "tekrar_calistirma": {
+  "ayni_ses_secimi": true,
+  "efekt_onbellekten": true
+ },
+ "sure": {
+  "kurgu_varlik_motoru_acik_sn": 117.8,
+  "kurgu_varlik_motoru_kapali_sn": 64.6,
+  "gorsel_efekt_asamasi_sn": 40.8,
+  "tekrar_calistirma_gorsel_efekt_sn": 0.5,
+  "toplam_sn": 273.4
+ },
+ "ucretli_cagri": 0
+}

@@ -1,0 +1,23 @@
+name: sketchfab_kontrol
+on:
+  push:
+    paths: ["kaggle/SKETCHFAB_KONTROL"]
+permissions:
+  contents: read
+jobs:
+  kontrol:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Token doğrula (token yazdırılmaz)
+        env:
+          T: ${{ secrets.SKETCHFAB }}
+        run: |
+          if [ -z "$T" ]; then echo "SONUC: SKETCHFAB bulunamadı"; exit 1; fi
+          echo "token uzunluğu: ${#T}"
+          kod=$(curl -s -o me.json -w '%{http_code}' -H "Authorization: Token $T" https://api.sketchfab.com/v3/me)
+          echo "HTTP: $kod"
+          [ "$kod" = 200 ] || { echo "SONUC: token geçersiz"; exit 1; }
+          python3 -c "import json;d=json.load(open('me.json'));print('SONUC: gecerli, kullanici =',d.get('username'))"
+          kod2=$(curl -s -o ara.json -w '%{http_code}' -H "Authorization: Token $T" "https://api.sketchfab.com/v3/search?type=models&q=t-34%20tank&downloadable=true&license=by&count=3")
+          echo "arama HTTP: $kod2"
+          python3 -c "import json;d=json.load(open('ara.json'));[print(' -',m['name'],'|',m['license']['label'] if m.get('license') else '') for m in d.get('results',[])]"

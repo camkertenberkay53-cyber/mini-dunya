@@ -1,0 +1,5 @@
+# Faz-81 anlatım motoru (sistemde libcairo2-dev + pkg-config gerekir; yalnız anlatim_uret.yml kurar)
+pycairo
+shapely
+cairosvg
+fonttools

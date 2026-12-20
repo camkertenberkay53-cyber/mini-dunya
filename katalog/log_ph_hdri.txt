@@ -1,0 +1,3 @@
+polyhaven hdris: 737 varlık
+SONUC ph_hdri: 737 varlık, 4.70 GB, 0 hata
+VERI_SETI berkayamkerten/tk-ph-hdri

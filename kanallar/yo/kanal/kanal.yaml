@@ -1,0 +1,39 @@
+# Faz-97 — "Ya Olsaydı? / Dünyanın En…" kanalı metinleri (kanal_hazirla.yml, kanal=yo). Kanal ADI ve PROFİL RESMİ
+# API ile değişmez (Studio → Özelleştirme). Kapak/profil kanal adından bağımsız; kanal_hazirla NASA dokusuyla yeniden çizer.
+ad: "Bilgi Topu TV"
+tutamac_onerisi: "@bilgitoputv"
+ulke: TR
+dil: tr
+aciklama: |-
+  Merak ettiğin her şeyi animasyonla anlatan bir bilgi kanalıyız. 🌍
+
+  Bilimden tarihe, şehirlerden ülkelere, hayvanlardan icatlara kadar en şaşırtıcı gerçekleri;
+  sevimli karakterler, hareketli animasyonlar ve göz alıcı görsellerle, kısa ve anlaşılır şekilde anlatıyoruz.
+  Dünyanın en soğuk yeri neresi? İlk araba nasıl icat edildi? Ya Ay hiç olmasaydı?
+  Cevabı izlerken öğren, izlerken eğlen.
+
+  Her videoyu kaynaklara dayanarak hazırlıyoruz; tahmin ya da varsayım olan yerleri açıkça söylüyoruz.
+
+  🔔 Abone ol, yeni videoları kaçırma. Hangi konuyu görmek istersin? Yorumlara yaz!
+anahtar_kelimeler:
+  - dünyanın en
+  - ya olsaydı
+  - ilginç bilgiler
+  - bilmediğiniz gerçekler
+  - harita
+  - dünya haritası
+  - coğrafya
+  - ülkeler
+  - şaşırtıcı bilgiler
+  - bilgi
+  - genel kültür
+  - countryball
+  - animasyon
+  - bilgi kanalı
+  - en büyük ülkeler
+  - icatlar
+  - belgesel
+  - shorts
+oynatma_listeleri:
+  - {ad: "Bir Dakikada Dünya (Shorts)", aciklama: "En şaşırtıcı bilgiler, bir dakikada, animasyonla."}
+  - {ad: "Harita Belgeselleri", aciklama: "İcatlar, keşifler ve dünyayı değiştiren olaylar; animasyonlu belgeseller."}

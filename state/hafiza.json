@@ -1,0 +1,1497 @@
+{
+ "sezon": 3,
+ "sezon_baslangic": "2026-12-18",
+ "bolum_no": 18,
+ "harita": [
+  "Süpürgelik Geçidi",
+  "Halı Zeminli Oda",
+  "Tezgâh Ovası",
+  "Ekmek Kırıntısı Çölü",
+  "Peçete Dağı",
+  "Lavabo Gölü",
+  "Buzdolabı Buzulu",
+  "Musluk Şelalesi Gizli Geçidi",
+  "Lavabo Gider Girişi",
+  "Baharat Rafı Zirvesi",
+  "Dikiş Kutusu Vadisi",
+  "Buzul Geçidi",
+  "Baharat Zirvesi Gözlem Noktası"
+ ],
+ "bolumler": [
+  {
+   "no": 1,
+   "tarih": "2026-11-20",
+   "slot": "sabah",
+   "tur": "ana",
+   "baslik": "Süpürgelik Geçidi",
+   "ozet": "Haritacılar süpürgelik çıkışındaki dev süpürge rüzgârını Bulut'un ağır düğme botlarıyla aştı ancak botlardaki mıknatıslı ataçlar yüzünden kapı menteşesine yapışıp kaldılar.",
+   "video_id": "NBDUSR-J9AE",
+   "ses": "gemini",
+   "izlenme": 1222,
+   "begeni": 4,
+   "yorum": 1,
+   "kuruldu": true,
+   "izleme_yuzdesi": 32.9,
+   "ort_sure_sn": 15,
+   "abone_kazanci": 0,
+   "paylasim": 0
+  },
+  {
+   "no": 2,
+   "tarih": "2026-11-20",
+   "slot": "gece",
+   "tur": "bagimsiz",
+   "baslik": "Menteşe Çıkmazı",
+   "ozet": "Menteşede yapışıp kalan ekip, Bulut'un mancınığı kapı koluna takılınca Pire'nin kapı koluna zıplamasıyla kapıyı açıp ipi kurtardı.",
+   "video_id": "X6CgxBQMSGI",
+   "ses": "gemini",
+   "kategori": "problem cozme",
+   "konu": "Tuna kapı menteşesinde yapışıp kalınca düşen tırmanma ipini kurtarmak için Bulut mancınık fırlatır, ip kapı koluna takılınca Pire zıplayıp kolu indirerek ipi kurtarır.",
+   "mekan": "zemin",
+   "ana_karakter": "bulut",
+   "final": "Harika, hem ipimizi kurtardık hem de halı zemin menteşeden çok daha yumuşakmış!",
+   "izlenme": 1219,
+   "begeni": 3,
+   "yorum": 1,
+   "kuruldu": true,
+   "izleme_yuzdesi": 84.1,
+   "ort_sure_sn": 31,
+   "abone_kazanci": 1,
+   "paylasim": 0
+  },
+  {
+   "no": 3,
+   "tarih": "2026-11-21",
+   "slot": "sabah",
+   "tur": "ana",
+   "baslik": "Tezgâh Ovası Keşfi",
+   "ozet": "Ekip Tezgâh Ovası'na adım attı. Tuna çilek reçeline saplandı ancak Pire'nin kürdan kaldıracı sayesinde şeker küplerine doğru fırlayarak kurtuldu.",
+   "video_id": "-o270hf5c2o",
+   "ses": "gemini",
+   "kategori": "yeni bolge",
+   "konu": "Tuna, Tezgâh Ovası'ndaki ekmek kırıntısı çölünü aşıp şeker dağlarına ulaşmak ister ama reçel gölüne saplanır; Pire'nin kürdan kaldıracıyla kurtulurlar.",
+   "mekan": "tezgah",
+   "ana_karakter": "tuna",
+   "final": "Haritaya not: Tezgâh Ovası lezzetli ama son derece yapışkan.",
+   "izlenme": 1129,
+   "begeni": 4,
+   "yorum": 1,
+   "kuruldu": true,
+   "izleme_yuzdesi": 44.0,
+   "ort_sure_sn": 18,
+   "abone_kazanci": 0,
+   "paylasim": 0
+  },
+  {
+   "no": 4,
+   "tarih": "2026-11-21",
+   "slot": "oglen",
+   "tur": "bagimsiz",
+   "baslik": "Sünger Ormanı Kurtarması",
+   "ozet": "Nil bulaşık süngerinin altındaki haritasını kurtarmak isterken Pire'nin kaşık kaldıracı reçel dalgası yarattı; harita kurtuldu ama reçele bulandı.",
+   "video_id": "vpVD-LBjVwE",
+   "ses": "gemini",
+   "kategori": "kurtarma",
+   "konu": "Nil, bulaşık süngerinin altına kaçan harita rulosunu kurtarmak istiyor ama ağır ıslak sünger yolu tıkıyor.",
+   "mekan": "tezgah",
+   "ana_karakter": "nil",
+   "final": "Harita kurtuldu evet... ama artık çilek kokulu ve tam üç metre daha uzun görünüyor!",
+   "izlenme": 1223,
+   "begeni": 5,
+   "yorum": 1,
+   "kuruldu": true,
+   "izleme_yuzdesi": 45.5,
+   "ort_sure_sn": 18,
+   "abone_kazanci": 1,
+   "paylasim": 0
+  },
+  {
+   "no": 5,
+   "tarih": "2026-11-21",
+   "slot": "aksam",
+   "tur": "ana",
+   "baslik": "Şeker Küpü Kayalıkları",
+   "ozet": "Pire ve Bulut, Şeker Küpü Kayalıkları'na ulaşmak için ekmek kırıntısı çölünü aşmaya çalıştı ancak şeker sanıp tırmandıkları tepe dev bir tuz kayası çıktı.",
+   "video_id": "ek9YNMi5GCk",
+   "ses": "gemini",
+   "kategori": "dogal guc",
+   "konu": "Pire ve Bulut, Şeker Küpü Kayalıkları'ndaki Tuna'ya ulaşmak için Ekmek Kırıntısı Çölü'nü aşmaya çalışırken dev bir kırıntı engeliyle karşılaşır ve şeker sandıkları tuz tepesine tırmanır.",
+   "mekan": "tezgah",
+   "ana_karakter": "pire",
+   "final": "Hapşuuu! Şeker değil dev tuz kayasıymış, gözlerim yandı!",
+   "izlenme": 1273,
+   "begeni": 4,
+   "yorum": 1,
+   "kuruldu": true,
+   "izleme_yuzdesi": 48.4,
+   "ort_sure_sn": 17,
+   "abone_kazanci": 0,
+   "paylasim": 1
+  },
+  {
+   "no": 6,
+   "tarih": "2026-11-21",
+   "slot": "gece",
+   "tur": "bagimsiz",
+   "baslik": "Çatal Mancınık Testi",
+   "ozet": "Bulut tezgâhtaki dev bir çatalı mancınığa dönüştürür. Tuna sabırsızlanıp zembereği çalıştırınca ikili peçete dağına savrulur.",
+   "video_id": "LuPPBSTOsAs",
+   "ses": "gemini",
+   "kategori": "mucit ani",
+   "konu": "Bulut, Tezgâh Ovası'nı geçmek için dev çataldan mancınık yapar ama Tuna sabırsız davranıp aracı frensiz fırlatır.",
+   "mekan": "tezgah",
+   "ana_karakter": "bulut",
+   "final": "Haritaya not düş: Çatal fırlatıcı harika çalışıyor, ama freni yok!",
+   "izlenme": 1205,
+   "begeni": 5,
+   "yorum": 1,
+   "kuruldu": true,
+   "izleme_yuzdesi": 59.5,
+   "ort_sure_sn": 24,
+   "abone_kazanci": 0,
+   "paylasim": 0
+  },
+  {
+   "no": 7,
+   "tarih": "2026-11-22",
+   "slot": "sabah",
+   "tur": "ana",
+   "baslik": "Lavabo Gölü Köpük Salı",
+   "ozet": "Ekip, Bulut'un köpük salı ve kulak çöpü küreği yardımıyla damla dalgasını atlatıp köpüklü bir şekilde Şeker Küpü Kayalıkları'na ulaştı.",
+   "video_id": "MuadOMDubAk",
+   "ses": "gemini",
+   "kategori": "teknolojik kesif",
+   "konu": "Nil, Tuna ve Bulut, kulak çöpü kürekli köpük salıyla Lavabo Gölü'nü geçip Şeker Küpü Kayalıkları'na ulaşmaya çalışır.",
+   "mekan": "lavabo",
+   "ana_karakter": "nil",
+   "final": "Haritaya not yazın: Tatlı kayalıklara en köpüklü iniş yapıldı!",
+   "izlenme": 1196,
+   "begeni": 4,
+   "yorum": 1,
+   "kuruldu": true,
+   "izleme_yuzdesi": 36.6,
+   "ort_sure_sn": 15,
+   "abone_kazanci": 0,
+   "paylasim": 0
+  },
+  {
+   "no": 8,
+   "tarih": "2026-11-22",
+   "slot": "uzun",
+   "tur": "uzun",
+   "baslik": "Buzdolabından Büyük Kaçış",
+   "ozet": "Ekip buz gibi buzdolabında mahsur kaldı, Benek dışarı kaçarak kapağın sensörünü çalıştırdı ve haritacılar son anda tezgâha kurtuldu.",
+   "ses": "gemini",
+   "kategori": "basarisiz plan",
+   "konu": "Devlerin buzdolabına peynir keşfi için giren haritacılar, kapağın aniden kapanmasıyla içeride mahsur kalır ve Benek'in yardımıyla buz kalıplarından kaçış yolu ararlar.",
+   "mekan": "tezgah",
+   "ana_karakter": "tuna",
+   "final": "Sıradaki hedef neresi Öncü Tuna?",
+   "izlenme": 11,
+   "begeni": 0,
+   "yorum": 1,
+   "kuruldu": true,
+   "silindi": "2026-11-23",
+   "video_id_eski": "4iwL9UllVws"
+  },
+  {
+   "no": 9,
+   "tarih": "2026-11-22",
+   "slot": "oglen",
+   "tur": "bagimsiz",
+   "baslik": "Sabun Kaydırağı Yarışı",
+   "ozet": "Pire, lavabo giderine kayan mavi bilyeyi düğme kayaklarıyla kurtarmaya çalışırken fırçaya çarptı ama bilyeyi şapkasıyla yakaladı.",
+   "video_id": "VeCIUgVV0pQ",
+   "ses": "gemini",
+   "kategori": "yaris",
+   "konu": "Pire, lavabo giderine kayan mavi bilyeyi düşmeden yakalamak için düğme kayaklarıyla ıslak sabunda kayar ama kontrolden çıkar.",
+   "mekan": "lavabo",
+   "ana_karakter": "pire",
+   "final": "Fırça kılından seken bilye tam şapkamın içine gol oldu!",
+   "izlenme": 1408,
+   "begeni": 3,
+   "yorum": 1,
+   "kuruldu": true,
+   "izleme_yuzdesi": 44.2,
+   "ort_sure_sn": 16,
+   "abone_kazanci": 2,
+   "paylasim": 0
+  },
+  {
+   "no": 10,
+   "tarih": "2026-11-22",
+   "slot": "aksam",
+   "tur": "ana",
+   "baslik": "Musluk Şelalesi Gizemi",
+   "ozet": "Ekip, damlayan musluğun yarattığı dalgaları atlatıp Pire'nin yüksek zıplayışı sayesinde musluğun arkasındaki gizli boru geçidine sığındı ve burayı haritaladı.",
+   "video_id": "zlgsbKbsoJQ",
+   "ses": "gemini",
+   "kategori": "gizem",
+   "konu": "Nil, Lavabo Gölü'ndeki dev damlaları atlatıp musluğun arkasındaki gizli boru geçidini haritalamak istiyor.",
+   "mekan": "lavabo",
+   "ana_karakter": "nil",
+   "final": "Harita harika ama bir dakika... Başımın üzerine tam bir sabun köpüğü düştü, şapkam oldu!",
+   "kuruldu": true,
+   "izlenme": 8,
+   "begeni": 0,
+   "yorum": 1,
+   "izleme_yuzdesi": 36.1,
+   "ort_sure_sn": 17,
+   "abone_kazanci": 0,
+   "paylasim": 0
+  },
+  {
+   "no": 11,
+   "tarih": "2026-11-22",
+   "slot": "gece",
+   "tur": "bagimsiz",
+   "baslik": "Köpük Gölü Kurtarması",
+   "ozet": "Bulut'un köpükle gidere kayan vida anahtarını Tuna'nın yardımı ve ataş kancasıyla kurtardılar; çekilen kanca lavabo tıpasını açınca tüm su boşaldı ama Bulut dev bir sabun balonunun içinde havada kaldı.",
+   "video_id": "dfWLW5s7-Ws",
+   "ses": "gemini",
+   "kategori": "kurtarma",
+   "konu": "Bulut'un köpüklü gider deliğine kayan vida anahtarını Tuna ile birlikte ataş kanca ve makara kullanarak kurtarma çabası.",
+   "qc": {
+    "karar": "yayına hazır",
+    "sure_sn": 41.2,
+    "ses_lufs": -14.1,
+    "siyah_sn": 0,
+    "orta": [],
+    "dusuk": [],
+    "duzeltmeler": []
+   },
+   "yonetmen": null,
+   "final_turu": "komik",
+   "fikir": null,
+   "mekan": "lavabo",
+   "ana_karakter": "bulut",
+   "final": "Harika! Peki ben neden hâlâ uçan dev bir sabun balonunun içindeyim?",
+   "izlenme": 1185,
+   "begeni": 6,
+   "yorum": 2,
+   "kuruldu": true,
+   "izleme_yuzdesi": 39.4,
+   "ort_sure_sn": 16,
+   "abone_kazanci": 1,
+   "paylasim": 0
+  },
+  {
+   "no": 12,
+   "tarih": "2026-11-23",
+   "slot": "sabah",
+   "tur": "ana",
+   "baslik": "Baharat Rafı Fırtınası",
+   "ozet": "Ekip biber tozu fırtınasını düğme kalkan ve ataş kancası kullanarak aştı, Baharat Rafı Zirvesi'ne tırmanıp koli yığınına işaret eden okları keşfetti.",
+   "video_id": "yE_jiokDk_U",
+   "ses": "gemini",
+   "kategori": "yeni bolge",
+   "konu": "Tuna ve ekibi Baharat Rafı'nda biber tozu fırtınasına yakalanır; düğme kalkan ve ataş kancasıyla zirveye ulaşıp koli yığınına yönelen gizemli okları keşfederler.",
+   "qc": {
+    "karar": "yayına hazır",
+    "sure_sn": 51.4,
+    "ses_lufs": -13.8,
+    "siyah_sn": 0,
+    "orta": [],
+    "dusuk": [],
+    "duzeltmeler": []
+   },
+   "yonetmen": null,
+   "final_turu": "merak",
+   "fikir": null,
+   "mekan": "baharat",
+   "ana_karakter": "tuna",
+   "final": "Yarın o koli yığınına iniyoruz, maceraya hazır olun!",
+   "kuruldu": true,
+   "izlenme": 1118,
+   "begeni": 6,
+   "yorum": 1,
+   "izleme_yuzdesi": 41.1,
+   "ort_sure_sn": 21,
+   "abone_kazanci": 0,
+   "paylasim": 0
+  },
+  {
+   "no": 13,
+   "tarih": "2026-11-23",
+   "slot": "oglen",
+   "tur": "bagimsiz",
+   "baslik": "Makara Kalesi'nin Ağ Haritası",
+   "ozet": "Dikiş Kutusu Vadisi'nde dev düğmenin yuvarlanmasıyla harita yırtıldı. Ekip yırtık parçaları birleştiremeyince, Bulut'un ipliği sayesinde sevimli örümcek onlara ağdan bir yol haritası ördü.",
+   "video_id": "AhlB9LUFTB4",
+   "ses": "gemini",
+   "kategori": "yeni canli",
+   "konu": "Nil ve ekibi Dikiş Kutusu Vadisi'nde haritaları yırtılınca sevimli bir örümceğin ördüğü iplik ağ haritasıyla yollarını bulur.",
+   "qc": {
+    "karar": "yayına hazır",
+    "sure_sn": 44.4,
+    "ses_lufs": -14.2,
+    "siyah_sn": 0,
+    "orta": [],
+    "dusuk": [],
+    "duzeltmeler": []
+   },
+   "yonetmen": null,
+   "format": "normal",
+   "boya": true,
+   "ucd": true,
+   "final_turu": "sasirtici",
+   "fikir": {
+    "slot": "oglen",
+    "ad": "Yıldızların Sesi",
+    "ana_karakter": "nil",
+    "mekan": "baharat",
+    "nesne": "düğme",
+    "tehlike": "büyük bir titreşim",
+    "mekanizma": "beklenmedik dostluk",
+    "ilk_saniye": "Raftaki titremeyle dev bir yıldız anasonun çan gibi ses çıkararak sallanması.",
+    "problem": "Labirentteki titreşimler yol tarif haritasını yırtar.",
+    "surpriz": "Titreşimi yapan şey rafın arkasında yuza yapmış sevimli bir örümcektir.",
+    "cozum": "Nil düğmenin deliğinden örümceğe iplik uzatır, örümcek onlara labirentin kuşbakışı ağ haritasını örer.",
+    "final": "Örümceğin ördüğü ağ haritasıyla labirent kolayca geçilir.",
+    "final_turu": "sasirtici",
+    "yenilik_puani": 9,
+    "izlenme_potansiyeli": 9
+   },
+   "mekan": "tezgah",
+   "ana_karakter": "nil",
+   "final": "Harika! Ama umarım dönüş yolunda haritamızı sinekler yemez!",
+   "izlenme": 916,
+   "begeni": 7,
+   "yorum": 0,
+   "izleme_yuzdesi": 33.0,
+   "ort_sure_sn": 14,
+   "abone_kazanci": 1,
+   "paylasim": 0
+  },
+  {
+   "no": 14,
+   "tarih": "2026-11-23",
+   "slot": "uzun",
+   "tur": "uzun",
+   "baslik": "Buzulun Gizli İzi",
+   "ozet": "Buzdolabında mahsur kalan ekip, Nil'in doğaçlama hava akımı taktiği ve Bulut'un kavanoz lastiği mancınığıyla fan kapağından tezgâha kaçtı; buzun içine kazınmış yüz yıllık bir haritacı oku buldular.",
+   "video_id": "DQTbydLPU_A",
+   "ses": "omni",
+   "kategori": "eski izler",
+   "konu": "Buzdolabında mahsur kalan haritacılar, dondurucu soğukta Nil'in doğaçlama zekâsı ve Bulut'un icadıyla kaçarken yüz yıllık gizemli bir haritacı izi bulur.",
+   "qc": {
+    "karar": "yayına hazır",
+    "sure_sn": 240.7,
+    "ses_lufs": -14.3,
+    "siyah_sn": 0,
+    "orta": [],
+    "dusuk": [],
+    "duzeltmeler": []
+   },
+   "yonetmen": null,
+   "format": "normal",
+   "boya": false,
+   "ucd": false,
+   "veo": true,
+   "final_turu": "tatmin",
+   "fikir": null,
+   "mekan": "buzdolabi",
+   "ana_karakter": "bulut",
+   "final": "Buzul Geçidi haritaya işlendi! Sıradaki macera bizi bekler!",
+   "izlenme": 2,
+   "begeni": 0,
+   "yorum": 1,
+   "izleme_yuzdesi": 26.2,
+   "ort_sure_sn": 63,
+   "abone_kazanci": 0,
+   "paylasim": 0
+  },
+  {
+   "no": 15,
+   "tarih": "2026-11-23",
+   "slot": "aksam",
+   "tur": "ana",
+   "baslik": "Zirvedeki Dev Kavanoz",
+   "ozet": "Ekip Baharat Rafı Zirvesi'nde harita çıkarırken dev elin kavanoz bırakmasıyla sıkıştı; kenardan kaçamayınca gazoz kapağını zırh yaparak korundular.",
+   "ses": "veo",
+   "kategori": "devlerin gunu",
+   "konu": "Baharat rafında harita çizen ekip, dev bir elin bıraktığı dev kavanozdan gazoz kapağını kalkan yaparak korunur.",
+   "qc": {
+    "karar": "yayına hazır",
+    "sure_sn": 12.1,
+    "ses_lufs": -14.7,
+    "siyah_sn": 0,
+    "orta": [],
+    "dusuk": [],
+    "duzeltmeler": []
+   },
+   "yonetmen": {
+    "toplam": 71,
+    "karar": "Düzeltme önerilir",
+    "puanlar": {
+     "acilis": 14,
+     "anlasilirlik": 11,
+     "animasyon": 10,
+     "karakter_tutarliligi": 7,
+     "tempo": 10,
+     "gorsel": 7,
+     "final": 7,
+     "ses": 5
+    },
+    "en_zayif": "[final — 8.7 sn] 8.5 sn karesiyle neredeyse birebir aynı kadraj ve pozlama kullanılmış.",
+    "oneriler": [
+     "Karakter mimiklerini tehlike anlarında daha belirgin ve dinamik hale getirin.",
+     "Son bölümde tekrar eden yakın planlar yerine farklı kamera açısı tercih edin."
+    ]
+   },
+   "format": "kisa",
+   "boya": false,
+   "ucd": false,
+   "veo": true,
+   "final_turu": "komik",
+   "fikir": {
+    "slot": "aksam",
+    "ad": "Zirvedeki Dev Mutfak",
+    "ana_karakter": "tuna",
+    "mekan": "baharat",
+    "nesne": "şişe kapağı",
+    "tehlike": "dev bir elin yaklaşması",
+    "mekanizma": "keşif",
+    "ilk_saniye": "Kamera rafın en üst zirvesinden aşağıya doğru geniş açıyla bakar; devasa mutfak ayaklar altındadır.",
+    "problem": "Zirveye ulaşıldığında tüm mutfak görünür ancak dev bir el rafa yeni bir kavanoz koymak için yaklaşır.",
+    "surpriz": "Dev el kavanozu tam ekibin durduğu noktaya koyacaktır.",
+    "cozum": "Tuna ekibi şişe kapağının altına saklayarak dev elin kavanozu koyarken onları ezmesini engeller.",
+    "final": "Dev el uzaklaşır; yeni konan kavanozun arkasından harika bir manzara açılır.",
+    "final_turu": "tatmin",
+    "yenilik_puani": 9,
+    "izlenme_potansiyeli": 9
+   },
+   "mekan": "baharat",
+   "ana_karakter": "tuna",
+   "final": "Harika manzara! Şimdi tek sorun, bu kapağın altından bizi kim çıkaracak?",
+   "izlenme": 1,
+   "begeni": 0,
+   "yorum": 1,
+   "video_id_eski": "IhXVnAaj--s",
+   "silindi": "2026-11-23",
+   "not": "12 sn versiyon; 45 sn sürümü 63DNlAqSe4Y ile değiştirildi (kullanıcı elle sildi)"
+  },
+  {
+   "no": 16,
+   "tarih": "2026-11-23",
+   "slot": "aksam",
+   "tur": "ana",
+   "baslik": "Zirvedeki Dev Kavanoz",
+   "ozet": "Ekip Baharat Rafı Zirvesi'nde harita çıkarırken dev elin kavanoz bırakmasıyla sıkıştı; kenardan kaçamayınca gazoz kapağını zırh yaparak korundular.",
+   "video_id": "63DNlAqSe4Y",
+   "ses": "veo",
+   "kategori": "devlerin gunu",
+   "konu": "Baharat rafında harita çizen ekip, dev bir elin bıraktığı dev kavanozdan gazoz kapağını kalkan yaparak korunur.",
+   "qc": {
+    "karar": "yayına hazır",
+    "sure_sn": 45.2,
+    "ses_lufs": -13.9,
+    "siyah_sn": 0,
+    "orta": [],
+    "dusuk": [],
+    "duzeltmeler": []
+   },
+   "yonetmen": {
+    "toplam": 66,
+    "karar": "Yeniden üretim / manuel inceleme gerekli",
+    "puanlar": {
+     "acilis": 13,
+     "anlasilirlik": 10,
+     "animasyon": 10,
+     "karakter_tutarliligi": 6,
+     "tempo": 9,
+     "gorsel": 7,
+     "final": 6,
+     "ses": 5
+    },
+    "en_zayif": "orta — 21.4 sn, diğer iki karakterin aniden kadrajdan yok olması anlatımı zayıflatıyor.",
+    "oneriler": [
+     "Karakter devamlılığını korumak adına kalabalık sahnelerde tüm figürleri kadrajda tutun.",
+     "Açılış vaadini güçlendirmek için dev el gölgesini veya tehdidini ilk karede gösterin."
+    ]
+   },
+   "format": "kisa",
+   "boya": false,
+   "ucd": false,
+   "veo": true,
+   "final_turu": "komik",
+   "fikir": {
+    "slot": "aksam",
+    "ad": "Zirvedeki Dev Mutfak",
+    "ana_karakter": "tuna",
+    "mekan": "baharat",
+    "nesne": "şişe kapağı",
+    "tehlike": "dev bir elin yaklaşması",
+    "mekanizma": "keşif",
+    "ilk_saniye": "Kamera rafın en üst zirvesinden aşağıya doğru geniş açıyla bakar; devasa mutfak ayaklar altındadır.",
+    "problem": "Zirveye ulaşıldığında tüm mutfak görünür ancak dev bir el rafa yeni bir kavanoz koymak için yaklaşır.",
+    "surpriz": "Dev el kavanozu tam ekibin durduğu noktaya koyacaktır.",
+    "cozum": "Tuna ekibi şişe kapağının altına saklayarak dev elin kavanozu koyarken onları ezmesini engeller.",
+    "final": "Dev el uzaklaşır; yeni konan kavanozun arkasından harika bir manzara açılır.",
+    "final_turu": "tatmin",
+    "yenilik_puani": 9,
+    "izlenme_potansiyeli": 9
+   },
+   "mekan": "baharat",
+   "ana_karakter": "tuna",
+   "final": "Harika manzara! Şimdi tek sorun, bu kapağın altından bizi kim çıkaracak?",
+   "izlenme": 1020,
+   "begeni": 5,
+   "yorum": 1,
+   "izleme_yuzdesi": 50.9,
+   "ort_sure_sn": 23,
+   "abone_kazanci": 0,
+   "paylasim": 0
+  },
+  {
+   "no": 17,
+   "tarih": "2026-11-23",
+   "slot": "aksam",
+   "tur": "ana",
+   "baslik": "Otlukbeli Savaşı 1473",
+   "ozet": "",
+   "video_id": "ykqLKC3_GSU",
+   "ses": "veo",
+   "kategori": "tarih",
+   "konu": "Haritacılar Zamanda: 11 Ağustos 1473 Otlukbeli Savaşı. Tuna ve Bulut, Fatih Sultan Mehmed'in ordusunda genç yeniçeri ve topçu çırağıdır. Uzun Hasan'ın Akkoyunlu süvarileri tepeden hücuma kalkar; Osmanlı topları ve tüfekleri savaşın kaderini belirler, Uzun Hasan geri çekilir.",
+   "qc": {
+    "karar": "yayına hazır",
+    "sure_sn": 45.1,
+    "ses_lufs": -13.7,
+    "siyah_sn": 0,
+    "orta": [],
+    "dusuk": [],
+    "duzeltmeler": []
+   },
+   "yonetmen": {
+    "toplam": 59,
+    "karar": "Yeniden üretim / manuel inceleme gerekli",
+    "puanlar": {
+     "acilis": 12,
+     "anlasilirlik": 9,
+     "animasyon": 8,
+     "karakter_tutarliligi": 5,
+     "tempo": 8,
+     "gorsel": 6,
+     "final": 6,
+     "ses": 5
+    },
+    "en_zayif": "final — 41.7 sn: Tuna'nın kostümü ve başlığı önceki sahneye göre aniden değişerek devamlılığı bozuyor.",
+    "oneriler": [
+     "Sahneler arası karakter model ve kostüm sürekliliğini sabitleyin.",
+     "Açılış kancasına ana karakterleri dahil ederek görsel stil bütünlüğü sağlayın."
+    ]
+   },
+   "format": "normal",
+   "boya": false,
+   "ucd": false,
+   "veo": true,
+   "final_turu": "",
+   "fikir": null,
+   "mekan": "zemin",
+   "ana_karakter": "tuna",
+   "final": "Anadolu'da artık Osmanlı'nın sözü geçecek. Haritacılar, ileri!",
+   "izlenme": 717,
+   "begeni": 7,
+   "yorum": 1,
+   "izleme_yuzdesi": 48.8,
+   "ort_sure_sn": 22,
+   "abone_kazanci": 1,
+   "paylasim": 0
+  },
+  {
+   "no": 18,
+   "tarih": "2026-11-23",
+   "slot": "aksam",
+   "tur": "ana",
+   "baslik": "Otlukbeli Savaşı 1473",
+   "ozet": "",
+   "video_id": "DvlcbB-vdAo",
+   "ses": "veo",
+   "kategori": "tarih",
+   "konu": "Haritacılar Zamanda: 11 Ağustos 1473 Otlukbeli Savaşı. Tuna ve Bulut, Fatih Sultan Mehmed'in ordusunda genç yeniçeri ve topçu çırağıdır. Uzun Hasan'ın Akkoyunlu süvarileri tepeden hücuma kalkar; Osmanlı topları ve tüfekleri savaşın kaderini belirler, Uzun Hasan geri çekilir.",
+   "qc": {
+    "karar": "yayına hazır",
+    "sure_sn": 55.2,
+    "ses_lufs": -13.8,
+    "siyah_sn": 0,
+    "orta": [],
+    "dusuk": [],
+    "duzeltmeler": []
+   },
+   "yonetmen": {
+    "toplam": 68,
+    "karar": "Yeniden üretim / manuel inceleme gerekli",
+    "puanlar": {
+     "acilis": 13,
+     "anlasilirlik": 10,
+     "animasyon": 10,
+     "karakter_tutarliligi": 6,
+     "tempo": 10,
+     "gorsel": 7,
+     "final": 7,
+     "ses": 5
+    },
+    "en_zayif": "3_saniye — 3.0 sn: Tuna'nın başlığı sonraki sahnelerdeki yeniçeri börkü tasarımıyla uyuşmuyor.",
+    "oneriler": [
+     "Karakter model ve aksesuarlarını (özellikle başlık boyutu) tüm sahnelerde sabitleyin.",
+     "Bitiş ekranındaki etkileşim yazılarının görseli tamamen örtmesini engellemek için yerleşimi alt kısma kaydırın."
+    ]
+   },
+   "format": "normal",
+   "boya": false,
+   "ucd": false,
+   "veo": true,
+   "final_turu": "",
+   "fikir": null,
+   "mekan": "zemin",
+   "ana_karakter": "tuna",
+   "final": "Bugünden sonra Anadolu'da Osmanlı'nın sözü geçecek. Haritacılar, ileri!",
+   "izleme_yuzdesi": 43.3,
+   "ort_sure_sn": 24,
+   "abone_kazanci": 0,
+   "paylasim": 0,
+   "izlenme": 6,
+   "begeni": 0,
+   "yorum": 0
+  }
+ ],
+ "acik_meseleler": [
+  "Buzdolabındaki yüz yıllık okun gösterdiği yöndeki gizemli hava kanalı",
+  "Koli kalesine güvenli iniş yolu bulmak",
+  "Gazoz kapağının altından çıkış yolu açmak"
+ ],
+ "en_cok_izlenen": [
+  "Menteşe Çıkmazı (1219 izlenme, izleme %84.1, +1 abone; kategori problem cozme, mekân zemin, odak bulut): Menteşede yapışıp kalan ekip, Bulut'un mancınığı kapı koluna takılınca Pire'nin kapı koluna zıplamasıyla kapıyı açıp ipi kurtardı.",
+  "Sabun Kaydırağı Yarışı (1408 izlenme, izleme %44.2, +2 abone; kategori yaris, mekân lavabo, odak pire): Pire, lavabo giderine kayan mavi bilyeyi düğme kayaklarıyla kurtarmaya çalışırken fırçaya çarptı ama bilyeyi şapkasıyla yakaladı.",
+  "Sünger Ormanı Kurtarması (1223 izlenme, izleme %45.5, +1 abone; kategori kurtarma, mekân tezgah, odak nil): Nil bulaşık süngerinin altındaki haritasını kurtarmak isterken Pire'nin kaşık kaldıracı reçel dalgası yarattı; harita kurtuldu ama reçele bulandı.",
+  "Köpük Gölü Kurtarması (1185 izlenme, izleme %39.4, +1 abone; kategori kurtarma, mekân lavabo, odak bulut): Bulut'un köpükle gidere kayan vida anahtarını Tuna'nın yardımı ve ataş kancasıyla kurtardılar; çekilen kanca lavabo tıpasını açınca tüm su boşaldı ama Bulut dev bir sabun balonunun içinde havada kaldı.",
+  "Çatal Mancınık Testi (1205 izlenme, izleme %59.5; kategori mucit ani, mekân tezgah, odak bulut): Bulut tezgâhtaki dev bir çatalı mancınığa dönüştürür. Tuna sabırsızlanıp zembereği çalıştırınca ikili peçete dağına savrulur."
+ ],
+ "yapilan": {
+  "2026-11-20": [
+   "sabah",
+   "gece"
+  ],
+  "2026-11-21": [
+   "sabah",
+   "oglen",
+   "aksam",
+   "gece"
+  ],
+  "2026-11-22": [
+   "sabah",
+   "uzun",
+   "oglen",
+   "aksam",
+   "fikir",
+   "gece"
+  ],
+  "2026-11-23": [
+   "sabah",
+   "fikir",
+   "oglen",
+   "uzun",
+   "aksam",
+   "aksam",
+   "aksam",
+   "aksam"
+  ],
+  "2026-11-24": [
+   "fikir"
+  ],
+  "2026-11-25": [
+   "fikir"
+  ],
+  "2026-11-26": [
+   "fikir"
+  ],
+  "2026-11-27": [
+   "fikir"
+  ],
+  "2026-11-28": [
+   "fikir"
+  ],
+  "2026-11-29": [
+   "fikir"
+  ],
+  "2026-11-30": [
+   "fikir"
+  ],
+  "2026-12-01": [
+   "fikir"
+  ],
+  "2026-12-02": [
+   "fikir"
+  ],
+  "2026-12-03": [
+   "fikir"
+  ],
+  "2026-12-04": [
+   "fikir"
+  ],
+  "2026-12-05": [
+   "fikir"
+  ],
+  "2026-12-06": [
+   "fikir"
+  ],
+  "2026-12-07": [
+   "fikir"
+  ],
+  "2026-12-08": [
+   "fikir"
+  ],
+  "2026-12-09": [
+   "fikir"
+  ],
+  "2026-12-10": [
+   "fikir"
+  ],
+  "2026-12-11": [
+   "fikir"
+  ],
+  "2026-12-12": [
+   "fikir"
+  ],
+  "2026-12-13": [
+   "fikir"
+  ],
+  "2026-12-14": [
+   "fikir"
+  ],
+  "2026-12-15": [
+   "fikir"
+  ],
+  "2026-12-16": [
+   "fikir"
+  ],
+  "2026-12-17": [
+   "fikir"
+  ],
+  "2026-12-18": [
+   "fikir"
+  ],
+  "2026-12-19": [
+   "fikir"
+  ],
+  "2026-12-20": [
+   "fikir"
+  ]
+ },
+ "en_bolumler": [
+  {
+   "no": 3,
+   "tarih": "2026-11-21",
+   "slot": "sabah",
+   "baslik": "Exploring Countertop Plains",
+   "video_id": "XfDx0t4RXzc",
+   "izlenme": 2,
+   "begeni": 0,
+   "yorum": 0,
+   "izleme_yuzdesi": 9.3,
+   "ort_sure_sn": 4,
+   "abone_kazanci": 0,
+   "paylasim": 0
+  },
+  {
+   "no": 4,
+   "tarih": "2026-11-21",
+   "slot": "oglen",
+   "baslik": "Sponge Mountain Mission",
+   "video_id": "g1FlC-ZbV78",
+   "izlenme": 4,
+   "begeni": 0,
+   "yorum": 1,
+   "kuruldu": true,
+   "izleme_yuzdesi": 39.2,
+   "ort_sure_sn": 16,
+   "abone_kazanci": 0,
+   "paylasim": 0
+  },
+  {
+   "no": 5,
+   "tarih": "2026-11-21",
+   "slot": "aksam",
+   "baslik": "Sugar Cube Cliffs",
+   "video_id": "wsPRpSSbOfc",
+   "izlenme": 2,
+   "begeni": 0,
+   "yorum": 1,
+   "kuruldu": true,
+   "izleme_yuzdesi": 11.1,
+   "ort_sure_sn": 4,
+   "abone_kazanci": 0,
+   "paylasim": 0
+  },
+  {
+   "no": 7,
+   "tarih": "2026-11-22",
+   "slot": "sabah",
+   "baslik": "Sink Lake Foam Raft",
+   "video_id": "Qe4bBKwH3Yw",
+   "izlenme": 2,
+   "begeni": 0,
+   "yorum": 1,
+   "kuruldu": true,
+   "izleme_yuzdesi": 37.3,
+   "ort_sure_sn": 11,
+   "abone_kazanci": 0,
+   "paylasim": 0
+  },
+  {
+   "no": 8,
+   "tarih": "2026-11-22",
+   "slot": "uzun",
+   "baslik": "The Great Fridge Escape",
+   "video_id": "c-Rvk4jTea4",
+   "izlenme": 0,
+   "begeni": 0,
+   "yorum": 1,
+   "kuruldu": true,
+   "izleme_yuzdesi": 0.0,
+   "ort_sure_sn": 0,
+   "abone_kazanci": 0,
+   "paylasim": 0
+  },
+  {
+   "no": 9,
+   "tarih": "2026-11-22",
+   "slot": "oglen",
+   "baslik": "The Great Soap Slide",
+   "video_id": "TjwbK1_xXgU",
+   "izlenme": 0,
+   "begeni": 0,
+   "yorum": 1,
+   "kuruldu": true,
+   "izleme_yuzdesi": 0.0,
+   "ort_sure_sn": 0,
+   "abone_kazanci": 0,
+   "paylasim": 0
+  },
+  {
+   "no": 10,
+   "tarih": "2026-11-22",
+   "slot": "aksam",
+   "baslik": "Mystery of Faucet Falls",
+   "video_id": "8HFHWW1453M",
+   "izlenme": 3,
+   "begeni": 0,
+   "yorum": 1,
+   "kuruldu": true,
+   "izleme_yuzdesi": 28.1,
+   "ort_sure_sn": 12,
+   "abone_kazanci": 0,
+   "paylasim": 0
+  },
+  {
+   "no": 11,
+   "tarih": "2026-11-22",
+   "slot": "gece",
+   "tur": "bagimsiz",
+   "baslik": "The Tea Strainer Submarine",
+   "tr_baslik": "Çay Süzgeci Denizaltısı",
+   "konu": "Bulut, Lavabo Gölü'nün dibindeki parlayan çay kaşığını çıkarmak için çay süzgecinden denizaltı yapar ama köpüklü su pervaneyi tıklar.",
+   "kategori": "mucit ani",
+   "mekan": "lavabo",
+   "ana_karakter": "bulut",
+   "ozet": "Bulut çay süzgecinden denizaltı yapıp Lavabo Gölü'ne daldı fakat köpükler pervaneyi tıkayınca acil durum sabun balonuyla yüzeye uçtular.",
+   "video_id": "q1yypCy9pJw",
+   "izlenme": 0,
+   "begeni": 0,
+   "yorum": 1,
+   "kuruldu": true,
+   "izleme_yuzdesi": 0.0,
+   "ort_sure_sn": 0,
+   "abone_kazanci": 0,
+   "paylasim": 0
+  },
+  {
+   "no": 13,
+   "tarih": "2026-11-23",
+   "slot": "oglen",
+   "tur": "bagimsiz",
+   "baslik": "The Great Flour Blizzard",
+   "tr_baslik": "Un Fırtınasında Dostluk",
+   "konu": "Baharat rafında devrilen un yüzünden görüşü kaybeden ekibin, Tuna'nın başarısız denemesi sonrası Pire'nin kurabiye kırıntısıyla dost olduğu arının rüzgârıyla tarçın labirentinden çıkması.",
+   "kategori": "yeni_canli",
+   "mekan": "baharat",
+   "ana_karakter": "pire",
+   "ozet": "Devrilen un paketi yüzünden görüşünü kaybeden haritacılar, Tuna'nın başarısız müdahalesi sonrası Pire'nin kurabiye kırıntısı sunduğu arının kanat rüzgârıyla tarçın labirentinden kurtuldu.",
+   "video_id": "z2Z-gzxFfIU",
+   "izlenme": 0,
+   "begeni": 0,
+   "yorum": 0
+  }
+ ],
+ "oynatma": {
+  "Mini Dünya · Sezon 1: Mutfak Kıtası": "PLRChhAMp9EFY",
+  "Mini Dünya · Haritacılar Zamanda": "PLUcg55QbO1n8"
+ },
+ "bekleyen_yorum": [],
+ "oynatma_en": {
+  "Mini World · Season 1": "PLIvGBQws7jrw"
+ },
+ "_gun": 4,
+ "fikir_havuzu": {
+  "tr": {
+   "2026-12-19": {
+    "sabah": {
+     "slot": "sabah",
+     "ad": "Kablo Asmalarına İlk Adım",
+     "ana_karakter": "bulut",
+     "mekan": "zemin",
+     "nesne": "ataş",
+     "tehlike": "kaygan yüzey",
+     "mekanizma": "yeni icat",
+     "ilk_saniye": "Devasa bir üçlü prizin kalın siyah kablosu ekrana güm diye çarpar gibi iner.",
+     "problem": "Kablo Ormanı Boğazı'nın dik ve kaygan plastik yüzeyi ekibin tırmanışını engeller.",
+     "surpriz": "Ataş kancanın ucu kablonun esnek boğumuna kilitlenince mükemmel bir tutamak oluşturur.",
+     "cozum": "Bulut ataşları bükerek yaptığı çift tırnaklı kancalarla kabloya sabit bir tırmanma merdiveni kurar.",
+     "final": "Ekip ilk kablo boğumuna sağ salim tırmanıp yukarıdaki karanlık geçide bakar.",
+     "final_turu": "tatmin",
+     "yenilik_puani": 8,
+     "izlenme_potansiyeli": 9
+    },
+    "oglen": {
+     "slot": "oglen",
+     "ad": "Mavi Köprüdeki İnat",
+     "ana_karakter": "tuna",
+     "mekan": "zemin",
+     "nesne": "bozuk para",
+     "tehlike": "büyük bir titreşim",
+     "mekanizma": "kurtarma",
+     "ilk_saniye": "Kablo sağa sola devasa dalgalar halinde savrulurken Pire kabloya iki eliyle yapışmış sallanmaktadır.",
+     "problem": "Pire'nin gücü tükenmek üzeredir ve aşağıdaki zemin çok uzaktadır.",
+     "surpriz": "Bozuk para kablonun altına konunca ağırlığıyla kablonun salınımını sönümler.",
+     "cozum": "Tuna bozuk parayı dengeli biçimde kablo kavisinin altına iterek titreşimi keser ve Pire'yi alır.",
+     "final": "Pire kurtulur ama hemen diğer renkli kabloyu işaret ederek Tuna'yı güldürür.",
+     "final_turu": "tatmin",
+     "yenilik_puani": 8,
+     "izlenme_potansiyeli": 9
+    },
+    "aksam": {
+     "slot": "aksam",
+     "ad": "Nil'in Yalıtım Çizgisi",
+     "ana_karakter": "nil",
+     "mekan": "zemin",
+     "nesne": "lastik bant",
+     "tehlike": "beklenmedik sıcaklık",
+     "mekanizma": "zamanla yarış",
+     "ilk_saniye": "Karakter ekrana fısıldayarak bakar ve prizdeki çıtırtıyı eliyle işaret eder.",
+     "problem": "Prizin kıvılcımlı bölgesi ısınarak ataş kancasını eritme noktasına getirir.",
+     "surpriz": "Lastik bant mükemmel bir yalıtkan katman oluşturarak ısıyı keser.",
+     "cozum": "Nil lastik bandı kancanın ucuna dolayarak statik akımı tamamen izole eder.",
+     "final": "Kablo düğümünden yukarı son adım atılır ve sıcak bölge geride kalır.",
+     "final_turu": "tatmin",
+     "yenilik_puani": 8,
+     "izlenme_potansiyeli": 9
+    },
+    "gece": {
+     "slot": "gece",
+     "ad": "Priz Arkasındaki Ninni",
+     "ana_karakter": "pire",
+     "mekan": "zemin",
+     "nesne": "çay poşeti",
+     "tehlike": "beklenmedik sıcaklık",
+     "mekanizma": "hayatta kalma",
+     "ilk_saniye": "Pire esneyerek çay poşetini yorgan gibi üstüne çeker; prizden hafif bir 'hımmm' sesi duyulur.",
+     "problem": "Oyuğun tabanı gecenin serinliğiyle soğurken kablo hattı fazla ılıktır.",
+     "surpriz": "Kablo uğultusunun ritmi Pire'nin kalp atışıyla senkronize olur.",
+     "cozum": "Pire çay poşetini kablonun ılık kavisinin hemen yanına sererek mükemmel ısıyı bulur.",
+     "final": "Pire 'En güzel müzik buymuş' diye fısıldayıp gözlerini kapatır.",
+     "final_turu": "tatmin",
+     "yenilik_puani": 8,
+     "izlenme_potansiyeli": 9
+    }
+   },
+   "2026-12-20": {
+    "sabah": {
+     "slot": "sabah",
+     "ad": "Yalpalayan Tepe",
+     "ana_karakter": "bulut",
+     "mekan": "zemin",
+     "nesne": "mantar tıpa",
+     "tehlike": "büyük bir titreşim",
+     "mekanizma": "kurtarma",
+     "ilk_saniye": "Dev çöp sepetinin metal tellerinin yerdeki her adımla tiz bir ses çıkararak titreşmesi.",
+     "problem": "Pire kâğıt piramidinin tepesinde mahsur kalmışken tüm yığın metal kovaya doğru eğilmektedir.",
+     "surpriz": "Mantar tıpa kâğıt yığınının altına sıkışarak dev bir takoz görevi görür.",
+     "cozum": "Bulut mantar tıpayı kâğıdın altına iterek yığının devrilmesini engeller.",
+     "final": "Pire dengesini koruyup tırmanışı tamamlar ve aşağıya el sallar.",
+     "final_turu": "tatmin",
+     "yenilik_puani": 8,
+     "izlenme_potansiyeli": 8
+    },
+    "oglen": {
+     "slot": "oglen",
+     "ad": "Kalkanın Dönüşü",
+     "ana_karakter": "tuna",
+     "mekan": "zemin",
+     "nesne": "bozuk para",
+     "tehlike": "büyük bir titreşim",
+     "mekanizma": "ters köşe",
+     "ilk_saniye": "Kameranın yuvarlanan silgi parçacığının devasa gölgesinden Tuna'nın kararlı yüzüne hızla odaklanması.",
+     "problem": "Şişe kapağı kalkanı ağır silgi darbesiyle geri kayıp Benek'i sıkıştırma riski taşır.",
+     "surpriz": "Yerdeki bozuk para kalkanın arka kenarını sabitleyen dev bir desteğe dönüşür.",
+     "cozum": "Tuna kalkanı paranın üzerine oturtarak eğimli bir rampa yapar; silgi rampadan yukarı sekip kovanın içine geri uçar.",
+     "final": "Tuna ve Benek birbirlerine bakıp kovanın içine giden silgiye kahkahayla gülerler.",
+     "final_turu": "komik",
+     "yenilik_puani": 9,
+     "izlenme_potansiyeli": 9
+    },
+    "aksam": {
+     "slot": "aksam",
+     "ad": "Kanyonun Üzerinde Gerilim",
+     "ana_karakter": "nil",
+     "mekan": "zemin",
+     "nesne": "kablo",
+     "tehlike": "kapının kapanması",
+     "mekanizma": "zamanla yarış",
+     "ilk_saniye": "Oda kapısının çarpmasıyla kâğıt tepesinin kovanın içine doğru çökmeye başlaması.",
+     "problem": "Pire kâğıtla birlikte düşmektedir ve kurtulmak için saniyeleri vardır.",
+     "surpriz": "Pire'nin savurduğu silgi ipi masa ayağındaki kablo bağına düğüm atar.",
+     "cozum": "Nil aşağıdan gerilim açısını hesaplayarak Pire'ye kendini ne zaman bırakacağını söyler; Pire masaya tutunur.",
+     "final": "Kovanın içi boş kâğıtla dolarken ana rota masa ayağında güvene alınmıştır.",
+     "final_turu": "tatmin",
+     "yenilik_puani": 8,
+     "izlenme_potansiyeli": 9
+    },
+    "gece": {
+     "slot": "gece",
+     "ad": "Izgaradaki Işıltı",
+     "ana_karakter": "pire",
+     "mekan": "zemin",
+     "nesne": "ataş",
+     "tehlike": "ışığın kapanması",
+     "mekanizma": "keşif",
+     "ilk_saniye": "Odanın ana ışığının kapanmasıyla metal çöp kovasının dev ızgarasında uzun mavi gölgelerin uzaması.",
+     "problem": "Karanlık çöktüğünde aşağıdaki zeminde hareket eden gölgeler ekibin geri dönüş yolunu belirsizleştirir.",
+     "surpriz": "Izgarada dinlenen Pire, aşağıda Ela'nın düşürdüğü neon pembe ataşın parladığını fark eder.",
+     "cozum": "Pire ataşın metal kıvrımını inceleyerek hem mükemmel bir tırmanma kancası hem de zemin için bir işaret feneri bulduğunu anlar.",
+     "final": "Pembe ataş, karanlık Çöp Kovası Kanyonu'nda yarının çıkış kapısını aydınlatır.",
+     "final_turu": "merak",
+     "yenilik_puani": 8,
+     "izlenme_potansiyeli": 9
+    }
+   },
+   "2026-12-21": {
+    "sabah": {
+     "slot": "sabah",
+     "ad": "Lastikli Mancınık Rotası",
+     "ana_karakter": "bulut",
+     "mekan": "zemin",
+     "nesne": "lastik bant",
+     "tehlike": "rüzgâr/vantilatör",
+     "mekanizma": "yeni icat",
+     "ilk_saniye": "Bulut meşe kabuğunun çıkıntısına gerdiği lastik bandı parmağıyla gitar teli gibi tıngırdatır.",
+     "problem": "Tırmanış rotası geniş bir pürüzsüz ahşap düzlüğüyle kesilir, yukarı tırmanacak hiçbir oyuk yoktur ve vantilatör rüzgârı esmektedir.",
+     "surpriz": "Karşıdan gelen rüzgâr, fırlatılan lastik bandın havada paraşüt gibi açılarak bir üstteki ahşap yaprağa takılmasını sağlar.",
+     "cozum": "Bulut lastik bandı bir teleferik hattına dönüştürerek ekibin boşluğu havadan kayarak geçmesini sağlar.",
+     "final": "Pire teleferikten inerken saçları elektriklenip havaya dikilir, ekip gülüşür.",
+     "final_turu": "komik",
+     "yenilik_puani": 8,
+     "izlenme_potansiyeli": 9
+    },
+    "oglen": {
+     "slot": "oglen",
+     "ad": "Çay Poşetinden Hamak",
+     "ana_karakter": "pire",
+     "mekan": "zemin",
+     "nesne": "çay poşeti",
+     "tehlike": "rüzgâr/vantilatör",
+     "mekanizma": "yanlış anlaşılma",
+     "ilk_saniye": "Pire kurumuş bir çay poşetinin ipini çekerek salıncak gibi sallanmaya başlar.",
+     "problem": "Odanın kapısı açılınca oluşan hava akımı çay poşetini fıstık kabuğu kampından uçurmak üzeredir.",
+     "surpriz": "Poşetin ağırlığı rüzgârda bir denge ağırlığı oluşturup kampın kabuğunu oyuğa daha sıkı kilitler.",
+     "cozum": "Pire ipi bırakmak yerine iki oyuk arasına gererek ekibe rüzgârdan korunaklı bir gölgelik kurar.",
+     "final": "Ekip mis gibi papatya kokulu çay hamaklarında dinlenirken Pire gururla göğsünü kabartır.",
+     "final_turu": "komik",
+     "yenilik_puani": 8,
+     "izlenme_potansiyeli": 9
+    },
+    "aksam": {
+     "slot": "aksam",
+     "ad": "Ağırlık Merkezi Operasyonu",
+     "ana_karakter": "nil",
+     "mekan": "zemin",
+     "nesne": "lastik bant",
+     "tehlike": "büyük bir titreşim",
+     "mekanizma": "kurtarma",
+     "ilk_saniye": "Vernik parçaları dökülürken Nil elindeki mini cetvelle düşüş eksenini ve hava akımını ölçer.",
+     "problem": "Tuna'nın ani düşüşü tüm ekibin üzerinde durduğu ahşap çıkıntının dengesini bozar; zemin çökmek üzeredir.",
+     "surpriz": "Yan oymadaki derin girinti ekibin toplam ağırlığını kaldırabilecek kadar sağlam bir destek noktasıdır.",
+     "cozum": "Nil lastik bandı bir emniyet ipi gibi gerip ekibin ağırlığını yan oymaya senkronize bir sıçramayla aktarır.",
+     "final": "Çıkıntı gürültüyle aşağı düşerken ekip yan oymanın korunaklı kovuğunda güven içinde birbirine sarılır.",
+     "final_turu": "sasirtici",
+     "yenilik_puani": 8,
+     "izlenme_potansiyeli": 8
+    },
+    "gece": {
+     "slot": "gece",
+     "ad": "Çay Kaşığında Ay Yansıması",
+     "ana_karakter": "tuna",
+     "mekan": "zemin",
+     "nesne": "çay kaşığı",
+     "tehlike": "süpürge",
+     "mekanizma": "zamanla yarış",
+     "ilk_saniye": "Gece yarısı otomatik robot süpürgenin yeşil sensör ışığı odanın zeminini tarayarak yaklaşır.",
+     "problem": "Robot süpürge meşe sütununun dibini temizlerken güçlü motor titreşimiyle orta boğum kampını sarsmaktadır.",
+     "surpriz": "Oyuğun ucundaki çay kaşığı süpürgenin lazer sensörünü geriye yansıtıp robotu erkenden döndürür.",
+     "cozum": "Tuna kaşığı sokak lambası ve süpürge sensörünün açısına göre çevirip dev cihazı sütundan uzaklaştırır.",
+     "final": "Robot yön değiştirip uzaklaşır; ekip derin bir 'oh' çekip yıldızları izlemeye koyulur.",
+     "final_turu": "sasirtici",
+     "yenilik_puani": 9,
+     "izlenme_potansiyeli": 9
+    }
+   }
+  },
+  "en": {
+   "2026-11-23": {
+    "sabah": {
+     "slot": "sabah",
+     "ad": "Kırmızı Fırtına Tırmanışı",
+     "ana_karakter": "tuna",
+     "mekan": "baharat",
+     "nesne": "kürdan",
+     "tehlike": "rüzgâr/vantilatör",
+     "mekanizma": "hayatta kalma",
+     "ilk_saniye": "Dev bir vantilatörün dönmeye başlamasıyla toz biberlerin havada kıpkırmızı bir hortum oluşturması.",
+     "problem": "Tırmanış sırasında esen acı biber fırtınası ekibin görüşünü kapatır ve yuvalarından uzaklaştırır.",
+     "surpriz": "Benek havada uçuşan biber tanelerini sırtında toplayıp rüzgârın yönünü gösteren bir pusulaya dönüşür.",
+     "cozum": "Tuna kürdanları raf aralıklarına çakarak ekibe biber fırtınasına dayanıklı bir tırmanış merdiveni oluşturur.",
+     "final": "Zirveye yakın bir çıkıntıya ulaşan ekip kırmızılıktan kurtulup nefes alır.",
+     "final_turu": "tatmin",
+     "yenilik_puani": 8,
+     "izlenme_potansiyeli": 9
+    },
+    "oglen": {
+     "slot": "oglen",
+     "ad": "Un Fırtınasında Dostluk",
+     "ana_karakter": "pire",
+     "mekan": "baharat",
+     "nesne": "un",
+     "tehlike": "rüzgâr/vantilatör",
+     "mekanizma": "beklenmedik dostluk",
+     "ilk_saniye": "Pire'nin un paketine hapşırmasıyla her yerin bembeyaz bir sisle kaplanması.",
+     "problem": "Görüş mesafesi sıfıra iner ve Nil kaybolur.",
+     "surpriz": "Unun içinde yürüyen bir arı ekibin üzerine basacağı yeri kanatlarıyla temizler.",
+     "cozum": "Pire arıya unsuz tatlı bir kurabiye kırıntısı sunarak onu labirent dışına rehber yapar.",
+     "final": "Arı ekibi tarçın labirentinden güvenle çıkarır.",
+     "final_turu": "sasirtici",
+     "yenilik_puani": 9,
+     "izlenme_potansiyeli": 9
+    },
+    "aksam": {
+     "slot": "aksam",
+     "ad": "Zirvedeki Mıknatıs İpucu",
+     "ana_karakter": "nil",
+     "mekan": "baharat",
+     "nesne": "mıknatıs",
+     "tehlike": "ışığın kapanması",
+     "mekanizma": "keşif",
+     "ilk_saniye": "Mutfak ışığının aniden sönmesi ve harita çizen Nil'in karanlıkta kalması.",
+     "problem": "Zirvedeki yön oklarını çizmek için ışık kalmamıştır.",
+     "surpriz": "Mıknatıs metal buzdolabı kapağından yansıyan minik gölge çizgilerini belirginleştirir.",
+     "cozum": "Nil mıknatısı yön oklarına tutarak dev mutfağın kuşbakışı harita şifresini çözer.",
+     "final": "Nil heyecanla haykırır: 'Oklar tek bir noktayı, dev buzdolabını gösteriyor!'",
+     "final_turu": "merak",
+     "yenilik_puani": 9,
+     "izlenme_potansiyeli": 9
+    },
+    "gece": {
+     "slot": "gece",
+     "ad": "Eriyen Buz Macera Gecesi",
+     "ana_karakter": "bulut",
+     "mekan": "lonca",
+     "nesne": "buz küpü",
+     "tehlike": "buzun erimesi",
+     "mekanizma": "zamanla yarış",
+     "ilk_saniye": "Loncaya getirilen minik buz küpünün hızla erimeye başlaması.",
+     "problem": "Eriyen su harita masasını basmak üzeredir.",
+     "surpriz": "Eriyen su kanallardan akarken haritadaki gizli yazıları parlatarak görünür yapar.",
+     "cozum": "Bulut suyu pipetle yönlendirerek sadece harita kanalına akmasını sağlar.",
+     "final": "Gece vakti haritadaki yeni gizli rota ortaya çıkar.",
+     "final_turu": "merak",
+     "yenilik_puani": 9,
+     "izlenme_potansiyeli": 9
+    }
+   },
+   "2026-11-24": {
+    "sabah": {
+     "slot": "sabah",
+     "ad": "Zeytin Yuvarlanması",
+     "ana_karakter": "pire",
+     "mekan": "buzdolabi",
+     "nesne": "zeytin",
+     "tehlike": "yiyeceklerin düşmesi",
+     "mekanizma": "yanlış anlaşılma",
+     "ilk_saniye": "Pire'nin dev bir siyah zeytini zıplama topu sanıp üstüne atlaması.",
+     "problem": "Zeytin yuvarlanarak kapı eşiğine doğru hızlanır ve ekibin çıkış yolunu tıkar.",
+     "surpriz": "Zeytinin yapışkan yağı, kapanmakta olan kapının contasına sürülerek kapının tam kilitlenmesini önler.",
+     "cozum": "Pire zeytini ittirerek küçük bir boşluk bırakır ve geçit açar.",
+     "final": "Pire gururla zeytinin üstünde durur ama elleri simsiyah olmuştur.",
+     "final_turu": "komik",
+     "yenilik_puani": 9,
+     "izlenme_potansiyeli": 9
+    },
+    "oglen": {
+     "slot": "oglen",
+     "ad": "Ekmek Kırıntısı İzleri",
+     "ana_karakter": "nil",
+     "mekan": "buzdolabi",
+     "nesne": "ekmek kırıntısı",
+     "tehlike": "evcil hayvanın yaklaşması",
+     "mekanizma": "beklenmedik dostluk",
+     "ilk_saniye": "Nil'in raf boyunca dizilmiş ekmek kırıntılarını büyüteçle incelemesi.",
+     "problem": "Dışarıdan buzdolabına yanaşan kedinin burnu kapı contasına çarparak büyük bir sarsıntı yaratır.",
+     "surpriz": "Kırıntıların yanında saklanan minik bir sinek ekibe kedinin burnunun yönünü haber verir.",
+     "cozum": "Nil kırıntıları sırayla dizerek kedinin göremeyeceği gölge bölgeye ekibi saklar.",
+     "final": "Sinek ekiple kırıntı paylaşır ve dost olurlar.",
+     "final_turu": "tatmin",
+     "yenilik_puani": 9,
+     "izlenme_potansiyeli": 9
+    },
+    "aksam": {
+     "slot": "aksam",
+     "ad": "Pil Işıldağı",
+     "ana_karakter": "bulut",
+     "mekan": "buzdolabi",
+     "nesne": "pil",
+     "tehlike": "ışığın kapanması",
+     "mekanizma": "yeni icat",
+     "ilk_saniye": "Bulut'un raf kenarına unutulmuş ince kalemi pille birleştirmeye çalışması.",
+     "problem": "Zifiri karanlık çöker ve ekibin göz gözü görmez olur.",
+     "surpriz": "Pilin kutupları yakındaki alüminyum folyoya değince minik bir kıvılcım ışığı oluşur.",
+     "cozum": "Bulut bu kıvılcımı sabitleyip küçük bir fener icat eder.",
+     "final": "Karanlık raf aniden yumuşak bir ışıkla aydınlanır.",
+     "final_turu": "tatmin",
+     "yenilik_puani": 9,
+     "izlenme_potansiyeli": 9
+    },
+    "gece": {
+     "slot": "gece",
+     "ad": "Bozuk Para Kalkanı",
+     "ana_karakter": "tuna",
+     "mekan": "buzdolabi",
+     "nesne": "bozuk para",
+     "tehlike": "büyük bir nesnenin yuvarlanması",
+     "mekanizma": "kaçış",
+     "ilk_saniye": "Tuna'nın dik duran bir bozuk parayı arkasından itmeye çalışması.",
+     "problem": "Yukarıdan kayan dev bir limon yuvarlanarak Tuna'ya doğru gelir.",
+     "surpriz": "Bozuk para devrilerek mükemmel bir durdurucu takoz işlevi görür.",
+     "cozum": "Limon bozuk paraya çarpıp durur ve ekibin geçeceği yolu kapatmaz.",
+     "final": "Tuna bozuk paraya basıp kahraman duruşu sergiler.",
+     "final_turu": "tatmin",
+     "yenilik_puani": 9,
+     "izlenme_potansiyeli": 9
+    }
+   }
+  }
+ },
+ "fikir_gecmisi": {
+  "tr": [
+   {
+    "konu": "Süpürgelik Geçidi",
+    "mekan": "",
+    "ana_karakter": ""
+   },
+   {
+    "konu": "Tuna kapı menteşesinde yapışıp kalınca düşen tırmanma ipini kurtarmak için Bulut mancınık fırlatır, ip kapı koluna takılınca Pire zıplayıp kolu indirerek ipi kurtarır.",
+    "mekan": "zemin",
+    "ana_karakter": "bulut"
+   },
+   {
+    "konu": "Tuna, Tezgâh Ovası'ndaki ekmek kırıntısı çölünü aşıp şeker dağlarına ulaşmak ister ama reçel gölüne saplanır; Pire'nin kürdan kaldıracıyla kurtulurlar.",
+    "mekan": "tezgah",
+    "ana_karakter": "tuna"
+   },
+   {
+    "konu": "Nil, bulaşık süngerinin altına kaçan harita rulosunu kurtarmak istiyor ama ağır ıslak sünger yolu tıkıyor.",
+    "mekan": "tezgah",
+    "ana_karakter": "nil"
+   },
+   {
+    "konu": "Pire ve Bulut, Şeker Küpü Kayalıkları'ndaki Tuna'ya ulaşmak için Ekmek Kırıntısı Çölü'nü aşmaya çalışırken dev bir kırıntı engeliyle karşılaşır ve şeker sandıkları tuz tepesine tırmanır.",
+    "mekan": "tezgah",
+    "ana_karakter": "pire"
+   },
+   {
+    "konu": "Bulut, Tezgâh Ovası'nı geçmek için dev çataldan mancınık yapar ama Tuna sabırsız davranıp aracı frensiz fırlatır.",
+    "mekan": "tezgah",
+    "ana_karakter": "bulut"
+   },
+   {
+    "konu": "Nil, Tuna ve Bulut, kulak çöpü kürekli köpük salıyla Lavabo Gölü'nü geçip Şeker Küpü Kayalıkları'na ulaşmaya çalışır.",
+    "mekan": "lavabo",
+    "ana_karakter": "nil"
+   },
+   {
+    "konu": "Devlerin buzdolabına peynir keşfi için giren haritacılar, kapağın aniden kapanmasıyla içeride mahsur kalır ve Benek'in yardımıyla buz kalıplarından kaçış yolu ararlar.",
+    "mekan": "tezgah",
+    "ana_karakter": "tuna"
+   },
+   {
+    "konu": "Pire, lavabo giderine kayan mavi bilyeyi düşmeden yakalamak için düğme kayaklarıyla ıslak sabunda kayar ama kontrolden çıkar.",
+    "mekan": "lavabo",
+    "ana_karakter": "pire"
+   },
+   {
+    "konu": "Nil, Lavabo Gölü'ndeki dev damlaları atlatıp musluğun arkasındaki gizli boru geçidini haritalamak istiyor.",
+    "mekan": "lavabo",
+    "ana_karakter": "nil"
+   },
+   {
+    "nesne": "düğme",
+    "tehlike": "büyük bir titreşim",
+    "mekanizma": "beklenmedik dostluk",
+    "cozum": "Nil düğmenin deliğinden örümceğe iplik uzatır, örümcek onlara labirentin kuşbakışı ağ haritasını örer.",
+    "final_turu": "sasirtici",
+    "ilk_saniye": "Raftaki titremeyle dev bir yıldız anasonun çan gibi ses çıkararak sallanması.",
+    "ana_karakter": "nil",
+    "mekan": "baharat"
+   },
+   {
+    "nesne": "şişe kapağı",
+    "tehlike": "dev bir elin yaklaşması",
+    "mekanizma": "keşif",
+    "cozum": "Tuna ekibi şişe kapağının altına saklayarak dev elin kavanozu koyarken onları ezmesini engeller.",
+    "final_turu": "tatmin",
+    "ilk_saniye": "Kamera rafın en üst zirvesinden aşağıya doğru geniş açıyla bakar; devasa mutfak ayaklar altındadır.",
+    "ana_karakter": "tuna",
+    "mekan": "baharat"
+   },
+   {
+    "nesne": "şişe kapağı",
+    "tehlike": "dev bir elin yaklaşması",
+    "mekanizma": "keşif",
+    "cozum": "Tuna ekibi şişe kapağının altına saklayarak dev elin kavanozu koyarken onları ezmesini engeller.",
+    "final_turu": "tatmin",
+    "ilk_saniye": "Kamera rafın en üst zirvesinden aşağıya doğru geniş açıyla bakar; devasa mutfak ayaklar altındadır.",
+    "ana_karakter": "tuna",
+    "mekan": "baharat"
+   }
+  ],
+  "en": [
+   {
+    "konu": "Exploring Countertop Plains",
+    "mekan": "",
+    "ana_karakter": ""
+   },
+   {
+    "konu": "Sponge Mountain Mission",
+    "mekan": "",
+    "ana_karakter": ""
+   },
+   {
+    "konu": "Sugar Cube Cliffs",
+    "mekan": "",
+    "ana_karakter": ""
+   },
+   {
+    "konu": "Sink Lake Foam Raft",
+    "mekan": "",
+    "ana_karakter": ""
+   },
+   {
+    "konu": "The Great Fridge Escape",
+    "mekan": "",
+    "ana_karakter": ""
+   },
+   {
+    "konu": "The Great Soap Slide",
+    "mekan": "",
+    "ana_karakter": ""
+   },
+   {
+    "konu": "Mystery of Faucet Falls",
+    "mekan": "",
+    "ana_karakter": ""
+   },
+   {
+    "konu": "Bulut, Lavabo Gölü'nün dibindeki parlayan çay kaşığını çıkarmak için çay süzgecinden denizaltı yapar ama köpüklü su pervaneyi tıklar.",
+    "mekan": "lavabo",
+    "ana_karakter": "bulut"
+   },
+   {
+    "nesne": "un",
+    "tehlike": "rüzgâr/vantilatör",
+    "mekanizma": "beklenmedik dostluk",
+    "cozum": "Pire arıya unsuz tatlı bir kurabiye kırıntısı sunarak onu labirent dışına rehber yapar.",
+    "final_turu": "sasirtici",
+    "ilk_saniye": "Pire'nin un paketine hapşırmasıyla her yerin bembeyaz bir sisle kaplanması.",
+    "ana_karakter": "pire",
+    "mekan": "baharat"
+   }
+  ]
+ },
+ "en_zayif": [
+  "Otlukbeli Savaşı 1473 (6 izlenme, izleme %43.3; kategori tarih, mekân zemin, odak tuna): ",
+  "Buzulun Gizli İzi (2 izlenme, izleme %26.2; kategori eski izler, mekân buzdolabi, odak bulut): Buzdolabında mahsur kalan ekip, Nil'in doğaçlama hava akımı taktiği ve Bulut'un kavanoz lastiği mancınığıyla fan kapağından tezgâha kaçtı; buzun içine kazınmış yüz yıllık bir haritacı oku buldular.",
+  "Zirvedeki Dev Kavanoz (1 izlenme; kategori devlerin gunu, mekân baharat, odak tuna): Ekip Baharat Rafı Zirvesi'nde harita çıkarırken dev elin kavanoz bırakmasıyla sıkıştı; kenardan kaçamayınca gazoz kapağını zırh yaparak korundular."
+ ],
+ "karakter_hafiza": {
+  "tuna": [
+   "İlk hatasından sonra ekip çalışmasına uyum sağlayıp ipi çekmeye yardım etti.",
+   "Aceleci davranmak yerine kalkan ve halat kullanarak ekibini güvenle zirveye taşıdı.",
+   "Lider olarak Nil'e baskı yapmak yerine ona güvenip doğaçlama yapmasını destekledi.",
+   "Uçuruma kaçmak yerine yerdeki malzemeyi hızlıca kalkana dönüştürerek ekibini kurtardı.",
+   "Uçuruma kaçmak yerine yerdeki malzemeyi hızlıca kalkana dönüştürerek ekibini kurtardı."
+  ],
+  "bulut": [
+   "Pratik zekasını ve ataş kancasını kullanarak aletini kurtardı.",
+   "Kavanoz lastiği ve gazoz kapağından fırlatıcı yaparak ekibin havalandırmaya ulaşmasını sağladı."
+  ],
+  "nil": [
+   "Zirvede dikkatli ölçüm yaparak gizemli okların koli yığınına baktığını fark etti.",
+   "Kriz anında sakin kalıp sevimli canlının ihtiyacını çözüme dönüştürdü.",
+   "Kalıplaşmış planlar ve donmuş defteri olmadan ilk kez doğaçlama karar vererek ekibi kurtardı."
+  ],
+  "pire": [
+   "Fırtınaya ve hapşırığa rağmen düğme kalkan arkasında ekiple birlikte ilerledi.",
+   "Merakı sayesinde buz sarkıtının arkasındaki yüz yıllık haritacı damgasını keşfetti."
+  ]
+ },
+ "cozulenler": [
+  "Bulut'un sürüklenen vida anahtarı köpükten kurtarıldı.",
+  "Biber tozu fırtınası düğme kalkanı ve ataş kancası kullanılarak aşıldı.",
+  "Yırtılan harita yerine örümceğin iplikle ördüğü ağ haritası kullanılarak yol bulundu.",
+  "Buzdolabında sönen ışık ve donan kapı contası engeli Nil'in hava akımını takip eden doğaçlaması ve Bulut'un mancınığıyla aşıldı.",
+  "Dev kavanozun altında ezilme tehlikesi metal gazoz kapağı sığınağıyla çözüldü.",
+  "Dev kavanozun altında ezilme tehlikesi metal gazoz kapağı sığınağıyla çözüldü."
+ ],
+ "en_karakter_hafiza": {
+  "bulut": [
+   "Su altı motor tıkanmalarına karşı köpük balonlu acil tahliye sistemi geliştirdi."
+  ],
+  "tuna": [
+   "Rüzgârı dağıtma aceleciliğinin işleri zorlaştırdığını anlayıp ekip çalışmasına uydu."
+  ],
+  "nil": [
+   "Kriz anında arının kanat rüzgârı matematiğini haritaya işledi."
+  ],
+  "pire": [
+   "Paylaşımcı ve cesur tutumuyla sevimli bir arıyı ekibe rehber yaptı."
+  ]
+ },
+ "en_cozulenler": [
+  "Bulut'un denizaltısı kilitlendi ama sabun balonu tahliye mekanizması sayesinde ekip güvenle yüzeye çıktı.",
+  "Un fırtınasında kaybolan ekibin arı rehberliğinde dışarı çıkması."
+ ],
+ "son_yukleme": "2026-11-23T21:05:26.177779+03:00",
+ "donusum_dersleri": {
+  "tarih": "2026-12-07",
+  "genel": 0.47,
+  "iyi": [
+   "Sabun Kaydırağı Yarışı (odak pire, yaris, final )",
+   "Menteşe Çıkmazı (odak bulut, problem cozme, final )",
+   "Sünger Ormanı Kurtarması (odak nil, kurtarma, final )",
+   "Otlukbeli Savaşı 1473 (odak tuna, tarih, final )"
+  ],
+  "kotu": [
+   "Tezgâh Ovası Keşfi (odak tuna, yeni bolge, final )",
+   "Baharat Rafı Fırtınası (odak tuna, yeni bolge, final merak)",
+   "Zirvedeki Dev Kavanoz (odak tuna, devlerin gunu, final komik)"
+  ]
+ }
+}

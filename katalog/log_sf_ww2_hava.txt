@@ -1,0 +1,18 @@
+spitfire: 8
+bf 109: 8
+p-51 mustang: 8
+a6m zero: 8
+b-17: 8
+ju 87 stuka: 8
+il-2 sturmovik: 3
+yak-3: 8
+lancaster bomber: 8
+b-29: 8
+p-47 thunderbolt: 8
+fw 190: 8
+b-25 mitchell: 8
+he 111: 8
+p-38 lightning: 8
+f4u corsair: 8
+SONUC sf_ww2_hava: 123 varlık, 1.08 GB, 0 hata
+VERI_SETI berkayamkerten/tk-sf-ww2-hava

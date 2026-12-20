@@ -1,0 +1,142 @@
+# ÜCRETSİZ MOD (24 Kasım 2026): ücretli hiçbir API çağrılmaz (Omni, Nano Banana, ücretli Gemini anahtarı).
+# Yalnızca ücretsiz Gemini kotası (GEMINI_API_KEY), edge-tts ve yerel Piper kullanılır.
+ucretsiz_mod: true
+# Yeni sinematik motor onaylanana kadar otomatik yayın durdu (hatalı video yayınlanmasın)
+uretim_duraklat: true
+
+# Üretimde haftalık harcama limiti yoktur; maliyetler her çalışmanın maliyet fişinde raporlanır.
+
+# Kanal bot ayarları (Faz-82: kanal adı kanal.ad'dan)
+
+kanal:
+  kanal_id: UChCI1r2ZJBX3qrhxX0DfOqA   # Tarih Sahnesi TV — yükleme yalnız bu kanala (youtube_yukle koruması)
+  ad: TARİH SAHNESİ         # Faz-82: videolardaki imza, kanal görselleri ve açıklama altbilgisi buradan okunur
+  slogan: "Tarihin büyük anları, sahne sahne"
+  takvim_metni: "Her gün 1 Shorts · Her hafta uzun belgesel"
+  aciklama_altbilgi: |-
+    🎬 Tarih Sahnesi — tarihin büyük anlarını dönem sahneleri ve haritalarla anlatıyoruz. Her gün yeni bir Shorts, her hafta uzun belgesel.
+    🔔 Yeni bölümleri kaçırmamak için abone ol.
+  dil: tr
+
+yayin:
+  # public = hemen yayınla, private = gizli yükle (önce izleyip elle açarsın), unlisted = liste dışı
+  gizlilik: public
+  yukle: true            # false yapılırsa video sadece üretilir, GitHub'dan indirilir
+  kategori: 1            # Film ve Animasyon
+  shorts_etiketleri: ["mini dünya", "animasyon", "macera", "keşif", "çizgi film", "shorts"]
+
+senaryo:
+  # Ücretsiz Gemini metin modelleri (sırayla denenir; hiçbiri olmazsa uygun model otomatik bulunur)
+  modeller: ["gemini-flash-latest", "gemini-3.8-flash", "gemini-2.0-flash"]
+  kalite_kontrol: true
+
+tts:
+  order: [gemini, edge, piper]
+  gemini_models: ["gemini-2.5-flash-preview-tts", "gemini-3.1-flash-tts-preview"]
+
+# Karakter sesleri. Ses kataloğu videosunu izledikten sonra beğendiğin sesleri buraya yazarız.
+voices:
+  anlatici:   # tarih / belgesel anlatıcısı (ücretsiz motorlar)
+    gemini: Charon
+    style: "Belgesel anlatıcısı gibi; derin, sakin, etkileyici ve gerilimli; cümle sonlarında kısa duraklarla, tane tane anlat."
+    edge: {voice: tr-TR-AhmetNeural, rate: "-4%", pitch: "-6Hz"}
+    piper: {voice: fahrettin-medium, speed: 0.92, pitch: 0.97}
+    chirp3hd: {voice: tr-TR-Chirp3-HD-Charon, dil: tr-TR}   # Faz-68: uzun belgesel HD ses (GOOGLE_TTS_API_KEY)
+    elevenlabs: {model: eleven_multilingual_v2}           # Faz-68: ses kimliği ELEVENLABS_VOICE_ID ortam değişkeninden
+  alinti:     # Faz-68: birincil kaynak alıntısı (ferman/kitabe/söz) — anlatıcıdan farklı, ağır ve pes ton
+    edge: {voice: tr-TR-AhmetNeural, rate: "-14%", pitch: "-20Hz"}
+    piper: {voice: fahrettin-medium, speed: 0.84, pitch: 0.88}
+    chirp3hd: {voice: tr-TR-Chirp3-HD-Orus, dil: tr-TR}
+    elevenlabs: {model: eleven_multilingual_v2}
+    gemini_belgesel: {voice: Gacrux, style: "Tarihî bir fermanı ya da kitabeyi okur gibi: ağır, tok, ciddi ve törensel; kelimeleri tane tane."}   # Faz-80
+  tuna:
+    gemini: Puck
+    style: "Cesur, enerjik ve kendinden emin genç bir maceracı gibi; hevesli, hızlı ve gülümseyerek konuş."
+    edge: {voice: tr-TR-AhmetNeural, rate: "+8%", pitch: "+14Hz"}
+    piper: {voice: fahrettin-medium, speed: 1.05, pitch: 1.08}
+  nil:
+    gemini: Kore
+    style: "Zeki, sakin ve net konuşan genç bir kız gibi; kuru espri yapar gibi, ölçülü ve tane tane konuş."
+    edge: {voice: tr-TR-EmelNeural, rate: "+0%", pitch: "+6Hz"}
+    piper: {voice: dfki-medium, speed: 1.0, pitch: 1.25}
+  bulut:
+    gemini: Achird
+    style: "İri yapılı, yumuşak kalpli, sakin ve biraz yavaş konuşan sevimli bir genç mucit gibi."
+    edge: {voice: tr-TR-AhmetNeural, rate: "-6%", pitch: "-6Hz"}
+    piper: {voice: fettah-medium, speed: 0.92, pitch: 0.98}
+  pire:
+    gemini: Leda
+    style: "Küçük, meraklı ve heyecanlı bir çocuk gibi; hızlı, neşeli ve soru sorar gibi konuş."
+    edge: {voice: tr-TR-EmelNeural, rate: "+14%", pitch: "+38Hz"}
+    piper: {voice: dfki-medium, speed: 1.1, pitch: 1.4}
+
+# İngilizce kardeş kanal (Mini World): her Türkçe bölüm İngilizceye uyarlanıp ayrı kanala yüklenir
+# Yapay zekâ video yönetmeni (Gemini görsel): şimdilik sadece puan + rapor, yayını durdurmaz
+yonetmen:
+  acik: true
+
+# A/B testi (23-30 Kasım): ortalama izlenme ~8,5 sn. Bu slotlar 20-25 sn kısa format, diğerleri normal.
+deney:
+  kisa_slotlar: []   # 45 sn Omni: normal senaryo
+
+# 3D karakterler (Blender/Cycles, ücretsiz). Shorts'ta açık; uzun video 2D (render süresi). Blender yoksa otomatik 2D.
+ucd:
+  acik: false   # 23 Kasım: kanalda her şey Omni (3D kapalı)
+  diller: [tr]
+  ornek: 4
+
+# Veo pilotu (günde 1 Shorts yapay zekâ videosu, ~0,9$/bölüm, GEMINI_IMAGE_KEY). Hata olursa 3D.
+veo:
+  acik: false   # ücretsiz mod: Omni kapalı
+  yedek: bekle     # Omni hata verirse 3D'ye düşme, slotu sonra tekrar dene (kalite önce)
+  motor: omni      # Gemini Omni 1.2 Flash (~0,07$/sn 720p). Hata/kredi bitti -> otomatik 3D
+  slotlar: [aksam]
+  perdeler: [15, 10, 10, 10]   # 45 sn: açılış + 3 kesintisiz uzatma (360p: ~1,04$ ≈ 52 TL)
+  sure: 12         # Shorts uzunluğu (sn) ~0,84$
+  uzun: false      # kredi eklenene kadar kapalı
+  uzun_sure: 240   # hedef ~4 dk (16 x 15 sn çekim) ~17$
+  uzun_segment: 15
+  cozunurluk: "360p"          # ucuz çekim (0,023$/sn) + ücretsiz yapay zekâ büyütme
+  buyut: true                 # Real-ESRGAN (CPU) ile 1080x1920
+  perde_tekrar: 1              # kalite kontrolünde düşük puanlı en fazla 1 perde yeniden çekilir (bütçe tavanı)
+  modeller: [veo-3.1-lite-generate-preview, veo-3.1-fast-generate-preview]
+
+# Boyalı arka plan (Nano Banana, ayrı ücretli anahtar GEMINI_IMAGE_KEY). Anahtar yoksa otomatik kapalı.
+# A/B: sabah (kısa) + öğle (normal) boyalı; akşam (kısa) + gece (normal) çizim.
+boya:
+  acik: false   # Omni kendi sahnesini üretiyor
+  slotlar: [sabah, oglen]
+  boyut: "2K"
+
+ingilizce:
+  acik: false   # 23 Kasım: kalite için durduruldu (2D, 0 izlenme); Omni ile ileride yeniden
+  # Kanal henüz dağıtım almıyor (0 izlenme); Gemini kotasını Türkçe kanala ayırmak için 1 hafta günde 2 + pazar uzun
+  slotlar: [oglen, aksam, uzun]
+  token_env: YT_REFRESH_TOKEN_EN
+  tts_order: [gemini, edge]
+  etiketler: ["mini world", "animation", "cartoon", "adventure", "tiny explorers", "animated series", "shorts"]
+  voices:
+    tuna:
+      gemini: Puck
+      style: "Brave, energetic, confident young explorer; eager, fast and smiling."
+      edge: {voice: en-US-BrianNeural, rate: "+8%", pitch: "+10Hz"}
+    nil:
+      gemini: Kore
+      style: "Smart, calm, precise young girl with dry humor; measured and clear."
+      edge: {voice: en-US-AvaNeural, rate: "+0%", pitch: "+4Hz"}
+    bulut:
+      gemini: Achird
+      style: "Big, soft-hearted, calm and slightly slow young inventor; warm and gentle."
+      edge: {voice: en-US-GuyNeural, rate: "-6%", pitch: "-6Hz"}
+    pire:
+      gemini: Leda
+      style: "Tiny, curious, excited kid; fast, cheerful, asks lots of questions."
+      edge: {voice: en-US-AnaNeural, rate: "+10%", pitch: "+10Hz"}
+
+# Yayın saatleri (Türkiye saati). Değiştirirsen .github/workflows/bot.yml içindeki cron satırlarını da güncelle.
+takvim:
+  sabah: "10:00 TR ana yolculuk (İngilizce: 07:00 ABD Doğu)"
+  oglen: "12:30 TR yan macera (İngilizce: 10:00 ABD Doğu)"
+  aksam: "16:00 TR ana yolculuk (İngilizce: 16:00 ABD Doğu)"
+  gece: "18:30 TR yan macera (İngilizce: 18:00 ABD Doğu)"
+  uzun: "Pazar 10:00 TR uzun video (İngilizce: Pazar 10:00 ABD Doğu)"

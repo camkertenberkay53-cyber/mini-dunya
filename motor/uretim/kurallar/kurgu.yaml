@@ -1,0 +1,47 @@
+# Kurgu ses ayarları (konudan bağımsız). Kodla üretilen sesler + Faz 5.5: CC0 saha kaydı ambiyans ve eylem sesleri
+# (motor/varlik/oga, lisans.json). 'kayit_sesleri' kapalıysa (ya da dosya yoksa) eski kodla üretilmiş ses kullanılır.
+ruzgar_duzeyi: 0.20          # bütün video boyunca hafif rüzgâr
+davul_amaclari: [olay, gerilim]   # bu amaçlı cümlelerin çekimlerinin altında davul
+davul_duzeyi: 0.30
+konusmada_kisma: 0.6         # konuşma sırasında alt katmanın kısılma oranı
+kayit_sesleri:
+  acik: true
+  ambiyans: {dosya: varlik/oga/park_ambiyans/park_ambience_wind_150s.ogg, duzey: 0.32}   # açık alan rüzgârı (sentez rüzgârın yerine)
+  kus: {dosya: varlik/oga/kus_sesi/birdchirping071414.wav, duzey: 0.06, amaclar: [baglam, final], aralik_sn: 3.5}
+  # eylem sesleri: çekimdeki karakterlerin animasyon eylemine göre çekim boyunca aralıklarla (tohumlu, belirlenimci)
+  eylem_sesleri:
+    - {eylemler: [kilic_saldirisi, savas, carpisma, kilicla_savunma], desen: "varlik/oga/kilic_starninjas/sword_clash.*.ogg", duzey: 0.22, aralik_sn: 0.7}
+    - {eylemler: [kilic_saldirisi, savas], desen: "varlik/oga/kilic_starninjas/sword - StarNinjas/sword.*.ogg", duzey: 0.16, aralik_sn: 0.9}
+    - {eylemler: [kalkan_darbesi, darbe_alma, geri_savrulma], desen: "varlik/oga/rpg_ses/RPG Sound Pack/inventory/metal-small*.wav", duzey: 0.2, aralik_sn: 1.2}
+    - {eylemler: [yuruyus, toren_yuruyusu], desen: "varlik/oga/rpg_ses/RPG Sound Pack/inventory/chainmail*.wav", duzey: 0.05, aralik_sn: 0.55}
+# Faz-65/68: dikey (Shorts) altyazı kutusu alt güvenli bantta: kutunun alt kenarı ekran yüksekliğinin bu oranı kadar
+# yukarıda (Faz-68: alt %12–15 boşluk; YouTube Shorts alt arayüz butonlarının hemen üstü). Ekranın ortasını kapatmaz.
+altyazi_dikey_alt_pay: 0.135
+altyazi_kutu_opaklik: 0.60   # Faz-68: yarı saydam koyu kutu (0.55–0.65)
+altyazi_golge: 1             # Faz-68: ince gölge
+# Faz-72: sinematik varlık motoru (yalnız sinematik Shorts kurgusu). Yerel dosyalar + FFmpeg; API/abonelik yok.
+# Her parça ayrı kapatılabilir; VARLIK_MOTORU=0 ortam değişkeni hepsini kapatır (Faz-71 davranışı aynen).
+# Katalog: motor/studyo/sfx_kutuphanesi · overlays · luts (+ varlik_indeksi.json). Boşsa yerleşik sesler/renk kullanılır.
+varlik_motoru:
+  acik: true
+  ses:
+    acik: true
+    duzey_db: {hook_impact: -16, riser: -24, tension_drone: -30, battle_clash: -19, march_ambient: -30,
+               break_hit: -14, outro_ambient: -31, general_whoosh: -25}
+    fade_sn: 0.12              # her efektte yumuşak giriş/çıkış (ambiyanslarda 4×)
+    kirilma_duck_ms: 450       # 350–500: kırılma anında alt katman (müzik/ambiyans/SFX) kısılır, sonra geri gelir
+    kirilma_duck_kazanc: 0.06  # kısılma düzeyi (≈ -24 dB); anlatım hiç etkilenmez
+    final_alt_kazanc: 0.75     # sonuç sahnesinde alt katman sadeleşir
+    sfx_anlatim_payi_db: 12    # anlatımla çakışan katalog SFX'i anlatımın en az bu kadar altında tutulur
+  overlay:
+    acik: true
+    yogunluk: 1.0              # genel çarpan (0 = kapalı)
+    opaklik: {savas: 0.18, gerilim: 0.15, komutan: 0.06}
+    final_carpani: 0.5
+  lut:
+    acik: true
+    guc: {historical_bronze: 0.7, cold_tension: 0.6, neutral_cinematic: 0.5}
+    final_carpani: 0.5
+  kalite_korumasi:             # efektli kare özgünden bu kadar saparsa ya da ayrıntı kaybederse efekt geri alınır
+    en_cok_ortalama_fark: 22.0
+    en_az_ayrinti_orani: 0.80

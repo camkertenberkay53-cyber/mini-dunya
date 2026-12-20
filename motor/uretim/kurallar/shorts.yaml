@@ -1,0 +1,32 @@
+# Shorts anlatı yapısı (konudan bağımsız). Uzun video ayrı bir kural dosyası kullanacak.
+amac_sirasi: [kanca, baglam, olay, gerilim, donum, final]   # cümle amaçları bu sırayı bozamaz (aynı amaç ardışık olabilir)
+kanca:
+  en_cok_sure_sn: 2.8          # ÖLÇÜLEN seslendirme süresi (Faz-69c: 2.0 → 2.8; soru/çelişki kancası Edge-TTS ile 2.2–2.6 sn); istem hedefi 2.3 sn
+  merak_isaretleri:            # kanca bunlardan en az birini içermeli: sayı, soru, çelişki/sıradışılık
+    rakam: true
+    soru: true
+    kelimeler: [ama, bile, yalnızca, sadece, hiç, tek, kimse, neden, nasıl, gizli, kayıp]
+cumle:
+  en_cok: 10
+  en_cok_kelime: 14
+duraklama_sn:                  # seslendirme sonrasında bırakılan boşluk (çekim süresine eklenir)
+  baslangic: 0.15
+  kanca_sonrasi: 0.5
+  cumle_arasi: 0.35
+  final_oncesi: 0.6
+  kapanis: 1.8
+olu_bosluk:                     # Faz-75b: cümle arası gerçek sessizlik (kayıt uçları + ara) tavanı; kapanış hariç
+  en_cok_sn: 0.45
+  dramatik_en_cok_sn: 0.9        # ağır (kırılma/gerilim/alıntı) cümle sonrası kısa kasıtlı nefes
+  en_az_ara_sn: 0.05
+cekim:
+  en_cok_sure_sn: 5.0          # daha uzun cümle iki çekime bölünür (Shorts kurgu temposu)
+  en_az_sure_sn: 1.2
+# Faz-73: Shorts ritim koruması — taktik harita yalnız ilk harita cümlesinde ("Düğüm") ve en çok bu kadar ekranda;
+# fazlası ile sonraki harita cümleleri bir sonraki sinematik (2.5D/AI) sahneye aktarılır. Alıcı 2.5D sahne yoksa
+# (ör. yalnız 3D/harita planı) dokunulmaz. Son 2.5D çekimin kamerası doğrusal: hareket videonun son karesine dek sürer.
+harita:
+  en_cok_sure_sn: 5.5
+  tek_harita: true
+final_hareket_dogrusal: true
+final_tek_gorsel: true         # Faz-74: sonuç cümlesi uzun olsa da ikinci görsele bölünmez (tek görsel, kesintisiz hareket)

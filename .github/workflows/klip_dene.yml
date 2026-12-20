@@ -1,0 +1,51 @@
+# Faz-84 — fal anahtarı / klip modeli denemesi: kanal/kaynak_1.jpg'den tek bir ekonomik klip (512P, 6 sn, ~0,10 $)
+# üretir, 1080×1920'ye hazırlar ve sonucu 'anlatim-ornekleri' dalına yazar. Yükleme yok.
+name: Klip denemesi
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [faz84-sinematik-klip]
+    paths: [".github/workflows/klip_dene.yml"]
+
+permissions:
+  contents: write
+
+jobs:
+  dene:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.13"}
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg > /dev/null && pip install --quiet pyyaml numpy
+      - name: Klip
+        env:
+          FAL_KEY: ${{ secrets.FAL_KEY || secrets.FALL_SECRET_AI }}
+        run: |
+          python3 - <<'P'
+          import json, os, time
+          from pathlib import Path
+          from motor.anlatim import klip
+          from motor.orkestrasyon import maliyet
+          maliyet.baslat([])
+          assert os.environ.get("FAL_KEY"), "FAL_KEY / FALL_SECRET_AI secret'ı boş"
+          d = Path("/tmp/kd"); d.mkdir()
+          t0 = time.time()
+          y = klip.uret(Path("kanal/kaynak_1.jpg"), "the warrior slowly raises his sword, smoke drifting, flags waving",
+                        d / "ham.mp4", os.environ["FAL_KEY"], kalite="ekonomik")
+          y["uretim_sn"] = round(time.time() - t0, 1)
+          y["hazir_sn"] = klip.hazirla(d / "ham.mp4", d / "klip_deneme.mp4", 1080, 1920)
+          y["maliyet"] = maliyet.aktif().ozet()["toplam"]
+          print(json.dumps(y, ensure_ascii=False, indent=1))
+          (d / "klip_deneme.json").write_text(json.dumps(y, ensure_ascii=False, indent=1))
+          P
+      - name: Dala yaz
+        if: success()
+        run: |
+          mkdir -p /tmp/od/klip-deneme && cp /tmp/kd/klip_deneme.mp4 /tmp/kd/klip_deneme.json /tmp/od/klip-deneme/
+          cd /tmp/od && git init -q && git checkout -q -b anlatim-ornekleri
+          git -c user.name=github-actions -c user.email=actions@github.com add -A
+          git -c user.name=github-actions -c user.email=actions@github.com commit -q -m "klip denemesi"
+          git push -q --force "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" anlatim-ornekleri

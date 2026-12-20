@@ -1,0 +1,25 @@
+# Faz-89 — kanallar. Otonom yayın her koşuda açık kanalların sıradaki görevlerinden yayın saati en erken olanı üretir.
+# Kanal kapatmak: o kanalın takviminde 'otomatik.acik: false'.
+tr:
+  ad: Tarih Sahnesi
+  takvim: yayin_takvimi.yaml
+  havuz: konu_havuzu.yaml
+  durum: yayin/durum.json
+  performans: yayin/kanal_performans_ozeti.json      # Faz-123: tema başarısı → günün 2. Shorts'u
+  tarz: karma          # harita %60 + hareketli resim %20 + fal video %20; 18:00 Shorts slotu yalnız harita
+  dil: tr
+en:
+  ad: "İngilizce kanal — KAPALI (Faz-97: aynı YouTube kanalı artık yo formatında)"
+  takvim: kanallar/en/yayin_takvimi.yaml
+  havuz: kanallar/en/konu_havuzu.yaml
+  durum: yayin/durum_en.json
+  tarz: harita         # yalnız hareketli harita — maliyet: senaryo + seslendirme
+  dil: en
+yo:
+  ad: "Bilgi Topu TV (Türkçe uydu haritası + animasyon; YouTube: eski İngilizce kanal)"
+  takvim: kanallar/yo/yayin_takvimi.yaml
+  havuz: kanallar/yo/konu_havuzu.yaml
+  durum: yayin/durum_yo.json
+  performans: yayin/kanal_performans_ozeti_yo.json
+  tarz: dunya          # resim/klip yok — maliyet: senaryo + seslendirme
+  dil: tr

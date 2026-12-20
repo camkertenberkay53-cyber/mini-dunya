@@ -1,0 +1,42 @@
+name: Malazgirt stratejik harita önizleme
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - "deneyler/faz80/malazgirt_harita_onizleme.py"
+      - "motor/uretim/harita.py"
+      - "motor/uretim/konu_profili.py"
+      - "motor/uretim/kurallar/tarihi_kunye.yaml"
+      - ".github/workflows/malazgirt-map-preview.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  preview:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Harita bağımlılıkları
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg fonts-dejavu-core > /dev/null
+          python -m pip install --upgrade pip
+          pip install numpy pillow pyyaml jsonschema
+      - name: Malazgirt profilini doğrula ve MP4 üret
+        run: |
+          python -m py_compile motor/uretim/harita.py motor/uretim/konu_profili.py deneyler/faz80/malazgirt_harita_onizleme.py
+          python deneyler/faz80/malazgirt_harita_onizleme.py preview/malazgirt-stratejik-harita.mp4
+          ffprobe -v error -select_streams v:0 -show_entries stream=width,height,r_frame_rate -of json preview/malazgirt-stratejik-harita.mp4
+      - uses: actions/upload-artifact@v4
+        with:
+          name: malazgirt-strategy-map-preview
+          path: |
+            preview/malazgirt-stratejik-harita.mp4
+            preview/malazgirt-stratejik-harita.json
+          retention-days: 7
