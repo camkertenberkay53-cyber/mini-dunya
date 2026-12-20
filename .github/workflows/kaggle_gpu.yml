@@ -3,7 +3,7 @@ name: Kaggle GPU render
 on:
   push:
     branches: [kaggle-gpu-test]
-    paths: ["kaggle/**", ".github/workflows/kaggle_gpu.yml"]
+    paths: ["kaggle/AKTIF"]   # yalnız iş seçimi değişince çalışır (kod düzeltmeleri render başlatmaz)
   workflow_dispatch:
     inputs:
       is:
@@ -32,6 +32,7 @@ jobs:
           IS="${{ inputs.is }}"; MOD=""
           if [ -z "$IS" ]; then read IS MOD < kaggle/AKTIF; fi
           echo "iş: $IS mod: $MOD"
+          if [ "$IS" = "yok" ]; then echo "AKTIF=yok — iş yok"; echo "CEKIRDEK=" >> $GITHUB_ENV; exit 0; fi
           KUL=$(echo "$KAGGLE_USERNAME" | tr '[:upper:]' '[:lower:]' | tr -d ' ')
           if [ -z "$KUL" ]; then   # kullanıcı adı gizli bilgisi yoksa anahtardan öğren
             KUL=$(python -c "from kaggle.api.kaggle_api_extended import KaggleApi as K; a=K(); a.authenticate(); print(a.config_values['username'])" | tail -1)
@@ -53,6 +54,7 @@ jobs:
           if grep -qiE "error|denied|verif|not |invalid" /tmp/push.txt; then echo "::error::Kaggle gönderimi başarısız"; exit 1; fi
           echo "CEKIRDEK=$KUL/$SLUG" >> $GITHUB_ENV
       - name: Bitmesini bekle
+        if: env.CEKIRDEK != ''
         run: |
           for i in $(seq 1 620); do
             S=$(kaggle kernels status "$CEKIRDEK" 2>&1)
