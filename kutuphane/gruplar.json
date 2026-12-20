@@ -7,34 +7,34 @@
                 "kategoriler": ["Ground", "Rock", "Gravel", "Snow", "Grass", "Moss", "Sand", "Asphalt", "Rocks", "Bark", "Ice", "Leather"]},
   "acg_yapi": {"kaynak": "ambientcg", "coz": "2K-JPG",
                "kategoriler": ["Bricks", "PavingStones", "Planks", "Wood", "WoodFloor", "Metal", "Rust", "Concrete", "Plaster", "Roofing", "Tiles", "Fabric", "Marble", "Painted", "Facade", "CorrugatedSteel", "PaintedMetal", "DiamondPlate"]},
-  "sf_antik_orta": {"kaynak": "sketchfab", "adet": 8, "sorgular": [
+  "sf_antik_orta": {"kaynak": "sketchfab", "adet": 12, "sorgular": [
     "roman legionary", "roman soldier", "greek hoplite", "byzantine soldier", "cataphract", "medieval knight", "medieval soldier",
     "crusader", "janissary", "ottoman soldier", "sipahi", "mamluk", "mongol warrior", "horse archer", "viking warrior",
     "samurai", "persian soldier", "medieval archer", "war horse", "horse realistic", "armored horse", "medieval peasant", "seljuk"]},
-  "sf_kusatma": {"kaynak": "sketchfab", "adet": 8, "sorgular": [
+  "sf_kusatma": {"kaynak": "sketchfab", "adet": 12, "sorgular": [
     "catapult", "trebuchet", "ballista", "siege tower", "battering ram", "medieval castle", "castle wall", "fortress",
     "city gate medieval", "watchtower medieval", "medieval tent", "palisade", "bronze cannon", "medieval cannon", "ottoman cannon",
     "theodosian walls", "constantinople", "ottoman mosque", "medieval village", "medieval house", "stone ruins", "siege ladder"]},
-  "sf_deniz_eski": {"kaynak": "sketchfab", "adet": 8, "sorgular": [
+  "sf_deniz_eski": {"kaynak": "sketchfab", "adet": 12, "sorgular": [
     "galley", "ottoman galley", "venetian galley", "carrack", "galleon", "caravel", "ship of the line", "sailing frigate",
     "viking longship", "trireme", "naval cannon", "pirate ship", "rowing boat", "shipwreck", "harbor dock"]},
-  "sf_silah_donanim": {"kaynak": "sketchfab", "adet": 6, "sorgular": [
+  "sf_silah_donanim": {"kaynak": "sketchfab", "adet": 8, "sorgular": [
     "medieval sword", "spear", "medieval shield", "bow and arrow", "crossbow", "musket", "medieval banner flag", "medieval helmet",
     "chainmail armor", "lamellar armor", "scimitar", "war drum", "rifle ww2", "machine gun mg42", "ammo crate", "barrel wooden", "wooden cart"]},
-  "sf_erken_modern": {"kaynak": "sketchfab", "adet": 8, "sorgular": [
+  "sf_erken_modern": {"kaynak": "sketchfab", "adet": 12, "sorgular": [
     "napoleonic soldier", "musketeer", "field cannon 18th century", "hussar", "redcoat soldier", "ww1 soldier", "ww1 trench",
     "mark iv tank", "ww1 biplane", "fokker dr1", "ww1 artillery", "gallipoli"]},
-  "sf_ww2_kara": {"kaynak": "sketchfab", "adet": 8, "sorgular": [
+  "sf_ww2_kara": {"kaynak": "sketchfab", "adet": 12, "sorgular": [
     "t-34", "panzer iv", "tiger tank", "sherman tank", "kv-1 tank", "is-2 tank", "stug iii", "panther tank", "sdkfz 251",
     "willys jeep", "opel blitz", "zis-5 truck", "ww2 german soldier", "ww2 soviet soldier", "ww2 american soldier",
     "flak 88", "ww2 howitzer", "katyusha", "sandbags", "barbed wire", "czech hedgehog", "ruined building", "destroyed house", "rubble"]},
-  "sf_ww2_hava": {"kaynak": "sketchfab", "adet": 8, "sorgular": [
+  "sf_ww2_hava": {"kaynak": "sketchfab", "adet": 12, "sorgular": [
     "spitfire", "bf 109", "p-51 mustang", "a6m zero", "b-17", "ju 87 stuka", "il-2 sturmovik", "yak-3", "lancaster bomber",
     "b-29", "p-47 thunderbolt", "fw 190", "b-25 mitchell", "he 111", "p-38 lightning", "f4u corsair"]},
-  "sf_ww2_deniz": {"kaynak": "sketchfab", "adet": 8, "sorgular": [
+  "sf_ww2_deniz": {"kaynak": "sketchfab", "adet": 12, "sorgular": [
     "battleship", "yamato battleship", "bismarck battleship", "aircraft carrier ww2", "destroyer ww2", "u-boat", "ww2 submarine",
     "uss arizona", "pt boat", "higgins boat", "heavy cruiser ww2", "liberty ship"]},
-  "sf_cevre": {"kaynak": "sketchfab", "adet": 6, "sorgular": [
+  "sf_cevre": {"kaynak": "sketchfab", "adet": 8, "sorgular": [
     "pine tree realistic", "oak tree realistic", "olive tree", "palm tree", "cypress tree", "bush realistic", "cliff rock scan",
     "desert rock", "wooden fence", "stone bridge", "windmill old", "well medieval", "campfire", "haystack"]}
 }
