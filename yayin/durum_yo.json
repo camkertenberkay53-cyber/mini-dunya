@@ -3486,6 +3486,135 @@
   "video": "s-2026-12-21-dunyanin-en-uzak-adasi-tristan-da-cunha.mp4",
   "video_id": "CvuK_RUSdJE"
  },
+ "s-2026-12-21-gundem": {
+  "cesitlilik": {
+   "aci": "ekonomi",
+   "kanca": "efsane",
+   "kapanis": "haklı"
+  },
+  "durum": "yuklendi",
+  "gercek_konu": "Pasifik Ateş Çemberi: Depremlerin %90'ı Neden Burada Oluyor?",
+  "gizlilik": "private",
+  "gorsel_birlesim": {
+   "cerceve": "tam",
+   "dekor_tohum": 750806,
+   "doku": "gren",
+   "gecis": "kayma",
+   "gecis_sn": 0.39,
+   "kamera": "sabit",
+   "palet": "altin",
+   "yazi": "modern",
+   "yon": 0
+  },
+  "gorsel_imza": [
+   "dunya:damga",
+   "nokta",
+   "gorunmez",
+   "fizik",
+   "olcek",
+   "dunya:toplar",
+   "dunya:toplar"
+  ],
+  "gorsel_kimlik": {
+   "animasyon": [
+    "bilgi_karti",
+    "buyuk_yazi",
+    "damga",
+    "dunya",
+    "fizik",
+    "gorunmez",
+    "nokta",
+    "olcek",
+    "toplar",
+    "ulkeler"
+   ],
+   "kamera": [
+    "yaklas",
+    "yok",
+    "yok",
+    "yok",
+    "yok",
+    "sabit",
+    "sabit"
+   ],
+   "sahne": [
+    "dunya:damga",
+    "nokta",
+    "gorunmez",
+    "fizik",
+    "olcek",
+    "dunya:toplar",
+    "dunya:toplar"
+   ],
+   "varlik": [
+    "ikon:deprem",
+    "ikon:sicak"
+   ],
+   "zemin": [
+    "gorunum:altin",
+    "aile:dunya",
+    "aile:fizik",
+    "aile:gorunmez",
+    "aile:nokta",
+    "aile:olcek",
+    "palet:altin",
+    "yazi:modern",
+    "gecis:kayma",
+    "kameradili:sabit",
+    "doku:gren",
+    "cerceve:tam"
+   ]
+  },
+  "guncelleme": "2026-12-20T05:32:53+00:00",
+  "gundem": {
+   "gundem": "زلزال",
+   "konu": "Pasifik Ateş Çemberi: Depremlerin %90'ı Neden Burada Oluyor?",
+   "neden": "Japonya'daki 7.1 büyüklüğündeki deprem trendinden yola çıkarak, can kaybı ve siyasete girmeden Pasifik Ateş Çemberi'nin jeolojik yapısı uydu haritasında etkileyici şekilde anlatılabilir."
+  },
+  "kanca": "Depremlerin tüm dünyaya rastgele dağıldığı söylenir ama gerçek tamamen farklıdır.",
+  "kare_izi": [
+   "7192b080f0539b4c|4e2a474256a4e454353b242f|63a5ab553c3527141e35220c392f3029",
+   "78f272c212d2f22c|4f3d42435daad64230392b34|5bb2c255475432172225180e181b2329",
+   "70b675c88470f059|54384d5760abb04434313033|5baebc5b3b4b381b22271c0b1823321f",
+   "799371c20c30d3b3|4c384f655b78c242284c2e46|36a6a2653d5f41202824180a20323027",
+   "703170899420d9b5|623d4c585e7bb5463e432c33|329eb762415f4f162419140a2b343715",
+   "714350e1b50c30c1|4f36425a3e92b2494739404a|31b8a946548f4c1e1f120d0e2530230c",
+   "d6dc59d8c04054c0|ff1828311f45e92315261a4e|855e758446710d053f6904042e620707",
+   "d4e869e860706b00|491d1a1f518eff553f3d1939|37a0a34002b4fe0302303f0204040404",
+   "d4f8a5a49070a925|5236284c368aff3c42411332|34a4ad3d3c95b9032b35340204040404",
+   "38baf2acbc808080|814b78673f58a33232342951|355bdd8e0fb396700e030b070a010101",
+   "f0e492b080c80000|46424f533e8bd03044453941|2adfa4256890933f1f1f120601010101",
+   "f0e4d2a080900000|4c305b503c83df25504b3d35|28d29f24608b8d3e3231150601010101",
+   "f0cc92a080900000|4e2f60463b81e228524c3a37|28cd9f25638b8c3f382b190601010101",
+   "c9eaab4d7bdc0000|861209112a97ff270d150a26|18c79f136b58577a2035393b02020202",
+   "c8eaab2b7bdc0000|861508122f83ff2810140b28|19c3a0146b5457802035393b02020202",
+   "c9eaab717bdc0000|8b130c1c248bff1b0e131324|18c19f146a5456872034383b02020202",
+   "6de8aa5480805300|43212a1d4c8dff452b2a0e1c|24ffff2204040404ca60090807060607",
+   "6de862918890abab|ff131d1c284dff31250b2097|12999211414a280296de6b0403030303",
+   "6decb6b68e960714|ff130f151c38b521161012de|0a55550f24449f8154797e5802020202",
+   "6decb6b68c965200|ff110f171738b91b161113de|0a5457192443a17c53777b5701010101",
+   "79d383c9c8f941e0|532d3a424a90e845443c3043|1246491c919f662e2e59502b1c2f1b0e",
+   "699393d8c0f960e0|633e39454188ca504343343a|1445491ca3975c26345d4e2a1b30190d",
+   "69b393dcc87972c4|562e3b454795ce533e42353f|154a4c1f99876825375a53261c2e1b0e",
+   "78d393dcc87870c5|613143404392c8493f47383c|184a4e1fa781602136565a271c2a1c0d",
+   "f1d1c87838d37124|7260433e3b6c964d3c34406a|257f772c1f74823c0a2c881b08313614",
+   "f1cfe8f938907174|955435483e7397443a35345f|2c786330207d924005188a1f0630351e",
+   "b3cbf9d83911b234|8f583f414262763e4245436b|4a896d3013326e340f1ba71f162e4621"
+  ],
+  "kimlik": "s-2026-12-21-gundem",
+  "maliyet": {
+   "tl": 3.9,
+   "usd": 0.0779
+  },
+  "ozgunluk_puani": 79,
+  "publishAt": "2026-12-21T09:30:00Z",
+  "sure_sn": 41.04,
+  "tarz": "dunya",
+  "tema": null,
+  "url": "https://youtu.be/oaV6cULEfvs",
+  "video": "s-2026-12-21-gundem.mp4",
+  "video_id": "oaV6cULEfvs"
+ },
  "u-2026-12-08-araba-nasil-icat-edildi-ve-dunyaya-nasil-yayildi": {
   "cesitlilik": {
    "aci": "ekonomi",
