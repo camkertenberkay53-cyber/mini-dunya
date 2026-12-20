@@ -42,13 +42,15 @@ jobs:
                      "dataset_sources": [], "competition_sources": [], "kernel_sources": []},
                     open("/tmp/cekirdek/kernel-metadata.json", "w"))
           PY
-          kaggle kernels push -p /tmp/cekirdek
+          kaggle kernels push -p /tmp/cekirdek 2>&1 | tee /tmp/push.txt
+          if grep -qiE "error|denied|verif|not |invalid" /tmp/push.txt; then echo "::error::Kaggle gönderimi başarısız"; exit 1; fi
           echo "CEKIRDEK=$KUL/$SLUG" >> $GITHUB_ENV
       - name: Bitmesini bekle
         run: |
           for i in $(seq 1 160); do
-            S=$(kaggle kernels status "$CEKIRDEK" 2>&1 | tail -1)
+            S=$(kaggle kernels status "$CEKIRDEK" 2>&1)
             echo "$(date +%H:%M:%S) $S"
+            echo "$S" | grep -qi "has status" || { echo "::error::çekirdek bulunamadı/durum okunamadı"; exit 1; }
             case "$S" in
               *COMPLETE*|*complete*) exit 0 ;;
               *ERROR*|*error*|*CANCEL*|*cancel*) exit 0 ;;
