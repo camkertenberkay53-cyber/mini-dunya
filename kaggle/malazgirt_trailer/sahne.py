@@ -1,0 +1,323 @@
+"""Malazgirt 1071 — 5 sn sinematik kalite testi (Blender 4.2, Cycles).
+Gerçek arazi: AWS Terrain Tiles (terrarium, açık veri). Ordular: örneklenmiş asker/atlı vekilleri (temsili diziliş).
+Atmosfer: Nishita gökyüzü + mist geçişiyle hava perspektifi (hacim yok → hızlı). Çıktı: kareler + sonuc.json.
+Argümanlar: -- CIKTI [kare_say] [olcek_yuzde] [ornek]"""
+import bpy, bmesh, io, json, math, os, random, sys, time, urllib.request
+
+A = sys.argv[sys.argv.index("--") + 1:]
+CIKTI = A[0]; CEKIM = A[1]; KARE = int(A[2]); OLCEK = int(A[3]); ORNEK = int(A[4])
+TEK = [int(x) for x in A[5].split(",")] if len(A) > 5 and A[5] else None   # yalnız bu kareler (önizleme)
+os.makedirs(CIKTI, exist_ok=True)
+sonuc = {"blender": bpy.app.version_string, "cekim": CEKIM, "kare": KARE, "olcek": OLCEK, "ornek": ORNEK}
+T0 = time.time()
+bpy.ops.wm.read_factory_settings(use_empty=True)
+sc = bpy.context.scene
+
+# ---------------------------------------------------------------- 1. ARAZİ (gerçek yükseklik)
+LAT0, LON0 = 39.10, 42.53          # Malazgirt ovası (temsili savaş alanı merkezi)
+Z = 11                              # ~15 km'lik karolar
+def karo(lon, lat, z):
+    n = 2 ** z
+    x = (lon + 180) / 360 * n
+    y = (1 - math.log(math.tan(math.radians(lat)) + 1 / math.cos(math.radians(lat))) / math.pi) / 2 * n
+    return x, y
+def karo_lonlat(x, y, z):
+    n = 2 ** z
+    lon = x / n * 360 - 180
+    lat = math.degrees(math.atan(math.sinh(math.pi * (1 - 2 * y / n))))
+    return lon, lat
+
+N = 4                                # 4×4 karo ≈ 55 km
+cx, cy = karo(LON0, LAT0, Z)
+x0, y0 = int(cx) - N // 2, int(cy) - N // 2
+yukseklik = None
+try:
+    from PIL import Image
+    import numpy as np
+    buyuk = np.zeros((256 * N, 256 * N), np.float32)
+    for i in range(N):
+        for j in range(N):
+            url = f"https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{Z}/{x0 + i}/{y0 + j}.png"
+            im = np.asarray(Image.open(io.BytesIO(urllib.request.urlopen(url, timeout=30).read())).convert("RGB"), np.float32)
+            buyuk[j * 256:(j + 1) * 256, i * 256:(i + 1) * 256] = im[..., 0] * 256 + im[..., 1] + im[..., 2] / 256 - 32768
+    yukseklik = buyuk
+    sonuc["arazi"] = "gercek (AWS terrarium z11)"
+except Exception as e:  # noqa: BLE001 — çevrimdışı deneme: sentetik ova + dağlar
+    import numpy as np
+    sonuc["arazi"] = f"sentetik ({str(e)[:80]})"
+    g = np.linspace(-1, 1, 256 * N)
+    X, Y = np.meshgrid(g, g)
+    yukseklik = (1500 + 120 * np.sin(X * 7) * np.cos(Y * 5) + 900 * np.exp(-((X - 0.55) ** 2 + (Y + 0.6) ** 2) / 0.04)
+                 + 500 * np.clip(np.abs(Y) - 0.6, 0, 1) * 4).astype(np.float32)
+
+lon_a, lat_u = karo_lonlat(x0, y0, Z); lon_b, lat_a = karo_lonlat(x0 + N, y0 + N, Z)
+km_x = (lon_b - lon_a) * 111.32 * math.cos(math.radians(LAT0)); km_y = (lat_u - lat_a) * 110.57
+def yerel(lon, lat):   # metre, merkez = savaş alanı
+    return ((lon - LON0) * 111320 * math.cos(math.radians(LAT0)), (lat - LAT0) * 110570)
+ORTA_Z = float(yukseklik[yukseklik.shape[0] // 2, yukseklik.shape[1] // 2])
+R = 512 if OLCEK < 100 else 768                       # ağ çözünürlüğü
+import numpy as np
+iy = np.linspace(0, yukseklik.shape[0] - 1, R).astype(int)
+h = yukseklik[np.ix_(iy, iy)] - ORTA_Z
+me = bpy.data.meshes.new("arazi"); bm = bmesh.new()
+ox, oy = yerel(lon_a, lat_u)
+dx, dy = km_x * 1000 / (R - 1), km_y * 1000 / (R - 1)
+vs = [[bm.verts.new((ox + c * dx, oy - r * dy, float(h[r, c]))) for c in range(R)] for r in range(R)]
+for r in range(R - 1):
+    for c in range(R - 1):
+        bm.faces.new((vs[r][c], vs[r + 1][c], vs[r + 1][c + 1], vs[r][c + 1]))
+bm.to_mesh(me); bm.free()
+for p in me.polygons: p.use_smooth = True
+arazi = bpy.data.objects.new("arazi", me); sc.collection.objects.link(arazi)
+
+def zemin_z(x, y):
+    c = (x - ox) / dx; r = (oy - y) / dy
+    c = min(max(c, 0), R - 1.001); r = min(max(r, 0), R - 1.001)
+    c0, r0 = int(c), int(r); fc, fr = c - c0, r - r0
+    return float(h[r0, c0] * (1 - fc) * (1 - fr) + h[r0, c0 + 1] * fc * (1 - fr) + h[r0 + 1, c0] * (1 - fc) * fr
+                 + h[r0 + 1, c0 + 1] * fc * fr)
+
+# bozkır malzemesi: Ağustos sonu kuru ot — eğime göre kaya, gürültüyle renk ve doku çeşitliliği
+mat = bpy.data.materials.new("bozkir"); mat.use_nodes = True; nt = mat.node_tree; N_ = nt.nodes; L = nt.links
+bsdf = N_["Principled BSDF"]; bsdf.inputs["Roughness"].default_value = 0.92
+tc = N_.new("ShaderNodeTexCoord")
+def gurultu(olcek, detay=6):
+    n = N_.new("ShaderNodeTexNoise"); n.inputs["Scale"].default_value = olcek; n.inputs["Detail"].default_value = detay
+    L.new(tc.outputs["Object"], n.inputs["Vector"]); return n
+g1, g2, g3 = gurultu(0.0009), gurultu(0.012), gurultu(0.15, 10)
+ot = N_.new("ShaderNodeValToRGB")
+ot.color_ramp.elements[0].color = (0.13, 0.11, 0.05, 1); ot.color_ramp.elements[1].color = (0.38, 0.31, 0.16, 1)
+ot.color_ramp.elements.new(0.55).color = (0.24, 0.22, 0.10, 1)
+L.new(g1.outputs["Fac"], ot.inputs["Fac"])
+karis = N_.new("ShaderNodeMix"); karis.data_type = "RGBA"; karis.blend_type = "MULTIPLY"
+karis.inputs[0].default_value = 0.55
+L.new(ot.outputs["Color"], karis.inputs[6]); L.new(g2.outputs["Fac"], karis.inputs[7])
+geo = N_.new("ShaderNodeNewGeometry"); sep = N_.new("ShaderNodeSeparateXYZ"); L.new(geo.outputs["Normal"], sep.inputs[0])
+egim = N_.new("ShaderNodeMapRange"); egim.inputs[1].default_value = 0.93; egim.inputs[2].default_value = 0.80
+L.new(sep.outputs["Z"], egim.inputs[0])
+kaya = N_.new("ShaderNodeMix"); kaya.data_type = "RGBA"
+kaya.inputs[7].default_value = (0.36, 0.33, 0.30, 1)
+L.new(egim.outputs[0], kaya.inputs[0]); L.new(karis.outputs[2], kaya.inputs[6])
+L.new(kaya.outputs[2], bsdf.inputs["Base Color"])
+bump = N_.new("ShaderNodeBump"); bump.inputs["Strength"].default_value = 0.35
+L.new(g3.outputs["Fac"], bump.inputs["Height"]); L.new(bump.outputs["Normal"], bsdf.inputs["Normal"])
+me.materials.append(mat)
+
+# ---------------------------------------------------------------- 2. GÖKYÜZÜ + GÜNEŞ (26 Ağustos, ikindi)
+w = bpy.data.worlds.new("dunya"); sc.world = w; w.use_nodes = True
+sky = w.node_tree.nodes.new("ShaderNodeTexSky"); sky.sky_type = "NISHITA"
+sky.sun_elevation = math.radians(17); sky.sun_rotation = math.radians(285); sky.altitude = 1500
+sky.air_density = 1.0; sky.dust_density = 1.0
+w.node_tree.links.new(sky.outputs["Color"], w.node_tree.nodes["Background"].inputs["Color"])
+w.node_tree.nodes["Background"].inputs["Strength"].default_value = 0.22
+bpy.ops.object.light_add(type="SUN"); gunes = bpy.context.active_object
+gunes.rotation_euler = (math.radians(90 - 17), 0, math.radians(285 - 180 + 90))
+gunes.data.energy = 3.0; gunes.data.angle = math.radians(1.2); gunes.data.color = (1.0, 0.93, 0.82)
+
+# ---------------------------------------------------------------- 3. ORDULAR (temsili diziliş)
+def malzeme(ad, renk, puruz=0.7, metal=0.0, cesit=0.35):
+    m = bpy.data.materials.new(ad); m.use_nodes = True; t = m.node_tree; b = t.nodes["Principled BSDF"]
+    b.inputs["Roughness"].default_value = puruz; b.inputs["Metallic"].default_value = metal
+    oi = t.nodes.new("ShaderNodeObjectInfo"); hsv = t.nodes.new("ShaderNodeHueSaturation")
+    hsv.inputs["Color"].default_value = (*renk, 1)
+    mr = t.nodes.new("ShaderNodeMapRange"); mr.inputs[3].default_value = 1 - cesit; mr.inputs[4].default_value = 1 + cesit
+    t.links.new(oi.outputs["Random"], mr.inputs[0]); t.links.new(mr.outputs[0], hsv.inputs["Value"])
+    mh = t.nodes.new("ShaderNodeMapRange"); mh.inputs[3].default_value = 0.47; mh.inputs[4].default_value = 0.53
+    t.links.new(oi.outputs["Random"], mh.inputs[0]); t.links.new(mh.outputs[0], hsv.inputs["Hue"])
+    t.links.new(hsv.outputs["Color"], b.inputs["Base Color"]); return m
+
+def piyade(ad, govde, kalkan):
+    bm = bmesh.new()
+    def kutu(cx, cy, cz, sx, sy, sz, mi):
+        r = bmesh.ops.create_cube(bm, size=1)
+        for v in r["verts"]:
+            v.co.x = v.co.x * sx + cx; v.co.y = v.co.y * sy + cy; v.co.z = v.co.z * sz + cz
+        for f in {f for v in r["verts"] for f in v.link_faces}: f.material_index = mi
+    kutu(0, 0, 0.55, 0.42, 0.30, 1.1, 0)       # bacak+gövde
+    kutu(0, 0, 1.30, 0.50, 0.34, 0.55, 0)      # omuz
+    kutu(0, 0, 1.72, 0.24, 0.24, 0.28, 2)      # baş/miğfer
+    kutu(0.08, -0.25, 1.0, 0.55, 0.06, 0.75, 1)  # kalkan
+    kutu(-0.30, 0, 1.9, 0.04, 0.04, 3.4, 2)    # mızrak
+    me = bpy.data.meshes.new(ad); bm.to_mesh(me); bm.free()
+    for m in (govde, kalkan, malzeme(ad + "_metal", (0.45, 0.45, 0.47), 0.35, 0.8)): me.materials.append(m)
+    o = bpy.data.objects.new(ad, me); sc.collection.objects.link(o); return o
+
+def atli(ad, govde, at_renk):
+    bm = bmesh.new()
+    def kutu(cx, cy, cz, sx, sy, sz, mi):
+        r = bmesh.ops.create_cube(bm, size=1)
+        for v in r["verts"]:
+            v.co.x = v.co.x * sx + cx; v.co.y = v.co.y * sy + cy; v.co.z = v.co.z * sz + cz
+        for f in {f for v in r["verts"] for f in v.link_faces}: f.material_index = mi
+    kutu(0, 0, 1.25, 0.55, 1.9, 0.75, 1)       # at gövdesi
+    kutu(0, 1.05, 1.75, 0.30, 0.70, 0.45, 1)   # boyun/baş
+    for lx in (-0.18, 0.18):
+        for ly in (-0.7, 0.7): kutu(lx, ly, 0.45, 0.14, 0.14, 0.9, 1)
+    kutu(0, -0.1, 2.05, 0.40, 0.34, 0.85, 0)   # süvari
+    kutu(0, -0.1, 2.65, 0.22, 0.22, 0.28, 0)
+    me = bpy.data.meshes.new(ad); bm.to_mesh(me); bm.free()
+    me.materials.append(govde); me.materials.append(at_renk)
+    o = bpy.data.objects.new(ad, me); sc.collection.objects.link(o); return o
+
+biz_k = malzeme("bizans_kirmizi", (0.42, 0.06, 0.05)); biz_kal = malzeme("bizans_kalkan", (0.55, 0.42, 0.15), 0.5, 0.3)
+sel_g = malzeme("selcuklu_mavi", (0.10, 0.14, 0.24)); sel_kal = malzeme("selcuklu_kalkan", (0.35, 0.30, 0.22))
+at_r = malzeme("at", (0.22, 0.14, 0.08), 0.8)
+SABLON = {"biz_piyade": piyade("biz_piyade", biz_k, biz_kal), "sel_atli": atli("sel_atli", sel_g, at_r),
+          "biz_atli": atli("biz_atli", biz_k, at_r)}
+for o in SABLON.values():
+    o.location = (0, 0, -5000)   # şablonlar görünmez yerde (örnekleme kopyaları kullanılır)
+
+def birlik(sablon, cx, cy, sira, kolon, ara=1.5, aci=0.0, hareket=(0, 0), sancak=None):
+    """Blok: vertex örnekleme. Her asker araziye oturur; hafif rastgele sapma (mekanik ızgara görünmesin)."""
+    me = bpy.data.meshes.new("blok"); bm = bmesh.new(); rnd = random.Random(int(cx * 13 + cy * 7))
+    ca, sa = math.cos(aci), math.sin(aci)
+    for i in range(sira):
+        for j in range(kolon):
+            x = (j - kolon / 2) * ara + rnd.gauss(0, ara * 0.18); y = (i - sira / 2) * ara + rnd.gauss(0, ara * 0.18)
+            if rnd.random() < 0.04: continue      # seyrek boşluklar
+            gx, gy = cx + x * ca - y * sa, cy + x * sa + y * ca
+            bm.verts.new((x * ca - y * sa, x * sa + y * ca, zemin_z(gx, gy) - zemin_z(cx, cy)))
+    bm.to_mesh(me); bm.free()
+    o = bpy.data.objects.new("blok", me); sc.collection.objects.link(o)
+    o.location = (cx, cy, zemin_z(cx, cy)); o.instance_type = "VERTS"; o.rotation_euler.z = 0
+    k = sablon.copy(); sc.collection.objects.link(k); k.parent = o; k.location = (0, 0, 0)
+    k.rotation_euler.z = aci + math.pi
+    if hareket != (0, 0):
+        o.keyframe_insert("location", frame=1)
+        o.location = (cx + hareket[0], cy + hareket[1], zemin_z(cx + hareket[0], cy + hareket[1]))
+        o.keyframe_insert("location", frame=KARE)
+        for fc in o.animation_data.action.fcurves:
+            for kp in fc.keyframe_points: kp.interpolation = "LINEAR"
+    if sancak is not None:   # sancaklar örneklenmesin diye ayrı taşıyıcıya bağlı (bloğun hareketini kopyalar)
+        tas = bpy.data.objects.new("sancak_tasiyici", None); sc.collection.objects.link(tas)
+        tas.location = (cx, cy, zemin_z(cx, cy))
+        for sx in (-kolon * ara * 0.3, kolon * ara * 0.3):
+            px, py = sx * ca, sx * sa
+            bpy.ops.mesh.primitive_cylinder_add(radius=0.08, depth=7, location=(px, py, 3.5))
+            d = bpy.context.active_object; d.data.materials.append(direk_m); d.parent = tas
+            bpy.ops.mesh.primitive_plane_add(size=1, location=(px + 1.2 * ca, py + 1.2 * sa, 6.2))
+            bf = bpy.context.active_object; bf.scale = (1.2, 1, 0.8); bf.rotation_euler = (math.pi / 2, 0, aci)
+            bf.data.materials.append(sancak); bf.parent = tas
+        if hareket != (0, 0):
+            tas.keyframe_insert("location", frame=1)
+            tas.location = (cx + hareket[0], cy + hareket[1], zemin_z(cx + hareket[0], cy + hareket[1]))
+            tas.keyframe_insert("location", frame=KARE)
+            for fc in tas.animation_data.action.fcurves:
+                for kp in fc.keyframe_points: kp.interpolation = "LINEAR"
+    return len(me.vertices)
+
+direk_m = malzeme("direk", (0.25, 0.17, 0.09), 0.8, cesit=0.05)
+sancak_biz = malzeme("sancak_biz", (0.55, 0.05, 0.05), 0.85, cesit=0.1)
+sancak_sel = malzeme("sancak_sel", (0.08, 0.10, 0.12), 0.85, cesit=0.1)
+for m_ in (sancak_biz, sancak_sel):
+    m_.node_tree.nodes["Principled BSDF"].inputs["Subsurface Weight"].default_value = 0.0
+
+adet = 0
+# Bizans: merkezde derin piyade hattı (kuzey), kanatlarda atlı
+for k in range(-5, 6):
+    adet += birlik(SABLON["biz_piyade"], k * 95, 420, 16, 52, hareket=(0, -25), sancak=sancak_biz)
+for s in (-1, 1):
+    adet += birlik(SABLON["biz_atli"], s * 720, 380, 8, 40, ara=3.2, hareket=(0, -30))
+# Selçuklu: hilal düzeni — kanatlar ileri kıvrılır, atlılar hareket hâlinde
+for k in range(-6, 7):
+    aci = -k * 0.11
+    yy = -380 + abs(k) ** 1.6 * 22
+    adet += birlik(SABLON["sel_atli"], k * 130, yy, 10, 30, ara=3.0, aci=aci, hareket=(k * 6, 40 + abs(k) * 6), sancak=sancak_sel)
+sonuc["asker"] = adet
+
+# toz: hareket eden Selçuklu atlılarının arkasında hacimsel toz (gürültülü yoğunluk, düşük adım sayısı)
+tm = bpy.data.materials.new("toz"); tm.use_nodes = True; tn = tm.node_tree
+tn.nodes.remove(tn.nodes["Principled BSDF"])
+tv = tn.nodes.new("ShaderNodeVolumePrincipled"); tv.inputs["Color"].default_value = (0.62, 0.52, 0.38, 1)
+tnz = tn.nodes.new("ShaderNodeTexNoise"); tnz.inputs["Scale"].default_value = 3.5; tnz.inputs["Detail"].default_value = 4
+tg = tn.nodes.new("ShaderNodeTexGradient"); tg.gradient_type = "SPHERICAL"
+tco = tn.nodes.new("ShaderNodeTexCoord"); tn.links.new(tco.outputs["Object"], tg.inputs["Vector"])
+tm2 = tn.nodes.new("ShaderNodeMath"); tm2.operation = "MULTIPLY"
+tn.links.new(tnz.outputs["Fac"], tm2.inputs[0]); tn.links.new(tg.outputs["Fac"], tm2.inputs[1])
+tm3 = tn.nodes.new("ShaderNodeMath"); tm3.operation = "MULTIPLY"; tm3.inputs[1].default_value = 0.06
+tn.links.new(tm2.outputs[0], tm3.inputs[0]); tn.links.new(tm3.outputs[0], tv.inputs["Density"])
+tn.links.new(tv.outputs[0], tn.nodes["Material Output"].inputs["Volume"])
+for k in range(-6, 7):
+    yy = -380 + abs(k) ** 1.6 * 22 - 35
+    bpy.ops.mesh.primitive_ico_sphere_add(subdivisions=2, radius=1, location=(k * 130, yy, zemin_z(k * 130, yy) + 8))
+    tz = bpy.context.active_object; tz.scale = (85, 40, 22); tz.data.materials.append(tm)
+    tz.keyframe_insert("location", frame=1)
+    tz.location = (k * 130 + k * 6, yy + 40 + abs(k) * 6, tz.location.z); tz.keyframe_insert("location", frame=KARE)
+sc.cycles.volume_step_rate = 4.0; sc.cycles.volume_max_steps = 64
+
+# ---------------------------------------------------------------- 4. KAMERA (çekime göre)
+bpy.ops.object.camera_add(); kam = bpy.context.active_object; sc.camera = kam
+kam.data.clip_end = 150000; kam.data.sensor_width = 36
+hedef = bpy.data.objects.new("hedef", None); sc.collection.objects.link(hedef)
+iz = kam.constraints.new("TRACK_TO"); iz.target = hedef; iz.track_axis = "TRACK_NEGATIVE_Z"; iz.up_axis = "UP_Y"
+def zz(x, y, ust): return zemin_z(x, y) + ust
+if CEKIM == "A":     # geniş hava çekimi: güneyden ovaya alçalarak ilerleyiş
+    kam.data.lens = 35
+    yollar = [((-650, -2500, None, 420), (0, 60, None, -40)), ((-250, -1450, None, 160), (0, 40, None, -30))]
+elif CEKIM == "B":   # tele objektif: tozun içinden geçen süvari kanadı (sıkıştırılmış perspektif)
+    kam.data.lens = 85
+    yollar = [((-700, -470, None, 6), (-390, -255, None, 1)), ((-620, -420, None, 6), (-130, -300, None, 1))]
+else:                # C: Bizans saflarının üstünden (diorama açısı) → yukarı kalkıp karşıdaki tozu gösterir
+    kam.data.lens = 35
+    yollar = [((70, 590, None, 55), (0, 425, None, 0)), ((40, 545, None, 42), (0, -120, None, -10))]
+for f, ((kx, ky, _, ku), (hx, hy, _, hu)) in zip((1, KARE), yollar):
+    kam.location = (kx, ky, zz(kx, ky, ku)); kam.keyframe_insert("location", frame=f)
+    hedef.location = (hx, hy, zz(hx, hy, hu)); hedef.keyframe_insert("location", frame=f)
+for o in (kam, hedef):
+    for fc in o.animation_data.action.fcurves:
+        for kp in fc.keyframe_points: kp.interpolation = "BEZIER"; kp.easing = "EASE_IN_OUT"
+
+# ---------------------------------------------------------------- 5. RENDER + HAVA PERSPEKTİFİ (mist)
+sc.frame_start, sc.frame_end = 1, KARE; sc.render.fps = 24
+sc.render.resolution_x, sc.render.resolution_y, sc.render.resolution_percentage = 1920, 1080, OLCEK
+sc.render.engine = "CYCLES"; cy_ = sc.cycles
+cy_.samples = ORNEK; cy_.use_adaptive_sampling = True; cy_.adaptive_threshold = 0.04
+cy_.use_denoising = True; cy_.max_bounces = 4; cy_.diffuse_bounces = 2; cy_.glossy_bounces = 1
+cy_.transparent_max_bounces = 2; sc.render.use_persistent_data = True
+sc.view_settings.view_transform = "AgX"; sc.view_settings.look = "AgX - Punchy"; sc.view_settings.exposure = -1.1
+try:
+    pr = bpy.context.preferences.addons["cycles"].preferences
+    for tur in ("OPTIX", "CUDA"):
+        try:
+            pr.compute_device_type = tur; pr.get_devices()
+            if any(d.type == tur for d in pr.devices):
+                for d in pr.devices: d.use = d.type == tur
+                cy_.device = "GPU"; sonuc["aygit"] = tur; break
+        except Exception:
+            continue
+except Exception:
+    pass
+sonuc.setdefault("aygit", "CPU")
+vl = sc.view_layers[0]; vl.use_pass_mist = True
+w.mist_settings.start = 3000; w.mist_settings.depth = 50000; w.mist_settings.falloff = "QUADRATIC"
+sc.use_nodes = True; ct = sc.node_tree; cn = ct.nodes
+for n in list(cn): cn.remove(n)
+rl = cn.new("CompositorNodeRLayers"); out = cn.new("CompositorNodeComposite")
+pus = cn.new("CompositorNodeMixRGB"); pus.blend_type = "MIX"; pus.inputs[2].default_value = (0.74, 0.76, 0.80, 1)
+guc = cn.new("CompositorNodeMath"); guc.operation = "MULTIPLY"; guc.inputs[1].default_value = 0.4
+ct.links.new(rl.outputs["Mist"], guc.inputs[0]); ct.links.new(guc.outputs[0], pus.inputs[0])
+ct.links.new(rl.outputs["Image"], pus.inputs[1])
+bulanik = cn.new("CompositorNodeGlare"); bulanik.glare_type = "FOG_GLOW"; bulanik.mix = -0.85; bulanik.threshold = 0.9
+ct.links.new(pus.outputs[0], bulanik.inputs[0]); bulanik.mix = -1.0
+vinyet = cn.new("CompositorNodeEllipseMask"); vinyet.width = 0.95; vinyet.height = 0.9
+vb = cn.new("CompositorNodeBlur"); vb.size_x = vb.size_y = 200; vb.filter_type = "GAUSS"
+ct.links.new(vinyet.outputs[0], vb.inputs[0])
+vk = cn.new("CompositorNodeMixRGB"); vk.blend_type = "MULTIPLY"; vk.inputs[0].default_value = 0.35
+ct.links.new(bulanik.outputs[0], vk.inputs[1]); ct.links.new(vb.outputs[0], vk.inputs[2])
+ct.links.new(vk.outputs[0], out.inputs["Image"])
+
+sonuc["hazirlik_sn"] = round(time.time() - T0, 1)
+sc.render.image_settings.file_format = "JPEG"; sc.render.image_settings.quality = 93
+sc.render.filepath = os.path.join(CIKTI, "kare_")
+sureler = []
+for f in (TEK or range(1, KARE + 1)):
+    sc.frame_set(f); t = time.time()
+    sc.render.filepath = os.path.join(CIKTI, f"{CEKIM}_{f:04d}.jpg")
+    bpy.ops.render.render(write_still=True)
+    sureler.append(round(time.time() - t, 2))
+    if f in (1, 2) or f % 24 == 0:
+        print(f"kare {f}/{KARE}: {sureler[-1]} sn", flush=True)
+sonuc["kare_sn"] = sureler; sonuc["ort_kare_sn"] = round(sum(sureler[1:]) / max(1, len(sureler) - 1), 2)
+sonuc["toplam_sn"] = round(time.time() - T0, 1)
+json.dump(sonuc, open(os.path.join(CIKTI, f"sonuc_{CEKIM}.json"), "w"), ensure_ascii=False, indent=1)
+print("SONUC", json.dumps({k: v for k, v in sonuc.items() if k != "kare_sn"}, ensure_ascii=False))
