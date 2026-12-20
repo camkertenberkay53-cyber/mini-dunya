@@ -101,10 +101,11 @@ def havuz_oku(yol: Path | None) -> dict:
 
 def konular(havuz: dict, mod: str) -> list[tuple[str | None, str]]:
     """Havuzdaki (tema, konu) çiftleri, dosyadaki sırayla. Faz-83: tema sözlüğü; eski düz liste de desteklenir."""
+    from motor.studyo.konu_kurali import hassas   # Faz-157: Türkiye-savaş karşılaştırması konusu üretilmez
     v = havuz.get(mod) or []
     if isinstance(v, dict):
-        return [(k, x) for k, xs in v.items() for x in xs or []]
-    return [(None, x) for x in v]
+        return [(k, x) for k, xs in v.items() for x in xs or [] if not hassas(str(x))]
+    return [(None, x) for x in v if not hassas(str(x))]
 
 
 def aday_sirasi(havuz: dict, mod: str, tarih, kullanilan: set | None = None,
@@ -405,8 +406,10 @@ def siradaki(t: dict, durum: dict, simdi: datetime | None = None, havuz: dict | 
     simdi = simdi or datetime.now(timezone.utc)
     on = timedelta(hours=float(t.get("uretim_on_suresi_saat", 30)))
     kacan = timedelta(hours=KACAN_SAAT)
+    from motor.studyo.konu_kurali import hassas
     aday = [g for g in birlestir(t, durum, havuz, simdi)
-            if (g["durum"] == "bekliyor" or (g["durum"] == "hata" and g["deneme"] < (EN_COK_DENEME_UZUN if str(g["kimlik"]).startswith("u-")
+            if not hassas(str(g.get("konu") or g.get("baslik") or g["kimlik"].replace("-", " ")))
+            and (g["durum"] == "bekliyor" or (g["durum"] == "hata" and g["deneme"] < (EN_COK_DENEME_UZUN if str(g["kimlik"]).startswith("u-")
                                                                  else EN_COK_DENEME)))
             and -kacan <= datetime.fromisoformat(g["yayin_tarihi_saati"]) - simdi <= on]
     aday.sort(key=lambda g: (datetime.fromisoformat(g["yayin_tarihi_saati"]), g["kimlik"]))

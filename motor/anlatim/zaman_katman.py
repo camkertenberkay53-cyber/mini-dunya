@@ -68,6 +68,28 @@ def sahip(yil: int, bolge: tuple, devletler: tuple, lon: float, lat: float):
     return None, None
 
 
+def kadrajla(bolge: tuple, odak: dict | None, oran: float) -> tuple:
+    """Faz-160: bölgeyi panel oranına (genişlik/yükseklik, piksel) getirir; odak varsa tam ortaya alır. Bölge yalnız
+    BÜYÜR (verilen alan hep görünür kalır)."""
+    import math as _m
+    x0, y0, x1, y1 = bolge
+    cx, cy = (x0 + x1) / 2, (y0 + y1) / 2
+    try:
+        if odak and odak.get("lon") is not None:
+            cx, cy = float(odak["lon"]), float(odak["lat"])
+    except (TypeError, ValueError):
+        pass
+    yg = max(cx - x0, x1 - cx, 0.5)   # odağa göre yarım genişlik (derece)
+    yy = max(cy - y0, y1 - cy, 0.3)
+    k = _m.cos(_m.radians(cy))
+    # piksel oranı: (2*yg*k) / (2*yy) = oran
+    if yg * k / yy > oran:
+        yy = yg * k / oran
+    else:
+        yg = yy * oran / k
+    return (round(cx - yg, 3), round(max(-85.0, cy - yy), 3), round(cx + yg, 3), round(min(85.0, cy + yy), 3))
+
+
 class ZamanKatman(sahneler.Sahne):
     def __init__(self, spec, w, h, sure):
         super().__init__(spec, w, h, sure)
@@ -80,13 +102,15 @@ class ZamanKatman(sahneler.Sahne):
         self.yillar = sorted({cg.hb_yili(y) for y in istenen})[:8] or [cg.hb_yili(1500)]
         self.devletler = tuple(str(d) for d in (spec.get("devletler") or [])[:6])
         self.odak = spec.get("odak") if isinstance(spec.get("odak"), dict) else None
+        if self.dikey:   # Faz-160: dikey ekranda harita paneli dolu (0,46h) ve odak tam ortada
+            self.bolge = kadrajla(self.bolge, self.odak, w * 0.96 / (h * 0.46))
         bw, bh = self.bolge[2] - self.bolge[0], self.bolge[3] - self.bolge[1]
         mw = w * (0.96 if self.dikey else 0.66)
         mh = mw * bh / bw / math.cos(math.radians((self.bolge[1] + self.bolge[3]) / 2))
-        lim = h * (0.37 if self.dikey else 0.74)
+        lim = h * (0.46 if self.dikey else 0.74)
         if mh > lim:
             mw, mh = mw * lim / mh, lim
-        self.H = go.Harita(self.bolge, ((w - mw) / 2 if self.dikey else w * 0.03, h * (0.15 if self.dikey else 0.14),
+        self.H = go.Harita(self.bolge, ((w - mw) / 2 if self.dikey else w * 0.03, h * (0.135 if self.dikey else 0.14),
                                         mw, mh))
         self.renk = [z.ADLI_RENK.get(cg.sade(a), z.DEVLET_RENKLERI[i % len(z.DEVLET_RENKLERI)])
                      for i, a in enumerate(self.devletler)]
@@ -169,6 +193,9 @@ class ZamanKatman(sahneler.Sahne):
                     ctx.move_to(ox + dx * 18 * u, oy + dy * 18 * u)
                     ctx.line_to(ox + dx * 28 * u, oy + dy * 28 * u)
                 ctx.stroke()
+                if self.odak.get("ad"):   # Faz-160: odak haritada adıyla görünür (yalnız nişangâh değil)
+                    ys_ = z.yazi(str(self.odak["ad"]).upper(), int(24 * u), "kalin", (1, 1, 1))
+                    z.yuzey_ciz(ctx, ys_, ox, oy - 44 * u, 1)
                 metin = (f"{self.odak.get('ad', '')}: {ad}" if ad
                          else f"{self.odak.get('ad', '')}: sınır verisinde belirsiz")
                 ys = z.yazi(metin, int(26 * u), "kalin", (1, 1, 1), golge=int(3 * u))
@@ -193,8 +220,8 @@ class ZamanKatman(sahneler.Sahne):
         w, h, u = self.w, self.h, self.u
         n = len(self.yillar)
         x0, gen = (w * 0.06, w * 0.88) if self.dikey else (w * 0.72, w * 0.25)
-        alt = h * 0.685 if self.dikey else self.H.y + self.H.h
-        kat = (h * 0.075 if self.dikey else self.H.h * 0.9) / n
+        alt = h * 0.70 if self.dikey else self.H.y + self.H.h
+        kat = (h * 0.06 if self.dikey else self.H.h * 0.9) / n
         for k, y in enumerate(self.yillar):
             yy = alt - (k + 1) * kat
             parlak = (1 - f) if k == i else (f if k == i + 1 else 0)

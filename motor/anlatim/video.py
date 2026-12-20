@@ -156,7 +156,98 @@ def _kamera_olcegi(t_sahne, sure):
         return 1.025, math.sin(t_sahne * 0.35) * 0.008, math.cos(t_sahne * 0.27) * 0.006
     if k == "nefes":
         return 1.015 + 0.012 * math.sin(t_sahne * 0.6), 0.0, 0.0
-    return 1.0, 0.0, 0.0
+    # Faz-159 (kullanıcı: "hep hareketli olsun"): 'sabit' kamera da hiçbir karede durmaz — yavaş itiş + hafif süzülme
+    return 1.0 + 0.03 * p, math.sin(t_sahne * 0.3) * 0.004, 0.0
+
+
+BOS_ESIK = 0.06   # blok kenar oranı bunun altındaysa kare "boş" (düz kâğıt / yalnız başlıklı koyu kart)
+
+
+def doluluk(yuzey, w, h) -> float:
+    """Faz-159: karenin dolu oranı. Kâğıt dokusu gürültüsünü bastırmak için ~45 sütunluk blok ortalamaları
+    arasındaki belirgin farkların oranı (boş kart ≈ 0,04; normal harita ≥ 0,15)."""
+    import numpy as np
+    blok = max(8, w // 45)
+    a = np.frombuffer(yuzey.get_data(), np.uint8).reshape(h, yuzey.get_stride() // 4, 4)
+    h2, w2 = h // blok * blok, w // blok * blok
+    b = a[:h2:2, :w2:2, :3].astype(np.float32).reshape(h2 // blok, blok // 2, w2 // blok, blok // 2, 3)
+    b = b.mean(axis=(1, 3)).sum(axis=2)
+    e = (np.abs(np.diff(b, axis=1))[:-1, :] + np.abs(np.diff(b, axis=0))[:, :-1]) > 45
+    return float(e.mean())
+
+
+def acik_mi(yuzey, w, h) -> bool:
+    import numpy as np
+    a = np.frombuffer(yuzey.get_data(), np.uint8).reshape(h, yuzey.get_stride() // 4, 4)[::16, :w:16, :3]
+    return float(a.mean()) > 120
+
+
+def canli_zemin(ctx, w, h, t, tohum=0, acik=False):
+    """Faz-159: boş kalan kareye hareket — ağır dönen küre ağı + pusula gülü + süzülen zerreler (+ koyu zeminde
+    ışık şeridi). Açık (kâğıt) zeminde mürekkep rengi, koyu zeminde açık renk. Bilgi taşımaz; içerik üstte okunur."""
+    import math
+    import random
+    ink = (0.30, 0.20, 0.10) if acik else (0.62, 0.80, 1.0)
+    ctx.save()
+    cx, cy, r = w * 0.5, h * 0.53, min(w, h) * 0.40
+    lw = max(1.2, w / 700)
+    ctx.set_line_width(lw)
+    ctx.arc(cx, cy, r, 0, 2 * math.pi)
+    ctx.set_source_rgba(*ink, 0.30)
+    ctx.stroke()
+    for i in range(12):   # dönen boylamlar
+        a = (i / 12.0 + t * 0.025) % 1.0 * math.pi
+        rx = abs(math.cos(a)) * r
+        if rx < 2:
+            continue
+        ctx.save()
+        ctx.translate(cx, cy)
+        ctx.scale(rx / r, 1.0)
+        ctx.arc(0, 0, r, -math.pi / 2, math.pi / 2) if math.cos(a) > 0 else ctx.arc(0, 0, r, math.pi / 2, 3 * math.pi / 2)
+        ctx.restore()
+        ctx.set_source_rgba(*ink, 0.10 + 0.14 * abs(math.cos(a)))
+        ctx.stroke()
+    for j in range(1, 8):   # enlemler
+        yy = cy + (j - 4) * r / 4.0
+        hw = math.sqrt(max(r * r - (yy - cy) ** 2, 0))
+        ctx.move_to(cx - hw, yy)
+        ctx.line_to(cx + hw, yy)
+        ctx.set_source_rgba(*ink, 0.14)
+        ctx.stroke()
+    # pusula gülü (sağ alt), yavaşça döner
+    ctx.save()
+    ctx.translate(w * 0.17, h * 0.88)
+    ctx.rotate(t * 0.12)
+    pr = w * 0.07
+    for k_ in range(8):
+        ctx.save()
+        ctx.rotate(k_ * math.pi / 4)
+        uz = pr if k_ % 2 == 0 else pr * 0.55
+        ctx.move_to(0, -uz)
+        ctx.line_to(pr * 0.12, 0)
+        ctx.line_to(-pr * 0.12, 0)
+        ctx.close_path()
+        ctx.set_source_rgba(*ink, 0.28 if k_ % 2 == 0 else 0.18)
+        ctx.fill()
+        ctx.restore()
+    ctx.restore()
+    if not acik:   # koyu zeminde süzülen ışık şeridi
+        x = ((t * 0.18 + tohum * 0.37) % 1.6 - 0.3) * w
+        g = cairo.LinearGradient(x - w * 0.25, 0, x + w * 0.25, h * 0.3)
+        g.add_color_stop_rgba(0, 1, 0.9, 0.7, 0)
+        g.add_color_stop_rgba(0.5, 1, 0.9, 0.7, 0.10)
+        g.add_color_stop_rgba(1, 1, 0.9, 0.7, 0)
+        ctx.set_source(g)
+        ctx.paint()
+    rnd = random.Random(tohum)
+    for _ in range(46):   # zerreler
+        px, py, hz, bo = rnd.random(), rnd.random(), rnd.uniform(0.01, 0.04), rnd.uniform(1.2, 3.4)
+        yy = ((py - t * hz) % 1.0) * h
+        xx = (px + 0.02 * math.sin(t * 0.7 + px * 9)) * w
+        ctx.arc(xx, yy, bo * w / 1080, 0, 2 * math.pi)
+        ctx.set_source_rgba(*ink, 0.25 + 0.15 * math.sin(t * 2 + px * 20))
+        ctx.fill()
+    ctx.restore()
 
 
 def _dokular(w, h):
@@ -238,7 +329,9 @@ def render(sahne_listesi: list[dict], cikti: Path, w: int, h: int, fps: int = 30
             masa = _dekor_yuzeyi(DIL["dekor"], w, h)
         except Exception as e:   # noqa: BLE001 — dekor okunamazsa tam ekran
             log(f"  masa dekoru okunamadı: {e}")
-    duz = DIL["gecis"] == "capraz" and DIL["kamera"] == "sabit" and masa is None   # eski yol (bire bir aynı çıktı)
+    duz = False   # Faz-159: her sahne kamera katmanından geçer (hiçbir kare durmaz) + boş kare koruması
+    bos_say = [0]
+    bos_karar: dict = {}
     m_olc = MASA_OLCEK["dikey" if h > w else "yatay"]
     m_cy = h * (0.405 if h > w else 0.47)
     import random as _r
@@ -272,8 +365,22 @@ def render(sahne_listesi: list[dict], cikti: Path, w: int, h: int, fps: int = 30
             else:   # Faz-139: sahne ayrı yüzeye çizilir → kamera dili → geçiş
                 def _kare(nesne, ts, sure_, hedef, hctx):
                     ctx3.save()
+                    ctx3.set_operator(cairo.OPERATOR_SOURCE)   # eski kareden artık kalmasın
+                    ctx3.set_source_rgb(0.04, 0.05, 0.07)
+                    ctx3.paint()
+                    ctx3.restore()
+                    ctx3.save()
                     nesne.ciz(ctx3, ts)
                     ctx3.restore()
+                    sahne_k.flush()
+                    anahtar = id(nesne)
+                    if k % 6 == 0 or anahtar not in bos_karar:   # 6 karede bir ölç (hız), arada kararı koru
+                        bos_karar[anahtar] = (("acik" if acik_mi(sahne_k, w, h) else "koyu")
+                                              if doluluk(sahne_k, w, h) < BOS_ESIK else False)
+                    if bos_karar[anahtar]:   # Faz-159: boş sayfa asla görünmez
+                        bos_say[0] += 1
+                        canli_zemin(ctx3, w, h, t, tohum=id(nesne) % 997, acik=bos_karar[anahtar] == "acik")
+                        sahne_k.flush()
                     o, ox, oy = _kamera_olcegi(ts, sure_)
                     hctx.save()
                     hctx.translate(w / 2 + ox * w, h / 2 + oy * h)
@@ -323,5 +430,7 @@ def render(sahne_listesi: list[dict], cikti: Path, w: int, h: int, fps: int = 30
     gecici.replace(cikti)
     denetim = [{"sahne": i + 1, **n.denetim} for i, (n, _) in enumerate(nesneler)
                if getattr(n, "denetim", None) and n.denetim.get("cakisma")]
+    if bos_say[0]:
+        log(f"  boş kare koruması: {bos_say[0]} kareye canlı zemin eklendi ({bos_say[0] / fps:.1f} sn)")
     return {"kare": kare_say, "sure_sn": round(toplam, 3), "raporlar": raporlar, "sesler": sesler,
-            "harita_denetim": denetim}
+            "harita_denetim": denetim, "bos_kare": bos_say[0]}

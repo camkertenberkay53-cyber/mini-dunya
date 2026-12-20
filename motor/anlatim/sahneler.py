@@ -133,6 +133,9 @@ def _dogallastir(geo):
     except Exception:   # noqa: BLE001
         return geo
 
+ROTA_TURLERI = ("rota", "ticaret", "sefer", "goc", "hareket", "harekat")   # Faz-160
+
+
 class Harita(Sahne):
     def __init__(self, spec, w, h, sure):
         super().__init__(spec, w, h, sure)
@@ -146,16 +149,28 @@ class Harita(Sahne):
         merkez = k0.get("merkez") or self._merkez_tahmini()
         # Faz-83: tarihî sınır verisi kaba; çok yakın kamerada köşeli görünür → en az ENKUCUK_KM genişlik
         enk = ENKUCUK_KM if self.dikey else ENKUCUK_KM_YATAY
-        self.k_bas = {"merkez": merkez, "genislik_km": max(enk, float(k0.get("genislik_km") or 1600))}
         k1 = s.get("kamera_son") or {}
+        # Faz-160 — kadraj motoru: anlatılan yer (vurgulu şehir / işaret / rota sonu) ekranın TAM ortasında açılır.
+        hedef = self._hedef()
+        rota_mu = bool(s.get("rotalar") or s.get("oklar")) or s.get("harita_turu") in ROTA_TURLERI
+        if hedef is not None and not rota_mu:
+            merkez = list(hedef)   # tek yer anlatılıyorsa: açılış ve kapanış aynı merkez, kamera yalnız yaklaşır
+            k1 = dict(k1, merkez=list(hedef))
+        elif hedef is not None:   # rota/ok: açılışta hedef görünür alanın iç %60'ında olmalı
+            g0 = max(enk, float(k0.get("genislik_km") or 1600))
+            iz0 = cg.Izdusum(tuple(merkez), g0, w, h)
+            x, y = iz0.p(*hedef)
+            if not (0.2 * w <= x <= 0.8 * w and 0.2 * h <= y <= 0.8 * h):
+                nk = [hedef] + self._rota_noktalari()   # rotanın tamamını + hedefi ortalayıp sığdır
+                xs, ys = [p_[0] for p_ in nk], [p_[1] for p_ in nk]
+                merkez = [(min(xs) + max(xs)) / 2, (min(ys) + max(ys)) / 2]
+                kk = math.cos(math.radians(merkez[1]))
+                gen_km = max((max(xs) - min(xs)) * kk, (max(ys) - min(ys)) * w / h) * 111.32 * 1.35
+                k0 = dict(k0, genislik_km=max(g0, gen_km))
+        self.k_bas = {"merkez": merkez, "genislik_km": max(enk, float(k0.get("genislik_km") or 1600))}
         # Faz-86: kamera_son verilmemişse odağa (rota sonu / vurgulu şehir / işaret) doğru yumuşak ilerleme + yakınlaşma
-        odak = k1.get("merkez") or self._odak(merkez)
-        if not k1.get("merkez") and math.hypot(odak[0] - merkez[0], odak[1] - merkez[1]) < 0.05:
-            # Faz-95: odak yoksa kamera yerinde saymasın — sahneye özgü yönde genişliğin ~%9'u kadar kayar
-            yon = (sum(map(ord, str(s.get("yil")) + str(merkez))) % 8) * math.pi / 4
-            kay = self.k_bas["genislik_km"] * 0.09 / 111.32
-            odak = (merkez[0] + math.cos(yon) * kay / max(0.3, math.cos(math.radians(merkez[1]))),
-                    merkez[1] + math.sin(yon) * kay * 0.6)
+        odak = k1.get("merkez") or (list(hedef) if hedef is not None else self._odak(merkez))
+        # Faz-160: odak yoksa artık rastgele yöne KAYMAZ (konu kadrajdan kaçıyordu) — yalnız yaklaşma (genişlik ×0,76)
         self.k_son = {"merkez": odak,
                       "genislik_km": max(enk * 0.92,
                                          float(k1.get("genislik_km") or self.k_bas["genislik_km"] * 0.76))}
@@ -501,6 +516,54 @@ class Harita(Sahne):
         if hedef is None:
             return list(merkez)
         return [merkez[0] + (hedef[0] - merkez[0]) * 0.35, merkez[1] + (hedef[1] - merkez[1]) * 0.35]
+
+    def _hedef(self):
+        """Faz-160: sahnenin anlattığı tek nokta — vurgulu şehir > işaret yeri > rota sonu > ilk şehir."""
+        s = self.s
+        adaylar = sorted([c for c in s.get("sehirler") or [] if isinstance(c, dict)], key=lambda c: not c.get("vurgu"))
+        konumlar = {}
+        for c in s.get("sehirler") or []:
+            if isinstance(c, dict) and c.get("konum"):
+                konumlar[str(c.get("ad"))] = c["konum"]
+        for c in adaylar:
+            if c.get("vurgu"):
+                try:
+                    return tuple(cg.sehir_konumu(c["ad"], c.get("konum")))
+                except (cg.CografyaHatasi, KeyError, TypeError):
+                    pass
+        for m in s.get("isaretler") or []:
+            if not isinstance(m, dict):
+                continue
+            try:
+                if m.get("konum"):
+                    return tuple(m["konum"])
+                yer = str(m.get("yer") or "")
+                return tuple(cg.sehir_konumu(yer, konumlar.get(yer)))
+            except (cg.CografyaHatasi, TypeError, ValueError):
+                continue
+        for r in reversed(s.get("rotalar") or []):
+            try:
+                son = (r.get("yol") or [])[-1]
+                return tuple(cg.sehir_konumu(son, konumlar.get(son)) if isinstance(son, str) else son)
+            except (cg.CografyaHatasi, IndexError, TypeError, ValueError):
+                continue
+        for c in adaylar:
+            try:
+                return tuple(cg.sehir_konumu(c["ad"], c.get("konum")))
+            except (cg.CografyaHatasi, KeyError, TypeError):
+                continue
+        return None
+
+    def _rota_noktalari(self):
+        konumlar = {str(c.get("ad")): c.get("konum") for c in self.s.get("sehirler") or [] if isinstance(c, dict)}
+        out = []
+        for r in (self.s.get("rotalar") or []) + (self.s.get("oklar") or []):
+            for p_ in (r.get("yol") or []) if isinstance(r, dict) else []:
+                try:
+                    out.append(tuple(cg.sehir_konumu(p_, konumlar.get(p_)) if isinstance(p_, str) else p_)[:2])
+                except (cg.CografyaHatasi, TypeError, ValueError):
+                    continue
+        return out
 
     def _merkez_tahmini(self):
         for c in (self.s.get("sehirler") or []):
@@ -1413,7 +1476,11 @@ class Harita(Sahne):
         a = z.cikis(z.aralik(t, 0.5, 0.5))
         deger = str(s.get("deger", ""))
         m = __import__("re").search(r"\d[\d.]*", deger)
-        if m:   # sayı akarak gelir
+        yil_mi = bool(m) and "." not in m.group() and len(m.group()) == 4 and 1000 <= int(m.group()) <= 2100 \
+            and deger.strip() == m.group()
+        if yil_mi:   # Faz-160: tek başına 4 haneli sayı bir YILDIR — '1.365' diye ayrılmaz, 124'ten saymaz
+            deger = m.group()
+        elif m:   # sayı akarak gelir
             hedef = float(m.group().replace(".", ""))
             simdi = hedef * z.yumusak(z.aralik(t, 0.6, min(2.5, self.sure * 0.5)))
             yaz = f"{int(simdi):,}".replace(",", ".")

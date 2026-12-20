@@ -451,6 +451,13 @@ class Dunya(Sahne):
                 kam["genislik_km"] *= 80 / yarim
                 yarim = 80
             lon, lat = kam["merkez"]
+            # Faz-160: kutup bandı kadraja girecekse önce YAKLAŞ (odak ekranın ortasında kalır); merkezi kaydırmak
+            # konuyu ekranın altına/üstüne itiyordu (Tristan da Cunha açılışı 0,65h'deydi)
+            if abs(lat) + yarim > 84 and yarim > 0:
+                hedef = max(84 - abs(lat), 8.0)
+                yeni = max(1300.0, kam["genislik_km"] * hedef / yarim)
+                yarim *= yeni / kam["genislik_km"]
+                kam["genislik_km"] = yeni
             kam["merkez"] = (lon, 0.0 if yarim >= 84 else max(-84 + yarim, min(84 - yarim, lat)))
         a = cg.Izdusum(self.k_bas["merkez"], self.k_bas["genislik_km"] * 1.25, w, h, self.k).sinir(0.6)
         b = cg.Izdusum(self.k_son["merkez"], self.k_son["genislik_km"] * 1.25, w, h, self.k).sinir(0.6)
