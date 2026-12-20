@@ -4,7 +4,7 @@ Atmosfer: Nishita gökyüzü + mist geçişiyle hava perspektifi (hacim yok → 
 Argümanlar: -- CIKTI [kare_say] [olcek_yuzde] [ornek]"""
 import bpy, bmesh, io, json, math, os, random, sys, time, urllib.request
 sys.path.insert(0, os.environ.get("ORTAK", "/tmp/ortak"))
-import cevre, varlik  # noqa: E402
+import birlik as birlik_kut, cevre, varlik  # noqa: E402
 
 A = sys.argv[sys.argv.index("--") + 1:]
 CIKTI = A[0]; CEKIM = A[1]; KARE = int(A[2]); OLCEK = int(A[3]); ORNEK = int(A[4])
@@ -165,8 +165,9 @@ def atli(ad, govde, at_renk):
 biz_k = malzeme("bizans_kirmizi", (0.42, 0.06, 0.05)); biz_kal = malzeme("bizans_kalkan", (0.55, 0.42, 0.15), 0.5, 0.3)
 sel_g = malzeme("selcuklu_mavi", (0.10, 0.14, 0.24)); sel_kal = malzeme("selcuklu_kalkan", (0.35, 0.30, 0.22))
 at_r = malzeme("at", (0.22, 0.14, 0.08), 0.8)
-SABLON = {"biz_piyade": piyade("biz_piyade", biz_k, biz_kal), "sel_atli": atli("sel_atli", sel_g, at_r),
-          "biz_atli": atli("biz_atli", biz_k, at_r)}
+SABLON = {"biz_piyade": birlik_kut.asker_modeli("biz_piyade", (0.42, 0.06, 0.05), "piyade", (0.55, 0.42, 0.15)),
+          "sel_atli": birlik_kut.asker_modeli("sel_atli", (0.10, 0.14, 0.24), "atli"),
+          "biz_atli": birlik_kut.asker_modeli("biz_atli", (0.42, 0.06, 0.05), "atli")}
 for o in SABLON.values():
     o.location = (0, 0, -5000)   # şablonlar görünmez yerde (örnekleme kopyaları kullanılır)
 
