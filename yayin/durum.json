@@ -3038,6 +3038,127 @@
   "video": "s-2026-12-20-p1-lagari-hasan-celebi.mp4",
   "video_id": "n2gnpEYPChQ"
  },
+ "s-2026-12-21-gaugamela-muharebesi": {
+  "cesitlilik": {
+   "aci": "teknoloji",
+   "kanca": "gun",
+   "kapanis": "haklı"
+  },
+  "durum": "yuklendi",
+  "gercek_konu": "Gaugamela Muharebesi",
+  "gizlilik": "private",
+  "gorsel_birlesim": {
+   "cerceve": "tam",
+   "dekor_tohum": 859336,
+   "doku": "vinyet",
+   "gecis": "murekkep",
+   "gecis_sn": 0.5,
+   "kamera": "itis",
+   "palet": "bozkir",
+   "yazi": "garamond",
+   "yon": 2
+  },
+  "gorsel_imza": [
+   "harita:isaretler",
+   "strateji:ordular",
+   "karsilastirma",
+   "arsiv",
+   "nehir",
+   "harita"
+  ],
+  "gorsel_kimlik": {
+   "animasyon": [
+    "arsiv",
+    "harita",
+    "isaretler",
+    "karsilastirma",
+    "nehir",
+    "ordular",
+    "strateji"
+   ],
+   "kamera": [
+    "yaklas",
+    "yok",
+    "yok",
+    "yok",
+    "yok",
+    "sabit"
+   ],
+   "sahne": [
+    "harita:isaretler",
+    "strateji:ordular",
+    "karsilastirma",
+    "arsiv",
+    "nehir",
+    "harita"
+   ],
+   "varlik": [
+    "eser:alexander mosaic darius iii battle of issus naples",
+    "ikon:asker",
+    "ikon:ordu",
+    "ikon:savas"
+   ],
+   "zemin": [
+    "gorunum:bozkir",
+    "aile:arsiv",
+    "aile:harita",
+    "aile:karsilastirma",
+    "aile:nehir",
+    "aile:strateji",
+    "palet:bozkir",
+    "yazi:garamond",
+    "gecis:murekkep",
+    "kameradili:itis",
+    "doku:vinyet",
+    "cerceve:tam"
+   ]
+  },
+  "guncelleme": "2026-12-20T12:03:50+00:00",
+  "gundem": null,
+  "kanca": "1 Ekim MÖ 331 günü yaşanan tek bir muharebe, dönemin en büyük imparatorluğunu nasıl yok etti?",
+  "kare_izi": [
+   "b084a8f20e0f9f43|462a565345699e4368683945|3c556a2a5b7f6b4c0a041966352d113f",
+   "baadfa7a67723e13|4b40404251758c4456694e46|514556533e51575949331a143a192258",
+   "1e6aa9713317fb2b|442f392e3e5bb74a5e984845|4e492862295a675d3537271e2e223358",
+   "c3cfa8353313f27f|35262638526c9e665a8a4e49|48593b6225547923452c292526363b4b",
+   "498d71343313d378|3e2b233e485fa77272714e3a|3f503839305c713345333130383c4532",
+   "e86b0f2303cc33c5|8d0d0d1e3190ff1f171e1022|62cad9696938336a0a08080a09090909",
+   "e86b8f2303cc3369|8b0f131731aaff2614251028|59bfd05eab34305c0907070909080809",
+   "e86d392303cc33cc|6c1709272997ff261b1d1823|55c2d56253397f5b0907070909080809",
+   "e87d392303cc33cc|5e1d09184a92ff331a1f1421|57bfcd6754407f540907070909080809",
+   "f875393ba3cc338a|451d101f4295ff341821172d|4eb0cb6043307761181a111e08070708",
+   "50e3118e8bcca298|5d3238525e64f74c294a283e|19180f10ffae3e1b6b37271f39191931",
+   "d09a13b0fc4d36f8|3c141c3235d2ff31342e1f13|06040505b3a35107749aa14f09090919",
+   "d09a13b0fc4d2758|431f163028ecff3a2b2e1e0c|06040405b09e50077499a15b09090819",
+   "509613b0fc552758|3e221e2a33d7ff3511471718|06040406af9b4f077698a1600908081a",
+   "b0c3cc030b86b295|673d49c679439f3223482e1d|564e3f365a4a3e4042312d3b54323228",
+   "bcf1e8cc43ceb28d|5832326d6d97ff2f1b222720|1c29342d6799a95c352a20274024221c",
+   "b7bce8cc1b86a29d|533b316171b2ff3718111d21|1b1d252d5a9daf5e36292730452b241c",
+   "5af1eccc4f86b29d|4e2f1f3c409cff482c48332d|111d201f5eb2c9642f23212d3f27271e",
+   "1c59eccc5396b99d|601f16394aaaff402a4c3537|28191e2050b0cc652c201f2d3f26271e",
+   "d6b2d9828fccb485|542f327146cdff23151f1715|6b9d909e2d2f2a1b2c221c1b3b272312",
+   "9271f2ba43acb089|4b2e2d733eb2ff1c0e180f28|569194572c3b585b28271f1a331f1f0f",
+   "d233119896c8eccc|6c0e1123226bff2d0d151e12|5b9294560b289e2d1b22215c11222111",
+   "d233119803aee8aa|4b171820288eff2d241b0c2a|5d94935b0b2aa72f1916165a12242312",
+   "c79534333312f1d2|39262e48787493734d584743|554f38413a535d3b393748392d302f38",
+   "c79534233312f1e8|443322456e699a7949634c35|4e4f35403957613f38324b3a2d2f2f37",
+   "c7943462331af178|4f2a2c46646b9b6f5e633c34|4b50353d38555e47382a54392d2f3038",
+   "c39434333312f1c9|442a255669749d6e5d444b38|4d53383d3d565a45372b52392d2f2f36"
+  ],
+  "kimlik": "s-2026-12-21-gaugamela-muharebesi",
+  "maliyet": {
+   "tl": 3.86,
+   "usd": 0.0772
+  },
+  "ozgunluk_puani": 77,
+  "publishAt": "2026-12-21T17:30:00Z",
+  "sure_sn": 41.12,
+  "tarz": "harita",
+  "tema": "bozkir",
+  "url": "https://youtu.be/nhBBi11tJXM",
+  "video": "s-2026-12-21-gaugamela-muharebesi.mp4",
+  "video_id": "nhBBi11tJXM"
+ },
  "s-2026-12-21-kafes-usulu": {
   "cesitlilik": {
    "aci": "teknoloji",
