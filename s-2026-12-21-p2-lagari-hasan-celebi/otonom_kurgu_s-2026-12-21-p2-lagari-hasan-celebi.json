@@ -1,0 +1,277 @@
+{
+ "konu": "Lagari Hasan Çelebi",
+ "format": "shorts",
+ "kimlik": "s-2026-12-21-p2-lagari-hasan-celebi",
+ "motor": "anlatim",
+ "notlar": [
+  "haritalar: ['konum', 'rota']",
+  "anlatım temposu 14.2 → 15.0 kr/sn (%6 hızlandırıldı)"
+ ],
+ "tarz": "harita",
+ "parca": 2,
+ "cesitlilik": {
+  "kanca": "soru",
+  "aci": "lider",
+  "kapanis": "haklı"
+ },
+ "dil": "tr",
+ "arama": [
+  "Lagâri Hasan Çelebi",
+  "Evliya Çelebi",
+  "Hezârfen Ahmed Çelebi"
+ ],
+ "kanca_benzerligi": {
+  "oran": 0.48,
+  "en_benzer": "Dün o anda kalmıştık: 20.000 kişilik bir ittifak, 30.000 askere boyun eğecek miydi?"
+ },
+ "dogrulama": [],
+ "tamamlanan_konumlar": 1,
+ "atilan_ogeler": [],
+ "kelime": 112,
+ "diyalog_cumle": 0,
+ "ses_modeli": "gemini-3.8-flash-tts",
+ "ses_motoru": [
+  "gemini"
+ ],
+ "anlamsal_plan": [
+  {
+   "sahne": 1,
+   "tur": "harita",
+   "anlam": "olay",
+   "fiil_uyumu": null,
+   "kamera_niyeti": "yaklas",
+   "kamera": "yaklas"
+  },
+  {
+   "sahne": 2,
+   "tur": "kayip_sehir",
+   "anlam": "tanim",
+   "fiil_uyumu": null,
+   "kamera_niyeti": "serbest",
+   "kamera": "yok"
+  },
+  {
+   "sahne": 3,
+   "tur": "karsilastirma",
+   "anlam": "buyukluk",
+   "fiil_uyumu": false,
+   "kamera_niyeti": "uzaklas",
+   "kamera": "yok"
+  },
+  {
+   "sahne": 4,
+   "tur": "karsilastirma",
+   "anlam": "buyukluk",
+   "fiil_uyumu": false,
+   "kamera_niyeti": "uzaklas",
+   "kamera": "yok"
+  },
+  {
+   "sahne": 5,
+   "tur": "harita",
+   "anlam": "hareket",
+   "fiil_uyumu": true,
+   "kamera_niyeti": "takip",
+   "kamera": "sabit"
+  },
+  {
+   "sahne": 6,
+   "tur": "zaman_katman",
+   "anlam": "degisim",
+   "fiil_uyumu": false,
+   "kamera_niyeti": "sabit",
+   "kamera": "yok"
+  },
+  {
+   "sahne": 7,
+   "tur": "alinti",
+   "anlam": "neden",
+   "fiil_uyumu": null,
+   "kamera_niyeti": "kay",
+   "kamera": "yok"
+  },
+  {
+   "sahne": 8,
+   "tur": "arsiv",
+   "anlam": "neden",
+   "fiil_uyumu": null,
+   "kamera_niyeti": "kay",
+   "kamera": "yok"
+  }
+ ],
+ "gorsel_birlesim": {
+  "palet": "gece",
+  "yazi": "klasik",
+  "gecis": "kayma",
+  "kamera": "nefes",
+  "doku": "vinyet",
+  "yon": 0,
+  "cerceve": "tam",
+  "dekor_tohum": 319635,
+  "gecis_sn": 0.58
+ },
+ "tema": "gece",
+ "resim": {
+  "planli": 0,
+  "uretilen": 0
+ },
+ "duzen": {
+  "gorsel": 0.0,
+  "harita": 0.25,
+  "infografik": 0.75
+ },
+ "ses_temposu": {
+  "once": 14.17,
+  "sonra": 14.98,
+  "hedef": 15.0
+ },
+ "_tempo_orani": 1.058587786259542,
+ "sure_sn": 54.59,
+ "klip": {
+  "adet": 0,
+  "ekran_sn": 0,
+  "oran": 0.0
+ },
+ "gorsel_atif": [],
+ "foto_sayisi": 0,
+ "yakin_sayisi": 0,
+ "olcek_hesap": [],
+ "fizik_model": [],
+ "arsiv_sayisi": 0,
+ "gorsel_tekrar": {
+  "kare": 36,
+  "tekrar_orani": 0.139
+ },
+ "sinir_kaynaklari": [],
+ "gorsel_imza": [
+  "harita:isaretler",
+  "kayip_sehir",
+  "karsilastirma",
+  "karsilastirma",
+  "harita:rotalar",
+  "zaman_katman",
+  "alinti",
+  "arsiv"
+ ],
+ "gorsel_kimlik": {
+  "sahne": [
+   "harita:isaretler",
+   "kayip_sehir",
+   "karsilastirma",
+   "karsilastirma",
+   "harita:rotalar",
+   "zaman_katman",
+   "alinti",
+   "arsiv"
+  ],
+  "animasyon": [
+   "alinti",
+   "arsiv",
+   "harita",
+   "isaretler",
+   "karsilastirma",
+   "kayip_sehir",
+   "rotalar",
+   "zaman_katman"
+  ],
+  "kamera": [
+   "yaklas",
+   "yok",
+   "yok",
+   "yok",
+   "sabit",
+   "yok",
+   "yok",
+   "yok"
+  ],
+  "varlik": [
+   "eser:evliya celebi seyahatname ottoman miniature",
+   "ikon:atli",
+   "ikon:kale",
+   "ikon:kule",
+   "ikon:savas",
+   "ikon:top"
+  ],
+  "zemin": [
+   "gorunum:gece",
+   "aile:alinti",
+   "aile:arsiv",
+   "aile:harita",
+   "aile:karsilastirma",
+   "aile:kayip_sehir",
+   "aile:zaman_katman",
+   "palet:gece",
+   "yazi:klasik",
+   "gecis:kayma",
+   "kameradili:nefes",
+   "doku:vinyet",
+   "cerceve:tam"
+  ]
+ },
+ "kare_izi": [
+  "d4d0998b1e0f4833|5230384c5177d9505e462538|43c1bc333f52756214050b161f221309",
+  "5cdcf2f0b11dec1b|422636524eb8e05443352e26|2760753b1a827c2b68371a1125252d37",
+  "5df9e270b117542b|5226304c438efc3f443f2b48|1e33492c1d9b932b7b412313302b3239",
+  "4cb3f270b11de42b|5b273a514082fa4a3d3b2545|1c1e25241ea4ad2e864323142f30383c",
+  "4cf3f2f0b30dec2b|532d316054a1d246403a203d|212526232495a33284462415312f373d",
+  "f0e9e2fc28f0d0b2|250f1e533f9bff483a23110f|15827d3244b2c669341b1d1102040402",
+  "d4e9e2eed8f8f0b2|2c112a3c3587ff524c2b1814|33878146338774663b3d4a1402030302",
+  "d46903943c61e0b2|2c132348389dff39512c1713|29726e2c824c4f434161722808090908",
+  "e06903943c61e0b2|291b1b4834a0ff43541a1814|27807b2a7e4a4e41405d6c2608090908",
+  "60610394bc21e0b2|26191c493590ff454d271512|277f7a2a7f4b5041415d6c2408090908",
+  "a51810968b94af8b|7f4b42945427e03c1a46253b|302b221ec75b462294331e23481a1b49",
+  "71cc18b0d3c4570b|4c212d2b3d9fff3424342c15|03070603dfb5b72f99731d040a070820",
+  "70cc18b093d4360b|462b272c3fabff362833340b|03070603e1b7ba2e9a6c1e040a080820",
+  "70dc10b09360660b|4617313136abff3434372117|02070803e0bbbb2b966d1e040a090820",
+  "c00cc8b8e394af8b|5c2f253b1cb9ff221b421f24|12100904f9cce4321d391313280f0e28",
+  "68cc48bcf994ae8b|5d24253724d0ff2c142b2b22|100f0e04e9b7c9641b343311240d0d25",
+  "4e1ac49cf9d4af8b|4f262a4f29c1ff231a371b29|1811100bd9b6c6641a333413240d0d24",
+  "f3cee8bcd9cca68b|4a1b375f47a7ff2f222a182b|13181414d0b2c85f1f363411220e0c22",
+  "5d33b3a6b11de90f|4f3b456a597bbf4d3f352149|2626303025642f429e622f1b39383a58",
+  "5d73f772b1155c2b|5c3537514f74d24648443246|1e20262a2298763191542c1637313146",
+  "4db33532b115442b|5f373b4f4e82c74b4a38234f|20222829228c7b3397522b163733333f",
+  "5df37730b305ec2b|523e38675693b6484b2f2341|2228282527847a3691542e1634333141",
+  "546833736be0c0b2|380e221a1f90ff371c121018|1f645b09293143326ea5998902030302",
+  "706833716be0c0b2|2f10211f2180ff3c20160f17|1f665e0a2a3345306ca3968702030302",
+  "706833736bccc0b2|3610211d208eff3c1f10101c|20675f092b3144346e9d918b02030302",
+  "706833336bccc0b2|480b241b108bff3817180c1f|216b65072f2f413b69998f8802030302",
+  "f981423107463b11|b8302f6a5d5aaf2a18302f6e|3c2f2f25976c7428742318235d1d1e2e",
+  "9e90948c6bc6afa9|5928357975aaff3927121c1a|3a1f2b2b7a838b5f332a20293e212036",
+  "ba948eacae865769|46111b535d8fff8123371d11|361717167994a862363f403617171833",
+  "92948eec7986dfeb|391f2b406a8aff81332f181e|2c1414137faebe6a18504f191515152c",
+  "92988cecec855eba|37171c4469a1ff5e3c291a1a|241011106b9aa258336d6d3a12111223",
+  "b2faeccc0b54324d|4630164339a3ff4224411b15|20222221879fa893271f1d2421232420",
+  "b2abaece134ef25c|631b15363cc6ff3d1e3b181c|1e20201e8ea7ac9e241c1b221e20211d",
+  "b2ebacce1344f25d|532318363dc0ff3c253b1a1c|1e20201f8ea5ae9c241d1b211f21211d",
+  "b2f3eccc1b96b25d|3932163e40a8ff432839211b|1e20201f8ea3ad96251d1c242021221f",
+  "a2f3ecce1bd6b24d|442618443fbeff442836221e|1e202020909ea994281d1c252022221f"
+ ],
+ "ozgunluk": {
+  "puan": 73,
+  "karsilastirilan": 10,
+  "en_benzer": [
+   {
+    "video": "s-2026-12-20-istanbul-rasathanesi-takiyuddin",
+    "sahne": 0.125,
+    "animasyon": 0.333,
+    "kamera": 0.444,
+    "varlik": 0.333,
+    "zemin": 0.412,
+    "kare": 0.222,
+    "toplam": 0.272
+   }
+  ]
+ },
+ "kalite_hatalari": [],
+ "gecti": true,
+ "mp4": {
+  "yol": "/tmp/otonom_cikti/video/s-2026-12-21-p2-lagari-hasan-celebi.mp4",
+  "boyut": 17698861
+ },
+ "bolumler": null,
+ "sure_toplam_sn": 282.4,
+ "maliyet": {
+  "usd": 0.0591,
+  "tl": 2.96
+ }
+}
