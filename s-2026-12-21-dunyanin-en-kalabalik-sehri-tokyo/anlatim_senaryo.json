@@ -1,0 +1,315 @@
+{
+ "baslik": "Tokyo Nasıl Dünyanın En Kalabalık Şehri Oldu? 🇯🇵 İnanılmaz Rekor!",
+ "aciklama": "Tam 41 milyonluk nüfusuyla zirvede tek başına oturan Tokyo iki kez sıfırdan kuruldu. Peki kadim başkent Kyoto bu yarışı nasıl kaybetti ve Edo küllerinden nasıl doğdu? Bilgi Topu TV'de tarihin akışına tanık olun!",
+ "sahneler": [
+  {
+   "tur": "dunya",
+   "etiket": "REKOR | DÜNYANIN EN KALABALIK ŞEHRİ",
+   "baslik": "TOKYO 41 MİLYONLA ZİRVEDE!",
+   "kamera": {
+    "merkez": [
+     139.69,
+     35.68
+    ],
+    "genislik_km": 3000
+   },
+   "kamera_son": {
+    "merkez": [
+     139.69,
+     35.68
+    ],
+    "genislik_km": 1500
+   },
+   "ulkeler": [
+    {
+     "iso": "JP"
+    }
+   ],
+   "toplar": [
+    {
+     "iso": "JP",
+     "konum": [
+      139.69,
+      35.68
+     ],
+     "ifade": "kararli",
+     "sapka": "yok"
+    }
+   ],
+   "noktalar": [
+    {
+     "konum": [
+      139.69,
+      35.68
+     ],
+     "etiket": "Büyük Tokyo",
+     "deger": "41 Milyon",
+     "ikon": "nufus",
+     "renk": "#e74c3c"
+    }
+   ],
+   "anlatim": [
+    {
+     "metin": "Tokyo 41 milyonluk rekor nüfusuyla bugün dünyanın en kalabalık metropolü.",
+     "anlam": "buyukluk",
+     "kartlar": [
+      "C21"
+     ]
+    },
+    {
+     "metin": "Peki yerle bir olan bu şehir zirveye nasıl çıktı?",
+     "anlam": "neden"
+    }
+   ]
+  },
+  {
+   "tur": "harita",
+   "harita_turu": "rota",
+   "yil": 1868,
+   "kamera": {
+    "merkez": [
+     137.5,
+     35.3
+    ],
+    "genislik_km": 900
+   },
+   "devletler": [
+    {
+     "ad": "Japonya İmparatorluğu",
+     "rakip": false,
+     "yayilma_merkezi": "Kyoto"
+    }
+   ],
+   "sehirler": [
+    {
+     "ad": "Kyoto",
+     "vurgu": true,
+     "konum": [
+      135.76,
+      35.01
+     ]
+    },
+    {
+     "ad": "Tokyo",
+     "vurgu": true,
+     "konum": [
+      139.69,
+      35.68
+     ]
+    }
+   ],
+   "rotalar": [
+    {
+     "yol": [
+      "Kyoto",
+      "Tokyo"
+     ],
+     "ikon": "atli",
+     "etiket": "Başkentin Nakli",
+     "tur": "rota"
+    }
+   ],
+   "isaretler": [
+    {
+     "ikon": "tac",
+     "yer": "Tokyo",
+     "etiket": "Doğu Başkenti 1868"
+    }
+   ],
+   "anlatim": [
+    {
+     "metin": "Yüzyıllarca başkent kalan Kyoto, 1868 Meiji Restorasyonu ile imparatorluk tacını kaybetti.",
+     "anlam": "degisim",
+     "kartlar": [
+      "C2",
+      "C8",
+      "C10"
+     ]
+    },
+    {
+     "metin": "Tahtım Edo'ya taşındı ve adı Doğu Başkenti oldu!",
+     "anlam": "olay",
+     "konusan": "JP",
+     "kartlar": [
+      "C2",
+      "C10"
+     ]
+    }
+   ]
+  },
+  {
+   "tur": "deprem_lab",
+   "baslik": "1923 BÜYÜK KANTO DEPREMİ FELAKETİ",
+   "buyukluk": 7.9,
+   "derinlik_km": 25,
+   "istasyonlar": [
+    {
+     "ad": "Tokyo",
+     "mesafe_km": 60,
+     "yon": 30
+    }
+   ],
+   "kaynak": "C1",
+   "anlatim": [
+    {
+     "metin": "Fakat yeni başkent 1923 Büyük Kanto depremiyle neredeyse tamamen haritadan silindi.",
+     "anlam": "olay",
+     "kartlar": [
+      "C1",
+      "C3",
+      "C9"
+     ]
+    }
+   ]
+  },
+  {
+   "tur": "harita",
+   "harita_turu": "savas",
+   "yil": 1945,
+   "kamera": {
+    "merkez": [
+     139.69,
+     35.68
+    ],
+    "genislik_km": 600
+   },
+   "devletler": [
+    {
+     "ad": "Japonya",
+     "rakip": false,
+     "yayilma_merkezi": "Tokyo"
+    }
+   ],
+   "sehirler": [
+    {
+     "ad": "Tokyo",
+     "vurgu": true,
+     "konum": [
+      139.69,
+      35.68
+     ]
+    }
+   ],
+   "savas": {
+    "yer": "Tokyo",
+    "taraflar": [
+     "Japonya",
+     "Müttefikler"
+    ],
+    "kazanan": "Müttefikler",
+    "etiket": "Bombardıman 1945"
+   },
+   "anlatim": [
+    {
+     "metin": "İkinci Dünya Savaşı hava bombardımanları kenti ikinci kez küle çevirdi.",
+     "anlam": "olay",
+     "kartlar": [
+      "C1",
+      "C3",
+      "C9"
+     ]
+    }
+   ]
+  },
+  {
+   "tur": "nokta",
+   "baslik": "JAPONYA EKONOMİSİNDE TOKYO PAYI",
+   "birim": "1 nokta = %1 pay",
+   "gruplar": [
+    {
+     "etiket": "Tokyo",
+     "deger": 21
+    },
+    {
+     "etiket": "Kalan Japonya",
+     "deger": 79
+    }
+   ],
+   "anlatim": [
+    {
+     "metin": "Buna rağmen toparlanan şehir, 2022 mali yılında Japonya ekonomisinin %21,2'sini oluşturdu.",
+     "anlam": "karsilastirma",
+     "kartlar": [
+      "C9",
+      "C24",
+      "C29"
+     ]
+    }
+   ]
+  },
+  {
+   "tur": "akis",
+   "baslik": "DÜNYANIN EN BÜYÜK KENTSEL AKIŞI",
+   "model": "nufus",
+   "odak": "HND",
+   "anlatim": [
+    {
+     "metin": "Merkezinde 14 milyon insan yaşayan Tokyo durmaksızın göç çekti.",
+     "anlam": "hareket",
+     "kartlar": [
+      "C20"
+     ]
+    }
+   ]
+  },
+  {
+   "tur": "dunya",
+   "etiket": "FİNAL | BÜYÜK ETKEN",
+   "kamera": {
+    "merkez": [
+     139.69,
+     35.68
+    ],
+    "genislik_km": 2200
+   },
+   "kamera_son": {
+    "merkez": [
+     139.69,
+     35.68
+    ],
+    "genislik_km": 900
+   },
+   "ulkeler": [
+    {
+     "iso": "JP"
+    }
+   ],
+   "toplar": [
+    {
+     "iso": "JP",
+     "konum": [
+      139.69,
+      35.68
+     ],
+     "ifade": "mutlu",
+     "sapka": "yok"
+    }
+   ],
+   "buyuk_yazi": {
+    "yazi": "MUCİZE Mİ, BAŞKENT Mİ?",
+    "ust": "YORUMUNU SEÇ",
+    "cumle": 0
+   },
+   "anlatim": [
+    {
+     "metin": "İki felaketten çıkıp 41 milyona ulaşan Tokyo sence en çok hangisiyle başardı?",
+     "anlam": "neden",
+     "kartlar": [
+      "C1",
+      "C9",
+      "C21"
+     ]
+    },
+    {
+     "metin": "Sence en büyük etken savaş sonrası ekonomik mucize mi, yoksa başkent yapılması mı?",
+     "anlam": "neden",
+     "kartlar": [
+      "C2",
+      "C9"
+     ]
+    }
+   ]
+  }
+ ],
+ "_dikey": true
+}
