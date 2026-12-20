@@ -774,6 +774,9 @@
   ],
   "2026-12-19": [
    "fikir"
+  ],
+  "2026-12-20": [
+   "fikir"
   ]
  },
  "en_bolumler": [
@@ -929,79 +932,9 @@
  "oynatma_en": {
   "Mini World · Season 1": "PLIvGBQws7jrw"
  },
- "_gun": 3,
+ "_gun": 4,
  "fikir_havuzu": {
   "tr": {
-   "2026-12-18": {
-    "sabah": {
-     "slot": "sabah",
-     "ad": "İki Taraflı Geçit",
-     "ana_karakter": "nil",
-     "mekan": "zemin",
-     "nesne": "yapışkan not",
-     "tehlike": "kapının kapanması",
-     "mekanizma": "başarısız plan",
-     "ilk_saniye": "Ekran ikiye bölünür; solda Nil cetvelle eşik yüksekliğini ölçerken sağda Tuna kancasını körlemesine fırlatır.",
-     "problem": "Nil'in kapı altı açıklığını sabitlemek için katladığı yapışkan not takozu, kapının ağırlığıyla anında yassılaşır.",
-     "surpriz": "Yassılaşan yapışkan notun yapışkan şeridi yukarı kıvrılarak kapının altındaki toz fitiline yapışır ve asılı bir merdiven oluşturur.",
-     "cozum": "Nil rotayı iptal etmek yerine bu yapışkan şeridi dikey tırmanış basamağı olarak haritaya dahil eder.",
-     "final": "Tuna kendi ipini bırakıp Nil'in bulduğu yapışkan merdivenden neşeyle yukarı tırmanır.",
-     "final_turu": "komik",
-     "yenilik_puani": 9,
-     "izlenme_potansiyeli": 9
-    },
-    "oglen": {
-     "slot": "oglen",
-     "ad": "Fısıltı ve Pati",
-     "ana_karakter": "pire",
-     "mekan": "zemin",
-     "nesne": "düğme",
-     "tehlike": "evcil hayvanın yaklaşması",
-     "mekanizma": "kaçış",
-     "ilk_saniye": "Pire doğrudan ekrana bakar, işaret parmağını ağzına götürür ve fısıldar: 'Şşşt, bıyıkları göründü!'",
-     "problem": "Sedef düğmenin üzerinde kayan Pire, terliğin altına girmeye çalışırken düğmenin kumaşa takılmasıyla açıkta kalır.",
-     "surpriz": "Terliğin sarkan püskülü Pire'nin üzerine inerek mükemmel bir kamuflaj perdesi oluşturur.",
-     "cozum": "Pire düğmeyi bırakıp püskülün arasına tırmanır ve Paşa burnunu terliğe sürterken hareketsiz bekler.",
-     "final": "Paşa terliği koklayıp hapşırarak uzaklaşır; ekip derin bir nefes alır.",
-     "final_turu": "merak",
-     "yenilik_puani": 9,
-     "izlenme_potansiyeli": 10
-    },
-    "aksam": {
-     "slot": "aksam",
-     "ad": "Ataş Klips Kurtarması",
-     "ana_karakter": "tuna",
-     "mekan": "zemin",
-     "nesne": "ataş",
-     "tehlike": "büyük bir titreşim",
-     "mekanizma": "hayatta kalma",
-     "ilk_saniye": "Ahşap eşiğin derin çatlağından yukarıya doğru yükselen soğuk hava dalgası.",
-     "problem": "Aşırı gerilen kenevir ip koptuğunda Tuna boşluğa doğru savrulurken üst kattan gelen ayak sesleri yeri titretir.",
-     "surpriz": "Nil'in elindeki rulo haritanın ucunda unutulmuş küçük metal bir ataş vardır.",
-     "cozum": "Nil haritayı hızla aşağı sallar, kancalı ataş Tuna'nın kemerine takılır ve onu bir balık gibi yukarı çeker.",
-     "final": "Tuna eşiğin sağlam pervazına basarak kurtulur; ikili eşiğin güvenli köşe haritasını tamamlar.",
-     "final_turu": "tatmin",
-     "yenilik_puani": 8,
-     "izlenme_potansiyeli": 8
-    },
-    "gece": {
-     "slot": "gece",
-     "ad": "Pirinç Dişin Gizemi",
-     "ana_karakter": "bulut",
-     "mekan": "zemin",
-     "nesne": "mıknatıs",
-     "tehlike": "ışığın kapanması",
-     "mekanizma": "keşif",
-     "ilk_saniye": "Tamamen kararmış odada Benek'in sırtındaki kırmızı beneklerin zayıf fosforlu ışıltısı.",
-     "problem": "Odanın tüm ışıkları sönünce kapı kenarındaki tıkırtıların kaynağını bulmak imkânsızlaşır.",
-     "surpriz": "Benek tıkırtıyı takip edip kafasını kapı pervazına vurur ve pirinçten dökülmüş eski bir vida dişi ortaya çıkar.",
-     "cozum": "Bulut elindeki mıknatısla pirincin çevresindeki demir tozlarını temizleyerek vida dişinin yivlerini aydınlatır.",
-     "final": "Vida dişinin aslında süpürgelik arkasına giden gizli bir geçidin anahtar yuvası olduğu anlaşılır.",
-     "final_turu": "merak",
-     "yenilik_puani": 9,
-     "izlenme_potansiyeli": 9
-    }
-   },
    "2026-12-19": {
     "sabah": {
      "slot": "sabah",
@@ -1139,6 +1072,76 @@
      "final": "Pembe ataş, karanlık Çöp Kovası Kanyonu'nda yarının çıkış kapısını aydınlatır.",
      "final_turu": "merak",
      "yenilik_puani": 8,
+     "izlenme_potansiyeli": 9
+    }
+   },
+   "2026-12-21": {
+    "sabah": {
+     "slot": "sabah",
+     "ad": "Lastikli Mancınık Rotası",
+     "ana_karakter": "bulut",
+     "mekan": "zemin",
+     "nesne": "lastik bant",
+     "tehlike": "rüzgâr/vantilatör",
+     "mekanizma": "yeni icat",
+     "ilk_saniye": "Bulut meşe kabuğunun çıkıntısına gerdiği lastik bandı parmağıyla gitar teli gibi tıngırdatır.",
+     "problem": "Tırmanış rotası geniş bir pürüzsüz ahşap düzlüğüyle kesilir, yukarı tırmanacak hiçbir oyuk yoktur ve vantilatör rüzgârı esmektedir.",
+     "surpriz": "Karşıdan gelen rüzgâr, fırlatılan lastik bandın havada paraşüt gibi açılarak bir üstteki ahşap yaprağa takılmasını sağlar.",
+     "cozum": "Bulut lastik bandı bir teleferik hattına dönüştürerek ekibin boşluğu havadan kayarak geçmesini sağlar.",
+     "final": "Pire teleferikten inerken saçları elektriklenip havaya dikilir, ekip gülüşür.",
+     "final_turu": "komik",
+     "yenilik_puani": 8,
+     "izlenme_potansiyeli": 9
+    },
+    "oglen": {
+     "slot": "oglen",
+     "ad": "Çay Poşetinden Hamak",
+     "ana_karakter": "pire",
+     "mekan": "zemin",
+     "nesne": "çay poşeti",
+     "tehlike": "rüzgâr/vantilatör",
+     "mekanizma": "yanlış anlaşılma",
+     "ilk_saniye": "Pire kurumuş bir çay poşetinin ipini çekerek salıncak gibi sallanmaya başlar.",
+     "problem": "Odanın kapısı açılınca oluşan hava akımı çay poşetini fıstık kabuğu kampından uçurmak üzeredir.",
+     "surpriz": "Poşetin ağırlığı rüzgârda bir denge ağırlığı oluşturup kampın kabuğunu oyuğa daha sıkı kilitler.",
+     "cozum": "Pire ipi bırakmak yerine iki oyuk arasına gererek ekibe rüzgârdan korunaklı bir gölgelik kurar.",
+     "final": "Ekip mis gibi papatya kokulu çay hamaklarında dinlenirken Pire gururla göğsünü kabartır.",
+     "final_turu": "komik",
+     "yenilik_puani": 8,
+     "izlenme_potansiyeli": 9
+    },
+    "aksam": {
+     "slot": "aksam",
+     "ad": "Ağırlık Merkezi Operasyonu",
+     "ana_karakter": "nil",
+     "mekan": "zemin",
+     "nesne": "lastik bant",
+     "tehlike": "büyük bir titreşim",
+     "mekanizma": "kurtarma",
+     "ilk_saniye": "Vernik parçaları dökülürken Nil elindeki mini cetvelle düşüş eksenini ve hava akımını ölçer.",
+     "problem": "Tuna'nın ani düşüşü tüm ekibin üzerinde durduğu ahşap çıkıntının dengesini bozar; zemin çökmek üzeredir.",
+     "surpriz": "Yan oymadaki derin girinti ekibin toplam ağırlığını kaldırabilecek kadar sağlam bir destek noktasıdır.",
+     "cozum": "Nil lastik bandı bir emniyet ipi gibi gerip ekibin ağırlığını yan oymaya senkronize bir sıçramayla aktarır.",
+     "final": "Çıkıntı gürültüyle aşağı düşerken ekip yan oymanın korunaklı kovuğunda güven içinde birbirine sarılır.",
+     "final_turu": "sasirtici",
+     "yenilik_puani": 8,
+     "izlenme_potansiyeli": 8
+    },
+    "gece": {
+     "slot": "gece",
+     "ad": "Çay Kaşığında Ay Yansıması",
+     "ana_karakter": "tuna",
+     "mekan": "zemin",
+     "nesne": "çay kaşığı",
+     "tehlike": "süpürge",
+     "mekanizma": "zamanla yarış",
+     "ilk_saniye": "Gece yarısı otomatik robot süpürgenin yeşil sensör ışığı odanın zeminini tarayarak yaklaşır.",
+     "problem": "Robot süpürge meşe sütununun dibini temizlerken güçlü motor titreşimiyle orta boğum kampını sarsmaktadır.",
+     "surpriz": "Oyuğun ucundaki çay kaşığı süpürgenin lazer sensörünü geriye yansıtıp robotu erkenden döndürür.",
+     "cozum": "Tuna kaşığı sokak lambası ve süpürge sensörünün açısına göre çevirip dev cihazı sütundan uzaklaştırır.",
+     "final": "Robot yön değiştirip uzaklaşır; ekip derin bir 'oh' çekip yıldızları izlemeye koyulur.",
+     "final_turu": "sasirtici",
+     "yenilik_puani": 9,
      "izlenme_potansiyeli": 9
     }
    }
