@@ -26,6 +26,10 @@ jobs:
           set -e
           IS="${{ inputs.is || 'gpu_test' }}"
           KUL=$(echo "$KAGGLE_USERNAME" | tr '[:upper:]' '[:lower:]' | tr -d ' ')
+          if [ -z "$KUL" ]; then   # kullanıcı adı gizli bilgisi yoksa anahtardan öğren
+            KUL=$(python -c "from kaggle.api.kaggle_api_extended import KaggleApi as K; a=K(); a.authenticate(); print(a.config_values['username'])" | tail -1)
+          fi
+          echo "kullanıcı: $KUL"
           SLUG="mini-dunya-$(echo $IS | tr '_' '-')"
           mkdir -p /tmp/cekirdek
           python - <<PY
