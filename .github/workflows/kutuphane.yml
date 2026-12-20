@@ -55,17 +55,23 @@ jobs:
           [ -n "$KUL" ] || KUL=$(python -c "from kaggle.api.kaggle_api_extended import KaggleApi as K; a=K(); a.authenticate(); print(a.config_values['username'])" | tail -1)
           SLUG="tk-$(echo ${{ matrix.grup }} | tr '_' '-')"
           python3 -c "import json;json.dump({'title':'tarih kutuphane ${{ matrix.grup }}','id':'$KUL/$SLUG','licenses':[{'name':'other'}]},open('$D/dataset-metadata.json','w'))"
-          du -sh $D
-          if kaggle datasets status "$KUL/$SLUG" >/dev/null 2>&1; then
-            kaggle datasets version -p $D -m "guncelleme $(date -u +%F)" -r zip -q 2>&1 | tail -5
-          else
-            kaggle datasets create -p $D -r zip -q 2>&1 | tail -5
-          fi
+          python kutuphane/paketle.py $D; ls -la $D | head -20; du -sh $D
+          for d in 1 2 3; do
+            if kaggle datasets status "$KUL/$SLUG" >/dev/null 2>&1; then
+              kaggle datasets version -p $D -m "guncelleme $(date -u +%F)" -r skip 2>&1 | tail -5 | tee /tmp/yukle.txt
+            else
+              kaggle datasets create -p $D -r skip 2>&1 | tail -5 | tee /tmp/yukle.txt
+            fi
+            grep -qiE "error|denied|invalid" /tmp/yukle.txt || break
+            echo "yükleme denemesi $d başarısız, bekleniyor"; sleep 120
+          done
+          grep -qiE "error|denied|invalid" /tmp/yukle.txt && echo "::error::Kaggle yüklemesi başarısız"
           echo "VERI_SETI $KUL/$SLUG" | tee -a /tmp/log_${{ matrix.grup }}.txt
       - name: Katalog parçasını sakla
         if: always()
         run: |
-          mkdir -p /tmp/kat && cp /tmp/k/${{ matrix.grup }}/katalog_*.json /tmp/kat/ 2>/dev/null || true
+          mkdir -p /tmp/kat && cp /tmp/yukle.txt /tmp/kat/yukle_${{ matrix.grup }}.txt 2>/dev/null || true
+          cp /tmp/k/${{ matrix.grup }}/katalog_*.json /tmp/kat/ 2>/dev/null || true
           cp /tmp/k/${{ matrix.grup }}/KUNYE.txt /tmp/kat/KUNYE_${{ matrix.grup }}.txt 2>/dev/null || true
           cp /tmp/log_${{ matrix.grup }}.txt /tmp/kat/ || true
       - uses: actions/upload-artifact@v4
