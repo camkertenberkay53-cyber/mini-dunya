@@ -1,0 +1,268 @@
+{
+ "baslik": "Sırpsındığı 1364: Ticaret Yolunu Kesen Gece Baskını",
+ "aciklama": "1364 yılında Meriç boylarında gerçekleşen Sırpsındığı Muharebesi, Osmanlı'nın Balkan ticaret yollarını denetim altına alma mücadelesini anlatıyor. Hacı İlbey komutasındaki akıncıların stratejik zaferi ve Edirne'nin başkent oluşu ele alınıyor.",
+ "karakterler": [
+  {
+   "ad": "Hacı İlbey",
+   "tarif": "A middle-aged Ottoman commander in his 40s, sharp focused eyes, trimmed dark beard, wearing 14th-century leather armor with steel plates and a red turban."
+  },
+  {
+   "ad": "Lala Şahin Paşa",
+   "tarif": "An experienced Ottoman beylerbeyi in his late 50s, grey beard, regal green Ottoman caftan over mail armor."
+  }
+ ],
+ "sahneler": [
+  {
+   "tur": "harita",
+   "harita_turu": "ticaret",
+   "yil": 1362,
+   "kure_acilis": true,
+   "kanca_yazi": "TİCARET YOLUNU KİM KONTROL EDECEK?",
+   "kamera": {
+    "merkez": [
+     25.5,
+     41.5
+    ],
+    "genislik_km": 1100
+   },
+   "kamera_son": {
+    "merkez": [
+     26.55,
+     41.67
+    ],
+    "genislik_km": 600
+   },
+   "devletler": [
+    {
+     "ad": "Osmanlı",
+     "rakip": false,
+     "yayilma_merkezi": "Bursa"
+    },
+    {
+     "ad": "Bizans",
+     "rakip": true
+    }
+   ],
+   "sehirler": [
+    {
+     "ad": "Edirne",
+     "vurgu": true,
+     "konum": [
+      26.55,
+      41.67
+     ]
+    },
+    {
+     "ad": "İstanbul",
+     "vurgu": false,
+     "konum": [
+      28.98,
+      41.01
+     ]
+    }
+   ],
+   "rotalar": [
+    {
+     "yol": [
+      "İstanbul",
+      "Edirne",
+      "Filibe"
+     ],
+     "ikon": "kervan",
+     "etiket": "Ana Ticaret Yolu",
+     "tur": "ticaret"
+    }
+   ],
+   "anlatim": [
+    {
+     "metin": "Konstantinopolis'i Avrupa'ya bağlayan ana ticaret yolunu kesen bir devlet, bölgenin zenginliğini tek başına yönetebilir miydi?",
+     "anlam": "neden",
+     "kartlar": [
+      "C14",
+      "C19"
+     ]
+    }
+   ]
+  },
+  {
+   "tur": "zaman_katman",
+   "baslik": "BALKAN TİCARET YOLU",
+   "bolge": [
+    23.0,
+    40.0,
+    29.0,
+    43.0
+   ],
+   "yillar": [
+    1361,
+    1364
+   ],
+   "devletler": [
+    "Bizans",
+    "Osmanlı",
+    "Macaristan"
+   ],
+   "odak": {
+    "ad": "Filibe",
+    "lon": 24.75,
+    "lat": 42.14,
+    "sahipler": {
+     "1361": "Bizans",
+     "1364": "Osmanlı"
+    },
+    "kaynak": "C15"
+   },
+   "anlatim": [
+    {
+     "metin": "1363'te Filibe'nin fethiyle güzergâhın denetimi Osmanlı'ya geçince, Macar Kralı I. Lajos komutasında büyük bir ordu toplandı.",
+     "anlam": "hareket",
+     "kartlar": [
+      "C3",
+      "C15",
+      "C16",
+      "C20"
+     ]
+    }
+   ]
+  },
+  {
+   "tur": "karsilastirma",
+   "baslik": {
+    "no": "1",
+    "metin": "Kuvvet Dengesi"
+   },
+   "ogeler": [
+    {
+     "etiket": "Haçlı Ordusu (tahminen)",
+     "deger": 30000,
+     "ikon": "asker"
+    },
+    {
+     "etiket": "Hacı İlbey Birliği",
+     "deger": 10000,
+     "ikon": "suvari"
+    }
+   ],
+   "anlatim": [
+    {
+     "metin": "Meriç vadisine inen müttefik ordusu 30.000 ile 60.000 arasındayken, keşfe çıkan Hacı İlbey'in yaklaşık 10.000 akıncısı vardı.",
+     "anlam": "karsilastirma",
+     "kartlar": [
+      "C10",
+      "C16",
+      "C21"
+     ]
+    }
+   ]
+  },
+  {
+   "tur": "arsiv",
+   "ara": "Ottoman miniature 14th century battle",
+   "tip": "minyatur",
+   "baslik": "SIRPSINDIĞI ZAFERİ",
+   "alt": "Osmanlı minyatürü, 16. yüzyıl",
+   "anlatim": [
+    {
+     "metin": "Baskınla dağılan müttefik kuvvetler bozguna uğradı ve Osmanlı kaynaklarına göre Edirne'nin güvenliği kesin olarak sağlandı.",
+     "anlam": "olay",
+     "kartlar": [
+      "C11",
+      "C26"
+     ]
+    }
+   ]
+  },
+  {
+   "tur": "zaman_katman",
+   "baslik": "TRAKYA'DA HÂKİMİYET",
+   "bolge": [
+    24.0,
+    40.5,
+    29.0,
+    42.5
+   ],
+   "yillar": [
+    1361,
+    1365
+   ],
+   "devletler": [
+    "Bizans",
+    "Osmanlı"
+   ],
+   "odak": {
+    "ad": "Edirne",
+    "lon": 26.55,
+    "lat": 41.67,
+    "sahipler": {
+     "1361": "Osmanlı",
+     "1365": "Osmanlı"
+    },
+    "kaynak": "C11"
+   },
+   "anlatim": [
+    {
+     "metin": "1365 yılında Osmanlı Devleti'nin başkenti kalıcı olarak Edirne'ye taşındı.",
+     "anlam": "degisim",
+     "kartlar": [
+      "C11"
+     ]
+    }
+   ]
+  },
+  {
+   "tur": "harita",
+   "harita_turu": "konum",
+   "yil": 1365,
+   "kamera": {
+    "merkez": [
+     26.55,
+     41.67
+    ],
+    "genislik_km": 450
+   },
+   "devletler": [
+    {
+     "ad": "Osmanlı",
+     "rakip": false
+    }
+   ],
+   "sehirler": [
+    {
+     "ad": "Edirne",
+     "vurgu": true,
+     "konum": [
+      26.55,
+      41.67
+     ]
+    }
+   ],
+   "isaretler": [
+    {
+     "ikon": "tac",
+     "yer": "Edirne",
+     "etiket": "Yeni Başkent: Edirne"
+    }
+   ],
+   "sayac": {
+    "deger": "1365",
+    "etiket": "Başkent Değişimi",
+    "ikon": "bayrak"
+   },
+   "anlatim": [
+    {
+     "metin": "Zafere rağmen komutan Hacı İlbey, Lala Şahin Paşa'nın kıskançlığı nedeniyle 1365 yılında zehirlenerek hayatını kaybetti.",
+     "anlam": "olay",
+     "kartlar": [
+      "C2"
+     ]
+    },
+    {
+     "metin": "Peki sizce ticaret yolunu korumak için yapılan bu hamlede Edirne'yi savunan Osmanlı mı, yoksa müttefikler mi haklıydı?",
+     "anlam": "neden",
+     "kartlar": []
+    }
+   ]
+  }
+ ],
+ "_dikey": true
+}

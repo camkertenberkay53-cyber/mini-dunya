@@ -1,0 +1,276 @@
+{
+ "konu": "Sırpsındığı Muharebesi",
+ "format": "shorts",
+ "kimlik": "s-2026-12-21-sirpsindigi-muharebesi",
+ "motor": "anlatim",
+ "notlar": [
+  "haritalar: ['ticaret', 'konum']",
+  "anlamsal kamera: 1 sahneye anlama göre kamera hareketi verildi",
+  "anlatım temposu 13.6 → 14.7 kr/sn (%8 hızlandırıldı)"
+ ],
+ "tarz": "harita",
+ "cesitlilik": {
+  "kanca": "soru",
+  "aci": "ekonomi",
+  "kapanis": "haklı"
+ },
+ "dil": "tr",
+ "arama": [
+  "Sırpsındığı Muharebesi",
+  "I. Murad",
+  "Hacı İlbey"
+ ],
+ "kanca_benzerligi": {
+  "oran": 0.41,
+  "en_benzer": "400 yıllık yenilmez bir ordu, kendi devleti tarafından tek bir günde nasıl yok edildi?"
+ },
+ "dogrulama": [
+  "çıkarıldı: 'Sultan I. Murad Çanakkale Biga'da savaşırken, Hacı İlbey Mer' (Hacı İlbey'in Meriç boyunda tedbirsizce konaklayan orduya ge)",
+  "düzeltildi: '1365 yılında başkent Edirne'ye taşınarak hem Balka' → '1365 yılında Osmanlı Devleti'nin başkenti kalıcı o' (Kartlarda 1365'te başkentin Edirne'ye taşındığı belirtilse d)",
+  "1 sahne cümlesi kalmadığı için çıkarıldı"
+ ],
+ "tamamlanan_konumlar": 1,
+ "atilan_ogeler": [],
+ "kelime": 104,
+ "diyalog_cumle": 0,
+ "ses_modeli": "gemini-3.8-flash-tts",
+ "ses_motoru": [
+  "gemini"
+ ],
+ "anlamsal_plan": [
+  {
+   "sahne": 1,
+   "tur": "harita",
+   "anlam": "neden",
+   "fiil_uyumu": null,
+   "kamera_niyeti": "kay",
+   "kamera": "yaklas"
+  },
+  {
+   "sahne": 2,
+   "tur": "zaman_katman",
+   "anlam": "hareket",
+   "fiil_uyumu": false,
+   "kamera_niyeti": "takip",
+   "kamera": "yok"
+  },
+  {
+   "sahne": 3,
+   "tur": "karsilastirma",
+   "anlam": "karsilastirma",
+   "fiil_uyumu": true,
+   "kamera_niyeti": "kay",
+   "kamera": "yok"
+  },
+  {
+   "sahne": 4,
+   "tur": "arsiv",
+   "anlam": "olay",
+   "fiil_uyumu": null,
+   "kamera_niyeti": "yaklas",
+   "kamera": "yok"
+  },
+  {
+   "sahne": 5,
+   "tur": "zaman_katman",
+   "anlam": "degisim",
+   "fiil_uyumu": false,
+   "kamera_niyeti": "sabit",
+   "kamera": "yok"
+  },
+  {
+   "sahne": 6,
+   "tur": "harita",
+   "anlam": "olay",
+   "fiil_uyumu": null,
+   "kamera_niyeti": "yaklas",
+   "kamera": "yaklas"
+  }
+ ],
+ "gorsel_birlesim": {
+  "palet": "zumrut",
+  "yazi": "garamond",
+  "gecis": "kayma",
+  "kamera": "suzulme",
+  "doku": "vinyet",
+  "yon": 3,
+  "cerceve": "tam",
+  "dekor_tohum": 959199,
+  "gecis_sn": 0.43
+ },
+ "tema": "zumrut",
+ "resim": {
+  "planli": 0,
+  "uretilen": 0
+ },
+ "duzen": {
+  "gorsel": 0.0,
+  "harita": 0.45,
+  "infografik": 0.55
+ },
+ "ses_temposu": {
+  "once": 13.63,
+  "sonra": 14.71,
+  "hedef": 15.0
+ },
+ "_tempo_orani": 1.08,
+ "sure_sn": 57.14,
+ "klip": {
+  "adet": 0,
+  "ekran_sn": 0,
+  "oran": 0.0
+ },
+ "gorsel_atif": [
+  "BattleOfHoms1299.JPG — Unknown authorUnknown author, Public domain (Wikimedia Commons)"
+ ],
+ "foto_sayisi": 0,
+ "yakin_sayisi": 0,
+ "olcek_hesap": [],
+ "fizik_model": [],
+ "arsiv_sayisi": 1,
+ "gorsel_tekrar": {
+  "kare": 38,
+  "tekrar_orani": 0.263
+ },
+ "sinir_kaynaklari": [
+  {
+   "devlet": "Osmanlı",
+   "kaynak": "Ottoman Empire",
+   "sinir_yili": 1400
+  },
+  {
+   "devlet": "Bizans",
+   "kaynak": "Byzantine Empire",
+   "sinir_yili": 1400
+  },
+  {
+   "devlet": "Osmanlı",
+   "kaynak": "Ottoman Empire",
+   "sinir_yili": 1400
+  }
+ ],
+ "gorsel_imza": [
+  "harita:rotalar",
+  "zaman_katman",
+  "karsilastirma",
+  "arsiv",
+  "zaman_katman",
+  "harita:sayac"
+ ],
+ "gorsel_kimlik": {
+  "sahne": [
+   "harita:rotalar",
+   "zaman_katman",
+   "karsilastirma",
+   "arsiv",
+   "zaman_katman",
+   "harita:sayac"
+  ],
+  "animasyon": [
+   "arsiv",
+   "harita",
+   "isaretler",
+   "karsilastirma",
+   "rotalar",
+   "sayac",
+   "zaman_katman"
+  ],
+  "kamera": [
+   "yaklas",
+   "yok",
+   "yok",
+   "yok",
+   "yok",
+   "yaklas"
+  ],
+  "varlik": [
+   "eser:ottoman miniature 14th century battle",
+   "ikon:asker",
+   "ikon:bayrak",
+   "ikon:kervan",
+   "ikon:suvari",
+   "ikon:tac"
+  ],
+  "zemin": [
+   "gorunum:zumrut",
+   "aile:arsiv",
+   "aile:harita",
+   "aile:karsilastirma",
+   "aile:zaman_katman",
+   "palet:zumrut",
+   "yazi:garamond",
+   "gecis:kayma",
+   "kameradili:suzulme",
+   "doku:vinyet",
+   "cerceve:tam"
+  ]
+ },
+ "kare_izi": [
+  "dcd4eded9e0f75b8|5a46524f5160b84259502b36|2258823e208f996739030a25362b310e",
+  "88c4e4fd444accf2|574930435276a7583d4d444f|2740393d2139573b6170543c1e453433",
+  "6ce4ac58d8129ac2|5a4324405284975c53553b48|25373a3b364071245b4c6235372d3d38",
+  "edf63cfcac9298aa|5c393540567aba5e493a3b45|161918373647a72e5750593344314438",
+  "e7f65cfca8b2998e|61363f426979b853463a3838|1b1f1e372d4da126594f5132482c4b3b",
+  "5951cb1f4a8d46eb|a01e2b313581d04e3d373163|282e15174e37448d8e613c3e0b44273d",
+  "684a4e76b04d0ff0|5a101a1f1baeff2418230f30|164b4f1630371a489a99969602020202",
+  "684a4e56b05d0ff0|65161222179dff2219290f24|174d511633381a479696949602020202",
+  "684e4656b04d0ff0|5d1a13231b9dff1d20271324|184b4c1736391b499695929802020202",
+  "685e4666a04d07e8|5d1114241f87ff1b231f1d25|18474518373a1b4b9896939902020202",
+  "e84e4ee6a04d07f1|511616251d90ff23261d1c27|17484919353a1b4c9695949702010102",
+  "e84e4ee6a84d0d71|501717221a8aff1f281d1d22|154b4d1932391d4d9796939202010102",
+  "3b7928e187d44ff7|4620233f2aa5ff36313a2142|5b432f08cabf8b028639100a07080818",
+  "1b79a8beb7d42bf3|3d271c2f30aaff312a242430|3e2f2305a08d95447797220705060611",
+  "1b79a8beb7dc2bf0|4f12262d2abfff3a1b35232c|3f302405a48e92437792240705060613",
+  "1b79a8b2b7dc27f1|3322292a2fb9ff2b2d312628|41322505a58d8c437297240705060613",
+  "5b7128b2b7d43769|471a2a3728a8ff352a3d1e19|42302405ac938e446d8f210705060514",
+  "6609e3ecfc4c4589|7e2f313a3593ff322e31263c|393d28243a9872714557612f2d1c0403",
+  "3c98ebbacc859ad2|7f32384e4d9dc5412d251e5e|2b2f3d307581976b33382f30191b1d1b",
+  "3c9cabbac48592d2|7e2f36554c97c4413024225e|2a2e3d317680956b333a2e31191b1d1b",
+  "3c9ca9b8cc8d92d2|872d3a4a598ec74030292057|2b2e3c31787d9465333e322f191c1d1c",
+  "3cb8a9b8cccd92d2|793d3a425992c24a2a2c2355|2b2f4031787e91623040372e191c1c1b",
+  "3ca889aacccd92d2|8735354a4e9cc4452b272155|2b314131767e8c5e2f443d2d191b1b1a",
+  "686e56ad804d0ff0|56111e1423a6ff1f1b230c23|175158143f362e498a89898f02020202",
+  "686657adc04d0ff0|5b1914161da8ff1e1b200c1f|19525b1443352d488588889102020202",
+  "685657adc04d0ff0|541b11181da0ff1f1f220a2a|1a51571545352e488488889202020202",
+  "27c5953a24f02740|bc262330347eff241f281036|1844174c531d34345b7b8b7b3a430202",
+  "b9e20df994a4a1ac|514338475591c05444442937|151a192e263a5c21657257265f545940",
+  "9de62df984a4a9ee|4b393a3d4394d25939413848|12161430273e661f696d512e595d583b",
+  "d9e62d7994a4a9ca|59373042408bd1534a3e3447|1216132e2b4266206571532e595e5338",
+  "d9e22d798ca4a9ca|573a2b484c92d05a2e463046|1317172f2c3961206672532f5a5e5636",
+  "cbf63df18da4b9ea|543432424794d5554341353c|121615302840651b6c75552e575e5432",
+  "c9f62df994a4b9ea|52313a425394c8554243333b|1516152f2544631b6f78562c525a5532",
+  "cd760df18ce4b1cc|4c3839435686cd5e3b3b2c4d|141717342644631a6e774f2b59505739",
+  "8df60df18ce4b9ca|4f3b39395d82c9633c4a2c3e|141616342642651a6e78502c56535737",
+  "add65df994e4b1ca|57363c414d9fb2544745313d|18191832223d601b6f7b532b57535837",
+  "c7564df18ce4b1cc|4b4232404895c65a3d3d344b|14161734244661176e755330594e5837",
+  "875e4df1ace4b1ac|524130444e89d75343373342|14161734244763186d74552e594d573a"
+ ],
+ "ozgunluk": {
+  "puan": 79,
+  "karsilastirilan": 10,
+  "en_benzer": [
+   {
+    "video": "s-2026-12-20-ipek-yolu",
+    "sahne": 0.222,
+    "animasyon": 0.625,
+    "kamera": 0.2,
+    "varlik": 0.222,
+    "zemin": 0.294,
+    "kare": 0.0,
+    "toplam": 0.21
+   }
+  ]
+ },
+ "kalite_hatalari": [],
+ "gecti": true,
+ "mp4": {
+  "yol": "/tmp/otonom_cikti/video/s-2026-12-21-sirpsindigi-muharebesi.mp4",
+  "boyut": 24482485
+ },
+ "bolumler": null,
+ "sure_toplam_sn": 271.6,
+ "maliyet": {
+  "usd": 0.0879,
+  "tl": 4.4
+ }
+}
