@@ -16,6 +16,10 @@ kos(f"wget -q https://download.blender.org/release/Blender4.2/{dosya} -O /tmp/b.
 B = f"/tmp/{dosya[:-7]}/blender"
 kos("apt-get -qq install -y libegl1 libgl1 libxkbcommon0 libsm6 libxi6 libxrender1 >/dev/null 2>&1")
 open("/tmp/sahne.py", "w").write(r'''__SAHNE__''')
+os.makedirs("/tmp/ortak", exist_ok=True)
+open("/tmp/ortak/varlik.py", "w").write(r'''__VARLIK__''')
+open("/tmp/ortak/cevre.py", "w").write(r'''__CEVRE__''')
+os.environ.update({"ORTAK": "/tmp/ortak", "BIYOM": "bozkir", "VARLIK_ONBELLEK": "/tmp/ph"})
 KARE, OLCEK, ORNEK = 144, 67, 10
 for c in ("A", "B", "C"):
     t = time.time()

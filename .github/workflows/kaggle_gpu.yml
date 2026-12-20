@@ -42,7 +42,7 @@ jobs:
           mkdir -p /tmp/cekirdek
           python - <<PY
           s = open("kaggle/$IS/calistir.py").read()
-          s = s.replace("__SAHNE__", open("kaggle/$IS/sahne.py").read().replace("'''", '"""')).replace("__MOD__", "$MOD")
+          s = s.replace("__SAHNE__", open("kaggle/$IS/sahne.py").read().replace("'''", '"""')).replace("__MOD__", "$MOD").replace("__VARLIK__", open("kaggle/ortak/varlik.py").read().replace("'''", '"""')).replace("__CEVRE__", open("kaggle/ortak/cevre.py").read().replace("'''", '"""'))
           open("/tmp/cekirdek/kernel.py", "w").write(s)
           import json
           json.dump({"id": "$KUL/$SLUG", "title": "$SLUG", "code_file": "kernel.py", "language": "python",

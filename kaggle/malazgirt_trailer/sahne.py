@@ -3,6 +3,8 @@ Gerçek arazi: AWS Terrain Tiles (terrarium, açık veri). Ordular: örneklenmi�
 Atmosfer: Nishita gökyüzü + mist geçişiyle hava perspektifi (hacim yok → hızlı). Çıktı: kareler + sonuc.json.
 Argümanlar: -- CIKTI [kare_say] [olcek_yuzde] [ornek]"""
 import bpy, bmesh, io, json, math, os, random, sys, time, urllib.request
+sys.path.insert(0, os.environ.get("ORTAK", "/tmp/ortak"))
+import cevre, varlik  # noqa: E402
 
 A = sys.argv[sys.argv.index("--") + 1:]
 CIKTI = A[0]; CEKIM = A[1]; KARE = int(A[2]); OLCEK = int(A[3]); ORNEK = int(A[4])
@@ -106,18 +108,15 @@ L.new(kaya.outputs[2], bsdf.inputs["Base Color"])
 bump = N_.new("ShaderNodeBump"); bump.inputs["Strength"].default_value = 0.35
 L.new(g3.outputs["Fac"], bump.inputs["Height"]); L.new(bump.outputs["Normal"], bsdf.inputs["Normal"])
 me.materials.append(mat)
+BIYOM = os.environ.get("BIYOM", "bozkir")
+_pbr, _katman = cevre.zemin_malzemesi(BIYOM)
+if _katman:
+    me.materials.clear(); me.materials.append(_pbr)
+sonuc["zemin_doku_katmani"] = _katman
 
 # ---------------------------------------------------------------- 2. GÖKYÜZÜ + GÜNEŞ (26 Ağustos, ikindi)
-w = bpy.data.worlds.new("dunya"); sc.world = w; w.use_nodes = True
-sky = w.node_tree.nodes.new("ShaderNodeTexSky"); sky.sky_type = "NISHITA"
-sky.sun_elevation = math.radians(17); sky.sun_rotation = math.radians(285); sky.altitude = 1500
-sky.air_density = 1.0; sky.dust_density = 1.0
-w.node_tree.links.new(sky.outputs["Color"], w.node_tree.nodes["Background"].inputs["Color"])
-w.node_tree.nodes["Background"].inputs["Strength"].default_value = 0.22
-bpy.ops.object.light_add(type="SUN"); gunes = bpy.context.active_object
-gunes.rotation_euler = (math.radians(90 - 17), 0, math.radians(285 - 180 + 90))
-gunes.data.energy = 3.0; gunes.data.angle = math.radians(1.2); gunes.data.color = (1.0, 0.93, 0.82)
-
+sonuc.update(cevre.gokyuzu(sc, BIYOM, 17, 285))
+w = sc.world
 # ---------------------------------------------------------------- 3. ORDULAR (temsili diziliş)
 def malzeme(ad, renk, puruz=0.7, metal=0.0, cesit=0.35):
     m = bpy.data.materials.new(ad); m.use_nodes = True; t = m.node_tree; b = t.nodes["Principled BSDF"]
@@ -171,7 +170,11 @@ SABLON = {"biz_piyade": piyade("biz_piyade", biz_k, biz_kal), "sel_atli": atli("
 for o in SABLON.values():
     o.location = (0, 0, -5000)   # şablonlar görünmez yerde (örnekleme kopyaları kullanılır)
 
+BLOKLAR = []
+
+
 def birlik(sablon, cx, cy, sira, kolon, ara=1.5, aci=0.0, hareket=(0, 0), sancak=None):
+    BLOKLAR.append((cx + hareket[0] / 2, cy + hareket[1] / 2, max(sira, kolon) * ara * 0.6 + abs(hareket[1]) / 2 + 6))
     """Blok: vertex örnekleme. Her asker araziye oturur; hafif rastgele sapma (mekanik ızgara görünmesin)."""
     me = bpy.data.meshes.new("blok"); bm = bmesh.new(); rnd = random.Random(int(cx * 13 + cy * 7))
     ca, sa = math.cos(aci), math.sin(aci)
@@ -228,6 +231,12 @@ for k in range(-6, 7):
     yy = -380 + abs(k) ** 1.6 * 22
     adet += birlik(SABLON["sel_atli"], k * 130, yy, 10, 30, ara=3.0, aci=aci, hareket=(k * 6, 40 + abs(k) * 6), sancak=sancak_sel)
 sonuc["asker"] = adet
+
+# bitki/kaya serpintisi: çekimin baktığı bölgede yoğun, dışa doğru seyrek; ordu bloklarının altı boş
+SERP = {"A": ((-200, -600), 1600, 0.35), "B": ((-450, -380), 650, 1.0), "C": ((20, 200), 700, 1.0)}
+_m, _r, _k = SERP[CEKIM]
+sonuc["serpinti_tur"] = cevre.serpistir(sc, arazi, BIYOM, _m, _r, yogunluk_carpani=_k, tohum=3, dislama=BLOKLAR)
+sonuc["varliklar"] = varlik.KAYIT
 
 # toz: hareket eden Selçuklu atlılarının arkasında hacimsel toz (gürültülü yoğunluk, düşük adım sayısı)
 tm = bpy.data.materials.new("toz"); tm.use_nodes = True; tn = tm.node_tree
