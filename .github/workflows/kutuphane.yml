@@ -1,0 +1,104 @@
+name: Kütüphane topla
+# 3B varlık kütüphanesini (Poly Haven, ambientCG, Sketchfab CC0/CC-BY) indirip Kaggle'a özel veri seti olarak yükler.
+# Tetik: kutuphane/BASLAT dosyası ("hepsi" ya da boşlukla ayrılmış grup adları).
+on:
+  push:
+    branches: [kaggle-gpu-test]
+    paths: ["kutuphane/BASLAT"]
+permissions:
+  contents: write
+jobs:
+  hazirla:
+    runs-on: ubuntu-latest
+    outputs:
+      gruplar: ${{ steps.g.outputs.gruplar }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: g
+        run: |
+          python3 - <<'PY' >> $GITHUB_OUTPUT
+          import json
+          tum = list(json.load(open("kutuphane/gruplar.json")))
+          s = open("kutuphane/BASLAT").read().split()
+          sec = tum if (not s or s[0] == "hepsi") else [x for x in s if x in tum]
+          print("gruplar=" + json.dumps(sec))
+          PY
+  topla:
+    needs: hazirla
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    strategy:
+      fail-fast: false
+      max-parallel: 5
+      matrix:
+        grup: ${{ fromJson(needs.hazirla.outputs.gruplar) }}
+    env:
+      KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_API_TOKEN }}
+      KAGGLE_USERNAME: ${{ secrets.KAGGLE_USERNAME }}
+      SKETCHFAB: ${{ secrets.SKETCHFAB }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Disk aç
+        run: |
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL || true
+          df -h / | tail -1
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.11" }
+      - run: pip install -q "kaggle>=1.8.0" six
+      - name: İndir
+        run: SINIR_GB=9 python kutuphane/topla.py ${{ matrix.grup }} /tmp/k/${{ matrix.grup }} 2>&1 | tee /tmp/log_${{ matrix.grup }}.txt
+      - name: Kaggle veri setine yükle
+        run: |
+          set -e
+          D=/tmp/k/${{ matrix.grup }}
+          KUL=$(echo "$KAGGLE_USERNAME" | tr '[:upper:]' '[:lower:]' | tr -d ' ')
+          [ -n "$KUL" ] || KUL=$(python -c "from kaggle.api.kaggle_api_extended import KaggleApi as K; a=K(); a.authenticate(); print(a.config_values['username'])" | tail -1)
+          SLUG="tk-$(echo ${{ matrix.grup }} | tr '_' '-')"
+          python3 -c "import json;json.dump({'title':'tarih kutuphane ${{ matrix.grup }}','id':'$KUL/$SLUG','licenses':[{'name':'other'}]},open('$D/dataset-metadata.json','w'))"
+          du -sh $D
+          if kaggle datasets status "$KUL/$SLUG" >/dev/null 2>&1; then
+            kaggle datasets version -p $D -m "guncelleme $(date -u +%F)" -r zip -q 2>&1 | tail -5
+          else
+            kaggle datasets create -p $D -r zip -q 2>&1 | tail -5
+          fi
+          echo "VERI_SETI $KUL/$SLUG" | tee -a /tmp/log_${{ matrix.grup }}.txt
+      - name: Katalog parçasını sakla
+        if: always()
+        run: |
+          mkdir -p /tmp/kat && cp /tmp/k/${{ matrix.grup }}/katalog_*.json /tmp/kat/ 2>/dev/null || true
+          cp /tmp/k/${{ matrix.grup }}/KUNYE.txt /tmp/kat/KUNYE_${{ matrix.grup }}.txt 2>/dev/null || true
+          cp /tmp/log_${{ matrix.grup }}.txt /tmp/kat/ || true
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: kat-${{ matrix.grup }}
+          path: /tmp/kat
+  katalog:
+    needs: topla
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with: { path: /tmp/parca, pattern: "kat-*", merge-multiple: true }
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 0 }
+      - name: Katalogları kutuphane-katalog dalına yaz
+        run: |
+          git config user.name "kutuphane-bot"; git config user.email "bot@users.noreply.github.com"
+          git fetch origin kutuphane-katalog && git checkout kutuphane-katalog || git checkout --orphan kutuphane-katalog
+          git rm -rq . 2>/dev/null || true
+          git checkout origin/kutuphane-katalog -- . 2>/dev/null || true
+          mkdir -p katalog && cp /tmp/parca/* katalog/ 2>/dev/null || true
+          python3 - <<'PY'
+          import glob, json
+          tum = []
+          for p in sorted(glob.glob("katalog/katalog_*.json")):
+              tum += json.load(open(p))
+          json.dump(tum, open("katalog/TUM.json", "w"), ensure_ascii=False, indent=1)
+          ozet = {}
+          for v in tum:
+              k = v.get("kategori") or (v["kaynak"] + "_" + v["tur"]); ozet[k] = ozet.get(k, 0) + 1
+          open("katalog/OZET.txt", "w").write("\n".join(f"{k}: {n}" for k, n in sorted(ozet.items())) + f"\nTOPLAM: {len(tum)}\n")
+          print(open("katalog/OZET.txt").read())
+          PY
+          git add katalog && git commit -qm "kütüphane kataloğu $(date -u +%F_%H%M)" && git push -q origin kutuphane-katalog || echo "değişiklik yok"
