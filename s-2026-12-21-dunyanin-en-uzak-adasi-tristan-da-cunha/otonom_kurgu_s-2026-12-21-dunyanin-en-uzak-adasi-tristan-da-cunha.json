@@ -1,0 +1,305 @@
+{
+ "konu": "Dünyanın en uzak adası Tristan da Cunha",
+ "format": "shorts",
+ "kimlik": "s-2026-12-21-dunyanin-en-uzak-adasi-tristan-da-cunha",
+ "motor": "anlatim",
+ "notlar": [
+  "haritalar: ['rota', 'rota']",
+  "anlatım temposu 12.4 → 13.3 kr/sn (%8 hızlandırıldı)"
+ ],
+ "tarz": "dunya",
+ "cesitlilik": {
+  "kanca": "soru",
+  "aci": "lider",
+  "kapanis": "en"
+ },
+ "dil": "tr",
+ "arama": [
+  "Tristan da Cunha",
+  "Saint Helena, Ascension ve Tristan da Cunha",
+  "Ulaşılmaz Ada"
+ ],
+ "kanca_benzerligi": {
+  "oran": 0.38,
+  "en_benzer": "Fransa güçlü bir mandayken İskenderun Sancağı'nı neden Türkiye'ye bırakmak zorunda kaldı?"
+ },
+ "dogrulama": [
+  "çıkarıldı: 'Dünyanın medeniyetten en uzak yerinde yaşamak ister miydin?' ('en uzak' iddiası kartlarda yer almamaktadır.)",
+  "düzeltildi: '1. STRATEJİ: İngiliz liderler adayı korumak için m' → '1. STRATEJİ: İngiliz yetkililer adada yerleşim kur' (Adayı 'korumak için' mahkûm gönderme ifadesi kartlarda bulun)",
+  "çıkarıldı: '3. ULAŞILAMAZLIK: Uçak pisti bulunmayan adaya ancak haftalar' (Uçak pisti bulunmadığı ve ancak haftalar süren gemi seferler)",
+  "düzeltildi: 'Bozcaada'nın yaklaşık iki katı olan bu adada yalnı' → 'Bu adada yalnızca 250 civarında insan yaşıyor.' ('Bozcaada'nın yaklaşık iki katı' karşılaştırması kartlarda b)",
+  "1 sahne cümlesi kalmadığı için çıkarıldı"
+ ],
+ "tamamlanan_konumlar": 0,
+ "atilan_ogeler": [],
+ "kelime": 99,
+ "diyalog_cumle": 0,
+ "ses_modeli": "gemini-3.8-flash-tts",
+ "ses_motoru": [
+  "gemini"
+ ],
+ "anlamsal_plan": [
+  {
+   "sahne": 1,
+   "tur": "dunya",
+   "anlam": "tanim",
+   "fiil_uyumu": null,
+   "kamera_niyeti": "serbest",
+   "kamera": "yaklas"
+  },
+  {
+   "sahne": 2,
+   "tur": "harita",
+   "anlam": "olay",
+   "fiil_uyumu": null,
+   "kamera_niyeti": "yaklas",
+   "kamera": "yaklas"
+  },
+  {
+   "sahne": 3,
+   "tur": "olcek",
+   "anlam": "karsilastirma",
+   "fiil_uyumu": true,
+   "kamera_niyeti": "kay",
+   "kamera": "yok"
+  },
+  {
+   "sahne": 4,
+   "tur": "harita",
+   "anlam": "neden",
+   "fiil_uyumu": null,
+   "kamera_niyeti": "kay",
+   "kamera": "sabit"
+  },
+  {
+   "sahne": 5,
+   "tur": "dunya",
+   "anlam": "hareket",
+   "fiil_uyumu": true,
+   "kamera_niyeti": "takip",
+   "kamera": "sabit"
+  },
+  {
+   "sahne": 6,
+   "tur": "teleskop",
+   "anlam": "buyukluk",
+   "fiil_uyumu": false,
+   "kamera_niyeti": "uzaklas",
+   "kamera": "yok"
+  },
+  {
+   "sahne": 7,
+   "tur": "olcek",
+   "anlam": "karsilastirma",
+   "fiil_uyumu": true,
+   "kamera_niyeti": "kay",
+   "kamera": "yok"
+  },
+  {
+   "sahne": 8,
+   "tur": "dunya",
+   "anlam": "tanim",
+   "fiil_uyumu": null,
+   "kamera_niyeti": "serbest",
+   "kamera": "sabit"
+  }
+ ],
+ "gorsel_birlesim": {
+  "palet": "altin",
+  "yazi": "manset",
+  "gecis": "capraz",
+  "kamera": "suzulme",
+  "doku": "temiz",
+  "yon": 0,
+  "cerceve": "tam",
+  "dekor_tohum": 21287,
+  "gecis_sn": 0.35
+ },
+ "gorunum": "altin",
+ "resim": {
+  "planli": 0,
+  "uretilen": 0
+ },
+ "duzen": {
+  "gorsel": 0.0,
+  "harita": 0.24,
+  "infografik": 0.76
+ },
+ "ses_temposu": {
+  "once": 12.37,
+  "sonra": 13.33,
+  "hedef": 15.0
+ },
+ "_tempo_orani": 1.08,
+ "sure_sn": 54.42,
+ "klip": {
+  "adet": 0,
+  "ekran_sn": 0,
+  "oran": 0.0
+ },
+ "gorsel_atif": [],
+ "foto_sayisi": 0,
+ "yakin_sayisi": 0,
+ "olcek_hesap": [
+  [
+   "boyut: uzunluk · taban birim: m",
+   "İnsan: 1.7 m = 1.7 m [yaklasik; kaynak katalog: Yetişkin ortalama boyu ≈ 1,6-1,8 m]",
+   "Everest: 8848.86 m = 8848.86 m [olculmus; kaynak katalog: Nepal-Çin ortak ölçümü (2020)]",
+   "Dünya: 12742 km = 1.2742e+07 m [olculmus; kaynak katalog: NASA Dünya Bilgi Sayfası (ortalama çap)]",
+   "Everest / İnsan = 8848.86 / 1.7 = ×5205.21",
+   "Dünya / Everest = 1.2742e+07 / 8848.86 = ×1439.96",
+   "uç oran: ×7.49529e+06"
+  ]
+ ],
+ "fizik_model": [],
+ "arsiv_sayisi": 0,
+ "yazi_cakismasi": 2,
+ "uydu_doku": {
+  "ad": "nasa_21600",
+  "genislik": 16384
+ },
+ "gorsel_tekrar": {
+  "kare": 36,
+  "tekrar_orani": 0.028
+ },
+ "sinir_kaynaklari": [
+  {
+   "devlet": "Portekiz",
+   "kaynak": "Portugal",
+   "sinir_yili": 1500
+  },
+  {
+   "devlet": "İngiltere",
+   "kaynak": "United Kingdom",
+   "sinir_yili": 1783
+  }
+ ],
+ "gorsel_imza": [
+  "dunya:toplar",
+  "harita:rotalar",
+  "olcek",
+  "harita:sayac",
+  "dunya:toplar",
+  "teleskop",
+  "olcek",
+  "dunya:damga"
+ ],
+ "gorsel_kimlik": {
+  "sahne": [
+   "dunya:toplar",
+   "harita:rotalar",
+   "olcek",
+   "harita:sayac",
+   "dunya:toplar",
+   "teleskop",
+   "olcek",
+   "dunya:damga"
+  ],
+  "animasyon": [
+   "damga",
+   "dunya",
+   "harita",
+   "isaretler",
+   "olcek",
+   "rotalar",
+   "sayac",
+   "teleskop",
+   "toplar",
+   "ulkeler"
+  ],
+  "kamera": [
+   "yaklas",
+   "yaklas",
+   "yok",
+   "sabit",
+   "sabit",
+   "yok",
+   "yok",
+   "sabit"
+  ],
+  "varlik": [
+   "ikon:defter",
+   "ikon:gemi",
+   "ikon:insan"
+  ],
+  "zemin": [
+   "gorunum:altin",
+   "aile:dunya",
+   "aile:harita",
+   "aile:olcek",
+   "aile:teleskop",
+   "palet:altin",
+   "yazi:manset",
+   "gecis:capraz",
+   "kameradili:suzulme",
+   "doku:temiz",
+   "cerceve:tam"
+  ]
+ },
+ "kare_izi": [
+  "61a13e3632b04172|3e2b345a57bacd574b2b2a29|40b8ae5e1d0d1d39273539322029332d",
+  "61b163d951717234|4f212f4753d6d33a40352f38|48e1d85c16140e17333c2f28172f2318",
+  "f98785a010a0f074|6a3c3c3e4ca899413e44493c|2393a53b433b2c2c4c5f3c131a292b20",
+  "1c5b721f9d131d58|79463d4f39689749583c2f66|4f229d99291547486a0506673a0e302c",
+  "e4b3e2dfdd6675c7|4e2a3e495d87a1485b4d3d45|314d47443d64162972765f63080a0c43",
+  "4760c5495812f278|712b322d3fb1c33d61383c37|17a764633fa3101345080d0a0a687d19",
+  "e3c9c96662205a0d|a41b35303480ca442d473469|37d00d0e0e77150d6fff500c0d0c0c22",
+  "e7c84966602197d5|6b263955548ebf3e33352969|42b21b191e741d1a6ff9500c0c0b0b1d",
+  "daea4d12c0c12900|380c0a3e2680ff4323131112|82e3d2940403030356a5070705050505",
+  "eaeac5a2a0c07315|ff0e180a2361ff221f0a049e|4b8c835a7a9c02027a96050503030303",
+  "eaeac8a1a0cc4100|ff1312082571ff29131004a7|417c744f88a802026a842a1b03030303",
+  "eaeaccaaaacc2500|ff1a0a0a1869dd1b100b0af1|2f5852386b84584b51644d4502020202",
+  "bacccaaaaacc9300|ff1603091d50d417080c0dee|2f4e5f3f667c635e4c5c473f02020202",
+  "9adccaaaaacc9600|ff170716193fce1f120516e8|354d653e677a615c4b5a463e02020202",
+  "9adccaaaaacc1300|ff170b161747c91d120920d4|374e693e6778605b4b58463c02020202",
+  "17ed76c39c19d61f|3e274350568eaa4f5e41334c|29263c491b756d88770f1c140d3b3867",
+  "714863e36b28e3c2|752c2e43377ef14c56412437|11583c330ec0546b34783f050c552e0e",
+  "e0f361a7f229724e|9b3322283093e6403b36166c|137f60590c8909163fb268070d34391b",
+  "6263f7777229324f|922d29384292da384231235b|127e54521074112044b76e090e33381d",
+  "6983c46567eead2e|722a1b3c2d78f5304a4f3070|b6af8d3b2e88130a0a270b1938281b23",
+  "790fc9e63a2e779f|502e23303170ff3e5b794924|a5b1aa4e1e300a0b0e0c327d0914223b",
+  "790bcd63bb17739d|4d21243d42a3ed3c4c5c4230|9bb2ac442337141117132e640a0e273e",
+  "390fcde31b1e7bbf|413022233891ff3e4f7d2c37|a9b4ae452e340a0c1b08395f090c2338",
+  "e40d537333b27bfc|67282531318fff43303c2a4f|49625d3820685b19417b7e5006090f11",
+  "e4e8373934f2e8cc|150f094551a0ff421a100e15|44a09946262827245d785c4a06080806",
+  "e4e807313396f0ba|13141e1944b7ff481f190d11|4098924524232222676b715806090906",
+  "e8ea3379298cd544|561c081c3f8cff2631813537|3efbf94e116267272517181702020202",
+  "e4e871ccd028e194|5a3c4f4f3892ff293332253c|228e872726b098106862371201020101",
+  "d4d4f0c8402ad800|481c28464283ff3d34291410|53fbf45d0f49400237351e1407070807",
+  "d4d4a2a5a0cc4400|ff100522193eff1d10140dc0|309f7c29adbc0202738b080602020202",
+  "d4d4eaacaacc9b09|ff1c0e142037f31e0c1510d0|248061218a97140d5b6f655403020203",
+  "f047a54919e0e4e4|543a425e5b97af373a3b3b41|3bd4c36426211a16292e20151d542e1c",
+  "7a6760c539e0e276|6c2f36413e9cda2c4e473739|29c2ce663c300e0a1c31200c22533431",
+  "f9b3b482a1e4f034|6b33374a56a3af473843432a|3ebfc25d33281812212f230f29473d24",
+  "b99bc48391e0f0ba|6437383834a9d842444e332f|2dc6d4682836130c20301e0d253b4824",
+  "b19bc0c1d1e0e0da|68362c4747a9d03834553432|3bbcc36c1a34200a203a1f0d22474326"
+ ],
+ "ozgunluk": {
+  "puan": 77,
+  "karsilastirilan": 10,
+  "en_benzer": [
+   {
+    "video": "s-2026-12-19-napolyon-louisiana-yi-neden-abd-ye-satti",
+    "sahne": 0.19,
+    "animasyon": 0.538,
+    "kamera": 0.5,
+    "varlik": 0.25,
+    "zemin": 0.375,
+    "kare": 0.0,
+    "toplam": 0.231
+   }
+  ]
+ },
+ "kalite_hatalari": [],
+ "gecti": true,
+ "mp4": {
+  "yol": "/tmp/otonom_cikti/video/s-2026-12-21-dunyanin-en-uzak-adasi-tristan-da-cunha.mp4",
+  "boyut": 23696885
+ },
+ "bolumler": null,
+ "sure_toplam_sn": 372.7,
+ "maliyet": {
+  "usd": 0.0837,
+  "tl": 4.18
+ }
+}
