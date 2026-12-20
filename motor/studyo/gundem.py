@@ -83,7 +83,8 @@ büyüklüğü", "… nasıl oldu?". Gündemle bağ açık olsun (ör. gündemde
 gündemde bir deprem → 'En çok deprem yaşanan 5 ülke' — kurbanlardan söz etmeden, bilimsel açıdan).
 
 YASAK: güncel siyaset, seçim, savaş/terör, suç, ölüm/kaza haberi, skandal, magazin/ünlü özel hayatı, spor maç sonucu,
-din/etnik tartışma, fiyat/zam haberleri. Uygun aday yoksa "konu": null.
+din/etnik tartışma, fiyat/zam haberleri; Türkiye'yi herhangi bir ülkeyle savaş / askerî güç / "kim kazanırdı"
+karşılaştırması. Uygun aday yoksa "konu": null.
 Daha önce yapılanları TEKRARLAMA: {kullanilmis}
 
 ADAYLAR:
@@ -104,7 +105,8 @@ def konu_sec(g, kullanilan: list[str] | None = None, getir=_get, simdi: datetime
     y = _gemini_json(g, ISTEM.format(kullanilmis="; ".join((kullanilan or [])[-60:]) or "-", adaylar=satir),
                      "gundem_konu", {})
     konu = (y or {}).get("konu")
-    if isinstance(konu, str) and konu.strip():
+    from motor.studyo.konu_kurali import hassas
+    if isinstance(konu, str) and konu.strip() and not hassas(konu):
         konu = re.sub(r"\s+", " ", konu).strip()[:80]
         if not any(konu.lower() == k.lower() for k in kullanilan or []):
             return {"konu": konu, "gundem": y.get("gundem"), "neden": y.get("neden")}

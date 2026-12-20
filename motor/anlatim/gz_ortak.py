@@ -217,24 +217,31 @@ def imza_acik(kanal: str) -> list[str]:
     return [t for t, a in IMZA[kanal] if os.environ.get(a, "0") == "1"]
 
 
-def imza_en_az(bicim: str, bolum_mu: bool = False) -> int:
-    # Faz-155 (kullanıcı: "düz haritalar görmek istemiyorum"): Shorts ve her bölümde en az 2, tek parça uzunda 4
+def imza_en_az(bicim: str, bolum_mu: bool = False, kanal: str = "tarih") -> int:
+    # Faz-155 (kullanıcı: "düz haritalar görmek istemiyorum"): Shorts ve her bölümde en az 2, tek parça uzunda 4.
+    # Faz-158 (kullanıcı: "Bilgi Topu'nda geliştirdiğimiz özellikler daha çok olsun"): Bilgi Topu Shorts'ta en az 3.
+    if kanal == "dunya":
+        return 3 if (bicim == "shorts" or bolum_mu) else 5
     return 2 if (bicim == "shorts" or bolum_mu) else 4
 
 
 DUZ_TURLER = ("harita", "dunya")   # imza tekniği olmayan düz harita / küre sahneleri
 
 
-def duz_en_cok(bicim: str, bolum_mu: bool = False) -> int:
+def duz_en_cok(bicim: str, bolum_mu: bool = False, kanal: str = "tarih") -> int:
+    if kanal == "dunya":
+        return 2 if bicim == "shorts" else (2 if bolum_mu else 4)
     return 2 if bicim == "shorts" else (3 if bolum_mu else 5)
 
 
 def oncelik(kanal: str) -> str:
+    from motor.studyo.konu_kurali import ISTEM_KURALI
     acik_ = imza_acik(kanal)
     if not acik_:
-        return ""
-    return ("İMZA TEKNİKLERİ ZORUNLU (kullanıcı kararı: iki kanalda bütün Shorts ve uzun videolar bu tekniklerle "
-            "üretilir): her Shorts'ta ve uzun videonun her bölümünde en az 2 (tek parça uzun videoda en az 4) imza "
+        return "\n" + ISTEM_KURALI
+    return ISTEM_KURALI + "\n" + ("İMZA TEKNİKLERİ ZORUNLU (kullanıcı kararı: iki kanalda bütün Shorts ve uzun videolar bu tekniklerle "
+            "üretilir): Tarih Sahnesi'nde her Shorts'ta ve uzun videonun her bölümünde en az 2 (tek parça uzunda 4); "
+            "Bilgi Topu'nda en az 3 (tek parça uzunda 5) imza "
             "sahnesi kullan; DÜZ HARİTA ('harita' / 'dunya') Shorts'ta en çok 2 (kanca dahil), bölümde en çok 3 — "
             "kullanıcı düz harita görmek istemiyor. İmza teknikleri: " + ", ".join(f'"{t}"' for t in acik_) + ". Konuya en uyanı seç, videonun en çarpıcı anına "
             "koy; değerleri kaynak kartlarından ya da imza sahnesinin kendi kataloğundan/verisinden al. MECAZ YASAK: "
@@ -250,13 +257,13 @@ def imza_denetle(sahneler_: list[dict], bicim: str, kanal: str, bolum_mu: bool =
         return []
     n = sum(1 for s_ in sahneler_ if s_.get("tur") in acik_
             or (s_.get("tur") == "panel" and any(p.get("tur") in acik_ for p in s_.get("paneller") or [])))
-    gerek = imza_en_az(bicim, bolum_mu)
+    gerek = imza_en_az(bicim, bolum_mu, kanal)
     h = []
     if n < gerek:
         h.append(f"imza tekniği eksik: {n} var, en az {gerek} gerekli — konuya uyan birini ekle: " + ", ".join(acik_))
     duz = sum(1 for s_ in sahneler_ if s_.get("tur") in DUZ_TURLER)
-    if duz > duz_en_cok(bicim, bolum_mu):
-        h.append(f"düz harita fazla: {duz} düz harita/küre sahnesi var, en çok {duz_en_cok(bicim, bolum_mu)} — "
+    if duz > duz_en_cok(bicim, bolum_mu, kanal):
+        h.append(f"düz harita fazla: {duz} düz harita/küre sahnesi var, en çok {duz_en_cok(bicim, bolum_mu, kanal)} — "
                  "fazlasını imza tekniğine çevir (aynı anlatım; ör. sefer → strateji, sınır değişimi → zaman_katman, "
                  "güç karşılaştırması → nehir)")
     return h
@@ -379,6 +386,7 @@ KONU_ANAHTAR = {   # Faz-153: bilim imzaları mecaz olamaz — sahne anlatımı 
     "gorunmez:ic_yapi": ("çekirdek", "manto", "kabuk", "iç yapı", "magma", "sismik", "katman", "derinlik"),
     "astronomi": ("güneş", "gündüz", "gece", "mevsim", "ekinoks", "gündönüm", "yörünge", "eksen", "doğ", "bat",
                   "saat", "ay ", "yıldız", "gezegen"),
+    "alternatif": ("eksen", "eğik", "mevsim", "gün uzun", "güneş", "yörünge", "dönme", "iklim"),
     "deprem_lab": ("deprem", "fay", "sarsıntı", "büyüklü", "sismik", "kırıl", "artçı"),
     "fay3b": ("deprem", "fay", "sarsıntı", "büyüklü", "sismik", "kırıl", "zemin"),
 }

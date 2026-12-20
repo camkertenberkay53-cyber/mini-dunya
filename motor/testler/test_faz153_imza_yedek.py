@@ -74,3 +74,9 @@ def test_faz155_iki_imza_ve_duz_harita(monkeypatch):
     turler = [x["tur"] for x in s]
     assert len(notlar) == 2 and "zaman_katman" in turler and "nehir" in turler and turler[0] == "harita"
     assert g.imza_denetle(s, "shorts", "tarih") == []
+
+
+def test_alternatif_mecaz_yakalanir():
+    s = {"tur": "alternatif", "model": "eksen_egikligi", "baslik": "POTSDAM KARARI DEĞİŞSEYDİ?",
+         "anlatim": [{"metin": "Liderler 1945'te farklı karar alsaydı bu topraklar Polonya'da kalabilirdi."}]}
+    assert g.konu_uyumu(s)
