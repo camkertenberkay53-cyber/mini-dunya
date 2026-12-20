@@ -37,26 +37,26 @@ kapanis = kart("kapanis", [("MALAZGİRT", 120, H * 0.48, ALTIN, True, "orta"),
                            ("1071", 56, H * 0.58, BEYAZ, True, "orta"),
                            ("TARİH SAHNESİ · YAKINDA", 28, H * 0.68, GRI, False, "orta")], zemin=(0, 0, 0, 1))
 
-# çekimler: her biri 8 sn; aralarda 0,6 sn çapraz geçiş
+# çekimler: her biri 6 sn; aralarda 0,6 sn çapraz geçiş
 D = 0.6
 gir = ["-loop", "1", "-t", "2.2", "-i", acilis]
 for c in "ABC":
     gir += ["-i", os.path.join(G, f"cekim_{c}.mp4")]
 gir += ["-loop", "1", "-t", "3.6", "-i", kapanis]
 for p in (alt_a, alt_b, alt_c):
-    gir += ["-loop", "1", "-t", "8", "-i", p]
+    gir += ["-loop", "1", "-t", "6", "-i", p]
 fc = []
 for i in range(5):
     fc.append(f"[{i}:v]scale={W}:{H},fps={FPS},format=yuv420p,setsar=1[v{i}]")
 for j, (k, bas) in enumerate(((1, 0.8), (2, 0.8), (3, 0.8))):   # alt yazılar: 0,8 sn sonra belirir, sona doğru söner
-    fc.append(f"[{4 + k}:v]format=rgba,fade=t=in:st={bas}:d=0.6:alpha=1,fade=t=out:st=6.6:d=0.6:alpha=1[t{k}]")
+    fc.append(f"[{4 + k}:v]format=rgba,fade=t=in:st={bas}:d=0.6:alpha=1,fade=t=out:st=4.8:d=0.6:alpha=1[t{k}]")
     fc.append(f"[v{k}][t{k}]overlay=0:0:shortest=1[w{k}]")
 fc.append(f"[v0][w1]xfade=transition=fade:duration={D}:offset={2.2 - D}[x1]")
-o = 2.2 - D + 8 - D
+o = 2.2 - D + 6 - D
 fc.append(f"[x1][w2]xfade=transition=fade:duration={D}:offset={o}[x2]")
-o += 8 - D
+o += 6 - D
 fc.append(f"[x2][w3]xfade=transition=fade:duration={D}:offset={o}[x3]")
-o += 8 - D
+o += 6 - D
 fc.append(f"[x3][v4]xfade=transition=fade:duration={D}:offset={o},format=yuv420p[son]")
 TOPLAM = o + 3.6
 
@@ -73,7 +73,7 @@ for k in range(int(2.4 / 0.75), int((TOPLAM - 3.0) / 0.75)):   # 0,75 sn aralık
     zaman = k * 0.75
     if zaman > 2.4:
         olaylar.append((zaman, "davul"))
-for zaman in (2.2 - D, 2.2 - D + 8 - D, 2.2 - D + 2 * (8 - D)):
+for zaman in (2.2 - D, 2.2 - D + 6 - D, 2.2 - D + 2 * (6 - D)):
     olaylar.append((zaman, "vuus"))
 olaylar.append((o, "gumbur")); olaylar.append((o + 0.05, "darbe"))
 ses = ses + efekt.yerlestir(n, SR, olaylar) * 2.2
