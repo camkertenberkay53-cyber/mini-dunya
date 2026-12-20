@@ -1,0 +1,287 @@
+{
+ "baslik": "Gaugamela MÖ 331: Dünyanın Kaderini Değiştiren Tek Bir Gün",
+ "aciklama": "1 Ekim MÖ 331'de Büyük İskender ve III. Darius, Gaugamela ovasında karşı karşıya geldi. Sayıca ezici üstünlüğe sahip Pers ordusu, Makedon taktik dehasına boyun eğdi ve kadim Ahameniş İmparatorluğu çöktü.",
+ "karakterler": [
+  {
+   "ad": "İskender",
+   "tarif": "Young Macedonian king with golden brown wavy hair, no beard, clean shaven, wearing lion-crested bronze armor and royal purple cloak"
+  },
+  {
+   "ad": "III. Darius",
+   "tarif": "Middle-aged Persian King of Kings, trimmed black beard, ornate royal Persian headdress and embroidered silk tunic"
+  }
+ ],
+ "sahneler": [
+  {
+   "tur": "harita",
+   "harita_turu": "konum",
+   "kure_acilis": true,
+   "kanca_yazi": "TEK BİR GÜN İMPARATORLUĞU NASIL YIKTI?",
+   "yil": -331,
+   "kamera": {
+    "merkez": [
+     43.3,
+     36.36
+    ],
+    "genislik_km": 1600
+   },
+   "kamera_son": {
+    "merkez": [
+     43.3,
+     36.36
+    ],
+    "genislik_km": 600
+   },
+   "devletler": [
+    {
+     "ad": "Makedonya",
+     "rakip": false
+    },
+    {
+     "ad": "Pers",
+     "rakip": true
+    }
+   ],
+   "sehirler": [
+    {
+     "ad": "Gaugamela",
+     "vurgu": true,
+     "konum": [
+      43.3,
+      36.36
+     ]
+    }
+   ],
+   "isaretler": [
+    {
+     "ikon": "savas",
+     "yer": "Gaugamela",
+     "etiket": "Gaugamela MÖ 331"
+    }
+   ],
+   "anlatim": [
+    {
+     "metin": "1 Ekim MÖ 331 günü yaşanan tek bir muharebe, dönemin en büyük imparatorluğunu nasıl yok etti?",
+     "kartlar": [
+      "C4",
+      "C19"
+     ],
+     "anlam": "olay"
+    }
+   ]
+  },
+  {
+   "tur": "strateji",
+   "baslik": "İSKENDER'İN MEZOPOTAMYA SEFERİ",
+   "bolge": [
+    37.0,
+    34.0,
+    45.5,
+    38.0
+   ],
+   "taraflar": [
+    {
+     "ad": "Makedonya",
+     "renk": "#2980b9"
+    },
+    {
+     "ad": "Pers İmparatorluğu",
+     "renk": "#c0392b"
+    }
+   ],
+   "ordular": [
+    {
+     "ad": "İskender'in Ordusu",
+     "taraf": 0,
+     "lon": 38.0,
+     "lat": 36.0,
+     "hedef": [
+      43.3,
+      36.36
+     ],
+     "kanit": "belgeli",
+     "kaynak": "C27"
+    },
+    {
+     "ad": "Mazaeus Süvarileri",
+     "taraf": 1,
+     "lon": 38.1,
+     "lat": 35.9,
+     "hedef": [
+      42.0,
+      36.0
+     ],
+     "kanit": "belgeli",
+     "kaynak": "C28"
+    }
+   ],
+   "ikmal": [
+    {
+     "taraf": 0,
+     "yol": [
+      [
+       36.5,
+       35.0
+      ],
+      [
+       38.0,
+       36.0
+      ],
+      [
+       41.5,
+       37.0
+      ],
+      [
+       43.3,
+       36.36
+      ]
+     ],
+     "kanit": "belgeli",
+     "kaynak": "C27"
+    }
+   ],
+   "kararlar": [
+    {
+     "metin": "Fırat ve Dicle nehirlerini aşarak ovada doğrudan Pers ordusunu arama kararı",
+     "lon": 41.5,
+     "lat": 36.8,
+     "kanit": "belgeli",
+     "kaynak": "C7"
+    }
+   ],
+   "anlatim": [
+    {
+     "metin": "MÖ 331 yazında Fırat ve Dicle nehirlerini aşan Büyük İskender, Mezopotamya içlerine doğru ilerledi.",
+     "kartlar": [
+      "C7",
+      "C27",
+      "C29"
+     ],
+     "anlam": "hareket"
+    }
+   ]
+  },
+  {
+   "tur": "karsilastirma",
+   "kart_basligi": "ORDU GÜCÜ DENGESİ",
+   "ogeler": [
+    {
+     "etiket": "Makedonya Ordusu",
+     "deger": 47000,
+     "ikon": "asker"
+    },
+    {
+     "etiket": "Pers İmparatorluğu Ordusu",
+     "deger": 100000,
+     "ikon": "ordu"
+    }
+   ],
+   "anlatim": [
+    {
+     "metin": "Ninive ile Arbela arasındaki ovada Pers Kralı III. Darius, sayıca çok daha kalabalık bir kuvvet topladı.",
+     "kartlar": [
+      "C3",
+      "C7",
+      "C19"
+     ],
+     "anlam": "karsilastirma"
+    }
+   ]
+  },
+  {
+   "tur": "arsiv",
+   "ara": "Alexander mosaic Darius III Battle of Issus Naples",
+   "tip": "minyatur",
+   "baslik": "III. DARIUS VE İSKENDER",
+   "alt": "Pompeii Mozaiği, MÖ 100 civarı",
+   "anlatim": [
+    {
+     "metin": "MÖ 333'teki İssos yenilgisinin ardından Darius, bu kez düz ovada kesin bir zafer hedefliyordu.",
+     "kartlar": [
+      "C13",
+      "C14",
+      "C17"
+     ],
+     "anlam": "neden"
+    }
+   ]
+  },
+  {
+   "tur": "nehir",
+   "baslik": "İKİ İMPARATORLUĞUN KADERİ",
+   "yil_bas": -340,
+   "yil_son": -320,
+   "gosterge": "alan",
+   "devletler": [
+    "Pers",
+    "Makedonya"
+   ],
+   "olaylar": [
+    {
+     "yil": -334,
+     "etiket": "Granikos Zaferi",
+     "devlet": "Makedonya"
+    },
+    {
+     "yil": -333,
+     "etiket": "İssos Muharebesi",
+     "devlet": "Makedonya"
+    },
+    {
+     "yil": -331,
+     "etiket": "Gaugamela ve Ahameniş Çöküşü",
+     "devlet": "Makedonya"
+    }
+   ],
+   "anlatim": [
+    {
+     "metin": "Cephesi çöken Darius savaş meydanından kaçınca Pers ordusu tamamen dağıldı.",
+     "kartlar": [
+      "C3",
+      "C14"
+     ],
+     "anlam": "degisim"
+    }
+   ]
+  },
+  {
+   "tur": "harita",
+   "harita_turu": "konum",
+   "yil": -331,
+   "kamera": {
+    "merkez": [
+     43.3,
+     36.36
+    ],
+    "genislik_km": 800
+   },
+   "devletler": [
+    {
+     "ad": "Makedonya",
+     "rakip": false
+    }
+   ],
+   "sehirler": [
+    {
+     "ad": "Gaugamela",
+     "vurgu": true,
+     "konum": [
+      43.3,
+      36.36
+     ]
+    }
+   ],
+   "anlatim": [
+    {
+     "metin": "Sizce savaşı İskender'in taktik dehası mı yoksa Darius'un geri çekilme hatası mı belirledi?",
+     "kartlar": [
+      "C3",
+      "C13"
+     ],
+     "anlam": "tanim"
+    }
+   ]
+  }
+ ],
+ "_dikey": true
+}
