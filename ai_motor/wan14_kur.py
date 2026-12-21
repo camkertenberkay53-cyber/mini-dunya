@@ -1,0 +1,53 @@
+"""Colab'da Wan 2.2 A14B 4 adımlı (LightX2V) kurulumu: ayrı sanal ortam + model dosyaları.
+Kullanım: python wan14_kur.py [HEDEF_KOK=/content]
+Kurar: /content/lx_env (LightX2V), /content/Wan2.2-I2V-A14B (yalnız T5/VAE/tokenizer; ~12 GB),
+/content/Wan2.2-Distill (FP8 yüksek+düşük gürültü, ~30 GB). Ana (Wan 5B) ortama dokunmaz."""
+import os, subprocess, sys
+
+KOK = sys.argv[1] if len(sys.argv) > 1 else "/content"
+ENV = f"{KOK}/lx_env"; LX = f"{KOK}/LightX2V"
+TABAN = f"{KOK}/Wan2.2-I2V-A14B"; DAMITIK = f"{KOK}/Wan2.2-Distill"
+
+
+def kos(k):
+    print("$", k[:160], flush=True)
+    r = subprocess.run(k, shell=True, capture_output=True, text=True)
+    print((r.stdout or "")[-800:], (r.stderr or "")[-1500:], flush=True)
+    return r.returncode
+
+
+if not os.path.exists(f"{ENV}/bin/python"):
+    kos("pip -q install virtualenv")
+    kos(f"python -m virtualenv -q --system-site-packages {ENV}")
+if not os.path.exists(LX):
+    kos(f"git clone -q --depth 1 https://github.com/ModelTC/LightX2V.git {LX}")
+# Sunucu/bulut paketleri ve derleme isteyen çekirdekler gerekmez → süzülür; FP8 için triton (torch ile gelir) kullanılır
+import re
+ATLA = {"sgl-kernel", "comfy-kitchen", "alibabacloud_dypnsapi20170525", "redis", "tos", "pymongo", "aio-pika", "asyncpg",
+        "aioboto3", "swanlab", "prometheus-client", "fastapi", "uvicorn", "python-multipart", "pyjwt", "zmq", "modelscope",
+        "torch", "torchvision", "torchaudio", "torchao"}            # torch ailesi Colab'dakiyle ortak kalır
+satirlar = []
+for s in open(f"{LX}/requirements.txt").read().splitlines():
+    s = s.strip()
+    if not s or s.startswith("#"):
+        continue
+    ad = re.split(r"[<>=!~\[; ]", s, 1)[0].lower()
+    if ad not in ATLA:
+        satirlar.append(s)
+open("/tmp/lx_req.txt", "w").write("\n".join(satirlar) + "\n")
+kos(f"{ENV}/bin/pip -q install -r /tmp/lx_req.txt 2>&1 | tail -3")
+kos(f"{ENV}/bin/pip -q install --no-deps -e {LX} 2>&1 | tail -2")
+kos(f"{ENV}/bin/pip -q install sageattention 2>&1 | tail -1")   # olursa hızlanır; olmazsa torch_sdpa
+kos(f"{ENV}/bin/python -c 'import lightx2v; from lightx2v import LightX2VPipeline; print(\"HAZIR: lightx2v\")'")
+
+from huggingface_hub import list_repo_files, snapshot_download, hf_hub_download
+# Taban: DiT ağırlıkları (high/low_noise_model, ~114 GB) İNMEZ; yalnız metin kodlayıcı, VAE, tokenizer, ayarlar
+snapshot_download("Wan-AI/Wan2.2-I2V-A14B", local_dir=TABAN,
+                  ignore_patterns=["high_noise_model/*", "low_noise_model/*", "assets/*", "examples/*"])
+dosyalar = list_repo_files("lightx2v/Wan2.2-Distill-Models")
+sec = [f for f in dosyalar if "i2v_A14b" in f and "scaled_fp8_e4m3" in f and "4step" in f and "comfyui" not in f]
+print("FP8 dosyaları:", sec, flush=True)
+for f in sec:
+    hf_hub_download("lightx2v/Wan2.2-Distill-Models", f, local_dir=DAMITIK)
+os.makedirs(f"{TABAN}/high_noise_model", exist_ok=True); os.makedirs(f"{TABAN}/low_noise_model", exist_ok=True)
+print("WAN14_KURULUM_TAMAM", TABAN, DAMITIK, flush=True)

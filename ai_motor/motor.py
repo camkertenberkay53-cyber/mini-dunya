@@ -77,6 +77,10 @@ for i, c in enumerate(j["cekimler"]):
             ltx_py = os.environ.get("LTX_PY", sys.executable)   # LTX ayrı sanal ortamda (Wan ile paket çakışması olmasın)
             k = (f"{ltx_py} {shlex.quote(os.path.join(DEPO, 'ai_motor', 'ltx_uret.py'))} {shlex.quote(girdi)} {shlex.quote(hedef)} "
                  f"{shlex.quote(c['istem'])} {shlex.quote(j.get('negatif', ''))} {c.get('sure', 5)} {en} {boy}")
+        elif os.environ.get("WAN14_PY"):              # Wan 2.2 A14B 4 adımlı (LightX2V, ayrı ortam) — kurulduysa tercih edilir
+            en, boy = [int(x) for x in j.get("cozunurluk", "1280*704").split("*")]
+            k = (f"{os.environ['WAN14_PY']} {shlex.quote(os.path.join(DEPO, 'ai_motor', 'wan14_uret.py'))} {shlex.quote(girdi)} {shlex.quote(hedef)} "
+                 f"{shlex.quote(c['istem'])} {shlex.quote(j.get('negatif', ''))} {c.get('sure', 5)} {en} {boy}")
         else:
             k = (f"cd {shlex.quote(WAN)} && {sys.executable} generate.py --task ti2v-5B --size {j.get('cozunurluk', '1280*704')} "
                  f"--ckpt_dir {shlex.quote(MODEL)} --offload_model True --convert_model_dtype --t5_cpu "
