@@ -260,7 +260,7 @@ def binici(ad, ordu_renk, silah="mizrak"):
     return o
 
 
-def gn_ornekle(blok, kol, hiz=0.5, yon=0.0, sapma=0.12):
+def gn_ornekle(blok, kol, hiz=0.5, yon=0.0, sapma=0.12, olcek=(0.93, 1.07)):
     """Blok ağının her noktasına koleksiyondaki pozlardan birini yerleştirir: poz = (kimlik + kare*hız) mod poz_sayısı
     → her asker/at farklı fazda koşar. yon: Z dönüşü (rad), sapma: rastgele yön sapması."""
     poz = int(kol.get("poz", 1))
@@ -280,10 +280,20 @@ def gn_ornekle(blok, kol, hiz=0.5, yon=0.0, sapma=0.12):
     md = N.new("ShaderNodeMath"); md.operation = "FLOORED_MODULO"; md.inputs[1].default_value = poz; L.new(fl.outputs[0], md.inputs[0])
     rs = N.new("FunctionNodeRandomValue"); rs.data_type = "FLOAT"; rs.inputs["Min"].default_value = yon - sapma; rs.inputs["Max"].default_value = yon + sapma
     cv = N.new("ShaderNodeCombineXYZ"); L.new(rs.outputs[1], cv.inputs["Z"])
-    ro = N.new("FunctionNodeRandomValue"); ro.data_type = "FLOAT"; ro.inputs["Min"].default_value = 0.93; ro.inputs["Max"].default_value = 1.07
+    ro = N.new("FunctionNodeRandomValue"); ro.data_type = "FLOAT"; ro.inputs["Min"].default_value = olcek[0]; ro.inputs["Max"].default_value = olcek[1]
     ro.inputs["Seed"].default_value = 3
     L.new(gi.outputs[0], ip.inputs["Points"]); L.new(ci.outputs[0], ip.inputs["Instance"])
     L.new(md.outputs[0], ip.inputs["Instance Index"]); L.new(cv.outputs[0], ip.inputs["Rotation"]); L.new(ro.outputs[1], ip.inputs["Scale"])
     L.new(ip.outputs[0], go.inputs[0])
     mod = blok.modifiers.new("ornekle", "NODES"); mod.node_group = ng
     return mod
+
+
+def dagit(ad, kol, noktalar, sapma=3.1416, olcek=(0.9, 1.1)):
+    """Statik şablonu (koleksiyon) verilen dünya noktalarına dağıtır (çadır, ateş, araba, sancak...)."""
+    me = bpy.data.meshes.new(ad); bm = bmesh.new()
+    for p in noktalar: bm.verts.new(p)
+    bm.to_mesh(me); bm.free()
+    o = bpy.data.objects.new(ad, me); bpy.context.scene.collection.objects.link(o)
+    m = gn_ornekle(o, kol, hiz=0.0, yon=0.0, sapma=sapma, olcek=olcek)
+    return o

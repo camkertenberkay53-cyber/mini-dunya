@@ -236,6 +236,53 @@ for m_ in (sancak_biz, sancak_sel):
     m_.node_tree.nodes["Principled BSDF"].inputs["Subsurface Weight"].default_value = 0.0
 
 adet = 0
+# ---- kamplar ve ordu artçısı (kütüphane modelleri): boş ova kalmasın
+KAMP = {}
+if os.environ.get("GERCEK", "1") == "1":
+    G = birlik_kut.gercek_sablon
+    _k = {"cadir": G("cadir", "acb06bbe35f44700800638b2ff657c24", 4.2), "otag": G("otag", "6003a17f60a04a4caa6f619edbe5e91a", 7.5),
+          "ates": G("ates", "abff5851ea734cbfa2d9a025425ae5b9", 0.7), "ates_kazan": G("ates_kazan", "9ef57c8f32f04576990a3b9f145249b5", 1.6),
+          "araba": G("araba", "c06d6248b9d64173b376926ee212fd6f", 1.9), "araba2": G("araba2", "47288f6859c4445bb787f78e76e64e37", 2.2),
+          "sancak": G("sancak_m", "b807b00647a7417da3e8654c85f78d87", 5.5), "lejyon": G("lejyon", "4ba4f2e92c8148f29e4ef30bb035e1ab", 3.6),
+          "yurt": G("yurt", "441936f01497461cb226624da9a168db", 5.5, cesit=(0.35, 0.7)),
+          "at1": G("at1", "29a679df4a014b55a9476b520b430895", 2.2, "-X", cesit=(0.4, 1.0)), "at2": G("at2", "527c570af430404ba8458d473db8cc20", 2.2, "-X", cesit=(0.4, 1.0)),
+          "at3": G("at3", "725065392aad4b04b7a172f8cd965497", 2.3, "-X", cesit=(0.4, 1.0)),
+          "biz_adam": G("biz_adam", "5c29ca5803ad475eaaae12714e8f1dab", 1.78, "-Y", cesit=(0.45, 0.8)),
+          "sel_adam": G("sel_adam", "5bfda9b6193c434db40b4435b822b8c3", 1.78, "+Y", cesit=(0.5, 0.9))}
+    _r = random.Random(71)
+    def _nokta(x, y): return (x, y, zemin_z(x, y))
+    # Bizans ordugâhı: piyadenin arkasında (kuzey) sıra sıra çadırlar, aralarda ateşler, kenarda ikmal arabaları
+    def kume(n, merkezler, yaricap):   # kümelenmiş (doğal) yerleşim: ordugâh sokakları + öbekler
+        out = []
+        for _ in range(n):
+            cx_, cy_ = _r.choice(merkezler); a_ = _r.uniform(0, 6.283); r_ = abs(_r.gauss(0, yaricap))
+            out.append(_nokta(cx_ + r_ * math.cos(a_), cy_ + r_ * math.sin(a_)))
+        return out
+    # Bizans ordugâhı: sokak düzeninde sık çadırlar (8 m ara), merkezde imparator otağı, her öbekte ateş + kazan + askerler
+    cad = [_nokta(x + _r.uniform(-2, 2), y + _r.uniform(-2, 2)) for x in range(-560, 561, 9) for y in range(560, 790, 11)
+           if _r.random() < 0.82 and abs(x) % 90 > 12 and not (abs(x) < 40 and y > 660)]
+    birlik_kut.dagit("biz_cadir", _k["cadir"], cad, sapma=0.2, olcek=(0.85, 1.25))
+    birlik_kut.dagit("biz_otag", _k["otag"], [_nokta(0, 705), _nokta(-22, 690), _nokta(22, 690)], sapma=0.0)
+    sokak = [(x, y) for x in range(-540, 541, 90) for y in (600, 680, 760)]
+    birlik_kut.dagit("biz_ates", _k["ates"], kume(140, sokak, 6))
+    birlik_kut.dagit("biz_kazan", _k["ates_kazan"], kume(60, sokak, 6))
+    birlik_kut.dagit("biz_adam", _k["biz_adam"], kume(900, sokak, 9))
+    birlik_kut.dagit("biz_at1", _k["at1"], kume(160, [(x, 805) for x in range(-560, 561, 70)], 12), sapma=0.6)
+    birlik_kut.dagit("biz_at2", _k["at2"], kume(160, [(x, 812) for x in range(-560, 561, 70)], 12), sapma=0.6)
+    birlik_kut.dagit("biz_araba", _k["araba"], kume(90, [(x, 840) for x in range(-600, 601, 100)], 15))
+    birlik_kut.dagit("biz_araba2", _k["araba2"], kume(70, [(x, 845) for x in range(-600, 601, 100)], 15))
+    birlik_kut.dagit("biz_sancak", _k["sancak"], [_nokta(x, 552) for x in range(-540, 541, 45)] + kume(40, sokak, 4), sapma=0.1)
+    birlik_kut.dagit("biz_lejyon", _k["lejyon"], [_nokta(k * 95 + s_ * 20, 398) for k in range(-5, 6) for s_ in (-1, 0, 1)], sapma=0.15)
+    # Selçuklu ordugâhı: obalar halinde keçe çadırlar, at sürüleri, ateş başında askerler
+    oba = [(_r.uniform(-700, 700), _r.uniform(-920, -640)) for _ in range(28)]
+    birlik_kut.dagit("sel_yurt", _k["yurt"], kume(420, oba, 18), olcek=(0.8, 1.2))
+    birlik_kut.dagit("sel_ates", _k["ates"], kume(120, oba, 8))
+    birlik_kut.dagit("sel_kazan", _k["ates_kazan"], kume(50, oba, 8))
+    birlik_kut.dagit("sel_adam", _k["sel_adam"], kume(700, oba, 12))
+    suru = [(_r.uniform(-750, 750), _r.uniform(-980, -600)) for _ in range(14)]
+    for i_, t_ in enumerate(("at1", "at2", "at3")):
+        birlik_kut.dagit(f"sel_suru{i_}", _k[t_], kume(260, suru, 22))
+    BLOKLAR.extend([(x, 700, 140) for x in range(-480, 481, 160)])   # bitki serpintisi kamp alanlarına düşmesin
 # Bizans: merkezde derin piyade hattı (kuzey), kanatlarda atlı
 for k in range(-5, 6):
     adet += birlik(SABLON["biz_piyade"], k * 95, 420, 16, 52, hareket=(0, -25), sancak=sancak_biz, dagin=0.24, bosluk=0.06)
@@ -258,7 +305,7 @@ sonuc["kunye_modeller"] = birlik_kut.KUNYE
 # toz: hareket eden Selçuklu atlılarının arkasında hacimsel toz (gürültülü yoğunluk, düşük adım sayısı)
 tm = bpy.data.materials.new("toz"); tm.use_nodes = True; tn = tm.node_tree
 tn.nodes.remove(tn.nodes["Principled BSDF"])
-tv = tn.nodes.new("ShaderNodeVolumePrincipled"); tv.inputs["Color"].default_value = (0.42, 0.33, 0.22, 1); tv.inputs["Absorption Color"].default_value = (0.35, 0.28, 0.2, 1)
+tv = tn.nodes.new("ShaderNodeVolumePrincipled"); tv.inputs["Color"].default_value = (0.42, 0.33, 0.22, 1); tv.inputs["Absorption Color"].default_value = (0.75, 0.68, 0.58, 1)
 tnz = tn.nodes.new("ShaderNodeTexNoise"); tnz.inputs["Scale"].default_value = 5.0; tnz.inputs["Detail"].default_value = 8; tnz.inputs["Roughness"].default_value = 0.65
 tg = tn.nodes.new("ShaderNodeTexGradient"); tg.gradient_type = "SPHERICAL"
 tco = tn.nodes.new("ShaderNodeTexCoord"); tn.links.new(tco.outputs["Object"], tg.inputs["Vector"])
@@ -278,7 +325,7 @@ for k in range(-6, 7):
         bpy.ops.mesh.primitive_ico_sphere_add(subdivisions=3, radius=1, location=(x0, yy, zemin_z(x0, yy) + _tr.uniform(4, 14)))
         tz = bpy.context.active_object
         tz.scale = (_tr.uniform(45, 95), _tr.uniform(25, 50), _tr.uniform(8, 18)); tz.rotation_euler.z = _tr.uniform(-0.5, 0.5)
-        tz.data.materials.append(tm); tz.keyframe_insert("location", frame=1)
+        tz.data.materials.append(tm); tz.visible_shadow = False; tz.keyframe_insert("location", frame=1)
         tz.location = (x0 + k * 6, yy + 40 + abs(k) * 6 + _tr.uniform(-8, 8), tz.location.z + _tr.uniform(2, 8))
         tz.keyframe_insert("location", frame=KARE)
 sc.cycles.volume_step_rate = 4.0; sc.cycles.volume_max_steps = 64
@@ -291,13 +338,13 @@ iz = kam.constraints.new("TRACK_TO"); iz.target = hedef; iz.track_axis = "TRACK_
 def zz(x, y, ust): return zemin_z(x, y) + ust
 if CEKIM == "A":     # geniş hava çekimi: güneyden ovaya alçalarak ilerleyiş
     kam.data.lens = 35
-    yollar = [((-160, -720, None, 85), (0, 200, None, 0)), ((-110, -430, None, 40), (0, 260, None, 0))]   # hilalin arkasından, hücumu takip
+    yollar = [((-180, -1000, None, 55), (-60, -500, None, 0)), ((-110, -430, None, 38), (0, 260, None, 0))]   # yurtların üstünden hilalin arkasına   # hilalin arkasından, hücumu takip
 elif CEKIM == "B":   # tele objektif: tozun içinden geçen süvari kanadı (sıkıştırılmış perspektif)
     kam.data.lens = 50   # hücum eden süvari bloğunun önünden, alçak açı; arkasında toz duvarı
     yollar = [((-300, 30, None, 2.5), (-400, -80, None, 3)), ((-315, 55, None, 2.0), (-395, -40, None, 4))]
 else:                # C: Bizans saflarının üstünden (diorama açısı) → yukarı kalkıp karşıdaki tozu gösterir
     kam.data.lens = 35
-    yollar = [((70, 590, None, 55), (0, 425, None, 0)), ((40, 545, None, 42), (0, -120, None, -10))]
+    yollar = [((90, 900, None, 48), (0, 520, None, 0)), ((40, 560, None, 40), (0, -120, None, -10))]   # ordugâhın üstünden saflara
 for f, ((kx, ky, _, ku), (hx, hy, _, hu)) in zip((1, KARE), yollar):
     kam.location = (kx, ky, zz(kx, ky, ku)); kam.keyframe_insert("location", frame=f)
     hedef.location = (hx, hy, zz(hx, hy, hu)); hedef.keyframe_insert("location", frame=f)
