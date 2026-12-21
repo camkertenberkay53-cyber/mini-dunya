@@ -1,0 +1,12 @@
+{
+ "macar_sovalye": {"metin": ["an armored knight on horseback", "a medieval cavalry knight in full plate armor riding an armored horse", "a jousting knight on a war horse"], "adet": 3, "yuz_max": 450000, "olumsuz": ["statue on a pedestal"]},
+ "yeniceri": {"metin": ["an Ottoman janissary soldier", "an ottoman infantry soldier with a tall white felt hat and musket", "a turkish soldier in a long kaftan"], "adet": 3, "yuz_max": 300000, "olumsuz": ["furniture", "a hat alone", "a sword alone"]},
+ "osmanli_atli": {"metin": ["an ottoman sipahi cavalryman on horseback", "a turkish horseman with a turban riding a horse", "an eastern cavalry warrior on a horse"], "adet": 2, "yuz_max": 400000},
+ "top": {"metin": ["a medieval bronze cannon on a wooden carriage", "an old 16th century artillery cannon with wooden wheels", "a siege bombard cannon"], "adet": 3, "yuz_max": 300000, "olumsuz": ["a modern gun", "a pirate ship cannon on deck"]},
+ "avrupa_piyade": {"metin": ["a 16th century european pikeman soldier", "a landsknecht soldier with a halberd", "a renaissance infantry soldier with armor"], "adet": 3, "yuz_max": 300000, "olumsuz": ["a weapon alone", "a helmet alone"]},
+ "cadir": {"metin": ["a large medieval tent", "an ottoman pavilion tent", "a striped army camp tent"], "adet": 3, "yuz_max": 200000, "olumsuz": ["a modern camping tent"]},
+ "sancak": {"metin": ["a medieval flag banner on a wooden pole", "a war standard flag"], "adet": 2, "yuz_max": 100000, "olumsuz": ["a modern national flag"]},
+ "at": {"metin": ["a realistic horse standing", "a brown horse", "a war horse"], "adet": 3, "yuz_max": 300000, "olumsuz": ["a horse statue", "a rocking horse", "a unicorn"]},
+ "araba": {"metin": ["a medieval wooden supply cart", "an old wooden wagon"], "adet": 2, "yuz_max": 150000, "olumsuz": ["a modern car", "a train wagon"]},
+ "agac": {"metin": ["a realistic willow tree", "a realistic deciduous tree", "a poplar tree"], "adet": 3, "yuz_max": 400000, "olumsuz": ["a christmas tree", "a palm tree", "a low poly tree"]}
+}

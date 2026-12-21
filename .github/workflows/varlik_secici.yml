@@ -1,0 +1,33 @@
+name: Varlık seçici (yapay zekâ)
+on:
+  push:
+    branches: [kaggle-gpu-test]
+    paths: ["kutuphane/roller/AKTIF"]
+permissions:
+  contents: write
+jobs:
+  sec:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 0 }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.11" }
+      - run: pip install -q torch torchvision --index-url https://download.pytorch.org/whl/cpu && pip install -q open_clip_torch pillow numpy
+      - name: Seç ve indir
+        run: |
+          AD=$(head -1 kutuphane/roller/AKTIF | tr -d ' \r')
+          git fetch -q origin kutuphane-katalog; mkdir -p /tmp/kd
+          for f in TUM.json kalite.json gomme.npy gomme_dizin.json; do git show origin/kutuphane-katalog:katalog/$f > /tmp/kd/$f; done
+          python kutuphane/secici.py kutuphane/roller/$AD.json /tmp/kd /tmp/s/$AD
+          : > /tmp/bos_ara
+          python kutuphane/ara.py /tmp/kd/TUM.json /tmp/kd/kalite.json /tmp/bos_ara /tmp/s/$AD/SEC /tmp/indir
+          echo "AD=$AD" >> $GITHUB_ENV
+      - name: varlik-secim dalına yaz
+        run: |
+          git config user.name "kutuphane-bot"; git config user.email "bot@users.noreply.github.com"
+          git checkout -q varlik-secim
+          mkdir -p secici secim; rm -rf secici/$AD; cp -r /tmp/s/$AD secici/$AD; cp -rn /tmp/indir/secim/* secim/ 2>/dev/null || true
+          rm -f secim/secim.json
+          git add -A secici secim && git commit -qm "yapay zekâ seçimi: $AD $(date -u +%F_%H%M)" && git push -q origin varlik-secim || echo "değişiklik yok"
