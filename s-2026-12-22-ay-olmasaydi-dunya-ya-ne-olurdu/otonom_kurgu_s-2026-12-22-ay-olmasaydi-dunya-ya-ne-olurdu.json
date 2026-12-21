@@ -1,0 +1,297 @@
+{
+ "konu": "Ay olmasaydı Dünya'ya ne olurdu",
+ "format": "shorts",
+ "kimlik": "s-2026-12-22-ay-olmasaydi-dunya-ya-ne-olurdu",
+ "motor": "anlatim",
+ "notlar": [
+  "haritalar: []",
+  "anlatım temposu 13.0 → 14.0 kr/sn (%8 hızlandırıldı)"
+ ],
+ "tarz": "dunya",
+ "cesitlilik": {
+  "kanca": "karar",
+  "aci": "teknoloji",
+  "kapanis": "en"
+ },
+ "dil": "tr",
+ "arama": [
+  "Ay",
+  "Gelgit",
+  "Eksen eğikliği"
+ ],
+ "kanca_benzerligi": {
+  "oran": 0.67,
+  "en_benzer": "Tarihin akışı, tek bir komutanın verdiği tek bir kararla baştan yazıldı."
+ },
+ "dogrulama": [
+  "düzeltildi: 'Ay, 384.403 kilometre mesafeden Dünya'nın dörtte b' → 'Ay, 384.403 kilometre mesafede Dünya'nın yaklaşık ' (C25 ve C26 mesafeyi ve çapı doğrular fakat Ay'ın 'dev bir ye)",
+  "çıkarıldı: 'Güneş'in tek başına oluşturacağı 25 santimetrelik minik dalg' (Kartlarda 25 santimetrelik dalga bilgisi yoktur (C19 neap ti)",
+  "çıkarıldı: 'İkinci etki: Ay'ın okyanuslarda uyguladığı yüzde 98'lik sürt' (C21'e göre bu enerjinin %98'i deniz gelgit hareketiyle dağıt)",
+  "1 sahne cümlesi kalmadığı için çıkarıldı"
+ ],
+ "tamamlanan_konumlar": 0,
+ "atilan_ogeler": [],
+ "kelime": 103,
+ "diyalog_cumle": 2,
+ "ses_modeli": "gemini-3.8-flash-tts",
+ "ses_motoru": [
+  "gemini"
+ ],
+ "anlamsal_plan": [
+  {
+   "sahne": 1,
+   "tur": "dunya",
+   "anlam": "olay",
+   "fiil_uyumu": null,
+   "kamera_niyeti": "yaklas",
+   "kamera": "yaklas"
+  },
+  {
+   "sahne": 2,
+   "tur": "dunya",
+   "anlam": "buyukluk",
+   "fiil_uyumu": true,
+   "kamera_niyeti": "uzaklas",
+   "kamera": "yaklas"
+  },
+  {
+   "sahne": 3,
+   "tur": "fizik",
+   "anlam": "neden",
+   "fiil_uyumu": null,
+   "kamera_niyeti": "kay",
+   "kamera": "yok"
+  },
+  {
+   "sahne": 4,
+   "tur": "dunya",
+   "anlam": "degisim",
+   "fiil_uyumu": true,
+   "kamera_niyeti": "sabit",
+   "kamera": "yaklas"
+  },
+  {
+   "sahne": 5,
+   "tur": "dunya",
+   "anlam": "tanim",
+   "fiil_uyumu": null,
+   "kamera_niyeti": "serbest",
+   "kamera": "yaklas"
+  },
+  {
+   "sahne": 6,
+   "tur": "alternatif",
+   "anlam": "karsilastirma",
+   "fiil_uyumu": false,
+   "kamera_niyeti": "kay",
+   "kamera": "yok"
+  },
+  {
+   "sahne": 7,
+   "tur": "dunya",
+   "anlam": "degisim",
+   "fiil_uyumu": true,
+   "kamera_niyeti": "sabit",
+   "kamera": "yaklas"
+  }
+ ],
+ "gorsel_birlesim": {
+  "palet": "gece",
+  "yazi": "modern",
+  "gecis": "murekkep",
+  "kamera": "nefes",
+  "doku": "vinyet",
+  "yon": 3,
+  "cerceve": "tam",
+  "dekor_tohum": 612329,
+  "gecis_sn": 0.53
+ },
+ "gorunum": "gece",
+ "resim": {
+  "planli": 0,
+  "uretilen": 0
+ },
+ "duzen": {
+  "gorsel": 0.0,
+  "harita": 0.0,
+  "infografik": 1.0
+ },
+ "ses_temposu": {
+  "once": 12.97,
+  "sonra": 13.99,
+  "hedef": 15.0
+ },
+ "_tempo_orani": 1.08,
+ "sure_sn": 57.62,
+ "klip": {
+  "adet": 0,
+  "ekran_sn": 0,
+  "oran": 0.0
+ },
+ "gorsel_atif": [],
+ "foto_sayisi": 0,
+ "yakin_sayisi": 0,
+ "olcek_hesap": [],
+ "fizik_model": [
+  {
+   "model": "tsunami",
+   "kaynak": "C18",
+   "denklemler": [
+    "c = √(g·d)",
+    "t = ∫ dx / c(x)",
+    "A = A0·(d0/d)^(1/4) (Green yasası)"
+   ],
+   "varsayimlar": [
+    "doğrusal sığ su dalgası (dalga boyu derinlikten çok büyük)",
+    "derinlik profili TEMSİLÎ (gerçek batimetri değil)",
+    "Green yasası yalnız d ≥ 10 m'de; kırılma ve karaya taşma modellenmez",
+    "sürtünme ve kırınım yok"
+   ],
+   "girdiler": {
+    "derinlik_m": 4000.0,
+    "genlik_m": 1.0,
+    "mesafe_km": 600.0
+   },
+   "ciktilar": {
+    "varis_dk": 90.0,
+    "hiz_acik_kmsa": 713,
+    "hiz_kiyi_kmsa": 36,
+    "yukseklik_10m_m": 4.47
+   }
+  }
+ ],
+ "arsiv_sayisi": 0,
+ "yazi_cakismasi": 2,
+ "uydu_doku": {
+  "ad": "nasa_21600",
+  "genislik": 16384
+ },
+ "gorsel_tekrar": {
+  "kare": 38,
+  "tekrar_orani": 0.053
+ },
+ "sinir_kaynaklari": [],
+ "gorsel_imza": [
+  "dunya:toplar",
+  "dunya:ulkeler",
+  "fizik",
+  "dunya:buyuk_yazi",
+  "dunya:toplar",
+  "alternatif",
+  "dunya:damga"
+ ],
+ "gorsel_kimlik": {
+  "sahne": [
+   "dunya:toplar",
+   "dunya:ulkeler",
+   "fizik",
+   "dunya:buyuk_yazi",
+   "dunya:toplar",
+   "alternatif",
+   "dunya:damga"
+  ],
+  "animasyon": [
+   "alternatif",
+   "buyuk_yazi",
+   "damga",
+   "dunya",
+   "fizik",
+   "toplar",
+   "ulkeler"
+  ],
+  "kamera": [
+   "yaklas",
+   "yaklas",
+   "yok",
+   "yaklas",
+   "yaklas",
+   "yok",
+   "yaklas"
+  ],
+  "varlik": [
+   "ikon:gemi",
+   "ikon:rekor",
+   "ikon:ulasim"
+  ],
+  "zemin": [
+   "gorunum:gece",
+   "aile:alternatif",
+   "aile:dunya",
+   "aile:fizik",
+   "palet:gece",
+   "yazi:modern",
+   "gecis:murekkep",
+   "kameradili:nefes",
+   "doku:vinyet",
+   "cerceve:tam"
+  ]
+ },
+ "kare_izi": [
+  "f0e9a7f4e5d6dcb4|4035304a5cacb4494f463f2d|2d9da83e1e2e2d492f43414d1e232f13",
+  "f1e866f2f2965a3c|383c31465b9dd354443c333a|2ba3ac3f223f333f3042373f1a1c2d1c",
+  "f1e926eee5955a3c|413935415ca9be4e4f313e37|299ead401a373342344239421f202f1c",
+  "f0e9c6e66796997c|4336294d4fa6dc5349363630|27aab4401c3b373d2d3e38401a1d2a20",
+  "f927c4f472b6bb4a|503337444b83966a58593e3b|1c62603423544d3e33554b672122362d",
+  "796f4674d672392e|48383b4c4e76aa53555a413e|146a6a312555423c2b595961221e3a2a",
+  "79a7a654d77239ac|5833374d4b88a45b4d573e33|176e7031274d413e2c55575a231d3a2f",
+  "736be82dc4c03206|52342d544c8fc34e473f403b|2573733d484169504f563e24241f140c",
+  "31ab6c16c7c4d102|4a3b2e50479bcd5942333c3b|2377792d413c5e5546723730201f190c",
+  "71ab6d35c6c49951|4e2c3259429ec45546373d3e|2074782c4338414a4a77453d2222200e",
+  "31a5a49ae2c0b2a9|452c364f4491dc5a4d3a3638|207c852d3a39404e37784b361d202215",
+  "c6ea2b435b5c8241|6a0f0a162683ff2c0c091130|3eab8538684f506b24383d3803030303",
+  "c6ea6b675b5c8203|660e0b112eabff320d0a0d32|3fad873c6551506425383f3602020202",
+  "c6ea694f5b5c8203|63100515369eff330a0e0c36|3ead873d644e516724383e3702020202",
+  "e6eaab635b5c8201|6d0c0d183a94ff27120d122c|3ba484396350527823373c3a03030303",
+  "c4eaab4b7b558201|83100d2027abff2010150d26|38a182356453548121353a3c03030303",
+  "c4eaab5b7b558201|7a0c111d2aa1ff1f1014112d|37a38236645355802135393c03030303",
+  "73c358dcd73a3c32|33372d3858c4c54345433d40|3b887a34376e924d193534380e091518",
+  "738bf874d661be56|412b42625d88b04649473843|367367393a889f471c3d363506081120",
+  "f12b59f28926aa7d|4e4a45656191a93e323e3535|2c7373323b568d374044393306162728",
+  "b0d95c746120696d|5042405f4568c6403847355e|1e617f352a5391444b45382c0f24291f",
+  "708626e6b5d22c6d|54443e5055597b6850515349|2a302b2a263f3f65556b536324373734",
+  "b1ada862e0ba994e|4a3d32515a79af4d484c4d3c|3176612e255d45352c5c5a4c1f1e3525",
+  "b3a391f0f07538b9|4b45424b4a7199554e594744|2d7262272381753a264f4532181d3821",
+  "f387f075b17868d4|4b47334c447e9d4f5158434a|2b705f2925998936203a4b1f1827351e",
+  "c848d04c01e8cc00|48060918269aff372f2d1f1e|5dffff2d1444330a0a21230904040404",
+  "c878b8ccb2b4cc00|5825362b4381ff552c343d32|2275721232647a5a4569724801010101",
+  "c878b8ccb2b6cc00|5a333a303479ff4a3139393f|20716e102f5f7350415f7a7601010101",
+  "f078b8ccb2b6cc00|57303e31356cff4336354434|207c760f2e5f734d405d757001010101",
+  "f3e3bbe3e1737978|4b483e46506c8d4b55535153|19665c293568463a33834733162b3e22",
+  "f363e1e1e153fbd8|51384b4d4a6f9e4e4f51444d|19645d2b3a82502f2c85442a15283423",
+  "f0cb55e2ea71f1d4|4a5942483b798f4352654744|245f5b2b307d4e36318c4d2917283017",
+  "f1abc4e1e1e3b0d8|613647553f6c874b52584d4f|2866692d3a7f4e2e29895b21151b2e10",
+  "f183a871f459f0d8|5946455540727f585c4a4b43|214d4522487e682e2b81663c15242a12",
+  "315342f17638d8f8|593c4e444f659a585354473b|134b46234d6a652639797256181d2812",
+  "71b3b2f8f2d80cf0|65383a5f517b944c55443a40|13444722345172243a738f7919152015",
+  "b1db9468d3f80ed9|423c3b525886a44e603a443d|194e4f23374d6a34376f95631b131616",
+  "f3c3b4ec53f8ad28|633f3e525074914b50544041|16564b22324067393660a260201d1c18"
+ ],
+ "ozgunluk": {
+  "puan": 77,
+  "karsilastirilan": 10,
+  "en_benzer": [
+   {
+    "video": "s-2026-12-22-pangea-hala-tek-kita-olsaydi-turkiye-nerede-olur",
+    "sahne": 0.158,
+    "animasyon": 0.556,
+    "kamera": 0.444,
+    "varlik": 0.0,
+    "zemin": 0.176,
+    "kare": 0.158,
+    "toplam": 0.232
+   }
+  ]
+ },
+ "kalite_hatalari": [],
+ "gecti": true,
+ "mp4": {
+  "yol": "/tmp/otonom_cikti/video/s-2026-12-22-ay-olmasaydi-dunya-ya-ne-olurdu.mp4",
+  "boyut": 39819696
+ },
+ "bolumler": null,
+ "sure_toplam_sn": 484.1,
+ "maliyet": {
+  "usd": 0.0812,
+  "tl": 4.06
+ }
+}

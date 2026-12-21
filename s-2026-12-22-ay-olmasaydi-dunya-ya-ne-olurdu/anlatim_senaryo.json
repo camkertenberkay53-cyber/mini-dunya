@@ -1,0 +1,300 @@
+{
+ "baslik": "Ay Olmasaydı Dünya'ya Ne Olurdu? 🌑💥",
+ "aciklama": "Tek bir liderin vereceği çılgın bir nükleer teknoloji kararıyla Ay yok edilseydi Dünya'da neler değişirdi? Newton'ın açıkladığı gelgitlerin çöküşünden Mars gibi kaotik savrulmalara kadar sonuçları inceliyoruz.",
+ "sahneler": [
+  {
+   "tur": "dunya",
+   "etiket": "SENARYO | ÇILGIN KARAR",
+   "baslik": "AY'I YOK ETME EMRİ VERİLSEYDİ?",
+   "kamera": {
+    "merkez": [
+     35.0,
+     39.0
+    ],
+    "genislik_km": 7000
+   },
+   "kamera_son": {
+    "merkez": [
+     35.0,
+     39.0
+    ],
+    "genislik_km": 3500
+   },
+   "ulkeler": [
+    {
+     "iso": "TR",
+     "renk": "#e74c3c"
+    }
+   ],
+   "toplar": [
+    {
+     "iso": "TR",
+     "konum": [
+      35.0,
+      39.0
+     ],
+     "ifade": "saskin",
+     "sapka": "yok"
+    }
+   ],
+   "anlatim": [
+    {
+     "metin": "Tarihin akışı, tek bir liderin nükleer silah teknolojisiyle Ay'ı vurma kararıyla baştan yazılabilirdi.",
+     "anlam": "olay"
+    },
+    {
+     "metin": "Göklerdeki sadık komşumuz aniden yok olsaydı ne yapardık?",
+     "konusan": "TR",
+     "anlam": "tanim"
+    }
+   ]
+  },
+  {
+   "tur": "dunya",
+   "etiket": "BOYUT | DENGELER",
+   "kamera": {
+    "merkez": [
+     20.0,
+     15.0
+    ],
+    "genislik_km": 11000
+   },
+   "kamera_son": {
+    "merkez": [
+     0.0,
+     10.0
+    ],
+    "genislik_km": 8000
+   },
+   "ulkeler": [
+    {
+     "iso": "TR"
+    }
+   ],
+   "noktalar": [
+    {
+     "konum": [
+      0.0,
+      0.0
+     ],
+     "etiket": "Uzaklık",
+     "deger": "384.403 km",
+     "ikon": "ulasim",
+     "renk": "#f1c40f"
+    }
+   ],
+   "rozetler": [
+    {
+     "ikon": "rekor",
+     "deger": "3.474 km çap",
+     "konum": [
+      35.0,
+      39.0
+     ],
+     "renk": "#3498db"
+    }
+   ],
+   "anlatim": [
+    {
+     "metin": "Ay, 384.403 kilometre mesafede Dünya'nın yaklaşık dörtte biri çapındadır.",
+     "kartlar": [
+      "C25",
+      "C26"
+     ],
+     "anlam": "buyukluk"
+    }
+   ]
+  },
+  {
+   "tur": "fizik",
+   "model": "tsunami",
+   "baslik": "OKYANUSLARDA GELGİTİN ÇÖKÜŞÜ",
+   "derinlik_m": 4000,
+   "genlik_m": 1,
+   "mesafe_km": 600,
+   "kaynak": "C18",
+   "anlatim": [
+    {
+     "metin": "Birinci etki: Isaac Newton'ın 1687'de kütleçekim kuvvetiyle açıkladığı gelgit mekanizması çökerdi.",
+     "kartlar": [
+      "C6",
+      "C15",
+      "C16"
+     ],
+     "anlam": "neden"
+    }
+   ]
+  },
+  {
+   "tur": "dunya",
+   "etiket": "DENİZLER | DEĞİŞİM",
+   "kamera": {
+    "merkez": [
+     -20.0,
+     20.0
+    ],
+    "genislik_km": 8000
+   },
+   "kamera_son": {
+    "merkez": [
+     -15.0,
+     35.0
+    ],
+    "genislik_km": 4000
+   },
+   "ulkeler": [
+    {
+     "iso": "GB"
+    },
+    {
+     "iso": "FR"
+    }
+   ],
+   "buyuk_yazi": {
+    "yazi": "%69 KAYIP",
+    "ust": "GELGİT ÇEKİMİ",
+    "cumle": 0
+   },
+   "oklar": [
+    {
+     "yol": [
+      [
+       -30.0,
+       30.0
+      ],
+      [
+       -10.0,
+       45.0
+      ]
+     ],
+     "ikon": "gemi",
+     "renk": "#3498db"
+    }
+   ],
+   "anlatim": [
+    {
+     "metin": "Okyanuslardaki gelgit etkisinin yüzde 69'u anında silinir, dev akıntılar durma noktasına gelirdi.",
+     "kartlar": [
+      "C17"
+     ],
+     "anlam": "degisim"
+    }
+   ]
+  },
+  {
+   "tur": "dunya",
+   "etiket": "DÖNÜŞ | ZAMAN",
+   "kamera": {
+    "merkez": [
+     35.0,
+     39.0
+    ],
+    "genislik_km": 5000
+   },
+   "kamera_son": {
+    "merkez": [
+     30.0,
+     35.0
+    ],
+    "genislik_km": 2500
+   },
+   "ulkeler": [
+    {
+     "iso": "TR"
+    }
+   ],
+   "toplar": [
+    {
+     "iso": "TR",
+     "konum": [
+      35.0,
+      39.0
+     ],
+     "ifade": "kizgin",
+     "sapka": "yok"
+    }
+   ],
+   "takvim": {
+    "bas": 365,
+    "son": 369,
+    "etiket": "YILDA GÜN"
+   },
+   "anlatim": [
+    {
+     "metin": "Günler inanılmaz kısalır, fırtınalar Türkiye'yi bile savururdu!",
+     "konusan": "TR",
+     "anlam": "tanim"
+    }
+   ]
+  },
+  {
+   "tur": "alternatif",
+   "model": "eksen_egikligi",
+   "baslik": "EKSEN EĞİKLİĞİ DEĞİŞSEYDİ?",
+   "degerler": [
+    0,
+    23.44,
+    45,
+    60
+   ],
+   "anlatim": [
+    {
+     "metin": "Üçüncü etki: Uydusuz Mars'ın eğikliği gibi Dünya da sıfır ile 60 derece arasında yalpalardı.",
+     "kartlar": [
+      "C24"
+     ],
+     "anlam": "karsilastirma"
+    }
+   ]
+  },
+  {
+   "tur": "dunya",
+   "etiket": "KARAR | SONUÇ",
+   "kamera": {
+    "merkez": [
+     35.0,
+     39.0
+    ],
+    "genislik_km": 3000
+   },
+   "kamera_son": {
+    "merkez": [
+     29.0,
+     41.0
+    ],
+    "genislik_km": 1200
+   },
+   "ulkeler": [
+    {
+     "iso": "TR"
+    }
+   ],
+   "toplar": [
+    {
+     "iso": "TR",
+     "konum": [
+      29.0,
+      41.0
+     ],
+     "ifade": "kararli",
+     "sapka": "yok"
+    }
+   ],
+   "damga": {
+    "yazi": "DENGE ÇÖKER",
+    "cumle": 0
+   },
+   "anlatim": [
+    {
+     "metin": "İstanbul dondurucu kutup soğukları ile kavurucu çöller arasında savrulup dururdu.",
+     "anlam": "degisim"
+    },
+    {
+     "metin": "Tek bir liderin çılgın kararı Ay'ı yok etseydi sence en ölümcül etken fırtınalar mı olurdu yoksa iklim kaosu mu?",
+     "anlam": "olay"
+    }
+   ]
+  }
+ ],
+ "_dikey": true
+}
