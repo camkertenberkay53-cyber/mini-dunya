@@ -40,6 +40,8 @@ def kesif(plan, kural_modeli):
 
 
 def model_sec(c):
+    if os.environ.get("TUM_MODEL") in ("wan", "ltx"):
+        return os.environ["TUM_MODEL"], "ortam: TUM_MODEL (tüm çekimler aynı model)"
     if c.get("model") in ("wan", "ltx"):
         return c["model"], "elle seçildi"
     m_, ort = ogrenilmis(c.get("plan", "orta"))
