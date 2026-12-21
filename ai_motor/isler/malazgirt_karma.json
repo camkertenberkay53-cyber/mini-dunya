@@ -1,0 +1,14 @@
+{
+ "ad": "malazgirt_karma",
+ "baslik": "Malazgirt 1071 — Wan + LTX karma test (~15 sn)",
+ "cozunurluk": "1280*704",
+ "negatif": "modern clothing, cars, glass buildings, text, watermark, logo, cartoon, anime, blurry, deformed hands, extra limbs, morphing, low quality",
+ "cekimler": [
+  {"ad": "genis_ltx", "model": "ltx", "sure": 5, "girdi": "colab/wan_girdi/malazgirt_genis.jpg",
+   "istem": "Epic aerial cinematic shot over the plain of Manzikert, August 1071. Thousands of Seljuk horse archers in a wide crescent formation advance across the golden steppe toward a distant Byzantine army line with crimson banners, dust clouds trailing behind the riders, low evening sun, a fortress on a far hill, slow forward drone push, photorealistic historical epic, anamorphic lens, film grain."},
+  {"ad": "piyade_wan", "model": "wan", "girdi": "colab/wan_girdi/malazgirt_piyade.jpg",
+   "istem": "Cinematic historical documentary shot, golden hour. Byzantine heavy infantry in chainmail and lamellar armor marching in tight formation across a dry Anatolian steppe, crimson war banners swaying in the wind, dust rising from their boots, long telephoto lens, shallow depth of field, warm backlight, photorealistic, 35mm film grain, slow tracking camera."},
+  {"ad": "piyade_ltx", "model": "ltx", "sure": 5, "girdi": "ONCEKI_SON_KARE",
+   "istem": "Continuation of the same shot: the Byzantine infantry column keeps marching through golden dust, banners fluttering, on the horizon a line of Seljuk horse archers appears and begins to gallop, photorealistic historical epic, smooth camera, consistent lighting."}
+ ]
+}
