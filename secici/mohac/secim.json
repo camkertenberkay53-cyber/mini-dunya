@@ -1,0 +1,2233 @@
+{
+ "secim": {
+  "macar_sovalye": [
+   "76a3c4a407b64193952069aece93b722",
+   "faca2ad557f64809b598c3a646a8804f",
+   "fb4a18be7118436cbd42ff2c96d8d0ae"
+  ],
+  "yeniceri": [
+   "5c29ca5803ad475eaaae12714e8f1dab",
+   "d0c6de99f16c49f386a9f8d7c3120dec",
+   "a488272c15cc4aa5898c28e5141e939d"
+  ],
+  "osmanli_atli": [
+   "065fa7cce47e48d6a6bb9ee887c29de5",
+   "b8d91c1cf71f4d78abfd612e5d1853f5"
+  ],
+  "top": [
+   "2662865f331146c59129cd7901fa8db1",
+   "bc57f54af56a489585eb3012565bf2fd",
+   "6f2be8d9697544278fa41395a994a2db"
+  ],
+  "avrupa_piyade": [
+   "a9e99a47d2a24957ab6c08c9e57ad48c",
+   "2343cc4a52be4f1eaa64c995886f8273",
+   "5c29ca5803ad475eaaae12714e8f1dab"
+  ],
+  "cadir": [
+   "6003a17f60a04a4caa6f619edbe5e91a",
+   "ef9d7a2734284ed3b348f53f52e21cd4",
+   "eaa80cf29ceb4c0099698a5f5c7aea8d"
+  ],
+  "sancak": [
+   "b807b00647a7417da3e8654c85f78d87",
+   "18e24134246240a387af3ab5ff80b1f6"
+  ],
+  "at": [
+   "725065392aad4b04b7a172f8cd965497",
+   "1119c25a45714b489337b215e89a0c77",
+   "29a679df4a014b55a9476b520b430895"
+  ],
+  "araba": [
+   "59869709cfa145f18ad00e9418d9849a",
+   "c06d6248b9d64173b376926ee212fd6f"
+  ],
+  "agac": [
+   "caf081828df84d7cbb07b4107991facc",
+   "c25e5fc2bfa54d24a165a8a207c0a6d7",
+   "25f7a45343724eab93520a966f8c7843"
+  ]
+ },
+ "rapor": {
+  "macar_sovalye": [
+   {
+    "uid": "76a3c4a407b64193952069aece93b722",
+    "ad": "Horse and Field Armour of Otto Heinrich",
+    "puan": 1.177,
+    "benzerlik": 0.405,
+    "ayrim": 0.158,
+    "yuz": 424590,
+    "kunye": "\"Horse and Field Armour of Otto Heinrich\" by artfletch (https://sketchfab.com/3d-models/76a3c4a407b64193952069aece93b722) — CC-BY 4.0"
+   },
+   {
+    "uid": "faca2ad557f64809b598c3a646a8804f",
+    "ad": "1964.88 Armor for Man and Horse",
+    "puan": 1.114,
+    "benzerlik": 0.371,
+    "ayrim": 0.124,
+    "yuz": 119758,
+    "kunye": "\"1964.88 Armor for Man and Horse\" by Cleveland Museum of Art (https://sketchfab.com/3d-models/faca2ad557f64809b598c3a646a8804f) — CC0"
+   },
+   {
+    "uid": "fb4a18be7118436cbd42ff2c96d8d0ae",
+    "ad": "Elastolin norman horseman",
+    "puan": 1.06,
+    "benzerlik": 0.37,
+    "ayrim": 0.138,
+    "yuz": 90268,
+    "kunye": "\"Elastolin norman horseman\" by vlbehrens (https://sketchfab.com/3d-models/fb4a18be7118436cbd42ff2c96d8d0ae) — CC-BY 4.0"
+   },
+   {
+    "uid": "ad3fe0536f4f40c5a2de5b5649b2e639",
+    "ad": "Equestrian statue of Napoleon",
+    "puan": 1.027,
+    "benzerlik": 0.347,
+    "ayrim": 0.084,
+    "yuz": 68527,
+    "kunye": "\"Equestrian statue of Napoleon\" by Loïc Norgeot (https://sketchfab.com/3d-models/ad3fe0536f4f40c5a2de5b5649b2e639) — CC-BY 4.0"
+   },
+   {
+    "uid": "58fc98f3223f4036b5570ae296e1be5d",
+    "ad": "Knight - includes file for 3d printing",
+    "puan": 1.005,
+    "benzerlik": 0.319,
+    "ayrim": 0.105,
+    "yuz": 88626,
+    "kunye": "\"Knight - includes file for 3d printing\" by Andy Woodhead (https://sketchfab.com/3d-models/58fc98f3223f4036b5570ae296e1be5d) — CC-BY 4.0"
+   },
+   {
+    "uid": "b8d91c1cf71f4d78abfd612e5d1853f5",
+    "ad": "Light Cavalry",
+    "puan": 0.982,
+    "benzerlik": 0.332,
+    "ayrim": 0.114,
+    "yuz": 7656,
+    "kunye": "\"Light Cavalry\" by b-dizl (https://sketchfab.com/3d-models/b8d91c1cf71f4d78abfd612e5d1853f5) — CC-BY 4.0"
+   },
+   {
+    "uid": "065fa7cce47e48d6a6bb9ee887c29de5",
+    "ad": "Elastolin indian horseman (with sound)",
+    "puan": 0.954,
+    "benzerlik": 0.344,
+    "ayrim": 0.08,
+    "yuz": 257938,
+    "kunye": "\"Elastolin indian horseman (with sound)\" by vlbehrens (https://sketchfab.com/3d-models/065fa7cce47e48d6a6bb9ee887c29de5) — CC-BY 4.0"
+   },
+   {
+    "uid": "ee894ccf64b3423cb7c5c988bf224ca6",
+    "ad": "Hussar half-armour",
+    "puan": 0.946,
+    "benzerlik": 0.314,
+    "ayrim": 0.064,
+    "yuz": 256265,
+    "kunye": "\"Hussar half-armour\" by Virtual Museums of Małopolska (https://sketchfab.com/3d-models/ee894ccf64b3423cb7c5c988bf224ca6) — CC0"
+   },
+   {
+    "uid": "6a27ae217a264f69a560856d52dcbf7f",
+    "ad": "Elastolin norman horseman",
+    "puan": 0.943,
+    "benzerlik": 0.316,
+    "ayrim": 0.117,
+    "yuz": 134860,
+    "kunye": "\"Elastolin norman horseman\" by vlbehrens (https://sketchfab.com/3d-models/6a27ae217a264f69a560856d52dcbf7f) — CC-BY 4.0"
+   },
+   {
+    "uid": "c592ef6e41b346bca2e7de9109388276",
+    "ad": "Fantasy scaled armor",
+    "puan": 0.934,
+    "benzerlik": 0.318,
+    "ayrim": 0.06,
+    "yuz": 18285,
+    "kunye": "\"Fantasy scaled armor\" by nordwar (https://sketchfab.com/3d-models/c592ef6e41b346bca2e7de9109388276) — CC-BY 4.0"
+   },
+   {
+    "uid": "f0326bf01e41473cacaab5b57c5c4f82",
+    "ad": "Elastolin Norman horseman (with sound)",
+    "puan": 0.931,
+    "benzerlik": 0.331,
+    "ayrim": 0.082,
+    "yuz": 43014,
+    "kunye": "\"Elastolin Norman horseman (with sound)\" by vlbehrens (https://sketchfab.com/3d-models/f0326bf01e41473cacaab5b57c5c4f82) — CC-BY 4.0"
+   },
+   {
+    "uid": "0453f93869af4776ac69d9ef896aa6a1",
+    "ad": "Undead Knight [Low-Poly]",
+    "puan": 0.928,
+    "benzerlik": 0.317,
+    "ayrim": 0.081,
+    "yuz": 15656,
+    "kunye": "\"Undead Knight [Low-Poly]\" by SchrisArt (https://sketchfab.com/3d-models/0453f93869af4776ac69d9ef896aa6a1) — CC-BY 4.0"
+   },
+   {
+    "uid": "9338582032f348a49da8be159a650699",
+    "ad": "Lone Wanderer",
+    "puan": 0.922,
+    "benzerlik": 0.341,
+    "ayrim": 0.069,
+    "yuz": 22228,
+    "kunye": "\"Lone Wanderer\" by Van (https://sketchfab.com/3d-models/9338582032f348a49da8be159a650699) — CC-BY 4.0"
+   },
+   {
+    "uid": "d0965b469d5f47c286ad704d2dd60b8a",
+    "ad": "Hoplite's helmet",
+    "puan": 0.919,
+    "benzerlik": 0.331,
+    "ayrim": 0.086,
+    "yuz": 3816,
+    "kunye": "\"Hoplite's helmet\" by Baey (https://sketchfab.com/3d-models/d0965b469d5f47c286ad704d2dd60b8a) — CC-BY 4.0"
+   },
+   {
+    "uid": "2343cc4a52be4f1eaa64c995886f8273",
+    "ad": "Heavy Knight",
+    "puan": 0.917,
+    "benzerlik": 0.313,
+    "ayrim": 0.044,
+    "yuz": 69952,
+    "kunye": "\"Heavy Knight\" by JakeHoughton (https://sketchfab.com/3d-models/2343cc4a52be4f1eaa64c995886f8273) — CC-BY 4.0"
+   },
+   {
+    "uid": "8616da4916484ce391ea5758f4a4ecd9",
+    "ad": "Viking Berserk Helmet free model",
+    "puan": 0.909,
+    "benzerlik": 0.3,
+    "ayrim": 0.05,
+    "yuz": 2176,
+    "kunye": "\"Viking Berserk Helmet free model\" by ZERO ART PROJECT (https://sketchfab.com/3d-models/8616da4916484ce391ea5758f4a4ecd9) — CC-BY 4.0"
+   },
+   {
+    "uid": "ca548172f0984660bc4213b9404284fa",
+    "ad": "Medieval Guard",
+    "puan": 0.907,
+    "benzerlik": 0.288,
+    "ayrim": 0.058,
+    "yuz": 96550,
+    "kunye": "\"Medieval Guard\" by Taylor (https://sketchfab.com/3d-models/ca548172f0984660bc4213b9404284fa) — CC-BY 4.0"
+   },
+   {
+    "uid": "abf2bad197324238bfbaa36a023cb5b6",
+    "ad": "Perseus riding Pegasus",
+    "puan": 0.9,
+    "benzerlik": 0.318,
+    "ayrim": 0.064,
+    "yuz": 168758,
+    "kunye": "\"Perseus riding Pegasus\" by massive-graphisme (https://sketchfab.com/3d-models/abf2bad197324238bfbaa36a023cb5b6) — CC-BY 4.0"
+   },
+   {
+    "uid": "d62d60d5e4304d2cb08b2b1678ae4215",
+    "ad": "Knight",
+    "puan": 0.893,
+    "benzerlik": 0.305,
+    "ayrim": 0.052,
+    "yuz": 8092,
+    "kunye": "\"Knight\" by Shadow Models 3D (https://sketchfab.com/3d-models/d62d60d5e4304d2cb08b2b1678ae4215) — CC-BY 4.0"
+   },
+   {
+    "uid": "dc9a386cbaf242c591d6bdb54f7c6a02",
+    "ad": "Elastolin norman horseman",
+    "puan": 0.892,
+    "benzerlik": 0.334,
+    "ayrim": 0.109,
+    "yuz": 113523,
+    "kunye": "\"Elastolin norman horseman\" by vlbehrens (https://sketchfab.com/3d-models/dc9a386cbaf242c591d6bdb54f7c6a02) — CC-BY 4.0"
+   },
+   {
+    "uid": "a9e99a47d2a24957ab6c08c9e57ad48c",
+    "ad": "Viking/Medieval Game Character",
+    "puan": 0.89,
+    "benzerlik": 0.281,
+    "ayrim": 0.04,
+    "yuz": 68872,
+    "kunye": "\"Viking/Medieval Game Character\" by CGenesis (https://sketchfab.com/3d-models/a9e99a47d2a24957ab6c08c9e57ad48c) — CC-BY 4.0"
+   },
+   {
+    "uid": "bde1be0b4923400bbae40c780d498956",
+    "ad": "“Kusunoki Masashige” Takamura Koun",
+    "puan": 0.884,
+    "benzerlik": 0.298,
+    "ayrim": 0.045,
+    "yuz": 111720,
+    "kunye": "\"“Kusunoki Masashige” Takamura Koun\" by shinya_sato (https://sketchfab.com/3d-models/bde1be0b4923400bbae40c780d498956) — CC-BY 4.0"
+   },
+   {
+    "uid": "acd1236756de4ef59cca7d84b7781e5e",
+    "ad": "Allan Pinkerton electric horse",
+    "puan": 0.878,
+    "benzerlik": 0.32,
+    "ayrim": 0.056,
+    "yuz": 156948,
+    "kunye": "\"Allan Pinkerton electric horse\" by Osho (https://sketchfab.com/3d-models/acd1236756de4ef59cca7d84b7781e5e) — CC-BY 4.0"
+   },
+   {
+    "uid": "9d912e0fedb44b619fbd2a083bbf174f",
+    "ad": "Strong Knight",
+    "puan": 0.872,
+    "benzerlik": 0.3,
+    "ayrim": 0.022,
+    "yuz": 12944,
+    "kunye": "\"Strong Knight\" by DJMaesen (https://sketchfab.com/3d-models/9d912e0fedb44b619fbd2a083bbf174f) — CC-BY 4.0"
+   }
+  ],
+  "yeniceri": [
+   {
+    "uid": "5c29ca5803ad475eaaae12714e8f1dab",
+    "ad": "Roman Soldier - fighting pose - 3d printable",
+    "puan": 0.998,
+    "benzerlik": 0.334,
+    "ayrim": 0.11,
+    "yuz": 294935,
+    "kunye": "\"Roman Soldier - fighting pose - 3d printable\" by Andy Woodhead (https://sketchfab.com/3d-models/5c29ca5803ad475eaaae12714e8f1dab) — CC-BY 4.0"
+   },
+   {
+    "uid": "d0c6de99f16c49f386a9f8d7c3120dec",
+    "ad": "Roman Centurion Armor",
+    "puan": 0.978,
+    "benzerlik": 0.342,
+    "ayrim": 0.073,
+    "yuz": 13866,
+    "kunye": "\"Roman Centurion Armor\" by Tactical_Gamer (https://sketchfab.com/3d-models/d0c6de99f16c49f386a9f8d7c3120dec) — CC-BY 4.0"
+   },
+   {
+    "uid": "a488272c15cc4aa5898c28e5141e939d",
+    "ad": "Rigged for UE4 - Roman - free",
+    "puan": 0.966,
+    "benzerlik": 0.347,
+    "ayrim": 0.086,
+    "yuz": 280624,
+    "kunye": "\"Rigged for UE4 - Roman - free\" by Andy Woodhead (https://sketchfab.com/3d-models/a488272c15cc4aa5898c28e5141e939d) — CC-BY 4.0"
+   },
+   {
+    "uid": "600e821c90e74cc8ae1bb078609327f0",
+    "ad": "Village head",
+    "puan": 0.961,
+    "benzerlik": 0.359,
+    "ayrim": 0.041,
+    "yuz": 7582,
+    "kunye": "\"Village head\" by Hipuff (https://sketchfab.com/3d-models/600e821c90e74cc8ae1bb078609327f0) — CC-BY 4.0"
+   },
+   {
+    "uid": "372e4ab711f546ffaefaf9aca549d667",
+    "ad": "Uniform_2_British",
+    "puan": 0.954,
+    "benzerlik": 0.334,
+    "ayrim": 0.095,
+    "yuz": 1442,
+    "kunye": "\"Uniform_2_British\" by jordan51592 (https://sketchfab.com/3d-models/372e4ab711f546ffaefaf9aca549d667) — CC-BY 4.0"
+   },
+   {
+    "uid": "61cd5cae148042c38048bff2bd206af3",
+    "ad": "Roman Soldier - T pose - free download",
+    "puan": 0.938,
+    "benzerlik": 0.31,
+    "ayrim": 0.077,
+    "yuz": 280624,
+    "kunye": "\"Roman Soldier - T pose - free download\" by Andy Woodhead (https://sketchfab.com/3d-models/61cd5cae148042c38048bff2bd206af3) — CC-BY 4.0"
+   },
+   {
+    "uid": "f38944bdd22b45b5aad63ea553b2d8f2",
+    "ad": "Knight with spear and shield",
+    "puan": 0.93,
+    "benzerlik": 0.334,
+    "ayrim": 0.061,
+    "yuz": 44175,
+    "kunye": "\"Knight with spear and shield\" by mykola (https://sketchfab.com/3d-models/f38944bdd22b45b5aad63ea553b2d8f2) — CC-BY 4.0"
+   },
+   {
+    "uid": "2cd69e8bd7444702818e9f325dd32609",
+    "ad": "James Garfield Bronze Sculpture",
+    "puan": 0.919,
+    "benzerlik": 0.323,
+    "ayrim": 0.057,
+    "yuz": 150000,
+    "kunye": "\"James Garfield Bronze Sculpture\" by The Smithsonian Institution (https://sketchfab.com/3d-models/2cd69e8bd7444702818e9f325dd32609) — CC0"
+   },
+   {
+    "uid": "f9fc06b8d4044a50a09e75ec3736ac5e",
+    "ad": "Winter Girl",
+    "puan": 0.917,
+    "benzerlik": 0.289,
+    "ayrim": 0.046,
+    "yuz": 92637,
+    "kunye": "\"Winter Girl\" by jakobscheidt (https://sketchfab.com/3d-models/f9fc06b8d4044a50a09e75ec3736ac5e) — CC-BY 4.0"
+   },
+   {
+    "uid": "b8d91c1cf71f4d78abfd612e5d1853f5",
+    "ad": "Light Cavalry",
+    "puan": 0.911,
+    "benzerlik": 0.307,
+    "ayrim": 0.088,
+    "yuz": 7656,
+    "kunye": "\"Light Cavalry\" by b-dizl (https://sketchfab.com/3d-models/b8d91c1cf71f4d78abfd612e5d1853f5) — CC-BY 4.0"
+   },
+   {
+    "uid": "f85a4ed8c33a43eca1a7caa45f7acf99",
+    "ad": "WW2 Soviet Uniform",
+    "puan": 0.907,
+    "benzerlik": 0.336,
+    "ayrim": 0.078,
+    "yuz": 26992,
+    "kunye": "\"WW2 Soviet Uniform\" by tnnv (https://sketchfab.com/3d-models/f85a4ed8c33a43eca1a7caa45f7acf99) — CC-BY 4.0"
+   },
+   {
+    "uid": "c592ef6e41b346bca2e7de9109388276",
+    "ad": "Fantasy scaled armor",
+    "puan": 0.904,
+    "benzerlik": 0.307,
+    "ayrim": 0.049,
+    "yuz": 18285,
+    "kunye": "\"Fantasy scaled armor\" by nordwar (https://sketchfab.com/3d-models/c592ef6e41b346bca2e7de9109388276) — CC-BY 4.0"
+   },
+   {
+    "uid": "ca8a397e1eab436590736cb7b84013fe",
+    "ad": "Russian pilot",
+    "puan": 0.904,
+    "benzerlik": 0.326,
+    "ayrim": 0.063,
+    "yuz": 15458,
+    "kunye": "\"Russian pilot\" by Chernov-Egor (https://sketchfab.com/3d-models/ca8a397e1eab436590736cb7b84013fe) — CC-BY 4.0"
+   },
+   {
+    "uid": "deead583a6fb48c6aa43fea5f2936349",
+    "ad": "Embracing peace",
+    "puan": 0.9,
+    "benzerlik": 0.27,
+    "ayrim": 0.063,
+    "yuz": 134726,
+    "kunye": "\"Embracing peace\" by alban (https://sketchfab.com/3d-models/deead583a6fb48c6aa43fea5f2936349) — CC-BY 4.0"
+   },
+   {
+    "uid": "faca2ad557f64809b598c3a646a8804f",
+    "ad": "1964.88 Armor for Man and Horse",
+    "puan": 0.895,
+    "benzerlik": 0.293,
+    "ayrim": 0.046,
+    "yuz": 119758,
+    "kunye": "\"1964.88 Armor for Man and Horse\" by Cleveland Museum of Art (https://sketchfab.com/3d-models/faca2ad557f64809b598c3a646a8804f) — CC0"
+   },
+   {
+    "uid": "e318f536fd0249efae3b5e30c2a13159",
+    "ad": "Letholdus The Crusader",
+    "puan": 0.887,
+    "benzerlik": 0.326,
+    "ayrim": 0.066,
+    "yuz": 33459,
+    "kunye": "\"Letholdus The Crusader\" by Wolf3D (https://sketchfab.com/3d-models/e318f536fd0249efae3b5e30c2a13159) — CC-BY 4.0"
+   },
+   {
+    "uid": "ca548172f0984660bc4213b9404284fa",
+    "ad": "Medieval Guard",
+    "puan": 0.885,
+    "benzerlik": 0.281,
+    "ayrim": 0.05,
+    "yuz": 96550,
+    "kunye": "\"Medieval Guard\" by Taylor (https://sketchfab.com/3d-models/ca548172f0984660bc4213b9404284fa) — CC-BY 4.0"
+   },
+   {
+    "uid": "9f51d396733b451bab550b406b067805",
+    "ad": "Game ready Pirate Hunter / Viking / Medieval man",
+    "puan": 0.882,
+    "benzerlik": 0.301,
+    "ayrim": 0.061,
+    "yuz": 24577,
+    "kunye": "\"Game ready Pirate Hunter / Viking / Medieval man\" by Chenuka Wijesundara (https://sketchfab.com/3d-models/9f51d396733b451bab550b406b067805) — CC-BY 4.0"
+   },
+   {
+    "uid": "ad3fe0536f4f40c5a2de5b5649b2e639",
+    "ad": "Equestrian statue of Napoleon",
+    "puan": 0.88,
+    "benzerlik": 0.295,
+    "ayrim": 0.032,
+    "yuz": 68527,
+    "kunye": "\"Equestrian statue of Napoleon\" by Loïc Norgeot (https://sketchfab.com/3d-models/ad3fe0536f4f40c5a2de5b5649b2e639) — CC-BY 4.0"
+   },
+   {
+    "uid": "a9e99a47d2a24957ab6c08c9e57ad48c",
+    "ad": "Viking/Medieval Game Character",
+    "puan": 0.88,
+    "benzerlik": 0.279,
+    "ayrim": 0.034,
+    "yuz": 68872,
+    "kunye": "\"Viking/Medieval Game Character\" by CGenesis (https://sketchfab.com/3d-models/a9e99a47d2a24957ab6c08c9e57ad48c) — CC-BY 4.0"
+   },
+   {
+    "uid": "6e8a032cedf9426fbc31ee3a49a4300d",
+    "ad": ".Fuse Warrior",
+    "puan": 0.873,
+    "benzerlik": 0.307,
+    "ayrim": 0.051,
+    "yuz": 13449,
+    "kunye": "\".Fuse Warrior\" by Leonardo Carvalho (https://sketchfab.com/3d-models/6e8a032cedf9426fbc31ee3a49a4300d) — CC-BY 4.0"
+   },
+   {
+    "uid": "b1e4dce3579e4f829c476845e87f9742",
+    "ad": "Barbarian Warrior",
+    "puan": 0.871,
+    "benzerlik": 0.333,
+    "ayrim": 0.072,
+    "yuz": 107244,
+    "kunye": "\"Barbarian Warrior\" by Joses2009 (https://sketchfab.com/3d-models/b1e4dce3579e4f829c476845e87f9742) — CC-BY 4.0"
+   },
+   {
+    "uid": "98747e8ba0e547eaba65136919734bf2",
+    "ad": "Artillery crew 1815 - rigged for UE4/5",
+    "puan": 0.871,
+    "benzerlik": 0.317,
+    "ayrim": 0.08,
+    "yuz": 165936,
+    "kunye": "\"Artillery crew 1815 - rigged for UE4/5\" by Andy Woodhead (https://sketchfab.com/3d-models/98747e8ba0e547eaba65136919734bf2) — CC-BY 4.0"
+   },
+   {
+    "uid": "e9aa211b67264dc086af1d2f4d4e3d84",
+    "ad": "Russian Soldier",
+    "puan": 0.864,
+    "benzerlik": 0.326,
+    "ayrim": 0.052,
+    "yuz": 15570,
+    "kunye": "\"Russian Soldier\" by doctortex (https://sketchfab.com/3d-models/e9aa211b67264dc086af1d2f4d4e3d84) — CC-BY 4.0"
+   }
+  ],
+  "osmanli_atli": [
+   {
+    "uid": "065fa7cce47e48d6a6bb9ee887c29de5",
+    "ad": "Elastolin indian horseman (with sound)",
+    "puan": 1.087,
+    "benzerlik": 0.391,
+    "ayrim": 0.127,
+    "yuz": 257938,
+    "kunye": "\"Elastolin indian horseman (with sound)\" by vlbehrens (https://sketchfab.com/3d-models/065fa7cce47e48d6a6bb9ee887c29de5) — CC-BY 4.0"
+   },
+   {
+    "uid": "b8d91c1cf71f4d78abfd612e5d1853f5",
+    "ad": "Light Cavalry",
+    "puan": 1.07,
+    "benzerlik": 0.363,
+    "ayrim": 0.145,
+    "yuz": 7656,
+    "kunye": "\"Light Cavalry\" by b-dizl (https://sketchfab.com/3d-models/b8d91c1cf71f4d78abfd612e5d1853f5) — CC-BY 4.0"
+   },
+   {
+    "uid": "faca2ad557f64809b598c3a646a8804f",
+    "ad": "1964.88 Armor for Man and Horse",
+    "puan": 1.07,
+    "benzerlik": 0.355,
+    "ayrim": 0.108,
+    "yuz": 119758,
+    "kunye": "\"1964.88 Armor for Man and Horse\" by Cleveland Museum of Art (https://sketchfab.com/3d-models/faca2ad557f64809b598c3a646a8804f) — CC0"
+   },
+   {
+    "uid": "f0326bf01e41473cacaab5b57c5c4f82",
+    "ad": "Elastolin Norman horseman (with sound)",
+    "puan": 1.034,
+    "benzerlik": 0.364,
+    "ayrim": 0.124,
+    "yuz": 43014,
+    "kunye": "\"Elastolin Norman horseman (with sound)\" by vlbehrens (https://sketchfab.com/3d-models/f0326bf01e41473cacaab5b57c5c4f82) — CC-BY 4.0"
+   },
+   {
+    "uid": "7882257ceff7484086f0cc83decbff7a",
+    "ad": "Elastolin roman horseman",
+    "puan": 1.028,
+    "benzerlik": 0.366,
+    "ayrim": 0.125,
+    "yuz": 94141,
+    "kunye": "\"Elastolin roman horseman\" by vlbehrens (https://sketchfab.com/3d-models/7882257ceff7484086f0cc83decbff7a) — CC-BY 4.0"
+   },
+   {
+    "uid": "ad3fe0536f4f40c5a2de5b5649b2e639",
+    "ad": "Equestrian statue of Napoleon",
+    "puan": 1.028,
+    "benzerlik": 0.348,
+    "ayrim": 0.085,
+    "yuz": 68527,
+    "kunye": "\"Equestrian statue of Napoleon\" by Loïc Norgeot (https://sketchfab.com/3d-models/ad3fe0536f4f40c5a2de5b5649b2e639) — CC-BY 4.0"
+   },
+   {
+    "uid": "fb4a18be7118436cbd42ff2c96d8d0ae",
+    "ad": "Elastolin norman horseman",
+    "puan": 1.019,
+    "benzerlik": 0.356,
+    "ayrim": 0.123,
+    "yuz": 90268,
+    "kunye": "\"Elastolin norman horseman\" by vlbehrens (https://sketchfab.com/3d-models/fb4a18be7118436cbd42ff2c96d8d0ae) — CC-BY 4.0"
+   },
+   {
+    "uid": "c388e691c7a9428e9814bcd30d717b47",
+    "ad": "RIDER",
+    "puan": 0.977,
+    "benzerlik": 0.342,
+    "ayrim": 0.085,
+    "yuz": 107210,
+    "kunye": "\"RIDER\" by Nikitos & 3130 (https://sketchfab.com/3d-models/c388e691c7a9428e9814bcd30d717b47) — CC-BY 4.0"
+   },
+   {
+    "uid": "6a27ae217a264f69a560856d52dcbf7f",
+    "ad": "Elastolin norman horseman",
+    "puan": 0.969,
+    "benzerlik": 0.326,
+    "ayrim": 0.126,
+    "yuz": 134860,
+    "kunye": "\"Elastolin norman horseman\" by vlbehrens (https://sketchfab.com/3d-models/6a27ae217a264f69a560856d52dcbf7f) — CC-BY 4.0"
+   },
+   {
+    "uid": "9338582032f348a49da8be159a650699",
+    "ad": "Lone Wanderer",
+    "puan": 0.966,
+    "benzerlik": 0.357,
+    "ayrim": 0.084,
+    "yuz": 22228,
+    "kunye": "\"Lone Wanderer\" by Van (https://sketchfab.com/3d-models/9338582032f348a49da8be159a650699) — CC-BY 4.0"
+   },
+   {
+    "uid": "abf2bad197324238bfbaa36a023cb5b6",
+    "ad": "Perseus riding Pegasus",
+    "puan": 0.947,
+    "benzerlik": 0.318,
+    "ayrim": 0.103,
+    "yuz": 168758,
+    "kunye": "\"Perseus riding Pegasus\" by massive-graphisme (https://sketchfab.com/3d-models/abf2bad197324238bfbaa36a023cb5b6) — CC-BY 4.0"
+   },
+   {
+    "uid": "bde1be0b4923400bbae40c780d498956",
+    "ad": "“Kusunoki Masashige” Takamura Koun",
+    "puan": 0.915,
+    "benzerlik": 0.309,
+    "ayrim": 0.056,
+    "yuz": 111720,
+    "kunye": "\"“Kusunoki Masashige” Takamura Koun\" by shinya_sato (https://sketchfab.com/3d-models/bde1be0b4923400bbae40c780d498956) — CC-BY 4.0"
+   },
+   {
+    "uid": "5c29ca5803ad475eaaae12714e8f1dab",
+    "ad": "Roman Soldier - fighting pose - 3d printable",
+    "puan": 0.901,
+    "benzerlik": 0.3,
+    "ayrim": 0.075,
+    "yuz": 294935,
+    "kunye": "\"Roman Soldier - fighting pose - 3d printable\" by Andy Woodhead (https://sketchfab.com/3d-models/5c29ca5803ad475eaaae12714e8f1dab) — CC-BY 4.0"
+   },
+   {
+    "uid": "695f7ea29e41427d9acf6d1aee16cfaa",
+    "ad": "JC Nichols Fountain - Female Rider",
+    "puan": 0.9,
+    "benzerlik": 0.327,
+    "ayrim": 0.07,
+    "yuz": 263643,
+    "kunye": "\"JC Nichols Fountain - Female Rider\" by Rogue Visual Design (https://sketchfab.com/3d-models/695f7ea29e41427d9acf6d1aee16cfaa) — CC-BY 4.0"
+   },
+   {
+    "uid": "d4d06764dca6428baf20b8b06286eaf0",
+    "ad": "Napoleon on a Horse",
+    "puan": 0.899,
+    "benzerlik": 0.309,
+    "ayrim": 0.059,
+    "yuz": 307090,
+    "kunye": "\"Napoleon on a Horse\" by Virtual Museums of Małopolska (https://sketchfab.com/3d-models/d4d06764dca6428baf20b8b06286eaf0) — CC-BY 4.0"
+   },
+   {
+    "uid": "dc9a386cbaf242c591d6bdb54f7c6a02",
+    "ad": "Elastolin norman horseman",
+    "puan": 0.894,
+    "benzerlik": 0.334,
+    "ayrim": 0.109,
+    "yuz": 113523,
+    "kunye": "\"Elastolin norman horseman\" by vlbehrens (https://sketchfab.com/3d-models/dc9a386cbaf242c591d6bdb54f7c6a02) — CC-BY 4.0"
+   },
+   {
+    "uid": "527c570af430404ba8458d473db8cc20",
+    "ad": "Free to use - Low Poly Horse",
+    "puan": 0.877,
+    "benzerlik": 0.333,
+    "ayrim": 0.041,
+    "yuz": 7664,
+    "kunye": "\"Free to use - Low Poly Horse\" by chi3dmodel (https://sketchfab.com/3d-models/527c570af430404ba8458d473db8cc20) — CC-BY 4.0"
+   },
+   {
+    "uid": "98c3f1c40a6b422dba76bf5403e0a3d8",
+    "ad": "Armored Horse",
+    "puan": 0.875,
+    "benzerlik": 0.335,
+    "ayrim": 0.034,
+    "yuz": 44008,
+    "kunye": "\"Armored Horse\" by naminoff (https://sketchfab.com/3d-models/98c3f1c40a6b422dba76bf5403e0a3d8) — CC-BY 4.0"
+   },
+   {
+    "uid": "b80fec89ae884a5d93533571cac0d5e9",
+    "ad": "Mechanically articulated doll",
+    "puan": 0.867,
+    "benzerlik": 0.3,
+    "ayrim": 0.052,
+    "yuz": 325016,
+    "kunye": "\"Mechanically articulated doll\" by Virtual Museums of Małopolska (https://sketchfab.com/3d-models/b80fec89ae884a5d93533571cac0d5e9) — CC-BY 4.0"
+   },
+   {
+    "uid": "5abeb42ea0ea46f88188df4f6c130cde",
+    "ad": "Bronze Horse",
+    "puan": 0.861,
+    "benzerlik": 0.292,
+    "ayrim": 0.041,
+    "yuz": 88890,
+    "kunye": "\"Bronze Horse\" by Moshe Caine (https://sketchfab.com/3d-models/5abeb42ea0ea46f88188df4f6c130cde) — CC-BY 4.0"
+   },
+   {
+    "uid": "88b7941419b34c69a4d5968082d64adf",
+    "ad": "Hoplite equipment",
+    "puan": 0.858,
+    "benzerlik": 0.293,
+    "ayrim": 0.059,
+    "yuz": 8444,
+    "kunye": "\"Hoplite equipment\" by Daraenor (https://sketchfab.com/3d-models/88b7941419b34c69a4d5968082d64adf) — CC-BY 4.0"
+   },
+   {
+    "uid": "ee894ccf64b3423cb7c5c988bf224ca6",
+    "ad": "Hussar half-armour",
+    "puan": 0.855,
+    "benzerlik": 0.269,
+    "ayrim": 0.048,
+    "yuz": 256265,
+    "kunye": "\"Hussar half-armour\" by Virtual Museums of Małopolska (https://sketchfab.com/3d-models/ee894ccf64b3423cb7c5c988bf224ca6) — CC0"
+   },
+   {
+    "uid": "2287485aa2e54f87854b0472444c5930",
+    "ad": "Horse",
+    "puan": 0.854,
+    "benzerlik": 0.279,
+    "ayrim": 0.04,
+    "yuz": 97048,
+    "kunye": "\"Horse\" by halimi13744 (https://sketchfab.com/3d-models/2287485aa2e54f87854b0472444c5930) — CC-BY 4.0"
+   },
+   {
+    "uid": "83db1624fe5443198b3dce6d9cdf31cc",
+    "ad": "Jesus Christ Sitting on the Palm Sunday Donkey",
+    "puan": 0.852,
+    "benzerlik": 0.314,
+    "ayrim": 0.073,
+    "yuz": 79892,
+    "kunye": "\"Jesus Christ Sitting on the Palm Sunday Donkey\" by Virtual Museums of Małopolska (https://sketchfab.com/3d-models/83db1624fe5443198b3dce6d9cdf31cc) — CC0"
+   }
+  ],
+  "top": [
+   {
+    "uid": "2662865f331146c59129cd7901fa8db1",
+    "ad": "12 Pound Cannon",
+    "puan": 1.065,
+    "benzerlik": 0.398,
+    "ayrim": 0.082,
+    "yuz": 44376,
+    "kunye": "\"12 Pound Cannon\" by iedalton (https://sketchfab.com/3d-models/2662865f331146c59129cd7901fa8db1) — CC-BY 4.0"
+   },
+   {
+    "uid": "bc57f54af56a489585eb3012565bf2fd",
+    "ad": "15th-16th century mortar (rusty version)",
+    "puan": 1.064,
+    "benzerlik": 0.395,
+    "ayrim": 0.074,
+    "yuz": 6000,
+    "kunye": "\"15th-16th century mortar (rusty version)\" by Leon_dp (https://sketchfab.com/3d-models/bc57f54af56a489585eb3012565bf2fd) — CC-BY 4.0"
+   },
+   {
+    "uid": "6f2be8d9697544278fa41395a994a2db",
+    "ad": "15th-16th century mortar (mossy version)",
+    "puan": 1.055,
+    "benzerlik": 0.402,
+    "ayrim": 0.081,
+    "yuz": 6000,
+    "kunye": "\"15th-16th century mortar (mossy version)\" by Leon_dp (https://sketchfab.com/3d-models/6f2be8d9697544278fa41395a994a2db) — CC-BY 4.0"
+   },
+   {
+    "uid": "1c468684700c43b59df252d0b49760d6",
+    "ad": "Historical Сannon",
+    "puan": 1.038,
+    "benzerlik": 0.395,
+    "ayrim": 0.058,
+    "yuz": 14898,
+    "kunye": "\"Historical Сannon\" by Yahor Yurkavets (https://sketchfab.com/3d-models/1c468684700c43b59df252d0b49760d6) — CC-BY 4.0"
+   },
+   {
+    "uid": "a931843c33b048359019263b70168207",
+    "ad": "Medieval Mortier",
+    "puan": 1.034,
+    "benzerlik": 0.387,
+    "ayrim": 0.056,
+    "yuz": 6004,
+    "kunye": "\"Medieval Mortier\" by ViktorKom (https://sketchfab.com/3d-models/a931843c33b048359019263b70168207) — CC-BY 4.0"
+   },
+   {
+    "uid": "83252a74e71b46139d07c928dfcb85b3",
+    "ad": "Simple Cannon",
+    "puan": 1.029,
+    "benzerlik": 0.399,
+    "ayrim": 0.056,
+    "yuz": 10109,
+    "kunye": "\"Simple Cannon\" by Blender3D (https://sketchfab.com/3d-models/83252a74e71b46139d07c928dfcb85b3) — CC-BY 4.0"
+   },
+   {
+    "uid": "b04c959cfa0449bdb7c3d0b22d9c5481",
+    "ad": "Old Mortar",
+    "puan": 1.018,
+    "benzerlik": 0.398,
+    "ayrim": 0.073,
+    "yuz": 9090,
+    "kunye": "\"Old Mortar\" by Albert Llin (https://sketchfab.com/3d-models/b04c959cfa0449bdb7c3d0b22d9c5481) — CC-BY 4.0"
+   },
+   {
+    "uid": "1314638778114876a50d87ec2c7f3a09",
+    "ad": "Cannon",
+    "puan": 1.017,
+    "benzerlik": 0.38,
+    "ayrim": 0.1,
+    "yuz": 9916,
+    "kunye": "\"Cannon\" by MetaProx (https://sketchfab.com/3d-models/1314638778114876a50d87ec2c7f3a09) — CC-BY 4.0"
+   },
+   {
+    "uid": "e174a83430484deb80b07b076dd01e53",
+    "ad": "Medieval wagon",
+    "puan": 1.008,
+    "benzerlik": 0.361,
+    "ayrim": 0.071,
+    "yuz": 3328,
+    "kunye": "\"Medieval wagon\" by olofunot (https://sketchfab.com/3d-models/e174a83430484deb80b07b076dd01e53) — CC-BY 4.0"
+   },
+   {
+    "uid": "551569032ace42b98c9491cddee41209",
+    "ad": "VOC ship Cannon",
+    "puan": 0.994,
+    "benzerlik": 0.368,
+    "ayrim": 0.078,
+    "yuz": 5532,
+    "kunye": "\"VOC ship Cannon\" by Baardus (https://sketchfab.com/3d-models/551569032ace42b98c9491cddee41209) — CC-BY 4.0"
+   },
+   {
+    "uid": "4ee955fda8db4a2ea9e6a5fe7beded21",
+    "ad": "WW1 Artillery",
+    "puan": 0.99,
+    "benzerlik": 0.362,
+    "ayrim": 0.09,
+    "yuz": 7926,
+    "kunye": "\"WW1 Artillery\" by Lukas Bobor (https://sketchfab.com/3d-models/4ee955fda8db4a2ea9e6a5fe7beded21) — CC-BY 4.0"
+   },
+   {
+    "uid": "84d7315b51c9473cb3cfd1501a5e5e03",
+    "ad": "Cannon",
+    "puan": 0.987,
+    "benzerlik": 0.378,
+    "ayrim": 0.054,
+    "yuz": 10804,
+    "kunye": "\"Cannon\" by Lyskilde (https://sketchfab.com/3d-models/84d7315b51c9473cb3cfd1501a5e5e03) — CC-BY 4.0"
+   },
+   {
+    "uid": "e954129fa8a1452786ce829930b3992d",
+    "ad": "Medieval Cannon",
+    "puan": 0.986,
+    "benzerlik": 0.392,
+    "ayrim": 0.075,
+    "yuz": 34364,
+    "kunye": "\"Medieval Cannon\" by leone.giulio.92 (https://sketchfab.com/3d-models/e954129fa8a1452786ce829930b3992d) — CC-BY 4.0"
+   },
+   {
+    "uid": "71d9f61a3abe413b8ab8b9eca9879900",
+    "ad": "Ship cannon",
+    "puan": 0.981,
+    "benzerlik": 0.389,
+    "ayrim": 0.066,
+    "yuz": 8072,
+    "kunye": "\"Ship cannon\" by alexxx_xarchenko (https://sketchfab.com/3d-models/71d9f61a3abe413b8ab8b9eca9879900) — CC-BY 4.0"
+   },
+   {
+    "uid": "acedcaa52310448288b0669e01e23de5",
+    "ad": "Spyglass",
+    "puan": 0.979,
+    "benzerlik": 0.338,
+    "ayrim": 0.082,
+    "yuz": 6752,
+    "kunye": "\"Spyglass\" by Shedmon (https://sketchfab.com/3d-models/acedcaa52310448288b0669e01e23de5) — CC-BY 4.0"
+   },
+   {
+    "uid": "c183e97cbd8e45d3b76e07241f6ce2ee",
+    "ad": "Gatling Gun",
+    "puan": 0.975,
+    "benzerlik": 0.341,
+    "ayrim": 0.075,
+    "yuz": 33111,
+    "kunye": "\"Gatling Gun\" by dakotakimble (https://sketchfab.com/3d-models/c183e97cbd8e45d3b76e07241f6ce2ee) — CC-BY 4.0"
+   },
+   {
+    "uid": "089bdfb09ada407da3e75cfcbe2180fe",
+    "ad": "PPSh-41",
+    "puan": 0.97,
+    "benzerlik": 0.341,
+    "ayrim": 0.049,
+    "yuz": 13503,
+    "kunye": "\"PPSh-41\" by Artem Goyko (https://sketchfab.com/3d-models/089bdfb09ada407da3e75cfcbe2180fe) — CC-BY 4.0"
+   },
+   {
+    "uid": "da569055d700400cb4c25d4ee7162e94",
+    "ad": "Log Workbench Asset",
+    "puan": 0.97,
+    "benzerlik": 0.346,
+    "ayrim": 0.075,
+    "yuz": 380,
+    "kunye": "\"Log Workbench Asset\" by scrampunk (https://sketchfab.com/3d-models/da569055d700400cb4c25d4ee7162e94) — CC-BY 4.0"
+   },
+   {
+    "uid": "07a97f4ecf994f579ac4ec70d74c561c",
+    "ad": "Wooden Cart 01",
+    "puan": 0.965,
+    "benzerlik": 0.337,
+    "ayrim": 0.075,
+    "yuz": 1808,
+    "kunye": "\"Wooden Cart 01\" by Nichgon (https://sketchfab.com/3d-models/07a97f4ecf994f579ac4ec70d74c561c) — CC-BY 4.0"
+   },
+   {
+    "uid": "59869709cfa145f18ad00e9418d9849a",
+    "ad": "Simple Lowpoly Cart With HD Textures",
+    "puan": 0.962,
+    "benzerlik": 0.349,
+    "ayrim": 0.069,
+    "yuz": 1704,
+    "kunye": "\"Simple Lowpoly Cart With HD Textures\" by Cinnamine3D (https://sketchfab.com/3d-models/59869709cfa145f18ad00e9418d9849a) — CC-BY 4.0"
+   },
+   {
+    "uid": "0ae74b0ad76b49248a94a1d6f3b07da1",
+    "ad": "Cannon low poly",
+    "puan": 0.954,
+    "benzerlik": 0.373,
+    "ayrim": 0.048,
+    "yuz": 18290,
+    "kunye": "\"Cannon low poly\" by L_Krajewski (https://sketchfab.com/3d-models/0ae74b0ad76b49248a94a1d6f3b07da1) — CC-BY 4.0"
+   },
+   {
+    "uid": "c66c02a4e2e74d86b63e58654c7d9009",
+    "ad": "A Hundred Applause-\"百贊\" Nodachi Model",
+    "puan": 0.95,
+    "benzerlik": 0.321,
+    "ayrim": 0.065,
+    "yuz": 2644,
+    "kunye": "\"A Hundred Applause-\"百贊\" Nodachi Model\" by Armored Interactive (https://sketchfab.com/3d-models/c66c02a4e2e74d86b63e58654c7d9009) — CC-BY 4.0"
+   },
+   {
+    "uid": "8b04cd3d967c46449b8425cb3ff1b502",
+    "ad": "Shadow Naval Cannon: Ash-Mk47200",
+    "puan": 0.945,
+    "benzerlik": 0.347,
+    "ayrim": 0.075,
+    "yuz": 6156,
+    "kunye": "\"Shadow Naval Cannon: Ash-Mk47200\" by Danciu Cristian-Alexa (https://sketchfab.com/3d-models/8b04cd3d967c46449b8425cb3ff1b502) — CC-BY 4.0"
+   },
+   {
+    "uid": "c925597284e44246a16fab8d98864d78",
+    "ad": "Field Artilery Cannon",
+    "puan": 0.945,
+    "benzerlik": 0.398,
+    "ayrim": 0.096,
+    "yuz": 44208,
+    "kunye": "\"Field Artilery Cannon\" by iedalton (https://sketchfab.com/3d-models/c925597284e44246a16fab8d98864d78) — CC-BY 4.0"
+   }
+  ],
+  "avrupa_piyade": [
+   {
+    "uid": "a9e99a47d2a24957ab6c08c9e57ad48c",
+    "ad": "Viking/Medieval Game Character",
+    "puan": 1.045,
+    "benzerlik": 0.336,
+    "ayrim": 0.095,
+    "yuz": 68872,
+    "kunye": "\"Viking/Medieval Game Character\" by CGenesis (https://sketchfab.com/3d-models/a9e99a47d2a24957ab6c08c9e57ad48c) — CC-BY 4.0"
+   },
+   {
+    "uid": "2343cc4a52be4f1eaa64c995886f8273",
+    "ad": "Heavy Knight",
+    "puan": 0.993,
+    "benzerlik": 0.34,
+    "ayrim": 0.072,
+    "yuz": 69952,
+    "kunye": "\"Heavy Knight\" by JakeHoughton (https://sketchfab.com/3d-models/2343cc4a52be4f1eaa64c995886f8273) — CC-BY 4.0"
+   },
+   {
+    "uid": "5c29ca5803ad475eaaae12714e8f1dab",
+    "ad": "Roman Soldier - fighting pose - 3d printable",
+    "puan": 0.993,
+    "benzerlik": 0.332,
+    "ayrim": 0.108,
+    "yuz": 294935,
+    "kunye": "\"Roman Soldier - fighting pose - 3d printable\" by Andy Woodhead (https://sketchfab.com/3d-models/5c29ca5803ad475eaaae12714e8f1dab) — CC-BY 4.0"
+   },
+   {
+    "uid": "61cd5cae148042c38048bff2bd206af3",
+    "ad": "Roman Soldier - T pose - free download",
+    "puan": 0.991,
+    "benzerlik": 0.328,
+    "ayrim": 0.096,
+    "yuz": 280624,
+    "kunye": "\"Roman Soldier - T pose - free download\" by Andy Woodhead (https://sketchfab.com/3d-models/61cd5cae148042c38048bff2bd206af3) — CC-BY 4.0"
+   },
+   {
+    "uid": "c592ef6e41b346bca2e7de9109388276",
+    "ad": "Fantasy scaled armor",
+    "puan": 0.982,
+    "benzerlik": 0.335,
+    "ayrim": 0.077,
+    "yuz": 18285,
+    "kunye": "\"Fantasy scaled armor\" by nordwar (https://sketchfab.com/3d-models/c592ef6e41b346bca2e7de9109388276) — CC-BY 4.0"
+   },
+   {
+    "uid": "ca548172f0984660bc4213b9404284fa",
+    "ad": "Medieval Guard",
+    "puan": 0.97,
+    "benzerlik": 0.327,
+    "ayrim": 0.059,
+    "yuz": 96550,
+    "kunye": "\"Medieval Guard\" by Taylor (https://sketchfab.com/3d-models/ca548172f0984660bc4213b9404284fa) — CC-BY 4.0"
+   },
+   {
+    "uid": "f38944bdd22b45b5aad63ea553b2d8f2",
+    "ad": "Knight with spear and shield",
+    "puan": 0.966,
+    "benzerlik": 0.347,
+    "ayrim": 0.074,
+    "yuz": 44175,
+    "kunye": "\"Knight with spear and shield\" by mykola (https://sketchfab.com/3d-models/f38944bdd22b45b5aad63ea553b2d8f2) — CC-BY 4.0"
+   },
+   {
+    "uid": "d0c6de99f16c49f386a9f8d7c3120dec",
+    "ad": "Roman Centurion Armor",
+    "puan": 0.958,
+    "benzerlik": 0.335,
+    "ayrim": 0.065,
+    "yuz": 13866,
+    "kunye": "\"Roman Centurion Armor\" by Tactical_Gamer (https://sketchfab.com/3d-models/d0c6de99f16c49f386a9f8d7c3120dec) — CC-BY 4.0"
+   },
+   {
+    "uid": "857e5c8f8db1474c99508ed5e2f0c08e",
+    "ad": "Teal'c",
+    "puan": 0.958,
+    "benzerlik": 0.331,
+    "ayrim": 0.065,
+    "yuz": 22282,
+    "kunye": "\"Teal'c\" by ptibogvader (https://sketchfab.com/3d-models/857e5c8f8db1474c99508ed5e2f0c08e) — CC-BY 4.0"
+   },
+   {
+    "uid": "a488272c15cc4aa5898c28e5141e939d",
+    "ad": "Rigged for UE4 - Roman - free",
+    "puan": 0.956,
+    "benzerlik": 0.344,
+    "ayrim": 0.082,
+    "yuz": 280624,
+    "kunye": "\"Rigged for UE4 - Roman - free\" by Andy Woodhead (https://sketchfab.com/3d-models/a488272c15cc4aa5898c28e5141e939d) — CC-BY 4.0"
+   },
+   {
+    "uid": "58fc98f3223f4036b5570ae296e1be5d",
+    "ad": "Knight - includes file for 3d printing",
+    "puan": 0.953,
+    "benzerlik": 0.3,
+    "ayrim": 0.086,
+    "yuz": 88626,
+    "kunye": "\"Knight - includes file for 3d printing\" by Andy Woodhead (https://sketchfab.com/3d-models/58fc98f3223f4036b5570ae296e1be5d) — CC-BY 4.0"
+   },
+   {
+    "uid": "f9fc06b8d4044a50a09e75ec3736ac5e",
+    "ad": "Winter Girl",
+    "puan": 0.951,
+    "benzerlik": 0.302,
+    "ayrim": 0.059,
+    "yuz": 92637,
+    "kunye": "\"Winter Girl\" by jakobscheidt (https://sketchfab.com/3d-models/f9fc06b8d4044a50a09e75ec3736ac5e) — CC-BY 4.0"
+   },
+   {
+    "uid": "2cd69e8bd7444702818e9f325dd32609",
+    "ad": "James Garfield Bronze Sculpture",
+    "puan": 0.946,
+    "benzerlik": 0.333,
+    "ayrim": 0.066,
+    "yuz": 150000,
+    "kunye": "\"James Garfield Bronze Sculpture\" by The Smithsonian Institution (https://sketchfab.com/3d-models/2cd69e8bd7444702818e9f325dd32609) — CC0"
+   },
+   {
+    "uid": "faca2ad557f64809b598c3a646a8804f",
+    "ad": "1964.88 Armor for Man and Horse",
+    "puan": 0.945,
+    "benzerlik": 0.311,
+    "ayrim": 0.063,
+    "yuz": 119758,
+    "kunye": "\"1964.88 Armor for Man and Horse\" by Cleveland Museum of Art (https://sketchfab.com/3d-models/faca2ad557f64809b598c3a646a8804f) — CC0"
+   },
+   {
+    "uid": "228d1d909fc046d5bcbdf2607b7ab09d",
+    "ad": "Armor wreck",
+    "puan": 0.937,
+    "benzerlik": 0.346,
+    "ayrim": 0.085,
+    "yuz": 19251,
+    "kunye": "\"Armor wreck\" by Serg.Morgun (https://sketchfab.com/3d-models/228d1d909fc046d5bcbdf2607b7ab09d) — CC-BY 4.0"
+   },
+   {
+    "uid": "7e8485a272784e6cb3b5bda68ff319fa",
+    "ad": "Lowpoly PBR Knight Armour",
+    "puan": 0.934,
+    "benzerlik": 0.297,
+    "ayrim": 0.054,
+    "yuz": 118365,
+    "kunye": "\"Lowpoly PBR Knight Armour\" by soidev (https://sketchfab.com/3d-models/7e8485a272784e6cb3b5bda68ff319fa) — CC-BY 4.0"
+   },
+   {
+    "uid": "0453f93869af4776ac69d9ef896aa6a1",
+    "ad": "Undead Knight [Low-Poly]",
+    "puan": 0.931,
+    "benzerlik": 0.32,
+    "ayrim": 0.08,
+    "yuz": 15656,
+    "kunye": "\"Undead Knight [Low-Poly]\" by SchrisArt (https://sketchfab.com/3d-models/0453f93869af4776ac69d9ef896aa6a1) — CC-BY 4.0"
+   },
+   {
+    "uid": "6e8a032cedf9426fbc31ee3a49a4300d",
+    "ad": ".Fuse Warrior",
+    "puan": 0.919,
+    "benzerlik": 0.323,
+    "ayrim": 0.067,
+    "yuz": 13449,
+    "kunye": "\".Fuse Warrior\" by Leonardo Carvalho (https://sketchfab.com/3d-models/6e8a032cedf9426fbc31ee3a49a4300d) — CC-BY 4.0"
+   },
+   {
+    "uid": "67e5ec5bd3784483806763dfe1cc848b",
+    "ad": "Roman Legionaire",
+    "puan": 0.916,
+    "benzerlik": 0.329,
+    "ayrim": 0.086,
+    "yuz": 180569,
+    "kunye": "\"Roman Legionaire\" by deandrade (https://sketchfab.com/3d-models/67e5ec5bd3784483806763dfe1cc848b) — CC-BY 4.0"
+   },
+   {
+    "uid": "7cc563e1626a4f7eb49184cd985a257a",
+    "ad": "Deadspace Inspired Alien",
+    "puan": 0.909,
+    "benzerlik": 0.307,
+    "ayrim": 0.042,
+    "yuz": 17438,
+    "kunye": "\"Deadspace Inspired Alien\" by nataliedesign (https://sketchfab.com/3d-models/7cc563e1626a4f7eb49184cd985a257a) — CC-BY 4.0"
+   },
+   {
+    "uid": "9d912e0fedb44b619fbd2a083bbf174f",
+    "ad": "Strong Knight",
+    "puan": 0.902,
+    "benzerlik": 0.311,
+    "ayrim": 0.033,
+    "yuz": 12944,
+    "kunye": "\"Strong Knight\" by DJMaesen (https://sketchfab.com/3d-models/9d912e0fedb44b619fbd2a083bbf174f) — CC-BY 4.0"
+   },
+   {
+    "uid": "d62d60d5e4304d2cb08b2b1678ae4215",
+    "ad": "Knight",
+    "puan": 0.901,
+    "benzerlik": 0.308,
+    "ayrim": 0.055,
+    "yuz": 8092,
+    "kunye": "\"Knight\" by Shadow Models 3D (https://sketchfab.com/3d-models/d62d60d5e4304d2cb08b2b1678ae4215) — CC-BY 4.0"
+   },
+   {
+    "uid": "6d87963667a344e2859c96081d570254",
+    "ad": "Gladiator - rigged for UE4/5",
+    "puan": 0.899,
+    "benzerlik": 0.308,
+    "ayrim": 0.068,
+    "yuz": 116768,
+    "kunye": "\"Gladiator - rigged for UE4/5\" by Andy Woodhead (https://sketchfab.com/3d-models/6d87963667a344e2859c96081d570254) — CC-BY 4.0"
+   },
+   {
+    "uid": "b7bba7eddb13470b88eb8b24531cb6b3",
+    "ad": "Armored Guard Knight Rig",
+    "puan": 0.895,
+    "benzerlik": 0.305,
+    "ayrim": 0.049,
+    "yuz": 25513,
+    "kunye": "\"Armored Guard Knight Rig\" by DM-913 (https://sketchfab.com/3d-models/b7bba7eddb13470b88eb8b24531cb6b3) — CC-BY 4.0"
+   }
+  ],
+  "cadir": [
+   {
+    "uid": "6003a17f60a04a4caa6f619edbe5e91a",
+    "ad": "General's Tent - Siege Equipment Assets",
+    "puan": 1.003,
+    "benzerlik": 0.383,
+    "ayrim": 0.07,
+    "yuz": 1938,
+    "kunye": "\"General's Tent - Siege Equipment Assets\" by Carrigan Raketic (https://sketchfab.com/3d-models/6003a17f60a04a4caa6f619edbe5e91a) — CC-BY 4.0"
+   },
+   {
+    "uid": "ef9d7a2734284ed3b348f53f52e21cd4",
+    "ad": "Chinese tent (gift)",
+    "puan": 0.947,
+    "benzerlik": 0.372,
+    "ayrim": 0.08,
+    "yuz": 85083,
+    "kunye": "\"Chinese tent (gift)\" by ConradJustin (https://sketchfab.com/3d-models/ef9d7a2734284ed3b348f53f52e21cd4) — CC-BY 4.0"
+   },
+   {
+    "uid": "eaa80cf29ceb4c0099698a5f5c7aea8d",
+    "ad": "Medieval Tents",
+    "puan": 0.942,
+    "benzerlik": 0.346,
+    "ayrim": 0.06,
+    "yuz": 5572,
+    "kunye": "\"Medieval Tents\" by AnyRPG (https://sketchfab.com/3d-models/eaa80cf29ceb4c0099698a5f5c7aea8d) — CC-BY 4.0"
+   },
+   {
+    "uid": "2efd162a656648f4b7f295b9bef74835",
+    "ad": "Small Scene",
+    "puan": 0.932,
+    "benzerlik": 0.305,
+    "ayrim": 0.07,
+    "yuz": 112216,
+    "kunye": "\"Small Scene\" by Ankledot (https://sketchfab.com/3d-models/2efd162a656648f4b7f295b9bef74835) — CC-BY 4.0"
+   },
+   {
+    "uid": "441936f01497461cb226624da9a168db",
+    "ad": "Tent",
+    "puan": 0.911,
+    "benzerlik": 0.343,
+    "ayrim": 0.041,
+    "yuz": 16588,
+    "kunye": "\"Tent\" by Arkikon (https://sketchfab.com/3d-models/441936f01497461cb226624da9a168db) — CC-BY 4.0"
+   },
+   {
+    "uid": "855d076cab734c81806015dad5948cf8",
+    "ad": "Stylized Tent",
+    "puan": 0.906,
+    "benzerlik": 0.337,
+    "ayrim": 0.039,
+    "yuz": 10220,
+    "kunye": "\"Stylized Tent\" by em_kei (https://sketchfab.com/3d-models/855d076cab734c81806015dad5948cf8) — CC-BY 4.0"
+   },
+   {
+    "uid": "f72b3723f2a34b6691455947fef598d6",
+    "ad": "Old Building",
+    "puan": 0.905,
+    "benzerlik": 0.318,
+    "ayrim": 0.044,
+    "yuz": 503,
+    "kunye": "\"Old Building\" by Erroratten (https://sketchfab.com/3d-models/f72b3723f2a34b6691455947fef598d6) — CC-BY 4.0"
+   },
+   {
+    "uid": "60156c85ad9e43498e15f2fbd529a5da",
+    "ad": "Low | Farm | Assembly | Dirty | House | Poor",
+    "puan": 0.894,
+    "benzerlik": 0.302,
+    "ayrim": 0.052,
+    "yuz": 820,
+    "kunye": "\"Low | Farm | Assembly | Dirty | House | Poor\" by Erroratten (https://sketchfab.com/3d-models/60156c85ad9e43498e15f2fbd529a5da) — CC-BY 4.0"
+   },
+   {
+    "uid": "acb06bbe35f44700800638b2ff657c24",
+    "ad": "Medieval Tent",
+    "puan": 0.887,
+    "benzerlik": 0.354,
+    "ayrim": 0.044,
+    "yuz": 48130,
+    "kunye": "\"Medieval Tent\" by LucasPresoto (https://sketchfab.com/3d-models/acb06bbe35f44700800638b2ff657c24) — CC-BY 4.0"
+   },
+   {
+    "uid": "56baeb7b13ba4238a2f54c363e7a3e0b",
+    "ad": "Japanese shrine",
+    "puan": 0.885,
+    "benzerlik": 0.301,
+    "ayrim": 0.039,
+    "yuz": 34846,
+    "kunye": "\"Japanese shrine\" by GreenG (https://sketchfab.com/3d-models/56baeb7b13ba4238a2f54c363e7a3e0b) — CC-BY 4.0"
+   },
+   {
+    "uid": "ebcec93c6fd74a3bb1eec3ff2a90927d",
+    "ad": "3D PBR Ancient Tribal Tent",
+    "puan": 0.884,
+    "benzerlik": 0.314,
+    "ayrim": 0.054,
+    "yuz": 12120,
+    "kunye": "\"3D PBR Ancient Tribal Tent\" by Mustafa Özgen (https://sketchfab.com/3d-models/ebcec93c6fd74a3bb1eec3ff2a90927d) — CC-BY 4.0"
+   },
+   {
+    "uid": "36d7107c4a5f4799bac06808aff146b2",
+    "ad": "WWII Medical Tent",
+    "puan": 0.877,
+    "benzerlik": 0.329,
+    "ayrim": 0.038,
+    "yuz": 7014,
+    "kunye": "\"WWII Medical Tent\" by creationwasteland (https://sketchfab.com/3d-models/36d7107c4a5f4799bac06808aff146b2) — CC-BY 4.0"
+   },
+   {
+    "uid": "015406b34db64859a6d17fb8c825bf52",
+    "ad": "Low Bridge",
+    "puan": 0.874,
+    "benzerlik": 0.276,
+    "ayrim": 0.055,
+    "yuz": 9809,
+    "kunye": "\"Low Bridge\" by YanaBelaya (https://sketchfab.com/3d-models/015406b34db64859a6d17fb8c825bf52) — CC-BY 4.0"
+   },
+   {
+    "uid": "016f79c835e7427a83c434a9d5e8165e",
+    "ad": "Military Tent",
+    "puan": 0.87,
+    "benzerlik": 0.303,
+    "ayrim": 0.033,
+    "yuz": 13218,
+    "kunye": "\"Military Tent\" by dark-minaz (https://sketchfab.com/3d-models/016f79c835e7427a83c434a9d5e8165e) — CC-BY 4.0"
+   },
+   {
+    "uid": "f0596d78d9d24107a4401fd6ef1843c4",
+    "ad": "Old and dusty multi-crate storage",
+    "puan": 0.868,
+    "benzerlik": 0.306,
+    "ayrim": 0.026,
+    "yuz": 5882,
+    "kunye": "\"Old and dusty multi-crate storage\" by Noel (https://sketchfab.com/3d-models/f0596d78d9d24107a4401fd6ef1843c4) — CC-BY 4.0"
+   },
+   {
+    "uid": "fb402b6df697443caa8bcac17b4c8daf",
+    "ad": "Museum Village Düppel - House 11",
+    "puan": 0.85,
+    "benzerlik": 0.289,
+    "ayrim": 0.042,
+    "yuz": 100000,
+    "kunye": "\"Museum Village Düppel - House 11\" by City Museum Berlin (https://sketchfab.com/3d-models/fb402b6df697443caa8bcac17b4c8daf) — CC-BY 4.0"
+   },
+   {
+    "uid": "53a910f8092c4b079c1d5e01620cbe3f",
+    "ad": "A tent on the edge of the forest",
+    "puan": 0.847,
+    "benzerlik": 0.322,
+    "ayrim": -0.001,
+    "yuz": 55230,
+    "kunye": "\"A tent on the edge of the forest\" by Ekaterina (https://sketchfab.com/3d-models/53a910f8092c4b079c1d5e01620cbe3f) — CC-BY 4.0"
+   },
+   {
+    "uid": "3053db2e4f454ed5954628b210edaae5",
+    "ad": "Medieval Market Hall",
+    "puan": 0.847,
+    "benzerlik": 0.304,
+    "ayrim": 0.036,
+    "yuz": 798,
+    "kunye": "\"Medieval Market Hall\" by Lost Gecko (https://sketchfab.com/3d-models/3053db2e4f454ed5954628b210edaae5) — CC-BY 4.0"
+   },
+   {
+    "uid": "737dc22390c74913b90a9eb29c85f831",
+    "ad": "Little Shed",
+    "puan": 0.842,
+    "benzerlik": 0.297,
+    "ayrim": 0.013,
+    "yuz": 1311,
+    "kunye": "\"Little Shed\" by Shedmon (https://sketchfab.com/3d-models/737dc22390c74913b90a9eb29c85f831) — CC-BY 4.0"
+   },
+   {
+    "uid": "eeb8603a4e904a5e83f53090d957035c",
+    "ad": "house",
+    "puan": 0.838,
+    "benzerlik": 0.311,
+    "ayrim": 0.044,
+    "yuz": 118246,
+    "kunye": "\"house\" by kain (https://sketchfab.com/3d-models/eeb8603a4e904a5e83f53090d957035c) — CC-BY 4.0"
+   },
+   {
+    "uid": "850bdafb52114971869d272babdb6fe9",
+    "ad": "Old Mobile Game Asset",
+    "puan": 0.835,
+    "benzerlik": 0.305,
+    "ayrim": -0.002,
+    "yuz": 70249,
+    "kunye": "\"Old Mobile Game Asset\" by Ankledot (https://sketchfab.com/3d-models/850bdafb52114971869d272babdb6fe9) — CC-BY 4.0"
+   },
+   {
+    "uid": "12bef97383274bd9aa31e233baefd58f",
+    "ad": "Cable Cover Protector Yellow 3D Scan",
+    "puan": 0.835,
+    "benzerlik": 0.276,
+    "ayrim": 0.053,
+    "yuz": 99986,
+    "kunye": "\"Cable Cover Protector Yellow 3D Scan\" by grafi (https://sketchfab.com/3d-models/12bef97383274bd9aa31e233baefd58f) — CC-BY 4.0"
+   },
+   {
+    "uid": "fbbedd3820494d16b87130d4fa49470e",
+    "ad": "Tollvaktboden 1798",
+    "puan": 0.834,
+    "benzerlik": 0.3,
+    "ayrim": 0.059,
+    "yuz": 16113,
+    "kunye": "\"Tollvaktboden 1798\" by Tidvis (https://sketchfab.com/3d-models/fbbedd3820494d16b87130d4fa49470e) — CC-BY 4.0"
+   },
+   {
+    "uid": "b8fa672cbd60481fad6be5b686d77d0f",
+    "ad": "Wooden gate",
+    "puan": 0.828,
+    "benzerlik": 0.281,
+    "ayrim": 0.024,
+    "yuz": 520,
+    "kunye": "\"Wooden gate\" by adam127 (https://sketchfab.com/3d-models/b8fa672cbd60481fad6be5b686d77d0f) — CC-BY 4.0"
+   }
+  ],
+  "sancak": [
+   {
+    "uid": "b807b00647a7417da3e8654c85f78d87",
+    "ad": "Medieval Flag",
+    "puan": 1.089,
+    "benzerlik": 0.386,
+    "ayrim": 0.12,
+    "yuz": 12270,
+    "kunye": "\"Medieval Flag\" by Sousinho (https://sketchfab.com/3d-models/b807b00647a7417da3e8654c85f78d87) — CC-BY 4.0"
+   },
+   {
+    "uid": "18e24134246240a387af3ab5ff80b1f6",
+    "ad": "Estandarte",
+    "puan": 1.025,
+    "benzerlik": 0.386,
+    "ayrim": 0.121,
+    "yuz": 553,
+    "kunye": "\"Estandarte\" by Allvis (https://sketchfab.com/3d-models/18e24134246240a387af3ab5ff80b1f6) — CC-BY 4.0"
+   },
+   {
+    "uid": "4ba4f2e92c8148f29e4ef30bb035e1ab",
+    "ad": "Roman Standard",
+    "puan": 1.017,
+    "benzerlik": 0.362,
+    "ayrim": 0.104,
+    "yuz": 3380,
+    "kunye": "\"Roman Standard\" by Tomsearle16 (https://sketchfab.com/3d-models/4ba4f2e92c8148f29e4ef30bb035e1ab) — CC-BY 4.0"
+   },
+   {
+    "uid": "d270dec1bb19466098e6e5483f54ab3d",
+    "ad": "Quintain - Jousting - 3d printable",
+    "puan": 0.989,
+    "benzerlik": 0.31,
+    "ayrim": 0.133,
+    "yuz": 88433,
+    "kunye": "\"Quintain - Jousting - 3d printable\" by Andy Woodhead (https://sketchfab.com/3d-models/d270dec1bb19466098e6e5483f54ab3d) — CC-BY 4.0"
+   },
+   {
+    "uid": "563b39480a6745d599eff1c90a38b47f",
+    "ad": "flag in the wind",
+    "puan": 0.944,
+    "benzerlik": 0.37,
+    "ayrim": 0.031,
+    "yuz": 16956,
+    "kunye": "\"flag in the wind\" by YouniqueĪdeaStudio (https://sketchfab.com/3d-models/563b39480a6745d599eff1c90a38b47f) — CC-BY 4.0"
+   },
+   {
+    "uid": "41e3cd8afb714ef78abb42a517c7f32c",
+    "ad": "Crusader Shield",
+    "puan": 0.932,
+    "benzerlik": 0.31,
+    "ayrim": 0.086,
+    "yuz": 2420,
+    "kunye": "\"Crusader Shield\" by Multipainkiller Studio (https://sketchfab.com/3d-models/41e3cd8afb714ef78abb42a517c7f32c) — CC-BY 4.0"
+   },
+   {
+    "uid": "e84a98aa81a04c9b909f32fff917427f",
+    "ad": "Scutum",
+    "puan": 0.918,
+    "benzerlik": 0.287,
+    "ayrim": 0.085,
+    "yuz": 13774,
+    "kunye": "\"Scutum\" by Juani Forn (https://sketchfab.com/3d-models/e84a98aa81a04c9b909f32fff917427f) — CC-BY 4.0"
+   },
+   {
+    "uid": "64c665915daf4e50b2d361b9ce52a3e1",
+    "ad": "Medieval Shield",
+    "puan": 0.898,
+    "benzerlik": 0.301,
+    "ayrim": 0.062,
+    "yuz": 1028,
+    "kunye": "\"Medieval Shield\" by Digital Goblin (https://sketchfab.com/3d-models/64c665915daf4e50b2d361b9ce52a3e1) — CC-BY 4.0"
+   },
+   {
+    "uid": "07463a2658e04d6ab8a42b5639a35d63",
+    "ad": "Sword",
+    "puan": 0.885,
+    "benzerlik": 0.281,
+    "ayrim": 0.056,
+    "yuz": 1020,
+    "kunye": "\"Sword\" by minghauLoh (https://sketchfab.com/3d-models/07463a2658e04d6ab8a42b5639a35d63) — CC-BY 4.0"
+   },
+   {
+    "uid": "0ae0f62030ad48d88364b327b7cd3fc3",
+    "ad": "Paladin Shield [Free Download]",
+    "puan": 0.885,
+    "benzerlik": 0.284,
+    "ayrim": 0.067,
+    "yuz": 3640,
+    "kunye": "\"Paladin Shield [Free Download]\" by Efarys (https://sketchfab.com/3d-models/0ae0f62030ad48d88364b327b7cd3fc3) — CC-BY 4.0"
+   },
+   {
+    "uid": "6cfe35a826554a9ba4ed9d913acc6961",
+    "ad": "Sandbag German WWI Flag",
+    "puan": 0.881,
+    "benzerlik": 0.357,
+    "ayrim": 0.069,
+    "yuz": 1500,
+    "kunye": "\"Sandbag German WWI Flag\" by TraianDumbrava (https://sketchfab.com/3d-models/6cfe35a826554a9ba4ed9d913acc6961) — CC-BY 4.0"
+   },
+   {
+    "uid": "badf4136152b4c969ae9bdd2cfe6be24",
+    "ad": "Roman Shield (Scutum)",
+    "puan": 0.877,
+    "benzerlik": 0.291,
+    "ayrim": 0.058,
+    "yuz": 4884,
+    "kunye": "\"Roman Shield (Scutum)\" by DireRaven (https://sketchfab.com/3d-models/badf4136152b4c969ae9bdd2cfe6be24) — CC-BY 4.0"
+   },
+   {
+    "uid": "e3e3d4ae579a4df999eb32a69628c772",
+    "ad": "Simples Arrow",
+    "puan": 0.872,
+    "benzerlik": 0.321,
+    "ayrim": 0.051,
+    "yuz": 378,
+    "kunye": "\"Simples Arrow\" by dgonlinebr (https://sketchfab.com/3d-models/e3e3d4ae579a4df999eb32a69628c772) — CC-BY 4.0"
+   },
+   {
+    "uid": "35244812d1784218841336228daa00c8",
+    "ad": "Lannister Flag",
+    "puan": 0.853,
+    "benzerlik": 0.295,
+    "ayrim": 0.085,
+    "yuz": 5494,
+    "kunye": "\"Lannister Flag\" by Daniel Vicente (https://sketchfab.com/3d-models/35244812d1784218841336228daa00c8) — CC-BY 4.0"
+   },
+   {
+    "uid": "73e9333251c7490786f99e67beb41d6e",
+    "ad": "Old / Ancient Scroll",
+    "puan": 0.849,
+    "benzerlik": 0.284,
+    "ayrim": 0.029,
+    "yuz": 1280,
+    "kunye": "\"Old / Ancient Scroll\" by Kigha (https://sketchfab.com/3d-models/73e9333251c7490786f99e67beb41d6e) — CC-BY 4.0"
+   },
+   {
+    "uid": "a05d0bd73e9e4508b873ffd7b6a6238d",
+    "ad": "Viking Sword (Game Model)",
+    "puan": 0.847,
+    "benzerlik": 0.268,
+    "ayrim": 0.045,
+    "yuz": 916,
+    "kunye": "\"Viking Sword (Game Model)\" by Michael Makivic (https://sketchfab.com/3d-models/a05d0bd73e9e4508b873ffd7b6a6238d) — CC-BY 4.0"
+   },
+   {
+    "uid": "41e8a58312c24e66b7aa9f588abfb29f",
+    "ad": "Tin Fence",
+    "puan": 0.846,
+    "benzerlik": 0.276,
+    "ayrim": 0.034,
+    "yuz": 510,
+    "kunye": "\"Tin Fence\" by Daniyal Malik (https://sketchfab.com/3d-models/41e8a58312c24e66b7aa9f588abfb29f) — CC-BY 4.0"
+   },
+   {
+    "uid": "b98b8f64d935415aab0fe9b70074511f",
+    "ad": "Medieval Shield",
+    "puan": 0.843,
+    "benzerlik": 0.265,
+    "ayrim": 0.036,
+    "yuz": 4970,
+    "kunye": "\"Medieval Shield\" by Artem Mykhailov (https://sketchfab.com/3d-models/b98b8f64d935415aab0fe9b70074511f) — CC-BY 4.0"
+   },
+   {
+    "uid": "562bd82e999847d29e4ec405c3ead5c1",
+    "ad": "Templar Sword",
+    "puan": 0.842,
+    "benzerlik": 0.294,
+    "ayrim": 0.08,
+    "yuz": 1942,
+    "kunye": "\"Templar Sword\" by bantha (https://sketchfab.com/3d-models/562bd82e999847d29e4ec405c3ead5c1) — CC-BY 4.0"
+   },
+   {
+    "uid": "65f5a81a81fc4b4c929c97ea004990bc",
+    "ad": "Rapier",
+    "puan": 0.842,
+    "benzerlik": 0.273,
+    "ayrim": 0.045,
+    "yuz": 4744,
+    "kunye": "\"Rapier\" by soidev (https://sketchfab.com/3d-models/65f5a81a81fc4b4c929c97ea004990bc) — CC-BY 4.0"
+   },
+   {
+    "uid": "c8f056e093f74be99b2e83034099c40a",
+    "ad": "Old Map 3D Model",
+    "puan": 0.841,
+    "benzerlik": 0.324,
+    "ayrim": 0.095,
+    "yuz": 1966,
+    "kunye": "\"Old Map 3D Model\" by Johana-PS (https://sketchfab.com/3d-models/c8f056e093f74be99b2e83034099c40a) — CC-BY 4.0"
+   },
+   {
+    "uid": "1856e37e85f14831a359e43cf303bd68",
+    "ad": "Stylized Beer Crest",
+    "puan": 0.839,
+    "benzerlik": 0.318,
+    "ayrim": 0.07,
+    "yuz": 43302,
+    "kunye": "\"Stylized Beer Crest\" by Nick Reinhardt (https://sketchfab.com/3d-models/1856e37e85f14831a359e43cf303bd68) — CC-BY 4.0"
+   },
+   {
+    "uid": "bd6b627882a24414ac25333cb18aaa59",
+    "ad": "19th Century Cuirassier Sword",
+    "puan": 0.837,
+    "benzerlik": 0.308,
+    "ayrim": 0.07,
+    "yuz": 3096,
+    "kunye": "\"19th Century Cuirassier Sword\" by Jackson (https://sketchfab.com/3d-models/bd6b627882a24414ac25333cb18aaa59) — CC-BY 4.0"
+   },
+   {
+    "uid": "c3c301cfbf4a48589db6793d77b2c646",
+    "ad": "DRAGON SHIELD",
+    "puan": 0.836,
+    "benzerlik": 0.259,
+    "ayrim": 0.053,
+    "yuz": 1938,
+    "kunye": "\"DRAGON SHIELD\" by Adriancgmask (https://sketchfab.com/3d-models/c3c301cfbf4a48589db6793d77b2c646) — CC-BY 4.0"
+   }
+  ],
+  "at": [
+   {
+    "uid": "725065392aad4b04b7a172f8cd965497",
+    "ad": "HORSE [DRAFT HORSE]",
+    "puan": 1.013,
+    "benzerlik": 0.389,
+    "ayrim": 0.039,
+    "yuz": 200080,
+    "kunye": "\"HORSE [DRAFT HORSE]\" by BlueMesh (https://sketchfab.com/3d-models/725065392aad4b04b7a172f8cd965497) — CC-BY 4.0"
+   },
+   {
+    "uid": "1119c25a45714b489337b215e89a0c77",
+    "ad": "Horse Basemesh Free Download",
+    "puan": 0.933,
+    "benzerlik": 0.371,
+    "ayrim": 0.014,
+    "yuz": 2774,
+    "kunye": "\"Horse Basemesh Free Download\" by BT73 (https://sketchfab.com/3d-models/1119c25a45714b489337b215e89a0c77) — CC-BY 4.0"
+   },
+   {
+    "uid": "29a679df4a014b55a9476b520b430895",
+    "ad": "Horse",
+    "puan": 0.927,
+    "benzerlik": 0.349,
+    "ayrim": 0.053,
+    "yuz": 35359,
+    "kunye": "\"Horse\" by nikita (https://sketchfab.com/3d-models/29a679df4a014b55a9476b520b430895) — CC-BY 4.0"
+   },
+   {
+    "uid": "98c3f1c40a6b422dba76bf5403e0a3d8",
+    "ad": "Armored Horse",
+    "puan": 0.916,
+    "benzerlik": 0.371,
+    "ayrim": 0.02,
+    "yuz": 44008,
+    "kunye": "\"Armored Horse\" by naminoff (https://sketchfab.com/3d-models/98c3f1c40a6b422dba76bf5403e0a3d8) — CC-BY 4.0"
+   },
+   {
+    "uid": "7e24b8c46d284b519d416035e6445903",
+    "ad": "Horse Trot",
+    "puan": 0.91,
+    "benzerlik": 0.368,
+    "ayrim": 0.021,
+    "yuz": 20784,
+    "kunye": "\"Horse Trot\" by Amitesh Nandan (https://sketchfab.com/3d-models/7e24b8c46d284b519d416035e6445903) — CC-BY 4.0"
+   },
+   {
+    "uid": "527c570af430404ba8458d473db8cc20",
+    "ad": "Free to use - Low Poly Horse",
+    "puan": 0.903,
+    "benzerlik": 0.36,
+    "ayrim": 0.027,
+    "yuz": 7664,
+    "kunye": "\"Free to use - Low Poly Horse\" by chi3dmodel (https://sketchfab.com/3d-models/527c570af430404ba8458d473db8cc20) — CC-BY 4.0"
+   },
+   {
+    "uid": "791844e912d0460d8e8951891158c696",
+    "ad": "Horse",
+    "puan": 0.89,
+    "benzerlik": 0.336,
+    "ayrim": 0.023,
+    "yuz": 231270,
+    "kunye": "\"Horse\" by icenvain (https://sketchfab.com/3d-models/791844e912d0460d8e8951891158c696) — CC-BY 4.0"
+   },
+   {
+    "uid": "46743d3ca1f64dce8faee122bdcd55fb",
+    "ad": "Basic Chunky Horse Square",
+    "puan": 0.862,
+    "benzerlik": 0.34,
+    "ayrim": 0.001,
+    "yuz": 95222,
+    "kunye": "\"Basic Chunky Horse Square\" by Maggie.Jenner-Bennett (https://sketchfab.com/3d-models/46743d3ca1f64dce8faee122bdcd55fb) — CC-BY 4.0"
+   },
+   {
+    "uid": "9338582032f348a49da8be159a650699",
+    "ad": "Lone Wanderer",
+    "puan": 0.858,
+    "benzerlik": 0.336,
+    "ayrim": 0.022,
+    "yuz": 22228,
+    "kunye": "\"Lone Wanderer\" by Van (https://sketchfab.com/3d-models/9338582032f348a49da8be159a650699) — CC-BY 4.0"
+   },
+   {
+    "uid": "2287485aa2e54f87854b0472444c5930",
+    "ad": "Horse",
+    "puan": 0.855,
+    "benzerlik": 0.322,
+    "ayrim": -0.017,
+    "yuz": 97048,
+    "kunye": "\"Horse\" by halimi13744 (https://sketchfab.com/3d-models/2287485aa2e54f87854b0472444c5930) — CC-BY 4.0"
+   },
+   {
+    "uid": "8451f03cb1564436bfaa3964dd619a86",
+    "ad": "Horse Run Cycle On Place",
+    "puan": 0.84,
+    "benzerlik": 0.338,
+    "ayrim": 0.015,
+    "yuz": 15730,
+    "kunye": "\"Horse Run Cycle On Place\" by Amitesh Nandan (https://sketchfab.com/3d-models/8451f03cb1564436bfaa3964dd619a86) — CC-BY 4.0"
+   },
+   {
+    "uid": "c004350560b74b2c8dca5d7b1d2228d4",
+    "ad": "Horse Head British Museum",
+    "puan": 0.825,
+    "benzerlik": 0.323,
+    "ayrim": -0.025,
+    "yuz": 69986,
+    "kunye": "\"Horse Head British Museum\" by umii (https://sketchfab.com/3d-models/c004350560b74b2c8dca5d7b1d2228d4) — CC-BY 4.0"
+   },
+   {
+    "uid": "5abeb42ea0ea46f88188df4f6c130cde",
+    "ad": "Bronze Horse",
+    "puan": 0.819,
+    "benzerlik": 0.323,
+    "ayrim": -0.035,
+    "yuz": 88890,
+    "kunye": "\"Bronze Horse\" by Moshe Caine (https://sketchfab.com/3d-models/5abeb42ea0ea46f88188df4f6c130cde) — CC-BY 4.0"
+   },
+   {
+    "uid": "93b53ddcec414592842753d1819f3133",
+    "ad": "Horse Walk",
+    "puan": 0.818,
+    "benzerlik": 0.374,
+    "ayrim": 0.016,
+    "yuz": 20776,
+    "kunye": "\"Horse Walk\" by Amitesh Nandan (https://sketchfab.com/3d-models/93b53ddcec414592842753d1819f3133) — CC-BY 4.0"
+   },
+   {
+    "uid": "faca2ad557f64809b598c3a646a8804f",
+    "ad": "1964.88 Armor for Man and Horse",
+    "puan": 0.814,
+    "benzerlik": 0.268,
+    "ayrim": 0.011,
+    "yuz": 119758,
+    "kunye": "\"1964.88 Armor for Man and Horse\" by Cleveland Museum of Art (https://sketchfab.com/3d-models/faca2ad557f64809b598c3a646a8804f) — CC0"
+   },
+   {
+    "uid": "b8d91c1cf71f4d78abfd612e5d1853f5",
+    "ad": "Light Cavalry",
+    "puan": 0.804,
+    "benzerlik": 0.286,
+    "ayrim": 0.027,
+    "yuz": 7656,
+    "kunye": "\"Light Cavalry\" by b-dizl (https://sketchfab.com/3d-models/b8d91c1cf71f4d78abfd612e5d1853f5) — CC-BY 4.0"
+   },
+   {
+    "uid": "661afdaa14a447f989b9398c06af63e0",
+    "ad": "Test - Mechanical deer",
+    "puan": 0.8,
+    "benzerlik": 0.284,
+    "ayrim": -0.019,
+    "yuz": 152480,
+    "kunye": "\"Test - Mechanical deer\" by Loïc Norgeot (https://sketchfab.com/3d-models/661afdaa14a447f989b9398c06af63e0) — CC-BY 4.0"
+   },
+   {
+    "uid": "da569055d700400cb4c25d4ee7162e94",
+    "ad": "Log Workbench Asset",
+    "puan": 0.79,
+    "benzerlik": 0.285,
+    "ayrim": 0.008,
+    "yuz": 380,
+    "kunye": "\"Log Workbench Asset\" by scrampunk (https://sketchfab.com/3d-models/da569055d700400cb4c25d4ee7162e94) — CC-BY 4.0"
+   },
+   {
+    "uid": "acd1236756de4ef59cca7d84b7781e5e",
+    "ad": "Allan Pinkerton electric horse",
+    "puan": 0.787,
+    "benzerlik": 0.32,
+    "ayrim": -0.019,
+    "yuz": 156948,
+    "kunye": "\"Allan Pinkerton electric horse\" by Osho (https://sketchfab.com/3d-models/acd1236756de4ef59cca7d84b7781e5e) — CC-BY 4.0"
+   },
+   {
+    "uid": "2db9268227b943e6a41e88390f2875a6",
+    "ad": "icy dragon",
+    "puan": 0.787,
+    "benzerlik": 0.284,
+    "ayrim": -0.006,
+    "yuz": 133666,
+    "kunye": "\"icy dragon\" by chengzijieczj (https://sketchfab.com/3d-models/2db9268227b943e6a41e88390f2875a6) — CC-BY 4.0"
+   },
+   {
+    "uid": "ad3fe0536f4f40c5a2de5b5649b2e639",
+    "ad": "Equestrian statue of Napoleon",
+    "puan": 0.784,
+    "benzerlik": 0.266,
+    "ayrim": -0.01,
+    "yuz": 68527,
+    "kunye": "\"Equestrian statue of Napoleon\" by Loïc Norgeot (https://sketchfab.com/3d-models/ad3fe0536f4f40c5a2de5b5649b2e639) — CC-BY 4.0"
+   },
+   {
+    "uid": "065fa7cce47e48d6a6bb9ee887c29de5",
+    "ad": "Elastolin indian horseman (with sound)",
+    "puan": 0.781,
+    "benzerlik": 0.298,
+    "ayrim": -0.004,
+    "yuz": 257938,
+    "kunye": "\"Elastolin indian horseman (with sound)\" by vlbehrens (https://sketchfab.com/3d-models/065fa7cce47e48d6a6bb9ee887c29de5) — CC-BY 4.0"
+   },
+   {
+    "uid": "5b1bbcb42f4544c892381acdcb57c0de",
+    "ad": "Horse Low Poly",
+    "puan": 0.779,
+    "benzerlik": 0.366,
+    "ayrim": 0.009,
+    "yuz": 8758,
+    "kunye": "\"Horse Low Poly\" by pooiloui2 (https://sketchfab.com/3d-models/5b1bbcb42f4544c892381acdcb57c0de) — CC-BY 4.0"
+   },
+   {
+    "uid": "b38a95e9b5f74f9d947de0bb8b4949d6",
+    "ad": "Goat-corpse-photogrammetry scan",
+    "puan": 0.773,
+    "benzerlik": 0.349,
+    "ayrim": 0.02,
+    "yuz": 62791,
+    "kunye": "\"Goat-corpse-photogrammetry scan\" by Carriage Way Cemetery (https://sketchfab.com/3d-models/b38a95e9b5f74f9d947de0bb8b4949d6) — CC-BY 4.0"
+   }
+  ],
+  "araba": [
+   {
+    "uid": "59869709cfa145f18ad00e9418d9849a",
+    "ad": "Simple Lowpoly Cart With HD Textures",
+    "puan": 1.116,
+    "benzerlik": 0.408,
+    "ayrim": 0.12,
+    "yuz": 1704,
+    "kunye": "\"Simple Lowpoly Cart With HD Textures\" by Cinnamine3D (https://sketchfab.com/3d-models/59869709cfa145f18ad00e9418d9849a) — CC-BY 4.0"
+   },
+   {
+    "uid": "c06d6248b9d64173b376926ee212fd6f",
+    "ad": "Old wooden cart",
+    "puan": 1.099,
+    "benzerlik": 0.396,
+    "ayrim": 0.109,
+    "yuz": 57408,
+    "kunye": "\"Old wooden cart\" by GreenG (https://sketchfab.com/3d-models/c06d6248b9d64173b376926ee212fd6f) — CC-BY 4.0"
+   },
+   {
+    "uid": "07a97f4ecf994f579ac4ec70d74c561c",
+    "ad": "Wooden Cart 01",
+    "puan": 1.091,
+    "benzerlik": 0.382,
+    "ayrim": 0.122,
+    "yuz": 1808,
+    "kunye": "\"Wooden Cart 01\" by Nichgon (https://sketchfab.com/3d-models/07a97f4ecf994f579ac4ec70d74c561c) — CC-BY 4.0"
+   },
+   {
+    "uid": "0f967cb1f452427e9a73c1099b5d8896",
+    "ad": "Wooden carriage_HP",
+    "puan": 1.084,
+    "benzerlik": 0.388,
+    "ayrim": 0.11,
+    "yuz": 59188,
+    "kunye": "\"Wooden carriage_HP\" by ta.holovan (https://sketchfab.com/3d-models/0f967cb1f452427e9a73c1099b5d8896) — CC-BY 4.0"
+   },
+   {
+    "uid": "f491eb62aaa24fdeb6dc52a1aab54d0c",
+    "ad": "Wagon",
+    "puan": 1.084,
+    "benzerlik": 0.396,
+    "ayrim": 0.081,
+    "yuz": 6748,
+    "kunye": "\"Wagon\" by FlukierJupiter (https://sketchfab.com/3d-models/f491eb62aaa24fdeb6dc52a1aab54d0c) — CC-BY 4.0"
+   },
+   {
+    "uid": "e174a83430484deb80b07b076dd01e53",
+    "ad": "Medieval wagon",
+    "puan": 1.078,
+    "benzerlik": 0.374,
+    "ayrim": 0.111,
+    "yuz": 3328,
+    "kunye": "\"Medieval wagon\" by olofunot (https://sketchfab.com/3d-models/e174a83430484deb80b07b076dd01e53) — CC-BY 4.0"
+   },
+   {
+    "uid": "fa88f19121de41c0aa2a74c6d20ef95b",
+    "ad": "Wild West - Carriage",
+    "puan": 1.052,
+    "benzerlik": 0.369,
+    "ayrim": 0.089,
+    "yuz": 21620,
+    "kunye": "\"Wild West - Carriage\" by ta.holovan (https://sketchfab.com/3d-models/fa88f19121de41c0aa2a74c6d20ef95b) — CC-BY 4.0"
+   },
+   {
+    "uid": "b5ac89e44bd3413495ed6b6ec7fb6837",
+    "ad": "Cart",
+    "puan": 1.051,
+    "benzerlik": 0.413,
+    "ayrim": 0.109,
+    "yuz": 2804,
+    "kunye": "\"Cart\" by György Pejović (https://sketchfab.com/3d-models/b5ac89e44bd3413495ed6b6ec7fb6837) — CC-BY 4.0"
+   },
+   {
+    "uid": "de1f6a60d8b04c2586ebcc9d4aedf921",
+    "ad": "Stylized medieval cart with a lamp",
+    "puan": 1.038,
+    "benzerlik": 0.379,
+    "ayrim": 0.086,
+    "yuz": 18178,
+    "kunye": "\"Stylized medieval cart with a lamp\" by 3D_Kod (https://sketchfab.com/3d-models/de1f6a60d8b04c2586ebcc9d4aedf921) — CC-BY 4.0"
+   },
+   {
+    "uid": "ac8332be15f345eab8849f957420e424",
+    "ad": "Wagon [Resident Evil 4]",
+    "puan": 1.015,
+    "benzerlik": 0.386,
+    "ayrim": 0.068,
+    "yuz": 1994,
+    "kunye": "\"Wagon [Resident Evil 4]\" by VladNeko (https://sketchfab.com/3d-models/ac8332be15f345eab8849f957420e424) — CC-BY 4.0"
+   },
+   {
+    "uid": "bfed092970544194bb940de841fc99b7",
+    "ad": "Medieval Carriage",
+    "puan": 1.01,
+    "benzerlik": 0.374,
+    "ayrim": 0.06,
+    "yuz": 35742,
+    "kunye": "\"Medieval Carriage\" by B4TTL3CR33D (https://sketchfab.com/3d-models/bfed092970544194bb940de841fc99b7) — CC-BY 4.0"
+   },
+   {
+    "uid": "67f1232d82654563baf399f4ace37907",
+    "ad": "Ottoman - Xe Vận Chuyển Cà Phê (HVK584)",
+    "puan": 1.005,
+    "benzerlik": 0.39,
+    "ayrim": 0.096,
+    "yuz": 17868,
+    "kunye": "\"Ottoman - Xe Vận Chuyển Cà Phê (HVK584)\" by Bảo tàng Thế giới Cà phê (https://sketchfab.com/3d-models/67f1232d82654563baf399f4ace37907) — CC-BY 4.0"
+   },
+   {
+    "uid": "47288f6859c4445bb787f78e76e64e37",
+    "ad": "Stylized medieval cart with a lamp and hay",
+    "puan": 1.004,
+    "benzerlik": 0.369,
+    "ayrim": 0.075,
+    "yuz": 18392,
+    "kunye": "\"Stylized medieval cart with a lamp and hay\" by 3D_Kod (https://sketchfab.com/3d-models/47288f6859c4445bb787f78e76e64e37) — CC-BY 4.0"
+   },
+   {
+    "uid": "e2889f4cb4e64729b00e2cecf1425d30",
+    "ad": "Stylized medieval cart with a lamp",
+    "puan": 1.001,
+    "benzerlik": 0.368,
+    "ayrim": 0.065,
+    "yuz": 46794,
+    "kunye": "\"Stylized medieval cart with a lamp\" by 3D_Kod (https://sketchfab.com/3d-models/e2889f4cb4e64729b00e2cecf1425d30) — CC-BY 4.0"
+   },
+   {
+    "uid": "dc0bb314a28d40bda1af9de1b012db8f",
+    "ad": "Сhariot",
+    "puan": 0.996,
+    "benzerlik": 0.378,
+    "ayrim": 0.102,
+    "yuz": 12180,
+    "kunye": "\"Сhariot\" by Deshan (https://sketchfab.com/3d-models/dc0bb314a28d40bda1af9de1b012db8f) — CC-BY 4.0"
+   },
+   {
+    "uid": "29e2a5af24a046a09e9cd979d07a0fbe",
+    "ad": "Carriage 19th century",
+    "puan": 0.983,
+    "benzerlik": 0.356,
+    "ayrim": 0.068,
+    "yuz": 123600,
+    "kunye": "\"Carriage 19th century\" by Farcot (https://sketchfab.com/3d-models/29e2a5af24a046a09e9cd979d07a0fbe) — CC-BY 4.0"
+   },
+   {
+    "uid": "54f906e5f5e742ff894d1cb43e11a69a",
+    "ad": "tomberau",
+    "puan": 0.975,
+    "benzerlik": 0.357,
+    "ayrim": 0.099,
+    "yuz": 1864,
+    "kunye": "\"tomberau\" by bruyere (https://sketchfab.com/3d-models/54f906e5f5e742ff894d1cb43e11a69a) — CC-BY 4.0"
+   },
+   {
+    "uid": "d345f392b78f4150924590580068ebb1",
+    "ad": "Old West Wagon",
+    "puan": 0.962,
+    "benzerlik": 0.348,
+    "ayrim": 0.087,
+    "yuz": 4104,
+    "kunye": "\"Old West Wagon\" by Autonarch (https://sketchfab.com/3d-models/d345f392b78f4150924590580068ebb1) — CC-BY 4.0"
+   },
+   {
+    "uid": "b27e9ca86105471e8ba8ea0e8a0a7328",
+    "ad": "Disa_Leong_37_AS01",
+    "puan": 0.949,
+    "benzerlik": 0.336,
+    "ayrim": 0.058,
+    "yuz": 69618,
+    "kunye": "\"Disa_Leong_37_AS01\" by Disa_Leong (https://sketchfab.com/3d-models/b27e9ca86105471e8ba8ea0e8a0a7328) — CC-BY 4.0"
+   },
+   {
+    "uid": "9c66e47273b14057a1c6a646336cffda",
+    "ad": "Low-Poly Fruit Box Assets",
+    "puan": 0.948,
+    "benzerlik": 0.324,
+    "ayrim": 0.067,
+    "yuz": 1996,
+    "kunye": "\"Low-Poly Fruit Box Assets\" by Bowen154 (https://sketchfab.com/3d-models/9c66e47273b14057a1c6a646336cffda) — CC-BY 4.0"
+   },
+   {
+    "uid": "344c3fd1abe74348bcfd9df5646f9e6d",
+    "ad": "Wood prop",
+    "puan": 0.934,
+    "benzerlik": 0.326,
+    "ayrim": 0.057,
+    "yuz": 1012,
+    "kunye": "\"Wood prop\" by Rzyas (https://sketchfab.com/3d-models/344c3fd1abe74348bcfd9df5646f9e6d) — CC-BY 4.0"
+   },
+   {
+    "uid": "3c21842960a74452a13609a584f38762",
+    "ad": "Old pier (Game ready)",
+    "puan": 0.931,
+    "benzerlik": 0.306,
+    "ayrim": 0.062,
+    "yuz": 9084,
+    "kunye": "\"Old pier (Game ready)\" by PT34 (https://sketchfab.com/3d-models/3c21842960a74452a13609a584f38762) — CC-BY 4.0"
+   },
+   {
+    "uid": "bc57f54af56a489585eb3012565bf2fd",
+    "ad": "15th-16th century mortar (rusty version)",
+    "puan": 0.93,
+    "benzerlik": 0.323,
+    "ayrim": 0.059,
+    "yuz": 6000,
+    "kunye": "\"15th-16th century mortar (rusty version)\" by Leon_dp (https://sketchfab.com/3d-models/bc57f54af56a489585eb3012565bf2fd) — CC-BY 4.0"
+   },
+   {
+    "uid": "eb2ae5a1c1014ee989339ef8325ed804",
+    "ad": "Medieval Grindstone",
+    "puan": 0.926,
+    "benzerlik": 0.318,
+    "ayrim": 0.055,
+    "yuz": 2542,
+    "kunye": "\"Medieval Grindstone\" by Thangzy (https://sketchfab.com/3d-models/eb2ae5a1c1014ee989339ef8325ed804) — CC-BY 4.0"
+   }
+  ],
+  "agac": [
+   {
+    "uid": "caf081828df84d7cbb07b4107991facc",
+    "ad": "Oak Tree",
+    "puan": 1.014,
+    "benzerlik": 0.371,
+    "ayrim": 0.07,
+    "yuz": 106832,
+    "kunye": "\"Oak Tree\" by BazukaliKartal (https://sketchfab.com/3d-models/caf081828df84d7cbb07b4107991facc) — CC-BY 4.0"
+   },
+   {
+    "uid": "c25e5fc2bfa54d24a165a8a207c0a6d7",
+    "ad": "Tree",
+    "puan": 1.005,
+    "benzerlik": 0.345,
+    "ayrim": 0.055,
+    "yuz": 149384,
+    "kunye": "\"Tree\" by Epic_Tree_Store (https://sketchfab.com/3d-models/c25e5fc2bfa54d24a165a8a207c0a6d7) — CC-BY 4.0"
+   },
+   {
+    "uid": "25f7a45343724eab93520a966f8c7843",
+    "ad": "Hill Top Tree",
+    "puan": 0.979,
+    "benzerlik": 0.344,
+    "ayrim": 0.065,
+    "yuz": 1900,
+    "kunye": "\"Hill Top Tree\" by Kadota (https://sketchfab.com/3d-models/25f7a45343724eab93520a966f8c7843) — CC-BY 4.0"
+   },
+   {
+    "uid": "5396ddc23e2a42cd88d7640557def9a2",
+    "ad": "Tree",
+    "puan": 0.968,
+    "benzerlik": 0.357,
+    "ayrim": 0.088,
+    "yuz": 208098,
+    "kunye": "\"Tree\" by Milisandra (https://sketchfab.com/3d-models/5396ddc23e2a42cd88d7640557def9a2) — CC-BY 4.0"
+   },
+   {
+    "uid": "3dc59560f2d24345bdbe65c44636453b",
+    "ad": "Oak tree",
+    "puan": 0.956,
+    "benzerlik": 0.338,
+    "ayrim": 0.061,
+    "yuz": 7112,
+    "kunye": "\"Oak tree\" by massive-graphisme (https://sketchfab.com/3d-models/3dc59560f2d24345bdbe65c44636453b) — CC-BY 4.0"
+   },
+   {
+    "uid": "501a811863034ad883922a48c240a1fb",
+    "ad": "Olive Tree 1",
+    "puan": 0.933,
+    "benzerlik": 0.334,
+    "ayrim": 0.05,
+    "yuz": 396884,
+    "kunye": "\"Olive Tree 1\" by b_nealie (https://sketchfab.com/3d-models/501a811863034ad883922a48c240a1fb) — CC-BY 4.0"
+   },
+   {
+    "uid": "aa546771c5a0449b8e499d74313144c5",
+    "ad": "Olive tree 3",
+    "puan": 0.924,
+    "benzerlik": 0.325,
+    "ayrim": 0.047,
+    "yuz": 397058,
+    "kunye": "\"Olive tree 3\" by b_nealie (https://sketchfab.com/3d-models/aa546771c5a0449b8e499d74313144c5) — CC-BY 4.0"
+   },
+   {
+    "uid": "c6c7cebef37544ee8a80780034a03737",
+    "ad": "Fast Urban Tree",
+    "puan": 0.924,
+    "benzerlik": 0.338,
+    "ayrim": 0.024,
+    "yuz": 96264,
+    "kunye": "\"Fast Urban Tree\" by gelmi.com.br (https://sketchfab.com/3d-models/c6c7cebef37544ee8a80780034a03737) — CC-BY 4.0"
+   },
+   {
+    "uid": "d44222f5e9994ad6b4a975951c0ada44",
+    "ad": "TreeA",
+    "puan": 0.924,
+    "benzerlik": 0.304,
+    "ayrim": 0.049,
+    "yuz": 82892,
+    "kunye": "\"TreeA\" by BotondBencsik (https://sketchfab.com/3d-models/d44222f5e9994ad6b4a975951c0ada44) — CC-BY 4.0"
+   },
+   {
+    "uid": "6520379713a8466db9ad55f984659e3f",
+    "ad": "PohutukawaTree 9",
+    "puan": 0.908,
+    "benzerlik": 0.32,
+    "ayrim": 0.048,
+    "yuz": 397870,
+    "kunye": "\"PohutukawaTree 9\" by b_nealie (https://sketchfab.com/3d-models/6520379713a8466db9ad55f984659e3f) — CC-BY 4.0"
+   },
+   {
+    "uid": "c5c4582b5b6e4b73b82c94463403d43c",
+    "ad": "Pohutukawa tree 6",
+    "puan": 0.908,
+    "benzerlik": 0.319,
+    "ayrim": 0.043,
+    "yuz": 398006,
+    "kunye": "\"Pohutukawa tree 6\" by b_nealie (https://sketchfab.com/3d-models/c5c4582b5b6e4b73b82c94463403d43c) — CC-BY 4.0"
+   },
+   {
+    "uid": "27fdeca33d5a487c856db417a7b0f6ee",
+    "ad": "Olive Tree 4",
+    "puan": 0.907,
+    "benzerlik": 0.32,
+    "ayrim": 0.046,
+    "yuz": 396528,
+    "kunye": "\"Olive Tree 4\" by b_nealie (https://sketchfab.com/3d-models/27fdeca33d5a487c856db417a7b0f6ee) — CC-BY 4.0"
+   },
+   {
+    "uid": "6328df8a0f214143a880a72b86db2ab4",
+    "ad": "Old olive tree",
+    "puan": 0.907,
+    "benzerlik": 0.339,
+    "ayrim": 0.046,
+    "yuz": 67438,
+    "kunye": "\"Old olive tree\" by massive-graphisme (https://sketchfab.com/3d-models/6328df8a0f214143a880a72b86db2ab4) — CC-BY 4.0"
+   },
+   {
+    "uid": "d841c3bcc5324daebee50f45619e05fc",
+    "ad": "oak trees",
+    "puan": 0.907,
+    "benzerlik": 0.319,
+    "ayrim": 0.056,
+    "yuz": 14475,
+    "kunye": "\"oak trees\" by DJMaesen (https://sketchfab.com/3d-models/d841c3bcc5324daebee50f45619e05fc) — CC-BY 4.0"
+   },
+   {
+    "uid": "cde7b00c8b0e41b39b71842a2ed4a78b",
+    "ad": "Olive tree 2",
+    "puan": 0.907,
+    "benzerlik": 0.318,
+    "ayrim": 0.052,
+    "yuz": 395339,
+    "kunye": "\"Olive tree 2\" by b_nealie (https://sketchfab.com/3d-models/cde7b00c8b0e41b39b71842a2ed4a78b) — CC-BY 4.0"
+   },
+   {
+    "uid": "ec7c1d301bbc43dca5fe5f0650148d13",
+    "ad": "POPLAR TREE - HIGHT TEXTURE LOW-POLY MODEL",
+    "puan": 0.906,
+    "benzerlik": 0.337,
+    "ayrim": 0.056,
+    "yuz": 5762,
+    "kunye": "\"POPLAR TREE - HIGHT TEXTURE LOW-POLY MODEL\" by BlackMonolith (https://sketchfab.com/3d-models/ec7c1d301bbc43dca5fe5f0650148d13) — CC-BY 4.0"
+   },
+   {
+    "uid": "80f02a8e0e4f4a32ba18fe48252df7ed",
+    "ad": "Olive Tree 5",
+    "puan": 0.901,
+    "benzerlik": 0.335,
+    "ayrim": 0.049,
+    "yuz": 396623,
+    "kunye": "\"Olive Tree 5\" by b_nealie (https://sketchfab.com/3d-models/80f02a8e0e4f4a32ba18fe48252df7ed) — CC-BY 4.0"
+   },
+   {
+    "uid": "fd582b0d4a8c4af1a1b5c4f21a481c93",
+    "ad": "Skovfogedegen oak tree",
+    "puan": 0.884,
+    "benzerlik": 0.317,
+    "ayrim": 0.039,
+    "yuz": 54484,
+    "kunye": "\"Skovfogedegen oak tree\" by Rigsters (https://sketchfab.com/3d-models/fd582b0d4a8c4af1a1b5c4f21a481c93) — CC-BY 4.0"
+   },
+   {
+    "uid": "12975b0b2e434c17a85198355c2e3438",
+    "ad": "Pohutukawa tree 5",
+    "puan": 0.883,
+    "benzerlik": 0.313,
+    "ayrim": 0.051,
+    "yuz": 397071,
+    "kunye": "\"Pohutukawa tree 5\" by b_nealie (https://sketchfab.com/3d-models/12975b0b2e434c17a85198355c2e3438) — CC-BY 4.0"
+   },
+   {
+    "uid": "6d1aeea748f147789004bc03e1930d32",
+    "ad": "Stylized Tree",
+    "puan": 0.877,
+    "benzerlik": 0.331,
+    "ayrim": 0.009,
+    "yuz": 182154,
+    "kunye": "\"Stylized Tree\" by yonimantz (https://sketchfab.com/3d-models/6d1aeea748f147789004bc03e1930d32) — CC-BY 4.0"
+   },
+   {
+    "uid": "a90b8cca57b44f5492e796cf94d64e80",
+    "ad": "Birch Trees FREE Low Poly",
+    "puan": 0.876,
+    "benzerlik": 0.315,
+    "ayrim": 0.048,
+    "yuz": 13710,
+    "kunye": "\"Birch Trees FREE Low Poly\" by LordSamueliSolo (https://sketchfab.com/3d-models/a90b8cca57b44f5492e796cf94d64e80) — CC-BY 4.0"
+   },
+   {
+    "uid": "6f7f392accb54094ac1de1f2eec427c2",
+    "ad": "Old, mossy tree",
+    "puan": 0.875,
+    "benzerlik": 0.311,
+    "ayrim": 0.048,
+    "yuz": 141487,
+    "kunye": "\"Old, mossy tree\" by SusanKing (https://sketchfab.com/3d-models/6f7f392accb54094ac1de1f2eec427c2) — CC-BY 4.0"
+   },
+   {
+    "uid": "de9e79fc07b748d1a6ac055b49ee5c67",
+    "ad": "Shapespark low poly exterior plants kit",
+    "puan": 0.863,
+    "benzerlik": 0.309,
+    "ayrim": 0.043,
+    "yuz": 7665,
+    "kunye": "\"Shapespark low poly exterior plants kit\" by Shapespark (https://sketchfab.com/3d-models/de9e79fc07b748d1a6ac055b49ee5c67) — CC-BY 4.0"
+   },
+   {
+    "uid": "ef48485b7c534acc905c0d9964c5fe7c",
+    "ad": "Platano Tree",
+    "puan": 0.859,
+    "benzerlik": 0.327,
+    "ayrim": 0.012,
+    "yuz": 143586,
+    "kunye": "\"Platano Tree\" by gelmi.com.br (https://sketchfab.com/3d-models/ef48485b7c534acc905c0d9964c5fe7c) — CC-BY 4.0"
+   }
+  ]
+ }
+}
