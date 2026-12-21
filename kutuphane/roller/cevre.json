@@ -1,0 +1,14 @@
+{
+ "agac_genis": {"metin": ["a realistic large oak tree", "a realistic broadleaf tree with full canopy"], "adet": 4, "yuz_max": 500000, "olumsuz": ["a christmas tree", "a palm tree", "a low poly tree", "a bonsai"]},
+ "agac_kavak": {"metin": ["a tall poplar tree", "a realistic cypress tree", "a tall slim tree"], "adet": 3, "yuz_max": 400000, "olumsuz": ["a palm tree", "a cartoon tree"]},
+ "cali": {"metin": ["a realistic green bush", "a wild shrub", "a hedge bush"], "adet": 4, "yuz_max": 200000, "olumsuz": ["a potted plant", "a flower pot"]},
+ "kaya": {"metin": ["a realistic rock boulder scan", "a large mossy stone", "a photogrammetry rock"], "adet": 4, "yuz_max": 300000, "olumsuz": ["a gem", "a crystal"]},
+ "ot": {"metin": ["a clump of tall wild grass", "dry grass tuft", "wheat field plants"], "adet": 3, "yuz_max": 120000, "olumsuz": ["a potted plant", "artificial grass mat"]},
+ "ev": {"metin": ["a medieval village house with thatched roof", "an old stone farmhouse", "a timber framed medieval house"], "adet": 4, "yuz_max": 400000, "olumsuz": ["a modern house", "a dollhouse", "a toy house"]},
+ "cit": {"metin": ["a wooden fence", "a rustic wooden palisade fence"], "adet": 2, "yuz_max": 100000, "olumsuz": ["a metal fence", "a garden fence modern"]},
+ "saman": {"metin": ["a haystack", "a hay bale pile"], "adet": 2, "yuz_max": 100000},
+ "harabe": {"metin": ["ancient stone ruins", "a ruined stone wall", "a crumbling medieval wall"], "adet": 3, "yuz_max": 400000, "olumsuz": ["a modern building"]},
+ "kale": {"metin": ["a medieval stone castle on a hill", "a fortress with towers and walls"], "adet": 3, "yuz_max": 600000, "olumsuz": ["a toy castle", "a sand castle", "a cartoon castle"]},
+ "kutuk": {"metin": ["a fallen tree log", "a dead tree trunk"], "adet": 2, "yuz_max": 150000},
+ "ates_odun": {"metin": ["a burning campfire", "a pile of firewood"], "adet": 2, "yuz_max": 100000}
+}
