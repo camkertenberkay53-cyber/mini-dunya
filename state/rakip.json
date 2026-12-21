@@ -1,328 +1,365 @@
 {
- "tarih": "2026-12-07",
+ "tarih": "2026-12-21",
  "icgoruler": {
   "baslik_kaliplari": [
-   "Dev [Eşya] Karşısında Hayatta Kalma Rehberi! 😱",
-   "[Karakter]'in Planı vs [Karakter]'in Yöntemi ⚖️",
-   "Parmak Boyundaysan [Olay/Eşya] Nasıl Aşılır? 📏",
-   "Son Saniyeye Kadar [Eylem] Yapma Sakın! ⏳",
-   "Evin En Tehlikeli Yeri: [Mekân/Bölge] ⚠️"
+   "[Tehlike/Nesne] Karşısında Ne Yapardın? [Seçenek A] mı Yoksa [Seçenek B] mi?",
+   "Sakın O [Eşya/Düğme]'ye Dokunma! 😱",
+   "[Zorlu Görev/Engel] Başımıza Geldiğinde: Gerçek Dost vs Sahte Dost",
+   "Devlerin Dünyasında [Sıradan Bir Ev Durumu] ile Başa Çıkmak 🐜",
+   "Eğer Süpürgeliğin Altındaysan ve [Beklenmedik Olay] Olursa..."
   ],
   "kanca_teknikleri": [
-   "Ekranı ikiye bölerek iki karakterin aynı minik engele zıt yaklaşımlarını eşzamanlı başlatmak",
-   "Kameranın devasa bir ev eşyasından hızla mikro boyuttaki karaktere doğru ani zum yapması",
-   "Karakterin doğrudan ekrana bakıp parmağıyla yaklaşan dev tehlikeyi (ör. süpürge) fısıldayarak işaret etmesi",
-   "Geri sayım sayacı veya canlı mesafe ölçer ekleyerek tırmanış/kaçış hedefini ilk saniyeden koymak"
+   "İlk karede devasa bir insan nesnesinin (ör. düşen bir çatal, dev kahve kupası) mikro karakterlerin hemen yanına sarsıntıyla çarpması.",
+   "Ekrana acil durum ikilemi ve geri sayım sayacı yerleştirerek izleyiciyi doğrudan tercihe zorlamak.",
+   "Büyüteç POV (karakter gözünden devasa tavan/insan adımı açısı) ile ani tehlike hissi vermek.",
+   "Karakterin doğrudan ekrana bakıp 'Sakın nefes alma, dev uyanıyor!' fısıltısıyla sessizlik gerilimi kurması."
   ],
   "konu_firsatlari": [
-   "Devasa bir mutfak süngerini köprü yaparak lavabo kanyonunu geçme mücadelesi",
-   "Buzdolabının motor sesini dev canavar sanıp haritalandırmaya çalışan ekip",
-   "Yere düşen tek bir nar tanesini baseboard arkasına taşımak için kurulan makara sistemi",
-   "Robot süpürgenin devriye rotasını adım adım haritalandırıp zamanla yarışma",
-   "Çalışma masasında unutulan tükenmez kalemin yayını fırlatma rampası olarak kullanma",
-   "Çalışan bir masa vantilatörünün yarattığı kasırgaya karşı tutunma parkuru",
-   "Yere dökülen bal damlasına saplanan harita parçasını kurtarma operasyonu"
+   "Mutfak tezgahındaki devasa ekmek kızartma makinesinin fırlama anına karşı zamana karşı yarış.",
+   "Salondaki robot süpürgenin rota haritasını çıkarırken tuzağa düşen Benek'i kurtarma operasyonu.",
+   "Buzdolabının içine sızıp tereyağı dağını aşma ve kapı kapanmadan geri kaçma görevi.",
+   "Yere dökülen bir damla balın yarattığı yapışkan bataklıktan ekip çalışmasıyla kurtulma.",
+   "Çalışan bir saç kurutma makinesinin yarattığı fırtınada uçurtma gibi savrulmadan haritayı korumak.",
+   "Koltuk minderlerinin arasındaki bozuk para kanyonunda saklanan kayıp pusulayı arayış."
   ],
   "mekan_fikirleri": [
-   "Mutfak tezgâhı ve damlayan lavabo musluğunun altı",
-   "Kitaplığın en üst rafı ve kitap sırtları arasındaki gizli patika",
-   "Oturma odasındaki sehpanın altı ve kablo ormanı",
-   "Buzdolabının arkasındaki sıcak hava boruları labirenti",
-   "Giriş kapısının altındaki rüzgarlı paspas vadisi"
+   "Mutfak Tezgahı ve Bulaşık Süngeri Vadisi",
+   "Çalışma Masası Kablo Ormanı ve Klavye Basamakları",
+   "Buzdolabı Altı Karanlık Tünelleri ve Toz Tavşanları Geçidi",
+   "Banyo Fayansı Uçurumu ve Damlayan Musluk Şelalesi"
   ],
-  "ideal_sure_sn": 22,
-  "tempo": "İlk 2 saniyede ani tehlike/karşılaştırma kancası, ardından saniyede 1-2 ritmik aksiyon kesmesi ve son 3 saniyede komik/tatmin edici ters köşe final.",
+  "ideal_sure_sn": 28,
+  "tempo": "Hızlı tempolu; her 1.5 - 2 saniyede bir kamera açısı veya mikro aksiyon değişimi, dinamik ses efektleri ve sıfır boşluklu kurgu.",
   "kacinilacaklar": [
-   "Ağır ve uzun diyaloglar, dış sesin sahneyi açıklamaya çalışması",
-   "Karakterlerin boyut kontrastını hissettirmeyen düz ve derinliksiz arka planlar",
-   "Aksiyonun ve esprinin 10. saniyeden sonraya bırakıldığı yavaş serimler",
-   "Trend olan popüler kültür karakterlerini veya meme şablonlarını doğrudan kopyalamak",
-   "Çocuksu bebek şarkıları formatı (kanal 7-45 yaş hedeflediği için dinamik ve zeki mizah şart)"
+   "Durgun diyaloglar ve uzun giriş sekansları",
+   "Evin dev sakinlerinin yüzünü açıkça göstermek (gizem bozulur)",
+   "Karakterlerin parmak boyutunda olduğunu unutturan orantısız çevre çizimleri",
+   "Aşırı didaktik, ders vermeye çalışan monoton ses tonu",
+   "Başka popüler IP'lerin karakterlerini doğrudan taklit etmek"
   ],
-  "yazar_notu": "Her bölümde odağımız 'biz küçükken bu dev ev nasıl görünürdü' büyüsü olmalı. Karakterlerin zıt mizaçlarını (Nil'in kuralcılığı, Bulut'un cesareti, Pire'nin rahatlığı, Tuna'nın liderliği) çatışma unsuru olarak kullanın. Sözden çok durum komedisine ve eşyaların yaratıcı işlevlerine ağırlık verin; ritmi daima yüksek tutun.",
+  "yazar_notu": "Senaryoları tamamen mikro ölçeğin getirdiği fiziksel zorluklar ve mizah üzerine kurun. Sıradan bir ev eşyası bizim ekibimiz için bir Everest Dağı veya aktif bir yanardağ gibidir. İzleyiciyi ilk saniyeden itibaren karakterlerin hayatta kalma ve keşif telaşına ortak edin, finali mutlaka tatlı veya komik bir ters köşeyle bağlayın.",
   "trend_firsatlari": [
    {
-    "trend": "Versus / Yöntem Karşılaştırması (Bölünmüş Ekran Yarışı)",
-    "neden_calisiyor": "İzleyici iki tarafı kıyaslayarak sonucu merak eder, izleme süresi ve tutundurma tavan yapar.",
-    "mini_dunya_uyarlamasi": "Ekran ikiye bölünür: Sol tarafta Tuna ipler ve cetvellerle koltuğa tırmanma planı kurarken, sağ tarafta Pire uğur böceği Benek'in sırtına atlayıp anında zirveye konar.",
-    "mekan": "Oturma odası koltuğu",
+    "trend": "İki Seçenekli Tehlike İkilemi ve Geri Sayım",
+    "neden_calisiyor": "İzleyiciyi yorum yapmaya ve saniyeler içinde karar vermeye zorlayarak etkileşimi katlıyor.",
+    "mini_dunya_uyarlamasi": "Dev bir ayağın yaklaştığını gören haritacılar: 'Toz yumağının arkasına mı saklanırsın, açık prize doğru mu koşarsın?' ikilemiyle karşı karşıya kalır.",
+    "mekan": "Koridor süpürgeliği önü",
     "karakter": "tuna",
+    "risk": "yok",
+    "puan": 9
+   },
+   {
+    "trend": "Eşya/Buton Merakı (Basma/Dokunma Gerilimi)",
+    "neden_calisiyor": "Yasak olan eyleme karşı duyulan evrensel merak dürtüsünü tetikliyor.",
+    "mini_dunya_uyarlamasi": "Pire, üçlü prizin kırmızı ışıklı anahtarını trambolin sanıp zıplamak ister; ekip onu durdurmaya çalışırken düğme kapanır ve tüm oda kararır.",
+    "mekan": "Çalışma masası arkası",
+    "karakter": "pire",
     "risk": "yok",
     "puan": 10
    },
    {
-    "trend": "Kestirme Yol / Fiziksel Sakarlıkla Biten Parkour",
-    "neden_calisiyor": "Kısa sürede yüksek kinetik enerji, ritim ve sonda gelen komik hayal kırıklığı güldürür.",
-    "mini_dunya_uyarlamasi": "Bulut, basamakları tek tek inmek yerine perde kordonundan kayarak aşağı inmeye çalışır fakat toz bezinin içine gömülerek toz yumağına döner.",
-    "mekan": "Pencere kenarı ve tül perde",
+    "trend": "Gerçek Dost vs Sahte Dost / Dayanışma Testi",
+    "neden_calisiyor": "Duygusal bağ kurdurur ve karakter dinamiklerini mizahi/sadık bir dille test eder.",
+    "mini_dunya_uyarlamasi": "Yere damlayan reçel gölüne saplanan Nil'e, Bulut tüm harita kâğıtlarını feda ederek ip uzatır ve gerçek dostluğunu kanıtlar.",
+    "mekan": "Yemek masası altı",
+    "karakter": "nil",
+    "risk": "yok",
+    "puan": 8
+   },
+   {
+    "trend": "Absürt Fizik / Slapstick Düşüş ve Başarısızlık",
+    "neden_calisiyor": "Dil bariyeri tanımayan saf görsel mizah ve beklenmedik kaza sekansları yüksek izlenme oranı sağlar.",
+    "mini_dunya_uyarlamasi": "Tuna cetvelle fırlatma mekanizması kurup Benek'i tezgaha fırlatmayı hedefler, ancak kendisi tavandaki sineklik bandına yapışır.",
+    "mekan": "Mutfak tezgahı kenarı",
+    "karakter": "tuna",
+    "risk": "yok",
+    "puan": 9
+   },
+   {
+    "trend": "Ev İçi Tehlike ve Hayatta Kalma Refleksi",
+    "neden_calisiyor": "Gündelik tehlikelerin yarattığı adrenalin ve güvenlik merakı ebeveyn ve çocukları ekrana kilitler.",
+    "mini_dunya_uyarlamasi": "Banyoda devrilen şampuan şişesinden akan köpük tsunamisinden kaçmak için diş fırçasını sörf tahtası gibi kullanırlar.",
+    "mekan": "Banyo küvet kenarı",
     "karakter": "bulut",
     "risk": "yok",
     "puan": 9
    },
    {
-    "trend": "Zamanla Yarış ve Gizlilik (Dev Tehditten Kaçış)",
-    "neden_calisiyor": "Yüksek gerilim, net hedef ve 'yakalanacak mı' merakı son saniyeye kadar tutar.",
-    "mini_dunya_uyarlamasi": "Robot süpürge koridordan geçerken Nil, yere düşen pusulayı sensörler görmeden almak için saniyelerle yarışıp süpürgeliğin altına son anda dalar.",
-    "mekan": "Antre koridoru",
-    "karakter": "nil",
-    "risk": "yok",
-    "puan": 9
-   },
-   {
-    "trend": "Mikro Nesne Çözümü / 'Nasıl Yapılır' Tatmini (ASMR/Cozy Craft)",
-    "neden_calisiyor": "Küçük ölçekli yaratıcı mekanizmalar ve tatmin edici tıkırtı sesleri hipnotize edici etki yaratır.",
-    "mini_dunya_uyarlamasi": "Pire ve Benek, lavabodan damlayan devasa su damlasını bir düğme ve kürdan kullanarak mini su matarasına doldurmak için titiz bir düzenek kurar.",
-    "mekan": "Mutfak tezgâhı",
+    "trend": "Relatable / Günlük Hayatın Küçük Çileleri",
+    "neden_calisiyor": "Herkesin yaşadığı sinir bozucu anları mizahi ve abartılı bir şekilde görselleştirmek empati yaratır.",
+    "mini_dunya_uyarlamasi": "Yere düşen tek bir ekmek kırıntısını taşımaya çalışan ekibin, tam varış noktasında tüy yumağına takılıp her şeyi başa sarması.",
+    "mekan": "Oturma odası halısı",
     "karakter": "pire",
     "risk": "yok",
     "puan": 8
    },
    {
-    "trend": "Umursamaz Arkadaş vs Aşırı Endişeli Arkadaş Dinamiği",
-    "neden_calisiyor": "Karakter zıtlıkları çok hızlı empati ve durum komedisi üretir, yorum etkileşimini artırır.",
-    "mini_dunya_uyarlamasi": "Yukarıdan düşen devasa patlamış mısır tanesi yeri sarsarken Tuna panikle acil durum tatbikatı başlatır; Pire ise mısırdan büyük bir ısırık alıp üzerine uzanır.",
-    "mekan": "Televizyon sehpası altı",
-    "karakter": "tuna",
+    "trend": "Zamana Karşı Yarış / Kurtarma Operasyonu",
+    "neden_calisiyor": "Tetikleyici aciliyet hissi retention (izleme süresi) oranını tavan yaptırır.",
+    "mini_dunya_uyarlamasi": "Ekmek kızartma makinesinin kolu inmiştir ve 20 saniye içinde ısınmadan önce içindeki harita parçasını çekip almaları gerekir.",
+    "mekan": "Mutfak tezgahı",
+    "karakter": "nil",
     "risk": "yok",
     "puan": 9
    },
    {
-    "trend": "Devasa Ölçek ve 'İçinde Yaşasaydın Ne Olurdu?' Merakı",
-    "neden_calisiyor": "Günlük nesnelerin devasa boyutlardaki fonksiyonu izleyicide hayal gücünü tetikler.",
-    "mini_dunya_uyarlamasi": "Çalışma masasındaki açık bırakılmış 0.7 uçlu kalemin içi bir asansör kuyusu gibi keşfedilir; Bulut grafit tünelinde tırmanırken mekanizma aniden tetiklenir.",
-    "mekan": "Çalışma masası",
+    "trend": "Görünmez Tehdit / Dev Yaratık Gerilimi",
+    "neden_calisiyor": "Korku-merak dengesi ve devasa ayak sesleriyle gerilim inşa etmek izleyiciyi hipnotize eder.",
+    "mini_dunya_uyarlamasi": "Evin kedisi masanın üzerine zıplar; haritacılar bir bardağın arkasında kımıldamadan 'heykel' taklidi yaparak nefeslerini tutar.",
+    "mekan": "Salon sehpası",
     "karakter": "bulut",
     "risk": "yok",
-    "puan": 8
+    "puan": 9
    },
    {
-    "trend": "İş Birliği ve Ekip Ruhu (Ağır Yükü Birlikte Taşıma)",
-    "neden_calisiyor": "Birlikte başarma anları duygusal tatmin sağlar, özellikle aile ve çocuk kitlesinde paylaşıma teşvik eder.",
-    "mini_dunya_uyarlamasi": "Ekip, kapı altı rüzgârını engellemek için dev bir plastik legoyu dördü birden iplerle çekerek yerine oturtmaya çalışır, minik zafer dansıyla biter.",
-    "mekan": "Dış kapı eşiği",
+    "trend": "Popüler Dizi/Oyun Formatı Parodisi (Kırmızı Işık Yeşil Işık)",
+    "neden_calisiyor": "Popüler pop-kültür oyun mekaniklerini çocuksu ortamlara taşımak anında viral ilgi toplar.",
+    "mini_dunya_uyarlamasi": "Robot süpürge arkasını döndüğünde hareket edip sensörü yandığında dondukları bir oda geçme oyunu kurarlar.",
+    "mekan": "Koridor parkesi",
+    "karakter": "pire",
+    "risk": "Squid Game konsept benzerliği telif veya içerik politikası riski taşıyabilir, tamamen orijinal robot dinamiğine çevrilmeli",
+    "puan": 3
+   },
+   {
+    "trend": "Küçük Bir İyilik Dünyayı Değiştirir (Wholesome Karma)",
+    "neden_calisiyor": "Duygusal tatmin ve aile dostu pozitif mesajlar algoritma tarafından yüksek oranda paylaşılır.",
+    "mini_dunya_uyarlamasi": "Ters dönmüş bir hamam böceğine yardım eden Tuna, daha sonra yüksek bir kitaplıktan düşerken onun sırtına inerek kurtulur.",
+    "mekan": "Kütüphane arkası",
     "karakter": "tuna",
     "risk": "yok",
     "puan": 8
-   },
-   {
-    "trend": "Büyük Gizem / Beklenmedik Hazine Keşfi",
-    "neden_calisiyor": "İçinde ne olduğunu öğrenme arzusu retention oranını doruk noktasına çıkarır.",
-    "mini_dunya_uyarlamasi": "Koltuk minderinin arasına sıkışmış parlayan altın bir nesne (eski madeni para) bulan Nil, onu çıkarmak için makara kurar fakat para yuvarlanıp onları kovalamaya başlar.",
-    "mekan": "Koltuk minderlerinin arası",
-    "karakter": "nil",
-    "risk": "yok",
-    "puan": 8
-   },
-   {
-    "trend": "Popüler Oyun Evrenlerine Benzetilmiş Zindan/Parkur Kaçışı",
-    "neden_calisiyor": "Oyuncu kitlesi aşina olduğu blok/mekanik estetiğini hemen tanır.",
-    "mini_dunya_uyarlamasi": "Karakterlerin oyun dünyası estetiğinde piksel bloklardan yapılmış lav kuyularından zıplayarak odadan kaçmaya çalışması.",
-    "mekan": "Çocuk odası yer döşemesi",
-    "karakter": "bulut",
-    "risk": "Özgün 2D kimliğimizi bozar, Minecraft/Roblox taklidi algısı yaratır.",
-    "puan": 3
-   },
-   {
-    "trend": "Okul Sırası / Sosyal Trend Şehir Efsaneleri Taklidi",
-    "neden_calisiyor": "Genç izleyiciler dedikodu ve gizli mesaj temalı okul kurgularına hızlı tıklar.",
-    "mini_dunya_uyarlamasi": "Karakterlerin çocuk odasındaki okul sırasına gizlice semboller çizip dev çocukların aşk mektuplarını deşifre etmeye çalışması.",
-    "mekan": "Çalışma masası üstü",
-    "karakter": "nil",
-    "risk": "Kanalın haritacı ve keşif konseptinden saparak dedikodu kurgusuna dönüşme riski.",
-    "puan": 3
    }
   ]
  },
  "izlenen": [
   {
    "dil": "en",
-   "baslik": "A Boss Rides. A Leader Pulls. 💎 #motivation #discipline #animation",
-   "gunluk": 11717387,
-   "sure": 14,
+   "baslik": "Grim Reaper Vs The Angel. episode 99 #funny #animation #illustration #grimreaper #angel",
+   "gunluk": 7491548,
+   "sure": 27,
    "analiz": {
-    "ilk_2_saniye": "Bölünmüş ekran (split-screen) formatında iki zıt yaklaşım eşzamanlı olarak başlatılır; üst ve alt panellerde ilerleme sayaçları ve hedef doğrultusunda ilk hareketlenme gösterilir.",
-    "kanca_tipi": "Karşılaştırma / Zıtlık (A/B Testi / Versus Formatı)",
-    "konu_turu": "Kişisel gelişim / Yönetim ve liderlik metaforu / Zihniyet karşılaştırması",
-    "mekan_turu": "Minimalist stilize 2D dış mekân / Düz zemin ve soyut gökyüzü arka planı",
-    "tempo": "Hızlı; her 1-1.5 saniyede bir yeni bir aksiyon, konuşma balonu veya mekanik yenilik gerçekleşir, son bölümde sayaç artışıyla tempo ivmelenir.",
-    "diyalog": "Yok; karakter seslendirmesi yerine çizgi roman tarzı kısa metin balonları ve görsel semboller (ampul ikonu) kullanılmış, dış anlatıcı yok.",
-    "duygu": "Merak ve tatmin (akılcı çözümün ve iş birliğinin üstün gelmesini izleme tatmini).",
-    "final": "Veri/skor farkıyla sonuçlanan zafer anı ve ana fikri özetleyen vurucu aforizma yazısı.",
-    "yazi_kullanimi": "Üstte karşılaştırma başlığı, yanlarda canlı artan sayısal sayaçlar (metraj), konuşma balonlarında tek kelimelik emirler ve sonda özet mesaj.",
-    "ses_muzik": "Ritmik ve enerjik arka plan müziği ile senkronize ilerleyen tempo; vuruşlarla eşleşen aksiyon animasyonu.",
-    "uygulanabilir_ders": "Ekranı ikiye bölerek iki farklı yöntemi yarıştırmak ve ilerlemeyi canlı sayısal sayaçlarla somutlaştırmak izleyicinin sonuna kadar izleme oranını (retention) ciddi oranda artırır."
+    "ilk_2_saniye": "Viral ve tehlikeli bir gerçek video kesiti gösterilip anında aynı sahnenin minimalist 2D animasyon parodisine hızlı kesme yapılıyor.",
+    "kanca_tipi": "Tehlike ve şok unsuruyla anlık dikkat çekme",
+    "konu_turu": "Viral ekstrem/riskli videoların absürt çizgi animasyon parodisi",
+    "mekan_turu": "Açık hava ve ekstrem doğa ortamları (su kenarı, deniz üstü uçurum)",
+    "tempo": "Çok hızlı; her 1-2 saniyede bir gerçek görüntü ile animasyon arasında çapraz kurgu geçişi",
+    "diyalog": "Az; kısa ünlemler, komik ses efektli kelimeler ve konuşma balonları",
+    "duygu": "Gerilim, merak ve ardından gelen absürt mizah / rahatlama",
+    "final": "Beklenmedik bir düşüş/başarısızlık sonrası animasyon karakterinin çaresiz kalmasıyla gelen mizahi twist",
+    "yazi_kullanimi": "Üstte sabit konsept/seri başlığı, animasyon karesinde konuşma balonları ve altyazı desteği",
+    "ses_muzik": "Arka planda dinamik trend müzik, abartılı çizgi film ses efektleri (foley) ve mizahi vokal seslendirmeleri",
+    "uygulanabilir_ders": "Popüler veya merak uyandıran gerçek viral videoları kanca olarak kullanıp hemen ardından sahneyi 2D animasyonla absürt bir bakış açısıyla yeniden yorumlamak, prodüksiyon maliyetini düşürürken izlenme süresini ve etkileşimi maksimize eder."
    }
   },
   {
    "dil": "tr",
-   "baslik": "I Love You Mom 🥰 (Animation Meme) Anim: Mansurella #shorts",
-   "gunluk": 3607825,
-   "sure": 20,
+   "baslik": "Raat 1:30, Sunsaan Sadak: Gaadi Rokoge Ya 112 Karoge? #shorts",
+   "gunluk": 6185935,
+   "sure": 85,
    "analiz": {
-    "ilk_2_saniye": "Minimalist bir 2D karakterin ekrandaki sabit merak yazısı eşliğinde kameraya bakarak kalp yapması ve şarkıya başlaması.",
-    "kanca_tipi": "Beklenti / Merak",
-    "konu_turu": "Müzikal anlatı / Duygusal parodi",
-    "mekan_turu": "Minimalist ve soyut beyaz arka planlar",
-    "tempo": "Çok hızlı (her 1-1.5 saniyede bir sahne/aksiyon değişimi)",
-    "diyalog": "Şarkı formatında kesintisiz vokal anlatım",
-    "duygu": "Sıcaklık, nostalji ve esprili mimiklerle yaratılan sempati",
-    "final": "Sözlerin ironisiyle tezat oluşturan fiziksel düşme/sakarlık mizanpajı",
-    "yazi_kullanimi": "En tepede sabit kırmızı dikkat çekici başlık ve hemen altında sözlerle senkronize akan dinamik metin",
-    "ses_muzik": "Ritmik enstrümantal fon ve animasyon aksiyonlarıyla birebir senkronize vokal performansı",
-    "uygulanabilir_ders": "Şarkı sözlerinin her vurgusuna minimal ve jest ağırlıklı yeni bir çizim ekleyerek ritim oluşturmak; duygusal tonda başlayan içeriğe dinamik görsel şakalar katarak izleyicinin ilgisini diri tutmak."
+    "ilk_2_saniye": "Gece sürüşünde araç kamerasından yola serilmiş kaza sahnesi ve ekranda beliren doğrudan izleyiciye yönelik ikilem sorusu.",
+    "kanca_tipi": "Tehlike ve ahlaki/güvenlik ikilemi",
+    "konu_turu": "Sosyal bilinçlendirme, yol güvenliği ve gerilim",
+    "mekan_turu": "Gece ıssız yol, araç içi ve benzin istasyonu",
+    "tempo": "Hızlı; 2-3 saniyede bir kamera açısı değişimi (POV, dikiz aynası, karakter yakın planları)",
+    "diyalog": "Çok; anlatıcı yok, panik ve aciliyet hissi taşıyan karakter diyalogları",
+    "duygu": "Şüphe, tekinsizlik, merak ve hayatta kalma refleksi",
+    "final": "Güvenli bölgeye ulaşıp tehlikenin teyit edilmesiyle tamamlanan farkındalık kapanışı",
+    "yazi_kullanimi": "Üstte kalıcı soru/anket kutusu, hedef mesafe sayacı, polis uyarı notu ve vurgulu renkli altyazılar",
+    "ses_muzik": "Yükselen gerilim fonu, dramatik seslendirme ve motor/cam/tıkırtı gibi durum ses efektleri",
+    "uygulanabilir_ders": "Ekrana hedef mesafe/süre sayacı koyarak zamana karşı yarış hissi yaratmak ve dikiz aynası kadrajıyla tehdidi adım adım hissettirmek."
    }
   }
  ],
  "saat_analizi": {
   "tr (Türkiye saati)": {
    "00-06": {
-    "video": 3,
-    "medyan_gunluk": 47465,
-    "viral_oran": 0.33
+    "video": 9,
+    "medyan_gunluk": 45681,
+    "viral_oran": 0.22
    },
    "06-09": {
-    "video": 7,
-    "medyan_gunluk": 61144,
-    "viral_oran": 0.29
+    "video": 5,
+    "medyan_gunluk": 662125,
+    "viral_oran": 0.6
    },
    "09-12": {
-    "video": 8,
-    "medyan_gunluk": 4744,
-    "viral_oran": 0.25
+    "video": 15,
+    "medyan_gunluk": 11471,
+    "viral_oran": 0.13
    },
    "12-15": {
-    "video": 39,
-    "medyan_gunluk": 93163,
-    "viral_oran": 0.28
+    "video": 23,
+    "medyan_gunluk": 109344,
+    "viral_oran": 0.17
    },
    "15-18": {
-    "video": 28,
-    "medyan_gunluk": 44779,
-    "viral_oran": 0.29
+    "video": 27,
+    "medyan_gunluk": 141149,
+    "viral_oran": 0.33
    },
    "18-21": {
-    "video": 34,
-    "medyan_gunluk": 51810,
-    "viral_oran": 0.18
+    "video": 45,
+    "medyan_gunluk": 85604,
+    "viral_oran": 0.27
    },
    "21-24": {
-    "video": 18,
-    "medyan_gunluk": 62940,
-    "viral_oran": 0.28
+    "video": 15,
+    "medyan_gunluk": 7299,
+    "viral_oran": 0.2
    },
    "hafta_ici": {
-    "video": 94,
-    "medyan_gunluk": 56821
+    "video": 93,
+    "medyan_gunluk": 83883
    },
    "hafta_sonu": {
-    "video": 43,
-    "medyan_gunluk": 47373
+    "video": 46,
+    "medyan_gunluk": 109101
    }
   },
   "en (ABD Doğu saati)": {
    "00-06": {
-    "video": 38,
-    "medyan_gunluk": 201578,
-    "viral_oran": 0.13
+    "video": 34,
+    "medyan_gunluk": 140723,
+    "viral_oran": 0.29
    },
    "06-09": {
-    "video": 44,
-    "medyan_gunluk": 232468,
-    "viral_oran": 0.16
+    "video": 38,
+    "medyan_gunluk": 214205,
+    "viral_oran": 0.18
    },
    "09-12": {
-    "video": 24,
-    "medyan_gunluk": 456834,
+    "video": 32,
+    "medyan_gunluk": 358048,
     "viral_oran": 0.38
    },
    "12-15": {
-    "video": 15,
-    "medyan_gunluk": 275049,
-    "viral_oran": 0.33
+    "video": 19,
+    "medyan_gunluk": 413960,
+    "viral_oran": 0.32
    },
    "15-18": {
     "video": 12,
-    "medyan_gunluk": 282531,
-    "viral_oran": 0.33
+    "medyan_gunluk": 285468,
+    "viral_oran": 0.17
    },
    "18-21": {
-    "video": 8,
-    "medyan_gunluk": 79743,
-    "viral_oran": 0.25
+    "video": 18,
+    "medyan_gunluk": 122237,
+    "viral_oran": 0.06
    },
    "21-24": {
     "video": 11,
-    "medyan_gunluk": 670908,
-    "viral_oran": 0.55
+    "medyan_gunluk": 568010,
+    "viral_oran": 0.27
    },
    "hafta_ici": {
-    "video": 100,
-    "medyan_gunluk": 228583
+    "video": 98,
+    "medyan_gunluk": 216989
    },
    "hafta_sonu": {
-    "video": 52,
-    "medyan_gunluk": 287579
+    "video": 66,
+    "medyan_gunluk": 300816
    }
   }
  },
  "en_hizli": {
   "tr": [
    {
-    "id": "sNcRBg6qbM0",
-    "baslik": "I Love You Mom 🥰 (Animation Meme) Anim: Mansurella #shorts",
+    "id": "0K4DQPha3EM",
+    "baslik": "Raat 1:30, Sunsaan Sadak: Gaadi Rokoge Ya 112 Karoge? #shorts",
+    "kanal": "Kaagaz Lab",
+    "saat": 7,
+    "gun": 5,
+    "sure": 85,
+    "izlenme": 13441615,
+    "gunluk": 6185935,
+    "begeni": 118647,
+    "yorum": 279,
+    "etiket": [
+     "gaadi mat roko",
+     "raat ko gaadi mat roko",
+     "highway loot",
+     "highway robbery india",
+     "dial 112",
+     "112 emergency number",
+     "night driving safety",
+     "sunsaan sadak"
+    ]
+   },
+   {
+    "id": "EwQMZXm9M_s",
+    "baslik": "Chain Kheenchoge Ya Train Chhod Doge? Beta Platform Pe Reh Gaya #shorts",
+    "kanal": "Kaagaz Lab",
+    "saat": 7,
+    "gun": 3,
+    "sure": 86,
+    "izlenme": 14235990,
+    "gunluk": 3411404,
+    "begeni": 102810,
+    "yorum": 495,
+    "etiket": [
+     "chain pulling",
+     "train chain pulling",
+     "railway act section 141",
+     "indian railways",
+     "chalti train",
+     "train chhoot gayi",
+     "platform pe reh gaya",
+     "rpf"
+    ]
+   },
+   {
+    "id": "zSMeg4OXuyw",
+    "baslik": "Commas Matter 😭 (Animation Meme) Anim: Mansurella #shorts",
     "kanal": "Nutshell Animations",
     "saat": 22,
-    "gun": 5,
-    "sure": 20,
-    "izlenme": 5621870,
-    "gunluk": 3607825,
-    "begeni": 107288,
-    "yorum": 1087,
+    "gun": 6,
+    "sure": 28,
+    "izlenme": 1766264,
+    "gunluk": 1766264,
+    "begeni": 25822,
+    "yorum": 358,
     "etiket": []
    },
    {
-    "id": "kVw827HAeiY",
-    "baslik": "Wait for the surprise... 💍 #animation #shorts #love #funny",
-    "kanal": "Gigaverse",
-    "saat": 23,
-    "gun": 4,
-    "sure": 12,
-    "izlenme": 5989802,
-    "gunluk": 2376630,
-    "begeni": 88204,
-    "yorum": 1323,
-    "etiket": [
-     "playgigaverse",
-     "shorts",
-     "YouTube shorts",
-     "funny short",
-     "comedy short",
-     "cartoon",
-     "fyp",
-     "for you"
-    ]
+    "id": "Nr7a1bu_CQA",
+    "baslik": "Squid game 2 | #squidgame #animation #shorts",
+    "kanal": "ZyroxTV",
+    "saat": 15,
+    "gun": 5,
+    "sure": 74,
+    "izlenme": 2705915,
+    "gunluk": 1485375,
+    "begeni": 24992,
+    "yorum": 573,
+    "etiket": []
    },
    {
-    "id": "lClWAZf8ESg",
-    "baslik": "90s Indian Village Atta Chakki 🌾| Ghibli ASMR #shorts",
-    "kanal": "AM Ghibli storylines",
-    "saat": 14,
-    "gun": 3,
-    "sure": 177,
-    "izlenme": 7327339,
-    "gunluk": 1894722,
-    "begeni": 116983,
-    "yorum": 48,
-    "etiket": [
-     "Indian village nostalgia",
-     "atta chakki",
-     "village flour mill",
-     "wheat grinding",
-     "gehun pisai",
-     "lal mirch pisai",
-     "haldi pisai",
-     "mandia grinding"
-    ]
+    "id": "UFOG0Fzlzsc",
+    "baslik": "For Sister 🥰 (Animation Meme) Anim: RedFlowerCrown #shorts",
+    "kanal": "Nutshell Animations",
+    "saat": 23,
+    "gun": 5,
+    "sure": 19,
+    "izlenme": 2075698,
+    "gunluk": 1387660,
+    "begeni": 58848,
+    "yorum": 1731,
+    "etiket": []
+   },
+   {
+    "id": "cIIAf4aaygY",
+    "baslik": "Eğer üst komşun gecenin bir saatinde çok ses yapıyorsa... #shorts",
+    "kanal": "Pratik Animasyon",
+    "saat": 16,
+    "gun": 5,
+    "sure": 27,
+    "izlenme": 1898092,
+    "gunluk": 1048399,
+    "begeni": 20573,
+    "yorum": 823,
+    "etiket": []
    },
    {
     "id": "yJ2hgJHv_hA",
@@ -331,257 +368,245 @@
     "saat": 22,
     "gun": 6,
     "sure": 22,
-    "izlenme": 12644400,
-    "gunluk": 1672982,
-    "begeni": 264393,
-    "yorum": 2558,
+    "izlenme": 21870607,
+    "gunluk": 1014489,
+    "begeni": 411781,
+    "yorum": 4471,
     "etiket": []
    },
    {
-    "id": "JFkqV3vlcII",
-    "baslik": "Da Moose Da Moose | LiaChaCha #kidssongs #shorts",
-    "kanal": "LiaChaCha - Nursery Rhymes & Baby Songs",
-    "saat": 9,
-    "gun": 0,
-    "sure": 17,
-    "izlenme": 36294932,
-    "gunluk": 1292117,
-    "begeni": 191299,
-    "yorum": 0,
-    "etiket": [
-     "nursery rhymes",
-     "kids songs",
-     "baby songs",
-     "children music",
-     "toddler videos",
-     "preschool learning",
-     "preschool songs",
-     "toddler learning"
-    ]
-   },
-   {
-    "id": "_t8anb4e8gs",
-    "baslik": "What If You Dug a 60-Foot Pool in Your Backyard?",
-    "kanal": "Mildly Elsewhere",
-    "saat": 6,
-    "gun": 4,
-    "sure": 64,
-    "izlenme": 12546450,
-    "gunluk": 1227796,
-    "begeni": 145828,
-    "yorum": 250,
-    "etiket": []
-   },
-   {
-    "id": "9Zj83GiZ03I",
-    "baslik": "[Q-BI] The Jupiter 2011 Incident🟠 #animation",
-    "kanal": "Damn Seconds",
-    "saat": 4,
-    "gun": 5,
-    "sure": 20,
-    "izlenme": 2227046,
-    "gunluk": 960565,
-    "begeni": 33808,
-    "yorum": 648,
-    "etiket": [
-     "damnseconds",
-     "roblox",
-     "minecraft",
-     "Q-BI",
-     "animation",
-     "memes",
-     "2011 jupiter incident",
-     "2011 jupiter incident song"
-    ]
-   },
-   {
-    "id": "1AzfJS_qJAU",
-    "baslik": "Rusyada Kızlar Sevdiği Çocuğun Sırasına Köpek Patisi Çiziyor 🐶 #puppy",
-    "kanal": "BFilms",
-    "saat": 15,
+    "id": "wc7XDLh-h98",
+    "baslik": "😱Этот мультик ДЕЛАЛИ 15 ЛЕТ своими руками #shorts #шок #respect",
+    "kanal": "keymood",
+    "saat": 14,
     "gun": 3,
-    "sure": 62,
-    "izlenme": 3232436,
-    "gunluk": 837354,
-    "begeni": 93825,
-    "yorum": 2071,
+    "sure": 51,
+    "izlenme": 2893912,
+    "gunluk": 744120,
+    "begeni": 54109,
+    "yorum": 519,
     "etiket": []
    },
    {
-    "id": "lTERffFh334",
-    "baslik": "WALL·E (2008) | 🤖This Robot Shows What True Love Means! 🥹💕#shorts #movierecap",
-    "kanal": "meetsstar",
-    "saat": 19,
-    "gun": 1,
-    "sure": 179,
-    "izlenme": 20517238,
-    "gunluk": 769526,
-    "begeni": 668284,
-    "yorum": 3469,
+    "id": "7p1noD6dlHI",
+    "baslik": "Bu Kasabaya Geceleri Dev Geliyor! 🧌",
+    "kanal": "Borablok",
+    "saat": 18,
+    "gun": 2,
+    "sure": 156,
+    "izlenme": 3330283,
+    "gunluk": 703310,
+    "begeni": 22194,
+    "yorum": 432,
     "etiket": []
    },
    {
-    "id": "0CSCZbTyZp8",
-    "baslik": "Learning Spanish 😎 Orig: @MeloLingo  (Animation Meme) Anim: Thatry_Guy #shorts",
-    "kanal": "Nutshell Animations",
-    "saat": 23,
-    "gun": 6,
-    "sure": 28,
-    "izlenme": 9876176,
-    "gunluk": 680824,
-    "begeni": 272073,
-    "yorum": 3244,
-    "etiket": []
+    "id": "kj4VO_ztzsU",
+    "baslik": "Road Rage Mein Kya Kare? Utroge Ya Jaane Doge? #shorts",
+    "kanal": "Kaagaz Lab",
+    "saat": 7,
+    "gun": 5,
+    "sure": 84,
+    "izlenme": 6073859,
+    "gunluk": 662125,
+    "begeni": 68242,
+    "yorum": 856,
+    "etiket": [
+     "road rage mein kya kare",
+     "road rage hindi",
+     "road rage india",
+     "road rage short film hindi",
+     "road rage safety tips",
+     "gaadi thok di",
+     "gaadi touch hone par jhagda",
+     "raat ko driving"
+    ]
    }
   ],
   "en": [
    {
-    "id": "2Z4zImrreL8",
-    "baslik": "A Boss Rides. A Leader Pulls. 💎 #motivation #discipline #animation",
-    "kanal": "Red Band Films",
+    "id": "-LC9G6GLazc",
+    "baslik": "Grim Reaper Vs The Angel. episode 99 #funny #animation #illustration #grimreaper #angel",
+    "kanal": "Reapy Toons",
     "saat": 9,
-    "gun": 6,
-    "sure": 14,
-    "izlenme": 11717387,
-    "gunluk": 11717387,
-    "begeni": 46886,
-    "yorum": 191,
-    "etiket": []
-   },
-   {
-    "id": "2Fkd2TNM7c4",
-    "baslik": "#animatedstory",
-    "kanal": "STAR MOHIT GAMING",
-    "saat": 9,
-    "gun": 5,
-    "sure": 29,
-    "izlenme": 10236955,
-    "gunluk": 5828527,
-    "begeni": 79249,
-    "yorum": 179,
-    "etiket": []
-   },
-   {
-    "id": "PlqJzJuO3zo",
-    "baslik": "Vacuum Cleaner Song | Robot Helps Clean Up | Kids Funny Songs",
-    "kanal": "Kids Funny Songs",
-    "saat": 6,
-    "gun": 2,
-    "sure": 97,
-    "izlenme": 64223274,
-    "gunluk": 3397675,
-    "begeni": 19797,
-    "yorum": 0,
-    "etiket": [
-     "kids funny songs",
-     "vacuum cleaner song",
-     "robot vacuum cleaner song",
-     "cleaning song for kids",
-     "clean up song",
-     "tidy up song",
-     "songs for kids",
-     "nursery rhymes"
-    ]
-   },
-   {
-    "id": "IVLuBGIL1N4",
-    "baslik": "Who's in the Egg? | Surprise Eggs Song with Baby Animals | Kids Funny Songs",
-    "kanal": "Kids Funny Songs",
-    "saat": 6,
-    "gun": 2,
-    "sure": 161,
-    "izlenme": 69928995,
-    "gunluk": 2699764,
-    "begeni": 23730,
-    "yorum": 0,
-    "etiket": [
-     "surprise eggs",
-     "surprise eggs song",
-     "who's in the egg",
-     "baby animals",
-     "baby animals for kids",
-     "animal eggs",
-     "baby dinosaur",
-     "baby ostrich"
-    ]
-   },
-   {
-    "id": "ibnshDhzNeU",
-    "baslik": "Commando Zindabad #youtubeshorts #cartoon #shorts",
-    "kanal": "Army 007",
-    "saat": 20,
-    "gun": 2,
-    "sure": 18,
-    "izlenme": 9851129,
-    "gunluk": 2281091,
-    "begeni": 44787,
-    "yorum": 7,
-    "etiket": []
-   },
-   {
-    "id": "_XybR1OgPnE",
-    "baslik": "颜色歌｜红黄蓝绿颜色认知启蒙儿歌｜猴子帮帮",
-    "kanal": "猴子幫幫-兒歌",
-    "saat": 4,
     "gun": 4,
-    "sure": 139,
-    "izlenme": 51849103,
-    "gunluk": 2165325,
-    "begeni": 22218,
-    "yorum": 0,
-    "etiket": []
+    "sure": 27,
+    "izlenme": 20651343,
+    "gunluk": 7491548,
+    "begeni": 104484,
+    "yorum": 185,
+    "etiket": [
+     "grim reaper",
+     "angel",
+     "grim reaper vs the angel",
+     "funny video",
+     "cctv",
+     "dashcam",
+     "reapy toons",
+     "frame reaper"
+    ]
    },
    {
-    "id": "7Tz8e_KJI8A",
-    "baslik": "Popcorn Overload! 🍿 #Minecraft #Shorts #Funny #Comedy #Animation #Popcorn #Family #Meme #LOL",
-    "kanal": "kansyuu",
-    "saat": 9,
-    "gun": 2,
-    "sure": 31,
-    "izlenme": 9323643,
-    "gunluk": 1951767,
-    "begeni": 45135,
-    "yorum": 25,
-    "etiket": []
-   },
-   {
-    "id": "hApgMxcWi10",
-    "baslik": "Ranking the most ENGAGING Togi ANIMATION Clips 😭☠️",
-    "kanal": "Togi Ranked",
-    "saat": 16,
-    "gun": 1,
-    "sure": 69,
-    "izlenme": 10612329,
-    "gunluk": 1942225,
-    "begeni": 175683,
-    "yorum": 226,
-    "etiket": []
-   },
-   {
-    "id": "SeifrTndCvo",
-    "baslik": "Anaya Ab Kaise Bahar Niklegi 😢#cartoon #gta5 #gtaonline #shorts #gta6",
-    "kanal": "SR Troons",
-    "saat": 7,
+    "id": "Ohh-H72Yuxk",
+    "baslik": "A Dangerous Photo | Safety for Kids, Episode 11",
+    "kanal": "Black forest Studio",
+    "saat": 6,
     "gun": 3,
     "sure": 40,
-    "izlenme": 7234741,
-    "gunluk": 1875183,
-    "begeni": 44267,
-    "yorum": 25,
+    "izlenme": 23386533,
+    "gunluk": 6050375,
+    "begeni": 181998,
+    "yorum": 0,
     "etiket": []
    },
    {
-    "id": "N9w3JAB8nFE",
-    "baslik": "HELP JJ Sister VS Blonde - Minecraft Animation Story Brainrot",
-    "kanal": "Sosonya",
+    "id": "_RPTTPDSI6g",
+    "baslik": "BİSMİLLAH! | TF2 Animasyon Türkçe Dublaj",
+    "kanal": "MR.Dublaj 🎗️",
     "saat": 10,
-    "gun": 5,
-    "sure": 51,
-    "izlenme": 3171787,
-    "gunluk": 1835282,
-    "begeni": 25295,
-    "yorum": 28,
+    "gun": 1,
+    "sure": 16,
+    "izlenme": 31749163,
+    "gunluk": 5535567,
+    "begeni": 110670,
+    "yorum": 210,
+    "etiket": [
+     "Türkçe",
+     "Dublaj",
+     "TF2",
+     "Animation",
+     "scout",
+     "sfm",
+     "spy",
+     "funny"
+    ]
+   },
+   {
+    "id": "E7hBszBrfJM",
+    "baslik": "Fake Friend vs Real Friend: Who Falls With You? #motivation #discipline #animation",
+    "kanal": "Red Band Films",
+    "saat": 9,
+    "gun": 4,
+    "sure": 47,
+    "izlenme": 13883188,
+    "gunluk": 4998596,
+    "begeni": 268665,
+    "yorum": 1447,
     "etiket": []
+   },
+   {
+    "id": "i5G0qYx9_kY",
+    "baslik": "Discipline Doesn't Negotiate",
+    "kanal": "Simply Animated",
+    "saat": 11,
+    "gun": 1,
+    "sure": 37,
+    "izlenme": 58558671,
+    "gunluk": 4616902,
+    "begeni": 874347,
+    "yorum": 9683,
+    "etiket": []
+   },
+   {
+    "id": "92Z1rx2neKU",
+    "baslik": "She couldn’t pay the lights. #kindness #ai #animation",
+    "kanal": "Denys Reach",
+    "saat": 14,
+    "gun": 1,
+    "sure": 24,
+    "izlenme": 13933880,
+    "gunluk": 2515835,
+    "begeni": 63470,
+    "yorum": 301,
+    "etiket": []
+   },
+   {
+    "id": "0G9eKQGSbvE",
+    "baslik": "Grim Reaper Vs The Angel. episode 94 #funny #animation #illustration #grimreaper #angel",
+    "kanal": "Reapy Toons",
+    "saat": 9,
+    "gun": 5,
+    "sure": 24,
+    "izlenme": 20915506,
+    "gunluk": 2388599,
+    "begeni": 98344,
+    "yorum": 187,
+    "etiket": [
+     "grim reaper",
+     "angel",
+     "grim reaper vs the angel",
+     "funny video",
+     "cctv",
+     "dashcam",
+     "reapy toons",
+     "frame reaper"
+    ]
+   },
+   {
+    "id": "BQmJMrhHOK0",
+    "baslik": "Ruby and Rey Love Story! (Brawl Stars Animation)",
+    "kanal": "Brawl Stars",
+    "saat": 3,
+    "gun": 5,
+    "sure": 145,
+    "izlenme": 21473620,
+    "gunluk": 2378696,
+    "begeni": 510391,
+    "yorum": 15091,
+    "etiket": [
+     "brawl stars",
+     "mobile game",
+     "mobile strategy game",
+     "mobile rpg",
+     "mobile battle royale",
+     "battle royale",
+     "supercell game",
+     "new brawler"
+    ]
+   },
+   {
+    "id": "PAZcUcZv5Ks",
+    "baslik": "The Dangerous Elevator | Safety for Kids, Episode 5",
+    "kanal": "Black forest Studio",
+    "saat": 6,
+    "gun": 5,
+    "sure": 36,
+    "izlenme": 53579703,
+    "gunluk": 2339472,
+    "begeni": 377105,
+    "yorum": 0,
+    "etiket": [
+     "safety for kids",
+     "elevator safety",
+     "look ahead",
+     "phone safety",
+     "kids cartoon",
+     "Азбука безопасности",
+     "лифт",
+     "котята"
+    ]
+   },
+   {
+    "id": "oAopNxQs2Oo",
+    "baslik": "Grim Reaper Vs The Angel. episode 89 #funny #animation #illustration #grimreaper #angel",
+    "kanal": "Reapy Toons",
+    "saat": 9,
+    "gun": 0,
+    "sure": 27,
+    "izlenme": 31701151,
+    "gunluk": 2304477,
+    "begeni": 173967,
+    "yorum": 256,
+    "etiket": [
+     "grim reaper",
+     "angel",
+     "grim reaper vs the angel",
+     "funny video",
+     "cctv",
+     "dashcam",
+     "reapy toons",
+     "frame reaper"
+    ]
    }
   ]
  }

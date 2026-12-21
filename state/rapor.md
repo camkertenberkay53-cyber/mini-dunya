@@ -1,4 +1,4 @@
-# Abone Dönüşüm Raporu — 2026-12-07
+# Abone Dönüşüm Raporu — 2026-12-21
 
 - Ölçülen video: 13 | toplam izlenme 14,831 | kazanılan abone 7
 - **1.000 izlenmede abone: 0.47** (medyan video: 0.0)
@@ -72,13 +72,13 @@
 - Henüz yeterli yönetmen puanlı video yok (en az 5 gerekli).
 
 ## Bu haftanın trend fırsatları (puana göre)
-- [10] Versus / Yöntem Karşılaştırması (Bölünmüş Ekran Yarışı) → Ekran ikiye bölünür: Sol tarafta Tuna ipler ve cetvellerle koltuğa tırmanma planı kurarken, sağ tarafta Pire uğur böceği Benek'in sırtına atlayıp anında zirveye konar. (risk: yok)
-- [9] Kestirme Yol / Fiziksel Sakarlıkla Biten Parkour → Bulut, basamakları tek tek inmek yerine perde kordonundan kayarak aşağı inmeye çalışır fakat toz bezinin içine gömülerek toz yumağına döner. (risk: yok)
-- [9] Zamanla Yarış ve Gizlilik (Dev Tehditten Kaçış) → Robot süpürge koridordan geçerken Nil, yere düşen pusulayı sensörler görmeden almak için saniyelerle yarışıp süpürgeliğin altına son anda dalar. (risk: yok)
-- [9] Umursamaz Arkadaş vs Aşırı Endişeli Arkadaş Dinamiği → Yukarıdan düşen devasa patlamış mısır tanesi yeri sarsarken Tuna panikle acil durum tatbikatı başlatır; Pire ise mısırdan büyük bir ısırık alıp üzerine uzanır. (risk: yok)
-- [8] Mikro Nesne Çözümü / 'Nasıl Yapılır' Tatmini (ASMR/Cozy Craft) → Pire ve Benek, lavabodan damlayan devasa su damlasını bir düğme ve kürdan kullanarak mini su matarasına doldurmak için titiz bir düzenek kurar. (risk: yok)
-- [8] Devasa Ölçek ve 'İçinde Yaşasaydın Ne Olurdu?' Merakı → Çalışma masasındaki açık bırakılmış 0.7 uçlu kalemin içi bir asansör kuyusu gibi keşfedilir; Bulut grafit tünelinde tırmanırken mekanizma aniden tetiklenir. (risk: yok)
-- [8] İş Birliği ve Ekip Ruhu (Ağır Yükü Birlikte Taşıma) → Ekip, kapı altı rüzgârını engellemek için dev bir plastik legoyu dördü birden iplerle çekerek yerine oturtmaya çalışır, minik zafer dansıyla biter. (risk: yok)
-- [8] Büyük Gizem / Beklenmedik Hazine Keşfi → Koltuk minderinin arasına sıkışmış parlayan altın bir nesne (eski madeni para) bulan Nil, onu çıkarmak için makara kurar fakat para yuvarlanıp onları kovalamaya başlar. (risk: yok)
-- [3] Popüler Oyun Evrenlerine Benzetilmiş Zindan/Parkur Kaçışı → Karakterlerin oyun dünyası estetiğinde piksel bloklardan yapılmış lav kuyularından zıplayarak odadan kaçmaya çalışması. (risk: Özgün 2D kimliğimizi bozar, Minecraft/Roblox taklidi algısı yaratır.)
-- [3] Okul Sırası / Sosyal Trend Şehir Efsaneleri Taklidi → Karakterlerin çocuk odasındaki okul sırasına gizlice semboller çizip dev çocukların aşk mektuplarını deşifre etmeye çalışması. (risk: Kanalın haritacı ve keşif konseptinden saparak dedikodu kurgusuna dönüşme riski.)
+- [10] Eşya/Buton Merakı (Basma/Dokunma Gerilimi) → Pire, üçlü prizin kırmızı ışıklı anahtarını trambolin sanıp zıplamak ister; ekip onu durdurmaya çalışırken düğme kapanır ve tüm oda kararır. (risk: yok)
+- [9] İki Seçenekli Tehlike İkilemi ve Geri Sayım → Dev bir ayağın yaklaştığını gören haritacılar: 'Toz yumağının arkasına mı saklanırsın, açık prize doğru mu koşarsın?' ikilemiyle karşı karşıya kalır. (risk: yok)
+- [9] Absürt Fizik / Slapstick Düşüş ve Başarısızlık → Tuna cetvelle fırlatma mekanizması kurup Benek'i tezgaha fırlatmayı hedefler, ancak kendisi tavandaki sineklik bandına yapışır. (risk: yok)
+- [9] Ev İçi Tehlike ve Hayatta Kalma Refleksi → Banyoda devrilen şampuan şişesinden akan köpük tsunamisinden kaçmak için diş fırçasını sörf tahtası gibi kullanırlar. (risk: yok)
+- [9] Zamana Karşı Yarış / Kurtarma Operasyonu → Ekmek kızartma makinesinin kolu inmiştir ve 20 saniye içinde ısınmadan önce içindeki harita parçasını çekip almaları gerekir. (risk: yok)
+- [9] Görünmez Tehdit / Dev Yaratık Gerilimi → Evin kedisi masanın üzerine zıplar; haritacılar bir bardağın arkasında kımıldamadan 'heykel' taklidi yaparak nefeslerini tutar. (risk: yok)
+- [8] Gerçek Dost vs Sahte Dost / Dayanışma Testi → Yere damlayan reçel gölüne saplanan Nil'e, Bulut tüm harita kâğıtlarını feda ederek ip uzatır ve gerçek dostluğunu kanıtlar. (risk: yok)
+- [8] Relatable / Günlük Hayatın Küçük Çileleri → Yere düşen tek bir ekmek kırıntısını taşımaya çalışan ekibin, tam varış noktasında tüy yumağına takılıp her şeyi başa sarması. (risk: yok)
+- [8] Küçük Bir İyilik Dünyayı Değiştirir (Wholesome Karma) → Ters dönmüş bir hamam böceğine yardım eden Tuna, daha sonra yüksek bir kitaplıktan düşerken onun sırtına inerek kurtulur. (risk: yok)
+- [3] Popüler Dizi/Oyun Formatı Parodisi (Kırmızı Işık Yeşil Işık) → Robot süpürge arkasını döndüğünde hareket edip sensörü yandığında dondukları bir oda geçme oyunu kurarlar. (risk: Squid Game konsept benzerliği telif veya içerik politikası riski taşıyabilir, tamamen orijinal robot dinamiğine çevrilmeli)
