@@ -10,7 +10,7 @@ TABAN = os.environ.get("WAN14_TABAN", "/content/Wan2.2-I2V-A14B")
 DAMITIK = os.environ.get("WAN14_DAMITIK", "/content/Wan2.2-Distill")
 FPS = 16                                            # A14B 16 kare/sn üretir (motor birleştirirken 24'e çevirir)
 KARE = max(17, int(SURE * FPS) // 4 * 4 + 1)        # Wan: 4k+1 kare (5 sn → 81)
-H, W = (720, 1280) if W >= H else (1280, 720)       # 720p (damıtılmış 720p eğitimli)
+H, W = H // 16 * 16, W // 16 * 16                   # istenen çözünürlük (720p ya da hızlı 832x480 → SeedVR2/ESRGAN ile 1080p)
 
 
 def bul(desen):
@@ -44,13 +44,50 @@ config = {
     "high_noise_quantized_ckpt": yuksek, "low_noise_quantized_ckpt": dusuk,
     "request_defaults": {"num_frames": KARE, "size": [H, W]},
 }
+# SVI 2.0 Pro (Stable Video Infinity, MIT): devam çekimlerinde (önceki klibin son karesinden) kayma/bozulma birikmeden
+# uzun kesintisiz plan — düello, takip eden hücum. Varsayılan açık (SVI=0 kapatır); yalnız girdi '_son.jpg' (devam) iken LoRA yüklenir.
+if os.environ.get("SVI", "1") == "1" and os.path.basename(GIRDI).endswith("_son.jpg"):
+    svi_dir = os.environ.get("SVI_DIR", "/content/svi")
+    def _svi(ad):
+        y = sorted(glob.glob(os.path.join(svi_dir, "**", f"*Wan2.2*{ad}*pro*.safetensors"), recursive=True))
+        if not y:
+            from huggingface_hub import list_repo_files, hf_hub_download
+            f = [x for x in list_repo_files("vita-video-gen/svi-model") if "Wan2.2" in x and ad in x and "pro" in x.lower() and x.endswith(".safetensors")]
+            if f:
+                y = [hf_hub_download("vita-video-gen/svi-model", f[0], local_dir=svi_dir)]
+        return y[0] if y else None
+    try:
+        yl, dl = _svi("high_noise"), _svi("low_noise")
+        if yl and dl:
+            guc = float(os.environ.get("SVI_GUC", "1.0"))
+            config["lora_configs"] = [{"name": "high_noise_model", "path": yl, "strength": guc},
+                                      {"name": "low_noise_model", "path": dl, "strength": guc}]
+            config["lora_mode"] = "separate"
+            print(f"SVI açık: {os.path.basename(yl)} / {os.path.basename(dl)} güç={guc}", flush=True)
+    except Exception as e:
+        print("SVI yüklenemedi, normal devam:", type(e).__name__, str(e)[:160], flush=True)
 print(f"WAN14 ayar: {H}x{W}, {KARE} kare, dikkat={ATTN}, nicemleme={QUANT}", flush=True)
 t = time.time()
 from lightx2v import LightX2VPipeline
-with LightX2VPipeline(config) as pipe:
-    print(f"WAN14 yüklendi ({round(time.time() - t)} sn)", flush=True)
-    t1 = time.time()
-    pipe.generate(seed=int(os.environ.get("TOHUM", "42")), image_path=GIRDI, prompt=ISTEM,
-                  negative_prompt=NEG, save_result_path=CIKTI)
+
+
+def uret(cfg):
+    with LightX2VPipeline(cfg) as pipe:
+        print(f"WAN14 yüklendi ({round(time.time() - t)} sn)", flush=True)
+        pipe.generate(seed=int(os.environ.get("TOHUM", "42")), image_path=GIRDI, prompt=ISTEM,
+                      negative_prompt=NEG, save_result_path=CIKTI)
+
+
+t1 = time.time()
+try:
+    uret(config)
+except Exception as e:
+    if not config.get("lora_configs"):
+        raise
+    print("SVI ile üretim başarısız, LoRA'sız yeniden:", type(e).__name__, str(e)[:200], flush=True)
+    config.pop("lora_configs"); config.pop("lora_mode", None)
+    import gc, torch
+    gc.collect(); torch.cuda.empty_cache()
+    uret(config)
 print(f"WAN14_TAMAM uretim_sn={round(time.time() - t1)} toplam_sn={round(time.time() - t)}", flush=True)
 sys.exit(0 if os.path.exists(CIKTI) else 1)

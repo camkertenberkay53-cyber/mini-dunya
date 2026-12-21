@@ -109,8 +109,9 @@ Return ONLY JSON:
 {harita_notu}
 Rules: 'klip' = moving video shot (battle, charges, duels, cannons); 'kare' = still cinematic photograph for calmer moments
 (maps of terrain, portraits, aftermath, camps); 'bilgi' only for the title card and the army comparison (max 2-3 total).
-Alternate shot sizes; include at least one 1-vs-1 duel as two consecutive 'yakin' klip sections (second has devam=true)
-followed by a 'genis' klip. kahraman=true only for the most spectacular moments a viewer must not miss."""
+Alternate shot sizes; include at least one 1-vs-1 duel as a LONG CONTINUOUS TAKE: 3-4 consecutive 'yakin' klip sections
+(all but the first have devam=true; each continues the action of the previous one) followed by a 'genis' klip.
+Use the same long-take technique (2-3 devam sections) for one cavalry charge tracked by the camera. kahraman=true only for the most spectacular moments a viewer must not miss."""
 
 
 def derle(K, konu, ad):

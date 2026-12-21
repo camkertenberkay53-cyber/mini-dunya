@@ -17,7 +17,7 @@ import numpy as np
 import soundfile as sf
 
 BURASI = os.path.dirname(os.path.abspath(__file__)); REPO = os.path.dirname(BURASI)
-sys.path.insert(0, REPO); sys.path.insert(0, BURASI)
+sys.path.insert(0, REPO); sys.path.append(BURASI)   # depo önce: "motor" paketi (kanal) ai_motor/motor.py ile karışmasın
 SR, FPS, W, H = 48000, 30, 1920, 1080
 PAY_BAS, PAY_SON = 0.35, 0.7          # anlatım öncesi/sonrası nefes payı (sn)
 
@@ -252,8 +252,23 @@ def main():
     foley_hazirla(P, B, klasor, dizin)
     sesler = {i: wav_oku(p) for i, p in wavlar.items()}
 
+    # üretilemeyen klip/kare bölümleri atlanır (film çökmez); anlatımları da atlanır
+    def _var(b):
+        try:
+            if b["tip"] == "klip":
+                return bool(sorted(f for f in os.listdir(klasor) if re.fullmatch(rf"\d+_{re.escape(b['dosya'])}\.mp4", f)))
+            if b["tip"] == "kare":
+                return bool(b.get("kare")) and os.path.exists(os.path.join(klasor, b["kare"]))
+        except Exception:
+            return False
+        return True
+    eksik = [i for i, b in enumerate(B) if not _var(b)]
+    if eksik:
+        print(f"eksik {len(eksik)} bölüm atlanıyor: {eksik[:20]}", flush=True)
     parcalar, zaman, alt, sinirlar = [], 0.0, [], []
     for i, b in enumerate(B):
+        if i in eksik:
+            continue
         bid = f"b{i:02d}"
         a_sn = len(sesler[bid]) / SR if bid in sesler else 0.0
         if b["tip"] == "klip":
@@ -293,7 +308,8 @@ def main():
 
     toplam = zaman; n = int(math.ceil(toplam * SR))
     sahne = np.zeros(n, np.float32)
-    for (p, bas, bid), b in zip(parcalar, B):
+    for (p, bas, bid) in parcalar:
+        b = B[int(bid[1:])]
         if b["tip"] != "klip":
             continue
         try:

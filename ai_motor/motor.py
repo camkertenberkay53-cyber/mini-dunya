@@ -101,8 +101,11 @@ for i, c in enumerate(j["cekimler"]):
         rapor["cekimler"].append({"ad": c["ad"], "kare": girdi} if ok_ else {"ad": c["ad"], "hata": ["kare üretilemedi"]})
         continue
     if girdi == "ONCEKI_SON_KARE":
+        if not onceki or not os.path.exists(onceki):     # önceki çekim yoksa devam edilemez → atla (film durmaz)
+            print(f"[{i + 1}/{len(j['cekimler'])}] {c['ad']}: önceki klip yok, atlandı", flush=True)
+            rapor["cekimler"].append({"ad": c["ad"], "hata": ["önceki klip yok"]}); continue
         girdi = os.path.join(CIKTI, f"{i - 1:02d}_son.jpg")
-        subprocess.run(f"ffmpeg -v error -y -sseof -0.1 -i {shlex.quote(onceki)} -frames:v 1 -q:v 2 {shlex.quote(girdi)}", shell=True, check=True)
+        subprocess.run(f"ffmpeg -v error -y -sseof -0.1 -i {shlex.quote(onceki)} -frames:v 1 -q:v 2 {shlex.quote(girdi)}", shell=True)
     elif not girdi.startswith("/"):
         girdi = os.path.join(DEPO, girdi)
     cikti = os.path.join(CIKTI, f"{i:02d}_{c['ad']}.mp4")
@@ -160,8 +163,8 @@ for i, c in enumerate(j["cekimler"]):
         ISTAT.setdefault(plan, {}).setdefault(model, []).append(adaylar[model][0])
         json.dump(ISTAT, open(ISTAT_YOL, "w"), ensure_ascii=False, indent=1)
     print(f"[{i + 1}/{len(j['cekimler'])}] {c['ad']} ({model}): {'tamam' if ok else 'HATA'} ({sn // 60} dk {sn % 60} sn)", flush=True)
-    if not ok:
-        rapor["cekimler"].append({"ad": c["ad"], "hata": hatalar}); break
+    if not ok:                                       # bir çekim çökerse film durmaz: kaydedilir, sıradakine geçilir
+        rapor["cekimler"].append({"ad": c["ad"], "hata": hatalar}); onceki = onceki; continue
     rapor["cekimler"].append({"ad": c["ad"], "model": model, "sn": sn, "dosya": cikti,
                               "adaylar": {m_: v[2] for m_, v in adaylar.items()}}); onceki = cikti
 # birleştir (zincir klipler kesintisiz akar: sert kesme yok)
