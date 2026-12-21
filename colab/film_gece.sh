@@ -16,4 +16,6 @@ python - <<'PY'
 import sys; sys.path.insert(0, "ai_motor"); import bilgi_ekrani; bilgi_ekrani.yazitiplerini_kur()
 PY
 python ai_motor/film_kurgu.py ai_motor/isler/film/$PLAN.json $C $C/${PLAN}.mp4
+# Uzun filmden dikey Shorts (günde 1 Shorts: haftada 2 filmden ~7)
+python ai_motor/shorts_kes.py $C/${PLAN}.mp4 $C/_kurgu_${PLAN} $C/shorts 4 "${SHORTS_BASLIK:-}"
 echo "FILM_BITTI $(date)"; ls -la $C/${PLAN}.*

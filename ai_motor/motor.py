@@ -96,6 +96,7 @@ for i, c in enumerate(j["cekimler"]):
 
     def uret(mdl, hedef):
         if mdl == "omni":
+            os.environ.setdefault("FILM_AD", j.get("ad", ""))
             en, boy = [int(x) for x in j.get("cozunurluk", "1280*704").split("*")]
             k = (f"{sys.executable} {shlex.quote(os.path.join(DEPO, 'ai_motor', 'omni_uret.py'))} {shlex.quote(girdi)} {shlex.quote(hedef)} "
                  f"{shlex.quote(c['istem'])} {shlex.quote(j.get('negatif', ''))} {c.get('sure', 5)} {en} {boy}")

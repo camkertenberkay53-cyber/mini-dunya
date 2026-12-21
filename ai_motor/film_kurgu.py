@@ -217,7 +217,8 @@ def main():
                 os.replace(p + ".tmp.mp4", p)
         if bid in sesler:
             alt.append((zaman + PAY_BAS, zaman + PAY_BAS + a_sn, b["anlatim"]))
-        sinirlar.append({"bas": zaman, "son": zaman + hedef})
+        sinirlar.append({"bas": zaman, "son": zaman + hedef, "tip": b["tip"], "anlatim": b.get("anlatim", ""),
+                         "ad": b.get("dosya") or b.get("spec")})
         parcalar.append((p, zaman, bid)); zaman += hedef
 
     toplam = zaman; n = int(math.ceil(toplam * SR))
@@ -259,7 +260,8 @@ def main():
     os.replace(cikti + ".tmp.mp4", cikti)
     srt = os.path.splitext(cikti)[0] + ".srt"
     open(srt, "w").write("".join(f"{k + 1}\n{srt_zaman(a)} --> {srt_zaman(b_)}\n{t}\n\n" for k, (a, b_, t) in enumerate(alt)))
-    rapor = {"cikti": cikti, "sure_sn": round(toplam, 2), "muzik": kaynak, "olculen_LUFS_once": olculen, "bolum": len(B), "srt": srt}
+    rapor = {"cikti": cikti, "sure_sn": round(toplam, 2), "bolumler": [{k: (round(v, 3) if isinstance(v, float) else v)
+                                                                       for k, v in x.items()} for x in sinirlar], "muzik": kaynak, "olculen_LUFS_once": olculen, "bolum": len(B), "srt": srt}
     json.dump(rapor, open(os.path.join(dizin, "rapor.json"), "w"), ensure_ascii=False, indent=1)
     print("FILM_TAMAM", json.dumps(rapor, ensure_ascii=False), flush=True)
 

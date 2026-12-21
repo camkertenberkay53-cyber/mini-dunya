@@ -15,6 +15,7 @@ SURE = float(sys.argv[5]) if len(sys.argv) > 5 else 5
 USD_SN = float(os.environ.get("OMNI_USD_SN", "0.07"))
 KUR = float(os.environ.get("DOLAR_TL", "51.5"))
 TAVAN = float(os.environ.get("OMNI_HAFTALIK_TL", "500"))
+FILM_TAVAN = float(os.environ.get("OMNI_FILM_TL", str(TAVAN / 2)))   # haftada 2 film → film başına yarısı
 DEFTER = os.environ.get("OMNI_DEFTER", "/content/drive/MyDrive/ai_video_motoru/butce_omni.json")
 MODEL = os.environ.get("OMNI_MODEL", "gemini-omni-1.1-flash")
 
@@ -33,6 +34,11 @@ def defter_oku():
 def main():
     tahmin_tl = SURE * USD_SN * KUR * 1.15            # %15 pay (giriş belirteçleri, yuvarlama)
     d = defter_oku(); h = hafta(); harcanan = d.get(h, {}).get("tl", 0.0)
+    film = os.environ.get("FILM_AD", "")
+    film_harc = d.get(h, {}).get("filmler", {}).get(film, 0.0)
+    if film and film_harc + tahmin_tl > FILM_TAVAN:
+        print(f"OMNI_BUTCE_YOK: '{film}' için {film_harc:.0f} TL harcandı, film tavanı {FILM_TAVAN:.0f} TL", flush=True)
+        sys.exit(3)
     if harcanan + tahmin_tl > TAVAN:
         print(f"OMNI_BUTCE_YOK: bu hafta {harcanan:.0f} TL harcandı, çekim ~{tahmin_tl:.0f} TL, tavan {TAVAN:.0f} TL", flush=True)
         sys.exit(3)
@@ -70,6 +76,8 @@ def main():
                                   capture_output=True, text=True).stdout.strip() or SURE)
     tl = gercek * USD_SN * KUR
     d = defter_oku(); k = d.setdefault(h, {"tl": 0.0, "cekim": 0}); k["tl"] = round(k["tl"] + tl, 2); k["cekim"] += 1
+    if film:
+        k.setdefault("filmler", {})[film] = round(k.get("filmler", {}).get(film, 0.0) + tl, 2)
     os.makedirs(os.path.dirname(DEFTER), exist_ok=True); json.dump(d, open(DEFTER, "w"), indent=1)
     print(f"OMNI_TAMAM {gercek:.1f} sn, ~{tl:.1f} TL (hafta toplam {k['tl']:.0f}/{TAVAN:.0f} TL), {time.time() - t:.0f} sn", flush=True)
 
