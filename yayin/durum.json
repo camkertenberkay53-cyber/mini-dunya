@@ -3703,6 +3703,135 @@
   "video": "s-2026-12-22-orhan-gazi.mp4",
   "video_id": "5C1TrpfDdzY"
  },
+ "s-2026-12-22-p1-i-murad": {
+  "cesitlilik": {
+   "aci": "hata",
+   "kanca": "sonbas",
+   "kapanis": "en"
+  },
+  "durum": "yuklendi",
+  "gercek_konu": "I. Murad",
+  "gizlilik": "private",
+  "gorsel_birlesim": {
+   "cerceve": "tam",
+   "dekor_tohum": 397813,
+   "doku": "gren",
+   "gecis": "sil",
+   "gecis_sn": 0.5,
+   "kamera": "suzulme",
+   "palet": "parsomen",
+   "yazi": "belgesel",
+   "yon": 3
+  },
+  "gorsel_imza": [
+   "harita:buyume",
+   "arsiv",
+   "harita:savas",
+   "karsilastirma",
+   "zaman_katman",
+   "strateji:ordular"
+  ],
+  "gorsel_kimlik": {
+   "animasyon": [
+    "arsiv",
+    "buyume",
+    "harita",
+    "karsilastirma",
+    "ordular",
+    "rotalar",
+    "savas",
+    "sayac",
+    "strateji",
+    "zaman_katman"
+   ],
+   "kamera": [
+    "uzaklas",
+    "yok",
+    "yaklas",
+    "yok",
+    "yok",
+    "yok"
+   ],
+   "sahne": [
+    "harita:buyume",
+    "arsiv",
+    "harita:savas",
+    "karsilastirma",
+    "zaman_katman",
+    "strateji:ordular"
+   ],
+   "varlik": [
+    "eser:sultan murad i ottoman miniature",
+    "ikon:altin",
+    "ikon:harita",
+    "ikon:ordu"
+   ],
+   "zemin": [
+    "gorunum:parsomen",
+    "aile:arsiv",
+    "aile:harita",
+    "aile:karsilastirma",
+    "aile:strateji",
+    "aile:zaman_katman",
+    "palet:parsomen",
+    "yazi:belgesel",
+    "gecis:sil",
+    "kameradili:suzulme",
+    "doku:gren",
+    "cerceve:tam"
+   ]
+  },
+  "guncelleme": "2026-12-21T09:35:48+00:00",
+  "gundem": null,
+  "kanca": "1326'da doğan I. Murad, babasından devraldığı 95.000 kilometrekarelik beyliği yaklaşık 500.000 kilometrekareye ulaştırdı.",
+  "kare_izi": [
+   "98dcebab0dfc231a|553a4d70567a9c494b4c2538|3f4b933c32767f942200100d362d350a",
+   "1cfc7622a2aaaeec|5536343e3da4d95444323441|202f3d2f37351b4c7057505531434243",
+   "1cfcf606a4b68ef4|504627403d99e55643392943|1d2b3b2d45331f4d6e525d503041433d",
+   "19ecb606acb66a74|572a3b3d409bd35b433f3041|1b2a342a3c302c50724f624b3c41453b",
+   "2bb1d786949474ac|523a3a3a4a86c54d4a503148|111f2512452f38666c5e76452c3d533c",
+   "30b1d605948c342c|373a393f3489c0474b64395f|2521240b4c364a68676a7c3525244f31",
+   "8b72da87d42c1c0c|4e2c433a3284b249565a4756|382c230c503951626f6b832420124231",
+   "42325816512cdc9c|503735433e819e48585f4656|4a3a25124b344c506c69842314124735",
+   "42325a46178eb189|4d314b5c5097ad565d422b1d|9a9746267b67877f120b0c15150b0b08",
+   "e38eb4d40bdeb08c|5a373c927374bb572137291d|33382a2c5f8e936f2f231d2a4623251c",
+   "bae1d4d46384a8a8|4d3637a08779d642261d2719|1f2b342c64988c6d332c24284a23231b",
+   "1fbcd0d62bd6b089|47343c7b9187ff2f27181a1c|1c1a262f5ca59572312d272c4f262219",
+   "1dee5c8c95998ce3|5e272f345393b26058453446|15171c3054364920a451704b31482a36",
+   "5df6748494988ce2|522a3d405b7faa66524d3143|1c2b3135585a631c964a65381f321e2a",
+   "4df6748490988de2|58302c4c4c84a868563b473d|1c2930375b51562b914c683c1d341e2b",
+   "fc3de9969884b78e|4e3c4192425aff1e17161812|555f6d64553a33303f322e20561d1732",
+   "60366b9cf869d766|39152a3b30b6ff35392b1b11|06070708cd9fc9bf123a3a160b0b0b25",
+   "90534d9cf869b74e|3f14292f2cd6ff3121380b1f|07060606cd9fc4d20f3438190a0a0b28",
+   "d053eb9cf8334771|4d1d0e2e1ed3ff132a1c2320|07070706cba5c7e20e2d30120a0a0a26",
+   "b873ebb6f84b1f77|5518151f23fbff1c2514172e|06060606c8accaf50d27290a0b080a25",
+   "00d7569ef959575d|441c123722dfff35252c1025|08070607d0b0cee90c2425060a0a0b28",
+   "ec4a347d65d40000|5018231a137cff26151b1921|38626446240f2e21839a8d7f01010101",
+   "ec6a347565f00000|4d181d20166bff1d191b1224|37606345270e2e20809d908001010101",
+   "ec6a743564cc0200|621c0e211f6fff221616131d|3a5c5d482b0e302281998c8201010101",
+   "cc6a343565ce0000|54190c291679ff2312141b21|375150462a10302188a1968901010101",
+   "cc6a343561cc0000|4d16161d1c6fff1c1b171527|374a4c452510301f8fa59b8c01010101",
+   "cc6a343d65ce1000|5013171d2075ff1a1d1e1124|355050442113322090a1968901010101",
+   "e896172382000000|e21414161644ff1915171f46|5dc0ca576b150e652b2e2e2c04040404",
+   "e896273382000000|d91110261631ff2a161b214c|56b6bc536540215f272b2b2904040404",
+   "ec9617a392000000|ee100e191e54ff1f161a2447|59b4b55668470e62292d2d2c03030303",
+   "e496172382000000|f6100a1d1e53ff2711231846|5bb0b45b69460e63282d2d2b03030303",
+   "cc961723b3800000|eb170a1f2849ff201d191d4b|56a4b05262450c5b342d2b5203030303"
+  ],
+  "kimlik": "s-2026-12-22-p1-i-murad",
+  "maliyet": {
+   "tl": 2.82,
+   "usd": 0.0564
+  },
+  "ozgunluk_puani": 78,
+  "publishAt": "2026-12-22T15:00:00Z",
+  "sure_sn": 47.45,
+  "tarz": "harita",
+  "tema": "parsomen",
+  "url": "https://youtu.be/l4BkDhN1ci8",
+  "video": "s-2026-12-22-p1-i-murad.mp4",
+  "video_id": "l4BkDhN1ci8"
+ },
  "s-2026-12-22-viyana-kusatmasi-1529": {
   "cesitlilik": {
    "aci": "lider",
