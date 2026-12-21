@@ -1,0 +1,36 @@
+name: Varlık seç
+on:
+  push:
+    branches: [kaggle-gpu-test]
+    paths: ["kutuphane/ARA", "kutuphane/SEC"]
+permissions:
+  contents: write
+jobs:
+  sec:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 0 }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.11" }
+      - run: pip install -q pillow
+      - name: Ara ve indir
+        run: |
+          git fetch -q origin kutuphane-katalog
+          git show origin/kutuphane-katalog:katalog/TUM.json > /tmp/TUM.json; git show origin/kutuphane-katalog:katalog/kalite.json > /tmp/kal.json
+          python kutuphane/ara.py /tmp/TUM.json /tmp/kal.json kutuphane/ARA kutuphane/SEC /tmp/ara
+      - name: varlik-secim dalına yaz
+        run: |
+          git config user.name "kutuphane-bot"; git config user.email "bot@users.noreply.github.com"
+          (git checkout -q varlik-secim 2>/dev/null) || (git checkout -q --orphan varlik-secim && git rm -rqf . )
+          rm -rf ara; mkdir -p secim; cp -r /tmp/ara/ara ara; cp -rn /tmp/ara/secim/* secim/ 2>/dev/null || true
+          python3 - <<'PY'
+          import json, os
+          yeni = json.load(open("/tmp/ara/secim/secim.json"))
+          eski = json.load(open("secim/tum_secim.json")) if os.path.exists("secim/tum_secim.json") else []
+          g = {x["uid"]: x for x in eski}; g.update({x["uid"]: x for x in yeni})
+          json.dump(list(g.values()), open("secim/tum_secim.json", "w"), ensure_ascii=False, indent=1)
+          PY
+          rm -f secim/secim.json
+          git add -A ara secim && git commit -qm "seçim $(date -u +%F_%H%M)" && git push -q origin varlik-secim || echo "değişiklik yok"
