@@ -208,13 +208,14 @@ def muzik_al(dizin, toplam, istem, sinirlar):
         if uzun_kurgu.SR != SR:
             from scipy.signal import resample_poly
             g = math.gcd(uzun_kurgu.SR, SR); x = resample_poly(x, SR // g, uzun_kurgu.SR // g).astype(np.float32)
-    n = int(toplam * SR)
+    n = int(math.ceil(toplam * SR))
     if len(x) < n:                      # döngüyle uzat (1 sn çapraz geçiş)
         cf = min(SR, len(x) // 4); r_ = np.linspace(0, 1, cf, dtype=np.float32); y = x.copy()
         while len(y) < n:
             y = np.concatenate([y[:-cf], y[-cf:] * (1 - r_) + x[:cf] * r_, x[cf:]])
         x = y
-    x = x[:n] / (np.abs(x[:n]).max() + 1e-6)
+    x = np.pad(x, (0, max(0, n - len(x))))[:n]          # tam n örnek (yuvarlama farkı 1 örnek bile olsa)
+    x = x / (np.abs(x).max() + 1e-6)
     return x, kaynak
 
 
@@ -306,7 +307,7 @@ def main():
                          "ad": b.get("dosya") or b.get("spec")})
         parcalar.append((p, zaman, bid)); zaman += hedef
 
-    toplam = zaman; n = int(math.ceil(toplam * SR))
+    toplam = zaman; n = int(math.ceil(toplam * SR))   # tüm ses izleri tam n örnek
     sahne = np.zeros(n, np.float32)
     for (p, bas, bid) in parcalar:
         b = B[int(bid[1:])]
