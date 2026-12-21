@@ -1,0 +1,254 @@
+[
+{
+"no": 1,
+"uid": "3d649f8373514860b69ff6f874c0efb5",
+"ad": "Viking longship",
+"yuz": 49406,
+"anim": false
+},
+{
+"no": 2,
+"uid": "f82f40ca04d84a24868a453c4e3a16c2",
+"ad": "Aleksandr class archipelago frigate",
+"yuz": 587159,
+"anim": false
+},
+{
+"no": 3,
+"uid": "74e181fdd13c4189b7c6ac6767fda2e0",
+"ad": "Longboat",
+"yuz": 214999,
+"anim": false
+},
+{
+"no": 4,
+"uid": "9202dc5a7dd6421f90af22007fcdb2c9",
+"ad": "Viking Longship Model",
+"yuz": 250000,
+"anim": false
+},
+{
+"no": 5,
+"uid": "2d19327e22284f7e85ffd444e55bbbc8",
+"ad": "Krusty Krab Menu (Spongebob)",
+"yuz": 2360,
+"anim": false
+},
+{
+"no": 6,
+"uid": "c9819a0e8a57429f888b74978219fb7a",
+"ad": "Caravel Ship",
+"yuz": 75666,
+"anim": true
+},
+{
+"no": 7,
+"uid": "cb2b17c7a84747449ebe68326beb9fca",
+"ad": "Swedish Hemmema Styrbjörn",
+"yuz": 437732,
+"anim": false
+},
+{
+"no": 8,
+"uid": "ecc03f0875e34a0cb2e66c40b22383e5",
+"ad": "Viking Longship",
+"yuz": 14813,
+"anim": false
+},
+{
+"no": 9,
+"uid": "e35dab813fe34035b66ac15989b1e2be",
+"ad": "Low Poly Frigate Ship with Helicopter",
+"yuz": 6515,
+"anim": false
+},
+{
+"no": 10,
+"uid": "19815466b4b34ee69649c87e9fc60ee9",
+"ad": "Russian rowing gun boat kaik Zlobnaya",
+"yuz": 98524,
+"anim": false
+},
+{
+"no": 11,
+"uid": "da2da0b5a510491eaefb5594396591b4",
+"ad": "Sumter Class Coastal Patrol Frigate",
+"yuz": 35632,
+"anim": false
+},
+{
+"no": 12,
+"uid": "870b8df2456241269cbc030a101edc50",
+"ad": "Nautical Galleon",
+"yuz": 118612,
+"anim": false
+},
+{
+"no": 13,
+"uid": "be732d0cefd14cf280ae3d9b6c61c5b9",
+"ad": "Viking ship - Snekkar",
+"yuz": 89200,
+"anim": false
+},
+{
+"no": 14,
+"uid": "196e4b1dcdf640deb0c8c066712a74e5",
+"ad": "Hudson River Sloop Victorine",
+"yuz": 232520,
+"anim": false
+},
+{
+"no": 15,
+"uid": "2d4f0a9502a346bba2718b7c43dd43a6",
+"ad": "Russian-archipelago-frigate",
+"yuz": 537949,
+"anim": false
+},
+{
+"no": 16,
+"uid": "9d7346001d624b039ae727d56dd4bd99",
+"ad": "Viking Inspired Longship",
+"yuz": 20794,
+"anim": false
+},
+{
+"no": 17,
+"uid": "6c02dbf602ee47f99606a3f575620467",
+"ad": "galleon model",
+"yuz": 400842,
+"anim": false
+},
+{
+"no": 18,
+"uid": "23a9f72ff1084720a16294366a74564f",
+"ad": "Enchanted Ship",
+"yuz": 8278,
+"anim": false
+},
+{
+"no": 19,
+"uid": "2e0c2c37a55f48bba314c894ca5e5f0b",
+"ad": "Russian archipelago frigate Svjatoi Nikolai",
+"yuz": 537949,
+"anim": false
+},
+{
+"no": 20,
+"uid": "86f6678a60cc464aab079172dbda5e1e",
+"ad": "Lancer Frigate",
+"yuz": 92137,
+"anim": false
+},
+{
+"no": 21,
+"uid": "3964c026b1d449e683694e269d546aa3",
+"ad": "Carrack Class Transporter",
+"yuz": 83732,
+"anim": false
+},
+{
+"no": 22,
+"uid": "30c3e76b428645faabaf86426951ffeb",
+"ad": "Frigate",
+"yuz": 10339,
+"anim": false
+},
+{
+"no": 23,
+"uid": "e09ec0f607814a5fae2bcc4cf1cc3ed0",
+"ad": "Swedish Turuma archipelago frigate",
+"yuz": 426338,
+"anim": false
+},
+{
+"no": 24,
+"uid": "676471ccc38e4ed3beebe029551076ed",
+"ad": "Viking Longship",
+"yuz": 3314,
+"anim": false
+},
+{
+"no": 25,
+"uid": "4ec2e8b4862e4a75b3e9a08ca080fbef",
+"ad": "Kontos-class Star Frigate",
+"yuz": 33685,
+"anim": false
+},
+{
+"no": 26,
+"uid": "4d403792f4dd477a9334b600a8ba17b7",
+"ad": "Viking Longship",
+"yuz": 1400,
+"anim": false
+},
+{
+"no": 27,
+"uid": "b84f1cbd92b747f69db4f26a6f40a68c",
+"ad": "The Vizcaya Caravel Model",
+"yuz": 249930,
+"anim": false
+},
+{
+"no": 28,
+"uid": "5b7c75521bd84fc3984e9abd9addabd4",
+"ad": "Russian archipelago frigate Aleksander class",
+"yuz": 559699,
+"anim": false
+},
+{
+"no": 29,
+"uid": "281cda7a7bfa4f91958490e19b4da56d",
+"ad": "Star Wars: Carrack-class light cruiser",
+"yuz": 18168,
+"anim": false
+},
+{
+"no": 30,
+"uid": "c6c7119a5a504f5d8253a0faa4235d26",
+"ad": "Fantasy Viking Settlement",
+"yuz": 307900,
+"anim": false
+},
+{
+"no": 31,
+"uid": "62a52c31b24f4eb0baee936ac715bd64",
+"ad": "German Navy F123",
+"yuz": 63729,
+"anim": false
+},
+{
+"no": 32,
+"uid": "ac684c400f8647cf880e2da29dfdc614",
+"ad": "Stereotype Galleon",
+"yuz": 14692,
+"anim": false
+},
+{
+"no": 33,
+"uid": "c59549b0fb5a472a8af1d693298cb1c9",
+"ad": "Fulgor-class pursuit frigate",
+"yuz": 24780,
+"anim": false
+},
+{
+"no": 34,
+"uid": "b5d0cba8bc2f4cdfab0da7c355c3a742",
+"ad": "Vertical Launch System Missile Canisters",
+"yuz": 37820,
+"anim": false
+},
+{
+"no": 35,
+"uid": "7f35bfd4575e471eb5a316cb0a0e143b",
+"ad": "Galleon",
+"yuz": 8025,
+"anim": false
+},
+{
+"no": 36,
+"uid": "031422e44b6f4496b274c993323064e5",
+"ad": "Dong Son Bronze Age warship",
+"yuz": 175544,
+"anim": false
+}
+]

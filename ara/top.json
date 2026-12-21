@@ -1,0 +1,254 @@
+[
+{
+"no": 1,
+"uid": "95b1335520714a78b83f67a1c04a75da",
+"ad": "Flak 18-36 88mm Anti-Aircraft cannon",
+"yuz": 27469,
+"anim": false
+},
+{
+"no": 2,
+"uid": "a931843c33b048359019263b70168207",
+"ad": "Medieval Mortier",
+"yuz": 6004,
+"anim": false
+},
+{
+"no": 3,
+"uid": "3e3eddb7019d4fcabfd4501e81fca98e",
+"ad": "Barrel of red bronze cannon",
+"yuz": 59378,
+"anim": false
+},
+{
+"no": 4,
+"uid": "bc57f54af56a489585eb3012565bf2fd",
+"ad": "15th-16th century mortar (rusty version)",
+"yuz": 6000,
+"anim": false
+},
+{
+"no": 5,
+"uid": "1c468684700c43b59df252d0b49760d6",
+"ad": "Historical Сannon",
+"yuz": 14898,
+"anim": false
+},
+{
+"no": 6,
+"uid": "ddda7243fa5e4131b4e086c016b28a36",
+"ad": "SS. Hope Cannon",
+"yuz": 8898,
+"anim": false
+},
+{
+"no": 7,
+"uid": "8c5795ae4ada4ae6bfcfacefcd147e11",
+"ad": "Low Poly - Civil War Cannon",
+"yuz": 317483,
+"anim": false
+},
+{
+"no": 8,
+"uid": "a6378ca3dd184b90b06e4177f9115aa5",
+"ad": "Ace of Spades-Darkest Wish/Destiny2(4K)//命运2/黑桃A",
+"yuz": 6152,
+"anim": false
+},
+{
+"no": 9,
+"uid": "2662865f331146c59129cd7901fa8db1",
+"ad": "12 Pound Cannon",
+"yuz": 44376,
+"anim": false
+},
+{
+"no": 10,
+"uid": "6f2be8d9697544278fa41395a994a2db",
+"ad": "15th-16th century mortar (mossy version)",
+"yuz": 6000,
+"anim": false
+},
+{
+"no": 11,
+"uid": "9904489628324e9c86fd142bca3368f4",
+"ad": "Cannon",
+"yuz": 4904,
+"anim": false
+},
+{
+"no": 12,
+"uid": "83252a74e71b46139d07c928dfcb85b3",
+"ad": "Simple Cannon",
+"yuz": 10109,
+"anim": true
+},
+{
+"no": 13,
+"uid": "af6aa8bdecbb470a88b029118b915549",
+"ad": "Puckle 1718",
+"yuz": 33726,
+"anim": false
+},
+{
+"no": 14,
+"uid": "cc2f3431aa96478d966b4df297ae2706",
+"ad": "Turkish Bronze Cannon",
+"yuz": 524456,
+"anim": false
+},
+{
+"no": 15,
+"uid": "0ae74b0ad76b49248a94a1d6f3b07da1",
+"ad": "Cannon low poly",
+"yuz": 18290,
+"anim": false
+},
+{
+"no": 16,
+"uid": "551569032ace42b98c9491cddee41209",
+"ad": "VOC ship Cannon",
+"yuz": 5532,
+"anim": false
+},
+{
+"no": 17,
+"uid": "72961d78a61b4e689de4576342ba1d16",
+"ad": "Little David Mortar",
+"yuz": 13867,
+"anim": true
+},
+{
+"no": 18,
+"uid": "e6395fccc58943b5b5953b444d848f07",
+"ad": "Basic Pirate Boom Cannon",
+"yuz": 29710,
+"anim": false
+},
+{
+"no": 19,
+"uid": "2715608598194913a8cc30bacec04abd",
+"ad": "18th century 18lb Armstrong gun - Polycam",
+"yuz": 177658,
+"anim": false
+},
+{
+"no": 20,
+"uid": "15b200af9edd472490f10cf1188a2962",
+"ad": "Rosita Wicke, Castillo de la Mota, San Sebastian",
+"yuz": 599999,
+"anim": false
+},
+{
+"no": 21,
+"uid": "8b04cd3d967c46449b8425cb3ff1b502",
+"ad": "Shadow Naval Cannon: Ash-Mk47200",
+"yuz": 6156,
+"anim": false
+},
+{
+"no": 22,
+"uid": "8487824860ab4ff7b9c54665eaf2f050",
+"ad": "Old mortar",
+"yuz": 6464,
+"anim": false
+},
+{
+"no": 23,
+"uid": "99c3d3791fd348fbace3c97550ac1d13",
+"ad": "Woolwich Mortar",
+"yuz": 501248,
+"anim": false
+},
+{
+"no": 24,
+"uid": "4cb609a377204dfb9732038b0cbe6564",
+"ad": "mortar shell",
+"yuz": 11376,
+"anim": false
+},
+{
+"no": 25,
+"uid": "45e262294f73476d83db906a12a40423",
+"ad": "Mortar Fire / Cannon",
+"yuz": 2385,
+"anim": false
+},
+{
+"no": 26,
+"uid": "3c54c809d1fb4f9e9ee3a42e0918a2f6",
+"ad": "5 props - WW2 Carentan Scene",
+"yuz": 10612,
+"anim": false
+},
+{
+"no": 27,
+"uid": "a9f4ecb19d4f4fd6810bee41494f7023",
+"ad": "Cannon Without Wheels",
+"yuz": 8950,
+"anim": false
+},
+{
+"no": 28,
+"uid": "5b2db34a8d9b4a7898b1d6cae7214b08",
+"ad": "Long Cannon (12 lb)",
+"yuz": 22080,
+"anim": false
+},
+{
+"no": 29,
+"uid": "b04c959cfa0449bdb7c3d0b22d9c5481",
+"ad": "Old Mortar",
+"yuz": 9090,
+"anim": false
+},
+{
+"no": 30,
+"uid": "d93798b2ee5d443fbc37ea9d46c38b23",
+"ad": "Naval Cannon - 18th Century English Style",
+"yuz": 45663,
+"anim": false
+},
+{
+"no": 31,
+"uid": "84d7315b51c9473cb3cfd1501a5e5e03",
+"ad": "Cannon",
+"yuz": 10804,
+"anim": false
+},
+{
+"no": 32,
+"uid": "1314638778114876a50d87ec2c7f3a09",
+"ad": "Cannon",
+"yuz": 9916,
+"anim": false
+},
+{
+"no": 33,
+"uid": "39c3a46fa89442f6b6208a3112a9a1d0",
+"ad": "Budget Plasma Shotgun",
+"yuz": 1046,
+"anim": false
+},
+{
+"no": 34,
+"uid": "68e2272726104ef2bb8faac4936ee0c1",
+"ad": "Mortar - WW2 Carentan Scene",
+"yuz": 3094,
+"anim": false
+},
+{
+"no": 35,
+"uid": "4e6a37f877ef407281953fa389cb046f",
+"ad": "Fantasy Frost Environment - Rune Cannon",
+"yuz": 8710,
+"anim": false
+},
+{
+"no": 36,
+"uid": "4ee955fda8db4a2ea9e6a5fe7beded21",
+"ad": "WW1 Artillery",
+"yuz": 7926,
+"anim": false
+}
+]
