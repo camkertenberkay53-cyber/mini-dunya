@@ -46,6 +46,9 @@ def anlatim_uret(metinler, dizin):
             x = 0.3 * np.sin(2 * np.pi * 140 * t) * (0.5 + 0.5 * np.sign(np.sin(2 * np.pi * 3 * t)))
             p = os.path.join(dizin, f"sahte_{c['id']}.wav"); sf.write(p, x.astype(np.float32), SR); out[c["id"]] = p
         return out
+    ak = "/root/.gemini_anahtar"   # Colab hücresi Gizli Anahtarlar'dan yazar (yalnız bu sanal makinede, Drive'a değil)
+    if not os.environ.get("GEMINI_API_KEY") and os.path.exists(ak):
+        os.environ["GEMINI_API_KEY"] = open(ak).read().strip()
     if not os.environ.get("MOTOR_TTS"):
         os.environ["MOTOR_TTS"] = "gemini" if os.environ.get("GEMINI_API_KEY") else "edge"
     from motor.uretim import seslendirme
