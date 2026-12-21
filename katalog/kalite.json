@@ -6341,7 +6341,7 @@
 },
 "0a78519ad00842e2a004385021aca64a": {
 "gercekcilik": 0.079,
-"konu": 0.981,
+"konu": 0.98,
 "puan": 0.473,
 "karar": "orta",
 "sorgu": "panther tank",
@@ -9221,7 +9221,7 @@
 },
 "16f50ff8a8654771920e00d7a59ea2fd": {
 "gercekcilik": 0.992,
-"konu": 0.774,
+"konu": 0.775,
 "puan": 0.791,
 "karar": "iyi",
 "sorgu": "cauldron",
@@ -12350,7 +12350,7 @@
 "veri_seti": "berkayamkerten/tk-ov-g-kale-kusatma-12210614"
 },
 "57c6a27313794618a299ebe9ec8c2afd": {
-"gercekcilik": 0.595,
+"gercekcilik": 0.594,
 "konu": 0.004,
 "puan": 0.322,
 "karar": "ele",
@@ -14341,7 +14341,7 @@
 },
 "4da20a3452394b489caec95fe6b0fc9f": {
 "gercekcilik": 0.212,
-"konu": 0.431,
+"konu": 0.43,
 "puan": 0.332,
 "karar": "ele",
 "sorgu": "medieval cannon",
@@ -22142,7 +22142,7 @@
 "709bbd4e955d408d991473be4a65f38d": {
 "gercekcilik": 0.783,
 "konu": 0.0,
-"puan": 0.371,
+"puan": 0.37,
 "karar": "ele",
 "sorgu": "bunker",
 "kategori": "sf_g_modern_silah",
@@ -26480,7 +26480,7 @@
 "veri_seti": "berkayamkerten/tk-ov-g-asker-modern-12210622"
 },
 "a113bbc1b68e41d5b5a2fd96f2af7472": {
-"gercekcilik": 0.865,
+"gercekcilik": 0.864,
 "konu": 0.658,
 "puan": 0.717,
 "karar": "iyi",
@@ -29500,7 +29500,7 @@
 "veri_seti": "berkayamkerten/tk-ov-cevre-12210558"
 },
 "e2b7c01407114a2797beed055821ea8d": {
-"gercekcilik": 0.498,
+"gercekcilik": 0.499,
 "konu": 0.207,
 "puan": 0.381,
 "karar": "ele",
@@ -33592,7 +33592,7 @@
 "a76594bd1ecf49948161d5eb5b88cf81": {
 "gercekcilik": 0.533,
 "konu": 0.997,
-"puan": 0.723,
+"puan": 0.724,
 "karar": "iyi",
 "sorgu": "well medieval",
 "kategori": "sf_cevre",
@@ -56000,7 +56000,7 @@
 "veri_seti": "berkayamkerten/tk-ov-g-asker-eski-12210618"
 },
 "5bfd2acd74d34a89a284d817ed2e60d0": {
-"gercekcilik": 0.488,
+"gercekcilik": 0.489,
 "konu": 0.0,
 "puan": 0.276,
 "karar": "ele",
@@ -57320,7 +57320,7 @@
 "veri_seti": "berkayamkerten/tk-ov-g-sehir-tarih-12210626"
 },
 "d6c3ff1f15344a31b1120f48fd2718c5": {
-"gercekcilik": 0.568,
+"gercekcilik": 0.567,
 "konu": 0.924,
 "puan": 0.714,
 "karar": "iyi",
@@ -57442,7 +57442,7 @@
 "1d411863389742ba8e1f700e8ec3c017": {
 "gercekcilik": 0.838,
 "konu": 0.764,
-"puan": 0.769,
+"puan": 0.768,
 "karar": "iyi",
 "sorgu": "wagon",
 "kategori": "sf_g_esya",
@@ -58170,7 +58170,7 @@
 "veri_seti": "berkayamkerten/tk-ov-g-kara-araci-12210613"
 },
 "001a5201eddf4f3b98591598584673f5": {
-"gercekcilik": 0.656,
+"gercekcilik": 0.657,
 "konu": 1.0,
 "puan": 0.759,
 "karar": "iyi",
@@ -62610,7 +62610,7 @@
 "veri_seti": "berkayamkerten/tk-ov-g-kara-araci-12210613"
 },
 "c1d2167b502a45ecabbae512b46b8176": {
-"gercekcilik": 0.527,
+"gercekcilik": 0.526,
 "konu": 0.0,
 "puan": 0.309,
 "karar": "ele",
@@ -63151,7 +63151,7 @@
 },
 "819687653df14a4a9acb267212093d1a": {
 "gercekcilik": 0.782,
-"konu": 0.773,
+"konu": 0.772,
 "puan": 0.753,
 "karar": "iyi",
 "sorgu": "rock",
@@ -64411,7 +64411,7 @@
 },
 "6c96e4202ed44fb3862e6fa10e43b606": {
 "gercekcilik": 0.31,
-"konu": 0.695,
+"konu": 0.694,
 "puan": 0.482,
 "karar": "orta",
 "sorgu": "tanker",
@@ -67971,7 +67971,7 @@
 },
 "89ec687afda84466a057b8761edfbb63": {
 "gercekcilik": 0.002,
-"konu": 0.895,
+"konu": 0.896,
 "puan": 0.415,
 "karar": "ele",
 "sorgu": "crusader",
@@ -71401,7 +71401,7 @@
 },
 "544fac7c41ed436cbd212c7a09fa61b5": {
 "gercekcilik": 0.583,
-"konu": 0.487,
+"konu": 0.488,
 "puan": 0.464,
 "karar": "orta",
 "sorgu": "t34",
@@ -74501,7 +74501,7 @@
 },
 "38d13912b7ba421d806ba3323eed477d": {
 "gercekcilik": 0.985,
-"konu": 0.514,
+"konu": 0.513,
 "puan": 0.694,
 "karar": "orta",
 "sorgu": "airplane",
@@ -75490,7 +75490,7 @@
 "veri_seti": "berkayamkerten/tk-ov-g-esya-12210636"
 },
 "755175daea384176813e7dc90b2245a5": {
-"gercekcilik": 0.372,
+"gercekcilik": 0.373,
 "konu": 1.0,
 "puan": 0.625,
 "karar": "orta",
@@ -81581,7 +81581,7 @@
 },
 "11feebc8120f4a7fa678be8e1667f4fd": {
 "gercekcilik": 0.032,
-"konu": 0.131,
+"konu": 0.132,
 "puan": 0.146,
 "karar": "ele",
 "sorgu": "rope",
@@ -83052,7 +83052,7 @@
 "d8c7c59079c649bfb96ab31afa919378": {
 "gercekcilik": 0.96,
 "konu": 0.522,
-"puan": 0.72,
+"puan": 0.719,
 "karar": "orta",
 "sorgu": "rock",
 "kategori": "sf_g_doga",
@@ -89691,7 +89691,7 @@
 },
 "efd26b161c324cfda028ab3277ae8ba4": {
 "gercekcilik": 0.004,
-"konu": 0.336,
+"konu": 0.337,
 "puan": 0.222,
 "karar": "ele",
 "sorgu": "pine",
