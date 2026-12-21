@@ -4037,10 +4037,10 @@
   "video_id": "T9QjKSmve0w"
  },
  "s-2026-12-22-gundem": {
-  "bosa_tl": 2.63,
-  "deneme": 1,
+  "bosa_tl": 4.95,
+  "deneme": 2,
   "durum": "hata",
-  "guncelleme": "2026-12-21T06:02:34+00:00",
+  "guncelleme": "2026-12-21T06:07:29+00:00",
   "kimlik": "s-2026-12-22-gundem",
   "neden": "kurgu: failure; rapor var: 'anlatim'"
  },
