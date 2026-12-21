@@ -1,0 +1,240 @@
+"""Film kurgusu: motorun ürettiği klipler + bilgi ekranları + anlatım + müzik → sesli, kurgulanmış belgesel videosu.
+
+Akış (her bölüm sırayla):
+  1. Anlatım: kanalın mevcut seslendirme hattı (motor.uretim.seslendirme; Gemini anahtarı varsa Gemini, yoksa Edge
+     tr-TR-AhmetNeural, o da olmazsa Piper). Bölüm süresi = max(görüntü süresi, anlatım + nefes payı).
+  2. Görüntü: klip anlatımdan kısaysa en çok %30 ağır çekime alınır, yine yetmezse son kare tutulur.
+     Bilgi ekranları (bilgi_ekrani.py) anlatım süresine göre çizilir; zemin olarak filmin kendi karesi kullanılabilir.
+  3. Müzik: ACE-Step 1.5 (muzik_uret.py, GPU); olmazsa kodla üretilen telifsiz müzik yatağı.
+     Anlatım konuşurken müzik otomatik kısılır (ducking).
+  4. Ses seviyesi: iki geçişli EBU R128, YouTube hedefi -14 LUFS, tepe -1.5 dBTP.
+  5. Çıktı: FILM.mp4 (1920x1080, 30 fps, AAC 256k) + FILM.srt (altyazı).
+Kullanım: python ai_motor/film_kurgu.py PLAN.json KLIP_KLASORU CIKTI.mp4
+Test (ağ/GPU yok): ANLATIM_SAHTE=1 MUZIK=yedek ile sahte anlatım + yedek müzik."""
+import json, math, os, re, subprocess, sys
+
+import numpy as np
+import soundfile as sf
+
+BURASI = os.path.dirname(os.path.abspath(__file__)); REPO = os.path.dirname(BURASI)
+sys.path.insert(0, REPO)
+SR, FPS, W, H = 48000, 30, 1920, 1080
+PAY_BAS, PAY_SON = 0.35, 0.7          # anlatım öncesi/sonrası nefes payı (sn)
+
+
+def kos(k, **kw):
+    r = subprocess.run(k, shell=isinstance(k, str), capture_output=True, text=True, **kw)
+    if r.returncode:
+        raise RuntimeError(f"komut hatası: {str(k)[:200]}\n{r.stderr[-800:]}")
+    return r.stdout
+
+
+def sure_olc(yol):
+    return float(kos(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", yol]).strip())
+
+
+# ------------------------------------------------------------------ anlatım
+def anlatim_uret(metinler, dizin):
+    """{id: wav yolu} — boş metinli bölümlerin anlatımı yoktur."""
+    cs = [{"id": i, "metin": m} for i, m in metinler.items() if m]
+    if not cs:
+        return {}
+    if os.environ.get("ANLATIM_SAHTE"):
+        out = {}
+        for c in cs:
+            n = int(len(c["metin"]) / 14.0 * SR); t = np.arange(n) / SR
+            x = 0.3 * np.sin(2 * np.pi * 140 * t) * (0.5 + 0.5 * np.sign(np.sin(2 * np.pi * 3 * t)))
+            p = os.path.join(dizin, f"sahte_{c['id']}.wav"); sf.write(p, x.astype(np.float32), SR); out[c["id"]] = p
+        return out
+    if not os.environ.get("MOTOR_TTS"):
+        os.environ["MOTOR_TTS"] = "gemini" if os.environ.get("GEMINI_API_KEY") else "edge"
+    from motor.uretim import seslendirme
+    r = seslendirme.olc(cs, "anlatici")
+    motorlar = {v["motor"] for v in r.values()}
+    print("anlatım motoru:", motorlar, flush=True)
+    return {i: v["wav"] for i, v in r.items()}
+
+
+def wav_oku(p):
+    x, sr = sf.read(p, dtype="float32", always_2d=True)
+    x = x.mean(axis=1)
+    if sr != SR:
+        from scipy.signal import resample_poly
+        g = math.gcd(sr, SR); x = resample_poly(x, SR // g, sr // g).astype(np.float32)
+    return x
+
+
+# ------------------------------------------------------------------ görüntü
+RENK = "colorbalance=rm=-0.04:gm=-0.01:bm=0.05:rh=-0.03:bh=0.04,eq=contrast=1.06:saturation=1.04"
+ARA = "minterpolate=fps=30:mi_mode=mci:mc_mode=aobmc:me_mode=bidir:vsbmc=1"
+
+
+def klip_bul(klasor, ad):
+    """Dönüş (yol, kip). IYILESTIR=1 (varsayılan) ve GPU varsa ham klip Real-ESRGAN ile 1080p'ye çıkarılır (kip 'iyi');
+    yoksa motorun HD kopyası (_esit_NN, kip 'hd'); o da yoksa ham klip (kip 'ham')."""
+    ham = sorted(f for f in os.listdir(klasor) if re.fullmatch(rf"\d\d_{re.escape(ad)}\.mp4", f))
+    if ham and os.environ.get("IYILESTIR", "1") == "1":
+        iyi = os.path.join(klasor, f"_iyi_film_{ad}.mp4")
+        if not os.path.exists(iyi):
+            r = subprocess.run([sys.executable, os.path.join(BURASI, "iyilestir.py"), os.path.join(klasor, ham[0]), iyi])
+            if r.returncode:
+                print(f"iyileştirme başarısız ({ad}) → HD kopya", flush=True)
+        if os.path.exists(iyi):
+            return iyi, "iyi"
+    rp = os.path.join(klasor, "rapor.json")
+    if os.path.exists(rp):
+        ok = [c for c in json.load(open(rp)).get("cekimler", []) if c.get("dosya")]
+        for n, c in enumerate(ok):
+            e = os.path.join(klasor, f"_esit_{n:02d}.mp4")
+            if c["ad"] == ad and os.path.exists(e):
+                return e, "hd"
+    if ham:
+        return os.path.join(klasor, ham[0]), "ham"
+    raise FileNotFoundError(f"klip yok: {ad} ({klasor})")
+
+
+def bolum_klip(girdi, kip, hedef_sn, cikti, ilk, son):
+    d = sure_olc(girdi)
+    hiz = min(max(hedef_sn / d, 1.0), 1.3)
+    vf = []
+    if kip == "iyi":
+        vf.append(f"{ARA},{RENK},cas=0.25")
+    elif kip == "ham":
+        vf.append(f"{ARA},scale=1964:1080:flags=lanczos,crop=1920:1080,{RENK},cas=0.45")
+    vf.append(f"setpts={hiz:.4f}*PTS,fps={FPS},scale={W}:{H}")
+    ek = hedef_sn - d * hiz
+    if ek > 0.02:
+        vf.append(f"tpad=stop_mode=clone:stop_duration={ek:.3f}")
+    if ilk:
+        vf.append("fade=t=in:st=0:d=0.6")
+    if son:
+        vf.append(f"fade=t=out:st={hedef_sn - 1.2:.3f}:d=1.2")
+    vf.append("format=yuv420p")
+    kos(["ffmpeg", "-v", "error", "-y", "-i", girdi, "-vf", ",".join(vf), "-t", f"{hedef_sn:.3f}", "-an",
+         "-c:v", "libx264", "-crf", "15", "-preset", "medium", "-r", str(FPS), cikti])
+
+
+def bolum_bilgi(spec_yol, zemin, hedef_sn, cikti):
+    S = json.load(open(os.path.join(REPO, spec_yol) if not os.path.isabs(spec_yol) else spec_yol))
+    S["sure"] = round(hedef_sn, 3)
+    if zemin:
+        S["zemin"] = zemin
+    elif S.get("zemin") and not os.path.isabs(S["zemin"]):
+        S["zemin"] = os.path.join(REPO, S["zemin"])
+    gecici = cikti + ".spec.json"; json.dump(S, open(gecici, "w"), ensure_ascii=False)
+    out = kos([sys.executable, os.path.join(BURASI, "bilgi_ekrani.py"), gecici, cikti + ".ham.mp4"])
+    if "BILGI_TAMAM" not in out:
+        raise RuntimeError("bilgi ekranı üretilemedi: " + out[-300:])
+    kos(["ffmpeg", "-v", "error", "-y", "-i", cikti + ".ham.mp4", "-vf", f"fps={FPS},scale={W}:{H},format=yuv420p",
+         "-t", f"{hedef_sn:.3f}", "-an", "-c:v", "libx264", "-crf", "15", "-preset", "medium", cikti])
+
+
+# ------------------------------------------------------------------ ses
+def muzik_al(dizin, toplam, istem, sinirlar):
+    hedef = os.path.join(dizin, "muzik.wav")
+    if os.environ.get("MUZIK", "ace") == "ace" and not os.path.exists(hedef):
+        r = subprocess.run([sys.executable, os.path.join(BURASI, "muzik_uret.py"), hedef, str(toplam + 2), istem])
+        if r.returncode:
+            print("ACE-Step müziği üretilemedi → yedek müzik yatağı", flush=True)
+    if os.path.exists(hedef):
+        x = wav_oku(hedef); kaynak = "ace-step-1.5"
+    else:
+        from motor.uretim import uzun_kurgu
+        x = uzun_kurgu.muzik_yatagi(sinirlar, toplam); kaynak = "kod-yatak"
+        if uzun_kurgu.SR != SR:
+            from scipy.signal import resample_poly
+            g = math.gcd(uzun_kurgu.SR, SR); x = resample_poly(x, SR // g, uzun_kurgu.SR // g).astype(np.float32)
+    n = int(toplam * SR)
+    if len(x) < n:                      # döngüyle uzat (1 sn çapraz geçiş)
+        cf = min(SR, len(x) // 4); r_ = np.linspace(0, 1, cf, dtype=np.float32); y = x.copy()
+        while len(y) < n:
+            y = np.concatenate([y[:-cf], y[-cf:] * (1 - r_) + x[:cf] * r_, x[cf:]])
+        x = y
+    x = x[:n] / (np.abs(x[:n]).max() + 1e-6)
+    return x, kaynak
+
+
+def zarf(a):
+    adim = SR // 100; m = len(a) // adim + 1
+    p = np.zeros(m * adim, np.float32); p[:len(a)] = np.abs(a)
+    akt = (p.reshape(m, adim).max(axis=1) > 0.02).astype(np.float32)
+    cek = np.convolve(akt, np.ones(30), "same") > 0
+    yum = np.convolve(cek.astype(np.float32), np.hanning(60) / np.hanning(60).sum(), "same")
+    return np.interp(np.arange(len(a)) / adim, np.arange(m), np.clip(yum, 0, 1)).astype(np.float32)
+
+
+def loudnorm(girdi, cikti, I=-14, TP=-1.5, LRA=11):
+    f = f"loudnorm=I={I}:TP={TP}:LRA={LRA}"
+    r = subprocess.run(["ffmpeg", "-hide_banner", "-nostats", "-i", girdi, "-af", f + ":print_format=json", "-f", "null", "-"],
+                       capture_output=True, text=True)
+    o = json.loads(re.search(r"\{[^{}]*\"input_i\"[^{}]*\}", r.stderr).group(0))
+    f2 = (f"{f}:measured_I={o['input_i']}:measured_TP={o['input_tp']}:measured_LRA={o['input_lra']}:"
+          f"measured_thresh={o['input_thresh']}:offset={o['target_offset']}:linear=true")
+    kos(["ffmpeg", "-v", "error", "-y", "-i", girdi, "-af", f2, "-ar", str(SR), "-c:a", "pcm_s16le", cikti])
+    return float(o["input_i"])
+
+
+def srt_zaman(t):
+    ms = int(round(t * 1000)); return f"{ms // 3600000:02d}:{ms // 60000 % 60:02d}:{ms // 1000 % 60:02d},{ms % 1000:03d}"
+
+
+# ------------------------------------------------------------------ ana akış
+def main():
+    plan_yol, klasor, cikti = sys.argv[1:4]
+    P = json.load(open(plan_yol))
+    dizin = os.path.join(os.path.dirname(os.path.abspath(cikti)), "_kurgu_" + P["ad"]); os.makedirs(dizin, exist_ok=True)
+    B = P["bolumler"]
+    wavlar = anlatim_uret({f"b{i:02d}": b.get("anlatim", "") for i, b in enumerate(B)}, dizin)
+    sesler = {i: wav_oku(p) for i, p in wavlar.items()}
+
+    parcalar, zaman, alt, sinirlar = [], 0.0, [], []
+    for i, b in enumerate(B):
+        bid = f"b{i:02d}"
+        a_sn = len(sesler[bid]) / SR if bid in sesler else 0.0
+        if b["tip"] == "klip":
+            girdi, kip = klip_bul(klasor, b["dosya"]); taban = sure_olc(girdi)
+        else:
+            taban = float(b.get("sure", 5))
+        hedef = max(taban, (a_sn + PAY_BAS + PAY_SON) if a_sn else 0, float(b.get("en_az", 0)))
+        hedef = round(hedef * FPS) / FPS
+        p = os.path.join(dizin, f"bol_{i:02d}.mp4")
+        print(f"[{i + 1}/{len(B)}] {b['tip']} {b.get('dosya') or b.get('spec')}: {hedef:.2f} sn (anlatım {a_sn:.2f})", flush=True)
+        if b["tip"] == "klip":
+            bolum_klip(girdi, kip, hedef, p, i == 0, i == len(B) - 1)
+        else:
+            z = b.get("zemin"); z = os.path.join(klasor, z) if z and not os.path.isabs(z) else z
+            bolum_bilgi(b["spec"], z if z and os.path.exists(z) else None, hedef, p)
+        if bid in sesler:
+            alt.append((zaman + PAY_BAS, zaman + PAY_BAS + a_sn, b["anlatim"]))
+        sinirlar.append({"bas": zaman, "son": zaman + hedef})
+        parcalar.append((p, zaman, bid)); zaman += hedef
+
+    toplam = zaman; n = int(math.ceil(toplam * SR))
+    anl = np.zeros(n, np.float32)
+    for p, bas, bid in parcalar:
+        if bid in sesler:
+            x = sesler[bid]; x = x / (np.abs(x).max() + 1e-6) * 0.89
+            k = int((bas + PAY_BAS) * SR); anl[k:k + len(x)] += x[:max(0, n - k)]
+    muz, kaynak = muzik_al(dizin, toplam, P.get("muzik_istemi", "epic cinematic orchestral score, instrumental"), sinirlar)
+    taban_db, duck_db = float(P.get("muzik_db", -14)), float(P.get("duck_db", -10))
+    kazanc = 10 ** ((taban_db + duck_db * zarf(anl)) / 20)
+    sb = int(1.5 * SR); kazanc[:sb] *= np.linspace(0, 1, sb); kazanc[-2 * sb:] *= np.linspace(1, 0, 2 * sb)   # müzik giriş/çıkış
+    karisim = anl + muz[:n] * kazanc
+    ham = os.path.join(dizin, "karisim.wav"); sf.write(ham, karisim / max(1.0, float(np.abs(karisim).max())), SR)
+    son_ses = os.path.join(dizin, "karisim_lufs.wav"); olculen = loudnorm(ham, son_ses)
+
+    liste = os.path.join(dizin, "liste.txt"); open(liste, "w").write("".join(f"file '{p}'\n" for p, _, _ in parcalar))
+    goruntu = os.path.join(dizin, "goruntu.mp4")
+    kos(["ffmpeg", "-v", "error", "-y", "-f", "concat", "-safe", "0", "-i", liste, "-c", "copy", goruntu])
+    kos(["ffmpeg", "-v", "error", "-y", "-i", goruntu, "-i", son_ses, "-map", "0:v", "-map", "1:a", "-c:v", "copy",
+         "-c:a", "aac", "-b:a", "256k", "-shortest", "-movflags", "+faststart", cikti + ".tmp.mp4"])
+    os.replace(cikti + ".tmp.mp4", cikti)
+    srt = os.path.splitext(cikti)[0] + ".srt"
+    open(srt, "w").write("".join(f"{k + 1}\n{srt_zaman(a)} --> {srt_zaman(b_)}\n{t}\n\n" for k, (a, b_, t) in enumerate(alt)))
+    rapor = {"cikti": cikti, "sure_sn": round(toplam, 2), "muzik": kaynak, "olculen_LUFS_once": olculen, "bolum": len(B), "srt": srt}
+    json.dump(rapor, open(os.path.join(dizin, "rapor.json"), "w"), ensure_ascii=False, indent=1)
+    print("FILM_TAMAM", json.dumps(rapor, ensure_ascii=False), flush=True)
+
+
+if __name__ == "__main__":
+    main()

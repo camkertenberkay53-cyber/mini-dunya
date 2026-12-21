@@ -1,0 +1,24 @@
+{
+ "ad": "malazgirt_acilis",
+ "aciklama": "Malazgirt 1071 — savaşla açılan (soğuk açılış) ~60-75 sn sesli giriş; v4 klipleri + 2 bilgi ekranı",
+ "muzik_istemi": "epic cinematic historical battle score, orchestral, deep taiko war drums, low brass, strings ostinato, ney flute melody, distant male choir, dark tension rising to a powerful climax, film soundtrack, instrumental",
+ "muzik_db": -14,
+ "duck_db": -10,
+ "bolumler": [
+  {"tip": "klip", "dosya": "ok_yagmuru",
+   "anlatim": "26 Ağustos 1071. Tek bir öğleden sonra, Anadolu'nun kaderi bu ovada değişecekti."},
+  {"tip": "bilgi", "spec": "ai_motor/isler/bilgi/malazgirt_baslik.json", "zemin": "00_kare.jpg", "sure": 5},
+  {"tip": "klip", "dosya": "acilis_ova",
+   "anlatim": "Malazgirt ovası. Bizans'ın son büyük ordusu, beyaz çadırlarıyla burada kamp kurmuştu."},
+  {"tip": "klip", "dosya": "bizans_piyade",
+   "anlatim": "İmparator Romen Diyojen, Selçukluları Anadolu'dan bir daha dönmemek üzere çıkarmaya kararlıydı."},
+  {"tip": "klip", "dosya": "selcuklu_okcular",
+   "anlatim": "Karşısında Sultan Alparslan'ın atlı okçuları vardı. Hızlı, çevik ve ne yaptığını çok iyi bilen bir ordu."},
+  {"tip": "bilgi", "spec": "ai_motor/isler/bilgi/malazgirt_ordular.json", "zemin": "01_kare.jpg", "sure": 9,
+   "anlatim": "Kâğıt üzerinde Bizans çok daha kalabalıktı. Ama bu ordu paralı askerlerden oluşuyordu ve komutanları birbirine güvenmiyordu."},
+  {"tip": "klip", "dosya": "imparator",
+   "anlatim": "Türkler ok yağdırıp geri çekiliyormuş gibi yaptıkça, Diyojen onları ovanın derinliklerine kadar kovaladı."},
+  {"tip": "klip", "dosya": "kusatma_sonu",
+   "anlatim": "Gün batarken hilal kapandı. O akşam, bir Bizans imparatoru tarihte ilk kez bir Müslüman hükümdarın esiri olacaktı."}
+ ]
+}

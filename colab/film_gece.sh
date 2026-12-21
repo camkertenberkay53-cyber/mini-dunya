@@ -1,0 +1,19 @@
+#!/bin/bash
+# Colab'da arka planda: motorun ürettiği klipleri sesli, kurgulanmış filme çevirir
+# (Real-ESRGAN 1080p + ara kare + renk, Edge/Gemini anlatım, ACE-Step 1.5 müzik, bilgi ekranları, -14 LUFS).
+# Kullanım: cd /content; IS=malazgirt_v4 PLAN=malazgirt_acilis setsid nohup bash /tmp/film.sh > /dev/null 2>&1 < /dev/null &
+K=/content/drive/MyDrive/ai_video_motoru
+IS=${IS:-malazgirt_v4}; PLAN=${PLAN:-malazgirt_acilis}
+C=$K/cikti/$IS
+exec >> $K/cikti/film.log 2>&1
+echo "FILM_BASLA $(date) $IS $PLAN"
+cd /content && rm -rf /content/md_film && git clone -q --depth 1 -b kaggle-gpu-test https://github.com/camkertenberkay53-cyber/mini-dunya /content/md_film
+cd /content/md_film && git log --oneline -1
+export PYTHONUNBUFFERED=1
+pip -q install spandrel edge-tts pycairo soundfile pyyaml 2>&1 | tail -1
+apt-get -qq install -y libcairo2-dev > /dev/null 2>&1
+python - <<'PY'
+import sys; sys.path.insert(0, "ai_motor"); import bilgi_ekrani; bilgi_ekrani.yazitiplerini_kur()
+PY
+python ai_motor/film_kurgu.py ai_motor/isler/film/$PLAN.json $C $C/${PLAN}.mp4
+echo "FILM_BITTI $(date)"; ls -la $C/${PLAN}.*
