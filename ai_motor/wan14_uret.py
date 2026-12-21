@@ -14,7 +14,7 @@ H, W = (720, 1280) if W >= H else (1280, 720)       # 720p (damıtılmış 720p 
 
 
 def bul(desen):
-    d = sorted(glob.glob(os.path.join(DAMITIK, "**", desen), recursive=True))
+    d = sorted(f for f in glob.glob(os.path.join(DAMITIK, "**", desen), recursive=True) if "split" not in f)
     if not d:
         raise FileNotFoundError(f"{desen} bulunamadı: {DAMITIK}")
     return d[0]

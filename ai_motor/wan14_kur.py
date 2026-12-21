@@ -45,7 +45,12 @@ from huggingface_hub import list_repo_files, snapshot_download, hf_hub_download
 snapshot_download("Wan-AI/Wan2.2-I2V-A14B", local_dir=TABAN,
                   ignore_patterns=["high_noise_model/*", "low_noise_model/*", "assets/*", "examples/*"])
 dosyalar = list_repo_files("lightx2v/Wan2.2-Distill-Models")
-sec = [f for f in dosyalar if "i2v_A14b" in f and "scaled_fp8_e4m3" in f and "4step" in f and "comfyui" not in f]
+aday = [f for f in dosyalar if "i2v_A14b" in f and "scaled_fp8_e4m3" in f and "4step" in f and "comfyui" not in f
+        and "split" not in f and f.endswith(".safetensors") and "/" not in f]
+sec = []
+for gurultu in ("high_noise", "low_noise"):                 # her uzman için yalnız EN YENİ sürüm (tarih soneki büyük olan)
+    g_ = sorted([f for f in aday if gurultu in f], key=lambda f: (re.findall(r"_(\d{3,6})\.safetensors$", f) or ["0"])[0])
+    if g_: sec.append(g_[-1])
 print("FP8 dosyaları:", sec, flush=True)
 for f in sec:
     hf_hub_download("lightx2v/Wan2.2-Distill-Models", f, local_dir=DAMITIK)
