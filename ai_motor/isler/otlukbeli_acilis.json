@@ -1,39 +1,87 @@
 {
  "ad": "otlukbeli_acilis",
- "baslik": "Otlukbeli 1473 — referans videoyla birebir karşılaştırma için açılış çekimleri (10 çekim, ~50 sn ham)",
+ "baslik": "Otlukbeli 1473 — açılış çekimleri (13 çekim): zengin arazi (kale, orman, nehir, kayalık), 10 sn ikili düello + geniş açı",
  "cozunurluk": "1280*704",
  "secim": "akilli",
  "negatif": "modern clothing, cars, glass buildings, text, watermark, logo, cartoon, anime, video game render, plastic look, blurry, deformed hands, extra limbs, morphing, duplicate faces, low quality, static image, yellow tint, sepia, orange haze, fog, smog, washed out, hazy, low contrast",
  "cekimler": [
-  {"ad": "hava_ova", "plan": "genis",
-   "kare_istem": "Aerial establishing shot on a clear summer day, August 1473, the green highland valley of Otlukbeli near Erzincan in eastern Anatolia, a winding river, rolling hills and distant snow-capped mountains sharply visible, deep blue sky with white clouds, two vast armies drawn up in long dark formations facing each other across the valley, tiny banners, 15th century.",
-   "istem": "Slow cinematic aerial drone flight over the highland valley of Otlukbeli on a clear day, a winding river, two vast armies in long formations facing each other far below, banners fluttering, crisp detail, deep blue sky, epic historical film."},
-  {"ad": "yeniceri_yuruyus", "plan": "orta",
-   "kare_istem": "Medium telephoto shot in clear bright daylight, Ottoman janissaries of the 15th century marching in disciplined ranks, tall white felt börk headdresses, long blue and red kaftans, matchlock arquebuses and polearms on their shoulders, red banners, green highland grass, blue sky, sharp detail.",
-   "istem": "Ottoman janissaries in white börk headdresses and long kaftans marching forward in disciplined ranks in clear daylight, arquebuses on their shoulders, red banners swaying, slow lateral tracking camera, telephoto compression, crisp detail, historical epic film."},
-  {"ad": "akkoyunlu_suvari", "plan": "orta",
-   "kare_istem": "Low angle medium shot in clear daylight, Akkoyunlu Turkmen heavy cavalry of the 15th century, riders in mail and lamellar armor with pointed helmets and plumes, lances and composite bows, horses in colorful caparisons, white and green banners, highland grass, blue sky with clouds, sharp detail.",
-   "istem": "Akkoyunlu Turkmen heavy cavalry riding forward at a trot in clear daylight, lances raised, banners snapping in the wind, horses breathing, camera slowly tracking backwards in front of them at low angle, crisp detail, historical epic film."},
-  {"ad": "fatih_portre", "plan": "yakin",
+  {
+   "ad": "hava_ova",
+   "plan": "genis",
+   "kare_istem": "Aerial establishing shot on a clear summer day, August 1473, the rugged highlands of Otlukbeli near Erzincan in eastern Anatolia, a winding river with a stone bridge, a small stone village and an old hilltop fortress with walls and towers, pine forests on the slopes, rocky ridges and distant snow-capped mountains sharply visible, deep blue sky with white clouds, two vast armies in long dark formations facing each other across the valley, 15th century.",
+   "istem": "Slow cinematic aerial drone flight over the rugged highlands past an old hilltop fortress and pine forests, a winding river with a stone bridge, two vast armies in long formations facing each other in the valley below, banners fluttering, crisp detail, deep blue sky, epic historical film."
+  },
+  {
+   "ad": "yeniceri_yuruyus",
+   "plan": "orta",
+   "kare_istem": "Medium telephoto shot in clear bright daylight, Ottoman janissaries of the 15th century marching in disciplined ranks, tall white felt börk headdresses, long blue and red kaftans, matchlock arquebuses and polearms on their shoulders, red banners, marching along a rocky road past a pine forest and a stone village wall, blue sky, sharp detail.",
+   "istem": "Ottoman janissaries in white börk headdresses and long kaftans marching forward in disciplined ranks in clear daylight, arquebuses on their shoulders, red banners swaying, slow lateral tracking camera, telephoto compression, crisp detail, historical epic film."
+  },
+  {
+   "ad": "akkoyunlu_suvari",
+   "plan": "orta",
+   "kare_istem": "Low angle medium shot in clear daylight, Akkoyunlu Turkmen heavy cavalry of the 15th century, riders in mail and lamellar armor with pointed helmets and plumes, lances and composite bows, horses in colorful caparisons, white and green banners, riding out of a pine forest onto a rocky slope, a river and cliffs behind them, blue sky with clouds, sharp detail.",
+   "istem": "Akkoyunlu Turkmen heavy cavalry riding forward at a trot in clear daylight, lances raised, banners snapping in the wind, horses breathing, camera slowly tracking backwards in front of them at low angle, crisp detail, historical epic film."
+  },
+  {
+   "ad": "fatih_portre",
+   "plan": "yakin",
    "kare_istem": "Close-up portrait in clear daylight of Ottoman Sultan Mehmed II in his early forties on horseback, large white turban, dark red kaftan with gold embroidery, trimmed brown beard, aquiline nose, calm and resolute expression, janissary officers and red standards softly blurred behind him, natural skin tones, sharp detail, 15th century.",
-   "istem": "Close-up of the Ottoman sultan on horseback looking across the valley in clear daylight, a gentle wind moves his kaftan and the standards behind him, he narrows his eyes, slow push-in, shallow depth of field, crisp detail, historical epic film."},
-  {"ad": "uzun_hasan_portre", "plan": "yakin",
+   "istem": "Close-up of the Ottoman sultan on horseback looking across the valley in clear daylight, a gentle wind moves his kaftan and the standards behind him, he narrows his eyes, slow push-in, shallow depth of field, crisp detail, historical epic film."
+  },
+  {
+   "ad": "uzun_hasan_portre",
+   "plan": "yakin",
    "kare_istem": "Close-up portrait in clear daylight of Uzun Hasan, Turkmen ruler of the Akkoyunlu, a tall man in his fifties on horseback, ornate steel helmet with turban wrap, mail coat under a rich blue kaftan, dark beard, proud and defiant expression, Akkoyunlu cavalry and banners blurred behind him, sharp detail, 15th century.",
-   "istem": "Close-up of the Akkoyunlu ruler on horseback in clear daylight, he turns his head toward the enemy lines, banners moving behind him, slow push-in, shallow depth of field, crisp detail, historical epic film."},
-  {"ad": "toplar", "plan": "orta",
-   "kare_istem": "Medium wide shot in clear daylight, a battery of 15th century Ottoman bronze cannons on wooden carriages on a grassy ridge, gunners in kaftans ramming powder, an officer raising his arm, red banners, the valley and enemy cavalry visible far below, blue sky, sharp detail.",
-   "istem": "Ottoman bronze cannons fire one after another on a grassy ridge in clear daylight, bright muzzle flashes and thick white powder smoke rolling forward, the carriages recoil, gunners step back, camera shakes slightly, historical epic film."},
-  {"ad": "suvari_hucum", "plan": "genis",
-   "kare_istem": "Wide shot in clear daylight, hundreds of Akkoyunlu horsemen charging across a green highland meadow toward the camera, lances lowered, banners streaming, clods of earth flying, snow-capped mountains behind, blue sky, sharp detail, 15th century.",
-   "istem": "Hundreds of Akkoyunlu horsemen charge across the meadow toward the camera in clear daylight, lances lowered, banners streaming, earth flying from the hooves, fast dynamic motion, low camera, historical epic film."},
-  {"ad": "tufek_yaylim", "plan": "orta",
+   "istem": "Close-up of the Akkoyunlu ruler on horseback in clear daylight, he turns his head toward the enemy lines, banners moving behind him, slow push-in, shallow depth of field, crisp detail, historical epic film."
+  },
+  {
+   "ad": "toplar",
+   "plan": "orta",
+   "kare_istem": "Medium wide shot in clear daylight, a battery of 15th century Ottoman bronze cannons on wooden carriages behind earthworks and wicker gabions on a rocky ridge beside an old stone watchtower, gunners in kaftans ramming powder, an officer raising his arm, red banners, the valley and enemy cavalry visible far below, blue sky, sharp detail.",
+   "istem": "Ottoman bronze cannons fire one after another on a grassy ridge in clear daylight, bright muzzle flashes and thick white powder smoke rolling forward, the carriages recoil, gunners step back, camera shakes slightly, historical epic film."
+  },
+  {
+   "ad": "suvari_hucum",
+   "plan": "genis",
+   "kare_istem": "Wide shot in clear daylight, hundreds of Akkoyunlu horsemen charging down a rocky hillside and across a shallow river, water splashing toward the camera, lances lowered, banners streaming, clods of earth flying, snow-capped mountains behind, blue sky, sharp detail, 15th century.",
+   "istem": "Hundreds of Akkoyunlu horsemen charge across the meadow toward the camera in clear daylight, lances lowered, banners streaming, earth flying from the hooves, fast dynamic motion, low camera, historical epic film."
+  },
+  {
+   "ad": "tufek_yaylim",
+   "plan": "orta",
    "kare_istem": "Medium shot in clear daylight, a line of Ottoman janissaries kneeling and standing in two ranks behind wooden pavise shields, aiming long matchlock arquebuses, burning slow matches, white börk headdresses, officers behind them, grassy ridge, blue sky, sharp detail, 15th century.",
-   "istem": "The janissary line fires a volley of matchlock arquebuses in clear daylight, flashes and bursts of white smoke along the ranks, the men reload calmly, smoke drifts across the frame, slow lateral camera, historical epic film."},
-  {"ad": "carpisma", "plan": "orta",
-   "kare_istem": "Medium shot in clear daylight of a fierce clash between Ottoman sipahi cavalry in mail and red kaftans and Akkoyunlu horsemen, sabers and maces raised, horses rearing, banners, dust only at ground level, highland meadow, blue sky, sharp detail, 15th century.",
-   "istem": "Ottoman sipahi cavalry and Akkoyunlu horsemen clash in clear daylight, sabers swinging, horses rearing, banners falling, handheld camera moving through the melee, crisp detail, historical epic film."},
-  {"ad": "taktik_tepeden", "plan": "genis",
-   "kare_istem": "High aerial top-down view in clear daylight of the Otlukbeli valley, the Ottoman army arranged in a wide crescent on a ridge with cannons in the center and janissary blocks behind them, cavalry wings on both flanks, the Akkoyunlu army in long dense lines advancing from the valley floor, a river, green highland terrain, sharp detail, 15th century.",
-   "istem": "Slow high aerial descending camera over the valley in clear daylight: the Ottoman crescent holds the ridge as powder smoke rises from the center, the Akkoyunlu lines advance and begin to waver, both cavalry wings sweep forward, crisp detail, epic historical film."}
+   "istem": "The janissary line fires a volley of matchlock arquebuses in clear daylight, flashes and bursts of white smoke along the ranks, the men reload calmly, smoke drifts across the frame, slow lateral camera, historical epic film."
+  },
+  {
+   "ad": "carpisma",
+   "plan": "orta",
+   "kare_istem": "Medium shot in clear daylight of a fierce clash between Ottoman sipahi cavalry in mail and red kaftans and Akkoyunlu horsemen, sabers and maces raised, horses rearing, banners, dust only at ground level, among burning wagons and broken palisades at the foot of a rocky hill, blue sky, sharp detail, 15th century.",
+   "istem": "Ottoman sipahi cavalry and Akkoyunlu horsemen clash in clear daylight, sabers swinging, horses rearing, banners falling, handheld camera moving through the melee, crisp detail, historical epic film."
+  },
+  {
+   "ad": "duello_1",
+   "plan": "yakin",
+   "kare_istem": "Intense close medium shot in clear daylight, a one-on-one duel in the middle of the battle: an Ottoman janissary in white börk with a yatagan sword and small round shield facing an Akkoyunlu warrior in mail and pointed helmet with a curved saber, both bloodied and exhausted, smoke and fighting soldiers blurred behind them, broken lances on rocky ground, realistic skin, sweat and dirt, sharp detail, 15th century.",
+   "istem": "The janissary and the Akkoyunlu warrior duel one-on-one, fast realistic sword strikes and parries, the janissary blocks with his shield and pushes back, handheld camera circles them closely, battle chaos blurred behind, visceral realistic motion, historical epic film."
+  },
+  {
+   "ad": "duello_2",
+   "plan": "yakin",
+   "girdi": "ONCEKI_SON_KARE",
+   "istem": "Continuation: the Akkoyunlu warrior lunges, the janissary sidesteps and strikes, the warrior falls to his knees, the janissary stands breathing heavily and looks up at the battle around him, camera slowly pulls back, consistent lighting, historical epic film."
+  },
+  {
+   "ad": "duello_genis",
+   "plan": "genis",
+   "kare_istem": "Very wide shot in clear daylight of the whole battlefield at the foot of rocky hills with pine forests and an old fortress on a ridge, thousands of Ottoman and Akkoyunlu soldiers locked in combat, cannon smoke drifting from the ridge, banners everywhere, a river glinting, deep blue sky, sharp detail, 15th century.",
+   "istem": "Slow wide crane shot rising over the vast battlefield, thousands of soldiers fighting, cannon smoke drifting from the ridge, banners waving, the river glinting, epic scale, crisp detail, historical epic film."
+  },
+  {
+   "ad": "taktik_tepeden",
+   "plan": "genis",
+   "kare_istem": "High aerial top-down view in clear daylight of the Otlukbeli valley, the Ottoman army arranged in a wide crescent on a ridge with cannons in the center and janissary blocks behind them, cavalry wings on both flanks, the Akkoyunlu army in long dense lines advancing from the valley floor, a river with a stone bridge, forests on the slopes, a hilltop fortress, rugged terrain, sharp detail, 15th century.",
+   "istem": "Slow high aerial descending camera over the valley in clear daylight: the Ottoman crescent holds the ridge as powder smoke rises from the center, the Akkoyunlu lines advance and begin to waver, both cavalry wings sweep forward, crisp detail, epic historical film."
+  }
  ]
 }

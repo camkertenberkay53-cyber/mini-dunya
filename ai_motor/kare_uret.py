@@ -16,6 +16,7 @@ USLUP = (" Shot on ARRI Alexa 65 with anamorphic lens, cinematic historical epic
 if os.environ.get("ACIK_HAVA", "1") == "1":
     USLUP = (" Shot on ARRI Alexa 65, cinematic historical epic film still, crystal clear air, deep blue sky with crisp white clouds, "
              "neutral daylight white balance, natural true-to-life colors, high clarity and contrast, razor sharp 8K detail, "
+             "layered cinematic composition with rich foreground, midground and background detail, never an empty plain, "
              "realistic period-accurate costumes and armor, photorealistic, no text, no logo, no modern objects.")
 else:
     USLUP = (" Shot on ARRI Alexa 65 with anamorphic lens, cinematic historical epic film still, natural volumetric light, "
