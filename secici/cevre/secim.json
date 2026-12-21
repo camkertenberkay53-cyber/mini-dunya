@@ -1,0 +1,2682 @@
+{
+ "secim": {
+  "agac_genis": [
+   "caf081828df84d7cbb07b4107991facc",
+   "c25e5fc2bfa54d24a165a8a207c0a6d7",
+   "3dc59560f2d24345bdbe65c44636453b",
+   "c6c7cebef37544ee8a80780034a03737"
+  ],
+  "agac_kavak": [
+   "ec7c1d301bbc43dca5fe5f0650148d13",
+   "c25e5fc2bfa54d24a165a8a207c0a6d7",
+   "caf081828df84d7cbb07b4107991facc"
+  ],
+  "cali": [
+   "923b8ad9409444cd92e9ab0ce8bdb86a",
+   "a83fd7049a784ca6bc0095e7323451d0",
+   "8db54bf299954daa9ee29b233e923672",
+   "caf081828df84d7cbb07b4107991facc"
+  ],
+  "kaya": [
+   "91909721747b46679ee641bb1ffe2ee1",
+   "2a8274b2560c4c679891ff6db496877e",
+   "3fa3abb88d16439ea992741b1c8c102a",
+   "0baa532707d14c06a04a9d8e04e0451c"
+  ],
+  "ot": [
+   "62618c3260b142cfb7ef499d75a8d21a",
+   "eb4f6dc9d4e3455ea3435385faf58b60",
+   "3352f9d646ec4f25b8aeb28e4232814a"
+  ],
+  "ev": [
+   "d90d79fb6e984c928652885357a84837",
+   "fb402b6df697443caa8bcac17b4c8daf",
+   "3053db2e4f454ed5954628b210edaae5",
+   "4ec56df1c24d422ea85d1cfbf21bbe8c"
+  ],
+  "cit": [
+   "bd8afe2fa6c24d238a761bc4751ebb03",
+   "1bb195ca9fd4468da3ea4fbedcc4b77f"
+  ],
+  "saman": [
+   "3352f9d646ec4f25b8aeb28e4232814a",
+   "7efdf3304fa64258a90be4f47b9aedb6"
+  ],
+  "harabe": [
+   "62ab177739c948d7978c0d03342dcae3",
+   "506e4d2755cb4c64bb9d863636c41486",
+   "e163023539ef42dd95b595e7adde9288"
+  ],
+  "kale": [
+   "a174a1449da345b8ab51308032587e71",
+   "8d53815a594843ddbe965f1db77fc3cb",
+   "5dbe4dc71d8841339e5e602cdcc3f1fc"
+  ],
+  "kutuk": [
+   "a8196d4889464ab7b5dfdbae60cfd708",
+   "54d0c962a0e24dadb2c01477fd4741f9"
+  ],
+  "ates_odun": [
+   "efd0ac8c5cca46bfaae91b3851b9c75f",
+   "3f4205a30a7d4adda50c775fb8cce06c"
+  ]
+ },
+ "rapor": {
+  "agac_genis": [
+   {
+    "uid": "caf081828df84d7cbb07b4107991facc",
+    "ad": "Oak Tree",
+    "puan": 0.983,
+    "benzerlik": 0.36,
+    "ayrim": 0.059,
+    "yuz": 106832,
+    "kunye": "\"Oak Tree\" by BazukaliKartal (https://sketchfab.com/3d-models/caf081828df84d7cbb07b4107991facc) — CC-BY 4.0"
+   },
+   {
+    "uid": "c25e5fc2bfa54d24a165a8a207c0a6d7",
+    "ad": "Tree",
+    "puan": 0.946,
+    "benzerlik": 0.324,
+    "ayrim": 0.034,
+    "yuz": 149384,
+    "kunye": "\"Tree\" by Epic_Tree_Store (https://sketchfab.com/3d-models/c25e5fc2bfa54d24a165a8a207c0a6d7) — CC-BY 4.0"
+   },
+   {
+    "uid": "3dc59560f2d24345bdbe65c44636453b",
+    "ad": "Oak tree",
+    "puan": 0.93,
+    "benzerlik": 0.328,
+    "ayrim": 0.051,
+    "yuz": 7112,
+    "kunye": "\"Oak tree\" by massive-graphisme (https://sketchfab.com/3d-models/3dc59560f2d24345bdbe65c44636453b) — CC-BY 4.0"
+   },
+   {
+    "uid": "c6c7cebef37544ee8a80780034a03737",
+    "ad": "Fast Urban Tree",
+    "puan": 0.929,
+    "benzerlik": 0.339,
+    "ayrim": 0.026,
+    "yuz": 96264,
+    "kunye": "\"Fast Urban Tree\" by gelmi.com.br (https://sketchfab.com/3d-models/c6c7cebef37544ee8a80780034a03737) — CC-BY 4.0"
+   },
+   {
+    "uid": "5396ddc23e2a42cd88d7640557def9a2",
+    "ad": "Tree",
+    "puan": 0.908,
+    "benzerlik": 0.335,
+    "ayrim": 0.066,
+    "yuz": 208098,
+    "kunye": "\"Tree\" by Milisandra (https://sketchfab.com/3d-models/5396ddc23e2a42cd88d7640557def9a2) — CC-BY 4.0"
+   },
+   {
+    "uid": "25f7a45343724eab93520a966f8c7843",
+    "ad": "Hill Top Tree",
+    "puan": 0.9,
+    "benzerlik": 0.317,
+    "ayrim": 0.037,
+    "yuz": 1900,
+    "kunye": "\"Hill Top Tree\" by Kadota (https://sketchfab.com/3d-models/25f7a45343724eab93520a966f8c7843) — CC-BY 4.0"
+   },
+   {
+    "uid": "6328df8a0f214143a880a72b86db2ab4",
+    "ad": "Old olive tree",
+    "puan": 0.893,
+    "benzerlik": 0.334,
+    "ayrim": 0.041,
+    "yuz": 67438,
+    "kunye": "\"Old olive tree\" by massive-graphisme (https://sketchfab.com/3d-models/6328df8a0f214143a880a72b86db2ab4) — CC-BY 4.0"
+   },
+   {
+    "uid": "501a811863034ad883922a48c240a1fb",
+    "ad": "Olive Tree 1",
+    "puan": 0.885,
+    "benzerlik": 0.317,
+    "ayrim": 0.033,
+    "yuz": 396884,
+    "kunye": "\"Olive Tree 1\" by b_nealie (https://sketchfab.com/3d-models/501a811863034ad883922a48c240a1fb) — CC-BY 4.0"
+   },
+   {
+    "uid": "6520379713a8466db9ad55f984659e3f",
+    "ad": "PohutukawaTree 9",
+    "puan": 0.879,
+    "benzerlik": 0.309,
+    "ayrim": 0.038,
+    "yuz": 397870,
+    "kunye": "\"PohutukawaTree 9\" by b_nealie (https://sketchfab.com/3d-models/6520379713a8466db9ad55f984659e3f) — CC-BY 4.0"
+   },
+   {
+    "uid": "6d1aeea748f147789004bc03e1930d32",
+    "ad": "Stylized Tree",
+    "puan": 0.879,
+    "benzerlik": 0.331,
+    "ayrim": 0.01,
+    "yuz": 182154,
+    "kunye": "\"Stylized Tree\" by yonimantz (https://sketchfab.com/3d-models/6d1aeea748f147789004bc03e1930d32) — CC-BY 4.0"
+   },
+   {
+    "uid": "aa546771c5a0449b8e499d74313144c5",
+    "ad": "Olive tree 3",
+    "puan": 0.869,
+    "benzerlik": 0.306,
+    "ayrim": 0.026,
+    "yuz": 397058,
+    "kunye": "\"Olive tree 3\" by b_nealie (https://sketchfab.com/3d-models/aa546771c5a0449b8e499d74313144c5) — CC-BY 4.0"
+   },
+   {
+    "uid": "80f02a8e0e4f4a32ba18fe48252df7ed",
+    "ad": "Olive Tree 5",
+    "puan": 0.86,
+    "benzerlik": 0.32,
+    "ayrim": 0.035,
+    "yuz": 396623,
+    "kunye": "\"Olive Tree 5\" by b_nealie (https://sketchfab.com/3d-models/80f02a8e0e4f4a32ba18fe48252df7ed) — CC-BY 4.0"
+   },
+   {
+    "uid": "97750e1a8d264eb8aa2caa28128ba1d1",
+    "ad": "Maria Tach Field",
+    "puan": 0.86,
+    "benzerlik": 0.294,
+    "ayrim": 0.034,
+    "yuz": 468592,
+    "kunye": "\"Maria Tach Field\" by Francesco Coldesina (https://sketchfab.com/3d-models/97750e1a8d264eb8aa2caa28128ba1d1) — CC-BY 4.0"
+   },
+   {
+    "uid": "a4c05606689d47b9b9ca56d563b27998",
+    "ad": "Oak Tree Variations With Low Poly Variants",
+    "puan": 0.857,
+    "benzerlik": 0.331,
+    "ayrim": 0.039,
+    "yuz": 99413,
+    "kunye": "\"Oak Tree Variations With Low Poly Variants\" by RBG_illustrations (https://sketchfab.com/3d-models/a4c05606689d47b9b9ca56d563b27998) — CC-BY 4.0"
+   },
+   {
+    "uid": "27fdeca33d5a487c856db417a7b0f6ee",
+    "ad": "Olive Tree 4",
+    "puan": 0.852,
+    "benzerlik": 0.304,
+    "ayrim": 0.021,
+    "yuz": 396528,
+    "kunye": "\"Olive Tree 4\" by b_nealie (https://sketchfab.com/3d-models/27fdeca33d5a487c856db417a7b0f6ee) — CC-BY 4.0"
+   },
+   {
+    "uid": "ef48485b7c534acc905c0d9964c5fe7c",
+    "ad": "Platano Tree",
+    "puan": 0.847,
+    "benzerlik": 0.323,
+    "ayrim": 0.008,
+    "yuz": 143586,
+    "kunye": "\"Platano Tree\" by gelmi.com.br (https://sketchfab.com/3d-models/ef48485b7c534acc905c0d9964c5fe7c) — CC-BY 4.0"
+   },
+   {
+    "uid": "de9e79fc07b748d1a6ac055b49ee5c67",
+    "ad": "Shapespark low poly exterior plants kit",
+    "puan": 0.844,
+    "benzerlik": 0.302,
+    "ayrim": 0.036,
+    "yuz": 7665,
+    "kunye": "\"Shapespark low poly exterior plants kit\" by Shapespark (https://sketchfab.com/3d-models/de9e79fc07b748d1a6ac055b49ee5c67) — CC-BY 4.0"
+   },
+   {
+    "uid": "12975b0b2e434c17a85198355c2e3438",
+    "ad": "Pohutukawa tree 5",
+    "puan": 0.844,
+    "benzerlik": 0.305,
+    "ayrim": 0.028,
+    "yuz": 397071,
+    "kunye": "\"Pohutukawa tree 5\" by b_nealie (https://sketchfab.com/3d-models/12975b0b2e434c17a85198355c2e3438) — CC-BY 4.0"
+   },
+   {
+    "uid": "cde7b00c8b0e41b39b71842a2ed4a78b",
+    "ad": "Olive tree 2",
+    "puan": 0.843,
+    "benzerlik": 0.296,
+    "ayrim": 0.029,
+    "yuz": 395339,
+    "kunye": "\"Olive tree 2\" by b_nealie (https://sketchfab.com/3d-models/cde7b00c8b0e41b39b71842a2ed4a78b) — CC-BY 4.0"
+   },
+   {
+    "uid": "d841c3bcc5324daebee50f45619e05fc",
+    "ad": "oak trees",
+    "puan": 0.834,
+    "benzerlik": 0.293,
+    "ayrim": 0.03,
+    "yuz": 14475,
+    "kunye": "\"oak trees\" by DJMaesen (https://sketchfab.com/3d-models/d841c3bcc5324daebee50f45619e05fc) — CC-BY 4.0"
+   },
+   {
+    "uid": "720d2958484345d7b535554e14122b5c",
+    "ad": "Underground Bunker",
+    "puan": 0.834,
+    "benzerlik": 0.281,
+    "ayrim": 0.012,
+    "yuz": 476983,
+    "kunye": "\"Underground Bunker\" by Bohdan Lvov (https://sketchfab.com/3d-models/720d2958484345d7b535554e14122b5c) — CC-BY 4.0"
+   },
+   {
+    "uid": "6f7f392accb54094ac1de1f2eec427c2",
+    "ad": "Old, mossy tree",
+    "puan": 0.832,
+    "benzerlik": 0.296,
+    "ayrim": 0.033,
+    "yuz": 141487,
+    "kunye": "\"Old, mossy tree\" by SusanKing (https://sketchfab.com/3d-models/6f7f392accb54094ac1de1f2eec427c2) — CC-BY 4.0"
+   },
+   {
+    "uid": "2c596282c551468ea6c6a129405e6b68",
+    "ad": "Cypress Tree - Low Poly",
+    "puan": 0.831,
+    "benzerlik": 0.31,
+    "ayrim": 0.047,
+    "yuz": 1594,
+    "kunye": "\"Cypress Tree - Low Poly\" by Alan Zimmerman (https://sketchfab.com/3d-models/2c596282c551468ea6c6a129405e6b68) — CC-BY 4.0"
+   },
+   {
+    "uid": "ec7c1d301bbc43dca5fe5f0650148d13",
+    "ad": "POPLAR TREE - HIGHT TEXTURE LOW-POLY MODEL",
+    "puan": 0.825,
+    "benzerlik": 0.309,
+    "ayrim": 0.027,
+    "yuz": 5762,
+    "kunye": "\"POPLAR TREE - HIGHT TEXTURE LOW-POLY MODEL\" by BlackMonolith (https://sketchfab.com/3d-models/ec7c1d301bbc43dca5fe5f0650148d13) — CC-BY 4.0"
+   }
+  ],
+  "agac_kavak": [
+   {
+    "uid": "ec7c1d301bbc43dca5fe5f0650148d13",
+    "ad": "POPLAR TREE - HIGHT TEXTURE LOW-POLY MODEL",
+    "puan": 1.008,
+    "benzerlik": 0.369,
+    "ayrim": 0.098,
+    "yuz": 5762,
+    "kunye": "\"POPLAR TREE - HIGHT TEXTURE LOW-POLY MODEL\" by BlackMonolith (https://sketchfab.com/3d-models/ec7c1d301bbc43dca5fe5f0650148d13) — CC-BY 4.0"
+   },
+   {
+    "uid": "c25e5fc2bfa54d24a165a8a207c0a6d7",
+    "ad": "Tree",
+    "puan": 0.975,
+    "benzerlik": 0.333,
+    "ayrim": 0.046,
+    "yuz": 149384,
+    "kunye": "\"Tree\" by Epic_Tree_Store (https://sketchfab.com/3d-models/c25e5fc2bfa54d24a165a8a207c0a6d7) — CC-BY 4.0"
+   },
+   {
+    "uid": "caf081828df84d7cbb07b4107991facc",
+    "ad": "Oak Tree",
+    "puan": 0.968,
+    "benzerlik": 0.355,
+    "ayrim": 0.054,
+    "yuz": 106832,
+    "kunye": "\"Oak Tree\" by BazukaliKartal (https://sketchfab.com/3d-models/caf081828df84d7cbb07b4107991facc) — CC-BY 4.0"
+   },
+   {
+    "uid": "25f7a45343724eab93520a966f8c7843",
+    "ad": "Hill Top Tree",
+    "puan": 0.95,
+    "benzerlik": 0.331,
+    "ayrim": 0.06,
+    "yuz": 1900,
+    "kunye": "\"Hill Top Tree\" by Kadota (https://sketchfab.com/3d-models/25f7a45343724eab93520a966f8c7843) — CC-BY 4.0"
+   },
+   {
+    "uid": "5396ddc23e2a42cd88d7640557def9a2",
+    "ad": "Tree",
+    "puan": 0.947,
+    "benzerlik": 0.349,
+    "ayrim": 0.08,
+    "yuz": 208098,
+    "kunye": "\"Tree\" by Milisandra (https://sketchfab.com/3d-models/5396ddc23e2a42cd88d7640557def9a2) — CC-BY 4.0"
+   },
+   {
+    "uid": "aa546771c5a0449b8e499d74313144c5",
+    "ad": "Olive tree 3",
+    "puan": 0.936,
+    "benzerlik": 0.331,
+    "ayrim": 0.048,
+    "yuz": 397058,
+    "kunye": "\"Olive tree 3\" by b_nealie (https://sketchfab.com/3d-models/aa546771c5a0449b8e499d74313144c5) — CC-BY 4.0"
+   },
+   {
+    "uid": "501a811863034ad883922a48c240a1fb",
+    "ad": "Olive Tree 1",
+    "puan": 0.925,
+    "benzerlik": 0.332,
+    "ayrim": 0.045,
+    "yuz": 396884,
+    "kunye": "\"Olive Tree 1\" by b_nealie (https://sketchfab.com/3d-models/501a811863034ad883922a48c240a1fb) — CC-BY 4.0"
+   },
+   {
+    "uid": "feb56a05db3546d390d0957e03cf48a3",
+    "ad": "Bald Cypress",
+    "puan": 0.906,
+    "benzerlik": 0.356,
+    "ayrim": 0.043,
+    "yuz": 3871,
+    "kunye": "\"Bald Cypress\" by BaptisteBerard (https://sketchfab.com/3d-models/feb56a05db3546d390d0957e03cf48a3) — CC-BY 4.0"
+   },
+   {
+    "uid": "d841c3bcc5324daebee50f45619e05fc",
+    "ad": "oak trees",
+    "puan": 0.903,
+    "benzerlik": 0.309,
+    "ayrim": 0.066,
+    "yuz": 14475,
+    "kunye": "\"oak trees\" by DJMaesen (https://sketchfab.com/3d-models/d841c3bcc5324daebee50f45619e05fc) — CC-BY 4.0"
+   },
+   {
+    "uid": "cde7b00c8b0e41b39b71842a2ed4a78b",
+    "ad": "Olive tree 2",
+    "puan": 0.899,
+    "benzerlik": 0.323,
+    "ayrim": 0.039,
+    "yuz": 395339,
+    "kunye": "\"Olive tree 2\" by b_nealie (https://sketchfab.com/3d-models/cde7b00c8b0e41b39b71842a2ed4a78b) — CC-BY 4.0"
+   },
+   {
+    "uid": "3dc59560f2d24345bdbe65c44636453b",
+    "ad": "Oak tree",
+    "puan": 0.898,
+    "benzerlik": 0.316,
+    "ayrim": 0.042,
+    "yuz": 7112,
+    "kunye": "\"Oak tree\" by massive-graphisme (https://sketchfab.com/3d-models/3dc59560f2d24345bdbe65c44636453b) — CC-BY 4.0"
+   },
+   {
+    "uid": "27fdeca33d5a487c856db417a7b0f6ee",
+    "ad": "Olive Tree 4",
+    "puan": 0.889,
+    "benzerlik": 0.317,
+    "ayrim": 0.034,
+    "yuz": 396528,
+    "kunye": "\"Olive Tree 4\" by b_nealie (https://sketchfab.com/3d-models/27fdeca33d5a487c856db417a7b0f6ee) — CC-BY 4.0"
+   },
+   {
+    "uid": "c6c7cebef37544ee8a80780034a03737",
+    "ad": "Fast Urban Tree",
+    "puan": 0.885,
+    "benzerlik": 0.317,
+    "ayrim": 0.019,
+    "yuz": 96264,
+    "kunye": "\"Fast Urban Tree\" by gelmi.com.br (https://sketchfab.com/3d-models/c6c7cebef37544ee8a80780034a03737) — CC-BY 4.0"
+   },
+   {
+    "uid": "0f739e8af25f4421a0d7f5ce6868f4d5",
+    "ad": "Pine Trees : Lowpoly & Highpoly Versions",
+    "puan": 0.881,
+    "benzerlik": 0.316,
+    "ayrim": 0.065,
+    "yuz": 82602,
+    "kunye": "\"Pine Trees : Lowpoly & Highpoly Versions\" by Chenuka Wijesundara (https://sketchfab.com/3d-models/0f739e8af25f4421a0d7f5ce6868f4d5) — CC-BY 4.0"
+   },
+   {
+    "uid": "df42724e17eb4cfdb8b380ecc413b158",
+    "ad": "Pine Tree",
+    "puan": 0.88,
+    "benzerlik": 0.335,
+    "ayrim": 0.034,
+    "yuz": 312932,
+    "kunye": "\"Pine Tree\" by BazukaliKartal (https://sketchfab.com/3d-models/df42724e17eb4cfdb8b380ecc413b158) — CC-BY 4.0"
+   },
+   {
+    "uid": "80f02a8e0e4f4a32ba18fe48252df7ed",
+    "ad": "Olive Tree 5",
+    "puan": 0.879,
+    "benzerlik": 0.333,
+    "ayrim": 0.034,
+    "yuz": 396623,
+    "kunye": "\"Olive Tree 5\" by b_nealie (https://sketchfab.com/3d-models/80f02a8e0e4f4a32ba18fe48252df7ed) — CC-BY 4.0"
+   },
+   {
+    "uid": "ef48485b7c534acc905c0d9964c5fe7c",
+    "ad": "Platano Tree",
+    "puan": 0.878,
+    "benzerlik": 0.323,
+    "ayrim": 0.033,
+    "yuz": 143586,
+    "kunye": "\"Platano Tree\" by gelmi.com.br (https://sketchfab.com/3d-models/ef48485b7c534acc905c0d9964c5fe7c) — CC-BY 4.0"
+   },
+   {
+    "uid": "249d8cb553a8469e9d645713f8e96ed1",
+    "ad": "Cypress tree",
+    "puan": 0.874,
+    "benzerlik": 0.34,
+    "ayrim": 0.057,
+    "yuz": 29205,
+    "kunye": "\"Cypress tree\" by ElectroNick (https://sketchfab.com/3d-models/249d8cb553a8469e9d645713f8e96ed1) — CC-BY 4.0"
+   },
+   {
+    "uid": "6520379713a8466db9ad55f984659e3f",
+    "ad": "PohutukawaTree 9",
+    "puan": 0.867,
+    "benzerlik": 0.311,
+    "ayrim": 0.026,
+    "yuz": 397870,
+    "kunye": "\"PohutukawaTree 9\" by b_nealie (https://sketchfab.com/3d-models/6520379713a8466db9ad55f984659e3f) — CC-BY 4.0"
+   },
+   {
+    "uid": "de9e79fc07b748d1a6ac055b49ee5c67",
+    "ad": "Shapespark low poly exterior plants kit",
+    "puan": 0.86,
+    "benzerlik": 0.303,
+    "ayrim": 0.049,
+    "yuz": 7665,
+    "kunye": "\"Shapespark low poly exterior plants kit\" by Shapespark (https://sketchfab.com/3d-models/de9e79fc07b748d1a6ac055b49ee5c67) — CC-BY 4.0"
+   },
+   {
+    "uid": "a6cb17b168e14f12beca371a2ab801d0",
+    "ad": "Birch tree",
+    "puan": 0.858,
+    "benzerlik": 0.351,
+    "ayrim": 0.054,
+    "yuz": 4549,
+    "kunye": "\"Birch tree\" by IAM_YX (https://sketchfab.com/3d-models/a6cb17b168e14f12beca371a2ab801d0) — CC-BY 4.0"
+   },
+   {
+    "uid": "2edf52774f4d4cde8d8c3a19b8dda205",
+    "ad": "Plants Asset Set",
+    "puan": 0.857,
+    "benzerlik": 0.298,
+    "ayrim": 0.034,
+    "yuz": 94850,
+    "kunye": "\"Plants Asset Set\" by Em Marshall (https://sketchfab.com/3d-models/2edf52774f4d4cde8d8c3a19b8dda205) — CC-BY 4.0"
+   },
+   {
+    "uid": "c5c4582b5b6e4b73b82c94463403d43c",
+    "ad": "Pohutukawa tree 6",
+    "puan": 0.856,
+    "benzerlik": 0.311,
+    "ayrim": 0.011,
+    "yuz": 398006,
+    "kunye": "\"Pohutukawa tree 6\" by b_nealie (https://sketchfab.com/3d-models/c5c4582b5b6e4b73b82c94463403d43c) — CC-BY 4.0"
+   },
+   {
+    "uid": "a8196d4889464ab7b5dfdbae60cfd708",
+    "ad": "Wood chopping trunk base",
+    "puan": 0.854,
+    "benzerlik": 0.282,
+    "ayrim": 0.038,
+    "yuz": 50000,
+    "kunye": "\"Wood chopping trunk base\" by matousekfoto (https://sketchfab.com/3d-models/a8196d4889464ab7b5dfdbae60cfd708) — CC-BY 4.0"
+   }
+  ],
+  "cali": [
+   {
+    "uid": "923b8ad9409444cd92e9ab0ce8bdb86a",
+    "ad": "Arbusto Decorativo",
+    "puan": 1.002,
+    "benzerlik": 0.345,
+    "ayrim": 0.099,
+    "yuz": 962,
+    "kunye": "\"Arbusto Decorativo\" by Alex Moya (https://sketchfab.com/3d-models/923b8ad9409444cd92e9ab0ce8bdb86a) — CC-BY 4.0"
+   },
+   {
+    "uid": "a83fd7049a784ca6bc0095e7323451d0",
+    "ad": "Small Stylised Bush",
+    "puan": 0.942,
+    "benzerlik": 0.338,
+    "ayrim": 0.061,
+    "yuz": 976,
+    "kunye": "\"Small Stylised Bush\" by Parelaxel (https://sketchfab.com/3d-models/a83fd7049a784ca6bc0095e7323451d0) — CC-BY 4.0"
+   },
+   {
+    "uid": "8db54bf299954daa9ee29b233e923672",
+    "ad": "Photorealistic Bush",
+    "puan": 0.942,
+    "benzerlik": 0.337,
+    "ayrim": 0.074,
+    "yuz": 135433,
+    "kunye": "\"Photorealistic Bush\" by Adrian Sheremet (https://sketchfab.com/3d-models/8db54bf299954daa9ee29b233e923672) — CC-BY 4.0"
+   },
+   {
+    "uid": "caf081828df84d7cbb07b4107991facc",
+    "ad": "Oak Tree",
+    "puan": 0.922,
+    "benzerlik": 0.325,
+    "ayrim": 0.055,
+    "yuz": 106832,
+    "kunye": "\"Oak Tree\" by BazukaliKartal (https://sketchfab.com/3d-models/caf081828df84d7cbb07b4107991facc) — CC-BY 4.0"
+   },
+   {
+    "uid": "62618c3260b142cfb7ef499d75a8d21a",
+    "ad": "Real Bush",
+    "puan": 0.916,
+    "benzerlik": 0.303,
+    "ayrim": 0.052,
+    "yuz": 472,
+    "kunye": "\"Real Bush\" by Marbles studio (https://sketchfab.com/3d-models/62618c3260b142cfb7ef499d75a8d21a) — CC-BY 4.0"
+   },
+   {
+    "uid": "3352f9d646ec4f25b8aeb28e4232814a",
+    "ad": "Grass Pack LP",
+    "puan": 0.897,
+    "benzerlik": 0.289,
+    "ayrim": 0.046,
+    "yuz": 324,
+    "kunye": "\"Grass Pack LP\" by Nicothin (https://sketchfab.com/3d-models/3352f9d646ec4f25b8aeb28e4232814a) — CC-BY 4.0"
+   },
+   {
+    "uid": "25f7a45343724eab93520a966f8c7843",
+    "ad": "Hill Top Tree",
+    "puan": 0.894,
+    "benzerlik": 0.293,
+    "ayrim": 0.063,
+    "yuz": 1900,
+    "kunye": "\"Hill Top Tree\" by Kadota (https://sketchfab.com/3d-models/25f7a45343724eab93520a966f8c7843) — CC-BY 4.0"
+   },
+   {
+    "uid": "a4c05606689d47b9b9ca56d563b27998",
+    "ad": "Oak Tree Variations With Low Poly Variants",
+    "puan": 0.893,
+    "benzerlik": 0.331,
+    "ayrim": 0.068,
+    "yuz": 99413,
+    "kunye": "\"Oak Tree Variations With Low Poly Variants\" by RBG_illustrations (https://sketchfab.com/3d-models/a4c05606689d47b9b9ca56d563b27998) — CC-BY 4.0"
+   },
+   {
+    "uid": "de9e79fc07b748d1a6ac055b49ee5c67",
+    "ad": "Shapespark low poly exterior plants kit",
+    "puan": 0.891,
+    "benzerlik": 0.303,
+    "ayrim": 0.075,
+    "yuz": 7665,
+    "kunye": "\"Shapespark low poly exterior plants kit\" by Shapespark (https://sketchfab.com/3d-models/de9e79fc07b748d1a6ac055b49ee5c67) — CC-BY 4.0"
+   },
+   {
+    "uid": "d841c3bcc5324daebee50f45619e05fc",
+    "ad": "oak trees",
+    "puan": 0.886,
+    "benzerlik": 0.299,
+    "ayrim": 0.066,
+    "yuz": 14475,
+    "kunye": "\"oak trees\" by DJMaesen (https://sketchfab.com/3d-models/d841c3bcc5324daebee50f45619e05fc) — CC-BY 4.0"
+   },
+   {
+    "uid": "07d38555cae844f7abdeace9d19c4777",
+    "ad": "Realtime Grass",
+    "puan": 0.883,
+    "benzerlik": 0.272,
+    "ayrim": 0.051,
+    "yuz": 14120,
+    "kunye": "\"Realtime Grass\" by mfhscoobydoo (https://sketchfab.com/3d-models/07d38555cae844f7abdeace9d19c4777) — CC-BY 4.0"
+   },
+   {
+    "uid": "a90b8cca57b44f5492e796cf94d64e80",
+    "ad": "Birch Trees FREE Low Poly",
+    "puan": 0.881,
+    "benzerlik": 0.3,
+    "ayrim": 0.073,
+    "yuz": 13710,
+    "kunye": "\"Birch Trees FREE Low Poly\" by LordSamueliSolo (https://sketchfab.com/3d-models/a90b8cca57b44f5492e796cf94d64e80) — CC-BY 4.0"
+   },
+   {
+    "uid": "c6c7cebef37544ee8a80780034a03737",
+    "ad": "Fast Urban Tree",
+    "puan": 0.867,
+    "benzerlik": 0.302,
+    "ayrim": 0.024,
+    "yuz": 96264,
+    "kunye": "\"Fast Urban Tree\" by gelmi.com.br (https://sketchfab.com/3d-models/c6c7cebef37544ee8a80780034a03737) — CC-BY 4.0"
+   },
+   {
+    "uid": "2edf52774f4d4cde8d8c3a19b8dda205",
+    "ad": "Plants Asset Set",
+    "puan": 0.863,
+    "benzerlik": 0.3,
+    "ayrim": 0.035,
+    "yuz": 94850,
+    "kunye": "\"Plants Asset Set\" by Em Marshall (https://sketchfab.com/3d-models/2edf52774f4d4cde8d8c3a19b8dda205) — CC-BY 4.0"
+   },
+   {
+    "uid": "c25e5fc2bfa54d24a165a8a207c0a6d7",
+    "ad": "Tree",
+    "puan": 0.862,
+    "benzerlik": 0.28,
+    "ayrim": 0.024,
+    "yuz": 149384,
+    "kunye": "\"Tree\" by Epic_Tree_Store (https://sketchfab.com/3d-models/c25e5fc2bfa54d24a165a8a207c0a6d7) — CC-BY 4.0"
+   },
+   {
+    "uid": "3dc59560f2d24345bdbe65c44636453b",
+    "ad": "Oak tree",
+    "puan": 0.859,
+    "benzerlik": 0.287,
+    "ayrim": 0.047,
+    "yuz": 7112,
+    "kunye": "\"Oak tree\" by massive-graphisme (https://sketchfab.com/3d-models/3dc59560f2d24345bdbe65c44636453b) — CC-BY 4.0"
+   },
+   {
+    "uid": "04e29bcb52194fc9abb7e5bc0bdcb619",
+    "ad": "Low Poly Shrub - Medium Texture",
+    "puan": 0.857,
+    "benzerlik": 0.352,
+    "ayrim": 0.068,
+    "yuz": 334,
+    "kunye": "\"Low Poly Shrub - Medium Texture\" by Natural_Disbuster (https://sketchfab.com/3d-models/04e29bcb52194fc9abb7e5bc0bdcb619) — CC-BY 4.0"
+   },
+   {
+    "uid": "5e806681504a4642a16a59c057d34e8d",
+    "ad": "Some Foliage",
+    "puan": 0.847,
+    "benzerlik": 0.28,
+    "ayrim": 0.019,
+    "yuz": 6629,
+    "kunye": "\"Some Foliage\" by soidev (https://sketchfab.com/3d-models/5e806681504a4642a16a59c057d34e8d) — CC-BY 4.0"
+   },
+   {
+    "uid": "eb4f6dc9d4e3455ea3435385faf58b60",
+    "ad": "Simple grass chunks",
+    "puan": 0.846,
+    "benzerlik": 0.237,
+    "ayrim": 0.048,
+    "yuz": 77966,
+    "kunye": "\"Simple grass chunks\" by 3dhdscan (https://sketchfab.com/3d-models/eb4f6dc9d4e3455ea3435385faf58b60) — CC-BY 4.0"
+   },
+   {
+    "uid": "506e4d2755cb4c64bb9d863636c41486",
+    "ad": "Dunga Stone",
+    "puan": 0.844,
+    "benzerlik": 0.295,
+    "ayrim": 0.027,
+    "yuz": 57878,
+    "kunye": "\"Dunga Stone\" by Francesco Coldesina (https://sketchfab.com/3d-models/506e4d2755cb4c64bb9d863636c41486) — CC-BY 4.0"
+   },
+   {
+    "uid": "30c32a446b264ba3b2a0ff3629299ebf",
+    "ad": "Low poly shrubbery",
+    "puan": 0.841,
+    "benzerlik": 0.274,
+    "ayrim": 0.079,
+    "yuz": 8060,
+    "kunye": "\"Low poly shrubbery\" by Minzkraut (https://sketchfab.com/3d-models/30c32a446b264ba3b2a0ff3629299ebf) — CC-BY 4.0"
+   },
+   {
+    "uid": "6e16ec47d7c246a69efffb9e857165ed",
+    "ad": "Low Poly Shrub - Small Texture",
+    "puan": 0.84,
+    "benzerlik": 0.346,
+    "ayrim": 0.075,
+    "yuz": 334,
+    "kunye": "\"Low Poly Shrub - Small Texture\" by Natural_Disbuster (https://sketchfab.com/3d-models/6e16ec47d7c246a69efffb9e857165ed) — CC-BY 4.0"
+   },
+   {
+    "uid": "ec7c1d301bbc43dca5fe5f0650148d13",
+    "ad": "POPLAR TREE - HIGHT TEXTURE LOW-POLY MODEL",
+    "puan": 0.838,
+    "benzerlik": 0.304,
+    "ayrim": 0.044,
+    "yuz": 5762,
+    "kunye": "\"POPLAR TREE - HIGHT TEXTURE LOW-POLY MODEL\" by BlackMonolith (https://sketchfab.com/3d-models/ec7c1d301bbc43dca5fe5f0650148d13) — CC-BY 4.0"
+   },
+   {
+    "uid": "f2313748d4a54c11af3eba587dd3a703",
+    "ad": "Pita bush",
+    "puan": 0.837,
+    "benzerlik": 0.336,
+    "ayrim": 0.056,
+    "yuz": 1410,
+    "kunye": "\"Pita bush\" by SCADL & Co (https://sketchfab.com/3d-models/f2313748d4a54c11af3eba587dd3a703) — CC-BY 4.0"
+   }
+  ],
+  "kaya": [
+   {
+    "uid": "91909721747b46679ee641bb1ffe2ee1",
+    "ad": "Sharp Rock 1.0",
+    "puan": 1.056,
+    "benzerlik": 0.366,
+    "ayrim": 0.107,
+    "yuz": 296905,
+    "kunye": "\"Sharp Rock 1.0\" by eoghanhennessy (https://sketchfab.com/3d-models/91909721747b46679ee641bb1ffe2ee1) — CC-BY 4.0"
+   },
+   {
+    "uid": "2a8274b2560c4c679891ff6db496877e",
+    "ad": "Mossy wet stone 1",
+    "puan": 1.029,
+    "benzerlik": 0.373,
+    "ayrim": 0.113,
+    "yuz": 56356,
+    "kunye": "\"Mossy wet stone 1\" by 3dhdscan (https://sketchfab.com/3d-models/2a8274b2560c4c679891ff6db496877e) — CC-BY 4.0"
+   },
+   {
+    "uid": "3fa3abb88d16439ea992741b1c8c102a",
+    "ad": "Pine wood stone 3",
+    "puan": 1.002,
+    "benzerlik": 0.377,
+    "ayrim": 0.087,
+    "yuz": 20773,
+    "kunye": "\"Pine wood stone 3\" by 3dhdscan (https://sketchfab.com/3d-models/3fa3abb88d16439ea992741b1c8c102a) — CC-BY 4.0"
+   },
+   {
+    "uid": "0baa532707d14c06a04a9d8e04e0451c",
+    "ad": "Bulgarian Rila Lakes Boulder",
+    "puan": 0.978,
+    "benzerlik": 0.334,
+    "ayrim": 0.094,
+    "yuz": 229860,
+    "kunye": "\"Bulgarian Rila Lakes Boulder\" by Jeffrey Tuhtan (https://sketchfab.com/3d-models/0baa532707d14c06a04a9d8e04e0451c) — CC-BY 4.0"
+   },
+   {
+    "uid": "7efdf3304fa64258a90be4f47b9aedb6",
+    "ad": "Dead tree log stump",
+    "puan": 0.972,
+    "benzerlik": 0.337,
+    "ayrim": 0.1,
+    "yuz": 13374,
+    "kunye": "\"Dead tree log stump\" by Free 3D Models (https://sketchfab.com/3d-models/7efdf3304fa64258a90be4f47b9aedb6) — CC-BY 4.0"
+   },
+   {
+    "uid": "519c813e95af46a59e010539cd02ac5f",
+    "ad": "Granite rock yellowish brown",
+    "puan": 0.972,
+    "benzerlik": 0.354,
+    "ayrim": 0.094,
+    "yuz": 30006,
+    "kunye": "\"Granite rock yellowish brown\" by 3dhdscan (https://sketchfab.com/3d-models/519c813e95af46a59e010539cd02ac5f) — CC-BY 4.0"
+   },
+   {
+    "uid": "936a4b56d71f4a0e972b805d3e09c624",
+    "ad": "Generic Cliff 2_Mobile [RHE]",
+    "puan": 0.969,
+    "benzerlik": 0.342,
+    "ayrim": 0.08,
+    "yuz": 451,
+    "kunye": "\"Generic Cliff 2_Mobile [RHE]\" by tobyfredson (https://sketchfab.com/3d-models/936a4b56d71f4a0e972b805d3e09c624) — CC-BY 4.0"
+   },
+   {
+    "uid": "f0c8eb392c3945bcb5da60b9fae4396d",
+    "ad": "Aged mossy tree stump",
+    "puan": 0.967,
+    "benzerlik": 0.343,
+    "ayrim": 0.08,
+    "yuz": 238736,
+    "kunye": "\"Aged mossy tree stump\" by nedo (https://sketchfab.com/3d-models/f0c8eb392c3945bcb5da60b9fae4396d) — CC-BY 4.0"
+   },
+   {
+    "uid": "9365f82e332a4583901cf5bc614b9c84",
+    "ad": "Rock",
+    "puan": 0.965,
+    "benzerlik": 0.371,
+    "ayrim": 0.095,
+    "yuz": 24095,
+    "kunye": "\"Rock\" by Albn (https://sketchfab.com/3d-models/9365f82e332a4583901cf5bc614b9c84) — CC-BY 4.0"
+   },
+   {
+    "uid": "54cef4772d2a442680d5f18dcb2f93e7",
+    "ad": "Medium sized Rock for Game Engines",
+    "puan": 0.965,
+    "benzerlik": 0.375,
+    "ayrim": 0.088,
+    "yuz": 998,
+    "kunye": "\"Medium sized Rock for Game Engines\" by ChrisRE (https://sketchfab.com/3d-models/54cef4772d2a442680d5f18dcb2f93e7) — CC-BY 4.0"
+   },
+   {
+    "uid": "62ab177739c948d7978c0d03342dcae3",
+    "ad": "Rocks set2",
+    "puan": 0.962,
+    "benzerlik": 0.315,
+    "ayrim": 0.059,
+    "yuz": 40041,
+    "kunye": "\"Rocks set2\" by DJMaesen (https://sketchfab.com/3d-models/62ab177739c948d7978c0d03342dcae3) — CC-BY 4.0"
+   },
+   {
+    "uid": "fc73742aca37436aa34ff71e79c28411",
+    "ad": "Ambleside Roman Fort (strong-room)",
+    "puan": 0.96,
+    "benzerlik": 0.369,
+    "ayrim": 0.119,
+    "yuz": 100000,
+    "kunye": "\"Ambleside Roman Fort (strong-room)\" by CT Aerial Surveys (https://sketchfab.com/3d-models/fc73742aca37436aa34ff71e79c28411) — CC-BY 4.0"
+   },
+   {
+    "uid": "b0ad92e85bf242d9bf24009a40b4e4d2",
+    "ad": "*Free* Quick terrain test",
+    "puan": 0.955,
+    "benzerlik": 0.31,
+    "ayrim": 0.062,
+    "yuz": 14600,
+    "kunye": "\"*Free* Quick terrain test\" by Kris Teper (https://sketchfab.com/3d-models/b0ad92e85bf242d9bf24009a40b4e4d2) — CC-BY 4.0"
+   },
+   {
+    "uid": "7f40b2e189234d8cb9ccaadf8e92b844",
+    "ad": "Terrain",
+    "puan": 0.953,
+    "benzerlik": 0.317,
+    "ayrim": 0.088,
+    "yuz": 111484,
+    "kunye": "\"Terrain\" by DJMaesen (https://sketchfab.com/3d-models/7f40b2e189234d8cb9ccaadf8e92b844) — CC-BY 4.0"
+   },
+   {
+    "uid": "75e2716c378e4a68bac3577303671921",
+    "ad": "Ruined rock fence",
+    "puan": 0.944,
+    "benzerlik": 0.346,
+    "ayrim": 0.07,
+    "yuz": 464,
+    "kunye": "\"Ruined rock fence\" by VladNeko (https://sketchfab.com/3d-models/75e2716c378e4a68bac3577303671921) — CC-BY 4.0"
+   },
+   {
+    "uid": "6d7faf10658e44279da7356cbe749d56",
+    "ad": "The Hills",
+    "puan": 0.944,
+    "benzerlik": 0.302,
+    "ayrim": 0.068,
+    "yuz": 4096,
+    "kunye": "\"The Hills\" by mhart (https://sketchfab.com/3d-models/6d7faf10658e44279da7356cbe749d56) — CC-BY 4.0"
+   },
+   {
+    "uid": "71b368f706024f159051addbea686152",
+    "ad": "Vojna Stone 04b",
+    "puan": 0.943,
+    "benzerlik": 0.304,
+    "ayrim": 0.085,
+    "yuz": 281260,
+    "kunye": "\"Vojna Stone 04b\" by Barbucha Studio (https://sketchfab.com/3d-models/71b368f706024f159051addbea686152) — CC-BY 4.0"
+   },
+   {
+    "uid": "62d63fd7d1dd416aac1496eb19c43cc0",
+    "ad": "Obj_Nat_Rock_01",
+    "puan": 0.938,
+    "benzerlik": 0.366,
+    "ayrim": 0.072,
+    "yuz": 1074,
+    "kunye": "\"Obj_Nat_Rock_01\" by SaschaHenrichs (https://sketchfab.com/3d-models/62d63fd7d1dd416aac1496eb19c43cc0) — CC-BY 4.0"
+   },
+   {
+    "uid": "40a3c591d4634582b8425abc72585729",
+    "ad": "Tree Stump",
+    "puan": 0.933,
+    "benzerlik": 0.338,
+    "ayrim": 0.071,
+    "yuz": 1862,
+    "kunye": "\"Tree Stump\" by Cat O. (https://sketchfab.com/3d-models/40a3c591d4634582b8425abc72585729) — CC-BY 4.0"
+   },
+   {
+    "uid": "37cfc2bb99944703b5d57ea281030ca6",
+    "ad": "Stonehenge",
+    "puan": 0.924,
+    "benzerlik": 0.286,
+    "ayrim": 0.078,
+    "yuz": 18402,
+    "kunye": "\"Stonehenge\" by ruslans3d (https://sketchfab.com/3d-models/37cfc2bb99944703b5d57ea281030ca6) — CC-BY 4.0"
+   },
+   {
+    "uid": "d77d57669d3747ba8034879b872703f6",
+    "ad": "Lowpoly rock - 09",
+    "puan": 0.919,
+    "benzerlik": 0.348,
+    "ayrim": 0.062,
+    "yuz": 1000,
+    "kunye": "\"Lowpoly rock - 09\" by Loïc Norgeot (https://sketchfab.com/3d-models/d77d57669d3747ba8034879b872703f6) — CC-BY 4.0"
+   },
+   {
+    "uid": "b5c9d5eac9c94a3fb6c350a5cdb1f29c",
+    "ad": "Vertical Rock Garden, Brighton, UK",
+    "puan": 0.916,
+    "benzerlik": 0.313,
+    "ayrim": 0.049,
+    "yuz": 74434,
+    "kunye": "\"Vertical Rock Garden, Brighton, UK\" by Thomas Flynn (https://sketchfab.com/3d-models/b5c9d5eac9c94a3fb6c350a5cdb1f29c) — CC-BY 4.0"
+   },
+   {
+    "uid": "630c92c7ad7343a3b04b187f60965856",
+    "ad": "Rocks",
+    "puan": 0.916,
+    "benzerlik": 0.304,
+    "ayrim": 0.048,
+    "yuz": 159997,
+    "kunye": "\"Rocks\" by gelmi.com.br (https://sketchfab.com/3d-models/630c92c7ad7343a3b04b187f60965856) — CC-BY 4.0"
+   },
+   {
+    "uid": "12773f6ca0164e9ab209af89b9ff86be",
+    "ad": "Old green stump",
+    "puan": 0.914,
+    "benzerlik": 0.319,
+    "ayrim": 0.068,
+    "yuz": 198876,
+    "kunye": "\"Old green stump\" by matousekfoto (https://sketchfab.com/3d-models/12773f6ca0164e9ab209af89b9ff86be) — CC-BY 4.0"
+   }
+  ],
+  "ot": [
+   {
+    "uid": "62618c3260b142cfb7ef499d75a8d21a",
+    "ad": "Real Bush",
+    "puan": 1.1,
+    "benzerlik": 0.372,
+    "ayrim": 0.114,
+    "yuz": 472,
+    "kunye": "\"Real Bush\" by Marbles studio (https://sketchfab.com/3d-models/62618c3260b142cfb7ef499d75a8d21a) — CC-BY 4.0"
+   },
+   {
+    "uid": "eb4f6dc9d4e3455ea3435385faf58b60",
+    "ad": "Simple grass chunks",
+    "puan": 1.095,
+    "benzerlik": 0.334,
+    "ayrim": 0.126,
+    "yuz": 77966,
+    "kunye": "\"Simple grass chunks\" by 3dhdscan (https://sketchfab.com/3d-models/eb4f6dc9d4e3455ea3435385faf58b60) — CC-BY 4.0"
+   },
+   {
+    "uid": "3352f9d646ec4f25b8aeb28e4232814a",
+    "ad": "Grass Pack LP",
+    "puan": 1.08,
+    "benzerlik": 0.358,
+    "ayrim": 0.107,
+    "yuz": 324,
+    "kunye": "\"Grass Pack LP\" by Nicothin (https://sketchfab.com/3d-models/3352f9d646ec4f25b8aeb28e4232814a) — CC-BY 4.0"
+   },
+   {
+    "uid": "6952780b80594a31aab2dedf7249a47a",
+    "ad": "Grass patches",
+    "puan": 1.048,
+    "benzerlik": 0.381,
+    "ayrim": 0.134,
+    "yuz": 1910,
+    "kunye": "\"Grass patches\" by DJMaesen (https://sketchfab.com/3d-models/6952780b80594a31aab2dedf7249a47a) — CC-BY 4.0"
+   },
+   {
+    "uid": "07d38555cae844f7abdeace9d19c4777",
+    "ad": "Realtime Grass",
+    "puan": 1.0,
+    "benzerlik": 0.315,
+    "ayrim": 0.093,
+    "yuz": 14120,
+    "kunye": "\"Realtime Grass\" by mfhscoobydoo (https://sketchfab.com/3d-models/07d38555cae844f7abdeace9d19c4777) — CC-BY 4.0"
+   },
+   {
+    "uid": "f7e6624ac05741a69afa94c6419c91d0",
+    "ad": "Hand Painted Grasses",
+    "puan": 0.976,
+    "benzerlik": 0.312,
+    "ayrim": 0.097,
+    "yuz": 342,
+    "kunye": "\"Hand Painted Grasses\" by PiyalakNuchim (https://sketchfab.com/3d-models/f7e6624ac05741a69afa94c6419c91d0) — CC-BY 4.0"
+   },
+   {
+    "uid": "2edf52774f4d4cde8d8c3a19b8dda205",
+    "ad": "Plants Asset Set",
+    "puan": 0.938,
+    "benzerlik": 0.327,
+    "ayrim": 0.062,
+    "yuz": 94850,
+    "kunye": "\"Plants Asset Set\" by Em Marshall (https://sketchfab.com/3d-models/2edf52774f4d4cde8d8c3a19b8dda205) — CC-BY 4.0"
+   },
+   {
+    "uid": "5e806681504a4642a16a59c057d34e8d",
+    "ad": "Some Foliage",
+    "puan": 0.903,
+    "benzerlik": 0.301,
+    "ayrim": 0.039,
+    "yuz": 6629,
+    "kunye": "\"Some Foliage\" by soidev (https://sketchfab.com/3d-models/5e806681504a4642a16a59c057d34e8d) — CC-BY 4.0"
+   },
+   {
+    "uid": "c84573687bf14f89938002df4ca0e696",
+    "ad": "Grass Variations",
+    "puan": 0.834,
+    "benzerlik": 0.351,
+    "ayrim": 0.077,
+    "yuz": 1554,
+    "kunye": "\"Grass Variations\" by RBG_illustrations (https://sketchfab.com/3d-models/c84573687bf14f89938002df4ca0e696) — CC-BY 4.0"
+   },
+   {
+    "uid": "b0ad92e85bf242d9bf24009a40b4e4d2",
+    "ad": "*Free* Quick terrain test",
+    "puan": 0.832,
+    "benzerlik": 0.273,
+    "ayrim": 0.008,
+    "yuz": 14600,
+    "kunye": "\"*Free* Quick terrain test\" by Kris Teper (https://sketchfab.com/3d-models/b0ad92e85bf242d9bf24009a40b4e4d2) — CC-BY 4.0"
+   },
+   {
+    "uid": "923b8ad9409444cd92e9ab0ce8bdb86a",
+    "ad": "Arbusto Decorativo",
+    "puan": 0.814,
+    "benzerlik": 0.31,
+    "ayrim": -0.01,
+    "yuz": 962,
+    "kunye": "\"Arbusto Decorativo\" by Alex Moya (https://sketchfab.com/3d-models/923b8ad9409444cd92e9ab0ce8bdb86a) — CC-BY 4.0"
+   },
+   {
+    "uid": "0d36aa81e1a8482d894421ff24ebf3c0",
+    "ad": "Garden Hose & Faucet (FREE)",
+    "puan": 0.812,
+    "benzerlik": 0.27,
+    "ayrim": 0.025,
+    "yuz": 1646,
+    "kunye": "\"Garden Hose & Faucet (FREE)\" by Brandon Westlake (https://sketchfab.com/3d-models/0d36aa81e1a8482d894421ff24ebf3c0) — CC-BY 4.0"
+   },
+   {
+    "uid": "de9e79fc07b748d1a6ac055b49ee5c67",
+    "ad": "Shapespark low poly exterior plants kit",
+    "puan": 0.802,
+    "benzerlik": 0.271,
+    "ayrim": 0.043,
+    "yuz": 7665,
+    "kunye": "\"Shapespark low poly exterior plants kit\" by Shapespark (https://sketchfab.com/3d-models/de9e79fc07b748d1a6ac055b49ee5c67) — CC-BY 4.0"
+   },
+   {
+    "uid": "99b7d65844ee429aaf6fba0e249cdfd6",
+    "ad": "desert plant",
+    "puan": 0.797,
+    "benzerlik": 0.298,
+    "ayrim": 0.005,
+    "yuz": 1152,
+    "kunye": "\"desert plant\" by aaron_nerlich (https://sketchfab.com/3d-models/99b7d65844ee429aaf6fba0e249cdfd6) — CC-BY 4.0"
+   },
+   {
+    "uid": "a90b8cca57b44f5492e796cf94d64e80",
+    "ad": "Birch Trees FREE Low Poly",
+    "puan": 0.797,
+    "benzerlik": 0.27,
+    "ayrim": 0.043,
+    "yuz": 13710,
+    "kunye": "\"Birch Trees FREE Low Poly\" by LordSamueliSolo (https://sketchfab.com/3d-models/a90b8cca57b44f5492e796cf94d64e80) — CC-BY 4.0"
+   },
+   {
+    "uid": "2490f50416894c768ffb3e13b78e3d34",
+    "ad": "Shrub",
+    "puan": 0.796,
+    "benzerlik": 0.328,
+    "ayrim": 0.052,
+    "yuz": 5120,
+    "kunye": "\"Shrub\" by Lucy Greenhill (https://sketchfab.com/3d-models/2490f50416894c768ffb3e13b78e3d34) — CC-BY 4.0"
+   },
+   {
+    "uid": "25f7a45343724eab93520a966f8c7843",
+    "ad": "Hill Top Tree",
+    "puan": 0.796,
+    "benzerlik": 0.258,
+    "ayrim": 0.028,
+    "yuz": 1900,
+    "kunye": "\"Hill Top Tree\" by Kadota (https://sketchfab.com/3d-models/25f7a45343724eab93520a966f8c7843) — CC-BY 4.0"
+   },
+   {
+    "uid": "d87fd353cf604345967156ee3679c5b2",
+    "ad": "Patch of Old Snow",
+    "puan": 0.788,
+    "benzerlik": 0.28,
+    "ayrim": 0.024,
+    "yuz": 9858,
+    "kunye": "\"Patch of Old Snow\" by simonspata (https://sketchfab.com/3d-models/d87fd353cf604345967156ee3679c5b2) — CC-BY 4.0"
+   },
+   {
+    "uid": "506e4d2755cb4c64bb9d863636c41486",
+    "ad": "Dunga Stone",
+    "puan": 0.784,
+    "benzerlik": 0.273,
+    "ayrim": 0.005,
+    "yuz": 57878,
+    "kunye": "\"Dunga Stone\" by Francesco Coldesina (https://sketchfab.com/3d-models/506e4d2755cb4c64bb9d863636c41486) — CC-BY 4.0"
+   },
+   {
+    "uid": "ec7c1d301bbc43dca5fe5f0650148d13",
+    "ad": "POPLAR TREE - HIGHT TEXTURE LOW-POLY MODEL",
+    "puan": 0.779,
+    "benzerlik": 0.283,
+    "ayrim": 0.023,
+    "yuz": 5762,
+    "kunye": "\"POPLAR TREE - HIGHT TEXTURE LOW-POLY MODEL\" by BlackMonolith (https://sketchfab.com/3d-models/ec7c1d301bbc43dca5fe5f0650148d13) — CC-BY 4.0"
+   },
+   {
+    "uid": "7efdf3304fa64258a90be4f47b9aedb6",
+    "ad": "Dead tree log stump",
+    "puan": 0.778,
+    "benzerlik": 0.267,
+    "ayrim": 0.031,
+    "yuz": 13374,
+    "kunye": "\"Dead tree log stump\" by Free 3D Models (https://sketchfab.com/3d-models/7efdf3304fa64258a90be4f47b9aedb6) — CC-BY 4.0"
+   },
+   {
+    "uid": "061fb52ed5b04b5096d8cb9b7030611b",
+    "ad": "Scrolls",
+    "puan": 0.774,
+    "benzerlik": 0.269,
+    "ayrim": 0.015,
+    "yuz": 17856,
+    "kunye": "\"Scrolls\" by Tomations (https://sketchfab.com/3d-models/061fb52ed5b04b5096d8cb9b7030611b) — CC-BY 4.0"
+   },
+   {
+    "uid": "0f739e8af25f4421a0d7f5ce6868f4d5",
+    "ad": "Pine Trees : Lowpoly & Highpoly Versions",
+    "puan": 0.771,
+    "benzerlik": 0.267,
+    "ayrim": 0.039,
+    "yuz": 82602,
+    "kunye": "\"Pine Trees : Lowpoly & Highpoly Versions\" by Chenuka Wijesundara (https://sketchfab.com/3d-models/0f739e8af25f4421a0d7f5ce6868f4d5) — CC-BY 4.0"
+   },
+   {
+    "uid": "6e16ec47d7c246a69efffb9e857165ed",
+    "ad": "Low Poly Shrub - Small Texture",
+    "puan": 0.759,
+    "benzerlik": 0.319,
+    "ayrim": 0.044,
+    "yuz": 334,
+    "kunye": "\"Low Poly Shrub - Small Texture\" by Natural_Disbuster (https://sketchfab.com/3d-models/6e16ec47d7c246a69efffb9e857165ed) — CC-BY 4.0"
+   }
+  ],
+  "ev": [
+   {
+    "uid": "d90d79fb6e984c928652885357a84837",
+    "ad": "Museum Village Düppel - House 6",
+    "puan": 1.088,
+    "benzerlik": 0.38,
+    "ayrim": 0.117,
+    "yuz": 99999,
+    "kunye": "\"Museum Village Düppel - House 6\" by City Museum Berlin (https://sketchfab.com/3d-models/d90d79fb6e984c928652885357a84837) — CC-BY 4.0"
+   },
+   {
+    "uid": "fb402b6df697443caa8bcac17b4c8daf",
+    "ad": "Museum Village Düppel - House 11",
+    "puan": 1.031,
+    "benzerlik": 0.355,
+    "ayrim": 0.104,
+    "yuz": 100000,
+    "kunye": "\"Museum Village Düppel - House 11\" by City Museum Berlin (https://sketchfab.com/3d-models/fb402b6df697443caa8bcac17b4c8daf) — CC-BY 4.0"
+   },
+   {
+    "uid": "3053db2e4f454ed5954628b210edaae5",
+    "ad": "Medieval Market Hall",
+    "puan": 1.023,
+    "benzerlik": 0.374,
+    "ayrim": 0.089,
+    "yuz": 798,
+    "kunye": "\"Medieval Market Hall\" by Lost Gecko (https://sketchfab.com/3d-models/3053db2e4f454ed5954628b210edaae5) — CC-BY 4.0"
+   },
+   {
+    "uid": "4ec56df1c24d422ea85d1cfbf21bbe8c",
+    "ad": "Medieval house",
+    "puan": 0.999,
+    "benzerlik": 0.351,
+    "ayrim": 0.065,
+    "yuz": 1504,
+    "kunye": "\"Medieval house\" by Young_Wizard (https://sketchfab.com/3d-models/4ec56df1c24d422ea85d1cfbf21bbe8c) — CC-BY 4.0"
+   },
+   {
+    "uid": "8fd8a71e67d8487bb1cd318323a71e42",
+    "ad": "Viking Hut",
+    "puan": 0.996,
+    "benzerlik": 0.352,
+    "ayrim": 0.075,
+    "yuz": 13831,
+    "kunye": "\"Viking Hut\" by Vladi (https://sketchfab.com/3d-models/8fd8a71e67d8487bb1cd318323a71e42) — CC-BY 4.0"
+   },
+   {
+    "uid": "2e4f2725963644c685419dea1e4430df",
+    "ad": "Medieval Blacksmith",
+    "puan": 0.988,
+    "benzerlik": 0.352,
+    "ayrim": 0.061,
+    "yuz": 17519,
+    "kunye": "\"Medieval Blacksmith\" by Daniel (https://sketchfab.com/3d-models/2e4f2725963644c685419dea1e4430df) — CC-BY 4.0"
+   },
+   {
+    "uid": "af38c38a25c14f979e094f6477d77316",
+    "ad": "Asset medieval log building",
+    "puan": 0.984,
+    "benzerlik": 0.347,
+    "ayrim": 0.054,
+    "yuz": 37193,
+    "kunye": "\"Asset medieval log building\" by KIFIR (https://sketchfab.com/3d-models/af38c38a25c14f979e094f6477d77316) — CC-BY 4.0"
+   },
+   {
+    "uid": "eb33d24d812b41e790d2d3a12cf365f3",
+    "ad": "Tudor Market Inn",
+    "puan": 0.965,
+    "benzerlik": 0.359,
+    "ayrim": 0.079,
+    "yuz": 5168,
+    "kunye": "\"Tudor Market Inn\" by novusod (https://sketchfab.com/3d-models/eb33d24d812b41e790d2d3a12cf365f3) — CC-BY 4.0"
+   },
+   {
+    "uid": "032dbf99a28e47feb948509cffa1ec8b",
+    "ad": "ERB BENJAMIN TP1 Textures Génériques",
+    "puan": 0.96,
+    "benzerlik": 0.374,
+    "ayrim": 0.073,
+    "yuz": 5750,
+    "kunye": "\"ERB BENJAMIN TP1 Textures Génériques\" by Benjamin_Erb (https://sketchfab.com/3d-models/032dbf99a28e47feb948509cffa1ec8b) — CC-BY 4.0"
+   },
+   {
+    "uid": "7108937f2dbb4e5281f9354986b178ea",
+    "ad": "DAE - Grandma's Castle Garden",
+    "puan": 0.958,
+    "benzerlik": 0.323,
+    "ayrim": 0.054,
+    "yuz": 126408,
+    "kunye": "\"DAE - Grandma's Castle Garden\" by meesvanhout (https://sketchfab.com/3d-models/7108937f2dbb4e5281f9354986b178ea) — CC-BY 4.0"
+   },
+   {
+    "uid": "88b918e66b3f4cbb89a2463adb18b8d8",
+    "ad": "Viking Hut",
+    "puan": 0.957,
+    "benzerlik": 0.34,
+    "ayrim": 0.062,
+    "yuz": 6228,
+    "kunye": "\"Viking Hut\" by Vladi (https://sketchfab.com/3d-models/88b918e66b3f4cbb89a2463adb18b8d8) — CC-BY 4.0"
+   },
+   {
+    "uid": "7dea85ee8d624f5a9ad5d70bdb748b29",
+    "ad": "Modular Medieval Building",
+    "puan": 0.957,
+    "benzerlik": 0.349,
+    "ayrim": 0.055,
+    "yuz": 27529,
+    "kunye": "\"Modular Medieval Building\" by Rakshaan (https://sketchfab.com/3d-models/7dea85ee8d624f5a9ad5d70bdb748b29) — CC-BY 4.0"
+   },
+   {
+    "uid": "e2bfb782bd2d4aa2af7dd8d7c37e08e4",
+    "ad": "Old house",
+    "puan": 0.956,
+    "benzerlik": 0.312,
+    "ayrim": 0.069,
+    "yuz": 6154,
+    "kunye": "\"Old house\" by yanix (https://sketchfab.com/3d-models/e2bfb782bd2d4aa2af7dd8d7c37e08e4) — CC-BY 4.0"
+   },
+   {
+    "uid": "ceff67ca56cd47a6b5890f74325ddd7f",
+    "ad": "Old Cottage",
+    "puan": 0.951,
+    "benzerlik": 0.343,
+    "ayrim": 0.068,
+    "yuz": 7037,
+    "kunye": "\"Old Cottage\" by LukaszKkkk (https://sketchfab.com/3d-models/ceff67ca56cd47a6b5890f74325ddd7f) — CC-BY 4.0"
+   },
+   {
+    "uid": "86ec46ed40544373985770181149558d",
+    "ad": "Museum Village Düppel - House 8",
+    "puan": 0.948,
+    "benzerlik": 0.328,
+    "ayrim": 0.065,
+    "yuz": 100000,
+    "kunye": "\"Museum Village Düppel - House 8\" by City Museum Berlin (https://sketchfab.com/3d-models/86ec46ed40544373985770181149558d) — CC-BY 4.0"
+   },
+   {
+    "uid": "cf179aa6dc0944f1974ce3f7812031a6",
+    "ad": "Medieval House 3",
+    "puan": 0.947,
+    "benzerlik": 0.372,
+    "ayrim": 0.076,
+    "yuz": 697,
+    "kunye": "\"Medieval House 3\" by Sad Cloud (https://sketchfab.com/3d-models/cf179aa6dc0944f1974ce3f7812031a6) — CC-BY 4.0"
+   },
+   {
+    "uid": "9ba7b382052e4ad5b7b671ee7890f1e6",
+    "ad": "Townhouse",
+    "puan": 0.944,
+    "benzerlik": 0.355,
+    "ayrim": 0.068,
+    "yuz": 11857,
+    "kunye": "\"Townhouse\" by lavakongen (https://sketchfab.com/3d-models/9ba7b382052e4ad5b7b671ee7890f1e6) — CC-BY 4.0"
+   },
+   {
+    "uid": "b8fa672cbd60481fad6be5b686d77d0f",
+    "ad": "Wooden gate",
+    "puan": 0.942,
+    "benzerlik": 0.322,
+    "ayrim": 0.064,
+    "yuz": 520,
+    "kunye": "\"Wooden gate\" by adam127 (https://sketchfab.com/3d-models/b8fa672cbd60481fad6be5b686d77d0f) — CC-BY 4.0"
+   },
+   {
+    "uid": "bc9272b74e544db1b93b0ebee8689bf4",
+    "ad": "Medieval House 2",
+    "puan": 0.942,
+    "benzerlik": 0.349,
+    "ayrim": 0.057,
+    "yuz": 695,
+    "kunye": "\"Medieval House 2\" by Sad Cloud (https://sketchfab.com/3d-models/bc9272b74e544db1b93b0ebee8689bf4) — CC-BY 4.0"
+   },
+   {
+    "uid": "eeb8603a4e904a5e83f53090d957035c",
+    "ad": "house",
+    "puan": 0.941,
+    "benzerlik": 0.348,
+    "ayrim": 0.08,
+    "yuz": 118246,
+    "kunye": "\"house\" by kain (https://sketchfab.com/3d-models/eeb8603a4e904a5e83f53090d957035c) — CC-BY 4.0"
+   },
+   {
+    "uid": "40736fa5298c4e738633c51be872c4b1",
+    "ad": "Messy Tavern",
+    "puan": 0.94,
+    "benzerlik": 0.308,
+    "ayrim": 0.069,
+    "yuz": 2391,
+    "kunye": "\"Messy Tavern\" by Nadia Ribitis (https://sketchfab.com/3d-models/40736fa5298c4e738633c51be872c4b1) — CC-BY 4.0"
+   },
+   {
+    "uid": "56baeb7b13ba4238a2f54c363e7a3e0b",
+    "ad": "Japanese shrine",
+    "puan": 0.94,
+    "benzerlik": 0.32,
+    "ayrim": 0.059,
+    "yuz": 34846,
+    "kunye": "\"Japanese shrine\" by GreenG (https://sketchfab.com/3d-models/56baeb7b13ba4238a2f54c363e7a3e0b) — CC-BY 4.0"
+   },
+   {
+    "uid": "2563eceda94a4ff8b429c82ffda23fae",
+    "ad": "Old russian house",
+    "puan": 0.939,
+    "benzerlik": 0.326,
+    "ayrim": 0.049,
+    "yuz": 4618,
+    "kunye": "\"Old russian house\" by Yury Misiyuk (https://sketchfab.com/3d-models/2563eceda94a4ff8b429c82ffda23fae) — CC-BY 4.0"
+   },
+   {
+    "uid": "af460ab494c64f2a89b5d1af0b6b1865",
+    "ad": "Cottage",
+    "puan": 0.937,
+    "benzerlik": 0.332,
+    "ayrim": 0.074,
+    "yuz": 782,
+    "kunye": "\"Cottage\" by kaya1 (https://sketchfab.com/3d-models/af460ab494c64f2a89b5d1af0b6b1865) — CC-BY 4.0"
+   }
+  ],
+  "cit": [
+   {
+    "uid": "bd8afe2fa6c24d238a761bc4751ebb03",
+    "ad": "Wooden Fence",
+    "puan": 1.027,
+    "benzerlik": 0.373,
+    "ayrim": 0.05,
+    "yuz": 2849,
+    "kunye": "\"Wooden Fence\" by Shedmon (https://sketchfab.com/3d-models/bd8afe2fa6c24d238a761bc4751ebb03) — CC-BY 4.0"
+   },
+   {
+    "uid": "1bb195ca9fd4468da3ea4fbedcc4b77f",
+    "ad": "Palisade Wall Low Poly",
+    "puan": 1.007,
+    "benzerlik": 0.37,
+    "ayrim": 0.076,
+    "yuz": 396,
+    "kunye": "\"Palisade Wall Low Poly\" by RE^ARCH Studio (https://sketchfab.com/3d-models/1bb195ca9fd4468da3ea4fbedcc4b77f) — CC-BY 4.0"
+   },
+   {
+    "uid": "c196e6c907bb44c2ae733de5754e0d3f",
+    "ad": "Low | Fences | Old | Rusty | Desert | Pack",
+    "puan": 0.957,
+    "benzerlik": 0.335,
+    "ayrim": 0.041,
+    "yuz": 3241,
+    "kunye": "\"Low | Fences | Old | Rusty | Desert | Pack\" by Erroratten (https://sketchfab.com/3d-models/c196e6c907bb44c2ae733de5754e0d3f) — CC-BY 4.0"
+   },
+   {
+    "uid": "8585e102c6104a6d90e823de83e73bbc",
+    "ad": "Country Side Fence",
+    "puan": 0.957,
+    "benzerlik": 0.347,
+    "ayrim": 0.054,
+    "yuz": 1000,
+    "kunye": "\"Country Side Fence\" by Caboose3d (https://sketchfab.com/3d-models/8585e102c6104a6d90e823de83e73bbc) — CC-BY 4.0"
+   },
+   {
+    "uid": "3a98eabc0aa9475db5fcf7fab235751b",
+    "ad": "Old fence",
+    "puan": 0.936,
+    "benzerlik": 0.313,
+    "ayrim": 0.064,
+    "yuz": 528,
+    "kunye": "\"Old fence\" by Yury Misiyuk (https://sketchfab.com/3d-models/3a98eabc0aa9475db5fcf7fab235751b) — CC-BY 4.0"
+   },
+   {
+    "uid": "c88f57eb0d734484b010c3f170e48d4a",
+    "ad": "Palisade",
+    "puan": 0.925,
+    "benzerlik": 0.348,
+    "ayrim": 0.058,
+    "yuz": 636,
+    "kunye": "\"Palisade\" by adam127 (https://sketchfab.com/3d-models/c88f57eb0d734484b010c3f170e48d4a) — CC-BY 4.0"
+   },
+   {
+    "uid": "344c3fd1abe74348bcfd9df5646f9e6d",
+    "ad": "Wood prop",
+    "puan": 0.923,
+    "benzerlik": 0.319,
+    "ayrim": 0.058,
+    "yuz": 1012,
+    "kunye": "\"Wood prop\" by Rzyas (https://sketchfab.com/3d-models/344c3fd1abe74348bcfd9df5646f9e6d) — CC-BY 4.0"
+   },
+   {
+    "uid": "4ce8036662944c239cd9be02d0b93f2d",
+    "ad": "Withe Fence",
+    "puan": 0.922,
+    "benzerlik": 0.332,
+    "ayrim": 0.034,
+    "yuz": 380,
+    "kunye": "\"Withe Fence\" by adam127 (https://sketchfab.com/3d-models/4ce8036662944c239cd9be02d0b93f2d) — CC-BY 4.0"
+   },
+   {
+    "uid": "41e8a58312c24e66b7aa9f588abfb29f",
+    "ad": "Tin Fence",
+    "puan": 0.921,
+    "benzerlik": 0.318,
+    "ayrim": 0.041,
+    "yuz": 510,
+    "kunye": "\"Tin Fence\" by Daniyal Malik (https://sketchfab.com/3d-models/41e8a58312c24e66b7aa9f588abfb29f) — CC-BY 4.0"
+   },
+   {
+    "uid": "7543fbd9715642b3a926d5a55fb8e971",
+    "ad": "Port structures",
+    "puan": 0.914,
+    "benzerlik": 0.328,
+    "ayrim": 0.064,
+    "yuz": 6128,
+    "kunye": "\"Port structures\" by VirtualArch (https://sketchfab.com/3d-models/7543fbd9715642b3a926d5a55fb8e971) — CC-BY 4.0"
+   },
+   {
+    "uid": "1cec32aea61e4959bb1ba9a79ada7cd5",
+    "ad": "Wood fence",
+    "puan": 0.912,
+    "benzerlik": 0.332,
+    "ayrim": 0.022,
+    "yuz": 432,
+    "kunye": "\"Wood fence\" by DarksProducer (https://sketchfab.com/3d-models/1cec32aea61e4959bb1ba9a79ada7cd5) — CC-BY 4.0"
+   },
+   {
+    "uid": "b8fa672cbd60481fad6be5b686d77d0f",
+    "ad": "Wooden gate",
+    "puan": 0.91,
+    "benzerlik": 0.315,
+    "ayrim": 0.047,
+    "yuz": 520,
+    "kunye": "\"Wooden gate\" by adam127 (https://sketchfab.com/3d-models/b8fa672cbd60481fad6be5b686d77d0f) — CC-BY 4.0"
+   },
+   {
+    "uid": "5b990f1184d7404f9b3296588c3ec01f",
+    "ad": "Fence and chest",
+    "puan": 0.897,
+    "benzerlik": 0.335,
+    "ayrim": 0.038,
+    "yuz": 1828,
+    "kunye": "\"Fence and chest\" by Gunnar Correa (https://sketchfab.com/3d-models/5b990f1184d7404f9b3296588c3ec01f) — CC-BY 4.0"
+   },
+   {
+    "uid": "2838fd388f7b484b8039a0ef977fc866",
+    "ad": "Wooden Barricades",
+    "puan": 0.889,
+    "benzerlik": 0.318,
+    "ayrim": 0.045,
+    "yuz": 1964,
+    "kunye": "\"Wooden Barricades\" by ANRUVAL_3D_MODELS (https://sketchfab.com/3d-models/2838fd388f7b484b8039a0ef977fc866) — CC-BY 4.0"
+   },
+   {
+    "uid": "e2b094603d0a44c8bf5a94a899e5c01c",
+    "ad": "Long Wood Bridge",
+    "puan": 0.886,
+    "benzerlik": 0.297,
+    "ayrim": 0.048,
+    "yuz": 2708,
+    "kunye": "\"Long Wood Bridge\" by Horus Chen (https://sketchfab.com/3d-models/e2b094603d0a44c8bf5a94a899e5c01c) — CC-BY 4.0"
+   },
+   {
+    "uid": "f647738f3a474a67b23f5534ea9f2092",
+    "ad": "Wood fence",
+    "puan": 0.885,
+    "benzerlik": 0.323,
+    "ayrim": 0.008,
+    "yuz": 688,
+    "kunye": "\"Wood fence\" by Olivier Larocque (https://sketchfab.com/3d-models/f647738f3a474a67b23f5534ea9f2092) — CC-BY 4.0"
+   },
+   {
+    "uid": "bbcda64fe4fa4af29edf096c6e039ae2",
+    "ad": "Wooden Bridge Pack",
+    "puan": 0.885,
+    "benzerlik": 0.277,
+    "ayrim": 0.038,
+    "yuz": 15648,
+    "kunye": "\"Wooden Bridge Pack\" by padmadev_designs (https://sketchfab.com/3d-models/bbcda64fe4fa4af29edf096c6e039ae2) — CC-BY 4.0"
+   },
+   {
+    "uid": "0cbf546419cf499cbabfee3af0916215",
+    "ad": "Fences | Concretes | Metal | Desert | Old | Pack",
+    "puan": 0.881,
+    "benzerlik": 0.305,
+    "ayrim": 0.012,
+    "yuz": 2476,
+    "kunye": "\"Fences | Concretes | Metal | Desert | Old | Pack\" by Erroratten (https://sketchfab.com/3d-models/0cbf546419cf499cbabfee3af0916215) — CC-BY 4.0"
+   },
+   {
+    "uid": "39c5f9ac62a64259aa3478040339fa2a",
+    "ad": "CC0 - Woode Fence",
+    "puan": 0.877,
+    "benzerlik": 0.349,
+    "ayrim": 0.044,
+    "yuz": 444,
+    "kunye": "\"CC0 - Woode Fence\" by plaggy (https://sketchfab.com/3d-models/39c5f9ac62a64259aa3478040339fa2a) — CC-BY 4.0"
+   },
+   {
+    "uid": "adf229c426194740ab0ec9cdb00262b4",
+    "ad": "Ladder",
+    "puan": 0.873,
+    "benzerlik": 0.32,
+    "ayrim": 0.048,
+    "yuz": 2612,
+    "kunye": "\"Ladder\" by niver_mk (https://sketchfab.com/3d-models/adf229c426194740ab0ec9cdb00262b4) — CC-BY 4.0"
+   },
+   {
+    "uid": "7cb918d5854345a78a56d77202d4f1ab",
+    "ad": "Bamboo Cover",
+    "puan": 0.873,
+    "benzerlik": 0.33,
+    "ayrim": 0.034,
+    "yuz": 8604,
+    "kunye": "\"Bamboo Cover\" by hakangztk (https://sketchfab.com/3d-models/7cb918d5854345a78a56d77202d4f1ab) — CC-BY 4.0"
+   },
+   {
+    "uid": "67067ff587424f4b825c7e56c8f02c26",
+    "ad": "Japanese Style Fence",
+    "puan": 0.865,
+    "benzerlik": 0.322,
+    "ayrim": 0.002,
+    "yuz": 4992,
+    "kunye": "\"Japanese Style Fence\" by Mizuchi Sensei (https://sketchfab.com/3d-models/67067ff587424f4b825c7e56c8f02c26) — CC-BY 4.0"
+   },
+   {
+    "uid": "422193af2bc84f08a1b590385f43f36f",
+    "ad": "Fences - lowpoly",
+    "puan": 0.86,
+    "benzerlik": 0.307,
+    "ayrim": 0.03,
+    "yuz": 2050,
+    "kunye": "\"Fences - lowpoly\" by reramil (https://sketchfab.com/3d-models/422193af2bc84f08a1b590385f43f36f) — CC-BY 4.0"
+   },
+   {
+    "uid": "597732332ee54076898345de1d82530d",
+    "ad": "Wood walls",
+    "puan": 0.858,
+    "benzerlik": 0.287,
+    "ayrim": 0.04,
+    "yuz": 1536,
+    "kunye": "\"Wood walls\" by DJMaesen (https://sketchfab.com/3d-models/597732332ee54076898345de1d82530d) — CC-BY 4.0"
+   }
+  ],
+  "saman": [
+   {
+    "uid": "3352f9d646ec4f25b8aeb28e4232814a",
+    "ad": "Grass Pack LP",
+    "puan": 0.906,
+    "benzerlik": 0.283,
+    "ayrim": 0.062,
+    "yuz": 324,
+    "kunye": "\"Grass Pack LP\" by Nicothin (https://sketchfab.com/3d-models/3352f9d646ec4f25b8aeb28e4232814a) — CC-BY 4.0"
+   },
+   {
+    "uid": "7efdf3304fa64258a90be4f47b9aedb6",
+    "ad": "Dead tree log stump",
+    "puan": 0.899,
+    "benzerlik": 0.311,
+    "ayrim": 0.074,
+    "yuz": 13374,
+    "kunye": "\"Dead tree log stump\" by Free 3D Models (https://sketchfab.com/3d-models/7efdf3304fa64258a90be4f47b9aedb6) — CC-BY 4.0"
+   },
+   {
+    "uid": "061fb52ed5b04b5096d8cb9b7030611b",
+    "ad": "Scrolls",
+    "puan": 0.89,
+    "benzerlik": 0.303,
+    "ayrim": 0.066,
+    "yuz": 17856,
+    "kunye": "\"Scrolls\" by Tomations (https://sketchfab.com/3d-models/061fb52ed5b04b5096d8cb9b7030611b) — CC-BY 4.0"
+   },
+   {
+    "uid": "eb4f6dc9d4e3455ea3435385faf58b60",
+    "ad": "Simple grass chunks",
+    "puan": 0.878,
+    "benzerlik": 0.248,
+    "ayrim": 0.059,
+    "yuz": 77966,
+    "kunye": "\"Simple grass chunks\" by 3dhdscan (https://sketchfab.com/3d-models/eb4f6dc9d4e3455ea3435385faf58b60) — CC-BY 4.0"
+   },
+   {
+    "uid": "a90b8cca57b44f5492e796cf94d64e80",
+    "ad": "Birch Trees FREE Low Poly",
+    "puan": 0.86,
+    "benzerlik": 0.292,
+    "ayrim": 0.065,
+    "yuz": 13710,
+    "kunye": "\"Birch Trees FREE Low Poly\" by LordSamueliSolo (https://sketchfab.com/3d-models/a90b8cca57b44f5492e796cf94d64e80) — CC-BY 4.0"
+   },
+   {
+    "uid": "d8442bc92f224f0ebfa8446a1bca836d",
+    "ad": "Well",
+    "puan": 0.854,
+    "benzerlik": 0.301,
+    "ayrim": 0.01,
+    "yuz": 9148,
+    "kunye": "\"Well\" by FlukierJupiter (https://sketchfab.com/3d-models/d8442bc92f224f0ebfa8446a1bca836d) — CC-BY 4.0"
+   },
+   {
+    "uid": "07d38555cae844f7abdeace9d19c4777",
+    "ad": "Realtime Grass",
+    "puan": 0.844,
+    "benzerlik": 0.258,
+    "ayrim": 0.037,
+    "yuz": 14120,
+    "kunye": "\"Realtime Grass\" by mfhscoobydoo (https://sketchfab.com/3d-models/07d38555cae844f7abdeace9d19c4777) — CC-BY 4.0"
+   },
+   {
+    "uid": "fb402b6df697443caa8bcac17b4c8daf",
+    "ad": "Museum Village Düppel - House 11",
+    "puan": 0.844,
+    "benzerlik": 0.286,
+    "ayrim": 0.039,
+    "yuz": 100000,
+    "kunye": "\"Museum Village Düppel - House 11\" by City Museum Berlin (https://sketchfab.com/3d-models/fb402b6df697443caa8bcac17b4c8daf) — CC-BY 4.0"
+   },
+   {
+    "uid": "6952780b80594a31aab2dedf7249a47a",
+    "ad": "Grass patches",
+    "puan": 0.839,
+    "benzerlik": 0.307,
+    "ayrim": 0.06,
+    "yuz": 1910,
+    "kunye": "\"Grass patches\" by DJMaesen (https://sketchfab.com/3d-models/6952780b80594a31aab2dedf7249a47a) — CC-BY 4.0"
+   },
+   {
+    "uid": "da569055d700400cb4c25d4ee7162e94",
+    "ad": "Log Workbench Asset",
+    "puan": 0.829,
+    "benzerlik": 0.294,
+    "ayrim": 0.028,
+    "yuz": 380,
+    "kunye": "\"Log Workbench Asset\" by scrampunk (https://sketchfab.com/3d-models/da569055d700400cb4c25d4ee7162e94) — CC-BY 4.0"
+   },
+   {
+    "uid": "923b8ad9409444cd92e9ab0ce8bdb86a",
+    "ad": "Arbusto Decorativo",
+    "puan": 0.828,
+    "benzerlik": 0.283,
+    "ayrim": 0.037,
+    "yuz": 962,
+    "kunye": "\"Arbusto Decorativo\" by Alex Moya (https://sketchfab.com/3d-models/923b8ad9409444cd92e9ab0ce8bdb86a) — CC-BY 4.0"
+   },
+   {
+    "uid": "7cb918d5854345a78a56d77202d4f1ab",
+    "ad": "Bamboo Cover",
+    "puan": 0.828,
+    "benzerlik": 0.283,
+    "ayrim": 0.06,
+    "yuz": 8604,
+    "kunye": "\"Bamboo Cover\" by hakangztk (https://sketchfab.com/3d-models/7cb918d5854345a78a56d77202d4f1ab) — CC-BY 4.0"
+   },
+   {
+    "uid": "c196e6c907bb44c2ae733de5754e0d3f",
+    "ad": "Low | Fences | Old | Rusty | Desert | Pack",
+    "puan": 0.825,
+    "benzerlik": 0.262,
+    "ayrim": 0.028,
+    "yuz": 3241,
+    "kunye": "\"Low | Fences | Old | Rusty | Desert | Pack\" by Erroratten (https://sketchfab.com/3d-models/c196e6c907bb44c2ae733de5754e0d3f) — CC-BY 4.0"
+   },
+   {
+    "uid": "b0ad92e85bf242d9bf24009a40b4e4d2",
+    "ad": "*Free* Quick terrain test",
+    "puan": 0.825,
+    "benzerlik": 0.263,
+    "ayrim": 0.015,
+    "yuz": 14600,
+    "kunye": "\"*Free* Quick terrain test\" by Kris Teper (https://sketchfab.com/3d-models/b0ad92e85bf242d9bf24009a40b4e4d2) — CC-BY 4.0"
+   },
+   {
+    "uid": "62618c3260b142cfb7ef499d75a8d21a",
+    "ad": "Real Bush",
+    "puan": 0.816,
+    "benzerlik": 0.267,
+    "ayrim": 0.017,
+    "yuz": 472,
+    "kunye": "\"Real Bush\" by Marbles studio (https://sketchfab.com/3d-models/62618c3260b142cfb7ef499d75a8d21a) — CC-BY 4.0"
+   },
+   {
+    "uid": "344c3fd1abe74348bcfd9df5646f9e6d",
+    "ad": "Wood prop",
+    "puan": 0.81,
+    "benzerlik": 0.275,
+    "ayrim": 0.022,
+    "yuz": 1012,
+    "kunye": "\"Wood prop\" by Rzyas (https://sketchfab.com/3d-models/344c3fd1abe74348bcfd9df5646f9e6d) — CC-BY 4.0"
+   },
+   {
+    "uid": "bafac3d3d41048fa8cd42c8d5ca81a4c",
+    "ad": "Target (archery)",
+    "puan": 0.807,
+    "benzerlik": 0.288,
+    "ayrim": 0.044,
+    "yuz": 1870,
+    "kunye": "\"Target (archery)\" by Arkikon (https://sketchfab.com/3d-models/bafac3d3d41048fa8cd42c8d5ca81a4c) — CC-BY 4.0"
+   },
+   {
+    "uid": "c6685062f6d14963b8d695e18d6d7ffe",
+    "ad": "Kashipan - FREE",
+    "puan": 0.807,
+    "benzerlik": 0.295,
+    "ayrim": 0.05,
+    "yuz": 8368,
+    "kunye": "\"Kashipan - FREE\" by Devden (https://sketchfab.com/3d-models/c6685062f6d14963b8d695e18d6d7ffe) — CC-BY 4.0"
+   },
+   {
+    "uid": "8b372b7a807843249a69093c1fa72129",
+    "ad": "Kukulcán Pyramid",
+    "puan": 0.805,
+    "benzerlik": 0.262,
+    "ayrim": 0.043,
+    "yuz": 60009,
+    "kunye": "\"Kukulcán Pyramid\" by SPLEEN VISION (https://sketchfab.com/3d-models/8b372b7a807843249a69093c1fa72129) — CC-BY 4.0"
+   },
+   {
+    "uid": "850bdafb52114971869d272babdb6fe9",
+    "ad": "Old Mobile Game Asset",
+    "puan": 0.797,
+    "benzerlik": 0.292,
+    "ayrim": -0.015,
+    "yuz": 70249,
+    "kunye": "\"Old Mobile Game Asset\" by Ankledot (https://sketchfab.com/3d-models/850bdafb52114971869d272babdb6fe9) — CC-BY 4.0"
+   },
+   {
+    "uid": "c88f57eb0d734484b010c3f170e48d4a",
+    "ad": "Palisade",
+    "puan": 0.796,
+    "benzerlik": 0.275,
+    "ayrim": 0.049,
+    "yuz": 636,
+    "kunye": "\"Palisade\" by adam127 (https://sketchfab.com/3d-models/c88f57eb0d734484b010c3f170e48d4a) — CC-BY 4.0"
+   },
+   {
+    "uid": "273742eea2174598baf2ae37524706a5",
+    "ad": "Christmas Log",
+    "puan": 0.791,
+    "benzerlik": 0.26,
+    "ayrim": 0.054,
+    "yuz": 56514,
+    "kunye": "\"Christmas Log\" by Etienne.Bourdages (https://sketchfab.com/3d-models/273742eea2174598baf2ae37524706a5) — CC-BY 4.0"
+   },
+   {
+    "uid": "4d625a6de5634518a930cb202cf4d2ad",
+    "ad": "Trench",
+    "puan": 0.788,
+    "benzerlik": 0.294,
+    "ayrim": 0.053,
+    "yuz": 39372,
+    "kunye": "\"Trench\" by filthycent (https://sketchfab.com/3d-models/4d625a6de5634518a930cb202cf4d2ad) — CC-BY 4.0"
+   },
+   {
+    "uid": "5b6a33958ffa492a8dd96c12322156f9",
+    "ad": "Hacky Sack / Footbag",
+    "puan": 0.786,
+    "benzerlik": 0.263,
+    "ayrim": 0.034,
+    "yuz": 500,
+    "kunye": "\"Hacky Sack / Footbag\" by Smallpoly (https://sketchfab.com/3d-models/5b6a33958ffa492a8dd96c12322156f9) — CC-BY 4.0"
+   }
+  ],
+  "harabe": [
+   {
+    "uid": "62ab177739c948d7978c0d03342dcae3",
+    "ad": "Rocks set2",
+    "puan": 1.054,
+    "benzerlik": 0.348,
+    "ayrim": 0.091,
+    "yuz": 40041,
+    "kunye": "\"Rocks set2\" by DJMaesen (https://sketchfab.com/3d-models/62ab177739c948d7978c0d03342dcae3) — CC-BY 4.0"
+   },
+   {
+    "uid": "506e4d2755cb4c64bb9d863636c41486",
+    "ad": "Dunga Stone",
+    "puan": 1.036,
+    "benzerlik": 0.363,
+    "ayrim": 0.096,
+    "yuz": 57878,
+    "kunye": "\"Dunga Stone\" by Francesco Coldesina (https://sketchfab.com/3d-models/506e4d2755cb4c64bb9d863636c41486) — CC-BY 4.0"
+   },
+   {
+    "uid": "e163023539ef42dd95b595e7adde9288",
+    "ad": "Ruin of a power plant on the coast of Svalbard",
+    "puan": 0.992,
+    "benzerlik": 0.35,
+    "ayrim": 0.097,
+    "yuz": 230923,
+    "kunye": "\"Ruin of a power plant on the coast of Svalbard\" by Bonn Center for Digital Humanities (https://sketchfab.com/3d-models/e163023539ef42dd95b595e7adde9288) — CC-BY 4.0"
+   },
+   {
+    "uid": "71baea2858784f68bffb2ed6bdeb1219",
+    "ad": "WW1 search light position, Espoo, Finland",
+    "puan": 0.991,
+    "benzerlik": 0.331,
+    "ayrim": 0.149,
+    "yuz": 152036,
+    "kunye": "\"WW1 search light position, Espoo, Finland\" by antti.kekki (https://sketchfab.com/3d-models/71baea2858784f68bffb2ed6bdeb1219) — CC-BY 4.0"
+   },
+   {
+    "uid": "c38426987e6c452d91dcea3b036883a8",
+    "ad": "Old Water well - Dinan",
+    "puan": 0.984,
+    "benzerlik": 0.339,
+    "ayrim": 0.09,
+    "yuz": 387931,
+    "kunye": "\"Old Water well - Dinan\" by noxfcna (https://sketchfab.com/3d-models/c38426987e6c452d91dcea3b036883a8) — CC-BY 4.0"
+   },
+   {
+    "uid": "189d92da96e147e0924c0c0dc5e17d3f",
+    "ad": "Altar Ruins",
+    "puan": 0.979,
+    "benzerlik": 0.335,
+    "ayrim": 0.091,
+    "yuz": 12328,
+    "kunye": "\"Altar Ruins\" by ion_omat (https://sketchfab.com/3d-models/189d92da96e147e0924c0c0dc5e17d3f) — CC-BY 4.0"
+   },
+   {
+    "uid": "936a4b56d71f4a0e972b805d3e09c624",
+    "ad": "Generic Cliff 2_Mobile [RHE]",
+    "puan": 0.977,
+    "benzerlik": 0.345,
+    "ayrim": 0.083,
+    "yuz": 451,
+    "kunye": "\"Generic Cliff 2_Mobile [RHE]\" by tobyfredson (https://sketchfab.com/3d-models/936a4b56d71f4a0e972b805d3e09c624) — CC-BY 4.0"
+   },
+   {
+    "uid": "9a160330d1c14268948248f387889b35",
+    "ad": "Rocks Set 3",
+    "puan": 0.974,
+    "benzerlik": 0.333,
+    "ayrim": 0.06,
+    "yuz": 11352,
+    "kunye": "\"Rocks Set 3\" by DJMaesen (https://sketchfab.com/3d-models/9a160330d1c14268948248f387889b35) — CC-BY 4.0"
+   },
+   {
+    "uid": "f1c78e82d9ce40b08c06748cf56b0c07",
+    "ad": "Hitler highway, unfinished bridge at Ostopovice",
+    "puan": 0.971,
+    "benzerlik": 0.322,
+    "ayrim": 0.094,
+    "yuz": 89898,
+    "kunye": "\"Hitler highway, unfinished bridge at Ostopovice\" by 3dhdscan (https://sketchfab.com/3d-models/f1c78e82d9ce40b08c06748cf56b0c07) — CC-BY 4.0"
+   },
+   {
+    "uid": "c6e78a8ca4814bb5bce1fc0e939de8fd",
+    "ad": "\"Wall\" 3rd June 2020",
+    "puan": 0.967,
+    "benzerlik": 0.39,
+    "ayrim": 0.121,
+    "yuz": 250000,
+    "kunye": "\"\"Wall\" 3rd June 2020\" by Mehmet Kozal (https://sketchfab.com/3d-models/c6e78a8ca4814bb5bce1fc0e939de8fd) — CC-BY 4.0"
+   },
+   {
+    "uid": "6fc21b8dad3940b58e613bf76ab2946f",
+    "ad": "Gate",
+    "puan": 0.965,
+    "benzerlik": 0.364,
+    "ayrim": 0.105,
+    "yuz": 346532,
+    "kunye": "\"Gate\" by Forest Run Forever (https://sketchfab.com/3d-models/6fc21b8dad3940b58e613bf76ab2946f) — CC-BY 4.0"
+   },
+   {
+    "uid": "e01981066a2844ab85d2b8a17edf67bb",
+    "ad": "Ancient columns",
+    "puan": 0.961,
+    "benzerlik": 0.327,
+    "ayrim": 0.08,
+    "yuz": 77700,
+    "kunye": "\"Ancient columns\" by Amarveer (https://sketchfab.com/3d-models/e01981066a2844ab85d2b8a17edf67bb) — CC-BY 4.0"
+   },
+   {
+    "uid": "d6ab317e4bc94c078782efcbc85cc7be",
+    "ad": "Castle Hallway 02",
+    "puan": 0.96,
+    "benzerlik": 0.312,
+    "ayrim": 0.095,
+    "yuz": 10924,
+    "kunye": "\"Castle Hallway 02\" by jimbogies (https://sketchfab.com/3d-models/d6ab317e4bc94c078782efcbc85cc7be) — CC-BY 4.0"
+   },
+   {
+    "uid": "a47aa072225e4a6297c8f0cf12dc14d8",
+    "ad": "Challaborough Pillbox Base",
+    "puan": 0.96,
+    "benzerlik": 0.334,
+    "ayrim": 0.109,
+    "yuz": 323370,
+    "kunye": "\"Challaborough Pillbox Base\" by artfletch (https://sketchfab.com/3d-models/a47aa072225e4a6297c8f0cf12dc14d8) — CC-BY 4.0"
+   },
+   {
+    "uid": "bc0fd04422374b3987162a6c499280d8",
+    "ad": "Medieval Wall Door",
+    "puan": 0.96,
+    "benzerlik": 0.339,
+    "ayrim": 0.107,
+    "yuz": 38722,
+    "kunye": "\"Medieval Wall Door\" by slls666 (https://sketchfab.com/3d-models/bc0fd04422374b3987162a6c499280d8) — CC-BY 4.0"
+   },
+   {
+    "uid": "3095ba43d0cd4a26800a0bce05758b3d",
+    "ad": "Old Column",
+    "puan": 0.955,
+    "benzerlik": 0.343,
+    "ayrim": 0.078,
+    "yuz": 884,
+    "kunye": "\"Old Column\" by Azusa (https://sketchfab.com/3d-models/3095ba43d0cd4a26800a0bce05758b3d) — CC-BY 4.0"
+   },
+   {
+    "uid": "9070b20a2a14415c8e6149d8559d4725",
+    "ad": "Simple Brick Fence",
+    "puan": 0.955,
+    "benzerlik": 0.329,
+    "ayrim": 0.068,
+    "yuz": 606,
+    "kunye": "\"Simple Brick Fence\" by Blender3D (https://sketchfab.com/3d-models/9070b20a2a14415c8e6149d8559d4725) — CC-BY 4.0"
+   },
+   {
+    "uid": "082da1166a814c6e9c9e6c1b38159e4e",
+    "ad": "Cliff",
+    "puan": 0.952,
+    "benzerlik": 0.356,
+    "ayrim": 0.081,
+    "yuz": 5746,
+    "kunye": "\"Cliff\" by DJMaesen (https://sketchfab.com/3d-models/082da1166a814c6e9c9e6c1b38159e4e) — CC-BY 4.0"
+   },
+   {
+    "uid": "ded075151a294ad094b43903ba2f8f59",
+    "ad": "That's one big pile of stick",
+    "puan": 0.942,
+    "benzerlik": 0.301,
+    "ayrim": 0.076,
+    "yuz": 314462,
+    "kunye": "\"That's one big pile of stick\" by Loïc Norgeot (https://sketchfab.com/3d-models/ded075151a294ad094b43903ba2f8f59) — CC-BY 4.0"
+   },
+   {
+    "uid": "31586501cce944f491777403e1c27dc1",
+    "ad": "25-pack burning wall torches (2)",
+    "puan": 0.941,
+    "benzerlik": 0.285,
+    "ayrim": 0.119,
+    "yuz": 85340,
+    "kunye": "\"25-pack burning wall torches (2)\" by Leon_dp (https://sketchfab.com/3d-models/31586501cce944f491777403e1c27dc1) — CC-BY 4.0"
+   },
+   {
+    "uid": "8b372b7a807843249a69093c1fa72129",
+    "ad": "Kukulcán Pyramid",
+    "puan": 0.936,
+    "benzerlik": 0.309,
+    "ayrim": 0.09,
+    "yuz": 60009,
+    "kunye": "\"Kukulcán Pyramid\" by SPLEEN VISION (https://sketchfab.com/3d-models/8b372b7a807843249a69093c1fa72129) — CC-BY 4.0"
+   },
+   {
+    "uid": "07d16897bb0d4a0c943e7b78221257b0",
+    "ad": "Castillo de Aulencia - Spain",
+    "puan": 0.927,
+    "benzerlik": 0.322,
+    "ayrim": 0.067,
+    "yuz": 149941,
+    "kunye": "\"Castillo de Aulencia - Spain\" by VibrantNebula (https://sketchfab.com/3d-models/07d16897bb0d4a0c943e7b78221257b0) — CC-BY 4.0"
+   },
+   {
+    "uid": "91909721747b46679ee641bb1ffe2ee1",
+    "ad": "Sharp Rock 1.0",
+    "puan": 0.927,
+    "benzerlik": 0.32,
+    "ayrim": 0.061,
+    "yuz": 296905,
+    "kunye": "\"Sharp Rock 1.0\" by eoghanhennessy (https://sketchfab.com/3d-models/91909721747b46679ee641bb1ffe2ee1) — CC-BY 4.0"
+   },
+   {
+    "uid": "d1b68f033efc486a98389676b37f6064",
+    "ad": "Aquaeduct",
+    "puan": 0.922,
+    "benzerlik": 0.331,
+    "ayrim": 0.089,
+    "yuz": 6608,
+    "kunye": "\"Aquaeduct\" by mb109237 (https://sketchfab.com/3d-models/d1b68f033efc486a98389676b37f6064) — CC-BY 4.0"
+   }
+  ],
+  "kale": [
+   {
+    "uid": "a174a1449da345b8ab51308032587e71",
+    "ad": "Medieval Town",
+    "puan": 0.962,
+    "benzerlik": 0.345,
+    "ayrim": 0.045,
+    "yuz": 3683,
+    "kunye": "\"Medieval Town\" by fangzhangmnm (https://sketchfab.com/3d-models/a174a1449da345b8ab51308032587e71) — CC-BY 4.0"
+   },
+   {
+    "uid": "8d53815a594843ddbe965f1db77fc3cb",
+    "ad": "Wooden Fortress | Automapping",
+    "puan": 0.948,
+    "benzerlik": 0.327,
+    "ayrim": 0.055,
+    "yuz": 150683,
+    "kunye": "\"Wooden Fortress | Automapping\" by akselmot (https://sketchfab.com/3d-models/8d53815a594843ddbe965f1db77fc3cb) — CC-BY 4.0"
+   },
+   {
+    "uid": "5dbe4dc71d8841339e5e602cdcc3f1fc",
+    "ad": "Castle Villalonso (Zamora, Spain)",
+    "puan": 0.947,
+    "benzerlik": 0.363,
+    "ayrim": 0.026,
+    "yuz": 24479,
+    "kunye": "\"Castle Villalonso (Zamora, Spain)\" by Moøkan (https://sketchfab.com/3d-models/5dbe4dc71d8841339e5e602cdcc3f1fc) — CC-BY 4.0"
+   },
+   {
+    "uid": "70ef075a31ef44ac97bc1459baee7a18",
+    "ad": "Bellver castle",
+    "puan": 0.934,
+    "benzerlik": 0.333,
+    "ayrim": 0.04,
+    "yuz": 541038,
+    "kunye": "\"Bellver castle\" by FUD-UJEP (https://sketchfab.com/3d-models/70ef075a31ef44ac97bc1459baee7a18) — CC-BY 4.0"
+   },
+   {
+    "uid": "0187538094694a47b9de4d1c1f61464a",
+    "ad": "Under water Castle",
+    "puan": 0.931,
+    "benzerlik": 0.36,
+    "ayrim": 0.048,
+    "yuz": 18128,
+    "kunye": "\"Under water Castle\" by Medhatelo (https://sketchfab.com/3d-models/0187538094694a47b9de4d1c1f61464a) — CC-BY 4.0"
+   },
+   {
+    "uid": "713b4c20352e4c9d92bdccda6f996f5f",
+    "ad": "Little Medieval Steps - Fougères Castle",
+    "puan": 0.93,
+    "benzerlik": 0.309,
+    "ayrim": 0.056,
+    "yuz": 558016,
+    "kunye": "\"Little Medieval Steps - Fougères Castle\" by noxfcna (https://sketchfab.com/3d-models/713b4c20352e4c9d92bdccda6f996f5f) — CC-BY 4.0"
+   },
+   {
+    "uid": "a47aa072225e4a6297c8f0cf12dc14d8",
+    "ad": "Challaborough Pillbox Base",
+    "puan": 0.925,
+    "benzerlik": 0.326,
+    "ayrim": 0.09,
+    "yuz": 323370,
+    "kunye": "\"Challaborough Pillbox Base\" by artfletch (https://sketchfab.com/3d-models/a47aa072225e4a6297c8f0cf12dc14d8) — CC-BY 4.0"
+   },
+   {
+    "uid": "894f74bf38e84ca3b42a5c93ccc5aa4d",
+    "ad": "Roman Bastion",
+    "puan": 0.913,
+    "benzerlik": 0.347,
+    "ayrim": 0.064,
+    "yuz": 482171,
+    "kunye": "\"Roman Bastion\" by tim_essex49 (https://sketchfab.com/3d-models/894f74bf38e84ca3b42a5c93ccc5aa4d) — CC-BY 4.0"
+   },
+   {
+    "uid": "2187212928da4dd59df7822a97f18f7b",
+    "ad": "Santuário do Sameiro",
+    "puan": 0.906,
+    "benzerlik": 0.307,
+    "ayrim": 0.056,
+    "yuz": 198449,
+    "kunye": "\"Santuário do Sameiro\" by Shahriar Shahrabi (https://sketchfab.com/3d-models/2187212928da4dd59df7822a97f18f7b) — CC-BY 4.0"
+   },
+   {
+    "uid": "0cbf546419cf499cbabfee3af0916215",
+    "ad": "Fences | Concretes | Metal | Desert | Old | Pack",
+    "puan": 0.903,
+    "benzerlik": 0.29,
+    "ayrim": 0.051,
+    "yuz": 2476,
+    "kunye": "\"Fences | Concretes | Metal | Desert | Old | Pack\" by Erroratten (https://sketchfab.com/3d-models/0cbf546419cf499cbabfee3af0916215) — CC-BY 4.0"
+   },
+   {
+    "uid": "70db4d6c68d04d55b7c032facde45289",
+    "ad": "Monzie castle gate house",
+    "puan": 0.899,
+    "benzerlik": 0.338,
+    "ayrim": 0.038,
+    "yuz": 495820,
+    "kunye": "\"Monzie castle gate house\" by FUD-UJEP (https://sketchfab.com/3d-models/70db4d6c68d04d55b7c032facde45289) — CC-BY 4.0"
+   },
+   {
+    "uid": "8b372b7a807843249a69093c1fa72129",
+    "ad": "Kukulcán Pyramid",
+    "puan": 0.898,
+    "benzerlik": 0.297,
+    "ayrim": 0.073,
+    "yuz": 60009,
+    "kunye": "\"Kukulcán Pyramid\" by SPLEEN VISION (https://sketchfab.com/3d-models/8b372b7a807843249a69093c1fa72129) — CC-BY 4.0"
+   },
+   {
+    "uid": "c7c5c028570f4e90a88814d9264cc31e",
+    "ad": "Aztec Style Temple Kit",
+    "puan": 0.895,
+    "benzerlik": 0.285,
+    "ayrim": 0.058,
+    "yuz": 392103,
+    "kunye": "\"Aztec Style Temple Kit\" by Zaxel (https://sketchfab.com/3d-models/c7c5c028570f4e90a88814d9264cc31e) — CC-BY 4.0"
+   },
+   {
+    "uid": "a229821e9f91413a95d939b2c8412db9",
+    "ad": "modular fortress, Free",
+    "puan": 0.894,
+    "benzerlik": 0.343,
+    "ayrim": 0.041,
+    "yuz": 21454,
+    "kunye": "\"modular fortress, Free\" by FelikinRuslan (https://sketchfab.com/3d-models/a229821e9f91413a95d939b2c8412db9) — CC-BY 4.0"
+   },
+   {
+    "uid": "42cdf8e97e954dd4af0c2d864b600352",
+    "ad": "Ptichya tower of Kitay-gorod kremlin in Moscow",
+    "puan": 0.892,
+    "benzerlik": 0.328,
+    "ayrim": 0.048,
+    "yuz": 200114,
+    "kunye": "\"Ptichya tower of Kitay-gorod kremlin in Moscow\" by Mikhail Volkov (https://sketchfab.com/3d-models/42cdf8e97e954dd4af0c2d864b600352) — CC-BY 4.0"
+   },
+   {
+    "uid": "62ab177739c948d7978c0d03342dcae3",
+    "ad": "Rocks set2",
+    "puan": 0.891,
+    "benzerlik": 0.29,
+    "ayrim": 0.033,
+    "yuz": 40041,
+    "kunye": "\"Rocks set2\" by DJMaesen (https://sketchfab.com/3d-models/62ab177739c948d7978c0d03342dcae3) — CC-BY 4.0"
+   },
+   {
+    "uid": "07d16897bb0d4a0c943e7b78221257b0",
+    "ad": "Castillo de Aulencia - Spain",
+    "puan": 0.884,
+    "benzerlik": 0.33,
+    "ayrim": 0.02,
+    "yuz": 149941,
+    "kunye": "\"Castillo de Aulencia - Spain\" by VibrantNebula (https://sketchfab.com/3d-models/07d16897bb0d4a0c943e7b78221257b0) — CC-BY 4.0"
+   },
+   {
+    "uid": "a288912869b3409aa63ddadbd876fd76",
+    "ad": "Low Poly Castle",
+    "puan": 0.883,
+    "benzerlik": 0.348,
+    "ayrim": 0.047,
+    "yuz": 3030,
+    "kunye": "\"Low Poly Castle\" by Yanez Designs (https://sketchfab.com/3d-models/a288912869b3409aa63ddadbd876fd76) — CC-BY 4.0"
+   },
+   {
+    "uid": "c32c0d76901b4b12af8bea9024c66765",
+    "ad": "Stobnica castle",
+    "puan": 0.882,
+    "benzerlik": 0.297,
+    "ayrim": 0.047,
+    "yuz": 516968,
+    "kunye": "\"Stobnica castle\" by FUD-UJEP (https://sketchfab.com/3d-models/c32c0d76901b4b12af8bea9024c66765) — CC-BY 4.0"
+   },
+   {
+    "uid": "c1f1db8c352d43c98b95911455c8b1d5",
+    "ad": "Trinity Bridge Crowland",
+    "puan": 0.879,
+    "benzerlik": 0.356,
+    "ayrim": 0.067,
+    "yuz": 493760,
+    "kunye": "\"Trinity Bridge Crowland\" by The Heritage Advisory Ltd (https://sketchfab.com/3d-models/c1f1db8c352d43c98b95911455c8b1d5) — CC-BY 4.0"
+   },
+   {
+    "uid": "af38c38a25c14f979e094f6477d77316",
+    "ad": "Asset medieval log building",
+    "puan": 0.876,
+    "benzerlik": 0.308,
+    "ayrim": 0.016,
+    "yuz": 37193,
+    "kunye": "\"Asset medieval log building\" by KIFIR (https://sketchfab.com/3d-models/af38c38a25c14f979e094f6477d77316) — CC-BY 4.0"
+   },
+   {
+    "uid": "7c180782e9554abcbd63d9c098df7bac",
+    "ad": "San Vicente del Valle (MIX)",
+    "puan": 0.876,
+    "benzerlik": 0.295,
+    "ayrim": 0.049,
+    "yuz": 59829,
+    "kunye": "\"San Vicente del Valle (MIX)\" by Moøkan (https://sketchfab.com/3d-models/7c180782e9554abcbd63d9c098df7bac) — CC-BY 4.0"
+   },
+   {
+    "uid": "11f3fb2585ad45d4927a26617535c427",
+    "ad": "Penafiel castle",
+    "puan": 0.874,
+    "benzerlik": 0.269,
+    "ayrim": 0.087,
+    "yuz": 448216,
+    "kunye": "\"Penafiel castle\" by FUD-UJEP (https://sketchfab.com/3d-models/11f3fb2585ad45d4927a26617535c427) — CC-BY 4.0"
+   },
+   {
+    "uid": "e5823e1001354b4f914238e849763ac8",
+    "ad": "Restormel  castle",
+    "puan": 0.872,
+    "benzerlik": 0.297,
+    "ayrim": 0.053,
+    "yuz": 270599,
+    "kunye": "\"Restormel  castle\" by FUD-UJEP (https://sketchfab.com/3d-models/e5823e1001354b4f914238e849763ac8) — CC-BY 4.0"
+   }
+  ],
+  "kutuk": [
+   {
+    "uid": "a8196d4889464ab7b5dfdbae60cfd708",
+    "ad": "Wood chopping trunk base",
+    "puan": 1.052,
+    "benzerlik": 0.353,
+    "ayrim": 0.109,
+    "yuz": 50000,
+    "kunye": "\"Wood chopping trunk base\" by matousekfoto (https://sketchfab.com/3d-models/a8196d4889464ab7b5dfdbae60cfd708) — CC-BY 4.0"
+   },
+   {
+    "uid": "54d0c962a0e24dadb2c01477fd4741f9",
+    "ad": "Logs",
+    "puan": 1.043,
+    "benzerlik": 0.365,
+    "ayrim": 0.121,
+    "yuz": 57106,
+    "kunye": "\"Logs\" by Kathrin&Christian (https://sketchfab.com/3d-models/54d0c962a0e24dadb2c01477fd4741f9) — CC-BY 4.0"
+   },
+   {
+    "uid": "1f78939a656e48509eb920bb7a44d344",
+    "ad": "\"La Brière\" Anchor",
+    "puan": 1.009,
+    "benzerlik": 0.353,
+    "ayrim": 0.105,
+    "yuz": 24540,
+    "kunye": "\"\"La Brière\" Anchor\" by Loïc Norgeot (https://sketchfab.com/3d-models/1f78939a656e48509eb920bb7a44d344) — CC-BY 4.0"
+   },
+   {
+    "uid": "4ea00ccc12524db9b5a229ba969038c0",
+    "ad": "Stump 4",
+    "puan": 1.008,
+    "benzerlik": 0.347,
+    "ayrim": 0.1,
+    "yuz": 14845,
+    "kunye": "\"Stump 4\" by Alexandre González Rivas (https://sketchfab.com/3d-models/4ea00ccc12524db9b5a229ba969038c0) — CC-BY 4.0"
+   },
+   {
+    "uid": "389df4cc80fd444e9de374df44f95fba",
+    "ad": "Stump",
+    "puan": 1.003,
+    "benzerlik": 0.36,
+    "ayrim": 0.079,
+    "yuz": 372,
+    "kunye": "\"Stump\" by Ruslan Malovsky (https://sketchfab.com/3d-models/389df4cc80fd444e9de374df44f95fba) — CC-BY 4.0"
+   },
+   {
+    "uid": "7efdf3304fa64258a90be4f47b9aedb6",
+    "ad": "Dead tree log stump",
+    "puan": 0.999,
+    "benzerlik": 0.347,
+    "ayrim": 0.11,
+    "yuz": 13374,
+    "kunye": "\"Dead tree log stump\" by Free 3D Models (https://sketchfab.com/3d-models/7efdf3304fa64258a90be4f47b9aedb6) — CC-BY 4.0"
+   },
+   {
+    "uid": "00a33b0d18804851838fd4bf28613465",
+    "ad": "Day 327: dead tree",
+    "puan": 0.999,
+    "benzerlik": 0.387,
+    "ayrim": 0.121,
+    "yuz": 99391,
+    "kunye": "\"Day 327: dead tree\" by Emm (Scenario) (https://sketchfab.com/3d-models/00a33b0d18804851838fd4bf28613465) — CC-BY 4.0"
+   },
+   {
+    "uid": "40a3c591d4634582b8425abc72585729",
+    "ad": "Tree Stump",
+    "puan": 0.987,
+    "benzerlik": 0.357,
+    "ayrim": 0.09,
+    "yuz": 1862,
+    "kunye": "\"Tree Stump\" by Cat O. (https://sketchfab.com/3d-models/40a3c591d4634582b8425abc72585729) — CC-BY 4.0"
+   },
+   {
+    "uid": "04d51f5c2fb643aab3b93b451d1b77c9",
+    "ad": "Stylized tree stump",
+    "puan": 0.987,
+    "benzerlik": 0.358,
+    "ayrim": 0.068,
+    "yuz": 1072,
+    "kunye": "\"Stylized tree stump\" by Aartee (https://sketchfab.com/3d-models/04d51f5c2fb643aab3b93b451d1b77c9) — CC-BY 4.0"
+   },
+   {
+    "uid": "24262ed417244b37971a9ed254410a9f",
+    "ad": "Wooden Stump 3d scan",
+    "puan": 0.98,
+    "benzerlik": 0.359,
+    "ayrim": 0.092,
+    "yuz": 100000,
+    "kunye": "\"Wooden Stump 3d scan\" by grafi (https://sketchfab.com/3d-models/24262ed417244b37971a9ed254410a9f) — CC-BY 4.0"
+   },
+   {
+    "uid": "95023859e97f44ddb654037c1932f65c",
+    "ad": "Stump in the meadow 1",
+    "puan": 0.97,
+    "benzerlik": 0.34,
+    "ayrim": 0.09,
+    "yuz": 40272,
+    "kunye": "\"Stump in the meadow 1\" by 3dhdscan (https://sketchfab.com/3d-models/95023859e97f44ddb654037c1932f65c) — CC-BY 4.0"
+   },
+   {
+    "uid": "1334e4f7765d4d42a94cece14a0150d7",
+    "ad": "stump_05",
+    "puan": 0.969,
+    "benzerlik": 0.341,
+    "ayrim": 0.091,
+    "yuz": 99998,
+    "kunye": "\"stump_05\" by Piotr Jędrzejko (https://sketchfab.com/3d-models/1334e4f7765d4d42a94cece14a0150d7) — CC-BY 4.0"
+   },
+   {
+    "uid": "c25e5fc2bfa54d24a165a8a207c0a6d7",
+    "ad": "Tree",
+    "puan": 0.969,
+    "benzerlik": 0.318,
+    "ayrim": 0.062,
+    "yuz": 149384,
+    "kunye": "\"Tree\" by Epic_Tree_Store (https://sketchfab.com/3d-models/c25e5fc2bfa54d24a165a8a207c0a6d7) — CC-BY 4.0"
+   },
+   {
+    "uid": "addc2aef9e534a93a8798320fea440ef",
+    "ad": "Low Poly: Dead Tree",
+    "puan": 0.961,
+    "benzerlik": 0.338,
+    "ayrim": 0.09,
+    "yuz": 1928,
+    "kunye": "\"Low Poly: Dead Tree\" by ClintonAbbott.Art (https://sketchfab.com/3d-models/addc2aef9e534a93a8798320fea440ef) — CC-BY 4.0"
+   },
+   {
+    "uid": "002239559fc3402ea07c14337bc23ce0",
+    "ad": "Tree stump diorama",
+    "puan": 0.96,
+    "benzerlik": 0.348,
+    "ayrim": 0.065,
+    "yuz": 4947,
+    "kunye": "\"Tree stump diorama\" by Michalina \"Miszla\" Gąsienica-Laskowy (https://sketchfab.com/3d-models/002239559fc3402ea07c14337bc23ce0) — CC-BY 4.0"
+   },
+   {
+    "uid": "b0edfdc157e94ea093ee959c65db38de",
+    "ad": "Realistic Cracked Tree Game-Ready prop",
+    "puan": 0.958,
+    "benzerlik": 0.349,
+    "ayrim": 0.07,
+    "yuz": 3509,
+    "kunye": "\"Realistic Cracked Tree Game-Ready prop\" by Aliosa (https://sketchfab.com/3d-models/b0edfdc157e94ea093ee959c65db38de) — CC-BY 4.0"
+   },
+   {
+    "uid": "3f4205a30a7d4adda50c775fb8cce06c",
+    "ad": "Log Pile (Game Ready / 2K PBR)",
+    "puan": 0.955,
+    "benzerlik": 0.312,
+    "ayrim": 0.111,
+    "yuz": 3858,
+    "kunye": "\"Log Pile (Game Ready / 2K PBR)\" by Meerschaum Digital (https://sketchfab.com/3d-models/3f4205a30a7d4adda50c775fb8cce06c) — CC-BY 4.0"
+   },
+   {
+    "uid": "ae2818368ae345b89537f80d38a3ff94",
+    "ad": "Semi cut trunk bench",
+    "puan": 0.939,
+    "benzerlik": 0.353,
+    "ayrim": 0.062,
+    "yuz": 98650,
+    "kunye": "\"Semi cut trunk bench\" by matousekfoto (https://sketchfab.com/3d-models/ae2818368ae345b89537f80d38a3ff94) — CC-BY 4.0"
+   },
+   {
+    "uid": "efd0ac8c5cca46bfaae91b3851b9c75f",
+    "ad": "Campfire Wood Survival Warm and Light",
+    "puan": 0.934,
+    "benzerlik": 0.323,
+    "ayrim": 0.062,
+    "yuz": 34080,
+    "kunye": "\"Campfire Wood Survival Warm and Light\" by digrafstudio (https://sketchfab.com/3d-models/efd0ac8c5cca46bfaae91b3851b9c75f) — CC-BY 4.0"
+   },
+   {
+    "uid": "fb573067b02f49e193e293b6112e7712",
+    "ad": "Campfire",
+    "puan": 0.929,
+    "benzerlik": 0.328,
+    "ayrim": 0.066,
+    "yuz": 412,
+    "kunye": "\"Campfire\" by Tactical_Gamer (https://sketchfab.com/3d-models/fb573067b02f49e193e293b6112e7712) — CC-BY 4.0"
+   },
+   {
+    "uid": "e167efcb7a01479babb99a2997878211",
+    "ad": "Viking Axe",
+    "puan": 0.921,
+    "benzerlik": 0.309,
+    "ayrim": 0.072,
+    "yuz": 8910,
+    "kunye": "\"Viking Axe\" by re1monsen (https://sketchfab.com/3d-models/e167efcb7a01479babb99a2997878211) — CC-BY 4.0"
+   },
+   {
+    "uid": "60b03030191a443eacf691b6e9dce7a7",
+    "ad": "Tree Stump 1",
+    "puan": 0.91,
+    "benzerlik": 0.323,
+    "ayrim": 0.059,
+    "yuz": 29912,
+    "kunye": "\"Tree Stump 1\" by Alexandre González Rivas (https://sketchfab.com/3d-models/60b03030191a443eacf691b6e9dce7a7) — CC-BY 4.0"
+   },
+   {
+    "uid": "4929d9f83c4c465792dcdc07fa342e57",
+    "ad": "Firewood LOW POLY",
+    "puan": 0.909,
+    "benzerlik": 0.291,
+    "ayrim": 0.087,
+    "yuz": 16018,
+    "kunye": "\"Firewood LOW POLY\" by Igor (https://sketchfab.com/3d-models/4929d9f83c4c465792dcdc07fa342e57) — CC-BY 4.0"
+   },
+   {
+    "uid": "3ad088e629c64680ab068afd50bd4d5c",
+    "ad": "Old big stump",
+    "puan": 0.902,
+    "benzerlik": 0.341,
+    "ayrim": 0.056,
+    "yuz": 100574,
+    "kunye": "\"Old big stump\" by 3dhdscan (https://sketchfab.com/3d-models/3ad088e629c64680ab068afd50bd4d5c) — CC-BY 4.0"
+   }
+  ],
+  "ates_odun": [
+   {
+    "uid": "efd0ac8c5cca46bfaae91b3851b9c75f",
+    "ad": "Campfire Wood Survival Warm and Light",
+    "puan": 1.063,
+    "benzerlik": 0.369,
+    "ayrim": 0.108,
+    "yuz": 34080,
+    "kunye": "\"Campfire Wood Survival Warm and Light\" by digrafstudio (https://sketchfab.com/3d-models/efd0ac8c5cca46bfaae91b3851b9c75f) — CC-BY 4.0"
+   },
+   {
+    "uid": "3f4205a30a7d4adda50c775fb8cce06c",
+    "ad": "Log Pile (Game Ready / 2K PBR)",
+    "puan": 1.029,
+    "benzerlik": 0.338,
+    "ayrim": 0.137,
+    "yuz": 3858,
+    "kunye": "\"Log Pile (Game Ready / 2K PBR)\" by Meerschaum Digital (https://sketchfab.com/3d-models/3f4205a30a7d4adda50c775fb8cce06c) — CC-BY 4.0"
+   },
+   {
+    "uid": "fb573067b02f49e193e293b6112e7712",
+    "ad": "Campfire",
+    "puan": 1.022,
+    "benzerlik": 0.362,
+    "ayrim": 0.099,
+    "yuz": 412,
+    "kunye": "\"Campfire\" by Tactical_Gamer (https://sketchfab.com/3d-models/fb573067b02f49e193e293b6112e7712) — CC-BY 4.0"
+   },
+   {
+    "uid": "9ef5ef02ba7e4ac1a2ed3e8e379a6eed",
+    "ad": "Campfire fire pit hole ash with stones",
+    "puan": 1.021,
+    "benzerlik": 0.333,
+    "ayrim": 0.115,
+    "yuz": 49981,
+    "kunye": "\"Campfire fire pit hole ash with stones\" by matousekfoto (https://sketchfab.com/3d-models/9ef5ef02ba7e4ac1a2ed3e8e379a6eed) — CC-BY 4.0"
+   },
+   {
+    "uid": "4929d9f83c4c465792dcdc07fa342e57",
+    "ad": "Firewood LOW POLY",
+    "puan": 0.983,
+    "benzerlik": 0.317,
+    "ayrim": 0.114,
+    "yuz": 16018,
+    "kunye": "\"Firewood LOW POLY\" by Igor (https://sketchfab.com/3d-models/4929d9f83c4c465792dcdc07fa342e57) — CC-BY 4.0"
+   },
+   {
+    "uid": "abff5851ea734cbfa2d9a025425ae5b9",
+    "ad": "Camp fire",
+    "puan": 0.976,
+    "benzerlik": 0.359,
+    "ayrim": 0.088,
+    "yuz": 6894,
+    "kunye": "\"Camp fire\" by Joe (https://sketchfab.com/3d-models/abff5851ea734cbfa2d9a025425ae5b9) — CC-BY 4.0"
+   },
+   {
+    "uid": "061fb52ed5b04b5096d8cb9b7030611b",
+    "ad": "Scrolls",
+    "puan": 0.93,
+    "benzerlik": 0.318,
+    "ayrim": 0.081,
+    "yuz": 17856,
+    "kunye": "\"Scrolls\" by Tomations (https://sketchfab.com/3d-models/061fb52ed5b04b5096d8cb9b7030611b) — CC-BY 4.0"
+   },
+   {
+    "uid": "9ef57c8f32f04576990a3b9f145249b5",
+    "ad": "Campfire with Pot",
+    "puan": 0.911,
+    "benzerlik": 0.326,
+    "ayrim": 0.07,
+    "yuz": 21040,
+    "kunye": "\"Campfire with Pot\" by EsiHere (https://sketchfab.com/3d-models/9ef57c8f32f04576990a3b9f145249b5) — CC-BY 4.0"
+   },
+   {
+    "uid": "c9d956a68c894a92bc5bedd5fed95831",
+    "ad": "Campfire",
+    "puan": 0.909,
+    "benzerlik": 0.306,
+    "ayrim": 0.089,
+    "yuz": 1440,
+    "kunye": "\"Campfire\" by filthycent (https://sketchfab.com/3d-models/c9d956a68c894a92bc5bedd5fed95831) — CC-BY 4.0"
+   },
+   {
+    "uid": "54d0c962a0e24dadb2c01477fd4741f9",
+    "ad": "Logs",
+    "puan": 0.907,
+    "benzerlik": 0.316,
+    "ayrim": 0.072,
+    "yuz": 57106,
+    "kunye": "\"Logs\" by Kathrin&Christian (https://sketchfab.com/3d-models/54d0c962a0e24dadb2c01477fd4741f9) — CC-BY 4.0"
+   },
+   {
+    "uid": "1ef99d8d5bda4995871bcf39ef4bcb1d",
+    "ad": "Campfire",
+    "puan": 0.907,
+    "benzerlik": 0.341,
+    "ayrim": 0.081,
+    "yuz": 1264,
+    "kunye": "\"Campfire\" by Perlings (https://sketchfab.com/3d-models/1ef99d8d5bda4995871bcf39ef4bcb1d) — CC-BY 4.0"
+   },
+   {
+    "uid": "002239559fc3402ea07c14337bc23ce0",
+    "ad": "Tree stump diorama",
+    "puan": 0.893,
+    "benzerlik": 0.324,
+    "ayrim": 0.041,
+    "yuz": 4947,
+    "kunye": "\"Tree stump diorama\" by Michalina \"Miszla\" Gąsienica-Laskowy (https://sketchfab.com/3d-models/002239559fc3402ea07c14337bc23ce0) — CC-BY 4.0"
+   },
+   {
+    "uid": "c88f57eb0d734484b010c3f170e48d4a",
+    "ad": "Palisade",
+    "puan": 0.862,
+    "benzerlik": 0.298,
+    "ayrim": 0.072,
+    "yuz": 636,
+    "kunye": "\"Palisade\" by adam127 (https://sketchfab.com/3d-models/c88f57eb0d734484b010c3f170e48d4a) — CC-BY 4.0"
+   },
+   {
+    "uid": "344c3fd1abe74348bcfd9df5646f9e6d",
+    "ad": "Wood prop",
+    "puan": 0.858,
+    "benzerlik": 0.292,
+    "ayrim": 0.039,
+    "yuz": 1012,
+    "kunye": "\"Wood prop\" by Rzyas (https://sketchfab.com/3d-models/344c3fd1abe74348bcfd9df5646f9e6d) — CC-BY 4.0"
+   },
+   {
+    "uid": "a8196d4889464ab7b5dfdbae60cfd708",
+    "ad": "Wood chopping trunk base",
+    "puan": 0.851,
+    "benzerlik": 0.281,
+    "ayrim": 0.037,
+    "yuz": 50000,
+    "kunye": "\"Wood chopping trunk base\" by matousekfoto (https://sketchfab.com/3d-models/a8196d4889464ab7b5dfdbae60cfd708) — CC-BY 4.0"
+   },
+   {
+    "uid": "3abbd8a21c1d402495c49b94e6c6a37c",
+    "ad": "Lit Torch [Free Download]",
+    "puan": 0.846,
+    "benzerlik": 0.269,
+    "ayrim": 0.068,
+    "yuz": 568,
+    "kunye": "\"Lit Torch [Free Download]\" by scrampunk (https://sketchfab.com/3d-models/3abbd8a21c1d402495c49b94e6c6a37c) — CC-BY 4.0"
+   },
+   {
+    "uid": "e167efcb7a01479babb99a2997878211",
+    "ad": "Viking Axe",
+    "puan": 0.842,
+    "benzerlik": 0.281,
+    "ayrim": 0.043,
+    "yuz": 8910,
+    "kunye": "\"Viking Axe\" by re1monsen (https://sketchfab.com/3d-models/e167efcb7a01479babb99a2997878211) — CC-BY 4.0"
+   },
+   {
+    "uid": "7efdf3304fa64258a90be4f47b9aedb6",
+    "ad": "Dead tree log stump",
+    "puan": 0.833,
+    "benzerlik": 0.287,
+    "ayrim": 0.051,
+    "yuz": 13374,
+    "kunye": "\"Dead tree log stump\" by Free 3D Models (https://sketchfab.com/3d-models/7efdf3304fa64258a90be4f47b9aedb6) — CC-BY 4.0"
+   },
+   {
+    "uid": "98230227d3394bc783d191276843909d",
+    "ad": "Stump: Now with bigger mushrooms",
+    "puan": 0.825,
+    "benzerlik": 0.314,
+    "ayrim": 0.065,
+    "yuz": 69706,
+    "kunye": "\"Stump: Now with bigger mushrooms\" by Abby Crawford (https://sketchfab.com/3d-models/98230227d3394bc783d191276843909d) — CC-BY 4.0"
+   },
+   {
+    "uid": "3bc7004a7bd24a4484351a412f20374c",
+    "ad": "Cozy Campfire - Shape Key Animation",
+    "puan": 0.822,
+    "benzerlik": 0.297,
+    "ayrim": 0.017,
+    "yuz": 11406,
+    "kunye": "\"Cozy Campfire - Shape Key Animation\" by aqpetteri (https://sketchfab.com/3d-models/3bc7004a7bd24a4484351a412f20374c) — CC-BY 4.0"
+   },
+   {
+    "uid": "e50ed2b965ba4d4a8f0e2b7b39cdfc92",
+    "ad": "Stump from the forest at the dam",
+    "puan": 0.82,
+    "benzerlik": 0.27,
+    "ayrim": 0.046,
+    "yuz": 64392,
+    "kunye": "\"Stump from the forest at the dam\" by 3dhdscan (https://sketchfab.com/3d-models/e50ed2b965ba4d4a8f0e2b7b39cdfc92) — CC-BY 4.0"
+   },
+   {
+    "uid": "04d51f5c2fb643aab3b93b451d1b77c9",
+    "ad": "Stylized tree stump",
+    "puan": 0.818,
+    "benzerlik": 0.298,
+    "ayrim": 0.008,
+    "yuz": 1072,
+    "kunye": "\"Stylized tree stump\" by Aartee (https://sketchfab.com/3d-models/04d51f5c2fb643aab3b93b451d1b77c9) — CC-BY 4.0"
+   },
+   {
+    "uid": "238fafedf6a74b7fa080ce611711c341",
+    "ad": "Primal hunter",
+    "puan": 0.816,
+    "benzerlik": 0.26,
+    "ayrim": 0.024,
+    "yuz": 15568,
+    "kunye": "\"Primal hunter\" by minghauLoh (https://sketchfab.com/3d-models/238fafedf6a74b7fa080ce611711c341) — CC-BY 4.0"
+   },
+   {
+    "uid": "1f78939a656e48509eb920bb7a44d344",
+    "ad": "\"La Brière\" Anchor",
+    "puan": 0.815,
+    "benzerlik": 0.284,
+    "ayrim": 0.035,
+    "yuz": 24540,
+    "kunye": "\"\"La Brière\" Anchor\" by Loïc Norgeot (https://sketchfab.com/3d-models/1f78939a656e48509eb920bb7a44d344) — CC-BY 4.0"
+   }
+  ]
+ }
+}
