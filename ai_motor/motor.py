@@ -74,7 +74,8 @@ for i, c in enumerate(j["cekimler"]):
     def uret(mdl, hedef):
         if mdl == "ltx":
             en, boy = [int(x) for x in j.get("cozunurluk", "1280*704").split("*")]
-            k = (f"{sys.executable} {shlex.quote(os.path.join(DEPO, 'ai_motor', 'ltx_uret.py'))} {shlex.quote(girdi)} {shlex.quote(hedef)} "
+            ltx_py = os.environ.get("LTX_PY", sys.executable)   # LTX ayrı sanal ortamda (Wan ile paket çakışması olmasın)
+            k = (f"{ltx_py} {shlex.quote(os.path.join(DEPO, 'ai_motor', 'ltx_uret.py'))} {shlex.quote(girdi)} {shlex.quote(hedef)} "
                  f"{shlex.quote(c['istem'])} {shlex.quote(j.get('negatif', ''))} {c.get('sure', 5)} {en} {boy}")
         else:
             k = (f"cd {shlex.quote(WAN)} && {sys.executable} generate.py --task ti2v-5B --size {j.get('cozunurluk', '1280*704')} "
@@ -89,10 +90,12 @@ for i, c in enumerate(j["cekimler"]):
             sat = [l for l in h.stdout.splitlines() if l.startswith("HAKEM ")]
             puan = json.loads(sat[-1][6:]) if sat else None
         print(f"   {mdl}: {'tamam' if tamam else 'HATA'} ({round(time.time() - t0)} sn) hakem={puan}", flush=True)
-        if not tamam: print(r_.stderr[-1500:])
+        if not tamam:
+            print((r_.stdout or "")[-1200:]); print((r_.stderr or "")[-1500:])
+            hatalar.append(f"{mdl}: " + ((r_.stderr or r_.stdout or "")[-600:]))
         return tamam, puan, round(time.time() - t0)
 
-    t = time.time(); adaylar = {}
+    t = time.time(); adaylar = {}; hatalar = []
     for mdl in (model,):                             # her çekim için TEK üretim
         hedef = cikti.replace(".mp4", f"_{mdl}.mp4")
         tamam, puan, sure_ = uret(mdl, hedef)
@@ -108,10 +111,9 @@ for i, c in enumerate(j["cekimler"]):
         plan = c.get("plan", "orta")                 # hakem puanını öğren (model × plan türü)
         ISTAT.setdefault(plan, {}).setdefault(model, []).append(adaylar[model][0])
         json.dump(ISTAT, open(ISTAT_YOL, "w"), ensure_ascii=False, indent=1)
-    r = subprocess.CompletedProcess("", 0 if ok else 1, "", "")
     print(f"[{i + 1}/{len(j['cekimler'])}] {c['ad']} ({model}): {'tamam' if ok else 'HATA'} ({sn // 60} dk {sn % 60} sn)", flush=True)
     if not ok:
-        print(r.stderr[-2500:]); rapor["cekimler"].append({"ad": c["ad"], "hata": r.stderr[-800:]}); break
+        rapor["cekimler"].append({"ad": c["ad"], "hata": hatalar}); break
     rapor["cekimler"].append({"ad": c["ad"], "model": model, "sn": sn, "dosya": cikti,
                               "adaylar": {m_: v[2] for m_, v in adaylar.items()}}); onceki = cikti
 # birleştir (zincir klipler kesintisiz akar: sert kesme yok)
