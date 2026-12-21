@@ -9,10 +9,10 @@ import varlik
 
 PROFIL = {
     # güneş yüksekliği(°), güneş rengi, güneş gücü, gökyüzü gücü, HDRI adayları, sis rengi, sis yoğunluğu, renk dengesi (gölge, orta, ışık)
-    "altin_saat": {"yuk": 9, "renk": (1.0, 0.70, 0.42), "guc": 7.0, "gok": 0.45,
+    "altin_saat": {"yuk": 14, "renk": (1.0, 0.74, 0.48), "guc": 6.5, "gok": 0.45,
                    "hdri": ["qwantani_late_afternoon_puresky", "kloofendal_48d_partly_cloudy_puresky"], "hdri_kat": "sunrise-sunset",
-                   "sis": (0.95, 0.78, 0.58), "sis_yog": 0.0009, "golge": (0.88, 0.98, 1.10), "orta": (1.0, 0.98, 0.95), "isik": (1.12, 1.0, 0.86),
-                   "doyma": 1.12, "pus": 0.45},
+                   "sis": (0.95, 0.80, 0.62), "sis_yog": 0.00028, "golge": (0.88, 0.98, 1.10), "orta": (1.0, 0.98, 0.95), "isik": (1.12, 1.0, 0.86),
+                   "doyma": 1.15, "pus": 0.25},
     "kasvetli": {"yuk": 22, "renk": (0.92, 0.95, 1.0), "guc": 2.5, "gok": 0.9,
                  "hdri": ["kloofendal_overcast_puresky", "overcast_soil_puresky"], "hdri_kat": "overcast",
                  "sis": (0.70, 0.74, 0.78), "sis_yog": 0.0014, "golge": (0.92, 0.98, 1.08), "orta": (0.98, 0.99, 1.0), "isik": (1.0, 1.0, 1.02),
