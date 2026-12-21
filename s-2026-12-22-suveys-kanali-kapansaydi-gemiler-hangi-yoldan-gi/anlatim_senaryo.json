@@ -1,0 +1,386 @@
+{
+ "baslik": "Süveyş Kanalı Kapansaydı Dünya Nasıl Değişirdi? 🚢🌍",
+ "aciklama": "Tek bir geminin karaya oturmasıyla dünya ticareti nasıl kilitlendi? Süveyş Kanalı tamamen kapansaydı gemiler hangi rotaya mahkûm kalırdı? Bu domino etkisinin arkasındaki çarpıcı coğrafyayı inceliyoruz.",
+ "sahneler": [
+  {
+   "tur": "dunya",
+   "etiket": "KRİZ | 2021",
+   "baslik": "DÜNYA TİCARETİ BİR GÜNDE KİLİTLENDİ!",
+   "kamera": {
+    "merkez": [
+     32.3,
+     30.5
+    ],
+    "genislik_km": 1200
+   },
+   "ulkeler": [
+    {
+     "iso": "EG",
+     "renk": "#e74c3c"
+    }
+   ],
+   "noktalar": [
+    {
+     "konum": [
+      32.35,
+      30.01
+     ],
+     "etiket": "Ever Given",
+     "deger": "Mart 2021",
+     "ikon": "ulasim"
+    }
+   ],
+   "buyuk_yazi": {
+    "yazi": "MART 2021",
+    "ust": "TEK BİR AN DÜNYAYI DEĞİŞTİRDİ",
+    "cumle": 0
+   },
+   "anlatim": [
+    {
+     "metin": "Mart 2021'de dev bir konteyner gemisi çapraz sıkıştı ve tek bir anla dünya dondu.",
+     "anlam": "olay",
+     "kartlar": [
+      "C21"
+     ]
+    }
+   ]
+  },
+  {
+   "tur": "dunya",
+   "etiket": "DOMİNO | ZİNCİR",
+   "kamera": {
+    "merkez": [
+     32.5,
+     30.0
+    ],
+    "genislik_km": 400
+   },
+   "kamera_son": {
+    "merkez": [
+     32.55,
+     30.45
+    ],
+    "genislik_km": 250
+   },
+   "ulkeler": [
+    {
+     "iso": "EG"
+    }
+   ],
+   "foto": [
+    {
+     "ara": "Suez Canal ship container",
+     "konum": [
+      32.34,
+      30.4
+     ],
+     "alt": "Süveyş Kanalı",
+     "cumle": 0
+    }
+   ],
+   "rozetler": [
+    {
+     "ikon": "para",
+     "deger": "100 Milyar $",
+     "konum": [
+      33.0,
+      30.2
+     ],
+     "renk": "#f39c12"
+    }
+   ],
+   "anlatim": [
+    {
+     "metin": "193,3 kilometrelik bu dar su yolu tıkanınca küresel zararın 100 milyar doları bulduğu düşünüldü.",
+     "anlam": "buyukluk",
+     "kartlar": [
+      "C3",
+      "C23"
+     ]
+    }
+   ]
+  },
+  {
+   "tur": "olcek",
+   "baslik": "KANALIN GELİŞİMİ",
+   "birim": "km",
+   "ogeler": [
+    {
+     "etiket": "1869 Açılış",
+     "deger": 164
+    },
+    {
+     "etiket": "Günümüz Boyu",
+     "deger": 193.3
+    }
+   ],
+   "anlatim": [
+    {
+     "metin": "1. COĞRAFYA: Osmanlı döneminde 164 kilometre açılan kanal zamanla genişletildi.",
+     "anlam": "degisim",
+     "kartlar": [
+      "C1",
+      "C24",
+      "C23"
+     ]
+    }
+   ]
+  },
+  {
+   "tur": "harita",
+   "harita_turu": "rota",
+   "yil": "1869",
+   "kamera": {
+    "merkez": [
+     33.0,
+     29.5
+    ],
+    "genislik_km": 2200
+   },
+   "kamera_son": {
+    "merkez": [
+     31.5,
+     30.0
+    ],
+    "genislik_km": 1500
+   },
+   "devletler": [
+    {
+     "ad": "Osmanlı",
+     "rakip": false,
+     "yayilma_merkezi": "İstanbul"
+    }
+   ],
+   "rotalar": [
+    {
+     "yol": [
+      "İstanbul",
+      "İskenderiye",
+      "Süveyş"
+     ],
+     "ikon": "gemi",
+     "etiket": "Osmanlı Hattı",
+     "tur": "rota"
+    }
+   ],
+   "anlatim": [
+    {
+     "metin": "Mısır valisi İsmail Paşa devrinde tamamlanan rota 1869 yılında açılmıştı.",
+     "anlam": "neden",
+     "kartlar": [
+      "C1",
+      "C20"
+     ]
+    }
+   ]
+  },
+  {
+   "tur": "akis",
+   "model": "ucus",
+   "baslik": "KÜRESEL DENİZ TRAFİK DÜĞÜMÜ",
+   "odak": "CAI",
+   "anlatim": [
+    {
+     "metin": "2. TİCARET DAMARI: Akış kesildiğinde ilk domino taşı devrildi ve fabrikalar durma noktasına geldi.",
+     "anlam": "neden",
+     "kartlar": [
+      "C3",
+      "C21"
+     ]
+    }
+   ]
+  },
+  {
+   "tur": "dunya",
+   "etiket": "ALTERNATİF | ROTA",
+   "kamera": {
+    "merkez": [
+     15.0,
+     5.0
+    ],
+    "genislik_km": 9500
+   },
+   "ulkeler": [
+    {
+     "iso": "ZA",
+     "renk": "#27ae60"
+    },
+    {
+     "iso": "EG",
+     "renk": "#c0392b"
+    }
+   ],
+   "oklar": [
+    {
+     "yol": [
+      [
+       75.0,
+       15.0
+      ],
+      [
+       55.0,
+       -10.0
+      ],
+      [
+       18.4,
+       -34.3
+      ],
+      [
+       -15.0,
+       10.0
+      ],
+      [
+       -5.0,
+       48.0
+      ]
+     ],
+     "ikon": "gemi",
+     "renk": "#e67e22"
+    }
+   ],
+   "efekt": {
+    "tur": "yangin",
+    "ulkeler": [
+     "EG"
+    ],
+    "cumle": 0
+   },
+   "anlatim": [
+    {
+     "metin": "Peki kanal tamamen kapansaydı ne olurdu? Gemiler Ümit Burnu'na sapmak zorunda kalırdı.",
+     "anlam": "hareket",
+     "kartlar": [
+      "C14"
+     ]
+    }
+   ]
+  },
+  {
+   "tur": "panel",
+   "baslik": "ROTA FARKI VE KİLİTLENME",
+   "paneller": [
+    {
+     "etiket": "Uçuş ve İletişim Ağı",
+     "tur": "akis",
+     "model": "ucus",
+     "odak": "IST"
+    },
+    {
+     "etiket": "Kanal Trafiği",
+     "tur": "dunya",
+     "kamera": {
+      "merkez": [
+       32.3,
+       30.5
+      ],
+      "genislik_km": 600
+     },
+     "ulkeler": [
+      {
+       "iso": "EG"
+      }
+     ]
+    }
+   ],
+   "anlatim": [
+    {
+     "metin": "Afrika kıtasını dolaşmak yolculuğu binlerce kilometre uzatarak navlun fiyatlarını patlatırdı.",
+     "anlam": "karsilastirma",
+     "kartlar": [
+      "C13",
+      "C14"
+     ]
+    }
+   ]
+  },
+  {
+   "tur": "dunya",
+   "etiket": "TÜRKİYE | BOĞAZLAR",
+   "kamera": {
+    "merkez": [
+     29.0,
+     41.0
+    ],
+    "genislik_km": 1500
+   },
+   "kamera_son": {
+    "merkez": [
+     31.0,
+     36.0
+    ],
+    "genislik_km": 2800
+   },
+   "ulkeler": [
+    {
+     "iso": "TR"
+    }
+   ],
+   "toplar": [
+    {
+     "iso": "TR",
+     "konum": [
+      28.9,
+      41.0
+     ],
+     "ifade": "kararli"
+    },
+    {
+     "iso": "EG",
+     "konum": [
+      31.2,
+      30.0
+     ],
+     "ifade": "uzgun"
+    }
+   ],
+   "damga": {
+    "yazi": "LOJİSTİK ŞOK",
+    "cumle": 0
+   },
+   "anlatim": [
+    {
+     "metin": "Türkiye'nin İstanbul ve Çanakkale boğazları gibi bu kanal da dünya dengesini tek başına tutuyor.",
+     "anlam": "karsilastirma",
+     "kartlar": [
+      "C20"
+     ]
+    },
+    {
+     "metin": "Kanal kapansaydı petrolün litresi kaç lira olurdu bir düşünün!",
+     "konusan": "TR"
+    }
+   ]
+  },
+  {
+   "tur": "dunya",
+   "etiket": "KARAR ANI",
+   "kamera": {
+    "merkez": [
+     32.35,
+     30.01
+    ],
+    "genislik_km": 2000
+   },
+   "ulkeler": [
+    {
+     "iso": "EG"
+    }
+   ],
+   "buyuk_yazi": {
+    "yazi": "HANGİ YOL?",
+    "ust": "SEN NE YAPARDIN?",
+    "cumle": 0
+   },
+   "anlatim": [
+    {
+     "metin": "O gün karaya oturan geminin kaptanı siz olsaydınız kanala girer miydiniz, Afrika'dan mı dolaşırdınız?",
+     "anlam": "olay",
+     "kartlar": [
+      "C21"
+     ]
+    }
+   ]
+  }
+ ],
+ "_dikey": true
+}

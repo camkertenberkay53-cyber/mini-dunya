@@ -1,0 +1,309 @@
+{
+ "konu": "Süveyş Kanalı kapansaydı gemiler hangi yoldan giderdi",
+ "format": "shorts",
+ "kimlik": "s-2026-12-22-suveys-kanali-kapansaydi-gemiler-hangi-yoldan-gi",
+ "motor": "anlatim",
+ "notlar": [
+  "haritalar: ['rota']",
+  "anlamsal kamera: 2 sahneye anlama göre kamera hareketi verildi",
+  "anlatım temposu 13.7 → 14.8 kr/sn (%8 hızlandırıldı)"
+ ],
+ "tarz": "dunya",
+ "cesitlilik": {
+  "kanca": "gun",
+  "aci": "zincir",
+  "kapanis": "sen"
+ },
+ "dil": "tr",
+ "arama": [
+  "Süveyş Kanalı",
+  "Ümit Burnu",
+  "Kızıldeniz krizi"
+ ],
+ "kanca_benzerligi": {
+  "oran": 0.46,
+  "en_benzer": "Haritada adeta dev bir şerit gibi duruyorum!"
+ },
+ "dogrulama": [
+  "düzeltildi: '193,3 kilometrelik bu dar su yolu tıkanınca kürese' → '193,3 kilometrelik bu dar su yolu tıkanınca kürese' (Kartta zararın 100 milyar doları bulduğunun 'düşünüldüğü' be)",
+  "düzeltildi: 'Mısır valisi İsmail Paşa devrinde tamamlanan rota,' → 'Mısır valisi İsmail Paşa devrinde tamamlanan rota ' (Kanalın Akdeniz ile Kızıldeniz'i birleştirdiği bilgisi araşt)"
+ ],
+ "tamamlanan_konumlar": 1,
+ "atilan_ogeler": [],
+ "kelime": 121,
+ "diyalog_cumle": 1,
+ "ses_modeli": "gemini-3.8-flash-tts",
+ "ses_motoru": [
+  "gemini"
+ ],
+ "anlamsal_plan": [
+  {
+   "sahne": 1,
+   "tur": "dunya",
+   "anlam": "olay",
+   "fiil_uyumu": null,
+   "kamera_niyeti": "yaklas",
+   "kamera": "yaklas"
+  },
+  {
+   "sahne": 2,
+   "tur": "dunya",
+   "anlam": "buyukluk",
+   "fiil_uyumu": true,
+   "kamera_niyeti": "uzaklas",
+   "kamera": "yaklas"
+  },
+  {
+   "sahne": 3,
+   "tur": "olcek",
+   "anlam": "degisim",
+   "fiil_uyumu": false,
+   "kamera_niyeti": "sabit",
+   "kamera": "yok"
+  },
+  {
+   "sahne": 4,
+   "tur": "harita",
+   "anlam": "neden",
+   "fiil_uyumu": null,
+   "kamera_niyeti": "kay",
+   "kamera": "yaklas"
+  },
+  {
+   "sahne": 5,
+   "tur": "akis",
+   "anlam": "neden",
+   "fiil_uyumu": null,
+   "kamera_niyeti": "kay",
+   "kamera": "yok"
+  },
+  {
+   "sahne": 6,
+   "tur": "dunya",
+   "anlam": "hareket",
+   "fiil_uyumu": true,
+   "kamera_niyeti": "takip",
+   "kamera": "sabit"
+  },
+  {
+   "sahne": 7,
+   "tur": "panel",
+   "anlam": "karsilastirma",
+   "fiil_uyumu": false,
+   "kamera_niyeti": "kay",
+   "kamera": "yok"
+  },
+  {
+   "sahne": 8,
+   "tur": "dunya",
+   "anlam": "karsilastirma",
+   "fiil_uyumu": false,
+   "kamera_niyeti": "kay",
+   "kamera": "uzaklas"
+  },
+  {
+   "sahne": 9,
+   "tur": "dunya",
+   "anlam": "olay",
+   "fiil_uyumu": null,
+   "kamera_niyeti": "yaklas",
+   "kamera": "yaklas"
+  }
+ ],
+ "gorsel_birlesim": {
+  "palet": "sepya",
+  "yazi": "klasik",
+  "gecis": "kayma",
+  "kamera": "suzulme",
+  "doku": "vinyet",
+  "yon": 1,
+  "cerceve": "tam",
+  "dekor_tohum": 956535,
+  "gecis_sn": 0.49
+ },
+ "gorunum": "sepya",
+ "resim": {
+  "planli": 0,
+  "uretilen": 0
+ },
+ "duzen": {
+  "gorsel": 0.0,
+  "harita": 0.08,
+  "infografik": 0.92
+ },
+ "ses_temposu": {
+  "once": 13.68,
+  "sonra": 14.75,
+  "hedef": 15.0
+ },
+ "_tempo_orani": 1.08,
+ "sure_sn": 61.01,
+ "klip": {
+  "adet": 0,
+  "ekran_sn": 0,
+  "oran": 0.0
+ },
+ "gorsel_atif": [
+  "Container Ship 'Ever Given' stuck in the Suez Canal, Egypt - March 24th, 2021 cropped.jpg — Contains modified Copernicus Sentinel data [2021], processed by Pierre Markuse, CC BY 2.0 (Wikimedia Commons)"
+ ],
+ "foto_sayisi": 1,
+ "yakin_sayisi": 0,
+ "olcek_hesap": [],
+ "fizik_model": [],
+ "arsiv_sayisi": 0,
+ "yazi_cakismasi": 3,
+ "uydu_doku": {
+  "ad": "nasa_21600",
+  "genislik": 16384
+ },
+ "gorsel_tekrar": {
+  "kare": 41,
+  "tekrar_orani": 0.0
+ },
+ "sinir_kaynaklari": [
+  {
+   "devlet": "Osmanlı",
+   "kaynak": "Ottoman Empire",
+   "sinir_yili": 1880
+  }
+ ],
+ "gorsel_imza": [
+  "dunya:buyuk_yazi",
+  "dunya:foto",
+  "olcek",
+  "harita:rotalar",
+  "akis",
+  "dunya:ulkeler",
+  "panel",
+  "dunya:damga",
+  "dunya:buyuk_yazi"
+ ],
+ "gorsel_kimlik": {
+  "sahne": [
+   "dunya:buyuk_yazi",
+   "dunya:foto",
+   "olcek",
+   "harita:rotalar",
+   "akis",
+   "dunya:ulkeler",
+   "panel",
+   "dunya:damga",
+   "dunya:buyuk_yazi"
+  ],
+  "animasyon": [
+   "akis",
+   "buyuk_yazi",
+   "damga",
+   "dunya",
+   "foto",
+   "harita",
+   "olcek",
+   "panel",
+   "rotalar",
+   "toplar",
+   "ulkeler"
+  ],
+  "kamera": [
+   "yaklas",
+   "yaklas",
+   "yok",
+   "yaklas",
+   "yok",
+   "sabit",
+   "yok",
+   "uzaklas",
+   "yaklas"
+  ],
+  "varlik": [
+   "foto:suez canal ship container",
+   "ikon:gemi",
+   "ikon:para",
+   "ikon:ulasim"
+  ],
+  "zemin": [
+   "gorunum:sepya",
+   "aile:akis",
+   "aile:dunya",
+   "aile:harita",
+   "aile:olcek",
+   "aile:panel",
+   "palet:sepya",
+   "yazi:klasik",
+   "gecis:kayma",
+   "kameradili:suzulme",
+   "doku:vinyet",
+   "cerceve:tam"
+  ]
+ },
+ "kare_izi": [
+  "f2cde8ec3caa757e|3d2d3a565786a96451583535|3c7e6f5430676a3f161b453e13182139",
+  "f0ccc8f830f53e6e|3f362f4e469aba5a51474334|3979704a2b657e4714284e3b10141b2e",
+  "f1bd363438d5362f|533545604e5e80585d68443b|27546045313f5a5b1c2f675f1a1e2245",
+  "f17bd63438d53aeb|4e37475d4b6c8f5151634b37|25576745384255561d2f645a1b1d2441",
+  "f0df9d9cf8f885e4|4b2e243238d1e3312e434b4d|18344843170f4d51688ca52f2224212c",
+  "f06fedd4f8d9f4ee|4226293341d7db3a32453a53|113650491625624f6375932f1e23242b",
+  "f0ad2cb4f8e87d74|4a29233636cfe62a394b4050|14324c460f1c55546d8d9f311a1e2124",
+  "f07ddc34f8d89ee8|432f2c2e2fd0ff2e31433e49|13345346131e564f63809d2d2022232c",
+  "f13dccfcf8f8f5ec|48292c2739e5dd2b3f3c3e53|15324e47101c66516483942b1e232726",
+  "d4c4d88287ceb186|4a1d329766b4ff3e31180c12|4ae8de4e2e312d202c241a1d2e14140d",
+  "d4d4c6a5a2c1cc86|ff090d2b1f37ff21101705d4|217d78279cc1030687a4070706060606",
+  "d454ccaeaacccc86|ff150e1a1343d61d0b1908e2|1559561c7d98483c5c72544804040404",
+  "d45ccaaaaacccc86|ff110f121c4fa41b07160ddd|134e5f26728b67625267453c04040404",
+  "f0ac18352b8d0ef0|5240697d4f495c496c6d3533|40563d293438847b512b444e1f152029",
+  "6acf18bd39989cf7|4f3d3d41495e9369555b4c4d|2d3a495848257e1a423a831b18173c63",
+  "cd23502bba998cfa|592f303b4364a6513f6d4f6a|423d161d456239397042705a1b1a2e4d",
+  "06e14a741299b496|612e2e214160815c4a8f576a|4d4a17195b6d395c381676581b1e2f4c",
+  "e879c8a55db80000|3314152534a3ff401d1e2d1b|45c5d84c515f30132f31412c01010101",
+  "e879c8a55db00000|27230f2e40a8ff332b2c2220|3db1c8476877351a2a2e402e01010101",
+  "e831c8b51df80000|2d1e172a4c8cff462a2b1f27|359eb2415f703d18254c682c01010101",
+  "e831c8b57df80000|2e1520334988ff612f2b1f2a|3496a4426275481b2550642d01010101",
+  "e833c8b17de80000|351a203d4d77ff5f3433201b|3593a142647b4e1b234e612a01010101",
+  "79df592cae325078|422f3b516489c26538423734|215e713f555a6762143443491b202915",
+  "3989ca1ea6b8d438|463833544986bb5c4f473740|33596a304e4e525c3035494316213724",
+  "3989d61e779cd2b8|3f2f3c50557fba514d52433a|345c6e2e4b45525a34353f441b263827",
+  "798b6e1467b4d2b8|4b39423e4a84b8604747423c|355a6e31534d595c332f3c45171f3423",
+  "ec85c1b5d9ab8600|561b1c2552c8ff3d2a212425|99676c38698947393437373303020203",
+  "ec85c1b4f0ab8600|43261e223bd7ff4d26212729|7b55572c57894c2a415a604702020202",
+  "cc85c1bcd0ab8600|48231b2f38bdff4f3b2e2322|794f4f29598c6a3a3b50584002020202",
+  "5e60d04e554ac640|c72d1c353d77e6433521245a|186a44362b636955506c3438374c0101",
+  "789b10ac53582ed8|5940405c4b928e5455413736|18535a27323e59352f4f97671e1e2a28",
+  "799b12b853b80c78|57423f4f43819b5763433c38|1451592132466c2c2b538a6220203526",
+  "f1835338320e789c|453a3d564c7fab56544b3b3f|1d5b5b2038526733273a71661d273f21",
+  "79c9d0f2f26c185c|503448514e7d81584e5a414b|1f6068223459613e2a45714a1c183b26",
+  "79c19bf49971581e|5245483e506e945852564444|1f625d222b647b4a333e6a282119352f",
+  "6943f0f499701c5e|47423a43507b8f5c5558414b|195d5723267b94423a445725211a2f28",
+  "73f6d159f190e217|592522353bc7c7403d48444e|1f432f252e494d31657a60342e3b3737",
+  "f26bf418a8b8e13e|4923253538d3ec3e3b3e443d|1b383b2c344952245f7c852c2536342d",
+  "f36b1e74b8d8ed77|5325283737c3e13e30473f4f|1b383f3430132d2a758a9b3129343537",
+  "f16b4e34387d6ae3|5627293628e0eb28383a3a54|17343a2e2913252a8089ac3438313032",
+  "f02b5e34b8fd7ae7|3d28252c39e4ff352e424437|17333e2b1816282f7993bc382b313032"
+ ],
+ "ozgunluk": {
+  "puan": 77,
+  "karsilastirilan": 10,
+  "en_benzer": [
+   {
+    "video": "s-2026-12-21-dunyanin-en-kalabalik-sehri-tokyo",
+    "sahne": 0.077,
+    "animasyon": 0.467,
+    "kamera": 0.462,
+    "varlik": 0.0,
+    "zemin": 0.6,
+    "kare": 0.122,
+    "toplam": 0.234
+   }
+  ]
+ },
+ "kalite_hatalari": [],
+ "gecti": true,
+ "mp4": {
+  "yol": "/tmp/otonom_cikti/video/s-2026-12-22-suveys-kanali-kapansaydi-gemiler-hangi-yoldan-gi.mp4",
+  "boyut": 42233184
+ },
+ "bolumler": null,
+ "sure_toplam_sn": 774.0,
+ "maliyet": {
+  "usd": 0.0886,
+  "tl": 4.43
+ }
+}
