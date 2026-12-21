@@ -1,0 +1,250 @@
+{
+ "baslik": "I. Murad Devleti Nasıl 5 Kat Büyüttü? (1. Bölüm)",
+ "aciklama": "I. Murad, beylikten imparatorluğa uzanan yolda hem Balkanlar'da hem Anadolu'da sınırları hızla genişletti. 1389 yılındaki büyük Kosova hesaplaşmasına giden sürecin perde arkası bu bölümde.",
+ "karakterler": [
+  {
+   "ad": "I. Murad",
+   "tarif": "A middle-aged Ottoman sultan with a dark beard, wearing a traditional fourteenth century turban and caftan with gold embroidery"
+  }
+ ],
+ "sahneler": [
+  {
+   "tur": "harita",
+   "harita_turu": "buyume",
+   "kure_acilis": true,
+   "kanca_yazi": "5 KAT BÜYÜYEN BEYLİK",
+   "yil": 1362,
+   "kamera": {
+    "merkez": [
+     29.0,
+     40.2
+    ],
+    "genislik_km": 1400
+   },
+   "devletler": [
+    {
+     "ad": "Osmanlı",
+     "rakip": false,
+     "yayilma_merkezi": "Bursa"
+    }
+   ],
+   "buyume": {
+    "devlet": "Osmanlı",
+    "yillar": [
+     1362,
+     1389
+    ]
+   },
+   "sayac": {
+    "deger": "500.000 km²",
+    "etiket": "Genişleyen Toprak",
+    "ikon": "harita"
+   },
+   "anlatim": [
+    {
+     "metin": "1326'da doğan I. Murad, babasından devraldığı 95.000 kilometrekarelik beyliği yaklaşık 500.000 kilometrekareye ulaştırdı.",
+     "kartlar": [
+      "C16",
+      "C30"
+     ],
+     "anlam": "buyukluk"
+    },
+    {
+     "metin": "Peki bu muazzam genişleme nasıl başladı?",
+     "kartlar": [],
+     "anlam": "neden"
+    }
+   ]
+  },
+  {
+   "tur": "arsiv",
+   "ara": "Sultan Murad I Ottoman miniature",
+   "tip": "portre",
+   "baslik": "I. MURAD (HÜDAVENDİGÂR)",
+   "alt": "Osmanlı minyatürü, padişah portresi",
+   "anlatim": [
+    {
+     "metin": "1361'de hızla Rumeli'ye geçerek Lüleburgaz ile Çorlu'yu geri aldı.",
+     "kartlar": [
+      "C3"
+     ],
+     "anlam": "hareket"
+    }
+   ]
+  },
+  {
+   "tur": "harita",
+   "harita_turu": "savas",
+   "yil": 1371,
+   "kamera": {
+    "merkez": [
+     26.2,
+     41.7
+    ],
+    "genislik_km": 800
+   },
+   "devletler": [
+    {
+     "ad": "Osmanlı",
+     "rakip": false
+    },
+    {
+     "ad": "Sırp",
+     "rakip": true
+    }
+   ],
+   "rotalar": [
+    {
+     "yol": [
+      "Edirne",
+      "Çirmen"
+     ],
+     "ikon": "ordu",
+     "tur": "ok",
+     "etiket": "Çirmen Taarruzu"
+    }
+   ],
+   "savas": {
+    "yer": "Çirmen",
+    "taraflar": [
+     "Osmanlı",
+     "Sırp"
+    ],
+    "kazanan": "Osmanlı",
+    "etiket": "Çirmen Savaşı 1371"
+   },
+   "anlatim": [
+    {
+     "metin": "1371 yılındaki Çirmen Savaşı'nda Sırp kuvvetlerini kesin bir yenilgiye uğrattı.",
+     "kartlar": [
+      "C5"
+     ],
+     "anlam": "olay"
+    }
+   ]
+  },
+  {
+   "tur": "karsilastirma",
+   "ogeler": [
+    {
+     "etiket": "Hamitoğulları Toprak Bedeli",
+     "deger": 80000,
+     "ikon": "altin"
+    }
+   ],
+   "anlatim": [
+    {
+     "metin": "Anadolu'da ise Hamitoğlu Hüseyin Bey'den 80.000 altın karşılığı Akşehir ve Beyşehir gibi şehirleri satın aldı.",
+     "kartlar": [
+      "C2",
+      "C8"
+     ],
+     "anlam": "degisim"
+    }
+   ]
+  },
+  {
+   "tur": "zaman_katman",
+   "baslik": "BALKANLAR'DA GÜÇ DENGESİ",
+   "bolge": [
+    20.0,
+    39.0,
+    29.0,
+    44.0
+   ],
+   "yillar": [
+    1300,
+    1400
+   ],
+   "devletler": [
+    "Osmanlı",
+    "Bizans"
+   ],
+   "odak": {
+    "ad": "Tırnova",
+    "lon": 25.63,
+    "lat": 43.07,
+    "sahipler": {
+     "1300": "Bulgar",
+     "1400": "Osmanlı"
+    },
+    "kaynak": "C18"
+   },
+   "anlatim": [
+    {
+     "metin": "1388'de Çandarlızade Ali Paşa komutasındaki Osmanlı ordusu, Bulgar başkenti Tırnova'yı alarak bölgeyi emniyete aldı.",
+     "kartlar": [
+      "C18"
+     ],
+     "anlam": "olay"
+    }
+   ]
+  },
+  {
+   "tur": "strateji",
+   "baslik": "1389 KOSOVA'YA DOĞRU",
+   "bolge": [
+    20.0,
+    42.0,
+    23.0,
+    44.0
+   ],
+   "taraflar": [
+    {
+     "ad": "Osmanlı Ordusu",
+     "renk": "#c0392b"
+    },
+    {
+     "ad": "Balkan İttifakı",
+     "renk": "#2980b9"
+    }
+   ],
+   "ordular": [
+    {
+     "ad": "I. Murad",
+     "taraf": 0,
+     "lon": 21.5,
+     "lat": 42.4,
+     "hedef": [
+      21.15,
+      42.6
+     ],
+     "kanit": "belgeli",
+     "kaynak": "C17"
+    },
+    {
+     "ad": "Lazar",
+     "taraf": 1,
+     "lon": 21.0,
+     "lat": 42.8,
+     "hedef": [
+      21.15,
+      42.6
+     ],
+     "kanit": "belgeli",
+     "kaynak": "C17"
+    }
+   ],
+   "ikmal": [],
+   "kararlar": [
+    {
+     "metin": "Balkan ordusu Kosova Ovası'nda toplandı",
+     "lon": 21.15,
+     "lat": 42.6,
+     "kanit": "belgeli",
+     "kaynak": "C17"
+    }
+   ],
+   "anlatim": [
+    {
+     "metin": "Fakat hemen ardından Sırp kumandanı Lazar önderliğindeki çok uluslu Balkan ordusu Kosova'da toplandı.",
+     "kartlar": [
+      "C17"
+     ],
+     "anlam": "karsilastirma"
+    }
+   ]
+  }
+ ],
+ "_dikey": true
+}
