@@ -29,7 +29,7 @@ jobs:
     timeout-minutes: 340
     strategy:
       fail-fast: false
-      max-parallel: 5
+      max-parallel: 2   # Sketchfab hız sınırı: aynı anda çok iş hepsini yavaşlatıyor
       matrix:
         grup: ${{ fromJson(needs.hazirla.outputs.gruplar) }}
     env:
@@ -46,7 +46,7 @@ jobs:
         with: { python-version: "3.11" }
       - run: pip install -q "kaggle>=1.8.0" six
       - name: İndir
-        run: SINIR_GB=9 python kutuphane/topla.py ${{ matrix.grup }} /tmp/k/${{ matrix.grup }} 2>&1 | tee /tmp/log_${{ matrix.grup }}.txt
+        run: SINIR_GB=9 SURE_DK=210 python kutuphane/topla.py ${{ matrix.grup }} /tmp/k/${{ matrix.grup }} 2>&1 | tee /tmp/log_${{ matrix.grup }}.txt
       - name: Kaggle veri setine yükle
         run: |
           set -e

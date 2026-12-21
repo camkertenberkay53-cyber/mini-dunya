@@ -8,6 +8,8 @@ G = json.load(open(os.path.join(os.path.dirname(__file__), "gruplar.json")))[GRU
 UA = {"User-Agent": "mini-dunya-kutuphane (github.com/camkertenberkay53-cyber/mini-dunya)"}
 SF = os.environ.get("SKETCHFAB", "")
 SINIR_GB = float(os.environ.get("SINIR_GB", "9"))
+SURE_SN = float(os.environ.get("SURE_DK", "200")) * 60   # süre bütçesi: aşılınca indirme durur, eldekiler yüklenir
+BASLA = time.time()
 os.makedirs(CIKTI, exist_ok=True)
 KATALOG, HATA = [], []
 
@@ -20,7 +22,9 @@ def al(url, baslik=None, deneme=4):
                 return r.read()
         except urllib.error.HTTPError as e:
             if e.code == 429:
-                time.sleep(30 * (i + 1)); continue
+                bekle = int(e.headers.get("Retry-After") or 0) or 20 * (i + 1)
+                print(f"  429 hız sınırı, {min(bekle, 300)} sn bekleniyor", flush=True)
+                time.sleep(min(bekle, 300)); continue
             if e.code in (401, 403, 404):
                 raise
             time.sleep(5 * (i + 1))
@@ -47,6 +51,8 @@ def boyut_gb():
 
 
 def dolu():
+    if time.time() - BASLA > SURE_SN:
+        print("süre bütçesi doldu"); return True
     return boyut_gb() > SINIR_GB
 
 
@@ -166,7 +172,7 @@ def sketchfab():
                     time.sleep(1.0)
                 except Exception as e:  # noqa: BLE001
                     HATA.append((uid, str(e)[:150]))
-        print(f"{sorgu}: {alinan}")
+        print(f"{time.strftime('%H:%M:%S')} {sorgu}: {alinan}  (toplam {len(KATALOG)}, {boyut_gb():.2f} GB)", flush=True)
 
 
 {"polyhaven": polyhaven, "ambientcg": ambientcg, "sketchfab": sketchfab}[G["kaynak"]]()
