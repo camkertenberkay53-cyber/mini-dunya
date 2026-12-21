@@ -8,6 +8,8 @@ exec >> $K/cikti/v3.log 2>&1
 echo "BASLA $(date)"
 cd /content && rm -rf /content/md && git clone -q --depth 1 -b kaggle-gpu-test https://github.com/camkertenberkay53-cyber/mini-dunya /content/md
 cd /content/md && git log --oneline -1
+# yönetmenin ürettiği iş/plan/bilgi dosyaları (depoda değil, Drive'da) geri kopyalanır
+if [ -n "$ISLER_KAYNAK" ]; then cp $ISLER_KAYNAK/is.json ai_motor/isler/$IS.json; mkdir -p ai_motor/isler/film; cp $ISLER_KAYNAK/film.json ai_motor/isler/film/$IS.json; cp $ISLER_KAYNAK/bilgi/*.json ai_motor/isler/bilgi/ 2>/dev/null; fi
 export USE_FLAX=0 USE_JAX=0 USE_TF=0 PYTHONUNBUFFERED=1
 pip -q install 'huggingface-hub<1.0' 'diffusers<0.36' spandrel google-genai 2>&1 | tail -1
 if ! /content/ltx_env/bin/python -c "import diffusers, transformers, torch" 2>/dev/null; then
@@ -20,4 +22,4 @@ echo "URETIM_BASLA $(date)"
 python ai_motor/motor.py ai_motor/isler/$IS.json /content/Wan2.2 /content/Wan2.2-TI2V-5B $C 2>&1 | grep --line-buffered -vE "Warning|warn|INFO"
 echo "BITTI $(date)"; ls -la $C
 # FILM=plan_adı verilirse klipler bitince sesli film kurgusu otomatik başlar
-if [ -n "$FILM" ]; then IS=$IS PLAN=$FILM bash /content/md/colab/film_gece.sh; fi
+if [ -n "$FILM" ]; then IS=$IS PLAN=$FILM ISLER_KAYNAK=$ISLER_KAYNAK bash /content/md/colab/film_gece.sh; fi

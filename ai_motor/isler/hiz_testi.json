@@ -1,0 +1,14 @@
+{
+ "ad": "hiz_testi",
+ "baslik": "480p + Real-ESRGAN hız/kalite testi (v4 2. çekimle aynı kare ve istem)",
+ "cozunurluk": "832*480",
+ "negatif": "modern clothing, cars, glass buildings, text, watermark, logo, cartoon, anime, video game render, plastic look, blurry, deformed hands, extra limbs, morphing, duplicate faces, low quality, static image, yellow tint, sepia, orange haze, fog, smog, washed out, hazy, low contrast",
+ "cekimler": [
+  {
+   "ad": "bizans_piyade",
+   "plan": "orta",
+   "girdi": "/content/drive/MyDrive/ai_video_motoru/cikti/malazgirt_v4/01_kare.jpg",
+   "istem": "Byzantine heavy infantry in lamellar armor marching forward in tight formation in clear daylight, shields and spears moving in rhythm, crimson banners swaying against a blue sky, light dust at their boots, slow lateral tracking camera, crisp sharp detail, historical epic film."
+  }
+ ]
+}

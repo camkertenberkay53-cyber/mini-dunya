@@ -81,7 +81,7 @@ for i, c in enumerate(j["cekimler"]):
         continue
     girdi = c.get("girdi", "")
     if c.get("kare_istem") and girdi != "ONCEKI_SON_KARE":   # başlangıç karesini açık görsel modelle üret (FLUX.1-schnell)
-        en, boy = [int(x) for x in j.get("cozunurluk", "1280*704").split("*")]
+        en, boy = [int(x) for x in (os.environ.get("COZUNURLUK") or j.get("cozunurluk", "1280*704")).split("*")]
         if c.get("sadece_kare"):
             en, boy = 1920, 1088                  # canlı fotoğraf çekimi: tam 1080p kare (videoya dönüşmez)
         kare = os.path.join(CIKTI, f"{i:02d}_kare.jpg")
@@ -113,16 +113,16 @@ for i, c in enumerate(j["cekimler"]):
     def uret(mdl, hedef):
         if mdl == "omni":
             os.environ.setdefault("FILM_AD", j.get("ad", ""))
-            en, boy = [int(x) for x in j.get("cozunurluk", "1280*704").split("*")]
+            en, boy = [int(x) for x in (os.environ.get("COZUNURLUK") or j.get("cozunurluk", "1280*704")).split("*")]
             k = (f"{sys.executable} {shlex.quote(os.path.join(DEPO, 'ai_motor', 'omni_uret.py'))} {shlex.quote(girdi)} {shlex.quote(hedef)} "
                  f"{shlex.quote(c['istem'])} {shlex.quote(j.get('negatif', ''))} {c.get('sure', 5)} {en} {boy}")
         elif mdl == "ltx":
-            en, boy = [int(x) for x in j.get("cozunurluk", "1280*704").split("*")]
+            en, boy = [int(x) for x in (os.environ.get("COZUNURLUK") or j.get("cozunurluk", "1280*704")).split("*")]
             ltx_py = os.environ.get("LTX_PY", sys.executable)   # LTX ayrı sanal ortamda (Wan ile paket çakışması olmasın)
             k = (f"{ltx_py} {shlex.quote(os.path.join(DEPO, 'ai_motor', 'ltx_uret.py'))} {shlex.quote(girdi)} {shlex.quote(hedef)} "
                  f"{shlex.quote(c['istem'])} {shlex.quote(j.get('negatif', ''))} {c.get('sure', 5)} {en} {boy}")
         elif os.environ.get("WAN14_PY"):              # Wan 2.2 A14B 4 adımlı (LightX2V, ayrı ortam) — kurulduysa tercih edilir
-            en, boy = [int(x) for x in j.get("cozunurluk", "1280*704").split("*")]
+            en, boy = [int(x) for x in (os.environ.get("COZUNURLUK") or j.get("cozunurluk", "1280*704")).split("*")]
             k = (f"{os.environ['WAN14_PY']} {shlex.quote(os.path.join(DEPO, 'ai_motor', 'wan14_uret.py'))} {shlex.quote(girdi)} {shlex.quote(hedef)} "
                  f"{shlex.quote(c['istem'])} {shlex.quote(j.get('negatif', ''))} {c.get('sure', 5)} {en} {boy}")
         else:

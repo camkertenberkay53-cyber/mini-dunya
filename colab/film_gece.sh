@@ -9,6 +9,7 @@ exec >> $K/cikti/film.log 2>&1
 echo "FILM_BASLA $(date) $IS $PLAN"
 cd /content && rm -rf /content/md_film && git clone -q --depth 1 -b kaggle-gpu-test https://github.com/camkertenberkay53-cyber/mini-dunya /content/md_film
 cd /content/md_film && git log --oneline -1
+if [ -n "$ISLER_KAYNAK" ]; then cp $ISLER_KAYNAK/is.json ai_motor/isler/$PLAN.json; mkdir -p ai_motor/isler/film; cp $ISLER_KAYNAK/film.json ai_motor/isler/film/$PLAN.json; cp $ISLER_KAYNAK/bilgi/*.json ai_motor/isler/bilgi/ 2>/dev/null; fi
 export PYTHONUNBUFFERED=1
 pip -q install spandrel edge-tts pycairo soundfile pyyaml google-genai 2>&1 | tail -1
 apt-get -qq install -y libcairo2-dev > /dev/null 2>&1
@@ -17,6 +18,7 @@ import sys; sys.path.insert(0, "ai_motor"); import bilgi_ekrani; bilgi_ekrani.ya
 PY
 python ai_motor/film_kurgu.py ai_motor/isler/film/$PLAN.json $C $C/${PLAN}.mp4
 # Uzun filmden dikey Shorts (günde 1 Shorts: haftada 2 filmden ~7)
+SHORTS_BASLIK=${SHORTS_BASLIK:-$(python -c "import json;print(json.load(open('ai_motor/isler/film/$PLAN.json')).get('shorts_baslik',''))")}
 python ai_motor/shorts_kes.py $C/${PLAN}.mp4 $C/_kurgu_${PLAN} $C/shorts 4 "${SHORTS_BASLIK:-}"
 # Kapak görseli + başlık önerileri, ardından yapay zekâ eleştirmen (filmi izler, bozuk çekimleri işaretler)
 python ai_motor/kapak.py ai_motor/isler/film/$PLAN.json $C $C/kapak
