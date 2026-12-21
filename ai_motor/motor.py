@@ -73,6 +73,8 @@ for i, c in enumerate(j["cekimler"]):
     girdi = c.get("girdi", "")
     if c.get("kare_istem") and girdi != "ONCEKI_SON_KARE":   # başlangıç karesini açık görsel modelle üret (FLUX.1-schnell)
         en, boy = [int(x) for x in j.get("cozunurluk", "1280*704").split("*")]
+        if c.get("sadece_kare"):
+            en, boy = 1920, 1088                  # canlı fotoğraf çekimi: tam 1080p kare (videoya dönüşmez)
         kare = os.path.join(CIKTI, f"{i:02d}_kare.jpg")
     if c.get("kare_istem") and girdi != "ONCEKI_SON_KARE" and os.path.exists(kare) and not os.environ.get("YENIDEN"):
         print(f"   başlangıç karesi hazır: {kare}", flush=True); girdi = kare
@@ -84,6 +86,11 @@ for i, c in enumerate(j["cekimler"]):
             print(f"   başlangıç karesi üretildi: {kare}", flush=True); girdi = kare
         else:
             print("   başlangıç karesi üretilemedi →", ((rk.stderr or rk.stdout or "")[-600:]), flush=True)
+    if c.get("sadece_kare"):                      # ucuz 'canlı fotoğraf' çekimi: video üretilmez, kurgu 2.5D hareket verir
+        ok_ = girdi.endswith("_kare.jpg") and os.path.exists(girdi)
+        print(f"[{i + 1}/{len(j['cekimler'])}] {c['ad']} (canlı kare): {'tamam' if ok_ else 'HATA'}", flush=True)
+        rapor["cekimler"].append({"ad": c["ad"], "kare": girdi} if ok_ else {"ad": c["ad"], "hata": ["kare üretilemedi"]})
+        continue
     if girdi == "ONCEKI_SON_KARE":
         girdi = os.path.join(CIKTI, f"{i - 1:02d}_son.jpg")
         subprocess.run(f"ffmpeg -v error -y -sseof -0.1 -i {shlex.quote(onceki)} -frames:v 1 -q:v 2 {shlex.quote(girdi)}", shell=True, check=True)

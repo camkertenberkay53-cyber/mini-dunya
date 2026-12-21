@@ -68,6 +68,8 @@ def wav_oku(p):
 
 
 # ------------------------------------------------------------------ görüntü
+# Ortak film görünümü (tüm çekimlerde aynı): hafif S-eğrisi, ince film greni, çok hafif vinyet → çekimler tek film gibi
+FILM_GORUNUM = os.environ.get("FILM_GORUNUM", "curves=all='0/0 0.25/0.22 0.75/0.79 1/1',noise=c0s=5:c0f=t+u,vignette=PI/6")
 RENK = "colorbalance=rm=-0.04:gm=-0.01:bm=0.05:rh=-0.03:bh=0.04,eq=contrast=1.06:saturation=1.04"
 ARA = "minterpolate=fps=30:mi_mode=mci:mc_mode=aobmc:me_mode=bidir:vsbmc=1"
 
@@ -75,7 +77,7 @@ ARA = "minterpolate=fps=30:mi_mode=mci:mc_mode=aobmc:me_mode=bidir:vsbmc=1"
 def klip_bul(klasor, ad):
     """Dönüş (yol, kip). IYILESTIR=1 (varsayılan) ve GPU varsa ham klip Real-ESRGAN ile 1080p'ye çıkarılır (kip 'iyi');
     yoksa motorun HD kopyası (_esit_NN, kip 'hd'); o da yoksa ham klip (kip 'ham')."""
-    ham = sorted(f for f in os.listdir(klasor) if re.fullmatch(rf"\d\d_{re.escape(ad)}\.mp4", f))
+    ham = sorted(f for f in os.listdir(klasor) if re.fullmatch(rf"\d+_{re.escape(ad)}\.mp4", f))
     if ham and os.environ.get("IYILESTIR", "1") == "1":
         iyi = os.path.join(klasor, f"_iyi_film_{ad}.mp4")
         if not os.path.exists(iyi):
@@ -105,6 +107,8 @@ def bolum_klip(girdi, kip, hedef_sn, cikti, ilk, son):
     elif kip == "ham":
         vf.append(f"{ARA},scale=1964:1080:flags=lanczos,crop=1920:1080,{RENK},cas=0.45")
     vf.append(f"setpts={hiz:.4f}*PTS,fps={FPS},scale={W}:{H}")
+    if FILM_GORUNUM:
+        vf.append(FILM_GORUNUM)
     ek = hedef_sn - d * hiz
     if ek > 0.02:
         vf.append(f"tpad=stop_mode=clone:stop_duration={ek:.3f}")
@@ -114,6 +118,18 @@ def bolum_klip(girdi, kip, hedef_sn, cikti, ilk, son):
         vf.append(f"fade=t=out:st={hedef_sn - 1.2:.3f}:d=1.2")
     vf.append("format=yuv420p")
     kos(["ffmpeg", "-v", "error", "-y", "-i", girdi, "-vf", ",".join(vf), "-t", f"{hedef_sn:.3f}", "-an",
+         "-c:v", "libx264", "-crf", "15", "-preset", "medium", "-r", str(FPS), cikti])
+
+
+def bolum_kare(jpg, hedef_sn, cikti, hareket="ic"):
+    """Canlı fotoğraf (2.5D hissi): 4K'ya büyütülmüş kareye yavaş, pürüzsüz yakınlaşma/kayma + film görünümü."""
+    n = int(round(hedef_sn * FPS))
+    z = {"ic": "1.0+0.10*on/{n}", "dis": "1.10-0.10*on/{n}"}.get(hareket, "1.0+0.10*on/{n}").format(n=n)
+    x = {"sol": "(iw-iw/zoom)*(1-on/{n})", "sag": "(iw-iw/zoom)*on/{n}"}.get(hareket, "iw/2-(iw/zoom/2)").format(n=n)
+    vf = (f"scale=3840:2160:force_original_aspect_ratio=increase,crop=3840:2160,"
+          f"zoompan=z='{z}':x='{x}':y='ih/2-(ih/zoom/2)':d={n}:s={W}x{H}:fps={FPS}"
+          + (f",{FILM_GORUNUM}" if FILM_GORUNUM else "") + ",format=yuv420p")
+    kos(["ffmpeg", "-v", "error", "-y", "-loop", "1", "-i", jpg, "-vf", vf, "-frames:v", str(n), "-an",
          "-c:v", "libx264", "-crf", "15", "-preset", "medium", "-r", str(FPS), cikti])
 
 
@@ -196,6 +212,9 @@ def main():
         a_sn = len(sesler[bid]) / SR if bid in sesler else 0.0
         if b["tip"] == "klip":
             girdi, kip = klip_bul(klasor, b["dosya"]); taban = sure_olc(girdi)
+        elif b["tip"] == "kare":
+            kp_ = os.path.join(klasor, b["kare"]) if b.get("kare") else None
+            taban = float(b.get("sure", 5))
         else:
             taban = float(b.get("sure", 5))
         hedef = max(taban, (a_sn + PAY_BAS + PAY_SON) if a_sn else 0, float(b.get("en_az", 0)))
@@ -204,6 +223,8 @@ def main():
         print(f"[{i + 1}/{len(B)}] {b['tip']} {b.get('dosya') or b.get('spec')}: {hedef:.2f} sn (anlatım {a_sn:.2f})", flush=True)
         if b["tip"] == "klip":
             bolum_klip(girdi, kip, hedef, p, i == 0, i == len(B) - 1)
+        elif b["tip"] == "kare":
+            bolum_kare(kp_, hedef, p, b.get("hareket", "ic"))
         else:
             z = b.get("zemin"); z = os.path.join(klasor, z) if z and not os.path.isabs(z) else z
             bolum_bilgi(b["spec"], z if z and os.path.exists(z) else None, hedef, p)
@@ -228,7 +249,7 @@ def main():
             continue
         try:
             kaynak_ = klip_bul(klasor, b["dosya"])[0]
-            ham_ = sorted(f for f in os.listdir(klasor) if re.fullmatch(rf"\d\d_{re.escape(b['dosya'])}\.mp4", f))
+            ham_ = sorted(f for f in os.listdir(klasor) if re.fullmatch(rf"\d+_{re.escape(b['dosya'])}\.mp4", f))
             src = os.path.join(klasor, ham_[0]) if ham_ else kaynak_
             if "audio" not in kos(["ffprobe", "-v", "error", "-show_entries", "stream=codec_type", "-of", "csv=p=0", src]):
                 continue

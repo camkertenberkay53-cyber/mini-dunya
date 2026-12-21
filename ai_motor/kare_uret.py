@@ -37,7 +37,34 @@ elif "turbo" in MODEL.lower():
     kw.update(num_inference_steps=9, guidance_scale=0.0)          # Z-Image-Turbo: 8 NFE, CFG yok
 else:
     kw.update(num_inference_steps=30)
-img = pipe(**kw).images[0]
+# Aday seçimi: görüntü ucuzdur (~10 sn) → KARE_ADAY kadar aday üretilir, Gemini görsel hakem en iyisini seçer
+# (canlı çekim gerçekliği, oyun görünümü cezası, anatomi, dönem, kompozisyon derinliği, ışık). Video yine TEK üretim.
+ADAY = max(1, int(os.environ.get("KARE_ADAY", "3")))
 os.makedirs(os.path.dirname(os.path.abspath(CIKTI)), exist_ok=True)
-img.convert("RGB").save(CIKTI, quality=95)
-print(f"KARE_TAMAM model={MODEL} {W}x{H} sure_sn={round(time.time() - t)}", flush=True)
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+en_iyi, en_puan, rapor = None, -1.0, []
+for a in range(ADAY):
+    kw["generator"] = torch.Generator("cpu").manual_seed(TOHUM + 1000 * a)
+    img = pipe(**kw).images[0].convert("RGB")
+    if ADAY == 1:
+        en_iyi = img; break
+    gec = CIKTI + f".aday{a}.jpg"; img.save(gec, quality=95)
+    try:
+        import kare_hakem
+        p_ = kare_hakem.puanla(gec, ISTEM)
+    except Exception as e:
+        p_ = None; print("hakem hatası:", e, flush=True)
+    puan = p_["puan"] if p_ else (5.0 if a == 0 else -1)   # hakem yoksa ilk aday
+    rapor.append({"aday": a, "puan": puan, "sorunlar": (p_ or {}).get("sorunlar", [])})
+    if puan > en_puan:
+        en_iyi, en_puan = img, puan
+    os.remove(gec)
+    if p_ is None:
+        break                                              # hakem çalışmıyorsa boşuna aday üretme
+    if puan >= float(os.environ.get("KARE_YETER", "8.6")):
+        break                                              # yeterince iyi: erken dur
+en_iyi.save(CIKTI, quality=95)
+if rapor:
+    import json as _j
+    _j.dump(rapor, open(CIKTI + ".hakem.json", "w"), ensure_ascii=False, indent=1)
+print(f"KARE_TAMAM model={MODEL} {W}x{H} aday={len(rapor) or 1} puan={en_puan} sure_sn={round(time.time() - t)}", flush=True)
