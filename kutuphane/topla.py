@@ -12,6 +12,12 @@ SURE_SN = float(os.environ.get("SURE_DK", "200")) * 60   # süre bütçesi: aş�
 BASLA = time.time()
 os.makedirs(CIKTI, exist_ok=True)
 KATALOG, HATA = [], []
+ATLA = set(json.load(open(os.environ["ATLA"]))) if os.environ.get("ATLA") and os.path.exists(os.environ["ATLA"]) else set()
+KOTA = {"ardisik": 0, "doldu": False}
+
+
+class KotaDoldu(Exception):
+    pass
 
 
 def al(url, baslik=None, deneme=4):
@@ -21,6 +27,8 @@ def al(url, baslik=None, deneme=4):
             with urllib.request.urlopen(urllib.request.Request(url, headers=h), timeout=300) as r:
                 return r.read()
         except urllib.error.HTTPError as e:
+            if e.code == 429 and "/download" in url:
+                raise KotaDoldu()
             if e.code == 429:
                 bekle = int(e.headers.get("Retry-After") or 0) or 20 * (i + 1)
                 print(f"  429 hız sınırı, {min(bekle, 300)} sn bekleniyor", flush=True)
@@ -51,6 +59,8 @@ def boyut_gb():
 
 
 def dolu():
+    if KOTA["doldu"]:
+        return True
     if time.time() - BASLA > SURE_SN:
         print("süre bütçesi doldu"); return True
     return boyut_gb() > SINIR_GB
@@ -149,10 +159,17 @@ def sketchfab():
                 if alinan >= G["adet"] or dolu(): break
                 uid = m["uid"]
                 ls = ((m.get("license") or {}).get("slug") or lis)
-                if uid in gorulen or ls not in IZINLI: continue
+                if uid in gorulen or uid in ATLA or ls not in IZINLI: continue
                 gorulen.add(uid)
                 try:
-                    ind = jal(f"https://api.sketchfab.com/v3/models/{uid}/download", yetki)
+                    try:
+                        ind = jal(f"https://api.sketchfab.com/v3/models/{uid}/download", yetki)
+                        KOTA["ardisik"] = 0
+                    except KotaDoldu:
+                        KOTA["ardisik"] += 1; gorulen.discard(uid)
+                        if KOTA["ardisik"] >= 3:
+                            KOTA["doldu"] = True; print("SKETCHFAB_KOTA_DOLDU: indirme kotası doldu, eldekiler yüklenecek", flush=True)
+                        time.sleep(30); continue
                     sec = ind.get("glb") or ind.get("gltf")
                     if not sec or sec.get("size", 0) > 150e6: continue
                     veri = al(sec["url"])

@@ -45,8 +45,12 @@ jobs:
       - uses: actions/setup-python@v5
         with: { python-version: "3.11" }
       - run: pip install -q "kaggle>=1.8.0" six
+      - name: Daha önce indirilenleri atla
+        run: |
+          git fetch -q origin kutuphane-katalog && git show FETCH_HEAD:katalog/TUM.json > /tmp/tum.json || echo "[]" > /tmp/tum.json
+          python3 -c "import json;json.dump([v['kimlik'] for v in json.load(open('/tmp/tum.json'))],open('/tmp/atla.json','w'))"
       - name: İndir
-        run: SINIR_GB=9 SURE_DK=210 python kutuphane/topla.py ${{ matrix.grup }} /tmp/k/${{ matrix.grup }} 2>&1 | tee /tmp/log_${{ matrix.grup }}.txt
+        run: ATLA=/tmp/atla.json SINIR_GB=9 SURE_DK=210 python kutuphane/topla.py ${{ matrix.grup }} /tmp/k/${{ matrix.grup }} 2>&1 | tee /tmp/log_${{ matrix.grup }}.txt
       - name: Kaggle veri setine yükle
         run: |
           set -e
@@ -54,6 +58,13 @@ jobs:
           KUL=$(echo "$KAGGLE_USERNAME" | tr '[:upper:]' '[:lower:]' | tr -d ' ')
           [ -n "$KUL" ] || KUL=$(python -c "from kaggle.api.kaggle_api_extended import KaggleApi as K; a=K(); a.authenticate(); print(a.config_values['username'])" | tail -1)
           SLUG="tk-$(echo ${{ matrix.grup }} | tr '_' '-')"
+          case "${{ matrix.grup }}" in sf_*) SLUG="$SLUG-$(date -u +%m%d%H%M)";; esac   # Sketchfab parça parça iner: her parti ayrı veri seti
+          N=$(python3 -c "import glob,json;print(sum(len(json.load(open(p))) for p in glob.glob('$D/katalog_*.json')))")
+          if [ "$N" = 0 ]; then echo "boş grup, yükleme yok"; exit 0; fi
+          python3 -c "
+          import glob,json
+          for p in glob.glob('$D/katalog_*.json'):
+              k=json.load(open(p)); [v.update(veri_seti='$KUL/$SLUG') for v in k]; json.dump(k,open(p,'w'),ensure_ascii=False,indent=1)"
           python3 -c "import json;json.dump({'title':'tarih kutuphane ${{ matrix.grup }}','id':'$KUL/$SLUG','licenses':[{'name':'other'}]},open('$D/dataset-metadata.json','w'))"
           python kutuphane/paketle.py $D; ls -la $D | head -20; du -sh $D
           for d in 1 2 3; do
@@ -94,12 +105,17 @@ jobs:
           git fetch origin kutuphane-katalog && git checkout kutuphane-katalog || git checkout --orphan kutuphane-katalog
           git rm -rq . 2>/dev/null || true
           git checkout origin/kutuphane-katalog -- . 2>/dev/null || true
-          mkdir -p katalog && cp /tmp/parca/* katalog/ 2>/dev/null || true
+          mkdir -p katalog
+          for f in /tmp/parca/*; do   # Sketchfab partileri: eski kataloğun üstüne yazma, zaman damgasıyla ekle
+            b=$(basename $f); case "$b" in katalog_sf_*) cp $f katalog/${b%.json}_$(date -u +%m%d%H%M).json;; *) cp $f katalog/;; esac
+          done
           python3 - <<'PY'
           import glob, json
           tum = []
+          gor = set()
           for p in sorted(glob.glob("katalog/katalog_*.json")):
-              tum += json.load(open(p))
+              for v in json.load(open(p)):
+                  if v["kimlik"] not in gor: gor.add(v["kimlik"]); tum.append(v)
           json.dump(tum, open("katalog/TUM.json", "w"), ensure_ascii=False, indent=1)
           ozet = {}
           for v in tum:
