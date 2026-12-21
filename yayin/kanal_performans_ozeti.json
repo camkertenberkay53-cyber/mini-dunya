@@ -1,6 +1,6 @@
 {
  "durum": "tamam",
- "tarih": "2026-12-14",
+ "tarih": "2026-12-21",
  "gun": 28,
  "videolar": [
   {
@@ -19,9 +19,19 @@
    "mod": "shorts",
    "tema": "kurumlar",
    "kanca": "400 yıllık yenilmez bir ordu, kendi devleti tarafından tek bir günde nasıl yok edildi?",
-   "izlenme": 1479,
+   "izlenme": 1497,
    "begeni": 18,
-   "ort_izlenme_yuzde": 102.82
+   "ort_izlenme_yuzde": 101.92000000000002
+  },
+  {
+   "video_id": "tW7gJUAzpdU",
+   "konu": "Akıncılar",
+   "mod": "shorts",
+   "tema": "kurumlar",
+   "kanca": "1437 yılında sadece tek bir seferden 70.000 esirle dönen akıncılar, nasıl bir günde silindi?",
+   "izlenme": 1017,
+   "begeni": 8,
+   "ort_izlenme_yuzde": 99.21
   },
   {
    "video_id": "NLmXU0A8Pq4",
@@ -34,14 +44,24 @@
    "ort_izlenme_yuzde": 96.89
   },
   {
+   "video_id": "HQLovrsgkhg",
+   "konu": "I. Kosova Muharebesi",
+   "mod": "shorts",
+   "tema": null,
+   "kanca": "Dün o anda kalmıştık: 20.000 kişilik bir ittifak, 30.000 askere boyun eğecek miydi?",
+   "izlenme": 1009,
+   "begeni": 9,
+   "ort_izlenme_yuzde": 96.51
+  },
+  {
    "video_id": "-JNgIDiLF0M",
    "konu": "fatih-sultan-mehmet",
    "mod": "shorts",
    "tema": "hukumdarlar",
    "kanca": "19 yaşındaki genç bir sultanın tüm dünyayı karşısına alması büyük bir delilik miydi?",
-   "izlenme": 1088,
+   "izlenme": 1094,
    "begeni": 15,
-   "ort_izlenme_yuzde": 94.35
+   "ort_izlenme_yuzde": 93.61
   },
   {
    "video_id": "-MUBXiXUfxw",
@@ -59,9 +79,19 @@
    "mod": "shorts",
    "tema": "savaslar",
    "kanca": "751 yılında dünyanın iki devi, Orta Asya'nın hâkimiyeti için karşı karşıya geldi.",
-   "izlenme": 1239,
+   "izlenme": 1240,
    "begeni": 11,
-   "ort_izlenme_yuzde": 89
+   "ort_izlenme_yuzde": 88.87
+  },
+  {
+   "video_id": "78s24bmUrno",
+   "konu": "Kıbrıs'ın fethi",
+   "mod": "shorts",
+   "tema": null,
+   "kanca": "16. yüzyılda 160.000 nüfusa ve verimli topraklara sahip zengin Kıbrıs, Venedik idaresindeydi.",
+   "izlenme": 1015,
+   "begeni": 6,
+   "ort_izlenme_yuzde": 88.43
   },
   {
    "video_id": "HRfivq2PDGU",
@@ -71,27 +101,17 @@
    "kanca": "İmparatorluğun bütçesini ayakta tutan Mısır hazinesinin nasıl elden çıktığını biliyor musunuz?",
    "izlenme": 955,
    "begeni": 17,
-   "ort_izlenme_yuzde": 85.95
+   "ort_izlenme_yuzde": 85.68
   },
   {
-   "video_id": "tX-j8UIG4zg",
-   "konu": "Yavuz Sultan Selim",
+   "video_id": "Yzf7MJsmrCM",
+   "konu": "Osman Gazi",
    "mod": "shorts",
    "tema": "hukumdarlar",
-   "kanca": "Sizce bir hükümdar sadece 8 yılda koca bir imparatorluğun sınırlarını nasıl ikiye katlayabilir?",
-   "izlenme": 1083,
-   "begeni": 27,
-   "ort_izlenme_yuzde": 84.11
-  },
-  {
-   "video_id": "k59XBgSEP4Q",
-   "konu": "Malazgirt Meydan Muharebesi",
-   "mod": "uzun",
-   "tema": "turk_dunya",
-   "kanca": "Koca bir imparatorluğun kaderini tek bir günde kaybetmek nasıl bir histir?",
-   "izlenme": 1,
-   "begeni": 0,
-   "ort_izlenme_yuzde": 82.11
+   "kanca": "Üç kıtaya hükmedecek devasa bir imparatorluk, Söğüt merkezli küçücük bir uç beyliğinden nasıl doğdu?",
+   "izlenme": 1015,
+   "begeni": 15,
+   "ort_izlenme_yuzde": 84.4
   },
   {
    "video_id": "WKo6Kh9nV4o",
@@ -101,7 +121,47 @@
    "kanca": "Koca bir krallık tek bir günde haritadan silinebilir mi?",
    "izlenme": 1214,
    "begeni": 9,
-   "ort_izlenme_yuzde": 81.12
+   "ort_izlenme_yuzde": 80.98
+  },
+  {
+   "video_id": "ngZc5GwvHfs",
+   "konu": "Osmanlı-Memlük Savaşı (1516-1517)",
+   "mod": "shorts",
+   "tema": "fetihler",
+   "kanca": "İki buçuk asırlık koca bir imparatorluk, yalnızca bir yıl içinde tamamen haritadan silinebilir miydi?",
+   "izlenme": 1019,
+   "begeni": 11,
+   "ort_izlenme_yuzde": 78.21
+  },
+  {
+   "video_id": "tX-j8UIG4zg",
+   "konu": "Yavuz Sultan Selim",
+   "mod": "shorts",
+   "tema": "hukumdarlar",
+   "kanca": "Sizce bir hükümdar sadece 8 yılda koca bir imparatorluğun sınırlarını nasıl ikiye katlayabilir?",
+   "izlenme": 1102,
+   "begeni": 27,
+   "ort_izlenme_yuzde": 75.53
+  },
+  {
+   "video_id": "wes-UJfi_fQ",
+   "konu": "Rodos Kuşatması (1522)",
+   "mod": "shorts",
+   "tema": null,
+   "kanca": "Dün o anda kalmıştık: Kanuni Sultan Süleyman, Doğu Akdeniz ticaretini güvenceye almak için Rodos'u hedef seçti.",
+   "izlenme": 1008,
+   "begeni": 9,
+   "ort_izlenme_yuzde": 74.33
+  },
+  {
+   "video_id": "IKIXdsJU7kU",
+   "konu": "Lale Devri",
+   "mod": "shorts",
+   "tema": "kurumlar",
+   "kanca": "On iki yıllık barış ve gösteriş dönemi, 1730 yılında kanlı bir isyanla nasıl silindi?",
+   "izlenme": 278,
+   "begeni": 3,
+   "ort_izlenme_yuzde": 66.53
   },
   {
    "video_id": "9crWAH2XfDw",
@@ -111,27 +171,17 @@
    "kanca": "İnsanlık, devasa yapıları inşa etmek için yüzlerce kişiyi nasıl bir araya getirdi?",
    "izlenme": 1153,
    "begeni": 16,
-   "ort_izlenme_yuzde": 65.42
+   "ort_izlenme_yuzde": 65.76
   },
   {
-   "video_id": "Bt-JI_eSm9o",
-   "konu": "Devşirme sistemi",
+   "video_id": "iMRsNKd6K2Q",
+   "konu": "II. Kosova Muharebesi",
    "mod": "shorts",
-   "tema": "kurumlar",
-   "kanca": "Sistemden ilk olarak 1438'deki yazılı kayıtlarda bahsedilmiştir, ancak muhtemelen daha önce başlamıştır.",
-   "izlenme": 1215,
-   "begeni": 12,
-   "ort_izlenme_yuzde": 63.14999999999999
-  },
-  {
-   "video_id": "fdQ_3UknT4c",
-   "konu": "Tımar sistemi",
-   "mod": "shorts",
-   "tema": "kurumlar",
-   "kanca": "Vali Umur Bey 1431'de sarp Balkan dağlarını tek bir defterle zapt etmeye karar verdi.",
-   "izlenme": 1203,
-   "begeni": 18,
-   "ort_izlenme_yuzde": 62.62
+   "tema": "savaslar",
+   "kanca": "Balkanlar'daki Osmanlı hakimiyetini tek bir meydan savaşıyla kesinleştiren o kritik fırsat neydi?",
+   "izlenme": 646,
+   "begeni": 8,
+   "ort_izlenme_yuzde": 65.18
   },
   {
    "video_id": "xgcaEzxczdY",
@@ -139,9 +189,79 @@
    "mod": "shorts",
    "tema": "fetihler",
    "kanca": "Konstantinopolis yönetimi, Şehzade Halil'i korsanlardan kurtarmak için iki yıl boyunca Osmanlıyla barış içinde kaldı.",
-   "izlenme": 1009,
+   "izlenme": 1019,
    "begeni": 9,
-   "ort_izlenme_yuzde": 62.13999999999999
+   "ort_izlenme_yuzde": 64.39
+  },
+  {
+   "video_id": "Bt-JI_eSm9o",
+   "konu": "Devşirme sistemi",
+   "mod": "shorts",
+   "tema": "kurumlar",
+   "kanca": "Sistemden ilk olarak 1438'deki yazılı kayıtlarda bahsedilmiştir, ancak muhtemelen daha önce başlamıştır.",
+   "izlenme": 1218,
+   "begeni": 12,
+   "ort_izlenme_yuzde": 63.24000000000001
+  },
+  {
+   "video_id": "mbNrpjwTB2Q",
+   "konu": "Enderun Mektebi",
+   "mod": "shorts",
+   "tema": "kurumlar",
+   "kanca": "1826'da tek bir kararla yüzlerce yıllık bir saray okulu ordu kışlasına çevrilebilir miydi?",
+   "izlenme": 717,
+   "begeni": 6,
+   "ort_izlenme_yuzde": 62.72
+  },
+  {
+   "video_id": "fdQ_3UknT4c",
+   "konu": "Tımar sistemi",
+   "mod": "shorts",
+   "tema": "kurumlar",
+   "kanca": "Vali Umur Bey 1431'de sarp Balkan dağlarını tek bir defterle zapt etmeye karar verdi.",
+   "izlenme": 1205,
+   "begeni": 18,
+   "ort_izlenme_yuzde": 62.46000000000001
+  },
+  {
+   "video_id": "2Rx-gmdTs5E",
+   "konu": "Akıncılar",
+   "mod": "shorts",
+   "tema": null,
+   "kanca": "1402 Ankara Savaşı'nda Mihaloğlu Mahmud Bey, babası ve dedesiyle birlikte savaş meydanında şehit düştü.",
+   "izlenme": 1201,
+   "begeni": 5,
+   "ort_izlenme_yuzde": 60.589999999999996
+  },
+  {
+   "video_id": "EZFA8Rt1tC0",
+   "konu": "Pelekanon Muharebesi",
+   "mod": "shorts",
+   "tema": "savaslar",
+   "kanca": "Koskoca bir imparatorluk, kendi başkentinin hemen yanı başındaki küçük bir beyliği neden durduramadı?",
+   "izlenme": 1008,
+   "begeni": 13,
+   "ort_izlenme_yuzde": 58.440000000000005
+  },
+  {
+   "video_id": "rjQTxxeqg9M",
+   "konu": "Divan-ı Hümayun",
+   "mod": "shorts",
+   "tema": "kurumlar",
+   "kanca": "Divan-ı Hümayun, 1453 fethinden sonra Eski Saray'da, 1470'lerde ise Topkapı Sarayı'nda toplandı.",
+   "izlenme": 336,
+   "begeni": 3,
+   "ort_izlenme_yuzde": 56.10000000000001
+  },
+  {
+   "video_id": "w9px3WZq-Jc",
+   "konu": "Girit'in fethi",
+   "mod": "shorts",
+   "tema": "fetihler",
+   "kanca": "Üç kıtaya hükmeden koca Osmanlı İmparatorluğu, küçücük bir adayı almak için 25 yıl savaşır mıydı?",
+   "izlenme": 1304,
+   "begeni": 18,
+   "ort_izlenme_yuzde": 55.09
   },
   {
    "video_id": "kjCQyCtGdFs",
@@ -149,9 +269,9 @@
    "mod": "shorts",
    "tema": "hukumdarlar",
    "kanca": "Dünyanın en güçlü ordusu, devasa coğrafyaların çetin doğasına boyun eğebilir miydi?",
-   "izlenme": 1451,
-   "begeni": 9,
-   "ort_izlenme_yuzde": 52.38
+   "izlenme": 1456,
+   "begeni": 10,
+   "ort_izlenme_yuzde": 52.52
   },
   {
    "video_id": "HV8kr6bdnlM",
@@ -161,7 +281,7 @@
    "kanca": "Kullanım süresi 80 yıl gibi görünen kerpiç evler, 9000 yıllık bir şehir haritasını bugüne nasıl taşıdı?",
    "izlenme": 1226,
    "begeni": 24,
-   "ort_izlenme_yuzde": 47.96
+   "ort_izlenme_yuzde": 50.54
   },
   {
    "video_id": "8Y1xRkfuTG8",
@@ -169,52 +289,192 @@
    "mod": "shorts",
    "tema": null,
    "kanca": "Sultan, Rodos'u almadan Suriye ve Mısır'ı idare etmenin imkânsız olduğunu düşünüyordu.",
-   "izlenme": 1025,
+   "izlenme": 1032,
    "begeni": 6,
-   "ort_izlenme_yuzde": 46.6
+   "ort_izlenme_yuzde": 47.45
   },
   {
-   "video_id": "iNVKpnvRkis",
-   "konu": "Osmanlı Devleti'nin kuruluşu",
-   "mod": "uzun",
-   "tema": "osmanli",
-   "kanca": "1299'da III. Alaeddin Keykubad'ın kaçmak zorunda kalması ile Anadolu Selçuklu Devleti yöneticisiz kaldı.",
-   "izlenme": 20,
+   "video_id": "yBgvJWwDasQ",
+   "konu": "Kapıkulu süvarileri",
+   "mod": "shorts",
+   "tema": "kurumlar",
+   "kanca": "Osmanlı süvarilerinin sadece taşrada toprağa bağlı tımarlı sipahilerden ibaret olduğu zannedilir; oysa gerçek tamamen farklıydı.",
+   "izlenme": 639,
+   "begeni": 9,
+   "ort_izlenme_yuzde": 44.3
+  },
+  {
+   "video_id": "1Ezdp--bIF0",
+   "konu": "Yıldırım Bayezid",
+   "mod": "shorts",
+   "tema": "hukumdarlar",
+   "kanca": "İki kıtayı titreten bir hükümdarın kaderini ordular mı belirledi, yoksa adım attığı coğrafya mı?",
+   "izlenme": 727,
+   "begeni": 5,
+   "ort_izlenme_yuzde": 42.73
+  },
+  {
+   "video_id": "89kpne9tDSw",
+   "konu": "Truva",
+   "mod": "shorts",
+   "tema": "antik_dunya",
+   "kanca": "Çanakkale Boğazı'nın girişindeki bu küçük tepe, neden binlerce yıl boyunca orduların hedefi oldu?",
+   "izlenme": 185,
+   "begeni": 1,
+   "ort_izlenme_yuzde": 39.55
+  },
+  {
+   "video_id": "c8PU5kaDJ60",
+   "konu": "Göktürk Kağanlığı",
+   "mod": "shorts",
+   "tema": "turk_devletleri",
+   "kanca": "630 yılında koca bir bozkır imparatorluğu, tek bir meydan savaşıyla Çin'e tamamen boyun eğdi.",
+   "izlenme": 506,
+   "begeni": 6,
+   "ort_izlenme_yuzde": 35.01
+  },
+  {
+   "video_id": "XoSQYEH3loQ",
+   "konu": "Haçova Muharebesi",
+   "mod": "shorts",
+   "tema": "savaslar",
+   "kanca": "Avrupa'nın yeni tüfek taktiği, Osmanlı ordusunu Haçova'da tamamen yok olmanın eşiğine mi getirdi?",
+   "izlenme": 949,
+   "begeni": 8,
+   "ort_izlenme_yuzde": null
+  },
+  {
+   "video_id": "mdRWlpg2NV8",
+   "konu": "Kıbrıs'ın fethi",
+   "mod": "shorts",
+   "tema": null,
+   "kanca": "Dün o anda kalmıştık: 50.000 askerin feda edildiği bir ada seferi tek bir kaleye düğümlendi.",
+   "izlenme": 925,
+   "begeni": 8,
+   "ort_izlenme_yuzde": null
+  },
+  {
+   "video_id": "pquvanJaIaU",
+   "konu": "İstanbul Rasathanesi (Takiyüddin)",
+   "mod": "shorts",
+   "tema": "ilginc",
+   "kanca": "1575 yılında Tophane sırtlarına kurulan bu devasa gözlemevi neden yalnızca beş yıl sonra haritadan silindi?",
+   "izlenme": 570,
+   "begeni": 4,
+   "ort_izlenme_yuzde": null
+  },
+  {
+   "video_id": "n2gnpEYPChQ",
+   "konu": "Lagari Hasan Çelebi",
+   "mod": "shorts",
+   "tema": null,
+   "kanca": "1633 yılında bir insan barut gücüyle göğe yükselebilir miydi?",
+   "izlenme": 407,
+   "begeni": 3,
+   "ort_izlenme_yuzde": null
+  },
+  {
+   "video_id": "-0pr8nOWU8s",
+   "konu": "Orhun Yazıtları",
+   "mod": "shorts",
+   "tema": "turk_devletleri",
+   "kanca": "Bilge Kağan, 732'de kardeşi Kül Tigin adına diktirdiği taşla bozkırın ortasında tarihe konuşma kararı aldı.",
+   "izlenme": 194,
+   "begeni": 2,
+   "ort_izlenme_yuzde": 0
+  },
+  {
+   "video_id": "XlB8bfQkWYU",
+   "konu": "İpek Yolu",
+   "mod": "shorts",
+   "tema": "ilginc",
+   "kanca": "6400 kilometrelik bu hat, Doğu ile Batı arasındaki etkileşimlerde merkezi bir rol oynadı.",
+   "izlenme": 118,
+   "begeni": 1,
+   "ort_izlenme_yuzde": null
+  },
+  {
+   "video_id": "PDKmy8Arp-c",
+   "konu": "Kafes usulü",
+   "mod": "shorts",
+   "tema": "kurumlar",
+   "kanca": "1980 yılında tek bir mutfakta başlayan deneme, geleneksel yemek kültürünü tamamen değiştirebilir miydi?",
+   "izlenme": 1,
    "begeni": 0,
-   "ort_izlenme_yuzde": 32.9
+   "ort_izlenme_yuzde": null
+  },
+  {
+   "video_id": "HhQpU9ykOI0",
+   "konu": "Sırpsındığı Muharebesi",
+   "mod": "shorts",
+   "tema": "savaslar",
+   "kanca": "Konstantinopolis'i Avrupa'ya bağlayan ana ticaret yolunu kesen bir devlet, bölgenin zenginliğini tek başına yönetebilir miydi?",
+   "izlenme": 1,
+   "begeni": 0,
+   "ort_izlenme_yuzde": null
+  },
+  {
+   "video_id": "nhBBi11tJXM",
+   "konu": "Gaugamela Muharebesi",
+   "mod": "shorts",
+   "tema": "savaslar",
+   "kanca": "1 Ekim MÖ 331 günü yaşanan tek bir muharebe, dönemin en büyük imparatorluğunu nasıl yok etti?",
+   "izlenme": 0,
+   "begeni": 0,
+   "ort_izlenme_yuzde": null
+  },
+  {
+   "video_id": "HPYxgDcfg1c",
+   "konu": "Lagari Hasan Çelebi",
+   "mod": "shorts",
+   "tema": null,
+   "kanca": "Dün o anda kalmıştık: 17. yüzyılda barut gücüyle göğe fırlatılan bir insan gerçekten hayatta kalabilir miydi?",
+   "izlenme": 0,
+   "begeni": 0,
+   "ort_izlenme_yuzde": null
   }
  ],
  "temalar": {
   "ilginc": {
-   "adet": 2,
-   "ort_izlenme": 1176.0,
+   "adet": 4,
+   "ort_izlenme": 760.0,
    "ort_izlenme_yuzde": 96.6
   },
   "kurumlar": {
-   "adet": 4,
-   "ort_izlenme": 1213.0,
-   "ort_izlenme_yuzde": 78.6
+   "adet": 10,
+   "ort_izlenme": 786.3,
+   "ort_izlenme_yuzde": 71.4
   },
   "savaslar": {
-   "adet": 3,
-   "ort_izlenme": 1250.0,
-   "ort_izlenme_yuzde": 89.0
+   "adet": 8,
+   "ort_izlenme": 794.4,
+   "ort_izlenme_yuzde": 78.1
   },
   "hukumdarlar": {
+   "adet": 5,
+   "ort_izlenme": 1078.8,
+   "ort_izlenme_yuzde": 69.8
+  },
+  "fetihler": {
    "adet": 3,
-   "ort_izlenme": 1207.3,
-   "ort_izlenme_yuzde": 76.9
+   "ort_izlenme": 1114.0,
+   "ort_izlenme_yuzde": 65.9
   },
   "antik_dunya": {
+   "adet": 3,
+   "ort_izlenme": 854.7,
+   "ort_izlenme_yuzde": 51.9
+  },
+  "turk_devletleri": {
    "adet": 2,
-   "ort_izlenme": 1189.5,
-   "ort_izlenme_yuzde": 56.7
+   "ort_izlenme": 350.0,
+   "ort_izlenme_yuzde": 17.5
   }
  },
  "en_iyi_kancalar": [
   "1513 yılında çizilen bu deri parçası dünyayı nasıl bu kadar doğru gösterebildi?",
   "400 yıllık yenilmez bir ordu, kendi devleti tarafından tek bir günde nasıl yok edildi?",
-  "Tarihin en büyük savaş arabası çarpışmasında bir firavun nasıl tuzağa düşürüldü?"
+  "1437 yılında sadece tek bir seferden 70.000 esirle dönen akıncılar, nasıl bir günde silindi?"
  ],
- "ort_izlenme_yuzde": 74.6
+ "ort_izlenme_yuzde": 54.2
 }
