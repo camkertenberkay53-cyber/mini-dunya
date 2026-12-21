@@ -129,3 +129,161 @@ def asker_modeli(ad, ordu_renk, tur="piyade", kalkan_renk=(0.5, 0.4, 0.2), zirh_
     o = I.nesne(ad)
     o.location = (0, 0, -5000)
     return o
+
+
+# ---------------------------------------------------------------- gerçek modeller (kütüphaneden seçilen glTF/GLB)
+import os as _os, math as _math, urllib.request as _ur
+
+SECIM_URL = "https://raw.githubusercontent.com/camkertenberkay53-cyber/mini-dunya/varlik-secim/secim/{uid}/model.glb"
+_YER = {"+X": Matrix.Rotation(_math.pi / 2, 4, "Z"), "-X": Matrix.Rotation(-_math.pi / 2, 4, "Z"),
+        "+Y": Matrix.Identity(4), "-Y": Matrix.Rotation(_math.pi, 4, "Z")}   # modelin ileri yönünü +Y'ye çevirir
+KUNYE = []
+
+
+def glb_yol(uid):
+    d = _os.environ.get("SECIM_DIZIN", "/tmp/secim/secim")
+    p = f"{d}/{uid}/model.glb"
+    if not _os.path.exists(p):
+        _os.makedirs(_os.path.dirname(p), exist_ok=True)
+        with _ur.urlopen(SECIM_URL.format(uid=uid), timeout=300) as r, open(p, "wb") as f:
+            f.write(r.read())
+    return p
+
+
+def _ice_al(uid):
+    once = set(bpy.data.objects)
+    bpy.ops.import_scene.gltf(filepath=glb_yol(uid))
+    yeni = [o for o in bpy.data.objects if o not in once]
+    agler = []
+    for o in yeni:
+        if o.type == "MESH" and not any(k in o.name.lower() for k in ("ground", "disc", "plane", "floor", "base")):
+            agler.append(o)
+    KUNYE.append(uid)
+    return yeni, agler
+
+
+def _birlestir(parcalar, ad):
+    """[(mesh_data, dünya_matrisi)] → tek bmesh ağı (malzemeler korunur)."""
+    me = bpy.data.meshes.new(ad); bm = bmesh.new(); mats = []
+    for m, M in parcalar:
+        tmp = bmesh.new(); tmp.from_mesh(m); bmesh.ops.transform(tmp, matrix=M, verts=tmp.verts)
+        es = {}
+        for i, mt in enumerate(m.materials):
+            if mt not in mats: mats.append(mt)
+            es[i] = mats.index(mt)
+        for f in tmp.faces: f.material_index = es.get(f.material_index, 0)
+        t2 = bpy.data.meshes.new("_t"); tmp.to_mesh(t2); tmp.free(); bm.from_mesh(t2); bpy.data.meshes.remove(t2)
+    bm.to_mesh(me); bm.free()
+    for mt in mats: me.materials.append(mt)
+    return me
+
+
+def _olcekle(me, boy, ileri):
+    """İleri yönü +Y'ye çevir, yüksekliği 'boy' metreye ölçekle, tabanı z=0 ve merkez xy=0."""
+    me.transform(_YER[ileri])
+    xs = [v.co.x for v in me.vertices]; ys = [v.co.y for v in me.vertices]; zs = [v.co.z for v in me.vertices]
+    s = boy / max(1e-6, max(zs) - min(zs))
+    me.transform(Matrix.Diagonal((s, s, s, 1)) @ Matrix.Translation((-(min(xs) + max(xs)) / 2, -(min(ys) + max(ys)) / 2, -min(zs))))
+    return s
+
+
+def _gizli_kol(ad):
+    kol = bpy.data.collections.new(ad); bpy.context.scene.collection.children.link(kol)
+    bpy.context.view_layer.layer_collection.children[kol.name].exclude = True
+    return kol
+
+
+def renk_cesitle(mt, deger=(0.35, 0.85), doyma=1.25):
+    """Doku rengini örnek başına rastgele koyulaştırır (aynı at/asker kopyası seçilmesin)."""
+    if not mt or not mt.node_tree or mt.get("_cesit"): return
+    nt = mt.node_tree; b = nt.nodes.get("Principled BSDF")
+    if not b or not b.inputs["Base Color"].is_linked: return
+    kay = b.inputs["Base Color"].links[0].from_socket
+    oi = nt.nodes.new("ShaderNodeObjectInfo"); mr = nt.nodes.new("ShaderNodeMapRange")
+    mr.inputs[3].default_value, mr.inputs[4].default_value = deger
+    hsv = nt.nodes.new("ShaderNodeHueSaturation"); hsv.inputs["Saturation"].default_value = doyma
+    nt.links.new(oi.outputs["Random"], mr.inputs[0]); nt.links.new(mr.outputs[0], hsv.inputs["Value"])
+    nt.links.new(kay, hsv.inputs["Color"]); nt.links.new(hsv.outputs["Color"], b.inputs["Base Color"])
+    mt["_cesit"] = 1
+
+
+def gercek_sablon(ad, uid, boy, ileri="+Y", ek=None, poz=1, ek_z=None, cesit=None):
+    """Kütüphane modelinden örnekleme şablonu (koleksiyon). Animasyonlu modelde 'poz' kare yakalanır
+    (şekil anahtarı/iskelet hareketi pişirilir) → koşu döngüsü. ek: üstüne eklenecek nesne (ör. binici), ek_z: binici yüksekliği."""
+    yeni, agler = _ice_al(uid)
+    sc = bpy.context.scene; dg = bpy.context.evaluated_depsgraph_get()
+    aralik = None
+    for a in bpy.data.actions:
+        if any(a.name.endswith(o.name) or o.name in a.name for o in agler) or len(bpy.data.actions) == 1:
+            aralik = a.frame_range
+    kol = _gizli_kol(ad + "_kol")
+    poz = poz if aralik else 1
+    for i in range(poz):
+        if aralik:
+            sc.frame_set(int(round(aralik[0] + (aralik[1] - aralik[0]) * i / poz)))
+        dg = bpy.context.evaluated_depsgraph_get()
+        parcalar = []
+        for o in agler:
+            e = o.evaluated_get(dg); m = bpy.data.meshes.new_from_object(e)
+            parcalar.append((m, o.matrix_world.copy()))
+        me = _birlestir(parcalar, f"{ad}_{i:02d}")
+        for m, _ in parcalar: bpy.data.meshes.remove(m)
+        s = _olcekle(me, boy, ileri)
+        if cesit:
+            for mt in me.materials: renk_cesitle(mt, cesit)
+        if ek is not None:
+            bm = bmesh.new(); bm.from_mesh(me); tmp = ek.data.copy()
+            tmp.transform(Matrix.Translation((0, 0.05, (ek_z if ek_z is not None else 0.0))))
+            n0 = len(me.materials)
+            for mt in tmp.materials: me.materials.append(mt)
+            b2 = bmesh.new(); b2.from_mesh(tmp)
+            for f in b2.faces: f.material_index += n0
+            t3 = bpy.data.meshes.new("_t"); b2.to_mesh(t3); b2.free(); bm.from_mesh(t3); bm.to_mesh(me); bm.free()
+            bpy.data.meshes.remove(t3); bpy.data.meshes.remove(tmp)
+        o = bpy.data.objects.new(f"{ad}_{i:02d}", me); kol.objects.link(o)
+    sc.frame_set(1)
+    for o in yeni:
+        if o.name in bpy.data.objects: bpy.data.objects.remove(o, do_unlink=True)
+    kol["poz"] = poz
+    return kol
+
+
+def binici(ad, ordu_renk, silah="mizrak"):
+    """Yalnız binici (eyerde oturan insan, +Y ileri), z=0 eyer seviyesi."""
+    R = {"giysi": malzeme(ad + "_giysi", ordu_renk, 0.9), "zirh": malzeme(ad + "_zirh", tuple(c * 0.6 for c in ordu_renk), 0.55, 0.3, 0.15),
+         "ten": malzeme("ten", (0.55, 0.38, 0.28), 0.6, cesit=0.18), "kalkan": malzeme(ad + "_kalkan", (0.45, 0.35, 0.2), 0.6, 0.1),
+         "metal": malzeme("metal", (0.55, 0.55, 0.57), 0.35, 0.9, 0.1), "ahsap": malzeme("ahsap", (0.25, 0.16, 0.08), 0.8, cesit=0.2)}
+    I = _Insa(); insan(I, R, z0=-0.85, kalkan=False, silah=silah, miğfer=True)
+    for s in (-1, 1):   # bacaklar atın iki yanına açık
+        I.silindir(R["giysi"], (s * 0.12, 0, 0.05), (s * 0.30, 0.15, -0.45), 0.08, 0.06)
+    o = I.nesne(ad); o.location = (0, 0, -5000)
+    return o
+
+
+def gn_ornekle(blok, kol, hiz=0.5, yon=0.0, sapma=0.12):
+    """Blok ağının her noktasına koleksiyondaki pozlardan birini yerleştirir: poz = (kimlik + kare*hız) mod poz_sayısı
+    → her asker/at farklı fazda koşar. yon: Z dönüşü (rad), sapma: rastgele yön sapması."""
+    poz = int(kol.get("poz", 1))
+    ng = bpy.data.node_groups.new("ornekle_" + kol.name, "GeometryNodeTree")
+    ng.interface.new_socket("Geometry", in_out="INPUT", socket_type="NodeSocketGeometry")
+    ng.interface.new_socket("Geometry", in_out="OUTPUT", socket_type="NodeSocketGeometry")
+    N, L = ng.nodes, ng.links
+    gi = N.new("NodeGroupInput"); go = N.new("NodeGroupOutput")
+    ci = N.new("GeometryNodeCollectionInfo"); ci.inputs["Collection"].default_value = kol
+    ci.inputs["Separate Children"].default_value = True; ci.inputs["Reset Children"].default_value = True
+    ip = N.new("GeometryNodeInstanceOnPoints"); ip.inputs["Pick Instance"].default_value = True
+    kimlik = N.new("GeometryNodeInputID"); zaman = N.new("GeometryNodeInputSceneTime")
+    c1 = N.new("ShaderNodeMath"); c1.operation = "MULTIPLY"; c1.inputs[1].default_value = hiz
+    L.new(zaman.outputs["Frame"], c1.inputs[0])
+    t1 = N.new("ShaderNodeMath"); t1.operation = "ADD"; L.new(kimlik.outputs["ID"], t1.inputs[0]); L.new(c1.outputs[0], t1.inputs[1])
+    fl = N.new("ShaderNodeMath"); fl.operation = "FLOOR"; L.new(t1.outputs[0], fl.inputs[0])
+    md = N.new("ShaderNodeMath"); md.operation = "FLOORED_MODULO"; md.inputs[1].default_value = poz; L.new(fl.outputs[0], md.inputs[0])
+    rs = N.new("FunctionNodeRandomValue"); rs.data_type = "FLOAT"; rs.inputs["Min"].default_value = yon - sapma; rs.inputs["Max"].default_value = yon + sapma
+    cv = N.new("ShaderNodeCombineXYZ"); L.new(rs.outputs[1], cv.inputs["Z"])
+    ro = N.new("FunctionNodeRandomValue"); ro.data_type = "FLOAT"; ro.inputs["Min"].default_value = 0.93; ro.inputs["Max"].default_value = 1.07
+    ro.inputs["Seed"].default_value = 3
+    L.new(gi.outputs[0], ip.inputs["Points"]); L.new(ci.outputs[0], ip.inputs["Instance"])
+    L.new(md.outputs[0], ip.inputs["Instance Index"]); L.new(cv.outputs[0], ip.inputs["Rotation"]); L.new(ro.outputs[1], ip.inputs["Scale"])
+    L.new(ip.outputs[0], go.inputs[0])
+    mod = blok.modifiers.new("ornekle", "NODES"); mod.node_group = ng
+    return mod

@@ -165,11 +165,21 @@ def atli(ad, govde, at_renk):
 biz_k = malzeme("bizans_kirmizi", (0.42, 0.06, 0.05)); biz_kal = malzeme("bizans_kalkan", (0.55, 0.42, 0.15), 0.5, 0.3)
 sel_g = malzeme("selcuklu_mavi", (0.10, 0.14, 0.24)); sel_kal = malzeme("selcuklu_kalkan", (0.35, 0.30, 0.22))
 at_r = malzeme("at", (0.22, 0.14, 0.08), 0.8)
-SABLON = {"biz_piyade": birlik_kut.asker_modeli("biz_piyade", (0.42, 0.06, 0.05), "piyade", (0.55, 0.42, 0.15)),
-          "sel_atli": birlik_kut.asker_modeli("sel_atli", (0.10, 0.14, 0.24), "atli"),
-          "biz_atli": birlik_kut.asker_modeli("biz_atli", (0.42, 0.06, 0.05), "atli")}
+# Kütüphaneden gerçek modeller (künyeler sonuc.json'a yazılır). GERCEK=0 ile eski prosedürel şablonlar.
+if os.environ.get("GERCEK", "1") == "1":
+    _sel_b = birlik_kut.binici("sel_binici", (0.10, 0.14, 0.24), "yay")
+    _biz_b = birlik_kut.binici("biz_binici", (0.42, 0.06, 0.05), "mizrak")
+    SABLON = {"biz_piyade": birlik_kut.gercek_sablon("biz_piyade", "5c29ca5803ad475eaaae12714e8f1dab", 1.78, "-Y", cesit=(0.45, 0.7)),
+              "sel_atli": birlik_kut.gercek_sablon("sel_atli", "8451f03cb1564436bfaa3964dd619a86", 2.3, "+X", ek=_sel_b, poz=8, ek_z=1.45, cesit=(0.25, 0.75)),
+              "biz_atli": birlik_kut.gercek_sablon("biz_atli", "7e24b8c46d284b519d416035e6445903", 2.3, "-Y", ek=_biz_b, poz=8, ek_z=1.45, cesit=(0.3, 0.8))}
+    for _b in (_sel_b, _biz_b): bpy.data.objects.remove(_b, do_unlink=True)
+else:
+    SABLON = {"biz_piyade": birlik_kut.asker_modeli("biz_piyade", (0.42, 0.06, 0.05), "piyade", (0.55, 0.42, 0.15)),
+              "sel_atli": birlik_kut.asker_modeli("sel_atli", (0.10, 0.14, 0.24), "atli"),
+              "biz_atli": birlik_kut.asker_modeli("biz_atli", (0.42, 0.06, 0.05), "atli")}
+HIZ = {"sel_atli_kol": 0.55, "biz_atli_kol": 0.4, "biz_piyade_kol": 0.0}
 for o in SABLON.values():
-    o.location = (0, 0, -5000)   # şablonlar görünmez yerde (örnekleme kopyaları kullanılır)
+    if not isinstance(o, bpy.types.Collection): o.location = (0, 0, -5000)   # şablonlar görünmez yerde (örnekleme kopyaları kullanılır)
 
 BLOKLAR = []
 SEL_Y = -220   # Selçuklu hilalinin merkezi (iki ordu arası ~550 m: kadrajda boş ova kalmasın)
@@ -188,9 +198,13 @@ def birlik(sablon, cx, cy, sira, kolon, ara=1.5, aci=0.0, hareket=(0, 0), sancak
             bm.verts.new((x * ca - y * sa, x * sa + y * ca, zemin_z(gx, gy) - zemin_z(cx, cy)))
     bm.to_mesh(me); bm.free()
     o = bpy.data.objects.new("blok", me); sc.collection.objects.link(o)
-    o.location = (cx, cy, zemin_z(cx, cy)); o.instance_type = "VERTS"; o.rotation_euler.z = 0
-    k = sablon.copy(); sc.collection.objects.link(k); k.parent = o; k.location = (0, 0, 0)
-    k.rotation_euler.z = aci + math.pi
+    o.location = (cx, cy, zemin_z(cx, cy))
+    if isinstance(sablon, bpy.types.Collection):   # kütüphaneden gerçek model (pozlu koşu döngüsü)
+        birlik_kut.gn_ornekle(o, sablon, hiz=HIZ.get(sablon.name, 0.5), yon=aci)
+    else:
+        o.instance_type = "VERTS"; o.rotation_euler.z = 0
+        k = sablon.copy(); sc.collection.objects.link(k); k.parent = o; k.location = (0, 0, 0)
+        k.rotation_euler.z = aci + math.pi
     if hareket != (0, 0):
         o.keyframe_insert("location", frame=1)
         o.location = (cx + hareket[0], cy + hareket[1], zemin_z(cx + hareket[0], cy + hareket[1]))
@@ -239,6 +253,7 @@ SERP = {"A": ((-200, -600), 1600, 0.35), "B": ((-340, -20), 400, 1.0), "C": ((20
 _m, _r, _k = SERP[CEKIM]
 sonuc["serpinti_tur"] = cevre.serpistir(sc, arazi, BIYOM, _m, _r, yogunluk_carpani=_k, tohum=3, dislama=BLOKLAR)
 sonuc["varliklar"] = varlik.KAYIT
+sonuc["kunye_modeller"] = birlik_kut.KUNYE
 
 # toz: hareket eden Selçuklu atlılarının arkasında hacimsel toz (gürültülü yoğunluk, düşük adım sayısı)
 tm = bpy.data.materials.new("toz"); tm.use_nodes = True; tn = tm.node_tree
