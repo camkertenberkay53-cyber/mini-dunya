@@ -1,13 +1,23 @@
 {
  "durum": "tamam",
- "tarih": "2026-12-14",
+ "tarih": "2026-12-21",
  "gun": 28,
  "videolar": [
+  {
+   "video_id": "2KVPnFKYHcU",
+   "konu": "Osmanlı Birinci Dünya Savaşı'na girmeseydi ne olurdu",
+   "mod": "shorts",
+   "tema": "alternatif_tarih",
+   "kanca": "Tarihin akışı, tek bir komutanın verdiği tek bir kararla baştan yazıldı.",
+   "izlenme": 2,
+   "begeni": 0,
+   "ort_izlenme_yuzde": 143.69
+  },
   {
    "video_id": "qgc-zATwUsw",
    "konu": "Türkiye ile Yunanistan'ın askerî gücü karşılaştırması savaşsalar ne olurdu",
    "mod": "shorts",
-   "tema": "askeri_guc",
+   "tema": null,
    "kanca": "Türkiye ve Yunanistan bugün savaşsaydı, büyük ihtimalle Türkiye kazanırdı ama Ege kilitlenirdi.",
    "izlenme": 2,
    "begeni": 0,
@@ -24,14 +34,84 @@
    "ort_izlenme_yuzde": 101.86999999999999
   },
   {
+   "video_id": "MG3Nnrm1quI",
+   "konu": "Akdeniz kurusaydı ne olurdu",
+   "mod": "shorts",
+   "tema": "ya_olsaydi",
+   "kanca": "Dünya okyanuslarının yüzde 0,7'sini oluşturan Akdeniz aniden kurusaydı harita nasıl görünürdü?",
+   "izlenme": 1980,
+   "begeni": 7,
+   "ort_izlenme_yuzde": 82.14
+  },
+  {
    "video_id": "EMzbq3fUH2M",
    "konu": "Haritalar Türkiye'yi küçük gösteriyor, gerçek boyutu Londra'dan Varşova'ya",
    "mod": "shorts",
    "tema": null,
    "kanca": "Bazen en küçük görünenler, en büyük gerçeği saklar.",
-   "izlenme": 6,
+   "izlenme": 7,
    "begeni": 0,
    "ort_izlenme_yuzde": 79.69
+  },
+  {
+   "video_id": "oUzGnsRIHJM",
+   "konu": "Türkiye ile İran savaşsa ne olurdu askerî güç karşılaştırması",
+   "mod": "shorts",
+   "tema": null,
+   "kanca": "Bazen en geniş sınırlara sahip güç, sahada en hızlı sıkışan tarafa dönüşebilir.",
+   "izlenme": 1274,
+   "begeni": 9,
+   "ort_izlenme_yuzde": 72.26
+  },
+  {
+   "video_id": "uMUtDKtu6JA",
+   "konu": "Nahçıvan'ı Azerbaycan'a bağlayan 42 kilometrelik Zengezur yolu neden kapalı",
+   "mod": "shorts",
+   "tema": "turkiye_merak",
+   "kanca": "10 Kasım 2020 günü imzalanan tek bir bildiri Kafkasya'daki tüm dengeleri sarstı.",
+   "izlenme": 1677,
+   "begeni": 17,
+   "ort_izlenme_yuzde": 65.56
+  },
+  {
+   "video_id": "cAVmuPtORDU",
+   "konu": "Bütün buzullar erseydi hangi şehirler su altında kalırdı",
+   "mod": "shorts",
+   "tema": "ya_olsaydi",
+   "kanca": "1. TEHLİKE: Antarktika küresel denizleri 58,3 metre yükseltecek devasa buz tutar.",
+   "izlenme": 1003,
+   "begeni": 3,
+   "ort_izlenme_yuzde": 65.39
+  },
+  {
+   "video_id": "ruEqW0tr6HQ",
+   "konu": "Hatay neden 1939'da Türkiye'ye katıldı",
+   "mod": "shorts",
+   "tema": "harita_tarihi",
+   "kanca": "Fransa güçlü bir mandayken İskenderun Sancağı'nı neden Türkiye'ye bırakmak zorunda kaldı?",
+   "izlenme": 1131,
+   "begeni": 7,
+   "ort_izlenme_yuzde": 63.96999999999999
+  },
+  {
+   "video_id": "SFFci2uQr2w",
+   "konu": "Avrupa'nın en güçlü 5 ordusu",
+   "mod": "shorts",
+   "tema": "askeri_guc",
+   "kanca": "Avrupa'nın tek bir birleşik ordusu olduğu sanılır, fakat gerçek bambaşkadır.",
+   "izlenme": 1,
+   "begeni": 0,
+   "ort_izlenme_yuzde": 58.76
+  },
+  {
+   "video_id": "2bDgkWNbNlg",
+   "konu": "Osmanlı Viyana'yı alsaydı Avrupa nasıl olurdu",
+   "mod": "shorts",
+   "tema": null,
+   "kanca": "1683'te Osmanlı ordusu Viyana'yı alsaydı Avrupa'nın kaderi nasıl değişirdi?",
+   "izlenme": 1135,
+   "begeni": 7,
+   "ort_izlenme_yuzde": 55.54
   },
   {
    "video_id": "aMk-5m3ZHC8",
@@ -39,7 +119,7 @@
    "mod": "shorts",
    "tema": "ya_olsaydi",
    "kanca": "Tarihin en başında Türkler ile İngilizler tamamen yer değiştirseydi ne olurdu?",
-   "izlenme": 1254,
+   "izlenme": 1260,
    "begeni": 6,
    "ort_izlenme_yuzde": 55.45
   },
@@ -49,7 +129,7 @@
    "mod": "shorts",
    "tema": null,
    "kanca": "Bu fikir 1889'daki Birinci Pan-Amerikan Konferansı'nda tartışıldı.",
-   "izlenme": 1150,
+   "izlenme": 1152,
    "begeni": 3,
    "ort_izlenme_yuzde": 55.26
   },
@@ -59,9 +139,19 @@
    "mod": "shorts",
    "tema": "dunyanin_en",
    "kanca": "Köyün okul müdürü havanın eksi 50 dereceye indiğini gördü ama okulu tatil etmedi.",
-   "izlenme": 1360,
+   "izlenme": 1370,
    "begeni": 6,
-   "ort_izlenme_yuzde": 53.2
+   "ort_izlenme_yuzde": 53.290000000000006
+  },
+  {
+   "video_id": "1042GWooVrg",
+   "konu": "Türkiye'nin en doğusu ile en batısı arasında güneş kaç dakika farkla doğar",
+   "mod": "shorts",
+   "tema": "turkiye_merak",
+   "kanca": "Bir tüccarın kervanını seher vaktinde çıkarma kararı, devasa bir zaman farkını başlatır.",
+   "izlenme": 793,
+   "begeni": 13,
+   "ort_izlenme_yuzde": 52.59
   },
   {
    "video_id": "n1NCLN8DBAM",
@@ -69,9 +159,9 @@
    "mod": "shorts",
    "tema": null,
    "kanca": "1650'lerde Yenisey doğusundaki bazı yerli halkların yüzde 80'i salgınlar yüzünden yok oldu.",
-   "izlenme": 1413,
-   "begeni": 6,
-   "ort_izlenme_yuzde": 51
+   "izlenme": 1441,
+   "begeni": 7,
+   "ort_izlenme_yuzde": 52.09
   },
   {
    "video_id": "5PLzGziNBGg",
@@ -79,9 +169,19 @@
    "mod": "shorts",
    "tema": null,
    "kanca": "1902 kışında bir tatbikata çıkan 210 askerden tam 199'u dondurucu kara yenik düştü.",
-   "izlenme": 1225,
+   "izlenme": 1227,
    "begeni": 5,
-   "ort_izlenme_yuzde": 50.07
+   "ort_izlenme_yuzde": 49.9
+  },
+  {
+   "video_id": "COMPmFaRXm0",
+   "konu": "Türk sandığın markalardan hangileri hâlâ Türk",
+   "mod": "shorts",
+   "tema": "turkiye_merak",
+   "kanca": "Türk sandığın kaç dev marka aslında yabancı sermayenin elinde, hiç düşündün mü?",
+   "izlenme": 1078,
+   "begeni": 6,
+   "ort_izlenme_yuzde": 49.84
   },
   {
    "video_id": "T2b0xEL9sOI",
@@ -89,19 +189,19 @@
    "mod": "shorts",
    "tema": "dunyanin_en",
    "kanca": "Çünkü deniz seviyesinin 86 metre altındaki Badwater Havzası, Kuzey Amerika'nın en alçak noktasıydı.",
-   "izlenme": 1176,
+   "izlenme": 1177,
    "begeni": 2,
-   "ort_izlenme_yuzde": 47.39
+   "ort_izlenme_yuzde": 47.26
   },
   {
-   "video_id": "kdK9fY3JC80",
-   "konu": "Osmanlı İmparatorluğu yıkılmasaydı haritalar nasıl olurdu",
+   "video_id": "Z8q57NsJyLY",
+   "konu": "Dünya dönmeyi bıraksaydı ne olurdu",
    "mod": "shorts",
-   "tema": null,
-   "kanca": "Koskoca bir cihan imparatorluğu nasıl oldu da masa başında lime lime paylaşıldı?",
-   "izlenme": 1131,
-   "begeni": 8,
-   "ort_izlenme_yuzde": 43.03
+   "tema": "ya_olsaydi",
+   "kanca": "Şu an ekvatorda saatte yaklaşık 1.674,7 kilometre hızla uzayda dönüyorsun!",
+   "izlenme": 1236,
+   "begeni": 3,
+   "ort_izlenme_yuzde": 46.92
   },
   {
    "video_id": "GFHoNRQT5-Q",
@@ -109,9 +209,29 @@
    "mod": "shorts",
    "tema": "alternatif_tarih",
    "kanca": "Mimar Sinan bugün yaşasaydı hangi modern yapıları tasarlardı?",
-   "izlenme": 1019,
+   "izlenme": 1029,
    "begeni": 7,
-   "ort_izlenme_yuzde": 42.5
+   "ort_izlenme_yuzde": 42.46
+  },
+  {
+   "video_id": "kdK9fY3JC80",
+   "konu": "Osmanlı İmparatorluğu yıkılmasaydı haritalar nasıl olurdu",
+   "mod": "shorts",
+   "tema": null,
+   "kanca": "Koskoca bir cihan imparatorluğu nasıl oldu da masa başında lime lime paylaşıldı?",
+   "izlenme": 1138,
+   "begeni": 8,
+   "ort_izlenme_yuzde": 42.16
+  },
+  {
+   "video_id": "ZDh9IPlHdcc",
+   "konu": "Dünyanın En Uzun ve Derin 5 Metro Ağı",
+   "mod": "shorts",
+   "tema": null,
+   "kanca": "Bazen ilk başlayanlar en geride kalır, devasa sistemler ise küçücük bir tünelden doğar.",
+   "izlenme": 1076,
+   "begeni": 7,
+   "ort_izlenme_yuzde": 41.73
   },
   {
    "video_id": "nmLS91P3KDI",
@@ -119,9 +239,49 @@
    "mod": "shorts",
    "tema": null,
    "kanca": "Haziran 1992'de Rio de Janeiro'da Birleşmiş Milletler Çevre ve Kalkınma Konferansı yapıldı.",
-   "izlenme": 996,
+   "izlenme": 998,
    "begeni": 5,
    "ort_izlenme_yuzde": 41.4
+  },
+  {
+   "video_id": "tra2fqs7vZ8",
+   "konu": "Dünyanın En Çok Altın Rezervine Sahip 5 Ülkesi",
+   "mod": "shorts",
+   "tema": null,
+   "kanca": "İkinci Dünya Savaşı bittiğinde ABD, dünyadaki resmi para altınının tam yüzde yetmiş beşine sahipti.",
+   "izlenme": 1004,
+   "begeni": 7,
+   "ort_izlenme_yuzde": 39.78
+  },
+  {
+   "video_id": "5uwJdvaGKtk",
+   "konu": "Türkiye'nin en doğusu ile en batısı arasında güneş kaç dakika farkla doğar",
+   "mod": "shorts",
+   "tema": null,
+   "kanca": "Sınırlarımızı tam yedi parçaya bölüyoruz!",
+   "izlenme": 1095,
+   "begeni": 5,
+   "ort_izlenme_yuzde": 38.98
+  },
+  {
+   "video_id": "_FPMaRrKNOE",
+   "konu": "Dünyanın En Çok Güneş Gören 5 Şehri",
+   "mod": "shorts",
+   "tema": null,
+   "kanca": "Yılda sadece 85 mm yağmur alan kurak bir çöl kasabası, dev tarım merkezlerini yenebilir mi?",
+   "izlenme": 1007,
+   "begeni": 12,
+   "ort_izlenme_yuzde": 38.36
+  },
+  {
+   "video_id": "Zgooqdm3f7M",
+   "konu": "Dünyanın en kalabalık adası Java",
+   "mod": "shorts",
+   "tema": null,
+   "kanca": "Dün o anda kalmıştık: Dev adalar boş dururken herkes buraya sıkışmıştı.",
+   "izlenme": 982,
+   "begeni": 12,
+   "ort_izlenme_yuzde": 37.15
   },
   {
    "video_id": "_w9c4ySLKu0",
@@ -129,32 +289,177 @@
    "mod": "shorts",
    "tema": null,
    "kanca": "Evet, kıyıda mont giyerken içeride kavruluyoruz!",
-   "izlenme": 1015,
+   "izlenme": 1018,
    "begeni": 7,
-   "ort_izlenme_yuzde": 34.55
+   "ort_izlenme_yuzde": 34.74
   },
   {
-   "video_id": "aUGk4zIxCM0",
-   "konu": "Araba nasıl icat edildi ve dünyaya nasıl yayıldı",
-   "mod": "uzun",
-   "tema": "kesifler_icatlar",
-   "kanca": "Haritadaki bu tuhaf rota neden Pekin saraylarından başlayıp Paris sokaklarına kadar uzanıyor?",
-   "izlenme": 143,
+   "video_id": "AgglINcbTds",
+   "konu": "gundem",
+   "mod": "shorts",
+   "tema": null,
+   "kanca": "Haziran 1992'de tek bir zirve küresel gündemi ve kaynakları tamamen değiştirdi.",
+   "izlenme": 900,
+   "begeni": 2,
+   "ort_izlenme_yuzde": 31.209999999999997
+  },
+  {
+   "video_id": "R5S8QwaSDvU",
+   "konu": "Kıbrıs neden ikiye bölündü",
+   "mod": "shorts",
+   "tema": "harita_tarihi",
+   "kanca": "Akdeniz'in ortasındaki bu adanın başkentini tam ortadan ikiye bölen çizgi nereden çıktı?",
+   "izlenme": 1394,
+   "begeni": 9,
+   "ort_izlenme_yuzde": null
+  },
+  {
+   "video_id": "k9bdbpCgskM",
+   "konu": "Kaliningrad Rusya'dan neden ayrı duruyor",
+   "mod": "shorts",
+   "tema": "tuhaf_cografya",
+   "kanca": "Dünyadaki kehribarın yaklaşık %90'ına sahip olan bu toprak parçası Rusya ana karasından tamamen ayrı!",
+   "izlenme": 1239,
+   "begeni": 8,
+   "ort_izlenme_yuzde": null
+  },
+  {
+   "video_id": "w51ADdzyCKk",
+   "konu": "Şili neden bu kadar uzun ve ince",
+   "mod": "shorts",
+   "tema": "tuhaf_cografya",
+   "kanca": "Haritada adeta dev bir şerit gibi duruyorum!",
+   "izlenme": 1175,
+   "begeni": 16,
+   "ort_izlenme_yuzde": null
+  },
+  {
+   "video_id": "ytQx6pExBLQ",
+   "konu": "Dünyanın En Çok Petrol Rezervine Sahip 5 Ülkesi",
+   "mod": "shorts",
+   "tema": null,
+   "kanca": "Dünyada 2 trilyon varilden fazla petrol varken, sence bu zenginlik kime akıyor?",
+   "izlenme": 1098,
+   "begeni": 3,
+   "ort_izlenme_yuzde": null
+  },
+  {
+   "video_id": "oeUQbVxcnHU",
+   "konu": "Baarle kasabasında iki ülke iç içe",
+   "mod": "shorts",
+   "tema": null,
+   "kanca": "Bir odası Hollanda'da, diğer odası Belçika'da olan bir evde yaşamak nasıl olurdu?",
+   "izlenme": 1053,
+   "begeni": 9,
+   "ort_izlenme_yuzde": null
+  },
+  {
+   "video_id": "qD0JOfFrxLM",
+   "konu": "Nahçıvan neden Azerbaycan'ın geri kalanından ayrı",
+   "mod": "shorts",
+   "tema": "tuhaf_cografya",
+   "kanca": "13 Ekim 1921 günü atılan tek bir imza, Kafkasya haritasını bir asır boyunca kilitledi.",
+   "izlenme": 1011,
+   "begeni": 7,
+   "ort_izlenme_yuzde": null
+  },
+  {
+   "video_id": "O3EEafW_lpg",
+   "konu": "Napolyon Louisiana'yı neden ABD'ye sattı",
+   "mod": "shorts",
+   "tema": "harita_tarihi",
+   "kanca": "Çoğu kişi Napolyon'un Louisiana'yı sadece nakit ihtiyacından sattığını sanır; fakat gerçek bambaşkaydı.",
+   "izlenme": 1000,
+   "begeni": 9,
+   "ort_izlenme_yuzde": null
+  },
+  {
+   "video_id": "vvxTWmwc3CY",
+   "konu": "Dünyanın en kalabalık şehri Tokyo",
+   "mod": "shorts",
+   "tema": "dunyanin_en",
+   "kanca": "Tokyo 41 milyonluk rekor nüfusuyla bugün dünyanın en kalabalık metropolü.",
+   "izlenme": 1,
    "begeni": 0,
-   "ort_izlenme_yuzde": 19.21
+   "ort_izlenme_yuzde": null
+  },
+  {
+   "video_id": "CvuK_RUSdJE",
+   "konu": "Dünyanın en uzak adası Tristan da Cunha",
+   "mod": "shorts",
+   "tema": "dunyanin_en",
+   "kanca": "Burası Güney Atlantik'teki volkanik Tristan da Cunha adası!",
+   "izlenme": 1,
+   "begeni": 0,
+   "ort_izlenme_yuzde": null
+  },
+  {
+   "video_id": "T9QjKSmve0w",
+   "konu": "Baarle kasabasında iki ülke iç içe",
+   "mod": "shorts",
+   "tema": null,
+   "kanca": "Dün o anda kalmıştık: sokakların ortasından geçen sınırlar Baarle kasabasını bölmüştü.",
+   "izlenme": 1,
+   "begeni": 0,
+   "ort_izlenme_yuzde": null
+  },
+  {
+   "video_id": "Pv6CJ5c70xU",
+   "konu": "Dünyanın en küçük ülkesi Vatikan",
+   "mod": "shorts",
+   "tema": "dunyanin_en",
+   "kanca": "Bir kentin göbeğinde bağımsız bir ülke olabileceğini hiç düşündün mü?",
+   "izlenme": 0,
+   "begeni": 0,
+   "ort_izlenme_yuzde": null
+  },
+  {
+   "video_id": "oaV6cULEfvs",
+   "konu": "Pasifik Ateş Çemberi: Depremlerin %90'ı Neden Burada Oluyor?",
+   "mod": "shorts",
+   "tema": null,
+   "kanca": "Depremlerin tüm dünyaya rastgele dağıldığı söylenir ama gerçek tamamen farklıdır.",
+   "izlenme": 0,
+   "begeni": 0,
+   "ort_izlenme_yuzde": null
   }
  ],
  "temalar": {
-  "dunyanin_en": {
+  "alternatif_tarih": {
    "adet": 2,
-   "ort_izlenme": 1268.0,
+   "ort_izlenme": 515.5,
+   "ort_izlenme_yuzde": 93.1
+  },
+  "turkiye_merak": {
+   "adet": 4,
+   "ort_izlenme": 894.2,
+   "ort_izlenme_yuzde": 67.5
+  },
+  "ya_olsaydi": {
+   "adet": 4,
+   "ort_izlenme": 1369.8,
+   "ort_izlenme_yuzde": 62.5
+  },
+  "harita_tarihi": {
+   "adet": 3,
+   "ort_izlenme": 1175.0,
+   "ort_izlenme_yuzde": 64.0
+  },
+  "dunyanin_en": {
+   "adet": 5,
+   "ort_izlenme": 509.8,
    "ort_izlenme_yuzde": 50.3
+  },
+  "tuhaf_cografya": {
+   "adet": 3,
+   "ort_izlenme": 1141.7,
+   "ort_izlenme_yuzde": null
   }
  },
  "en_iyi_kancalar": [
+  "Tarihin akışı, tek bir komutanın verdiği tek bir kararla baştan yazıldı.",
   "Türkiye ve Yunanistan bugün savaşsaydı, büyük ihtimalle Türkiye kazanırdı ama Ege kilitlenirdi.",
-  "Haritalar yalan söyler! Büyük görünen aslında çok daha küçüktür.",
-  "Bazen en küçük görünenler, en büyük gerçeği saklar."
+  "Haritalar yalan söyler! Büyük görünen aslında çok daha küçüktür."
  ],
- "ort_izlenme_yuzde": 56.0
+ "ort_izlenme_yuzde": 41.6
 }
