@@ -249,7 +249,7 @@ for k in range(-6, 7):
 sonuc["asker"] = adet
 
 # bitki/kaya serpintisi: çekimin baktığı bölgede yoğun, dışa doğru seyrek; ordu bloklarının altı boş
-SERP = {"A": ((-200, -600), 1600, 0.35), "B": ((-340, -20), 400, 1.0), "C": ((20, 200), 700, 1.0)}
+SERP = {"A": ((-100, -450), 900, 0.6), "B": ((-340, -20), 400, 1.0), "C": ((20, 200), 700, 1.0)}
 _m, _r, _k = SERP[CEKIM]
 sonuc["serpinti_tur"] = cevre.serpistir(sc, arazi, BIYOM, _m, _r, yogunluk_carpani=_k, tohum=3, dislama=BLOKLAR)
 sonuc["varliklar"] = varlik.KAYIT
@@ -258,7 +258,7 @@ sonuc["kunye_modeller"] = birlik_kut.KUNYE
 # toz: hareket eden Selçuklu atlılarının arkasında hacimsel toz (gürültülü yoğunluk, düşük adım sayısı)
 tm = bpy.data.materials.new("toz"); tm.use_nodes = True; tn = tm.node_tree
 tn.nodes.remove(tn.nodes["Principled BSDF"])
-tv = tn.nodes.new("ShaderNodeVolumePrincipled"); tv.inputs["Color"].default_value = (0.50, 0.40, 0.28, 1); tv.inputs["Absorption Color"].default_value = (0.35, 0.28, 0.2, 1)
+tv = tn.nodes.new("ShaderNodeVolumePrincipled"); tv.inputs["Color"].default_value = (0.42, 0.33, 0.22, 1); tv.inputs["Absorption Color"].default_value = (0.35, 0.28, 0.2, 1)
 tnz = tn.nodes.new("ShaderNodeTexNoise"); tnz.inputs["Scale"].default_value = 5.0; tnz.inputs["Detail"].default_value = 8; tnz.inputs["Roughness"].default_value = 0.65
 tg = tn.nodes.new("ShaderNodeTexGradient"); tg.gradient_type = "SPHERICAL"
 tco = tn.nodes.new("ShaderNodeTexCoord"); tn.links.new(tco.outputs["Object"], tg.inputs["Vector"])
@@ -267,7 +267,7 @@ tnz.inputs["Distortion"].default_value = 0.6
 _nk = tn.nodes.new("ShaderNodeMapRange"); _nk.inputs[1].default_value = 0.42; _nk.inputs[2].default_value = 0.68
 tn.links.new(tnz.outputs["Fac"], _nk.inputs[0])   # gürültü eşiklenir → kenarlar yırtık, küme küme toz
 tn.links.new(_nk.outputs[0], tm2.inputs[0]); tn.links.new(tg.outputs["Fac"], tm2.inputs[1])
-tm3 = tn.nodes.new("ShaderNodeMath"); tm3.operation = "MULTIPLY"; tm3.inputs[1].default_value = 0.035
+tm3 = tn.nodes.new("ShaderNodeMath"); tm3.operation = "MULTIPLY"; tm3.inputs[1].default_value = 0.014
 _kt = tn.nodes.new("ShaderNodeMapRange"); _kt.inputs[1].default_value = 0.0; _kt.inputs[2].default_value = 1.0
 tn.links.new(tm2.outputs[0], _kt.inputs[0]); tn.links.new(_kt.outputs[0], tm3.inputs[0]); tn.links.new(tm3.outputs[0], tv.inputs["Density"])
 tn.links.new(tv.outputs[0], tn.nodes["Material Output"].inputs["Volume"])
@@ -291,7 +291,7 @@ iz = kam.constraints.new("TRACK_TO"); iz.target = hedef; iz.track_axis = "TRACK_
 def zz(x, y, ust): return zemin_z(x, y) + ust
 if CEKIM == "A":     # geniş hava çekimi: güneyden ovaya alçalarak ilerleyiş
     kam.data.lens = 35
-    yollar = [((-650, -2500, None, 420), (0, 60, None, -40)), ((-250, -1450, None, 160), (0, 40, None, -30))]
+    yollar = [((-160, -720, None, 85), (0, 200, None, 0)), ((-110, -430, None, 40), (0, 260, None, 0))]   # hilalin arkasından, hücumu takip
 elif CEKIM == "B":   # tele objektif: tozun içinden geçen süvari kanadı (sıkıştırılmış perspektif)
     kam.data.lens = 50   # hücum eden süvari bloğunun önünden, alçak açı; arkasında toz duvarı
     yollar = [((-300, 30, None, 2.5), (-400, -80, None, 3)), ((-315, 55, None, 2.0), (-395, -40, None, 4))]
@@ -312,7 +312,7 @@ sc.render.engine = "CYCLES"; cy_ = sc.cycles
 cy_.samples = ORNEK; cy_.use_adaptive_sampling = True; cy_.adaptive_threshold = 0.04
 cy_.use_denoising = True; cy_.max_bounces = 4; cy_.diffuse_bounces = 2; cy_.glossy_bounces = 1
 cy_.transparent_max_bounces = 2; sc.render.use_persistent_data = True
-sc.view_settings.view_transform = "AgX"; sc.view_settings.look = "AgX - Punchy"; sc.view_settings.exposure = -0.45
+sc.view_settings.view_transform = "AgX"; sc.view_settings.look = "AgX - Punchy"; sc.view_settings.exposure = 0.0
 try:
     pr = bpy.context.preferences.addons["cycles"].preferences
     for tur in ("OPTIX", "CUDA"):

@@ -78,6 +78,14 @@ def zemin_malzemesi(biyom, ad="zemin"):
         L.new(gur(0.001).outputs["Fac"], cr.inputs["Fac"]); L.new(cr.outputs["Color"], bsdf.inputs["Base Color"])
         return m, 0
     renk, puruz, normal = katman[0]["renk"], katman[0].get("puruz"), katman[0].get("normal")
+    # döşeme tekrarını kır: taban dokusu iki farklı ölçekte (x1 ve x0,37) gürültüyle karışır → havadan kareli desen görünmez
+    y0 = varlik.doku(b["dokular"][0][0])
+    if y0:
+        k2 = varlik.pbr_dugum(nt, y0, b["dokular"][0][1] * 0.37)
+        m0 = N.new("ShaderNodeMapRange"); m0.inputs[1].default_value = 0.35; m0.inputs[2].default_value = 0.65
+        L.new(gur(0.011, 6).outputs["Fac"], m0.inputs[0])
+        mx0 = N.new("ShaderNodeMix"); mx0.data_type = "RGBA"; L.new(m0.outputs[0], mx0.inputs[0])
+        L.new(renk, mx0.inputs[6]); L.new(k2["renk"], mx0.inputs[7]); renk = mx0.outputs[2]
     for i, k in enumerate(katman[1:], 1):
         maske = N.new("ShaderNodeMapRange"); maske.inputs[1].default_value = 0.45; maske.inputs[2].default_value = 0.6
         L.new(gur(0.004 * i + 0.002, 8).outputs["Fac"], maske.inputs[0])
