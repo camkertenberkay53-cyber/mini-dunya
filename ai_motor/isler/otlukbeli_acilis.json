@@ -39,13 +39,15 @@
    "ad": "toplar",
    "plan": "orta",
    "kare_istem": "Medium wide shot in clear daylight, a battery of 15th century Ottoman bronze cannons on wooden carriages behind earthworks and wicker gabions on a rocky ridge beside an old stone watchtower, gunners in kaftans ramming powder, an officer raising his arm, red banners, the valley and enemy cavalry visible far below, blue sky, sharp detail.",
-   "istem": "Ottoman bronze cannons fire one after another on a grassy ridge in clear daylight, bright muzzle flashes and thick white powder smoke rolling forward, the carriages recoil, gunners step back, camera shakes slightly, historical epic film."
+   "istem": "Ottoman bronze cannons fire one after another on a grassy ridge in clear daylight, bright muzzle flashes and thick white powder smoke rolling forward, the carriages recoil, gunners step back, camera shakes slightly, historical epic film.",
+   "kahraman": true
   },
   {
    "ad": "suvari_hucum",
    "plan": "genis",
    "kare_istem": "Wide shot in clear daylight, hundreds of Akkoyunlu horsemen charging down a rocky hillside and across a shallow river, water splashing toward the camera, lances lowered, banners streaming, clods of earth flying, snow-capped mountains behind, blue sky, sharp detail, 15th century.",
-   "istem": "Hundreds of Akkoyunlu horsemen charge across the meadow toward the camera in clear daylight, lances lowered, banners streaming, earth flying from the hooves, fast dynamic motion, low camera, historical epic film."
+   "istem": "Hundreds of Akkoyunlu horsemen charge across the meadow toward the camera in clear daylight, lances lowered, banners streaming, earth flying from the hooves, fast dynamic motion, low camera, historical epic film.",
+   "kahraman": true
   },
   {
    "ad": "tufek_yaylim",
@@ -63,13 +65,15 @@
    "ad": "duello_1",
    "plan": "yakin",
    "kare_istem": "Intense close medium shot in clear daylight, a one-on-one duel in the middle of the battle: an Ottoman janissary in white börk with a yatagan sword and small round shield facing an Akkoyunlu warrior in mail and pointed helmet with a curved saber, both bloodied and exhausted, smoke and fighting soldiers blurred behind them, broken lances on rocky ground, realistic skin, sweat and dirt, sharp detail, 15th century.",
-   "istem": "The janissary and the Akkoyunlu warrior duel one-on-one, fast realistic sword strikes and parries, the janissary blocks with his shield and pushes back, handheld camera circles them closely, battle chaos blurred behind, visceral realistic motion, historical epic film."
+   "istem": "The janissary and the Akkoyunlu warrior duel one-on-one, fast realistic sword strikes and parries, the janissary blocks with his shield and pushes back, handheld camera circles them closely, battle chaos blurred behind, visceral realistic motion, historical epic film.",
+   "kahraman": true
   },
   {
    "ad": "duello_2",
    "plan": "yakin",
    "girdi": "ONCEKI_SON_KARE",
-   "istem": "Continuation: the Akkoyunlu warrior lunges, the janissary sidesteps and strikes, the warrior falls to his knees, the janissary stands breathing heavily and looks up at the battle around him, camera slowly pulls back, consistent lighting, historical epic film."
+   "istem": "Continuation: the Akkoyunlu warrior lunges, the janissary sidesteps and strikes, the warrior falls to his knees, the janissary stands breathing heavily and looks up at the battle around him, camera slowly pulls back, consistent lighting, historical epic film.",
+   "kahraman": true
   },
   {
    "ad": "duello_genis",
@@ -83,5 +87,6 @@
    "kare_istem": "High aerial top-down view in clear daylight of the Otlukbeli valley, the Ottoman army arranged in a wide crescent on a ridge with cannons in the center and janissary blocks behind them, cavalry wings on both flanks, the Akkoyunlu army in long dense lines advancing from the valley floor, a river with a stone bridge, forests on the slopes, a hilltop fortress, rugged terrain, sharp detail, 15th century.",
    "istem": "Slow high aerial descending camera over the valley in clear daylight: the Ottoman crescent holds the ridge as powder smoke rises from the center, the Akkoyunlu lines advance and begin to waver, both cavalry wings sweep forward, crisp detail, epic historical film."
   }
- ]
+ ],
+ "kahraman_notu": "kahraman=true çekimler OMNI=1 iken Gemini Omni ile (ücretli, ~20 TL/5 sn, haftalık 500 TL tavan); değilse Wan"
 }

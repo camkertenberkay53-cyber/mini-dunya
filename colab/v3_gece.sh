@@ -9,7 +9,7 @@ echo "BASLA $(date)"
 cd /content && rm -rf /content/md && git clone -q --depth 1 -b kaggle-gpu-test https://github.com/camkertenberkay53-cyber/mini-dunya /content/md
 cd /content/md && git log --oneline -1
 export USE_FLAX=0 USE_JAX=0 USE_TF=0 PYTHONUNBUFFERED=1
-pip -q install 'huggingface-hub<1.0' 'diffusers<0.36' spandrel 2>&1 | tail -1
+pip -q install 'huggingface-hub<1.0' 'diffusers<0.36' spandrel google-genai 2>&1 | tail -1
 if ! /content/ltx_env/bin/python -c "import diffusers, transformers, torch" 2>/dev/null; then
   rm -rf /content/ltx_env; pip -q install virtualenv && python -m virtualenv -q --system-site-packages /content/ltx_env
   /content/ltx_env/bin/pip -q install -U diffusers transformers accelerate sentencepiece protobuf 'imageio[ffmpeg]' 2>&1 | tail -2

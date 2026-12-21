@@ -40,6 +40,9 @@ def kesif(plan, kural_modeli):
 
 
 def model_sec(c):
+    # Ücretli kahraman çekim (Gemini Omni): yalnız OMNI=1 açıkken ve çekim 'kahraman' işaretliyse (bütçe kapısı omni_uret.py'de)
+    if os.environ.get("OMNI") == "1" and (c.get("kahraman") or c.get("model") == "omni"):
+        return "omni", "kahraman çekim: Gemini Omni (ücretli, haftalık tavanlı; olmazsa Wan)"
     if os.environ.get("TUM_MODEL") in ("wan", "ltx"):
         return os.environ["TUM_MODEL"], "ortam: TUM_MODEL (tüm çekimler aynı model)"
     if c.get("model") in ("wan", "ltx"):
@@ -92,7 +95,11 @@ for i, c in enumerate(j["cekimler"]):
     print(f"→ {c['ad']}: {model} ({neden})", flush=True)
 
     def uret(mdl, hedef):
-        if mdl == "ltx":
+        if mdl == "omni":
+            en, boy = [int(x) for x in j.get("cozunurluk", "1280*704").split("*")]
+            k = (f"{sys.executable} {shlex.quote(os.path.join(DEPO, 'ai_motor', 'omni_uret.py'))} {shlex.quote(girdi)} {shlex.quote(hedef)} "
+                 f"{shlex.quote(c['istem'])} {shlex.quote(j.get('negatif', ''))} {c.get('sure', 5)} {en} {boy}")
+        elif mdl == "ltx":
             en, boy = [int(x) for x in j.get("cozunurluk", "1280*704").split("*")]
             ltx_py = os.environ.get("LTX_PY", sys.executable)   # LTX ayrı sanal ortamda (Wan ile paket çakışması olmasın)
             k = (f"{ltx_py} {shlex.quote(os.path.join(DEPO, 'ai_motor', 'ltx_uret.py'))} {shlex.quote(girdi)} {shlex.quote(hedef)} "
@@ -125,7 +132,7 @@ for i, c in enumerate(j["cekimler"]):
         tamam, puan, sure_ = uret(mdl, hedef)
         if tamam: adaylar[mdl] = (puan["puan"] if puan else 0, hedef, puan, sure_)
     if not adaylar:                                 # yalnız HATA durumunda (üretim çöktüyse) diğer model denenir
-        diger = "wan" if model == "ltx" else "ltx"; hedef = cikti.replace(".mp4", f"_{diger}.mp4")
+        diger = "ltx" if model == "wan" else "wan"; hedef = cikti.replace(".mp4", f"_{diger}.mp4")
         tamam, puan, sure_ = uret(diger, hedef)
         if tamam: adaylar[diger] = (puan["puan"] if puan else 0, hedef, puan, sure_)
     sn = round(time.time() - t); ok = bool(adaylar)

@@ -221,6 +221,22 @@ def main():
         parcalar.append((p, zaman, bid)); zaman += hedef
 
     toplam = zaman; n = int(math.ceil(toplam * SR))
+    sahne = np.zeros(n, np.float32)
+    for (p, bas, bid), b in zip(parcalar, B):
+        if b["tip"] != "klip":
+            continue
+        try:
+            kaynak_ = klip_bul(klasor, b["dosya"])[0]
+            ham_ = sorted(f for f in os.listdir(klasor) if re.fullmatch(rf"\d\d_{re.escape(b['dosya'])}\.mp4", f))
+            src = os.path.join(klasor, ham_[0]) if ham_ else kaynak_
+            if "audio" not in kos(["ffprobe", "-v", "error", "-show_entries", "stream=codec_type", "-of", "csv=p=0", src]):
+                continue
+            w_ = os.path.join(dizin, f"sahne_{bid}.wav")
+            kos(["ffmpeg", "-v", "error", "-y", "-i", src, "-vn", "-ac", "1", "-ar", str(SR), w_])
+            x = wav_oku(w_); x = x / (np.abs(x).max() + 1e-6)
+            k = int(bas * SR); m = min(len(x), n - k); sahne[k:k + m] += x[:m]
+        except Exception as e:   # sahne sesi isteğe bağlı; kurguyu bozmaz
+            print("sahne sesi atlandı:", b.get("dosya"), e, flush=True)
     anl = np.zeros(n, np.float32)
     for p, bas, bid in parcalar:
         if bid in sesler:
@@ -230,7 +246,8 @@ def main():
     taban_db, duck_db = float(P.get("muzik_db", -14)), float(P.get("duck_db", -10))
     kazanc = 10 ** ((taban_db + duck_db * zarf(anl)) / 20)
     sb = int(1.5 * SR); kazanc[:sb] *= np.linspace(0, 1, sb); kazanc[-2 * sb:] *= np.linspace(1, 0, 2 * sb)   # müzik giriş/çıkış
-    karisim = anl + muz[:n] * kazanc
+    sahne_kaz = 10 ** ((float(P.get("sahne_db", -16)) - 8 * zarf(anl)) / 20)   # anlatım varken efektler biraz kısılır
+    karisim = anl + muz[:n] * kazanc + sahne * sahne_kaz
     ham = os.path.join(dizin, "karisim.wav"); sf.write(ham, karisim / max(1.0, float(np.abs(karisim).max())), SR)
     son_ses = os.path.join(dizin, "karisim_lufs.wav"); olculen = loudnorm(ham, son_ses)
 
