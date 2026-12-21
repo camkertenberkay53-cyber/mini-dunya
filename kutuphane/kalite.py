@@ -95,6 +95,10 @@ for u, x in emb.items():
     sonuc[u] = {"gercekcilik": round(gercek, 3), "konu": round(konu, 3), "puan": round(puan, 3), "karar": karar,
                 "sorgu": q, "kategori": v.get("kategori"), "ad": v.get("ad"), "veri_seti": v.get("veri_seti")}
 json.dump(sonuc, open(f"{CIKTI}/kalite.json", "w"), ensure_ascii=False, indent=0)
+# yapay zekâ seçici için: görüntü gömmeleri (float16) + önizleme adresleri
+import numpy as np
+_u = list(emb); np.save(f"{CIKTI}/gomme.npy", torch.stack([emb[u] for u in _u]).numpy().astype("float16"))
+json.dump({"uid": _u, "kucuk": {u: kucuk[u] for u in _u}}, open(f"{CIKTI}/gomme_dizin.json", "w"))
 say = {}
 for r in sonuc.values(): say[r["karar"]] = say.get(r["karar"], 0) + 1
 print("KARAR", say, flush=True)

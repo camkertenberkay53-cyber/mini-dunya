@@ -14,7 +14,7 @@ jobs:
         with: { fetch-depth: 0 }
       - uses: actions/setup-python@v5
         with: { python-version: "3.11" }
-      - run: pip install -q torch torchvision --index-url https://download.pytorch.org/whl/cpu && pip install -q open_clip_torch pillow
+      - run: pip install -q torch torchvision --index-url https://download.pytorch.org/whl/cpu && pip install -q open_clip_torch pillow numpy
       - name: Puanla
         run: |
           git fetch -q origin kutuphane-katalog && git show FETCH_HEAD:katalog/TUM.json > /tmp/TUM.json
@@ -24,5 +24,5 @@ jobs:
           git config user.name "kutuphane-bot"; git config user.email "bot@users.noreply.github.com"
           git checkout -q kutuphane-katalog
           rm -rf katalog/onizleme; mkdir -p katalog
-          cp -r /tmp/kalite/onizleme katalog/onizleme; cp /tmp/kalite/kalite.json katalog/kalite.json
+          cp -r /tmp/kalite/onizleme katalog/onizleme; cp /tmp/kalite/kalite.json /tmp/kalite/gomme.npy /tmp/kalite/gomme_dizin.json katalog/
           git add katalog && git commit -qm "kalite puanları $(date -u +%F_%H%M)" && git push -q origin kutuphane-katalog
