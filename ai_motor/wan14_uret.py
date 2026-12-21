@@ -35,7 +35,8 @@ config = {
     "self_attn_1_type": ATTN, "cross_attn_1_type": ATTN,
     "sample_guide_scale": [3.5, 3.5], "sample_shift": 5.0, "enable_cfg": False,
     "cpu_offload": True, "offload_granularity": "block",
-    "lazy_load": True, "num_disk_workers": 2,           # DiT blokları diskten gerektikçe okunur: iki 15 GB uzman RAM'e sığmıyordu (52 GB RAM → OOM) "t5_cpu_offload": True, "vae_cpu_offload": False,
+    "lazy_load": True, "num_disk_workers": 2,
+    "rope_type": "torch_real_rope", "modulate_type": "torch", "layer_norm_type": "torch", "rms_norm_type": "torch",   # ek çekirdek paketi (flashinfer vb.) gerektirmez           # DiT blokları diskten gerektikçe okunur: iki 15 GB uzman RAM'e sığmıyordu (52 GB RAM → OOM) "t5_cpu_offload": True, "vae_cpu_offload": False,
     "use_image_encoder": False, "boundary_step_index": 2, "denoising_step_list": [1000, 750, 500, 250],
     "use_tiling_vae": True, "unload_modules": False,   # VAE parça parça çözer → kod çözmede bellek taşmaz (5B'de 35 dk sonra OOM yaşandı)
     "dit_quantized": True, "dit_quant_scheme": QUANT, "t5_quantized": False,
