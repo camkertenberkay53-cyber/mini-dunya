@@ -54,6 +54,18 @@ def slug(s):
     return re.sub(r"[^a-z0-9]+", "_", t).strip("_")[:40]
 
 
+def harita_verisi(konu):
+    """Kanalın doğrulanmış taktik harita verisi (motor/uretim/pilotlar/*/konu.json 'harita') varsa yolu ve evreleri."""
+    import glob
+    anahtar = slug(konu).split("_")[0]
+    for yol in glob.glob(os.path.join(REPO, "motor", "uretim", "pilotlar", "*", "konu.json")):
+        if anahtar and anahtar in slug(os.path.basename(os.path.dirname(yol))):
+            v = json.load(open(yol)).get("harita")
+            if v and v.get("evreler"):
+                return os.path.relpath(yol, REPO), [(e["id"], e.get("baslik", ""), e.get("alt_baslik", "")) for e in v["evreler"]]
+    return None, []
+
+
 def konu_sec():
     import yaml
     y = yaml.safe_load(open(os.path.join(REPO, "konu_havuzu.yaml")))
@@ -89,11 +101,12 @@ Return ONLY JSON:
  "karakterler":[{{"id":"fatih","ad":"Fatih Sultan Mehmed","unvan":"Osmanlı Padişahı (1451–1481)","kart":"English visual description: age, face, beard, clothing, colors, armor, headwear"}}],
  "mekanlar":[{{"id":"vadi","kart":"English description of the terrain with fortress/forest/river/rocks, season, weather (clear daylight)"}}],
  "ordular":[{{"ad":"side name in Turkish","komutan":"...","asker":[min,max],"notlar":["3 short Turkish notes"]}}],
- "bolumler":[{{"tip":"klip|kare|bilgi","anlatim":"Turkish narration or empty",
+ "bolumler":[{{"tip":"klip|kare|bilgi|harita","anlatim":"Turkish narration or empty",
    "plan":"genis|hava|orta|yakin|detay","mekan":"mekan id","karakterler":["ids visible"],
    "gorsel":"English: exactly what the camera sees (period-accurate details)",
    "hareket":"English: motion and camera movement for video (empty for kare)",
-   "kahraman":true/false, "devam":true/false, "bilgi":"baslik|ordu|null"}}]}}
+   "kahraman":true/false, "devam":true/false, "bilgi":"baslik|ordu|null", "evreler":["map phase ids, only for harita"]}}]}}
+{harita_notu}
 Rules: 'klip' = moving video shot (battle, charges, duels, cannons); 'kare' = still cinematic photograph for calmer moments
 (maps of terrain, portraits, aftermath, camps); 'bilgi' only for the title card and the army comparison (max 2-3 total).
 Alternate shot sizes; include at least one 1-vs-1 duel as two consecutive 'yakin' klip sections (second has devam=true)
@@ -103,9 +116,20 @@ followed by a 'genis' klip. kahraman=true only for the most spectacular moments 
 def derle(K, konu, ad):
     kart_k = {k["id"]: k for k in K.get("karakterler", [])}
     kart_m = {m["id"]: m["kart"] for m in K.get("mekanlar", [])}
-    B = [b for b in K["bolumler"] if b.get("tip") in ("klip", "kare", "bilgi")]
+    harita_yol, evreler = harita_verisi(konu)
+    gecerli = {e[0] for e in evreler}
+    B = []
+    for b in K["bolumler"]:
+        if b.get("tip") == "harita":
+            ev = [e for e in (b.get("evreler") or []) if e in gecerli]
+            if not (harita_yol and ev):
+                b["tip"] = "kare"; b["plan"] = "hava"           # doğrulanmış harita yoksa havadan arazi karesi
+            else:
+                b["evreler"] = ev[:2]
+        if b.get("tip") in ("klip", "kare", "bilgi", "harita"):
+            B.append(b)
     # kanca: ilk 8 bölümde bilgi yok (bilgi ekranları sona/araya taşınır)
-    ilk, kalan = [b for b in B[:8] if b["tip"] != "bilgi"], [b for b in B[:8] if b["tip"] == "bilgi"] + B[8:]
+    ilk, kalan = [b for b in B[:8] if b["tip"] not in ("bilgi", "harita")], [b for b in B[:8] if b["tip"] in ("bilgi", "harita")] + B[8:]
     B = ilk + kalan
     # bilgi ≤ %10
     bilgi_say = 0; tavan = max(2, len(B) // 10); B2 = []
@@ -118,7 +142,7 @@ def derle(K, konu, ad):
     B = B2
     # plan ritmi: 3 aynı plan üst üste → ortadakini değiştir
     for i in range(2, len(B)):
-        if B[i]["tip"] != "bilgi" and B[i].get("plan") == B[i - 1].get("plan") == B[i - 2].get("plan") and not B[i].get("devam"):
+        if B[i]["tip"] not in ("bilgi", "harita") and B[i].get("plan") == B[i - 1].get("plan") == B[i - 2].get("plan") and not B[i].get("devam"):
             B[i]["plan"] = "orta" if B[i].get("plan") in ("genis", "hava") else "genis"
     # kapasite: video klip sayısı sınırı (kanca ve kahraman öncelikli kalır)
     klipler = [i for i, b in enumerate(B) if b["tip"] == "klip"]
@@ -142,6 +166,9 @@ def derle(K, konu, ad):
             spec = os.path.join("ai_motor", "isler", "bilgi", f"{ad}_{b.get('bilgi') or 'baslik'}.json")
             bolumler.append({"tip": "bilgi", "spec": spec, "sure": 6 if b.get("bilgi") != "ordu" else 9, "anlatim": anl,
                              "zemin": "00_kare.jpg"})
+            continue
+        if b["tip"] == "harita":
+            bolumler.append({"tip": "harita", "konu": harita_yol, "evreler": b["evreler"], "sure": 8, "anlatim": anl})
             continue
         isim = f"s{i:03d}"
         kartlar = " ".join(f"{kart_k[c]['ad']}: {kart_k[c]['kart']}." for c in b.get("karakterler", []) if c in kart_k)
@@ -199,7 +226,11 @@ def main():
     os.makedirs(os.path.join(BURASI, "isler", "arastirma"), exist_ok=True)
     open(os.path.join(BURASI, "isler", "arastirma", ad + ".md"), "w").write(olgular)
     sn = int(HEDEF_DK * 60 / 6.5)
-    K = gemini(SENARYO.format(konu=konu, olgular=olgular[:12000], sn=sn, dk=HEDEF_DK))
+    _, ev = harita_verisi(konu)
+    notu = ("Verified tactical MAP phases are available; use 'tip':'harita' sections (4-6 total, during the battle phases) "
+            "with 'evreler' chosen from: " + "; ".join(f"{i}={b} ({a})" for i, b, a in ev)) if ev else \
+           "No verified map data: do not use 'harita' sections."
+    K = gemini(SENARYO.format(konu=konu, olgular=olgular[:12000], sn=sn, dk=HEDEF_DK, harita_notu=notu))
     is_, film = derle(K, konu, ad)
     json.dump(is_, open(os.path.join(BURASI, "isler", ad + ".json"), "w"), ensure_ascii=False, indent=1)
     json.dump(film, open(os.path.join(BURASI, "isler", "film", ad + ".json"), "w"), ensure_ascii=False, indent=1)
