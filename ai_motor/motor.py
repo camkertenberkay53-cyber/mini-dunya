@@ -64,8 +64,17 @@ def model_sec(c):
         return k2, f"plan türü: {plan} — deneyim toplama turu ({k2} bu türde az puanlandı)"
     return km, f"plan türü: {plan}"
 onceki = None
+# Eleştirmenin bozuk bulduğu çekimler (yeniden.json): yalnız bunlar yeni tohumla bir kez daha üretilir
+_YL = os.environ.get("YENIDEN_LISTE")
+YENIDEN_SET = set(json.load(open(_YL))) if _YL and os.path.exists(_YL) else set()
 for i, c in enumerate(j["cekimler"]):
     _hazir = os.path.join(CIKTI, f"{i:02d}_{c['ad']}.mp4")
+    if c["ad"] in YENIDEN_SET:
+        for _f in (_hazir, os.path.join(CIKTI, f"{i:02d}_kare.jpg"), os.path.join(CIKTI, f"_iyi_film_{c['ad']}.mp4")):
+            if os.path.exists(_f):
+                os.remove(_f)
+        c["tohum"] = int(c.get("tohum", 7)) + 101
+        print(f"   eleştirmen: {c['ad']} yeniden üretilecek (yeni tohum {c['tohum']})", flush=True)
     if os.path.exists(_hazir) and os.path.getsize(_hazir) > 10000 and not os.environ.get("YENIDEN"):   # devam: biten çekimi atla
         print(f"[{i + 1}/{len(j['cekimler'])}] {c['ad']}: zaten var, atlandı", flush=True)
         rapor["cekimler"].append({"ad": c["ad"], "dosya": _hazir, "atlandi": True}); onceki = _hazir
@@ -166,7 +175,7 @@ if ok_klipler:
         RENK = "colorbalance=rm=-0.04:gm=-0.01:bm=0.05:rh=-0.03:bh=0.04,eq=contrast=1.06:saturation=1.04"
         ARA = "minterpolate=fps=30:mi_mode=mci:mc_mode=aobmc:me_mode=bidir:vsbmc=1"
         iyi_ = os.path.join(CIKTI, f"_iyi_{n_:02d}.mp4")
-        if os.environ.get("IYILESTIR", "1") == "1" and (os.path.exists(iyi_) or subprocess.run(
+        if os.environ.get("IYILESTIR", "1") == "1" and ((os.path.exists(iyi_) and os.path.getmtime(iyi_) > os.path.getmtime(p_)) or subprocess.run(
                 [sys.executable, os.path.join(os.path.dirname(os.path.abspath(__file__)), "iyilestir.py"), p_, iyi_]).returncode == 0):
             p_ = iyi_   # Real-ESRGAN ile 1080p (gerçek detay) → yalnız ara kare + renk
             vf = f"{ARA},{RENK},cas=0.25,format=yuv420p"

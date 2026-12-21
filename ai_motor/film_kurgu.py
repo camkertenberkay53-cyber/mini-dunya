@@ -80,7 +80,7 @@ def klip_bul(klasor, ad):
     ham = sorted(f for f in os.listdir(klasor) if re.fullmatch(rf"\d+_{re.escape(ad)}\.mp4", f))
     if ham and os.environ.get("IYILESTIR", "1") == "1":
         iyi = os.path.join(klasor, f"_iyi_film_{ad}.mp4")
-        if not os.path.exists(iyi):
+        if not os.path.exists(iyi) or os.path.getmtime(iyi) < os.path.getmtime(os.path.join(klasor, ham[0])):
             r = subprocess.run([sys.executable, os.path.join(BURASI, "iyilestir.py"), os.path.join(klasor, ham[0]), iyi])
             if r.returncode:
                 print(f"iyileştirme başarısız ({ad}) → HD kopya", flush=True)
