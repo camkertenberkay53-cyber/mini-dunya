@@ -1,0 +1,257 @@
+{
+ "konu": "Viyana Kuşatması (1529)",
+ "format": "shorts",
+ "kimlik": "s-2026-12-22-viyana-kusatmasi-1529",
+ "motor": "anlatim",
+ "notlar": [
+  "haritalar: ['kusatma']",
+  "anlamsal kamera: 1 sahneye anlama göre kamera hareketi verildi",
+  "anlatım temposu 12.9 → 13.9 kr/sn (%8 hızlandırıldı)"
+ ],
+ "tarz": "karma",
+ "cesitlilik": {
+  "kanca": "sonbas",
+  "aci": "lider",
+  "kapanis": "en"
+ },
+ "dil": "tr",
+ "kanca_benzerligi": {
+  "oran": 0.41,
+  "en_benzer": "1299'da III. Alaeddin Keykubad'ın kaçmak zorunda kalması ile Anadolu Selçuklu Devleti yöneticisiz kaldı."
+ },
+ "dogrulama": [
+  "düzeltildi: '10 Mayıs 1529'da İstanbul'dan çıkan ordu, aralıksı' → '10 Mayıs 1529'da Kanuni Sultan Süleyman İstanbul'd' (Aralıksız yağan yağmurlarla boğuştuğu bilgisi kartlarda yer )",
+  "düzeltildi: 'Ağır kuşatma topları çamura saplanınca geride kald' → 'Olumsuz koşullar nedeniyle ordu Budin'i ancak Eylü' (Ağır kuşatma toplarının çamura saplanıp geride kaldığı kartl)",
+  "düzeltildi: '27 Eylül'de 120.000 Osmanlı askeri Viyana surların' → '22 Eylül'de Soliman komutasındaki 120.000 kişilik ' (C1'e göre Viyana kuşatması 22 Eylül 1529'da (C23'e göre 27 E)",
+  "çıkarıldı: 'İkinci etken savunmanın direnciydi; açılan her gedik hızla k' (Açılan her gediğin hızla kapatıldığı iddiası kartlarda yer a)",
+  "çıkarıldı: 'Ekim ortasındaki son taarruz da kırılınca yaklaşan kış orduy' (Ekim ortasındaki son taarruzun kırıldığı ve kışın orduyu teh)",
+  "çıkarıldı: 'Böylece 100.000 kişilik ordu, kış şartları ve lojistik sınır' (Ordunun kış şartları ve lojistik sınır yüzünden şehri alamad)",
+  "1 sahne cümlesi kalmadığı için çıkarıldı"
+ ],
+ "tamamlanan_konumlar": 0,
+ "atilan_ogeler": [],
+ "kelime": 86,
+ "diyalog_cumle": 0,
+ "ses_modeli": "gemini-3.8-flash-tts",
+ "ses_motoru": [
+  "gemini"
+ ],
+ "anlamsal_plan": [
+  {
+   "sahne": 1,
+   "tur": "kanca",
+   "anlam": "olay",
+   "fiil_uyumu": null,
+   "kamera_niyeti": "yaklas",
+   "kamera": "yok"
+  },
+  {
+   "sahne": 2,
+   "tur": "gorsel",
+   "anlam": "neden",
+   "fiil_uyumu": null,
+   "kamera_niyeti": "kay",
+   "kamera": "yok"
+  },
+  {
+   "sahne": 3,
+   "tur": "zaman_katman",
+   "anlam": "hareket",
+   "fiil_uyumu": false,
+   "kamera_niyeti": "takip",
+   "kamera": "yok"
+  },
+  {
+   "sahne": 4,
+   "tur": "harita",
+   "anlam": "buyukluk",
+   "fiil_uyumu": true,
+   "kamera_niyeti": "uzaklas",
+   "kamera": "uzaklas"
+  },
+  {
+   "sahne": 5,
+   "tur": "nehir",
+   "anlam": "hareket",
+   "fiil_uyumu": false,
+   "kamera_niyeti": "takip",
+   "kamera": "yok"
+  },
+  {
+   "sahne": 6,
+   "tur": "gorsel",
+   "anlam": "neden",
+   "fiil_uyumu": null,
+   "kamera_niyeti": "kay",
+   "kamera": "yok"
+  }
+ ],
+ "gorsel_birlesim": {
+  "palet": "parsomen",
+  "yazi": "belgesel",
+  "gecis": "capraz",
+  "kamera": "nefes",
+  "doku": "isik",
+  "yon": 2,
+  "cerceve": "tam",
+  "dekor_tohum": 974263,
+  "gecis_sn": 0.35
+ },
+ "tema": "parsomen",
+ "resim": {
+  "planli": 3,
+  "uretilen": 3
+ },
+ "duzen": {
+  "gorsel": 0.41,
+  "harita": 0.22,
+  "infografik": 0.37
+ },
+ "ses_temposu": {
+  "once": 12.9,
+  "sonra": 13.9,
+  "hedef": 15.0
+ },
+ "_tempo_orani": 1.08,
+ "sure_sn": 46.99,
+ "klip": {
+  "adet": 2,
+  "ekran_sn": 17.4,
+  "oran": 0.27
+ },
+ "gorsel_atif": [],
+ "foto_sayisi": 0,
+ "yakin_sayisi": 0,
+ "olcek_hesap": [],
+ "fizik_model": [],
+ "arsiv_sayisi": 0,
+ "gorsel_tekrar": {
+  "kare": 31,
+  "tekrar_orani": 0.065
+ },
+ "sinir_kaynaklari": [
+  {
+   "devlet": "Habsburg",
+   "kaynak": "Holy Roman Empire",
+   "sinir_yili": 1500
+  },
+  {
+   "devlet": "Osmanlı",
+   "kaynak": "Ottoman Empire",
+   "sinir_yili": 1500
+  }
+ ],
+ "gorsel_imza": [
+  "kanca",
+  "gorsel",
+  "zaman_katman",
+  "harita:kusatma",
+  "nehir",
+  "gorsel"
+ ],
+ "gorsel_kimlik": {
+  "sahne": [
+   "kanca",
+   "gorsel",
+   "zaman_katman",
+   "harita:kusatma",
+   "nehir",
+   "gorsel"
+  ],
+  "animasyon": [
+   "gorsel",
+   "harita",
+   "kanca",
+   "kusatma",
+   "nehir",
+   "sayac",
+   "zaman_katman"
+  ],
+  "kamera": [
+   "yok",
+   "yok",
+   "yok",
+   "uzaklas",
+   "yok",
+   "yok"
+  ],
+  "varlik": [
+   "ikon:ordu"
+  ],
+  "zemin": [
+   "gorunum:parsomen",
+   "aile:gorsel",
+   "aile:harita",
+   "aile:kanca",
+   "aile:nehir",
+   "aile:zaman_katman",
+   "palet:parsomen",
+   "yazi:belgesel",
+   "gecis:capraz",
+   "kameradili:nefes",
+   "doku:isik",
+   "cerceve:tam"
+  ]
+ },
+ "kare_izi": [
+  "4eaeecb2a446ca2a|554a34515e6a8f60533f4d3c|2b3b3635465455445a4d37352b353e40",
+  "4ee4e4ea582292bb|4f4642506273806e47364549|2d3e363740585447524b473d2d303138",
+  "4eeee4bad315a2d2|564b45455d7481624f443c49|2b3a3337414d664549444f4f2c343130",
+  "4eaec4d4ac75aed6|543e424d5a798a654f404145|2b363135424a5b443a516355322f2d31",
+  "4cbae4aebbd31abe|3e404348546a927452563c44|2f3c3a3a4550534b3536605435253437",
+  "e0f0d6e4dbe0ecd0|846a584a38335748434c5e70|2e503e1c366b495b2544414d28434e26",
+  "f0e9dce653c3a9d4|9e5851473d40543e4a486266|2e58421c39696068253d2a7228333616",
+  "e0f29cc75652e4a0|7a584f4b46475c484c585461|2c5b41253c5d65555f3929621c322b18",
+  "e0214d085a96c8e1|5a31413633a9c44537434251|4f63522863473a3663575d560e15120d",
+  "d4298f0dd9600000|67151d2b2368ff34413b2232|5b684d357e3a103b696d735e01010101",
+  "d4298f0dd9e00000|5f191d2d1d75ff3a39382631|57654a337b39123c6a70776201010101",
+  "c4290f0dd9e00000|6d191d222277ff2a3a352a34|5a6a52337c38123d666b726001010101",
+  "f029070d59e20000|7c122b1a1a7dff1d3a3a2649|5c6450359138104360666e5b01010101",
+  "f02d070d59e00000|8c1727192274ff24373c2447|605f4937953811465f656d5b01010101",
+  "f0290f4d59e00000|73172d151a84ff17313b204d|6163513871380f47666a736001010101",
+  "d0290f4dd9e00000|54172b1b2672ff1f38362a40|5b6855356f380f42676c766001010101",
+  "e2b85d5de3a03039|7d3255495939703568624e5a|4775472a01021a03406f4626625fa427",
+  "c6f8d59491a244da|5a2f1d31407cb04a7863414d|272520161f3342217c6e3420517b7043",
+  "86d1e9f993ae44d8|3e242a414f81c94c675f3e3f|232d2216134b4f156e61494b45756925",
+  "8cf069bac3ae64d8|3c342b345288e34c59533e34|222a251c1a43541e756f5754305b5a24",
+  "8cf071bac3ae64d8|40362b40517de35156514329|2427241d1b45511f72735f572f595620",
+  "8cf271ba93ae64d8|42292d3f5178e15351673a2f|2329241d1b4a4f1f776e5e563058551f",
+  "8cf2e1ba93ae64d8|462a2d374a8edf4a51613935|2327241d1c464d1f7b695c55335b5921",
+  "f8f2b2d8c0e8ec00|5c19263e41a4ff3016161336|42ffff67164332210a110d06071a1907",
+  "f8f062e280e8e800|e2322f2a2c8bff120c1a1a46|2cccc42c13f38339070b090405111105",
+  "f8f062a686e8ec00|f834263b3461ff231b131a59|20938f1f47b1521d73302840040d0d04",
+  "f8f062a68296e814|ff36223a3053e3251c0d235d|1f83821c40a64e1aa9291f54040d0c04",
+  "606d71b4664d791c|7a513c47495963504c515561|1a313027303f4f49425f4e563b435039",
+  "615971b06249795c|7350404a5152644f435b595e|1a2f32293141554b455b4b5239415034",
+  "616c7aba75d7ca78|6b5b414f4549604b4a556266|182b2b233639564639574b5e384b5943",
+  "726c7aba75d5cb78|75543c554a4b584e45575c6a|192827273a3c59433855485f3b4a5742"
+ ],
+ "ozgunluk": {
+  "puan": 88,
+  "karsilastirilan": 10,
+  "en_benzer": [
+   {
+    "video": "s-2026-12-20-hacova-muharebesi",
+    "sahne": 0.056,
+    "animasyon": 0.167,
+    "kamera": 0.182,
+    "varlik": 0.333,
+    "zemin": 0.294,
+    "kare": 0.0,
+    "toplam": 0.117
+   }
+  ]
+ },
+ "kalite_hatalari": [],
+ "gecti": true,
+ "mp4": {
+  "yol": "/tmp/otonom_cikti/video/s-2026-12-22-viyana-kusatmasi-1529.mp4",
+  "boyut": 25860997
+ },
+ "bolumler": null,
+ "sure_toplam_sn": 481.6,
+ "maliyet": {
+  "usd": 0.4479,
+  "tl": 22.39
+ }
+}

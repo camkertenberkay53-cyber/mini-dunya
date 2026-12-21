@@ -1,0 +1,193 @@
+{
+ "baslik": "1529 Viyana: Muazzam Osmanlı Ordusu Neden Çekildi?",
+ "aciklama": "1529 yılında Kanuni Sultan Süleyman 100.000'i aşkın orduyla Viyana önlerine vardı. Şehrin az sayıdaki savunucusu karşısında yaşanan kuşatmanın bilinmeyen taktik detayları ve geri çekilmenin gerçek nedenleri.",
+ "karakterler": [
+  {
+   "ad": "Kanuni Sultan Suleyman",
+   "tarif": "Middle-aged Ottoman Sultan, stern determined eyes, trimmed dark beard, wearing imperial turban and muddy crimson fur kaftan."
+  },
+  {
+   "ad": "Niklas Graf Salm",
+   "tarif": "Elderly Austrian military commander in ornate steel cuirass, grey beard, sharp weathered face, holding a command baton."
+  }
+ ],
+ "sahneler": [
+  {
+   "tur": "kanca",
+   "yil_damgasi": 1529,
+   "vurgu_metni": "VİYANA DÜŞMEDİ",
+   "gorsel_istemi": "Dramatic cinematic scene of muddy battlefield outside Vienna walls, sixteenth century soldiers, Ottoman banners and cannons under heavy rain, dark atmospheric lighting.",
+   "anlatim": [
+    {
+     "metin": "100.000'i aşkın muazzam Osmanlı ordusu, 1529 yılında Viyana surları önünde durduruldu.",
+     "kartlar": [
+      "C1",
+      "C21",
+      "C22"
+     ],
+     "anlam": "olay"
+    }
+   ]
+  },
+  {
+   "tur": "gorsel",
+   "karakter": "Kanuni Sultan Suleyman",
+   "hareket": true,
+   "hareket_istemi": "Sultan Suleyman looks intensely forward on his horse as heavy rain falls and Ottoman cavalry marches past.",
+   "gorsel_istemi": "Medium shot of Sultan Suleyman in gold-embroidered crimson armor riding a black warhorse in heavy rain, determined look.",
+   "etiket": "İstanbul Sefer Çıkışı, 1529",
+   "anlatim": [
+    {
+     "metin": "Peki yenilmez kabul edilen Kanuni, nasıl oldu da kuşatmayı kaldırıp geri çekildi?",
+     "kartlar": [
+      "C1",
+      "C22"
+     ],
+     "anlam": "neden"
+    }
+   ]
+  },
+  {
+   "tur": "zaman_katman",
+   "baslik": "AYNI TOPRAK, FARKLI YÜZYILLAR",
+   "bolge": [
+    10.76,
+    36.84,
+    32.24,
+    52.16
+   ],
+   "yillar": [
+    1329,
+    1429,
+    1529,
+    1629
+   ],
+   "devletler": [
+    "Osmanlı",
+    "Habsburg"
+   ],
+   "anlatim": [
+    {
+     "metin": "10 Mayıs 1529'da Kanuni Sultan Süleyman İstanbul'dan yola çıktı.",
+     "kartlar": [
+      "C2",
+      "C27"
+     ],
+     "anlam": "hareket"
+    },
+    {
+     "metin": "Olumsuz koşullar nedeniyle ordu Budin'i ancak Eylül başında kuşattı ve ayın 10'unda aldı.",
+     "kartlar": [
+      "C2"
+     ],
+     "anlam": "neden"
+    }
+   ],
+   "_imza_yedek": true
+  },
+  {
+   "tur": "harita",
+   "harita_turu": "kusatma",
+   "yil": 1529,
+   "egim": true,
+   "kamera": {
+    "merkez": [
+     16.37,
+     48.2
+    ],
+    "genislik_km": 350
+   },
+   "devletler": [
+    {
+     "ad": "Habsburg",
+     "rakip": true,
+     "yayilma_merkezi": "Viyana"
+    },
+    {
+     "ad": "Osmanlı",
+     "rakip": false,
+     "yayilma_merkezi": "İstanbul"
+    }
+   ],
+   "sehirler": [
+    {
+     "ad": "Viyana",
+     "vurgu": true,
+     "konum": [
+      16.37,
+      48.2
+     ]
+    }
+   ],
+   "kusatma": {
+    "yer": "Viyana",
+    "kusatan": "Osmanlı",
+    "sonuc": "dayandi",
+    "etiket": "27 Eylül Kuşatması"
+   },
+   "sayac": {
+    "deger": "120.000 Asker",
+    "etiket": "Osmanlı Gücü",
+    "ikon": "ordu"
+   },
+   "anlatim": [
+    {
+     "metin": "22 Eylül'de Soliman komutasındaki 120.000 kişilik ordu Viyana'yı kuşattı.",
+     "kartlar": [
+      "C1",
+      "C23"
+     ],
+     "anlam": "buyukluk"
+    },
+    {
+     "metin": "Şehirde ise Niklas Graf Salm komutasında yaklaşık 16.000 savunmacı vardı.",
+     "kartlar": [
+      "C1",
+      "C22"
+     ],
+     "anlam": "karsilastirma"
+    }
+   ]
+  },
+  {
+   "tur": "nehir",
+   "baslik": "GÜÇ DENGESİ: HABSBURG · OSMANLI",
+   "yil_bas": 1379,
+   "yil_son": 1679,
+   "gosterge": "alan",
+   "devletler": [
+    "Habsburg",
+    "Osmanlı"
+   ],
+   "anlatim": [
+    {
+     "metin": "15 Ekim 1529'da Kanuni kuşatmayı kaldırarak geri çekilme emrini verdi.",
+     "kartlar": [
+      "C1",
+      "C23"
+     ],
+     "anlam": "hareket"
+    }
+   ],
+   "_imza_yedek": true
+  },
+  {
+   "tur": "gorsel",
+   "karakter": "Kanuni Sultan Suleyman",
+   "hareket": false,
+   "gorsel_istemi": "Panoramic cinematic shot of Ottoman cavalry and infantry marching back through freezing mud and sleet, banners lowered in order, solemn discipline.",
+   "etiket": "Avusturya Ovaları, Ekim 1529",
+   "anlatim": [
+    {
+     "metin": "Sizce Viyana'nın düşmemesindeki en büyük etken iklim miydi, yoksa surların savunması mı?",
+     "kartlar": [
+      "C1",
+      "C22"
+     ],
+     "anlam": "neden"
+    }
+   ]
+  }
+ ],
+ "_dikey": true
+}
