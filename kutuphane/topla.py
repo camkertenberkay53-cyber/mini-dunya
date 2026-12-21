@@ -192,7 +192,40 @@ def sketchfab():
         print(f"{time.strftime('%H:%M:%S')} {sorgu}: {alinan}  (toplam {len(KATALOG)}, {boyut_gb():.2f} GB)", flush=True)
 
 
-{"polyhaven": polyhaven, "ambientcg": ambientcg, "sketchfab": sketchfab}[G["kaynak"]]()
+# ------------------------------------------------------------------ Objaverse (Sketchfab arşivi, Hugging Face; kota yok)
+def objaverse():
+    import gzip, re
+    dizin = [json.loads(x) for x in gzip.open(os.environ["OV_DIZIN"], "rt")]
+    print("dizin:", len(dizin))
+    gorulen = set()
+    for sorgu in G["sorgular"]:
+        if dolu(): break
+        kel = [k for k in re.split(r"[\s]+", sorgu.lower()) if k]
+        aday = [v for v in dizin if all(k in v["metin"] for k in kel) and v["uid"] not in ATLA and v["uid"] not in gorulen
+                and 0 < v["yuz"] <= 600000]
+        aday.sort(key=lambda v: -v["begeni"])
+        alinan = 0
+        for v in aday:
+            if alinan >= G["adet"] or dolu(): break
+            gorulen.add(v["uid"])
+            try:
+                veri = al("https://huggingface.co/datasets/allenai/objaverse/resolve/main/" + v["yol"])
+                if len(veri) > 150e6: continue
+                yaz(f"{CIKTI}/{v['uid']}/model.glb", veri)
+                KATALOG.append({"kimlik": v["uid"], "ad": v["ad"], "kaynak": "objaverse(sketchfab)", "sorgu": sorgu, "kategori": GRUP,
+                                "etiketler": v["etiketler"], "lisans": v["lisans"], "yazar": v["yazar"], "yazar_ad": v["yazar_ad"],
+                                "url": v["url"], "yuz": v["yuz"], "begeni": v["begeni"], "animasyonlu": bool(v["anim"]), "dosyalar": ["model.glb"],
+                                "kunye": f"\"{v['ad']}\" by {v['yazar_ad'] or v['yazar']} ({v['url']}) — {v['lisans']}"})
+                alinan += 1
+            except Exception as e:  # noqa: BLE001
+                HATA.append((v["uid"], str(e)[:150]))
+        print(f"{time.strftime('%H:%M:%S')} {sorgu}: {alinan}/{len(aday)} aday  (toplam {len(KATALOG)}, {boyut_gb():.2f} GB)", flush=True)
+
+
+kaynak = G["kaynak"]
+if kaynak == "sketchfab" and os.environ.get("OV_DIZIN"):
+    kaynak = "objaverse"
+{"polyhaven": polyhaven, "ambientcg": ambientcg, "sketchfab": sketchfab, "objaverse": objaverse}[kaynak]()
 json.dump(KATALOG, open(f"{CIKTI}/katalog_{GRUP}.json", "w"), ensure_ascii=False, indent=1)
 if any(k.get("kunye") for k in KATALOG):
     open(f"{CIKTI}/KUNYE.txt", "w").write("\n".join(k["kunye"] for k in KATALOG if k.get("kunye")))
