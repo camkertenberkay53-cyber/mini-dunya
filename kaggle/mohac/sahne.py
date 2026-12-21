@@ -133,7 +133,13 @@ YEDEK = {"macar_sovalye": ["faca2ad557f64809b598c3a646a8804f"], "at": ["29a679df
 def rol(ad, i=0):
     l = SECIM.get(ad) or YEDEK.get(ad) or []
     return l[min(i, len(l) - 1)] if l else None
-YON = json.loads(os.environ.get("YON_JSON", "{}"))   # rol → modelin ileri ekseni (seçiciden sonra kontrol edilir)
+YON = {"top": "+X", "macar_sovalye": "+X", "yeniceri": "-Y", "avrupa_piyade": "-Y", "araba": "+Y"}   # modellerin ileri ekseni (görsel kontrolle)
+YON.update(json.loads(os.environ.get("YON_JSON", "{}")))
+# Yönetmen düzeltmesi: kütüphanede yeniçeri modeli yok (seçici Roma askeri buldu) → doğulu (sarıklı, kaftanlı) savaşçı;
+# Osmanlı atlısı için seçicinin bulduğu oyuncak figür elendi → koşu döngülü at + sarıklı binici kullanılır.
+SECIM.update({"yeniceri": ["5bfda9b6193c434db40b4435b822b8c3"], "avrupa_piyade": ["2343cc4a52be4f1eaa64c995886f8273"],
+              "cadir": ["acb06bbe35f44700800638b2ff657c24", "6003a17f60a04a4caa6f619edbe5e91a"],
+              "at": ["29a679df4a014b55a9476b520b430895", "725065392aad4b04b7a172f8cd965497"]})
 G = birlik_kut.gercek_sablon
 sonuc["secim"] = {k: v[:3] for k, v in SECIM.items()}
 
@@ -184,24 +190,26 @@ SANCAK = G("sancak", rol("sancak"), 5.5, YON.get("sancak", "+Y"))
 birlik_kut.dagit("macar_sancak", SANCAK, [_n(k * 120 + s * 18, 505) for k in range(-4, 5) for s in (-1, 1)], sapma=0.1)
 
 # --- Osmanlı ordusu (güney): top hattı (zincirli arabalar), arkasında yeniçeri, kanatlarda sipahi, en arkada ordugâh
-TOP = G("top", rol("top"), 1.5, YON.get("top", "+Y"))
-TOPLAR = [(x + _r.uniform(-2, 2), -150 + _r.uniform(-2, 2)) for x in range(-520, 521, 26)]
+TOP = G("top", rol("top"), 1.7, YON.get("top", "+Y"))
+TOPLAR = [(x + _r.uniform(-1.5, 1.5), -150 + _r.uniform(-2, 2)) for x in range(-520, 521, 14)]
 birlik_kut.dagit("osm_top", TOP, [_n(x, y) for x, y in TOPLAR], sapma=0.06, olcek=(0.95, 1.05))
 ARABA = G("araba", rol("araba"), 2.0, YON.get("araba", "+Y"))
-birlik_kut.dagit("osm_araba", ARABA, [_n(x + 13, -160) for x, _ in TOPLAR[:-1]], sapma=0.3)
+birlik_kut.dagit("osm_araba", ARABA, [_n(x + 7, -132) for x, _ in TOPLAR[:-1:2]], sapma=0.2)   # zincirli araba siperi (topların önünde)
 YEN = G("yeniceri", rol("yeniceri"), 1.8, YON.get("yeniceri", "+Y"), cesit=(0.55, 0.95))
 for k in range(-4, 5):
     adet += blok(YEN, k * 120, -205, 14, 60, ara=1.3, yon=0.0, dagin=0.22)
-SIP = G("sipahi", rol("osmanli_atli"), 2.6, YON.get("osmanli_atli", "+Y"), cesit=(0.4, 0.9))
-for s in (-1, 1):
+_sip_b = birlik_kut.binici("sip_binici", (0.55, 0.08, 0.06), "yay")
+SIP = G("sipahi_kos", "8451f03cb1564436bfaa3964dd619a86", 2.3, "+X", ek=_sip_b, poz=8, ek_z=1.45, cesit=(0.25, 0.8))
+bpy.data.objects.remove(_sip_b, do_unlink=True)
+for s in (-1, 1):    # süvari manevrası: sipahiler kanatlardan kuzeye kıvrılarak çevirme hareketi yapar
     for j in range(3):
-        adet += blok(SIP, s * (700 + j * 110), -260 - j * 40, 8, 22, ara=3.0, yon=0.0, dagin=0.4)
+        adet += blok(SIP, s * (700 + j * 110), -260 - j * 40, 8, 22, ara=3.0, yon=-s * 0.5, hareket=(-s * 30, 60), dagin=0.4, hiz=0.55)
 sonuc["asker"] = adet
 CAD = G("cadir", rol("cadir"), 4.5, YON.get("cadir", "+Y"), cesit=(0.6, 1.0))
 CAD2 = G("cadir2", rol("cadir", 1), 4.0, YON.get("cadir", "+Y"), cesit=(0.6, 1.0))
-oba = [(x, y) for x in range(-560, 561, 80) for y in (-560, -640, -720)]
-birlik_kut.dagit("osm_cadir", CAD, kume(520, oba, 16), sapma=0.4, olcek=(0.85, 1.3))
-birlik_kut.dagit("osm_cadir2", CAD2, kume(260, oba, 20), sapma=0.4)
+oba = [(x, y) for x in range(-560, 561, 55) for y in (-520, -580, -640, -700, -760)]
+birlik_kut.dagit("osm_cadir", CAD, kume(1100, oba, 13), sapma=0.4, olcek=(0.85, 1.3))
+birlik_kut.dagit("osm_cadir2", CAD2, kume(500, oba, 16), sapma=0.4)
 birlik_kut.dagit("osm_sancak", SANCAK, [_n(x, -228) for x in range(-480, 481, 60)] + kume(40, oba, 6), sapma=0.1)
 AT = G("at", rol("at"), 2.3, YON.get("at", "+Y"), cesit=(0.35, 1.0))
 birlik_kut.dagit("osm_at", AT, kume(400, [(x, -790) for x in range(-600, 601, 100)], 18))
@@ -220,24 +228,26 @@ dt = dn.nodes.new("ShaderNodeTexCoord"); dn.links.new(dt.outputs["Object"], dg_.
 dmr = dn.nodes.new("ShaderNodeMapRange"); dmr.inputs[1].default_value = 0.38; dmr.inputs[2].default_value = 0.7
 dn.links.new(dz_.outputs["Fac"], dmr.inputs[0])
 dc = dn.nodes.new("ShaderNodeMath"); dc.operation = "MULTIPLY"; dn.links.new(dmr.outputs[0], dc.inputs[0]); dn.links.new(dg_.outputs["Fac"], dc.inputs[1])
-dd = dn.nodes.new("ShaderNodeMath"); dd.operation = "MULTIPLY"; dd.inputs[1].default_value = 0.6
+dd = dn.nodes.new("ShaderNodeMath"); dd.operation = "MULTIPLY"; dd.inputs[1].default_value = 0.22
 dn.links.new(dc.outputs[0], dd.inputs[0]); dn.links.new(dd.outputs[0], dv.inputs["Density"])
 dn.links.new(dv.outputs[0], dn.nodes["Material Output"].inputs["Volume"])
 am = bpy.data.materials.new("namlu_alevi"); am.use_nodes = True; ab = am.node_tree.nodes["Principled BSDF"]
-ab.inputs["Emission Color"].default_value = (1.0, 0.55, 0.15, 1); ab.inputs["Emission Strength"].default_value = 400.0
+ab.inputs["Emission Color"].default_value = (1.0, 0.55, 0.15, 1); ab.inputs["Emission Strength"].default_value = 60.0
 ATIS = []
 for i, (x, y) in enumerate(TOPLAR):
     f0 = int(_r.uniform(-60, KARE - 10))                 # bazıları çekimden önce ateşlenmiş: duman zaten var
+    if -60 <= x <= 120:                                   # A çekiminin ön planındaki toplar: sırayla, ritmik atış
+        f0 = 10 + int((x + 60) / 14) * 11
     z0 = zemin_z(x, y)
     bpy.ops.mesh.primitive_ico_sphere_add(subdivisions=2, radius=1, location=(x, y + 3, z0 + 1.3))
     d = bpy.context.active_object; d.data.materials.append(dm); d.visible_shadow = False
-    for f, s_, dy, dzz in ((f0, 0.5, 3, 1.3), (f0 + 4, 6, 9, 2.5), (f0 + 30, 16, 20, 7), (f0 + 120, 30, 42, 16)):
-        d.scale = (s_, s_ * 0.8, s_ * 0.55); d.location = (x + (f - f0) * 0.05, y + dy, z0 + dzz)
+    for f, s_, ileri_, dzz in ((f0, 0.5, 3, 1.3), (f0 + 4, 6, 9, 2.5), (f0 + 30, 11, 18, 6), (f0 + 120, 20, 36, 12)):
+        d.scale = (s_, s_ * 0.8, s_ * 0.55); d.location = (x + (f - f0) * 0.05, y + ileri_, z0 + dzz)
         d.keyframe_insert("scale", frame=f); d.keyframe_insert("location", frame=f)
     if 1 <= f0 <= KARE:
         bpy.ops.mesh.primitive_uv_sphere_add(radius=0.9, location=(x, y + 2.6, z0 + 1.2))
         al = bpy.context.active_object; al.data.materials.append(am); al.visible_shadow = False
-        for f, s_ in ((f0 - 1, 0.0), (f0, 1.6), (f0 + 2, 0.4), (f0 + 3, 0.0)):
+        for f, s_ in ((f0 - 1, 0.0), (f0, 0.55), (f0 + 2, 0.2), (f0 + 3, 0.0)):
             al.scale = (s_, s_ * 1.6, s_); al.keyframe_insert("scale", frame=f)
         ATIS.append(f0)
 sonuc["top_atis_kareleri"] = sorted(ATIS)
@@ -274,14 +284,14 @@ iz = kam.constraints.new("TRACK_TO"); iz.target = hedef; iz.track_axis = "TRACK_
 def zz(x, y, ust): return zemin_z(x, y) + ust
 VAR = json.loads(os.environ.get("KAM_VARYANT", "{}"))   # {"lens":..,"dz":..,"dx":..}
 if CEKIM == "A":     # top hattının hemen arkasından, alçak: toplar ateşlenir, dumanın ardından şövalye hücumu
-    kam.data.lens = 28
-    yollar = [((30, -178, None, 2.2), (60, 250, None, 6)), ((55, -170, None, 2.6), (20, 250, None, 6))]
+    kam.data.lens = 24   # top hattı boyunca çapraz: ön planda ateşlenen toplar, dumanın arasından kuzeyde şövalye hücumu
+    yollar = [((-75, -163, None, 1.3), (60, -132, None, 0.6)), ((-62, -166, None, 1.6), (90, -112, None, 1.2))]
 elif CEKIM == "B":   # hücum eden şövalye bloğunun yanından, alçak takip
     kam.data.lens = 45
-    yollar = [((-290, 300, None, 2.0), (-165, 270, None, 2.5)), ((-290, 235, None, 2.4), (-165, 205, None, 2.5))]
+    yollar = [((-262, 318, None, 1.8), (-165, 330, None, 2.2)), ((-262, 236, None, 2.2), (-165, 262, None, 2.2))]   # bloğu izler
 else:                # C: Osmanlı ordugâhının üstünden ovaya: çadırlar, top dumanı, karşıda hücum
-    kam.data.lens = 30
-    yollar = [((160, -820, None, 95), (0, -200, None, 0)), ((90, -470, None, 70), (0, 200, None, 0))]
+    kam.data.lens = 32
+    yollar = [((120, -760, None, 32), (0, -380, None, 0)), ((60, -430, None, 45), (0, 150, None, 0))]
 kam.data.lens = VAR.get("lens", kam.data.lens)
 for f, ((kx, ky, _, ku), (hx, hy, _, hu)) in zip((1, KARE), yollar):
     kx += VAR.get("dx", 0); ku += VAR.get("dz", 0)
