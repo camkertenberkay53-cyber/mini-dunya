@@ -1,0 +1,50 @@
+{
+ "ad": "malazgirt_v3",
+ "baslik": "Malazgirt 1071 — üretilmiş başlangıç kareleriyle sinematik prototip (~25 sn)",
+ "cozunurluk": "1280*704",
+ "negatif": "modern clothing, cars, glass buildings, text, watermark, logo, cartoon, anime, video game render, plastic look, blurry, deformed hands, extra limbs, morphing, duplicate faces, low quality, static image",
+ "cekimler": [
+  {
+   "ad": "acilis_ova",
+   "plan": "genis",
+   "girdi": "colab/wan_girdi/malazgirt_genis.jpg",
+   "kare_istem": "Wide establishing shot at dawn, August 1071, the dry golden plain of Manzikert in eastern Anatolia, distant volcanic mountains, morning mist over the steppe, a vast Byzantine army camp with hundreds of white tents and crimson banners in the middle distance, tiny figures of soldiers, smoke from campfires rising into a pale sky.",
+   "istem": "Slow aerial push-in over the misty golden plain of Manzikert at dawn, the vast Byzantine camp with white tents and crimson banners below, campfire smoke drifting, soldiers moving between tents, epic historical film, smooth drone movement, volumetric morning light."
+  },
+  {
+   "ad": "bizans_piyade",
+   "plan": "orta",
+   "girdi": "colab/wan_girdi/malazgirt_piyade.jpg",
+   "kare_istem": "Medium telephoto shot, Byzantine heavy infantry skutatoi in lamellar armor and conical helmets with large oval shields painted red, marching in a tight formation across a dry steppe, crimson war banners with crosses, dust in the air, warm low sun backlight, 11th century.",
+   "istem": "Byzantine heavy infantry in lamellar armor marching forward in tight formation, shields and spears moving in rhythm, crimson banners swaying in the wind, dust rising from their boots, slow lateral tracking camera, telephoto compression, golden backlight, historical epic film."
+  },
+  {
+   "ad": "selcuklu_okcular",
+   "plan": "orta",
+   "girdi": "colab/wan_girdi/malazgirt_genis.jpg",
+   "kare_istem": "Low angle medium shot of Seljuk Turkish horse archers on small steppe horses, riders in mail coats, felt caps and pointed helmets, composite recurve bows drawn, quivers at their hips, galloping across dry grass, a cloud of dust behind them, harsh afternoon sun, 11th century.",
+   "istem": "Seljuk horse archers galloping across the dry steppe, drawing composite bows and releasing arrows while riding, horses' manes flying, thick dust clouds behind them, camera tracking alongside at low angle, fast dynamic motion, historical epic film."
+  },
+  {
+   "ad": "ok_yagmuru",
+   "plan": "genis",
+   "girdi": "ONCEKI_SON_KARE",
+   "istem": "Continuation: a dense volley of arrows rises into the bright sky and arcs down toward the distant Byzantine lines, the horse archers wheel away in a feigned retreat, dust hanging in the air, wide shot, smooth camera, consistent lighting, historical epic film."
+  },
+  {
+   "ad": "imparator",
+   "plan": "yakin",
+   "girdi": "colab/wan_girdi/malazgirt_piyade.jpg",
+   "kare_istem": "Close-up portrait of a Byzantine emperor in his forties on horseback, gilded lamellar armor, purple cloak, golden crown-helmet, determined and anxious expression, imperial standard bearers blurred behind him, dust and late afternoon light, 11th century, Romanos IV Diogenes.",
+   "istem": "Close-up of the Byzantine emperor on horseback looking across the battlefield, his purple cloak moving in the wind, he tightens his grip on the reins, standard bearers behind him slightly out of focus, slow push-in, shallow depth of field, historical epic film."
+  },
+  {
+   "ad": "kusatma_sonu",
+   "plan": "genis",
+   "girdi": "colab/wan_girdi/malazgirt_genis.jpg",
+   "kare_istem": "High wide shot at sunset over the battlefield of Manzikert, Seljuk cavalry closing in from both flanks in a crescent around a surrounded Byzantine army, long shadows, dust glowing orange in the low sun, dramatic sky, 11th century.",
+   "istem": "High wide shot at sunset: Seljuk cavalry sweeps in from both flanks completing the encirclement of the Byzantine army, dust glowing orange, long shadows, slow descending crane movement, epic historical film, dramatic sky."
+  }
+ ],
+ "secim": "akilli"
+}

@@ -60,7 +60,17 @@ def model_sec(c):
     return km, f"plan türü: {plan}"
 onceki = None
 for i, c in enumerate(j["cekimler"]):
-    girdi = c["girdi"]
+    girdi = c.get("girdi", "")
+    if c.get("kare_istem") and girdi != "ONCEKI_SON_KARE":   # başlangıç karesini açık görsel modelle üret (FLUX.1-schnell)
+        en, boy = [int(x) for x in j.get("cozunurluk", "1280*704").split("*")]
+        kare = os.path.join(CIKTI, f"{i:02d}_kare.jpg")
+        kp = os.environ.get("LTX_PY", sys.executable)
+        rk = subprocess.run(f"{kp} {shlex.quote(os.path.join(DEPO, 'ai_motor', 'kare_uret.py'))} {shlex.quote(kare)} "
+                            f"{shlex.quote(c['kare_istem'])} {en} {boy} {c.get('tohum', 7)}", shell=True, capture_output=True, text=True)
+        if rk.returncode == 0 and os.path.exists(kare):
+            print(f"   başlangıç karesi üretildi: {kare}", flush=True); girdi = kare
+        else:
+            print("   başlangıç karesi üretilemedi →", ((rk.stderr or rk.stdout or "")[-600:]), flush=True)
     if girdi == "ONCEKI_SON_KARE":
         girdi = os.path.join(CIKTI, f"{i - 1:02d}_son.jpg")
         subprocess.run(f"ffmpeg -v error -y -sseof -0.1 -i {shlex.quote(onceki)} -frames:v 1 -q:v 2 {shlex.quote(girdi)}", shell=True, check=True)
