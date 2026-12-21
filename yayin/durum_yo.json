@@ -4036,6 +4036,14 @@
   "video": "s-2026-12-21-p2-baarle-kasabasinda-iki-ulke-ic-ice.mp4",
   "video_id": "T9QjKSmve0w"
  },
+ "s-2026-12-22-gundem": {
+  "bosa_tl": 2.63,
+  "deneme": 1,
+  "durum": "hata",
+  "guncelleme": "2026-12-21T06:02:34+00:00",
+  "kimlik": "s-2026-12-22-gundem",
+  "neden": "kurgu: failure; rapor var: 'anlatim'"
+ },
  "s-2026-12-22-pangea-hala-tek-kita-olsaydi-turkiye-nerede-olur": {
   "cesitlilik": {
    "aci": "miras",
