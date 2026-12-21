@@ -777,6 +777,9 @@
   ],
   "2026-12-20": [
    "fikir"
+  ],
+  "2026-12-21": [
+   "fikir"
   ]
  },
  "en_bolumler": [
@@ -932,79 +935,9 @@
  "oynatma_en": {
   "Mini World · Season 1": "PLIvGBQws7jrw"
  },
- "_gun": 4,
+ "_gun": 5,
  "fikir_havuzu": {
   "tr": {
-   "2026-12-19": {
-    "sabah": {
-     "slot": "sabah",
-     "ad": "Kablo Asmalarına İlk Adım",
-     "ana_karakter": "bulut",
-     "mekan": "zemin",
-     "nesne": "ataş",
-     "tehlike": "kaygan yüzey",
-     "mekanizma": "yeni icat",
-     "ilk_saniye": "Devasa bir üçlü prizin kalın siyah kablosu ekrana güm diye çarpar gibi iner.",
-     "problem": "Kablo Ormanı Boğazı'nın dik ve kaygan plastik yüzeyi ekibin tırmanışını engeller.",
-     "surpriz": "Ataş kancanın ucu kablonun esnek boğumuna kilitlenince mükemmel bir tutamak oluşturur.",
-     "cozum": "Bulut ataşları bükerek yaptığı çift tırnaklı kancalarla kabloya sabit bir tırmanma merdiveni kurar.",
-     "final": "Ekip ilk kablo boğumuna sağ salim tırmanıp yukarıdaki karanlık geçide bakar.",
-     "final_turu": "tatmin",
-     "yenilik_puani": 8,
-     "izlenme_potansiyeli": 9
-    },
-    "oglen": {
-     "slot": "oglen",
-     "ad": "Mavi Köprüdeki İnat",
-     "ana_karakter": "tuna",
-     "mekan": "zemin",
-     "nesne": "bozuk para",
-     "tehlike": "büyük bir titreşim",
-     "mekanizma": "kurtarma",
-     "ilk_saniye": "Kablo sağa sola devasa dalgalar halinde savrulurken Pire kabloya iki eliyle yapışmış sallanmaktadır.",
-     "problem": "Pire'nin gücü tükenmek üzeredir ve aşağıdaki zemin çok uzaktadır.",
-     "surpriz": "Bozuk para kablonun altına konunca ağırlığıyla kablonun salınımını sönümler.",
-     "cozum": "Tuna bozuk parayı dengeli biçimde kablo kavisinin altına iterek titreşimi keser ve Pire'yi alır.",
-     "final": "Pire kurtulur ama hemen diğer renkli kabloyu işaret ederek Tuna'yı güldürür.",
-     "final_turu": "tatmin",
-     "yenilik_puani": 8,
-     "izlenme_potansiyeli": 9
-    },
-    "aksam": {
-     "slot": "aksam",
-     "ad": "Nil'in Yalıtım Çizgisi",
-     "ana_karakter": "nil",
-     "mekan": "zemin",
-     "nesne": "lastik bant",
-     "tehlike": "beklenmedik sıcaklık",
-     "mekanizma": "zamanla yarış",
-     "ilk_saniye": "Karakter ekrana fısıldayarak bakar ve prizdeki çıtırtıyı eliyle işaret eder.",
-     "problem": "Prizin kıvılcımlı bölgesi ısınarak ataş kancasını eritme noktasına getirir.",
-     "surpriz": "Lastik bant mükemmel bir yalıtkan katman oluşturarak ısıyı keser.",
-     "cozum": "Nil lastik bandı kancanın ucuna dolayarak statik akımı tamamen izole eder.",
-     "final": "Kablo düğümünden yukarı son adım atılır ve sıcak bölge geride kalır.",
-     "final_turu": "tatmin",
-     "yenilik_puani": 8,
-     "izlenme_potansiyeli": 9
-    },
-    "gece": {
-     "slot": "gece",
-     "ad": "Priz Arkasındaki Ninni",
-     "ana_karakter": "pire",
-     "mekan": "zemin",
-     "nesne": "çay poşeti",
-     "tehlike": "beklenmedik sıcaklık",
-     "mekanizma": "hayatta kalma",
-     "ilk_saniye": "Pire esneyerek çay poşetini yorgan gibi üstüne çeker; prizden hafif bir 'hımmm' sesi duyulur.",
-     "problem": "Oyuğun tabanı gecenin serinliğiyle soğurken kablo hattı fazla ılıktır.",
-     "surpriz": "Kablo uğultusunun ritmi Pire'nin kalp atışıyla senkronize olur.",
-     "cozum": "Pire çay poşetini kablonun ılık kavisinin hemen yanına sererek mükemmel ısıyı bulur.",
-     "final": "Pire 'En güzel müzik buymuş' diye fısıldayıp gözlerini kapatır.",
-     "final_turu": "tatmin",
-     "yenilik_puani": 8,
-     "izlenme_potansiyeli": 9
-    }
-   },
    "2026-12-20": {
     "sabah": {
      "slot": "sabah",
@@ -1141,6 +1074,76 @@
      "cozum": "Tuna kaşığı sokak lambası ve süpürge sensörünün açısına göre çevirip dev cihazı sütundan uzaklaştırır.",
      "final": "Robot yön değiştirip uzaklaşır; ekip derin bir 'oh' çekip yıldızları izlemeye koyulur.",
      "final_turu": "sasirtici",
+     "yenilik_puani": 9,
+     "izlenme_potansiyeli": 9
+    }
+   },
+   "2026-12-22": {
+    "sabah": {
+     "slot": "sabah",
+     "ad": "Deri Zirvesine Paraşüt",
+     "ana_karakter": "tuna",
+     "mekan": "zemin",
+     "nesne": "peçete",
+     "tehlike": "rüzgâr/vantilatör",
+     "mekanizma": "keşif",
+     "ilk_saniye": "Açık pencereden esen ani bir rüzgârla peçeteden paraşüt dev bir balon gibi kameraya doğru şişer.",
+     "problem": "Tuna, döner sandalyenin deri yüzeyine ulaşmak için vantilatör esintisini kullanmak ister ancak hava akımı yön değiştirir.",
+     "surpriz": "Sandalyenin dikiş aralığından sarkan minik bir iplik paraşütün ucuna kanca gibi takılır.",
+     "cozum": "Tuna peçetenin köşesini serbest bırakıp ipliğe asılarak deri mindere yumuşak bir iniş yapar.",
+     "final": "Tuna deri gözeneklerin üzerinde dimdik durup ekibe 'Zirve güvenli!' diye el sallar.",
+     "final_turu": "tatmin",
+     "yenilik_puani": 9,
+     "izlenme_potansiyeli": 9
+    },
+    "oglen": {
+     "slot": "oglen",
+     "ad": "Bozuk Para Dengesi",
+     "ana_karakter": "pire",
+     "mekan": "zemin",
+     "nesne": "bozuk para",
+     "tehlike": "büyük bir nesnenin yuvarlanması",
+     "mekanizma": "yarış",
+     "ilk_saniye": "Minderin kıvrımından aşağı diklemesine yuvarlanan parlak bir bozuk para görünür.",
+     "problem": "Yuvarlanan para Pire'nin salıncak ipini kesme rotasındadır.",
+     "surpriz": "Pire salıncağın ivmesini kullanarak paranın üstüne tam tepeden basar.",
+     "cozum": "Paranın yuvarlanma açısı değişir ve kolçağın metal vidasına çarparak durur.",
+     "final": "Pire duran paranın üstünde tek ayak üstünde cambaz gibi durur.",
+     "final_turu": "tatmin",
+     "yenilik_puani": 9,
+     "izlenme_potansiyeli": 9
+    },
+    "aksam": {
+     "slot": "aksam",
+     "ad": "Mıknatısla Hidrolik Freni",
+     "ana_karakter": "bulut",
+     "mekan": "baharat",
+     "nesne": "mıknatıs",
+     "tehlike": "kaygan yüzey",
+     "mekanizma": "yeni icat",
+     "ilk_saniye": "Kamera sandalyenin altındaki parlayan hidrolik demir miline hızla yaklaşır.",
+     "problem": "Dönüş hareketi durmaz ve sandalye masadan hızla uzaklaşacak yöne döner.",
+     "surpriz": "Bulut'un çantasından fırlayan mıknatıs metal mile yapışarak sürtünme oluşturur.",
+     "cozum": "Tuna ekibi mıknatısın tam üst hizasındaki mindere yönlendirerek sürtünmeyi artırıp sandalyeyi kilitler.",
+     "final": "Mıknatıs tık diye yerine oturur, sandalye sabitlenir.",
+     "final_turu": "tatmin",
+     "yenilik_puani": 9,
+     "izlenme_potansiyeli": 9
+    },
+    "gece": {
+     "slot": "gece",
+     "ad": "Kibrit Kutusu Siperliği",
+     "ana_karakter": "nil",
+     "mekan": "cekmece",
+     "nesne": "kibrit kutusu",
+     "tehlike": "rüzgâr/vantilatör",
+     "mekanizma": "takım çalışması",
+     "ilk_saniye": "Aralık kapıdan sızan gece cereyanı koltuğun kumaş kıvrımlarını dalgalandırır.",
+     "problem": "Hafif esinti Benek'in anten ritmini bozup ekibin uyumasını engeller.",
+     "surpriz": "Kibrit kutusunun çekmecesi kumaş kıvrımının üzerine tam oturan bir çatı oluşturur.",
+     "cozum": "Nil ve Tuna kutuyu yerleştirip borudan gelen ılık tıslamayı içeri hapseder.",
+     "final": "Kutunun içi sıcacık olur, Benek'in anteni tık tık kutunun duvarına huzurla vurur.",
+     "final_turu": "tatmin",
      "yenilik_puani": 9,
      "izlenme_potansiyeli": 9
     }
