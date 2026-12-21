@@ -1,0 +1,304 @@
+{
+ "baslik": "Orhan Gazi: Küçük Bir Beylik Koca İmparatorluğu Nasıl Dize Getirdi?",
+ "aciklama": "1326'da beyliğin başına geçen Orhan Gazi'nin Bizans İmparatorluğu'na karşı yürüttüğü sabırlı abluka, strateji ve fetih politikalarının belgesel özeti.",
+ "karakterler": [
+  {
+   "ad": "Orhan Gazi",
+   "tarif": "A tall Ottoman ruler in his 40s, dark beard, focused eyes, wearing a simple red kaftan with fur lining, a white turban, and a curved steel kilij."
+  }
+ ],
+ "sahneler": [
+  {
+   "tur": "harita",
+   "harita_turu": "karsilastirma",
+   "kure_acilis": true,
+   "kanca_yazi": "KÜÇÜK BEYLİK DEVİ NASIL YENDİ?",
+   "yil": 1326,
+   "alan_goster": true,
+   "kamera": {
+    "merkez": [
+     29.5,
+     40.5
+    ],
+    "genislik_km": 500
+   },
+   "devletler": [
+    {
+     "ad": "Osmanlı",
+     "rakip": false,
+     "yayilma_merkezi": "Söğüt"
+    },
+    {
+     "ad": "Bizans",
+     "rakip": true
+    }
+   ],
+   "sehirler": [
+    {
+     "ad": "Bursa",
+     "vurgu": true,
+     "konum": [
+      29.06,
+      40.18
+     ]
+    }
+   ],
+   "anlatim": [
+    {
+     "metin": "Bin yıllık dev Bizans İmparatorluğu, Marmara kıyılarındaki küçük bir Türk beyliğine nasıl boyun eğdi?",
+     "kartlar": [],
+     "anlam": "karsilastirma"
+    },
+    {
+     "metin": "1326'da babası Osman Gazi'nin vefatıyla başa geçen Orhan Gazi, kaleleri doğrudan vurmak yerine yıllarca süren ablukalar kurdu.",
+     "kartlar": [
+      "C2",
+      "C3"
+     ],
+     "anlam": "neden"
+    }
+   ]
+  },
+  {
+   "tur": "arsiv",
+   "ara": "Orhan Gazi portrait Ottoman miniature",
+   "tip": "portre",
+   "baslik": "ORHAN GAZİ",
+   "alt": "Osmanlı Minyatürü, Dönem Tasviri",
+   "anlatim": [
+    {
+     "metin": "Ablukayla ikmali kesilen Bursa, 1326'da teslim oldu.",
+     "kartlar": [
+      "C3",
+      "C22"
+     ],
+     "anlam": "olay"
+    }
+   ]
+  },
+  {
+   "tur": "strateji",
+   "baslik": "PALEKANON MEYDAN SAVAŞI (1329)",
+   "bolge": [
+    28.5,
+    40.5,
+    30.5,
+    41.2
+   ],
+   "taraflar": [
+    {
+     "ad": "Osmanlı",
+     "renk": "#c0392b"
+    },
+    {
+     "ad": "Bizans",
+     "renk": "#2980b9"
+    }
+   ],
+   "ordular": [
+    {
+     "ad": "Orhan Gazi Birlikleri",
+     "taraf": 0,
+     "lon": 29.4,
+     "lat": 40.78,
+     "hedef": [
+      29.28,
+      40.85
+     ],
+     "kanit": "belgeli",
+     "kaynak": "C23"
+    },
+    {
+     "ad": "III. Andronikos Ordusu",
+     "taraf": 1,
+     "lon": 29.1,
+     "lat": 40.9,
+     "hedef": [
+      29.28,
+      40.85
+     ],
+     "kanit": "belgeli",
+     "kaynak": "C23"
+    }
+   ],
+   "ikmal": [
+    {
+     "taraf": 0,
+     "yol": [
+      [
+       29.8,
+       40.75
+      ],
+      [
+       29.4,
+       40.78
+      ]
+     ],
+     "kanit": "belgeli",
+     "kaynak": "C23"
+    }
+   ],
+   "kararlar": [
+    {
+     "metin": "11 Haziran 1329 Maltepe Karşılaşması",
+     "lon": 29.28,
+     "lat": 40.85,
+     "kanit": "belgeli",
+     "kaynak": "C23"
+    }
+   ],
+   "anlatim": [
+    {
+     "metin": "11 Haziran 1329'da Maltepe'de Bizans İmparatoru'nun 2.000 paralı askerle destekli ordusuna karşı Maltepe Savaşı'na girişti.",
+     "kartlar": [
+      "C23"
+     ],
+     "anlam": "olay"
+    }
+   ]
+  },
+  {
+   "tur": "zaman_katman",
+   "baslik": "BİTİNYA'NIN EL DEĞİŞTİRMESİ",
+   "bolge": [
+    28.5,
+    40.0,
+    30.5,
+    41.2
+   ],
+   "yillar": [
+    1320,
+    1331,
+    1337
+   ],
+   "devletler": [
+    "Bizans",
+    "Osmanlı"
+   ],
+   "odak": {
+    "ad": "İznik",
+    "lon": 29.72,
+    "lat": 40.43,
+    "sahipler": {
+     "1320": "Bizans",
+     "1331": "Osmanlı"
+    },
+    "kaynak": "C7"
+   },
+   "anlatim": [
+    {
+     "metin": "Bu zaferin ardından üç yıllık kuşatmayla tükenen tarihi İznik kenti, 1331'de Osmanlı idaresine geçti.",
+     "kartlar": [
+      "C7",
+      "C24"
+     ],
+     "anlam": "degisim"
+    }
+   ]
+  },
+  {
+   "tur": "nehir",
+   "baslik": "BİTİNYA'DA GÜÇ DENGESİ",
+   "yil_bas": 1320,
+   "yil_son": 1360,
+   "gosterge": "alan",
+   "devletler": [
+    "Osmanlı",
+    "Bizans"
+   ],
+   "olaylar": [
+    {
+     "yil": 1326,
+     "etiket": "Bursa Fethi",
+     "devlet": "Osmanlı"
+    },
+    {
+     "yil": 1331,
+     "etiket": "İznik Fethi",
+     "devlet": "Osmanlı"
+    },
+    {
+     "yil": 1337,
+     "etiket": "İzmit Fethi",
+     "devlet": "Osmanlı"
+    }
+   ],
+   "anlatim": [
+    {
+     "metin": "6 yıllık kesintisiz abluka sonucu 1337'de İzmit de Bizans valisince terk edilerek fethedildi.",
+     "kartlar": [
+      "C26"
+     ],
+     "anlam": "degisim"
+    }
+   ]
+  },
+  {
+   "tur": "karsilastirma",
+   "ogeler": [
+    {
+     "etiket": "Osman Gazi Mirası (km²)",
+     "deger": 16000,
+     "ikon": "harita"
+    },
+    {
+     "etiket": "Orhan Gazi Mirası (km²)",
+     "deger": 95000,
+     "ikon": "harita"
+    }
+   ],
+   "anlatim": [
+    {
+     "metin": "Babasından 16.000 km² devraldığı beyliği, oğlu I. Murad'a 95.000 ila 100.000 km² olarak bıraktığı biliniyor.",
+     "kartlar": [
+      "C1",
+      "C12"
+     ],
+     "anlam": "buyukluk"
+    }
+   ]
+  },
+  {
+   "tur": "harita",
+   "harita_turu": "rota",
+   "yil": 1345,
+   "kamera": {
+    "merkez": [
+     28.5,
+     40.2
+    ],
+    "genislik_km": 400
+   },
+   "devletler": [
+    {
+     "ad": "Osmanlı",
+     "rakip": false
+    }
+   ],
+   "rotalar": [
+    {
+     "yol": [
+      "Bursa",
+      "Karacabey",
+      "Balıkesir"
+     ],
+     "ikon": "atli",
+     "etiket": "Karesi Seferi 1345",
+     "tur": "ok"
+    }
+   ],
+   "anlatim": [
+    {
+     "metin": "Küçük bir uç beyliği imparatorluk devine dönüştü; siz o gün beyliğin başında olsaydınız Bizans kalelerine doğrudan mı saldırırdınız, yoksa açlıkla teslim mi alırdınız?",
+     "kartlar": [
+      "C3",
+      "C23",
+      "C30"
+     ],
+     "anlam": "neden"
+    }
+   ]
+  }
+ ],
+ "_dikey": true
+}
