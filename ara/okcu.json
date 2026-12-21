@@ -1,0 +1,254 @@
+[
+{
+"no": 1,
+"uid": "9b67614ab3f9422d9f6c88fb4fdd60cc",
+"ad": "Apollo Belvedere",
+"yuz": 50018,
+"anim": false
+},
+{
+"no": 2,
+"uid": "238fafedf6a74b7fa080ce611711c341",
+"ad": "Primal hunter",
+"yuz": 15568,
+"anim": false
+},
+{
+"no": 3,
+"uid": "f8bca86437c04e009ac6951ccfd733de",
+"ad": "Crossbow",
+"yuz": 100961,
+"anim": false
+},
+{
+"no": 4,
+"uid": "cc62de4a57e6490fbed72d9932260696",
+"ad": "Lance and Cult Member Bows",
+"yuz": 21138,
+"anim": false
+},
+{
+"no": 5,
+"uid": "0de7496d24ff4bef81a6937005ce34c1",
+"ad": "Cult Member (Enemy Character)",
+"yuz": 65317,
+"anim": false
+},
+{
+"no": 6,
+"uid": "9f3c81860edb4bd595f613ccd6e01e8e",
+"ad": "Ballista",
+"yuz": 4972,
+"anim": false
+},
+{
+"no": 7,
+"uid": "97ad3d275290478d91d1120da7defc43",
+"ad": "LOW-Poly Peasant militia Archer",
+"yuz": 6338,
+"anim": false
+},
+{
+"no": 8,
+"uid": "9140c51f8fa743faac2e78385aa884b7",
+"ad": "Archer",
+"yuz": 65263,
+"anim": true
+},
+{
+"no": 9,
+"uid": "c2b6e4283c5f45d5ae337485f56109e2",
+"ad": "Stylized Forest Bow",
+"yuz": 32172,
+"anim": false
+},
+{
+"no": 10,
+"uid": "92584cd390424192b5e77cbb002de4a8",
+"ad": "Medieval Character",
+"yuz": 35148,
+"anim": false
+},
+{
+"no": 11,
+"uid": "daed59994fd340bc8f7e1d9bb30d6cdf",
+"ad": "Elven Ranger",
+"yuz": 43538,
+"anim": false
+},
+{
+"no": 12,
+"uid": "e3e3d4ae579a4df999eb32a69628c772",
+"ad": "Simples Arrow",
+"yuz": 378,
+"anim": false
+},
+{
+"no": 13,
+"uid": "8cf2507731a04e1cb74c01a1b5e094d1",
+"ad": "Elven Archer",
+"yuz": 324456,
+"anim": false
+},
+{
+"no": 14,
+"uid": "801ca58e36f347baae4c4a31e7cc0a30",
+"ad": "Low poly weapons pack (rigged) (blender)",
+"yuz": 6668,
+"anim": true
+},
+{
+"no": 15,
+"uid": "33e09e4f17564ec08ebe34e4a68a854a",
+"ad": "Lara Croft \"Fanart\"",
+"yuz": 30580,
+"anim": false
+},
+{
+"no": 16,
+"uid": "92c71f1d358044cf8cee9064708d8f8e",
+"ad": "Robin Hood Statue",
+"yuz": 179999,
+"anim": false
+},
+{
+"no": 17,
+"uid": "59fefe29cf0a4c8682dc06696b2ca3a0",
+"ad": "GD52_MOD2_SaigeBaker",
+"yuz": 215192,
+"anim": false
+},
+{
+"no": 18,
+"uid": "ecaa7c95bd90499cadbc40a1d7682dc6",
+"ad": "Barbarian Bow (Low Poly)",
+"yuz": 524,
+"anim": false
+},
+{
+"no": 19,
+"uid": "02357043037d4ae8ba770e3c972e7721",
+"ad": "Pierre Puget's Hercules as Archer",
+"yuz": 100000,
+"anim": false
+},
+{
+"no": 20,
+"uid": "d9ddfcd00a294c779f0be1df39028703",
+"ad": "Rust Bow - Genshin Impact",
+"yuz": 28904,
+"anim": false
+},
+{
+"no": 21,
+"uid": "648281b994124d2fbd8f28f02dc77b8a",
+"ad": "Odysseus Archer",
+"yuz": 27637,
+"anim": false
+},
+{
+"no": 22,
+"uid": "b7d7ab724cbb458d8f9576a8bd8d6f71",
+"ad": "Fantasy Eagle Crossbow",
+"yuz": 20652,
+"anim": false
+},
+{
+"no": 23,
+"uid": "6cfcb941316b4ac5a5ba11952c205950",
+"ad": "Recurve Bow",
+"yuz": 6636,
+"anim": false
+},
+{
+"no": 24,
+"uid": "17c63e6799d041be84a818f10a7da175",
+"ad": "Fantasy weapon",
+"yuz": 862,
+"anim": false
+},
+{
+"no": 25,
+"uid": "7e6ef00264a747f3974d3a8985960002",
+"ad": "Elf Archer from Chang'An Fantasy",
+"yuz": 9918,
+"anim": false
+},
+{
+"no": 26,
+"uid": "f17e3bb9cf93492183c92251b644c755",
+"ad": "War Crossbow",
+"yuz": 8074,
+"anim": false
+},
+{
+"no": 27,
+"uid": "17c6d053475c42589d71c34a48b08931",
+"ad": "Elite Archer Bow",
+"yuz": 1342,
+"anim": false
+},
+{
+"no": 28,
+"uid": "03022ca891e3440d815178003a466302",
+"ad": "Balista",
+"yuz": 30262,
+"anim": false
+},
+{
+"no": 29,
+"uid": "9107776f57c9455a9afccc5a078604b5",
+"ad": "Tron Stylized Bow",
+"yuz": 276916,
+"anim": false
+},
+{
+"no": 30,
+"uid": "ac684b32c6314217badc742bce616811",
+"ad": "low poly iron weapon set wall mounted",
+"yuz": 9016,
+"anim": false
+},
+{
+"no": 31,
+"uid": "9d9189185d564fc19a97909e6e844d0a",
+"ad": "Arrow model - sharp type vol.1",
+"yuz": 3734,
+"anim": false
+},
+{
+"no": 32,
+"uid": "a2b40a4a7f7d4aa3bc48a49e9cb951fc",
+"ad": "Medieval Arrow",
+"yuz": 11642,
+"anim": false
+},
+{
+"no": 33,
+"uid": "bd75b4485e3346a2a0899668cfcd7411",
+"ad": "Archer of the Terracotta Army (Replica)",
+"yuz": 320824,
+"anim": false
+},
+{
+"no": 34,
+"uid": "e3b58d6553f14f1eb353a311734cec1a",
+"ad": "Elder Crystal Bow [PolyPaint]",
+"yuz": 4348,
+"anim": false
+},
+{
+"no": 35,
+"uid": "0052a32a42294ce99d418dc084d69bb4",
+"ad": "Arrow model sharp type vol.3",
+"yuz": 4076,
+"anim": false
+},
+{
+"no": 36,
+"uid": "fd8ae91885024d3f873c691a0fa4b9bf",
+"ad": "Bow and arrow Stylized",
+"yuz": 13815,
+"anim": false
+}
+]
