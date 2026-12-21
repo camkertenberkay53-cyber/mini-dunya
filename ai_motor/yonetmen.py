@@ -228,6 +228,38 @@ def derle(K, konu, ad):
     return is_, film
 
 
+DOGRULA = """Fact-check this Turkish narration of a documentary about "{konu}" using Google Search. For EACH numbered line,
+decide if it is historically accurate. Fix only real errors or unsupported claims (wrong dates, names, kinship, invented
+numbers stated as certain → add 'tahminen' or remove the number). Keep the style, Turkish, max 24 words, same meaning.
+Lines:
+{satirlar}
+Return ONLY a JSON list of corrections: [{{"no": n, "yeni": "corrected Turkish line", "neden": "short reason"}}] ([] if all fine)."""
+
+
+def dogrula(K, konu):
+    """Doğrulama turu: her anlatım cümlesi Google Arama dayanaklı Gemini ile kontrol edilir; yalnız hatalı olanlar düzeltilir."""
+    B = K.get("bolumler", [])
+    sat = [(i, b["anlatim"]) for i, b in enumerate(B) if (b.get("anlatim") or "").strip()]
+    duzeltmeler = []
+    for k in range(0, len(sat), 30):
+        parca = sat[k:k + 30]
+        try:
+            m = gemini(DOGRULA.format(konu=konu, satirlar="\n".join(f"{i}: {t}" for i, t in parca)), json_mu=False, arama=True)
+            m = re.sub(r"^[\s\S]*?(\[[\s\S]*\])[\s\S]*$", r"\1", m.strip())
+            for d in json.loads(m):
+                i = int(d["no"])
+                if 0 <= i < len(B) and d.get("yeni"):
+                    duzeltmeler.append({"no": i, "eski": B[i]["anlatim"], "yeni": d["yeni"], "neden": d.get("neden", "")})
+                    B[i]["anlatim"] = d["yeni"]
+        except Exception as e:
+            print("doğrulama parçası atlandı:", type(e).__name__, str(e)[:120], flush=True)
+    K["dogrulama"] = duzeltmeler
+    print(f"DOGRULAMA: {len(duzeltmeler)} cümle düzeltildi", flush=True)
+    for d in duzeltmeler[:12]:
+        print(f"  [{d['no']}] {d['eski'][:70]} → {d['yeni'][:70]} ({d['neden'][:60]})", flush=True)
+    return K
+
+
 def main():
     konu = sys.argv[1] if len(sys.argv) > 1 else konu_sec()
     ad = slug(konu)
@@ -241,7 +273,9 @@ def main():
             "with 'evreler' chosen from: " + "; ".join(f"{i}={b} ({a})" for i, b, a in ev)) if ev else \
            "No verified map data: do not use 'harita' sections."
     K = gemini(SENARYO.format(konu=konu, olgular=olgular[:12000], sn=sn, dk=HEDEF_DK, harita_notu=notu))
+    K = dogrula(K, konu)
     is_, film = derle(K, konu, ad)
+    json.dump(K.get("dogrulama", []), open(os.path.join(BURASI, "isler", "arastirma", ad + "_dogrulama.json"), "w"), ensure_ascii=False, indent=1)
     json.dump(is_, open(os.path.join(BURASI, "isler", ad + ".json"), "w"), ensure_ascii=False, indent=1)
     json.dump(film, open(os.path.join(BURASI, "isler", "film", ad + ".json"), "w"), ensure_ascii=False, indent=1)
     v = sum(1 for c in is_["cekimler"] if not c.get("sadece_kare"))
