@@ -17,7 +17,7 @@ import numpy as np
 import soundfile as sf
 
 BURASI = os.path.dirname(os.path.abspath(__file__)); REPO = os.path.dirname(BURASI)
-sys.path.insert(0, REPO)
+sys.path.insert(0, REPO); sys.path.insert(0, BURASI)
 SR, FPS, W, H = 48000, 30, 1920, 1080
 PAY_BAS, PAY_SON = 0.35, 0.7          # anlatım öncesi/sonrası nefes payı (sn)
 
@@ -133,16 +133,15 @@ def bolum_kare(jpg, hedef_sn, cikti, hareket="ic"):
          "-c:v", "libx264", "-crf", "15", "-preset", "medium", "-r", str(FPS), cikti])
 
 
-def bolum_harita(konu_yol, evreler, hedef_sn, cikti, baslik=None):
-    """Taktik harita (kanalın harita motoru): gerçek dizilişler, birlik simgeleri, ilerleyen oklar, yavaş yaklaşma."""
-    from pathlib import Path
-    from motor.uretim import harita
+def bolum_harita(konu_yol, evreler, hedef_sn, cikti, baslik=None, zemin=None):
+    """Sinematik taktik harita (harita_sinema): yapay zekâ kuşbakışı arazi zemini + sancaklı birlikler + ışıltılı oklar."""
+    import harita_sinema
     veri = json.load(open(konu_yol if os.path.isabs(konu_yol) else os.path.join(REPO, konu_yol)))
     veri = veri.get("harita", veri)
     ham = cikti + ".ham.mp4"
-    harita.render(veri, evreler if len(evreler) > 1 else evreler[0], hedef_sn, Path(ham), fps=FPS, boyut=(W, H),
-                  baslik=baslik, tema=os.environ.get("HARITA_TEMA", "parşömen"))
-    kos(["ffmpeg", "-v", "error", "-y", "-i", ham, "-vf", f"fps={FPS},scale={W}:{H},fade=t=in:d=0.4,format=yuv420p",
+    if not harita_sinema.render(veri, evreler, hedef_sn, ham, zemin_jpg=zemin, baslik=baslik):
+        raise RuntimeError("harita çizilemedi")
+    kos(["ffmpeg", "-v", "error", "-y", "-i", ham, "-vf", f"fps={FPS},scale={W}:{H},format=yuv420p",
          "-t", f"{hedef_sn:.3f}", "-an", "-c:v", "libx264", "-crf", "15", "-preset", "medium", cikti])
 
 
@@ -239,7 +238,8 @@ def main():
         elif b["tip"] == "kare":
             bolum_kare(kp_, hedef, p, b.get("hareket", "ic"))
         elif b["tip"] == "harita":
-            bolum_harita(b["konu"], b["evreler"], hedef, p, b.get("baslik"))
+            zh = os.path.join(klasor, b["zemin"]) if b.get("zemin") else None
+            bolum_harita(b["konu"], b["evreler"], hedef, p, b.get("baslik"), zh if zh and os.path.exists(zh) else None)
         else:
             z = b.get("zemin"); z = os.path.join(klasor, z) if z and not os.path.isabs(z) else z
             bolum_bilgi(b["spec"], z if z and os.path.exists(z) else None, hedef, p)

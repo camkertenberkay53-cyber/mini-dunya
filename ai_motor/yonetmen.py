@@ -160,6 +160,15 @@ def derle(K, konu, ad):
                 b["kahraman"] = False
 
     cekimler, bolumler, gorulen = [], [], set()
+    harita_zemin = None
+    if any(b["tip"] == "harita" for b in B):
+        # haritanın zemini: savaş alanının fotoğraf gerçekliğinde kuşbakışı görüntüsü (tek kare, tüm harita bölümlerinde)
+        ana_mekan = next(iter(kart_m.values()), "")
+        cekimler.append({"ad": "harita_zemin", "sadece_kare": True,
+                         "kare_istem": ("Straight top-down orthographic satellite-style aerial photograph of the battlefield terrain, "
+                                        f"{ana_mekan}, realistic relief with hills, valleys, a river, forests, dirt roads, small villages, "
+                                        "late summer colors, soft long shadows, no people, no armies, no text, no labels, ultra detailed")})
+        harita_zemin = f"{len(cekimler) - 1:02d}_kare.jpg"
     for i, b in enumerate(B):
         anl = (b.get("anlatim") or "").strip()
         if b["tip"] == "bilgi":
@@ -168,7 +177,8 @@ def derle(K, konu, ad):
                              "zemin": "00_kare.jpg"})
             continue
         if b["tip"] == "harita":
-            bolumler.append({"tip": "harita", "konu": harita_yol, "evreler": b["evreler"], "sure": 8, "anlatim": anl})
+            bolumler.append({"tip": "harita", "konu": harita_yol, "evreler": b["evreler"], "sure": 8, "anlatim": anl,
+                             "zemin": harita_zemin})
             continue
         isim = f"s{i:03d}"
         kartlar = " ".join(f"{kart_k[c]['ad']}: {kart_k[c]['kart']}." for c in b.get("karakterler", []) if c in kart_k)
