@@ -50,7 +50,7 @@ def main():
         sys.exit(1)
     b = os.path.join(KOK, "_film_muzik.py"); open(b, "w").write(BETIK)
     hedef = os.path.abspath(CIKTI)
-    r = subprocess.run(["uv", "run", "python", b, KOK, hedef, str(min(max(SURE, 20), 600)), ISTEM], cwd=KOK)
+    r = subprocess.run(["uv", "run", "python", b, KOK, hedef, str(min(max(SURE, 20), 600)), ISTEM], cwd=KOK, env={**os.environ, "MPLBACKEND": "Agg"})
     sys.exit(0 if r.returncode == 0 and os.path.exists(hedef) else 1)
 
 

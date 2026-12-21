@@ -11,6 +11,8 @@ cd /content && rm -rf /content/md_film && git clone -q --depth 1 -b kaggle-gpu-t
 cd /content/md_film && git log --oneline -1
 if [ -n "$ISLER_KAYNAK" ]; then cp $ISLER_KAYNAK/is.json ai_motor/isler/$PLAN.json; mkdir -p ai_motor/isler/film; cp $ISLER_KAYNAK/film.json ai_motor/isler/film/$PLAN.json; cp $ISLER_KAYNAK/bilgi/*.json ai_motor/isler/bilgi/ 2>/dev/null; fi
 export PYTHONUNBUFFERED=1
+# Colab çekirdeğinden miras kalan inline matplotlib arka ucu ACE-Step venv'inde çöküyor
+export MPLBACKEND=Agg
 pip -q install spandrel edge-tts pycairo soundfile pyyaml google-genai 2>&1 | tail -1
 apt-get -qq install -y libcairo2-dev > /dev/null 2>&1
 python - <<'PY'
