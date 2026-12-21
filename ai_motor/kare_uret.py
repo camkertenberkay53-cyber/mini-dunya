@@ -1,4 +1,4 @@
-"""Başlangıç karesi üretici: videonun ilk karesini açık görsel modelle (FLUX.1-schnell, Apache-2.0, 4 adım) üretir.
+"""Başlangıç karesi üretici: videonun ilk karesini açık görsel modelle (Z-Image-Turbo; yedek FLUX.1-schnell) üretir.
 Wan/LTX görüntüden videoya çalıştığı için ilk karenin kalitesi videonun kalitesini belirler.
 Yeni diffusers ister → LTX ile aynı ayrı ortamda çalışır (LTX_PY). Kullanım:
 python kare_uret.py CIKTI_JPG "ISTEM" GENISLIK YUKSEKLIK [TOHUM]"""
@@ -12,7 +12,7 @@ TOHUM = int(sys.argv[5]) if len(sys.argv) > 5 else 7
 USLUP = (" Shot on ARRI Alexa 65 with anamorphic lens, cinematic historical epic film still, natural volumetric light, "
          "atmospheric haze, realistic period-accurate costumes and armor, practical effects, rich film color grading, "
          "fine film grain, highly detailed, photorealistic, no text, no logo, no modern objects.")
-MODEL = os.environ.get("KARE_MODEL", "black-forest-labs/FLUX.1-schnell")
+MODEL = os.environ.get("KARE_MODEL", "Tongyi-MAI/Z-Image-Turbo")   # FLUX.1-schnell HF girişi istiyor (kapılı); Z-Image-Turbo açık, 6B, foto-gerçekçi
 t = time.time()
 from diffusers import DiffusionPipeline
 pipe = DiffusionPipeline.from_pretrained(MODEL, torch_dtype=torch.bfloat16)
@@ -21,9 +21,13 @@ try:
     pipe.vae.enable_tiling()
 except Exception:
     pass
-schnell = "schnell" in MODEL.lower()
 kw = dict(prompt=ISTEM + USLUP, width=W, height=H, generator=torch.Generator("cpu").manual_seed(TOHUM))
-kw.update(num_inference_steps=4, guidance_scale=0.0, max_sequence_length=256) if schnell else kw.update(num_inference_steps=30)
+if "schnell" in MODEL.lower():
+    kw.update(num_inference_steps=4, guidance_scale=0.0, max_sequence_length=256)
+elif "turbo" in MODEL.lower():
+    kw.update(num_inference_steps=9, guidance_scale=0.0)          # Z-Image-Turbo: 8 NFE, CFG yok
+else:
+    kw.update(num_inference_steps=30)
 img = pipe(**kw).images[0]
 os.makedirs(os.path.dirname(os.path.abspath(CIKTI)), exist_ok=True)
 img.convert("RGB").save(CIKTI, quality=95)
