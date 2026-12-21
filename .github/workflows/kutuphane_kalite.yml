@@ -14,7 +14,7 @@ jobs:
         with: { fetch-depth: 0 }
       - uses: actions/setup-python@v5
         with: { python-version: "3.11" }
-      - run: pip install -q torch --index-url https://download.pytorch.org/whl/cpu && pip install -q open_clip_torch pillow
+      - run: pip install -q torch torchvision --index-url https://download.pytorch.org/whl/cpu && pip install -q open_clip_torch pillow
       - name: Puanla
         run: |
           git fetch -q origin kutuphane-katalog && git show FETCH_HEAD:katalog/TUM.json > /tmp/TUM.json
