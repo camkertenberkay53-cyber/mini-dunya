@@ -5,7 +5,9 @@
 # KONU boşsa konu havuzundan seçilir. COZUNURLUK=832*480 → hızlı üretim + Real-ESRGAN ile 1080p.
 K=/content/drive/MyDrive/ai_video_motoru
 exec >> $K/cikti/otonom.log 2>&1
-echo "OTONOM_BASLA $(date) konu=${KONU:-otomatik}"
+# Kalite önceliği (kullanıcı kararı 21 Ara): 480p istenmişse bile tam 720p üret; hızlı mod yalnız HIZLI=1 ile.
+[ "${HIZLI:-0}" != "1" ] && export COZUNURLUK="1280*704"
+echo "OTONOM_BASLA $(date) konu=${KONU:-otomatik} cozunurluk=$COZUNURLUK"
 cd /content && rm -rf /content/md && git clone -q --depth 1 -b kaggle-gpu-test https://github.com/camkertenberkay53-cyber/mini-dunya /content/md
 cd /content/md && git log --oneline -1
 pip -q install pyyaml google-genai 2>&1 | tail -1
