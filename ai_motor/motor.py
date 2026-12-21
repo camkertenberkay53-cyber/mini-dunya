@@ -62,10 +62,18 @@ def model_sec(c):
     return km, f"plan türü: {plan}"
 onceki = None
 for i, c in enumerate(j["cekimler"]):
+    _hazir = os.path.join(CIKTI, f"{i:02d}_{c['ad']}.mp4")
+    if os.path.exists(_hazir) and os.path.getsize(_hazir) > 10000 and not os.environ.get("YENIDEN"):   # devam: biten çekimi atla
+        print(f"[{i + 1}/{len(j['cekimler'])}] {c['ad']}: zaten var, atlandı", flush=True)
+        rapor["cekimler"].append({"ad": c["ad"], "dosya": _hazir, "atlandi": True}); onceki = _hazir
+        continue
     girdi = c.get("girdi", "")
     if c.get("kare_istem") and girdi != "ONCEKI_SON_KARE":   # başlangıç karesini açık görsel modelle üret (FLUX.1-schnell)
         en, boy = [int(x) for x in j.get("cozunurluk", "1280*704").split("*")]
         kare = os.path.join(CIKTI, f"{i:02d}_kare.jpg")
+    if c.get("kare_istem") and girdi != "ONCEKI_SON_KARE" and os.path.exists(kare) and not os.environ.get("YENIDEN"):
+        print(f"   başlangıç karesi hazır: {kare}", flush=True); girdi = kare
+    elif c.get("kare_istem") and girdi != "ONCEKI_SON_KARE":
         kp = os.environ.get("LTX_PY", sys.executable)
         rk = subprocess.run(f"{kp} {shlex.quote(os.path.join(DEPO, 'ai_motor', 'kare_uret.py'))} {shlex.quote(kare)} "
                             f"{shlex.quote(c['kare_istem'])} {en} {boy} {c.get('tohum', 7)}", shell=True, capture_output=True, text=True)
