@@ -19,7 +19,8 @@ fi
 python ai_motor/wan14_kur.py /content 2>&1 | tail -20
 export LTX_PY=/content/ltx_env/bin/python WAN14_PY=/content/lx_env/bin/python TUM_MODEL=wan
 echo "URETIM_BASLA $(date)"
-python ai_motor/motor.py ai_motor/isler/$IS.json /content/Wan2.2 /content/Wan2.2-TI2V-5B $C 2>&1 | grep --line-buffered -vE "Warning|warn|INFO"
+MOTOR_ENV=""; [ -n "$FILM" ] && MOTOR_ENV="IYILESTIR=0 HD=0"   # film kurgusu netleştirmeyi zaten yapar: motor tekrar yapmasın
+env $MOTOR_ENV python ai_motor/motor.py ai_motor/isler/$IS.json /content/Wan2.2 /content/Wan2.2-TI2V-5B $C 2>&1 | grep --line-buffered -vE "Warning|warn|INFO"
 echo "BITTI $(date)"; ls -la $C
 # FILM=plan_adı verilirse klipler bitince sesli film kurgusu otomatik başlar
 if [ -n "$FILM" ]; then IS=$IS PLAN=$FILM ISLER_KAYNAK=$ISLER_KAYNAK bash /content/md/colab/film_gece.sh; fi
