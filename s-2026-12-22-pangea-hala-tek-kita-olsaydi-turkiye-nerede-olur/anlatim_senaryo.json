@@ -1,0 +1,247 @@
+{
+ "baslik": "Pangea Bölünmeseydi Türkiye Nerede Olurdu? 🌍🇹🇷",
+ "aciklama": "Pangea süperkıtası hiç parçalanmasaydı Türkiye diye bir kara parçası var olabilir miydi? Tetis Okyanusu'nun derinliklerinden bugünkü dağlarımıza uzanan jeolojik serüven Bilgi Topu TV'de!",
+ "sahneler": [
+  {
+   "tur": "dunya",
+   "etiket": "PANGEA | BAŞLANGIÇ",
+   "baslik": "PANGEA HİÇ BÖLÜNMESEYDİ?",
+   "kamera": {
+    "merkez": [
+     35,
+     39
+    ],
+    "genislik_km": 7000
+   },
+   "kamera_son": {
+    "merkez": [
+     35,
+     39
+    ],
+    "genislik_km": 2800
+   },
+   "ulkeler": [
+    {
+     "iso": "TR"
+    }
+   ],
+   "toplar": [
+    {
+     "iso": "TR",
+     "konum": [
+      35,
+      39
+     ],
+     "ifade": "saskin",
+     "sapka": "yok"
+    }
+   ],
+   "anlatim": [
+    {
+     "metin": "Pangea hiç parçalanmasaydı bugün Türkiye tam olarak nerede olurdu dersin?",
+     "anlam": "tanim"
+    },
+    {
+     "metin": "Haritada yerim neresi?",
+     "konusan": "TR",
+     "anlam": "olay"
+    }
+   ]
+  },
+  {
+   "tur": "dunya",
+   "etiket": "ZAMAN | DEV KITA",
+   "gorunum": "eski",
+   "yil": "200 MYÖ",
+   "kamera": {
+    "merkez": [
+     20,
+     10
+    ],
+    "genislik_km": 11000
+   },
+   "ulkeler": [
+    {
+     "iso": "TR",
+     "renk": "#e74c3c"
+    }
+   ],
+   "takvim": {
+    "bas": 335,
+    "son": 200,
+    "etiket": "MİLYON YIL ÖNCE"
+   },
+   "toplar": [
+    {
+     "iso": "TR",
+     "konum": [
+      20,
+      10
+     ],
+     "ifade": "dusunceli",
+     "sapka": "yok"
+    }
+   ],
+   "anlatim": [
+    {
+     "metin": "335 ila 200 milyon yıl önce Dünya'da sadece tek bir süperkıta vardı.",
+     "kartlar": [
+      "C26"
+     ],
+     "anlam": "sure"
+    }
+   ]
+  },
+  {
+   "tur": "harita",
+   "harita_turu": "buyume",
+   "yil": 1965,
+   "kamera": {
+    "merkez": [
+     35,
+     30
+    ],
+    "genislik_km": 5000
+   },
+   "devletler": [
+    {
+     "ad": "Avrasya",
+     "rakip": false,
+     "yayilma_merkezi": "İstanbul"
+    },
+    {
+     "ad": "Gondvana",
+     "rakip": true,
+     "yayilma_merkezi": "Kahire"
+    }
+   ],
+   "buyume": {
+    "devlet": "Avrasya",
+    "yillar": [
+     1940,
+     1950,
+     1965
+    ]
+   },
+   "anlatim": [
+    {
+     "metin": "1. Trias devrinde Pangea yarılarak kuzey ve güney kıtalarına bölündü.",
+     "kartlar": [
+      "C2"
+     ],
+     "anlam": "degisim"
+    }
+   ]
+  },
+  {
+   "tur": "alternatif",
+   "model": "eksen_egikligi",
+   "baslik": "KITALARIN YER DEĞİŞTİRMESİ",
+   "degerler": [
+    0,
+    23.44,
+    45,
+    90
+   ],
+   "anlatim": [
+    {
+     "metin": "2. Kimmeria kara parçası 60 milyon yıl kuzeye sürüklenip okyanusu kapattı.",
+     "kartlar": [
+      "C4"
+     ],
+     "anlam": "hareket"
+    }
+   ]
+  },
+  {
+   "tur": "harita",
+   "harita_turu": "karsilastirma",
+   "yil": 1965,
+   "kamera": {
+    "merkez": [
+     42,
+     35
+    ],
+    "genislik_km": 2200
+   },
+   "devletler": [
+    {
+     "ad": "Türkiye",
+     "rakip": false,
+     "yayilma_merkezi": "Ankara"
+    },
+    {
+     "ad": "İran",
+     "rakip": true,
+     "yayilma_merkezi": "Tahran"
+    }
+   ],
+   "isaretler": [
+    {
+     "ikon": "kale",
+     "yer": "Hakkari",
+     "etiket": "Loftusia Fosilleri"
+    }
+   ],
+   "anlatim": [
+    {
+     "metin": "Eskiden deniz tabanıymışım!",
+     "konusan": "TR",
+     "anlam": "olay"
+    }
+   ]
+  },
+  {
+   "tur": "dunya",
+   "etiket": "SONUÇ | TETİS",
+   "kamera": {
+    "merkez": [
+     35,
+     39
+    ],
+    "genislik_km": 5500
+   },
+   "kamera_son": {
+    "merkez": [
+     35,
+     39
+    ],
+    "genislik_km": 2000
+   },
+   "ulkeler": [
+    {
+     "iso": "TR"
+    }
+   ],
+   "damga": {
+    "yazi": "DENİZ TABANI",
+    "cumle": 0
+   },
+   "toplar": [
+    {
+     "iso": "TR",
+     "konum": [
+      35,
+      39
+     ],
+     "ifade": "dusunceli",
+     "sapka": "yok"
+    }
+   ],
+   "anlatim": [
+    {
+     "metin": "Pangea hiç parçalanmasaydı Türkiye diye bir kara olmayacak, derin bir okyanusta kalacaktık.",
+     "kartlar": [
+      "C26"
+     ],
+     "anlam": "tanim"
+    },
+    {
+     "metin": "Sence Türkiye'nin oluşumundaki en büyük etken levha çarpışması mıydı yoksa okyanusun kapanması mı?",
+     "anlam": "neden"
+    }
+   ]
+  }
+ ],
+ "_dikey": true
+}
