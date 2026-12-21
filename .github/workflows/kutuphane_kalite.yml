@@ -1,0 +1,28 @@
+name: Kütüphane kalite
+on:
+  push:
+    branches: [kaggle-gpu-test]
+    paths: ["kutuphane/KALITE"]
+permissions:
+  contents: write
+jobs:
+  kalite:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 0 }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.11" }
+      - run: pip install -q torch --index-url https://download.pytorch.org/whl/cpu && pip install -q open_clip_torch pillow
+      - name: Puanla
+        run: |
+          git fetch -q origin kutuphane-katalog && git show FETCH_HEAD:katalog/TUM.json > /tmp/TUM.json
+          python kutuphane/kalite.py /tmp/TUM.json /tmp/kalite
+      - name: Sonucu katalog dalına yaz
+        run: |
+          git config user.name "kutuphane-bot"; git config user.email "bot@users.noreply.github.com"
+          git checkout -q kutuphane-katalog
+          rm -rf katalog/onizleme; mkdir -p katalog
+          cp -r /tmp/kalite/onizleme katalog/onizleme; cp /tmp/kalite/kalite.json katalog/kalite.json
+          git add katalog && git commit -qm "kalite puanları $(date -u +%F_%H%M)" && git push -q origin kutuphane-katalog
