@@ -1,0 +1,306 @@
+{
+ "baslik": "Tüm İnsanlar Tek Bir Şehirde Yaşasaydı? 🏙️ (1. Bölüm)",
+ "aciklama": "Dünyadaki 8.3 milyar insanın tamamı tek bir günde tek bir şehre yerleşseydi ne olurdu? İnsanlığın tarihindeki en büyük yoğunlaşma deneyinin ilk adımları ve inanılmaz rakamlar bu videoda. 2. bölüm yarın!",
+ "sahneler": [
+  {
+   "tur": "dunya",
+   "etiket": "NÜFUS | DÜNYA",
+   "baslik": "TEK BİR GÜNDE HERKES AYNI ŞEHRE TOPLANSAYDI?",
+   "kamera": {
+    "merkez": [
+     35.0,
+     39.0
+    ],
+    "genislik_km": 9000
+   },
+   "ulkeler": [
+    {
+     "iso": "TR",
+     "renk": "#e74c3c"
+    }
+   ],
+   "toplar": [
+    {
+     "iso": "TR",
+     "konum": [
+      35.0,
+      39.0
+     ],
+     "ifade": "saskin",
+     "sapka": "yok"
+    }
+   ],
+   "anlatim": [
+    {
+     "metin": "Tarihin akışı, milyarlarca insanın tek bir günde tek bir şehre toplanmasıyla tamamen değişebilirdi.",
+     "anlam": "olay"
+    },
+    {
+     "metin": "Bugün dünya nüfusu tam 8.3 milyara dayandı!",
+     "kartlar": [
+      "C8"
+     ],
+     "anlam": "buyukluk"
+    }
+   ]
+  },
+  {
+   "tur": "harita",
+   "harita_turu": "karsilastirma",
+   "yil": 350,
+   "kamera": {
+    "merkez": [
+     15.0,
+     42.0
+    ],
+    "genislik_km": 3500
+   },
+   "devletler": [
+    {
+     "ad": "Roma",
+     "rakip": false,
+     "yayilma_merkezi": "Roma"
+    }
+   ],
+   "alan_goster": true,
+   "sehirler": [
+    {
+     "ad": "Roma",
+     "vurgu": true,
+     "konum": [
+      12.5,
+      41.9
+     ]
+    }
+   ],
+   "isaretler": [
+    {
+     "ikon": "tac",
+     "yer": "Roma",
+     "etiket": "Roma MS 4. yy"
+    }
+   ],
+   "sayac": {
+    "deger": "60 Milyon",
+    "etiket": "Roma Nüfusu",
+    "ikon": "altin"
+   },
+   "anlatim": [
+    {
+     "metin": "Oysa MS 4. yüzyılda doğu ve batı Roma İmparatorluğu'nda toplamda yalnızca 50 ila 60 milyon insan yaşıyordu.",
+     "kartlar": [
+      "C7"
+     ],
+     "anlam": "karsilastirma"
+    }
+   ]
+  },
+  {
+   "tur": "harita",
+   "harita_turu": "buyume",
+   "yil": 1900,
+   "kamera": {
+    "merkez": [
+     20.0,
+     48.0
+    ],
+    "genislik_km": 4000
+   },
+   "devletler": [
+    {
+     "ad": "Osmanlı",
+     "rakip": false,
+     "yayilma_merkezi": "İstanbul"
+    }
+   ],
+   "buyume": {
+    "devlet": "Osmanlı",
+    "yillar": [
+     1800,
+     1900
+    ]
+   },
+   "sehirler": [
+    {
+     "ad": "İstanbul",
+     "vurgu": true,
+     "konum": [
+      28.97,
+      41.0
+     ]
+    }
+   ],
+   "rotalar": [
+    {
+     "yol": [
+      "İstanbul",
+      "Kahire"
+     ],
+     "ikon": "kervan",
+     "etiket": "Şehirleşme Ağı",
+     "tur": "rota"
+    }
+   ],
+   "anlatim": [
+    {
+     "metin": "1800'de insanların sadece yüzde 3'ü şehirdeyken, 20. yüzyıl sonunda bu oran yüzde 47'ye fırladı.",
+     "kartlar": [
+      "C21"
+     ],
+     "anlam": "degisim"
+    }
+   ]
+  },
+  {
+   "tur": "akis",
+   "baslik": "KENTLERE BÜYÜK AKIN",
+   "model": "nufus",
+   "odak": "IST",
+   "anlatim": [
+    {
+     "metin": "20. yüzyılın son 70 yılı, tarihteki en hızlı küresel nüfus artışına sahne oldu.",
+     "kartlar": [
+      "C4"
+     ],
+     "anlam": "sure"
+    }
+   ]
+  },
+  {
+   "tur": "olcek",
+   "baslik": "YOĞUNLUK VE ŞEHİR EŞİĞİ",
+   "birim": "kişi/km²",
+   "ogeler": [
+    {
+     "etiket": "Ortalama Yoğunluk",
+     "deger": 900
+    },
+    {
+     "etiket": "Megakent Eşiği",
+     "deger": 2000
+    }
+   ],
+   "anlatim": [
+    {
+     "metin": "Bazı bölgelerde yoğunluk 900 kişi iken, megakent eşiğinde bu sayı 2.000'e ulaşıyor.",
+     "kartlar": [
+      "C2",
+      "C20"
+     ],
+     "anlam": "karsilastirma"
+    }
+   ]
+  },
+  {
+   "tur": "dunya",
+   "etiket": "TÜRKİYE | İSTANBUL KIYASI",
+   "kamera": {
+    "merkez": [
+     28.97,
+     41.0
+    ],
+    "genislik_km": 1500
+   },
+   "ulkeler": [
+    {
+     "iso": "TR"
+    }
+   ],
+   "toplar": [
+    {
+     "iso": "TR",
+     "konum": [
+      34.0,
+      39.0
+     ],
+     "ifade": "kararli",
+     "sapka": "yok"
+    }
+   ],
+   "noktalar": [
+    {
+     "konum": [
+      28.97,
+      41.0
+     ],
+     "etiket": "İstanbul",
+     "deger": "Megakent",
+     "ikon": "sehir",
+     "renk": "#f39c12"
+    }
+   ],
+   "rozetler": [
+    {
+     "ikon": "insan",
+     "deger": "36 Megakent",
+     "konum": [
+      30.0,
+      37.0
+     ],
+     "renk": "#27ae60"
+    }
+   ],
+   "anlatim": [
+    {
+     "metin": "Bize bu kadarı bile dar geliyor!",
+     "konusan": "TR",
+     "anlam": "tanim"
+    }
+   ]
+  },
+  {
+   "tur": "panel",
+   "baslik": "KENTLEŞME VE ALTYAPI BASKISI",
+   "paneller": [
+    {
+     "etiket": "Gecekondu Nüfusu",
+     "tur": "olcek",
+     "birim": "Milyar Kişi",
+     "ogeler": [
+      {
+       "etiket": "2018 Nüfusu",
+       "deger": 1
+      },
+      {
+       "etiket": "2030 Tahmini",
+       "deger": 2
+      }
+     ]
+    },
+    {
+     "etiket": "Hava Trafiği",
+     "tur": "akis",
+     "model": "ucus",
+     "odak": "IST"
+    }
+   ],
+   "anlatim": [
+    {
+     "metin": "Plansız kentleşmeyle gecekondularda yaşayan insan sayısı 2018'de 1 milyarı aştı.",
+     "kartlar": [
+      "C26"
+     ],
+     "anlam": "neden"
+    }
+   ]
+  },
+  {
+   "tur": "alternatif",
+   "baslik": "TÜM DÜNYA TEK ŞEHİR OLSAYDI?",
+   "model": "eksen_egikligi",
+   "degerler": [
+    0,
+    23.44,
+    45,
+    90
+   ],
+   "anlatim": [
+    {
+     "metin": "Peki tüm insanlık tek bir devasa şehre toplansaydı o şehir ne kadar yer kaplardı?",
+     "anlam": "olay"
+    }
+   ]
+  }
+ ],
+ "_dikey": true
+}

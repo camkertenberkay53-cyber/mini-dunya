@@ -1,0 +1,309 @@
+{
+ "konu": "Bütün insanlar tek bir şehirde yaşasaydı şehir ne kadar büyük olurdu",
+ "format": "shorts",
+ "kimlik": "s-2026-12-22-p1-butun-insanlar-tek-bir-sehirde-yasasaydi-sehir-n",
+ "motor": "anlatim",
+ "notlar": [
+  "haritalar: ['karsilastirma', 'buyume']",
+  "anlamsal kamera: 2 sahneye anlama göre kamera hareketi verildi",
+  "anlatım temposu 12.2 → 13.2 kr/sn (%8 hızlandırıldı)"
+ ],
+ "tarz": "dunya",
+ "parca": 1,
+ "cesitlilik": {
+  "kanca": "gun",
+  "aci": "hata",
+  "kapanis": "en"
+ },
+ "dil": "tr",
+ "arama": [
+  "Nüfus yoğunluğu",
+  "Dünya nüfusu",
+  "Megakent"
+ ],
+ "kanca_benzerligi": {
+  "oran": 0.53,
+  "en_benzer": "Tarihin akışı, tek bir liderin nükleer silah teknolojisiyle Ay'ı vurma kararıyla baştan yazılabilirdi."
+ },
+ "dogrulama": [
+  "düzeltildi: 'Oysa Roma İmparatorluğu'nun zirvesinde bile toplam' → 'Oysa MS 4. yüzyılda doğu ve batı Roma İmparatorluğ' (Kart C7 'Roma İmparatorluğu'nun zirvesinde' değil, 'MS 4. yü)",
+  "çıkarıldı: 'Dünyadaki sadece 36 megakentten biri olan İstanbul bile bu d' (Kart C19 2015 itibarıyla 36 megakent olduğunu belirtir ancak)"
+ ],
+ "tamamlanan_konumlar": 0,
+ "atilan_ogeler": [],
+ "kelime": 106,
+ "diyalog_cumle": 1,
+ "ses_modeli": "gemini-3.8-flash-tts",
+ "ses_motoru": [
+  "gemini"
+ ],
+ "anlamsal_plan": [
+  {
+   "sahne": 1,
+   "tur": "dunya",
+   "anlam": "olay",
+   "fiil_uyumu": null,
+   "kamera_niyeti": "yaklas",
+   "kamera": "yaklas"
+  },
+  {
+   "sahne": 2,
+   "tur": "harita",
+   "anlam": "karsilastirma",
+   "fiil_uyumu": true,
+   "kamera_niyeti": "kay",
+   "kamera": "sabit"
+  },
+  {
+   "sahne": 3,
+   "tur": "harita",
+   "anlam": "degisim",
+   "fiil_uyumu": true,
+   "kamera_niyeti": "sabit",
+   "kamera": "sabit"
+  },
+  {
+   "sahne": 4,
+   "tur": "akis",
+   "anlam": "sure",
+   "fiil_uyumu": false,
+   "kamera_niyeti": "sabit",
+   "kamera": "yok"
+  },
+  {
+   "sahne": 5,
+   "tur": "olcek",
+   "anlam": "karsilastirma",
+   "fiil_uyumu": true,
+   "kamera_niyeti": "kay",
+   "kamera": "yok"
+  },
+  {
+   "sahne": 6,
+   "tur": "dunya",
+   "anlam": "tanim",
+   "fiil_uyumu": null,
+   "kamera_niyeti": "serbest",
+   "kamera": "sabit"
+  },
+  {
+   "sahne": 7,
+   "tur": "panel",
+   "anlam": "neden",
+   "fiil_uyumu": null,
+   "kamera_niyeti": "kay",
+   "kamera": "yok"
+  },
+  {
+   "sahne": 8,
+   "tur": "alternatif",
+   "anlam": "olay",
+   "fiil_uyumu": null,
+   "kamera_niyeti": "yaklas",
+   "kamera": "yok"
+  }
+ ],
+ "gorsel_birlesim": {
+  "palet": "buz",
+  "yazi": "manset",
+  "gecis": "kayma",
+  "kamera": "nefes",
+  "doku": "gren",
+  "yon": 2,
+  "cerceve": "tam",
+  "dekor_tohum": 707928,
+  "gecis_sn": 0.48
+ },
+ "gorunum": "buz",
+ "resim": {
+  "planli": 0,
+  "uretilen": 0
+ },
+ "duzen": {
+  "gorsel": 0.0,
+  "harita": 0.29,
+  "infografik": 0.71
+ },
+ "ses_temposu": {
+  "once": 12.25,
+  "sonra": 13.21,
+  "hedef": 15.0
+ },
+ "_tempo_orani": 1.08,
+ "sure_sn": 55.21,
+ "klip": {
+  "adet": 0,
+  "ekran_sn": 0,
+  "oran": 0.0
+ },
+ "gorsel_atif": [],
+ "foto_sayisi": 0,
+ "yakin_sayisi": 0,
+ "olcek_hesap": [],
+ "fizik_model": [],
+ "arsiv_sayisi": 0,
+ "yazi_cakismasi": 0,
+ "uydu_doku": {
+  "ad": "nasa_21600",
+  "genislik": 16384
+ },
+ "gorsel_tekrar": {
+  "kare": 37,
+  "tekrar_orani": 0.0
+ },
+ "sinir_kaynaklari": [
+  {
+   "devlet": "Roma",
+   "kaynak": "Western Roman Empire",
+   "sinir_yili": 400
+  },
+  {
+   "devlet": "Osmanlı",
+   "kaynak": "Ottoman Empire",
+   "sinir_yili": 1900
+  },
+  {
+   "buyume": "Osmanlı",
+   "sinir_yillari": [
+    1800,
+    1900
+   ]
+  }
+ ],
+ "gorsel_imza": [
+  "dunya:toplar",
+  "harita:alan_goster",
+  "harita:buyume",
+  "akis",
+  "olcek",
+  "dunya:toplar",
+  "panel",
+  "alternatif"
+ ],
+ "gorsel_kimlik": {
+  "sahne": [
+   "dunya:toplar",
+   "harita:alan_goster",
+   "harita:buyume",
+   "akis",
+   "olcek",
+   "dunya:toplar",
+   "panel",
+   "alternatif"
+  ],
+  "animasyon": [
+   "akis",
+   "alan_goster",
+   "alternatif",
+   "buyume",
+   "dunya",
+   "harita",
+   "isaretler",
+   "olcek",
+   "panel",
+   "rotalar",
+   "sayac",
+   "toplar",
+   "ulkeler"
+  ],
+  "kamera": [
+   "yaklas",
+   "sabit",
+   "sabit",
+   "yok",
+   "yok",
+   "sabit",
+   "yok",
+   "yok"
+  ],
+  "varlik": [
+   "ikon:altin",
+   "ikon:insan",
+   "ikon:kervan",
+   "ikon:sehir",
+   "ikon:tac"
+  ],
+  "zemin": [
+   "gorunum:buz",
+   "aile:akis",
+   "aile:alternatif",
+   "aile:dunya",
+   "aile:harita",
+   "aile:olcek",
+   "aile:panel",
+   "palet:buz",
+   "yazi:manset",
+   "gecis:kayma",
+   "kameradili:nefes",
+   "doku:gren",
+   "cerceve:tam"
+  ]
+ },
+ "kare_izi": [
+  "f3c846ecf4d6fc30|42253c4766a2ae5750433737|478868411c262f363c4859472b324113",
+  "b2c8edd454b65c3c|412e343f5da9bb554c46313b|47857245212f30323d454f3f282b421b",
+  "b3c82eec54b65c30|403436425da7b1534b4b3734|43806b431b272d39414657492b2e4417",
+  "b3c8cfec54d25831|352735485ab2c05e4c3d3634|4c987b3f1d292c36393f4f4328293e15",
+  "f323cff454b65c31|45373653538f825e5b4d5136|23473b3121363f454d5c69573538531a",
+  "f2035dec54b65c38|483e37585478a35653533d39|274c3f3226333c444c56685635395219",
+  "f32faff474b6183c|49353d5d5473975f52424b43|21423f3524343e464e5a605236345329",
+  "f307a5f674b6183c|3733435757779e5c5248494a|2448443529363b4548505c5835335229",
+  "3aa8a1bbcc3d4f7f|703f554d5457b0475044323c|5551a74a47525a4137405e4a01010207",
+  "f46c29fbd528eba9|4f314a6f518681474d4c493c|345c6e45425858383a576c280e15142e",
+  "6c6860f5846ccf6d|582e3c6a507e9a44425a3e44|356b7353355543324b65552a0c12162a",
+  "6c6060f58464ed6c|49303c674e859f4a48583945|376f6d502b554c3248624e310c132128",
+  "4e6860f58464edec|47333c4b697ca04d50523f43|3b7263492c4d4a354a5d50380d142b27",
+  "460735b296b4a39d|6347456a435f6a3b515c3871|5844054339465f664d3b62672b230d20",
+  "f8f2e00a4647daee|5e4e3f4e50617142466a5159|1847453a524e3515656b375413353554",
+  "78f2e0066c53dce6|5139545d38746d4241615b64|12383f385d4f2e155f7159560e2f3256",
+  "38f660066c5bdee6|68384e4f416f793243754c5b|10323d37604f2f155a705d590d392d58",
+  "78f670066c5bd4e6|65394a523f6778363d6f516c|0e3c4235624e2c14556b5b5f0c382a5b",
+  "2fa729a623e8a3a2|eb30221e205870322f4b6a9e|553c165b2f6e1311938b0e0f74760a02",
+  "687388d159d80000|502420245d7aff672d2b2c28|01ddea0b4b615c3833343f3601010101",
+  "6873c8d159d80000|4923212c5284ff72292a312b|01d7e30b4d665b3939353f3601010101",
+  "687188d15bc80000|4c1825323b95ff663e23212d|01d9e80a496157473630393f01010101",
+  "2a2d2f6968292a2b|9f283f4f4162f72f192c3c56|ac3f4656687122274c6b2618021f280e",
+  "cac82349c9c30a42|7c1e0c2634c6ff42220e176a|55ab9d5d07070707befc090905050505",
+  "cac8cbccaccc0958|bf1f16103394ff2d240d2485|3e7e73452f4505058ca5784c03030303",
+  "cacc4acaaacc0a29|ff0e0e0f1e74da1f160e0cd5|2d5c7341202f7d755d6f574b02020202",
+  "c8cc2acaaacc0165|ff170c14185dee201a0e12c8|2d5e713b20307f765d71594b02020202",
+  "798b203875581a6c|4740465c4c79b94f494d3833|1e5f612b37494e2324568866201e2a2b",
+  "cc09411395c9a898|7618294e42d0ff431f211634|cf969d428f281c28212022241e070703",
+  "cc938d11b5c98824|a51d2a23476aff44231f2a32|9e6d7029ff2e3d1d2e1f262e02020202",
+  "cc8d961299d90000|c22d281f266bff3c261c255c|815a5d25f6273daa251a252a01010101",
+  "cc868e92b9c90000|ea2122192683ef3622192482|6b4e5974de2841942419282701010101",
+  "c871909eabcca898|331a1b2e3cf0ff411e2e111d|6dffff351815150c131e1e1321080a04",
+  "d868b0cc00fc0000|440b16165071ff5a19211721|50f7f2313a5d3308082e512403030303",
+  "d868b8ccbaf20000|5e30372f485cff5432393636|2b87861b284d67483753797601010101",
+  "d07898ccbad60000|542e3e34317aff46303c3b36|2b95911a274d6644374f727001010101",
+  "d0689accbaf60000|53333c2e3680ff442c3c3e3b|288f8a19275069433853756f01010101"
+ ],
+ "ozgunluk": {
+  "puan": 75,
+  "karsilastirilan": 10,
+  "en_benzer": [
+   {
+    "video": "s-2026-12-22-pangea-hala-tek-kita-olsaydi-turkiye-nerede-olur",
+    "sahne": 0.091,
+    "animasyon": 0.429,
+    "kamera": 0.6,
+    "varlik": 0.0,
+    "zemin": 0.211,
+    "kare": 0.243,
+    "toplam": 0.249
+   }
+  ]
+ },
+ "kalite_hatalari": [],
+ "gecti": true,
+ "mp4": {
+  "yol": "/tmp/otonom_cikti/video/s-2026-12-22-p1-butun-insanlar-tek-bir-sehirde-yasasaydi-sehir-n.mp4",
+  "boyut": 65979343
+ },
+ "bolumler": null,
+ "sure_toplam_sn": 552.5,
+ "maliyet": {
+  "usd": 0.1002,
+  "tl": 5.01
+ }
+}
