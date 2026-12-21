@@ -21,3 +21,6 @@ jobs:
           kod2=$(curl -s -o ara.json -w '%{http_code}' -H "Authorization: Token $T" "https://api.sketchfab.com/v3/search?type=models&q=t-34%20tank&downloadable=true&license=by&count=3")
           echo "arama HTTP: $kod2"
           python3 -c "import json;d=json.load(open('ara.json'));[print(' -',m['name'],'|',m['license']['label'] if m.get('license') else '') for m in d.get('results',[])]"
+          echo "--- arama başlıkları"; curl -s -D - -o /dev/null -H "Authorization: Token $T" "https://api.sketchfab.com/v3/search?type=models&q=galleon&downloadable=true&count=1" | grep -iE "^HTTP|rate|retry|limit"
+          uid=$(python3 -c "import json;r=json.load(open('ara.json')).get('results',[]);print(r[0]['uid'] if r else '')")
+          echo "--- indirme başlıkları ($uid)"; curl -s -D - -o ind.json -H "Authorization: Token $T" "https://api.sketchfab.com/v3/models/$uid/download" | grep -iE "^HTTP|rate|retry|limit"; head -c 300 ind.json | sed 's/https:[^"]*/URL/g'; echo
