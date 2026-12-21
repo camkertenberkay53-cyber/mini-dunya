@@ -43,7 +43,7 @@ kos(f"{ENV}/bin/python -c 'import lightx2v; from lightx2v import LightX2VPipelin
 from huggingface_hub import list_repo_files, snapshot_download, hf_hub_download
 # Taban: DiT ağırlıkları (high/low_noise_model, ~114 GB) İNMEZ; yalnız metin kodlayıcı, VAE, tokenizer, ayarlar
 snapshot_download("Wan-AI/Wan2.2-I2V-A14B", local_dir=TABAN,
-                  ignore_patterns=["high_noise_model/*", "low_noise_model/*", "assets/*", "examples/*"])
+                  ignore_patterns=["high_noise_model/*.safetensors", "low_noise_model/*.safetensors", "assets/*", "examples/*"])   # config.json'lar iner (LightX2V dim/num_heads okur)
 dosyalar = list_repo_files("lightx2v/Wan2.2-Distill-Models")
 aday = [f for f in dosyalar if "i2v_A14b" in f and "scaled_fp8_e4m3" in f and "4step" in f and "comfyui" not in f
         and "split" not in f and f.endswith(".safetensors") and "/" not in f]
