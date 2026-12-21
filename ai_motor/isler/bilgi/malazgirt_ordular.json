@@ -1,0 +1,8 @@
+{"sablon": "ordu", "sure": 9, "zemin": "colab/wan_girdi/malazgirt_genis.jpg", "baslik": "İki Ordu",
+ "taraflar": [
+  {"ad": "Büyük Selçuklu", "komutan": "Sultan Alparslan", "asker": [20000, 30000], "renk": [0.42, 0.66, 0.52],
+   "notlar": ["Hafif atlı okçular", "Hızlı manevra, sahte geri çekilme", "Tek komuta altında"]},
+  {"ad": "Bizans", "komutan": "İmparator IV. Romen Diyojen", "asker": [40000, 70000], "renk": [0.78, 0.3, 0.3],
+   "notlar": ["Ağır piyade ve katafrakt", "Paralı askerler (Peçenek, Uz, Frank)", "Bölünmüş komuta"]}
+ ],
+ "kaynak": "Asker sayıları tarihçilerin tahmin aralıklarıdır; kaynaklarda farklı rakamlar geçer."}
