@@ -89,7 +89,7 @@
    "mod": "shorts",
    "tema": "harita_tarihi",
    "kanca": "Fransa güçlü bir mandayken İskenderun Sancağı'nı neden Türkiye'ye bırakmak zorunda kaldı?",
-   "izlenme": 1131,
+   "izlenme": 1137,
    "begeni": 7,
    "ort_izlenme_yuzde": 63.96999999999999
   },
@@ -109,7 +109,7 @@
    "mod": "shorts",
    "tema": null,
    "kanca": "1683'te Osmanlı ordusu Viyana'yı alsaydı Avrupa'nın kaderi nasıl değişirdi?",
-   "izlenme": 1135,
+   "izlenme": 1136,
    "begeni": 7,
    "ort_izlenme_yuzde": 55.54
   },
@@ -179,7 +179,7 @@
    "mod": "shorts",
    "tema": "turkiye_merak",
    "kanca": "Türk sandığın kaç dev marka aslında yabancı sermayenin elinde, hiç düşündün mü?",
-   "izlenme": 1078,
+   "izlenme": 1079,
    "begeni": 6,
    "ort_izlenme_yuzde": 49.84
   },
@@ -309,7 +309,7 @@
    "mod": "shorts",
    "tema": "harita_tarihi",
    "kanca": "Akdeniz'in ortasındaki bu adanın başkentini tam ortadan ikiye bölen çizgi nereden çıktı?",
-   "izlenme": 1394,
+   "izlenme": 1398,
    "begeni": 9,
    "ort_izlenme_yuzde": null
   },
@@ -319,7 +319,7 @@
    "mod": "shorts",
    "tema": "tuhaf_cografya",
    "kanca": "Dünyadaki kehribarın yaklaşık %90'ına sahip olan bu toprak parçası Rusya ana karasından tamamen ayrı!",
-   "izlenme": 1239,
+   "izlenme": 1269,
    "begeni": 8,
    "ort_izlenme_yuzde": null
   },
@@ -329,28 +329,8 @@
    "mod": "shorts",
    "tema": "tuhaf_cografya",
    "kanca": "Haritada adeta dev bir şerit gibi duruyorum!",
-   "izlenme": 1175,
+   "izlenme": 1258,
    "begeni": 16,
-   "ort_izlenme_yuzde": null
-  },
-  {
-   "video_id": "ytQx6pExBLQ",
-   "konu": "Dünyanın En Çok Petrol Rezervine Sahip 5 Ülkesi",
-   "mod": "shorts",
-   "tema": null,
-   "kanca": "Dünyada 2 trilyon varilden fazla petrol varken, sence bu zenginlik kime akıyor?",
-   "izlenme": 1098,
-   "begeni": 3,
-   "ort_izlenme_yuzde": null
-  },
-  {
-   "video_id": "oeUQbVxcnHU",
-   "konu": "Baarle kasabasında iki ülke iç içe",
-   "mod": "shorts",
-   "tema": null,
-   "kanca": "Bir odası Hollanda'da, diğer odası Belçika'da olan bir evde yaşamak nasıl olurdu?",
-   "izlenme": 1053,
-   "begeni": 9,
    "ort_izlenme_yuzde": null
   },
   {
@@ -359,8 +339,28 @@
    "mod": "shorts",
    "tema": "tuhaf_cografya",
    "kanca": "13 Ekim 1921 günü atılan tek bir imza, Kafkasya haritasını bir asır boyunca kilitledi.",
-   "izlenme": 1011,
-   "begeni": 7,
+   "izlenme": 1111,
+   "begeni": 10,
+   "ort_izlenme_yuzde": null
+  },
+  {
+   "video_id": "oeUQbVxcnHU",
+   "konu": "Baarle kasabasında iki ülke iç içe",
+   "mod": "shorts",
+   "tema": null,
+   "kanca": "Bir odası Hollanda'da, diğer odası Belçika'da olan bir evde yaşamak nasıl olurdu?",
+   "izlenme": 1104,
+   "begeni": 9,
+   "ort_izlenme_yuzde": null
+  },
+  {
+   "video_id": "ytQx6pExBLQ",
+   "konu": "Dünyanın En Çok Petrol Rezervine Sahip 5 Ülkesi",
+   "mod": "shorts",
+   "tema": null,
+   "kanca": "Dünyada 2 trilyon varilden fazla petrol varken, sence bu zenginlik kime akıyor?",
+   "izlenme": 1099,
+   "begeni": 3,
    "ort_izlenme_yuzde": null
   },
   {
@@ -369,18 +369,8 @@
    "mod": "shorts",
    "tema": "harita_tarihi",
    "kanca": "Çoğu kişi Napolyon'un Louisiana'yı sadece nakit ihtiyacından sattığını sanır; fakat gerçek bambaşkaydı.",
-   "izlenme": 1000,
+   "izlenme": 1002,
    "begeni": 9,
-   "ort_izlenme_yuzde": null
-  },
-  {
-   "video_id": "vvxTWmwc3CY",
-   "konu": "Dünyanın en kalabalık şehri Tokyo",
-   "mod": "shorts",
-   "tema": "dunyanin_en",
-   "kanca": "Tokyo 41 milyonluk rekor nüfusuyla bugün dünyanın en kalabalık metropolü.",
-   "izlenme": 1,
-   "begeni": 0,
    "ort_izlenme_yuzde": null
   },
   {
@@ -389,6 +379,36 @@
    "mod": "shorts",
    "tema": "dunyanin_en",
    "kanca": "Burası Güney Atlantik'teki volkanik Tristan da Cunha adası!",
+   "izlenme": 67,
+   "begeni": 0,
+   "ort_izlenme_yuzde": null
+  },
+  {
+   "video_id": "oaV6cULEfvs",
+   "konu": "Pasifik Ateş Çemberi: Depremlerin %90'ı Neden Burada Oluyor?",
+   "mod": "shorts",
+   "tema": null,
+   "kanca": "Depremlerin tüm dünyaya rastgele dağıldığı söylenir ama gerçek tamamen farklıdır.",
+   "izlenme": 23,
+   "begeni": 0,
+   "ort_izlenme_yuzde": null
+  },
+  {
+   "video_id": "oEcPpo0p9GY",
+   "konu": "Pangea hâlâ tek kıta olsaydı Türkiye nerede olurdu",
+   "mod": "shorts",
+   "tema": "ya_olsaydi",
+   "kanca": "Pangea hiç parçalanmasaydı bugün Türkiye tam olarak nerede olurdu dersin?",
+   "izlenme": 2,
+   "begeni": 0,
+   "ort_izlenme_yuzde": null
+  },
+  {
+   "video_id": "vvxTWmwc3CY",
+   "konu": "Dünyanın en kalabalık şehri Tokyo",
+   "mod": "shorts",
+   "tema": "dunyanin_en",
+   "kanca": "Tokyo 41 milyonluk rekor nüfusuyla bugün dünyanın en kalabalık metropolü.",
    "izlenme": 1,
    "begeni": 0,
    "ort_izlenme_yuzde": null
@@ -414,11 +434,31 @@
    "ort_izlenme_yuzde": null
   },
   {
-   "video_id": "oaV6cULEfvs",
-   "konu": "Pasifik Ateş Çemberi: Depremlerin %90'ı Neden Burada Oluyor?",
+   "video_id": "-Ws9ScGVoA0",
+   "konu": "Ay olmasaydı Dünya'ya ne olurdu",
+   "mod": "shorts",
+   "tema": "ya_olsaydi",
+   "kanca": "Tarihin akışı, tek bir liderin nükleer silah teknolojisiyle Ay'ı vurma kararıyla baştan yazılabilirdi.",
+   "izlenme": 0,
+   "begeni": 0,
+   "ort_izlenme_yuzde": null
+  },
+  {
+   "video_id": "ZlyWI_8ZMtc",
+   "konu": "gundem",
    "mod": "shorts",
    "tema": null,
-   "kanca": "Depremlerin tüm dünyaya rastgele dağıldığı söylenir ama gerçek tamamen farklıdır.",
+   "kanca": "Tarihin akışı, meşruiyet iddiasıyla başlatılan tek bir kararla kökünden değişti.",
+   "izlenme": 0,
+   "begeni": 0,
+   "ort_izlenme_yuzde": null
+  },
+  {
+   "video_id": "kQTJ7izOgdE",
+   "konu": "Bütün insanlar tek bir şehirde yaşasaydı şehir ne kadar büyük olurdu",
+   "mod": "shorts",
+   "tema": null,
+   "kanca": "Tarihin akışı, milyarlarca insanın tek bir günde tek bir şehre toplanmasıyla tamamen değişebilirdi.",
    "izlenme": 0,
    "begeni": 0,
    "ort_izlenme_yuzde": null
@@ -432,27 +472,27 @@
   },
   "turkiye_merak": {
    "adet": 4,
-   "ort_izlenme": 894.2,
+   "ort_izlenme": 894.5,
    "ort_izlenme_yuzde": 67.5
   },
   "ya_olsaydi": {
-   "adet": 4,
-   "ort_izlenme": 1369.8,
+   "adet": 6,
+   "ort_izlenme": 913.5,
    "ort_izlenme_yuzde": 62.5
   },
   "harita_tarihi": {
    "adet": 3,
-   "ort_izlenme": 1175.0,
+   "ort_izlenme": 1179.0,
    "ort_izlenme_yuzde": 64.0
   },
   "dunyanin_en": {
    "adet": 5,
-   "ort_izlenme": 509.8,
+   "ort_izlenme": 523.0,
    "ort_izlenme_yuzde": 50.3
   },
   "tuhaf_cografya": {
    "adet": 3,
-   "ort_izlenme": 1141.7,
+   "ort_izlenme": 1212.7,
    "ort_izlenme_yuzde": null
   }
  },
@@ -461,5 +501,5 @@
   "Türkiye ve Yunanistan bugün savaşsaydı, büyük ihtimalle Türkiye kazanırdı ama Ege kilitlenirdi.",
   "Haritalar yalan söyler! Büyük görünen aslında çok daha küçüktür."
  ],
- "ort_izlenme_yuzde": 41.6
+ "ort_izlenme_yuzde": 38.0
 }
