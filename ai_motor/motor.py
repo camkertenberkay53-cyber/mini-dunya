@@ -15,9 +15,36 @@ KURAL_YOL = os.path.join(DEPO, "ai_motor", "model_kurallari.json")
 KURAL = json.load(open(KURAL_YOL)) if os.path.exists(KURAL_YOL) else {}
 
 
+ISTAT_YOL = os.path.join(os.path.dirname(CIKTI.rstrip("/")), "..", "model_istatistik.json")   # Drive'da kalıcı öğrenme
+ISTAT_YOL = os.path.abspath(ISTAT_YOL)
+ISTAT = json.load(open(ISTAT_YOL)) if os.path.exists(ISTAT_YOL) else {}
+
+
+def ogrenilmis(plan):
+    """Her model bu plan türünde en az 3 kez puanlandıysa, ortalama hakem puanı yüksek olan model."""
+    d = ISTAT.get(plan, {})
+    if all(len(d.get(m_, [])) >= 3 for m_ in ("wan", "ltx")):
+        ort = {m_: round(sum(d[m_]) / len(d[m_]), 1) for m_ in ("wan", "ltx")}
+        return max(ort, key=ort.get), ort
+    return None, None
+
+
+def kesif(plan, kural_modeli):
+    """Deneyim toplama: bir modelin bu plan türünde hiç/az puanı varsa ara sıra (her 3. çekimde) onu seç.
+    Fazladan üretim yok; yalnız seçim değişir."""
+    d = ISTAT.get(plan, {}); diger = "wan" if kural_modeli == "ltx" else "ltx"
+    n_ = sum(len(v) for v in d.values())
+    if len(d.get(diger, [])) < 3 and n_ % 3 == 2:
+        return diger
+    return None
+
+
 def model_sec(c):
     if c.get("model") in ("wan", "ltx"):
         return c["model"], "elle seçildi"
+    m_, ort = ogrenilmis(c.get("plan", "orta"))
+    if m_:
+        return m_, f"öğrenilmiş: bu plan türünde ortalama hakem puanı {ort}"
     plan = c.get("plan", "orta"); sure = float(c.get("sure", 5)); metin = c["istem"].lower()
     if sure > 5.5:
         return "ltx", "5 sn'den uzun tek parça çekim (LTX uzun klip üretir)"
@@ -26,7 +53,11 @@ def model_sec(c):
     for anahtar, mdl in KURAL.get("anahtar", {}).items():
         if anahtar in metin:
             return mdl, f"istemde '{anahtar}' geçiyor"
-    return KURAL.get("plan", {"genis": "ltx", "gecis": "ltx", "atmosfer": "ltx", "orta": "wan", "yakin": "wan", "detay": "wan"}).get(plan, "wan"), f"plan türü: {plan}"
+    km = KURAL.get("plan", {"genis": "ltx", "gecis": "ltx", "atmosfer": "ltx", "orta": "wan", "yakin": "wan", "detay": "wan"}).get(plan, "wan")
+    k2 = kesif(plan, km)
+    if k2:
+        return k2, f"plan türü: {plan} — deneyim toplama turu ({k2} bu türde az puanlandı)"
+    return km, f"plan türü: {plan}"
 onceki = None
 for i, c in enumerate(j["cekimler"]):
     girdi = c["girdi"]
@@ -39,35 +70,50 @@ for i, c in enumerate(j["cekimler"]):
     istem = c["istem"] + (" Avoid: " + j["negatif"] if j.get("negatif") else "")
     model, neden = model_sec(c)
     print(f"→ {c['ad']}: {model} ({neden})", flush=True)
-    if model == "ltx":
-        en, boy = [int(x) for x in j.get("cozunurluk", "1280*704").split("*")]
-        k = (f"{sys.executable} {shlex.quote(os.path.join(DEPO, 'ai_motor', 'ltx_uret.py'))} {shlex.quote(girdi)} {shlex.quote(cikti)} "
-             f"{shlex.quote(c['istem'])} {shlex.quote(j.get('negatif', ''))} {c.get('sure', 5)} {en} {boy}")
-    else:
-        k = (f"cd {shlex.quote(WAN)} && {sys.executable} generate.py --task ti2v-5B --size {j.get('cozunurluk', '1280*704')} "
-             f"--ckpt_dir {shlex.quote(MODEL)} --offload_model True --convert_model_dtype --t5_cpu "
-             f"--image {shlex.quote(girdi)} --prompt {shlex.quote(istem)} --save_file {shlex.quote(cikti)}")
-    t = time.time(); r = subprocess.run(k, shell=True, capture_output=True, text=True); sn = round(time.time() - t)
-    ok = r.returncode == 0 and os.path.exists(cikti)
-    if not ok and not c.get("model"):
-        diger = "wan" if model == "ltx" else "ltx"
-        print(f"   {model} başarısız → {diger} ile yeniden deneniyor", flush=True)
-        c2 = dict(c, model=diger); model = diger
-        if diger == "ltx":
+
+    def uret(mdl, hedef):
+        if mdl == "ltx":
             en, boy = [int(x) for x in j.get("cozunurluk", "1280*704").split("*")]
-            k = (f"{sys.executable} {shlex.quote(os.path.join(DEPO, 'ai_motor', 'ltx_uret.py'))} {shlex.quote(girdi)} {shlex.quote(cikti)} "
+            k = (f"{sys.executable} {shlex.quote(os.path.join(DEPO, 'ai_motor', 'ltx_uret.py'))} {shlex.quote(girdi)} {shlex.quote(hedef)} "
                  f"{shlex.quote(c['istem'])} {shlex.quote(j.get('negatif', ''))} {c.get('sure', 5)} {en} {boy}")
         else:
             k = (f"cd {shlex.quote(WAN)} && {sys.executable} generate.py --task ti2v-5B --size {j.get('cozunurluk', '1280*704')} "
                  f"--ckpt_dir {shlex.quote(MODEL)} --offload_model True --convert_model_dtype --t5_cpu "
-                 f"--image {shlex.quote(girdi)} --prompt {shlex.quote(istem)} --save_file {shlex.quote(cikti)}")
-        r = subprocess.run(k, shell=True, capture_output=True, text=True); sn = round(time.time() - t)
-        ok = r.returncode == 0 and os.path.exists(cikti)
+                 f"--image {shlex.quote(girdi)} --prompt {shlex.quote(istem)} --save_file {shlex.quote(hedef)}")
+        t0 = time.time(); r_ = subprocess.run(k, shell=True, capture_output=True, text=True)
+        tamam = r_.returncode == 0 and os.path.exists(hedef)
+        puan = None
+        if tamam:
+            h = subprocess.run(f"{sys.executable} {shlex.quote(os.path.join(DEPO, 'ai_motor', 'hakem.py'))} {shlex.quote(hedef)} {shlex.quote(c['istem'])}",
+                               shell=True, capture_output=True, text=True)
+            sat = [l for l in h.stdout.splitlines() if l.startswith("HAKEM ")]
+            puan = json.loads(sat[-1][6:]) if sat else None
+        print(f"   {mdl}: {'tamam' if tamam else 'HATA'} ({round(time.time() - t0)} sn) hakem={puan}", flush=True)
+        if not tamam: print(r_.stderr[-1500:])
+        return tamam, puan, round(time.time() - t0)
+
+    t = time.time(); adaylar = {}
+    for mdl in (model,):                             # her çekim için TEK üretim
+        hedef = cikti.replace(".mp4", f"_{mdl}.mp4")
+        tamam, puan, sure_ = uret(mdl, hedef)
+        if tamam: adaylar[mdl] = (puan["puan"] if puan else 0, hedef, puan, sure_)
+    if not adaylar:                                 # yalnız HATA durumunda (üretim çöktüyse) diğer model denenir
+        diger = "wan" if model == "ltx" else "ltx"; hedef = cikti.replace(".mp4", f"_{diger}.mp4")
+        tamam, puan, sure_ = uret(diger, hedef)
+        if tamam: adaylar[diger] = (puan["puan"] if puan else 0, hedef, puan, sure_)
+    sn = round(time.time() - t); ok = bool(adaylar)
+    if ok:
+        model = max(adaylar, key=lambda m_: adaylar[m_][0])
+        os.replace(adaylar[model][1], cikti)
+        plan = c.get("plan", "orta")                 # hakem puanını öğren (model × plan türü)
+        ISTAT.setdefault(plan, {}).setdefault(model, []).append(adaylar[model][0])
+        json.dump(ISTAT, open(ISTAT_YOL, "w"), ensure_ascii=False, indent=1)
+    r = subprocess.CompletedProcess("", 0 if ok else 1, "", "")
     print(f"[{i + 1}/{len(j['cekimler'])}] {c['ad']} ({model}): {'tamam' if ok else 'HATA'} ({sn // 60} dk {sn % 60} sn)", flush=True)
-    if model == "ltx": print("\n".join(l for l in r.stdout.splitlines() if "LTX" in l))
     if not ok:
         print(r.stderr[-2500:]); rapor["cekimler"].append({"ad": c["ad"], "hata": r.stderr[-800:]}); break
-    rapor["cekimler"].append({"ad": c["ad"], "model": model, "sn": sn, "dosya": cikti}); onceki = cikti
+    rapor["cekimler"].append({"ad": c["ad"], "model": model, "sn": sn, "dosya": cikti,
+                              "adaylar": {m_: v[2] for m_, v in adaylar.items()}}); onceki = cikti
 # birleştir (zincir klipler kesintisiz akar: sert kesme yok)
 ok_klipler = [x["dosya"] for x in rapor["cekimler"] if "dosya" in x]
 if ok_klipler:
