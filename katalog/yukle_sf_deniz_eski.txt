@@ -1,0 +1,5 @@
+Upload successful: parca_01.zip (1GB)
+Starting upload for file KUNYE.txt
+  0%|          | 0.00/12.7k [00:00<?, ?B/s]100%|██████████| 12.7k/12.7k [00:00<00:00, 33.0kB/s]
+Upload successful: KUNYE.txt (13KB)
+Your private Dataset is being created. Please check progress at https://www.kaggle.com/datasets/berkayamkerten/tk-ov-deniz-eski-12210546

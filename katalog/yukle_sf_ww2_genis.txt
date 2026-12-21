@@ -1,0 +1,5 @@
+Upload successful: KUNYE.txt (13KB)
+Starting upload for file katalog_sf_ww2_genis.json
+  0%|          | 0.00/78.5k [00:00<?, ?B/s]100%|██████████| 78.5k/78.5k [00:00<00:00, 296kB/s]
+Upload successful: katalog_sf_ww2_genis.json (79KB)
+Your private Dataset is being created. Please check progress at https://www.kaggle.com/datasets/berkayamkerten/tk-ov-ww2-genis-12210557

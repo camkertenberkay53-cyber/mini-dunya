@@ -1,0 +1,20 @@
+dizin: 708311
+05:51:59 medieval city: 12/34 aday  (toplam 12, 0.11 GB)
+05:52:03 medieval cathedral: 12/42 aday  (toplam 24, 0.23 GB)
+05:52:07 medieval bridge: 12/60 aday  (toplam 36, 0.32 GB)
+05:52:09 medieval harbor: 4/4 aday  (toplam 40, 0.32 GB)
+05:52:09 longbowman: 0/0 aday  (toplam 40, 0.32 GB)
+05:52:09 teutonic knight: 0/0 aday  (toplam 40, 0.32 GB)
+05:52:10 hussite war wagon: 0/0 aday  (toplam 40, 0.32 GB)
+05:52:12 pikeman: 7/7 aday  (toplam 47, 0.33 GB)
+05:52:13 landsknecht: 3/3 aday  (toplam 50, 0.34 GB)
+05:52:16 medieval siege: 12/39 aday  (toplam 62, 0.44 GB)
+05:52:17 motte and bailey: 1/1 aday  (toplam 63, 0.44 GB)
+05:52:18 drawbridge: 2/2 aday  (toplam 65, 0.45 GB)
+05:52:22 medieval mill: 12/31 aday  (toplam 77, 0.62 GB)
+05:52:24 medieval blacksmith: 12/157 aday  (toplam 89, 0.69 GB)
+05:52:29 medieval market: 12/30 aday  (toplam 101, 0.84 GB)
+05:52:29 hungarian hussar: 2/2 aday  (toplam 103, 0.86 GB)
+05:52:30 polish winged hussar: 0/0 aday  (toplam 103, 0.86 GB)
+SONUC sf_avrupa_ortacag: 103 varlık, 0.86 GB, 0 hata
+VERI_SETI berkayamkerten/tk-ov-avrupa-ortacag-12210552

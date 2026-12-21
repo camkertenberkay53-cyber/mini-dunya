@@ -1,0 +1,17 @@
+dizin: 708311
+05:57:09 pine tree realistic: 8/9 aday  (toplam 8, 0.10 GB)
+05:57:11 oak tree realistic: 2/2 aday  (toplam 10, 0.14 GB)
+05:57:17 olive tree: 8/25 aday  (toplam 18, 0.24 GB)
+05:57:22 palm tree: 8/266 aday  (toplam 26, 0.32 GB)
+05:57:26 cypress tree: 8/11 aday  (toplam 34, 0.34 GB)
+05:57:30 bush realistic: 6/6 aday  (toplam 40, 0.45 GB)
+05:57:36 cliff rock scan: 8/24 aday  (toplam 48, 0.52 GB)
+05:57:41 desert rock: 8/106 aday  (toplam 56, 0.68 GB)
+05:57:47 wooden fence: 8/89 aday  (toplam 64, 0.82 GB)
+05:57:53 stone bridge: 8/50 aday  (toplam 72, 1.04 GB)
+05:57:59 windmill old: 8/10 aday  (toplam 80, 1.10 GB)
+05:58:03 well medieval: 8/80 aday  (toplam 88, 1.18 GB)
+05:58:09 campfire: 8/121 aday  (toplam 96, 1.26 GB)
+05:58:13 haystack: 8/9 aday  (toplam 104, 1.27 GB)
+SONUC sf_cevre: 104 varlık, 1.27 GB, 0 hata
+VERI_SETI berkayamkerten/tk-ov-cevre-12210558

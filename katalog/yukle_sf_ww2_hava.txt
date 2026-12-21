@@ -1,0 +1,5 @@
+Upload successful: parca_01.zip (518MB)
+Starting upload for file KUNYE.txt
+  0%|          | 0.00/8.79k [00:00<?, ?B/s]100%|██████████| 8.79k/8.79k [00:00<00:00, 23.4kB/s]
+Upload successful: KUNYE.txt (9KB)
+Your private Dataset is being created. Please check progress at https://www.kaggle.com/datasets/berkayamkerten/tk-ov-ww2-hava-12210600

@@ -1,0 +1,5 @@
+Upload successful: katalog_sf_silah_donanim.json (91KB)
+Starting upload for file KUNYE.txt
+  0%|          | 0.00/13.6k [00:00<?, ?B/s]100%|██████████| 13.6k/13.6k [00:00<00:00, 22.6kB/s]
+Upload successful: KUNYE.txt (14KB)
+Your private Dataset is being created. Please check progress at https://www.kaggle.com/datasets/berkayamkerten/tk-ov-silah-donanim-12210551

@@ -1,0 +1,5 @@
+Upload successful: parca_01.zip (1GB)
+Starting upload for file KUNYE.txt
+  0%|          | 0.00/21.9k [00:00<?, ?B/s]100%|██████████| 21.9k/21.9k [00:00<00:00, 57.3kB/s]
+Upload successful: KUNYE.txt (22KB)
+Your private Dataset is being created. Please check progress at https://www.kaggle.com/datasets/berkayamkerten/tk-ov-kusatma-12210548

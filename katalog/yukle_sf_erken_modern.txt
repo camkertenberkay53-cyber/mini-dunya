@@ -1,0 +1,5 @@
+Upload successful: parca_01.zip (585MB)
+Starting upload for file KUNYE.txt
+  0%|          | 0.00/9.01k [00:00<?, ?B/s]100%|██████████| 9.01k/9.01k [00:00<00:00, 16.0kB/s]
+Upload successful: KUNYE.txt (9KB)
+Your private Dataset is being created. Please check progress at https://www.kaggle.com/datasets/berkayamkerten/tk-ov-erken-modern-12210552

@@ -1,18 +1,19 @@
-spitfire: 8
-bf 109: 8
-p-51 mustang: 8
-a6m zero: 8
-b-17: 8
-ju 87 stuka: 8
-il-2 sturmovik: 3
-yak-3: 8
-lancaster bomber: 8
-b-29: 8
-p-47 thunderbolt: 8
-fw 190: 8
-b-25 mitchell: 8
-he 111: 8
-p-38 lightning: 8
-f4u corsair: 8
-SONUC sf_ww2_hava: 123 varlık, 1.08 GB, 0 hata
-VERI_SETI berkayamkerten/tk-sf-ww2-hava
+dizin: 708311
+05:59:23 spitfire: 12/66 aday  (toplam 12, 0.08 GB)
+05:59:30 bf 109: 12/18 aday  (toplam 24, 0.18 GB)
+05:59:32 p-51 mustang: 4/4 aday  (toplam 28, 0.19 GB)
+05:59:33 a6m zero: 2/2 aday  (toplam 30, 0.19 GB)
+05:59:42 b-17: 12/13 aday  (toplam 42, 0.30 GB)
+05:59:43 ju 87 stuka: 2/2 aday  (toplam 44, 0.30 GB)
+05:59:43 il-2 sturmovik: 0/0 aday  (toplam 44, 0.30 GB)
+05:59:44 yak-3: 1/1 aday  (toplam 45, 0.31 GB)
+05:59:45 lancaster bomber: 0/0 aday  (toplam 45, 0.31 GB)
+05:59:51 b-29: 9/9 aday  (toplam 54, 0.40 GB)
+05:59:52 p-47 thunderbolt: 2/2 aday  (toplam 56, 0.40 GB)
+05:59:55 fw 190: 5/5 aday  (toplam 61, 0.42 GB)
+05:59:56 b-25 mitchell: 0/0 aday  (toplam 61, 0.42 GB)
+06:00:04 he 111: 12/35 aday  (toplam 73, 0.52 GB)
+06:00:04 p-38 lightning: 0/0 aday  (toplam 73, 0.52 GB)
+06:00:06 f4u corsair: 3/3 aday  (toplam 76, 0.54 GB)
+SONUC sf_ww2_hava: 76 varlık, 0.54 GB, 0 hata
+VERI_SETI berkayamkerten/tk-ov-ww2-hava-12210600

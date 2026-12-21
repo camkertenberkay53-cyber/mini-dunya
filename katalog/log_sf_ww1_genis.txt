@@ -1,0 +1,17 @@
+dizin: 708311
+05:53:23 ww1 trench system: 0/0 aday  (toplam 0, 0.00 GB)
+05:53:24 no man's land: 0/0 aday  (toplam 0, 0.00 GB)
+05:53:31 ww1 machine gun: 12/26 aday  (toplam 12, 0.06 GB)
+05:53:37 maxim gun: 12/14 aday  (toplam 24, 0.09 GB)
+05:53:44 ww1 helmet: 12/14 aday  (toplam 36, 0.16 GB)
+05:53:52 zeppelin: 12/32 aday  (toplam 48, 0.38 GB)
+05:53:57 sopwith camel: 7/7 aday  (toplam 55, 0.41 GB)
+05:53:57 ww1 battleship dreadnought: 0/0 aday  (toplam 55, 0.41 GB)
+05:53:57 ww1 mortar: 0/0 aday  (toplam 55, 0.41 GB)
+05:54:00 ww1 gas mask: 4/4 aday  (toplam 59, 0.42 GB)
+05:54:01 ww1 bunker: 2/2 aday  (toplam 61, 0.44 GB)
+05:54:02 ottoman ww1 soldier: 0/0 aday  (toplam 61, 0.44 GB)
+05:54:03 ww1 horse cavalry: 1/1 aday  (toplam 62, 0.47 GB)
+05:54:08 renault ft: 9/9 aday  (toplam 71, 0.55 GB)
+SONUC sf_ww1_genis: 71 varlık, 0.55 GB, 0 hata
+VERI_SETI berkayamkerten/tk-ov-ww1-genis-12210554

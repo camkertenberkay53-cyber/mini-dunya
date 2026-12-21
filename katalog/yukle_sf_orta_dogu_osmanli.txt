@@ -1,0 +1,5 @@
+Upload successful: parca_01.zip (435MB)
+Starting upload for file KUNYE.txt
+  0%|          | 0.00/6.37k [00:00<?, ?B/s]100%|██████████| 6.37k/6.37k [00:00<00:00, 16.7kB/s]
+Upload successful: KUNYE.txt (6KB)
+Your private Dataset is being created. Please check progress at https://www.kaggle.com/datasets/berkayamkerten/tk-ov-orta-dogu-osmanli-12210549

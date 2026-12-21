@@ -1,0 +1,5 @@
+Upload successful: parca_02.zip (72MB)
+Starting upload for file KUNYE.txt
+  0%|          | 0.00/17.4k [00:00<?, ?B/s]100%|██████████| 17.4k/17.4k [00:00<00:00, 41.2kB/s]
+Upload successful: KUNYE.txt (17KB)
+Your private Dataset is being created. Please check progress at https://www.kaggle.com/datasets/berkayamkerten/tk-ov-antik-orta-12210546

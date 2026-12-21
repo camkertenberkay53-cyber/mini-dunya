@@ -1,0 +1,21 @@
+dizin: 708311
+05:52:57 napoleon: 12/56 aday  (toplam 12, 0.13 GB)
+05:53:02 grenadier: 10/10 aday  (toplam 22, 0.22 GB)
+05:53:03 line infantry: 1/1 aday  (toplam 23, 0.22 GB)
+05:53:06 cuirassier: 4/4 aday  (toplam 27, 0.28 GB)
+05:53:12 cossack: 12/13 aday  (toplam 39, 0.41 GB)
+05:53:13 crimean war: 0/0 aday  (toplam 39, 0.41 GB)
+05:53:19 star fort: 12/42 aday  (toplam 51, 0.49 GB)
+05:53:23 bastion fortress: 6/6 aday  (toplam 57, 0.58 GB)
+05:53:23 coastal battery: 0/0 aday  (toplam 57, 0.58 GB)
+05:53:30 mortar cannon: 12/12 aday  (toplam 69, 0.64 GB)
+05:53:37 gatling gun: 12/37 aday  (toplam 81, 0.74 GB)
+05:53:40 ironclad warship: 5/5 aday  (toplam 86, 0.79 GB)
+05:53:41 steam warship: 1/1 aday  (toplam 87, 0.79 GB)
+05:53:42 civil war soldier: 3/3 aday  (toplam 90, 0.84 GB)
+05:53:43 horse artillery: 0/0 aday  (toplam 90, 0.84 GB)
+05:53:44 colonial fort: 1/1 aday  (toplam 91, 0.85 GB)
+05:53:45 19th century cannon: 1/1 aday  (toplam 92, 0.85 GB)
+05:53:46 powder keg: 2/2 aday  (toplam 94, 0.87 GB)
+SONUC sf_1700_1900: 94 varlık, 0.87 GB, 0 hata
+VERI_SETI berkayamkerten/tk-ov-1700-1900-12210553

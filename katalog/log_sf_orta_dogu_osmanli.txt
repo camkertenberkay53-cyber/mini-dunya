@@ -1,0 +1,21 @@
+dizin: 708311
+05:49:01 ottoman: 12/102 aday  (toplam 12, 0.15 GB)
+05:49:10 ottoman architecture: 12/21 aday  (toplam 24, 0.27 GB)
+05:49:11 hagia sophia: 2/2 aday  (toplam 26, 0.28 GB)
+05:49:12 topkapi: 0/0 aday  (toplam 26, 0.28 GB)
+05:49:12 rumeli hisari: 0/0 aday  (toplam 26, 0.28 GB)
+05:49:13 ottoman tent: 0/0 aday  (toplam 26, 0.28 GB)
+05:49:16 caravanserai: 5/5 aday  (toplam 31, 0.28 GB)
+05:49:17 minaret: 1/1 aday  (toplam 32, 0.28 GB)
+05:49:25 islamic architecture: 12/44 aday  (toplam 44, 0.35 GB)
+05:49:27 arab warrior: 2/2 aday  (toplam 46, 0.38 GB)
+05:49:27 andalusian: 0/0 aday  (toplam 46, 0.38 GB)
+05:49:29 saladin: 2/2 aday  (toplam 48, 0.39 GB)
+05:49:29 crusader castle: 0/0 aday  (toplam 48, 0.39 GB)
+05:49:30 krak des chevaliers: 0/0 aday  (toplam 48, 0.39 GB)
+05:49:31 medieval jerusalem: 1/1 aday  (toplam 49, 0.39 GB)
+05:49:33 bazaar market: 3/3 aday  (toplam 52, 0.44 GB)
+05:49:35 dome mosque: 2/2 aday  (toplam 54, 0.46 GB)
+05:49:36 turkish bath hamam: 0/0 aday  (toplam 54, 0.46 GB)
+SONUC sf_orta_dogu_osmanli: 54 varlık, 0.46 GB, 0 hata
+VERI_SETI berkayamkerten/tk-ov-orta-dogu-osmanli-12210549

@@ -1,0 +1,15 @@
+dizin: 708311
+05:50:09 battleship: 12/180 aday  (toplam 12, 0.26 GB)
+05:50:13 yamato battleship: 7/7 aday  (toplam 19, 0.30 GB)
+05:50:15 bismarck battleship: 2/2 aday  (toplam 21, 0.31 GB)
+05:50:17 aircraft carrier ww2: 5/5 aday  (toplam 26, 0.36 GB)
+05:50:20 destroyer ww2: 6/6 aday  (toplam 32, 0.40 GB)
+05:50:21 u-boat: 2/2 aday  (toplam 34, 0.40 GB)
+05:50:22 ww2 submarine: 1/1 aday  (toplam 35, 0.40 GB)
+05:50:23 uss arizona: 0/0 aday  (toplam 35, 0.40 GB)
+05:50:29 pt boat: 12/62 aday  (toplam 47, 0.53 GB)
+05:50:29 higgins boat: 0/0 aday  (toplam 47, 0.53 GB)
+05:50:30 heavy cruiser ww2: 0/0 aday  (toplam 47, 0.53 GB)
+05:50:31 liberty ship: 2/2 aday  (toplam 49, 0.53 GB)
+SONUC sf_ww2_deniz: 49 varlık, 0.53 GB, 0 hata
+VERI_SETI berkayamkerten/tk-ov-ww2-deniz-12210550

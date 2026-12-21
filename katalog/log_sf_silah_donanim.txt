@@ -1,0 +1,20 @@
+dizin: 708311
+05:49:57 medieval sword: 8/709 aday  (toplam 8, 0.05 GB)
+05:50:02 spear: 8/515 aday  (toplam 16, 0.15 GB)
+05:50:06 medieval shield: 8/275 aday  (toplam 24, 0.19 GB)
+05:50:10 bow and arrow: 8/63 aday  (toplam 32, 0.26 GB)
+05:50:15 crossbow: 8/155 aday  (toplam 40, 0.30 GB)
+05:50:19 musket: 8/67 aday  (toplam 48, 0.37 GB)
+05:50:20 medieval banner flag: 0/0 aday  (toplam 48, 0.37 GB)
+05:50:24 medieval helmet: 8/120 aday  (toplam 56, 0.45 GB)
+05:50:28 chainmail armor: 5/5 aday  (toplam 61, 0.53 GB)
+05:50:29 lamellar armor: 1/1 aday  (toplam 62, 0.55 GB)
+05:50:33 scimitar: 8/54 aday  (toplam 70, 0.56 GB)
+05:50:37 war drum: 8/9 aday  (toplam 78, 0.60 GB)
+05:50:41 rifle ww2: 8/97 aday  (toplam 86, 0.67 GB)
+05:50:45 machine gun mg42: 8/8 aday  (toplam 94, 0.71 GB)
+05:50:50 ammo crate: 8/58 aday  (toplam 102, 0.74 GB)
+05:50:55 barrel wooden: 8/257 aday  (toplam 110, 0.93 GB)
+05:51:00 wooden cart: 8/109 aday  (toplam 118, 0.99 GB)
+SONUC sf_silah_donanim: 118 varlık, 0.99 GB, 0 hata
+VERI_SETI berkayamkerten/tk-ov-silah-donanim-12210551

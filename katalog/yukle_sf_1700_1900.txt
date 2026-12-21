@@ -1,0 +1,5 @@
+Upload successful: KUNYE.txt (12KB)
+Starting upload for file katalog_sf_1700_1900.json
+  0%|          | 0.00/71.6k [00:00<?, ?B/s]100%|██████████| 71.6k/71.6k [00:00<00:00, 119kB/s]
+Upload successful: katalog_sf_1700_1900.json (72KB)
+Your private Dataset is being created. Please check progress at https://www.kaggle.com/datasets/berkayamkerten/tk-ov-1700-1900-12210553

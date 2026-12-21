@@ -1,0 +1,5 @@
+Upload successful: KUNYE.txt (20KB)
+Starting upload for file katalog_sf_ww2_kara.json
+  0%|          | 0.00/127k [00:00<?, ?B/s]100%|██████████| 127k/127k [00:00<00:00, 225kB/s]
+Upload successful: katalog_sf_ww2_kara.json (127KB)
+Your private Dataset is being created. Please check progress at https://www.kaggle.com/datasets/berkayamkerten/tk-ov-ww2-kara-12210546
