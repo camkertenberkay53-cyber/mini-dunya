@@ -204,6 +204,14 @@ def main():
         else:
             z = b.get("zemin"); z = os.path.join(klasor, z) if z and not os.path.isabs(z) else z
             bolum_bilgi(b["spec"], z if z and os.path.exists(z) else None, hedef, p)
+        if b.get("alt_yazi"):   # komutan adı / tarih-yer kartı (saydam, klibin üstüne)
+            S = {"sablon": "alt_yazi", "sure": round(hedef, 3), "arka": p, **b["alt_yazi"]}
+            sp = p + ".alt.json"; json.dump(S, open(sp, "w"), ensure_ascii=False)
+            out = kos([sys.executable, os.path.join(BURASI, "bilgi_ekrani.py"), sp, p + ".alt.mp4"])
+            if "BILGI_TAMAM" in out:
+                kos(["ffmpeg", "-v", "error", "-y", "-i", p + ".alt.mp4", "-t", f"{hedef:.3f}", "-c:v", "libx264", "-crf", "15",
+                     "-preset", "medium", "-pix_fmt", "yuv420p", "-r", str(FPS), p + ".tmp.mp4"])
+                os.replace(p + ".tmp.mp4", p)
         if bid in sesler:
             alt.append((zaman + PAY_BAS, zaman + PAY_BAS + a_sn, b["anlatim"]))
         sinirlar.append({"bas": zaman, "son": zaman + hedef})
