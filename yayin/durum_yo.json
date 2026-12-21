@@ -4849,11 +4849,11 @@
   "neden": "kurgu: failure; rapor var: module 'cairo' has no attribute 'OPERATOR_SATURATION'"
  },
  "u-2026-12-22-internet-nasil-dogdu": {
-  "bosa_tl": 7.66,
-  "deneme": 1,
+  "bosa_tl": 33.77,
+  "deneme": 2,
   "durum": "hata",
-  "guncelleme": "2026-12-21T12:23:36+00:00",
+  "guncelleme": "2026-12-21T12:36:11+00:00",
   "kimlik": "u-2026-12-22-internet-nasil-dogdu",
-  "neden": "kurgu: failure; rapor var: Expecting ',' delimiter: line 1 column 12950 (char 12949)"
+  "neden": "kurgu: failure; rapor var: on_kapi: senaryo 2245 kelime (üst sınır 1550) — video hedeften çok uzun olacak; ses/resim/render maliyeti harcanmadan durduruldu"
  }
 }
