@@ -156,7 +156,7 @@ def _ice_al(uid):
     yeni = [o for o in bpy.data.objects if o not in once]
     agler = []
     for o in yeni:
-        if o.type == "MESH" and not any(k in o.name.lower() for k in ("ground", "disc", "plane", "floor", "base")):
+        if o.type == "MESH" and not any(k in o.name.lower() for k in ("ground", "disc", "floor", "zemin", "pedestal")):
             agler.append(o)
     KUNYE.append(uid)
     return yeni, agler

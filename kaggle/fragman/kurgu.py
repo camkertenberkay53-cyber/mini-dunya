@@ -1,0 +1,92 @@
+"""Fragman kurgusu (4 çekim): 3 çekim (cekim_A/B/C.mp4) + başlık kartları (cairo) + sentez ses (efekt.py) → fragman.mp4
+Kullanım: python kurgu.py GIRDI_KLASORU CIKTI.mp4"""
+import math, os, subprocess, sys, wave
+import cairo
+import numpy as np
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", ".."))
+from motor.anlatim import efekt
+
+G, CIKTI = sys.argv[1], sys.argv[2]
+W, H, FPS, SR = 1920, 1080, 24, 48000
+T = "/tmp/kurgu"; os.makedirs(T, exist_ok=True)
+FONT = "DejaVu Serif"
+
+def kart(ad, satirlar, boy=(W, H), zemin=None):
+    s = cairo.ImageSurface(cairo.FORMAT_ARGB32, *boy); c = cairo.Context(s)
+    if zemin:
+        c.set_source_rgba(*zemin); c.paint()
+    for metin, olcek, y, renk, kalin, hiza in satirlar:
+        c.select_font_face(FONT, cairo.FONT_SLANT_NORMAL, cairo.FONT_WEIGHT_BOLD if kalin else cairo.FONT_WEIGHT_NORMAL)
+        c.set_font_size(olcek)
+        e = c.text_extents(metin)
+        x = (boy[0] - e.width) / 2 - e.x_bearing if hiza == "orta" else 110
+        c.move_to(x + 3, y + 3); c.set_source_rgba(0, 0, 0, 0.55); c.show_text(metin)
+        c.move_to(x, y); c.set_source_rgba(*renk); c.show_text(metin)
+    p = f"{T}/{ad}.png"; s.write_to_png(p); return p
+
+ALTIN, BEYAZ, GRI = (0.93, 0.80, 0.50, 1), (1, 1, 1, 0.95), (0.85, 0.85, 0.85, 0.85)
+acilis = kart("acilis", [("TARİH SAHNESİ", 76, H * 0.47, ALTIN, True, "orta"),
+                         ("ORDULAR YÜRÜYOR", 30, H * 0.56, GRI, False, "orta")], zemin=(0, 0, 0, 1))
+ALT = [kart("alt_a", [("PİYADE SAFLARI", 44, H * 0.86, BEYAZ, True, "sol"), ("kalkanlar önde, mızraklar havada", 24, H * 0.91, GRI, False, "sol")]),
+       kart("alt_b", [("SANCAKLAR ALTINDA", 44, H * 0.86, BEYAZ, True, "sol"), ("binlerce asker, tek bir hedef", 24, H * 0.91, GRI, False, "sol")]),
+       kart("alt_c", [("HÜCUM", 44, H * 0.86, BEYAZ, True, "sol"), ("süvari kanattan dalıyor", 24, H * 0.91, GRI, False, "sol")]),
+       kart("alt_d", [("ORDULAR KARŞI KARŞIYA", 44, H * 0.86, BEYAZ, True, "sol"), ("ufukta köyler yanıyor", 24, H * 0.91, GRI, False, "sol")])]
+kapanis = kart("kapanis", [("TARİH SAHNESİ", 96, H * 0.48, ALTIN, True, "orta"),
+                           ("gerçek coğrafya · sinematik savaşlar", 32, H * 0.58, BEYAZ, False, "orta"),
+                           ("YAKINDA", 28, H * 0.68, GRI, False, "orta")], zemin=(0, 0, 0, 1))
+import json as _json
+SURE = float(os.environ.get("CEKIM_SN", "5"))
+try:
+    ATIS = _json.load(open(os.path.join(G, "sonuc_A.json"))).get("top_atis_kareleri", [])
+except Exception:
+    ATIS = []
+
+# çekimler: her biri SURE sn; aralarda D sn çapraz geçiş
+D = 0.5
+CEK = "ABCD"
+gir = ["-loop", "1", "-t", "2.0", "-i", acilis]
+for c in CEK:
+    gir += ["-i", os.path.join(G, f"cekim_{c}.mp4")]
+gir += ["-loop", "1", "-t", "3.0", "-i", kapanis]
+for p in ALT:
+    gir += ["-loop", "1", "-t", str(SURE), "-i", p]
+n = len(CEK); fc = []
+for i in range(n + 2):
+    fc.append(f"[{i}:v]scale={W}:{H},fps={FPS},format=yuv420p,setsar=1[v{i}]")
+for k_ in range(1, n + 1):
+    fc.append(f"[{n + 1 + k_}:v]format=rgba,fade=t=in:st=0.6:d=0.5:alpha=1,fade=t=out:st={SURE - 1.0}:d=0.5:alpha=1[t{k_}]")
+    fc.append(f"[v{k_}][t{k_}]overlay=0:0:shortest=1[w{k_}]")
+o = 2.0 - D; onceki = "v0"; BAS = []
+for k_ in range(1, n + 1):
+    fc.append(f"[{onceki}][w{k_}]xfade=transition=fade:duration={D}:offset={o}[x{k_}]"); BAS.append(o); onceki = f"x{k_}"; o += SURE - D
+fc.append(f"[{onceki}][v{n + 1}]xfade=transition=fade:duration={D}:offset={o},format=yuv420p[son]")
+TOPLAM = o + 3.0
+
+# ses: alçak uğultu + rüzgâr + savaş davulları + vuruşlar
+n = int(TOPLAM * SR); t = np.arange(n) / SR
+rng = np.random.default_rng(7)
+ugultu = 0.10 * np.sin(2 * np.pi * 55 * t) * (0.6 + 0.4 * np.sin(2 * np.pi * 0.07 * t)) + 0.05 * np.sin(2 * np.pi * 82.4 * t)
+ruzgar = np.convolve(rng.standard_normal(n), np.ones(400) / 400, mode="same") * 0.6
+ruzgar *= 0.5 + 0.5 * np.sin(2 * np.pi * 0.11 * t + 1.3)
+ses = ugultu + ruzgar
+ses *= np.clip(t / 2.0, 0, 1) * np.clip((TOPLAM - t) / 1.5, 0, 1)
+olaylar = []
+for k_ in range(int(BAS[0] / 0.6), int(BAS[2] / 0.6)):   # yürüyüş davulu (A, B)
+    olaylar.append((k_ * 0.6, "davul"))
+for k_ in range(int(SURE / 0.3)):                         # hücum: hızlı davul + darbeler (C)
+    olaylar.append((BAS[2] + k_ * 0.3, "davul"))
+olaylar.append((BAS[2] + SURE * 0.75, "carpisma"))
+olaylar.append((BAS[3] + 0.3, "gumbur")); olaylar.append((BAS[3] + SURE * 0.6, "top"))
+for z in BAS: olaylar.append((z, "vuus"))
+olaylar.append((o, "gumbur")); olaylar.append((o + 0.05, "darbe"))
+ses = ses + efekt.yerlestir(n, SR, olaylar) * 2.2
+ses = np.tanh(ses * 1.2) * 0.8
+with wave.open(f"{T}/ses.wav", "wb") as wv:
+    wv.setnchannels(1); wv.setsampwidth(2); wv.setframerate(SR)
+    wv.writeframes((np.clip(ses, -1, 1) * 32767).astype(np.int16).tobytes())
+gir += ["-i", f"{T}/ses.wav"]
+k = ["ffmpeg", "-v", "error", "-y"] + gir + ["-filter_complex", ";".join(fc), "-map", "[son]", "-map", f"{2 * len(CEK) + 2}:a",
+     "-c:v", "libx264", "-crf", "18", "-preset", "medium", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "192k",
+     "-shortest", "-movflags", "+faststart", CIKTI]
+subprocess.run(k, check=True)
+print("fragman:", CIKTI, round(TOPLAM, 1), "sn")
