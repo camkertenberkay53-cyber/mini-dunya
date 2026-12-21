@@ -1,0 +1,50 @@
+{
+ "ad": "malazgirt_v4",
+ "baslik": "Malazgirt 1071 — açık hava, berrak gök, HD (1080p/30fps) prototip (~30 sn)",
+ "cozunurluk": "1280*704",
+ "negatif": "modern clothing, cars, glass buildings, text, watermark, logo, cartoon, anime, video game render, plastic look, blurry, deformed hands, extra limbs, morphing, duplicate faces, low quality, static image, yellow tint, sepia, orange haze, fog, smog, washed out, hazy, low contrast",
+ "cekimler": [
+  {
+   "ad": "acilis_ova",
+   "plan": "genis",
+   "girdi": "colab/wan_girdi/malazgirt_genis.jpg",
+   "kare_istem": "Wide establishing shot on a clear summer morning, August 1071, the plain of Manzikert in eastern Anatolia, green and dry grass, distant volcanic mountains sharply visible, deep blue sky with white clouds, a vast Byzantine army camp with hundreds of white tents and crimson banners in the middle distance, tiny figures of soldiers, thin smoke from campfires.",
+   "istem": "Slow aerial push-in over the plain of Manzikert on a clear bright morning, deep blue sky, the vast Byzantine camp with white tents and crimson banners below, thin campfire smoke, soldiers moving between tents, crisp sharp detail, smooth drone movement, epic historical film."
+  },
+  {
+   "ad": "bizans_piyade",
+   "plan": "orta",
+   "girdi": "colab/wan_girdi/malazgirt_piyade.jpg",
+   "kare_istem": "Medium telephoto shot in clear bright daylight, Byzantine heavy infantry skutatoi in polished lamellar armor and conical helmets with large oval shields painted red, marching in a tight formation across the steppe, crimson war banners with crosses against a deep blue sky, light dust only at their feet, 11th century.",
+   "istem": "Byzantine heavy infantry in lamellar armor marching forward in tight formation in clear daylight, shields and spears moving in rhythm, crimson banners swaying against a blue sky, light dust at their boots, slow lateral tracking camera, crisp sharp detail, historical epic film."
+  },
+  {
+   "ad": "selcuklu_okcular",
+   "plan": "orta",
+   "girdi": "colab/wan_girdi/malazgirt_genis.jpg",
+   "kare_istem": "Low angle medium shot in clear bright daylight, Seljuk Turkish horse archers on small steppe horses, riders in mail coats, felt caps and pointed helmets, composite recurve bows drawn, quivers at their hips, galloping across grassland, deep blue sky with white clouds, light dust behind the hooves, 11th century.",
+   "istem": "Seljuk horse archers galloping across the grassland in clear daylight, drawing composite bows and releasing arrows while riding, horses manes flying, light dust behind them, blue sky, camera tracking alongside at low angle, fast dynamic motion, crisp detail, historical epic film."
+  },
+  {
+   "ad": "ok_yagmuru",
+   "plan": "genis",
+   "girdi": "ONCEKI_SON_KARE",
+   "istem": "Continuation: a dense volley of arrows rises into the clear blue sky and arcs down toward the distant Byzantine lines, the horse archers wheel away in a feigned retreat, wide shot, smooth camera, consistent clear daylight, crisp detail, historical epic film."
+  },
+  {
+   "ad": "imparator",
+   "plan": "yakin",
+   "girdi": "colab/wan_girdi/malazgirt_piyade.jpg",
+   "kare_istem": "Close-up portrait in clear daylight of a Byzantine emperor in his forties on horseback, gilded lamellar armor, purple cloak, golden crown-helmet, determined and anxious expression, imperial standard bearers behind him, blue sky, natural skin tones, sharp detail, 11th century, Romanos IV Diogenes.",
+   "istem": "Close-up of the Byzantine emperor on horseback looking across the battlefield in clear daylight, his purple cloak moving in the wind, he tightens his grip on the reins, standard bearers behind him slightly out of focus, slow push-in, shallow depth of field, crisp detail, historical epic film."
+  },
+  {
+   "ad": "kusatma_sonu",
+   "plan": "genis",
+   "girdi": "colab/wan_girdi/malazgirt_genis.jpg",
+   "kare_istem": "High wide shot in late afternoon with a clear sky over the battlefield of Manzikert, Seljuk cavalry closing in from both flanks in a crescent around a surrounded Byzantine army, long shadows, deep blue sky with a few clouds, sharp visibility to the horizon, 11th century.",
+   "istem": "High wide shot in clear late afternoon light: Seljuk cavalry sweeps in from both flanks completing the encirclement of the Byzantine army, long shadows, blue sky, sharp visibility, slow descending crane movement, epic historical film."
+  }
+ ],
+ "secim": "akilli"
+}

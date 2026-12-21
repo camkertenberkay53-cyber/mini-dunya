@@ -10,8 +10,16 @@ W, H = int(sys.argv[3]) // 16 * 16, int(sys.argv[4]) // 16 * 16
 TOHUM = int(sys.argv[5]) if len(sys.argv) > 5 else 7
 # Sinematik/tarihî üslup eki: her karede aynı "film dili" (tutarlılık)
 USLUP = (" Shot on ARRI Alexa 65 with anamorphic lens, cinematic historical epic film still, natural volumetric light, "
-         "atmospheric haze, realistic period-accurate costumes and armor, practical effects, rich film color grading, "
+         "realistic period-accurate costumes and armor, practical effects, rich film color grading, "
          "fine film grain, highly detailed, photorealistic, no text, no logo, no modern objects.")
+# AÇIK HAVA modu (varsayılan): sarı/puslu değil — berrak hava, mavi gök, nötr beyaz dengesi, keskin detay
+if os.environ.get("ACIK_HAVA", "1") == "1":
+    USLUP = (" Shot on ARRI Alexa 65, cinematic historical epic film still, crystal clear air, deep blue sky with crisp white clouds, "
+             "neutral daylight white balance, natural true-to-life colors, high clarity and contrast, razor sharp 8K detail, "
+             "realistic period-accurate costumes and armor, photorealistic, no text, no logo, no modern objects.")
+else:
+    USLUP = (" Shot on ARRI Alexa 65 with anamorphic lens, cinematic historical epic film still, natural volumetric light, "
+             "atmospheric haze," + USLUP)
 MODEL = os.environ.get("KARE_MODEL", "Tongyi-MAI/Z-Image-Turbo")   # FLUX.1-schnell HF girişi istiyor (kapılı); Z-Image-Turbo açık, 6B, foto-gerçekçi
 t = time.time()
 from diffusers import DiffusionPipeline

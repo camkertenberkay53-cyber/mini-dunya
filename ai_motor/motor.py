@@ -148,7 +148,12 @@ if ok_klipler:
     esit = []
     for n_, p_ in enumerate(ok_klipler):
         q_ = os.path.join(CIKTI, f"_esit_{n_:02d}.mp4")
-        subprocess.run(f"ffmpeg -v error -y -i {shlex.quote(p_)} -vf scale=1280:704:flags=lanczos,fps=24,format=yuv420p -an -c:v libx264 -crf 16 {q_}", shell=True)
+        if os.environ.get("HD", "1") == "1":   # 16→30 fps hareket ara karesi, 1080p, hafif soğutma (sarı ton), kontrast, keskinlik
+            vf = ("minterpolate=fps=30:mi_mode=mci:mc_mode=aobmc:me_mode=bidir:vsbmc=1,scale=1964:1080:flags=lanczos,crop=1920:1080,"
+                  "colorbalance=rm=-0.04:gm=-0.01:bm=0.05:rh=-0.03:bh=0.04,eq=contrast=1.06:saturation=1.04,cas=0.45,format=yuv420p")
+        else:
+            vf = "scale=1280:704:flags=lanczos,fps=24,format=yuv420p"
+        subprocess.run(f"ffmpeg -v error -y -i {shlex.quote(p_)} -vf {vf} -an -c:v libx264 -crf 16 -preset slow {q_}", shell=True)
         esit.append(q_)
     open(liste, "w").write("".join(f"file '{p}'\n" for p in esit))
     subprocess.run(f"ffmpeg -v error -y -f concat -safe 0 -i {liste} -c copy {son}", shell=True)
