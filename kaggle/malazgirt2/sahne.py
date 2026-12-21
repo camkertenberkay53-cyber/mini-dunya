@@ -323,10 +323,15 @@ except Exception:
     pass
 sonuc.setdefault("aygit", "CPU"); sonuc["hazirlik_sn"] = round(time.time() - T0, 1)
 sc.render.image_settings.file_format = "JPEG"; sc.render.image_settings.quality = 93
+DER = bool(os.environ.get("DERINLIK"))           # 1 → yapay zekâ kontrolü için derinlik videosu (+ ilk kare normal render)
+if DER:
+    sc.render.filepath = os.path.join(CIKTI, f"{CEKIM}_ilk.jpg"); sc.frame_set(KARE_BAS)
+    bpy.ops.render.render(write_still=True)        # başlangıç karesi: tam kalite (yapay zekâya ilk kare)
+    sinema.derinlik_cikisi(sc, yakin=5.0, uzak=float(os.environ.get("DERINLIK_UZAK", "2500")))
 sureler = []
 for i in ([t - 1 for t in TEK] if TEK else range(KARE)):
     f = KARE_BAS + i; sc.frame_set(f); t = time.time()
-    sc.render.filepath = os.path.join(CIKTI, f"{CEKIM}_{i + 1:04d}.jpg"); bpy.ops.render.render(write_still=True)
+    sc.render.filepath = os.path.join(CIKTI, f"{'D_' if DER else ''}{CEKIM}_{i + 1:04d}.jpg"); bpy.ops.render.render(write_still=True)
     sureler.append(round(time.time() - t, 2))
     if i % 24 == 0: print(f"kare {i + 1}/{KARE}: {sureler[-1]} sn", flush=True)
 sonuc["ort_kare_sn"] = round(sum(sureler) / max(1, len(sureler)), 2); sonuc["toplam_sn"] = round(time.time() - T0, 1)

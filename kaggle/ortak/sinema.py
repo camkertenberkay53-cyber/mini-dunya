@@ -108,3 +108,20 @@ def uygula(sc, profil="altin_saat", merkez=(0, 0, 0), yon_derece=250, atmosfer_a
         atmosfer(sc, profil, merkez)
     renk_duzeni(sc, profil, *mist)
     return s
+
+
+def derinlik_cikisi(sc, yakin=5.0, uzak=2500.0):
+    """Yapay zekâ kontrolü için DERİNLİK geçişi: yakın = beyaz, uzak = siyah (MiDaS/Depth-Anything biçimi).
+    Wan Fun Control bu videoyu alıp sahnenin düzenine (ordunun yeri, formasyon, kamera hareketi) sadık kalarak
+    gerçekçi görüntüyü kendisi üretir. Işık/doku/pus gerekmez → 1 örnek, gürültü giderme ve hareket bulanıklığı kapalı."""
+    vl = sc.view_layers[0]; vl.use_pass_mist = True
+    w = sc.world; w.mist_settings.start = yakin; w.mist_settings.depth = uzak - yakin; w.mist_settings.falloff = "INVERSE_QUADRATIC"
+    sc.view_settings.view_transform = "Standard"; sc.view_settings.look = "None"; sc.view_settings.exposure = 0
+    sc.use_nodes = True; ct = sc.node_tree; N, L = ct.nodes, ct.links
+    for n in list(N): N.remove(n)
+    rl = N.new("CompositorNodeRLayers"); out = N.new("CompositorNodeComposite")
+    ters = N.new("CompositorNodeInvert"); L.new(rl.outputs["Mist"], ters.inputs["Color"])
+    L.new(ters.outputs[0], out.inputs["Image"])
+    sc.render.use_motion_blur = False
+    if sc.render.engine == "CYCLES":
+        sc.cycles.samples = 1; sc.cycles.use_denoising = False; sc.cycles.use_adaptive_sampling = False
