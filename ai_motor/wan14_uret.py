@@ -36,6 +36,7 @@ config = {
     "sample_guide_scale": [3.5, 3.5], "sample_shift": 5.0, "enable_cfg": False,
     "cpu_offload": True, "offload_granularity": "block", "t5_cpu_offload": True, "vae_cpu_offload": False,
     "use_image_encoder": False, "boundary_step_index": 2, "denoising_step_list": [1000, 750, 500, 250],
+    "use_tiling_vae": True, "unload_modules": False,   # VAE parça parça çözer → kod çözmede bellek taşmaz (5B'de 35 dk sonra OOM yaşandı)
     "dit_quantized": True, "dit_quant_scheme": QUANT, "t5_quantized": False,
     "high_noise_quantized_ckpt": yuksek, "low_noise_quantized_ckpt": dusuk,
     "request_defaults": {"num_frames": KARE, "size": [H, W]},
