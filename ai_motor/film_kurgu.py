@@ -80,8 +80,16 @@ def klip_bul(klasor, ad):
     ham = sorted(f for f in os.listdir(klasor) if re.fullmatch(rf"\d+_{re.escape(ad)}\.mp4", f))
     if ham and os.environ.get("IYILESTIR", "1") == "1":
         iyi = os.path.join(klasor, f"_iyi_film_{ad}.mp4")
-        if not os.path.exists(iyi) or os.path.getmtime(iyi) < os.path.getmtime(os.path.join(klasor, ham[0])):
-            r = subprocess.run([sys.executable, os.path.join(BURASI, "iyilestir.py"), os.path.join(klasor, ham[0]), iyi])
+        kaynak = os.path.join(klasor, ham[0])
+        if not os.path.exists(iyi) or os.path.getmtime(iyi) < os.path.getmtime(kaynak):
+            r = None
+            if os.environ.get("BUYUTME", "seedvr") == "seedvr" and not getattr(klip_bul, "_seedvr_yok", False):
+                r = subprocess.run([sys.executable, os.path.join(BURASI, "seedvr_uret.py"), kaynak, iyi])   # zamansal tutarlı
+                if r.returncode:
+                    klip_bul._seedvr_yok = True                   # bir kez çökerse film boyunca Real-ESRGAN
+                    print("SeedVR2 kullanılamadı → Real-ESRGAN", flush=True)
+            if r is None or r.returncode:
+                r = subprocess.run([sys.executable, os.path.join(BURASI, "iyilestir.py"), kaynak, iyi])
             if r.returncode:
                 print(f"iyileştirme başarısız ({ad}) → HD kopya", flush=True)
         if os.path.exists(iyi):
@@ -161,6 +169,31 @@ def bolum_bilgi(spec_yol, zemin, hedef_sn, cikti):
 
 
 # ------------------------------------------------------------------ ses
+def foley_hazirla(P, B, klasor, dizin):
+    """Görüntüye senkron ses efekti (HunyuanVideo-Foley) — klip başına _foley_<ad>.wav. İsteğe bağlı; hata kurguyu durdurmaz."""
+    if os.environ.get("FOLEY", "1") != "1":
+        return
+    is_yol = os.path.join(BURASI, "isler", P["ad"] + ".json")
+    istemler = {c["ad"]: c.get("istem", "") for c in (json.load(open(is_yol)).get("cekimler", []) if os.path.exists(is_yol) else [])}
+    isler = []
+    for b in B:
+        if b["tip"] != "klip":
+            continue
+        cik = os.path.join(klasor, f"_foley_{b['dosya']}.wav")
+        ham = sorted(f for f in os.listdir(klasor) if re.fullmatch(rf"\d+_{re.escape(b['dosya'])}\.mp4", f))
+        if os.path.exists(cik) or not ham:
+            continue
+        gorsel = (istemler.get(b["dosya"]) or "")[:300]
+        isler.append({"video": os.path.join(klasor, ham[0]), "cikti": cik,
+                      "istem": f"Realistic battle foley for this scene: {gorsel} Swords, armor, horses, footsteps, wind, distant shouts; no music, no speech."})
+    if not isler:
+        return
+    lst = os.path.join(dizin, "foley_isler.json"); json.dump(isler, open(lst, "w"), ensure_ascii=False)
+    r = subprocess.run([sys.executable, os.path.join(BURASI, "foley_uret.py"), lst])
+    print("foley:", "tamam" if r.returncode == 0 else "kullanılamadı (klip sesleri / sessiz)", flush=True)
+
+
+
 def muzik_al(dizin, toplam, istem, sinirlar):
     hedef = os.path.join(dizin, "muzik.wav")
     if os.environ.get("MUZIK", "ace") == "ace" and not os.path.exists(hedef):
@@ -216,6 +249,7 @@ def main():
     dizin = os.path.join(os.path.dirname(os.path.abspath(cikti)), "_kurgu_" + P["ad"]); os.makedirs(dizin, exist_ok=True)
     B = P["bolumler"]
     wavlar = anlatim_uret({f"b{i:02d}": b.get("anlatim", "") for i, b in enumerate(B)}, dizin)
+    foley_hazirla(P, B, klasor, dizin)
     sesler = {i: wav_oku(p) for i, p in wavlar.items()}
 
     parcalar, zaman, alt, sinirlar = [], 0.0, [], []
@@ -263,10 +297,10 @@ def main():
         if b["tip"] != "klip":
             continue
         try:
-            kaynak_ = klip_bul(klasor, b["dosya"])[0]
+            fol = os.path.join(klasor, f"_foley_{b['dosya']}.wav")
             ham_ = sorted(f for f in os.listdir(klasor) if re.fullmatch(rf"\d+_{re.escape(b['dosya'])}\.mp4", f))
-            src = os.path.join(klasor, ham_[0]) if ham_ else kaynak_
-            if "audio" not in kos(["ffprobe", "-v", "error", "-show_entries", "stream=codec_type", "-of", "csv=p=0", src]):
+            src = fol if os.path.exists(fol) else (os.path.join(klasor, ham_[0]) if ham_ else None)
+            if not src or "audio" not in kos(["ffprobe", "-v", "error", "-show_entries", "stream=codec_type", "-of", "csv=p=0", src]):
                 continue
             w_ = os.path.join(dizin, f"sahne_{bid}.wav")
             kos(["ffmpeg", "-v", "error", "-y", "-i", src, "-vn", "-ac", "1", "-ar", str(SR), w_])
