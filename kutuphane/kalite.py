@@ -73,17 +73,27 @@ with torch.no_grad():
         for u, x in zip(uids[i:i + 64], e): emb[u] = x
         if i % 1280 == 0: print("clip", i, flush=True)
 
+CELDIRICI_AD = ["a statue or sculpture", "a toy", "a skeleton", "a landscape terrain", "a building", "a modern car", "an engine or machine part",
+               "a fruit or food", "a sea creature", "a playground", "a fantasy monster or creature", "a sword or weapon", "a piece of furniture",
+               "a robot or mech", "a cartoon character", "a modern person in casual clothes", "a spaceship", "an insect", "a chess piece", "a bust or head"]
+CEL = metin(CELDIRICI_AD)
+sorgu_cel = {}
+for q, i in sidx.items():   # sorguya çok benzeyen çeldiricileri çıkar (örn. "sword" sorgusunda "a sword or weapon")
+    benz = (S[i] @ CEL.T)
+    sorgu_cel[q] = [j for j in range(len(CELDIRICI_AD)) if float(benz[j]) < 0.80]
+
 sonuc = {}
 for u, x in emb.items():
-    v = hedef[u]
+    v = hedef[u]; q = v.get("sorgu", "")
     gercek = float(torch.softmax(100 * torch.cat([x @ IYI.T, x @ KOTU.T]), 0)[:3].sum())
-    s = float(x @ S[sidx[v.get("sorgu", "")]]); g = float((x @ GENEL.T).max())
-    konu = s - g                                    # sorguya, genel nesneden daha çok benziyor mu
+    cel = sorgu_cel[q]
+    log = torch.cat([(x @ S[sidx[q]]).reshape(1), x @ CEL[cel].T]) * 100
+    konu = float(torch.softmax(log, 0)[0])          # sorgu, çeldiricilere karşı olasılık
     begeni = math.log10(1 + (v.get("begeni") or 0)) / 4
-    puan = 0.45 * gercek + 0.35 * max(0.0, min(1.0, (konu + 0.03) / 0.08)) + 0.20 * min(1.0, begeni)
-    karar = "iyi" if (puan >= 0.55 and gercek >= 0.45 and konu > -0.01) else ("orta" if puan >= 0.40 and konu > -0.03 else "ele")
-    sonuc[u] = {"gercekcilik": round(gercek, 3), "konu": round(konu, 4), "puan": round(puan, 3), "karar": karar,
-                "sorgu": v.get("sorgu"), "kategori": v.get("kategori"), "ad": v.get("ad"), "veri_seti": v.get("veri_seti")}
+    puan = 0.40 * gercek + 0.45 * konu + 0.15 * min(1.0, begeni)
+    karar = "iyi" if (konu >= 0.55 and gercek >= 0.5 and puan >= 0.6) else ("orta" if konu >= 0.35 and puan >= 0.45 else "ele")
+    sonuc[u] = {"gercekcilik": round(gercek, 3), "konu": round(konu, 3), "puan": round(puan, 3), "karar": karar,
+                "sorgu": q, "kategori": v.get("kategori"), "ad": v.get("ad"), "veri_seti": v.get("veri_seti")}
 json.dump(sonuc, open(f"{CIKTI}/kalite.json", "w"), ensure_ascii=False, indent=0)
 say = {}
 for r in sonuc.values(): say[r["karar"]] = say.get(r["karar"], 0) + 1
@@ -96,13 +106,13 @@ ANAHTAR = os.environ.get("ANAHTAR", "horse,war horse,horse archer,cavalry,knight
 for q in ANAHTAR:
     al_ = sorted([u for u, r in sonuc.items() if (r["sorgu"] or "") == q], key=lambda u: -sonuc[u]["puan"])[:24]
     if not al_: continue
-    W, H = 6 * 256, math.ceil(len(al_) / 6) * 280
+    W, H = 6 * 256, math.ceil(len(al_) / 6) * 170   # (kontak sayfası 256x144 önizleme + yazı)
     sayfa = Image.new("RGB", (W, H), (20, 20, 20)); d = ImageDraw.Draw(sayfa)
     for i, u in enumerate(al_):
         im = resimler[u].copy(); im.thumbnail((256, 256))
-        x, y = (i % 6) * 256, (i // 6) * 280
+        x, y = (i % 6) * 256, (i // 6) * 170
         sayfa.paste(im, (x, y)); r = sonuc[u]
-        d.text((x + 4, y + 258), f"{i+1} {r['karar']} p{r['puan']:.2f} g{r['gercekcilik']:.2f}", fill=(255, 255, 0) if r["karar"] == "iyi" else (200, 200, 200))
+        d.text((x + 4, y + 150), f"{i+1} {r['karar']} p{r['puan']:.2f} k{r['konu']:.2f} g{r['gercekcilik']:.2f}", fill=(255, 255, 0) if r["karar"] == "iyi" else (200, 200, 200))
     sayfa.save(f"{CIKTI}/onizleme/{q.replace(' ', '_')}.jpg", quality=80)
     json.dump(al_, open(f"{CIKTI}/onizleme/{q.replace(' ', '_')}.json", "w"))
 print("bitti")
