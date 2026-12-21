@@ -1,0 +1,20 @@
+{
+ "_aciklama": "Plan türüne ve istem anahtar kelimelerine göre model seçimi. Test sonuçlarıyla güncellenir.",
+ "plan": {
+  "genis": "ltx",
+  "gecis": "ltx",
+  "atmosfer": "ltx",
+  "harita": "ltx",
+  "orta": "wan",
+  "yakin": "wan",
+  "detay": "wan"
+ },
+ "anahtar": {
+  "close-up": "wan",
+  "face": "wan",
+  "hands": "wan",
+  "aerial": "ltx",
+  "drone": "ltx",
+  "timelapse": "ltx"
+ }
+}
