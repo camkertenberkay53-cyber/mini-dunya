@@ -1,0 +1,2 @@
+SONUC acg_zemin: 281 varlık, 7.93 GB, 0 hata
+VERI_SETI berkayamkerten/tk-acg-zemin

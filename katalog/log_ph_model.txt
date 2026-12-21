@@ -1,0 +1,4 @@
+polyhaven models: 522 varlık
+SONUC ph_model: 521 varlık, 6.87 GB, 1 hata
+  hata ('decorative_book_set_01', "'gltf'")
+VERI_SETI berkayamkerten/tk-ph-model

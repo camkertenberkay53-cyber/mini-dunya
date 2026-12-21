@@ -1,0 +1,4 @@
+polyhaven textures: 873 varlık
+boyut sınırı
+SONUC ph_doku: 762 varlık, 9.01 GB, 0 hata
+VERI_SETI berkayamkerten/tk-ph-doku

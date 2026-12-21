@@ -1,0 +1,5 @@
+Upload successful: parca_03.zip (1GB)
+Starting upload for file katalog_ph_doku.json
+  0%|          | 0.00/419k [00:00<?, ?B/s]100%|██████████| 419k/419k [00:00<00:00, 691kB/s]
+Upload successful: katalog_ph_doku.json (419KB)
+Your private Dataset is being created. Please check progress at https://www.kaggle.com/datasets/berkayamkerten/tk-ph-doku
