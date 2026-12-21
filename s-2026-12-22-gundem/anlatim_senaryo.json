@@ -1,0 +1,227 @@
+{
+ "baslik": "Dünyayı Değiştiren O Karar! Savaşların Gizli Bedeli 🌍",
+ "aciklama": "Tarih boyunca verilen tek bir savaş kararı ticaret yollarını, ekonomileri ve insanlığın kaderini nasıl değiştirdi? Haklı savaş teorisinden modern çatışmaların sivil bilançosuna uzanan çarpıcı gerçekler.",
+ "sahneler": [
+  {
+   "tur": "dunya",
+   "etiket": "GÜNDEM | KIRILMA NOKTASI",
+   "baslik": "TEK BİR GÜN DÜNYAYI DEĞİŞTİRDİ!",
+   "kamera": {
+    "merkez": [
+     15.0,
+     48.0
+    ],
+    "genislik_km": 4000
+   },
+   "ulkeler": [
+    {
+     "iso": "PL"
+    },
+    {
+     "iso": "DE",
+     "renk": "#333333"
+    }
+   ],
+   "toplar": [
+    {
+     "iso": "PL",
+     "konum": [
+      19.0,
+      52.0
+     ],
+     "ifade": "kararli",
+     "sapka": "asker"
+    }
+   ],
+   "anlatim": [
+    {
+     "metin": "Tarihin akışı, meşruiyet iddiasıyla başlatılan tek bir kararla kökünden değişti.",
+     "anlam": "olay",
+     "kartlar": [
+      "C19"
+     ]
+    },
+    {
+     "metin": "Topraklarımızı ve zengin ticaret yollarını korumak zorundaydık!",
+     "anlam": "neden",
+     "konusan": "PL",
+     "kartlar": [
+      "C19"
+     ]
+    }
+   ]
+  },
+  {
+   "tur": "harita",
+   "harita_turu": "savas",
+   "gorunum": "eski",
+   "yil": 1410,
+   "kamera": {
+    "merkez": [
+     20.0,
+     53.5
+    ],
+    "genislik_km": 1500
+   },
+   "kamera_son": {
+    "merkez": [
+     19.5,
+     52.5
+    ],
+    "genislik_km": 1100
+   },
+   "devletler": [
+    {
+     "ad": "Polonya",
+     "rakip": false,
+     "yayilma_merkezi": "Krakow"
+    },
+    {
+     "ad": "Töton",
+     "rakip": true,
+     "yayilma_merkezi": "Marienburg"
+    }
+   ],
+   "savas": {
+    "yer": "Grunwald",
+    "taraflar": [
+     "Polonya",
+     "Töton"
+    ],
+    "kazanan": "Polonya",
+    "etiket": "Grunwald 1410"
+   },
+   "sehirler": [
+    {
+     "ad": "Krakow",
+     "vurgu": true,
+     "konum": [
+      19.94,
+      50.06
+     ]
+    }
+   ],
+   "anlatim": [
+    {
+     "metin": "1. HAKLI SAVAŞ: Stanisław, Polonya Krallığı'nın Töton Şövalyelerine karşı savaşını haklı ilan etti.",
+     "anlam": "tanim",
+     "kartlar": [
+      "C19"
+     ]
+    }
+   ]
+  },
+  {
+   "tur": "yazi",
+   "satirlar": [
+    "180 KM",
+    "TEK BİR GÜNDE"
+   ],
+   "vurgu": 0,
+   "alt": "Haber ve ikmal kuryelerinin günlük menzili",
+   "anlatim": [
+    {
+     "metin": "Kaynakları korumak için sevk edilen süvariler günde tam 180 kilometre yol alabiliyordu.",
+     "anlam": "buyukluk",
+     "kartlar": [
+      "C6"
+     ]
+    }
+   ]
+  },
+  {
+   "tur": "olcek",
+   "baslik": "SAVAŞLARDA SİVİL KAYIP ORANI",
+   "birim": "%",
+   "ogeler": [
+    {
+     "etiket": "Eski Dönem",
+     "deger": 10
+    },
+    {
+     "etiket": "II. Dünya Savaşı",
+     "deger": 50
+    },
+    {
+     "etiket": "20. Yüzyıl Sonu",
+     "deger": 75
+    }
+   ],
+   "anlatim": [
+    {
+     "metin": "3. AĞIR FATURA: Savaşlardaki ortalama yüzde 10'luk sivil kayıp, 20. yüzyılın sonunda yüzde 75'e fırladı.",
+     "anlam": "karsilastirma",
+     "kartlar": [
+      "C2"
+     ]
+    }
+   ]
+  },
+  {
+   "tur": "nokta",
+   "baslik": "PATLAYICI SİLAHLARDA SİVİL KAYIP",
+   "birim": "100 yaralı ve vefattan",
+   "gruplar": [
+    {
+     "etiket": "Siviller",
+     "deger": 91
+    },
+    {
+     "etiket": "Askerler",
+     "deger": 9
+    }
+   ],
+   "anlatim": [
+    {
+     "metin": "4. MESKÛN MAHAL: 2011-2020 arasında nüfuslu alanlarda patlayıcı silah kaynaklı kayıpların yüzde 91'i sivillerdi.",
+     "anlam": "buyukluk",
+     "kartlar": [
+      "C26"
+     ]
+    }
+   ]
+  },
+  {
+   "tur": "dunya",
+   "etiket": "SON SÖZ | SENİN KARARIN",
+   "kamera": {
+    "merkez": [
+     29.0,
+     41.0
+    ],
+    "genislik_km": 1200
+   },
+   "ulkeler": [
+    {
+     "iso": "TR"
+    }
+   ],
+   "toplar": [
+    {
+     "iso": "TR",
+     "konum": [
+      29.0,
+      41.0
+     ],
+     "ifade": "kararli",
+     "sapka": "yok"
+    }
+   ],
+   "buyuk_yazi": {
+    "yazi": "HANGİ KARARI VERİRDİNİZ?",
+    "ust": "YORUMLARDA BULUŞALIM",
+    "cumle": 0
+   },
+   "anlatim": [
+    {
+     "metin": "Tarihi değiştiren o tek günde siz karar verici olsaydınız hangi yolu seçerdiniz?",
+     "anlam": "neden",
+     "kartlar": [
+      "C19"
+     ]
+    }
+   ]
+  }
+ ],
+ "_dikey": true
+}
