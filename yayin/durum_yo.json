@@ -4036,6 +4036,122 @@
   "video": "s-2026-12-21-p2-baarle-kasabasinda-iki-ulke-ic-ice.mp4",
   "video_id": "T9QjKSmve0w"
  },
+ "s-2026-12-22-pangea-hala-tek-kita-olsaydi-turkiye-nerede-olur": {
+  "cesitlilik": {
+   "aci": "miras",
+   "kanca": "soru",
+   "kapanis": "en"
+  },
+  "durum": "yuklendi",
+  "gercek_konu": "Pangea hâlâ tek kıta olsaydı Türkiye nerede olurdu",
+  "gizlilik": "private",
+  "gorsel_birlesim": {
+   "cerceve": "tam",
+   "dekor_tohum": 255781,
+   "doku": "isik",
+   "gecis": "yakinlas",
+   "gecis_sn": 0.59,
+   "kamera": "itis",
+   "palet": "canli",
+   "yazi": "klasik",
+   "yon": 0
+  },
+  "gorsel_imza": [
+   "dunya:toplar",
+   "dunya:toplar",
+   "harita",
+   "alternatif",
+   "harita:isaretler",
+   "dunya:damga"
+  ],
+  "gorsel_kimlik": {
+   "animasyon": [
+    "alternatif",
+    "damga",
+    "dunya",
+    "harita",
+    "isaretler",
+    "toplar",
+    "ulkeler"
+   ],
+   "kamera": [
+    "yaklas",
+    "sabit",
+    "sabit",
+    "yok",
+    "yaklas",
+    "yaklas"
+   ],
+   "sahne": [
+    "dunya:toplar",
+    "dunya:toplar",
+    "harita",
+    "alternatif",
+    "harita:isaretler",
+    "dunya:damga"
+   ],
+   "varlik": [
+    "ikon:kale"
+   ],
+   "zemin": [
+    "gorunum:canli",
+    "aile:alternatif",
+    "aile:dunya",
+    "aile:harita",
+    "palet:canli",
+    "yazi:klasik",
+    "gecis:yakinlas",
+    "kameradili:itis",
+    "doku:isik",
+    "cerceve:tam"
+   ]
+  },
+  "guncelleme": "2026-12-21T00:39:48+00:00",
+  "gundem": null,
+  "kanca": "Pangea hiç parçalanmasaydı bugün Türkiye tam olarak nerede olurdu dersin?",
+  "kare_izi": [
+   "ebe1a6ecf4d6bc30|422a2c56628bb85053483a3d|2b8070311c252e39414e634e30354713",
+   "e9e1e6e470b6ba5c|3f323350549db1604f413c35|2595812f1f3531363e4c4a3d29294428",
+   "69b716e6f2b2395e|403a384c519196444b5c5442|1b565423233f304b3e60545e342d4d32",
+   "69ebcbebe9777939|4e323a534879a24e56504d44|156260222c503b4a38625853261f3f31",
+   "79a7c3e3e973b138|524c3e4b4f787a524358514f|185a57212f633c45306f624d1c234624",
+   "33c3d23ae2e86006|3d42364f5d88c6673d3b3e29|357b66384c4c625e2a534e2b171f1909",
+   "33e3da3ae0687206|473231674e82ca673f44372a|2a776d3a4e506a6327565127161d1109",
+   "7363da3af068720c|3a4735654882c06648353736|357d67324e4e616225504f28181e1910",
+   "6044b2e6337e3c1a|533b58783c5b8542417d3a42|6567370b70823c0d00086e8e3308402c",
+   "900526e6b3b83428|4d2f595e455e7c48527b4b43|612f2c1b647b3e4c11206a7b1c214120",
+   "d10b3266b2383438|4e2f535c44667b4c5c6f424b|5f2f2a1174844555101b66731b1d3b24",
+   "f448c8cc1ee80000|370f081338c4ff4d24371b1c|61ffff44133c3515081c200b04040404",
+   "f07898c4b5fc0000|3d17212e35a0ff462e3a1c28|3ac3b82c396450442c4b461b02020202",
+   "ec48b8ccbab60000|5e31362b407fff4b35343837|2c837e222a4c66463853797802020202",
+   "cc48b8ccbab20000|5c2b35303a8bff503837363d|2b7e7b232a4c654838567d7a01010101",
+   "8c8e4ae58e1c0c8f|58393940414c6f3552986a66|291517243a4c626d6723304177252766",
+   "f34736ecf4d69c30|47383a5d65798f4951554d36|28443c37222e37444d556a5a3b415414",
+   "b30fb7e6f0b65838|473947535674995153554041|264641342437343f535c684f3637551d",
+   "f38fb7e430b6183c|3d3f3d5b51739d4e594e5339|1d42423a253a3740525b5e4c38355628",
+   "b36785e672b299ea|443b444b507a915a5e494644|1a46442c233b384c475a605232305239",
+   "326d5f2a70b2b94e|4b333f5354798d5255534e44|1a454f27263d374d3d605b58332e5036",
+   "717f86e3e37231b9|3f3c37494d7a8e535d594757|154e57272b41314e3866575f30294635",
+   "71f3b3ebe9673139|5d413e483d787751536a4651|135055262a5a3c46387465551e234327",
+   "f1470b6ae8f13138|4e514140496c8d4e55544f4d|1659532d3155433b306f6b4c1b2c4222",
+   "f1ab91e3ea7271b0|563a3e4846668352575e5c4d|2152582a2f6a3e3a347a5a3e19374316",
+   "b19394e9e832e170|593c45484468895f53595242|29504c2231654635326f65441b493915",
+   "b1633169e832e170|5f453d454260885b5f644245|1f4d4d243c6b4b332d676940234a3314"
+  ],
+  "kimlik": "s-2026-12-22-pangea-hala-tek-kita-olsaydi-turkiye-nerede-olur",
+  "maliyet": {
+   "tl": 3.8,
+   "usd": 0.076
+  },
+  "ozgunluk_puani": 70,
+  "publishAt": "2026-12-22T06:30:00Z",
+  "sure_sn": 39.86,
+  "tarz": "dunya",
+  "tema": null,
+  "url": "https://youtu.be/oEcPpo0p9GY",
+  "video": "s-2026-12-22-pangea-hala-tek-kita-olsaydi-turkiye-nerede-olur.mp4",
+  "video_id": "oEcPpo0p9GY"
+ },
  "u-2026-12-08-araba-nasil-icat-edildi-ve-dunyaya-nasil-yayildi": {
   "cesitlilik": {
    "aci": "ekonomi",
