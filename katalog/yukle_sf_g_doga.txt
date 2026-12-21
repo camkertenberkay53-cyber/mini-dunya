@@ -1,0 +1,5 @@
+Upload successful: parca_04.zip (1GB)
+Starting upload for file katalog_sf_g_doga.json
+  0%|          | 0.00/664k [00:00<?, ?B/s]100%|██████████| 664k/664k [00:00<00:00, 2.98MB/s]
+Upload successful: katalog_sf_g_doga.json (664KB)
+Your private Dataset is being created. Please check progress at https://www.kaggle.com/datasets/berkayamkerten/tk-ov-g-doga-12210633

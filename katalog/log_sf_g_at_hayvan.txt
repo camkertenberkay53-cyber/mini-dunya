@@ -1,0 +1,20 @@
+dizin: 708311
+06:20:46 horse: 40/776 aday  (toplam 40, 0.32 GB)
+06:20:49 stallion: 9/9 aday  (toplam 49, 0.34 GB)
+06:20:54 war horse: 15/15 aday  (toplam 64, 0.43 GB)
+06:21:06 pony: 40/312 aday  (toplam 104, 0.64 GB)
+06:21:19 camel: 40/95 aday  (toplam 144, 0.91 GB)
+06:21:29 elephant: 40/485 aday  (toplam 184, 1.20 GB)
+06:21:41 ox: 40/13928 aday  (toplam 224, 1.54 GB)
+06:21:51 donkey: 40/105 aday  (toplam 264, 1.67 GB)
+06:22:06 mule: 40/102 aday  (toplam 304, 2.08 GB)
+06:22:17 dog: 40/1982 aday  (toplam 344, 2.35 GB)
+06:22:30 wolf: 40/660 aday  (toplam 384, 2.72 GB)
+06:22:41 eagle: 40/451 aday  (toplam 424, 3.06 GB)
+06:22:50 vulture: 31/31 aday  (toplam 455, 3.18 GB)
+06:23:01 crow: 40/719 aday  (toplam 495, 3.52 GB)
+06:23:07 cattle: 19/19 aday  (toplam 514, 3.64 GB)
+06:23:21 sheep: 40/277 aday  (toplam 554, 3.99 GB)
+06:23:35 goat: 40/154 aday  (toplam 594, 4.44 GB)
+SONUC sf_g_at_hayvan: 594 varlık, 4.44 GB, 0 hata
+VERI_SETI berkayamkerten/tk-ov-g-at-hayvan-12210623

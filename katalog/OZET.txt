@@ -10,6 +10,17 @@ sf_cevre: 99
 sf_deniz_eski: 101
 sf_efekt_doga: 101
 sf_erken_modern: 68
+sf_g_asker_eski: 1137
+sf_g_asker_modern: 535
+sf_g_at_hayvan: 570
+sf_g_doga: 846
+sf_g_esya: 1093
+sf_g_gemi: 822
+sf_g_kale_kusatma: 885
+sf_g_kara_araci: 736
+sf_g_modern_silah: 961
+sf_g_sehir_tarih: 680
+sf_g_ucak: 759
 sf_kusatma: 159
 sf_orta_dogu_osmanli: 52
 sf_silah_donanim: 99
@@ -18,4 +29,4 @@ sf_ww2_deniz: 46
 sf_ww2_genis: 105
 sf_ww2_hava: 199
 sf_ww2_kara: 156
-TOPLAM: 4414
+TOPLAM: 13438

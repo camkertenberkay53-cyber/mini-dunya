@@ -1,0 +1,5 @@
+Upload successful: parca_04.zip (20MB)
+Starting upload for file katalog_sf_g_asker_modern.json
+  0%|          | 0.00/434k [00:00<?, ?B/s]100%|██████████| 434k/434k [00:00<00:00, 1.20MB/s]
+Upload successful: katalog_sf_g_asker_modern.json (434KB)
+Your private Dataset is being created. Please check progress at https://www.kaggle.com/datasets/berkayamkerten/tk-ov-g-asker-modern-12210622
