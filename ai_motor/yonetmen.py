@@ -17,6 +17,7 @@ import datetime, json, os, re, sys, urllib.request
 BURASI = os.path.dirname(os.path.abspath(__file__)); REPO = os.path.dirname(BURASI)
 HEDEF_DK = float(os.environ.get("HEDEF_DK", "12"))
 MAX_VIDEO_KLIP = int(os.environ.get("MAX_VIDEO_KLIP", "45"))
+KISA = os.environ.get("KISA") == "1"                 # Shorts modu: ~45 sn, dikey 9:16, bilgi/harita yok
 MAX_KAHRAMAN = int(os.environ.get("MAX_KAHRAMAN", "11"))
 MODEL = os.environ.get("YONETMEN_MODEL", "gemini-flash-latest")
 PLAN_ON = {"genis": "Wide establishing shot", "hava": "Aerial drone shot", "orta": "Medium shot",
@@ -107,6 +108,7 @@ Return ONLY JSON:
    "hareket":"English: motion and camera movement for video (empty for kare)",
    "kahraman":true/false, "devam":true/false, "bilgi":"baslik|ordu|null", "evreler":["map phase ids, only for harita"]}}]}}
 {harita_notu}
+{kisa_notu}
 Rules: 'klip' = moving video shot (battle, charges, duels, cannons); 'kare' = still cinematic photograph for calmer moments
 (maps of terrain, portraits, aftermath, camps); 'bilgi' only for the title card and the army comparison (max 2-3 total).
 Alternate shot sizes; include at least one 1-vs-1 duel as a LONG CONTINUOUS TAKE: 3-4 consecutive 'yakin' klip sections
@@ -127,6 +129,8 @@ def derle(K, konu, ad):
                 b["tip"] = "kare"; b["plan"] = "hava"           # doğrulanmış harita yoksa havadan arazi karesi
             else:
                 b["evreler"] = ev[:2]
+        if KISA and b.get("tip") in ("bilgi", "harita"):
+            continue                                            # Shorts: bilgi ekranı/harita yok
         if b.get("tip") in ("klip", "kare", "bilgi", "harita"):
             B.append(b)
     # kanca: ilk 8 bölümde bilgi yok (bilgi ekranları sona/araya taşınır)
@@ -184,7 +188,8 @@ def derle(K, konu, ad):
         isim = f"s{i:03d}"
         kartlar = " ".join(f"{kart_k[c]['ad']}: {kart_k[c]['kart']}." for c in b.get("karakterler", []) if c in kart_k)
         mekan = kart_m.get(b.get("mekan"), "")
-        kare_istem = (f"{PLAN_ON.get(b.get('plan'), 'Medium shot')} in clear natural daylight, {b.get('gorsel', '')}. "
+        kare_istem = (("Vertical 9:16 portrait framing, subject centered, " if KISA else "") +
+                      f"{PLAN_ON.get(b.get('plan'), 'Medium shot')} in clear natural daylight, {b.get('gorsel', '')}. "
                       f"Setting: {mekan}. {kartlar} {CEVRE}.").strip()
         c = {"ad": isim, "plan": "genis" if b.get("plan") == "hava" else b.get("plan", "orta"), "kare_istem": kare_istem,
              "istem": f"{b.get('hareket') or 'subtle natural motion, slow cinematic camera'}, {b.get('gorsel', '')}, crisp detail, historical epic film."}
@@ -207,7 +212,7 @@ def derle(K, konu, ad):
             bol["alt_yazi"] = {"ad": yeni[0]["ad"], "unvan": yeni[0].get("unvan", "")}; gorulen.add(yeni[0]["id"])
         bolumler.append(bol)
 
-    is_ = {"ad": ad, "baslik": K.get("baslik", konu), "cozunurluk": "1280*704", "secim": "akilli",
+    is_ = {"ad": ad, "baslik": K.get("baslik", konu), "cozunurluk": "704*1280" if KISA else "1280*704", "dikey": KISA, "secim": "akilli",
            "negatif": ("modern clothing, cars, glass buildings, text, watermark, logo, cartoon, anime, video game render, "
                        "plastic look, blurry, deformed hands, extra limbs, morphing, duplicate faces, low quality, static image, "
                        "yellow tint, sepia, orange haze, fog, washed out, low contrast, empty plain"),
@@ -266,8 +271,8 @@ def dogrula(K, konu):
 
 def main():
     konu = sys.argv[1] if len(sys.argv) > 1 else konu_sec()
-    ad = slug(konu)
-    print("KONU:", konu, flush=True)
+    ad = slug(konu) + ("_shorts" if KISA else "")
+    print("KONU:", konu, "(SHORTS 9:16)" if KISA else "", flush=True)
     olgular = gemini(ARASTIRMA.format(konu=konu), json_mu=False, arama=True)
     os.makedirs(os.path.join(BURASI, "isler", "arastirma"), exist_ok=True)
     open(os.path.join(BURASI, "isler", "arastirma", ad + ".md"), "w").write(olgular)
@@ -276,7 +281,16 @@ def main():
     notu = ("Verified tactical MAP phases are available; use 'tip':'harita' sections (4-6 total, during the battle phases) "
             "with 'evreler' chosen from: " + "; ".join(f"{i}={b} ({a})" for i, b, a in ev)) if ev else \
            "No verified map data: do not use 'harita' sections."
-    K = gemini(SENARYO.format(konu=konu, olgular=olgular[:12000], sn=sn, dk=HEDEF_DK, harita_notu=notu))
+    kisa = ""
+    if KISA:                                   # YouTube Shorts: ~45 sn dikey, tek nefeste izlenen sinematik an
+        sn, notu = int(os.environ.get("KISA_BOLUM", "8")), "No 'harita' and no 'bilgi' sections."
+        kisa = ("THIS IS A 45-SECOND VERTICAL (9:16) YOUTUBE SHORT, NOT THE FULL FILM. Exactly {n} sections, about 5-6 seconds each. "
+                "Section 1 is the single most spectacular battle moment with a hook narration (a shocking fact or a question) "
+                "in the first 3 seconds. Mostly 'klip' (at most 2 'kare'), shot sizes 'orta'/'yakin'/'genis' framed for a tall "
+                "vertical screen (subject centered, strong foreground). Narration max 14 words per section, fast and punchy. "
+                "The last section ends with a strong line that makes viewers want the full documentary. "
+                "Ignore the duel/charge long-take rule below except for at most one 2-section devam pair.").format(n=sn)
+    K = gemini(SENARYO.format(konu=konu, olgular=olgular[:12000], sn=sn, dk=HEDEF_DK, harita_notu=notu, kisa_notu=kisa))
     K = dogrula(K, konu)
     is_, film = derle(K, konu, ad)
     json.dump(K.get("dogrulama", []), open(os.path.join(BURASI, "isler", "arastirma", ad + "_dogrulama.json"), "w"), ensure_ascii=False, indent=1)

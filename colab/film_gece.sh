@@ -24,8 +24,12 @@ if [ "$ACIK_SA" -ge "${HIZLI_ESIK_SA:-16}" ]; then export FOLEY=0 IYILESTIR=0; e
 python ai_motor/film_kurgu.py ai_motor/isler/film/$PLAN.json $C $C/${PLAN}.mp4
 # Uzun filmden dikey Shorts (günde 1 Shorts: haftada 2 filmden ~7)
 SHORTS_BASLIK=${SHORTS_BASLIK:-$(python -c "import json;print(json.load(open('ai_motor/isler/film/$PLAN.json')).get('shorts_baslik',''))")}
-python ai_motor/shorts_kes.py $C/${PLAN}.mp4 $C/_kurgu_${PLAN} $C/shorts 4 "${SHORTS_BASLIK:-}"
+if [ "${DIKEY:-0}" = "1" ]; then
+  TAM=1 python ai_motor/shorts_kes.py $C/${PLAN}.mp4 $C/_kurgu_${PLAN} $C/shorts 1 "${SHORTS_BASLIK:-}"   # dikey film = tek Shorts (altyazılı)
+else
+  python ai_motor/shorts_kes.py $C/${PLAN}.mp4 $C/_kurgu_${PLAN} $C/shorts 4 "${SHORTS_BASLIK:-}"
+fi
 # Kapak görseli + başlık önerileri, ardından yapay zekâ eleştirmen (filmi izler, bozuk çekimleri işaretler)
-python ai_motor/kapak.py ai_motor/isler/film/$PLAN.json $C $C/kapak
+[ "${DIKEY:-0}" = "1" ] || python ai_motor/kapak.py ai_motor/isler/film/$PLAN.json $C $C/kapak
 python ai_motor/elestirmen.py $C/${PLAN}.mp4 $C/_kurgu_${PLAN} || echo "eleştirmen çalışmadı"
 echo "FILM_BITTI $(date)"; ls -la $C/${PLAN}.*

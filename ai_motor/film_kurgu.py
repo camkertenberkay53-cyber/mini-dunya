@@ -19,6 +19,9 @@ import soundfile as sf
 BURASI = os.path.dirname(os.path.abspath(__file__)); REPO = os.path.dirname(BURASI)
 sys.path.insert(0, REPO); sys.path.append(BURASI)   # depo önce: "motor" paketi (kanal) ai_motor/motor.py ile karışmasın
 SR, FPS, W, H = 48000, 30, 1920, 1080
+DIKEY = os.environ.get("DIKEY") == "1"     # Shorts: 9:16 dikey (1080x1920)
+if DIKEY:
+    W, H = 1080, 1920
 PAY_BAS, PAY_SON = 0.35, 0.7          # anlatım öncesi/sonrası nefes payı (sn)
 
 
@@ -138,7 +141,7 @@ def bolum_klip(girdi, kip, hedef_sn, cikti, ilk, son):
     if kip == "iyi":
         vf.append(f"{ara},{RENK},cas=0.25")
     elif kip == "ham":
-        vf.append(f"{ara},scale=1964:1080:flags=lanczos,crop=1920:1080,{RENK},cas=0.45")
+        vf.append(f"{ara},scale={W}:{H}:force_original_aspect_ratio=increase:flags=lanczos,crop={W}:{H},{RENK},cas=0.45")
     vf.append(f"setpts={hiz:.4f}*PTS,fps={FPS},scale={W}:{H}")
     if FILM_GORUNUM:
         vf.append(FILM_GORUNUM)
@@ -159,7 +162,7 @@ def bolum_kare(jpg, hedef_sn, cikti, hareket="ic"):
     n = int(round(hedef_sn * FPS))
     z = {"ic": "1.0+0.10*on/{n}", "dis": "1.10-0.10*on/{n}"}.get(hareket, "1.0+0.10*on/{n}").format(n=n)
     x = {"sol": "(iw-iw/zoom)*(1-on/{n})", "sag": "(iw-iw/zoom)*on/{n}"}.get(hareket, "iw/2-(iw/zoom/2)").format(n=n)
-    vf = (f"scale=3840:2160:force_original_aspect_ratio=increase,crop=3840:2160,"
+    vf = (f"scale={2*W}:{2*H}:force_original_aspect_ratio=increase,crop={2*W}:{2*H},"
           f"zoompan=z='{z}':x='{x}':y='ih/2-(ih/zoom/2)':d={n}:s={W}x{H}:fps={FPS}"
           + (f",{FILM_GORUNUM}" if FILM_GORUNUM else "") + ",format=yuv420p")
     kos(["ffmpeg", "-v", "error", "-y", "-loop", "1", "-i", jpg, "-vf", vf, "-frames:v", str(n), "-an",
@@ -318,7 +321,7 @@ def main():
         else:
             z = b.get("zemin"); z = os.path.join(klasor, z) if z and not os.path.isabs(z) else z
             bolum_bilgi(b["spec"], z if z and os.path.exists(z) else None, hedef, p)
-        if b.get("alt_yazi"):   # komutan adı / tarih-yer kartı (saydam, klibin üstüne)
+        if b.get("alt_yazi") and not DIKEY:   # komutan adı / tarih-yer kartı (saydam, klibin üstüne)
             S = {"sablon": "alt_yazi", "sure": round(hedef, 3), "arka": p, **b["alt_yazi"]}
             sp = p + ".alt.json"; json.dump(S, open(sp, "w"), ensure_ascii=False)
             out = kos([sys.executable, os.path.join(BURASI, "bilgi_ekrani.py"), sp, p + ".alt.mp4"])

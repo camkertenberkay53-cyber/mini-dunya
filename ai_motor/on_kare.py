@@ -70,7 +70,7 @@ karakterler = {k["id"]: k for k in j.get("karakterler", []) if k.get("id") and k
 isler = []
 for i, c in enumerate(j["cekimler"]):
     if c.get("kare_istem") and c.get("girdi") != "ONCEKI_SON_KARE":
-        w, h = (1920, 1088) if c.get("sadece_kare") else (EN, BOY)
+        w, h = (((1088, 1920) if j.get("dikey") else (1920, 1088)) if c.get("sadece_kare") else (EN, BOY))
         isler.append((i, c, os.path.join(CIKTI, f"{i:02d}_kare.jpg"), w, h))
 eksik_kare = [x for x in isler if not os.path.exists(x[2])]
 eksik_ref = [k for k in karakterler if not os.path.exists(os.path.join(CIKTI, f"ref_{k}.jpg"))]

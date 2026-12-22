@@ -27,7 +27,7 @@ def main():
     out = gecici if os.path.exists(gecici) else (sorted(glob.glob(f"{KOK}/output/*.mp4"), key=os.path.getmtime) or [None])[-1]
     if r.returncode or not out or not os.path.exists(out):
         print("SEEDVR_HATA", (r.stderr or r.stdout)[-600:], flush=True); sys.exit(1)
-    k = subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", out, "-vf", "scale=-2:1080:flags=lanczos,crop=1920:1080,format=yuv420p",
+    k = subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", out, "-vf", ("scale=1080:-2:flags=lanczos,crop=1080:1920,format=yuv420p" if os.environ.get("DIKEY") == "1" else "scale=-2:1080:flags=lanczos,crop=1920:1080,format=yuv420p"),
                         "-an", "-c:v", "libx264", "-crf", "14", "-preset", "medium", CIKTI])
     if out != gecici:
         os.remove(out)

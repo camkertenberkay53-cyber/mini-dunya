@@ -84,7 +84,7 @@ for i, c in enumerate(j["cekimler"]):
     if c.get("kare_istem") and girdi != "ONCEKI_SON_KARE":   # başlangıç karesini açık görsel modelle üret (FLUX.1-schnell)
         en, boy = [int(x) for x in (os.environ.get("COZUNURLUK") or j.get("cozunurluk", "1280*704")).split("*")]
         if c.get("sadece_kare"):
-            en, boy = 1920, 1088                  # canlı fotoğraf çekimi: tam 1080p kare (videoya dönüşmez)
+            en, boy = (1088, 1920) if j.get("dikey") else (1920, 1088)   # canlı fotoğraf: tam 1080p kare (dikeyde 9:16)
         kare = os.path.join(CIKTI, f"{i:02d}_kare.jpg")
     if c.get("kare_istem") and girdi != "ONCEKI_SON_KARE" and os.path.exists(kare) and not os.environ.get("YENIDEN"):
         print(f"   başlangıç karesi hazır: {kare}", flush=True); girdi = kare

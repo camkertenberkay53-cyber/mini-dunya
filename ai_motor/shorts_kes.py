@@ -68,7 +68,8 @@ def main():
     alt = srt_oku(os.path.splitext(FILM)[0] + ".srt")
     os.makedirs(CIK, exist_ok=True)
     ad = os.path.splitext(os.path.basename(FILM))[0]
-    for i, g in enumerate(gruplar(R["bolumler"], ADET)):
+    secim = [R["bolumler"]] if os.environ.get("TAM") == "1" else gruplar(R["bolumler"], ADET)   # TAM=1: dikey filmin tamamı tek Shorts
+    for i, g in enumerate(secim):
         bas, son = g[0]["bas"], g[-1]["son"]; dur = son - bas
         ass = os.path.join(CIK, f"{ad}_short{i + 1:02d}.ass"); ass_yaz(alt, bas, son, ass)
         vf = (f"scale=-2:1920:flags=lanczos,crop=1080:1920,eq=contrast=1.04:saturation=1.06,"

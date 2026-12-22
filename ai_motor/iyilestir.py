@@ -9,7 +9,7 @@ import numpy as np
 import torch
 
 GIRDI, CIKTI = sys.argv[1], sys.argv[2]
-OW, OH = 1920, 1080
+OW, OH = (1080, 1920) if os.environ.get("DIKEY") == "1" else (1920, 1080)
 MODEL_URL = "https://github.com/xinntao/Real-ESRGAN/releases/download/v0.1.0/RealESRGAN_x4plus.pth"
 MODEL_YOL = os.environ.get("ESRGAN_YOL", "/content/modeller/RealESRGAN_x4plus.pth")
 ZAMAN_KARISIM = float(os.environ.get("ZAMAN_KARISIM", "0.15"))
