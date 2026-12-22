@@ -174,15 +174,102 @@ def kare_ordu(cr, t, S, sure):
         metin(cr, S["kaynak"], W / 2, H - 50, 22, METIN_FONT, KREM, ara(t, 1.5, 1.0) * cikis * 0.6, "orta")
 
 
-SABLON = {"baslik": kare_baslik, "alt_yazi": kare_alt_yazi, "ordu": kare_ordu}
+def sar(cr, s, font, boyut, genislik, kalin=False):
+    """Metni verilen genişliğe sığacak satırlara böler."""
+    cr.select_font_face(font, cairo.FONT_SLANT_NORMAL, cairo.FONT_WEIGHT_BOLD if kalin else cairo.FONT_WEIGHT_NORMAL)
+    cr.set_font_size(boyut)
+    satirlar, cur = [], ""
+    for k in s.split():
+        dene = (cur + " " + k).strip()
+        if cr.text_extents(dene).x_advance > genislik and cur:
+            satirlar.append(cur); cur = k
+        else:
+            cur = dene
+    return satirlar + ([cur] if cur else [])
+
+
+def kare_bolum(cr, t, S, sure):
+    """Perde kartı: BÖLÜM I + başlık (film içi bölüm ayracı)."""
+    cikis = 1 - ara(t, sure - 0.7, 0.7)
+    metin(cr, "BÖLÜM " + S.get("no", ""), W / 2, H / 2 - 70, 30, METIN_FONT, ALTIN, ara(t, 0.2, 0.8) * cikis, "orta", aralik=10)
+    cizgi(cr, W / 2 - 300, H / 2 - 40, W / 2 + 300, alfa=cikis, ilerleme=ara(t, 0.1, 1.0))
+    metin(cr, buyuk(S["baslik"]), W / 2, H / 2 + 45 + 14 * (1 - ara(t, 0.4, 1.0)), 82, BASLIK_FONT, KREM,
+          ara(t, 0.4, 1.0) * cikis, "orta", True, aralik=3)
+    cizgi(cr, W / 2 - 300, H / 2 + 90, W / 2 + 300, alfa=cikis, ilerleme=ara(t, 0.6, 1.0))
+
+
+def kare_alinti(cr, t, S, sure):
+    """Dönem kaynağından alıntı: büyük tırnak, satır satır beliren metin, altın renkli künye."""
+    cikis = 1 - ara(t, sure - 0.8, 0.8)
+    sat = sar(cr, "\u201c" + S["metin"].strip().strip('"\u201c\u201d') + "\u201d", METIN_FONT, 54, 1300)
+    y0 = H / 2 - (len(sat) - 1) * 36 - 30
+    for k, s_ in enumerate(sat):
+        metin(cr, s_, W / 2, y0 + k * 72, 54, METIN_FONT, KREM, ara(t, 0.3 + k * 0.35, 0.9) * cikis, "orta")
+    yk = y0 + len(sat) * 72 + 10
+    cizgi(cr, W / 2 - 120, yk, W / 2 + 120, alfa=cikis * 0.8, ilerleme=ara(t, 0.8, 0.8))
+    metin(cr, "— " + S.get("kaynak", ""), W / 2, yk + 55, 32, METIN_FONT, ALTIN, ara(t, 1.0, 0.9) * cikis, "orta")
+
+
+def kare_arsiv(cr, t, S, sure):
+    """Arşiv belgesi/minyatür: çerçeveli görsel, yavaş Ken Burns, künye + lisans."""
+    yuz = S.get("_yuz")
+    cikis = 1 - ara(t, sure - 0.7, 0.7); a = ara(t, 0.0, 0.8) * cikis
+    if yuz:
+        iw, ih = yuz.get_width(), yuz.get_height()
+        olc = min(1500 / iw, 860 / ih) * (1.0 + 0.06 * t / sure)
+        w_, h_ = iw * olc, ih * olc; x_, y_ = (W - w_) / 2, (H - 90 - h_) / 2
+        cr.set_source_rgba(0, 0, 0, 0.55 * a); cr.rectangle(x_ + 14, y_ + 18, w_, h_); cr.fill()   # gölge
+        cr.save(); cr.translate(x_, y_); cr.scale(olc, olc); cr.set_source_surface(yuz, 0, 0)
+        cr.paint_with_alpha(a); cr.restore()
+        cr.set_source_rgba(*ALTIN, 0.85 * a); cr.set_line_width(2); cr.rectangle(x_ - 6, y_ - 6, w_ + 12, h_ + 12); cr.stroke()
+    metin(cr, S.get("kunye", ""), W / 2, H - 70, 30, METIN_FONT, KREM, ara(t, 0.6, 0.8) * cikis, "orta")
+    metin(cr, S.get("lisans", ""), W / 2, H - 32, 20, METIN_FONT, ALTIN, ara(t, 0.8, 0.8) * cikis * 0.7, "orta")
+
+
+def kare_etiket(cr, t, S, sure):
+    """Saydam üst katman: köşede CANLANDIRMA etiketi + konuşmanın altyazısı (konuşan adıyla)."""
+    a = ara(t, 0.1, 0.4) * (1 - ara(t, sure - 0.3, 0.3))
+    if S.get("etiket"):
+        metin(cr, S["etiket"], W - 60, 70, 22, METIN_FONT, KREM, 0.75 * a, "sag", aralik=5)
+    if S.get("altyazi"):
+        sat = sar(cr, S["altyazi"], METIN_FONT, 44, 1500)[:2]
+        g = cairo.LinearGradient(0, H - 200 - 56 * (len(sat) - 1), 0, H)          # okunurluk için koyu taban bandı
+        g.add_color_stop_rgba(0, 0, 0, 0, 0); g.add_color_stop_rgba(0.45, 0, 0, 0, 0.45 * a); g.add_color_stop_rgba(1, 0, 0, 0, 0.6 * a)
+        cr.set_source(g); cr.rectangle(0, H - 200 - 56 * (len(sat) - 1), W, 200 + 56 * (len(sat) - 1)); cr.fill()
+        for k, s_ in enumerate(sat):
+            y = H - 95 - (len(sat) - 1 - k) * 56
+            if k == 0 and S.get("konusan"):
+                w0 = sar_genis(cr, S["konusan"] + ":", 44, kalin=True) + 16
+                tam = w0 + sar_genis(cr, s_, 44)
+                x0 = W / 2 - tam / 2
+                metin(cr, S["konusan"] + ":", x0, y, 44, METIN_FONT, ALTIN, a, kalin=True)
+                metin(cr, s_, x0 + w0, y, 44, METIN_FONT, (1, 1, 1), a)
+            else:
+                metin(cr, s_, W / 2, y, 44, METIN_FONT, (1, 1, 1), a, "orta")
+
+
+def sar_genis(cr, s, boyut, kalin=False):
+    cr.select_font_face(METIN_FONT, cairo.FONT_SLANT_NORMAL, cairo.FONT_WEIGHT_BOLD if kalin else cairo.FONT_WEIGHT_NORMAL)
+    cr.set_font_size(boyut)
+    return cr.text_extents(s).x_advance
+
+
+SABLON = {"baslik": kare_baslik, "alt_yazi": kare_alt_yazi, "ordu": kare_ordu, "bolum": kare_bolum, "alinti": kare_alinti,
+          "arsiv": kare_arsiv, "etiket": kare_etiket}
+SAYDAM = ("alt_yazi", "etiket")
 
 
 def uret(S, cikti):
     yazitiplerini_kur()
     sure = float(S.get("sure", 7)); n = int(sure * FPS)
-    saydam = S["sablon"] == "alt_yazi"
+    saydam = S["sablon"] in SAYDAM
     zem = None if saydam else zemin_yukle(S.get("zemin"), S.get("bulanik", 6), S.get("karart", 0.55))
     yuz = cairo.ImageSurface(cairo.FORMAT_ARGB32, W, H)
+    if S["sablon"] == "arsiv" and S.get("gorsel") and os.path.exists(S["gorsel"]):
+        im = Image.open(S["gorsel"]).convert("RGB"); im.thumbnail((2400, 2400))
+        a_ = np.asarray(im)
+        S["_bgra"] = np.dstack([a_[..., 2], a_[..., 1], a_[..., 0], np.full(a_.shape[:2], 255, np.uint8)]).copy()
+        S["_yuz"] = cairo.ImageSurface.create_for_data(memoryview(S["_bgra"]), cairo.FORMAT_ARGB32, a_.shape[1], a_.shape[0])
     arka = S.get("arka")                         # alt yazı: üstüne bindirilecek video
     if saydam and arka:
         k = (f"ffmpeg -v error -y -i '{arka}' -f rawvideo -pix_fmt bgra -s {W}x{H} -r {FPS} -i - "

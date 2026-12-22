@@ -37,9 +37,11 @@ def sure_olc(yol):
 
 
 # ------------------------------------------------------------------ anlatım
-def anlatim_uret(metinler, dizin, tonlar=None):
-    """{id: wav yolu} — boş metinli bölümlerin anlatımı yoktur. tonlar: {id: gergin|destansi|...} (anlatıcı duygusu)."""
-    cs = [{"id": i, "metin": m, **({"ton": (tonlar or {}).get(i)} if (tonlar or {}).get(i) else {})} for i, m in metinler.items() if m]
+def anlatim_uret(metinler, dizin, tonlar=None, alintilar=()):
+    """{id: wav yolu} — boş metinli bölümlerin anlatımı yoktur. tonlar: {id: gergin|destansi|...} (anlatıcı duygusu).
+    alintilar: kronik alıntısı okunan bölüm kimlikleri (kanal ayarında alıntı sesi varsa o sesle okunur)."""
+    cs = [{"id": i, "metin": m, **({"ton": (tonlar or {}).get(i)} if (tonlar or {}).get(i) else {}),
+           **({"alinti": True} if i in alintilar else {})} for i, m in metinler.items() if m]
     if not cs:
         return {}
     if os.environ.get("ANLATIM_SAHTE"):
@@ -185,9 +187,9 @@ def renk_lut(yol, cikti_cube, kare=False):
         return None
 
 
-def bolum_klip(girdi, kip, hedef_sn, cikti, ilk, son):
+def bolum_klip(girdi, kip, hedef_sn, cikti, ilk, son, yavas=True):
     d = sure_olc(girdi)
-    hiz = min(max(hedef_sn / d, 1.0), 1.3)
+    hiz = min(max(hedef_sn / d, 1.0), 1.3) if yavas else 1.0   # konuşan karakter: hız sabit (dudak senkronu)
     vf = []
     ara = ARA
     if kip in ("iyi", "ham") and os.environ.get("ARA_KARE", "rife") == "rife" and not getattr(bolum_klip, "_rife_yok", False):
@@ -260,6 +262,83 @@ def bolum_bilgi(spec_yol, zemin, hedef_sn, cikti):
         raise RuntimeError("bilgi ekranı üretilemedi: " + out[-300:])
     kos(["ffmpeg", "-v", "error", "-y", "-i", cikti + ".ham.mp4", "-vf", f"fps={FPS},scale={W}:{H},format=yuv420p",
          "-t", f"{hedef_sn:.3f}", "-an", "-c:v", "libx264", "-crf", "15", "-preset", "medium", cikti])
+
+
+def bolum_sablon(S, hedef_sn, cikti):
+    """bilgi_ekrani şablonuyla tam ekran bölüm (bölüm kartı, kronik alıntısı, arşiv belgesi)."""
+    S = dict(S, sure=round(hedef_sn, 3))
+    gecici = cikti + ".spec.json"; json.dump(S, open(gecici, "w"), ensure_ascii=False)
+    out = kos([sys.executable, os.path.join(BURASI, "bilgi_ekrani.py"), gecici, cikti + ".ham.mp4"])
+    if "BILGI_TAMAM" not in out:
+        raise RuntimeError("şablon çizilemedi: " + out[-300:])
+    vf = f"fps={FPS},scale={W}:{H}" + (f",{FILM_GORUNUM}" if FILM_GORUNUM and S.get("sablon") == "arsiv" else "") + ",format=yuv420p"
+    kos(["ffmpeg", "-v", "error", "-y", "-i", cikti + ".ham.mp4", "-vf", vf, "-t", f"{hedef_sn:.3f}", "-an",
+         "-c:v", "libx264", "-crf", "15", "-preset", "medium", "-r", str(FPS), cikti])
+
+
+def bolum_arazi(b, hedef_sn, cikti):
+    """Gerçek yükseklik verisiyle 3B arazi uçuşu (arazi_3b.py)."""
+    S = {"konum": b["konum"], "isaretler": b.get("isaretler", []), "baslik": b.get("baslik") or b["konum"].get("ad", "")}
+    sp = cikti + ".arazi.json"; json.dump(S, open(sp, "w"), ensure_ascii=False)
+    out = kos([sys.executable, os.path.join(BURASI, "arazi_3b.py"), sp, cikti + ".ham.mp4", f"{hedef_sn:.3f}"])
+    if "ARAZI_TAMAM" not in out:
+        raise RuntimeError("arazi çizilemedi: " + out[-300:])
+    kos(["ffmpeg", "-v", "error", "-y", "-i", cikti + ".ham.mp4", "-vf", f"fps={FPS},scale={W}:{H},noise=c0s=4:c0f=t+u,format=yuv420p",
+         "-t", f"{hedef_sn:.3f}", "-an", "-c:v", "libx264", "-crf", "15", "-preset", "medium", "-r", str(FPS), cikti])
+
+
+def ust_katman(p, hedef, S):
+    """Klibin üstüne saydam bilgi_ekrani katmanı (isim şeridi, CANLANDIRMA etiketi + diyalog altyazısı)."""
+    S = {"sure": round(hedef, 3), "arka": p, **S}
+    sp = p + ".ust.json"; json.dump(S, open(sp, "w"), ensure_ascii=False)
+    out = kos([sys.executable, os.path.join(BURASI, "bilgi_ekrani.py"), sp, p + ".ust.mp4"])
+    if "BILGI_TAMAM" in out:
+        kos(["ffmpeg", "-v", "error", "-y", "-i", p + ".ust.mp4", "-t", f"{hedef:.3f}", "-c:v", "libx264", "-crf", "15",
+             "-preset", "medium", "-pix_fmt", "yuv420p", "-r", str(FPS), p + ".tmp.mp4"])
+        os.replace(p + ".tmp.mp4", p)
+
+
+def donan_kare(p, hedef, sn=0.7):
+    """Karakterin ilk görünüşü: klip ilk karesinde kısa bir an donar (isim şeridi bu anda belirir), sonra akar."""
+    kos(["ffmpeg", "-v", "error", "-y", "-i", p, "-vf", f"tpad=start_mode=clone:start_duration={sn},trim=duration={hedef:.3f},"
+         "setpts=PTS-STARTPTS,format=yuv420p", "-an", "-c:v", "libx264", "-crf", "15", "-preset", "medium", "-r", str(FPS),
+         p + ".don.mp4"])
+    os.replace(p + ".don.mp4", p)
+
+
+def diyalog_ac(B):
+    """'diyalog' bölümü → kuruluş karesi + satır başına 'konusma' bölümü (karşılıklı çekim)."""
+    out = []
+    for b in B:
+        if b.get("tip") != "diyalog":
+            out.append(b); continue
+        if b.get("acilis"):
+            out.append({"tip": "kare", "kare": b["acilis"], "sure": 2.6, "hareket": "ic", "anlatim": "", "etiket": "CANLANDIRMA"})
+        for s in b.get("satirlar", []):
+            out.append({"tip": "konusma", **s, "anlatim": ""})
+    return out
+
+
+def vurus_sesi(sn=2.2):
+    """Doruk anı için derin vuruş: alçalan alt frekans + kısa gürültü darbesi (kodla üretilir, telifsiz)."""
+    t = np.arange(int(sn * SR)) / SR
+    f = 62 * np.exp(-t * 0.9) + 30
+    alt = np.sin(2 * np.pi * np.cumsum(f) / SR) * np.exp(-t * 2.2)
+    g = np.random.default_rng(1).standard_normal(len(t)) * np.exp(-t * 18)
+    from scipy.signal import butter, lfilter
+    b_, a_ = butter(2, 900 / (SR / 2)); g = lfilter(b_, a_, g)
+    x = alt * 0.9 + g * 0.35
+    return (x / (np.abs(x).max() + 1e-6)).astype(np.float32)
+
+
+def ortam_yatagi(n):
+    """Sürekli, çok alçak rüzgâr/ortam yatağı: sessiz geçişlerde 'ölü' an olmaz (kodla, telifsiz)."""
+    from scipy.signal import butter, lfilter
+    rng = np.random.default_rng(9); x = rng.standard_normal(n).astype(np.float32)
+    b_, a_ = butter(2, [120 / (SR / 2), 700 / (SR / 2)], "band"); x = lfilter(b_, a_, x).astype(np.float32)
+    lfo = 0.6 + 0.4 * np.sin(2 * np.pi * np.arange(n) / SR / 7.3) * np.sin(2 * np.pi * np.arange(n) / SR / 3.1)
+    x = x * lfo
+    return x / (np.abs(x).max() + 1e-6)
 
 
 # ------------------------------------------------------------------ ses
@@ -342,9 +421,10 @@ def main():
     plan_yol, klasor, cikti = sys.argv[1:4]
     P = json.load(open(plan_yol))
     dizin = os.path.join(os.path.dirname(os.path.abspath(cikti)), "_kurgu_" + P["ad"]); os.makedirs(dizin, exist_ok=True)
-    B = P["bolumler"]
+    B = diyalog_ac(P["bolumler"])
     wavlar = anlatim_uret({f"b{i:02d}": b.get("anlatim", "") for i, b in enumerate(B)}, dizin,
-                          {f"b{i:02d}": b.get("ton", "") for i, b in enumerate(B)})
+                          {f"b{i:02d}": b.get("ton", "") for i, b in enumerate(B)},
+                          {f"b{i:02d}" for i, b in enumerate(B) if b.get("alinti")})
     foley_hazirla(P, B, klasor, dizin)
     sesler = {i: wav_oku(p) for i, p in wavlar.items()}
 
@@ -355,6 +435,11 @@ def main():
                 return bool(sorted(f for f in os.listdir(klasor) if re.fullmatch(rf"\d+_{re.escape(b['dosya'])}\.mp4", f)))
             if b["tip"] == "kare":
                 return bool(b.get("kare")) and os.path.exists(os.path.join(klasor, b["kare"]))
+            if b["tip"] == "konusma":
+                return os.path.exists(b["ses"]) and (bool(sorted(f for f in os.listdir(klasor) if re.fullmatch(
+                    rf"\d+_{re.escape(b['dosya'])}\.mp4", f))) or os.path.exists(os.path.join(klasor, b["kare"])))
+            if b["tip"] == "arsiv":
+                return os.path.exists(os.path.join(klasor, b["gorsel"]))
         except Exception:
             return False
         return True
@@ -362,11 +447,51 @@ def main():
     if eksik:
         print(f"eksik {len(eksik)} bölüm atlanıyor: {eksik[:20]}", flush=True)
     parcalar, zaman, alt, sinirlar = [], 0.0, [], []
+    konusmalar, vuruslar, son_kare = [], [], None
     for i, b in enumerate(B):
         if i in eksik:
             continue
         bid = f"b{i:02d}"
         a_sn = len(sesler[bid]) / SR if bid in sesler else 0.0
+        if b["tip"] in ("konusma", "arsiv", "alinti", "bolum", "arazi"):      # belgesel katmanları (hata → bölüm atlanır)
+            p = os.path.join(dizin, f"bol_{i:02d}.mp4")
+            try:
+                if b["tip"] == "konusma":
+                    ses_ = wav_oku(b["ses"]); s_sn = len(ses_) / SR
+                    hedef = round((s_sn + 0.55) * FPS) / FPS
+                    ham_ = sorted(f for f in os.listdir(klasor) if re.fullmatch(rf"\d+_{re.escape(b['dosya'])}\.mp4", f))
+                    if ham_:
+                        g_, k_ = klip_bul(klasor, b["dosya"]); bolum_klip(g_, k_, hedef, p, False, False, yavas=False)
+                    else:
+                        bolum_kare(os.path.join(klasor, b["kare"]), hedef, p, "ic")
+                    if not DIKEY:
+                        ust_katman(p, hedef, {"sablon": "etiket", "etiket": "CANLANDIRMA" if b.get("canlandirma") else "",
+                                              "altyazi": b["metin"], "konusan": b.get("karakter", "")})
+                    konusmalar.append((zaman, ses_)); alt.append((zaman, zaman + s_sn, f"{b.get('karakter', '')}: {b['metin']}"))
+                else:
+                    taban = float(b.get("sure", 5))
+                    hedef = round(max(taban, (a_sn + PAY_BAS + PAY_SON) if a_sn else 0) * FPS) / FPS
+                    if b["tip"] == "arazi":
+                        bolum_arazi(b, hedef, p)
+                    else:
+                        S = {k: v for k, v in b.items() if k not in ("tip", "anlatim", "sure", "alinti")}
+                        S["sablon"] = b["tip"]
+                        if b["tip"] == "arsiv":
+                            S.update(gorsel=os.path.join(klasor, b["gorsel"]), zemin=os.path.join(klasor, b["gorsel"]),
+                                     bulanik=22, karart=0.72)
+                        elif son_kare:
+                            S.update(zemin=son_kare, bulanik=12, karart=0.7)
+                        bolum_sablon(S, hedef, p)
+                    if bid in sesler:
+                        alt.append((zaman + PAY_BAS, zaman + PAY_BAS + a_sn, b["anlatim"]))
+            except Exception as e:
+                print(f"[{i + 1}/{len(B)}] {b['tip']} atlandı: {type(e).__name__} {str(e)[:200]}", flush=True)
+                sesler.pop(bid, None); continue
+            print(f"[{i + 1}/{len(B)}] {b['tip']}: {hedef:.2f} sn", flush=True)
+            sinirlar.append({"bas": zaman, "son": zaman + hedef, "tip": b["tip"], "anlatim": b.get("anlatim", ""),
+                             "ad": b.get("dosya") or b["tip"]})
+            parcalar.append((p, zaman, bid)); zaman += hedef
+            continue
         if b["tip"] == "klip":
             girdi, kip = klip_bul(klasor, b["dosya"]); taban = sure_olc(girdi)
         elif b["tip"] == "kare":
@@ -388,6 +513,19 @@ def main():
         else:
             z = b.get("zemin"); z = os.path.join(klasor, z) if z and not os.path.isabs(z) else z
             bolum_bilgi(b["spec"], z if z and os.path.exists(z) else None, hedef, p)
+        if b.get("etiket") and not DIKEY:
+            ust_katman(p, hedef, {"sablon": "etiket", "etiket": b["etiket"]})
+        if b.get("vurus"):
+            vuruslar.append(zaman)
+        if b["tip"] == "kare" and kp_:
+            son_kare = kp_
+        elif b["tip"] == "klip":
+            son_kare = girdi
+        if b.get("alt_yazi") and not DIKEY and b["tip"] == "klip" and os.environ.get("DONMA", "1") == "1":
+            try:
+                donan_kare(p, hedef)
+            except Exception as e:
+                print("donan kare atlandı:", e, flush=True)
         if b.get("alt_yazi") and not DIKEY:   # komutan adı / tarih-yer kartı (saydam, klibin üstüne)
             S = {"sablon": "alt_yazi", "sure": round(hedef, 3), "arka": p, **b["alt_yazi"]}
             sp = p + ".alt.json"; json.dump(S, open(sp, "w"), ensure_ascii=False)
@@ -434,12 +572,24 @@ def main():
         if bid in sesler:
             x = sesler[bid]; x = x / (np.abs(x).max() + 1e-6) * 0.89
             k = int((bas + PAY_BAS) * SR); anl[k:k + len(x)] += x[:max(0, n - k)]
+    for bas, x in konusmalar:                         # diyalog sesleri (müzik altlarında kısılır)
+        x = x / (np.abs(x).max() + 1e-6) * 0.85; k = int(bas * SR); anl[k:k + len(x)] += x[:max(0, n - k)]
     muz, kaynak = muzik_al(dizin, toplam, P.get("muzik_istemi", "epic cinematic orchestral score, instrumental"), sinirlar)
     taban_db, duck_db = float(P.get("muzik_db", -14)), float(P.get("duck_db", -10))
     kazanc = 10 ** ((taban_db + duck_db * zarf(anl)) / 20)
     sb = int(1.5 * SR); kazanc[:sb] *= np.linspace(0, 1, sb); kazanc[-2 * sb:] *= np.linspace(1, 0, 2 * sb)   # müzik giriş/çıkış
     sahne_kaz = 10 ** ((float(P.get("sahne_db", -16)) - 8 * zarf(anl)) / 20)   # anlatım varken efektler biraz kısılır
-    karisim = anl + muz[:n] * kazanc + sahne * sahne_kaz
+    vur = np.zeros(n, np.float32); vs = vurus_sesi()
+    for t_ in vuruslar:                               # doruk: 1.2 sn önce müzik çekilir (nefes), vuruşla geri gelir
+        k0, k1, k2 = int(max(0, t_ - 1.3) * SR), int(max(0, t_ - 0.15) * SR), min(n, int((t_ + 0.25) * SR))
+        if k1 > k0:
+            kazanc[k0:k1] *= np.linspace(1, 0.12, k1 - k0)
+        kazanc[k1:min(n, int(t_ * SR))] *= 0.12
+        if k2 > int(t_ * SR):
+            kazanc[int(t_ * SR):k2] *= np.linspace(0.12, 1, k2 - int(t_ * SR))
+        k = int(t_ * SR); vur[k:k + len(vs)] += vs[:max(0, n - k)]
+    ortam = ortam_yatagi(n) * 10 ** (float(os.environ.get("ORTAM_DB", "-34")) / 20)
+    karisim = anl + muz[:n] * kazanc + sahne * sahne_kaz + vur * 10 ** (float(os.environ.get("VURUS_DB", "-7")) / 20) + ortam
     ham = os.path.join(dizin, "karisim.wav"); sf.write(ham, karisim / max(1.0, float(np.abs(karisim).max())), SR)
     son_ses = os.path.join(dizin, "karisim_lufs.wav"); olculen = loudnorm(ham, son_ses)
 

@@ -101,6 +101,21 @@ for i, c in enumerate(j["cekimler"]):
         print(f"[{i + 1}/{len(j['cekimler'])}] {c['ad']} (canlı kare): {'tamam' if ok_ else 'HATA'}", flush=True)
         rapor["cekimler"].append({"ad": c["ad"], "kare": girdi} if ok_ else {"ad": c["ad"], "hata": ["kare üretilemedi"]})
         continue
+    if c.get("konusma"):                          # diyalog: konuşan karakter (InfiniteTalk); olmazsa kurgu kare + ses kullanır
+        ok_ = girdi.endswith("_kare.jpg") and os.path.exists(girdi) and os.path.exists(c["konusma"])
+        hedef_k = os.path.join(CIKTI, f"{i:02d}_{c['ad']}.mp4")
+        if ok_ and os.environ.get("KONUSMA_PY"):
+            t0 = time.time()
+            rk = subprocess.run([sys.executable, os.path.join(DEPO, "ai_motor", "konusma_uret.py"), girdi, c["konusma"],
+                                 c.get("istem", ""), hedef_k], capture_output=True, text=True)
+            ok_ = rk.returncode == 0 and os.path.exists(hedef_k)
+            print(f"[{i + 1}/{len(j['cekimler'])}] {c['ad']} (konuşan karakter): {'tamam' if ok_ else 'HATA'} "
+                  f"({round(time.time() - t0)} sn) {(rk.stdout or '')[-300:] if ok_ else (rk.stdout + rk.stderr)[-900:]}", flush=True)
+        else:
+            ok_ = False
+            print(f"[{i + 1}/{len(j['cekimler'])}] {c['ad']}: konuşma motoru yok → kurgu kare + ses kullanacak", flush=True)
+        rapor["cekimler"].append({"ad": c["ad"], "dosya": hedef_k, "model": "konusma"} if ok_ else {"ad": c["ad"], "kare": girdi})
+        continue
     if girdi == "ONCEKI_SON_KARE":
         if not onceki or not os.path.exists(onceki):     # önceki çekim yoksa devam edilemez → atla (film durmaz)
             print(f"[{i + 1}/{len(j['cekimler'])}] {c['ad']}: önceki klip yok, atlandı", flush=True)

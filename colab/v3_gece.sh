@@ -24,6 +24,12 @@ if [ "${ON_KARE:-1}" = "1" ]; then
   echo "ON_KARE_BASLA $(date)"
   $LTX_PY ai_motor/on_kare.py ai_motor/isler/$IS.json $C 2>&1 | grep --line-buffered -vE "Warning|warn|it/s\]" || echo "ON_KARE çalışmadı → motor kareleri kendisi üretir"
 fi
+# Konuşan karakter motoru: yalnız işte diyalog çekimi varsa kurulur (InfiniteTalk, ayrı ortam); olmazsa kare + ses
+if grep -q '"konusma"' ai_motor/isler/$IS.json 2>/dev/null && [ "${KONUSMA:-1}" = "1" ]; then
+  echo "KONUSMA_KUR_BASLA $(date)"
+  python ai_motor/konusma_kur.py /content 2>&1 | tail -15
+  [ -f /content/it_hazir ] && export KONUSMA_PY=/content/it_env/bin/python
+fi
 echo "URETIM_BASLA $(date)"
 MOTOR_ENV=""; [ -n "$FILM" ] && MOTOR_ENV="IYILESTIR=0 HD=0"   # film kurgusu netleştirmeyi zaten yapar: motor tekrar yapmasın
 env $MOTOR_ENV python ai_motor/motor.py ai_motor/isler/$IS.json /content/Wan2.2 /content/Wan2.2-TI2V-5B $C 2>&1 | grep --line-buffered -vE "Warning|warn|INFO"

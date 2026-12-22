@@ -15,6 +15,13 @@ cd /content/md && git log --oneline -1
 pip -q install pyyaml google-genai 2>&1 | tail -1
 python ai_motor/yonetmen.py "${KONU:-}" || { echo "YONETMEN_HATA"; exit 1; }
 AD=$(ls -t ai_motor/isler/film/*.json | head -1 | xargs -n1 basename | sed 's/\.json$//')
+# Belgesel katmanları (diyalog sahneleri, arşiv minyatürleri, kronik alıntıları, bölüm kartları, 3B gerçek arazi,
+# vuruş anları) — Shorts'ta yok. Ses/arşiv dosyaları filmin Drive klasörüne yazılır. Hata filmi durdurmaz.
+if [ "${KISA:-0}" != "1" ] && [ "${ZENGIN:-1}" = "1" ]; then
+  mkdir -p $K/cikti/$AD
+  python ai_motor/zenginlestir.py ai_motor/isler/$AD.json ai_motor/isler/film/$AD.json ai_motor/isler/arastirma/$AD.md $K/cikti/$AD \
+    || echo "ZENGIN_HATA (film zenginleştirmesiz devam eder)"
+fi
 D=$K/isler/$AD; mkdir -p $D/bilgi && cp ai_motor/isler/$AD.json $D/is.json && cp ai_motor/isler/film/$AD.json $D/film.json \
   && cp ai_motor/isler/bilgi/${AD}_*.json $D/bilgi/ 2>/dev/null; cp ai_motor/isler/arastirma/$AD.md ai_motor/isler/arastirma/${AD}_kaynaklar.txt $D/ 2>/dev/null
 echo "FILM_ADI $AD"
