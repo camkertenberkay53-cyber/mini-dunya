@@ -118,6 +118,9 @@ Return ONLY JSON:
    "kahraman":true/false, "devam":true/false, "bilgi":"baslik|ordu|null", "evreler":["map phase ids, only for harita"]}}]}}
 {harita_notu}
 {kisa_notu}
+SCALE & REALISM: armies were tens of thousands strong — in every 'genis'/'hava' battle shot, 'gorsel' must state the
+scale ("thousands of riders stretching to the horizon", "dense formations filling the valley") and place the mass in the
+mid/background (crowds look real at distance); close shots show 2-6 people with real dirt, sweat and worn gear.
 Rules: 'klip' = moving video shot (battle, charges, duels, cannons); 'kare' = still cinematic photograph for calmer moments
 (maps of terrain, portraits, aftermath, camps); 'bilgi' only for the title card and the army comparison (max 2-3 total).
 Alternate shot sizes; include at least one 1-vs-1 duel as a LONG CONTINUOUS TAKE: 3-4 consecutive 'yakin' klip sections
@@ -226,7 +229,9 @@ def derle(K, konu, ad):
         bolumler.append(bol)
 
     is_ = {"ad": ad, "baslik": K.get("baslik", konu), "cozunurluk": "704*1280" if KISA else "1280*704", "dikey": KISA, "secim": "akilli",
-           "negatif": ("modern clothing, cars, glass buildings, text, watermark, logo, cartoon, anime, video game render, "
+           "negatif": ("CGI, 3d render, strategy video game, unreal engine, plastic armor, clean pristine costumes, "
+                       "sliding horses, floating feet, repetitive identical soldiers, duplicated crowd, "
+                       "modern clothing, cars, glass buildings, text, watermark, logo, cartoon, anime, video game render, "
                        "plastic look, blurry, deformed hands, extra limbs, morphing, duplicate faces, low quality, static image, "
                        "yellow tint, sepia, orange haze, fog, washed out, low contrast, empty plain"),
            "karakterler": [{"id": k["id"], "ad": k.get("ad", k["id"]), "kart": k.get("kart", "")} for k in K.get("karakterler", [])],

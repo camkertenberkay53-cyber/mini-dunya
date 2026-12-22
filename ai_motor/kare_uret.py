@@ -14,10 +14,12 @@ USLUP = (" Shot on ARRI Alexa 65 with anamorphic lens, cinematic historical epic
          "fine film grain, highly detailed, photorealistic, no text, no logo, no modern objects.")
 # AÇIK HAVA modu (varsayılan): sarı/puslu değil — berrak hava, mavi gök, nötr beyaz dengesi, keskin detay
 if os.environ.get("ACIK_HAVA", "1") == "1":
-    USLUP = (" Shot on ARRI Alexa 65, cinematic historical epic film still, crystal clear air, deep blue sky with crisp white clouds, "
-             "neutral daylight white balance, natural true-to-life colors, high clarity and contrast, razor sharp 8K detail, "
-             "layered cinematic composition with rich foreground, midground and background detail, never an empty plain, "
-             "realistic period-accurate costumes and armor, photorealistic, no text, no logo, no modern objects.")
+    # Anti-CGI: "8K / ultra sharp / epic render" kelimeleri oyun-CGI görünümüne iter; gerçek çekim dokusu tarif edilir
+    USLUP = (" Live-action historical film still photographed on 35mm motion-picture film (Kodak Vision3), real location, "
+             "crystal clear air, deep blue sky with crisp white clouds, neutral daylight white balance, natural true-to-life colors, "
+             "real people with natural skin texture and sweat, real horses, weathered worn costumes and armor with dust, mud and "
+             "scratches, subtle natural motion blur, true-to-life scale, layered composition with rich foreground, midground and "
+             "background detail, never an empty plain, period-accurate, no CGI, no video game look, no text, no logo, no modern objects.")
 else:
     USLUP = (" Shot on ARRI Alexa 65 with anamorphic lens, cinematic historical epic film still, natural volumetric light, "
              "atmospheric haze," + USLUP)

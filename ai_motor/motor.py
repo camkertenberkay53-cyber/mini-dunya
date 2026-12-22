@@ -157,7 +157,7 @@ for i, c in enumerate(j["cekimler"]):
     # Kalite güvencesi: video hakemi (Gemini) gözle görülür bozulma ya da düşük puan verdiyse aynı model yeni tohumla
     # bir kez daha çeker, iyisi kalır. Film başına en fazla YENIDEN_EN_COK (vars. 12) kez → süreyi sınırlı tutar.
     if model == "wan" and adaylar and model in adaylar and adaylar[model][2] and adaylar[model][2].get("kaynak", "").startswith("gemini") \
-            and adaylar[model][0] < float(os.environ.get("YENIDEN_ESIK", "55")) \
+            and adaylar[model][0] < float(os.environ.get("YENIDEN_ESIK_KAHRAMAN", "62") if c.get("kahraman") else os.environ.get("YENIDEN_ESIK", "55")) \
             and YENIDEN_SAYAC[0] < int(os.environ.get("YENIDEN_EN_COK", "12")):
         YENIDEN_SAYAC[0] += 1
         eski = adaylar[model]

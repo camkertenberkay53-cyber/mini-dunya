@@ -72,7 +72,11 @@ def wav_oku(p):
 
 # ------------------------------------------------------------------ görüntü
 # Ortak film görünümü (tüm çekimlerde aynı): hafif S-eğrisi, ince film greni, çok hafif vinyet → çekimler tek film gibi
-FILM_GORUNUM = os.environ.get("FILM_GORUNUM", "curves=all='0/0 0.25/0.22 0.75/0.79 1/1',noise=c0s=5:c0f=t+u,vignette=PI/6")
+# Film dokusu: hafif S eğrisi + HALASYON (parlak kenarlarda kırmızımsı ışık taşması — gerçek film negatifinin imzası,
+# "temiz CGI" görünümünü kırar) + tahıl + vinyet
+HALASYON = ("split[fa][fb];[fb]lutyuv=y='if(gt(val\\,190)\\,val\\,0)':u=128:v=128,gblur=sigma=14,"
+            "colorchannelmixer=rr=1:gg=0.45:bb=0.25[fh];[fa][fh]blend=all_mode=screen:all_opacity=0.20")
+FILM_GORUNUM = os.environ.get("FILM_GORUNUM", "curves=all='0/0 0.25/0.22 0.75/0.79 1/1'," + HALASYON + ",noise=c0s=5:c0f=t+u,vignette=PI/6")
 RENK = "colorbalance=rm=-0.04:gm=-0.01:bm=0.05:rh=-0.03:bh=0.04,eq=contrast=1.06:saturation=1.04"
 ARA = "minterpolate=fps=30:mi_mode=mci:mc_mode=aobmc:me_mode=bidir:vsbmc=1"
 
@@ -123,6 +127,64 @@ def klip_bul(klasor, ad):
     raise FileNotFoundError(f"klip yok: {ad} ({klasor})")
 
 
+# ------------------------------------------------------------------ çekimler arası renk eşleme
+RENK_HEDEF = {}
+
+
+def _lab_ist(yol, kare=False):
+    """Kliptan 3 kare (ya da tek görsel) → LAB ortalama/sapma."""
+    import cv2
+    imgs = []
+    if kare:
+        im = cv2.imread(yol)
+        if im is not None:
+            imgs.append(im)
+    else:
+        d = sure_olc(yol)
+        for t in (0.2, 0.5, 0.8):
+            ham = subprocess.run(["ffmpeg", "-v", "error", "-ss", f"{d * t:.2f}", "-i", yol, "-frames:v", "1", "-vf", "scale=320:-2",
+                                  "-f", "image2pipe", "-vcodec", "png", "-"], capture_output=True).stdout
+            im = cv2.imdecode(np.frombuffer(ham, np.uint8), cv2.IMREAD_COLOR) if ham else None
+            if im is not None:
+                imgs.append(im)
+    if not imgs:
+        return None
+    lab = np.concatenate([cv2.cvtColor(i.astype(np.float32) / 255.0, cv2.COLOR_BGR2LAB).reshape(-1, 3) for i in imgs])
+    return lab.mean(0), lab.std(0) + 1e-3
+
+
+def renk_lut(yol, cikti_cube, kare=False):
+    """Klibin renk istatistiğini filmin hedef görünümüne (ilk çekim) %70 yaklaştıran 3B LUT (.cube). Dönüş: yol | None.
+    Ayrı ayrı üretilen klipler tek bir filmden çıkmış gibi aynı ışık/renk dünyasında durur."""
+    if os.environ.get("RENK_ESLE", "1") != "1":
+        return None
+    try:
+        import cv2
+        ist = _lab_ist(yol, kare)
+        if ist is None:
+            return None
+        if "m" not in RENK_HEDEF:
+            RENK_HEDEF["m"], RENK_HEDEF["s"] = ist; return None       # ilk çekim hedeftir (kendisi değişmez)
+        (ms, ss), mt, st = ist, RENK_HEDEF["m"], RENK_HEDEF["s"]
+        g = float(os.environ.get("RENK_GUC", "0.7"))
+        N = 33; r = np.linspace(0, 1, N, dtype=np.float32)
+        b_, g_, r_ = np.meshgrid(r, r, r, indexing="ij")                 # .cube sırası: R en hızlı değişir
+        rgb = np.stack([r_, g_, b_], -1).reshape(-1, 1, 3)
+        lab = cv2.cvtColor(rgb[:, :, ::-1].copy(), cv2.COLOR_BGR2LAB).reshape(-1, 3)
+        oran = np.clip(st / ss, 0.7, 1.4)                                # aşırı düzeltme yok
+        yeni = (lab - ms) * oran + mt
+        lab2 = lab + g * (yeni - lab)
+        lab2[:, 0] = np.clip(lab2[:, 0], 0, 100)
+        out = cv2.cvtColor(lab2.reshape(-1, 1, 3).astype(np.float32), cv2.COLOR_LAB2BGR).reshape(-1, 3)[:, ::-1]
+        out = np.clip(out, 0, 1)
+        with open(cikti_cube, "w") as f:
+            f.write(f"LUT_3D_SIZE {N}\n" + "".join(f"{a:.5f} {b:.5f} {c:.5f}\n" for a, b, c in out))
+        return cikti_cube
+    except Exception as e:
+        print("renk eşleme atlandı:", type(e).__name__, str(e)[:120], flush=True)
+        return None
+
+
 def bolum_klip(girdi, kip, hedef_sn, cikti, ilk, son):
     d = sure_olc(girdi)
     hiz = min(max(hedef_sn / d, 1.0), 1.3)
@@ -138,6 +200,9 @@ def bolum_klip(girdi, kip, hedef_sn, cikti, ilk, son):
         else:
             bolum_klip._rife_yok = True                 # bir kez çökerse film boyunca eski yöntem
             print("RIFE kullanılamadı → minterpolate", flush=True)
+    lut = renk_lut(girdi, cikti + ".cube")
+    if lut:
+        vf.append(f"lut3d=file='{lut}'")
     if kip == "iyi":
         vf.append(f"{ara},{RENK},cas=0.25")
     elif kip == "ham":
@@ -162,7 +227,8 @@ def bolum_kare(jpg, hedef_sn, cikti, hareket="ic"):
     n = int(round(hedef_sn * FPS))
     z = {"ic": "1.0+0.10*on/{n}", "dis": "1.10-0.10*on/{n}"}.get(hareket, "1.0+0.10*on/{n}").format(n=n)
     x = {"sol": "(iw-iw/zoom)*(1-on/{n})", "sag": "(iw-iw/zoom)*on/{n}"}.get(hareket, "iw/2-(iw/zoom/2)").format(n=n)
-    vf = (f"scale={2*W}:{2*H}:force_original_aspect_ratio=increase,crop={2*W}:{2*H},"
+    lut = renk_lut(jpg, cikti + ".cube", kare=True)
+    vf = ((f"lut3d=file='{lut}'," if lut else "") + f"scale={2*W}:{2*H}:force_original_aspect_ratio=increase,crop={2*W}:{2*H},"
           f"zoompan=z='{z}':x='{x}':y='ih/2-(ih/zoom/2)':d={n}:s={W}x{H}:fps={FPS}"
           + (f",{FILM_GORUNUM}" if FILM_GORUNUM else "") + ",format=yuv420p")
     kos(["ffmpeg", "-v", "error", "-y", "-loop", "1", "-i", jpg, "-vf", vf, "-frames:v", str(n), "-an",
