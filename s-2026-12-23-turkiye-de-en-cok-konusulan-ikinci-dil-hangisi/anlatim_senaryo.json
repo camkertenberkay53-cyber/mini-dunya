@@ -1,0 +1,267 @@
+{
+ "baslik": "Türkiye'de En Çok Konuşulan İkinci Dil Hangisi? 🗣️🇹🇷",
+ "aciklama": "1965 nüfus sayımından bugüne uzanan anadil yolculuğunu inceliyoruz. Cumhuriyet tarihindeki resmi kayıtlar ve göç dalgaları ışığında Türkiye'nin en çok konuşulan ikinci dilini keşfedin.",
+ "sahneler": [
+  {
+   "tur": "dunya",
+   "etiket": "DİLLER | GİZEMLİ İKİNCİ",
+   "baslik": "TÜRKİYE'NİN EN ÇOK KONUŞULAN İKİNCİ DİLİ?",
+   "kamera": {
+    "merkez": [
+     35.24,
+     38.96
+    ],
+    "genislik_km": 2400
+   },
+   "ulkeler": [
+    {
+     "iso": "TR"
+    }
+   ],
+   "toplar": [
+    {
+     "iso": "TR",
+     "konum": [
+      35.24,
+      39.0
+     ],
+     "ifade": "saskin",
+     "sapka": "yok"
+    }
+   ],
+   "anlatim": [
+    {
+     "metin": "Tarihin akışı, 1965'te nüfus formlarına basılan son bir soruyla tamamen değişti.",
+     "kartlar": [
+      "C4",
+      "C10"
+     ],
+     "anlam": "olay"
+    },
+    {
+     "metin": "O günden sonra anadil sorusu bir daha hiç sorulmadı!",
+     "konusan": "TR",
+     "kartlar": [
+      "C10"
+     ],
+     "anlam": "tanim"
+    }
+   ]
+  },
+  {
+   "tur": "panel",
+   "baslik": "LOZAN VE RESMİ DİLLERİN DOMİNOSU",
+   "paneller": [
+    {
+     "etiket": "Arşiv",
+     "tur": "arsiv",
+     "ara": "Treaty of Lausanne 1923 signing",
+     "tip": "belge",
+     "baslik": "LOZAN ANTLAŞMASI",
+     "alt": "24 Temmuz 1923"
+    },
+    {
+     "etiket": "Şehirler",
+     "tur": "akis",
+     "model": "nufus",
+     "baslik": "KENT NÜFUSLARI",
+     "odak": "IST"
+    }
+   ],
+   "anlatim": [
+    {
+     "metin": "Domino taşları 1923 Lozan Antlaşması'yla devrilmeye başladı.",
+     "kartlar": [
+      "C3",
+      "C13"
+     ],
+     "anlam": "neden"
+    },
+    {
+     "metin": "Ermenice, Rumca ve İbranice tanınırken diğer anadiller kayıtlara kaldı.",
+     "kartlar": [
+      "C13",
+      "C19"
+     ],
+     "anlam": "degisim"
+    }
+   ]
+  },
+  {
+   "tur": "dunya",
+   "etiket": "GÖÇ VE DEĞİŞİM | GÜNEY HATTI",
+   "kamera": {
+    "merkez": [
+     37.0,
+     36.5
+    ],
+    "genislik_km": 1200
+   },
+   "kamera_son": {
+    "merkez": [
+     38.5,
+     37.0
+    ],
+    "genislik_km": 900
+   },
+   "ulkeler": [
+    {
+     "iso": "TR"
+    },
+    {
+     "iso": "SY"
+    }
+   ],
+   "oklar": [
+    {
+     "yol": [
+      [
+       37.15,
+       36.2
+      ],
+      [
+       36.5,
+       36.8
+      ],
+      [
+       35.3,
+       37.0
+      ]
+     ],
+     "ikon": "insan",
+     "renk": "#f39c12"
+    }
+   ],
+   "rozetler": [
+    {
+     "ikon": "insan",
+     "deger": "+Arapça",
+     "konum": [
+      36.2,
+      36.2
+     ],
+     "renk": "#f39c12"
+    }
+   ],
+   "efekt": {
+    "tur": "yangin",
+    "ulkeler": [
+     "SY"
+    ],
+    "cumle": 0
+   },
+   "anlatim": [
+    {
+     "metin": "2. GÖÇ DALGALARI: Son 50 yıldaki göçler Arapça konuşan nüfusu hızla artırdı.",
+     "kartlar": [
+      "C1",
+      "C11"
+     ],
+     "anlam": "hareket"
+    }
+   ]
+  },
+  {
+   "tur": "teleskop",
+   "baslik": "DİL KÜLTÜRÜ VE EĞİTİM ADIMLARI",
+   "boyut": "uzunluk",
+   "yon": "buyut",
+   "nesneler": [
+    {
+     "ad": "TRT Kurdî 24 Saat Yayın",
+     "deger": 2009,
+     "birim": "km",
+     "kaynak": "C5"
+    },
+    {
+     "ad": "Okullarda Seçmeli Ders",
+     "deger": 2012,
+     "birim": "km",
+     "kaynak": "C27"
+    }
+   ],
+   "anlatim": [
+    {
+     "metin": "3. KÜLTÜREL ADIMLAR: 1 Ocak 2009'da devlet televizyonu TRT'nin 24 saatlik Kürtçe televizyon kanalı yayına başladı.",
+     "kartlar": [
+      "C5"
+     ],
+     "anlam": "olay"
+    },
+    {
+     "metin": "2012 yılında ise Kürtçe okullarda seçmeli ders olarak müfredata girdi.",
+     "kartlar": [
+      "C27"
+     ],
+     "anlam": "degisim"
+    }
+   ]
+  },
+  {
+   "tur": "dunya",
+   "etiket": "KAPANIŞ | SENİN GÖRÜŞÜN",
+   "kamera": {
+    "merkez": [
+     35.24,
+     38.96
+    ],
+    "genislik_km": 2000
+   },
+   "kamera_son": {
+    "merkez": [
+     35.24,
+     38.96
+    ],
+    "genislik_km": 1500
+   },
+   "ulkeler": [
+    {
+     "iso": "TR"
+    }
+   ],
+   "noktalar": [
+    {
+     "konum": [
+      41.0,
+      37.9
+     ],
+     "etiket": "Diyarbakır",
+     "deger": "Kürtçe",
+     "ikon": "ulasim",
+     "renk": "#27ae60"
+    }
+   ],
+   "toplar": [
+    {
+     "iso": "TR",
+     "konum": [
+      32.8,
+      39.9
+     ],
+     "ifade": "kararli",
+     "sapka": "yok"
+    }
+   ],
+   "buyuk_yazi": {
+    "yazi": "SAYIM YAPILMALI MI?",
+    "ust": "YORUMUNU YAZ",
+    "cumle": 1
+   },
+   "damga": {
+    "yazi": "KÜRTÇE",
+    "cumle": 0
+   },
+   "anlatim": [
+    {
+     "metin": "1965 kararı sence doğru muydu; anadil sayımı yeniden yapılmalı mı?",
+     "kartlar": [
+      "C4",
+      "C10"
+     ],
+     "anlam": "neden"
+    }
+   ]
+  }
+ ],
+ "_dikey": true
+}

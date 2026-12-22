@@ -1,0 +1,251 @@
+{
+ "konu": "Türkiye'de en çok konuşulan ikinci dil hangisi",
+ "format": "shorts",
+ "kimlik": "s-2026-12-23-turkiye-de-en-cok-konusulan-ikinci-dil-hangisi",
+ "motor": "anlatim",
+ "notlar": [
+  "haritalar: []",
+  "anlamsal kamera: 1 sahneye anlama göre kamera hareketi verildi",
+  "anlatım temposu 12.3 → 13.2 kr/sn (%8 hızlandırıldı)"
+ ],
+ "tarz": "dunya",
+ "cesitlilik": {
+  "kanca": "gun",
+  "aci": "zincir",
+  "kapanis": "en"
+ },
+ "dil": "tr",
+ "arama": [
+  "Türkiye'de konuşulan diller",
+  "Kürtçe",
+  "Türkiye'de yaşayan etnik gruplar"
+ ],
+ "kanca_benzerligi": {
+  "oran": 0.59,
+  "en_benzer": "Tarihin akışı, meşruiyet iddiasıyla başlatılan tek bir kararla kökünden değişti."
+ },
+ "dogrulama": [
+  "çıkarıldı: '1. RESMİ SAYIM: 1965'teki son resmi sayımda açık ara ikinci ' (Kürtçenin 'açık ara ikinci dil' çıktığı bilgisi kartlarda ye)",
+  "çıkarıldı: 'Kurmanci ve Zazaca lehçeleriyle milyonların konuştuğu ana di' ('milyonların konuştuğu ana dil oldu' iddiası kartlarda yer a)",
+  "çıkarıldı: 'Bu zincirleme göç etkisiyle İstanbul gibi metropoller devasa' ('İstanbul gibi metropoller' kartlarda bulunmamaktadır; C1 sa)",
+  "düzeltildi: '3. KÜLTÜREL ADIMLAR: 1 Ocak 2009'da devlet televiz' → '3. KÜLTÜREL ADIMLAR: 1 Ocak 2009'da devlet televiz' (Kanalın adı kartta TRT Kurdî olarak değil, TRT'nin 24 saatli)",
+  "çıkarıldı: 'Böylece Türkiye'de en çok konuşulan ikinci dil açık ara Kürt' ('Türkiye'de en çok konuşulan ikinci dil açık ara Kürtçe oldu)",
+  "2 sahne cümlesi kalmadığı için çıkarıldı"
+ ],
+ "tamamlanan_konumlar": 0,
+ "atilan_ogeler": [],
+ "kelime": 84,
+ "diyalog_cumle": 1,
+ "ses_modeli": "gemini-3.8-flash-tts",
+ "ses_motoru": [
+  "gemini"
+ ],
+ "anlamsal_plan": [
+  {
+   "sahne": 1,
+   "tur": "dunya",
+   "anlam": "olay",
+   "fiil_uyumu": null,
+   "kamera_niyeti": "yaklas",
+   "kamera": "yaklas"
+  },
+  {
+   "sahne": 2,
+   "tur": "panel",
+   "anlam": "neden",
+   "fiil_uyumu": null,
+   "kamera_niyeti": "kay",
+   "kamera": "yok"
+  },
+  {
+   "sahne": 3,
+   "tur": "dunya",
+   "anlam": "hareket",
+   "fiil_uyumu": true,
+   "kamera_niyeti": "takip",
+   "kamera": "yaklas"
+  },
+  {
+   "sahne": 4,
+   "tur": "teleskop",
+   "anlam": "olay",
+   "fiil_uyumu": null,
+   "kamera_niyeti": "yaklas",
+   "kamera": "yok"
+  },
+  {
+   "sahne": 5,
+   "tur": "dunya",
+   "anlam": "neden",
+   "fiil_uyumu": null,
+   "kamera_niyeti": "kay",
+   "kamera": "yaklas"
+  }
+ ],
+ "gorsel_birlesim": {
+  "palet": "gece",
+  "yazi": "manset",
+  "gecis": "sil",
+  "kamera": "sabit",
+  "doku": "isik",
+  "yon": 0,
+  "cerceve": "tam",
+  "dekor_tohum": 221485,
+  "gecis_sn": 0.47
+ },
+ "gorunum": "gece",
+ "resim": {
+  "planli": 0,
+  "uretilen": 0
+ },
+ "duzen": {
+  "gorsel": 0.0,
+  "harita": 0.0,
+  "infografik": 1.0
+ },
+ "ses_temposu": {
+  "once": 12.28,
+  "sonra": 13.24,
+  "hedef": 15.0
+ },
+ "_tempo_orani": 1.08,
+ "sure_sn": 46.59,
+ "klip": {
+  "adet": 0,
+  "ekran_sn": 0,
+  "oran": 0.0
+ },
+ "gorsel_atif": [],
+ "foto_sayisi": 0,
+ "yakin_sayisi": 0,
+ "olcek_hesap": [
+  [
+   "boyut: uzunluk · taban birim: m",
+   "TRT Kurdî 24 Saat Yayın: 2009 km = 2.009e+06 m [olculmus; kaynak C5]",
+   "Okullarda Seçmeli Ders: 2012 km = 2.012e+06 m [olculmus; kaynak C27]",
+   "Okullarda Seçmeli Ders / TRT Kurdî 24 Saat Yayın = 2.012e+06 / 2.009e+06 = ×1.00149",
+   "uç oran: ×1.00149"
+  ]
+ ],
+ "fizik_model": [],
+ "arsiv_sayisi": 0,
+ "yazi_cakismasi": 0,
+ "uydu_doku": {
+  "ad": "nasa_21600",
+  "genislik": 16384
+ },
+ "gorsel_tekrar": {
+  "kare": 31,
+  "tekrar_orani": 0.194
+ },
+ "sinir_kaynaklari": [],
+ "gorsel_imza": [
+  "dunya:toplar",
+  "panel",
+  "dunya:ulkeler",
+  "teleskop",
+  "dunya:damga"
+ ],
+ "gorsel_kimlik": {
+  "sahne": [
+   "dunya:toplar",
+   "panel",
+   "dunya:ulkeler",
+   "teleskop",
+   "dunya:damga"
+  ],
+  "animasyon": [
+   "buyuk_yazi",
+   "damga",
+   "dunya",
+   "panel",
+   "teleskop",
+   "toplar",
+   "ulkeler"
+  ],
+  "kamera": [
+   "yaklas",
+   "yok",
+   "yaklas",
+   "yok",
+   "yaklas"
+  ],
+  "varlik": [
+   "ikon:insan",
+   "ikon:ulasim"
+  ],
+  "zemin": [
+   "gorunum:gece",
+   "aile:dunya",
+   "aile:panel",
+   "aile:teleskop",
+   "palet:gece",
+   "yazi:manset",
+   "gecis:sil",
+   "kameradili:sabit",
+   "doku:isik",
+   "cerceve:tam"
+  ]
+ },
+ "kare_izi": [
+  "31dc09aae2b3b1b0|4a2e39464cabbb5243453939|49b3c448343326272b4529211e222618",
+  "71e441e2ea527234|41283d4750a9d744434a2b3d|3ab2ac3e2e6834222a63341b0e1a1c11",
+  "71e04569e932e070|4d29334b4ba4be514e493734|35b19d3b357036212c63391d11221a0a",
+  "71c0c549e973e070|4d2a2a4051c8b95249402f3b|35bda4383a683720215d3b1b1621170b",
+  "719385c1c1b96165|4f443e564283a84b524c3841|19605c215282512d46775d22192c1c0f",
+  "718367c1c9a1b1e0|4d3c3e633f76b4455c453746|10626223558b49255183591f1828180b",
+  "709763d0dd6afac1|5a3746514d8ea0504c473938|1660602b63704b1f58725f2915211b12",
+  "ec61c9978fcdb389|761818343ad1ff1b1d291a54|6ab4c67925201f3712171a472a090936",
+  "ec29c0d3cba80000|561f232e42a9ff3a32383226|82757e4148666c6e2935282702020202",
+  "ec31c8d3c9a90000|631e242b3aa7ff383833353b|766e743f527171732c34292602020202",
+  "ec30c893c9a80000|5b1d2f263da1ff3b3a363537|766e764054706d742d33282502020202",
+  "ec35c893c9a90000|5d1b2b2d338dff4043312636|76707743516e6b772d32282602020202",
+  "ec35c893c9a90000|5c1e2c263d96ff493e312635|746d73424e6f70812c30272702020202",
+  "ec31c093c9a90000|55242b243c9dff4c3e2d2930|746b74404e796f7f2b2f262602020202",
+  "f1cf9b38d4318246|5634405f4289bd3f49423447|1d5f5d259141631a4657702929231410",
+  "f1cf3131a0b10244|5f333c534e74bd525442303f|236b662690645f2242593e1d2a211410",
+  "f987193090f18a42|4d343a565281c04b553c3542|2770682984546f18395251222e23130b",
+  "f9c71931c0f18a42|543230554396b74c4e3e354d|23736e268c5b691a315848222a23120d",
+  "e4d461cdcd68d58a|5d28353639bdff42193d242c|4dabb651207f57352b36342c02020302",
+  "f4ce61cdcd68d190|5727343e2fa3ff3d1c411c28|4dadb957207e59302936332a02020202",
+  "f4c4638d9d68d19a|61233052208eff2d27462418|4faebf5a256d532d30323a2802020302",
+  "f4da1778694ed18a|4d112c552eb1ff3a30271a24|58bfce5b205e6d2025352b1d02020201",
+  "f4ca356a6674d598|4f23255929aeff2f3f2b1b1f|5fcadd6426423d2d3135222902020201",
+  "ecd0694c4c68d588|4f21284031adff322e311a26|5cc2d461276b4b1f302c291902020201",
+  "e4d2694c4c68d590|4b222a3d36a2ff371f33202a|5dc4d463256a4c1e2e2b291901020202",
+  "e4d469444468d580|561e39442c9aff2e1e3a2235|50a8bd5e2a7e5b223631301d02030202",
+  "e4d469c44c685198|5c27383728c7ff2125332233|52a3b65e28835e233631311e02030302",
+  "710bd2cac833e370|3f3937374c82c05057583f44|174f4a1a5c957d562b69432813241a14",
+  "714bd2c8c8746266|57303d3e428cd0464c4b393d|114f4d1e63947e573057443015221516",
+  "719366c8c87861e4|533d39483891af5249494148|14595e1e4f804e414670553917281811",
+  "719b45c8c87ae8e0|51323d4e3f8ac33f58463847|0f60681f557e4e39466d573a1825160d"
+ ],
+ "ozgunluk": {
+  "puan": 75,
+  "karsilastirilan": 10,
+  "en_benzer": [
+   {
+    "video": "s-2026-12-22-ay-olmasaydi-dunya-ya-ne-olurdu",
+    "sahne": 0.167,
+    "animasyon": 0.556,
+    "kamera": 0.8,
+    "varlik": 0.25,
+    "zemin": 0.25,
+    "kare": 0.0,
+    "toplam": 0.247
+   }
+  ]
+ },
+ "kalite_hatalari": [],
+ "gecti": true,
+ "mp4": {
+  "yol": "/tmp/otonom_cikti/video/s-2026-12-23-turkiye-de-en-cok-konusulan-ikinci-dil-hangisi.mp4",
+  "boyut": 25064250
+ },
+ "bolumler": null,
+ "sure_toplam_sn": 566.8,
+ "maliyet": {
+  "usd": 0.0786,
+  "tl": 3.93
+ }
+}
