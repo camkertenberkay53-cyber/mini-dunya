@@ -4058,12 +4058,12 @@
   "video_id": "iYxbJ3PQp6E"
  },
  "s-2026-12-23-irakeyn-seferi": {
-  "bosa_tl": 16.12,
-  "deneme": 2,
+  "bosa_tl": 24.17,
+  "deneme": 3,
   "durum": "hata",
-  "guncelleme": "2026-12-22T08:32:15+00:00",
+  "guncelleme": "2026-12-22T08:37:58+00:00",
   "kimlik": "s-2026-12-23-irakeyn-seferi",
-  "neden": "kurgu: failure; rapor var: Gemini aşırı yük (model=gemini-3.7-flash; HTTP 503 1 tekrardan sonra sürüyor); yedek geçişi gemini-flash-latest → gemini-3.7-flash de başarısız, üretim durduruldu (mock'a geçilmez): gemini-flash-latest: asiri_yuk HTTP 503 { \"error\": { \"code\": 503, \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later."
+  "neden": "kurgu: failure; rapor var: Gemini aşırı yük (model=gemini-3.7-flash; HTTP 503 1 tekrardan sonra sürüyor); yedek geçişi gemini-flash-latest → gemini-3.7-flash de başarısız, üretim durduruldu (mock'a geçilmez): gemini-flash-latest: zaman_asimi (aşırı yük bağlamında) TimeoutError: The read operation timed out | gemini-flash-latest: asiri_yuk HTTP 503 { \"error\": { \"code\": 503, \"message\": \"This model i"
  },
  "s-2026-12-23-kanun-i-esasi": {
   "cesitlilik": {
