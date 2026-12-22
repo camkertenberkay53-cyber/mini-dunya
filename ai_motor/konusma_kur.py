@@ -80,13 +80,19 @@ snapshot_download("TencentGameMate/chinese-wav2vec2-base", local_dir=f"{AG}/chin
 hf_hub_download("TencentGameMate/chinese-wav2vec2-base", "model.safetensors", revision="refs/pr/1", local_dir=f"{AG}/chinese-wav2vec2-base")
 D = "MeiGen-AI/InfiniteTalk"
 var = set(list_repo_files(D))
-al = lambda q, ek: [f"quant_models/infinitetalk_single_{q}{ek}.safetensors", f"quant_models/infinitetalk_single_{q}{ek}.json",
-                    f"quant_models/t5_{q}.safetensors", f"quant_models/t5_map_{q}.json"]
+al = lambda q, ek: [f"quant_models/infinitetalk_single_{q}{ek}.safetensors", f"quant_models/infinitetalk_single_{q}{ek}.json"]
 for q, ek in (("int8", "_lora"), ("fp8", "_lora"), ("fp8", ""), ("int8", "")):   # LoRA gömülü = az adım; yoksa çok adımlı
     if set(al(q, ek)) <= var:
-        for f in al(q, ek):
+        # depoda t5_int8 yok; T5 nicemleme haritası dosyadan okunduğu için fp8 olanı aynı işi görür → bağ kurulur
+        tq = q if f"quant_models/t5_{q}.safetensors" in var else "fp8"
+        for f in al(q, ek) + [f"quant_models/t5_{tq}.safetensors", f"quant_models/t5_map_{tq}.json"]:
             hf_hub_download(D, f, local_dir=f"{AG}/InfiniteTalk")
-        print("INDIRILEN", q + ek); break
+        if tq != q:
+            for u in ("t5_{}.safetensors", "t5_map_{}.json"):
+                h = f"{AG}/InfiniteTalk/quant_models/" + u.format(q)
+                if not os.path.lexists(h):
+                    os.symlink(u.format(tq), h)
+        print("INDIRILEN", q + ek, "t5:", tq); break
 else:
     sys.exit("uygun nicemlenmiş ağırlık yok: " + str(sorted(x for x in var if "quant" in x)))
 print("INDIRME_TAMAM")
