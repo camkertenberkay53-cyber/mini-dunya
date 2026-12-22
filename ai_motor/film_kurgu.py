@@ -614,6 +614,11 @@ def main():
     os.replace(cikti + ".tmp.mp4", cikti)
     srt = os.path.splitext(cikti)[0] + ".srt"
     open(srt, "w").write("".join(f"{k + 1}\n{srt_zaman(a)} --> {srt_zaman(b_)}\n{t}\n\n" for k, (a, b_, t) in enumerate(alt)))
+    # YouTube bölümleri (açıklamaya): 00:00 + her perde kartının başlangıcı (YouTube en az 3 bölüm, ilki 00:00 ister)
+    perdeler = [(x["bas"], B[int(bid[1:])]) for x, (_, _, bid) in zip(sinirlar, parcalar) if B[int(bid[1:])].get("tip") == "bolum"]
+    if len(perdeler) >= 2:
+        sat = ["00:00 Giriş"] + [f"{int(t) // 60:02d}:{int(t) % 60:02d} {b_['no']} · {b_['baslik']}" for t, b_ in perdeler]
+        open(os.path.splitext(cikti)[0] + "_bolumler.txt", "w").write("\n".join(sat) + "\n")
     rapor = {"cikti": cikti, "sure_sn": round(toplam, 2), "bolumler": [{k: (round(v, 3) if isinstance(v, float) else v)
                                                                        for k, v in x.items()} for x in sinirlar], "muzik": kaynak, "olculen_LUFS_once": olculen, "bolum": len(B), "srt": srt}
     json.dump(rapor, open(os.path.join(dizin, "rapor.json"), "w"), ensure_ascii=False, indent=1)

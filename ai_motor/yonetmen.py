@@ -12,7 +12,7 @@
    - Kapasite: video klip sayısı MAX_VIDEO_KLIP ile sınırlı; kalan görsel anlar 'canlı kare' (ucuz, 2.5D hareket).
    - Kahraman çekim (Gemini Omni) en çok MAX_KAHRAMAN; önce kanca ve doruk anları.
 Kullanım: python ai_motor/yonetmen.py ["Konu"]   →  ai_motor/isler/<ad>.json, ai_motor/isler/film/<ad>.json"""
-import datetime, json, os, re, sys, urllib.request
+import datetime, json, os, re, sys, time, urllib.error, urllib.request
 
 BURASI = os.path.dirname(os.path.abspath(__file__)); REPO = os.path.dirname(BURASI)
 HEDEF_DK = float(os.environ.get("HEDEF_DK", "12"))
@@ -43,9 +43,26 @@ def gemini(istem, json_mu=True, arama=False):
         govde["tools"] = [{"google_search": {}}]
     elif json_mu:
         govde["generationConfig"]["responseMimeType"] = "application/json"
-    r = urllib.request.Request(f"https://generativelanguage.googleapis.com/v1beta/models/{MODEL}:generateContent",
-                               data=json.dumps(govde).encode(), headers={"Content-Type": "application/json", "x-goog-api-key": anahtar()})
-    j = json.loads(urllib.request.urlopen(r, timeout=240).read())
+    son = None
+    for deneme in range(7):           # 503 (aşırı yük) / 429 / 500 / ağ kopması → bekleyip yeniden dene (10 sn … ~5 dk)
+        try:
+            r = urllib.request.Request(f"https://generativelanguage.googleapis.com/v1beta/models/{MODEL}:generateContent",
+                                       data=json.dumps(govde).encode(), headers={"Content-Type": "application/json", "x-goog-api-key": anahtar()})
+            j = json.loads(urllib.request.urlopen(r, timeout=240).read())
+            if not (j.get("candidates") or [{}])[0].get("content"):
+                raise RuntimeError("boş yanıt")
+            break
+        except urllib.error.HTTPError as e:
+            if e.code not in (429, 500, 502, 503, 504):
+                raise
+            son = e
+        except (urllib.error.URLError, TimeoutError, ConnectionError, RuntimeError) as e:
+            son = e
+        bekle = min(90, 10 * 2 ** deneme)
+        print(f"Gemini geçici hata ({son}); {bekle} sn sonra yeniden ({deneme + 1}/7)", flush=True)
+        time.sleep(bekle)
+    else:
+        raise RuntimeError(f"Gemini 7 denemede yanıt vermedi: {son}")
     metin = "".join(p.get("text", "") for p in j["candidates"][0]["content"]["parts"])
     if arama:                                   # Google Arama dayanakları → açıklama için kaynak listesi
         for c in (j["candidates"][0].get("groundingMetadata") or {}).get("groundingChunks", []):

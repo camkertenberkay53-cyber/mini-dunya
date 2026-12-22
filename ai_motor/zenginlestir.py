@@ -166,7 +166,7 @@ def zenginlestir(is_yol, film_yol, md_yol, cikti):
     try:
         P = json_al(yonetmen.gemini(PLAN.format(konu=konu, karakterler=karl, olgular=olgular, bolumler=ozet), json_mu=False, arama=True)) or {}
     except Exception as e:
-        yaz("plan alınamadı, zenginleştirme yok:", type(e).__name__, str(e)[:160]); return
+        yaz("plan alınamadı, zenginleştirme yok:", type(e).__name__, str(e)[:160]); sys.exit(2)
     n = len(B); ilk = 8
     dogru_yer = lambda i: isinstance(i, int) and ilk <= i < n          # noqa: E731
     ekler = []          # (konum, sıra, [bölümler]) — 'sonra' i → i+1 konumuna eklenir; 'once' i → i konumuna
