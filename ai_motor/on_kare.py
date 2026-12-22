@@ -99,6 +99,48 @@ if eksik_kare or eksik_ref:
     except Exception as e:
         yaz("ON_KARE görsel aşaması yarıda kaldı (motor eksikleri kendisi üretir):", type(e).__name__, str(e)[:300])
 
+# ---------- 2b) Rakip model: Qwen-Image-2512 (Apache-2.0, insan gerçekçiliği güçlü) ----------
+# Hareketli (video) çekimlerin başlangıç karesi için ikinci bir aday; Gemini hakem Z-Image karesiyle yarıştırır, iyisi kalır.
+rakipler = [(i, c, yol, w, h) for i, c, yol, w, h in isler if not c.get("sadece_kare") and os.path.exists(yol)
+            and not os.path.exists(yol + ".rakip.json")]
+if os.environ.get("RAKIP", "1") == "1" and rakipler:
+    try:
+        from diffusers import DiffusionPipeline
+        kw = {}
+        try:
+            from diffusers.quantizers import PipelineQuantizationConfig
+            kw["quantization_config"] = PipelineQuantizationConfig(
+                quant_backend="bitsandbytes_4bit", quant_kwargs={"load_in_4bit": True, "bnb_4bit_quant_type": "nf4",
+                                                                 "bnb_4bit_compute_dtype": torch.bfloat16},
+                components_to_quantize=["transformer", "text_encoder"])
+        except Exception as e:
+            yaz("  4-bit nicemleme yok, tam ağırlık:", type(e).__name__)
+        pipe = DiffusionPipeline.from_pretrained(os.environ.get("RAKIP_MODEL", "Qwen/Qwen-Image-2512"), torch_dtype=torch.bfloat16, **kw)
+        pipe.enable_model_cpu_offload()
+        yaz(f"RAKIP: {len(rakipler)} kare için Qwen-Image-2512 adayı")
+        for n, (i, c, yol, w, h) in enumerate(rakipler, 1):
+            ts = time.time()
+            try:
+                img = pipe(prompt=c["kare_istem"] + USLUP, negative_prompt=" ", width=w // 16 * 16, height=h // 16 * 16,
+                           num_inference_steps=int(os.environ.get("RAKIP_ADIM", "30")), true_cfg_scale=4.0,
+                           generator=torch.Generator("cpu").manual_seed(int(c.get("tohum", 7)) + 77)).images[0].convert("RGB")
+                aday = yol + ".rakip_aday.jpg"; img.save(aday, quality=95)
+                p_es, p_yeni = kare_hakem.puanla(yol, c["kare_istem"]), kare_hakem.puanla(aday, c["kare_istem"])
+                kabul = bool(p_es and p_yeni and p_yeni["puan"] > p_es["puan"] + 0.2)
+                if kabul:
+                    os.replace(yol, yol.replace("_kare.jpg", "_kare.zimage.jpg")); os.replace(aday, yol)
+                elif os.path.exists(aday):
+                    os.remove(aday)
+                kayit = {"kabul": kabul, "zimage": (p_es or {}).get("puan"), "qwen": (p_yeni or {}).get("puan")}
+            except Exception as e:
+                kayit = {"kabul": False, "hata": f"{type(e).__name__}: {str(e)[:160]}"}
+            json.dump(kayit, open(yol + ".rakip.json", "w"), ensure_ascii=False)
+            yaz(f"  rakip {n}/{len(rakipler)}: {os.path.basename(yol)} {'QWEN seçildi' if kayit['kabul'] else 'Z-Image kaldı'} "
+                f"{kayit.get('zimage')}→{kayit.get('qwen')} ({round(time.time() - ts)} sn)")
+        bosalt(pipe)
+    except Exception as e:
+        yaz("RAKIP aşaması çalışmadı (Z-Image kareleri kalır):", type(e).__name__, str(e)[:300])
+
 # ---------- 3) Kimlik uyarlama: Qwen-Image-Edit-2511 ----------
 hedefler = []
 if os.environ.get("KIMLIK", "1") == "1":

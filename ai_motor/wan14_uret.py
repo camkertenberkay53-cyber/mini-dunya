@@ -93,6 +93,15 @@ if os.environ.get("HAREKET_LORA") == "1":
 print(f"WAN14 ayar: {H}x{W}, {KARE} kare, dikkat={ATTN}, nicemleme={QUANT}", flush=True)
 t = time.time()
 from lightx2v import LightX2VPipeline
+# NAG: damıtılmış 4 adımda negatif istemi (bozulma/oyun görüntüsü) yeniden etkin kılar — NAG=0 kapatır
+if os.environ.get("NAG", "1") == "1" and NEG.strip():
+    try:
+        sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+        import nag_yama
+        nag_yama.uygula(float(os.environ.get("NAG_OLCEK", "3.0")), float(os.environ.get("NAG_TAU", "2.0")),
+                        float(os.environ.get("NAG_ALFA", "0.2")))
+    except Exception as e:
+        print("NAG yüklenemedi:", e, flush=True)
 
 
 def uret(cfg):

@@ -28,8 +28,9 @@ NEG="modern clothing, text, watermark, cartoon, video game render, plastic look,
 s=0
 while IFS=$'\t' read -r KARE ISTEM TOHUM; do
   s=$((s+1))
-  for AYAR in A B C; do
-    case $AYAR in A) E="";; B) E="WAN14_SURUM=720p_260412";; C) E="WAN14_SURUM=720p_260412 HAREKET_LORA=1";; esac
+  for AYAR in ${AYARLAR:-A B C D}; do
+    case $AYAR in A) E="NAG=0";; B) E="NAG=0 WAN14_SURUM=720p_260412";; C) E="NAG=0 WAN14_SURUM=720p_260412 HAREKET_LORA=1";;
+                  D) E="NAG=1 WAN14_SURUM=720p_260412 HAREKET_LORA=1";; esac
     OUT=$C/s${s}_${AYAR}.mp4
     [ -f "$OUT" ] && continue
     T0=$(date +%s)
@@ -39,8 +40,12 @@ while IFS=$'\t' read -r KARE ISTEM TOHUM; do
 done < /tmp/ab_secim.txt
 # yan yana karşılaştırma: her sahne için A | B | C (etiketli), sahneler art arda
 L=""; for x in $(seq 1 $s); do
-  ffmpeg -v error -y -i $C/s${x}_A.mp4 -i $C/s${x}_B.mp4 -i $C/s${x}_C.mp4 -filter_complex \
-   "[0]scale=640:-2,drawtext=text='A eski':x=20:y=20:fontsize=28:fontcolor=white:box=1:boxcolor=black@0.5[a];[1]scale=640:-2,drawtext=text='B yeni 720p':x=20:y=20:fontsize=28:fontcolor=white:box=1:boxcolor=black@0.5[b];[2]scale=640:-2,drawtext=text='C yeni + hareket':x=20:y=20:fontsize=28:fontcolor=white:box=1:boxcolor=black@0.5[c];[a][b][c]hstack=3" \
+  G=""; N=0; F=""
+  for AYAR in A B C D; do [ -f $C/s${x}_$AYAR.mp4 ] || continue
+    case $AYAR in A) T="A eski";; B) T="B yeni 720p";; C) T="C yeni + hareket";; D) T="D yeni + hareket + NAG";; esac
+    G="$G -i $C/s${x}_$AYAR.mp4"; F="$F[$N]scale=640:-2,drawtext=text='$T':x=20:y=20:fontsize=26:fontcolor=white:box=1:boxcolor=black@0.5[v$N];"; N=$((N+1)); done
+  Y=""; for i in $(seq 0 $((N-1))); do Y="$Y[v$i]"; done
+  ffmpeg -v error -y $G -filter_complex "${F}${Y}hstack=$N" \
    -an -c:v libx264 -crf 18 /tmp/ab_$x.mp4 && L="${L}file '/tmp/ab_$x.mp4'\n"
 done
 printf "$L" > /tmp/ab_liste.txt; ffmpeg -v error -y -f concat -safe 0 -i /tmp/ab_liste.txt -c copy $C/karsilastirma.mp4
