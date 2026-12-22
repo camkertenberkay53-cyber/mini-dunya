@@ -44,9 +44,12 @@ documentary quality. Use Google Search to ground everything. Return ONLY JSON (n
      "kaynak": "author, work"}}],
  "arsiv": [{{"sonra": section index, "arama": "English Wikimedia Commons search query for a period miniature, manuscript page,
      portrait or historic map", "aciklama": "Turkish caption"}}],
- "vurus": [section indices of the 3-5 most dramatic impact moments (charge contact, cannon volley, decisive turn)]
+ "vurus": [section indices of the 3-5 most dramatic impact moments (charge contact, cannon volley, decisive turn)],
+ "karakterler": [{{"id": "short_ascii_id", "ad": "Turkish full name", "unvan": "Turkish title", "kart": "English visual
+     description for a portrait: age, face, beard, headwear, clothing colors, armor"}}]  (every person who speaks in the
+     dialogues and is NOT already in the character list; use the same id in 'satirlar')
 }}
-Rules: 1-3 dialogue scenes with 2-4 lines each, between named commanders from the character list only, placed at
+Rules: 1-3 dialogue scenes with 2-4 lines each, between named historical commanders (from the character list, or added in 'karakterler'), placed at
 turning points (war council, messenger news, aftermath). Dialogue must not state facts beyond the research notes.
 Prefer words recorded in chronicles; otherwise mark 'canlandırma'. 0-3 quotes, ONLY real attested ones (if unsure, give
 none). 2-4 archive items. 3-6 acts. Never place additions inside the first 8 sections (the cold open).
@@ -156,9 +159,11 @@ def zenginlestir(is_yol, film_yol, md_yol, cikti):
     J, F = json.load(open(is_yol)), json.load(open(film_yol))
     if F.get("zengin"):
         if os.environ.get("ZENGIN_YENIDEN") == "1" and all(os.path.exists(y + ".yedek") for y in (is_yol, film_yol)):
-            for y in (is_yol, film_yol):                     # önceki zenginleştirme geri alınır, temiz plandan yeniden
-                shutil.copy(y + ".yedek", y)
-            J, F = json.load(open(is_yol)), json.load(open(film_yol))
+            # film planı temiz hâline döner; önceki turda iş dosyasına eklenen çekimler indisleriyle korunur →
+            # üretilmiş kare/klip dosya adları (NN_) çakışmaz, yeniden üretim gerekmez
+            # (iş dosyası olduğu gibi kalır: önceki eklemeler aynı indiste, aynı adla yeniden kullanılır)
+            shutil.copy(film_yol + ".yedek", film_yol)
+            F = json.load(open(film_yol))
             yaz("önceki zenginleştirme geri alındı, yeniden yapılıyor")
         else:
             yaz("bu plan zaten zenginleştirilmiş, atlandı"); return
@@ -166,6 +171,13 @@ def zenginlestir(is_yol, film_yol, md_yol, cikti):
         for y in (is_yol, film_yol):                         # geri dönüş için yedek
             shutil.copy(y, y + ".yedek")
     B = F["bolumler"]; konu = F.get("aciklama") or J.get("baslik") or J["ad"]
+
+    def ekle_cekim(c):
+        """Aynı adlı çekim zaten varsa (önceki turdan, çıktısı hazır) onun indisini kullan; yoksa sona ekle."""
+        for i, x in enumerate(J["cekimler"]):
+            if x.get("ad") == c["ad"]:
+                return i
+        J["cekimler"].append(c); return len(J["cekimler"]) - 1
     kar = {k["id"]: k for k in J.get("karakterler", [])}
     olgular = open(md_yol).read()[:9000] if md_yol and os.path.exists(md_yol) else ""
     ozet = "\n".join(f"{i}. [{b['tip']}] {(b.get('anlatim') or '')[:110]}" for i, b in enumerate(B))
@@ -175,6 +187,10 @@ def zenginlestir(is_yol, film_yol, md_yol, cikti):
     except Exception as e:
         yaz("plan alınamadı, zenginleştirme yok:", type(e).__name__, str(e)[:160]); sys.exit(2)
     json.dump(P, open(os.path.join(cikti, "zengin_plan.json"), "w"), ensure_ascii=False, indent=1)   # inceleme için ham plan
+    for k_ in P.get("karakterler") or []:                # planda olmayan konuşan karakterler (kimlik portresi de üretilir)
+        if k_.get("id") and k_.get("ad") and k_["id"] not in kar:
+            k_ = {"id": k_["id"], "ad": k_["ad"], "unvan": k_.get("unvan", ""), "kart": k_.get("kart", "")}
+            kar[k_["id"]] = k_; J.setdefault("karakterler", []).append(k_)
 
     def kid_bul(x):                                    # Gemini karakteri kimlik yerine adıyla yazabilir
         x = (x or "").strip().lower()
@@ -220,11 +236,11 @@ def zenginlestir(is_yol, film_yol, md_yol, cikti):
                  for m, kid in enumerate(konusanlar)}
         mekan = d.get("mekan") or "inside a large period military tent, oil lamps, campaign maps on a wooden table"
         # sahne açılışı: iki komutanın birlikte göründüğü kuruluş karesi
-        J["cekimler"].append({"ad": f"dk{k}", "plan": "orta", "sadece_kare": True, "karakterler": konusanlar[:2],
+        acilis_i = ekle_cekim({"ad": f"dk{k}", "plan": "orta", "sadece_kare": True, "karakterler": konusanlar[:2],
                               "kare_istem": (f"Medium wide shot, {mekan}. " + " ".join(
                                   f"{kar[c]['ad']}: {kar[c].get('kart', '')}." for c in konusanlar[:2]) +
                                   " Tense quiet conversation, warm practical light, deep shadows, " + yonetmen.CEVRE)})
-        bol = {"tip": "diyalog", "acilis": f"{len(J['cekimler']) - 1:02d}_kare.jpg", "satirlar": []}
+        bol = {"tip": "diyalog", "acilis": f"{acilis_i:02d}_kare.jpg", "satirlar": []}
         for m, s in enumerate(sat):
             kid = s["karakter"]
             if kid not in ses_ata:
@@ -239,11 +255,11 @@ def zenginlestir(is_yol, film_yol, md_yol, cikti):
                           f"{kar[kid]['ad']}: {kar[kid].get('kart', '')}. "
                           + (f"Out-of-focus shoulder and back of the head of {kar[karsi]['ad']} in the foreground. " if karsi else "")
                           + "Shallow depth of field, warm lamp light on the face, deep shadows, 35mm film still.")
-            J["cekimler"].append({"ad": ad, "plan": "yakin", "karakterler": [kid], "kare_istem": kare_istem, "konusma": wav,
+            ci = ekle_cekim({"ad": ad, "plan": "yakin", "karakterler": [kid], "kare_istem": kare_istem, "konusma": wav,
                                   "istem": (f"{kar[kid]['ad']} speaks with restrained intensity, natural lip movement, subtle head "
                                             "and hand gestures, natural blinking, flickering lamp light, slight handheld camera, "
                                             "live-action historical film, 35mm film look.")})
-            bol["satirlar"].append({"dosya": ad, "kare": f"{len(J['cekimler']) - 1:02d}_kare.jpg", "ses": wav,
+            bol["satirlar"].append({"dosya": ad, "kare": f"{ci:02d}_kare.jpg", "ses": wav,
                                     "metin": s["metin"].strip(), "karakter": kar[kid]["ad"],
                                     "canlandirma": not s.get("dayanak") or "canland" in s.get("dayanak", "").lower(),
                                     "dayanak": s.get("dayanak", "")})
@@ -274,7 +290,7 @@ def zenginlestir(is_yol, film_yol, md_yol, cikti):
         yer = P.get("arazi_sonra") if dogru_yer(P.get("arazi_sonra")) else ilk
         spec = {"konum": ko, "isaretler": (P.get("isaretler") or [])[:8], "baslik": ko.get("ad", "")}
         # gerçek coğrafya → gerçekçi kare (ön çekim) → Wan dron çekimi; olmazsa kurgu 3B uçuşu çizer
-        J["cekimler"].append({"ad": "arazi", "plan": "genis", "arazi": spec,
+        ekle_cekim({"ad": "arazi", "plan": "genis", "arazi": spec,
                               "istem": ("Slow cinematic aerial drone flight forward over the mountain valley, gentle descent, "
                                         "steady gimbal, real landscape, drifting light haze, cloud shadows moving slowly across the "
                                         "hills, the river glinting in the sun. Camera: slow aerial push forward. Live-action "
