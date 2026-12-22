@@ -44,6 +44,15 @@ config = {
     "high_noise_quantized_ckpt": yuksek, "low_noise_quantized_ckpt": dusuk,
     "request_defaults": {"num_frames": KARE, "size": [H, W]},
 }
+# Büyük kart (G4 96 GB / A100 80 GB / H100): her şey GPU'da kalsın — boşaltma ve parça VAE yavaşlatır
+try:
+    import torch
+    _vram = torch.cuda.get_device_properties(0).total_memory / 2**30
+except Exception:
+    _vram = 0
+if _vram >= 60 and os.environ.get("BUYUK_KART", "1") == "1":
+    config.update({"cpu_offload": False, "t5_cpu_offload": False, "unload_modules": False, "use_tiling_vae": False})
+    print(f"Büyük kart modu: {_vram:.0f} GB VRAM, boşaltma kapalı", flush=True)
 # SVI 2.0 Pro (Stable Video Infinity, MIT): devam çekimlerinde (önceki klibin son karesinden) kayma/bozulma birikmeden
 # uzun kesintisiz plan — düello, takip eden hücum. Varsayılan açık (SVI=0 kapatır); yalnız girdi '_son.jpg' (devam) iken LoRA yüklenir.
 if os.environ.get("SVI", "1") == "1" and os.path.basename(GIRDI).endswith("_son.jpg"):

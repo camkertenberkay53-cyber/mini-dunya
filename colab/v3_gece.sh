@@ -4,7 +4,7 @@
 K=/content/drive/MyDrive/ai_video_motoru
 IS=${IS:-malazgirt_v3}
 C=$K/cikti/$IS; mkdir -p $C
-exec >> $K/cikti/v3.log 2>&1
+exec >> ${LOG:-$K/cikti/v3.log} 2>&1
 echo "BASLA $(date)"
 cd /content && rm -rf /content/md && git clone -q --depth 1 -b kaggle-gpu-test https://github.com/camkertenberkay53-cyber/mini-dunya /content/md
 cd /content/md && git log --oneline -1
