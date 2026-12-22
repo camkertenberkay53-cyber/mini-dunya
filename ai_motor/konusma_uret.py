@@ -38,7 +38,7 @@ for ad, ek in AYARLAR:
     t0 = time.time()
     for f in glob.glob(taban_ad + "*.mp4"):
         os.remove(f)
-    r = subprocess.run(f"cd {DEPO} && timeout 5400 {TABAN}{ek} --input_json {shlex.quote(girdi)} --save_file {shlex.quote(taban_ad)}",
+    r = subprocess.run(f"cd {DEPO} && export PATH={shlex.quote(os.path.dirname(PY))}:$PATH && timeout 5400 {TABAN}{ek} --input_json {shlex.quote(girdi)} --save_file {shlex.quote(taban_ad)}",
                        shell=True, capture_output=True, text=True)
     open(f"{KOK}/it_son.log", "w").write((r.stdout or "") + (r.stderr or ""))
     cik = sorted(glob.glob(taban_ad + "*.mp4"), key=os.path.getmtime)
