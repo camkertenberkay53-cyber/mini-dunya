@@ -1,0 +1,295 @@
+{
+ "konu": "Dünyanın En Çok Yağmur Alan 5 Yeri",
+ "format": "shorts",
+ "kimlik": "s-2026-12-23-gundem",
+ "motor": "anlatim",
+ "notlar": [
+  "haritalar: []",
+  "anlamsal kamera: 4 sahneye anlama göre kamera hareketi verildi",
+  "anlatım temposu 13.0 → 14.0 kr/sn (%8 hızlandırıldı)"
+ ],
+ "tarz": "dunya",
+ "cesitlilik": {
+  "kanca": "paradoks",
+  "aci": "hata",
+  "kapanis": "en"
+ },
+ "dil": "tr",
+ "gundem": {
+  "konu": "Dünyanın En Çok Yağmur Alan 5 Yeri",
+  "gundem": "hava durumu antalya / denizli hava durumu",
+  "neden": "Türkiye genelinde yoğun hava durumu ve yağmur aramalarından yola çıkarak yerküredeki en uç yağış noktalarını uydu haritasında görselleştiren ilgi çekici bir coğrafya içeriği sunar."
+ },
+ "arama": [
+  "Yağış",
+  "Mawsynram",
+  "Çerapunci"
+ ],
+ "kanca_benzerligi": {
+  "oran": 0.41,
+  "en_benzer": "Yılda sadece 85 mm yağmur alan kurak bir çöl kasabası, dev tarım merkezlerini yenebilir mi?"
+ },
+ "dogrulama": [
+  "düzeltildi: 'Zirvedeki Mawsynram kasabası, yıllık 11.872 milime' → 'Mawsynram kasabasının, yıllık 11.872 milimetre ort' (C26 kartına göre Mawsynram'ın dünyanın en ıslak yeri olduğu )",
+  "düzeltildi: 'Mawsynram tek günde 1.003 milimetre yağış alarak i' → 'Mawsynram tek günde 1.003,2 milimetre yağış alarak' (C29 kartında yağış miktarı 1.003,2 milimetredir; 1.003 milim)"
+ ],
+ "tamamlanan_konumlar": 0,
+ "atilan_ogeler": [],
+ "kelime": 126,
+ "diyalog_cumle": 3,
+ "ses_modeli": "gemini-3.8-flash-tts",
+ "ses_motoru": [
+  "gemini"
+ ],
+ "anlamsal_plan": [
+  {
+   "sahne": 1,
+   "tur": "dunya",
+   "anlam": "karsilastirma",
+   "fiil_uyumu": false,
+   "kamera_niyeti": "kay",
+   "kamera": "sabit"
+  },
+  {
+   "sahne": 2,
+   "tur": "kure",
+   "anlam": "buyukluk",
+   "fiil_uyumu": true,
+   "kamera_niyeti": "uzaklas",
+   "kamera": "yok"
+  },
+  {
+   "sahne": 3,
+   "tur": "dunya",
+   "anlam": "buyukluk",
+   "fiil_uyumu": false,
+   "kamera_niyeti": "uzaklas",
+   "kamera": "uzaklas"
+  },
+  {
+   "sahne": 4,
+   "tur": "dunya",
+   "anlam": "karsilastirma",
+   "fiil_uyumu": false,
+   "kamera_niyeti": "kay",
+   "kamera": "yaklas"
+  },
+  {
+   "sahne": 5,
+   "tur": "dunya",
+   "anlam": "buyukluk",
+   "fiil_uyumu": true,
+   "kamera_niyeti": "uzaklas",
+   "kamera": "uzaklas"
+  },
+  {
+   "sahne": 6,
+   "tur": "nokta",
+   "anlam": "buyukluk",
+   "fiil_uyumu": true,
+   "kamera_niyeti": "uzaklas",
+   "kamera": "yok"
+  },
+  {
+   "sahne": 7,
+   "tur": "dunya",
+   "anlam": "buyukluk",
+   "fiil_uyumu": true,
+   "kamera_niyeti": "uzaklas",
+   "kamera": "uzaklas"
+  },
+  {
+   "sahne": 8,
+   "tur": "dunya",
+   "anlam": "olay",
+   "fiil_uyumu": null,
+   "kamera_niyeti": "yaklas",
+   "kamera": "yaklas"
+  }
+ ],
+ "gorsel_birlesim": {
+  "palet": "sepya",
+  "yazi": "klasik",
+  "gecis": "capraz",
+  "kamera": "nefes",
+  "doku": "vinyet",
+  "yon": 1,
+  "cerceve": "tam",
+  "dekor_tohum": 984569,
+  "gecis_sn": 0.35
+ },
+ "gorunum": "sepya",
+ "resim": {
+  "planli": 0,
+  "uretilen": 0
+ },
+ "duzen": {
+  "gorsel": 0.0,
+  "harita": 0.0,
+  "infografik": 1.0
+ },
+ "ses_temposu": {
+  "once": 12.97,
+  "sonra": 13.98,
+  "hedef": 15.0
+ },
+ "_tempo_orani": 1.08,
+ "sure_sn": 69.09,
+ "klip": {
+  "adet": 0,
+  "ekran_sn": 0,
+  "oran": 0.0
+ },
+ "gorsel_atif": [],
+ "foto_sayisi": 0,
+ "yakin_sayisi": 0,
+ "olcek_hesap": [],
+ "fizik_model": [],
+ "arsiv_sayisi": 0,
+ "yazi_cakismasi": 0,
+ "uydu_doku": {
+  "ad": "nasa_21600",
+  "genislik": 16384
+ },
+ "gorsel_tekrar": {
+  "kare": 46,
+  "tekrar_orani": 0.0
+ },
+ "sinir_kaynaklari": [],
+ "gorsel_imza": [
+  "dunya:damga",
+  "kure:akis",
+  "dunya:toplar",
+  "dunya:ulkeler",
+  "dunya:bilgi_karti",
+  "nokta",
+  "dunya:toplar",
+  "dunya:toplar"
+ ],
+ "gorsel_kimlik": {
+  "sahne": [
+   "dunya:damga",
+   "kure:akis",
+   "dunya:toplar",
+   "dunya:ulkeler",
+   "dunya:bilgi_karti",
+   "nokta",
+   "dunya:toplar",
+   "dunya:toplar"
+  ],
+  "animasyon": [
+   "akis",
+   "bilgi_karti",
+   "buyuk_yazi",
+   "damga",
+   "dunya",
+   "kure",
+   "nokta",
+   "toplar",
+   "ulkeler"
+  ],
+  "kamera": [
+   "sabit",
+   "yok",
+   "uzaklas",
+   "yaklas",
+   "uzaklas",
+   "yok",
+   "uzaklas",
+   "yaklas"
+  ],
+  "varlik": [
+   "ikon:ev",
+   "ikon:rekor",
+   "ikon:sicak"
+  ],
+  "zemin": [
+   "gorunum:sepya",
+   "aile:dunya",
+   "aile:kure",
+   "aile:nokta",
+   "palet:sepya",
+   "yazi:klasik",
+   "gecis:capraz",
+   "kameradili:nefes",
+   "doku:vinyet",
+   "cerceve:tam"
+  ]
+ },
+ "kare_izi": [
+  "f0d3c69ec6eac7d4|49303b435471bc5a4e584639|4193885d564b474d223e22340d0e1322",
+  "70d3d3b4d2e6c2ee|4b3a3843517da9485a563c4b|3c8f84585c504953253e1f3a0c0f111f",
+  "f1d3919ed2e7cbd4|4a47354a5274a94e4f5b433c|449281565f2d495e2a46223e0e100f16",
+  "71c7d50c93e2dbad|54373b4d4d6e8a6a4860523a|31776a526a3a546a304828440f101319",
+  "f0c7bd2493e3d38d|564b4453516e7d504b514b4c|336c5b50644b56713a48264012101118",
+  "f0c72e25a3c6e34d|534e47514d559a4e52514747|3c6c564f6750476c3960293110151013",
+  "d0e863aed2e82e0b|463d6563595e9e5b42532e38|2d937c286a7254662c4e422e04030304",
+  "d0e8c288d6f06b93|433f5c6c5e5fa14e4f433b33|2b8c7d286965515f2e5f4e2c04050504",
+  "d0e0162186f069a3|413b466d5f51aa574a4c4737|298e85297b515264315d442a04050504",
+  "d0f015619cf02a07|4b3b495d5964ae454c4d3f42|2d8786297d58624e3646522c05050504",
+  "f0f18549aa70e071|463a42475c6f995f5155463d|2c636424534e454533444f3f20423118",
+  "334bc5c8d872e3e1|5847454d428a97554359353d|154b4d2349654e3d3c686c43233f2314",
+  "736355cac835e170|5e3f424f4476944f4a55404c|235752243864453e42785a3d1539291d",
+  "f2a7e7e9e9b53b39|573b3f50467d885142684b44|1952542b326156452c755a4a1a263129",
+  "733fdaebe8663339|4c3c3f543e7b835e5c4f5542|0f4950222952595b30686957201f342f",
+  "f3dfcae3e16673ba|503a425050788a525c534145|164e53222a53444f306c605d24243833",
+  "b133f2c2ecc6d0ea|54493d66496993425b534738|1e696c2c266e5c2730493d38323e3829",
+  "b2d6f2720a0e0a86|ba2f24583069d92933332a67|12717654216c67454921295620181933",
+  "3296327202060a82|b63225532d66e229322b2d6e|186c6f542a6a654a4621116120181f3a",
+  "33f3f2720a120a96|9c35245d3974ea303a292355|136f7449266e6b4a5521184f2018193f",
+  "b2b27272120e2a1e|d72e1b543a77b332372a3754|14646654226f684b561f1f5b21191b3a",
+  "70f393acc2e6d9ea|4d2f2c3e40b1e545353f334f|1d5c63378b95845e1f51212507090b0d",
+  "71c393aaf2e6cb9d|5632284437b3c54a3f4a3b44|216158319593855f254f22240808080b",
+  "f0cb91a8f362c39c|5731383f41a2c7443f3a3a56|1e534a2b8c9392722c52232308070a0e",
+  "f0cf93a8b3e6a3cd|5f33323d4997b8433b3d4060|2245402b979396772e55281c0808070d",
+  "cc2bb269f086cc86|8d0c152132b6ff41191a1434|38cdda3e077c7c070654540607070707",
+  "cc29ac69a8e8cc86|5a1e3b2a3d79ff3e25361737|34c7d6390777af0b053e4f0606060606",
+  "cc29a46180e8cc86|6224352e3572ff40282b242b|2ca9b83047828d093544430506050506",
+  "d429ac6988e8cc86|651c393f3071ff3634391d20|2baabc2e458695073341400506050506",
+  "7077b1c830921abc|493849594d6b95634d4c4f3b|1c5b653d47676d473f413f34190d2d32",
+  "795b68f99ac5266e|453d484e3e7ea75754474a3e|1a586e4446747b4b39393d391d0f0f2d",
+  "791b6af19ac51b7f|41444648567da34f4a4e4d3a|1e576c45416d6e503f4141421e0c0f25",
+  "715b62b1dacd1b0f|433b494b4c80ac524a594831|1e5c71444a6d6c4f3a443d3f1b0b1024",
+  "711b70f9d4cd1f0f|513c494d4c6eac575e493c32|1d4c644246737c51394340451c0b0f27",
+  "795b70b0d4cc1f8e|463a444c4e73bc5b5a463837|1b536a434b6d744e3e473e3e1c0b0c2c",
+  "715b74b899ca1a8e|403d46525875bd5255443439|1c526843456589473f3a4444180a0e30",
+  "795b70b89dce0ece|433c314c5b81c760413b4435|1b5a6d4348618e43413a4341180a0b29",
+  "795b7078d5cd1e7e|42373e48637bb25c51443e3a|1a5a693c4862854646463f3d190c1426",
+  "71f3acacaccc2818|3d393c545dafb751353e3b30|13535a287376686a47413d53130b1309",
+  "71d327aeacccb818|4d313d605092a247434a443e|175a6a3563623e5054504762180c150b",
+  "713966ae84c4aa08|4b323e655194a362344e3734|1a5c6b346063374c52524a5e190c1710",
+  "793b26ae8ccdaa08|402c50585581a64f4a444b3e|1a50613261683c5355554b5e180c1413",
+  "795da296d7e68a2c|3d344c7145929a4a49494438|1c4e5f295958323f517142891d121412",
+  "791fb286d6e6840c|493d41624c7db83d474c423a|1b4a5c2d5c63383d507144831d110f0e",
+  "718fb2d656e6cd0c|462a525d5698a145454a4430|21545c2f505b333e507344811d111310",
+  "799fb3d657e6c604|3d324e575f71b95241494834|1e546331575f3a3c4b6e3e811c100d10"
+ ],
+ "ozgunluk": {
+  "puan": 80,
+  "karsilastirilan": 10,
+  "en_benzer": [
+   {
+    "video": "s-2026-12-22-gundem",
+    "sahne": 0.15,
+    "animasyon": 0.385,
+    "kamera": 0.231,
+    "varlik": 0.0,
+    "zemin": 0.571,
+    "kare": 0.087,
+    "toplam": 0.198
+   }
+  ]
+ },
+ "kalite_hatalari": [],
+ "gecti": true,
+ "mp4": {
+  "yol": "/tmp/otonom_cikti/video/s-2026-12-23-gundem.mp4",
+  "boyut": 45244213
+ },
+ "bolumler": null,
+ "sure_toplam_sn": 837.8,
+ "maliyet": {
+  "usd": 0.1651,
+  "tl": 8.25
+ }
+}

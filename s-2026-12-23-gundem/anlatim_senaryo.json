@@ -1,0 +1,370 @@
+{
+ "baslik": "Dünyanın En Çok Yağmur Alan Yerleri! 🌧️ Türkiye ile Kıyasladık",
+ "aciklama": "Gezegenin en ıslak noktalarında yıllık yağış miktarları inanılmaz seviyelere ulaşıyor. Rize'den Hindistan'ın Mawsynram kasabasına uzanan rekorları ve aşırı yağışın ardındaki coğrafi sırrı keşfedin.",
+ "sahneler": [
+  {
+   "tur": "dunya",
+   "etiket": "YAĞIŞ | GİRİŞ",
+   "baslik": "KUTUPLAR MI HİNDİSTAN MI?",
+   "kamera": {
+    "merkez": [
+     20,
+     30
+    ],
+    "genislik_km": 11000
+   },
+   "ulkeler": [
+    {
+     "iso": "IN",
+     "renk": "#27ae60"
+    }
+   ],
+   "toplar": [
+    {
+     "iso": "IN",
+     "konum": [
+      78.96,
+      20.59
+     ],
+     "ifade": "mutlu",
+     "sapka": "yok"
+    }
+   ],
+   "damga": {
+    "yazi": "SU CENNETİ",
+    "cumle": 0
+   },
+   "anlatim": [
+    {
+     "metin": "Kutuplar yılda sadece 150 milimetre yağış alırken, bazı noktalar adeta su altında yaşıyor.",
+     "kartlar": [
+      "C10"
+     ],
+     "anlam": "karsilastirma"
+    },
+    {
+     "metin": "Bizde yağmur hiç durmaz dostum!",
+     "konusan": "IN",
+     "anlam": "tanim"
+    }
+   ]
+  },
+  {
+   "tur": "kure",
+   "merkez": [
+    40,
+    35
+   ],
+   "merkez_son": [
+    85,
+    25
+   ],
+   "akis": "ruzgar",
+   "baslik": "KÜRESEL YAĞIŞ DÖNGÜSÜ",
+   "ulkeler": [
+    {
+     "iso": "TR",
+     "etiket": "Türkiye",
+     "renk": "#e74c3c"
+    }
+   ],
+   "panel": [
+    {
+     "baslik": "DÜNYA ORTALAMASI",
+     "deger": "990 mm"
+    }
+   ],
+   "anlatim": [
+    {
+     "metin": "Dünya genelinde karalara düşen yıllık yağış ortalaması yaklaşık 715 milimetredir.",
+     "kartlar": [
+      "C14"
+     ],
+     "anlam": "buyukluk"
+    }
+   ]
+  },
+  {
+   "tur": "dunya",
+   "etiket": "TÜRKİYE | REKOR",
+   "kamera": {
+    "merkez": [
+     35,
+     39
+    ],
+    "genislik_km": 2000
+   },
+   "ulkeler": [
+    {
+     "iso": "TR"
+    }
+   ],
+   "toplar": [
+    {
+     "iso": "TR",
+     "konum": [
+      35,
+      39
+     ],
+     "ifade": "kararli",
+     "sapka": "yok"
+    }
+   ],
+   "noktalar": [
+    {
+     "konum": [
+      40.51,
+      41.02
+     ],
+     "etiket": "Rize",
+     "deger": "2.500 mm",
+     "ikon": "sicak",
+     "renk": "#2980b9"
+    }
+   ],
+   "anlatim": [
+    {
+     "metin": "Türkiye'nin en çok yağış alan yeri Rize, yılda yaklaşık 2.500 milimetre yağış kaydeder.",
+     "kartlar": [
+      "C8"
+     ],
+     "anlam": "buyukluk"
+    },
+    {
+     "metin": "Bizim rekorumuz da hiç fena sayılmaz!",
+     "konusan": "TR",
+     "kartlar": [
+      "C8"
+     ],
+     "anlam": "tanim"
+    }
+   ]
+  },
+  {
+   "tur": "dunya",
+   "etiket": "ABD | HAVAYİ",
+   "kamera": {
+    "merkez": [
+     -159.5,
+     22
+    ],
+    "genislik_km": 1500
+   },
+   "kamera_son": {
+    "merkez": [
+     -159.5,
+     22
+    ],
+    "genislik_km": 600
+   },
+   "ulkeler": [
+    {
+     "iso": "US"
+    }
+   ],
+   "sira": {
+    "no": 3,
+    "baslik": "Waiʻaleʻale Dağı",
+    "alt": "Kauai, Havayi",
+    "deger": "12.000 mm",
+    "renk": "#3498db"
+   },
+   "noktalar": [
+    {
+     "konum": [
+      -159.5,
+      22.07
+     ],
+     "etiket": "Waiʻaleʻale Dağı",
+     "deger": "12.000 mm",
+     "ikon": "rekor",
+     "renk": "#27ae60"
+    }
+   ],
+   "anlatim": [
+    {
+     "metin": "Ancak Havayi'deki Waiʻaleʻale Dağı, yıllık 12.000 milimetre yağışla Rize'yi neredeyse beşe katlar.",
+     "kartlar": [
+      "C8",
+      "C17"
+     ],
+     "anlam": "karsilastirma"
+    }
+   ]
+  },
+  {
+   "tur": "dunya",
+   "etiket": "HİNDİSTAN | MEGHALAYA",
+   "kamera": {
+    "merkez": [
+     91.5,
+     25.3
+    ],
+    "genislik_km": 1200
+   },
+   "ulkeler": [
+    {
+     "iso": "IN"
+    }
+   ],
+   "sira": {
+    "no": 2,
+    "baslik": "Çerapunci",
+    "alt": "Meghalaya, Hindistan",
+    "deger": "12.000 mm",
+    "renk": "#2ecc71"
+   },
+   "bilgi_karti": {
+    "ust": "HİNDİSTAN",
+    "baslik": "ÇERAPUNCİ",
+    "alt": "Himalaya yamaçları",
+    "deger": "12.000 mm",
+    "ikon": "ev",
+    "cumle": 0
+   },
+   "anlatim": [
+    {
+     "metin": "Himalaya eteklerindeki Çerapunci de yıllık 12.000 milimetrelik ortalamasıyla dünyanın zirvesine oynar.",
+     "kartlar": [
+      "C9"
+     ],
+     "anlam": "buyukluk"
+    }
+   ]
+  },
+  {
+   "tur": "nokta",
+   "baslik": "YAĞIŞIN DÜNYADAKİ DAĞILIMI",
+   "birim": "1 nokta = %1 yağış payı",
+   "gruplar": [
+    {
+     "etiket": "Okyanuslar",
+     "deger": 79
+    },
+    {
+     "etiket": "Karalar",
+     "deger": 21
+    }
+   ],
+   "anlatim": [
+    {
+     "metin": "Yıllık 505.000 kilometreküp suyun büyük kısmı karalara değil, doğrudan okyanuslara düşer.",
+     "kartlar": [
+      "C13"
+     ],
+     "anlam": "buyukluk"
+    }
+   ]
+  },
+  {
+   "tur": "dunya",
+   "etiket": "DÜNYA REKORU | 1 NUMARA",
+   "kamera": {
+    "merkez": [
+     91.58,
+     25.3
+    ],
+    "genislik_km": 800
+   },
+   "ulkeler": [
+    {
+     "iso": "IN"
+    }
+   ],
+   "toplar": [
+    {
+     "iso": "IN",
+     "konum": [
+      91.58,
+      25.3
+     ],
+     "ifade": "saskin",
+     "sapka": "yok"
+    }
+   ],
+   "sira": {
+    "no": 1,
+    "baslik": "Mawsynram",
+    "alt": "Yıllık Ortalama",
+    "deger": "11.872 mm",
+    "renk": "#e74c3c"
+   },
+   "buyuk_yazi": {
+    "yazi": "11.872 MM",
+    "ust": "DÜNYANIN EN ISLAK YERİ",
+    "cumle": 0
+   },
+   "anlatim": [
+    {
+     "metin": "Mawsynram kasabasının, yıllık 11.872 milimetre ortalamayla gezegenin en ıslak yeri olduğu belirtilir.",
+     "kartlar": [
+      "C26",
+      "C30"
+     ],
+     "anlam": "buyukluk"
+    },
+    {
+     "metin": "1985 yılında tam 26.000 milimetre yağmur yağdı!",
+     "konusan": "IN",
+     "kartlar": [
+      "C27"
+     ],
+     "anlam": "olay"
+    }
+   ]
+  },
+  {
+   "tur": "dunya",
+   "etiket": "REKOR GÜN | TARTIŞMA",
+   "kamera": {
+    "merkez": [
+     85,
+     25
+    ],
+    "genislik_km": 3000
+   },
+   "ulkeler": [
+    {
+     "iso": "IN"
+    },
+    {
+     "iso": "TR"
+    }
+   ],
+   "toplar": [
+    {
+     "iso": "TR",
+     "konum": [
+      35,
+      39
+     ],
+     "ifade": "saskin",
+     "sapka": "yok"
+    }
+   ],
+   "buyuk_yazi": {
+    "yazi": "BU KADAR YAĞMUR NORMAL Mİ?",
+    "ust": "SEN OLSAN NE YAPARDIN?",
+    "cumle": 0
+   },
+   "anlatim": [
+    {
+     "metin": "Mawsynram tek günde 1.003,2 milimetre yağış alarak inanılmaz bir rekor kırdı.",
+     "kartlar": [
+      "C29"
+     ],
+     "anlam": "olay"
+    },
+    {
+     "metin": "Sence bu kadar aşırı yağışın ardındaki en büyük etken dağlar mı yoksa muson rüzgârları mı?",
+     "kartlar": [
+      "C9",
+      "C30"
+     ],
+     "anlam": "neden"
+    }
+   ]
+  }
+ ],
+ "_dikey": true
+}
