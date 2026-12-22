@@ -13,7 +13,7 @@ uretim_on_suresi_saat: 30      # yayından en çok bu kadar saat önce üretime 
 # Yayın saatleri kanal verisine göre: Shorts 15:00 (21:00 sonrası Shorts test havuzuna girmiyordu), uzun 19:00
 # (Faz-88b: akşam 20:00-23:00 yoğunluğundan önce ısınsın — kullanıcı kararı).
 otomatik:
-  acik: true                 # Faz-82: otomatik yayın açık (kapatmak için false)
+  acik: false                # Duraklatıldı (22 Ara, kullanıcı kararı): kanal yeni "Savaş Tarihi" formatına geçiyor; Otlukbeli filmiyle yeniden başlar
   # Faz-91 (kullanıcı kararı): günde 2 Shorts — 15:00 belirlenen sistem (harita %60 / görsel %20 / video %20),
   # 18:00 yalnız hareketli harita (maliyet: senaryo + ses ≈ 2-3 TL)
   # Faz-119 (kullanıcı kararı, 9 Ara): Shorts öncelikli dönem — günde 3 Shorts, uzun belgesel 2 haftada bir pazar
