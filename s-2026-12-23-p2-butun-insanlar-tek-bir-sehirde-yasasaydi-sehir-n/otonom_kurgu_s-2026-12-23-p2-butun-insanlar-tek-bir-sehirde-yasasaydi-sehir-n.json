@@ -1,0 +1,251 @@
+{
+ "konu": "Bütün insanlar tek bir şehirde yaşasaydı şehir ne kadar büyük olurdu",
+ "format": "shorts",
+ "kimlik": "s-2026-12-23-p2-butun-insanlar-tek-bir-sehirde-yasasaydi-sehir-n",
+ "motor": "anlatim",
+ "notlar": [
+  "haritalar: []",
+  "anlatım temposu 14.1 → 15.0 kr/sn (%6 hızlandırıldı)"
+ ],
+ "tarz": "dunya",
+ "parca": 2,
+ "cesitlilik": {
+  "kanca": "gun",
+  "aci": "hata",
+  "kapanis": "en"
+ },
+ "dil": "tr",
+ "arama": [
+  "Nüfus yoğunluğu",
+  "Dünya nüfusu",
+  "Megakent"
+ ],
+ "kanca_benzerligi": {
+  "oran": 0.6,
+  "en_benzer": "Tarihin akışı, milyarlarca insanın tek bir günde tek bir şehre toplanmasıyla tamamen değişebilirdi."
+ },
+ "dogrulama": [
+  "düzeltildi: 'Fakat geçmişteki plansız büyüme yüzünden 2030'a ka' → '2030 yılına kadar dünyada 2 milyardan fazla insan ' (Kartta '2 milyardan fazla' (over 2 billion) denmektedir; pla)",
+  "çıkarıldı: 'Bu alan neredeyse İstanbul'un bir buçuk katı bir yüzölçümüne' (Kartlarda İstanbul veya onun yüzölçümü ile ilgili hiçbir bil)",
+  "çıkarıldı: 'Megakent standardı olan kilometrekareye en az 2.000 kişilik ' (Kartta kilometrekareye en az 2.000 kişilik yoğunluğun bazı k)",
+  "1 sahne cümlesi kalmadığı için çıkarıldı"
+ ],
+ "tamamlanan_konumlar": 0,
+ "atilan_ogeler": [],
+ "kelime": 93,
+ "diyalog_cumle": 1,
+ "ses_modeli": "gemini-3.8-flash-tts",
+ "ses_motoru": [
+  "gemini"
+ ],
+ "anlamsal_plan": [
+  {
+   "sahne": 1,
+   "tur": "dunya",
+   "anlam": "olay",
+   "fiil_uyumu": null,
+   "kamera_niyeti": "yaklas",
+   "kamera": "yaklas"
+  },
+  {
+   "sahne": 2,
+   "tur": "nokta",
+   "anlam": "karsilastirma",
+   "fiil_uyumu": true,
+   "kamera_niyeti": "kay",
+   "kamera": "yok"
+  },
+  {
+   "sahne": 3,
+   "tur": "akis",
+   "anlam": "degisim",
+   "fiil_uyumu": false,
+   "kamera_niyeti": "sabit",
+   "kamera": "yok"
+  },
+  {
+   "sahne": 4,
+   "tur": "olcek",
+   "anlam": "buyukluk",
+   "fiil_uyumu": true,
+   "kamera_niyeti": "uzaklas",
+   "kamera": "yok"
+  },
+  {
+   "sahne": 5,
+   "tur": "panel",
+   "anlam": "neden",
+   "fiil_uyumu": null,
+   "kamera_niyeti": "kay",
+   "kamera": "yok"
+  },
+  {
+   "sahne": 6,
+   "tur": "dunya",
+   "anlam": "olay",
+   "fiil_uyumu": null,
+   "kamera_niyeti": "yaklas",
+   "kamera": "yaklas"
+  }
+ ],
+ "gorsel_birlesim": {
+  "palet": "canli",
+  "yazi": "manset",
+  "gecis": "murekkep",
+  "kamera": "nefes",
+  "doku": "temiz",
+  "yon": 1,
+  "cerceve": "tam",
+  "dekor_tohum": 317320,
+  "gecis_sn": 0.56
+ },
+ "gorunum": "canli",
+ "resim": {
+  "planli": 0,
+  "uretilen": 0
+ },
+ "duzen": {
+  "gorsel": 0.0,
+  "harita": 0.0,
+  "infografik": 1.0
+ },
+ "ses_temposu": {
+  "once": 14.1,
+  "sonra": 14.97,
+  "hedef": 15.0
+ },
+ "_tempo_orani": 1.0636150234741786,
+ "sure_sn": 44.78,
+ "klip": {
+  "adet": 0,
+  "ekran_sn": 0,
+  "oran": 0.0
+ },
+ "gorsel_atif": [],
+ "foto_sayisi": 0,
+ "yakin_sayisi": 0,
+ "olcek_hesap": [],
+ "fizik_model": [],
+ "arsiv_sayisi": 0,
+ "yazi_cakismasi": 0,
+ "uydu_doku": {
+  "ad": "nasa_21600",
+  "genislik": 16384
+ },
+ "gorsel_tekrar": {
+  "kare": 30,
+  "tekrar_orani": 0.0
+ },
+ "sinir_kaynaklari": [],
+ "gorsel_imza": [
+  "dunya:toplar",
+  "nokta",
+  "akis",
+  "olcek",
+  "panel",
+  "dunya:toplar"
+ ],
+ "gorsel_kimlik": {
+  "sahne": [
+   "dunya:toplar",
+   "nokta",
+   "akis",
+   "olcek",
+   "panel",
+   "dunya:toplar"
+  ],
+  "animasyon": [
+   "akis",
+   "buyuk_yazi",
+   "dunya",
+   "nokta",
+   "olcek",
+   "panel",
+   "toplar",
+   "ulkeler"
+  ],
+  "kamera": [
+   "yaklas",
+   "yok",
+   "yok",
+   "yok",
+   "yok",
+   "yaklas"
+  ],
+  "varlik": [],
+  "zemin": [
+   "gorunum:canli",
+   "aile:akis",
+   "aile:dunya",
+   "aile:nokta",
+   "aile:olcek",
+   "aile:panel",
+   "palet:canli",
+   "yazi:manset",
+   "gecis:murekkep",
+   "kameradili:nefes",
+   "doku:temiz",
+   "cerceve:tam"
+  ]
+ },
+ "kare_izi": [
+  "b3e2bea670b4183c|4036394b5697b7584a473838|38876a3c20242936454e503b302e4a26",
+  "b0e28de672b2bb0c|41353c414fa2b952494a4530|3689793621362e36354f464828243f2e",
+  "72e24b63f913395d|43363443519da54b504f4740|31857431213d2c43335352452a1f3a2c",
+  "b373c3f1f43a591c|4e454e4c4675884854564351|185659303155443a326a72432c1b441e",
+  "f2d3a8f3f4ad7858|56424f593a69805557584b46|20554c213351532d2c587055262e5320",
+  "31d3c05972389818|5647494c3e6b994d5f57443c|1c50491e3c4856232956756e282a4b23",
+  "70972978735a1ed8|543c434c5078875557543b4d|214647202b3d5e222d5f858324273826",
+  "a6a670697000006a|7f150e1e47b0ff271c171126|7dacb87503767604034d4d0302030303",
+  "a6b4246130720064|6319253634aeff26282c1a2d|72b8cd6f03819a090335220303030303",
+  "a6a0c5a190f000b2|57132834448dff3533251530|5990a1546c8675064740190202020202",
+  "a6a0cda09030004b|3c1d25484760ff46372e211b|5994a65562857d04453e180202020202",
+  "f073c8d159d80000|4c232822655aff5434341f24|12f0ea1a445754322d2f383301010101",
+  "f873c8d159d80000|40271f3a546fff62382a3025|13dfda1b4860563736323b3301010101",
+  "f071c8d15bd80000|46232725635dff5f392c1c2a|11dfda19465d5341332f383c01010101",
+  "c4e4d88e70c480a7|32252598658cff431b0f1813|3bfffe4f182224252a2820183a100a06",
+  "d4c48090d0900049|eb16161a3d7cff2616211488|249a9628805503039bb2430502020202",
+  "d4f4b08ace960025|ff160a182153bb17141a0dc9|12514f14418b6d1e4f7d947201010101",
+  "c4d4b68c8c960023|ff110f101828bd180b1411e2|10474e253471b16d3f65724d01010101",
+  "d413d71995590000|7b262c2a3e6dff372b1c2520|ddafb58b522c2d3c100c0d0d03030303",
+  "d411d311b5c90000|802d2b344974ff442d2d2c24|a07a8b65823f5740281b202802020202",
+  "d411d31199d90000|912e2b364070ff463530271c|9b7688657e3f5b43261b262c02020202",
+  "d4119711b9d90000|8b272f31399bff4f2a263229|9074835c84436248261b2d2c02020202",
+  "716bca7c24ac2276|452c444c5f7cc06035424f34|1c5d6030414869793846574712211f13",
+  "7147baaa6ddc6864|422940516174b36f46414438|14626033424c646e344a5d500925230f",
+  "71cf3afa6ddc59e2|4629404e5f8fa2634a4c4031|155e572b3944646a3f4d67650825240b",
+  "718b5ad8ebd6d8c9|3f33384d668bae504b4b3c3d|155b57303a45605f3e4b646a0f1b2a14",
+  "f1a7cab8dadcbe99|353b314c5a9ca2544f563a3f|164342294c576f533855655b1a1c2f18",
+  "b127a2f2b2b95e3c|43273555569e9d51534f4539|1c4a442a40646054423a563b27273f30",
+  "606f8462f2b2997a|42393b4d5098944f4f5a473a|1e544a2a2649414440515a552e2a4a39",
+  "71678a63f033194e|4b3138455984a6505955423b|1b6057282c4135443d59574f322a4934"
+ ],
+ "ozgunluk": {
+  "puan": 77,
+  "karsilastirilan": 10,
+  "en_benzer": [
+   {
+    "video": "s-2026-12-21-dunyanin-en-kalabalik-sehri-tokyo",
+    "sahne": 0.222,
+    "animasyon": 0.462,
+    "kamera": 0.625,
+    "varlik": 0.0,
+    "zemin": 0.2,
+    "kare": 0.1,
+    "toplam": 0.231
+   }
+  ]
+ },
+ "kalite_hatalari": [],
+ "gecti": true,
+ "mp4": {
+  "yol": "/tmp/otonom_cikti/video/s-2026-12-23-p2-butun-insanlar-tek-bir-sehirde-yasasaydi-sehir-n.mp4",
+  "boyut": 25739527
+ },
+ "bolumler": null,
+ "sure_toplam_sn": 368.2,
+ "maliyet": {
+  "usd": 0.0565,
+  "tl": 2.83
+ }
+}

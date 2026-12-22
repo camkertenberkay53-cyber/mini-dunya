@@ -1,0 +1,207 @@
+{
+ "baslik": "Herkes Tek Şehirde Yaşasa? 🏙️ İnanılmaz Boyut (2. Bölüm)",
+ "aciklama": "Dünyadaki 8 milyar insan tek bir megakente toplansaydı şehir ne kadar büyük olurdu? İstanbul ve Türkiye ölçekli bu devasa senaryoyu keşfedin.",
+ "sahneler": [
+  {
+   "tur": "dunya",
+   "etiket": "NÜFUS | TEK ŞEHİR",
+   "baslik": "TEK BİR GÜNDE HERKES AYNI ŞEHİRDE!",
+   "kamera": {
+    "merkez": [
+     35.0,
+     39.0
+    ],
+    "genislik_km": 5000
+   },
+   "kamera_son": {
+    "merkez": [
+     28.97,
+     41.0
+    ],
+    "genislik_km": 1500
+   },
+   "ulkeler": [
+    {
+     "iso": "TR"
+    }
+   ],
+   "toplar": [
+    {
+     "iso": "TR",
+     "konum": [
+      32.8,
+      39.9
+     ],
+     "ifade": "saskin",
+     "sapka": "yok"
+    }
+   ],
+   "anlatim": [
+    {
+     "metin": "Dün o kritik anda kalmıştık: 8 milyar insanın tamamı tek bir günde tek şehre toplandı!",
+     "kartlar": [
+      "C7",
+      "C26"
+     ],
+     "anlam": "olay"
+    },
+    {
+     "metin": "Bütün dünya buraya nasıl sığacak?",
+     "konusan": "TR",
+     "anlam": "tanim"
+    }
+   ]
+  },
+  {
+   "tur": "nokta",
+   "baslik": "DÜNYA NÜFUSUNUN DAĞILIMI",
+   "birim": "1 nokta = %1 nüfus",
+   "gruplar": [
+    {
+     "etiket": "Karaların %10'unda Yaşayanlar",
+     "deger": 95
+    },
+    {
+     "etiket": "Geriye Kalan Alan",
+     "deger": 5
+    }
+   ],
+   "anlatim": [
+    {
+     "metin": "Aslında dünya nüfusunun yüzde 95'i karaların sadece yüzde 10'luk kısmında sıkışmış durumda.",
+     "kartlar": [
+      "C3"
+     ],
+     "anlam": "karsilastirma"
+    }
+   ]
+  },
+  {
+   "tur": "akis",
+   "baslik": "DÜNYANIN DEV NÜFUS AKIŞI",
+   "model": "nufus",
+   "odak": "IST",
+   "anlatim": [
+    {
+     "metin": "2030 yılına kadar dünyada 2 milyardan fazla insan gecekondularda yaşayacak.",
+     "kartlar": [
+      "C17",
+      "C20"
+     ],
+     "anlam": "degisim"
+    }
+   ]
+  },
+  {
+   "tur": "olcek",
+   "baslik": "GEREKEN ŞEHİR ALANI",
+   "birim": "km²",
+   "ogeler": [
+    {
+     "etiket": "İstanbul",
+     "deger": 5343
+    },
+    {
+     "etiket": "Gereken Şehir Alanı",
+     "deger": 8000
+    },
+    {
+     "etiket": "Puerto Rico",
+     "deger": 8868
+    }
+   ],
+   "anlatim": [
+    {
+     "metin": "İnsanlar ayakta yan yana dursaydı yalnızca 8.000 kilometrekarelik bir alan bile yetebilirdi.",
+     "kartlar": [
+      "C30"
+     ],
+     "anlam": "buyukluk"
+    }
+   ]
+  },
+  {
+   "tur": "panel",
+   "baslik": "TEK ŞEHİR SENARYOSU İKİ PENCEREDE",
+   "paneller": [
+    {
+     "etiket": "Canlı Nüfus",
+     "tur": "akis",
+     "model": "nufus"
+    },
+    {
+     "etiket": "Uçuş Ağı",
+     "tur": "akis",
+     "model": "ucus",
+     "odak": "IST"
+    }
+   ],
+   "anlatim": [
+    {
+     "metin": "Kilometrekareye 900 kişi yerleştirilseydi tüm dünya kıta büyüklüğünde tek bir ağa dönüşürdü.",
+     "kartlar": [
+      "C2",
+      "C28"
+     ],
+     "anlam": "neden"
+    }
+   ]
+  },
+  {
+   "tur": "dunya",
+   "etiket": "GELECEK | BÜYÜK SORU",
+   "kamera": {
+    "merkez": [
+     20.0,
+     20.0
+    ],
+    "genislik_km": 9000
+   },
+   "kamera_son": {
+    "merkez": [
+     35.0,
+     39.0
+    ],
+    "genislik_km": 4000
+   },
+   "ulkeler": [
+    {
+     "iso": "TR"
+    }
+   ],
+   "toplar": [
+    {
+     "iso": "TR",
+     "konum": [
+      35.0,
+      39.0
+     ],
+     "ifade": "kararli",
+     "sapka": "yok"
+    }
+   ],
+   "buyuk_yazi": {
+    "yazi": "FIRSAT MI FELAKET Mİ?",
+    "ust": "TEK ŞEHİR",
+    "cumle": 1
+   },
+   "anlatim": [
+    {
+     "metin": "Tek bir günde herkesin birleşmesi sence kaçırılmaz bir fırsat mı, yoksa büyük felaket mi olurdu?",
+     "kartlar": [
+      "C7"
+     ],
+     "anlam": "olay"
+    },
+    {
+     "metin": "Sence en büyük etken altyapı çöküşü mü yoksa trafik sıkışıklığı mı olurdu?",
+     "kartlar": [
+      "C23"
+     ],
+     "anlam": "tanim"
+    }
+   ]
+  }
+ ],
+ "_dikey": true
+}
