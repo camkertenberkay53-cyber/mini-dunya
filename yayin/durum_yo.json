@@ -4692,6 +4692,14 @@
   "video": "s-2026-12-23-gundem.mp4",
   "video_id": "Xqq7-a1BJIA"
  },
+ "s-2026-12-23-turkiye-nin-en-yuksek-ve-en-alcak-noktasi": {
+  "bosa_tl": 6.78,
+  "deneme": 1,
+  "durum": "hata",
+  "guncelleme": "2026-12-22T08:42:34+00:00",
+  "kimlik": "s-2026-12-23-turkiye-nin-en-yuksek-ve-en-alcak-noktasi",
+  "neden": "kurgu: failure; rapor var: Gemini 503 aşırı yük bütçesi bu sağlayıcıda daha önce tükendi; anlatim_senaryo için istek gönderilmedi (mock'a geçilmez)"
+ },
  "s-2026-12-23-turkiye-nin-kac-ulkeyle-kara-siniri-var-ve-en-uz": {
   "cesitlilik": {
    "aci": "teknoloji",
