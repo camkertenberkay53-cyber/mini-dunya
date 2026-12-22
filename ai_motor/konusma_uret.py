@@ -7,6 +7,10 @@ import glob, json, os, shlex, subprocess, sys, time
 
 kare, ses, istem, hedef = sys.argv[1:5]
 KOK = os.environ.get("KONUSMA_KOK", "/content")
+# koruma: bir satırda bütün ayarlar başarısız olduysa motor bu makinede çalışmıyor demektir → kalan satırlar
+# hiç denenmez (her deneme 14B modeli baştan yükler; boşa saatler gitmesin), kurgu kare + ses kullanır
+if os.path.exists(f"{KOK}/it_calismiyor"):
+    sys.exit("KONUSMA_ATLANDI: motor bu makinede çalışmıyor (önceki satırda tüm ayarlar başarısız)")
 DEPO, AG = f"{KOK}/InfiniteTalk", f"{KOK}/it_agirlik"
 PY = os.environ.get("KONUSMA_PY", f"{KOK}/it_env/bin/python")
 AYAR = f"{KOK}/it_ayar.json"
@@ -47,4 +51,6 @@ for ad, ek in AYARLAR:
         print(f"KONUSMA_TAMAM {ad} {round(time.time() - t0)} sn", flush=True)
         sys.exit(0)
     print(f"ayar {ad} başarısız ({round(time.time() - t0)} sn):", (r.stderr or r.stdout or "")[-900:], flush=True)
+if not os.path.exists(AYAR):                       # hiç başarılı ayar görülmediyse makineyi işaretle
+    open(f"{KOK}/it_calismiyor", "w").write("tüm ayarlar başarısız")
 sys.exit("KONUSMA_HATA: hiçbir ayar çalışmadı")
