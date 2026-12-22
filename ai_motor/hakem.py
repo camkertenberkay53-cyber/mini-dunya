@@ -17,7 +17,8 @@ zamansal_tutarlilik = no melting, morphing, flicker, faces/hands/weapons/horses 
 anatomi = hands, faces, horse legs, weapons intact; hareket = natural, purposeful motion (not frozen, not chaotic);
 donem = no modern objects, period-plausible armour and costume; isik = clear natural light, not hazy/yellow/washed out.
 ciddi_bozulma = true only if a defect is obvious to a normal viewer (melting bodies, extra limbs, morphing faces,
-objects popping in/out, severe flicker)."""
+objects popping in/out, severe flicker, physically impossible projectiles: arrows or spears joined into a chain,
+ladder, rope or snake-like structure, arrows hanging or writhing in the air instead of flying separately)."""
 
 
 def _anahtar():
