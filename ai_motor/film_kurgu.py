@@ -124,10 +124,21 @@ def bolum_klip(girdi, kip, hedef_sn, cikti, ilk, son):
     d = sure_olc(girdi)
     hiz = min(max(hedef_sn / d, 1.0), 1.3)
     vf = []
+    ara = ARA
+    if kip in ("iyi", "ham") and os.environ.get("ARA_KARE", "rife") == "rife" and not getattr(bolum_klip, "_rife_yok", False):
+        # RIFE 4.25: hedef hız (FPS × yavaşlatma) kadar gerçek ara kare → yavaşlatma sonrası da tam akıcı FPS
+        ara_yol = cikti + ".rife.mp4"
+        r = subprocess.run([sys.executable, os.path.join(BURASI, "rife_ara.py"), girdi, ara_yol, f"{FPS * hiz:.4f}"])
+        if r.returncode == 0 and os.path.exists(ara_yol):
+            girdi, ara = ara_yol, "null"
+            d = sure_olc(girdi)
+        else:
+            bolum_klip._rife_yok = True                 # bir kez çökerse film boyunca eski yöntem
+            print("RIFE kullanılamadı → minterpolate", flush=True)
     if kip == "iyi":
-        vf.append(f"{ARA},{RENK},cas=0.25")
+        vf.append(f"{ara},{RENK},cas=0.25")
     elif kip == "ham":
-        vf.append(f"{ARA},scale=1964:1080:flags=lanczos,crop=1920:1080,{RENK},cas=0.45")
+        vf.append(f"{ara},scale=1964:1080:flags=lanczos,crop=1920:1080,{RENK},cas=0.45")
     vf.append(f"setpts={hiz:.4f}*PTS,fps={FPS},scale={W}:{H}")
     if FILM_GORUNUM:
         vf.append(FILM_GORUNUM)
