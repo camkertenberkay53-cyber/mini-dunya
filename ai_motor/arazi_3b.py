@@ -14,7 +14,7 @@ import numpy as np
 
 BURASI = os.path.dirname(os.path.abspath(__file__))
 W, H, FPS = int(os.environ.get("ARAZI_W", 1920)), int(os.environ.get("ARAZI_H", 1080)), 30
-N = 2048                               # yükseklik/doku ızgarası
+N = int(os.environ.get("ARAZI_N", "3072"))   # yükseklik/doku ızgarası (uydu ≈ 8 m/piksel)
 ABARTI = float(os.environ.get("ARAZI_ABARTI", "1.7"))
 TARAF_RENK = {0: (0.85, 0.22, 0.18), 1: (0.25, 0.55, 0.85), -1: (0.95, 0.88, 0.70)}
 
@@ -31,7 +31,17 @@ static inline float hs(float x, float y){ if(x<0)x=0; if(y<0)y=0; if(x>N-1.001f)
 static inline void ts(float x, float y, float*o){ if(x<0)x=0; if(y<0)y=0; if(x>N-1.001f)x=N-1.001f; if(y>N-1.001f)y=N-1.001f;
   int i=(int)x,j=(int)y; float fx=x-i,fy=y-j; for(int c=0;c<3;c++){ const unsigned char*a=tex+(j*N+i)*3+c;
   o[c]=a[0]*(1-fx)*(1-fy)+a[3]*fx*(1-fy)+a[N*3]*(1-fx)*fy+a[N*3+3]*fx*fy; } }
+static int golge(char**argv){                 /* güneş yönünde yükseklik alanında ışın yürüt → gölge maskesi */
+  N=atoi(argv[2]); float sx=atof(argv[5]), sy=atof(argv[6]), tanE=atof(argv[7]);
+  hm=malloc((size_t)N*N*4); FILE*f=fopen(argv[3],"rb"); if(fread(hm,4,(size_t)N*N,f)){} fclose(f);
+  unsigned char*m=malloc((size_t)N*N);
+  for(int y=0;y<N;y++) for(int x=0;x<N;x++){ float h0=hm[y*N+x]; unsigned char g=255; float st=1.0f;
+    for(float k=1;k<600;k+=st){ float px=x+sx*k, py=y+sy*k; if(px<0||py<0||px>N-1||py>N-1) break;
+      if(hs(px,py)>h0+k*tanE){ g=0; break; } st=1.0f+k*0.01f; }
+    m[y*N+x]=g; }
+  f=fopen(argv[4],"wb"); fwrite(m,1,(size_t)N*N,f); fclose(f); return 0; }
 int main(int argc,char**argv){
+  if(!strcmp(argv[1],"golge")) return golge(argv);
   N=atoi(argv[1]); int W=atoi(argv[4]),H=atoi(argv[5]);
   tex=malloc((size_t)N*N*3); hm=malloc((size_t)N*N*4);
   FILE*f=fopen(argv[2],"rb"); fread(tex,1,(size_t)N*N*3,f); fclose(f);
@@ -39,11 +49,12 @@ int main(int argc,char**argv){
   unsigned char*img=malloc((size_t)W*H*3); int*yb=malloc(sizeof(int)*W);
   float cx,cy,ch,yaw,hor,F,haze;
   while(scanf("%f %f %f %f %f %f %f",&cx,&cy,&ch,&yaw,&hor,&F,&haze)==7){
-    for(int y=0;y<H;y++){ float t=(float)y/H; float k=(y-hor+H*0.15f)/(H*0.9f); if(k<0)k=0; if(k>1)k=1;
-      unsigned char r=(unsigned char)(38+150*k), g=(unsigned char)(92+120*k), b=(unsigned char)(170+70*k);
-      (void)t; for(int x=0;x<W;x++){ unsigned char*p=img+((size_t)y*W+x)*3; p[0]=r;p[1]=g;p[2]=b; } }
+    for(int y=0;y<H;y++){ float k=(y-(hor-H*0.55f))/(H*0.55f); if(k<0)k=0; if(k>1)k=1; k=k*k;   /* açık mavi gök → ufukta sıcak pus */
+      for(int x=0;x<W;x++){ float gl=expf(-powf((x-W*0.78f)/(W*0.35f),2)) * k * 0.35f;       /* güneş tarafı parıltı */
+        unsigned char*p=img+((size_t)y*W+x)*3;
+        p[0]=(unsigned char)fminf(255,52+160*k+60*gl); p[1]=(unsigned char)fminf(255,110+105*k+45*gl); p[2]=(unsigned char)fminf(255,190+42*k+10*gl); } }
     for(int x=0;x<W;x++) yb[x]=H;
-    float hr=200,hg=215,hb=235;            /* ufuk pusu rengi */
+    float hr=212,hg=214,hb=218;            /* ufuk pusu rengi */
     for(int x=0;x<W;x++){
       float off=atanf((x-W*0.5f)/F), a=yaw+off, ca=cosf(off), dx=cosf(a), dy=sinf(a);
       float z=1.0f, dz=0.25f;
@@ -52,11 +63,11 @@ int main(int argc,char**argv){
         if(px<0||py<0||px>N-1||py>N-1){ z+=dz; dz*=1.004f; continue; }
         float zp=z*ca; float h=hs(px,py);
         int sy=(int)((ch-h)/zp*F+hor);
-        if(sy<yb[x]){ float c[3]; ts(px,py,c); float m=1.0f-expf(-zp/haze); m=m*m*0.85f;
+        if(sy<yb[x]){ float c[3]; ts(px,py,c); float m=1.0f-expf(-zp/haze); m=m*0.92f;
           float r=c[0]*(1-m)+hr*m, g=c[1]*(1-m)+hg*m, b=c[2]*(1-m)+hb*m; if(sy<0)sy=0;
           for(int y=sy;y<yb[x];y++){ unsigned char*p=img+((size_t)y*W+x)*3; p[0]=(unsigned char)r;p[1]=(unsigned char)g;p[2]=(unsigned char)b; }
           yb[x]=sy; }
-        z+=dz; dz*=1.0035f;
+        z+=dz; dz*=1.0022f;
       }
     }
     fwrite(img,1,(size_t)W*H*3,stdout); fflush(stdout);
@@ -66,34 +77,67 @@ int main(int argc,char**argv){
 
 
 def derle():
-    exe = "/tmp/arazi_cizici"
+    import hashlib
+    exe = "/tmp/arazi_cizici_" + hashlib.md5(C_KOD.encode()).hexdigest()[:8]   # kod değişince yeniden derlenir
     if not os.path.exists(exe):
         open("/tmp/arazi_cizici.c", "w").write(C_KOD)
         subprocess.run(["gcc", "-O3", "-march=native", "-ffast-math", "-o", exe, "/tmp/arazi_cizici.c", "-lm"], check=True)
     return exe
 
 
-# ------------------------------------------------------------------ yükseklik verisi
-def karo(lat, lon, z):
-    n = 2 ** z; x = (lon + 180) / 360 * n
-    y = (1 - math.asinh(math.tan(math.radians(lat))) / math.pi) / 2 * n
-    return x, y
+# ------------------------------------------------------------------ gerçek veri (Web Mercator kutusu)
+UYDU = os.environ.get("ARAZI_UYDU", "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless_3857/default/g/{z}/{y}/{x}.jpg")
+UYDU_KUNYE = "Uydu: Sentinel-2 cloudless – s2maps.eu, EOX IT Services GmbH (Copernicus Sentinel 2016 & 2017), CC BY 4.0"
+DEM = "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png"
 
 
-def dem_indir(lat, lon, z=12, k=4):
+def merc(lat, lon, z):
+    n = 256 * 2 ** z
+    return (lon + 180) / 360 * n, (1 - math.asinh(math.tan(math.radians(lat))) / math.pi) / 2 * n
+
+
+def mozaik(url, z, x0, y0, x1, y1, kanal=3):
+    """[x0,x1)×[y0,y1) (zoom z piksel) kutusunu karolardan birleştirir (paralel indirme)."""
     from PIL import Image
-    fx, fy = karo(lat, lon, z); x0, y0 = int(fx) - k // 2, int(fy) - k // 2
-    buyuk = np.zeros((256 * k, 256 * k), np.float32)
-    for j in range(k):
-        for i in range(k):
-            url = f"https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x0 + i}/{y0 + j}.png"
-            a = np.asarray(Image.open(io.BytesIO(urllib.request.urlopen(url, timeout=30).read())).convert("RGB")).astype(np.float32)
-            buyuk[j * 256:(j + 1) * 256, i * 256:(i + 1) * 256] = a[..., 0] * 256 + a[..., 1] + a[..., 2] / 256 - 32768
-    m_px = 40075016.686 * math.cos(math.radians(lat)) / (2 ** z) / 256      # metre/piksel
-    # coğrafi → piksel dönüşümü (işaretler için)
+    from concurrent.futures import ThreadPoolExecutor
+    tx0, ty0, tx1, ty1 = int(x0 // 256), int(y0 // 256), int(x1 // 256), int(y1 // 256)
+    buyuk = np.zeros(((ty1 - ty0 + 1) * 256, (tx1 - tx0 + 1) * 256, 3), np.uint8)
+    hata = [0]
+
+    def al(xy):
+        x, y = xy
+        try:
+            r = urllib.request.Request(url.format(z=z, x=x, y=y), headers={"User-Agent": "TarihSahnesiBelgesel/1.0"})
+            a = np.asarray(Image.open(io.BytesIO(urllib.request.urlopen(r, timeout=40).read())).convert("RGB"))
+            buyuk[(y - ty0) * 256:(y - ty0 + 1) * 256, (x - tx0) * 256:(x - tx0 + 1) * 256] = a
+        except Exception:
+            hata[0] += 1
+    isler = [(x, y) for y in range(ty0, ty1 + 1) for x in range(tx0, tx1 + 1)]
+    with ThreadPoolExecutor(12) as ex:
+        list(ex.map(al, isler))
+    if hata[0] > len(isler) * 0.15:
+        raise RuntimeError(f"{hata[0]}/{len(isler)} karo indirilemedi")
+    ox, oy = int(x0 - tx0 * 256), int(y0 - ty0 * 256)
+    return buyuk[oy:oy + int(y1 - y0), ox:ox + int(x1 - x0)]
+
+
+def gercek_veri(lat, lon, yari_km):
+    """(uydu RGB N×N, yükseklik metre N×N, metre/piksel, coğrafi→piksel) — aynı kutu."""
+    import cv2
+    m_px14 = 40075016.686 * math.cos(math.radians(lat)) / (256 * 2 ** 14)
+    r14 = yari_km * 1000 / m_px14
+    cx, cy = merc(lat, lon, 14)
+    uydu = mozaik(UYDU, 14, cx - r14, cy - r14, cx + r14, cy + r14)
+    c12x, c12y = merc(lat, lon, 12); r12 = r14 / 4
+    ham = mozaik(DEM, 12, c12x - r12, c12y - r12, c12x + r12, c12y + r12).astype(np.float32)
+    dem = ham[..., 0] * 256 + ham[..., 1] + ham[..., 2] / 256 - 32768
+    uydu = cv2.resize(uydu, (N, N), interpolation=cv2.INTER_AREA if uydu.shape[0] > N else cv2.INTER_CUBIC)
+    dem = cv2.resize(dem, (N, N), interpolation=cv2.INTER_CUBIC)
+    m_px = 2 * yari_km * 1000 / N
+
     def piksel(la, lo):
-        X, Y = karo(la, lo, z); return (X - x0) * 256, (Y - y0) * 256
-    return buyuk, m_px, piksel
+        X, Y = merc(la, lo, 14); return (X - (cx - r14)) / (2 * r14) * N, (Y - (cy - r14)) / (2 * r14) * N
+    return uydu, dem, m_px, piksel
 
 
 def yapay_dem(seed=3):
@@ -130,6 +174,46 @@ def doku_uret(hm_m, m_px):
     return np.clip(renk * 255, 0, 255).astype(np.uint8)
 
 
+def uydu_doku(uydu, hm_m, m_px, golge):
+    """Gerçek uydu fotoğrafı + rölyef gölgelemesi + güneş gölgeleri + ağustos tonlaması (hafif sıcak, kontrastlı)."""
+    gy, gx = np.gradient(hm_m / m_px)
+    gunes = np.array([-0.55, 0.45, 0.62]); gunes /= np.linalg.norm(gunes)
+    nrm = np.sqrt(1 + gx ** 2 + gy ** 2)
+    isik = np.clip((-gx * gunes[0] - gy * gunes[1] + gunes[2]) / nrm, 0, 1)
+    carpan = (0.62 + 0.62 * isik) * (0.58 + 0.42 * golge)
+    t = uydu.astype(np.float32) / 255
+    t = t ** 0.92                                             # uydu görüntüsünü biraz aç
+    lum = t.mean(axis=2, keepdims=True); t = lum + (t - lum) * 1.18   # doygunluk
+    t = t * np.array([1.04, 1.0, 0.93])                       # ağustos sıcaklığı
+    return np.clip(t * carpan[..., None] * 255, 0, 255).astype(np.uint8)
+
+
+def ordu_isle(tex, noktalar, m_px):
+    """Her ordu: düşmana dönük, sıra sıra birlik blokları (yüzlerce küçük asker noktası + taraf rengi şerit)."""
+    import cv2
+    t = tex.copy(); rng = np.random.default_rng(11)
+    ordular = [(x, y, k) for x, y, k, _ in noktalar if k in (0, 1)]
+    for (x, y, k) in ordular:
+        karsi = [(a, b) for a, b, kk in ordular if kk != k]
+        yon = math.atan2(karsi[0][1] - y, karsi[0][0] - x) if karsi else 0.0
+        on = np.array([math.cos(yon), math.sin(yon)]); yan = np.array([-on[1], on[0]])
+        blok_w, blok_d = 220 / m_px, 70 / m_px               # blok: 220 m cephe × 70 m derinlik
+        renk = np.array(TARAF_RENK[k]) * 255
+        for sira in range(3):
+            for b in range(-4, 5):
+                merkez = np.array([x, y]) + yan * b * blok_w * 1.25 - on * sira * blok_d * 2.2
+                n_ = int(blok_w * blok_d * 0.9)
+                u = rng.random(n_) - 0.5; v = rng.random(n_) - 0.5
+                pts = merkez + np.outer(u * blok_w, yan) + np.outer(v * blok_d, on)
+                for px, py in pts.astype(int):
+                    if 1 <= px < N - 1 and 1 <= py < N - 1:
+                        t[py, px] = (t[py, px] * 0.25).astype(np.uint8)          # asker (koyu nokta)
+                a = (merkez + yan * blok_w * 0.5 + on * blok_d * 0.6).astype(int)
+                c = (merkez - yan * blok_w * 0.5 + on * blok_d * 0.6).astype(int)
+                cv2.line(t, tuple(int(v_) for v_ in a), tuple(int(v_) for v_ in c), tuple(int(v_) for v_ in renk), 2, cv2.LINE_AA)
+    return t
+
+
 def isaret_isle(tex, noktalar):
     """Ordu konumlarını dokuya ışıltılı, yumuşak lekeler olarak işler (arazinin üstünde 3B izler)."""
     import cv2
@@ -149,32 +233,39 @@ def render(S, cikti, sure=9.0):
     import cv2, cairo
     sys.path.insert(0, BURASI)
     ko = S["konum"]; lat, lon = float(ko["lat"]), float(ko["lon"])
+    yari = float(os.environ.get("ARAZI_YARI_KM", max(10.0, float(ko.get("yaricap_km", 10)) * 1.3)))
+    uydu = None
     try:
-        hm, m_px, piksel = dem_indir(lat, lon)
-        kaynak = "Yükseklik: AWS Terrain Tiles (SRTM ve diğer açık veriler)"
+        uydu, hm, m_px, piksel = gercek_veri(lat, lon, yari)
+        kaynak = UYDU_KUNYE + " · Yükseklik: AWS Terrain Tiles (SRTM)"
+        olc = 1.0
     except Exception as e:
-        print("gerçek yükseklik verisi alınamadı → yapay arazi:", type(e).__name__, flush=True)
+        print("gerçek uydu/yükseklik verisi alınamadı → yapay arazi:", type(e).__name__, str(e)[:120], flush=True)
         hm, m_px, piksel = yapay_dem(); kaynak = "temsilî arazi"
-    olc = N / hm.shape[0]
-    hm = cv2.resize(hm, (N, N), interpolation=cv2.INTER_CUBIC); m_px /= olc
-    hm = cv2.GaussianBlur(hm, (0, 0), 1.2)
-    tex = doku_uret(hm, m_px)
+        olc = N / hm.shape[0]
+        hm = cv2.resize(hm, (N, N), interpolation=cv2.INTER_CUBIC); m_px /= olc
+    hm = cv2.GaussianBlur(hm, (0, 0), 1.0)
     merkez = np.array([N / 2, N / 2])
     noktalar = []
     for s in S.get("isaretler", []):
         try:
             x, y = piksel(float(s["lat"]), float(s["lon"])) if piksel else (N / 2 + (hash(s["ad"]) % 400 - 200), N / 2 + (hash(s["ad"][::-1]) % 400 - 200))
-            if piksel:
+            if piksel and uydu is None:
                 x, y = x * olc, y * olc
             if 0 < x < N and 0 < y < N:
                 noktalar.append((x, y, int(s.get("taraf", -1)), s.get("ad", "")))
         except Exception:
             continue
-    tex = isaret_isle(tex, [(x, y, t) for x, y, t, _ in noktalar])
     hpx = (hm - hm.min()) / m_px * ABARTI                    # yükseklik, piksel biriminde (abartılı)
     tdir = "/tmp/arazi_veri"; os.makedirs(tdir, exist_ok=True)
-    tex.tofile(f"{tdir}/tex.rgb"); hpx.astype(np.float32).tofile(f"{tdir}/hm.f32")
+    hpx.astype(np.float32).tofile(f"{tdir}/hm.f32")
     exe = derle()
+    gx_, gy_ = 0.55, -0.45; nn = math.hypot(gx_, gy_)         # güneş yönü (güneybatı, yükseklik ~28°)
+    subprocess.run([exe, "golge", str(N), f"{tdir}/hm.f32", f"{tdir}/golge.u8", f"{-gx_ / nn}", f"{-gy_ / nn}", "0.53"], check=True)
+    golge = cv2.GaussianBlur(np.fromfile(f"{tdir}/golge.u8", np.uint8).reshape(N, N).astype(np.float32) / 255, (0, 0), 1.5)
+    tex = uydu_doku(uydu, hm, m_px, golge) if uydu is not None else doku_uret(hm, m_px)
+    tex = ordu_isle(tex, noktalar, m_px) if uydu is not None else isaret_isle(tex, [(x, y, t) for x, y, t, _ in noktalar])
+    tex.tofile(f"{tdir}/tex.rgb")
 
     # kamera yolu: güneyden yüksek irtifadan merkeze doğru alçalarak süzülme + hafif dönüş
     yk = float(ko.get("yaricap_km", 10)) * 1000 / m_px      # yarıçap (piksel)
@@ -192,11 +283,12 @@ def render(S, cikti, sure=9.0):
         zt = math.hypot(*(merkez - (cx, cy)))
         hor = H * 0.60 - (ch - zemin(*merkez)) / zt * F       # merkez noktası ekranın biraz altında kalsın
         kameralar.append((cx, cy, ch, yaw, hor))
-    girdi = "".join(f"{cx:.3f} {cy:.3f} {ch:.3f} {yaw:.5f} {hor:.3f} {F:.3f} {yk * 2.2:.2f}\n" for cx, cy, ch, yaw, hor in kameralar)
 
     from bilgi_ekrani import yazitiplerini_kur, metin, buyuk, BASLIK_FONT, METIN_FONT, KREM, ALTIN
     yazitiplerini_kur()
-    cizici = subprocess.Popen([exe, str(N), f"{tdir}/tex.rgb", f"{tdir}/hm.f32", str(W), str(H)],
+    SS = int(os.environ.get("ARAZI_SS", "2"))                 # süper örnekleme (kenar yumuşatma, ince detay)
+    girdi = "".join(f"{cx:.3f} {cy:.3f} {ch:.3f} {yaw:.5f} {hor * SS:.3f} {F * SS:.3f} {yk * 2.6:.2f}\n" for cx, cy, ch, yaw, hor in kameralar)
+    cizici = subprocess.Popen([exe, str(N), f"{tdir}/tex.rgb", f"{tdir}/hm.f32", str(W * SS), str(H * SS)],
                               stdin=subprocess.PIPE, stdout=subprocess.PIPE)
     cizici.stdin.write(girdi.encode()); cizici.stdin.close()
     tmp = cikti + ".tmp.mp4"
@@ -206,10 +298,12 @@ def render(S, cikti, sure=9.0):
     vin = np.zeros((H, W), np.float32); yy, xx = np.mgrid[0:H, 0:W]
     vin = (1 - 0.35 * (((xx - W / 2) / (W / 2)) ** 2 + ((yy - H / 2) / (H / 2)) ** 2) ** 1.4).clip(0.45, 1)[..., None]
     for k in range(n):
-        ham = cizici.stdout.read(W * H * 3)
-        if len(ham) < W * H * 3:
+        ham = cizici.stdout.read(W * H * 3 * SS * SS)
+        if len(ham) < W * H * 3 * SS * SS:
             break
-        rgb = np.frombuffer(ham, np.uint8).reshape(H, W, 3)
+        rgb = np.frombuffer(ham, np.uint8).reshape(H * SS, W * SS, 3)
+        if SS > 1:
+            rgb = cv2.resize(rgb, (W, H), interpolation=cv2.INTER_AREA)
         bgra = np.empty((H, W, 4), np.uint8)
         bgra[..., :3] = np.clip(rgb[..., ::-1].astype(np.float32) * vin, 0, 255).astype(np.uint8); bgra[..., 3] = 255
         yuz = cairo.ImageSurface.create_for_data(memoryview(bgra), cairo.FORMAT_ARGB32, W, H)
@@ -235,11 +329,15 @@ def render(S, cikti, sure=9.0):
             kutular.append((sx, uy))
             cr.move_to(sx, sy); cr.line_to(sx, uy + 12); cr.stroke()
             cr.arc(sx, sy, 5, 0, 2 * math.pi); cr.fill()
-            metin(cr, ad, sx, uy, 30, METIN_FONT, KREM if taraf == -1 else renk, a, "orta", True)
+            cr.select_font_face(METIN_FONT, cairo.FONT_SLANT_NORMAL, cairo.FONT_WEIGHT_BOLD); cr.set_font_size(30)
+            gw = cr.text_extents(ad).x_advance
+            cr.set_source_rgba(0.05, 0.04, 0.03, 0.55 * a); cr.rectangle(sx - gw / 2 - 14, uy - 32, gw + 28, 44); cr.fill()
+            cr.set_source_rgba(*renk, 0.9 * a); cr.rectangle(sx - gw / 2 - 14, uy + 10, gw + 28, 3); cr.fill()
+            metin(cr, ad, sx, uy, 30, METIN_FONT, KREM, a, "orta", True)
         metin(cr, buyuk(S.get("baslik") or ko.get("ad", "")), 90, H - 95, 46, BASLIK_FONT, KREM, gir, kalin=True, aralik=3)
         metin(cr, f"{lat:.3f}° K · {lon:.3f}° D", 92, H - 55, 24, METIN_FONT, ALTIN, gir * 0.9)
-        metin(cr, f"Temsilî konumlar · yükseklik {ABARTI:.1f}× abartılı · {kaynak}", W - 60, H - 40, 20, METIN_FONT, KREM,
-              gir * 0.6, "sag")
+        for k_, sat_ in enumerate(reversed([f"Temsilî konumlar · yükseklik {ABARTI:.1f}× abartılı"] + kaynak.split(" · "))):
+            metin(cr, sat_, W - 40, H - 22 - 20 * k_, 15, METIN_FONT, KREM, gir * 0.6, "sag")
         yuz.flush(); ff.stdin.write(bytes(bgra.data))
     ff.stdin.close(); ff.wait(); cizici.wait()
     if ff.returncode == 0:
