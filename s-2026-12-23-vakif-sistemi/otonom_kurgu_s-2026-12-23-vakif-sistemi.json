@@ -1,0 +1,269 @@
+{
+ "konu": "Vakıf sistemi",
+ "format": "shorts",
+ "kimlik": "s-2026-12-23-vakif-sistemi",
+ "motor": "anlatim",
+ "notlar": [
+  "haritalar: ['konum']",
+  "anlatım temposu 13.1 → 14.1 kr/sn (%8 hızlandırıldı)"
+ ],
+ "tarz": "harita",
+ "cesitlilik": {
+  "kanca": "paradoks",
+  "aci": "cografya",
+  "kapanis": "en"
+ },
+ "dil": "tr",
+ "arama": [
+  "Vakıf",
+  "Osmanlı Devleti'nde vakıf sistemi",
+  "Vakıflar Genel Müdürlüğü"
+ ],
+ "kanca_benzerligi": {
+  "oran": 0.38,
+  "en_benzer": "İnsanlık, devasa yapıları inşa etmek için yüzlerce kişiyi nasıl bir araya getirdi?"
+ },
+ "dogrulama": [
+  "çıkarıldı: 'Osmanlı coğrafyasında şehirler doğrudan vakıflarla imar edil' (Kartlarda Osmanlı coğrafyasındaki şehirlerin imarı, külliye,)",
+  "düzeltildi: 'Almanya'da 2008 itibarıyla 15.000 vakıf bulunurken' → 'Almanya'da 2008 itibarıyla yaklaşık 15.000 vakıf b' (C15'te yaklaşık (about) 15.000 vakıf olduğu belirtilmiştir; )",
+  "çıkarıldı: 'İtalya 1942 Medeni Kanunu ile kâr amacı gütmeyen vakıf tüzel' (C17'de İtalya adı geçmemektedir.)",
+  "1 sahne cümlesi kalmadığı için çıkarıldı"
+ ],
+ "tamamlanan_konumlar": 0,
+ "atilan_ogeler": [],
+ "kelime": 111,
+ "diyalog_cumle": 0,
+ "ses_modeli": "gemini-3.8-flash-tts",
+ "ses_motoru": [
+  "gemini"
+ ],
+ "anlamsal_plan": [
+  {
+   "sahne": 1,
+   "tur": "harita",
+   "anlam": "tanim",
+   "fiil_uyumu": null,
+   "kamera_niyeti": "serbest",
+   "kamera": "sabit"
+  },
+  {
+   "sahne": 2,
+   "tur": "karsilastirma",
+   "anlam": "karsilastirma",
+   "fiil_uyumu": true,
+   "kamera_niyeti": "kay",
+   "kamera": "yok"
+  },
+  {
+   "sahne": 3,
+   "tur": "zaman",
+   "anlam": "degisim",
+   "fiil_uyumu": true,
+   "kamera_niyeti": "sabit",
+   "kamera": "yok"
+  },
+  {
+   "sahne": 4,
+   "tur": "kart",
+   "anlam": "tanim",
+   "fiil_uyumu": null,
+   "kamera_niyeti": "serbest",
+   "kamera": "yok"
+  },
+  {
+   "sahne": 5,
+   "tur": "arsiv",
+   "anlam": "degisim",
+   "fiil_uyumu": false,
+   "kamera_niyeti": "sabit",
+   "kamera": "yok"
+  },
+  {
+   "sahne": 6,
+   "tur": "zaman_katman",
+   "anlam": "sure",
+   "fiil_uyumu": false,
+   "kamera_niyeti": "sabit",
+   "kamera": "yok"
+  }
+ ],
+ "gorsel_birlesim": {
+  "palet": "uret:208033",
+  "yazi": "belgesel",
+  "gecis": "kayma",
+  "kamera": "nefes",
+  "doku": "vinyet",
+  "yon": 2,
+  "cerceve": "tam",
+  "dekor_tohum": 139130,
+  "gecis_sn": 0.6
+ },
+ "tema": "uret:208033",
+ "resim": {
+  "planli": 0,
+  "uretilen": 0
+ },
+ "duzen": {
+  "gorsel": 0.0,
+  "harita": 0.13,
+  "infografik": 0.87
+ },
+ "ses_temposu": {
+  "once": 13.09,
+  "sonra": 14.12,
+  "hedef": 15.0
+ },
+ "_tempo_orani": 1.08,
+ "sure_sn": 60.81,
+ "klip": {
+  "adet": 0,
+  "ekran_sn": 0,
+  "oran": 0.0
+ },
+ "gorsel_atif": [],
+ "foto_sayisi": 0,
+ "yakin_sayisi": 0,
+ "olcek_hesap": [],
+ "fizik_model": [],
+ "arsiv_sayisi": 0,
+ "gorsel_tekrar": {
+  "kare": 41,
+  "tekrar_orani": 0.293
+ },
+ "sinir_kaynaklari": [
+  {
+   "devlet": "Osmanlı",
+   "kaynak": "Ottoman Empire",
+   "sinir_yili": 1500
+  }
+ ],
+ "gorsel_imza": [
+  "harita:isaretler",
+  "karsilastirma",
+  "zaman",
+  "kart",
+  "arsiv",
+  "zaman_katman"
+ ],
+ "gorsel_kimlik": {
+  "sahne": [
+   "harita:isaretler",
+   "karsilastirma",
+   "zaman",
+   "kart",
+   "arsiv",
+   "zaman_katman"
+  ],
+  "animasyon": [
+   "arsiv",
+   "harita",
+   "isaretler",
+   "karsilastirma",
+   "kart",
+   "zaman",
+   "zaman_katman"
+  ],
+  "kamera": [
+   "sabit",
+   "yok",
+   "yok",
+   "yok",
+   "yok",
+   "yok"
+  ],
+  "varlik": [
+   "eser:constitutional court of turkey judgment document",
+   "ikon:defter",
+   "ikon:ferman",
+   "ikon:kale",
+   "ikon:tac",
+   "ikon:tapinak"
+  ],
+  "zemin": [
+   "gorunum:uret:208033",
+   "aile:arsiv",
+   "aile:harita",
+   "aile:karsilastirma",
+   "aile:kart",
+   "aile:zaman",
+   "aile:zaman_katman",
+   "palet:uret",
+   "yazi:belgesel",
+   "gecis:kayma",
+   "kameradili:nefes",
+   "doku:vinyet",
+   "cerceve:tam"
+  ]
+ },
+ "kare_izi": [
+  "58dcebea0d0f3358|4a3062685b6dc04754441832|3b45854431807d672f03171438313b16",
+  "a4f8f6f0c31bd48e|42343a5c5ca5bf5944302339|2a4c503b27756054392b1c2e38343d4e",
+  "2ce862f1d419972a|4e303a40579dc160452c2a50|254a4d3d29725651312d302a3c2d3068",
+  "2cbd62f1dc09961b|55344a534688cf4d473c2f36|2b255048287763563c2c2e2548241e6e",
+  "2e9763f144099633|4f3b3c5a5697af5e3630383e|37324d551f6c615045342521531f1d60",
+  "552940574b4e3b0e|ff34294425225f1c211d2dc1|c815140e8d361612b83a1319ab100f20",
+  "9e7914b8884717aa|352a214d36acff284028380e|07030407bd9fad5a94733b090907081a",
+  "8e7914ba884f1796|3a2a1d433db3ff37342b340d|06030407ba9daa649277390908070819",
+  "1f7914ba884f079a|3f1d22374ea6ff3a392d2717|06030406bc9caa6192773a090907081a",
+  "0f7114ba880f06ca|242924365d93ff3b2d37271c|06030407bb9eaa5f94763a0909070819",
+  "1f7194b888459e8e|242c2332609bff4328382a1a|06030406bca0ac5e93763a0908070918",
+  "0f7114b8884786ce|262a25375c92ff363239271a|06040407bc9eaa5e94763a0908070819",
+  "0f7914ba884f179a|3e211e364aaeff3e31302818|06030407bc9daa6192773a080907081a",
+  "9e7914ba884f079e|3a2a1d433faaff38332a350d|06030406ba9daa649177390908070819",
+  "9e7914ba884f0f8e|39291f413ab0ff3d312c350f|06030407ba9dab649177390908070819",
+  "ba80c1968b95670b|6d2820254596ff421b2a3422|cdaf8a4159493917270e0e1112121332",
+  "ba80c1979b95675b|76271a3425aeff3e1736173b|ccaf8a3d69493917250d0d0f1011122f",
+  "ba80c1978b9d671b|95231f274382ff461c303126|c2a87f39784737163d0d0d0f1010122e",
+  "aa80c1938bc476ae|812a25363a80ff4e343b1836|9786613060382f11875037150d0d0e24",
+  "e8e82b17cbcf71d8|423e3d575d9eb764383b3425|465e5a44352323358666173431343431",
+  "e8e82b17d2d471d0|61343944548dae6138443444|394d49382b1b1b2b6b8c774d282a2a28",
+  "e0e82b17d0d471c8|622f374a578eae603842383f|394d49382c1c1c2b6b8d774a282b2b28",
+  "51ea2b17d0d47149|632d3c5a4882b75646383943|384a47362c1d1e2c6c917a4b27282827",
+  "f1e82b17d2f471ec|643332555782ac5e393e3c41|364644342d1f202d68947b4c28292928",
+  "03196c0f250e3a8c|ef301f735c25734426655032|65372a2e6034343b702b2a3977313127",
+  "f1e7c88e0b96b29d|4e382a7365a0f23922312926|2a342925739a9a7b2c201c273722231a",
+  "bce0e88e6386b29d|4638326673a7ff33171e2e17|1c28312a769d977731261e273a22221a",
+  "b7bcf8861b84a28d|4041326b70afff2719191a17|1c1c242b6e9d96723727262d432a231b",
+  "7abae8960b86b28d|4c232350428fff4c2e533019|121a1f2073a6aa782e24222e4127261f",
+  "f4da5c50cb60cfd8|5b231b1a2e80ff2620211927|15307e653239703317987c760d050505",
+  "d46963432ff00ff0|4a1c23232498ff2b1d1e1222|277560163669313184706f6d04040404",
+  "f46963432ff00ff0|491b2324249bff2f211b1221|287561163669313084706f6c04040404",
+  "d46961432ff00ff0|551b221c249bff261d19181c|28776116366530348172716e04040404",
+  "f06961430fe00ff0|68181a271c92ff23191e1227|2977641739622e3a7b6e6e6e04040404",
+  "f06961432be80ff0|70171d252495ff2b211a1e1d|2a7663173e63303e7b6b6a6a04040404",
+  "f06961432fe80ff0|691a1824228aff251b1e1325|297663173a612e3b7c6e6e6e04040404",
+  "f06961432fe80ff8|521a231b2792ff271c1d1621|2777631736642f347f71706e04040404",
+  "d46961532bcc0ff0|45202427289eff31251f1224|277b66173e6f35308662636605040405",
+  "f46963530bcc0ff0|45201e252b9eff2f1e1d1a1e|25735f163f6b312f8a6b6c6d04040404",
+  "d46961530bcc0ff0|4b1b251c2a95ff21191e1b24|267661163e693133866a6b6c04040404",
+  "f06961432bcc0ff0|67161c241d90ff221b1e1727|2777641741662f388068696c04040404"
+ ],
+ "ozgunluk": {
+  "puan": 68,
+  "karsilastirilan": 10,
+  "en_benzer": [
+   {
+    "video": "s-2026-12-23-kanun-i-esasi",
+    "sahne": 0.158,
+    "animasyon": 0.556,
+    "kamera": 0.429,
+    "varlik": 0.333,
+    "zemin": 0.316,
+    "kare": 0.268,
+    "toplam": 0.317
+   }
+  ]
+ },
+ "kalite_hatalari": [],
+ "gecti": true,
+ "mp4": {
+  "yol": "/tmp/otonom_cikti/video/s-2026-12-23-vakif-sistemi.mp4",
+  "boyut": 18609160
+ },
+ "bolumler": null,
+ "sure_toplam_sn": 258.6,
+ "maliyet": {
+  "usd": 0.0606,
+  "tl": 3.03
+ }
+}

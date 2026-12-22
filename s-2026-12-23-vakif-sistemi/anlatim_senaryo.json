@@ -1,0 +1,192 @@
+{
+ "baslik": "Vakıf Sistemi: Şahsi Mülk Nasıl Kamu Gücüne Dönüştü?",
+ "aciklama": "Osmanlı ve Avrupa'da vakıf sisteminin kurumsal yapısı, hukuki dayanakları ve asırlar süren kamusal mirası inceleniyor.",
+ "karakterler": [],
+ "sahneler": [
+  {
+   "tur": "harita",
+   "harita_turu": "konum",
+   "kure_acilis": true,
+   "kanca_yazi": "MÜLKİYETİN KAMUSAL GÜCÜ",
+   "yil": 1500,
+   "kamera": {
+    "merkez": [
+     28.97,
+     41.01
+    ],
+    "genislik_km": 1500
+   },
+   "devletler": [
+    {
+     "ad": "Osmanlı",
+     "rakip": false,
+     "yayilma_merkezi": "İstanbul"
+    }
+   ],
+   "sehirler": [
+    {
+     "ad": "İstanbul",
+     "vurgu": true,
+     "konum": [
+      28.97,
+      41.01
+     ]
+    }
+   ],
+   "isaretler": [
+    {
+     "ikon": "ferman",
+     "yer": "İstanbul",
+     "etiket": "Vakfiye Geleneği"
+    }
+   ],
+   "anlatim": [
+    {
+     "metin": "Şahısların servetini devlete bırakmadan kalıcı kamusal hizmete dönüştürmesi nasıl yüzyıllar süren bir güç yarattı?",
+     "kartlar": [],
+     "anlam": "tanim"
+    }
+   ]
+  },
+  {
+   "tur": "karsilastirma",
+   "ogeler": [
+    {
+     "etiket": "Almanya Vakıfları (2008)",
+     "deger": 15000,
+     "ikon": "tapinak"
+    },
+    {
+     "etiket": "500 Yılı Aşan Vakıf",
+     "deger": 250,
+     "ikon": "kale"
+    }
+   ],
+   "anlatim": [
+    {
+     "metin": "Almanya'da 2008 itibarıyla yaklaşık 15.000 vakıf bulunurken 250'den fazla hayır vakfı 500 yılı aşkın süredir yaşamaktadır.",
+     "kartlar": [
+      "C15",
+      "C16"
+     ],
+     "anlam": "karsilastirma"
+    },
+    {
+     "metin": "Bu köklü kurumların en eskisi 1509 yılına kadar geri gitmektedir.",
+     "kartlar": [
+      "C16"
+     ],
+     "anlam": "sure"
+    }
+   ]
+  },
+  {
+   "tur": "zaman",
+   "baslik": "AVRUPA'DA HUKUKİ DÖNÜŞÜM",
+   "olaylar": [
+    {
+     "yil": 1942,
+     "etiket": "İtalya Medeni Kanunu",
+     "ikon": "defter"
+    },
+    {
+     "yil": 2015,
+     "etiket": "Portekiz 150 Sayılı Yasa",
+     "ikon": "ferman"
+    }
+   ],
+   "anlatim": [
+    {
+     "metin": "Portekiz'de ise vakıflar 2015 tarihli 150 sayılı kanun ile çağdaş bir yapıya kavuşturuldu.",
+     "kartlar": [
+      "C18"
+     ],
+     "anlam": "degisim"
+    }
+   ]
+  },
+  {
+   "tur": "kart",
+   "kart_basligi": "TÜRKİYE'DE VAKIFLAR MECLİSİ",
+   "ogeler": [
+    {
+     "ikon": "ferman",
+     "etiket": "3 Asil Yeni Vakıflar"
+    },
+    {
+     "ikon": "tac",
+     "etiket": "1 Asil Mülhak Vakıf"
+    },
+    {
+     "ikon": "tapinak",
+     "etiket": "1 Asil Cemaat Vakfı"
+    }
+   ],
+   "anlatim": [
+    {
+     "metin": "Cumhurbaşkanlığı Kararnamesi gereğince Vakıflar Meclisine yeni, mülhak ve cemaat vakıflarından 5 asil üye seçilir.",
+     "kartlar": [
+      "C7"
+     ],
+     "anlam": "tanim"
+    }
+   ]
+  },
+  {
+   "tur": "arsiv",
+   "tip": "belge",
+   "baslik": "ANAYASA MAHKEMESİ KARARI",
+   "alt": "E.:2005/14, K.:2008/92, 17/04/2008",
+   "ara": "Constitutional Court of Turkey judgment document",
+   "anlatim": [
+    {
+     "metin": "Anayasa Mahkemesi 17 Nisan 2008 tarihli kararıyla vakıflarda üyelik olmaz hükmünü iptal etti.",
+     "kartlar": [
+      "C5"
+     ],
+     "anlam": "degisim"
+    }
+   ]
+  },
+  {
+   "tur": "zaman_katman",
+   "baslik": "ASIRLAR SÜREN KORUMA",
+   "bolge": [
+    26.0,
+    39.0,
+    31.0,
+    42.0
+   ],
+   "yillar": [
+    1500,
+    1700,
+    1900,
+    2026
+   ],
+   "devletler": [
+    "Osmanlı"
+   ],
+   "odak": {
+    "ad": "İstanbul",
+    "lon": 28.97,
+    "lat": 41.01
+   },
+   "anlatim": [
+    {
+     "metin": "Bugün Vakıflar Genel Müdürlüğü bursları ve yardımlarıyla bu kadim gelenek varlığını sürdürmektedir.",
+     "kartlar": [
+      "C9",
+      "C10"
+     ],
+     "anlam": "sure"
+    },
+    {
+     "metin": "Şahsi serveti toplum hizmetine adayan vakıf sisteminde sence en belirleyici etken dini inanç mıydı yoksa mülkiyeti koruma arzusu mu?",
+     "kartlar": [],
+     "anlam": "neden"
+    }
+   ]
+  }
+ ],
+ "_dikey": true
+}
