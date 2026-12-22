@@ -18,6 +18,9 @@ apt-get -qq install -y libcairo2-dev > /dev/null 2>&1
 python - <<'PY'
 import sys; sys.path.insert(0, "ai_motor"); import bilgi_ekrani; bilgi_ekrani.yazitiplerini_kur()
 PY
+# Zaman güvencesi: makine 16 saatten uzun açıksa (24 sa oturum sınırı) efekt sesi ve ağır büyütme kapanır → film kesin çıkar
+ACIK_SA=$(awk '{print int($1/3600)}' /proc/uptime)
+if [ "$ACIK_SA" -ge "${HIZLI_ESIK_SA:-16}" ]; then export FOLEY=0 IYILESTIR=0; echo "ZAMAN_GUVENCESI: ${ACIK_SA} sa açık → hızlı kurgu"; fi
 python ai_motor/film_kurgu.py ai_motor/isler/film/$PLAN.json $C $C/${PLAN}.mp4
 # Uzun filmden dikey Shorts (günde 1 Shorts: haftada 2 filmden ~7)
 SHORTS_BASLIK=${SHORTS_BASLIK:-$(python -c "import json;print(json.load(open('ai_motor/isler/film/$PLAN.json')).get('shorts_baslik',''))")}

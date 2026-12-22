@@ -74,11 +74,25 @@ RENK = "colorbalance=rm=-0.04:gm=-0.01:bm=0.05:rh=-0.03:bh=0.04,eq=contrast=1.06
 ARA = "minterpolate=fps=30:mi_mode=mci:mc_mode=aobmc:me_mode=bidir:vsbmc=1"
 
 
+def _sure_daraldi():
+    """Colab oturumu 24 saatte kapanır: makine KURGU_SINIR_SAAT (vars. 20) saattir açıksa ağır 1080p büyütme atlanır,
+    film hızlı ölçekleme + keskinleştirme ile mutlaka biter."""
+    try:
+        acik = float(open("/proc/uptime").read().split()[0]) / 3600
+    except Exception:
+        return False
+    if acik > float(os.environ.get("KURGU_SINIR_SAAT", "20")):
+        if not getattr(_sure_daraldi, "_dendi", False):
+            print(f"Süre daraldı ({acik:.1f} sa): kalan kliplerde hızlı büyütme", flush=True); _sure_daraldi._dendi = True
+        return True
+    return False
+
+
 def klip_bul(klasor, ad):
     """Dönüş (yol, kip). IYILESTIR=1 (varsayılan) ve GPU varsa ham klip Real-ESRGAN ile 1080p'ye çıkarılır (kip 'iyi');
     yoksa motorun HD kopyası (_esit_NN, kip 'hd'); o da yoksa ham klip (kip 'ham')."""
     ham = sorted(f for f in os.listdir(klasor) if re.fullmatch(rf"\d+_{re.escape(ad)}\.mp4", f))
-    if ham and os.environ.get("IYILESTIR", "1") == "1":
+    if ham and os.environ.get("IYILESTIR", "1") == "1" and not _sure_daraldi():
         iyi = os.path.join(klasor, f"_iyi_film_{ad}.mp4")
         kaynak = os.path.join(klasor, ham[0])
         if not os.path.exists(iyi) or os.path.getmtime(iyi) < os.path.getmtime(kaynak):
