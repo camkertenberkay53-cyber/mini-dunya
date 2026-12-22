@@ -1,0 +1,280 @@
+{
+ "konu": "Kanun-i Esasi",
+ "format": "shorts",
+ "kimlik": "s-2026-12-23-kanun-i-esasi",
+ "motor": "anlatim",
+ "notlar": [
+  "haritalar: ['konum', 'konum']",
+  "anlatım temposu 13.2 → 14.2 kr/sn (%8 hızlandırıldı)"
+ ],
+ "tarz": "harita",
+ "cesitlilik": {
+  "kanca": "efsane",
+  "aci": "teknoloji",
+  "kapanis": "sen"
+ },
+ "dil": "tr",
+ "arama": [
+  "Kanûn-ı Esâsî",
+  "Birinci Meşrutiyet",
+  "İkinci Meşrutiyet"
+ ],
+ "yildonumu": "23 Aralık 1876",
+ "kanca_benzerligi": {
+  "oran": 0.39,
+  "en_benzer": "Dün o anda kalmıştık: 17. yüzyılda barut gücüyle göğe fırlatılan bir insan gerçekten hayatta kalabilir miydi?"
+ },
+ "dogrulama": [],
+ "tamamlanan_konumlar": 0,
+ "atilan_ogeler": [],
+ "kelime": 100,
+ "diyalog_cumle": 0,
+ "ses_modeli": "gemini-3.8-flash-tts",
+ "ses_motoru": [
+  "gemini"
+ ],
+ "anlamsal_plan": [
+  {
+   "sahne": 1,
+   "tur": "harita",
+   "anlam": "tanim",
+   "fiil_uyumu": null,
+   "kamera_niyeti": "serbest",
+   "kamera": "yaklas"
+  },
+  {
+   "sahne": 2,
+   "tur": "arsiv",
+   "anlam": "tanim",
+   "fiil_uyumu": null,
+   "kamera_niyeti": "serbest",
+   "kamera": "yok"
+  },
+  {
+   "sahne": 3,
+   "tur": "kart",
+   "anlam": "buyukluk",
+   "fiil_uyumu": true,
+   "kamera_niyeti": "uzaklas",
+   "kamera": "yok"
+  },
+  {
+   "sahne": 4,
+   "tur": "kayip_sehir",
+   "anlam": "hareket",
+   "fiil_uyumu": false,
+   "kamera_niyeti": "takip",
+   "kamera": "yok"
+  },
+  {
+   "sahne": 5,
+   "tur": "zaman_katman",
+   "anlam": "degisim",
+   "fiil_uyumu": false,
+   "kamera_niyeti": "sabit",
+   "kamera": "yok"
+  },
+  {
+   "sahne": 6,
+   "tur": "arsiv",
+   "anlam": "olay",
+   "fiil_uyumu": null,
+   "kamera_niyeti": "yaklas",
+   "kamera": "yok"
+  },
+  {
+   "sahne": 7,
+   "tur": "harita",
+   "anlam": "tanim",
+   "fiil_uyumu": null,
+   "kamera_niyeti": "serbest",
+   "kamera": "sabit"
+  }
+ ],
+ "gorsel_birlesim": {
+  "palet": "zumrut",
+  "yazi": "klasik",
+  "gecis": "yakinlas",
+  "kamera": "sabit",
+  "doku": "vinyet",
+  "yon": 3,
+  "cerceve": "tam",
+  "dekor_tohum": 896162,
+  "gecis_sn": 0.57
+ },
+ "tema": "zumrut",
+ "resim": {
+  "planli": 0,
+  "uretilen": 0
+ },
+ "duzen": {
+  "gorsel": 0.0,
+  "harita": 0.27,
+  "infografik": 0.73
+ },
+ "ses_temposu": {
+  "once": 13.19,
+  "sonra": 14.23,
+  "hedef": 15.0
+ },
+ "_tempo_orani": 1.08,
+ "sure_sn": 58.75,
+ "klip": {
+  "adet": 0,
+  "ekran_sn": 0,
+  "oran": 0.0
+ },
+ "gorsel_atif": [
+  "Sultan Abdullaziz of the Ottoman Empire.jpg — Abdullah frères, Public domain (Wikimedia Commons)"
+ ],
+ "foto_sayisi": 0,
+ "yakin_sayisi": 0,
+ "olcek_hesap": [],
+ "fizik_model": [],
+ "arsiv_sayisi": 1,
+ "gorsel_tekrar": {
+  "kare": 39,
+  "tekrar_orani": 0.231
+ },
+ "sinir_kaynaklari": [
+  {
+   "devlet": "Osmanlı",
+   "kaynak": "Ottoman Empire",
+   "sinir_yili": 1880
+  },
+  {
+   "devlet": "Osmanlı",
+   "kaynak": "Ottoman Empire",
+   "sinir_yili": 1880
+  }
+ ],
+ "gorsel_imza": [
+  "harita:isaretler",
+  "arsiv",
+  "kart:sayac",
+  "kayip_sehir",
+  "zaman_katman",
+  "arsiv",
+  "harita:isaretler"
+ ],
+ "gorsel_kimlik": {
+  "sahne": [
+   "harita:isaretler",
+   "arsiv",
+   "kart:sayac",
+   "kayip_sehir",
+   "zaman_katman",
+   "arsiv",
+   "harita:isaretler"
+  ],
+  "animasyon": [
+   "arsiv",
+   "harita",
+   "isaretler",
+   "kart",
+   "kayip_sehir",
+   "sayac",
+   "zaman_katman"
+  ],
+  "kamera": [
+   "yaklas",
+   "yok",
+   "yok",
+   "yok",
+   "yok",
+   "yok",
+   "sabit"
+  ],
+  "varlik": [
+   "eser:kanun-i esasi 1876 ottoman constitution official document",
+   "eser:sultan abdulhamid ii portrait ottoman 1876",
+   "ikon:asker",
+   "ikon:defter",
+   "ikon:ferman",
+   "ikon:tac"
+  ],
+  "zemin": [
+   "gorunum:zumrut",
+   "aile:arsiv",
+   "aile:harita",
+   "aile:kart",
+   "aile:kayip_sehir",
+   "aile:zaman_katman",
+   "palet:zumrut",
+   "yazi:klasik",
+   "gecis:yakinlas",
+   "kameradili:sabit",
+   "doku:vinyet",
+   "cerceve:tam"
+  ]
+ },
+ "kare_izi": [
+  "d8f8ebea380d3358|632d59705067b13648513235|3f4d87433076696d29032e23332c3411",
+  "ecf9b673832bc592|4c38475c5098ad5a412d2e44|26333f391b5f765a793f2825332d2d47",
+  "7cfaf2f30329861b|62264158618fa85233464034|26313b4625768b508c42291a301b1830",
+  "67da33b3520da386|553345566475ce4d3f402d33|1c1c3e492b84973a8b3e1f1738252038",
+  "bddbf1b3014caa8b|52443f625d91cb3a3f2d223e|22274249338a8228823a1817412b273c",
+  "5ed333a2210cec2b|65313e515f79c94a3d3d2d3e|1c284357359d84207b2c1e163c2e2634",
+  "861ae8c80b8ea28d|5a2a1e654c86ff3b25513f2d|3c2a202352aa9c672e24222c4027261f",
+  "f0c6c8c80386ba8d|5429317858a0f331173f312c|2b372c2367aa9a662c2220283a23231d",
+  "bee1c0c803c6b28d|563725776ca2ff2d1d202425|1d29332d6cab9a5f33291e273c24221c",
+  "a6fce8c83b84a28d|573d2b6663b1ff2015131b27|1b1e262c60b39c613427272d4229231b",
+  "da7ae8c80b96b28c|6d26143a37abff3b29432837|0f1b201e68c8b4682d221f2c3e25261e",
+  "e1928f17cbcf71e0|4d3b3d51727ca66f36473729|464c5c43381919398f75193832343432",
+  "e9928f17d6d471e9|5a313d44538ec05149403a35|373b47342c14142c64998b6127282827",
+  "f9b20f17d4d471e5|5b2e4543508bbe573b453e37|363944322d13142c669b8b6127292928",
+  "51b20f17d6d471e5|63333c474c89be583c433a39|363942322d13142d699b8a6128292928",
+  "61b20f17d6d47169|5934394c4e89c0563b45373f|363a43322d13132d6b988861272a2a28",
+  "e8b00f17d6d471d8|5c303e484c94c15436483042|373c45332c13132c6c94855f292b2b29",
+  "f0b00f17d6d471c8|55393a3a5e8abf6034472d46|363d46332c13132c6e92845e292b2b29",
+  "f0b08f17d6d471d8|4e3f363c5b9db66333442c44|353e48332a13132c6e93835f282b2b29",
+  "60e9f2fc2af00f71|3012175048a4ff3c4c1f130a|0e77772a49bbd26e371c1d1202020202",
+  "e817a86860f10f71|1e182d44368cff494f191123|65634d5b799fa8271c3c2a1402020202",
+  "f9252868e8f10771|26182a3d3282ff444b121825|6770555b75a0a31c173d2a1302020202",
+  "f9252868e8710769|26142c3e2e8fff454c151621|6a70565c739da21d163d2a1202020202",
+  "e85c7043e3e80f71|671918221ea6ff20321b1b2e|26466130393c1c277da1948702010102",
+  "e83d7043e2e80f71|6113191f1dabff1e2a231c2e|254a6230373a1c227ea3958702010102",
+  "e87d7043e2cc0f71|65191c2d1692ff2a32222132|295e79393d432020748c7a7802020202",
+  "c03d7043e2cc0f71|4d111c251d96ff262f1d212b|224c6231333c1d1c83a1948b02010102",
+  "c43d7043e2cc0771|49121c232098ff35271e2129|21485d33323d1e1b87a2968d02020202",
+  "d43d7143e2cc05e8|4a0d21242190ff38271f2329|20455d35313f1e1a8aa2958e02020202",
+  "e0f1f0f8f4ccbcb2|7d506d5f3c555d45344a4d5f|1645451e2d85c127284d6a481d15291b",
+  "e0f1b0f8f4ccbcb2|7a50665f445462423f424862|1544481e2d84bd28274d6c481d152a1c",
+  "e0f1b0f8f4ccbcb2|7d5c6b583e4e6a4a36464856|1544481e2b84b829274f70481c152a1c",
+  "e0f0b0d8f0ccbcb2|83676a5539517c393448464d|15464b1e2a81bb2925516f461b15291c",
+  "e0f0b0c8f0ccbcb2|7e6467563e5475333e494255|15474b1e2a80be2925516f451b15291b",
+  "e0f0f8d8f0ccbcb2|7e6167554157773539494255|1548491e2b7dc128265271441b15281b",
+  "eadbf881330d9c94|4129455b5d94b35a4d382d3c|171a2f2d4b6872427b2d2a413d363f3b",
+  "2cf970812a86a996|4f2a394e5ea4b86149372537|1419342e4d6886437a2d2a413a313437",
+  "24f970912d8e8db2|3f2f385066a2c04c453c3239|161d393951738b337a2e273a382e2f30",
+  "7cfbf0002d0e96aa|4c263657718ec366492e2b2e|17223d3b566c702d84322e3e362d2c33"
+ ],
+ "ozgunluk": {
+  "puan": 71,
+  "karsilastirilan": 10,
+  "en_benzer": [
+   {
+    "video": "s-2026-12-22-ii-murad",
+    "sahne": 0.238,
+    "animasyon": 0.417,
+    "kamera": 0.857,
+    "varlik": 0.25,
+    "zemin": 0.238,
+    "kare": 0.128,
+    "toplam": 0.29
+   }
+  ]
+ },
+ "kalite_hatalari": [],
+ "gecti": true,
+ "mp4": {
+  "yol": "/tmp/otonom_cikti/video/s-2026-12-23-kanun-i-esasi.mp4",
+  "boyut": 24132133
+ },
+ "bolumler": null,
+ "sure_toplam_sn": 272.5,
+ "maliyet": {
+  "usd": 0.059,
+  "tl": 2.95
+ }
+}

@@ -1,0 +1,240 @@
+{
+ "baslik": "Kanun-i Esasi 1876: Bir Belge Padişahı Durdurabilir miydi?",
+ "aciklama": "23 Aralık 1876'da yürürlüğe giren Kanun-i Esasi ile Osmanlı İmparatorluğu ilk meclisine kavuştu. Ancak ilk anayasa iddia edildiği gibi padişahın mutlak yetkilerini gerçekten sınırlandırmış mıydı?",
+ "karakterler": [
+  {
+   "ad": "II. Abdülhamid",
+   "tarif": "Young Ottoman sultan in his mid-30s, intense calculating eyes, trimmed dark beard, wearing a formal black Ottoman military jacket with gold embroidery and a red fez."
+  }
+ ],
+ "sahneler": [
+  {
+   "tur": "harita",
+   "harita_turu": "konum",
+   "kure_acilis": true,
+   "kanca_yazi": "MUTLAK GÜÇ BİTTİ Mİ?",
+   "yil": 1876,
+   "kamera": {
+    "merkez": [
+     28.98,
+     41.01
+    ],
+    "genislik_km": 1400
+   },
+   "kamera_son": {
+    "merkez": [
+     28.98,
+     41.01
+    ],
+    "genislik_km": 500
+   },
+   "devletler": [
+    {
+     "ad": "Osmanlı",
+     "rakip": false,
+     "yayilma_merkezi": "İstanbul"
+    }
+   ],
+   "sehirler": [
+    {
+     "ad": "İstanbul",
+     "vurgu": true,
+     "konum": [
+      28.98,
+      41.01
+     ]
+    }
+   ],
+   "isaretler": [
+    {
+     "ikon": "ferman",
+     "yer": "İstanbul",
+     "etiket": "23 Aralık 1876"
+    }
+   ],
+   "anlatim": [
+    {
+     "metin": "23 Aralık 1876'da yürürlüğe giren Kanun-i Esasi'nin padişahın mutlak yetkilerini bitirdiği sanılır; ancak gerçek farklıydı.",
+     "anlam": "tanim",
+     "kartlar": [
+      "Y1",
+      "C5",
+      "C12"
+     ]
+    }
+   ]
+  },
+  {
+   "tur": "arsiv",
+   "tip": "belge",
+   "ara": "Kanun-i Esasi 1876 Ottoman Constitution official document",
+   "baslik": "İLK OSMANLI ANAYASASI",
+   "alt": "Bâb-ı Âli, 1876",
+   "anlatim": [
+    {
+     "metin": "Bâb-ı Âli'de ilan edilen anayasa, padişahın egemenlik haklarına fiilen hiçbir kısıtlama getirmiyordu.",
+     "anlam": "tanim",
+     "kartlar": [
+      "C5",
+      "C12"
+     ]
+    }
+   ]
+  },
+  {
+   "tur": "kart",
+   "kart_basligi": "MECLİS-İ MEBÛSAN",
+   "sayac": {
+    "deger": "50.000",
+    "etiket": "Erkek başına 1 mebus",
+    "ikon": "asker"
+   },
+   "ogeler": [
+    {
+     "ikon": "ferman",
+     "etiket": "Resmi Dil: Türkçe"
+    },
+    {
+     "ikon": "defter",
+     "etiket": "69 Müslüman üye"
+    },
+    {
+     "ikon": "tac",
+     "etiket": "46 Gayrimüslim üye"
+    }
+   ],
+   "anlatim": [
+    {
+     "metin": "Meclis her 50.000 erkeğe bir temsilci düşecek biçimde tasarlandı; resmi dil ise Türkçe sayıldı.",
+     "anlam": "buyukluk",
+     "kartlar": [
+      "C4",
+      "C7"
+     ]
+    },
+    {
+     "metin": "Sandalyeler 69 Müslüman ile 46 gayrimüslim mebus arasında dağıldı.",
+     "anlam": "karsilastirma",
+     "kartlar": [
+      "C8",
+      "C13"
+     ]
+    }
+   ]
+  },
+  {
+   "tur": "kayip_sehir",
+   "sehir": "konstantinopolis",
+   "yil": 1450,
+   "baslik": "PAYİTAHT MECLİSİ",
+   "vurgu": [
+    "Ayasofya",
+    "Topkapı Sarayı"
+   ],
+   "anlatim": [
+    {
+     "metin": "Mebusan Heyeti Dolmabahçe Sarayı'nda açıldı, ardından Ayasofya yanındaki Darülfünun binasına taşındı.",
+     "anlam": "hareket",
+     "kartlar": [
+      "C8"
+     ]
+    }
+   ]
+  },
+  {
+   "tur": "zaman_katman",
+   "baslik": "BALKANLAR VE PAYİTAHT",
+   "bolge": [
+    20.0,
+    36.0,
+    32.0,
+    43.0
+   ],
+   "yillar": [
+    1815,
+    1880
+   ],
+   "devletler": [
+    "Osmanlı"
+   ],
+   "odak": {
+    "ad": "İstanbul",
+    "lon": 28.98,
+    "lat": 41.01,
+    "sahipler": {
+     "1815": "Osmanlı",
+     "1880": "Osmanlı"
+    },
+    "kaynak": "C1"
+   },
+   "anlatim": [
+    {
+     "metin": "1839 Tanzimat Fermanı'yla başlayan anayasal değişim dalgası, imparatorluğu sarsan krizlerin gölgesinde şekillendi.",
+     "anlam": "degisim",
+     "kartlar": [
+      "C2",
+      "C9",
+      "C11",
+      "C26"
+     ]
+    }
+   ]
+  },
+  {
+   "tur": "arsiv",
+   "tip": "portre",
+   "ara": "Sultan Abdulhamid II portrait Ottoman 1876",
+   "baslik": "SULTAN II. ABDÜLHAMİD",
+   "alt": "31 Ağustos 1876 tahta çıkışı",
+   "anlatim": [
+    {
+     "metin": "31 Ağustos 1876'da tahta çıkan II. Abdülhamid, 1878 yılında parlamentoyu tatil ederek meclisi askıya aldı.",
+     "anlam": "olay",
+     "kartlar": [
+      "C16",
+      "C23",
+      "C28"
+     ]
+    }
+   ]
+  },
+  {
+   "tur": "harita",
+   "harita_turu": "konum",
+   "yil": 1878,
+   "kamera": {
+    "merkez": [
+     28.98,
+     41.01
+    ],
+    "genislik_km": 1500
+   },
+   "devletler": [
+    {
+     "ad": "Osmanlı",
+     "rakip": false,
+     "yayilma_merkezi": "İstanbul"
+    }
+   ],
+   "isaretler": [
+    {
+     "ikon": "tac",
+     "yer": "İstanbul",
+     "etiket": "Meclis Feshedildi 1878"
+    }
+   ],
+   "anlatim": [
+    {
+     "metin": "Padişahın yetkilerini sınırlamayan bu ilk anayasa gününde siz olsaydınız, meclisi fesheder miydiniz?",
+     "anlam": "tanim",
+     "kartlar": [
+      "Y1",
+      "C12",
+      "C16"
+     ]
+    }
+   ]
+  }
+ ],
+ "_dikey": true
+}
