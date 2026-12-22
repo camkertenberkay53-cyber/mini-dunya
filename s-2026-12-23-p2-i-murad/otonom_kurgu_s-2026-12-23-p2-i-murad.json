@@ -1,0 +1,299 @@
+{
+ "konu": "I. Murad",
+ "format": "shorts",
+ "kimlik": "s-2026-12-23-p2-i-murad",
+ "motor": "anlatim",
+ "notlar": [
+  "haritalar: ['konum', 'savas']",
+  "anlamsal kamera: 1 sahneye anlama göre kamera hareketi verildi",
+  "anlatım temposu 13.5 → 14.6 kr/sn (%8 hızlandırıldı)"
+ ],
+ "tarz": "harita",
+ "parca": 2,
+ "cesitlilik": {
+  "kanca": "sonbas",
+  "aci": "hata",
+  "kapanis": "en"
+ },
+ "dil": "tr",
+ "arama": [
+  "I. Murad",
+  "I. Kosova Muharebesi",
+  "Sırpsındığı Muharebesi"
+ ],
+ "kanca_benzerligi": {
+  "oran": 0.44,
+  "en_benzer": "Dün o anda kalmıştık: 50.000 askerin feda edildiği bir ada seferi tek bir kaleye düğümlendi."
+ },
+ "dogrulama": [
+  "çıkarıldı: 'Şiddetli çarpışmalar Osmanlı zaferiyle sonuçlansa da meydanı' (I. Murad'ın meydanı teftiş ederken şehit düştüğü bilgisi kar)",
+  "çıkarıldı: 'Toprakları yaklaşık beş kat büyüten sultanın ardından tahta ' (I. Murad'ın ardından Yıldırım Bayezid'in tahta geçtiği bilgi)"
+ ],
+ "tamamlanan_konumlar": 1,
+ "atilan_ogeler": [
+  "sahne 7 devletler: {\"ad\": \"Sırp\", \"rakip\": true} → 'Sırp' 1400 sınır verisinde yok"
+ ],
+ "kelime": 146,
+ "diyalog_cumle": 0,
+ "ses_modeli": "gemini-3.8-flash-tts",
+ "ses_motoru": [
+  "gemini"
+ ],
+ "anlamsal_plan": [
+  {
+   "sahne": 1,
+   "tur": "harita",
+   "anlam": "olay",
+   "fiil_uyumu": null,
+   "kamera_niyeti": "yaklas",
+   "kamera": "yaklas"
+  },
+  {
+   "sahne": 2,
+   "tur": "arsiv",
+   "anlam": "tanim",
+   "fiil_uyumu": null,
+   "kamera_niyeti": "serbest",
+   "kamera": "yok"
+  },
+  {
+   "sahne": 3,
+   "tur": "nehir",
+   "anlam": "degisim",
+   "fiil_uyumu": false,
+   "kamera_niyeti": "sabit",
+   "kamera": "yok"
+  },
+  {
+   "sahne": 4,
+   "tur": "zaman_katman",
+   "anlam": "hareket",
+   "fiil_uyumu": false,
+   "kamera_niyeti": "takip",
+   "kamera": "yok"
+  },
+  {
+   "sahne": 5,
+   "tur": "karsilastirma",
+   "anlam": "karsilastirma",
+   "fiil_uyumu": true,
+   "kamera_niyeti": "kay",
+   "kamera": "yok"
+  },
+  {
+   "sahne": 6,
+   "tur": "strateji",
+   "anlam": "olay",
+   "fiil_uyumu": null,
+   "kamera_niyeti": "yaklas",
+   "kamera": "yok"
+  },
+  {
+   "sahne": 7,
+   "tur": "harita",
+   "anlam": "neden",
+   "fiil_uyumu": null,
+   "kamera_niyeti": "kay",
+   "kamera": "yaklas"
+  }
+ ],
+ "gorsel_birlesim": {
+  "palet": "murekkep",
+  "yazi": "garamond",
+  "gecis": "kayma",
+  "kamera": "suzulme",
+  "doku": "vinyet",
+  "yon": 2,
+  "cerceve": "tam",
+  "dekor_tohum": 360904,
+  "gecis_sn": 0.57
+ },
+ "tema": "murekkep",
+ "resim": {
+  "planli": 0,
+  "uretilen": 0
+ },
+ "duzen": {
+  "gorsel": 0.0,
+  "harita": 0.32,
+  "infografik": 0.68
+ },
+ "ses_temposu": {
+  "once": 13.54,
+  "sonra": 14.6,
+  "hedef": 15.0
+ },
+ "_tempo_orani": 1.08,
+ "sure_sn": 78.77,
+ "klip": {
+  "adet": 0,
+  "ekran_sn": 0,
+  "oran": 0.0
+ },
+ "gorsel_atif": [
+  "Sultans of the Ottoman Empire - Orhan - Murad I - Bayezid I - Mehmed I.jpeg — Unknown artistUnknown artist, Public domain (Wikimedia Commons)"
+ ],
+ "foto_sayisi": 0,
+ "yakin_sayisi": 0,
+ "olcek_hesap": [],
+ "fizik_model": [],
+ "arsiv_sayisi": 1,
+ "gorsel_tekrar": {
+  "kare": 53,
+  "tekrar_orani": 0.151
+ },
+ "sinir_kaynaklari": [
+  {
+   "devlet": "Osmanlı",
+   "kaynak": "Ottoman Empire",
+   "sinir_yili": 1400
+  },
+  {
+   "devlet": "Osmanlı",
+   "kaynak": "Ottoman Empire",
+   "sinir_yili": 1400
+  }
+ ],
+ "gorsel_imza": [
+  "harita:isaretler",
+  "arsiv",
+  "nehir",
+  "zaman_katman",
+  "karsilastirma",
+  "strateji:ordular",
+  "harita:savas"
+ ],
+ "gorsel_kimlik": {
+  "sahne": [
+   "harita:isaretler",
+   "arsiv",
+   "nehir",
+   "zaman_katman",
+   "karsilastirma",
+   "strateji:ordular",
+   "harita:savas"
+  ],
+  "animasyon": [
+   "arsiv",
+   "harita",
+   "isaretler",
+   "karsilastirma",
+   "nehir",
+   "ordular",
+   "rotalar",
+   "savas",
+   "strateji",
+   "zaman_katman"
+  ],
+  "kamera": [
+   "yaklas",
+   "yok",
+   "yok",
+   "yok",
+   "yok",
+   "yok",
+   "yaklas"
+  ],
+  "varlik": [
+   "eser:sultan murad i portrait ottoman miniature",
+   "ikon:altin",
+   "ikon:asker",
+   "ikon:ordu",
+   "ikon:savas",
+   "ikon:tac"
+  ],
+  "zemin": [
+   "gorunum:murekkep",
+   "aile:arsiv",
+   "aile:harita",
+   "aile:karsilastirma",
+   "aile:nehir",
+   "aile:strateji",
+   "aile:zaman_katman",
+   "palet:murekkep",
+   "yazi:garamond",
+   "gecis:kayma",
+   "kameradili:suzulme",
+   "doku:vinyet",
+   "cerceve:tam"
+  ]
+ },
+ "kare_izi": [
+  "ceee7975c78f93dc|382c36585baadd503a322b3b|698a8f7b0e5263512210071c24232523",
+  "d0ea323333bb1964|47312e435b94c86049452840|466159452b4c6344323758561d162520",
+  "ace8323134b919e6|502a363c4e95c365533e3a34|455b56432f4e6d42313c604a1b15281f",
+  "c4e872b036b919e6|45462837538dbb70553f323b|455d5942304b6c453334624d1c16281d",
+  "cee832b236b919ee|4642303d5192c66353403032|48615d432b4a6b42313460491e162a1e",
+  "d865b2b0363919e8|53373f3f5e6e898f5f4f2d2f|2d2f2f24384571593d50765a221f3b25",
+  "d179b2b0363939e9|4e3d35405e76997a52513537|282e2f253c4970593e596b5425223e21",
+  "c059b2b0763938f9|5b3041434e8795825050312b|282e2e2435496c56375b735d26234021",
+  "e959ba3076bd74f8|4538384e52779d6a68553236|282e31243e4972593255735025244321",
+  "4465cdcc98e4e564|a43736364d4f845a49362492|2a2a58144864841865595616233b4d17",
+  "d4545454d4cef0f8|a8342e302e88b337233f2e8d|11574f191a8d7c2f3485883f10191b0f",
+  "d4545454d8cef0f8|aa332b363177c2312a3b2c8c|10574d1b178e7a36318688400f181b0f",
+  "caf286c0820be4b2|3e140e1221d6ff0e090d1130|72f7fdbf090606090f0d0d0f122a2914",
+  "daf2cec08269ecb2|48190a2019a3ff1611181620|65ccd47c2138393f0e0e0d0e10252412",
+  "9afacec08268c8b2|6a0f0c152377ff1612160b37|5dbabe6b333d3d710d0f0f0e0e201e0f",
+  "9af28ec68268ccb2|81110e0e2e70ff2a1013143a|5ab5b868423935840d11110e0d1d1c0f",
+  "daf28ec6e068ecb2|82200e1d2871ff2f10121e48|57aaad61462e288e112324120d1c1b0e",
+  "aaf08ec4c669ecb2|8a261215267bff230c15264e|56a09d5a41151342174f4f5a0c1b1a0d",
+  "bab08ec4cef2ccb2|97371515188aff1413152555|56948c533f11153a17726a510c18180c",
+  "bab08ec4dceaccb2|9f38280e2070ff1810223755|56908950410d1934147d784a0c18170b",
+  "bab08ec4dceaecb2|a33b22151b75ff1d0d222f51|54928b4f400d1835147d7a490c18170b",
+  "e86d596866e84db2|59181a291ab5ff2c1d1d1a2c|285167271f3b402186a5837903030303",
+  "e86d596862f04db2|561825201bb4ff28221b1925|28536b2623393e1e81a5857903030303",
+  "e82d596862d04db2|4f201b201ebaff251f192120|2851662624373c1d83a78b7c03030303",
+  "e46d196062e88eb2|571f1c251e9eff2323271e21|2c546a2b233e411e7f9e817503030303",
+  "d43d596862cc8eb2|531a15212a90ff241f232018|28445526213a3a1c8daa938603030303",
+  "e83d596963cc8eb2|4f171823278aff232c1c1824|274559241e3c3b2190a8908303030303",
+  "f83d594967cc8eb2|48191a242784ff2424211d26|27485d231a3e3c2691a58b8003030303",
+  "f8bd594963cc8eb2|4a1f1722218dff201d301524|254a5f23173e3b2892a48b8003030303",
+  "f2c65082878eb397|814e43ca573db336253e1e1c|23332c2f8f583e2d963c232d4a26253c",
+  "ce7391e3dc96d767|3b2b1c2a42bfff32292b2d2c|05060505b8ab2807859fad46080a0a17",
+  "967391a5d4aad359|51221c282ddeff2e262c2126|05050505b6a928078299a85b080a0a18",
+  "ac3bb1a5d4bafb49|4a1a22253adbff2a312b1923|05050505b5a82d077e9ca75d08090a18",
+  "dc3331e5dcaafb79|41181f3a2fcaff362a391a1b|05050505b7ad32077898a35c080a0a18",
+  "d43331c9dc8ad355|4022193838c9ff44362c2316|05050505beba370773909a59080a0a19",
+  "c43b21c9dc8af745|4029143647b8ff4137321e16|06050505c9c5370771869755080a0a16",
+  "d43321c1dc9af749|41271b313cb6ff3e263a1621|05040505d2c7360772819354080a0a15",
+  "c43361c1dccaf645|4717253638b1ff2a2e2e2120|05050505d4c5350775819252080a0a15",
+  "f88a8282822b4db2|d7050e241993ff17101f0b50|63bbda5d5d190d4a2832312908070708",
+  "f88ab2b2822b4db2|c52310201f80ff1a15241a41|5ab2d156544d1e43242d2d2607060607",
+  "f88ab29a822b4db2|c7101b251e89ff1b192b1e37|5cb2c95856472344232e2e2607070707",
+  "e88ab28aa22b8eb2|db111328355eff2b221e1b35|5da7b95b55482344282f2e3607070707",
+  "e22acaaa8e2a8eb2|ff1610121e4be8211a1921cc|57664270182824981e1c31aa0303036b",
+  "d9753837bd3478e7|484e3536666db079514b2a33|29282927754567583c367d551f203127",
+  "607168553c347de3|4f453a32536fb87a623a2f37|242e2e273493744d3a3375541c1d3026",
+  "f075b823ac14fccb|4c3d30525c70a572554f352f|2b3537353785794d45416a4c1318231c",
+  "f0657873ac14f8cb|4d2c4349527ca36a674f352a|2b3635343a87764d43446b4a1418221b",
+  "f07578f32d14f8a6|3a2f41505c69a1776059273f|2c3435353d8b6e4f46466e451418211a"
+ ],
+ "ozgunluk": {
+  "puan": 68,
+  "karsilastirilan": 10,
+  "en_benzer": [
+   {
+    "video": "s-2026-12-21-gaugamela-muharebesi",
+    "sahne": 0.333,
+    "animasyon": 0.7,
+    "kamera": 0.571,
+    "varlik": 0.429,
+    "zemin": 0.471,
+    "kare": 0.0,
+    "toplam": 0.319
+   }
+  ]
+ },
+ "kalite_hatalari": [],
+ "gecti": true,
+ "mp4": {
+  "yol": "/tmp/otonom_cikti/video/s-2026-12-23-p2-i-murad.mp4",
+  "boyut": 29148358
+ },
+ "bolumler": null,
+ "sure_toplam_sn": 376.1,
+ "maliyet": {
+  "usd": 0.0959,
+  "tl": 4.79
+ }
+}

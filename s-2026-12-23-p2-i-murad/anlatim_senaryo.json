@@ -1,0 +1,333 @@
+{
+ "baslik": "I. Murad: Zafer Meydanında Biten Saltanat (2. Bölüm)",
+ "aciklama": "I. Murad'ın beylikten imparatorluğa uzanan fetihleri, satın alma diplomasisi ve 1389 Kosova Meydan Muharebesi ile şehit düşüşü.",
+ "karakterler": [
+  {
+   "ad": "I. Murad",
+   "tarif": "Middle-aged Ottoman sultan with a gray-streaked dark beard, wearing a traditional 14th-century red caftan and white turban with dignified authority"
+  }
+ ],
+ "sahneler": [
+  {
+   "tur": "harita",
+   "harita_turu": "konum",
+   "kure_acilis": true,
+   "kanca_yazi": "ZAFER MEYDANINDA ŞEHİT DÜŞEN TEK OSMANLI SULTANI",
+   "yil": 1389,
+   "kamera": {
+    "merkez": [
+     21.15,
+     42.6
+    ],
+    "genislik_km": 1200
+   },
+   "devletler": [
+    {
+     "ad": "Osmanlı",
+     "rakip": false,
+     "yayilma_merkezi": "Bursa"
+    }
+   ],
+   "isaretler": [
+    {
+     "ikon": "savas",
+     "yer": "Kosova",
+     "etiket": "Kosova 1389"
+    }
+   ],
+   "anlatim": [
+    {
+     "metin": "Dün o anda kalmıştık: Osmanlı sınırlarını beş kat büyüten I. Murad, zafer kazandığı meydanda can verdi.",
+     "kartlar": [
+      "C29",
+      "C30"
+     ],
+     "anlam": "olay"
+    },
+    {
+     "metin": "Peki küçük bir beyliği cihan devletine dönüştüren bu hükümdar, son anına nasıl sürüklendi?",
+     "kartlar": [],
+     "anlam": "neden"
+    }
+   ]
+  },
+  {
+   "tur": "arsiv",
+   "ara": "Sultan Murad I portrait Ottoman miniature",
+   "tip": "portre",
+   "baslik": "I. MURAD (HÜDAVENDİGÂR)",
+   "alt": "1326-1389, Osmanlı Minyatürü",
+   "anlatim": [
+    {
+     "metin": "1326 yılında Bursa'da doğan I. Murad, devleti tek bir fırsat ve stratejiyle büyüttü.",
+     "kartlar": [
+      "C16",
+      "C29"
+     ],
+     "anlam": "tanim"
+    }
+   ]
+  },
+  {
+   "tur": "nehir",
+   "baslik": "OSMANLI'NIN BÜYÜME DÖNEMİ",
+   "yil_bas": 1300,
+   "yil_son": 1400,
+   "gosterge": "alan",
+   "devletler": [
+    "Osmanlı",
+    "Bizans"
+   ],
+   "olaylar": [
+    {
+     "yil": 1381,
+     "etiket": "Hamitoğulları Toprak Alımı",
+     "devlet": "Osmanlı"
+    }
+   ],
+   "anlatim": [
+    {
+     "metin": "Hamitoğulları'ndan 80.000 altın karşılığında Akşehir, Beyşehir ve Seydişehir gibi stratejik merkezleri satın aldı.",
+     "kartlar": [
+      "C2",
+      "C8"
+     ],
+     "anlam": "degisim"
+    },
+    {
+     "metin": "Germiyanoğulları ile evlilik bağı kurarak Batı Anadolu'daki sınırlarını kansız genişletti.",
+     "kartlar": [
+      "C1"
+     ],
+     "anlam": "neden"
+    }
+   ]
+  },
+  {
+   "tur": "zaman_katman",
+   "baslik": "BALKANLAR'DA OSMANLI HÂKİMİYETİ",
+   "bolge": [
+    20.0,
+    40.0,
+    30.0,
+    44.0
+   ],
+   "yillar": [
+    1300,
+    1400
+   ],
+   "devletler": [
+    "Bizans",
+    "Osmanlı"
+   ],
+   "odak": {
+    "ad": "Edirne",
+    "lon": 26.55,
+    "lat": 41.67,
+    "sahipler": {
+     "1300": "Bizans",
+     "1400": "Osmanlı"
+    },
+    "kaynak": "C3"
+   },
+   "anlatim": [
+    {
+     "metin": "Rumeli'de Lüleburgaz ve Çorlu'yu geri alıp 1371 Çirmen zaferiyle Sırpları ağır yenilgiye uğrattı.",
+     "kartlar": [
+      "C3",
+      "C5"
+     ],
+     "anlam": "hareket"
+    },
+    {
+     "metin": "1373 anlaşmasıyla Bizans İmparatorluğu'nu yıllık vergi ödeyen bir vasal devlet hâline getirdi.",
+     "kartlar": [
+      "C6"
+     ],
+     "anlam": "degisim"
+    }
+   ]
+  },
+  {
+   "tur": "karsilastirma",
+   "ogeler": [
+    {
+     "etiket": "Osmanlı Yeniçerisi",
+     "deger": 2000,
+     "ikon": "asker"
+    },
+    {
+     "etiket": "Hamidoğlu Satın Alma (Altın)",
+     "deger": 80000,
+     "ikon": "altin"
+    }
+   ],
+   "anlatim": [
+    {
+     "metin": "28 Haziran 1389'da Kosova Meydanı'nda Sultan Murad komutasındaki ordu ile Balkan ittifakı karşılaştı.",
+     "kartlar": [
+      "C17"
+     ],
+     "anlam": "karsilastirma"
+    },
+    {
+     "metin": "İsfendiyaroğulları dahil Anadolu beyliklerinin destek verdiği savaşta orduda en fazla 2.000 yeniçeri bulunuyordu.",
+     "kartlar": [
+      "C19"
+     ],
+     "anlam": "buyukluk"
+    }
+   ]
+  },
+  {
+   "tur": "strateji",
+   "baslik": "I. KOSOVA MEYDAN MUHAREBESİ (1389)",
+   "bolge": [
+    20.0,
+    41.5,
+    22.5,
+    43.5
+   ],
+   "taraflar": [
+    {
+     "ad": "Osmanlı",
+     "renk": "#c0392b"
+    },
+    {
+     "ad": "Balkan İttifakı",
+     "renk": "#2980b9"
+    }
+   ],
+   "ordular": [
+    {
+     "ad": "Sultan Murad",
+     "taraf": 0,
+     "lon": 21.15,
+     "lat": 42.6,
+     "hedef": [
+      21.12,
+      42.68
+     ],
+     "kanit": "belgeli",
+     "kaynak": "C17"
+    },
+    {
+     "ad": "Lazar Hrebelyanoviç",
+     "taraf": 1,
+     "lon": 21.12,
+     "lat": 42.75,
+     "hedef": [
+      21.12,
+      42.68
+     ],
+     "kanit": "belgeli",
+     "kaynak": "C17"
+    }
+   ],
+   "ikmal": [
+    {
+     "taraf": 0,
+     "yol": [
+      [
+       21.8,
+       42.2
+      ],
+      [
+       21.15,
+       42.6
+      ]
+     ],
+     "kanit": "belgeli",
+     "kaynak": "C17"
+    }
+   ],
+   "kararlar": [
+    {
+     "metin": "1388 Tırnova fethiyle Bulgar desteği kesildi",
+     "lon": 21.2,
+     "lat": 42.55,
+     "kanit": "belgeli",
+     "kaynak": "C18"
+    }
+   ],
+   "anlatim": [
+    {
+     "metin": "1388'de Ali Paşa komutasındaki Osmanlı birlikleri Bulgar başkenti Tırnova'yı alarak ittifakı önceden böldü.",
+     "kartlar": [
+      "C18"
+     ],
+     "anlam": "olay"
+    }
+   ]
+  },
+  {
+   "tur": "harita",
+   "harita_turu": "savas",
+   "yil": 1389,
+   "egim": true,
+   "kamera": {
+    "merkez": [
+     21.15,
+     42.65
+    ],
+    "genislik_km": 400
+   },
+   "kamera_son": {
+    "merkez": [
+     21.15,
+     42.65
+    ],
+    "genislik_km": 250
+   },
+   "devletler": [
+    {
+     "ad": "Osmanlı",
+     "rakip": false
+    },
+    {
+     "ad": "Sırp",
+     "rakip": true
+    }
+   ],
+   "savas": {
+    "yer": "Kosova",
+    "taraflar": [
+     "Osmanlı",
+     "Sırp"
+    ],
+    "kazanan": "Osmanlı",
+    "etiket": "Kosova Zaferi, 1389"
+   },
+   "rotalar": [
+    {
+     "yol": [
+      "Üsküp",
+      "Kosova"
+     ],
+     "ikon": "ordu",
+     "etiket": "Osmanlı Taarruzu",
+     "tur": "ok"
+    }
+   ],
+   "isaretler": [
+    {
+     "ikon": "tac",
+     "yer": "Kosova",
+     "etiket": "I. Murad Şehadeti"
+    }
+   ],
+   "anlatim": [
+    {
+     "metin": "Sizce Osmanlı'yı imparatorluğa taşıyan en büyük etken savaş meydanları mıydı, yoksa satın alma ve ittifak diplomasisi mi?",
+     "kartlar": [
+      "C1",
+      "C2",
+      "C17"
+     ],
+     "anlam": "neden"
+    }
+   ]
+  }
+ ],
+ "_dikey": true
+}
