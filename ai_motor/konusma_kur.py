@@ -3,7 +3,7 @@ baş/beden hareketli video. Altyapı: Wan2.1-I2V-14B-480P (Apache-2.0) + chinese
 lightx2v 4 adımlı damıtma LoRA'sı (Apache-2.0) + InfiniteTalk FP8 ağırlıkları.
 Ayrı sanal ortam (/content/it_env): InfiniteTalk torch 2.4.1 ister; ana ortam ve Wan 2.2 ortamı bozulmaz.
 Kullanım: python ai_motor/konusma_kur.py [/content]   → başarıda /content/it_hazir dosyası; çıktı satırı KONUSMA_KUR_TAMAM"""
-import os, subprocess, sys
+import os, shutil, subprocess, sys
 
 KOK = sys.argv[1] if len(sys.argv) > 1 else "/content"
 ENV, DEPO, AG = f"{KOK}/it_env", f"{KOK}/InfiniteTalk", f"{KOK}/it_agirlik"
@@ -19,44 +19,80 @@ def kos(k, zorunlu=True):
     return r.returncode == 0
 
 
+def yer_ac():
+    """Ön çekim bitti: yalnız orada kullanılan dev modeller (Qwen kare/kimlik, ~75 GB) silinir; yoksa disk kurgu ve müzikte dolar."""
+    if subprocess.run(["pgrep", "-f", r"on_kare\.py"], capture_output=True).returncode == 0:
+        return
+    hub = os.path.join(os.environ.get("HF_HOME", os.path.expanduser("~/.cache/huggingface")), "hub")
+    for ad in ("models--Qwen--Qwen-Image-2512", "models--ovedrive--Qwen-Image-Edit-2511-4bit", "models--ovedrive--Qwen-Image-Edit-2509-4bit"):
+        if os.path.isdir(os.path.join(hub, ad)):
+            shutil.rmtree(os.path.join(hub, ad), ignore_errors=True); print("disk açıldı:", ad, flush=True)
+
+
+yer_ac()
 if os.path.exists(HAZIR):
     print("KONUSMA_KUR_TAMAM (zaten kurulu)"); sys.exit(0)
 if not os.path.exists(DEPO):
     kos(f"git clone -q --depth 1 https://github.com/MeiGen-AI/InfiniteTalk {DEPO}")
+# torch 2.4.1 Python 3.13'te (Colab) yok → uv ile Python 3.10 ortamı. Sürümler 22 Ara'da birlikte denendi (içe aktarma sorunsuz).
+kos("pip -q install uv")
 if not os.path.exists(PY):
-    kos(f"pip -q install virtualenv && python -m virtualenv -q {ENV}")
-kos(f"{PIP} -q install torch==2.4.1 torchvision==0.19.1 torchaudio==2.4.1 --index-url https://download.pytorch.org/whl/cu121")
-kos(f"{PIP} -q install -U xformers==0.0.28 --index-url https://download.pytorch.org/whl/cu121", zorunlu=False)
-kos(f"{PIP} -q install 'misaki[en]' ninja psutil packaging wheel librosa soundfile 'huggingface_hub<1.0' optimum-quanto", zorunlu=False)
-# flash-attn hazır tekerlek yoksa derleme çok uzun sürer → atlanır (Wan kodu SDPA'ya düşer)
-kos(f"MAX_JOBS=4 timeout 900 {PIP} -q install flash_attn==2.7.4.post1 --no-build-isolation", zorunlu=False)
-kos(f"cd {DEPO} && grep -vE '^(torch|torchvision|torchaudio|xformers|flash.attn)' requirements.txt > /tmp/it_req.txt && {PIP} -q install -r /tmp/it_req.txt")
+    kos(f"uv venv -q --python 3.10 --seed {ENV}")
+open("/tmp/it_kisit.txt", "w").write("torch==2.4.1\ntorchvision==0.19.1\ntorchaudio==2.4.1\nxformers==0.0.28\ntransformers==4.49.0\n"
+                                     "diffusers==0.33.1\nxfuser==0.4.1\nhuggingface_hub<1.0\nnumpy<2\nsetuptools<81\n")
+kos(f"grep -vE '^(gradio|dashscope)' {DEPO}/requirements.txt > /tmp/it_req.txt && uv pip install -q --python {PY} -c /tmp/it_kisit.txt "
+    "torch torchvision torchaudio xformers transformers diffusers xfuser huggingface_hub numpy einops librosa soundfile pyloudnorm "
+    "'misaki[en]' ninja psutil packaging wheel setuptools -r /tmp/it_req.txt")
+# flash_attn derlemesi yerine PyTorch SDPA: depo flash_attn yoksa assert ile çöküyor (SDPA'ya kendiliğinden DÜŞMÜYOR)
+DIKKAT = f"{DEPO}/wan/modules/attention.py"
+if "SDPA_YAMASI" not in open(DIKKAT).read():
+    open(DIKKAT, "a").write("""
 
-INDIR = r'''
+# SDPA_YAMASI (Harp Sineması): flash_attn gerektirmeyen eşdeğer
+def flash_attention(q, k, v, q_lens=None, k_lens=None, dropout_p=0., softmax_scale=None, q_scale=None, causal=False,
+                    window_size=(-1, -1), deterministic=False, dtype=torch.bfloat16, version=None):
+    yarim = (torch.float16, torch.bfloat16)
+    cikis = q.dtype
+    v = v if v.dtype in yarim else v.to(dtype)
+    q, k = q.to(v.dtype), k.to(v.dtype)
+    if q_scale is not None:
+        q = q * q_scale
+    maske = None
+    if k_lens is not None and int(k_lens.min()) < k.size(1):
+        if k.size(0) == 1:
+            k, v = k[:, :int(k_lens[0])], v[:, :int(k_lens[0])]
+        else:
+            maske = (torch.arange(k.size(1), device=q.device)[None] < k_lens.to(q.device)[:, None])[:, None, None]
+    x = torch.nn.functional.scaled_dot_product_attention(q.transpose(1, 2), k.transpose(1, 2), v.transpose(1, 2),
+                                                         attn_mask=maske, is_causal=causal, scale=softmax_scale)
+    return x.transpose(1, 2).contiguous().type(cikis)
+""")
+
+INDIR = r"""
 import os, sys
 from huggingface_hub import snapshot_download, hf_hub_download, list_repo_files
 AG = sys.argv[1]
-snapshot_download("Wan-AI/Wan2.1-I2V-14B-480P", local_dir=f"{AG}/Wan2.1-I2V-14B-480P")
-snapshot_download("TencentGameMate/chinese-wav2vec2-base", local_dir=f"{AG}/chinese-wav2vec2-base")
-try:
-    hf_hub_download("TencentGameMate/chinese-wav2vec2-base", "model.safetensors", revision="refs/pr/1",
-                    local_dir=f"{AG}/chinese-wav2vec2-base")
-except Exception as e:
-    print("wav2vec safetensors atlandı:", e)
-snapshot_download("MeiGen-AI/InfiniteTalk", local_dir=f"{AG}/InfiniteTalk",
-                  allow_patterns=["single/*", "quant_models/*single*fp8*", "*.json", "*.md"])
-# 4 adımlı damıtma LoRA'sı (lightx2v, Apache-2.0): depodaki rank64 I2V LoRA dosyasını bul
-depo = "lightx2v/Wan2.1-I2V-14B-480P-StepDistill-CfgDistill-Lightx2v"
-try:
-    ad = sorted([f for f in list_repo_files(depo) if "lora" in f.lower() and f.endswith(".safetensors")],
-                key=lambda f: ("rank64" not in f, f))[0]
-    p = hf_hub_download(depo, ad, local_dir=f"{AG}/lora")
-    os.replace(p, f"{AG}/lora/lightx2v_i2v_480p.safetensors")
-except Exception as e:
-    print("LoRA indirilemedi (yavaş 40 adım kullanılacak):", e)
+# Nicemlenmiş ağırlık kullanıldığından taban DiT (~65 GB) ve T5 .pth (~11 GB) İNMEZ
+snapshot_download("Wan-AI/Wan2.1-I2V-14B-480P", local_dir=f"{AG}/Wan2.1-I2V-14B-480P",
+                  ignore_patterns=["diffusion_pytorch_model*", "models_t5*", "assets/*", "examples/*"])
+snapshot_download("TencentGameMate/chinese-wav2vec2-base", local_dir=f"{AG}/chinese-wav2vec2-base",
+                  ignore_patterns=["*fairseq*"])
+hf_hub_download("TencentGameMate/chinese-wav2vec2-base", "model.safetensors", revision="refs/pr/1", local_dir=f"{AG}/chinese-wav2vec2-base")
+D = "MeiGen-AI/InfiniteTalk"
+var = set(list_repo_files(D))
+al = lambda q, ek: [f"quant_models/infinitetalk_single_{q}{ek}.safetensors", f"quant_models/infinitetalk_single_{q}{ek}.json",
+                    f"quant_models/t5_{q}.safetensors", f"quant_models/t5_map_{q}.json"]
+for q, ek in (("int8", "_lora"), ("fp8", "_lora"), ("fp8", ""), ("int8", "")):   # LoRA gömülü = az adım; yoksa çok adımlı
+    if set(al(q, ek)) <= var:
+        for f in al(q, ek):
+            hf_hub_download(D, f, local_dir=f"{AG}/InfiniteTalk")
+        print("INDIRILEN", q + ek); break
+else:
+    sys.exit("uygun nicemlenmiş ağırlık yok: " + str(sorted(x for x in var if "quant" in x)))
 print("INDIRME_TAMAM")
-'''
+"""
 open("/tmp/it_indir.py", "w").write(INDIR)
 kos(f"{PY} /tmp/it_indir.py {AG}")
+kos(f"cd {DEPO} && {PY} generate_infinitetalk.py --help > /tmp/it_yardim.txt 2>&1 || (tail -5 /tmp/it_yardim.txt; false)")
 open(HAZIR, "w").write("ok")
 print("KONUSMA_KUR_TAMAM", flush=True)
