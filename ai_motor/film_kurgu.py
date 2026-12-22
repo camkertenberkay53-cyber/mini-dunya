@@ -276,8 +276,21 @@ def bolum_sablon(S, hedef_sn, cikti):
          "-c:v", "libx264", "-crf", "15", "-preset", "medium", "-r", str(FPS), cikti])
 
 
-def bolum_arazi(b, hedef_sn, cikti):
-    """Gerçek yükseklik verisiyle 3B arazi uçuşu (arazi_3b.py)."""
+def bolum_arazi(b, hedef_sn, cikti, klasor=None):
+    """Arazi: (1) yapay zekâ dron çekimi (gerçek coğrafyadan gerçekçileştirilmiş kare → Wan) + optik akışla izlenen etiketler;
+    (2) yoksa gerçek yükseklik verisiyle 3B arazi uçuşu (arazi_3b.py)."""
+    ham = sorted(f for f in os.listdir(klasor) if re.fullmatch(rf"\d+_{re.escape(b.get('dosya', 'arazi'))}\.mp4", f)) if klasor else []
+    if ham:
+        try:
+            et = os.path.join(klasor, ham[0].split("_")[0] + "_kare.jpg.etiket.json")
+            g_, k_ = klip_bul(klasor, b.get("dosya", "arazi")); bolum_klip(g_, k_, hedef_sn, cikti, False, False)
+            if os.path.exists(et):
+                out = kos([sys.executable, os.path.join(BURASI, "arazi_3b.py"), "--etiket", cikti, et, cikti + ".et.mp4"])
+                if "ARAZI_TAMAM" in out:
+                    os.replace(cikti + ".et.mp4", cikti)
+            return
+        except Exception as e:
+            print("arazi dron çekimi kullanılamadı → 3B uçuş:", type(e).__name__, str(e)[:160], flush=True)
     S = {"konum": b["konum"], "isaretler": b.get("isaretler", []), "baslik": b.get("baslik") or b["konum"].get("ad", "")}
     sp = cikti + ".arazi.json"; json.dump(S, open(sp, "w"), ensure_ascii=False)
     out = kos([sys.executable, os.path.join(BURASI, "arazi_3b.py"), sp, cikti + ".ham.mp4", f"{hedef_sn:.3f}"])
@@ -472,7 +485,7 @@ def main():
                     taban = float(b.get("sure", 5))
                     hedef = round(max(taban, (a_sn + PAY_BAS + PAY_SON) if a_sn else 0) * FPS) / FPS
                     if b["tip"] == "arazi":
-                        bolum_arazi(b, hedef, p)
+                        bolum_arazi(b, hedef, p, klasor)
                     else:
                         S = {k: v for k, v in b.items() if k not in ("tip", "anlatim", "sure", "alinti")}
                         S["sablon"] = b["tip"]

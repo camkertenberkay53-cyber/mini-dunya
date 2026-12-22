@@ -81,6 +81,15 @@ for i, c in enumerate(j["cekimler"]):
         rapor["cekimler"].append({"ad": c["ad"], "dosya": _hazir, "atlandi": True}); onceki = _hazir
         continue
     girdi = c.get("girdi", "")
+    if c.get("arazi"):                            # arazi dron çekimi: ön çekimin gerçekçileştirdiği kare (yoksa ham 3B iskelet)
+        girdi = os.path.join(CIKTI, f"{i:02d}_kare.jpg")
+        if not os.path.exists(girdi):
+            sp = girdi + ".spec.json"; json.dump(c["arazi"], open(sp, "w"), ensure_ascii=False)
+            subprocess.run([sys.executable, os.path.join(DEPO, "ai_motor", "arazi_3b.py"), "--kare", sp, girdi],
+                           env=dict(os.environ, ARAZI_W="1920", ARAZI_H="1056"))
+        if not os.path.exists(girdi):
+            print(f"[{i + 1}/{len(j['cekimler'])}] {c['ad']}: arazi karesi yok, atlandı", flush=True)
+            rapor["cekimler"].append({"ad": c["ad"], "hata": ["arazi karesi yok"]}); continue
     if c.get("kare_istem") and girdi != "ONCEKI_SON_KARE":   # başlangıç karesini açık görsel modelle üret (FLUX.1-schnell)
         en, boy = [int(x) for x in (os.environ.get("COZUNURLUK") or j.get("cozunurluk", "1280*704")).split("*")]
         if c.get("sadece_kare"):

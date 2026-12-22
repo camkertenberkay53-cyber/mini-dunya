@@ -249,8 +249,14 @@ def zenginlestir(is_yol, film_yol, md_yol, cikti):
     ko = P.get("konum") or {}
     if isinstance(ko.get("lat"), (int, float)) and isinstance(ko.get("lon"), (int, float)):
         yer = P.get("arazi_sonra") if dogru_yer(P.get("arazi_sonra")) else ilk
-        ekler.append((yer + 1, 0, [{"tip": "arazi", "konum": ko, "isaretler": (P.get("isaretler") or [])[:8], "sure": 9,
-                                    "anlatim": ""}]))
+        spec = {"konum": ko, "isaretler": (P.get("isaretler") or [])[:8], "baslik": ko.get("ad", "")}
+        # gerçek coğrafya → gerçekçi kare (ön çekim) → Wan dron çekimi; olmazsa kurgu 3B uçuşu çizer
+        J["cekimler"].append({"ad": "arazi", "plan": "genis", "arazi": spec,
+                              "istem": ("Slow cinematic aerial drone flight forward over the mountain valley, gentle descent, "
+                                        "steady gimbal, real landscape, drifting light haze, cloud shadows moving slowly across the "
+                                        "hills, the river glinting in the sun. Camera: slow aerial push forward. Live-action "
+                                        "documentary aerial footage, 35mm film look, natural colors.")})
+        ekler.append((yer + 1, 0, [{"tip": "arazi", "dosya": "arazi", **spec, "sure": 7, "anlatim": ""}]))
         yaz("arazi uçuşu:", ko)
 
     # 5) perde (bölüm) kartları

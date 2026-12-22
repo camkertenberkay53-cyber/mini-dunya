@@ -229,8 +229,9 @@ def isaret_isle(tex, noktalar):
     return np.clip(t, 0, 255).astype(np.uint8)
 
 
-def render(S, cikti, sure=9.0):
-    import cv2, cairo
+def render(S, cikti, sure=9.0, kare=False):
+    """kare=True: tek ham kare (ordu/etiket yok) + <cikti>.etiket.json → yapay zekâ gerçekçilik geçişi ve Wan dron çekimi için."""
+    import cv2
     sys.path.insert(0, BURASI)
     ko = S["konum"]; lat, lon = float(ko["lat"]), float(ko["lon"])
     yari = float(os.environ.get("ARAZI_YARI_KM", max(10.0, float(ko.get("yaricap_km", 10)) * 1.3)))
@@ -264,7 +265,8 @@ def render(S, cikti, sure=9.0):
     subprocess.run([exe, "golge", str(N), f"{tdir}/hm.f32", f"{tdir}/golge.u8", f"{-gx_ / nn}", f"{-gy_ / nn}", "0.53"], check=True)
     golge = cv2.GaussianBlur(np.fromfile(f"{tdir}/golge.u8", np.uint8).reshape(N, N).astype(np.float32) / 255, (0, 0), 1.5)
     tex = uydu_doku(uydu, hm, m_px, golge) if uydu is not None else doku_uret(hm, m_px)
-    tex = ordu_isle(tex, noktalar, m_px) if uydu is not None else isaret_isle(tex, [(x, y, t) for x, y, t, _ in noktalar])
+    if not kare:
+        tex = ordu_isle(tex, noktalar, m_px) if uydu is not None else isaret_isle(tex, [(x, y, t) for x, y, t, _ in noktalar])
     tex.tofile(f"{tdir}/tex.rgb")
 
     # kamera yolu: güneyden yüksek irtifadan merkeze doğru alçalarak süzülme + hafif dönüş
@@ -284,9 +286,35 @@ def render(S, cikti, sure=9.0):
         hor = H * 0.60 - (ch - zemin(*merkez)) / zt * F       # merkez noktası ekranın biraz altında kalsın
         kameralar.append((cx, cy, ch, yaw, hor))
 
+    def izdusum(x, y, kam):
+        cx, cy, ch, yaw, hor = kam
+        dx, dy = x - cx, y - cy
+        ileri = dx * math.cos(yaw) + dy * math.sin(yaw); yan = -dx * math.sin(yaw) + dy * math.cos(yaw)
+        if ileri < 20:
+            return None
+        return W / 2 + yan / ileri * F, hor + (ch - zemin(x, y)) / ileri * F
+
+    SS = int(os.environ.get("ARAZI_SS", "2"))
+    if kare:
+        kam = kameralar[int(0.3 * (len(kameralar) - 1))]
+        cx, cy, ch, yaw, hor = kam
+        r = subprocess.run([exe, str(N), f"{tdir}/tex.rgb", f"{tdir}/hm.f32", str(W * SS), str(H * SS)],
+                           input=f"{cx:.3f} {cy:.3f} {ch:.3f} {yaw:.5f} {hor * SS:.3f} {F * SS:.3f} {yk * 2.6:.2f}\n".encode(),
+                           capture_output=True)
+        rgb = np.frombuffer(r.stdout[:W * H * 3 * SS * SS], np.uint8).reshape(H * SS, W * SS, 3)
+        rgb = cv2.resize(rgb, (W, H), interpolation=cv2.INTER_AREA)
+        cv2.imwrite(cikti, rgb[..., ::-1], [cv2.IMWRITE_JPEG_QUALITY, 95])
+        et = []
+        for (x, y, taraf, ad) in noktalar:
+            q = izdusum(x, y, kam)
+            if q and 0 < q[0] < W and 0 < q[1] < H:
+                et.append({"ad": ad, "taraf": taraf, "x": q[0] / W, "y": q[1] / H})
+        json.dump({"etiketler": et, "baslik": S.get("baslik") or ko.get("ad", ""), "lat": lat, "lon": lon, "kaynak": kaynak,
+                   "en_boy": W / H}, open(cikti + ".etiket.json", "w"), ensure_ascii=False)
+        return True
     from bilgi_ekrani import yazitiplerini_kur, metin, buyuk, BASLIK_FONT, METIN_FONT, KREM, ALTIN
-    yazitiplerini_kur()
-    SS = int(os.environ.get("ARAZI_SS", "2"))                 # süper örnekleme (kenar yumuşatma, ince detay)
+    import cairo
+    yazitiplerini_kur()                 # süper örnekleme (kenar yumuşatma, ince detay)
     girdi = "".join(f"{cx:.3f} {cy:.3f} {ch:.3f} {yaw:.5f} {hor * SS:.3f} {F * SS:.3f} {yk * 2.6:.2f}\n" for cx, cy, ch, yaw, hor in kameralar)
     cizici = subprocess.Popen([exe, str(N), f"{tdir}/tex.rgb", f"{tdir}/hm.f32", str(W * SS), str(H * SS)],
                               stdin=subprocess.PIPE, stdout=subprocess.PIPE)
@@ -345,7 +373,81 @@ def render(S, cikti, sure=9.0):
     return False
 
 
+def etiket_bindir(video, etiket_json, cikti):
+    """Yapay zekâ dron çekiminin üstüne etiketler: ilk karedeki konumlar optik akışla (Lucas-Kanade) kare kare izlenir,
+    böylece etiket kamera hareketinde arazinin aynı noktasında kalır. Başlık, koordinat, künye."""
+    import cv2, cairo
+    sys.path.insert(0, BURASI)
+    from bilgi_ekrani import yazitiplerini_kur, metin, buyuk, BASLIK_FONT, METIN_FONT, KREM, ALTIN
+    yazitiplerini_kur()
+    E = json.load(open(etiket_json))
+    o = subprocess.run(["ffprobe", "-v", "error", "-select_streams", "v:0", "-show_entries", "stream=width,height,r_frame_rate",
+                        "-of", "csv=p=0", video], capture_output=True, text=True).stdout.strip().split(",")
+    w, h = int(o[0]), int(o[1]); fps = eval(o[2])
+    # kaynak kare (en_boy) → bu videoya 'kapla + kırp' ile ölçeklenmişti: koordinatları dönüştür
+    eb = float(E.get("en_boy", w / h)); s_ = max(w / eb, h)            # kaynak yükseklik ölçeği
+    sw, sh = s_ * eb, s_
+    noktalar = np.array([[(e["x"] * sw - (sw - w) / 2), (e["y"] * sh - (sh - h) / 2)] for e in E["etiketler"]], np.float32)
+    oku = subprocess.Popen(["ffmpeg", "-v", "error", "-i", video, "-f", "rawvideo", "-pix_fmt", "bgr24", "-"], stdout=subprocess.PIPE)
+    tmp = cikti + ".tmp.mp4"
+    yaz_ = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "bgra", "-s", f"{w}x{h}", "-r", f"{fps}",
+                             "-i", "-", "-vf", "format=yuv420p", "-c:v", "libx264", "-crf", "15", "-preset", "medium", tmp],
+                            stdin=subprocess.PIPE)
+    onceki, k = None, 0
+    gorunur = np.ones(len(noktalar), bool)
+    while True:
+        ham = oku.stdout.read(w * h * 3)
+        if len(ham) < w * h * 3:
+            break
+        bgr = np.frombuffer(ham, np.uint8).reshape(h, w, 3)
+        gri = cv2.cvtColor(bgr, cv2.COLOR_BGR2GRAY)
+        if onceki is not None and len(noktalar):     # tüm görüntünün hareketi (yüzlerce köşe noktası, RANSAC benzerlik dönüşümü)
+            oz = cv2.goodFeaturesToTrack(onceki, 600, 0.005, 12)
+            if oz is not None and len(oz) >= 12:
+                yeni, st, _ = cv2.calcOpticalFlowPyrLK(onceki, gri, oz, None, winSize=(31, 31), maxLevel=4)
+                ok = st.reshape(-1).astype(bool)
+                if ok.sum() >= 10:
+                    M, _ = cv2.estimateAffinePartial2D(oz[ok], yeni[ok], method=cv2.RANSAC, ransacReprojThreshold=2.0)
+                    if M is not None:
+                        noktalar = cv2.transform(noktalar.reshape(-1, 1, 2), M).reshape(-1, 2).astype(np.float32)
+        onceki = gri
+        bgra = np.dstack([bgr, np.full((h, w), 255, np.uint8)]).copy()
+        yuz = cairo.ImageSurface.create_for_data(memoryview(bgra), cairo.FORMAT_ARGB32, w, h); cr = cairo.Context(yuz)
+        t = k / fps; a = min(1, max(0, (t - 0.6) / 0.8)); g = min(1, t / 0.6)
+        kutular = []
+        for (sx, sy), e, v in zip(noktalar, E["etiketler"], gorunur):
+            if not v or not (0 < sx < w and 0 < sy < h):
+                continue
+            renk = TARAF_RENK.get(e["taraf"], KREM)
+            uy = sy - 82
+            while any(abs(uy - ky) < 44 and abs(sx - kx) < 260 for kx, ky in kutular):
+                uy -= 46
+            kutular.append((sx, uy))
+            cr.set_source_rgba(*renk, 0.95 * a); cr.set_line_width(2.5); cr.move_to(sx, sy); cr.line_to(sx, uy + 12); cr.stroke()
+            cr.arc(sx, sy, 6, 0, 2 * math.pi); cr.fill()
+            cr.select_font_face(METIN_FONT, cairo.FONT_SLANT_NORMAL, cairo.FONT_WEIGHT_BOLD); cr.set_font_size(30)
+            gw = cr.text_extents(e["ad"]).x_advance
+            cr.set_source_rgba(0.05, 0.04, 0.03, 0.55 * a); cr.rectangle(sx - gw / 2 - 14, uy - 32, gw + 28, 44); cr.fill()
+            cr.set_source_rgba(*renk, 0.9 * a); cr.rectangle(sx - gw / 2 - 14, uy + 10, gw + 28, 3); cr.fill()
+            metin(cr, e["ad"], sx, uy, 30, METIN_FONT, KREM, a, "orta", True)
+        metin(cr, buyuk(E.get("baslik", "")), 90, h - 95, 46, BASLIK_FONT, KREM, g, kalin=True, aralik=3)
+        metin(cr, f"{E['lat']:.3f}° K · {E['lon']:.3f}° D", 92, h - 55, 24, METIN_FONT, ALTIN, g * 0.9)
+        satirlar = ["Temsilî konumlar · gerçek arazi üzerine canlandırma"] + E.get("kaynak", "").split(" · ")
+        for k_, sat_ in enumerate(reversed(satirlar)):
+            metin(cr, sat_, w - 40, h - 22 - 20 * k_, 15, METIN_FONT, KREM, g * 0.6, "sag")
+        yuz.flush(); yaz_.stdin.write(bytes(bgra.data)); k += 1
+    yaz_.stdin.close(); yaz_.wait(); oku.wait()
+    if yaz_.returncode == 0 and k:
+        os.replace(tmp, cikti); return True
+    return False
+
+
 if __name__ == "__main__":
+    if sys.argv[1] == "--etiket":                     # arazi_3b.py --etiket VIDEO ETIKET.json CIKTI
+        ok = etiket_bindir(*sys.argv[2:5]); print("ARAZI_TAMAM" if ok else "ARAZI_HATA", flush=True); sys.exit(0 if ok else 1)
+    if sys.argv[1] == "--kare":                       # arazi_3b.py --kare SPEC.json CIKTI.jpg
+        S = json.load(open(sys.argv[2]))
+        ok = render(S, sys.argv[3], kare=True); print("ARAZI_TAMAM" if ok else "ARAZI_HATA", flush=True); sys.exit(0 if ok else 1)
     S = json.load(open(sys.argv[1]))
     ok = render(S, sys.argv[2], float(sys.argv[3]) if len(sys.argv) > 3 else 9.0)
     print("ARAZI_TAMAM" if ok else "ARAZI_HATA", flush=True)

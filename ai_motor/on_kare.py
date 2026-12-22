@@ -198,4 +198,58 @@ if hedefler:
         bosalt(pipe)
     except Exception as e:
         yaz("KIMLIK aşaması çalışmadı (kareler orijinal kalır):", type(e).__name__, str(e)[:300])
+# ---------- 4) Arazi: gerçek coğrafya iskeleti → fotoğraf gerçekliğinde havadan çekim karesi ----------
+# 3B çizim (gerçek uydu + yükseklik) yalnız kompozisyonu verir; Qwen-Image-Edit aynı dağ/vadi/nehir düzenini koruyarak
+# sinematik bir helikopter fotoğrafına çevirir; motor bu kareden Wan ile dron çekimi üretir (oyun görüntüsü değil).
+arazi_isler = [(i, c) for i, c in enumerate(j["cekimler"]) if c.get("arazi")]
+for i, c in arazi_isler:
+    yol = os.path.join(CIKTI, f"{i:02d}_kare.jpg"); ham = yol.replace("_kare.jpg", "_kare.ham.jpg")
+    if os.path.exists(yol):
+        continue
+    try:
+        import subprocess
+        sp = yol + ".spec.json"; json.dump(c["arazi"], open(sp, "w"), ensure_ascii=False)
+        r = subprocess.run([sys.executable, os.path.join(BURASI, "arazi_3b.py"), "--kare", sp, ham],
+                           env=dict(os.environ, ARAZI_W="1920", ARAZI_H="1056"), capture_output=True, text=True)
+        if not os.path.exists(ham):
+            yaz("  arazi iskeleti çizilemedi:", (r.stdout + r.stderr)[-300:]); continue
+        import shutil
+        shutil.copy(ham + ".etiket.json", yol + ".etiket.json")
+        from PIL import Image
+        from diffusers import QwenImageEditPlusPipeline
+        pipe = None
+        for m in [x for x in os.environ.get("KIMLIK_MODEL", "ovedrive/Qwen-Image-Edit-2511-4bit,ovedrive/Qwen-Image-Edit-2509-4bit").split(",") if x]:
+            try:
+                pipe = QwenImageEditPlusPipeline.from_pretrained(m, torch_dtype=torch.bfloat16); break
+            except Exception as e:
+                yaz("  model yüklenemedi:", m, type(e).__name__)
+        if pipe is None:
+            raise RuntimeError("düzenleme modeli yok")
+        pipe.enable_model_cpu_offload()
+        orijinal = Image.open(ham).convert("RGB")
+        istem = ("Turn this terrain render into a real photograph taken from a helicopter for a high-end historical documentary film. "
+                 "Keep EXACTLY the same mountains, ridges, valley, river course, camera angle, horizon and composition. "
+                 "Photorealistic natural detail: real grass and dry summer meadows, rocks and scree, scattered oak trees and bushes, "
+                 "a winding river with reflections, soft late-afternoon golden sunlight with long shadows, atmospheric depth haze, "
+                 "clear blue sky. Shot on 35mm motion-picture film, cinematic color grading. No modern roads, no buildings, "
+                 "no text, no labels, no video-game or CGI look.")
+        en_iyi, en_puan = None, -1.0
+        for a in range(2):
+            cik = pipe(image=[orijinal], prompt=istem, negative_prompt="CGI, 3d render, video game, low poly, text, labels, modern buildings",
+                       true_cfg_scale=4.0, guidance_scale=1.0, num_inference_steps=int(os.environ.get("KIMLIK_ADIM", "30")),
+                       height=orijinal.height // 16 * 16, width=orijinal.width // 16 * 16,
+                       generator=torch.Generator("cpu").manual_seed(31 + a)).images[0].convert("RGB").resize(orijinal.size, Image.LANCZOS)
+            aday = yol + f".aday{a}.jpg"; cik.save(aday, quality=95)
+            p_ = kare_hakem.puanla(aday, "photorealistic cinematic aerial helicopter photograph of a real mountain valley, no CGI look")
+            puan = p_["puan"] if p_ else 5.0
+            if puan > en_puan:
+                en_iyi, en_puan = aday, puan
+        os.replace(en_iyi, yol)
+        for a in range(2):
+            if os.path.exists(yol + f".aday{a}.jpg"):
+                os.remove(yol + f".aday{a}.jpg")
+        yaz(f"  arazi karesi gerçekçileştirildi: {os.path.basename(yol)} (hakem {en_puan})")
+        bosalt(pipe)
+    except Exception as e:
+        yaz("ARAZI aşaması çalışmadı (kurgu 3B çizimi kullanır):", type(e).__name__, str(e)[:300])
 yaz(f"ON_KARE_TAMAM {round((time.time() - t0) / 60, 1)} dk")
