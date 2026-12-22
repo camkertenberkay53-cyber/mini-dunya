@@ -66,13 +66,16 @@ def zemin_yukle(yol, bulanik=6, karart=0.55):
     return cairo.ImageSurface.create_for_data(memoryview(bgra), cairo.FORMAT_ARGB32, ww, hh), bgra
 
 
-def metin(cr, s, x, y, boyut, font=METIN_FONT, renk=KREM, alfa=1.0, hiza="sol", kalin=False, aralik=0.0):
+def metin(cr, s, x, y, boyut, font=METIN_FONT, renk=KREM, alfa=1.0, hiza="sol", kalin=False, aralik=0.0, en_cok=None):
+    """en_cok: metin bu genişliği aşarsa punto sığacak kadar küçülür (uzun başlık ekran dışına taşmasın)."""
     cr.select_font_face(font, cairo.FONT_SLANT_NORMAL, cairo.FONT_WEIGHT_BOLD if kalin else cairo.FONT_WEIGHT_NORMAL)
     cr.set_font_size(boyut)
     if aralik:                                    # harf aralığı (başlıklarda asil görünüm)
         genis = sum(cr.text_extents(c).x_advance for c in s) + aralik * (len(s) - 1)
     else:
         genis = cr.text_extents(s).x_advance
+    if en_cok and genis > en_cok:
+        return metin(cr, s, x, y, boyut * en_cok / genis * 0.985, font, renk, alfa, hiza, kalin, aralik * en_cok / genis)
     x0 = x - genis / 2 if hiza == "orta" else (x - genis if hiza == "sag" else x)
     # hafif gölge
     for dx, dy, a in ((2, 3, 0.55 * alfa),):
@@ -119,9 +122,14 @@ def kare_baslik(cr, t, S, sure):
     a1, a2, a3 = ara(t, 0.3, 1.2), ara(t, 0.9, 1.0), ara(t, 1.4, 1.0)
     cizgi(cr, W / 2 - 360, H / 2 - 95, W / 2 + 360, alfa=cikis, ilerleme=ara(t, 0.1, 1.2))
     metin(cr, buyuk(S.get("ust", "")), W / 2, H / 2 - 120, 30, METIN_FONT, ALTIN, a2 * cikis, "orta", aralik=6)
-    metin(cr, buyuk(S["baslik"]), W / 2, H / 2 + 10 + 20 * (1 - a1), 104, BASLIK_FONT, KREM, a1 * cikis, "orta", True, aralik=4)
-    cizgi(cr, W / 2 - 360, H / 2 + 55, W / 2 + 360, alfa=cikis, ilerleme=ara(t, 0.6, 1.2))
-    metin(cr, S.get("alt", ""), W / 2, H / 2 + 115, 40, METIN_FONT, KREM, a3 * cikis * 0.92, "orta")
+    ana, _, alt2 = S["baslik"].partition(":")          # "Otlukbeli 1473: Bozkırda Ateş ve Çelik" → büyük ad + altında ikinci satır
+    metin(cr, buyuk(ana.strip()), W / 2, H / 2 + 10 + 20 * (1 - a1), 104, BASLIK_FONT, KREM, a1 * cikis, "orta", True, aralik=4, en_cok=W * 0.86)
+    kay = 0
+    if alt2.strip():
+        kay = 72
+        metin(cr, buyuk(alt2.strip()), W / 2, H / 2 + 78, 50, BASLIK_FONT, ALTIN, ara(t, 0.8, 1.0) * cikis, "orta", True, aralik=6, en_cok=W * 0.8)
+    cizgi(cr, W / 2 - 360, H / 2 + 55 + kay, W / 2 + 360, alfa=cikis, ilerleme=ara(t, 0.6, 1.2))
+    metin(cr, S.get("alt", ""), W / 2, H / 2 + 115 + kay, 40, METIN_FONT, KREM, a3 * cikis * 0.92, "orta")
 
 
 def kare_alt_yazi(cr, t, S, sure):
@@ -194,7 +202,7 @@ def kare_bolum(cr, t, S, sure):
     metin(cr, "BÖLÜM " + S.get("no", ""), W / 2, H / 2 - 70, 30, METIN_FONT, ALTIN, ara(t, 0.2, 0.8) * cikis, "orta", aralik=10)
     cizgi(cr, W / 2 - 300, H / 2 - 40, W / 2 + 300, alfa=cikis, ilerleme=ara(t, 0.1, 1.0))
     metin(cr, buyuk(S["baslik"]), W / 2, H / 2 + 45 + 14 * (1 - ara(t, 0.4, 1.0)), 82, BASLIK_FONT, KREM,
-          ara(t, 0.4, 1.0) * cikis, "orta", True, aralik=3)
+          ara(t, 0.4, 1.0) * cikis, "orta", True, aralik=3, en_cok=W * 0.82)
     cizgi(cr, W / 2 - 300, H / 2 + 90, W / 2 + 300, alfa=cikis, ilerleme=ara(t, 0.6, 1.0))
 
 

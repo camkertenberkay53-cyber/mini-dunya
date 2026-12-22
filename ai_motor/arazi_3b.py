@@ -8,7 +8,7 @@ açık veri) üzerinde sinematik kamera uçuşu + ordu/arazi işaretleri.
   - Üst katman (cairo): sancaklı etiketler (perspektifle izdüşümü), başlık, 'temsilî konumlar · yükseklik abartılı' notu.
 Kullanım: python ai_motor/arazi_3b.py SPEC.json CIKTI.mp4 [sure_sn]
 SPEC: {"konum":{"lat","lon","ad","yaricap_km"}, "isaretler":[{"ad","lat","lon","taraf":0|1|-1}], "baslik": "..."}"""
-import io, json, math, os, subprocess, sys, urllib.request
+import re, io, json, math, os, subprocess, sys, urllib.request
 
 import numpy as np
 
@@ -229,6 +229,36 @@ def isaret_isle(tex, noktalar):
     return np.clip(t, 0, 255).astype(np.uint8)
 
 
+def sade_isaretler(isaretler, en_cok_yer=1):
+    """Ekranda okunabilirlik: her ordu için TEK işaret ('Osmanlı ordusu'), en çok birkaç yer adı; parantez içi açıklama atılır.
+    (Provada 8 uzun etiket üst üste binmişti.)"""
+    out, yer = [], []
+    for taraf in (0, 1):
+        ad = [s for s in isaretler if int(s.get("taraf", -1)) == taraf]
+        if ad:
+            ana = next((s for s in ad if re.search("kararg|merkez|ordu", s.get("ad", ""), re.I)), ad[0])
+            a_ = ana.get("ad", "").split("(")[0].strip()
+            out.append({**ana, "ad": a_ if len(ad) == 1 and len(a_) <= 32 else (a_.split() or [""])[0] + " ordusu"})
+    for s in isaretler:
+        if int(s.get("taraf", -1)) not in (0, 1) and len(yer) < en_cok_yer:
+            yer.append({**s, "ad": s.get("ad", "").split("(")[0].strip()})
+    return out + yer
+
+
+def etiket_yeri(kutular, sx, sy, gw, w):
+    """Etiket kutusu: noktanın üstünde, ekran içinde ve öncekilerle çakışmayan ilk yer. Dönüş: (kutu merkezi x, taban y)."""
+    x = min(max(sx, gw / 2 + 50), w - gw / 2 - 50); y = max(sy - 82, 90)
+    for _ in range(12):
+        cak = [k for k in kutular if abs(y - k[1]) < 50 and abs(x - k[0]) < (gw + k[2]) / 2 + 34]
+        if not cak:
+            break
+        y = min(k[1] for k in cak) - 52
+        if y < 60:                                      # yukarıda yer kalmadı → noktanın altına
+            y = max(k[1] for k in kutular) + 52
+    kutular.append((x, y, gw))
+    return x, y
+
+
 def render(S, cikti, sure=9.0, kare=False):
     """kare=True: tek ham kare (ordu/etiket yok) + <cikti>.etiket.json → yapay zekâ gerçekçilik geçişi ve Wan dron çekimi için."""
     import cv2
@@ -248,7 +278,7 @@ def render(S, cikti, sure=9.0, kare=False):
     hm = cv2.GaussianBlur(hm, (0, 0), 1.0)
     merkez = np.array([N / 2, N / 2])
     noktalar = []
-    for s in S.get("isaretler", []):
+    for s in sade_isaretler(S.get("isaretler", [])):
         try:
             x, y = piksel(float(s["lat"]), float(s["lon"])) if piksel else (N / 2 + (hash(s["ad"]) % 400 - 200), N / 2 + (hash(s["ad"][::-1]) % 400 - 200))
             if piksel and uydu is None:
@@ -351,17 +381,14 @@ def render(S, cikti, sure=9.0, kare=False):
             a = gir * min(1, max(0, (t - 1.0) / 1.0))
             renk = TARAF_RENK.get(taraf, KREM)
             cr.set_source_rgba(*renk, 0.95 * a); cr.set_line_width(2.5)
-            uy = sy - 82                                      # etiketler üst üste binmesin: yukarı kaydır
-            while any(abs(uy - ky) < 44 and abs(sx - kx) < 260 for kx, ky in kutular):
-                uy -= 46
-            kutular.append((sx, uy))
-            cr.move_to(sx, sy); cr.line_to(sx, uy + 12); cr.stroke()
-            cr.arc(sx, sy, 5, 0, 2 * math.pi); cr.fill()
-            cr.select_font_face(METIN_FONT, cairo.FONT_SLANT_NORMAL, cairo.FONT_WEIGHT_BOLD); cr.set_font_size(30)
+            cr.select_font_face(METIN_FONT, cairo.FONT_SLANT_NORMAL, cairo.FONT_WEIGHT_BOLD); cr.set_font_size(34)
             gw = cr.text_extents(ad).x_advance
-            cr.set_source_rgba(0.05, 0.04, 0.03, 0.55 * a); cr.rectangle(sx - gw / 2 - 14, uy - 32, gw + 28, 44); cr.fill()
-            cr.set_source_rgba(*renk, 0.9 * a); cr.rectangle(sx - gw / 2 - 14, uy + 10, gw + 28, 3); cr.fill()
-            metin(cr, ad, sx, uy, 30, METIN_FONT, KREM, a, "orta", True)
+            ux, uy = etiket_yeri(kutular, sx, sy, gw, W)
+            cr.set_source_rgba(*renk, 0.95 * a); cr.move_to(sx, sy); cr.line_to(ux, uy + 12); cr.stroke()
+            cr.arc(sx, sy, 5, 0, 2 * math.pi); cr.fill()
+            cr.set_source_rgba(0.05, 0.04, 0.03, 0.62 * a); cr.rectangle(ux - gw / 2 - 16, uy - 35, gw + 32, 48); cr.fill()
+            cr.set_source_rgba(*renk, 0.9 * a); cr.rectangle(ux - gw / 2 - 16, uy + 11, gw + 32, 3); cr.fill()
+            metin(cr, ad, ux, uy, 34, METIN_FONT, KREM, a, "orta", True)
         metin(cr, buyuk(S.get("baslik") or ko.get("ad", "")), 90, H - 95, 46, BASLIK_FONT, KREM, gir, kalin=True, aralik=3)
         metin(cr, f"{lat:.3f}° K · {lon:.3f}° D", 92, H - 55, 24, METIN_FONT, ALTIN, gir * 0.9)
         for k_, sat_ in enumerate(reversed([f"Temsilî konumlar · yükseklik {ABARTI:.1f}× abartılı"] + kaynak.split(" · "))):
@@ -439,17 +466,14 @@ def etiket_bindir(video, etiket_json, cikti):
             if not v or not (0 < sx < w and 0 < sy < h):
                 continue
             renk = TARAF_RENK.get(e["taraf"], KREM)
-            uy = sy - 82
-            while any(abs(uy - ky) < 44 and abs(sx - kx) < 260 for kx, ky in kutular):
-                uy -= 46
-            kutular.append((sx, uy))
-            cr.set_source_rgba(*renk, 0.95 * a); cr.set_line_width(2.5); cr.move_to(sx, sy); cr.line_to(sx, uy + 12); cr.stroke()
-            cr.arc(sx, sy, 6, 0, 2 * math.pi); cr.fill()
-            cr.select_font_face(METIN_FONT, cairo.FONT_SLANT_NORMAL, cairo.FONT_WEIGHT_BOLD); cr.set_font_size(30)
+            cr.select_font_face(METIN_FONT, cairo.FONT_SLANT_NORMAL, cairo.FONT_WEIGHT_BOLD); cr.set_font_size(34)
             gw = cr.text_extents(e["ad"]).x_advance
-            cr.set_source_rgba(0.05, 0.04, 0.03, 0.55 * a); cr.rectangle(sx - gw / 2 - 14, uy - 32, gw + 28, 44); cr.fill()
-            cr.set_source_rgba(*renk, 0.9 * a); cr.rectangle(sx - gw / 2 - 14, uy + 10, gw + 28, 3); cr.fill()
-            metin(cr, e["ad"], sx, uy, 30, METIN_FONT, KREM, a, "orta", True)
+            ux, uy = etiket_yeri(kutular, float(sx), float(sy), gw, w)
+            cr.set_source_rgba(*renk, 0.95 * a); cr.set_line_width(2.5); cr.move_to(sx, sy); cr.line_to(ux, uy + 12); cr.stroke()
+            cr.arc(sx, sy, 6, 0, 2 * math.pi); cr.fill()
+            cr.set_source_rgba(0.05, 0.04, 0.03, 0.62 * a); cr.rectangle(ux - gw / 2 - 16, uy - 35, gw + 32, 48); cr.fill()
+            cr.set_source_rgba(*renk, 0.9 * a); cr.rectangle(ux - gw / 2 - 16, uy + 11, gw + 32, 3); cr.fill()
+            metin(cr, e["ad"], ux, uy, 34, METIN_FONT, KREM, a, "orta", True)
         metin(cr, buyuk(E.get("baslik", "")), 90, h - 95, 46, BASLIK_FONT, KREM, g, kalin=True, aralik=3)
         metin(cr, f"{E['lat']:.3f}° K · {E['lon']:.3f}° D", 92, h - 55, 24, METIN_FONT, ALTIN, g * 0.9)
         satirlar = (["Temsilî canlandırma · konumlar yaklaşık"] if E.get("temsili") else
@@ -468,6 +492,9 @@ if __name__ == "__main__":
         ok = etiket_bindir(*sys.argv[2:5]); print("ARAZI_TAMAM" if ok else "ARAZI_HATA", flush=True); sys.exit(0 if ok else 1)
     if sys.argv[1] == "--kare":                       # arazi_3b.py --kare SPEC.json CIKTI.jpg
         S = json.load(open(sys.argv[2]))
+        oz = os.path.join(os.path.dirname(os.path.abspath(sys.argv[2])), "arazi_ozel.json")
+        if os.path.exists(oz):                        # filme özel düzeltilmiş konum/işaretler (Drive film klasöründe) önceliklidir
+            S = json.load(open(oz)); print("arazi_ozel.json kullanıldı", flush=True)
         ok = render(S, sys.argv[3], kare=True); print("ARAZI_TAMAM" if ok else "ARAZI_HATA", flush=True); sys.exit(0 if ok else 1)
     S = json.load(open(sys.argv[1]))
     ok = render(S, sys.argv[2], float(sys.argv[3]) if len(sys.argv) > 3 else 9.0)

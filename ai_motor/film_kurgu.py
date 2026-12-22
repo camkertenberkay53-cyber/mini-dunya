@@ -304,6 +304,9 @@ def bolum_arazi(b, hedef_sn, cikti, klasor=None):
             return
         except Exception as e:
             print("arazi dron çekimi kullanılamadı → 3B uçuş:", type(e).__name__, str(e)[:160], flush=True)
+    oz = os.path.join(klasor or "", "arazi_ozel.json")
+    if os.path.exists(oz):
+        b = {**b, **json.load(open(oz))}
     S = {"konum": b["konum"], "isaretler": b.get("isaretler", []), "baslik": b.get("baslik") or b["konum"].get("ad", "")}
     sp = cikti + ".arazi.json"; json.dump(S, open(sp, "w"), ensure_ascii=False)
     out = kos([sys.executable, os.path.join(BURASI, "arazi_3b.py"), sp, cikti + ".ham.mp4", f"{hedef_sn:.3f}"])
