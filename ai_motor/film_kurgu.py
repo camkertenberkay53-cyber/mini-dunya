@@ -57,7 +57,20 @@ def anlatim_uret(metinler, dizin, tonlar=None, alintilar=()):
     if not os.environ.get("MOTOR_TTS"):
         os.environ["MOTOR_TTS"] = "gemini" if os.environ.get("GEMINI_API_KEY") else "edge"
     from motor.uretim import seslendirme
-    r = seslendirme.olc(cs, "anlatici")
+    # Sesler filmin Drive klasöründe saklanır: provada/akşamdan üretilen anlatım kurguda aynen kullanılır
+    from pathlib import Path
+    ob = os.environ.get("SES_ONBELLEK") or os.path.join(os.path.dirname(dizin), "_ses")
+    seslendirme.ONBELLEK = Path(ob)
+    r = None
+    if os.environ["MOTOR_TTS"] == "gemini":            # yoğunlukta (503) hemen başka sese DÜŞME: bekle, yeniden dene
+        import time
+        for n in range(int(os.environ.get("SES_DENEME", "8"))):
+            try:
+                r = seslendirme.olc(cs, "anlatici", yedek=False); break
+            except Exception as e:
+                print(f"anlatım denemesi {n + 1}: {type(e).__name__} {str(e)[:160]}", flush=True); time.sleep(min(60 * (n + 1), 300))
+    if r is None:
+        r = seslendirme.olc(cs, "anlatici")
     motorlar = {v["motor"] for v in r.values()}
     print("anlatım motoru:", motorlar, flush=True)
     return {i: v["wav"] for i, v in r.items()}
@@ -435,6 +448,18 @@ def main():
     P = json.load(open(plan_yol))
     dizin = os.path.join(os.path.dirname(os.path.abspath(cikti)), "_kurgu_" + P["ad"]); os.makedirs(dizin, exist_ok=True)
     B = diyalog_ac(P["bolumler"])
+    # Klibi üretilemeyen çekim: anlatımıyla birlikte atılmaz, aynı çekimin sinematik başlangıç karesine düşer (hareketli kare)
+    try:
+        sira_ = {c["ad"]: n for n, c in enumerate(json.load(open(os.path.join(BURASI, "isler", P["ad"] + ".json")))["cekimler"])}
+        dosyalar_ = set(os.listdir(klasor))
+        for b in B:
+            if b.get("tip") == "klip" and b.get("dosya") in sira_:
+                n_ = f"{sira_[b['dosya']]:02d}"
+                if f"{n_}_{b['dosya']}.mp4" not in dosyalar_ and f"{n_}_kare.jpg" in dosyalar_:
+                    print(f"klip yok → kare: {b['dosya']}", flush=True)
+                    b.update(tip="kare", kare=f"{n_}_kare.jpg", sure=b.get("sure", 5))
+    except Exception as e:
+        print("klip→kare eşlemesi atlandı:", type(e).__name__, str(e)[:120], flush=True)
     wavlar = anlatim_uret({f"b{i:02d}": b.get("anlatim", "") for i, b in enumerate(B)}, dizin,
                           {f"b{i:02d}": b.get("ton", "") for i, b in enumerate(B)},
                           {f"b{i:02d}" for i, b in enumerate(B) if b.get("alinti")})
@@ -516,18 +541,31 @@ def main():
         hedef = round(hedef * FPS) / FPS
         p = os.path.join(dizin, f"bol_{i:02d}.mp4")
         print(f"[{i + 1}/{len(B)}] {b['tip']} {b.get('dosya') or b.get('spec')}: {hedef:.2f} sn (anlatım {a_sn:.2f})", flush=True)
-        if b["tip"] == "klip":
-            bolum_klip(girdi, kip, hedef, p, i == 0, i == len(B) - 1)
-        elif b["tip"] == "kare":
-            bolum_kare(kp_, hedef, p, b.get("hareket", "ic"))
-        elif b["tip"] == "harita":
-            zh = os.path.join(klasor, b["zemin"]) if b.get("zemin") else None
-            bolum_harita(b["konu"], b["evreler"], hedef, p, b.get("baslik"), zh if zh and os.path.exists(zh) else None)
-        else:
-            z = b.get("zemin"); z = os.path.join(klasor, z) if z and not os.path.isabs(z) else z
-            bolum_bilgi(b["spec"], z if z and os.path.exists(z) else None, hedef, p)
+        try:
+            if b["tip"] == "klip":
+                bolum_klip(girdi, kip, hedef, p, i == 0, i == len(B) - 1)
+            elif b["tip"] == "kare":
+                bolum_kare(kp_, hedef, p, b.get("hareket", "ic"))
+            elif b["tip"] == "harita":
+                zh = os.path.join(klasor, b["zemin"]) if b.get("zemin") else None
+                bolum_harita(b["konu"], b["evreler"], hedef, p, b.get("baslik"), zh if zh and os.path.exists(zh) else None)
+            else:
+                z = b.get("zemin"); z = os.path.join(klasor, z) if z and not os.path.isabs(z) else z
+                bolum_bilgi(b["spec"], z if z and os.path.exists(z) else None, hedef, p)
+        except Exception as e:                         # tek bölüm filmi düşürmesin: son sinematik kare + anlatım sürer
+            print(f"[{i + 1}/{len(B)}] {b['tip']} çizilemedi → yedek kare: {type(e).__name__} {str(e)[:220]}", flush=True)
+            yed = kp_ if b["tip"] == "kare" else son_kare
+            try:
+                if yed and yed.endswith(".mp4"):
+                    y_ = p + ".yedek.jpg"; kos(["ffmpeg", "-v", "error", "-y", "-ss", "1", "-i", yed, "-frames:v", "1", y_]); yed = y_
+                bolum_kare(yed, hedef, p, "ic")
+            except Exception as e2:
+                print(f"    yedek de olmadı, bölüm atlandı: {type(e2).__name__}", flush=True); sesler.pop(bid, None); continue
         if b.get("etiket") and not DIKEY:
-            ust_katman(p, hedef, {"sablon": "etiket", "etiket": b["etiket"]})
+            try:
+                ust_katman(p, hedef, {"sablon": "etiket", "etiket": b["etiket"]})
+            except Exception as e:
+                print("etiket atlandı:", str(e)[:160], flush=True)
         if b.get("vurus"):
             vuruslar.append(zaman)
         if b["tip"] == "kare" and kp_:
@@ -540,13 +578,16 @@ def main():
             except Exception as e:
                 print("donan kare atlandı:", e, flush=True)
         if b.get("alt_yazi") and not DIKEY:   # komutan adı / tarih-yer kartı (saydam, klibin üstüne)
-            S = {"sablon": "alt_yazi", "sure": round(hedef, 3), "arka": p, **b["alt_yazi"]}
-            sp = p + ".alt.json"; json.dump(S, open(sp, "w"), ensure_ascii=False)
-            out = kos([sys.executable, os.path.join(BURASI, "bilgi_ekrani.py"), sp, p + ".alt.mp4"])
-            if "BILGI_TAMAM" in out:
-                kos(["ffmpeg", "-v", "error", "-y", "-i", p + ".alt.mp4", "-t", f"{hedef:.3f}", "-c:v", "libx264", "-crf", "15",
-                     "-preset", "medium", "-pix_fmt", "yuv420p", "-r", str(FPS), p + ".tmp.mp4"])
-                os.replace(p + ".tmp.mp4", p)
+            try:
+                S = {"sablon": "alt_yazi", "sure": round(hedef, 3), "arka": p, **b["alt_yazi"]}
+                sp = p + ".alt.json"; json.dump(S, open(sp, "w"), ensure_ascii=False)
+                out = kos([sys.executable, os.path.join(BURASI, "bilgi_ekrani.py"), sp, p + ".alt.mp4"])
+                if "BILGI_TAMAM" in out:
+                    kos(["ffmpeg", "-v", "error", "-y", "-i", p + ".alt.mp4", "-t", f"{hedef:.3f}", "-c:v", "libx264", "-crf", "15",
+                         "-preset", "medium", "-pix_fmt", "yuv420p", "-r", str(FPS), p + ".tmp.mp4"])
+                    os.replace(p + ".tmp.mp4", p)
+            except Exception as e:
+                print("isim şeridi atlandı:", str(e)[:160], flush=True)
         if bid in sesler:
             alt.append((zaman + PAY_BAS, zaman + PAY_BAS + a_sn, b["anlatim"]))
         sinirlar.append({"bas": zaman, "son": zaman + hedef, "tip": b["tip"], "anlatim": b.get("anlatim", ""),
