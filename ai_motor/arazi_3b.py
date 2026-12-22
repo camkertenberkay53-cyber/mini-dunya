@@ -395,6 +395,12 @@ def etiket_bindir(video, etiket_json, cikti):
                             stdin=subprocess.PIPE)
     onceki, k = None, 0
     gorunur = np.ones(len(noktalar), bool)
+    olcek = 1.0                                       # kamera yaklaştıkça ordu lekeleri de büyür
+    yon = {}                                           # her ordunun düşmana bakış yönü (ilk karedeki konumlardan)
+    for a_, e_ in enumerate(E["etiketler"]):
+        karsi = [b_ for b_, f_ in enumerate(E["etiketler"]) if f_["taraf"] in (0, 1) and f_["taraf"] != e_["taraf"]]
+        if e_["taraf"] in (0, 1) and karsi:
+            d_ = noktalar[karsi[0]] - noktalar[a_]; yon[a_] = math.atan2(d_[1], d_[0])
     while True:
         ham = oku.stdout.read(w * h * 3)
         if len(ham) < w * h * 3:
@@ -410,11 +416,25 @@ def etiket_bindir(video, etiket_json, cikti):
                     M, _ = cv2.estimateAffinePartial2D(oz[ok], yeni[ok], method=cv2.RANSAC, ransacReprojThreshold=2.0)
                     if M is not None:
                         noktalar = cv2.transform(noktalar.reshape(-1, 1, 2), M).reshape(-1, 2).astype(np.float32)
+                        olcek *= math.sqrt(abs(np.linalg.det(M[:, :2])))
         onceki = gri
         bgra = np.dstack([bgr, np.full((h, w), 255, np.uint8)]).copy()
         yuz = cairo.ImageSurface.create_for_data(memoryview(bgra), cairo.FORMAT_ARGB32, w, h); cr = cairo.Context(yuz)
         t = k / fps; a = min(1, max(0, (t - 0.6) / 0.8)); g = min(1, t / 0.6)
         kutular = []
+        for a_, ((sx, sy), e) in enumerate(zip(noktalar, E["etiketler"])):     # ordu düzeni: sıra sıra birlik blokları
+            if e["taraf"] not in (0, 1) or not (0 < sx < w and 0 < sy < h):
+                continue
+            renk = TARAF_RENK[e["taraf"]]; yn = yon.get(a_, 0.0)
+            cr.save(); cr.translate(sx, sy); cr.scale(olcek, olcek * 0.45); cr.rotate(yn + math.pi / 2)   # zeminde, perspektifle basık
+            for sira in range(3):
+                for b_ in range(-3, 4):
+                    bx, by = b_ * 26, sira * 22
+                    cr.set_source_rgba(*renk, 0.55 * a); cr.rectangle(bx - 11, by - 7, 22, 14); cr.fill()
+                    cr.set_source_rgba(0, 0, 0, 0.45 * a); cr.set_line_width(1.2); cr.rectangle(bx - 11, by - 7, 22, 14); cr.stroke()
+            cr.set_source_rgba(*renk, 0.9 * a); cr.set_line_width(3)                                    # cephe yönü oku
+            cr.move_to(-30, -26); cr.line_to(0, -46); cr.line_to(30, -26); cr.stroke()
+            cr.restore()
         for (sx, sy), e, v in zip(noktalar, E["etiketler"], gorunur):
             if not v or not (0 < sx < w and 0 < sy < h):
                 continue
