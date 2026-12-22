@@ -199,21 +199,44 @@ def render(veri, evreler, sure_sn, cikti, zemin_jpg=None, baslik=None):
             alfa = 0.35 if b.get("dagildi") else 1.0
             birlik(cr, q[0], q[1], taraf.get(b["taraf"], (0.6, 0.6, 0.6)), b.get("tur", "piyade"), b.get("ad", ""), alfa,
                    b.get("buyukluk", 1.0) * 0.95 / zoom, b.get("dagildi", False), b.get("yon_derece", 0))
+        kutu = []   # yerleşim sabit zoom0 ile: kamera yaklaşırken yazı zıplamasın; birlik simgesi+adı kutuları: yer adları bunların üstüne binmesin
+        for b in ev.get("birlikler", []):
+            q = km(b["konum"]); o_ = b.get("buyukluk", 1.0) * 0.95 / zoom0
+            font(cr, "Cinzel", 24 * o_, True); g_ = max(68 * o_, cr.text_extents(b.get("ad", "")).x_advance) / 2
+            kutu.append((q[0] - g_, q[1] - 65 * o_, q[0] + g_, q[1] + 60 * o_))
+
+        def bos_y(ad, x, y, boy):
+            """Yer adı bir birliğe değiyorsa boş olan en yakın yere (aşağı/yukarı) kayar; yer yoksa None (yazılmaz)."""
+            font(cr, "EB Garamond", boy); g_ = cr.text_extents(ad).x_advance / 2 + 8 / zoom0
+            for k in (0, 1, -1, 2, -2, 3, -3, 4, -4):
+                yy = y + k * boy * 1.1
+                if not any(x - g_ < c and x + g_ > a and yy - boy < d_ and yy + boy * 0.3 > b_ for a, b_, c, d_ in kutu):
+                    kutu.append((x - g_, yy - boy, x + g_, yy + boy * 0.3)); return yy
+            return None
         for y_ in (veri.get("arazi") or {}).get("yerler", []):
-            x_, yy_ = km(y_["konum"]); yazi(cr, y_["ad"], x_, yy_, 24 / zoom, "EB Garamond", (0.98, 0.95, 0.85), 0.9)
+            x_, yy_ = km(y_["konum"]); yy_ = bos_y(y_["ad"], x_, yy_, 24 / zoom0)
+            if yy_ is None:
+                continue
+            yazi(cr, y_["ad"], x_, yy_, 24 / zoom, "EB Garamond", (0.98, 0.95, 0.85), 0.9)
         for t_ in (veri.get("arazi") or {}).get("tepeler", []):
             if t_.get("ad"):
-                x_, yy_ = km(t_["merkez"]); yazi(cr, t_["ad"], x_, yy_ - 40 / zoom, 28 / zoom, "EB Garamond", (0.98, 0.95, 0.85), 0.85)
+                x_, yy_ = km(t_["merkez"]); yy_ = bos_y(t_["ad"], x_, yy_ - 40 / zoom0, 28 / zoom0)
+                if yy_ is None:
+                    continue
+                yazi(cr, t_["ad"], x_, yy_, 28 / zoom, "EB Garamond", (0.98, 0.95, 0.85), 0.85)
         cr.restore()
         # kenar karartma
         vg = cairo.RadialGradient(W / 2, H / 2, H * 0.35, W / 2, H / 2, W * 0.75); vg.add_color_stop_rgba(0, 0, 0, 0, 0); vg.add_color_stop_rgba(1, 0, 0, 0, 0.7)
         cr.set_source(vg); cr.paint()
         # başlık plakası
         a_ = yumusak(u / 0.15)
-        cr.set_source_rgba(0.03, 0.03, 0.03, 0.62 * a_); cr.rectangle(70, 60, 760, 118); cr.fill()
-        cr.set_source_rgba(*ALTIN, a_); cr.rectangle(70, 60, 5, 118); cr.fill()
-        yazi(cr, (ev.get("baslik") or baslik or "").replace("i", "İ").replace("ı", "I").upper(), 100, 112, 36, "Cinzel", KREM, a_, kalin=True, ortala=False)
-        yazi(cr, ev.get("alt_baslik", ""), 100, 156, 28, "EB Garamond", ALTIN, a_, ortala=False, kontur=3)
+        # sol üst köşede marka mührü var (37–129 px) → plaka onun sağından başlar, genişliği yazıya göre
+        font(cr, "Cinzel", 36, True); pg = cr.text_extents((ev.get("baslik") or baslik or "").replace("i", "İ").replace("ı", "I").upper()).x_advance
+        font(cr, "EB Garamond", 28); pg = max(pg, cr.text_extents(ev.get("alt_baslik", "")).x_advance) + 64
+        cr.set_source_rgba(0.03, 0.03, 0.03, 0.62 * a_); cr.rectangle(150, 60, pg, 118); cr.fill()
+        cr.set_source_rgba(*ALTIN, a_); cr.rectangle(150, 60, 5, 118); cr.fill()
+        yazi(cr, (ev.get("baslik") or baslik or "").replace("i", "İ").replace("ı", "I").upper(), 180, 112, 36, "Cinzel", KREM, a_, kalin=True, ortala=False)
+        yazi(cr, ev.get("alt_baslik", ""), 180, 156, 28, "EB Garamond", ALTIN, a_, ortala=False, kontur=3)
         # lejant + not
         lx = 80
         for k_, v_ in veri.get("taraflar", {}).items():

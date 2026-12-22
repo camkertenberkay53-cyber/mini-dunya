@@ -51,7 +51,7 @@ def ass_yaz(alt, bas, son, yol):
              "[V4+ Styles]",
              "Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, "
              "Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding",
-             "Style: Alt,DejaVu Sans,64,&H00FFFFFF,&H00FFFFFF,&H00000000,&H64000000,1,0,0,0,100,100,0,0,1,5,2,2,70,70,520,1",
+             "Style: Alt,EB Garamond,80,&H00FFFFFF,&H00FFFFFF,&H00000000,&H64000000,1,0,0,0,100,100,0,0,1,5,2,2,70,70,520,1",
              "Style: Ust,Cinzel,80,&H0070B8DC,&H00FFFFFF,&H00000000,&H64000000,1,0,0,0,100,100,2,0,1,4,2,8,60,60,230,1", "",
              "[Events]", "Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text"]
     if BASLIK:
@@ -74,12 +74,23 @@ def main():
     m_ = os.path.splitext(FILM)[0] + "_markasiz.mp4"
     KAYNAK = m_ if os.path.exists(m_) else FILM
     os.makedirs(CIK, exist_ok=True)
+    v_, _ = marka._probe(KAYNAK); yatay = int(v_["width"]) > int(v_["height"])
     ad = os.path.splitext(os.path.basename(FILM))[0]
     secim = [R["bolumler"]] if os.environ.get("TAM") == "1" else gruplar(R["bolumler"], ADET)   # TAM=1: dikey filmin tamamı tek Shorts
     for i, g in enumerate(secim):
         bas, son = g[0]["bas"], g[-1]["son"]; dur = son - bas
         ass = os.path.join(CIK, f"{ad}_short{i + 1:02d}.ass"); ass_yaz(alt, bas, son, ass)
-        vf = (f"scale=-2:1920:flags=lanczos,crop=1080:1920,eq=contrast=1.04:saturation=1.06,"
+        # yazılı kartlar (başlık, alıntı, ordu, harita, arazi) dikey kırpmada yandan kesilmesin: tam ekran sığdır + bulanık zemin
+        kart = [(max(0.0, b["bas"] - bas), b["son"] - bas) for b in g if b["tip"] not in ("klip", "kare", "konusma")] if yatay else []
+        if kart:
+            zam = "+".join(f"between(t,{a:.3f},{b:.3f})" for a, b in kart)
+            on = (f"split=3[_a][_b][_c];[_a]scale=-2:1920:flags=lanczos,crop=1080:1920[_a1];"
+                  f"[_b]scale=-2:480,crop=270:480,boxblur=12:2,scale=1080:1920,eq=brightness=-0.12[_b1];"
+                  f"[_c]scale=1080:-2:flags=lanczos[_c1];[_b1][_c1]overlay=0:(H-h)/2[_k];"
+                  f"[_a1][_k]overlay=0:0:enable='{zam}',")
+        else:
+            on = "scale=-2:1920:flags=lanczos,crop=1080:1920,"
+        vf = (on + f"eq=contrast=1.04:saturation=1.06,"
               f"ass={ass}:fontsdir={os.path.expanduser('~/.fonts')},fade=t=in:st=0:d=0.25,fade=t=out:st={dur - 0.6:.2f}:d=0.6,format=yuv420p")
         hedef = os.path.join(CIK, f"{ad}_short{i + 1:02d}.mp4")
         if marka.acik():   # Harp Sineması mührü sol üstte (Shorts arayüzü sağ ve alt kenarı kaplar)
