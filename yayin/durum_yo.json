@@ -4693,10 +4693,10 @@
   "video_id": "Xqq7-a1BJIA"
  },
  "s-2026-12-23-turkiye-nin-en-yuksek-ve-en-alcak-noktasi": {
-  "bosa_tl": 14.69,
-  "deneme": 2,
+  "bosa_tl": 21.47,
+  "deneme": 3,
   "durum": "hata",
-  "guncelleme": "2026-12-22T08:48:47+00:00",
+  "guncelleme": "2026-12-22T08:53:49+00:00",
   "kimlik": "s-2026-12-23-turkiye-nin-en-yuksek-ve-en-alcak-noktasi",
   "neden": "kurgu: failure; rapor var: Gemini 503 aşırı yük bütçesi bu sağlayıcıda daha önce tükendi; anlatim_senaryo için istek gönderilmedi (mock'a geçilmez)"
  },
