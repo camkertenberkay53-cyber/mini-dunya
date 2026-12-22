@@ -452,7 +452,8 @@ def etiket_bindir(video, etiket_json, cikti):
             metin(cr, e["ad"], sx, uy, 30, METIN_FONT, KREM, a, "orta", True)
         metin(cr, buyuk(E.get("baslik", "")), 90, h - 95, 46, BASLIK_FONT, KREM, g, kalin=True, aralik=3)
         metin(cr, f"{E['lat']:.3f}° K · {E['lon']:.3f}° D", 92, h - 55, 24, METIN_FONT, ALTIN, g * 0.9)
-        satirlar = ["Temsilî konumlar · gerçek arazi üzerine canlandırma"] + E.get("kaynak", "").split(" · ")
+        satirlar = (["Temsilî canlandırma · konumlar yaklaşık"] if E.get("temsili") else
+                    ["Temsilî konumlar · gerçek arazi üzerine canlandırma"] + E.get("kaynak", "").split(" · "))
         for k_, sat_ in enumerate(reversed(satirlar)):
             metin(cr, sat_, w - 40, h - 22 - 20 * k_, 15, METIN_FONT, KREM, g * 0.6, "sag")
         yuz.flush(); yaz_.stdin.write(bytes(bgra.data)); k += 1

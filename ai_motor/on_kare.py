@@ -282,9 +282,17 @@ for i, c in arazi_isler:
                        generator=torch.Generator("cpu").manual_seed(31)).images[0].convert("RGB").resize(orijinal.size, Image.LANCZOS)
             cik.save(yol, quality=95); bosalt(pipe)
             y_ = yapi(orijinal, cik); en_puan = None
-            if y_ >= ESIK:
-                shutil.copy(ham + ".etiket.json", yol + ".etiket.json")
-            yaz(f"  arazi: serbest düzenleme (yapı {y_:.2f}) → {'etiketli' if y_ >= ESIK else 'etiketsiz açılış planı'}")
+            # esneklik (kullanıcı kararı): dönemin vadisi bugünküyle birebir aynı değil → coğrafya tam örtüşmese de
+            # ordular/etiketler yaklaşık konumlarına konur, ekranda "temsilî canlandırma · konumlar yaklaşık" yazar
+            et = json.load(open(ham + ".etiket.json"))
+            if y_ < ESIK:
+                if os.environ.get("ARAZI_ESNEK", "1") == "1":
+                    et["temsili"] = True
+                else:
+                    et = None
+            if et:
+                json.dump(et, open(yol + ".etiket.json", "w"), ensure_ascii=False)
+            yaz(f"  arazi: serbest düzenleme (yapı {y_:.2f}) → {'etiketli' if et and not et.get('temsili') else ('yaklaşık etiketli' if et else 'etiketsiz')}")
         for x in adaylar:
             if os.path.exists(x[0]):
                 os.remove(x[0])
