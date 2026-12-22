@@ -1,0 +1,43 @@
+{
+ "ad": "arazi_test",
+ "baslik": "Arazi dron testi",
+ "cozunurluk": "1280*704",
+ "karakterler": [],
+ "negatif": "CGI, 3d render, video game, low poly, text, watermark, modern buildings, cars, blurry, morphing",
+ "cekimler": [
+  {
+   "ad": "arazi",
+   "plan": "genis",
+   "arazi": {
+    "konum": {
+     "lat": 39.97,
+     "lon": 40.02,
+     "ad": "Otlukbeli, Erzincan",
+     "yaricap_km": 9
+    },
+    "isaretler": [
+     {
+      "ad": "Osmanlı ordusu",
+      "lat": 39.95,
+      "lon": 39.98,
+      "taraf": 0
+     },
+     {
+      "ad": "Akkoyunlu ordusu",
+      "lat": 39.99,
+      "lon": 40.06,
+      "taraf": 1
+     },
+     {
+      "ad": "Otlukbeli sırtı",
+      "lat": 39.98,
+      "lon": 40.03,
+      "taraf": -1
+     }
+    ],
+    "baslik": "Otlukbeli"
+   },
+   "istem": "Slow cinematic aerial drone flight forward over the mountain valley, gentle descent, steady gimbal, real landscape, drifting light haze, cloud shadows moving slowly across the hills, the river glinting in the sun. Camera: slow aerial push forward. Live-action documentary aerial footage, 35mm film look, natural colors."
+  }
+ ]
+}
