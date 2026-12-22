@@ -335,6 +335,16 @@ def donan_kare(p, hedef, sn=0.7):
     os.replace(p + ".don.mp4", p)
 
 
+def konusma_onayli(klasor, ad):
+    """Kullanıcı kararı (22 Ara): dudak uyumunu izleyip onaylamadan konuşma videosu filme girmez.
+    Onay: <film klasörü>/konusma_onay.txt içinde 'hepsi' ya da çekim adları (d0_0 d0_1 ...)."""
+    try:
+        o = open(os.path.join(klasor, "konusma_onay.txt"), encoding="utf-8").read().split()
+    except OSError:
+        return False
+    return "hepsi" in o or ad in o
+
+
 def diyalog_ac(B):
     """'diyalog' bölümü → kuruluş karesi + satır başına 'konusma' bölümü (karşılıklı çekim)."""
     out = []
@@ -343,8 +353,10 @@ def diyalog_ac(B):
             out.append(b); continue
         if b.get("acilis"):
             out.append({"tip": "kare", "kare": b["acilis"], "sure": 2.6, "hareket": "ic", "anlatim": "", "etiket": "CANLANDIRMA"})
-        for s in b.get("satirlar", []):
-            out.append({"tip": "konusma", **s, "anlatim": ""})
+        sat = b.get("satirlar", [])
+        for k, s in enumerate(sat):                    # karsi: dinleyen karakterin karesi (uzun replikte kesilecek plan)
+            dig = [x["kare"] for x in sat[k + 1:] + sat[:k][::-1] if x.get("kare") and x.get("karakter") != s.get("karakter")]
+            out.append({"tip": "konusma", **s, "anlatim": "", "karsi": dig[0] if dig else b.get("acilis")})
     return out
 
 
@@ -501,8 +513,19 @@ def main():
                     ses_ = wav_oku(b["ses"]); s_sn = len(ses_) / SR
                     hedef = round((s_sn + 0.55) * FPS) / FPS
                     ham_ = sorted(f for f in os.listdir(klasor) if re.fullmatch(rf"\d+_{re.escape(b['dosya'])}\.mp4", f))
+                    if ham_ and not konusma_onayli(klasor, b["dosya"]):
+                        print(f"  {b['dosya']}: konuşma videosu onay bekliyor → kare + ses", flush=True); ham_ = []
                     if ham_:
-                        g_, k_ = klip_bul(klasor, b["dosya"]); bolum_klip(g_, k_, hedef, p, False, False, yavas=False)
+                        g_, k_ = klip_bul(klasor, b["dosya"]); v_sn = int(sure_olc(g_) * FPS - 1) / FPS
+                        kars = os.path.join(klasor, b.get("karsi") or "")
+                        if hedef - v_sn > 0.9 and os.path.isfile(kars):      # konuşan → dinleyen kesmesi (ses kesintisiz)
+                            bolum_klip(g_, k_, v_sn, p + ".1.mp4", False, False, yavas=False)
+                            bolum_kare(kars, hedef - v_sn, p + ".2.mp4", "ic")
+                            kos(["ffmpeg", "-v", "error", "-y", "-i", p + ".1.mp4", "-i", p + ".2.mp4", "-filter_complex",
+                                 "[0:v]setsar=1[a];[1:v]setsar=1[b];[a][b]concat=n=2:v=1:a=0,format=yuv420p[v]", "-map", "[v]",
+                                 "-t", f"{hedef:.3f}", "-c:v", "libx264", "-crf", "15", "-preset", "medium", "-r", str(FPS), p])
+                        else:
+                            bolum_klip(g_, k_, hedef, p, False, False, yavas=False)
                     else:
                         bolum_kare(os.path.join(klasor, b["kare"]), hedef, p, "ic")
                     if not DIKEY:

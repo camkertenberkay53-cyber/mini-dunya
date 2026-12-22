@@ -14,16 +14,20 @@ DEPO, AG = f"{KOK}/InfiniteTalk", f"{KOK}/it_agirlik"
 PY = os.environ.get("KONUSMA_PY", f"{KOK}/it_env/bin/python")
 AYAR = f"{KOK}/it_ayar.json"
 BOYUT = os.environ.get("KONUSMA_BOYUT", "infinitetalk-480")
+# L4'te her adım ~4,5 dk (22 Ara ölçümü). 10 sn'lik replik 4 parça × 6 adım = ~110 dk → zaman aşımı. Bunun yerine ilk 2 parça
+# (81 + 72 = 153 kare, 25 fps → 6,1 sn) konuşur; kalan sürede kurgu dinleyen karaktere keser, ses sürer.
+KARE_SAYISI = int(os.environ.get("KONUSMA_KARE", "153"))
+ADIM = int(os.environ.get("KONUSMA_ADIM", "4"))              # LoRA'lı model 4–8 adım için eğitildi
 TABAN = (f"{shlex.quote(PY)} generate_infinitetalk.py --ckpt_dir {AG}/Wan2.1-I2V-14B-480P "
          f"--wav2vec_dir {AG}/chinese-wav2vec2-base --infinitetalk_dir {AG}/InfiniteTalk/single/infinitetalk.safetensors "
-         f"--size {BOYUT} --mode streaming --motion_frame 9")
+         f"--size {BOYUT} --mode streaming --motion_frame 9 --max_frame_num {KARE_SAYISI}")
 AYARLAR = []
 for q in ("int8", "fp8"):
     for ek in ("_lora", ""):
         f = f"{AG}/InfiniteTalk/quant_models/infinitetalk_single_{q}{ek}.safetensors"
         if os.path.exists(f):
             # LoRA'sız ağırlıkta 4 adım bozuk görüntü verir (depo, nicemlenmiş modele --lora_dir'i yok sayar) → 20 adım
-            adim = " --sample_steps 6 --sample_shift 2 --sample_text_guide_scale 1.0 --sample_audio_guide_scale 2.0" if ek else " --sample_steps 20"
+            adim = f" --sample_steps {ADIM} --sample_shift 2 --sample_text_guide_scale 1.0 --sample_audio_guide_scale 2.0" if ek else " --sample_steps 20"
             # 24 GB kartta ağırlığın ~11 GB'ı kalıcı durur (her adımda RAM↔GPU taşıma beklemesi kalkar); sığmazsa 0 ile yavaş ama güvenli
             for hiz, kalici in (("_hizli", 11_000_000_000), ("", 0)):
                 AYARLAR.append((q + ek + hiz, f" --quant {q} --quant_dir {f}{adim} --num_persistent_param_in_dit {kalici}"))
