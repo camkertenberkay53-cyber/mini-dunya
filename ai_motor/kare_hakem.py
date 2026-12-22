@@ -48,6 +48,36 @@ def puanla(yol, istem):
     return None
 
 
+KIMLIK_SORU = """Image 1 is a frame from a historical film. Image 2 is the reference portrait of the character "{ad}".
+Does the main person matching this character in image 1 look like the SAME person as in image 2 (face shape, beard,
+age, headwear, costume colours)? Also judge whether image 1 is still a clean, photorealistic film frame.
+Return ONLY JSON: {{"benzerlik":0-10,"temiz":0-10,"not":"short english note"}}
+benzerlik = identity match (10 = clearly the same person); temiz = no artefacts, no pasted look, natural lighting."""
+
+
+def kimlik(yol, ref_yol, ad):
+    """Karakter tutarlılığı: kare ile referans portre aynı kişi mi? {"benzerlik":0-10,"temiz":0-10} | None"""
+    a = _anahtar()
+    if not a:
+        return None
+    oku = lambda y: base64.b64encode(open(y, "rb").read()).decode()
+    govde = {"contents": [{"parts": [{"inline_data": {"mime_type": "image/jpeg", "data": oku(yol)}},
+                                     {"inline_data": {"mime_type": "image/jpeg", "data": oku(ref_yol)}},
+                                     {"text": KIMLIK_SORU.format(ad=ad)}]}],
+             "generationConfig": {"temperature": 0, "responseMimeType": "application/json"}}
+    for m in MODELLER:
+        try:
+            r = urllib.request.Request(f"https://generativelanguage.googleapis.com/v1beta/models/{m}:generateContent",
+                                       data=json.dumps(govde).encode(), headers={"Content-Type": "application/json", "x-goog-api-key": a})
+            j = json.loads(urllib.request.urlopen(r, timeout=60).read())
+            p = json.loads(j["candidates"][0]["content"]["parts"][0]["text"])
+            p["benzerlik"] = float(p.get("benzerlik", 0)); p["temiz"] = float(p.get("temiz", 0))
+            return p
+        except Exception:
+            continue
+    return None
+
+
 if __name__ == "__main__":
     import sys
     print(json.dumps(puanla(sys.argv[1], sys.argv[2]), ensure_ascii=False))

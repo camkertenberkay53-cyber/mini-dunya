@@ -18,6 +18,7 @@ KURAL = json.load(open(KURAL_YOL)) if os.path.exists(KURAL_YOL) else {}
 ISTAT_YOL = os.path.join(os.path.dirname(CIKTI.rstrip("/")), "..", "model_istatistik.json")   # Drive'da kalıcı öğrenme
 ISTAT_YOL = os.path.abspath(ISTAT_YOL)
 ISTAT = json.load(open(ISTAT_YOL)) if os.path.exists(ISTAT_YOL) else {}
+YENIDEN_SAYAC = [0]   # hakem kaynaklı yeniden çekim sayısı (film başına sınırlı)
 
 
 def ogrenilmis(plan):
@@ -126,7 +127,7 @@ for i, c in enumerate(j["cekimler"]):
                  f"{shlex.quote(c['istem'])} {shlex.quote(j.get('negatif', ''))} {c.get('sure', 5)} {en} {boy}")
         elif os.environ.get("WAN14_PY"):              # Wan 2.2 A14B 4 adımlı (LightX2V, ayrı ortam) — kurulduysa tercih edilir
             en, boy = [int(x) for x in (os.environ.get("COZUNURLUK") or j.get("cozunurluk", "1280*704")).split("*")]
-            k = (f"{os.environ['WAN14_PY']} {shlex.quote(os.path.join(DEPO, 'ai_motor', 'wan14_uret.py'))} {shlex.quote(girdi)} {shlex.quote(hedef)} "
+            k = (f"TOHUM={int(c.get('tohum', 42))} {os.environ['WAN14_PY']} {shlex.quote(os.path.join(DEPO, 'ai_motor', 'wan14_uret.py'))} {shlex.quote(girdi)} {shlex.quote(hedef)} "
                  f"{shlex.quote(c['istem'])} {shlex.quote(j.get('negatif', ''))} {c.get('sure', 5)} {en} {boy}")
         else:
             k = (f"cd {shlex.quote(WAN)} && {sys.executable} generate.py --task ti2v-5B --size {j.get('cozunurluk', '1280*704')} "
@@ -140,6 +141,8 @@ for i, c in enumerate(j["cekimler"]):
                                shell=True, capture_output=True, text=True)
             sat = [l for l in h.stdout.splitlines() if l.startswith("HAKEM ")]
             puan = json.loads(sat[-1][6:]) if sat else None
+            if puan is None:
+                print("   hakem çıktısı yok:", (h.stderr or "")[-400:], flush=True)
         print(f"   {mdl}: {'tamam' if tamam else 'HATA'} ({round(time.time() - t0)} sn) hakem={puan}", flush=True)
         if not tamam:
             print((r_.stdout or "")[-1200:]); print((r_.stderr or "")[-1500:])
@@ -151,6 +154,22 @@ for i, c in enumerate(j["cekimler"]):
         hedef = cikti.replace(".mp4", f"_{mdl}.mp4")
         tamam, puan, sure_ = uret(mdl, hedef)
         if tamam: adaylar[mdl] = (puan["puan"] if puan else 0, hedef, puan, sure_)
+    # Kalite güvencesi: video hakemi (Gemini) gözle görülür bozulma ya da düşük puan verdiyse aynı model yeni tohumla
+    # bir kez daha çeker, iyisi kalır. Film başına en fazla YENIDEN_EN_COK (vars. 12) kez → süreyi sınırlı tutar.
+    if model == "wan" and adaylar and model in adaylar and adaylar[model][2] and adaylar[model][2].get("kaynak", "").startswith("gemini") \
+            and adaylar[model][0] < float(os.environ.get("YENIDEN_ESIK", "55")) \
+            and YENIDEN_SAYAC[0] < int(os.environ.get("YENIDEN_EN_COK", "12")):
+        YENIDEN_SAYAC[0] += 1
+        eski = adaylar[model]
+        print(f"   hakem puanı düşük ({eski[0]}; {', '.join((eski[2].get('sorunlar') or [])[:3])}) → yeni tohumla bir kez daha", flush=True)
+        c["tohum"] = int(c.get("tohum", 42)) + 1009
+        hedef2 = cikti.replace(".mp4", f"_{model}_2.mp4")
+        tamam2, puan2, _ = uret(model, hedef2)
+        if tamam2 and puan2 and puan2.get("puan", 0) > eski[0]:
+            adaylar[model] = (puan2["puan"], hedef2, puan2, eski[3])
+            print(f"   ikinci çekim daha iyi: {puan2['puan']}", flush=True)
+        elif os.path.exists(hedef2):
+            os.remove(hedef2)
     if not adaylar:                                 # yalnız HATA durumunda (üretim çöktüyse) diğer model denenir
         diger = "ltx" if model == "wan" else "wan"; hedef = cikti.replace(".mp4", f"_{diger}.mp4")
         tamam, puan, sure_ = uret(diger, hedef)

@@ -18,6 +18,12 @@ if ! /content/ltx_env/bin/python -c "import diffusers, transformers, torch" 2>/d
 fi
 python ai_motor/wan14_kur.py /content 2>&1 | tail -20
 export LTX_PY=/content/ltx_env/bin/python WAN14_PY=/content/lx_env/bin/python TUM_MODEL=wan
+# Ön çekim: tüm başlangıç kareleri + karakter referans portreleri + kimlik uyarlama (modeller bir kez yüklenir)
+if [ "${ON_KARE:-1}" = "1" ]; then
+  /content/ltx_env/bin/python -c "import bitsandbytes" 2>/dev/null || /content/ltx_env/bin/pip -q install -U bitsandbytes 2>&1 | tail -1
+  echo "ON_KARE_BASLA $(date)"
+  $LTX_PY ai_motor/on_kare.py ai_motor/isler/$IS.json $C 2>&1 | grep --line-buffered -vE "Warning|warn|it/s\]" || echo "ON_KARE çalışmadı → motor kareleri kendisi üretir"
+fi
 echo "URETIM_BASLA $(date)"
 MOTOR_ENV=""; [ -n "$FILM" ] && MOTOR_ENV="IYILESTIR=0 HD=0"   # film kurgusu netleştirmeyi zaten yapar: motor tekrar yapmasın
 env $MOTOR_ENV python ai_motor/motor.py ai_motor/isler/$IS.json /content/Wan2.2 /content/Wan2.2-TI2V-5B $C 2>&1 | grep --line-buffered -vE "Warning|warn|INFO"

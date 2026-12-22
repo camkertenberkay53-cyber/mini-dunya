@@ -188,6 +188,8 @@ def derle(K, konu, ad):
                       f"Setting: {mekan}. {kartlar} {CEVRE}.").strip()
         c = {"ad": isim, "plan": "genis" if b.get("plan") == "hava" else b.get("plan", "orta"), "kare_istem": kare_istem,
              "istem": f"{b.get('hareket') or 'subtle natural motion, slow cinematic camera'}, {b.get('gorsel', '')}, crisp detail, historical epic film."}
+        if b.get("karakterler"):
+            c["karakterler"] = [x for x in b["karakterler"] if x in kart_k]   # ön çekim: kimlik uyarlama (referans portre)
         if b["tip"] == "kare":
             c["sadece_kare"] = True
         if b.get("devam") and cekimler and not cekimler[-1].get("sadece_kare"):
@@ -209,6 +211,7 @@ def derle(K, konu, ad):
            "negatif": ("modern clothing, cars, glass buildings, text, watermark, logo, cartoon, anime, video game render, "
                        "plastic look, blurry, deformed hands, extra limbs, morphing, duplicate faces, low quality, static image, "
                        "yellow tint, sepia, orange haze, fog, washed out, low contrast, empty plain"),
+           "karakterler": [{"id": k["id"], "ad": k.get("ad", k["id"]), "kart": k.get("kart", "")} for k in K.get("karakterler", [])],
            "cekimler": cekimler}
     # kare dosya adları motorun sırasıyla (çekim indeksi) eşleşir
     film = {"ad": ad, "aciklama": K.get("baslik", konu), "shorts_baslik": K.get("shorts_baslik", ""),

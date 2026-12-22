@@ -1,0 +1,159 @@
+"""ÖN ÇEKİM (motor başlamadan): tüm başlangıç karelerini ve karakter referanslarını hazırlar; motor bunları hazır bulur.
+Kullanım (LTX_PY ortamında): python on_kare.py IS_JSON CIKTI_KLASORU
+
+1) Karakter referansları: iş dosyasındaki her karakter kartı için sinematik referans portre (ref_<id>.jpg) —
+   Z-Image-Turbo ile adaylar, Gemini görsel hakem en iyisini seçer. Aynı yüz/sakal/başlık bütün filme taşınır.
+2) Başlangıç kareleri: model BİR kez yüklenir (motorun çekim başına yeniden yüklemesine göre çok daha hızlı),
+   her çekim için NN_kare.jpg — kare_uret.py ile aynı üslup ve aday/hakem seçimi.
+3) Kimlik uyarlama (KIMLIK=1, varsayılan): karakter görünen yakın/orta planlarda Qwen-Image-Edit-2511 (Apache-2.0)
+   kareyi korur, karakteri referans portredeki kişiye benzetir. Gemini hem kaliteyi hem kimlik benzerliğini ölçer;
+   uyarlanmış kare ancak daha iyiyse kullanılır (orijinal NN_kare.orijinal.jpg olarak saklanır).
+Her adım hataya dayanıklı: bir şey çökerse motor eksik kareleri kendisi üretir, film durmaz."""
+import gc, json, os, re, sys, time
+
+import torch
+
+IS_YOL, CIKTI = sys.argv[1], sys.argv[2]
+BURASI = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, BURASI)
+os.makedirs(CIKTI, exist_ok=True)
+j = json.load(open(IS_YOL))
+EN, BOY = [int(x) for x in (os.environ.get("COZUNURLUK") or j.get("cozunurluk", "1280*704")).split("*")]
+ADAY = max(1, int(os.environ.get("KARE_ADAY", "3")))
+YETER = float(os.environ.get("KARE_YETER", "8.6"))
+t0 = time.time()
+
+import kare_hakem  # noqa: E402
+
+# kare_uret.py ile aynı film dili (tek kaynaktan okunur ki iki yol ayrışmasın)
+_kaynak = open(os.path.join(BURASI, "kare_uret.py"), encoding="utf-8").read()
+_ns = {"os": os}
+exec(re.search(r"(USLUP = \(.*?\n)(?=MODEL = )", _kaynak, re.S).group(1), _ns)
+USLUP = _ns["USLUP"]
+
+
+def yaz(*a):
+    print(*a, flush=True)
+
+
+def secerek_uret(pipe, yol, istem, w, h, tohum, aday=ADAY, hakem_istem=None):
+    """Aday üret, Gemini hakemle en iyisini kaydet. Dönüş: puan (hakem yoksa None)."""
+    en_iyi, en_puan, rapor = None, -1.0, []
+    for a in range(aday):
+        img = pipe(prompt=istem + USLUP, width=w // 16 * 16, height=h // 16 * 16, num_inference_steps=9, guidance_scale=0.0,
+                   generator=torch.Generator("cpu").manual_seed(tohum + 1000 * a)).images[0].convert("RGB")
+        if aday == 1:
+            en_iyi = img; break
+        gec = yol + f".aday{a}.jpg"; img.save(gec, quality=95)
+        p_ = kare_hakem.puanla(gec, hakem_istem or istem)
+        os.remove(gec)
+        puan = p_["puan"] if p_ else (5.0 if a == 0 else -1)
+        rapor.append({"aday": a, "puan": puan, "sorunlar": (p_ or {}).get("sorunlar", [])})
+        if puan > en_puan:
+            en_iyi, en_puan = img, puan
+        if p_ is None or puan >= YETER:
+            break
+    en_iyi.save(yol, quality=95)
+    if rapor:
+        json.dump(rapor, open(yol + ".hakem.json", "w"), ensure_ascii=False, indent=1)
+    return en_puan if rapor else None
+
+
+def bosalt(*nesneler):
+    for n in nesneler:
+        del n
+    gc.collect(); torch.cuda.empty_cache()
+
+
+# ---------- 1-2) Z-Image-Turbo: referans portreler + başlangıç kareleri ----------
+karakterler = {k["id"]: k for k in j.get("karakterler", []) if k.get("id") and k.get("kart")}
+isler = []
+for i, c in enumerate(j["cekimler"]):
+    if c.get("kare_istem") and c.get("girdi") != "ONCEKI_SON_KARE":
+        w, h = (1920, 1088) if c.get("sadece_kare") else (EN, BOY)
+        isler.append((i, c, os.path.join(CIKTI, f"{i:02d}_kare.jpg"), w, h))
+eksik_kare = [x for x in isler if not os.path.exists(x[2])]
+eksik_ref = [k for k in karakterler if not os.path.exists(os.path.join(CIKTI, f"ref_{k}.jpg"))]
+yaz(f"ON_KARE: {len(isler)} kare ({len(eksik_kare)} eksik), {len(karakterler)} karakter ({len(eksik_ref)} referans eksik)")
+
+if eksik_kare or eksik_ref:
+    try:
+        from diffusers import DiffusionPipeline
+        pipe = DiffusionPipeline.from_pretrained(os.environ.get("KARE_MODEL", "Tongyi-MAI/Z-Image-Turbo"), torch_dtype=torch.bfloat16)
+        pipe.enable_model_cpu_offload()
+        try:
+            pipe.vae.enable_tiling()
+        except Exception:
+            pass
+        for kid in eksik_ref:
+            k = karakterler[kid]
+            istem = (f"Cinematic close-up portrait, three-quarter view, of {k.get('ad', kid)}: {k['kart']}. "
+                     "Face clearly visible, neutral expression, soft natural daylight, plain dark tent interior background.")
+            p = secerek_uret(pipe, os.path.join(CIKTI, f"ref_{kid}.jpg"), istem, 1024, 1024, 31 + len(kid), aday=max(ADAY, 4))
+            yaz(f"  referans: {kid} puan={p}")
+        for n, (i, c, yol, w, h) in enumerate(eksik_kare, 1):
+            ts = time.time()
+            p = secerek_uret(pipe, yol, c["kare_istem"], w, h, int(c.get("tohum", 7)), hakem_istem=c["kare_istem"])
+            yaz(f"  kare {n}/{len(eksik_kare)}: {os.path.basename(yol)} puan={p} ({round(time.time() - ts)} sn)")
+        bosalt(pipe)
+    except Exception as e:
+        yaz("ON_KARE görsel aşaması yarıda kaldı (motor eksikleri kendisi üretir):", type(e).__name__, str(e)[:300])
+
+# ---------- 3) Kimlik uyarlama: Qwen-Image-Edit-2511 ----------
+hedefler = []
+if os.environ.get("KIMLIK", "1") == "1":
+    for i, c, yol, w, h in isler:
+        ids = [x for x in c.get("karakterler", []) if os.path.exists(os.path.join(CIKTI, f"ref_{x}.jpg"))]
+        if ids and c.get("plan") in ("yakin", "orta", "detay") and os.path.exists(yol) and not os.path.exists(yol + ".kimlik.json"):
+            hedefler.append((i, c, yol, ids[:2]))
+yaz(f"KIMLIK: {len(hedefler)} karede karakter tutarlılığı uygulanacak")
+if hedefler:
+    try:
+        from PIL import Image
+        from diffusers import QwenImageEditPlusPipeline
+        pipe = None
+        for m in [x for x in os.environ.get("KIMLIK_MODEL", "ovedrive/Qwen-Image-Edit-2511-4bit,ovedrive/Qwen-Image-Edit-2509-4bit").split(",") if x]:
+            try:
+                pipe = QwenImageEditPlusPipeline.from_pretrained(m, torch_dtype=torch.bfloat16); yaz("  kimlik modeli:", m); break
+            except Exception as e:
+                yaz("  model yüklenemedi:", m, type(e).__name__, str(e)[:160])
+        if pipe is None:
+            raise RuntimeError("kimlik modeli yok")
+        pipe.enable_model_cpu_offload()
+        adim = int(os.environ.get("KIMLIK_ADIM", "30"))
+        for n, (i, c, yol, ids) in enumerate(hedefler, 1):
+            ts = time.time()
+            ana = karakterler[ids[0]]
+            orijinal = Image.open(yol).convert("RGB")
+            refler = [Image.open(os.path.join(CIKTI, f"ref_{x}.jpg")).convert("RGB") for x in ids]
+            kisiler = " and ".join(f"{karakterler[x].get('ad', x)} (the person in image {k + 2})" for k, x in enumerate(ids))
+            istem = (f"Keep image 1 exactly as it is — same composition, camera angle, scene, lighting, armour colours and background. "
+                     f"Only make {kisiler} look like the same person as in the reference portrait: same face, beard, age and headwear. "
+                     "Photorealistic live-action historical film still, natural skin texture, no pasted look, no text.")
+            try:
+                cik = pipe(image=[orijinal] + refler, prompt=istem, negative_prompt=" ", true_cfg_scale=4.0, guidance_scale=1.0,
+                           num_inference_steps=adim, height=orijinal.height // 16 * 16, width=orijinal.width // 16 * 16,
+                           generator=torch.Generator("cpu").manual_seed(int(c.get("tohum", 7)))).images[0].convert("RGB")
+                if cik.size != orijinal.size:
+                    cik = cik.resize(orijinal.size, Image.LANCZOS)
+                aday = yol + ".kimlik_aday.jpg"; cik.save(aday, quality=95)
+                ref0 = os.path.join(CIKTI, f"ref_{ids[0]}.jpg")
+                k_es, k_yeni = kare_hakem.kimlik(yol, ref0, ana.get("ad", ids[0])), kare_hakem.kimlik(aday, ref0, ana.get("ad", ids[0]))
+                q_es, q_yeni = kare_hakem.puanla(yol, c["kare_istem"]), kare_hakem.puanla(aday, c["kare_istem"])
+                kabul = bool(k_es and k_yeni and q_es and q_yeni and k_yeni["benzerlik"] >= k_es["benzerlik"] + 1
+                             and k_yeni["temiz"] >= 6 and q_yeni["puan"] >= q_es["puan"] - 0.4)
+                if kabul:
+                    os.replace(yol, yol.replace("_kare.jpg", "_kare.orijinal.jpg")); os.replace(aday, yol)
+                elif os.path.exists(aday):
+                    os.remove(aday)
+                kayit = {"karakterler": ids, "kabul": kabul, "kimlik_once": k_es, "kimlik_sonra": k_yeni,
+                         "kalite_once": (q_es or {}).get("puan"), "kalite_sonra": (q_yeni or {}).get("puan")}
+            except Exception as e:
+                kayit = {"karakterler": ids, "kabul": False, "hata": f"{type(e).__name__}: {str(e)[:200]}"}
+            json.dump(kayit, open(yol + ".kimlik.json", "w"), ensure_ascii=False, indent=1)
+            yaz(f"  kimlik {n}/{len(hedefler)}: {os.path.basename(yol)} {'UYGULANDI' if kayit['kabul'] else 'orijinal kaldı'} "
+                f"({round(time.time() - ts)} sn)")
+        bosalt(pipe)
+    except Exception as e:
+        yaz("KIMLIK aşaması çalışmadı (kareler orijinal kalır):", type(e).__name__, str(e)[:300])
+yaz(f"ON_KARE_TAMAM {round((time.time() - t0) / 60, 1)} dk")
