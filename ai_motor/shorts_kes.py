@@ -5,10 +5,14 @@ büyük okunaklı altyazı (filmin SRT'sinden), ilk 3 sn üstte başlık, giriş
 Kullanım: python ai_motor/shorts_kes.py FILM.mp4 KURGU_DIZINI CIKTI_KLASORU [ADET] ["BAŞLIK"]"""
 import json, os, re, subprocess, sys
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import marka
+
 FILM, KDIZ, CIK = sys.argv[1:4]
 ADET = int(sys.argv[4]) if len(sys.argv) > 4 else 4
 BASLIK = sys.argv[5] if len(sys.argv) > 5 else ""
 EN_AZ, EN_COK = 20.0, 58.0
+KAYNAK = FILM
 
 
 def srt_oku(yol):
@@ -66,6 +70,9 @@ def ass_yaz(alt, bas, son, yol):
 def main():
     R = json.load(open(os.path.join(KDIZ, "rapor.json")))
     alt = srt_oku(os.path.splitext(FILM)[0] + ".srt")
+    global KAYNAK   # film markalandıysa Shorts markasız kopyadan kesilir (16:9 köşe mührü dikey kırpmada yarım kalmasın)
+    m_ = os.path.splitext(FILM)[0] + "_markasiz.mp4"
+    KAYNAK = m_ if os.path.exists(m_) else FILM
     os.makedirs(CIK, exist_ok=True)
     ad = os.path.splitext(os.path.basename(FILM))[0]
     secim = [R["bolumler"]] if os.environ.get("TAM") == "1" else gruplar(R["bolumler"], ADET)   # TAM=1: dikey filmin tamamı tek Shorts
@@ -75,7 +82,12 @@ def main():
         vf = (f"scale=-2:1920:flags=lanczos,crop=1080:1920,eq=contrast=1.04:saturation=1.06,"
               f"ass={ass}:fontsdir={os.path.expanduser('~/.fonts')},fade=t=in:st=0:d=0.25,fade=t=out:st={dur - 0.6:.2f}:d=0.6,format=yuv420p")
         hedef = os.path.join(CIK, f"{ad}_short{i + 1:02d}.mp4")
-        subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", f"{bas:.3f}", "-t", f"{dur:.3f}", "-i", FILM, "-vf", vf,
+        if marka.acik():   # Harp Sineması mührü sol üstte (Shorts arayüzü sağ ve alt kenarı kaplar)
+            gir, fc = ["-loop", "1", "-i", marka.LOGO], f"[0:v]{vf}[_v];" + marka.logo_suzgec("_v", "1:v", "vo", 1920, dikey=True)
+            suz = ["-filter_complex", fc, "-map", "[vo]", "-map", "0:a?"]
+        else:
+            gir, suz = [], ["-vf", vf]
+        subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", f"{bas:.3f}", "-t", f"{dur:.3f}", "-i", KAYNAK, *gir, *suz,
                         "-af", f"afade=t=in:d=0.2,afade=t=out:st={dur - 0.6:.2f}:d=0.6", "-c:v", "libx264", "-crf", "17",
                         "-preset", "medium", "-r", "30", "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", hedef], check=True)
         os.remove(ass)

@@ -612,6 +612,12 @@ def main():
     kos(["ffmpeg", "-v", "error", "-y", "-i", goruntu, "-i", son_ses, "-map", "0:v", "-map", "1:a", "-c:v", "copy",
          "-c:a", "aac", "-b:a", "256k", "-shortest", "-movflags", "+faststart", cikti + ".tmp.mp4"])
     os.replace(cikti + ".tmp.mp4", cikti)
+    if not DIKEY:   # Harp Sineması imzası: sol üst mühür + sonda logo kartı (dikey filmi shorts_kes markalar)
+        try:
+            import marka
+            marka.markala_film(cikti, FPS)
+        except Exception as e:
+            print("MARKA_ATLANDI", e, flush=True)
     srt = os.path.splitext(cikti)[0] + ".srt"
     open(srt, "w").write("".join(f"{k + 1}\n{srt_zaman(a)} --> {srt_zaman(b_)}\n{t}\n\n" for k, (a, b_, t) in enumerate(alt)))
     # YouTube bölümleri (açıklamaya): 00:00 + her perde kartının başlangıcı (YouTube en az 3 bölüm, ilki 00:00 ister)
