@@ -20,6 +20,8 @@ MAX_VIDEO_KLIP = int(os.environ.get("MAX_VIDEO_KLIP", "45"))
 KISA = os.environ.get("KISA") == "1"                 # Shorts modu: ~45 sn, dikey 9:16, bilgi/harita yok
 MAX_KAHRAMAN = int(os.environ.get("MAX_KAHRAMAN", "11"))
 MODEL = os.environ.get("YONETMEN_MODEL", "gemini-flash-latest")
+# aşırı yükte (503) sırayla denenecek yedek modeller
+YEDEK_MODELLER = [m for m in os.environ.get("YONETMEN_YEDEK", "gemini-2.5-flash,gemini-pro-latest,gemini-2.5-pro").split(",") if m]
 PLAN_ON = {"genis": "Wide establishing shot", "hava": "Aerial drone shot", "orta": "Medium shot",
            "yakin": "Close-up shot", "detay": "Extreme close-up detail shot"}
 CEVRE = "layered composition with rich foreground, midground and background detail, never an empty plain"
@@ -44,25 +46,27 @@ def gemini(istem, json_mu=True, arama=False):
     elif json_mu:
         govde["generationConfig"]["responseMimeType"] = "application/json"
     son = None
-    for deneme in range(7):           # 503 (aşırı yük) / 429 / 500 / ağ kopması → bekleyip yeniden dene (10 sn … ~5 dk)
+    modeller = [MODEL] + [m for m in YEDEK_MODELLER if m != MODEL]
+    for deneme in range(10):
+        model = modeller[min(len(modeller) - 1, deneme // 2)]   # her model 2 kez; ısrarlı aşırı yükte sıradaki modele           # 503 (aşırı yük) / 429 / 500 / ağ kopması → bekleyip yeniden dene (10 sn … ~5 dk)
         try:
-            r = urllib.request.Request(f"https://generativelanguage.googleapis.com/v1beta/models/{MODEL}:generateContent",
+            r = urllib.request.Request(f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent",
                                        data=json.dumps(govde).encode(), headers={"Content-Type": "application/json", "x-goog-api-key": anahtar()})
-            j = json.loads(urllib.request.urlopen(r, timeout=240).read())
+            j = json.loads(urllib.request.urlopen(r, timeout=300).read())
             if not (j.get("candidates") or [{}])[0].get("content"):
                 raise RuntimeError("boş yanıt")
             break
         except urllib.error.HTTPError as e:
-            if e.code not in (429, 500, 502, 503, 504):
+            if e.code not in (404, 429, 500, 502, 503, 504) or (e.code == 404 and model == MODEL):
                 raise
             son = e
         except (urllib.error.URLError, TimeoutError, ConnectionError, RuntimeError) as e:
             son = e
-        bekle = min(90, 10 * 2 ** deneme)
-        print(f"Gemini geçici hata ({son}); {bekle} sn sonra yeniden ({deneme + 1}/7)", flush=True)
+        bekle = min(120, 10 * 2 ** (deneme % 4))
+        print(f"Gemini geçici hata [{model}] ({son}); {bekle} sn sonra yeniden ({deneme + 1}/10)", flush=True)
         time.sleep(bekle)
     else:
-        raise RuntimeError(f"Gemini 7 denemede yanıt vermedi: {son}")
+        raise RuntimeError(f"Gemini 10 denemede yanıt vermedi: {son}")
     metin = "".join(p.get("text", "") for p in j["candidates"][0]["content"]["parts"])
     if arama:                                   # Google Arama dayanakları → açıklama için kaynak listesi
         for c in (j["candidates"][0].get("groundingMetadata") or {}).get("groundingChunks", []):
