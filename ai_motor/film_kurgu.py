@@ -37,9 +37,9 @@ def sure_olc(yol):
 
 
 # ------------------------------------------------------------------ anlatım
-def anlatim_uret(metinler, dizin):
-    """{id: wav yolu} — boş metinli bölümlerin anlatımı yoktur."""
-    cs = [{"id": i, "metin": m} for i, m in metinler.items() if m]
+def anlatim_uret(metinler, dizin, tonlar=None):
+    """{id: wav yolu} — boş metinli bölümlerin anlatımı yoktur. tonlar: {id: gergin|destansi|...} (anlatıcı duygusu)."""
+    cs = [{"id": i, "metin": m, **({"ton": (tonlar or {}).get(i)} if (tonlar or {}).get(i) else {})} for i, m in metinler.items() if m]
     if not cs:
         return {}
     if os.environ.get("ANLATIM_SAHTE"):
@@ -277,7 +277,8 @@ def main():
     P = json.load(open(plan_yol))
     dizin = os.path.join(os.path.dirname(os.path.abspath(cikti)), "_kurgu_" + P["ad"]); os.makedirs(dizin, exist_ok=True)
     B = P["bolumler"]
-    wavlar = anlatim_uret({f"b{i:02d}": b.get("anlatim", "") for i, b in enumerate(B)}, dizin)
+    wavlar = anlatim_uret({f"b{i:02d}": b.get("anlatim", "") for i, b in enumerate(B)}, dizin,
+                          {f"b{i:02d}": b.get("ton", "") for i, b in enumerate(B)})
     foley_hazirla(P, B, klasor, dizin)
     sesler = {i: wav_oku(p) for i, p in wavlar.items()}
 

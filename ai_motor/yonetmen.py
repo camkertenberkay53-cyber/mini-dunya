@@ -34,6 +34,9 @@ def anahtar():
     return a
 
 
+KAYNAKLAR = []   # araştırma ve doğrulamada Google Arama dayanakları (video açıklamasına)
+
+
 def gemini(istem, json_mu=True, arama=False):
     govde = {"contents": [{"parts": [{"text": istem}]}], "generationConfig": {"temperature": 0.6}}
     if arama:
@@ -44,6 +47,11 @@ def gemini(istem, json_mu=True, arama=False):
                                data=json.dumps(govde).encode(), headers={"Content-Type": "application/json", "x-goog-api-key": anahtar()})
     j = json.loads(urllib.request.urlopen(r, timeout=240).read())
     metin = "".join(p.get("text", "") for p in j["candidates"][0]["content"]["parts"])
+    if arama:                                   # Google Arama dayanakları → açıklama için kaynak listesi
+        for c in (j["candidates"][0].get("groundingMetadata") or {}).get("groundingChunks", []):
+            w = c.get("web") or {}
+            if w.get("uri") and w.get("title") and w["title"] not in {k["baslik"] for k in KAYNAKLAR}:
+                KAYNAKLAR.append({"baslik": w["title"], "uri": w["uri"]})
     if not json_mu:
         return metin
     metin = re.sub(r"^```(?:json)?\s*|\s*```$", "", metin.strip())
@@ -102,7 +110,7 @@ Return ONLY JSON:
  "karakterler":[{{"id":"fatih","ad":"Fatih Sultan Mehmed","unvan":"Osmanlı Padişahı (1451–1481)","kart":"English visual description: age, face, beard, clothing, colors, armor, headwear"}}],
  "mekanlar":[{{"id":"vadi","kart":"English description of the terrain with fortress/forest/river/rocks, season, weather (clear daylight)"}}],
  "ordular":[{{"ad":"side name in Turkish","komutan":"...","asker":[min,max],"notlar":["3 short Turkish notes"]}}],
- "bolumler":[{{"tip":"klip|kare|bilgi|harita","anlatim":"Turkish narration or empty",
+ "bolumler":[{{"tip":"klip|kare|bilgi|harita","anlatim":"Turkish narration or empty","ton":"gergin|destansi|huzunlu|sakin|merak|zafer",
    "plan":"genis|hava|orta|yakin|detay","mekan":"mekan id","karakterler":["ids visible"],
    "gorsel":"English: exactly what the camera sees (period-accurate details)",
    "hareket":"English: motion and camera movement for video (empty for kare)",
@@ -202,7 +210,7 @@ def derle(K, konu, ad):
         if b.get("kahraman"):
             c["kahraman"] = True
         cekimler.append(c)
-        bol = {"tip": b["tip"], "anlatim": anl}
+        bol = {"tip": b["tip"], "anlatim": anl, "ton": b.get("ton", "")}
         if b["tip"] == "klip":
             bol["dosya"] = isim
         else:
@@ -244,6 +252,39 @@ Lines:
 {satirlar}
 Return ONLY a JSON list of corrections: [{{"no": n, "yeni": "corrected Turkish line", "neden": "short reason"}}] ([] if all fine)."""
 
+
+
+DOKTOR = """You are a senior script editor for top history-documentary YouTube channels. Improve ONLY the Turkish
+'anlatim' lines of this script for audience retention WITHOUT changing any fact, number, name or date and without adding
+new facts. Apply: (1) the opening drops the viewer into a tense moment and delays context (no 'bu videoda' / no greeting);
+(2) a re-hook / open loop roughly every 8-10 sections ("ama asıl sürpriz henüz gelmemişti" style, varied, never cliché
+repetition); (3) concrete sensory details over abstract statements; (4) each line speakable in about 5-6 seconds
+(max {kel} words), natural spoken Turkish, no listy phrasing; (5) disputed numbers phrased as estimates; (6) a strong
+closing line. Keep empty lines empty. Also set "ton" for each section (gergin|destansi|huzunlu|sakin|merak|zafer).
+Return ONLY JSON: {{"satirlar":[{{"no":index,"anlatim":"...","ton":"..."}}]}} for ALL sections in order.
+SCRIPT:
+{satirlar}"""
+
+
+def doktor(K):
+    """Senaryo doktoru: izleyici tutma (kanca, yeniden kanca, açık döngü, tempo) için anlatımı cilalar; olgu değişmez.
+    Ardından dogrula() yine çalışır → cilalanmış metin de kaynaklarla denetlenir."""
+    B = K.get("bolumler", [])
+    try:
+        sat = "\n".join(f"{i}. [{b.get('tip')}/{b.get('plan', '')}] {b.get('anlatim') or ''}" for i, b in enumerate(B))
+        cevap = gemini(DOKTOR.format(satirlar=sat, kel=14 if KISA else 24))
+        n = 0
+        for x in cevap.get("satirlar", []):
+            i = int(x.get("no", -1))
+            if 0 <= i < len(B):
+                if (B[i].get("anlatim") or "").strip() and (x.get("anlatim") or "").strip():
+                    B[i]["anlatim"] = x["anlatim"].strip(); n += 1
+                if x.get("ton"):
+                    B[i]["ton"] = x["ton"]
+        print(f"DOKTOR: {n} anlatım satırı cilalandı", flush=True)
+    except Exception as e:
+        print("DOKTOR çalışmadı (senaryo olduğu gibi):", type(e).__name__, str(e)[:160], flush=True)
+    return K
 
 def dogrula(K, konu):
     """Doğrulama turu: her anlatım cümlesi Google Arama dayanaklı Gemini ile kontrol edilir; yalnız hatalı olanlar düzeltilir."""
@@ -291,11 +332,15 @@ def main():
                 "The last section ends with a strong line that makes viewers want the full documentary. "
                 "Ignore the duel/charge long-take rule below except for at most one 2-section devam pair.").format(n=sn)
     K = gemini(SENARYO.format(konu=konu, olgular=olgular[:12000], sn=sn, dk=HEDEF_DK, harita_notu=notu, kisa_notu=kisa))
+    K = doktor(K)
     K = dogrula(K, konu)
     is_, film = derle(K, konu, ad)
     json.dump(K.get("dogrulama", []), open(os.path.join(BURASI, "isler", "arastirma", ad + "_dogrulama.json"), "w"), ensure_ascii=False, indent=1)
     json.dump(is_, open(os.path.join(BURASI, "isler", ad + ".json"), "w"), ensure_ascii=False, indent=1)
+    film["kaynaklar"] = KAYNAKLAR[:15]
     json.dump(film, open(os.path.join(BURASI, "isler", "film", ad + ".json"), "w"), ensure_ascii=False, indent=1)
+    with open(os.path.join(BURASI, "isler", "arastirma", ad + "_kaynaklar.txt"), "w") as f:   # video açıklamasına
+        f.write("Kaynaklar:\n" + "".join(f"- {k['baslik']}\n" for k in KAYNAKLAR[:15]))   # (arama bağlantıları geçici: yalnız site adı)
     v = sum(1 for c in is_["cekimler"] if not c.get("sadece_kare"))
     print(f"YONETMEN_TAMAM {ad}: {len(film['bolumler'])} bölüm, {v} video klip, "
           f"{len(is_['cekimler']) - v} canlı kare, {sum(1 for c in is_['cekimler'] if c.get('kahraman'))} kahraman", flush=True)

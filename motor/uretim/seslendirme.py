@@ -94,6 +94,8 @@ def _hedefler(cumleler: list[dict], konusan: str, cfg: dict, motor: str) -> dict
         ses = {x: v for x, v in cfg["voices"][kon].items() if x not in ("chirp3hd", "elevenlabs", "gemini_belgesel")}
         if motor == "gemini":   # Faz-80: anahtar kendi ses/üslubunu taşır (üslup değişirse yeniden üretilir)
             ses = {"gemini": _gemini_ses(kon, cfg)}
+            if c.get("ton") in TONLAR:   # AI film: bölüm duygusu (yoksa davranış aynen eskisi)
+                ses["ton"] = c["ton"]
         if motor in ("chirp3hd", "elevenlabs"):   # Faz-68: HD motorun anahtarı kendi ses ayarını (+ ses kimliğini) taşır
             ses = {motor: cfg["voices"][kon].get(motor), "ses_kimligi": os.environ.get("ELEVENLABS_VOICE_ID")}
         proz = None
@@ -103,6 +105,8 @@ def _hedefler(cumleler: list[dict], konusan: str, cfg: dict, motor: str) -> dict
             proz = ses_yonetmeni.edge_prozodisi(cfg["voices"][kon]["edge"], c["ses"])
             anahtar_ += ["yonetmen-1", proz]
         anahtar = hashlib.sha1(json.dumps(anahtar_, ensure_ascii=False).encode()).hexdigest()[:16]
+        if motor == "gemini" and c.get("ton") in TONLAR:
+            proz = {"ton": c["ton"]}
         h[c["id"]] = (metin, ONBELLEK / f"{anahtar}.wav", kon, proz)
     return h
 
@@ -212,6 +216,17 @@ def _tts_istemi(uslup: str, metin: str) -> str:
     return f"{uslup}\nŞu metni Türkçe, bu üslupla seslendir; başka hiçbir şey söyleme:\n\n{metin}"
 
 
+# AI film anlatıcısı için bölüm duygusu → Gemini TTS üslup eki (yalnız cümlede "ton" varsa kullanılır)
+TONLAR = {
+    "gergin": "Bu bölümde gerilim yüksek: biraz daha hızlı, alçak ve baskılı bir sesle, nefes nefese olmadan.",
+    "destansi": "Bu bölüm destansı: güçlü, geniş, vurgulu ve ağırbaşlı oku; önemli kelimelerde hafif duraksa.",
+    "huzunlu": "Bu bölüm hüzünlü: yavaş, yumuşak, ağır ve saygılı bir tonla oku.",
+    "sakin": "Bu bölüm bilgilendirici ve sakin: net, dengeli, akıcı bir belgesel tonuyla oku.",
+    "merak": "Bu bölüm merak uyandırıyor: gizemli, hafif fısıltıya yakın, cümle sonunda askıda bırakan bir tonla oku.",
+    "zafer": "Bu bölüm zafer anı: coşkulu ama ölçülü, yükselen bir enerjiyle oku.",
+}
+
+
 def _gemini_ses(kon: str, cfg: dict) -> tuple[str, str]:
     v = cfg["voices"].get(kon) or {}
     a = cfg["voices"].get("anlatici") or {}
@@ -300,6 +315,8 @@ def _uret(motor: str, eksik: list[tuple], cfg: dict, konusan: str) -> None:
         def tek(x):   # Faz-84: 4'lü paralel (uzun videoda ~200 cümle sırayla çok yavaştı); ilk hata yükselir
             cid, m, wav, kon, _p = x
             ses, uslup = _gemini_ses(kon, cfg)
+            if isinstance(_p, dict) and _p.get("ton") in TONLAR:
+                uslup = f"{uslup} {TONLAR[_p['ton']]}"
             tahmin_usd = len(m) * maliyet.ses_fiyati("gemini")
             tahmin_tl = butce.cagri_oncesi("ses", "gemini", tahmin_usd)
             try:

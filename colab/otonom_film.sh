@@ -16,7 +16,7 @@ pip -q install pyyaml google-genai 2>&1 | tail -1
 python ai_motor/yonetmen.py "${KONU:-}" || { echo "YONETMEN_HATA"; exit 1; }
 AD=$(ls -t ai_motor/isler/film/*.json | head -1 | xargs -n1 basename | sed 's/\.json$//')
 D=$K/isler/$AD; mkdir -p $D/bilgi && cp ai_motor/isler/$AD.json $D/is.json && cp ai_motor/isler/film/$AD.json $D/film.json \
-  && cp ai_motor/isler/bilgi/${AD}_*.json $D/bilgi/ 2>/dev/null; cp ai_motor/isler/arastirma/$AD.md $D/ 2>/dev/null
+  && cp ai_motor/isler/bilgi/${AD}_*.json $D/bilgi/ 2>/dev/null; cp ai_motor/isler/arastirma/$AD.md ai_motor/isler/arastirma/${AD}_kaynaklar.txt $D/ 2>/dev/null
 echo "FILM_ADI $AD"
 # v3_gece.sh aynı depoyu yeniden klonlar; yönetmenin ürettiği dosyalar Drive'dan geri kopyalansın diye ISLER_KAYNAK verilir
 IS=$AD FILM=$AD ISLER_KAYNAK=$K/isler/$AD bash /content/md/colab/v3_gece.sh
