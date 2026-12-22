@@ -20,8 +20,13 @@ def bul(desen):
     return d[0]
 
 
-yuksek = bul("*i2v_A14b_high_noise_scaled_fp8_e4m3*4step*.safetensors")
-dusuk = bul("*i2v_A14b_low_noise_scaled_fp8_e4m3*4step*.safetensors")
+SURUM = os.environ.get("WAN14_SURUM", "")          # "720p_260412": 720p'ye özel eğitilmiş yeni damıtma (A/B testinden sonra)
+if SURUM:
+    yuksek = bul(f"*i2v_A14b_high_noise*{SURUM}*fp8*.safetensors")
+    dusuk = bul(f"*i2v_A14b_low_noise*{SURUM}*fp8*.safetensors")
+else:
+    yuksek = bul("*i2v_A14b_high_noise_scaled_fp8_e4m3*4step*.safetensors")
+    dusuk = bul("*i2v_A14b_low_noise_scaled_fp8_e4m3*4step*.safetensors")
 try:
     import sageattention  # noqa: F401
     ATTN = "sage_attn2"
@@ -75,6 +80,16 @@ if os.environ.get("SVI", "1") == "1" and os.path.basename(GIRDI).endswith("_son.
             print(f"SVI açık: {os.path.basename(yl)} / {os.path.basename(dl)} güç={guc}", flush=True)
     except Exception as e:
         print("SVI yüklenemedi, normal devam:", type(e).__name__, str(e)[:160], flush=True)
+# Hareket düzeltme LoRA'sı (Apache-2.0): 4 adımlı damıtmanın "ağır çekim" eğilimini giderir — HAREKET_LORA=1
+if os.environ.get("HAREKET_LORA") == "1":
+    hl = sorted(glob.glob(os.path.join(os.environ.get("HAREKET_DIR", "/content/hareket_lora"), "**", "*motion_fix_*.safetensors"), recursive=True))
+    hy, hd = [x for x in hl if "high" in x], [x for x in hl if "low" in x]
+    if hy and hd:
+        g_ = float(os.environ.get("HAREKET_GUC", "1.0"))
+        config.setdefault("lora_configs", []).extend([{"name": "high_noise_model", "path": hy[0], "strength": g_},
+                                                      {"name": "low_noise_model", "path": hd[0], "strength": g_}])
+        config["lora_mode"] = "separate"
+        print(f"Hareket LoRA açık: güç={g_}", flush=True)
 print(f"WAN14 ayar: {H}x{W}, {KARE} kare, dikkat={ATTN}, nicemleme={QUANT}", flush=True)
 t = time.time()
 from lightx2v import LightX2VPipeline
