@@ -36,6 +36,17 @@ def yaz(*a):
     print(*a, flush=True)
 
 
+def drive_bekle(dk=15):
+    """Drive bağlantısı koparsa (22 Ara: klasör görünmez oldu, rakip/kimlik/arazi sessizce atlandı) geri gelmesini bekler."""
+    for n in range(dk * 4):
+        if os.path.isdir(CIKTI):
+            return True
+        if n == 0:
+            yaz("DRIVE_KOPTU: klasör görünmüyor, bekleniyor")
+        time.sleep(15)
+    raise RuntimeError("Drive geri gelmedi")
+
+
 def secerek_uret(pipe, yol, istem, w, h, tohum, aday=ADAY, hakem_istem=None):
     """Aday üret, Gemini hakemle en iyisini kaydet. Dönüş: puan (hakem yoksa None)."""
     en_iyi, en_puan, rapor = None, -1.0, []
@@ -44,7 +55,7 @@ def secerek_uret(pipe, yol, istem, w, h, tohum, aday=ADAY, hakem_istem=None):
                    generator=torch.Generator("cpu").manual_seed(tohum + 1000 * a)).images[0].convert("RGB")
         if aday == 1:
             en_iyi = img; break
-        gec = yol + f".aday{a}.jpg"; img.save(gec, quality=95)
+        gec = f"/tmp/{os.path.basename(yol)}.aday{a}.jpg"; img.save(gec, quality=95)   # aday yerelde: Drive takılması üretimi düşürmesin
         p_ = kare_hakem.puanla(gec, hakem_istem or istem)
         os.remove(gec)
         puan = p_["puan"] if p_ else (5.0 if a == 0 else -1)
@@ -93,7 +104,14 @@ if eksik_kare or eksik_ref:
             yaz(f"  referans: {kid} puan={p}")
         for n, (i, c, yol, w, h) in enumerate(eksik_kare, 1):
             ts = time.time()
-            p = secerek_uret(pipe, yol, c["kare_istem"], w, h, int(c.get("tohum", 7)), hakem_istem=c["kare_istem"])
+            for deneme in (1, 2):                 # tek karedeki hata kalan kareleri düşürmesin
+                try:
+                    drive_bekle()
+                    p = secerek_uret(pipe, yol, c["kare_istem"], w, h, int(c.get("tohum", 7)), hakem_istem=c["kare_istem"])
+                    break
+                except Exception as e:
+                    p = None; yaz(f"  kare hatası ({deneme}. deneme) {os.path.basename(yol)}:", type(e).__name__, str(e)[:160])
+                    torch.cuda.empty_cache()
             yaz(f"  kare {n}/{len(eksik_kare)}: {os.path.basename(yol)} puan={p} ({round(time.time() - ts)} sn)")
         bosalt(pipe)
     except Exception as e:
@@ -101,6 +119,7 @@ if eksik_kare or eksik_ref:
 
 # ---------- 2b) Rakip model: Qwen-Image-2512 (Apache-2.0, insan gerçekçiliği güçlü) ----------
 # Hareketli (video) çekimlerin başlangıç karesi için ikinci bir aday; Gemini hakem Z-Image karesiyle yarıştırır, iyisi kalır.
+drive_bekle()
 rakipler = [(i, c, yol, w, h) for i, c, yol, w, h in isler if not c.get("sadece_kare") and os.path.exists(yol)
             and not os.path.exists(yol + ".rakip.json")]
 if os.environ.get("RAKIP", "1") == "1" and rakipler:
@@ -142,6 +161,7 @@ if os.environ.get("RAKIP", "1") == "1" and rakipler:
         yaz("RAKIP aşaması çalışmadı (Z-Image kareleri kalır):", type(e).__name__, str(e)[:300])
 
 # ---------- 3) Kimlik uyarlama: Qwen-Image-Edit-2511 ----------
+drive_bekle()
 hedefler = []
 if os.environ.get("KIMLIK", "1") == "1":
     for i, c, yol, w, h in isler:
@@ -201,6 +221,7 @@ if hedefler:
 # ---------- 4) Arazi: gerçek coğrafya iskeleti → fotoğraf gerçekliğinde havadan çekim karesi ----------
 # 3B çizim (gerçek uydu + yükseklik) yalnız kompozisyonu verir; Qwen-Image-Edit aynı dağ/vadi/nehir düzenini koruyarak
 # sinematik bir helikopter fotoğrafına çevirir; motor bu kareden Wan ile dron çekimi üretir (oyun görüntüsü değil).
+drive_bekle()
 arazi_isler = [(i, c) for i, c in enumerate(j["cekimler"]) if c.get("arazi")]
 for i, c in arazi_isler:
     yol = os.path.join(CIKTI, f"{i:02d}_kare.jpg"); ham = yol.replace("_kare.jpg", "_kare.ham.jpg")
