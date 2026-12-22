@@ -30,19 +30,19 @@ while IFS=$'\t' read -r KARE ISTEM TOHUM; do
   s=$((s+1))
   for AYAR in ${AYARLAR:-A B C D}; do
     case $AYAR in A) E="NAG=0";; B) E="NAG=0 WAN14_SURUM=720p_260412";; C) E="NAG=0 WAN14_SURUM=720p_260412 HAREKET_LORA=1";;
-                  D) E="NAG=1 WAN14_SURUM=720p_260412 HAREKET_LORA=1";; esac
+                  D) E="NAG=1 WAN14_SURUM=720p_260412 HAREKET_LORA=1";; E) E="NAG=1 WAN14_SURUM=720p_260412";; esac
     OUT=$C/s${s}_${AYAR}.mp4
     [ -f "$OUT" ] && continue
     T0=$(date +%s)
-    env $E TOHUM=$TOHUM SVI=0 $PY ai_motor/wan14_uret.py "$KARE" "$OUT" "$ISTEM" "$NEG" 5 1280 704 2>&1 | grep -E "ayar|LoRA|Hata|Error|rror" | tail -3
-    echo "s$s $AYAR: $(( $(date +%s) - T0 )) sn  $(python ai_motor/hakem.py "$OUT" "$ISTEM" 2>/dev/null | tail -1)"
+    env $E TOHUM=$TOHUM SVI=0 $PY ai_motor/wan14_uret.py "$KARE" "$OUT" "$ISTEM" "$NEG" 5 1280 704 < /dev/null 2>&1 | grep -E "ayar|LoRA|Hata|Error|rror" | tail -3
+    echo "s$s $AYAR: $(( $(date +%s) - T0 )) sn  $(python ai_motor/hakem.py "$OUT" "$ISTEM" 2>/dev/null < /dev/null | tail -1)"
   done
 done < /tmp/ab_secim.txt
 # yan yana karşılaştırma: her sahne için A | B | C (etiketli), sahneler art arda
 L=""; for x in $(seq 1 $s); do
   G=""; N=0; F=""
   for AYAR in A B C D; do [ -f $C/s${x}_$AYAR.mp4 ] || continue
-    case $AYAR in A) T="A eski";; B) T="B yeni 720p";; C) T="C yeni + hareket";; D) T="D yeni + hareket + NAG";; esac
+    case $AYAR in A) T="A eski";; B) T="B yeni 720p";; C) T="C yeni + hareket";; D) T="D yeni + hareket + NAG";; E) T="E yeni + NAG";; esac
     G="$G -i $C/s${x}_$AYAR.mp4"; F="$F[$N]scale=640:-2,drawtext=text='$T':x=20:y=20:fontsize=26:fontcolor=white:box=1:boxcolor=black@0.5[v$N];"; N=$((N+1)); done
   Y=""; for i in $(seq 0 $((N-1))); do Y="$Y[v$i]"; done
   ffmpeg -v error -y $G -filter_complex "${F}${Y}hstack=$N" \

@@ -54,7 +54,8 @@ for gurultu in ("high_noise", "low_noise"):                 # her uzman için ya
 print("FP8 dosyaları:", sec, flush=True)
 for f in sec:
     hf_hub_download("lightx2v/Wan2.2-Distill-Models", f, local_dir=DAMITIK)
-if os.environ.get("WAN14_SURUM"):                           # yeni 720p damıtma (topluluk FP8 dönüşümü) — A/B testi için
+os.environ.setdefault("WAN14_SURUM", "720p_260412")         # varsayılan sürüm (A/B testinde en iyi)
+if os.environ.get("WAN14_SURUM"):                           # yeni 720p damıtma (topluluk FP8 dönüşümü)
     d_ = os.environ.get("WAN14_SURUM_DEPO", "gufisha/WAN2.2")
     for f in [f for f in list_repo_files(d_) if os.environ["WAN14_SURUM"] in f and f.endswith("_fp8.safetensors")]:
         hf_hub_download(d_, f, local_dir=DAMITIK); print("yeni sürüm:", f, flush=True)

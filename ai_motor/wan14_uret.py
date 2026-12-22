@@ -20,11 +20,13 @@ def bul(desen):
     return d[0]
 
 
-SURUM = os.environ.get("WAN14_SURUM", "")          # "720p_260412": 720p'ye özel eğitilmiş yeni damıtma (A/B testinden sonra)
-if SURUM:
+SURUM = os.environ.get("WAN14_SURUM", "720p_260412")   # A/B (22 Ara): yeni 720p damıtma 60.5 > eski 55.3 → varsayılan; eski için WAN14_SURUM=""
+try:
+    if not SURUM:
+        raise FileNotFoundError("eski sürüm istendi")
     yuksek = bul(f"*i2v_A14b_high_noise*{SURUM}*fp8*.safetensors")
     dusuk = bul(f"*i2v_A14b_low_noise*{SURUM}*fp8*.safetensors")
-else:
+except FileNotFoundError:                          # yeni sürüm indirilemediyse eski damıtmaya düş (üretim durmaz)
     yuksek = bul("*i2v_A14b_high_noise_scaled_fp8_e4m3*4step*.safetensors")
     dusuk = bul("*i2v_A14b_low_noise_scaled_fp8_e4m3*4step*.safetensors")
 try:
@@ -94,7 +96,7 @@ print(f"WAN14 ayar: {H}x{W}, {KARE} kare, dikkat={ATTN}, nicemleme={QUANT}", flu
 t = time.time()
 from lightx2v import LightX2VPipeline
 # NAG: damıtılmış 4 adımda negatif istemi (bozulma/oyun görüntüsü) yeniden etkin kılar — NAG=0 kapatır
-if os.environ.get("NAG", "1") == "1" and NEG.strip():
+if os.environ.get("NAG", "0") == "1" and NEG.strip():   # A/B E testi sonucuna göre açılacak
     try:
         sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
         import nag_yama
