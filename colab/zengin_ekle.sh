@@ -10,4 +10,4 @@ echo "ZENGIN_EKLE_BASLA $(date) $AD"
 cd /content && rm -rf /content/md_z && git clone -q --depth 1 -b kaggle-gpu-test https://github.com/camkertenberkay53-cyber/mini-dunya /content/md_z
 cd /content/md_z && pip -q install pyyaml soundfile 2>&1 | tail -1
 MD=$D/$AD.md; [ -f "$MD" ] || MD=""
-python ai_motor/zenginlestir.py $D/is.json $D/film.json "$MD" $K/cikti/$AD && echo "ZENGIN_EKLE_TAMAM $(date)"
+ZENGIN_YENIDEN=${ZENGIN_YENIDEN:-0} python ai_motor/zenginlestir.py $D/is.json $D/film.json "$MD" $K/cikti/$AD && echo "ZENGIN_EKLE_TAMAM $(date)"

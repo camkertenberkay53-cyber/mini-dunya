@@ -5,7 +5,7 @@ Yedek (anahtar/kota yoksa): görüntü ölçümleri (netlik, pozlama, kareler ar
 son satır HAKEM {json} yazılır ("puan" alanı motorun çekim seçimi ve yeniden üretim kararı için kullanılır)."""
 import base64, json, os, subprocess, sys, tempfile, urllib.request
 
-MODELLER = [m for m in os.environ.get("HAKEM_MODELLER", "gemini-flash-latest,gemini-2.5-flash").split(",") if m]
+MODELLER = [m for m in os.environ.get("HAKEM_MODELLER", "gemini-flash-latest,gemini-pro-latest,gemini-flash-lite-latest").split(",") if m]
 SORU = """You are a strict quality judge for a cinematic historical war documentary. Every clip must look like real
 live-action film footage, NOT a video game or CGI (a Total War / Mount & Blade look is a failure).
 Watch this 5-second AI-generated clip. Intended shot: "{istem}"

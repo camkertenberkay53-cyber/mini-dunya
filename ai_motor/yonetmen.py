@@ -21,7 +21,7 @@ KISA = os.environ.get("KISA") == "1"                 # Shorts modu: ~45 sn, dike
 MAX_KAHRAMAN = int(os.environ.get("MAX_KAHRAMAN", "11"))
 MODEL = os.environ.get("YONETMEN_MODEL", "gemini-flash-latest")
 # aşırı yükte (503) sırayla denenecek yedek modeller
-YEDEK_MODELLER = [m for m in os.environ.get("YONETMEN_YEDEK", "gemini-2.5-flash,gemini-pro-latest,gemini-2.5-pro").split(",") if m]
+YEDEK_MODELLER = [m for m in os.environ.get("YONETMEN_YEDEK", "gemini-pro-latest,gemini-flash-lite-latest").split(",") if m]
 PLAN_ON = {"genis": "Wide establishing shot", "hava": "Aerial drone shot", "orta": "Medium shot",
            "yakin": "Close-up shot", "detay": "Extreme close-up detail shot"}
 CEVRE = "layered composition with rich foreground, midground and background detail, never an empty plain"
@@ -48,7 +48,7 @@ def gemini(istem, json_mu=True, arama=False):
     son = None
     modeller = [MODEL] + [m for m in YEDEK_MODELLER if m != MODEL]
     for deneme in range(10):
-        model = modeller[min(len(modeller) - 1, deneme // 2)]   # her model 2 kez; ısrarlı aşırı yükte sıradaki modele           # 503 (aşırı yük) / 429 / 500 / ağ kopması → bekleyip yeniden dene (10 sn … ~5 dk)
+        model = modeller[min(len(modeller) - 1, deneme // 2)]   # noqa   # her model 2 kez; ısrarlı aşırı yükte sıradaki modele           # 503 (aşırı yük) / 429 / 500 / ağ kopması → bekleyip yeniden dene (10 sn … ~5 dk)
         try:
             r = urllib.request.Request(f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent",
                                        data=json.dumps(govde).encode(), headers={"Content-Type": "application/json", "x-goog-api-key": anahtar()})
@@ -62,6 +62,10 @@ def gemini(istem, json_mu=True, arama=False):
             son = e
         except (urllib.error.URLError, TimeoutError, ConnectionError, RuntimeError) as e:
             son = e
+        if isinstance(son, urllib.error.HTTPError) and son.code == 404:      # model yok/kalkmış → beklemeden sıradakine
+            modeller = [m for m in modeller if m != model] or modeller
+            print(f"Gemini modeli bulunamadı [{model}] → yedek modele geçiliyor", flush=True)
+            continue
         bekle = min(120, 10 * 2 ** (deneme % 4))
         print(f"Gemini geçici hata [{model}] ({son}); {bekle} sn sonra yeniden ({deneme + 1}/10)", flush=True)
         time.sleep(bekle)

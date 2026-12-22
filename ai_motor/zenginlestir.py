@@ -155,9 +155,16 @@ def zenginlestir(is_yol, film_yol, md_yol, cikti):
     os.makedirs(cikti, exist_ok=True)
     J, F = json.load(open(is_yol)), json.load(open(film_yol))
     if F.get("zengin"):
-        yaz("bu plan zaten zenginleştirilmiş, atlandı"); return
-    for y in (is_yol, film_yol):                         # geri dönüş için yedek
-        shutil.copy(y, y + ".yedek")
+        if os.environ.get("ZENGIN_YENIDEN") == "1" and all(os.path.exists(y + ".yedek") for y in (is_yol, film_yol)):
+            for y in (is_yol, film_yol):                     # önceki zenginleştirme geri alınır, temiz plandan yeniden
+                shutil.copy(y + ".yedek", y)
+            J, F = json.load(open(is_yol)), json.load(open(film_yol))
+            yaz("önceki zenginleştirme geri alındı, yeniden yapılıyor")
+        else:
+            yaz("bu plan zaten zenginleştirilmiş, atlandı"); return
+    else:
+        for y in (is_yol, film_yol):                         # geri dönüş için yedek
+            shutil.copy(y, y + ".yedek")
     B = F["bolumler"]; konu = F.get("aciklama") or J.get("baslik") or J["ad"]
     kar = {k["id"]: k for k in J.get("karakterler", [])}
     olgular = open(md_yol).read()[:9000] if md_yol and os.path.exists(md_yol) else ""
@@ -167,6 +174,20 @@ def zenginlestir(is_yol, film_yol, md_yol, cikti):
         P = json_al(yonetmen.gemini(PLAN.format(konu=konu, karakterler=karl, olgular=olgular, bolumler=ozet), json_mu=False, arama=True)) or {}
     except Exception as e:
         yaz("plan alınamadı, zenginleştirme yok:", type(e).__name__, str(e)[:160]); sys.exit(2)
+    json.dump(P, open(os.path.join(cikti, "zengin_plan.json"), "w"), ensure_ascii=False, indent=1)   # inceleme için ham plan
+
+    def kid_bul(x):                                    # Gemini karakteri kimlik yerine adıyla yazabilir
+        x = (x or "").strip().lower()
+        if x in kar:
+            return x
+        for k_, v_ in kar.items():
+            ad_ = v_.get("ad", "").lower()
+            if x and (x == ad_ or x in ad_ or ad_ in x or x.split()[0] == ad_.split()[0]):
+                return k_
+        return None
+    for d in P.get("diyaloglar") or []:
+        for s_ in d.get("satirlar", []):
+            s_["karakter"] = kid_bul(s_.get("karakter")) or s_.get("karakter")
     n = len(B); ilk = 8
     dogru_yer = lambda i: isinstance(i, int) and ilk <= i < n          # noqa: E731
     ekler = []          # (konum, sıra, [bölümler]) — 'sonra' i → i+1 konumuna eklenir; 'once' i → i konumuna
@@ -191,6 +212,8 @@ def zenginlestir(is_yol, film_yol, md_yol, cikti):
     for k, d in enumerate((P.get("diyaloglar") or [])[:3]):
         sat = [s for s in d.get("satirlar", []) if s.get("karakter") in kar and (s.get("metin") or "").strip()][:4]
         if len(sat) < 2 or not dogru_yer(d.get("sonra")):
+            yaz(f"diyalog {k} atlandı: {len(sat)} geçerli satır, sonra={d.get('sonra')} "
+                f"(karakterler: {[x.get('karakter') for x in d.get('satirlar', [])]})")
             continue
         konusanlar = list(dict.fromkeys(s["karakter"] for s in sat))
         taraf = {kid: ("left third of the frame, facing right" if m % 2 == 0 else "right third of the frame, facing left")

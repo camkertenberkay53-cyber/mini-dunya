@@ -5,7 +5,7 @@ Anahtar: GEMINI_API_KEY ya da /root/.gemini_anahtar. Anahtar/kota yoksa None dö
 Kullanım (modül): puanla(jpg_yolu, istem) -> {"puan": 0-10, ...} | None"""
 import base64, json, os, urllib.request
 
-MODELLER = [m for m in os.environ.get("HAKEM_MODELLER", "gemini-flash-latest,gemini-2.5-flash").split(",") if m]
+MODELLER = [m for m in os.environ.get("HAKEM_MODELLER", "gemini-flash-latest,gemini-pro-latest,gemini-flash-lite-latest").split(",") if m]
 SORU = """You are a strict film-quality judge for a historical war documentary that must look like real live-action
 cinema, NOT a video game (Total War / Mount & Blade look is a failure). Judge the image against the intended shot:
 "{istem}"
