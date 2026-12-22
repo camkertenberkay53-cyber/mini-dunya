@@ -3,7 +3,7 @@ baş/beden hareketli video. Altyapı: Wan2.1-I2V-14B-480P (Apache-2.0) + chinese
 lightx2v 4 adımlı damıtma LoRA'sı (Apache-2.0) + InfiniteTalk FP8 ağırlıkları.
 Ayrı sanal ortam (/content/it_env): InfiniteTalk torch 2.4.1 ister; ana ortam ve Wan 2.2 ortamı bozulmaz.
 Kullanım: python ai_motor/konusma_kur.py [/content]   → başarıda /content/it_hazir dosyası; çıktı satırı KONUSMA_KUR_TAMAM"""
-import os, shutil, subprocess, sys
+import json, os, shutil, subprocess, sys, time
 
 KOK = sys.argv[1] if len(sys.argv) > 1 else "/content"
 ENV, DEPO, AG = f"{KOK}/it_env", f"{KOK}/InfiniteTalk", f"{KOK}/it_agirlik"
@@ -29,8 +29,29 @@ def yer_ac():
             shutil.rmtree(os.path.join(hub, ad), ignore_errors=True); print("disk açıldı:", ad, flush=True)
 
 
+def diyaloglari_uret():
+    """Zincirde ön çekimden hemen sonra (GPU boşken) filmin diyalog çekimlerini üretir; motor hazır dosyayı görüp atlar.
+    Böylece konuşma sorunu sabahki kurguda değil akşamdan görünür. Ayrıntı: Drive cikti/konusma.log"""
+    ad = os.environ.get("IS")
+    K = "/content/drive/MyDrive/ai_video_motoru/cikti"
+    isy = f"{KOK}/md/ai_motor/isler/{ad}.json"
+    if not ad or not os.path.exists(isy) or subprocess.run(["pgrep", "-f", r"on_kare\.py"], capture_output=True).returncode == 0:
+        return
+    with open(f"{K}/konusma.log", "a") as g:
+        for i, c in enumerate(json.load(open(isy))["cekimler"]):
+            hedef, kare = f"{K}/{ad}/{i:02d}_{c['ad']}.mp4", f"{K}/{ad}/{i:02d}_kare.jpg"
+            if not c.get("konusma") or os.path.exists(hedef) or not os.path.exists(kare) or not os.path.exists(c["konusma"]):
+                continue
+            t = time.time()
+            r = subprocess.run([sys.executable, os.path.join(os.path.dirname(os.path.abspath(__file__)), "konusma_uret.py"), kare,
+                                c["konusma"], c.get("istem", ""), hedef], capture_output=True, text=True, env=dict(os.environ, KONUSMA_PY=PY))
+            m = f"DIYALOG {c['ad']}: {'tamam' if os.path.exists(hedef) else 'HATA'} ({round(time.time() - t)} sn) {(r.stdout + r.stderr)[-500:]}"
+            print(m, flush=True); g.write(time.strftime("%H:%M ") + m + "\n"); g.flush()
+
+
 yer_ac()
 if os.path.exists(HAZIR):
+    diyaloglari_uret()
     print("KONUSMA_KUR_TAMAM (zaten kurulu)"); sys.exit(0)
 if not os.path.exists(DEPO):
     kos(f"git clone -q --depth 1 https://github.com/MeiGen-AI/InfiniteTalk {DEPO}")
@@ -101,4 +122,5 @@ open("/tmp/it_indir.py", "w").write(INDIR)
 kos(f"{PY} /tmp/it_indir.py {AG}")
 kos(f"cd {DEPO} && {PY} generate_infinitetalk.py --help > /tmp/it_yardim.txt 2>&1 || (tail -5 /tmp/it_yardim.txt; false)")
 open(HAZIR, "w").write("ok")
+diyaloglari_uret()
 print("KONUSMA_KUR_TAMAM", flush=True)

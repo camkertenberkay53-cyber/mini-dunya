@@ -1,6 +1,6 @@
 """Konuşan karakter çekimi: başlangıç karesi + konuşma sesi → dudak senkronlu video (InfiniteTalk, it_env içinde).
 Denenecek ayarlar sırayla (ilk çalışan /content/it_ayar.json'a yazılır, sonraki satırlar doğrudan onu kullanır):
-  1) LoRA gömülü int8/fp8, 8 adım   2) LoRA'sız int8/fp8, 20 adım (yavaş ama çalışır)
+  1) LoRA gömülü int8/fp8, 6 adım   2) LoRA'sız int8/fp8, 20 adım (yavaş ama çalışır)
 Kullanım: python ai_motor/konusma_uret.py KARE.jpg SES.wav "istem" CIKTI.mp4"""
 import glob, json, os, shlex, subprocess, sys, time
 
@@ -16,15 +16,17 @@ AYAR = f"{KOK}/it_ayar.json"
 BOYUT = os.environ.get("KONUSMA_BOYUT", "infinitetalk-480")
 TABAN = (f"{shlex.quote(PY)} generate_infinitetalk.py --ckpt_dir {AG}/Wan2.1-I2V-14B-480P "
          f"--wav2vec_dir {AG}/chinese-wav2vec2-base --infinitetalk_dir {AG}/InfiniteTalk/single/infinitetalk.safetensors "
-         f"--size {BOYUT} --mode streaming --motion_frame 9 --num_persistent_param_in_dit 0")
+         f"--size {BOYUT} --mode streaming --motion_frame 9")
 AYARLAR = []
 for q in ("int8", "fp8"):
     for ek in ("_lora", ""):
         f = f"{AG}/InfiniteTalk/quant_models/infinitetalk_single_{q}{ek}.safetensors"
         if os.path.exists(f):
             # LoRA'sız ağırlıkta 4 adım bozuk görüntü verir (depo, nicemlenmiş modele --lora_dir'i yok sayar) → 20 adım
-            adim = " --sample_steps 8 --sample_shift 2 --sample_text_guide_scale 1.0 --sample_audio_guide_scale 2.0" if ek else " --sample_steps 20"
-            AYARLAR.append((q + ek, f" --quant {q} --quant_dir {f}{adim}"))
+            adim = " --sample_steps 6 --sample_shift 2 --sample_text_guide_scale 1.0 --sample_audio_guide_scale 2.0" if ek else " --sample_steps 20"
+            # 24 GB kartta ağırlığın ~11 GB'ı kalıcı durur (her adımda RAM↔GPU taşıma beklemesi kalkar); sığmazsa 0 ile yavaş ama güvenli
+            for hiz, kalici in (("_hizli", 11_000_000_000), ("", 0)):
+                AYARLAR.append((q + ek + hiz, f" --quant {q} --quant_dir {f}{adim} --num_persistent_param_in_dit {kalici}"))
 AYARLAR.sort(key=lambda a: "_lora" not in a[0])
 if os.path.exists(AYAR):                          # daha önce çalışan ayar öne alınır
     iyi = json.load(open(AYAR)).get("ad")
