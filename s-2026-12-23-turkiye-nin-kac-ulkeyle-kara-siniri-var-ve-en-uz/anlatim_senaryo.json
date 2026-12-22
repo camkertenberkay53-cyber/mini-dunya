@@ -1,0 +1,359 @@
+{
+ "baslik": "Türkiye'nin En Uzun Sınırı Nasıl Çizildi? 🇹🇷 Diplomasinin Zaferi",
+ "aciklama": "Türkiye'nin en uzun kara sınırı hangi komşusuyla ve bu hat nasıl şekillendi? 1921 Ankara Antlaşması'ndan bugünün yüksek teknolojili güvenlik duvarlarına uzanan sınır hikâyesini inceliyoruz.",
+ "sahneler": [
+  {
+   "tur": "dunya",
+   "etiket": "SINIRLAR | GİZLİ HAT",
+   "baslik": "TEK BİR GÜNDE DEĞİŞEN SINIR!",
+   "kamera": {
+    "merkez": [
+     35.5,
+     39.0
+    ],
+    "genislik_km": 2400
+   },
+   "ulkeler": [
+    {
+     "iso": "TR"
+    },
+    {
+     "iso": "SY",
+     "renk": "#34495e"
+    }
+   ],
+   "buyuk_yazi": {
+    "yazi": "20 EKİM 1921",
+    "ust": "ANKARA ANTLAŞMASI",
+    "cumle": 0
+   },
+   "toplar": [
+    {
+     "iso": "TR",
+     "konum": [
+      34.0,
+      39.0
+     ],
+     "ifade": "kararli",
+     "sapka": "asker"
+    }
+   ],
+   "anlatim": [
+    {
+     "metin": "Tarihin akışı, 1921'de imzalanan tek bir diplomatik uzlaşmayla kökten değişti.",
+     "anlam": "olay",
+     "kartlar": [
+      "C5"
+     ]
+    }
+   ]
+  },
+  {
+   "tur": "harita",
+   "harita_turu": "rota",
+   "yil": 1921,
+   "kamera": {
+    "merkez": [
+     37.5,
+     36.8
+    ],
+    "genislik_km": 1200
+   },
+   "kamera_son": {
+    "merkez": [
+     38.5,
+     37.0
+    ],
+    "genislik_km": 800
+   },
+   "devletler": [
+    {
+     "ad": "Osmanlı",
+     "rakip": false,
+     "yayilma_merkezi": "Ankara"
+    }
+   ],
+   "rotalar": [
+    {
+     "yol": [
+      [
+       36.0,
+       36.5
+      ],
+      [
+       38.0,
+       36.8
+      ],
+      [
+       42.0,
+       37.1
+      ]
+     ],
+     "ikon": "ordu",
+     "etiket": "1921 Hattı",
+     "tur": "rota"
+    }
+   ],
+   "isaretler": [
+    {
+     "ikon": "tac",
+     "yer": "Ankara",
+     "etiket": "Diplomasi Masası"
+    }
+   ],
+   "anlatim": [
+    {
+     "metin": "Türk ve Fransız temsilciler Ankara Antlaşması'yla masaya oturdu.",
+     "anlam": "neden",
+     "kartlar": [
+      "C5"
+     ]
+    },
+    {
+     "metin": "Bu diplomatik manevra Türkiye lehine yeni bir güney hattı çizdi.",
+     "anlam": "degisim",
+     "kartlar": [
+      "C5"
+     ]
+    }
+   ]
+  },
+  {
+   "tur": "olcek",
+   "baslik": "KARA SINIRI UZUNLUĞU",
+   "birim": "km",
+   "ogeler": [
+    {
+     "etiket": "Tahmini Alt Sınır",
+     "deger": 877
+    },
+    {
+     "etiket": "Resmi Kaynaklar",
+     "deger": 911
+    }
+   ],
+   "anlatim": [
+    {
+     "metin": "Kaynaklara göre Türkiye ile Suriye arasındaki sınır yaklaşık 877 ile 911 kilometre arasındadır.",
+     "anlam": "karsilastirma",
+     "kartlar": [
+      "C24",
+      "C25"
+     ]
+    }
+   ]
+  },
+  {
+   "tur": "dunya",
+   "etiket": "TARİH | SURİYE",
+   "kamera": {
+    "merkez": [
+     38.0,
+     35.0
+    ],
+    "genislik_km": 1500
+   },
+   "ulkeler": [
+    {
+     "iso": "SY"
+    }
+   ],
+   "belge": {
+    "baslik": "BAĞIMSIZLIK",
+    "alt": "Suriye Devleti Kuruldu, 1944",
+    "cumle": 0
+   },
+   "toplar": [
+    {
+     "iso": "SY",
+     "konum": [
+      38.5,
+      34.8
+     ],
+     "ifade": "mutlu",
+     "sapka": "yok"
+    }
+   ],
+   "anlatim": [
+    {
+     "metin": "Suriye 1944 yılında bağımsızlığını kazanınca, bu hat iki egemen devletin resmi sınırına dönüştü.",
+     "anlam": "degisim",
+     "kartlar": [
+      "C6"
+     ]
+    },
+    {
+     "metin": "Artık komşuyuz!",
+     "konusan": "SY",
+     "anlam": "tanim",
+     "kartlar": [
+      "C6"
+     ]
+    }
+   ]
+  },
+  {
+   "tur": "dunya",
+   "etiket": "GÜVENLİK | TEKNOLOJİ",
+   "kamera": {
+    "merkez": [
+     38.2,
+     36.8
+    ],
+    "genislik_km": 1100
+   },
+   "kamera_son": {
+    "merkez": [
+     37.5,
+     36.6
+    ],
+    "genislik_km": 700
+   },
+   "ulkeler": [
+    {
+     "iso": "TR"
+    },
+    {
+     "iso": "SY",
+     "renk": "#555555"
+    }
+   ],
+   "efekt": {
+    "tur": "yangin",
+    "ulkeler": [
+     "SY"
+    ],
+    "cumle": 0
+   },
+   "rozetler": [
+    {
+     "ikon": "guvenlik",
+     "deger": "59 Kapı",
+     "konum": [
+      38.0,
+      36.9
+     ],
+     "renk": "#e74c3c"
+    }
+   ],
+   "anlatim": [
+    {
+     "metin": "2011'de bölgede tansiyon yükseldi.",
+     "anlam": "neden",
+     "kartlar": [
+      "C7"
+     ]
+    },
+    {
+     "metin": "Hatta sınır hattına yüksek güvenlikli 59 adet modern kapı kuruldu.",
+     "anlam": "buyukluk",
+     "kartlar": [
+      "C3"
+     ]
+    }
+   ]
+  },
+  {
+   "tur": "dunya",
+   "etiket": "MODERN HAT | TEKNOLOJİ",
+   "kamera": {
+    "merkez": [
+     38.5,
+     36.7
+    ],
+    "genislik_km": 850
+   },
+   "ulkeler": [
+    {
+     "iso": "TR"
+    }
+   ],
+   "foto": [
+    {
+     "ara": "Border barrier concrete wall watchtower",
+     "konum": [
+      39.0,
+      36.8
+     ],
+     "alt": "Modüler Sınır Duvarı",
+     "cumle": 0
+    }
+   ],
+   "toplar": [
+    {
+     "iso": "TR",
+     "konum": [
+      36.5,
+      37.2
+     ],
+     "ifade": "kararli",
+     "sapka": "asker"
+    }
+   ],
+   "anlatim": [
+    {
+     "metin": "2014'te sınır bariyeri inşasına başlandı ve kulekollar yapıldı.",
+     "anlam": "tanim",
+     "kartlar": [
+      "C1",
+      "C3"
+     ]
+    },
+    {
+     "metin": "Sınırlarımız son teknolojiyle korunuyor!",
+     "konusan": "TR",
+     "anlam": "tanim",
+     "kartlar": [
+      "C3"
+     ]
+    }
+   ]
+  },
+  {
+   "tur": "dunya",
+   "etiket": "TARTIŞMA | KARAR ANI",
+   "baslik": "SEN OLSAN NE YAPARDIN?",
+   "kamera": {
+    "merkez": [
+     35.5,
+     39.0
+    ],
+    "genislik_km": 2800
+   },
+   "ulkeler": [
+    {
+     "iso": "TR"
+    },
+    {
+     "iso": "SY"
+    }
+   ],
+   "buyuk_yazi": {
+    "yazi": "SENİN KARARIN NE OLURDU?",
+    "ust": "1921 ANKARA MASASI",
+    "cumle": 0
+   },
+   "toplar": [
+    {
+     "iso": "TR",
+     "konum": [
+      35.0,
+      39.0
+     ],
+     "ifade": "saskin",
+     "sapka": "yok"
+    }
+   ],
+   "anlatim": [
+    {
+     "metin": "1921'deki o kritik günde Ankara'da masada oturan diplomat siz olsaydınız hangi kararı verirdiniz?",
+     "anlam": "neden",
+     "kartlar": [
+      "C5"
+     ]
+    }
+   ]
+  }
+ ],
+ "_dikey": true
+}
