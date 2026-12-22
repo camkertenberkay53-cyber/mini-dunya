@@ -26,6 +26,13 @@ def yer_ac():
     hub = os.path.join(os.environ.get("HF_HOME", os.path.expanduser("~/.cache/huggingface")), "hub")
     for ad in ("models--Qwen--Qwen-Image-2512", "models--ovedrive--Qwen-Image-Edit-2511-4bit", "models--ovedrive--Qwen-Image-Edit-2509-4bit"):
         if os.path.isdir(os.path.join(hub, ad)):
+            # hf-hub 2.x ağırlıkları modeller arası ortak <hub>/blobs altında tutar; model klasörü yalnız kısayoldur → hedefleri de sil
+            ortak = os.path.realpath(os.path.join(hub, "blobs")) + os.sep
+            for kok_, _, ds in os.walk(os.path.join(hub, ad)):
+                for d in ds:
+                    h = os.path.realpath(os.path.join(kok_, d))
+                    if h.startswith(ortak) and os.path.isfile(h):
+                        os.remove(h)
             shutil.rmtree(os.path.join(hub, ad), ignore_errors=True); print("disk açıldı:", ad, flush=True)
 
 
