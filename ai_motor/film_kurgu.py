@@ -351,7 +351,16 @@ def main():
             w_ = os.path.join(dizin, f"sahne_{bid}.wav")
             kos(["ffmpeg", "-v", "error", "-y", "-i", src, "-vn", "-ac", "1", "-ar", str(SR), w_])
             x = wav_oku(w_); x = x / (np.abs(x).max() + 1e-6)
-            k = int(bas * SR); m = min(len(x), n - k); sahne[k:k + m] += x[:m]
+            # J-kesme: sahnenin sesi görüntüden JKES sn önce, yumuşak girişle başlar (izleyiciyi sonraki plana çeker);
+            # sonunda kısa yumuşak çıkış — kesmelerde tık/ani kopma olmaz
+            j_ = int(float(os.environ.get("JKES", "0.45")) * SR) if bas > 0 else 0
+            f_ = min(len(x) // 3, int(0.25 * SR))
+            x = x.astype(np.float32)
+            if j_:
+                giris = np.linspace(0, 1, min(j_, len(x)), dtype=np.float32); x[:len(giris)] *= giris
+            if f_:
+                x[-f_:] *= np.linspace(1, 0, f_, dtype=np.float32)
+            k = max(0, int(bas * SR) - j_); m = min(len(x), n - k); sahne[k:k + m] += x[:m]
         except Exception as e:   # sahne sesi isteğe bağlı; kurguyu bozmaz
             print("sahne sesi atlandı:", b.get("dosya"), e, flush=True)
     anl = np.zeros(n, np.float32)

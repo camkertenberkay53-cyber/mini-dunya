@@ -22,8 +22,14 @@ def main():
         kos(f"pip -q install virtualenv && python -m virtualenv -q --system-site-packages {ENV}")
         kos(f"grep -viE '^(torch|torchvision|torchaudio)([=<> ]|$)' {KOK}/requirements.txt > /tmp/seedvr_req.txt; {ENV}/bin/pip -q install -r /tmp/seedvr_req.txt 2>&1 | tail -2")
     gecici = CIKTI + ".sv.mp4"
-    r = subprocess.run([f"{ENV}/bin/python", "inference_cli.py", GIRDI, "--resolution", "1080", "--batch_size", "21",
-                        "--temporal_overlap", "4", "--output", gecici], cwd=KOK, capture_output=True, text=True)
+    temel = [f"{ENV}/bin/python", "inference_cli.py", GIRDI, "--resolution", "1080", "--batch_size", "21",
+             "--temporal_overlap", "4", "--output", gecici]
+    # 7B (FP8, ~8 GB): 3B'den belirgin daha yüksek doğruluk (Apache-2.0). Bayrak/sürüm uymazsa varsayılan 3B ile tekrar.
+    model = os.environ.get("SEEDVR_MODEL", "seedvr2_ema_7b_fp8_e4m3fn.safetensors")
+    r = subprocess.run(temel + (["--dit_model", model] if model else []), cwd=KOK, capture_output=True, text=True)
+    if r.returncode and model:
+        print("SeedVR2 7B olmadı → varsayılan model:", (r.stderr or r.stdout)[-300:], flush=True)
+        r = subprocess.run(temel, cwd=KOK, capture_output=True, text=True)
     out = gecici if os.path.exists(gecici) else (sorted(glob.glob(f"{KOK}/output/*.mp4"), key=os.path.getmtime) or [None])[-1]
     if r.returncode or not out or not os.path.exists(out):
         print("SEEDVR_HATA", (r.stderr or r.stdout)[-600:], flush=True); sys.exit(1)

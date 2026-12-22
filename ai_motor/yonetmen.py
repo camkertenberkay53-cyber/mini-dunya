@@ -113,7 +113,8 @@ Return ONLY JSON:
  "bolumler":[{{"tip":"klip|kare|bilgi|harita","anlatim":"Turkish narration or empty","ton":"gergin|destansi|huzunlu|sakin|merak|zafer",
    "plan":"genis|hava|orta|yakin|detay","mekan":"mekan id","karakterler":["ids visible"],
    "gorsel":"English: exactly what the camera sees (period-accurate details)",
-   "hareket":"English: motion and camera movement for video (empty for kare)",
+   "hareket":"English: what MOVES in the shot — people, horses, banners, dust, smoke — with speed and direction (empty for kare)",
+   "kamera":"one of: slow push in|pull back|pan left|pan right|tracking shot alongside|crane up|low-angle handheld|orbit|fixed camera",
    "kahraman":true/false, "devam":true/false, "bilgi":"baslik|ordu|null", "evreler":["map phase ids, only for harita"]}}]}}
 {harita_notu}
 {kisa_notu}
@@ -200,7 +201,11 @@ def derle(K, konu, ad):
                       f"{PLAN_ON.get(b.get('plan'), 'Medium shot')} in clear natural daylight, {b.get('gorsel', '')}. "
                       f"Setting: {mekan}. {kartlar} {CEVRE}.").strip()
         c = {"ad": isim, "plan": "genis" if b.get("plan") == "hava" else b.get("plan", "orta"), "kare_istem": kare_istem,
-             "istem": f"{b.get('hareket') or 'subtle natural motion, slow cinematic camera'}, {b.get('gorsel', '')}, crisp detail, historical epic film."}
+             # Wan I2V: görüntü sahneyi zaten tanımlar → istem önce HAREKET + KAMERA, sonra kısa sahne özeti ve sinematik etiketler
+             "istem": (f"{b.get('hareket') or 'subtle natural motion of people, cloth and dust'}. "
+                       f"Camera: {b.get('kamera') or 'slow cinematic push in'}. {b.get('gorsel', '')[:220]}. "
+                       "Real-time natural speed, realistic motion blur, natural daylight, live-action historical epic film, "
+                       "35mm film look, subtle film grain, crisp detail.")}
         if b.get("karakterler"):
             c["karakterler"] = [x for x in b["karakterler"] if x in kart_k]   # ön çekim: kimlik uyarlama (referans portre)
         if b["tip"] == "kare":
