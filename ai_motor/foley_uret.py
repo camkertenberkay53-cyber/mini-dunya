@@ -42,7 +42,11 @@ def main():
     if not isler or not kur():
         sys.exit(1)
     tamam = 0
+    if len(isler) > 3:                                 # tek yüklemeyle toplu yol; olmazsa aşağıdaki tek tek yol eksikleri tamamlar
+        subprocess.run([f"{ENV}/bin/python", os.path.join(os.path.dirname(os.path.abspath(__file__)), "foley_toplu.py"), os.path.abspath(sys.argv[1]), MODEL], cwd=KOK, stderr=subprocess.DEVNULL)
     for k, it in enumerate(isler):
+        if os.path.exists(it["cikti"]):
+            tamam += 1; continue
         od = f"/tmp/foley_out_{k}"; shutil.rmtree(od, ignore_errors=True); os.makedirs(od)
         r = subprocess.run([f"{ENV}/bin/python", "infer.py", "--model_path", MODEL, "--model_size", "xl", "--enable_offload",
                             "--single_video", it["video"], "--single_prompt", it["istem"], "--output_dir", od],
