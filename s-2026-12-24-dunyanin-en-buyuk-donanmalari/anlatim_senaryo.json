@@ -1,0 +1,310 @@
+{
+ "baslik": "Dünyanın En Büyük Donanmaları! ⚓ O Gün Her Şey Değişti!",
+ "aciklama": "7 Aralık 1941'deki tek bir baskınla deniz savaşları tarihi baştan yazıldı. Nükleer süper uçak gemilerinden dev denizaltılara, okyanuslardaki teknoloji savaşını inceliyoruz.",
+ "sahneler": [
+  {
+   "tur": "dunya",
+   "etiket": "DENİZ GÜCÜ | TARİHİ AN",
+   "baslik": "TEK BİR GÜN DÜNYAYI DEĞİŞTİRDİ!",
+   "kamera": {
+    "merkez": [
+     -157.95,
+     21.35
+    ],
+    "genislik_km": 3000
+   },
+   "ulkeler": [
+    {
+     "iso": "US",
+     "renk": "#1e3a8a"
+    }
+   ],
+   "toplar": [
+    {
+     "iso": "US",
+     "konum": [
+      -157.95,
+      21.35
+     ],
+     "ifade": "saskin",
+     "sapka": "asker"
+    }
+   ],
+   "anlatim": [
+    {
+     "metin": "1941 yılındaki 380 kadar uçaklık baskınla güç dengesi bir anda müttefikler tarafına yöneldi.",
+     "anlam": "olay",
+     "kartlar": [
+      "C14"
+     ]
+    },
+    {
+     "metin": "Zırhlılar devri kapandı, denizlerde uçak gemisi çağı başladı!",
+     "anlam": "degisim",
+     "kartlar": [
+      "C14"
+     ],
+     "konusan": "US"
+    }
+   ]
+  },
+  {
+   "tur": "harita",
+   "harita_turu": "savas",
+   "yil": 1915,
+   "kamera": {
+    "merkez": [
+     26.2,
+     40.1
+    ],
+    "genislik_km": 800
+   },
+   "devletler": [
+    {
+     "ad": "Osmanlı",
+     "rakip": false,
+     "yayilma_merkezi": "İstanbul"
+    },
+    {
+     "ad": "Birleşik Krallık",
+     "rakip": true
+    }
+   ],
+   "sehirler": [
+    {
+     "ad": "Çanakkale",
+     "vurgu": true,
+     "konum": [
+      26.4,
+      40.15
+     ]
+    }
+   ],
+   "savas": {
+    "yer": "Çanakkale Boğazı",
+    "taraflar": [
+     "Osmanlı",
+     "Birleşik Krallık"
+    ],
+    "kazanan": "Osmanlı",
+    "etiket": "Çanakkale 1915"
+   },
+   "anlatim": [
+    {
+     "metin": "1914'te denize inen bu gemi, I. Dünya Savaşında Çanakkale Cephesinde de bulunmuştur.",
+     "anlam": "olay",
+     "kartlar": [
+      "C13"
+     ]
+    }
+   ]
+  },
+  {
+   "tur": "olcek",
+   "baslik": "DEV GEMİLERİN YÜKSELİŞİ",
+   "birim": "ton",
+   "ogeler": [
+    {
+     "etiket": "HMS Ark Royal (1938)",
+     "deger": 22000
+    },
+    {
+     "etiket": "USS Forrestal (1954)",
+     "deger": 80000
+    },
+    {
+     "etiket": "USS Gerald R. Ford",
+     "deger": 100000
+    }
+   ],
+   "anlatim": [
+    {
+     "metin": "1938'de 22 bin ton olan gemiler, bugün 100 bin tonluk devasa kalelere dönüştü.",
+     "anlam": "degisim",
+     "kartlar": [
+      "C17",
+      "C18",
+      "C24"
+     ]
+    }
+   ]
+  },
+  {
+   "tur": "teleskop",
+   "baslik": "GEMİ BOYUTLARI VE YERLEŞİM",
+   "boyut": "uzunluk",
+   "yon": "buyut",
+   "nesneler": [
+    {
+     "ad": "İnsan",
+     "deger": 1.8,
+     "birim": "m",
+     "kaynak": "C1"
+    },
+    {
+     "ad": "USS Gerald R. Ford",
+     "deger": 337,
+     "birim": "m",
+     "kaynak": "C24"
+    },
+    {
+     "ad": "Eyfel Kulesi",
+     "deger": 330,
+     "birim": "m",
+     "kaynak": "C24",
+     "guven": "yaklasik"
+    }
+   ],
+   "anlatim": [
+    {
+     "metin": "En büyük nükleer süper gemi 337 metrelik bir uzunluğa sahiptir.",
+     "anlam": "buyukluk",
+     "kartlar": [
+      "C23",
+      "C24"
+     ]
+    }
+   ]
+  },
+  {
+   "tur": "nokta",
+   "baslik": "1. TEKNOLOJİ: GÜVERTE ALANI ORANI",
+   "birim": "1 nokta = %1 güverte payı",
+   "gruplar": [
+    {
+     "etiket": "ABD Donanması",
+     "deger": 67
+    },
+    {
+     "etiket": "Tüm Dünya Toplamı",
+     "deger": 33
+    }
+   ],
+   "anlatim": [
+    {
+     "metin": "1. GÜVERTE GÜCÜ: ABD, 2015'te tek başına diğer tüm ülkelerin toplamından iki kat fazla güverte alanına sahipti.",
+     "anlam": "karsilastirma",
+     "kartlar": [
+      "C1"
+     ]
+    },
+    {
+     "metin": "ABD'nin 11 nükleer gemisinin her biri yaklaşık 80 savaş uçağı taşıyor!",
+     "anlam": "buyukluk",
+     "kartlar": [
+      "C1",
+      "C20"
+     ]
+    }
+   ]
+  },
+  {
+   "tur": "fizik",
+   "model": "tsunami",
+   "baslik": "2. HIZ VE NÜKLEER KAÇIŞ",
+   "derinlik_m": 4000,
+   "genlik_m": 2,
+   "mesafe_km": 600,
+   "kaynak": "C3",
+   "anlatim": [
+    {
+     "metin": "2. NÜKLEER REAKTÖR: Uçak gemileri denizaltılardan kaçabilmek için saatte 56 kilometreyi aşıyor.",
+     "anlam": "neden",
+     "kartlar": [
+      "C3",
+      "C5"
+     ]
+    }
+   ]
+  },
+  {
+   "tur": "harita",
+   "harita_turu": "rota",
+   "yil": 2024,
+   "kamera": {
+    "merkez": [
+     120.0,
+     25.0
+    ],
+    "genislik_km": 2500
+   },
+   "devletler": [
+    {
+     "ad": "Çin",
+     "rakip": false,
+     "yayilma_merkezi": "Pekin"
+    }
+   ],
+   "sehirler": [
+    {
+     "ad": "Şanghay",
+     "vurgu": true,
+     "konum": [
+      121.47,
+      31.23
+     ]
+    }
+   ],
+   "rotalar": [
+    {
+     "yol": [
+      "Pekin",
+      "Şanghay"
+     ],
+     "ikon": "gemi",
+     "etiket": "Denizaltı Devriyesi",
+     "tur": "rota"
+    }
+   ],
+   "anlatim": [
+    {
+     "metin": "3. DENİZALTI SAYISI: Çin, 12'si nükleer 68 denizaltıyla ABD sayısını yakaladı.",
+     "anlam": "karsilastirma",
+     "kartlar": [
+      "C9"
+     ]
+    }
+   ]
+  },
+  {
+   "tur": "olcek",
+   "baslik": "SÜPER UÇAK GEMİSİ SAYISI",
+   "birim": "adet",
+   "ogeler": [
+    {
+     "etiket": "Çin",
+     "deger": 1
+    },
+    {
+     "etiket": "İngiltere",
+     "deger": 2
+    },
+    {
+     "etiket": "ABD",
+     "deger": 11
+    }
+   ],
+   "anlatim": [
+    {
+     "metin": "İngiltere ve Çin yarışa katılırken, ABD 11 süper gemiyle liderliğini koruyor.",
+     "anlam": "karsilastirma",
+     "kartlar": [
+      "C1",
+      "C16",
+      "C21"
+     ]
+    },
+    {
+     "metin": "Sence okyanus üstünlüğünde en belirleyici teknoloji nükleer motor mu, devasa güverte mi?",
+     "anlam": "neden",
+     "kartlar": [
+      "C1",
+      "C5",
+      "C14"
+     ]
+    }
+   ]
+  }
+ ],
+ "_dikey": true
+}

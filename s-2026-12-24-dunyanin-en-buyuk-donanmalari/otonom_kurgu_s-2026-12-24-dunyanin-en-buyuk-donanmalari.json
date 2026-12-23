@@ -1,0 +1,347 @@
+{
+ "konu": "Dünyanın en büyük donanmaları",
+ "format": "shorts",
+ "kimlik": "s-2026-12-24-dunyanin-en-buyuk-donanmalari",
+ "motor": "anlatim",
+ "notlar": [
+  "haritalar: ['savas', 'rota']",
+  "anlamsal kamera: 2 sahneye anlama göre kamera hareketi verildi",
+  "anlatım temposu 12.5 → 13.4 kr/sn (%8 hızlandırıldı)"
+ ],
+ "tarz": "dunya",
+ "cesitlilik": {
+  "kanca": "gun",
+  "aci": "teknoloji",
+  "kapanis": "en"
+ },
+ "dil": "tr",
+ "arama": [
+  "Hizmetteki donanma gemisi sayılarına göre ülkelerin listesi",
+  "Amerika Birleşik Devletleri Donanması",
+  "Halk Kurtuluş Ordusu Deniz Kuvvetleri"
+ ],
+ "kanca_benzerligi": {
+  "oran": 0.43,
+  "en_benzer": "Haziran 1992'de tek bir zirve küresel gündemi ve kaynakları tamamen değiştirdi."
+ },
+ "dogrulama": [
+  "düzeltildi: '7 Aralık 1941 günü 380 uçaklık baskınla deniz sava' → '1941 yılındaki 380 kadar uçaklık baskınla güç deng' (Kart C14'te tam gün (7 Aralık) veya deniz savaşları tarihini)",
+  "düzeltildi: 'İlk uçak gemisi öncülerinden biri 1915'te Çanakkal' → '1914'te denize inen bu gemi, I. Dünya Savaşında Ça' (Kart C13'te 1914'te denize inen geminin Çanakkale Cephesinde)",
+  "düzeltildi: 'En büyük nükleer süper gemi 337 metreyle Eyfel Kul' → 'En büyük nükleer süper gemi 337 metrelik bir uzunl' (Kart C24'te geminin 337 metre olduğu belirtilmekle birlikte,)",
+  "düzeltildi: '1. GÜVERTE GÜCÜ: ABD, tek başına diğer tüm ülkeler' → '1. GÜVERTE GÜCÜ: ABD, 2015'te tek başına diğer tüm' (Kart C1'e göre bu durum günümüz için değil, 2015 yılı için g)",
+  "düzeltildi: '11 nükleer gemimizin her biri yaklaşık 80 savaş uç' → 'ABD'nin 11 nükleer gemisinin her biri yaklaşık 80 ' (Metinde 'gemimizin' denilerek birinci çoğul şahıs sahipliği )",
+  "çıkarıldı: 'Türkiye boğazlarıyla kritik hatta bulunurken, süper gemiler ' (Türkiye, boğazlar veya süper gemilerin dünya ticaret rotalar)",
+  "1 sahne cümlesi kalmadığı için çıkarıldı"
+ ],
+ "tamamlanan_konumlar": 2,
+ "atilan_ogeler": [
+  "sahne 2 devletler: {\"ad\": \"Birleşik Krallık\", \"rakip\": true} → 'Birleşik Krallık' 1994 sınır verisinde yok"
+ ],
+ "kelime": 130,
+ "diyalog_cumle": 1,
+ "ses_modeli": "gemini-3.8-flash-tts",
+ "ses_motoru": [
+  "gemini"
+ ],
+ "anlamsal_plan": [
+  {
+   "sahne": 1,
+   "tur": "dunya",
+   "anlam": "olay",
+   "fiil_uyumu": null,
+   "kamera_niyeti": "yaklas",
+   "kamera": "yaklas"
+  },
+  {
+   "sahne": 2,
+   "tur": "harita",
+   "anlam": "olay",
+   "fiil_uyumu": null,
+   "kamera_niyeti": "yaklas",
+   "kamera": "yaklas"
+  },
+  {
+   "sahne": 3,
+   "tur": "olcek",
+   "anlam": "degisim",
+   "fiil_uyumu": false,
+   "kamera_niyeti": "sabit",
+   "kamera": "yok"
+  },
+  {
+   "sahne": 4,
+   "tur": "teleskop",
+   "anlam": "buyukluk",
+   "fiil_uyumu": false,
+   "kamera_niyeti": "uzaklas",
+   "kamera": "yok"
+  },
+  {
+   "sahne": 5,
+   "tur": "nokta",
+   "anlam": "karsilastirma",
+   "fiil_uyumu": true,
+   "kamera_niyeti": "kay",
+   "kamera": "yok"
+  },
+  {
+   "sahne": 6,
+   "tur": "fizik",
+   "anlam": "neden",
+   "fiil_uyumu": null,
+   "kamera_niyeti": "kay",
+   "kamera": "yok"
+  },
+  {
+   "sahne": 7,
+   "tur": "harita",
+   "anlam": "karsilastirma",
+   "fiil_uyumu": false,
+   "kamera_niyeti": "kay",
+   "kamera": "sabit"
+  },
+  {
+   "sahne": 8,
+   "tur": "olcek",
+   "anlam": "karsilastirma",
+   "fiil_uyumu": true,
+   "kamera_niyeti": "kay",
+   "kamera": "yok"
+  }
+ ],
+ "gorsel_birlesim": {
+  "palet": "altin",
+  "yazi": "manset",
+  "gecis": "kayma",
+  "kamera": "suzulme",
+  "doku": "temiz",
+  "yon": 1,
+  "cerceve": "tam",
+  "dekor_tohum": 624494,
+  "gecis_sn": 0.55
+ },
+ "gorunum": "altin",
+ "resim": {
+  "planli": 0,
+  "uretilen": 0
+ },
+ "duzen": {
+  "gorsel": 0.0,
+  "harita": 0.18,
+  "infografik": 0.82
+ },
+ "ses_temposu": {
+  "once": 12.47,
+  "sonra": 13.45,
+  "hedef": 15.0
+ },
+ "_tempo_orani": 1.08,
+ "sure_sn": 69.17,
+ "klip": {
+  "adet": 0,
+  "ekran_sn": 0,
+  "oran": 0.0
+ },
+ "gorsel_atif": [],
+ "foto_sayisi": 0,
+ "yakin_sayisi": 0,
+ "olcek_hesap": [
+  [
+   "boyut: uzunluk · taban birim: m",
+   "İnsan: 1.8 m = 1.8 m [olculmus; kaynak C1]",
+   "Eyfel Kulesi: 330 m = 330 m [yaklasik; kaynak C24]",
+   "USS Gerald R. Ford: 337 m = 337 m [olculmus; kaynak C24]",
+   "Eyfel Kulesi / İnsan = 330 / 1.8 = ×183.333",
+   "USS Gerald R. Ford / Eyfel Kulesi = 337 / 330 = ×1.02121",
+   "uç oran: ×187.222"
+  ]
+ ],
+ "fizik_model": [
+  {
+   "model": "tsunami",
+   "kaynak": "C3",
+   "denklemler": [
+    "c = √(g·d)",
+    "t = ∫ dx / c(x)",
+    "A = A0·(d0/d)^(1/4) (Green yasası)"
+   ],
+   "varsayimlar": [
+    "doğrusal sığ su dalgası (dalga boyu derinlikten çok büyük)",
+    "derinlik profili TEMSİLÎ (gerçek batimetri değil)",
+    "Green yasası yalnız d ≥ 10 m'de; kırılma ve karaya taşma modellenmez",
+    "sürtünme ve kırınım yok"
+   ],
+   "girdiler": {
+    "derinlik_m": 4000.0,
+    "genlik_m": 2.0,
+    "mesafe_km": 600.0
+   },
+   "ciktilar": {
+    "varis_dk": 90.0,
+    "hiz_acik_kmsa": 713,
+    "hiz_kiyi_kmsa": 36,
+    "yukseklik_10m_m": 8.94
+   }
+  }
+ ],
+ "arsiv_sayisi": 0,
+ "yazi_cakismasi": 0,
+ "uydu_doku": {
+  "ad": "nasa_21600",
+  "genislik": 16384
+ },
+ "gorsel_tekrar": {
+  "kare": 46,
+  "tekrar_orani": 0.065
+ },
+ "sinir_kaynaklari": [
+  {
+   "devlet": "Osmanlı",
+   "kaynak": "Ottoman Empire",
+   "sinir_yili": 1914
+  },
+  {
+   "devlet": "Çin",
+   "kaynak": "China",
+   "sinir_yili": 2010
+  }
+ ],
+ "gorsel_imza": [
+  "dunya:toplar",
+  "harita:savas",
+  "olcek",
+  "teleskop",
+  "nokta",
+  "fizik",
+  "harita:rotalar",
+  "olcek"
+ ],
+ "gorsel_kimlik": {
+  "sahne": [
+   "dunya:toplar",
+   "harita:savas",
+   "olcek",
+   "teleskop",
+   "nokta",
+   "fizik",
+   "harita:rotalar",
+   "olcek"
+  ],
+  "animasyon": [
+   "dunya",
+   "fizik",
+   "harita",
+   "nokta",
+   "olcek",
+   "rotalar",
+   "savas",
+   "teleskop",
+   "toplar",
+   "ulkeler"
+  ],
+  "kamera": [
+   "yaklas",
+   "yaklas",
+   "yok",
+   "yok",
+   "yok",
+   "yok",
+   "sabit",
+   "yok"
+  ],
+  "varlik": [
+   "ikon:gemi"
+  ],
+  "zemin": [
+   "gorunum:altin",
+   "aile:dunya",
+   "aile:fizik",
+   "aile:harita",
+   "aile:nokta",
+   "aile:olcek",
+   "aile:teleskop",
+   "palet:altin",
+   "yazi:manset",
+   "gecis:kayma",
+   "kameradili:suzulme",
+   "doku:temiz",
+   "cerceve:tam"
+  ]
+ },
+ "kare_izi": [
+  "71f9b8f2f8e0e436|412b356351b5d63043413033|2df2f63d192b4c3b13404014070a0c14",
+  "78e168cc1b143836|461f313c5fd5e7403a332933|29ffff431c1b21173b1b382e0c0e1e1a",
+  "79e1310103251734|5126343d5dcaff38342d2328|3affff5415130f1436220f2d140c0b1f",
+  "79e1c301894368e5|492e343459d2e84f3928282b|28ffff471d1e0605623d0d0a1222190c",
+  "79974d29181a1999|5e2f3a4b40a2c74741433c34|269fbb40211f1708632454472e164b22",
+  "71c74f26830406ad|653338724a82f13927392c33|13bfcd4c2e251f36532c1712501f1931",
+  "79bba10b090a8ba3|6a333a634976ff2437382b2e|19b8c35438211b27562c20323120123b",
+  "725f80c3150a0286|5e3445715c60ff2c3e20272c|25b8b14d3d391f1b592b2722502a0e14",
+  "38e1a3a486ea0167|6b312e472639915f9a764242|151f0312addb79833947515600000001",
+  "5aace99081c8e643|4b2e424c5f86b85441543137|171a312c64876c19af73401e3a200715",
+  "f26cd890820ce34e|4f38485e4e6aa2653f4b364a|21274425726f7d25aa534623152a0813",
+  "f62ce891810ce34d|4f353d415b879e584e4b3b49|222d4327717e7825a754411f15240813",
+  "f4f0e08e9b8eb184|3f2028554db0ff3d152d0e40|65b5b95e1817130cbe620e10210a0904",
+  "f4f0903089914663|d41b08282c56ff331a180e92|3e827d3d02494b029dc76e0403030303",
+  "f4f4362c8c965900|ff170d141e4fcb25131310d9|224a462301449a8a596e7b6b02020202",
+  "b6f6f46c8c965100|ff1b110a184ebf22130e0edb|2041473b0143a488566a766502020202",
+  "cc8e335407e8e8cc|1412103039cdff4129190f15|42918947292e2d296162626006080806",
+  "e4e0335507e8e8cc|1c12142d48aeff5022130e14|3e98914627362e27685c5c5a06080806",
+  "e4e4314447e8e88e|19180d295498ff4e2c13160f|3d9b92462a3832275a5c5b5c06080806",
+  "c2f2326960005600|6f0f1b2220e4ff331e190d23|51f6f074037e86030319100304040404",
+  "caf2f26868005723|741623152ecaff2d23211330|4ad9dc6c036e7c030340450304040404",
+  "caf2f86968383164|860f171144ceff2925131933|49c7d16a0267740202555f0204040404",
+  "ca3065a830388100|4e1d26235270ff3e4414252c|44b5bc6302779a03024c670204040404",
+  "ca30a83030206d00|4d16203c31beff373a1e0c32|42aeb25e327c8a0c0246540504040404",
+  "caf0a1b0d0202700|4c1f2e3a3c97ff36312d261c|369d994f467c790742584b0403030303",
+  "ca30ac6998203500|5222242c4d82ff3c2d35123c|37a4994c45737e0445574f0203030303",
+  "ce30ac688030dd00|631e21363680ff332d2f1736|3ba7984c45727b0246564f0203030303",
+  "ce30a56080604900|61222434377aff3332301337|3ea7974b46707b0247564f0203030303",
+  "e94252cf55d90101|64190517107aff2510150c1f|4ae96813585756532f3b3b3e02020205",
+  "74e2ab533bd40000|630e1417178aff1f160c1333|1bceaa176a53526328393d3402020202",
+  "74e2ab5b3bfc0500|610c141c1f7dff27170c1721|1fceb319665050602638403002020202",
+  "74e2ab4f3bfc0000|641509232e5eff1e16111724|1ec9b31a634d4e6a243a432f02020202",
+  "74eaab3b7bf80000|770713112f65ff171a050e2f|21c6b71f624c4d6d2038413002020202",
+  "e08197996d2d7809|6b3a536658c999322735232d|837c3e2f1c183d98331a432027217511",
+  "3bd772da5b311332|87485c61466572393e393963|355233a01f393b6c33346c1317256c0e",
+  "57e7729a731032b0|85584e614755712f2e523b73|2a503cb31b3c3a5e3a465513093c5f11",
+  "a5a5e927478db38b|e10d1d602571bd2e0d170ddc|63828f8313161597150e0c941908063d",
+  "aab2eb9e20869185|3a1d228f5596ff3131111016|69ccd477141e1d1d5c3718122f0c0b05",
+  "e2eaf8b68984a182|2f2d25875165ff3b3712191e|5fb1bc6f0c141a18955018172d150c06",
+  "a2ea264d90910d00|3c1a1d235f8cff423d140c1c|67c4ca70040303049e81450706060606",
+  "a2a2b34cb0916100|52331c264a8cff4030162336|57a8a75c0303030396b2830605050505",
+  "a2a24102b6967500|991729144681ff36201f2760|417b793e020202027683b5bd04040404",
+  "aaae5684b4969300|ff1d1a1b2661c3340e1a1d9a|2e4e5b4001018e9f52568d7002020202",
+  "aaae6616b6961100|ff161f20295ac8251d1919a6|304b644f01018c945154896d02020202",
+  "a8ae06ceb6969600|ff181c222558ca26251221ae|314a644e01018d935353896c02020202",
+  "a8ae2606b6962500|ff23151c2851d022231812b6|3148614c01018e9554548b6d02020202"
+ ],
+ "ozgunluk": {
+  "puan": 74,
+  "karsilastirilan": 10,
+  "en_benzer": [
+   {
+    "video": "s-2026-12-22-gundem",
+    "sahne": 0.263,
+    "animasyon": 0.583,
+    "kamera": 0.875,
+    "varlik": 0.0,
+    "zemin": 0.316,
+    "kare": 0.0,
+    "toplam": 0.259
+   }
+  ]
+ },
+ "kalite_hatalari": [],
+ "gecti": true,
+ "mp4": {
+  "yol": "/tmp/otonom_cikti/video/s-2026-12-24-dunyanin-en-buyuk-donanmalari.mp4",
+  "boyut": 24492621
+ },
+ "bolumler": null,
+ "sure_toplam_sn": 455.1,
+ "maliyet": {
+  "usd": 0.0934,
+  "tl": 4.67
+ }
+}
