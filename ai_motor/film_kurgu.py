@@ -23,6 +23,7 @@ SR, FPS, W, H = 48000, 30, 1920, 1080
 DIKEY = os.environ.get("DIKEY") == "1"     # Shorts: 9:16 dikey (1080x1920)
 if DIKEY:
     W, H = 1080, 1920
+HUD_SPEC = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "colab", "hud.json")
 ORDU_SPEC = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "colab", "ordu_sahneleri.json")
 PAY_BAS, PAY_SON = 0.35, 0.7          # anlatım öncesi/sonrası nefes payı (sn)
 
@@ -223,7 +224,16 @@ def _hazir(p, hedef):
         return False
 
 
+def hud_iz(b):
+    """Bölümde kullanılan kuş bakışı kliplerin etiket tanımı (değişirse bölüm yeniden çizilir)."""
+    try: D = json.load(open(HUD_SPEC))
+    except OSError: return ""
+    t = [D.get(x) for x in (b.get("dosya"), b.get("ek")) if isinstance(x, str) and D.get(x)]
+    return json.dumps(t, sort_keys=True) if t else ""
+
+
 def bolum_klip(girdi, kip, hedef_sn, cikti, ilk, son, yavas=True):
+    kay_g = os.path.basename(girdi)
     d = sure_olc(girdi)
     hiz = min(max(hedef_sn / d, 1.0), AGIR_SINIR) if yavas else 1.0   # konuşan karakter: hız sabit (dudak senkronu)
     vf = []
@@ -258,6 +268,13 @@ def bolum_klip(girdi, kip, hedef_sn, cikti, ilk, son, yavas=True):
     vf.append("format=yuv420p")
     kos(["ffmpeg", "-v", "error", "-y", "-i", girdi, "-vf", ",".join(vf), "-t", f"{hedef_sn:.3f}", "-an",
          "-c:v", "libx264", "-crf", "15", "-preset", "medium", "-r", str(FPS), cikti])
+    m = re.search(r"(?:_iyi_film_|^\d+_)(\w+)\.mp4$", kay_g)
+    if m and not DIKEY and os.path.exists(HUD_SPEC) and m[1] in json.load(open(HUD_SPEC)):      # kuş bakışı: birlik etiketleri
+        try:
+            out = kos([sys.executable, os.path.join(BURASI, "hud.py"), m[1], cikti, cikti + ".hud.mp4", f"{d * hiz:.3f}", HUD_SPEC, str(FPS)])
+            if "HUD_TAMAM" in out: os.replace(cikti + ".hud.mp4", cikti)
+        except Exception as e:
+            print("etiket katmanı atlandı:", m[1], str(e)[:160], flush=True)
 
 
 def ek_boy(d1, d2, hedef):
@@ -663,6 +680,9 @@ def main():
         ekli_ = b["tip"] == "klip" and bool(b.get("ek")) and hedef / taban > 1.15
         if ekli_: hazir_ = _hazir(p, hedef) and ek_hazir(b, p, klasor) and os.path.getmtime(girdi) <= os.path.getmtime(p)
         elif os.path.exists(p + ".ek.json"): os.remove(p + ".ek.json"); hazir_ = False
+        iz_ = hud_iz(b) if b["tip"] == "klip" else ""; izy_ = p + ".hud.json"
+        if iz_ != (open(izy_).read() if os.path.exists(izy_) else ""): hazir_ = False
+        if b["tip"] == "klip" and b.get("alt_yazi") and not os.path.exists(p + ".akar"): hazir_ = False      # ilk karesi donan eski çizim bir kez yenilenir
         if not hazir_: print("    çiziliyor", flush=True)
         try:
             if hazir_:
@@ -691,6 +711,8 @@ def main():
                 bolum_kare(yed, hedef, p, "ic")
             except Exception as e2:
                 print(f"    yedek de olmadı, bölüm atlandı: {type(e2).__name__}", flush=True); sesler.pop(bid, None); continue
+        if not hazir_ and b["tip"] == "klip":
+            open(izy_, "w").write(iz_); open(p + ".akar", "w").close()
         if b.get("etiket") and not DIKEY and not hazir_:
             try:
                 ust_katman(p, hedef, {"sablon": "etiket", "etiket": b["etiket"]})
