@@ -15,19 +15,14 @@ def duzelt(im, kutular):
         nok = [np.argwhere(et == i)[:, ::-1] for i in range(1, n) if ist[i, cv2.CC_STAT_AREA] >= max(8, w * h * 0.002)]
         if not nok:
             continue
-        # satır satır doldur: bayrak kumaşı aynı satırdaki en sol ve en sağ kırmızı arasındadır (gökyüzüne taşmaz)
-        dolu = np.zeros_like(k); hepsi = np.zeros_like(k)
-        for q in nok:
-            hepsi[q[:, 1], q[:, 0]] = 1
-        for r in range(h):
-            c = np.flatnonzero(hepsi[r])
-            if len(c) > 1:
-                dolu[r, c[0]:c[-1] + 1] = 1
-        for c in range(w):
-            r = np.flatnonzero(hepsi[:, c])
-            if len(r) > 1:
-                dolu[r[0]:r[-1] + 1, c] = 1
-        delik = cv2.dilate(((dolu == 1) & (hsv[..., 1] < 150) & (hepsi == 0)).astype(np.uint8), np.ones((3, 3), np.uint8)) & cv2.dilate(dolu, np.ones((3, 3), np.uint8))
+        # kutuda tek bayrak var: kırmızı piksellerin dışbükey zarfı = kumaş
+        hepsi = np.zeros_like(k); dolu = np.zeros_like(k)
+        q = np.concatenate(nok).astype(np.int32); hepsi[q[:, 1], q[:, 0]] = 1
+        cv2.fillConvexPoly(dolu, cv2.convexHull(q), 1)
+        genis = cv2.dilate(dolu, np.ones((5, 5), np.uint8))
+        beyaz = ((hsv[..., 1] < 70) & (hsv[..., 2] > 60)).astype(np.uint8)      # zarfın hemen dışına taşan sembol uçları
+        delik = (((dolu == 1) & (hepsi == 0)) | ((genis == 1) & (beyaz == 1) & (hepsi == 0))).astype(np.uint8)
+        delik = cv2.dilate(delik, np.ones((3, 3), np.uint8)) & genis
         if delik.any():
             im[y:y + h, x:x + w] = cv2.inpaint(p, delik * 255, 4, cv2.INPAINT_TELEA)
     return im
