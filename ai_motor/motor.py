@@ -84,6 +84,9 @@ SIRA = list(enumerate(j["cekimler"]))
 if SONDAN:
     SIRA = [(i, c) for i, c in reversed(SIRA) if not c.get("sadece_kare") and not c.get("konusma") and c["ad"] not in ATLA
             and c.get("girdi") != "ONCEKI_SON_KARE"]
+YALNIZ = set(os.environ.get("YALNIZ", "").split())     # yalnız bu çekimler (yeniden çekim listesi)
+if YALNIZ:
+    SIRA = [(i, c) for i, c in SIRA if c["ad"] in YALNIZ]
 for i, c in SIRA:
     if SONDAN and not os.path.exists(os.path.join(CIKTI, f"{i:02d}_{c['ad']}.mp4")) and _birincinin_isi(i):
         print("SONDAN_TAMAM: iki makine buluştu, kalan birincide", flush=True); break
@@ -229,8 +232,8 @@ for i, c in SIRA:
         rapor["cekimler"].append({"ad": c["ad"], "hata": hatalar}); onceki = onceki; continue
     rapor["cekimler"].append({"ad": c["ad"], "model": model, "sn": sn, "dosya": cikti,
                               "adaylar": {m_: v[2] for m_, v in adaylar.items()}}); onceki = cikti
-if SONDAN:
-    print("SONDAN_BITTI", flush=True); sys.exit(0)
+if SONDAN or YALNIZ:
+    print("SONDAN_BITTI" if SONDAN else "YALNIZ_BITTI", flush=True); sys.exit(0)
 # birleştir (zincir klipler kesintisiz akar: sert kesme yok)
 ok_klipler = [x["dosya"] for x in rapor["cekimler"] if "dosya" in x]
 if ok_klipler:
