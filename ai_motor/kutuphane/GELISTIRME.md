@@ -25,3 +25,8 @@ Otlukbeli yayınlandıktan sonra, bu sırayla:
 5. **Sahne türüne göre kamera + mercek + süre tablosu** (yonetmen.py'de kamera alanı var; mercek ve süre eklenecek).
 
 Alınmayanlar / sonraya: yüzdelik "genel film puanı" (yanıltıcı güven), ayrı "ritim motoru" (önce izleyici tutma verisi), karmaşık kuyruk sistemi (tek makinede gereksiz).
+
+## Kalabalık + vuruş (23 Aralık, `film2`)
+- `kalabalik.py`: şaha kalkan/yuvarlanan at, düşen binici (kalkıp yaya dövüşür ya da yaralı kalır), sahipsiz at, sancak, kılıç döngüsü, vurulanın geri savrulması. `kayip` alanı düşüş oranını ayarlar.
+- Vuruş/düşüş anları `<cikti>.olay.json`'a yazılır → `carpma_katmani.py` kıvılcım ve toz koyar. Kan yok (yaş sınırı).
+- Sırada: aynı OLAY.json'dan kılıç/düşme seslerini `ses_katman/vurus`a yerleştirmek; Wan Fun Control ile giydirme sınavı (31 Aralık). Model kendi hareketini uydurursa kıvılcım anı kayabilir → kıvılcımı yalnız gözle doğrulanan klipte kullan.

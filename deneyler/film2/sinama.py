@@ -43,10 +43,17 @@ ok("ses: müzik kapatılır, anlatım aynı kalır", np.abs(sd.karistir(kd, {"mu
 import kalabalik as kb, alev_katmani as al, cv2
 P = json.load(open(os.path.join(K, "kutuphane", "duzenler", "suvari_carpisma.json"))); P["sure_kare"] = 60
 for b in P["birlikler"]: b["sayi"] = 40
-kim, kr = kb.benzet(P); A0, A1 = kr[0][0], kr[-1][0]; u = np.linalg.norm(A1[:, None] - A1[None], axis=2) + np.eye(80) * 99
+kim, kr, fark = kb.benzet(P); A0, A1 = kr[0][0], kr[-1][0]; u = np.linalg.norm(A1[:, None] - A1[None], axis=2) + np.eye(80) * 99
 ok("kalabalık: iki ordu birbirine yaklaşır", np.abs(A1[kim == 0].mean(0) - A1[kim == 1].mean(0))[0] < np.abs(A0[kim == 0].mean(0) - A0[kim == 1].mean(0))[0] * .6)
 ok("kalabalık: atlar iç içe geçmez", (u.min(1) > .9).mean() > .95); ok("kalabalık: temasta dövüş başlar", kr[-1][3].any())
-P["birlikler"][0]["hedef"] = "yok"; ok("kalabalık: yanlış hedef reddedilir", red(lambda: kb.benzet(P)))
+Z = lambda **k: kb.govde("atli", 1.0, mizrak=False, **k)[:, :3]
+ok("kalabalık: at gerçekten şaha kalkar / yere yatar (çizimde)", Z(saha=.8, binici=False)[:, 2].max() > Z(binici=False)[:, 2].max() + .5 and Z(dus=1.0, binici=False)[:, 2].max() < 1.4)
+ok("kalabalık: sancak süvarinin üstünde görünür", Z(sancak=True)[:, 2].max() > 4)
+ok("kalabalık: düşen yatar, kalkan ayağa kalkar, yaralı yerde kalır", kb.dusen(.8, True, 1.)[:, 2].max() < .9 and kb.dusen(2.5, True, 1.)[:, 2].max() > 1.8 and kb.dusen(2.5, False, 1.)[:, 2].max() < 1.5)
+ok("kalabalık: temasta atlar da biniciler de düşer", max(k[5].max() for k in kr) > .5 and (kr[-1][6] >= 0).sum() >= 3)
+V_ = [o for o in fark["olay"] if o[1] == "vurus"]; ok("kalabalık: vuruş anları kaydedilir ve hep düşmana gider", len(V_) > 5 and all(kim[a] != kim[h] for _, _, a, h in V_))
+ok("kalabalık: vurulan geri savrulur", max(k[8].max() for k in kr) > .8); ok("kalabalık: kılıç iner", kb.kilic(.55) > 1.4 and kb.kilic(.72) < 0)
+ok("kalabalık: boylar birbirinden farklı", np.ptp(fark["boy"]) > .08); P["birlikler"][0]["hedef"] = "yok"; ok("kalabalık: yanlış hedef reddedilir", red(lambda: kb.benzet(P)))
 r = np.full((704, 1280, 3), 120, np.uint8); cv2.imwrite(d + "/r.jpg", r); al.main(d + "/r.jpg", d + "/a.mp4", [{"an": .5, "x": .5, "y": .5, "aci": 180, "boy": .2}], 2)
 c = cv2.VideoCapture(d + "/a.mp4"); F = [c.read()[1].astype(float) for _ in range(30)]
 ok("alev: ateşten önce görüntü değişmez", np.abs(F[3] - F[0]).mean() < .5); ok("alev: ateş anında namlu solunda turuncu parlama", (F[8][330:370, 480:600, 2] - F[8][330:370, 480:600, 0]).mean() > 30)
