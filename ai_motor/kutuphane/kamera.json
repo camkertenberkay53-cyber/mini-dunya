@@ -1,0 +1,16 @@
+{
+ "ordu_gorunur": {"ad":"Ordunun görünmesi","plan":"hava","kamera":"slow aerial glide forward revealing the full army","mercek":"24mm wide angle","sure":[6,8]},
+ "yuruyus": {"ad":"Ordu yürüyüşü","plan":"genis","kamera":"slow lateral tracking shot at walking pace","mercek":"35mm","sure":[5,7]},
+ "komutan": {"ad":"Komutan, konuşma","plan":"yakin","kamera":"very slow push in, eye level","mercek":"85mm, shallow depth of field","sure":[4,12]},
+ "gerilim": {"ad":"Savaş öncesi bekleyiş","plan":"yakin","kamera":"locked-off camera, almost still","mercek":"85mm, shallow depth of field","sure":[4,6]},
+ "hucum": {"ad":"Süvari hücumu","plan":"orta","kamera":"fast low tracking shot alongside the horses","mercek":"35mm","sure":[3,5]},
+ "ilk_carpisma": {"ad":"İlk çarpışma","plan":"orta","kamera":"low-angle handheld, short shake on impact","mercek":"28mm","sure":[2,3]},
+ "duello": {"ad":"Düello","plan":"yakin","kamera":"handheld, close to the fighters, small quick reframing","mercek":"50mm","sure":[2,4]},
+ "top_ates": {"ad":"Top ve tüfek ateşi","plan":"orta","kamera":"low fixed camera beside the barrel, shake when it fires","mercek":"35mm","sure":[2,4]},
+ "ok_kusatma": {"ad":"Ok altında, kuşatma","plan":"orta","kamera":"slow push in behind the shields","mercek":"50mm","sure":[3,5]},
+ "genis_savas": {"ad":"Savaşın geniş planı","plan":"genis","kamera":"slow crane up over the battlefield","mercek":"24mm wide angle","sure":[5,8]},
+ "deniz": {"ad":"Deniz savaşı","plan":"genis","kamera":"camera near the water line, gentle rise and fall with the swell","mercek":"35mm","sure":[5,7]},
+ "hava_savasi": {"ad":"Hava savaşı","plan":"hava","kamera":"air-to-air shot flying alongside, slight turbulence","mercek":"70mm","sure":[3,5]},
+ "sonrasi": {"ad":"Savaş sonrası","plan":"genis","kamera":"slow dolly back","mercek":"35mm","sure":[6,9]},
+ "detay": {"ad":"Detay (el, silah, harita)","plan":"detay","kamera":"fixed macro shot, shallow depth of field","mercek":"100mm macro","sure":[2,4]}
+}

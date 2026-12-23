@@ -136,6 +136,7 @@ Return ONLY JSON:
  "mekanlar":[{{"id":"vadi","kart":"English description of the terrain with fortress/forest/river/rocks, season, weather (clear daylight)"}}],
  "ordular":[{{"ad":"side name in Turkish","komutan":"...","asker":[min,max],"notlar":["3 short Turkish notes"]}}],
  "bolumler":[{{"tip":"klip|kare|bilgi|harita","anlatim":"Turkish narration or empty","ton":"gergin|destansi|huzunlu|sakin|merak|zafer",
+   "sahne_turu":"one of: {sahne_turleri}",
    "plan":"genis|hava|orta|yakin|detay","mekan":"mekan id","karakterler":["ids visible"],
    "gorsel":"English: exactly what the camera sees (period-accurate details)",
    "hareket":"English: what MOVES in the shot — people, horses, banners, dust, smoke — with speed and direction (empty for kare)",
@@ -151,6 +152,15 @@ Rules: 'klip' = moving video shot (battle, charges, duels, cannons); 'kare' = st
 Alternate shot sizes; include at least one 1-vs-1 duel as a LONG CONTINUOUS TAKE: 3-4 consecutive 'yakin' klip sections
 (all but the first have devam=true; each continues the action of the previous one) followed by a 'genis' klip.
 Use the same long-take technique (2-3 devam sections) for one cavalry charge tracked by the camera. kahraman=true only for the most spectacular moments a viewer must not miss."""
+
+
+KAMERA = json.load(open(os.path.join(BURASI, "kutuphane", "kamera.json"), encoding="utf-8"))
+
+
+def kamera_sec(b):
+    """Sahne türüne göre (hareket, mercek, süre). Tür yoksa yönetmenin yazdığı kamera kalır."""
+    k = KAMERA.get(b.get("sahne_turu"))
+    return (k["kamera"], k["mercek"], sum(k["sure"]) / 2) if k else (b.get("kamera") or "slow cinematic push in", "35mm", 5)
 
 
 def derle(K, konu, ad):
@@ -227,11 +237,11 @@ def derle(K, konu, ad):
         mekan = kart_m.get(b.get("mekan"), "")
         kare_istem = (("Vertical 9:16 portrait framing, subject centered, " if KISA else "") +
                       f"{PLAN_ON.get(b.get('plan'), 'Medium shot')} in clear natural daylight, {b.get('gorsel', '')}. "
-                      f"Setting: {mekan}. {kartlar} {CEVRE}.").strip()
+                      f"Setting: {mekan}. {kartlar} {CEVRE}. Shot on {kamera_sec(b)[1]} lens.").strip()
         c = {"ad": isim, "plan": "genis" if b.get("plan") == "hava" else b.get("plan", "orta"), "kare_istem": kare_istem,
              # Wan I2V: görüntü sahneyi zaten tanımlar → istem önce HAREKET + KAMERA, sonra kısa sahne özeti ve sinematik etiketler
              "istem": (f"{b.get('hareket') or 'subtle natural motion of people, cloth and dust'}. "
-                       f"Camera: {b.get('kamera') or 'slow cinematic push in'}. {b.get('gorsel', '')[:220]}. "
+                       f"Camera: {kamera_sec(b)[0]}. {b.get('gorsel', '')[:220]}. "
                        "Real-time natural speed, realistic motion blur, natural daylight, live-action historical epic film, "
                        "35mm film look, subtle film grain, crisp detail.")}
         if b.get("karakterler"):
@@ -247,7 +257,7 @@ def derle(K, konu, ad):
         if b["tip"] == "klip":
             bol["dosya"] = isim
         else:
-            bol.update({"kare": f"{len(cekimler) - 1:02d}_kare.jpg", "sure": 5, "hareket": ["ic", "sag", "dis", "sol"][i % 4]})
+            bol.update({"kare": f"{len(cekimler) - 1:02d}_kare.jpg", "sure": min(kamera_sec(b)[2], 7), "hareket": ["ic", "sag", "dis", "sol"][i % 4]})
         yeni = [kart_k[x] for x in b.get("karakterler", []) if x in kart_k and x not in gorulen]
         if yeni and b["tip"] == "klip":
             bol["alt_yazi"] = {"ad": yeni[0]["ad"], "unvan": yeni[0].get("unvan", "")}; gorulen.add(yeni[0]["id"])
@@ -366,7 +376,7 @@ def main():
                 "vertical screen (subject centered, strong foreground). Narration max 14 words per section, fast and punchy. "
                 "The last section ends with a strong line that makes viewers want the full documentary. "
                 "Ignore the duel/charge long-take rule below except for at most one 2-section devam pair.").format(n=sn)
-    K = gemini(SENARYO.format(konu=konu, olgular=olgular[:12000], sn=sn, dk=HEDEF_DK, harita_notu=notu, kisa_notu=kisa))
+    K = gemini(SENARYO.format(konu=konu, olgular=olgular[:12000], sn=sn, dk=HEDEF_DK, harita_notu=notu, kisa_notu=kisa, sahne_turleri="|".join(KAMERA)))
     K = doktor(K)
     K = dogrula(K, konu)
     is_, film = derle(K, konu, ad)

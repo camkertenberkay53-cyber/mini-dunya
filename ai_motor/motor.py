@@ -1,7 +1,7 @@
 """AI Video Motoru (Colab): iş dosyasındaki çekimleri Wan 2.2 veya LTX ile üretir (çekim başına "model": "wan"|"ltx"), zincirler, birleştirir.
 Kullanım: python ai_motor/motor.py IS_DOSYASI.json WAN_DIZIN MODEL_DIZIN CIKTI_DIZIN
 'ONCEKI_SON_KARE' girdisi → bir önceki klibin son karesi (kesintisiz sahne)."""
-import json, os, shlex, subprocess, sys, time
+import shutil, json, os, shlex, subprocess, sys, time
 
 IS, WAN, MODEL, CIKTI = sys.argv[1:5]
 DEPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -210,6 +210,10 @@ for i, c in SIRA:
         c["tohum"] = int(c.get("tohum", 42)) + 1009
         hedef2 = cikti.replace(".mp4", f"_{model}_2.mp4")
         tamam2, puan2, _ = uret(model, hedef2)
+        os.makedirs(os.path.join(CIKTI, "_cekimler"), exist_ok=True)   # iki çekim de saklanır: sağlam saniyeleri kesip birleştirmek için
+        for no_, y_ in ((1, eski[1]), (2, hedef2)):
+            if os.path.exists(y_):
+                shutil.copy2(y_, os.path.join(CIKTI, "_cekimler", f"{c['ad']}_t{c['tohum']}_c{no_}.mp4"))
         if tamam2 and puan2 and puan2.get("puan", 0) > eski[0]:
             adaylar[model] = (puan2["puan"], hedef2, puan2, eski[3])
             print(f"   ikinci çekim daha iyi: {puan2['puan']}", flush=True)
@@ -232,6 +236,14 @@ for i, c in SIRA:
         rapor["cekimler"].append({"ad": c["ad"], "hata": hatalar}); onceki = onceki; continue
     rapor["cekimler"].append({"ad": c["ad"], "model": model, "sn": sn, "dosya": cikti,
                               "adaylar": {m_: v[2] for m_, v in adaylar.items()}}); onceki = cikti
+    try:                                             # üretim kayıt defteri (film2): ayarlar + puan; üretimi asla durdurmaz
+        sys.path.insert(0, os.path.join(DEPO, "ai_motor")); import manifesto
+        manifesto.kaydet(CIKTI, c["ad"], olay="video çekildi", yeni_cekim=True, video_durum="hazir", model=model, tohum=c.get("tohum", 42),
+                         istem=c["istem"], cozunurluk=j.get("cozunurluk"), adim=os.environ.get("WAN14_ADIM", "4"), model_surum=os.environ.get("WAN14_SURUM", "720p_260412"),
+                         sure_sn=sn, puan=(adaylar[model][2] or {}).get("puan"), sorunlar=(adaylar[model][2] or {}).get("sorunlar"),
+                         kaynak_kare=manifesto.ozet(girdi) if os.path.exists(girdi) else None, onay="bekliyor")
+    except Exception as e_:
+        print("manifesto atlandı:", e_, flush=True)
 if SONDAN or YALNIZ:
     print("SONDAN_BITTI" if SONDAN else "YALNIZ_BITTI", flush=True); sys.exit(0)
 # birleştir (zincir klipler kesintisiz akar: sert kesme yok)

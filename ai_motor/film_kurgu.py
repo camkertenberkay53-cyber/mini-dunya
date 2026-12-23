@@ -647,13 +647,13 @@ def main():
             k = max(0, int(bas * SR) - j_); m = min(len(x), n - k); sahne[k:k + m] += x[:m]
         except Exception as e:   # sahne sesi isteğe bağlı; kurguyu bozmaz
             print("sahne sesi atlandı:", b.get("dosya"), e, flush=True)
-    anl = np.zeros(n, np.float32)
+    anl = np.zeros(n, np.float32); diy = np.zeros(n, np.float32)
     for p, bas, bid in parcalar:
         if bid in sesler:
             x = sesler[bid]; x = x / (np.abs(x).max() + 1e-6) * 0.89
             k = int((bas + PAY_BAS) * SR); anl[k:k + len(x)] += x[:max(0, n - k)]
     for bas, x in konusmalar:                         # diyalog sesleri (müzik altlarında kısılır)
-        x = x / (np.abs(x).max() + 1e-6) * 0.85; k = int(bas * SR); anl[k:k + len(x)] += x[:max(0, n - k)]
+        x = x / (np.abs(x).max() + 1e-6) * 0.85; k = int(bas * SR); anl[k:k + len(x)] += x[:max(0, n - k)]; diy[k:k + len(x)] += x[:max(0, n - k)]
     muz, kaynak = muzik_al(dizin, toplam, P.get("muzik_istemi", "epic cinematic orchestral score, instrumental"), sinirlar)
     taban_db, duck_db = float(P.get("muzik_db", -14)), float(P.get("duck_db", -10))
     kazanc = 10 ** ((taban_db + duck_db * zarf(anl)) / 20)
@@ -669,7 +669,13 @@ def main():
             kazanc[int(t_ * SR):k2] *= np.linspace(0.12, 1, k2 - int(t_ * SR))
         k = int(t_ * SR); vur[k:k + len(vs)] += vs[:max(0, n - k)]
     ortam = ortam_yatagi(n) * 10 ** (float(os.environ.get("ORTAM_DB", "-34")) / 20)
-    karisim = anl + muz[:n] * kazanc + sahne * sahne_kaz + vur * 10 ** (float(os.environ.get("VURUS_DB", "-7")) / 20) + ortam
+    katman = {"konusma": diy, "anlatim": anl - diy, "muzik": muz[:n] * kazanc, "efekt": sahne * sahne_kaz,
+              "vurus": vur * 10 ** (float(os.environ.get("VURUS_DB", "-7")) / 20), "ortam": ortam}
+    karisim = sum(katman.values())
+    if os.environ.get("SES_KATMAN", "1") == "1":      # katmanlar ayrı saklanır → ses_degistir.py filmi baştan kurmadan karıştırır
+        kd_ = os.path.join(dizin, "ses_katman"); os.makedirs(kd_, exist_ok=True)
+        for ad_, x_ in katman.items():
+            sf.write(os.path.join(kd_, ad_ + ".flac"), np.clip(x_ / 4, -1, 1), SR, subtype="PCM_24")   # /4: tepe payı (birleştirirken x4)
     ham = os.path.join(dizin, "karisim.wav"); sf.write(ham, karisim / max(1.0, float(np.abs(karisim).max())), SR)
     son_ses = os.path.join(dizin, "karisim_lufs.wav"); olculen = loudnorm(ham, son_ses)
 
