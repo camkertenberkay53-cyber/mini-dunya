@@ -58,4 +58,14 @@ r = np.full((704, 1280, 3), 120, np.uint8); cv2.imwrite(d + "/r.jpg", r); al.mai
 c = cv2.VideoCapture(d + "/a.mp4"); F = [c.read()[1].astype(float) for _ in range(30)]
 ok("alev: ateşten önce görüntü değişmez", np.abs(F[3] - F[0]).mean() < .5); ok("alev: ateş anında namlu solunda turuncu parlama", (F[8][330:370, 480:600, 2] - F[8][330:370, 480:600, 0]).mean() > 30)
 ok("alev: alev söner, duman kalır", F[24][250:400, 380:620].mean() > 128 and (F[24][330:370, 480:600, 2] - F[24][330:370, 480:600, 0]).mean() < 15)
+import derinlik_kare as dk, carpma_sesi as cs
+g = np.zeros((360, 640, 3), np.uint8); g[:, ::40] = 255; D = np.zeros((120, 213), np.float32); D[60:] = 1        # üst yarı ufuk, alt yarı yakın
+a, b = dk.yurut(g, D, 0.0, "sag").astype(int), dk.yurut(g, D, 1.0, "sag").astype(int)
+kay = lambda y: max(range(-40, 41), key=lambda s: (np.roll(a[y, 100:540, 0], s) * b[y, 100:540, 0]).sum() if abs(s) < 20 else -1)
+ok("derinlik: yakın nesne ufuktan farklı kayar", abs(kay(320) - kay(40)) >= 10); ok("derinlik: siyah delik/kenar oluşmaz", dk.yurut(np.full((360, 640, 3), 90, np.uint8), D, 1.0, "ic").min() >= 89)
+S = cs.iz([{"an": .5, "tip": "vurus", "uzak": 12}, {"an": 1.2, "tip": "dusus", "uzak": 12}], 48000, 24000, oran=1.2)
+ok("ses: vuruş tam anında başlar (yavaşlatma dahil)", np.abs(S[:14300]).max() == 0 and np.abs(S[14400:16000]).max() > .2); ok("ses: düşme gümbürtüsü gelir, patlama yok", np.abs(S[34560:40000]).max() > .1 and np.abs(S).max() <= 1)
+import film_kurgu as fk; from unittest import mock
+with mock.patch.object(dk, "derinlik", side_effect=RuntimeError("model yok")): fk.bolum_kare(d + "/r.jpg", 1.0, d + "/bk.mp4")
+ok("derinlik: model yoksa film eski yöntemle sürer", os.path.getsize(d + "/bk.mp4") > 1000 and fk.bolum_kare._yok)
 print(sum(T), "/", len(T)); sys.exit(not all(T))

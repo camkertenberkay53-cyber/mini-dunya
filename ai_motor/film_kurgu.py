@@ -243,6 +243,12 @@ def bolum_kare(jpg, hedef_sn, cikti, hareket="ic"):
     z = {"ic": "1.0+0.10*on/{n}", "dis": "1.10-0.10*on/{n}"}.get(hareket, "1.0+0.10*on/{n}").format(n=n)
     x = {"sol": "(iw-iw/zoom)*(1-on/{n})", "sag": "(iw-iw/zoom)*on/{n}"}.get(hareket, "iw/2-(iw/zoom/2)").format(n=n)
     lut = renk_lut(jpg, cikti + ".cube", kare=True)
+    if os.environ.get("DERINLIK", "1") == "1" and not getattr(bolum_kare, "_yok", False):     # gerçek derinlik; olmazsa eski düz yakınlaşma
+        try:
+            import derinlik_kare
+            derinlik_kare.uret(jpg, cikti, hedef_sn, hareket, W, H, FPS, ",".join(x for x in (f"lut3d=file='{lut}'" if lut else "", FILM_GORUNUM) if x)); return
+        except Exception as e:
+            bolum_kare._yok = True; print("derinlik kullanılamadı → düz yakınlaşma:", type(e).__name__, str(e)[:120], flush=True)
     vf = ((f"lut3d=file='{lut}'," if lut else "") + f"scale={2*W}:{2*H}:force_original_aspect_ratio=increase,crop={2*W}:{2*H},"
           f"zoompan=z='{z}':x='{x}':y='ih/2-(ih/zoom/2)':d={n}:s={W}x{H}:fps={FPS}"
           + (f",{FILM_GORUNUM}" if FILM_GORUNUM else "") + ",format=yuv420p")
@@ -645,6 +651,11 @@ def main():
             if f_:
                 x[-f_:] *= np.linspace(1, 0, f_, dtype=np.float32)
             k = max(0, int(bas * SR) - j_); m = min(len(x), n - k); sahne[k:k + m] += x[:m]
+            oy_ = os.path.join(klasor, f"{b['dosya']}.olay.json")           # kalabalık sahnesi: vuruş/düşüş anına şakırtı ve gümbürtü
+            if os.path.exists(oy_):
+                import carpma_sesi
+                sn_ = sure_olc(p); c_ = carpma_sesi.iz(json.load(open(oy_)), int(sn_ * SR), SR, oran=min(max(sn_ / sure_olc(os.path.join(klasor, ham_[0])), 1.0), 1.3) if ham_ else 1.0)
+                k = int(bas * SR); m = min(len(c_), n - k); sahne[k:k + m] += c_[:m] * float(os.environ.get("CARPMA_KAZANC", "0.5"))
         except Exception as e:   # sahne sesi isteğe bağlı; kurguyu bozmaz
             print("sahne sesi atlandı:", b.get("dosya"), e, flush=True)
     anl = np.zeros(n, np.float32); diy = np.zeros(n, np.float32)
