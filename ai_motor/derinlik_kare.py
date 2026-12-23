@@ -12,7 +12,7 @@ def derinlik(jpg):
     if os.path.exists(y) and os.path.getmtime(y) >= os.path.getmtime(jpg): return cv2.imread(y, 0).astype(np.float32) / 255
     # Ana kurulumla çakışmasın diye transformers ayrı klasörde ve ayrı süreçte çalışır
     k = os.environ.get("DERINLIK_KLASOR", "/content/derinlik_paket")
-    if not os.path.isdir(os.path.join(k, "transformers")): subprocess.run([sys.executable, "-m", "pip", "install", "-q", "--target", k, "--no-deps", "transformers", "huggingface_hub", "tokenizers", "safetensors", "hf-xet"], check=True)
+    if not os.path.isdir(os.path.join(k, "transformers")): subprocess.run([sys.executable, "-m", "pip", "install", "-q", "--target", k, "transformers"], check=True)
     r = subprocess.run([sys.executable, os.path.abspath(__file__), "--derinlik", jpg, y], env={**os.environ, "PYTHONPATH": k, "CUDA_VISIBLE_DEVICES": ""}, capture_output=True, text=True, timeout=600)
     if r.returncode: raise RuntimeError("derinlik modeli: " + r.stderr.strip()[-300:])
     return cv2.imread(y, 0).astype(np.float32) / 255
