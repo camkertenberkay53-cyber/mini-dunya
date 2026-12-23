@@ -3,8 +3,8 @@ python flow_yerlestir.py CIKTI_KLASORU ISLER_KLASORU FLOW_KLASORU   — eskiler 
 Kesim (sn): 8 sn'lik kliplerin en iyi aralığı; anlatım daha uzunsa kurgu ağır çekimle doldurur."""
 import json, os, re, shutil, subprocess, sys, zipfile
 O, P, K = sys.argv[1:4]
-KES = {"s061": (1.0, 7.2), "s006": (1.6, 7.8), "s004": (1.4, 8.0), "s085": (0.6, 6.6), "s045": (0.8, 7.8), "s070": (0.8, 7.6)}
-AD = {"cavalry": "s061"}
+KES = {"s075": (0.3, 9.6), "s093": (0.3, 9.6), "s084": (0.6, 9.6), "s061": (1.0, 7.2), "s006": (1.6, 7.8), "s004": (1.4, 8.0), "s085": (0.6, 6.6), "s045": (0.8, 7.8), "s070": (0.8, 7.6)}
+AD = {"clash": "s061", "cavalry": "s061", "banner": "s075", "steppe": "s093", "defeat": "s093", "sultan": "s084"}
 os.makedirs("/content/flow", exist_ok=True)
 for f in os.listdir(K):
     if f.lower().endswith(".zip"): zipfile.ZipFile(os.path.join(K, f)).extractall("/content/flow")
@@ -17,6 +17,6 @@ for kok, _, ds in os.walk("/content/flow"):
         hd = f"{O}/{sira[ad]:02d}_{ad}.mp4"; bas, son = KES.get(ad, (0.1, 4.95)); y = os.path.join(kok, f)
         for e in (hd, f"{O}/_foley_{ad}.wav", f"{O}/_iyi_film_{ad}.mp4"):
             if os.path.exists(e): shutil.move(e, f"{O}/_eski/{os.path.basename(e)}.flow_oncesi")
-        subprocess.run(["ffmpeg", "-nostdin", "-v", "error", "-y", "-ss", str(bas), "-to", str(son), "-i", y, "-vf", "scale=1280:704:force_original_aspect_ratio=increase,crop=1280:704", "-c:v", "libx264", "-crf", "8", "-c:a", "aac", "-b:a", "256k", hd], check=True)
+        subprocess.run(["ffmpeg", "-nostdin", "-v", "error", "-y", "-ss", str(bas), "-to", str(son), "-i", y, "-vf", ("crop=iw:ih*0.86," if ad == "s093" else "") + "scale=1280:704:force_original_aspect_ratio=increase,crop=1280:704", "-c:v", "libx264", "-crf", "8", "-c:a", "aac", "-b:a", "256k", hd], check=True)
         subprocess.run(["ffmpeg", "-nostdin", "-v", "error", "-y", "-i", hd, "-vn", "-ac", "1", "-ar", "48000", f"{O}/_foley_{ad}.wav"])
         print("yerleşti:", ad, os.path.basename(hd), f"{son - bas:.1f} sn", flush=True)
