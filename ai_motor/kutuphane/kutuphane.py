@@ -4,23 +4,51 @@ import json, os, re, sys
 B = os.path.dirname(os.path.abspath(__file__))
 oku = lambda n: json.load(open(os.path.join(B, n + ".json"), encoding="utf-8"))
 ORDU, ZAMAN, MEKAN, SAVAS = oku("ordular")["ordular"], oku("zaman"), oku("mekan"), oku("savaslar")
-SILAH = oku("silahlar")
+SILAH, ARAC, GOK = oku("silahlar"), oku("araclar"), oku("gokyuzu")
 
 
 def donem(yil):
     return next((z for z in ZAMAN.values() if z["yil"][0] <= yil <= z["yil"][1]), None)
 
 
-def istem(savas, *birlikler, sahne=""):
+def icinde(yil, aralik):
+    return not aralik or aralik[0] <= yil <= aralik[1]
+
+
+def araclar(savas, ortam=None):
+    """O savaşta kullanılabilecek araçlar: taraf + yıl + ortam + istisna süzgecinden geçenler."""
+    s = SAVAS[savas]
+    return [i for i, a in ARAC.items() if a["ordu"] in s["ordular"] and icinde(s["yil"], a["yil"]) and a["ortam"] in s["ortam"]
+            and savas not in a.get("savas_disi", []) and ortam in (None, a["ortam"])]
+
+
+def gokler(savas, saat=None):
+    """O savaşın yılına, ayına, saatine, yerine uygun gökyüzleri."""
+    s = SAVAS[savas]; ss = [saat] if saat else s.get("saat")
+    return [i for i, g in GOK.items() if icinde(s["yil"], g.get("yil")) and (not s.get("ay") or s["ay"] in g["aylar"])
+            and s["mekan"] not in g.get("yasak_mekan", []) and g.get("ortam") in (None, *s["ortam"]) and (not ss or set(ss) & set(g["saat"]))]
+
+
+def istem(savas, *ogeler, gok=None, sahne=""):
+    """ogeler: 'ordu.birlik' veya araç adı. Savaşa uymayan her seçimde HATA verir (yanlış sahne üretime gitmesin)."""
     s = SAVAS[savas]; z, m = donem(s["yil"]), MEKAN[s["mekan"]]
     kart, kacin = [], [z["yok"]]
-    for b in birlikler:
-        o, t = b.split(".")
-        if o not in s["ordular"]:
-            raise ValueError(f"{o} bu savaşta yok: {savas}")
-        kart.append(ORDU[o]["birlikler"][t]); kacin.append(ORDU[o]["kacin"])
-    yer = f"{m['arazi']}, {m['bitki']}, {s.get('hava') or m['isik']}"
-    return (f"{sahne + '. ' if sahne else ''}{'. Facing them: '.join(kart)}. Setting: {yer}. {z['doku']}. "
+    for b in ogeler:
+        if "." in b:
+            o, t = b.split(".")
+            if o not in s["ordular"]:
+                raise ValueError(f"{o} bu savaşta yok: {savas}")
+            kart.append(ORDU[o]["birlikler"][t])
+        else:
+            if b not in araclar(savas):
+                raise ValueError(f"{b} aracı {savas} ({s['yil']}) için uygun değil; uygunlar: {araclar(savas)}")
+            o = ARAC[b]["ordu"]; kart.append(ARAC[b]["tarif"])
+        kacin.append(ORDU[o]["kacin"])
+    if gok and gok not in gokler(savas):
+        raise ValueError(f"{gok} göğü {savas} için uygun değil; uygunlar: {gokler(savas)}")
+    hava = ", ".join(x for x in (GOK[gok]["tarif"] if gok else m["isik"], s.get("hava")) if x)
+    bit = "" if m["bitki"] == "none" else ", " + m["bitki"]
+    return (f"{sahne + '. ' if sahne else ''}{'. '.join(kart)}. Setting: {m['arazi']}{bit}. {hava}. "
             "Photorealistic historical epic film still, 35mm"), "; ".join(dict.fromkeys(kacin))
 
 
@@ -53,9 +81,17 @@ def denetle():
             if o not in ORDU: h.append(f"{i}: ordu yok {o}")
             elif not ORDU[o]["yil"][0] <= s["yil"] <= ORDU[o]["yil"][1]: h.append(f"{i}: {o} bu yılı kapsamıyor")
         if len(s["ordular"]) < 2 and not s.get("eksik_ordu") and not s.get("ayni_ordu"): h.append(f"{i}: tek taraf, eksik_ordu belirtilmemiş")
+        for a in araclar(i):
+            for u in uyumsuz(ARAC[a]["tarif"], s["yil"]): h.append(f"{i} ({s['yil']}): {a} → {u[0]} {u[2]}")
+        if not gokler(i): h.append(f"{i}: uygun gökyüzü yok")
+        for ort in ("hava", "deniz"):
+            if ort in s["ortam"] and not araclar(i, ort): h.append(f"{i}: {ort} ortamı var ama aracı yok")
         for o in s["ordular"]:
             for b, k in ORDU.get(o, {}).get("birlikler", {}).items():
                 for u in uyumsuz(k, s["yil"]): h.append(f"{i} ({s['yil']}): {o}.{b} → {u[0]} {u[2]}")
+    for i, a in ARAC.items():
+        if a["ordu"] not in ORDU: h.append(f"araç {i}: ordu yok")
+        if not any(i in araclar(x) for x in SAVAS): h.append(f"araç {i}: hiçbir savaşta kullanılamıyor")
     return h
 
 
@@ -70,6 +106,6 @@ if __name__ == "__main__":
         print(n, "uyumsuzluk")
     else:
         h = denetle(); print(*(h or ["sorun yok"]), sep="\n")
-        print(len(ORDU), "ordu,", sum(len(o["birlikler"]) for o in ORDU.values()), "birlik,", len(ZAMAN), "dönem,", len(MEKAN), "mekân,", len(SAVAS), "savaş,",
+        print(len(ORDU), "ordu,", sum(len(o["birlikler"]) for o in ORDU.values()), "birlik,", len(ZAMAN), "dönem,", len(MEKAN), "mekân,", len(SAVAS), "savaş,", len(ARAC), "araç,", len(GOK), "gökyüzü,", len(SILAH), "silah,",
               sum(1 for s in SAVAS.values() if not s.get("eksik_ordu")), "tanesi iki taraflı tam")
         sys.exit(bool(h))

@@ -6,6 +6,9 @@
   "ordular": [
    "yunan_antik",
    "pers"
+  ],
+  "ortam": [
+   "kara"
   ]
  },
  "gaugamela": {
@@ -15,6 +18,9 @@
   "ordular": [
    "makedon",
    "pers"
+  ],
+  "ortam": [
+   "kara"
   ]
  },
  "cannae": {
@@ -26,6 +32,9 @@
   ],
   "eksik_ordu": [
    "Roma (Cumhuriyet)"
+  ],
+  "ortam": [
+   "kara"
   ]
  },
  "teutoburg": {
@@ -37,6 +46,10 @@
   ],
   "eksik_ordu": [
    "Germenler"
+  ],
+  "ay": 9,
+  "ortam": [
+   "kara"
   ]
  },
  "catalaunum": {
@@ -49,6 +62,9 @@
   "eksik_ordu": [
    "Geç Roma",
    "Vizigotlar"
+  ],
+  "ortam": [
+   "kara"
   ]
  },
  "kadisiye": {
@@ -58,6 +74,9 @@
   "ordular": [
    "erken_islam",
    "sasani"
+  ],
+  "ortam": [
+   "kara"
   ]
  },
  "dandanakan": {
@@ -69,6 +88,9 @@
   ],
   "eksik_ordu": [
    "Gazneliler"
+  ],
+  "ortam": [
+   "kara"
   ]
  },
  "hastings": {
@@ -79,6 +101,10 @@
   "eksik_ordu": [
    "Normanlar",
    "Anglosaksonlar"
+  ],
+  "ay": 10,
+  "ortam": [
+   "kara"
   ]
  },
  "malazgirt": {
@@ -88,6 +114,10 @@
   "ordular": [
    "selcuklu",
    "bizans_orta"
+  ],
+  "ay": 8,
+  "ortam": [
+   "kara"
   ]
  },
  "miryokefalon": {
@@ -97,6 +127,10 @@
   "ordular": [
    "anadolu_selcuklu",
    "bizans_orta"
+  ],
+  "ay": 9,
+  "ortam": [
+   "kara"
   ]
  },
  "hittin": {
@@ -106,6 +140,10 @@
   "ordular": [
    "eyyubi",
    "hacli"
+  ],
+  "ay": 7,
+  "ortam": [
+   "kara"
   ]
  },
  "kosedag": {
@@ -115,6 +153,10 @@
   "ordular": [
    "anadolu_selcuklu",
    "mogol"
+  ],
+  "ay": 6,
+  "ortam": [
+   "kara"
   ]
  },
  "ayn_calut": {
@@ -124,6 +166,10 @@
   "ordular": [
    "memluk",
    "mogol"
+  ],
+  "ay": 9,
+  "ortam": [
+   "kara"
   ]
  },
  "kosova1": {
@@ -135,6 +181,10 @@
   ],
   "eksik_ordu": [
    "Sırp ordusu"
+  ],
+  "ay": 6,
+  "ortam": [
+   "kara"
   ]
  },
  "nigbolu": {
@@ -144,6 +194,10 @@
   "ordular": [
    "osmanli_kurulus",
    "fransa_ortacag"
+  ],
+  "ay": 9,
+  "ortam": [
+   "kara"
   ]
  },
  "ankara": {
@@ -153,6 +207,10 @@
   "ordular": [
    "osmanli_kurulus",
    "timur"
+  ],
+  "ay": 7,
+  "ortam": [
+   "kara"
   ]
  },
  "agincourt": {
@@ -165,6 +223,10 @@
   "hava": "deep mud after heavy rain",
   "eksik_ordu": [
    "İngiltere (1415)"
+  ],
+  "ay": 10,
+  "ortam": [
+   "kara"
   ]
  },
  "varna": {
@@ -174,6 +236,10 @@
   "ordular": [
    "osmanli_klasik",
    "macar"
+  ],
+  "ay": 11,
+  "ortam": [
+   "kara"
   ]
  },
  "istanbul": {
@@ -183,6 +249,16 @@
   "ordular": [
    "osmanli_klasik",
    "bizans_son"
+  ],
+  "ay": 5,
+  "saat": [
+   "gece",
+   "safak",
+   "sabah"
+  ],
+  "ortam": [
+   "kara",
+   "deniz"
   ]
  },
  "otlukbeli": {
@@ -192,6 +268,10 @@
   "ordular": [
    "osmanli_klasik",
    "akkoyunlu"
+  ],
+  "ay": 8,
+  "ortam": [
+   "kara"
   ]
  },
  "caldiran": {
@@ -201,6 +281,10 @@
   "ordular": [
    "osmanli_klasik",
    "safevi"
+  ],
+  "ay": 8,
+  "ortam": [
+   "kara"
   ]
  },
  "ridaniye": {
@@ -210,6 +294,10 @@
   "ordular": [
    "osmanli_klasik",
    "memluk"
+  ],
+  "ay": 1,
+  "ortam": [
+   "kara"
   ]
  },
  "mohac": {
@@ -220,7 +308,11 @@
    "osmanli_klasik",
    "macar"
   ],
-  "hava": "heavy rain clouds, wet marshy ground"
+  "hava": "heavy rain clouds, wet marshy ground",
+  "ay": 8,
+  "ortam": [
+   "kara"
+  ]
  },
  "inebahti": {
   "ad": "İnebahtı",
@@ -229,6 +321,10 @@
   "ordular": [
    "osmanli_klasik",
    "venedik"
+  ],
+  "ay": 10,
+  "ortam": [
+   "deniz"
   ]
  },
  "sekigahara": {
@@ -238,7 +334,11 @@
   "ordular": [
    "japon"
   ],
-  "ayni_ordu": true
+  "ayni_ordu": true,
+  "ay": 10,
+  "ortam": [
+   "kara"
+  ]
  },
  "viyana2": {
   "ad": "II. Viyana",
@@ -248,6 +348,10 @@
    "osmanli_gerileme",
    "avusturya",
    "lehistan"
+  ],
+  "ay": 9,
+  "ortam": [
+   "kara"
   ]
  },
  "yorktown": {
@@ -259,6 +363,10 @@
   ],
   "eksik_ordu": [
    "Britanya (1781)"
+  ],
+  "ay": 10,
+  "ortam": [
+   "kara"
   ]
  },
  "austerlitz": {
@@ -271,6 +379,10 @@
   ],
   "eksik_ordu": [
    "Avusturya (1805)"
+  ],
+  "ay": 12,
+  "ortam": [
+   "kara"
   ]
  },
  "borodino": {
@@ -280,6 +392,10 @@
   "ordular": [
    "fransa_napolyon",
    "rus_imparatorluk_1812"
+  ],
+  "ay": 9,
+  "ortam": [
+   "kara"
   ]
  },
  "gettysburg": {
@@ -289,7 +405,11 @@
   "ordular": [
    "abd_ic_savas"
   ],
-  "ayni_ordu": true
+  "ayni_ordu": true,
+  "ay": 7,
+  "ortam": [
+   "kara"
+  ]
  },
  "plevne": {
   "ad": "Plevne",
@@ -301,6 +421,10 @@
   "hava": "earthwork redoubts and trenches",
   "eksik_ordu": [
    "Osmanlı (1877)"
+  ],
+  "ay": 7,
+  "ortam": [
+   "kara"
   ]
  },
  "canakkale_savasi": {
@@ -310,6 +434,11 @@
   "ordular": [
    "osmanli_modern",
    "ingiliz_ww1"
+  ],
+  "ortam": [
+   "kara",
+   "deniz",
+   "hava"
   ]
  },
  "sarikamis": {
@@ -322,6 +451,10 @@
   "hava": "deep snow, blizzard, freezing December mountain passes",
   "eksik_ordu": [
    "Rusya (1914)"
+  ],
+  "ay": 12,
+  "ortam": [
+   "kara"
   ]
  },
  "sakarya": {
@@ -331,6 +464,11 @@
   "ordular": [
    "turkiye_kurtulus",
    "yunan_1921"
+  ],
+  "ay": 8,
+  "ortam": [
+   "kara",
+   "hava"
   ]
  },
  "dumlupinar": {
@@ -340,6 +478,11 @@
   "ordular": [
    "turkiye_kurtulus",
    "yunan_1921"
+  ],
+  "ay": 8,
+  "ortam": [
+   "kara",
+   "hava"
   ]
  },
  "stalingrad_savasi": {
@@ -349,6 +492,11 @@
   "ordular": [
    "sovyet_ww2",
    "alman_ww2"
+  ],
+  "ay": 11,
+  "ortam": [
+   "kara",
+   "hava"
   ]
  },
  "normandiya_cikarmasi": {
@@ -358,6 +506,16 @@
   "ordular": [
    "abd_ww2",
    "alman_ww2"
+  ],
+  "ay": 6,
+  "saat": [
+   "safak",
+   "sabah"
+  ],
+  "ortam": [
+   "kara",
+   "deniz",
+   "hava"
   ]
  },
  "iwo_jima": {
@@ -365,10 +523,14 @@
   "yil": 1945,
   "mekan": "pasifik_ada",
   "ordular": [
-   "abd_ww2"
+   "abd_ww2",
+   "japonya_ww2"
   ],
-  "eksik_ordu": [
-   "Japonya (1945)"
+  "ay": 2,
+  "ortam": [
+   "kara",
+   "deniz",
+   "hava"
   ]
  },
  "kunuri": {
@@ -381,6 +543,11 @@
   "hava": "late November, first heavy snow",
   "eksik_ordu": [
    "Çin (1950)"
+  ],
+  "ay": 11,
+  "ortam": [
+   "kara",
+   "hava"
   ]
  },
  "kibris_1974": {
@@ -392,6 +559,58 @@
   ],
   "eksik_ordu": [
    "Kıbrıs Rum Millî Muhafız Ordusu (1974)"
+  ],
+  "ay": 7,
+  "ortam": [
+   "kara",
+   "deniz",
+   "hava"
+  ]
+ },
+ "pearl_harbor": {
+  "ad": "Pearl Harbor",
+  "yil": 1941,
+  "mekan": "hawaii",
+  "ordular": [
+   "japonya_ww2",
+   "abd_1941"
+  ],
+  "ay": 12,
+  "saat": [
+   "sabah"
+  ],
+  "ortam": [
+   "hava",
+   "deniz",
+   "kara"
+  ]
+ },
+ "midway": {
+  "ad": "Midway",
+  "yil": 1942,
+  "mekan": "pasifik_acik",
+  "ordular": [
+   "japonya_ww2",
+   "abd_1941"
+  ],
+  "ay": 6,
+  "ortam": [
+   "hava",
+   "deniz"
+  ]
+ },
+ "britanya": {
+  "ad": "Britanya Savaşı (hava)",
+  "yil": 1940,
+  "mekan": "guney_ingiltere",
+  "ordular": [
+   "ingiltere_ww2",
+   "alman_ww2"
+  ],
+  "ay": 8,
+  "ortam": [
+   "hava",
+   "kara"
   ]
  }
 }

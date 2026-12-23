@@ -187,5 +187,26 @@
   "bitki": "cedar, bamboo, pampas grass",
   "isik": "morning mist, soft light",
   "yapi": "timber castles with white walls"
+ },
+ "hawaii": {
+  "ad": "Hawaii, Pearl Harbor",
+  "arazi": "calm blue harbour with rows of grey warships beside a low green island, green mountains behind",
+  "bitki": "palms, sugar cane fields",
+  "isik": "clear early morning tropical light",
+  "yapi": "piers, fuel tanks, low naval hangars and control tower"
+ },
+ "pasifik_acik": {
+  "ad": "Pasifik açık deniz",
+  "arazi": "endless deep blue ocean",
+  "bitki": "none",
+  "isik": "bright tropical sun, scattered cumulus clouds",
+  "yapi": "aircraft carriers and escorts of the period"
+ },
+ "guney_ingiltere": {
+  "ad": "Güney İngiltere ve Manş göğü",
+  "arazi": "patchwork of green fields, white chalk cliffs and the Channel far below",
+  "bitki": "hedgerows, wheat fields",
+  "isik": "summer light with high clouds",
+  "yapi": "grass airfields, villages with church towers"
  }
 }

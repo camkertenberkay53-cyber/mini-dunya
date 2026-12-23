@@ -589,6 +589,46 @@
    },
    "kacin": "horned helmets, leather biker armour, plate armour",
    "durum": "taslak"
+  },
+  "abd_1941": {
+   "ad": "ABD (Pasifik, 1941-42)",
+   "yil": [
+    1941,
+    1942
+   ],
+   "birlikler": {
+    "denizci": "US Navy sailor of 1941, white uniform with round white cap, some in light blue shirts and dungarees, on the deck of a grey battleship",
+    "ucaksavarci": "US Navy anti-aircraft gunner of 1941, light blue shirt, dungarees, shallow brimmed 1917-pattern steel helmet, life vest",
+    "pilot": "US naval aviator of 1942, khaki flight suit, cloth helmet and goggles, yellow life vest"
+   },
+   "kacin": "modern aircraft carriers, jets, missiles, camouflage uniforms, deep M1 helmets at Pearl Harbor",
+   "durum": "taslak"
+  },
+  "japonya_ww2": {
+   "ad": "Japonya (II. Dünya Savaşı)",
+   "yil": [
+    1937,
+    1945
+   ],
+   "birlikler": {
+    "pilot": "Japanese naval aviator of 1941, brown flight suit, leather flying helmet with goggles, life vest, in an open canopy cockpit",
+    "piyade": "Japanese infantryman of 1944-1945, faded khaki-green uniform, steel helmet or cloth cap with neck flap, puttees, long bolt-action rifle with bayonet"
+   },
+   "kacin": "samurai armour, modern aircraft, caricature faces, Chinese uniforms",
+   "durum": "taslak"
+  },
+  "ingiltere_ww2": {
+   "ad": "Britanya (II. Dünya Savaşı)",
+   "yil": [
+    1939,
+    1945
+   ],
+   "birlikler": {
+    "pilot": "RAF fighter pilot of 1940, blue-grey tunic, sheepskin flying jacket, leather helmet with oxygen mask, yellow life vest",
+    "piyade": "British infantryman of 1940-1944, brown wool battledress, shallow brimmed steel helmet, canvas webbing, bolt-action rifle"
+   },
+   "kacin": "jets, modern camouflage, First World War puttees",
+   "durum": "taslak"
   }
  }
 }

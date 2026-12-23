@@ -1,0 +1,336 @@
+{
+ "zero": {
+  "ad": "A6M Zero",
+  "ordu": "japonya_ww2",
+  "yil": [
+   1940,
+   1945
+  ],
+  "ortam": "hava",
+  "tarif": "Japanese A6M Zero fighter, single propeller, low wing, light grey airframe, black engine cowling, red sun discs on wings and fuselage, long glazed canopy"
+ },
+ "val": {
+  "ad": "D3A pike bombardıman",
+  "ordu": "japonya_ww2",
+  "yil": [
+   1940,
+   1945
+  ],
+  "ortam": "hava",
+  "tarif": "Japanese D3A dive bomber, single propeller, fixed landing gear with streamlined covers, red sun discs, one bomb under the fuselage",
+  "savas_disi": [
+   "iwo_jima"
+  ]
+ },
+ "kate": {
+  "ad": "B5N torpido uçağı",
+  "ordu": "japonya_ww2",
+  "yil": [
+   1938,
+   1944
+  ],
+  "ortam": "hava",
+  "tarif": "Japanese B5N torpedo bomber, single propeller, long canopy with three crew, dark green upper surfaces, red sun discs, one torpedo under the fuselage"
+ },
+ "p40": {
+  "ad": "P-40",
+  "ordu": "abd_1941",
+  "yil": [
+   1940,
+   1944
+  ],
+  "ortam": "hava",
+  "tarif": "American P-40 fighter, single propeller, large air intake under the nose, olive drab, white star insignia",
+  "savas_disi": [
+   "midway"
+  ]
+ },
+ "dauntless": {
+  "ad": "SBD Dauntless",
+  "ordu": "abd_1941",
+  "yil": [
+   1940,
+   1945
+  ],
+  "ortam": "hava",
+  "tarif": "American SBD Dauntless dive bomber, single propeller, blue-grey upper surfaces, white star insignia, perforated dive brakes"
+ },
+ "abd_zirhli": {
+  "ad": "Zırhlı (1941)",
+  "ordu": "abd_1941",
+  "yil": [
+   1916,
+   1945
+  ],
+  "ortam": "deniz",
+  "tarif": "American battleship of 1941, grey hull, tall tripod or cage masts, twin or triple gun turrets, moored beside another ship"
+ },
+ "abd_ucak_gemisi": {
+  "ad": "Uçak gemisi (1942)",
+  "ordu": "abd_1941",
+  "yil": [
+   1937,
+   1945
+  ],
+  "ortam": "deniz",
+  "tarif": "American aircraft carrier of 1942, straight wooden flight deck, small island on the right side, propeller aircraft on deck",
+  "savas_disi": [
+   "pearl_harbor"
+  ]
+ },
+ "japon_ucak_gemisi": {
+  "ad": "Japon uçak gemisi",
+  "ordu": "japonya_ww2",
+  "yil": [
+   1927,
+   1945
+  ],
+  "ortam": "deniz",
+  "tarif": "Japanese aircraft carrier of 1941, straight wooden flight deck, very small island, propeller aircraft lined up on deck",
+  "savas_disi": [
+   "iwo_jima"
+  ]
+ },
+ "spitfire": {
+  "ad": "Spitfire",
+  "ordu": "ingiltere_ww2",
+  "yil": [
+   1938,
+   1945
+  ],
+  "ortam": "hava",
+  "tarif": "British Spitfire fighter of 1940, single propeller, thin elliptical wings, green and brown camouflage, red white and blue roundels"
+ },
+ "hurricane": {
+  "ad": "Hurricane",
+  "ordu": "ingiltere_ww2",
+  "yil": [
+   1937,
+   1944
+  ],
+  "ortam": "hava",
+  "tarif": "British Hurricane fighter of 1940, single propeller, thick wings, humped back, green and brown camouflage, roundels"
+ },
+ "bf109": {
+  "ad": "Bf 109",
+  "ordu": "alman_ww2",
+  "yil": [
+   1937,
+   1945
+  ],
+  "ortam": "hava",
+  "tarif": "German Bf 109 fighter, single propeller, narrow angular airframe, yellow nose, plain black and white straight crosses, blank tail"
+ },
+ "he111": {
+  "ad": "He 111",
+  "ordu": "alman_ww2",
+  "yil": [
+   1937,
+   1944
+  ],
+  "ortam": "hava",
+  "tarif": "German He 111 bomber, two propellers, rounded fully glazed nose, plain black and white straight crosses, blank tail"
+ },
+ "stuka": {
+  "ad": "Ju 87 Stuka",
+  "ordu": "alman_ww2",
+  "yil": [
+   1937,
+   1945
+  ],
+  "ortam": "hava",
+  "tarif": "German Ju 87 dive bomber, single propeller, inverted gull wings, fixed landing gear, plain black and white straight crosses, blank tail",
+  "savas_disi": [
+   "normandiya_cikarmasi"
+  ]
+ },
+ "panzer4": {
+  "ad": "Panzer IV",
+  "ordu": "alman_ww2",
+  "yil": [
+   1939,
+   1945
+  ],
+  "ortam": "kara",
+  "tarif": "German Panzer IV medium tank, boxy hull, eight small road wheels per side, long gun, plain cross on the turret",
+  "savas_disi": [
+   "britanya"
+  ]
+ },
+ "il2": {
+  "ad": "Il-2",
+  "ordu": "sovyet_ww2",
+  "yil": [
+   1941,
+   1945
+  ],
+  "ortam": "hava",
+  "tarif": "Soviet Il-2 ground attack aircraft, single propeller, green camouflage, red stars, low over the ground"
+ },
+ "t34": {
+  "ad": "T-34",
+  "ordu": "sovyet_ww2",
+  "yil": [
+   1940,
+   1945
+  ],
+  "ortam": "kara",
+  "tarif": "Soviet T-34 tank, sloped armour, five large road wheels per side, green or whitewashed for winter"
+ },
+ "c47": {
+  "ad": "C-47",
+  "ordu": "abd_ww2",
+  "yil": [
+   1942,
+   1945
+  ],
+  "ortam": "hava",
+  "tarif": "American C-47 transport, two propellers, olive drab, black and white invasion stripes on wings and rear fuselage",
+  "savas_disi": [
+   "iwo_jima"
+  ]
+ },
+ "p51": {
+  "ad": "P-51 Mustang",
+  "ordu": "abd_ww2",
+  "yil": [
+   1943,
+   1945
+  ],
+  "ortam": "hava",
+  "tarif": "American P-51 fighter, single propeller, bubble or framed canopy, air intake under the belly, white star and bar insignia"
+ },
+ "cikarma": {
+  "ad": "Çıkarma botu",
+  "ordu": "abd_ww2",
+  "yil": [
+   1942,
+   1945
+  ],
+  "ortam": "deniz",
+  "tarif": "grey wooden landing craft with a steel front ramp, soldiers crouching inside, sea spray"
+ },
+ "sherman": {
+  "ad": "M4 Sherman",
+  "ordu": "abd_ww2",
+  "yil": [
+   1942,
+   1945
+  ],
+  "ortam": "kara",
+  "tarif": "American Sherman tank, tall rounded hull, olive drab, white star"
+ },
+ "ing_zirhli_ww1": {
+  "ad": "Zırhlı (1915)",
+  "ordu": "ingiliz_ww1",
+  "yil": [
+   1906,
+   1918
+  ],
+  "ortam": "deniz",
+  "tarif": "British battleship of 1915, dark grey, tall funnels pouring black coal smoke, large twin gun turrets"
+ },
+ "ing_deniz_ucagi": {
+  "ad": "Deniz uçağı (1915)",
+  "ordu": "ingiliz_ww1",
+  "yil": [
+   1914,
+   1918
+  ],
+  "ortam": "hava",
+  "tarif": "small British biplane seaplane of 1915, fabric-covered wings, two large floats, open cockpit"
+ },
+ "nusret": {
+  "ad": "Mayın gemisi (Nusret tipi)",
+  "ordu": "osmanli_modern",
+  "yil": [
+   1912,
+   1918
+  ],
+  "ortam": "deniz",
+  "tarif": "small Ottoman steam minelayer, two funnels, low dark hull, rows of round mines on the aft deck, night or dawn"
+ },
+ "breguet": {
+  "ad": "Breguet 14 keşif",
+  "ordu": "turkiye_kurtulus",
+  "yil": [
+   1922,
+   1924
+  ],
+  "ortam": "hava",
+  "tarif": "single-engine two-seat biplane of 1922, fabric-covered wings, open cockpits",
+  "savas_disi": [
+   "sakarya"
+  ]
+ },
+ "yunan_ucak": {
+  "ad": "Yunan keşif uçağı",
+  "ordu": "yunan_1921",
+  "yil": [
+   1919,
+   1922
+  ],
+  "ortam": "hava",
+  "tarif": "single-engine two-seat biplane of 1921, fabric-covered wings, open cockpits, blue and white roundels"
+ },
+ "osm_kadirga": {
+  "ad": "Osmanlı kadırgası",
+  "ordu": "osmanli_klasik",
+  "yil": [
+   1440,
+   1600
+  ],
+  "ortam": "deniz",
+  "tarif": "Ottoman war galley, long low wooden hull, single bank of long oars, one or two lateen sails, red pennants"
+ },
+ "ven_kadirga": {
+  "ad": "Venedik kadırgası",
+  "ordu": "venedik",
+  "yil": [
+   1400,
+   1700
+  ],
+  "ortam": "deniz",
+  "tarif": "Venetian war galley, long low wooden hull, long oars, lateen sail, bow cannons, dark red banner"
+ },
+ "tr_transall": {
+  "ad": "C-47/C-160 nakliye (1974)",
+  "ordu": "turkiye_kibris",
+  "yil": [
+   1971,
+   1974
+  ],
+  "ortam": "hava",
+  "tarif": "twin-propeller military transport aircraft of 1974, grey-green, lines of round parachutes opening behind it"
+ },
+ "tr_huey": {
+  "ad": "UH-1",
+  "ordu": "turkiye_kibris",
+  "yil": [
+   1970,
+   1974
+  ],
+  "ortam": "hava",
+  "tarif": "UH-1 helicopter of 1974, olive green, single main rotor, open side doors"
+ },
+ "tr_cikarma": {
+  "ad": "Çıkarma gemisi (1974)",
+  "ordu": "turkiye_kibris",
+  "yil": [
+   1965,
+   1974
+  ],
+  "ortam": "deniz",
+  "tarif": "grey landing ship of 1974 with bow ramp on a rocky beach"
+ },
+ "abd_kore_jet": {
+  "ad": "F-80/F-86 (Kore)",
+  "ordu": "turkiye_kore",
+  "yil": [
+   1950,
+   1953
+  ],
+  "ortam": "hava",
+  "tarif": "allied straight-wing or swept-wing jet fighter of 1950, bare silver metal, high above the mountains"
+ }
+}

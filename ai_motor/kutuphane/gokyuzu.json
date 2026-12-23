@@ -1,0 +1,300 @@
+{
+ "acik": {
+  "ad": "Açık gök",
+  "tarif": "clear blue sky with a few small clouds",
+  "aylar": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12
+  ],
+  "saat": [
+   "sabah",
+   "ogle",
+   "ikindi"
+  ]
+ },
+ "parcali": {
+  "ad": "Parçalı bulut",
+  "tarif": "large white cumulus clouds with sun shafts between them",
+  "aylar": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12
+  ],
+  "saat": [
+   "sabah",
+   "ogle",
+   "ikindi"
+  ]
+ },
+ "kapali": {
+  "ad": "Kapalı",
+  "tarif": "low solid grey overcast, flat cold light",
+  "aylar": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   9,
+   10,
+   11,
+   12
+  ],
+  "saat": [
+   "safak",
+   "sabah",
+   "ogle",
+   "ikindi"
+  ]
+ },
+ "firtina": {
+  "ad": "Fırtına bulutu",
+  "tarif": "towering dark storm clouds, distant rain curtains",
+  "aylar": [
+   3,
+   4,
+   5,
+   6,
+   8,
+   9,
+   10,
+   11
+  ],
+  "saat": [
+   "sabah",
+   "ogle",
+   "ikindi",
+   "aksam"
+  ]
+ },
+ "kar": {
+  "ad": "Kar",
+  "tarif": "heavy snowfall, white low sky, poor visibility",
+  "aylar": [
+   11,
+   12,
+   1,
+   2,
+   3
+  ],
+  "saat": [
+   "safak",
+   "sabah",
+   "ogle",
+   "ikindi",
+   "gece"
+  ],
+  "yasak_mekan": [
+   "hawaii",
+   "pasifik_ada",
+   "pasifik_acik",
+   "filistin",
+   "suriye_misir",
+   "kibris",
+   "akdeniz_deniz",
+   "canakkale"
+  ]
+ },
+ "safak": {
+  "ad": "Şafak",
+  "tarif": "pale pink and orange dawn on the horizon, dark blue above",
+  "aylar": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12
+  ],
+  "saat": [
+   "safak"
+  ]
+ },
+ "gun_batimi": {
+  "ad": "Gün batımı",
+  "tarif": "deep orange sunset, long shadows, dust glowing",
+  "aylar": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12
+  ],
+  "saat": [
+   "aksam"
+  ]
+ },
+ "ay_isigi": {
+  "ad": "Mehtaplı gece",
+  "tarif": "moonlit night, dark blue sky, torches or fires as the only warm light",
+  "aylar": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12
+  ],
+  "saat": [
+   "gece"
+  ]
+ },
+ "flak": {
+  "ad": "Uçaksavar göğü",
+  "tarif": "sky dotted with small black anti-aircraft bursts and thin tracer lines",
+  "aylar": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12
+  ],
+  "saat": [
+   "safak",
+   "sabah",
+   "ogle",
+   "ikindi",
+   "aksam",
+   "gece"
+  ],
+  "yil": [
+   1914,
+   1953
+  ],
+  "ortam": "hava"
+ },
+ "yag_dumani": {
+  "ad": "Yanan yakıt dumanı",
+  "tarif": "huge columns of thick black oil smoke rising into the sky",
+  "aylar": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12
+  ],
+  "saat": [
+   "safak",
+   "sabah",
+   "ogle",
+   "ikindi",
+   "aksam",
+   "gece"
+  ],
+  "yil": [
+   1914,
+   2100
+  ]
+ },
+ "yogun_iz": {
+  "ad": "Yoğunlaşma izleri",
+  "tarif": "white curved condensation trails high in a blue sky",
+  "aylar": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12
+  ],
+  "saat": [
+   "sabah",
+   "ogle",
+   "ikindi"
+  ],
+  "yil": [
+   1938,
+   2100
+  ],
+  "ortam": "hava"
+ },
+ "barut_dumani": {
+  "ad": "Barut dumanı",
+  "tarif": "thick white gunpowder smoke drifting low under the sky",
+  "aylar": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12
+  ],
+  "saat": [
+   "safak",
+   "sabah",
+   "ogle",
+   "ikindi",
+   "aksam",
+   "gece"
+  ],
+  "yil": [
+   1326,
+   1900
+  ]
+ }
+}
