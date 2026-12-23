@@ -211,7 +211,7 @@ def renk_lut(yol, cikti_cube, kare=False):
         return None
 
 
-AGIR_SINIR = float(os.environ.get("AGIR_SINIR", "2.6"))   # RIFE gerçek ara kare üretir: ağır çekim, donmuş kareden iyidir (eski sınır 1.3 → 20+ yerde görüntü donuyordu)
+AGIR_SINIR = float(os.environ.get("AGIR_SINIR", "3.3"))   # RIFE gerçek ara kare üretir: ağır çekim, donmuş kareden iyidir (eski sınır 1.3 → 20+ yerde görüntü donuyordu)
 
 
 def _hazir(p, hedef):
@@ -599,7 +599,10 @@ def main():
         hedef = round(hedef * FPS) / FPS
         p = os.path.join(dizin, f"bol_{i:02d}.mp4")
         print(f"[{i + 1}/{len(B)}] {b['tip']} {b.get('dosya') or b.get('spec')}: {hedef:.2f} sn (anlatım {a_sn:.2f})", flush=True)
-        hazir_ = _hazir(p, hedef) and not (b["tip"] == "klip" and hedef / taban > 1.32 and str(i) not in os.environ.get("KORU", "").split(","))
+        koru_ = os.environ.get("KORU", "").strip()
+        hazir_ = _hazir(p, hedef) and not (b["tip"] == "klip" and koru_ != "hepsi" and hedef / taban > 1.32 and str(i) not in koru_.split(","))
+        kay_ = girdi if b["tip"] == "klip" else kp_ if b["tip"] == "kare" else None
+        if hazir_ and kay_ and os.path.exists(kay_) and os.path.getmtime(kay_) > os.path.getmtime(p): hazir_ = False     # kaynağı yenilenen bölüm yeniden çizilir
         if not hazir_: print("    çiziliyor", flush=True)
         try:
             if hazir_:
