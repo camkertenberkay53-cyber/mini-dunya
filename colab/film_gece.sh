@@ -21,7 +21,7 @@ PY
 # Elle başlatılmış toplu efekt sesi sürüyorsa bitmesini bekle (aynı karta sığmazlar)
 while pgrep -f "[f]oley_toplu.py" > /dev/null; do sleep 5; done
 if [ "$PLAN" = "otlukbeli_savasi" ] && [ -f $C/fragman_muzik.wav ]; then   # tanıtım 1 (müziği hazır) filmden önce, birkaç dakika
-  timeout 1200 python ai_motor/fragman.py colab/fragman1.json $C $K/cikti/prova/izle/fragman1_v2.mp4 $C/fragman_muzik.wav || echo "tanıtım çıkmadı"
+  timeout 1200 python ai_motor/fragman.py colab/fragman1.json $C $K/cikti/prova/izle/fragman1_v3.mp4 $C/fragman_muzik.wav || echo "tanıtım çıkmadı"
 fi
 # Zaman güvencesi: makine 19 saatten uzun açıksa (24 sa oturum sınırı) efekt sesi ve ağır büyütme kapanır → film kesin çıkar
 ACIK_SA=$(awk '{print int($1/3600)}' /proc/uptime)
