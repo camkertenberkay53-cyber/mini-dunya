@@ -1,0 +1,191 @@
+{
+ "dogu_anadolu": {
+  "ad": "Doğu Anadolu yaylası",
+  "arazi": "high Anatolian steppe plateau, bare rolling hills, limestone slopes, distant snow-capped volcanoes",
+  "bitki": "dry yellow grass, thorny shrubs, almost no trees",
+  "isik": "harsh clear sunlight, thin air, long shadows",
+  "yapi": "small flat-roofed stone and mud-brick villages, black goat-hair tents"
+ },
+ "ic_anadolu": {
+  "ad": "İç Anadolu bozkırı",
+  "arazi": "wide dry steppe plain with low hills and salt flats",
+  "bitki": "golden grass and wheat stubble",
+  "isik": "hot white daylight, dust haze",
+  "yapi": "mud-brick villages, stone caravanserais"
+ },
+ "ege_marmara": {
+  "ad": "Ege ve Marmara",
+  "arazi": "low hills falling to a blue sea, rocky coves",
+  "bitki": "olive groves, pine trees, dry scrub",
+  "isik": "warm golden Mediterranean light",
+  "yapi": "stone houses with red tile roofs"
+ },
+ "canakkale": {
+  "ad": "Gelibolu yarımadası",
+  "arazi": "steep eroded yellow clay ridges and gullies above narrow beaches and a blue strait",
+  "bitki": "low thorny scrub, scattered pines",
+  "isik": "strong summer sun or grey winter haze",
+  "yapi": "stone coastal forts, trenches cut in yellow earth"
+ },
+ "istanbul_1453": {
+  "ad": "İstanbul surları",
+  "arazi": "gentle hills outside a great land wall, moat in front, sea inlet at the side",
+  "bitki": "grass, orchards, cypress trees",
+  "isik": "spring light, morning mist from the sea",
+  "yapi": "triple line of Byzantine walls with bands of pale stone and red brick, square towers, domed churches far behind; no minarets before the conquest"
+ },
+ "balkan": {
+  "ad": "Balkanlar",
+  "arazi": "green river valleys between forested mountains",
+  "bitki": "oak and beech forest, meadows",
+  "isik": "soft light, morning fog",
+  "yapi": "timber and stone villages, hilltop fortresses"
+ },
+ "macar_ovasi": {
+  "ad": "Macar ovası",
+  "arazi": "flat green plain with marshes beside a wide river",
+  "bitki": "tall grass, reeds, willows",
+  "isik": "heavy clouds, late summer rain",
+  "yapi": "thatched villages, simple churches"
+ },
+ "viyana": {
+  "ad": "Viyana ve Orta Avrupa",
+  "arazi": "wooded hills above a walled city beside a wide river",
+  "bitki": "vineyards, beech forest",
+  "isik": "soft September light",
+  "yapi": "star-shaped bastions, tall Gothic spire, steep tiled roofs"
+ },
+ "suriye_misir": {
+  "ad": "Suriye ve Mısır",
+  "arazi": "stony desert plain, sand, the green strip of a river far away",
+  "bitki": "date palms near water",
+  "isik": "blinding sun, shimmering heat haze",
+  "yapi": "sandstone walls and flat-roofed towns"
+ },
+ "filistin": {
+  "ad": "Filistin ve Kudüs",
+  "arazi": "rocky limestone hills and dry valleys",
+  "bitki": "olive trees, dry scrub",
+  "isik": "hard bright light, pale sky",
+  "yapi": "pale limestone walls and towers"
+ },
+ "iran": {
+  "ad": "İran yaylası",
+  "arazi": "arid plateau with bare brown mountains",
+  "bitki": "sparse shrubs, poplars by streams",
+  "isik": "dry clear light",
+  "yapi": "mud-brick fortresses, turquoise tiles in cities"
+ },
+ "orta_asya": {
+  "ad": "Orta Asya bozkırı",
+  "arazi": "endless grass steppe with distant blue mountains",
+  "bitki": "green to golden grass, no trees",
+  "isik": "huge open sky, wind",
+  "yapi": "round white felt yurts"
+ },
+ "rusya_kis": {
+  "ad": "Rusya kışı",
+  "arazi": "flat snow-covered fields and frozen rivers",
+  "bitki": "bare birch forest, fir trees",
+  "isik": "low pale sun, blowing snow, breath visible",
+  "yapi": "log cabins, onion-domed churches"
+ },
+ "rusya_yaz": {
+  "ad": "Rusya yazı",
+  "arazi": "vast rolling grain fields and dirt roads",
+  "bitki": "wheat, birch groves",
+  "isik": "warm hazy light, dust",
+  "yapi": "wooden villages"
+ },
+ "stalingrad": {
+  "ad": "Yıkık sanayi şehri (Doğu Cephesi)",
+  "arazi": "ruined factory district beside a wide frozen river",
+  "bitki": "none, burnt trees",
+  "isik": "grey smoke, weak winter sun",
+  "yapi": "bombed brick buildings, twisted steel, snow on rubble"
+ },
+ "kuzey_fransa": {
+  "ad": "Kuzey Fransa",
+  "arazi": "muddy ploughed fields between woods, low green hills",
+  "bitki": "hedgerows, oak woods",
+  "isik": "overcast sky, drizzle",
+  "yapi": "stone farmhouses, village churches"
+ },
+ "normandiya": {
+  "ad": "Normandiya sahili",
+  "arazi": "wide grey tidal beach below grassy bluffs",
+  "bitki": "dune grass, hedgerows inland",
+  "isik": "cold overcast dawn, sea spray",
+  "yapi": "concrete bunkers, steel beach obstacles"
+ },
+ "amerika_dogu": {
+  "ad": "ABD doğu kıyısı",
+  "arazi": "rolling green farmland, wooded ridges, wide rivers",
+  "bitki": "oak and maple woods, cornfields, split-rail fences",
+  "isik": "humid summer haze or autumn colours",
+  "yapi": "white timber farmhouses and barns"
+ },
+ "pasifik_ada": {
+  "ad": "Pasifik adası",
+  "arazi": "black volcanic sand beach, steep jungle hills",
+  "bitki": "palms, dense jungle, burnt trunks",
+  "isik": "tropical glare, sudden rain",
+  "yapi": "log and concrete bunkers"
+ },
+ "kore": {
+  "ad": "Kore dağları",
+  "arazi": "steep snowy ridges and narrow frozen valleys",
+  "bitki": "sparse pines",
+  "isik": "freezing blue winter light",
+  "yapi": "small thatched villages"
+ },
+ "kibris": {
+  "ad": "Kıbrıs",
+  "arazi": "dry coastal plain below a sharp rocky mountain range",
+  "bitki": "carob and olive trees, dry grass",
+  "isik": "blazing July sun",
+  "yapi": "pale stone villages"
+ },
+ "italya": {
+  "ad": "İtalya",
+  "arazi": "hills and river plains",
+  "bitki": "cypress, olive trees, vineyards",
+  "isik": "warm golden light",
+  "yapi": "stone towns, red tile roofs"
+ },
+ "yunanistan": {
+  "ad": "Yunanistan",
+  "arazi": "narrow coastal plain between sea and steep rocky mountains",
+  "bitki": "olive trees, scrub",
+  "isik": "intense clear light",
+  "yapi": "white marble and limestone buildings"
+ },
+ "germen_ormani": {
+  "ad": "Germen ormanı",
+  "arazi": "dark wet forest with bogs and narrow paths",
+  "bitki": "dense oak and beech, moss, ferns",
+  "isik": "dim green light, rain and fog",
+  "yapi": "timber longhouses, palisades"
+ },
+ "ingiltere": {
+  "ad": "İngiltere",
+  "arazi": "green hills and wet meadows",
+  "bitki": "hedges, oak trees",
+  "isik": "grey soft light, drizzle",
+  "yapi": "timber halls, earth and stone castles"
+ },
+ "akdeniz_deniz": {
+  "ad": "Akdeniz (deniz savaşı)",
+  "arazi": "open blue sea with rocky islands on the horizon",
+  "bitki": "none",
+  "isik": "glittering sun on waves, smoke over water",
+  "yapi": "ships appropriate to the period"
+ },
+ "japonya": {
+  "ad": "Japonya",
+  "arazi": "misty valley between wooded mountains, rice fields",
+  "bitki": "cedar, bamboo, pampas grass",
+  "isik": "morning mist, soft light",
+  "yapi": "timber castles with white walls"
+ }
+}

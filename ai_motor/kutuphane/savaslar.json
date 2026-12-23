@@ -1,0 +1,397 @@
+{
+ "marathon": {
+  "ad": "Maraton",
+  "yil": -490,
+  "mekan": "yunanistan",
+  "ordular": [
+   "yunan_antik",
+   "pers"
+  ]
+ },
+ "gaugamela": {
+  "ad": "Gaugamela",
+  "yil": -331,
+  "mekan": "suriye_misir",
+  "ordular": [
+   "makedon",
+   "pers"
+  ]
+ },
+ "cannae": {
+  "ad": "Cannae",
+  "yil": -216,
+  "mekan": "italya",
+  "ordular": [
+   "kartaca"
+  ],
+  "eksik_ordu": [
+   "Roma (Cumhuriyet)"
+  ]
+ },
+ "teutoburg": {
+  "ad": "Teutoburg Ormanı",
+  "yil": 9,
+  "mekan": "germen_ormani",
+  "ordular": [
+   "roma"
+  ],
+  "eksik_ordu": [
+   "Germenler"
+  ]
+ },
+ "catalaunum": {
+  "ad": "Katalaunum",
+  "yil": 451,
+  "mekan": "kuzey_fransa",
+  "ordular": [
+   "hun"
+  ],
+  "eksik_ordu": [
+   "Geç Roma",
+   "Vizigotlar"
+  ]
+ },
+ "kadisiye": {
+  "ad": "Kadisiye",
+  "yil": 636,
+  "mekan": "suriye_misir",
+  "ordular": [
+   "erken_islam",
+   "sasani"
+  ]
+ },
+ "dandanakan": {
+  "ad": "Dandanakan",
+  "yil": 1040,
+  "mekan": "orta_asya",
+  "ordular": [
+   "selcuklu"
+  ],
+  "eksik_ordu": [
+   "Gazneliler"
+  ]
+ },
+ "hastings": {
+  "ad": "Hastings",
+  "yil": 1066,
+  "mekan": "ingiltere",
+  "ordular": [],
+  "eksik_ordu": [
+   "Normanlar",
+   "Anglosaksonlar"
+  ]
+ },
+ "malazgirt": {
+  "ad": "Malazgirt",
+  "yil": 1071,
+  "mekan": "dogu_anadolu",
+  "ordular": [
+   "selcuklu",
+   "bizans_orta"
+  ]
+ },
+ "miryokefalon": {
+  "ad": "Miryokefalon",
+  "yil": 1176,
+  "mekan": "ic_anadolu",
+  "ordular": [
+   "anadolu_selcuklu",
+   "bizans_orta"
+  ]
+ },
+ "hittin": {
+  "ad": "Hıttin",
+  "yil": 1187,
+  "mekan": "filistin",
+  "ordular": [
+   "eyyubi",
+   "hacli"
+  ]
+ },
+ "kosedag": {
+  "ad": "Kösedağ",
+  "yil": 1243,
+  "mekan": "dogu_anadolu",
+  "ordular": [
+   "anadolu_selcuklu",
+   "mogol"
+  ]
+ },
+ "ayn_calut": {
+  "ad": "Ayn Calut",
+  "yil": 1260,
+  "mekan": "filistin",
+  "ordular": [
+   "memluk",
+   "mogol"
+  ]
+ },
+ "kosova1": {
+  "ad": "I. Kosova",
+  "yil": 1389,
+  "mekan": "balkan",
+  "ordular": [
+   "osmanli_kurulus"
+  ],
+  "eksik_ordu": [
+   "Sırp ordusu"
+  ]
+ },
+ "nigbolu": {
+  "ad": "Niğbolu",
+  "yil": 1396,
+  "mekan": "balkan",
+  "ordular": [
+   "osmanli_kurulus",
+   "fransa_ortacag"
+  ]
+ },
+ "ankara": {
+  "ad": "Ankara",
+  "yil": 1402,
+  "mekan": "ic_anadolu",
+  "ordular": [
+   "osmanli_kurulus",
+   "timur"
+  ]
+ },
+ "agincourt": {
+  "ad": "Agincourt",
+  "yil": 1415,
+  "mekan": "kuzey_fransa",
+  "ordular": [
+   "fransa_ortacag"
+  ],
+  "hava": "deep mud after heavy rain",
+  "eksik_ordu": [
+   "İngiltere (1415)"
+  ]
+ },
+ "varna": {
+  "ad": "Varna",
+  "yil": 1444,
+  "mekan": "balkan",
+  "ordular": [
+   "osmanli_klasik",
+   "macar"
+  ]
+ },
+ "istanbul": {
+  "ad": "İstanbul'un Fethi",
+  "yil": 1453,
+  "mekan": "istanbul_1453",
+  "ordular": [
+   "osmanli_klasik",
+   "bizans_son"
+  ]
+ },
+ "otlukbeli": {
+  "ad": "Otlukbeli",
+  "yil": 1473,
+  "mekan": "dogu_anadolu",
+  "ordular": [
+   "osmanli_klasik",
+   "akkoyunlu"
+  ]
+ },
+ "caldiran": {
+  "ad": "Çaldıran",
+  "yil": 1514,
+  "mekan": "dogu_anadolu",
+  "ordular": [
+   "osmanli_klasik",
+   "safevi"
+  ]
+ },
+ "ridaniye": {
+  "ad": "Ridaniye",
+  "yil": 1517,
+  "mekan": "suriye_misir",
+  "ordular": [
+   "osmanli_klasik",
+   "memluk"
+  ]
+ },
+ "mohac": {
+  "ad": "Mohaç",
+  "yil": 1526,
+  "mekan": "macar_ovasi",
+  "ordular": [
+   "osmanli_klasik",
+   "macar"
+  ],
+  "hava": "heavy rain clouds, wet marshy ground"
+ },
+ "inebahti": {
+  "ad": "İnebahtı",
+  "yil": 1571,
+  "mekan": "akdeniz_deniz",
+  "ordular": [
+   "osmanli_klasik",
+   "venedik"
+  ]
+ },
+ "sekigahara": {
+  "ad": "Sekigahara",
+  "yil": 1600,
+  "mekan": "japonya",
+  "ordular": [
+   "japon"
+  ],
+  "ayni_ordu": true
+ },
+ "viyana2": {
+  "ad": "II. Viyana",
+  "yil": 1683,
+  "mekan": "viyana",
+  "ordular": [
+   "osmanli_gerileme",
+   "avusturya",
+   "lehistan"
+  ]
+ },
+ "yorktown": {
+  "ad": "Yorktown",
+  "yil": 1781,
+  "mekan": "amerika_dogu",
+  "ordular": [
+   "abd_bagimsizlik"
+  ],
+  "eksik_ordu": [
+   "Britanya (1781)"
+  ]
+ },
+ "austerlitz": {
+  "ad": "Austerlitz",
+  "yil": 1805,
+  "mekan": "viyana",
+  "ordular": [
+   "fransa_napolyon",
+   "rus_imparatorluk_1812"
+  ],
+  "eksik_ordu": [
+   "Avusturya (1805)"
+  ]
+ },
+ "borodino": {
+  "ad": "Borodino",
+  "yil": 1812,
+  "mekan": "rusya_yaz",
+  "ordular": [
+   "fransa_napolyon",
+   "rus_imparatorluk_1812"
+  ]
+ },
+ "gettysburg": {
+  "ad": "Gettysburg",
+  "yil": 1863,
+  "mekan": "amerika_dogu",
+  "ordular": [
+   "abd_ic_savas"
+  ],
+  "ayni_ordu": true
+ },
+ "plevne": {
+  "ad": "Plevne",
+  "yil": 1877,
+  "mekan": "balkan",
+  "ordular": [
+   "rus_93harbi"
+  ],
+  "hava": "earthwork redoubts and trenches",
+  "eksik_ordu": [
+   "Osmanlı (1877)"
+  ]
+ },
+ "canakkale_savasi": {
+  "ad": "Çanakkale",
+  "yil": 1915,
+  "mekan": "canakkale",
+  "ordular": [
+   "osmanli_modern",
+   "ingiliz_ww1"
+  ]
+ },
+ "sarikamis": {
+  "ad": "Sarıkamış",
+  "yil": 1914,
+  "mekan": "dogu_anadolu",
+  "ordular": [
+   "osmanli_modern"
+  ],
+  "hava": "deep snow, blizzard, freezing December mountain passes",
+  "eksik_ordu": [
+   "Rusya (1914)"
+  ]
+ },
+ "sakarya": {
+  "ad": "Sakarya",
+  "yil": 1921,
+  "mekan": "ic_anadolu",
+  "ordular": [
+   "turkiye_kurtulus",
+   "yunan_1921"
+  ]
+ },
+ "dumlupinar": {
+  "ad": "Büyük Taarruz",
+  "yil": 1922,
+  "mekan": "ic_anadolu",
+  "ordular": [
+   "turkiye_kurtulus",
+   "yunan_1921"
+  ]
+ },
+ "stalingrad_savasi": {
+  "ad": "Stalingrad",
+  "yil": 1942,
+  "mekan": "stalingrad",
+  "ordular": [
+   "sovyet_ww2",
+   "alman_ww2"
+  ]
+ },
+ "normandiya_cikarmasi": {
+  "ad": "Normandiya",
+  "yil": 1944,
+  "mekan": "normandiya",
+  "ordular": [
+   "abd_ww2",
+   "alman_ww2"
+  ]
+ },
+ "iwo_jima": {
+  "ad": "Iwo Jima",
+  "yil": 1945,
+  "mekan": "pasifik_ada",
+  "ordular": [
+   "abd_ww2"
+  ],
+  "eksik_ordu": [
+   "Japonya (1945)"
+  ]
+ },
+ "kunuri": {
+  "ad": "Kunuri",
+  "yil": 1950,
+  "mekan": "kore",
+  "ordular": [
+   "turkiye_kore"
+  ],
+  "hava": "late November, first heavy snow",
+  "eksik_ordu": [
+   "Çin (1950)"
+  ]
+ },
+ "kibris_1974": {
+  "ad": "Kıbrıs Harekâtı",
+  "yil": 1974,
+  "mekan": "kibris",
+  "ordular": [
+   "turkiye_kibris"
+  ],
+  "eksik_ordu": [
+   "Kıbrıs Rum Millî Muhafız Ordusu (1974)"
+  ]
+ }
+}

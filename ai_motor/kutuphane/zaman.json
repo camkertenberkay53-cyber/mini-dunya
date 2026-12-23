@@ -1,0 +1,102 @@
+{
+ "antik": {
+  "ad": "Antik Çağ",
+  "yil": [
+   -800,
+   475
+  ],
+  "teknoloji": "bronze and iron weapons, spears, bows, slings, torsion catapults, wooden galleys with oars",
+  "yok": "stirrups, gunpowder, cannons, plate armour, castles with round towers",
+  "doku": "dusty linen, leather, hammered bronze, torch light"
+ },
+ "erken_orta": {
+  "ad": "Erken Orta Çağ",
+  "yil": [
+   476,
+   1000
+  ],
+  "teknoloji": "iron swords, spears, lamellar and mail armour, composite bows, stirrups, traction trebuchets",
+  "yok": "gunpowder, cannons, full plate armour, printed banners",
+  "doku": "coarse wool, leather, iron, timber forts"
+ },
+ "orta": {
+  "ad": "Orta Çağ",
+  "yil": [
+   1001,
+   1325
+  ],
+  "teknoloji": "mail armour, lances, crossbows, composite bows, siege towers, counterweight trebuchets",
+  "yok": "cannons, muskets, full plate armour",
+  "doku": "stone castles, wool and linen, smoke of campfires"
+ },
+ "gec_orta": {
+  "ad": "Geç Orta Çağ / ilk barut",
+  "yil": [
+   1326,
+   1499
+  ],
+  "teknoloji": "early bronze and iron cannons, matchlock arquebuses, plate and mail armour, war wagons, crossbows",
+  "yok": "flintlock muskets, pistols, bayonets, uniforms in identical colours",
+  "doku": "thick white gunpowder smoke, bronze, stone walls, silk tents"
+ },
+ "yenicag": {
+  "ad": "Yeni Çağ",
+  "yil": [
+   1500,
+   1699
+  ],
+  "teknoloji": "field artillery, matchlock and wheel-lock guns, pikes, star forts, war galleys and galleons",
+  "yok": "bayonet charges before the late 17th century, shakos, rifles, railways",
+  "doku": "white smoke, trenches, velvet and wool, wooden ships"
+ },
+ "hat_piyadesi": {
+  "ad": "Hat piyadesi / Napolyon",
+  "yil": [
+   1700,
+   1849
+  ],
+  "teknoloji": "flintlock muskets with bayonets, smoothbore cannons, cavalry sabres, sailing ships of the line",
+  "yok": "bolt-action rifles, machine guns, steel helmets, khaki uniforms, barbed wire",
+  "doku": "coloured uniforms, dense white smoke, drums and colours"
+ },
+ "sanayi": {
+  "ad": "Sanayi Çağı",
+  "yil": [
+   1850,
+   1913
+  ],
+  "teknoloji": "rifled muskets then breech-loading rifles, early machine guns, telegraph, railways, ironclad ships",
+  "yok": "tanks, aeroplanes in combat before 1911, steel helmets",
+  "doku": "soot, steam, dark wool, early photography look"
+ },
+ "ww1": {
+  "ad": "I. Dünya Savaşı ve Kurtuluş Savaşı",
+  "yil": [
+   1914,
+   1922
+  ],
+  "teknoloji": "bolt-action rifles, machine guns, field howitzers, barbed wire, trenches, biplanes, battleships",
+  "yok": "jets, helicopters, assault rifles, body armour, modern camouflage",
+  "doku": "mud, khaki wool, sandbags, grey smoke, black shell bursts"
+ },
+ "ww2": {
+  "ad": "II. Dünya Savaşı",
+  "yil": [
+   1939,
+   1945
+  ],
+  "teknoloji": "tanks, propeller fighters and bombers, submachine guns, radios, landing craft, aircraft carriers",
+  "yok": "jets as a common sight, helicopters, assault rifles in Allied hands, night vision, digital camouflage",
+  "doku": "steel, diesel smoke, ruins, canvas and wool"
+ },
+ "soguk_savas": {
+  "ad": "Soğuk Savaş",
+  "yil": [
+   1946,
+   1989
+  ],
+  "teknoloji": "jets, helicopters, battle rifles, tanks with cast turrets, radios, parachute landings",
+  "yok": "drones, smartphones, digital camouflage, modern plate carriers",
+  "doku": "olive drab, film grain of the period, dust and rotor wash"
+ }
+}

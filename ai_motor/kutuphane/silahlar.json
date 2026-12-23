@@ -1,0 +1,472 @@
+[
+ {
+  "tur": "yakin",
+  "ad": "Gladius",
+  "yil": [
+   -300,
+   250
+  ],
+  "desen": "\\bgladius\\b",
+  "yerine": "straight sword"
+ },
+ {
+  "tur": "yakin",
+  "ad": "Pilum",
+  "yil": [
+   -300,
+   300
+  ],
+  "desen": "\\bpilum|pila\\b",
+  "yerine": "spear"
+ },
+ {
+  "tur": "yakin",
+  "ad": "Sarissa",
+  "yil": [
+   -359,
+   -146
+  ],
+  "desen": "\\bsarissa",
+  "yerine": "long spear"
+ },
+ {
+  "tur": "yakin",
+  "ad": "Eğri kılıç / kilij",
+  "yil": [
+   700,
+   1945
+  ],
+  "desen": "\\b(curved (kilij )?(sabres?|sabers?|swords?)|kilij|shamshir|scimitars?)\\b",
+  "yerine": "straight sword"
+ },
+ {
+  "tur": "yakin",
+  "ad": "Yatağan",
+  "yil": [
+   1500,
+   1922
+  ],
+  "desen": "\\byatagans?\\b",
+  "yerine": "curved sabre"
+ },
+ {
+  "tur": "yakin",
+  "ad": "Teber / Dane baltası",
+  "yil": [
+   900,
+   1200
+  ],
+  "desen": "\\bdane axes?\\b",
+  "yerine": "axe"
+ },
+ {
+  "tur": "menzilli",
+  "ad": "Mekanik kuşatma (torsiyon)",
+  "yil": [
+   -400,
+   600
+  ],
+  "desen": "\\b(ballistae?|onagers?)\\b",
+  "yerine": "trebuchet"
+ },
+ {
+  "tur": "menzilli",
+  "ad": "Karşı ağırlıklı mancınık",
+  "yil": [
+   1100,
+   1500
+  ],
+  "desen": "\\bcounterweight trebuchets?\\b",
+  "yerine": "siege engine"
+ },
+ {
+  "tur": "menzilli",
+  "ad": "Arbalet (Avrupa)",
+  "yil": [
+   950,
+   1550
+  ],
+  "desen": "\\bcrossbows?\\b",
+  "yerine": "bow"
+ },
+ {
+  "tur": "menzilli",
+  "ad": "Bileşik yay",
+  "yil": [
+   -1500,
+   1850
+  ],
+  "desen": "\\b(composite|recurve)( recurve)? bows?\\b",
+  "yerine": ""
+ },
+ {
+  "tur": "barut",
+  "ad": "Top",
+  "yil": [
+   1326,
+   2100
+  ],
+  "desen": "\\b(cannons?|bombards?|artillery)\\b",
+  "yerine": "siege engine"
+ },
+ {
+  "tur": "barut",
+  "ad": "Fitilli tüfek / arkebüz",
+  "yil": [
+   1420,
+   1720
+  ],
+  "desen": "\\b(matchlocks?|arquebus(es)?)\\b",
+  "yerine": ""
+ },
+ {
+  "tur": "barut",
+  "ad": "Çakmaklı tüfek ve tabanca",
+  "yil": [
+   1610,
+   1865
+  ],
+  "desen": "\\bflintlocks?\\b",
+  "yerine": "matchlock arquebus"
+ },
+ {
+  "tur": "barut",
+  "ad": "Tabanca",
+  "yil": [
+   1520,
+   2100
+  ],
+  "desen": "\\b(pistols?|handguns?)\\b",
+  "yerine": "curved sabre"
+ },
+ {
+  "tur": "barut",
+  "ad": "Misket tüfeği",
+  "yil": [
+   1521,
+   1870
+  ],
+  "desen": "\\bmuskets?\\b",
+  "yerine": ""
+ },
+ {
+  "tur": "barut",
+  "ad": "Süngü",
+  "yil": [
+   1670,
+   2100
+  ],
+  "desen": "\\bbayonets?\\b",
+  "yerine": "spear"
+ },
+ {
+  "tur": "barut",
+  "ad": "Tabanca (altıpatlar)",
+  "yil": [
+   1836,
+   2100
+  ],
+  "desen": "\\brevolvers?\\b",
+  "yerine": "pistol"
+ },
+ {
+  "tur": "modern",
+  "ad": "Yivli misket",
+  "yil": [
+   1849,
+   1875
+  ],
+  "desen": "\\brifled muskets?\\b",
+  "yerine": ""
+ },
+ {
+  "tur": "modern",
+  "ad": "Tüfek (yivli)",
+  "yil": [
+   1750,
+   2100
+  ],
+  "desen": "\\brifles?\\b",
+  "yerine": "matchlock arquebus"
+ },
+ {
+  "tur": "modern",
+  "ad": "Sürgülü tüfek",
+  "yil": [
+   1871,
+   2100
+  ],
+  "desen": "\\b(bolt-action|mauser|lee-enfield|mannlicher)\\b",
+  "yerine": "musket"
+ },
+ {
+  "tur": "modern",
+  "ad": "Makineli tüfek",
+  "yil": [
+   1862,
+   2100
+  ],
+  "desen": "\\b(machine guns?|gatling|maxim guns?)\\b",
+  "yerine": ""
+ },
+ {
+  "tur": "modern",
+  "ad": "Hafif makineli",
+  "yil": [
+   1918,
+   2100
+  ],
+  "desen": "\\b(submachine guns?|tommy guns?|ppsh\\S*)\\b",
+  "yerine": "bolt-action rifle"
+ },
+ {
+  "tur": "modern",
+  "ad": "M1 Garand",
+  "yil": [
+   1936,
+   1975
+  ],
+  "desen": "\\bgarand\\b",
+  "yerine": "bolt-action rifle"
+ },
+ {
+  "tur": "modern",
+  "ad": "Piyade/taarruz tüfeği",
+  "yil": [
+   1944,
+   2100
+  ],
+  "desen": "\\b(assault rifles?|ak-?47|m-?16|g3 rifle|kalashnikov)\\b",
+  "yerine": "bolt-action rifle"
+ },
+ {
+  "tur": "modern",
+  "ad": "El bombası (modern)",
+  "yil": [
+   1915,
+   2100
+  ],
+  "desen": "\\b(hand grenades?)\\b",
+  "yerine": ""
+ },
+ {
+  "tur": "modern",
+  "ad": "Roketatar",
+  "yil": [
+   1942,
+   2100
+  ],
+  "desen": "\\b(bazookas?|rpgs?|rocket launchers?)\\b",
+  "yerine": ""
+ },
+ {
+  "tur": "arac",
+  "ad": "Mancınık gemisi / kadırga",
+  "yil": [
+   -700,
+   1800
+  ],
+  "desen": "\\b(war )?galleys?\\b",
+  "yerine": "warship"
+ },
+ {
+  "tur": "arac",
+  "ad": "Kalyon",
+  "yil": [
+   1500,
+   1800
+  ],
+  "desen": "\\bgalleons?\\b",
+  "yerine": "sailing ship"
+ },
+ {
+  "tur": "arac",
+  "ad": "Zırhlı gemi",
+  "yil": [
+   1859,
+   2100
+  ],
+  "desen": "\\b(ironclads?|battleships?|destroyers?)\\b",
+  "yerine": "sailing ship"
+ },
+ {
+  "tur": "arac",
+  "ad": "Uçak",
+  "yil": [
+   1911,
+   2100
+  ],
+  "desen": "\\b(aeroplanes?|airplanes?|aircraft|biplanes?|bombers?)\\b",
+  "yerine": ""
+ },
+ {
+  "tur": "arac",
+  "ad": "Jet",
+  "yil": [
+   1944,
+   2100
+  ],
+  "desen": "\\b(fighter jets?|jets?)\\b(?! of)",
+  "yerine": "propeller aircraft"
+ },
+ {
+  "tur": "arac",
+  "ad": "Helikopter",
+  "yil": [
+   1944,
+   2100
+  ],
+  "desen": "\\bhelicopters?\\b",
+  "yerine": ""
+ },
+ {
+  "tur": "arac",
+  "ad": "Tank",
+  "yil": [
+   1916,
+   2100
+  ],
+  "desen": "\\btanks?\\b",
+  "yerine": ""
+ },
+ {
+  "tur": "arac",
+  "ad": "T-34",
+  "yil": [
+   1940,
+   1970
+  ],
+  "desen": "\\bt-34\\b",
+  "yerine": "tank"
+ },
+ {
+  "tur": "arac",
+  "ad": "İHA",
+  "yil": [
+   1980,
+   2100
+  ],
+  "desen": "\\b(combat|military|armed|kamikaze) drones?\\b",
+  "yerine": ""
+ },
+ {
+  "tur": "koruma",
+  "ad": "Miğfer: çelik, modern",
+  "yil": [
+   1915,
+   2100
+  ],
+  "desen": "\\b(m1 (steel )?helmets?|stahlhelm)\\b",
+  "yerine": ""
+ },
+ {
+  "tur": "koruma",
+  "ad": "Levha göğüslü zırh (lorica segmentata)",
+  "yil": [
+   -10,
+   300
+  ],
+  "desen": "\\b(segmented (iron )?plate armou?r|lorica segmentata)\\b",
+  "yerine": "mail armour"
+ },
+ {
+  "tur": "koruma",
+  "ad": "Tam plaka zırh",
+  "yil": [
+   1380,
+   1650
+  ],
+  "desen": "\\bfull (steel |medieval )?plate armou?r\\b",
+  "yerine": "mail armour"
+ },
+ {
+  "tur": "koruma",
+  "ad": "Dijital kamuflaj",
+  "yil": [
+   1996,
+   2100
+  ],
+  "desen": "\\bdigital camouflage\\b",
+  "yerine": ""
+ },
+ {
+  "tur": "koruma",
+  "ad": "Haki üniforma",
+  "yil": [
+   1848,
+   2100
+  ],
+  "desen": "\\bkhaki\\b",
+  "yerine": ""
+ },
+ {
+  "tur": "koruma",
+  "ad": "Yeniçeri börkü",
+  "yil": [
+   1365,
+   1826
+  ],
+  "desen": "\\bjanissar(y|ies)\\b",
+  "yerine": ""
+ },
+ {
+  "tur": "koruma",
+  "ad": "Fes",
+  "yil": [
+   1829,
+   1925
+  ],
+  "desen": "\\b(fez|fezzes)\\b",
+  "yerine": "felt cap"
+ },
+ {
+  "tur": "koruma",
+  "ad": "Üzengi",
+  "yil": [
+   400,
+   2100
+  ],
+  "desen": "\\bstirrups?\\b",
+  "yerine": ""
+ },
+ {
+  "tur": "donanim",
+  "ad": "Dikenli tel",
+  "yil": [
+   1874,
+   2100
+  ],
+  "desen": "\\bbarbed wire\\b",
+  "yerine": ""
+ },
+ {
+  "tur": "donanim",
+  "ad": "Dürbün",
+  "yil": [
+   1825,
+   2100
+  ],
+  "desen": "\\bbinoculars\\b",
+  "yerine": ""
+ },
+ {
+  "tur": "donanim",
+  "ad": "Teleskop",
+  "yil": [
+   1608,
+   2100
+  ],
+  "desen": "\\b(spyglass|telescope)s?\\b",
+  "yerine": ""
+ },
+ {
+  "tur": "donanim",
+  "ad": "Telsiz",
+  "yil": [
+   1900,
+   2100
+  ],
+  "desen": "\\bradios?\\b",
+  "yerine": ""
+ }
+]
