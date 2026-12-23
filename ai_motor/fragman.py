@@ -100,6 +100,9 @@ def main():
         parca.append(p)
         if c.get("ses"):
             a = oku(ham, c.get("bas", 0), float(c.get("ses_sure", s))); ekle(a, t, 1.15); i = int(t * SR); konusma[i:i + len(a)] = 1
+        if c.get("efekt"):                                                                # klibin kendi sahne sesi (müzik kısılmaz)
+            a = oku(ham, c.get("bas", 0), s)
+            if len(a): a = a / (np.abs(a).max() + 1e-6); r = min(len(a) // 4, 2400); a[-r:] *= np.linspace(1, 0, r)[:, None]; ekle(a, t, float(c["efekt"]))
         if c.get("vurus"):
             ekle(vurus(), t, 0.7)
         if c.get("yazi"):
