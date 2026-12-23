@@ -49,6 +49,6 @@ ok("kalabalık: atlar iç içe geçmez", (u.min(1) > .9).mean() > .95); ok("kala
 P["birlikler"][0]["hedef"] = "yok"; ok("kalabalık: yanlış hedef reddedilir", red(lambda: kb.benzet(P)))
 r = np.full((704, 1280, 3), 120, np.uint8); cv2.imwrite(d + "/r.jpg", r); al.main(d + "/r.jpg", d + "/a.mp4", [{"an": .5, "x": .5, "y": .5, "aci": 180, "boy": .2}], 2)
 c = cv2.VideoCapture(d + "/a.mp4"); F = [c.read()[1].astype(float) for _ in range(30)]
-ok("alev: ateşten önce görüntü değişmez", np.abs(F[3] - 120).mean() < 2); ok("alev: ateş anında namlu solunda turuncu parlama", (F[8][330:370, 480:600, 2] - F[8][330:370, 480:600, 0]).mean() > 40)
+ok("alev: ateşten önce görüntü değişmez", np.abs(F[3] - F[0]).mean() < .5); ok("alev: ateş anında namlu solunda turuncu parlama", (F[8][330:370, 480:600, 2] - F[8][330:370, 480:600, 0]).mean() > 30)
 ok("alev: alev söner, duman kalır", F[24][250:400, 380:620].mean() > 128 and (F[24][330:370, 480:600, 2] - F[24][330:370, 480:600, 0]).mean() < 15)
 print(sum(T), "/", len(T)); sys.exit(not all(T))

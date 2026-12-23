@@ -14,6 +14,9 @@ def gurultu(rng, n, kat=5):
     return (g - g.min()) / (np.ptp(g) + 1e-6)
 
 
+def ucgen(v): return (47.5 - np.abs(np.mod(v, 190) - 95) * .5 + 23).clip(0, 95).astype(np.float32)   # dikişsiz tekrar
+
+
 def puf(rng, n=256):
     """Tek duman yumağı: kenarı parçalı alfa + içten ışıklı hacim hissi."""
     y, x = np.mgrid[-1:1:n * 1j, -1:1:n * 1j].astype(np.float32); r = np.sqrt(x * x + y * y); g = gurultu(rng, n)
@@ -41,7 +44,7 @@ def atis(img, t, A, P):
                  min(1, yas * 9) * p["g"] * math.exp(-max(0, yas - .8) * .42))
     s = 1.0 if t < 1.4 / FPS else .55 if t < 2.4 / FPS else .18 if t < 3.4 / FPS else 0
     if s:
-        yy, xx = np.mgrid[0:H, 0:W].astype(np.float32); a = (xx - x) * ux + (yy - y) * uy; b = -(xx - x) * uy + (yy - y) * ux; u = a / L; g = cv2.resize(P[0]["ham"], (W, H)); ince = cv2.remap(P[1]["ham"], (u * 34 - t * 260).astype(np.float32) % 95, (b / L * 85 + 48).astype(np.float32) % 95, cv2.INTER_LINEAR)
+        yy, xx = np.mgrid[0:H, 0:W].astype(np.float32); a = (xx - x) * ux + (yy - y) * uy; b = -(xx - x) * uy + (yy - y) * ux; u = a / L; g = cv2.resize(P[0]["ham"], (W, H)); ince = cv2.remap(P[1]["ham"], ucgen(u * 34 - t * 260), ucgen(b / L * 85 + 48), cv2.INTER_LINEAR)
         gen = L * (.05 + .34 * np.clip(u, 0, 1) ** .7) * (.6 + .55 * g + .55 * (ince - .5) * np.clip(u * 3, 0, 1) + .2); ic = np.clip(1 - np.abs(b) / np.maximum(gen, 1), 0, 1) * np.clip(u * 14 + 1, 0, 1) * np.clip((1.05 - u + (g - .5) * .5) * 2.2, 0, 1)
         hale = np.exp(-((a - L * .35) ** 2 + b ** 2) / (2 * (L * .55) ** 2)); isik = np.exp(-((a - L * .3) ** 2 + b ** 2) / (2 * (L * 1.7) ** 2))
         img *= 1 + (.3 * s * isik)[..., None] * np.array([.35, .7, 1.0], np.float32)
