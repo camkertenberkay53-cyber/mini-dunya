@@ -213,6 +213,8 @@ class Sahne:
         else:
             t = A.uydu_doku(uydu, dem * (s.ab if s.genis else 1.2), s.m_px, 0.45 + 0.55 * g if s.genis else g)
             t = cv2.addWeighted(t, 1.5, cv2.GaussianBlur(t, (0, 0), 2.2), -0.5, 0)              # keskinlik
+            if not s.genis:                                # ağustos bozkırı: yeşili samana çek, doygunluğu kıs
+                g_ = cv2.cvtColor(t, cv2.COLOR_RGB2GRAY); sm = cv2.merge([cv2.convertScaleAbs(g_, alpha=k_, beta=b_) for k_, b_ in ((1.22, 14), (1.08, 10), (0.80, 6))]); t = cv2.addWeighted(t, 0.45, sm, 0.55, 0)
             if s.genis: t = cv2.convertScaleAbs(t, alpha=1.08, beta=10)
         t.tofile(s.d + "/tex"); s.D, L = figurler(); L.tofile(s.d + "/sp")
         s.F0 = s.F = W / (2 * math.tan(math.radians(float(S.get("gorus", 50)) / 2))); s.rng = np.random.default_rng(S.get("tohum", 5))
