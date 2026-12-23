@@ -26,17 +26,22 @@ fi
 # Zaman güvencesi: makine 19 saatten uzun açıksa (24 sa oturum sınırı) efekt sesi ve ağır büyütme kapanır → film kesin çıkar
 ACIK_SA=$(awk '{print int($1/3600)}' /proc/uptime)
 if [ "$ACIK_SA" -ge "${HIZLI_ESIK_SA:-19}" ]; then export FOLEY=0 IYILESTIR=0; echo "ZAMAN_GUVENCESI: ${ACIK_SA} sa açık → hızlı kurgu"; fi
+# Ara dosyalar (4-8 GB) Drive'ı doldurmasın: kurgu yerel diskte, Drive'a yalnız biten film
+L=/content/film_$IS; mkdir -p $L; export SES_ONBELLEK=$C/_ses
+if [ ! -d $L/_kurgu_$PLAN ] && [ -d $C/_kurgu_$PLAN ]; then cp -r $C/_kurgu_$PLAN $L/ && echo "YEREL_KOPYA $(du -sh $L | cut -f1)"; fi
 # Devam işareti: içinde korunacak (elle düzeltilmiş) bölüm numaraları
-if [ -f $C/_kurgu_$PLAN/DEVAM ]; then export DEVAM=1 KORU=$(cat $C/_kurgu_$PLAN/DEVAM); echo "DEVAM koru=$KORU"; fi
-python ai_motor/film_kurgu.py ai_motor/isler/film/$PLAN.json $C $C/${PLAN}.mp4
+if [ -f $L/_kurgu_$PLAN/DEVAM ]; then export DEVAM=1 KORU=$(cat $L/_kurgu_$PLAN/DEVAM); echo "DEVAM koru=$KORU"; fi
+python ai_motor/film_kurgu.py ai_motor/isler/film/$PLAN.json $C $L/${PLAN}.mp4
 # Uzun filmden dikey Shorts (günde 1 Shorts: haftada 2 filmden ~7)
 SHORTS_BASLIK=${SHORTS_BASLIK:-$(python -c "import json;print(json.load(open('ai_motor/isler/film/$PLAN.json')).get('shorts_baslik',''))")}
 if [ "${DIKEY:-0}" = "1" ]; then
-  TAM=1 python ai_motor/shorts_kes.py $C/${PLAN}.mp4 $C/_kurgu_${PLAN} $C/shorts 1 "${SHORTS_BASLIK:-}"   # dikey film = tek Shorts (altyazılı)
+  TAM=1 python ai_motor/shorts_kes.py $L/${PLAN}.mp4 $L/_kurgu_${PLAN} $C/shorts 1 "${SHORTS_BASLIK:-}"   # dikey film = tek Shorts (altyazılı)
 else
-  python ai_motor/shorts_kes.py $C/${PLAN}.mp4 $C/_kurgu_${PLAN} $C/shorts 4 "${SHORTS_BASLIK:-}"
+  python ai_motor/shorts_kes.py $L/${PLAN}.mp4 $L/_kurgu_${PLAN} $C/shorts 4 "${SHORTS_BASLIK:-}"
 fi
 # Kapak görseli + başlık önerileri, ardından yapay zekâ eleştirmen (filmi izler, bozuk çekimleri işaretler)
 [ "${DIKEY:-0}" = "1" ] || python ai_motor/kapak.py ai_motor/isler/film/$PLAN.json $C $C/kapak
-python ai_motor/elestirmen.py $C/${PLAN}.mp4 $C/_kurgu_${PLAN} || echo "eleştirmen çalışmadı"
-echo "FILM_BITTI $(date)"; ls -la $C/${PLAN}.*
+python ai_motor/elestirmen.py $L/${PLAN}.mp4 $L/_kurgu_${PLAN} || echo "eleştirmen çalışmadı"
+cp $L/${PLAN}*.srt $L/*bolumler* $C/ 2>/dev/null
+ffmpeg -nostdin -v error -y -i $L/${PLAN}.mp4 -vf scale=1280:-2 -c:v h264_nvenc -preset p4 -b:v 3500k -c:a aac -b:a 192k -movflags +faststart $L/onizleme.mp4 && cp $L/onizleme.mp4 $K/cikti/prova/izle/${PLAN}_onizleme_$(date +%H%M).mp4
+echo "FILM_BITTI $(date)"; ls -la $L/${PLAN}*
