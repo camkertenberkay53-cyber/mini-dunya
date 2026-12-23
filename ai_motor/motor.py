@@ -68,7 +68,25 @@ onceki = None
 # Eleştirmenin bozuk bulduğu çekimler (yeniden.json): yalnız bunlar yeni tohumla bir kez daha üretilir
 _YL = os.environ.get("YENIDEN_LISTE")
 YENIDEN_SET = set(json.load(open(_YL))) if _YL and os.path.exists(_YL) else set()
-for i, c in enumerate(j["cekimler"]):
+# SONDAN=1: ikinci makine sondan başa gider, birinci makine baştan gelir; ortada buluşunca bu makine durur (kurguyu birinci yapar).
+SONDAN = os.environ.get("SONDAN") == "1"
+
+
+def _birincinin_isi(i):
+    """Birinci makine sırayla gittiğinden en küçük numaralı eksik klip şu an onda üretiliyordur (bir sonrakini de ona bırak)."""
+    eksik = [k for k, x in enumerate(j["cekimler"]) if not x.get("sadece_kare") and not x.get("konusma") and x["ad"] not in ATLA
+             and not os.path.exists(os.path.join(CIKTI, f"{k:02d}_{x['ad']}.mp4"))]
+    return i in eksik[:1]
+
+
+ATLA = set(os.environ.get("ATLA", "").split())
+SIRA = list(enumerate(j["cekimler"]))
+if SONDAN:
+    SIRA = [(i, c) for i, c in reversed(SIRA) if not c.get("sadece_kare") and not c.get("konusma") and c["ad"] not in ATLA
+            and c.get("girdi") != "ONCEKI_SON_KARE"]
+for i, c in SIRA:
+    if SONDAN and not os.path.exists(os.path.join(CIKTI, f"{i:02d}_{c['ad']}.mp4")) and _birincinin_isi(i):
+        print("SONDAN_TAMAM: iki makine buluştu, kalan birincide", flush=True); break
     _hazir = os.path.join(CIKTI, f"{i:02d}_{c['ad']}.mp4")
     if c["ad"] in YENIDEN_SET:
         for _f in (_hazir, os.path.join(CIKTI, f"{i:02d}_kare.jpg"), os.path.join(CIKTI, f"_iyi_film_{c['ad']}.mp4")):
@@ -204,12 +222,15 @@ for i, c in enumerate(j["cekimler"]):
         os.replace(adaylar[model][1], cikti)
         plan = c.get("plan", "orta")                 # hakem puanını öğren (model × plan türü)
         ISTAT.setdefault(plan, {}).setdefault(model, []).append(adaylar[model][0])
-        json.dump(ISTAT, open(ISTAT_YOL, "w"), ensure_ascii=False, indent=1)
+        if not SONDAN:
+            json.dump(ISTAT, open(ISTAT_YOL, "w"), ensure_ascii=False, indent=1)
     print(f"[{i + 1}/{len(j['cekimler'])}] {c['ad']} ({model}): {'tamam' if ok else 'HATA'} ({sn // 60} dk {sn % 60} sn)", flush=True)
     if not ok:                                       # bir çekim çökerse film durmaz: kaydedilir, sıradakine geçilir
         rapor["cekimler"].append({"ad": c["ad"], "hata": hatalar}); onceki = onceki; continue
     rapor["cekimler"].append({"ad": c["ad"], "model": model, "sn": sn, "dosya": cikti,
                               "adaylar": {m_: v[2] for m_, v in adaylar.items()}}); onceki = cikti
+if SONDAN:
+    print("SONDAN_BITTI", flush=True); sys.exit(0)
 # birleştir (zincir klipler kesintisiz akar: sert kesme yok)
 ok_klipler = [x["dosya"] for x in rapor["cekimler"] if "dosya" in x]
 if ok_klipler:
