@@ -1,0 +1,196 @@
+{
+ "_not": "Kıyafet kütüphanesi taslağı. Sisteme bağlı DEĞİL. Her kart, filminde kullanılmadan önce müze/minyatür kaynağıyla doğrulanmalı; durum alanı buna göre güncellenir.",
+ "ordular": {
+  "osmanli_kurulus": {
+   "ad": "Osmanlı (kuruluş)",
+   "donem": "1300-1420",
+   "savaslar": [
+    "Koyunhisar 1302",
+    "I. Kosova 1389",
+    "Niğbolu 1396",
+    "Ankara 1402"
+   ],
+   "birlikler": {
+    "akinci": "light Turkish frontier horseman, tall felt cap wrapped with a small white turban, long-sleeved wool kaftan crossed at the chest with a cloth sash, baggy trousers, soft leather boots, composite recurve bow, quiver at the hip, curved sabre, round shield",
+    "sipahi": "early Ottoman armoured horseman, conical iron helmet with mail aventail, knee-length mail shirt over a long-sleeved kaftan, round shield, lance and sabre",
+    "yaya": "early Ottoman foot archer, white felt cap, plain long-sleeved kaftan tucked into a sash, baggy trousers, composite bow"
+   },
+   "kacin": "firearms, plate armour, Roman armour, vests, bare arms, tall janissary sleeve cap before the late 14th century",
+   "durum": "taslak"
+  },
+  "osmanli_klasik": {
+   "ad": "Osmanlı (klasik)",
+   "donem": "1440-1600",
+   "savaslar": [
+    "Varna 1444",
+    "İstanbul 1453",
+    "Otlukbeli 1473",
+    "Çaldıran 1514",
+    "Mohaç 1526"
+   ],
+   "birlikler": {
+    "sipahi": "Ottoman sipahi cavalryman, conical steel helmet wrapped with white turban cloth, long knee-length mail shirt with mirror plates over a long-sleeved red or dark green kaftan, baggy trousers, high leather boots, round shield, lance, curved kilij sabre",
+    "yeniceri": "Ottoman janissary, tall white felt cap with a flap folded down behind the neck, long-sleeved blue or red kaftan with the front skirts tucked into the sash, baggy trousers, leather boots, moustache, matchlock arquebus or composite bow, curved sabre",
+    "topcu": "Ottoman gunner, felt cap, long-sleeved kaftan, holding a smouldering linstock beside a bronze cannon on a wooden carriage",
+    "azap": "Ottoman azap light infantryman, red felt cap, simple wool kaftan and sash, spear or bow"
+   },
+   "kacin": "Roman armour, vests, shirts, bare arms, flintlock pistols, European plate armour, crosses on flags",
+   "durum": "otlukbeli'de denendi"
+  },
+  "akkoyunlu": {
+   "ad": "Akkoyunlu",
+   "donem": "1450-1500",
+   "savaslar": [
+    "Otlukbeli 1473"
+   ],
+   "birlikler": {
+    "suvari": "Akkoyunlu Turkmen heavy cavalryman, pointed steel helmet with mail aventail, lamellar and mail armour over a long-sleeved blue kaftan, round shield, long lance, composite bow, armoured horse",
+    "okcu": "Turkmen horse archer, felt cap or light turban, long-sleeved kaftan, sash, composite recurve bow, hip quiver"
+   },
+   "kacin": "firearms, Roman armour, vests, bare arms",
+   "durum": "otlukbeli'de denendi"
+  },
+  "selcuklu": {
+   "ad": "Büyük Selçuklu",
+   "donem": "1040-1150",
+   "savaslar": [
+    "Dandanakan 1040",
+    "Malazgirt 1071"
+   ],
+   "birlikler": {
+    "atli_okcu": "Seljuk Turkic horse archer, fur-trimmed cap, long braided hair, knee-length kaftan crossed at the chest, belt with metal plaques, soft boots, composite recurve bow drawn at full gallop",
+    "gulam": "Seljuk ghulam heavy cavalryman, conical helmet with mail aventail, lamellar armour over a long kaftan, round shield, lance, straight or slightly curved sabre"
+   },
+   "kacin": "firearms, plate armour, turbaned Ottoman helmets, tall janissary caps",
+   "durum": "taslak"
+  },
+  "memluk": {
+   "ad": "Memlük",
+   "donem": "1250-1517",
+   "savaslar": [
+    "Ayn Calut 1260",
+    "Mercidabık 1516",
+    "Ridaniye 1517"
+   ],
+   "birlikler": {
+    "suvari": "Mamluk heavy cavalryman, tall conical helmet with nose guard and mail aventail, mail-and-plate coat over a long yellow robe, round shield, lance, curved sabre, richly caparisoned horse"
+   },
+   "kacin": "firearms on horseback, European knights' great helms, Roman armour",
+   "durum": "taslak"
+  },
+  "safevi": {
+   "ad": "Safevi",
+   "donem": "1501-1600",
+   "savaslar": [
+    "Çaldıran 1514"
+   ],
+   "birlikler": {
+    "kizilbas": "Safavid Qizilbash cavalryman, turban wound around a tall slim red baton cap, mail shirt with mirror plates over a long-sleeved patterned robe, lance, curved shamshir, round cane shield"
+   },
+   "kacin": "cannons in Safavid ranks at Chaldiran, Roman armour, janissary caps",
+   "durum": "taslak"
+  },
+  "mogol": {
+   "ad": "Moğol",
+   "donem": "1206-1300",
+   "savaslar": [
+    "Kösedağ 1243",
+    "Ayn Calut 1260",
+    "Kalka 1223"
+   ],
+   "birlikler": {
+    "atli_okcu": "Mongol horse archer on a small stocky steppe horse, fur-trimmed hat with ear flaps, long deel robe fastened on the right side with a wide sash, felt boots, composite recurve bow, two quivers",
+    "agir_suvari": "Mongol heavy lancer, iron helmet with leather neck guard, laced lamellar armour to the knees over a deel robe, lance with a hook, sabre, horse with lamellar barding"
+   },
+   "kacin": "tall European horses, plate armour, samurai armour, firearms on horseback",
+   "durum": "taslak"
+  },
+  "bizans_orta": {
+   "ad": "Bizans (orta dönem)",
+   "donem": "950-1200",
+   "savaslar": [
+    "Malazgirt 1071",
+    "Miryokefalon 1176"
+   ],
+   "birlikler": {
+    "katafrakt": "Byzantine cataphract, iron helmet with mail hood covering the face, lamellar klivanion over mail, long lance and mace, armoured horse",
+    "piyade": "Byzantine infantryman, simple conical iron helmet, padded or lamellar body armour over a knee-length long-sleeved tunic, trousers and boots, large kite shield, long spear",
+    "vareg": "Varangian guardsman, conical helmet, long mail shirt, long-sleeved tunic, big two-handed Dane axe, round or kite shield"
+   },
+   "kacin": "ancient Roman segmented armour, red-crested legionary helmets, bare legs, rectangular scutum shields, firearms",
+   "durum": "taslak"
+  },
+  "bizans_son": {
+   "ad": "Bizans (son dönem)",
+   "donem": "1400-1453",
+   "savaslar": [
+    "İstanbul 1453"
+   ],
+   "birlikler": {
+    "sur_askeri": "late Byzantine defender of Constantinople, kettle hat or simple open helmet, padded gambeson with mail, long trousers and boots, spear, crossbow or bow, small shield",
+    "ceneviz": "Genoese man-at-arms, Italian plate armour, sallet helmet, longsword, crossbow"
+   },
+   "kacin": "ancient Roman armour, bare legs, red-crested helmets",
+   "durum": "taslak"
+  },
+  "roma": {
+   "ad": "Roma (imparatorluk)",
+   "donem": "MS 1-200",
+   "savaslar": [
+    "Teutoburg 9",
+    "Dacia 101-106"
+   ],
+   "birlikler": {
+    "lejyoner": "Roman legionary of the early empire, iron helmet with cheek guards and neck guard, segmented iron plate armour over a short-sleeved red wool tunic, caligae sandals, large curved rectangular shield, short gladius sword, pilum javelin",
+    "suvari": "Roman auxiliary cavalryman, iron helmet with cheek guards, mail shirt, knee-length breeches, oval flat shield, long spatha sword, spear, four-horned saddle without stirrups"
+   },
+   "kacin": "stirrups, medieval plate armour, trousers on legionaries in warm climates, crosses, firearms",
+   "durum": "taslak"
+  },
+  "fransa_ortacag": {
+   "ad": "Fransa (Yüz Yıl Savaşları)",
+   "donem": "1337-1453",
+   "savaslar": [
+    "Crécy 1346",
+    "Agincourt 1415",
+    "Niğbolu 1396"
+   ],
+   "birlikler": {
+    "sovalye": "French knight around 1400, steel bascinet helmet with a pointed visor, plate armour on arms and legs, mail and a fitted cloth coat over the breastplate, longsword, lance, large war horse",
+    "arbaletci": "French crossbowman, kettle hat, padded gambeson, heavy crossbow, large pavise shield"
+   },
+   "kacin": "Roman armour, horned helmets, firearms in hand, 16th century full Gothic parade armour",
+   "durum": "taslak"
+  },
+  "fransa_napolyon": {
+   "ad": "Fransa (Napolyon)",
+   "donem": "1805-1815",
+   "savaslar": [
+    "Austerlitz 1805",
+    "Akka 1799",
+    "Waterloo 1815"
+   ],
+   "birlikler": {
+    "piyade": "French line infantryman of 1806-1812, black shako, dark blue coat with white lapels and red cuffs, white breeches, black gaiters, white crossed belts, flintlock musket with bayonet",
+    "zirhli_suvari": "French cuirassier, steel helmet with brass crest and black horsehair tail, polished steel breastplate over a dark blue coat, white breeches, high black boots, straight heavy sabre"
+   },
+   "kacin": "medieval armour, modern rifles, khaki uniforms; Egypt 1798-1801 uses different lighter uniforms and bicorne-era headgear",
+   "durum": "taslak"
+  },
+  "macar": {
+   "ad": "Macaristan",
+   "donem": "1440-1526",
+   "savaslar": [
+    "Varna 1444",
+    "II. Kosova 1448",
+    "Mohaç 1526"
+   ],
+   "birlikler": {
+    "agir_suvari": "Hungarian man-at-arms of the early 16th century, full steel plate armour, sallet or close helmet, heavy lance, armoured war horse",
+    "hafif_suvari": "early Hungarian hussar, tall felt cap with a feather, short braided coat, asymmetrical wing-shaped shield, light lance, sabre"
+   },
+   "kacin": "Roman armour, 18th century hussar uniforms, winged Polish hussars",
+   "durum": "taslak"
+  }
+ }
+}
