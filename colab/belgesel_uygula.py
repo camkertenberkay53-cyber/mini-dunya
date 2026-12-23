@@ -7,6 +7,10 @@ I, F = json.load(open(iy)), json.load(open(fy)); B = F["bolumler"]; ad = [c["ad"
 for i in S["atla"]: B[i]["atla"] = True
 for i, (o, ses) in S["ordu"].items():
     b = B[int(i)]; assert b["tip"] in ("kare", "ordu"), (i, b["tip"]); b.update(tip="ordu", ordu=o, ses=ses); b.pop("kare", None); b.pop("hareket", None)
+for b in B:
+    e = S.get("ek", {}).get(b.get("dosya")) if b["tip"] == "klip" else None
+    b.pop("ek", None); b.pop("ek_once", None)
+    if e: b.update(e)
 for n, c in enumerate(I["cekimler"]):
     if c["ad"] in S["video"]:
         c.pop("sadece_kare", None); c["istem"] = S["video"][c["ad"]] + ". Subtle realistic motion, natural anatomy, live-action historical film, 35mm"

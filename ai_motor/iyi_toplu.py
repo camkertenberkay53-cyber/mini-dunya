@@ -7,6 +7,7 @@ P, K = json.load(open(sys.argv[1])), sys.argv[2]; model = iyilestir.model_yukle(
 for b in film_kurgu.diyalog_ac(P["bolumler"]):
     ad = None if b.get("atla") else b.get("dosya") or ("arazi" if b.get("tip") == "arazi" else None)
     if ad and ad not in sira and b.get("tip") in ("klip", "konusma", "arazi"): sira.append(ad)
+    if ad and isinstance(b.get("ek"), str) and b["ek"] not in sira: sira.append(b["ek"])
 for n, ad in enumerate(sira):
     ham = sorted(f for f in os.listdir(K) if re.fullmatch(rf"\d+_{re.escape(ad)}\.mp4", f)); iyi = os.path.join(K, f"_iyi_film_{ad}.mp4")
     if not ham or os.path.exists(iyi) and os.path.getmtime(iyi) >= os.path.getmtime(os.path.join(K, ham[0])): continue

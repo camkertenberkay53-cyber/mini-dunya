@@ -1743,5 +1743,701 @@
     "u": 0.7
    }
   ]
+ },
+ "venedik": {
+  "olcek": "sefer",
+  "konum": {
+   "lat": 39.5,
+   "lon": 28.5,
+   "yari_km": 2700
+  },
+  "baslik": "Venedik ile Akkoyunlu el ele",
+  "alt": "Osmanlı'ya karşı elçiler ve ittifak",
+  "kamera": {
+   "bak": [
+    [
+     42.5,
+     17
+    ],
+    [
+     40.5,
+     32
+    ]
+   ],
+   "uzak": [
+    2600,
+    3100
+   ],
+   "yon": [
+    82,
+    92
+   ],
+   "egim": [
+    46,
+    46
+   ]
+  },
+  "oklar": [
+   {
+    "taraf": 1,
+    "yol": [
+     [
+      38.1,
+      46.0
+     ],
+     [
+      36.2,
+      41.0
+     ],
+     [
+      34.6,
+      34.0
+     ],
+     [
+      35.2,
+      26.0
+     ],
+     [
+      37.5,
+      19.5
+     ],
+     [
+      42.5,
+      16.2
+     ],
+     [
+      45.0,
+      12.9
+     ]
+    ],
+    "u": [
+     0.05,
+     0.8
+    ],
+    "kalin_m": 17000,
+    "alfa": 0.7
+   }
+  ],
+  "etiketler": [
+   {
+    "yer": [
+     45.44,
+     12.33
+    ],
+    "ad": "Venedik",
+    "nokta": 1,
+    "dy": -50
+   },
+   {
+    "yer": [
+     41.01,
+     28.97
+    ],
+    "ad": "İstanbul",
+    "taraf": 0,
+    "nokta": 1,
+    "dy": -60
+   },
+   {
+    "yer": [
+     38.08,
+     46.29
+    ],
+    "ad": "Tebriz · Uzun Hasan",
+    "taraf": 1,
+    "nokta": 1,
+    "dy": -60,
+    "u": 0.2
+   }
+  ]
+ },
+ "silahyolu": {
+  "olcek": "sefer",
+  "konum": {
+   "lat": 36.8,
+   "lon": 27.5,
+   "yari_km": 2300
+  },
+  "baslik": "Yolda kalan silahlar",
+  "alt": "Venedik yardımı Akkoyunlu ordusuna yetişemedi",
+  "kamera": {
+   "bak": [
+    [
+     37.0,
+     24.0
+    ],
+    [
+     36.6,
+     31.5
+    ]
+   ],
+   "uzak": [
+    2100,
+    1500
+   ],
+   "yon": [
+    84,
+    94
+   ],
+   "egim": [
+    46,
+    42
+   ]
+  },
+  "oklar": [
+   {
+    "taraf": -1,
+    "yol": [
+     [
+      44.8,
+      13.4
+     ],
+     [
+      41.5,
+      17.8
+     ],
+     [
+      36.6,
+      21.2
+     ],
+     [
+      34.9,
+      27.0
+     ],
+     [
+      35.4,
+      31.5
+     ],
+     [
+      36.0,
+      33.6
+     ]
+    ],
+    "u": [
+     0.03,
+     0.6
+    ],
+    "kalin_m": 15000,
+    "alfa": 0.75
+   }
+  ],
+  "etiketler": [
+   {
+    "yer": [
+     45.44,
+     12.33
+    ],
+    "ad": "Venedik",
+    "nokta": 1,
+    "dy": -50
+   },
+   {
+    "yer": [
+     35.1,
+     33.4
+    ],
+    "ad": "Kıbrıs",
+    "nokta": 1,
+    "dy": 60,
+    "u": 0.2
+   },
+   {
+    "yer": [
+     36.3,
+     33.9
+    ],
+    "ad": "Karaman kıyısı",
+    "nokta": 1,
+    "dy": -70,
+    "u": 0.45
+   },
+   {
+    "yer": [
+     39.95,
+     40.05
+    ],
+    "ad": "Otlukbeli",
+    "taraf": 1,
+    "nokta": 1,
+    "dy": -60,
+    "u": 0.6
+   }
+  ]
+ },
+ "sefer": {
+  "olcek": "sefer",
+  "abarti": 9,
+  "konum": {
+   "lat": 39.8,
+   "lon": 35.0,
+   "yari_km": 950
+  },
+  "baslik": "Ordu doğuya yürüyor",
+  "alt": "1473 ilkbaharı · Uzun Hasan'ın üzerine",
+  "kamera": {
+   "bak": [
+    [
+     40.6,
+     30.5
+    ],
+    [
+     40.2,
+     35.5
+    ]
+   ],
+   "uzak": [
+    900,
+    820
+   ],
+   "yon": [
+    84,
+    96
+   ],
+   "egim": [
+    42,
+    42
+   ]
+  },
+  "oklar": [
+   {
+    "taraf": 0,
+    "yol": [
+     [
+      41.01,
+      28.97
+     ],
+     [
+      40.6,
+      31.6
+     ],
+     [
+      40.4,
+      34.5
+     ],
+     [
+      39.75,
+      37.0
+     ],
+     [
+      40.0,
+      40.0
+     ]
+    ],
+    "u": [
+     0.05,
+     0.7
+    ],
+    "kalin_m": 13000,
+    "alfa": 0.7
+   }
+  ],
+  "etiketler": [
+   {
+    "yer": [
+     41.01,
+     28.97
+    ],
+    "ad": "İstanbul",
+    "taraf": 0,
+    "nokta": 1,
+    "dy": -60
+   },
+   {
+    "yer": [
+     39.75,
+     37.0
+    ],
+    "ad": "Sivas",
+    "nokta": 1,
+    "dy": -60,
+    "u": 0.35
+   },
+   {
+    "yer": [
+     40.0,
+     40.0
+    ],
+    "ad": "Otlukbeli",
+    "taraf": 0,
+    "nokta": 1,
+    "dy": -60,
+    "u": 0.55
+   },
+   {
+    "yer": [
+     38.08,
+     46.29
+    ],
+    "ad": "Tebriz",
+    "taraf": 1,
+    "nokta": 1,
+    "dy": -60,
+    "u": 0.7
+   }
+  ]
+ },
+ "tercan": {
+  "olcek": "sefer",
+  "abarti": 4,
+  "konum": {
+   "lat": 39.8,
+   "lon": 40.2,
+   "yari_km": 120
+  },
+  "baslik": "4 Ağustos 1473 · Tercan önleri",
+  "alt": "Meydan savaşından bir hafta önce",
+  "kamera": {
+   "bak": [
+    [
+     39.75,
+     39.9
+    ],
+    [
+     39.8,
+     40.3
+    ]
+   ],
+   "uzak": [
+    120,
+    85
+   ],
+   "yon": [
+    62,
+    84
+   ],
+   "egim": [
+    43,
+    40
+   ]
+  },
+  "birlikler": [
+   {
+    "tur": "suvari",
+    "taraf": 0,
+    "cephe": 1,
+    "derin": 3,
+    "blok": [
+     3,
+     2
+    ],
+    "ara": 900,
+    "boy": 2300,
+    "sancak": 0,
+    "yol": [
+     [
+      0,
+      39.72,
+      39.75
+     ],
+     [
+      1,
+      39.77,
+      40.12
+     ]
+    ],
+    "bak": 80
+   },
+   {
+    "tur": "suvari",
+    "taraf": 1,
+    "cephe": 2,
+    "derin": 2,
+    "blok": [
+     3,
+     2
+    ],
+    "ara": 900,
+    "boy": 2300,
+    "sancak": 0,
+    "yol": [
+     [
+      0,
+      39.9,
+      40.6
+     ],
+     [
+      1,
+      39.87,
+      40.45
+     ]
+    ],
+    "bak": 250
+   }
+  ],
+  "oklar": [
+   {
+    "taraf": 0,
+    "yol": [
+     [
+      39.7,
+      39.6
+     ],
+     [
+      39.72,
+      39.85
+     ],
+     [
+      39.79,
+      40.2
+     ]
+    ],
+    "u": [
+     0.05,
+     0.7
+    ],
+    "kalin_m": 1300,
+    "alfa": 0.6
+   }
+  ],
+  "etiketler": [
+   {
+    "birlik": 0,
+    "ad": "Has Murad Paşa · öncü",
+    "taraf": 0
+   },
+   {
+    "birlik": 1,
+    "ad": "Akkoyunlu süvarisi",
+    "taraf": 1,
+    "u": 0.3
+   },
+   {
+    "yer": [
+     39.78,
+     40.38
+    ],
+    "ad": "Tercan",
+    "nokta": 1,
+    "dy": 70
+   }
+  ]
+ },
+ "ricat": {
+  "olcek": "sefer",
+  "abarti": 4,
+  "konum": {
+   "lat": 39.8,
+   "lon": 40.2,
+   "yari_km": 120
+  },
+  "baslik": "Sahte ricat",
+  "alt": "Çekiliyormuş gibi yap, nehre çek, kanatlardan kapan",
+  "kamera": {
+   "bak": [
+    [
+     39.78,
+     40.2
+    ],
+    [
+     39.82,
+     40.32
+    ]
+   ],
+   "uzak": [
+    80,
+    66
+   ],
+   "yon": [
+    70,
+    92
+   ],
+   "egim": [
+    46,
+    44
+   ]
+  },
+  "birlikler": [
+   {
+    "tur": "suvari",
+    "taraf": 1,
+    "cephe": 1,
+    "derin": 3,
+    "blok": [
+     3,
+     2
+    ],
+    "ara": 700,
+    "boy": 1800,
+    "sancak": 0,
+    "yol": [
+     [
+      0,
+      39.79,
+      40.15
+     ],
+     [
+      0.6,
+      39.83,
+      40.42
+     ],
+     [
+      1,
+      39.84,
+      40.45
+     ]
+    ],
+    "bak": 70
+   },
+   {
+    "tur": "suvari",
+    "taraf": 0,
+    "cephe": 1,
+    "derin": 3,
+    "blok": [
+     3,
+     2
+    ],
+    "ara": 700,
+    "boy": 1800,
+    "sancak": 0,
+    "yol": [
+     [
+      0,
+      39.75,
+      39.98
+     ],
+     [
+      0.75,
+      39.8,
+      40.25
+     ],
+     [
+      1,
+      39.8,
+      40.27
+     ]
+    ],
+    "bak": 70
+   },
+   {
+    "tur": "suvari",
+    "taraf": 1,
+    "cephe": 1,
+    "derin": 2,
+    "blok": [
+     3,
+     2
+    ],
+    "ara": 700,
+    "boy": 1800,
+    "sancak": 0,
+    "yol": [
+     [
+      0,
+      39.95,
+      40.3
+     ],
+     [
+      0.5,
+      39.95,
+      40.3
+     ],
+     [
+      1,
+      39.86,
+      40.24
+     ]
+    ],
+    "bak": 200
+   },
+   {
+    "tur": "suvari",
+    "taraf": 1,
+    "cephe": 1,
+    "derin": 2,
+    "blok": [
+     3,
+     2
+    ],
+    "ara": 700,
+    "boy": 1800,
+    "sancak": 0,
+    "yol": [
+     [
+      0,
+      39.67,
+      40.4
+     ],
+     [
+      0.5,
+      39.67,
+      40.4
+     ],
+     [
+      1,
+      39.76,
+      40.32
+     ]
+    ],
+    "bak": 330
+   }
+  ],
+  "oklar": [
+   {
+    "taraf": 1,
+    "yol": [
+     [
+      39.94,
+      40.32
+     ],
+     [
+      39.9,
+      40.3
+     ],
+     [
+      39.85,
+      40.25
+     ]
+    ],
+    "u": [
+     0.5,
+     0.9
+    ],
+    "kalin_m": 900,
+    "alfa": 0.65
+   },
+   {
+    "taraf": 1,
+    "yol": [
+     [
+      39.68,
+      40.4
+     ],
+     [
+      39.72,
+      40.36
+     ],
+     [
+      39.77,
+      40.31
+     ]
+    ],
+    "u": [
+     0.5,
+     0.9
+    ],
+    "kalin_m": 900,
+    "alfa": 0.65
+   }
+  ],
+  "etiketler": [
+   {
+    "birlik": 0,
+    "ad": "Uğurlu Mehmed · sahte ricat",
+    "taraf": 1
+   },
+   {
+    "birlik": 1,
+    "ad": "Has Murad Paşa",
+    "taraf": 0,
+    "u": 0.15
+   },
+   {
+    "birlik": 2,
+    "ad": "Gizlenen süvari",
+    "taraf": 1,
+    "u": 0.5
+   }
+  ]
  }
 }

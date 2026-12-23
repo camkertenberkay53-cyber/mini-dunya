@@ -99,5 +99,91 @@
   "s101": "The sultan stays kneeling in prayer on the rug, his robe moves gently in the evening wind, soldiers stand silent far behind, very slow push in",
   "s103": "Solitary horsemen ride slowly across the quiet battlefield at twilight, thin smoke drifts, distant campfires flicker, slow lateral camera move",
   "s113": "Cloud shadows move across the silent hills, dry grass waves in the wind, light changes gently, very slow aerial push forward"
+ },
+ "ek": {
+  "s000": {
+   "ek": "e_meydan"
+  },
+  "s001": {
+   "ek": "u067"
+  },
+  "s005": {
+   "ek": "u097"
+  },
+  "s008": {
+   "ek": "u092"
+  },
+  "s011": {
+   "ek": "e_trabzon"
+  },
+  "s013": {
+   "ek": "s012"
+  },
+  "s016": {
+   "ek": "s017"
+  },
+  "s019": {
+   "ek": {
+    "ordu": "venedik"
+   }
+  },
+  "s021": {
+   "ek": {
+    "ordu": "sefer"
+   }
+  },
+  "s022": {
+   "ek": "u123"
+  },
+  "s024": {
+   "ek": {
+    "ordu": "tercan"
+   }
+  },
+  "s026": {
+   "ek": {
+    "ordu": "ricat"
+   }
+  },
+  "s027": {
+   "ek": "e_nehir"
+  },
+  "s029": {
+   "ek": "s103"
+  },
+  "s030": {
+   "ek": "s000"
+  },
+  "s033": {
+   "ek": "s083"
+  },
+  "s035": {
+   "ek": "s097"
+  },
+  "s036": {
+   "ek": "s003"
+  },
+  "s037": {
+   "ek": "s006"
+  },
+  "s038": {
+   "ek": {
+    "ordu": "silahyolu"
+   }
+  },
+  "s046": {
+   "ek": "s007"
+  },
+  "s064": {
+   "ek": "e_duello",
+   "ek_once": true
+  },
+  "s070": {
+   "ek": "s045",
+   "ek_once": true
+  },
+  "s101": {
+   "ek": "s113"
+  }
  }
 }

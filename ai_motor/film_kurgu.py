@@ -260,6 +260,58 @@ def bolum_klip(girdi, kip, hedef_sn, cikti, ilk, son, yavas=True):
          "-c:v", "libx264", "-crf", "15", "-preset", "medium", "-r", str(FPS), cikti])
 
 
+def ek_boy(d1, d2, hedef):
+    """İki planlı bölümde süreler: ilk plan en çok 1,1 kat yavaşlar, kalanı ikinci plan doldurur (en az 2,8 sn). d2=None: animasyon (her süreye çizilir)."""
+    t2 = max(hedef - d1 * 1.1, 2.8) if d2 is None else min(d2 * max(1.0, hedef / (d1 + d2)), max(hedef - d1 * 1.1, 2.8))
+    t2 = round(t2 * FPS) / FPS
+    return hedef - t2, t2
+
+
+def bolum_ekli(b, girdi, kip, hedef_sn, cikti, klasor, ilk, son):
+    """Anlatım klipten uzunsa ağır çekim yerine ikinci plana kesilir. ek: klip adı ya da {"ordu": sahne}; ek_once: ikinci plan önce gelir."""
+    e = b["ek"]; p1, p2 = cikti + ".a.mp4", cikti + ".b.mp4"
+    if isinstance(e, dict):
+        t1, t2 = ek_boy(sure_olc(girdi), None, hedef_sn)
+        out = kos([sys.executable, os.path.join(BURASI, "arazi_ordu.py"), ORDU_SPEC, e["ordu"], p2, f"{t2:.3f}"])
+        if "ORDU_TAMAM" not in out: raise RuntimeError("ek animasyon çizilemedi: " + out[-300:])
+    else:
+        g2, k2 = klip_bul(klasor, e); t1, t2 = ek_boy(sure_olc(girdi), sure_olc(g2), hedef_sn)
+        bolum_klip(g2, k2, t2, p2, False, False)
+    bolum_klip(girdi, kip, t1, p1, ilk, son)
+    sira = [p2, p1] if b.get("ek_once") else [p1, p2]
+    kos(["ffmpeg", "-v", "error", "-y", "-i", sira[0], "-i", sira[1], "-filter_complex",
+         f"[0:v]fps={FPS},scale={W}:{H},setsar=1,format=yuv420p[a];[1:v]fps={FPS},scale={W}:{H},setsar=1,format=yuv420p[b];[a][b]concat=n=2:v=1:a=0[v]",
+         "-map", "[v]", "-t", f"{hedef_sn:.3f}", "-c:v", "libx264", "-crf", "15", "-preset", "medium", "-r", str(FPS), cikti])
+    for x in (p1, p2): os.remove(x)
+    json.dump({"ek": e, "once": bool(b.get("ek_once")), "t1": t1, "t2": t2}, open(cikti + ".ek.json", "w"))
+
+
+def ek_hazir(b, p, klasor):
+    try:
+        j = json.load(open(p + ".ek.json"))
+        if j["ek"] != b["ek"] or j["once"] != bool(b.get("ek_once")): return False
+        if isinstance(b["ek"], dict): return True
+        return all(os.path.getmtime(os.path.join(klasor, f)) <= os.path.getmtime(p) for f in os.listdir(klasor) if re.fullmatch(rf"\d+_{re.escape(b['ek'])}\.mp4", f))
+    except Exception:
+        return False
+
+
+def ek_ses(b, p, klasor, src, cik):
+    """İki planlı bölümün sahne sesi: her plan kendi efektini kendi süresinde çalar."""
+    j = json.load(open(p + ".ek.json")); fe = "" if isinstance(j["ek"], dict) else os.path.join(klasor, f"_foley_{j['ek']}.wav")
+    ps = [(src, j["t1"], 1.0), (fe if os.path.exists(fe) else None, j["t2"], 1.0)]
+    if ps[1][0] is None: ps[1] = (src, j["t2"], 0.5)      # ikinci planın sesi yoksa ilk planınki alçaktan sürer
+    if j["once"]: ps.reverse()
+    par = []
+    for k, (f, t, g) in enumerate(ps):
+        h = min(max(t / max(sure_olc(f), 0.1), 1.0), 1.6); w = f"{cik}.{k}.wav"; m = int(t * SR)
+        kos(["ffmpeg", "-v", "error", "-y", "-i", f, "-vn", "-af", f"atempo={1 / h:.4f}", "-ac", "1", "-ar", str(SR), w])
+        x = wav_oku(w).astype(np.float32)[:m]; os.remove(w); x = x / (np.abs(x).max() + 1e-6) * g; x = np.pad(x, (0, m - len(x)))
+        r = min(m // 4, int(0.12 * SR)); x[:r] *= np.linspace(0, 1, r, dtype=np.float32); x[-r:] *= np.linspace(1, 0, r, dtype=np.float32); par.append(x)
+    sf.write(cik, np.concatenate(par), SR)
+    return cik
+
+
 def bolum_kare(jpg, hedef_sn, cikti, hareket="ic"):
     """Canlı fotoğraf (2.5D hissi): 4K'ya büyütülmüş kareye yavaş, pürüzsüz yakınlaşma/kayma + film görünümü."""
     n = int(round(hedef_sn * FPS))
@@ -608,10 +660,15 @@ def main():
         hazir_ = _hazir(p, hedef) and not (b["tip"] == "klip" and koru_ != "hepsi" and hedef / taban > 1.32 and str(i) not in koru_.split(","))
         kay_ = girdi if b["tip"] == "klip" else kp_ if b["tip"] == "kare" else ORDU_SPEC if b["tip"] == "ordu" else None
         if hazir_ and kay_ and os.path.exists(kay_) and os.path.getmtime(kay_) > os.path.getmtime(p): hazir_ = False     # kaynağı yenilenen bölüm yeniden çizilir
+        ekli_ = b["tip"] == "klip" and bool(b.get("ek")) and hedef / taban > 1.15
+        if ekli_: hazir_ = _hazir(p, hedef) and ek_hazir(b, p, klasor) and os.path.getmtime(girdi) <= os.path.getmtime(p)
+        elif os.path.exists(p + ".ek.json"): os.remove(p + ".ek.json"); hazir_ = False
         if not hazir_: print("    çiziliyor", flush=True)
         try:
             if hazir_:
                 pass
+            elif ekli_:
+                bolum_ekli(b, girdi, kip, hedef, p, klasor, i == 0, i == len(B) - 1)
             elif b["tip"] == "klip":
                 bolum_klip(girdi, kip, hedef, p, i == 0, i == len(B) - 1)
             elif b["tip"] == "kare":
@@ -645,7 +702,7 @@ def main():
             son_kare = kp_
         elif b["tip"] == "klip":
             son_kare = girdi
-        if b.get("alt_yazi") and not DIKEY and not hazir_ and b["tip"] == "klip" and os.environ.get("DONMA", "1") == "1":
+        if b.get("alt_yazi") and not DIKEY and not hazir_ and b["tip"] == "klip" and os.environ.get("DONMA", "0") == "1":
             try:
                 donan_kare(p, hedef)
             except Exception as e:
@@ -687,6 +744,7 @@ def main():
             if not src or "audio" not in kos(["ffprobe", "-v", "error", "-show_entries", "stream=codec_type", "-of", "csv=p=0", src]):
                 continue
             w_ = os.path.join(dizin, f"sahne_{bid}.wav")
+            if os.path.exists(p + ".ek.json"): src = ek_ses(b, p, klasor, src, os.path.join(dizin, f"ekses_{bid}.wav"))
             hz_ = min(max(sure_olc(p) / sure_olc(src), 1.0), AGIR_SINIR)      # görüntü ağırlaştıysa sesi de aynı oranda uzat (nal/kılıç senkronu)
             at_ = [] if hz_ < 1.05 else ["-af", f"atempo={1 / hz_:.4f}" if hz_ <= 2 else f"atempo=0.5,atempo={2 / hz_:.4f}"]
             kos(["ffmpeg", "-v", "error", "-y", "-i", src, "-vn", *at_, "-ac", "1", "-ar", str(SR), w_])
