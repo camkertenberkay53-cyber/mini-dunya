@@ -215,7 +215,7 @@ class Sahne:
             t = cv2.addWeighted(t, 1.5, cv2.GaussianBlur(t, (0, 0), 2.2), -0.5, 0)              # keskinlik
             if s.genis: t = cv2.convertScaleAbs(t, alpha=1.08, beta=10)
         t.tofile(s.d + "/tex"); s.D, L = figurler(); L.tofile(s.d + "/sp")
-        s.F = W / (2 * math.tan(math.radians(float(S.get("gorus", 50)) / 2))); s.rng = np.random.default_rng(S.get("tohum", 5))
+        s.F0 = s.F = W / (2 * math.tan(math.radians(float(S.get("gorus", 50)) / 2))); s.rng = np.random.default_rng(S.get("tohum", 5))
         for b in S.get("birlikler", []): s.kur(b)
         s.yuva = {}
 
@@ -240,7 +240,8 @@ class Sahne:
         k = s.S["kamera"]; e = u
         def al(ad): v = k[ad]; return v if not isinstance(v, list) else v[0] + (v[1] - v[0]) * e
         m = k["bak"]; m = s.yer(m[0]) + (s.yer(m[-1]) - s.yer(m[0])) * e
-        r = al("uzak") * 1000 / s.m_px; aci = math.radians(al("yon")); eg = math.radians(al("egim"))        # yon: kameranın merkeze göre yönü (90=güney)
+        r = al("uzak") * 1000 / s.m_px; aci = math.radians(al("yon")); eg = math.radians(al("egim")); s.F = s.F0 * math.cos(eg)   # kesme izdüşümü: ölçek bakış uzaklığına göre
+               # yon: kameranın merkeze göre yönü (90=güney)
         cx, cy = m[0] + math.cos(aci) * r * math.cos(eg), m[1] + math.sin(aci) * r * math.cos(eg)
         zm = s.zemin(*m); s._zm = zm if not hasattr(s, "_zm") else s._zm * 0.97 + zm * 0.03; zm = s._zm
         ch = max(zm + r * math.sin(eg), s.zemin(cx, cy) + 12); yaw = math.atan2(m[1] - cy, m[0] - cx)
@@ -263,7 +264,7 @@ class Sahne:
             W_ = c + (np.outer(P[:, 0], yan) + np.outer(P[:, 1], on)) / m
             if da: W_ = W_ + np.outer(q * (0.6 + 0.8 * b["_f"]), kac) / m; hz = np.maximum(hz, (q > 0.02) * (q < 1) * 60)
             if b.get("dus"): al = al * (1 - np.clip((u - b["dus"][0] - b["_f"] * 0.3) / 0.05, 0, 1) * (b["_f"] < b["dus"][1]))
-            yuru = hz > 3; boy = b.get("boy", 34.0) / m; dir_ = 1 if (c2 - c1) @ sag >= -1e-6 and (np.hypot(*(c2 - c1)) > 1e-6 or on @ sag >= 0) else 0
+            yuru = hz > 3; boy = b.get("boy", 36.0) / m; dir_ = 1 if (c2 - c1) @ sag >= -1e-6 and (np.hypot(*(c2 - c1)) > 1e-6 or on @ sag >= 0) else 0
             geri = da and len(da) > 3
             for i in range(len(P)):
                 if al[i] < 0.02: continue
