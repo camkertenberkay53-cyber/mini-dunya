@@ -5129,6 +5129,14 @@
   "video": "s-2026-12-24-dunyanin-en-buyuk-donanmalari.mp4",
   "video_id": "KvJNnAE1isQ"
  },
+ "s-2026-12-24-gundem": {
+  "bosa_tl": 2.62,
+  "deneme": 1,
+  "durum": "hata",
+  "guncelleme": "2026-12-23T03:48:27+00:00",
+  "kimlik": "s-2026-12-24-gundem",
+  "neden": "kurgu: failure; rapor var: 'anlatim'"
+ },
  "u-2026-12-08-araba-nasil-icat-edildi-ve-dunyaya-nasil-yayildi": {
   "cesitlilik": {
    "aci": "ekonomi",
