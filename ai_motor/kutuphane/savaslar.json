@@ -204,11 +204,33 @@
   "mekan": "ic_anadolu",
   "ordular": [
    "osmanli_kurulus",
-   "timur"
+   "timur",
+   "kara_tatar",
+   "sirp"
   ],
   "ay": 7,
   "ortam": [
    "kara"
+  ],
+  "hava": "shimmering July heat, dry stream bed, dust",
+  "kaynak": [
+   "https://kureansiklopedi.com/detay/ankara-savasi",
+   "https://en.wikipedia.org/wiki/Battle_of_Ankara"
+  ],
+  "bilgi": {
+   "tarih": "28 Temmuz 1402 (bazı kaynaklarda 20 Temmuz)",
+   "yer": "Çubuk Ovası, Melikşah köyü çevresi",
+   "timur": "140.000–160.000, çoğu süvari; otuzdan fazla fil (32)",
+   "osmanli": "70.000–90.000",
+   "su": "Timur'un Çubuk çayını çevirdiği aktarılır",
+   "saf_degistiren": "Kara Tatarlar ve bazı Anadolu beylik askerleri (Germiyan başta)",
+   "son": "Yıldırım az sayıda askerle direndi, esir düştü; ardından Fetret Devri"
+  },
+  "dikkat": [
+   "'İkisi de hiç yenilmemişti' DENMEZ: Rovine 1395'in sonucu tartışmalı",
+   "demir kafes anlatısı kesin bilgi gibi verilmez",
+   "sayılar aralıkla söylenir",
+   "'Osmanlı'nın sonu/bittiği gün' gibi başlık yok"
   ]
  },
  "agincourt": {
@@ -436,7 +458,8 @@
    "kara",
    "deniz",
    "hava"
-  ]
+  ],
+  "ay": 3
  },
  "sarikamis": {
   "ad": "Sarıkamış",
@@ -692,7 +715,7 @@
  "eflak_gece": {
   "ad": "Tirgovişte Gece Baskını",
   "yil": 1462,
-  "mekan": "balkan",
+  "mekan": "eflak_orman",
   "ordular": [
    "osmanli_klasik",
    "eflak"
@@ -703,6 +726,19 @@
   ],
   "saat": [
    "gece"
+  ],
+  "kaynak": [
+   "https://en.wikipedia.org/wiki/Night_attack_at_T%C3%A2rgovi%C8%99te"
+  ],
+  "bilgi": {
+   "tarih": "17 Haziran 1462 gecesi",
+   "sonuc": "Sonuçsuz sayılır; Vlad padişahın çadırına ulaşamadı",
+   "ayrinti": "Yanlışlıkla İshak ve Mahmud Paşa'nın çadırlarına saldırıldığı aktarılır (Otlukbeli'deki Mahmud Paşa ile bağ)"
+  },
+  "dikkat": [
+   "kazığa oturtma görüntüsü gösterilmez, yalnız anlatılır",
+   "vampir çağrışımı görselde yok",
+   "sayılar abartılı aktarılmıştır"
   ]
  }
 }

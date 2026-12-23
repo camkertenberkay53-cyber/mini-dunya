@@ -342,5 +342,15 @@
   ],
   "ortam": "deniz",
   "tarif": "Spanish war galley, long low wooden hull, long oars, lateen sail, raised bow platform with cannons"
+ },
+ "ven_kalyon": {
+  "ad": "Venedik kalyonu",
+  "ordu": "venedik",
+  "yil": [
+   1530,
+   1700
+  ],
+  "ortam": "deniz",
+  "tarif": "large Venetian sailing galleon of the 16th century, high wooden sides, square sails, rows of cannons"
  }
 }

@@ -236,5 +236,12 @@
   "bitki": "date palms",
   "isik": "white glare",
   "yapi": "flat-roofed mud-brick town"
+ },
+ "eflak_orman": {
+  "ad": "Eflak ormanları",
+  "arazi": "low plain with dense dark forest edges beside a large tent camp",
+  "bitki": "oak forest, tall grass",
+  "isik": "summer night with campfires",
+  "yapi": "round military tents, wooden palisade"
  }
 }

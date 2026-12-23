@@ -530,5 +530,104 @@
   "belirsiz": [
    "doğum yılı"
   ]
+ },
+ "lazarevic": {
+  "ad": "Stefan Lazareviç",
+  "ordu": "sirp",
+  "dogum": 1377,
+  "olum": 1427,
+  "rol": "despot",
+  "gorunus": "young Serbian prince, light brown beard, dark blackened plate and mail armour, open helmet",
+  "savaslar": [
+   "ankara"
+  ],
+  "durum": "taslak"
+ },
+ "celebi_mehmed": {
+  "ad": "Çelebi Mehmed",
+  "ordu": "osmanli_kurulus",
+  "dogum": 1386,
+  "olum": 1421,
+  "rol": "şehzade",
+  "gorunus": "very young prince in his mid teens, no beard, small turban, mail over a light kaftan",
+  "savaslar": [
+   "ankara"
+  ],
+  "durum": "taslak",
+  "belirsiz": [
+   "doğum yılı"
+  ]
+ },
+ "suleyman_celebi": {
+  "ad": "Süleyman Çelebi",
+  "ordu": "osmanli_kurulus",
+  "dogum": 1377,
+  "olum": 1411,
+  "rol": "şehzade",
+  "gorunus": "prince in his mid twenties, short dark beard, turbaned helmet, mail over a green kaftan",
+  "savaslar": [
+   "ankara"
+  ],
+  "durum": "taslak",
+  "belirsiz": [
+   "doğum yılı"
+  ]
+ },
+ "baybars": {
+  "ad": "Baybars",
+  "ordu": "memluk",
+  "dogum": 1223,
+  "olum": 1277,
+  "rol": "emîr",
+  "gorunus": "tall powerful commander, short brown beard, light eyes, conical helmet with turban, mail over a robe",
+  "savaslar": [
+   "ayn_calut"
+  ],
+  "durum": "taslak"
+ },
+ "ketboga": {
+  "ad": "Ketboğa Noyan",
+  "ordu": "mogol",
+  "dogum": 1200,
+  "olum": 1260,
+  "rol": "komutan",
+  "gorunus": "old Mongol commander, long thin grey beard and moustache, ornate lamellar armour, plumed helmet",
+  "savaslar": [
+   "ayn_calut"
+  ],
+  "durum": "taslak",
+  "belirsiz": [
+   "doğum yılı"
+  ]
+ },
+ "seyit_onbasi": {
+  "ad": "Seyit Onbaşı",
+  "ordu": "osmanli_modern",
+  "dogum": 1889,
+  "olum": 1939,
+  "rol": "topçu",
+  "gorunus": "seen from behind or at distance only, strong artilleryman in khaki carrying a heavy shell",
+  "savaslar": [
+   "canakkale_savasi"
+  ],
+  "durum": "taslak",
+  "konusma": false,
+  "yakin_plan": false,
+  "neden": "yakın tarih; arşiv fotoğrafı kullanılır"
+ },
+ "cevat_pasa": {
+  "ad": "Cevat Paşa (Çobanlı)",
+  "ordu": "osmanli_modern",
+  "dogum": 1870,
+  "olum": 1938,
+  "rol": "kumandan",
+  "gorunus": "seen from behind or at distance only, Ottoman general in khaki with kalpak",
+  "savaslar": [
+   "canakkale_savasi"
+  ],
+  "durum": "taslak",
+  "konusma": false,
+  "yakin_plan": false,
+  "neden": "yakın tarih; arşiv fotoğrafı kullanılır"
  }
 }

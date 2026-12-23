@@ -1,0 +1,586 @@
+[
+ {
+  "tarih": "2027-01-07",
+  "savas": "ankara",
+  "baslik": "Yıldırım ile Timur: İki Cihangirin Savaşı (Ankara 1402)",
+  "kanca": "Biri Haçlıları ezmişti. Diğeri Delhi'den Şam'a kadar yürümüştü. Bu ovadan yalnız biri zaferle çıkacaktı.",
+  "sahneler": [
+   {
+    "ad": "Fillerin toz içinden çıkışı",
+    "ogeler": [
+     "timur.fil"
+    ],
+    "gok": "acik"
+   },
+   {
+    "ad": "Sipahi ve Timurlu süvari düellosu",
+    "ogeler": [
+     "osmanli_kurulus.sipahi",
+     "timur.suvari"
+    ],
+    "gok": "parcali"
+   },
+   {
+    "ad": "Kuruyan dere başında susuz ordu",
+    "ogeler": [
+     "osmanli_kurulus.yaya"
+    ],
+    "gok": "acik"
+   },
+   {
+    "ad": "Kara Tatarların saf değiştirmesi",
+    "ogeler": [
+     "kara_tatar.suvari"
+    ],
+    "gok": "parcali"
+   },
+   {
+    "ad": "Siyah zırhlı Sırp süvarisinin yarması",
+    "ogeler": [
+     "lazarevic"
+    ],
+    "gok": "parcali"
+   },
+   {
+    "ad": "Yıldırım'ın tepedeki son direnişi",
+    "ogeler": [
+     "yildirim",
+     "osmanli_kurulus.yeniceri"
+    ],
+    "gok": "gun_batimi"
+   }
+  ],
+  "konusma": [
+   [
+    "yildirim",
+    "timur",
+    "mektuplaşma (kaynaklı ya da canlandırma etiketli)"
+   ]
+  ],
+  "on_test": [
+   "yürüyen fil",
+   "fil ve atlı aynı karede"
+  ],
+  "risk": [
+   "yenilgi saygılı anlatılır"
+  ]
+ },
+ {
+  "tarih": "2027-01-14",
+  "savas": "eflak_gece",
+  "baslik": "Fatih, Drakula'ya Karşı: Gece Baskını 1462",
+  "kanca": "Bir gece, binlerce meşale ve tek hedef: Fatih'in çadırı.",
+  "sahneler": [
+   {
+    "ad": "Ormandan süzülen atlılar",
+    "ogeler": [
+     "eflak.suvari"
+    ],
+    "gok": "ay_isigi"
+   },
+   {
+    "ad": "Meşalelerle ordugâh baskını",
+    "ogeler": [
+     "eflak.suvari",
+     "osmanli_klasik.yeniceri"
+    ],
+    "gok": "ay_isigi"
+   },
+   {
+    "ad": "Yanlış çadır: Mahmud Paşa",
+    "ogeler": [
+     "mahmud_pasa"
+    ],
+    "gok": "ay_isigi"
+   },
+   {
+    "ad": "Yeniçerilerin toparlanması",
+    "ogeler": [
+     "osmanli_klasik.yeniceri"
+    ],
+    "gok": "ay_isigi"
+   },
+   {
+    "ad": "Vlad'ın kaçışı",
+    "ogeler": [
+     "vlad"
+    ],
+    "gok": "ay_isigi"
+   }
+  ],
+  "konusma": [
+   [
+    "fatih",
+    "mahmud_pasa",
+    "baskın sonrası çadırda"
+   ]
+  ],
+  "on_test": [
+   "gece ve meşale ışığı"
+  ],
+  "risk": [
+   "vahşet gösterilmez (yaş sınırı)"
+  ]
+ },
+ {
+  "tarih": "2027-01-21",
+  "savas": "ridaniye",
+  "baslik": "Yavuz'un Mısır Seferi: Çölü Geçen Ordu (Ridaniye 1517)",
+  "kanca": "Geçilemez denen çöl, beş gün, koca bir ordu.",
+  "sahneler": [
+   {
+    "ad": "Sina'da yürüyen ordu",
+    "ogeler": [
+     "osmanli_klasik.yeniceri"
+    ],
+    "gok": "acik"
+   },
+   {
+    "ad": "Toplara karşı Memlük hücumu",
+    "ogeler": [
+     "memluk.suvari"
+    ],
+    "gok": "parcali"
+   },
+   {
+    "ad": "Osmanlı top ateşi",
+    "ogeler": [
+     "osmanli_klasik.topcu"
+    ],
+    "gok": "barut_dumani"
+   },
+   {
+    "ad": "Tomanbay'ın hücumu",
+    "ogeler": [
+     "tomanbay"
+    ],
+    "gok": "parcali"
+   },
+   {
+    "ad": "Yavuz çadırında",
+    "ogeler": [
+     "yavuz"
+    ],
+    "gok": null
+   }
+  ],
+  "konusma": [
+   [
+    "yavuz",
+    "tomanbay",
+    "canlandırma"
+   ]
+  ],
+  "on_test": [
+   "çöl fırtınası"
+  ],
+  "risk": [
+   "çöl geçiş süresi doğrulanacak"
+  ]
+ },
+ {
+  "tarih": "2027-01-28",
+  "savas": "mohac",
+  "baslik": "Mohaç 1526: İki Saatlik Savaş",
+  "kanca": "Bir krallık, bir öğleden sonra.",
+  "sahneler": [
+   {
+    "ad": "Zırhlı Macar hücumu",
+    "ogeler": [
+     "macar.agir_suvari"
+    ],
+    "gok": "firtina"
+   },
+   {
+    "ad": "Akıncıların geri çekilme oyunu",
+    "ogeler": [
+     "osmanli_klasik.akinci"
+    ],
+    "gok": "firtina"
+   },
+   {
+    "ad": "Zincirli toplar ve yeniçeri ateşi",
+    "ogeler": [
+     "osmanli_klasik.topcu",
+     "osmanli_klasik.yeniceri"
+    ],
+    "gok": "barut_dumani"
+   },
+   {
+    "ad": "Şövalye ile sipahi düellosu",
+    "ogeler": [
+     "macar.agir_suvari",
+     "osmanli_klasik.sipahi"
+    ],
+    "gok": "firtina"
+   },
+   {
+    "ad": "Kanuni tepede",
+    "ogeler": [
+     "kanuni"
+    ],
+    "gok": "firtina"
+   },
+   {
+    "ad": "Bataklıkta kaçış",
+    "ogeler": [
+     "lajos2"
+    ],
+    "gok": "firtina"
+   }
+  ],
+  "konusma": [
+   [
+    "kanuni",
+    "ibrahim_pasa",
+    "savaş öncesi"
+   ]
+  ],
+  "on_test": [
+   "yağmur ve çamur"
+  ],
+  "risk": [
+   "savaşın süresi kaynaklarda değişir"
+  ]
+ },
+ {
+  "tarih": "2027-02-04",
+  "savas": "preveze",
+  "baslik": "Barbaros'un Zaferi: Preveze 1538",
+  "kanca": "Sayıca üstün bir donanma, sakin bir deniz ve yaşlı bir kurt.",
+  "sahneler": [
+   {
+    "ad": "Kadırgaların çıkışı",
+    "ogeler": [
+     "osm_kadirga"
+    ],
+    "gok": "safak"
+   },
+   {
+    "ad": "Yelkenleri sönmüş kalyon",
+    "ogeler": [
+     "ven_kalyon"
+    ],
+    "gok": "acik"
+   },
+   {
+    "ad": "Rampa ve güverte dövüşü",
+    "ogeler": [
+     "osmanli_klasik.levent",
+     "venedik.asker"
+    ],
+    "gok": "parcali"
+   },
+   {
+    "ad": "Barbaros baş üstünde",
+    "ogeler": [
+     "barbaros"
+    ],
+    "gok": "acik"
+   },
+   {
+    "ad": "Andrea Doria'nın çekilişi",
+    "ogeler": [
+     "andrea_doria"
+    ],
+    "gok": "gun_batimi"
+   }
+  ],
+  "konusma": [
+   [
+    "barbaros",
+    "turgut_reis",
+    "kaptan köşkünde"
+   ]
+  ],
+  "on_test": [
+   "kadırga ve kürek",
+   "dalga",
+   "iki gemi aynı karede"
+  ],
+  "risk": [
+   "deniz testi kötü çıkarsa sıra değişir"
+  ]
+ },
+ {
+  "tarih": "2027-02-11",
+  "savas": "ayn_calut",
+  "baslik": "Moğolları Durduran Gün: Ayn Calut 1260",
+  "kanca": "Bağdat düşmüştü. Şam düşmüştü. Sıra Mısır'daydı.",
+  "sahneler": [
+   {
+    "ad": "Moğol ordusunun yaklaşması",
+    "ogeler": [
+     "mogol.agir_suvari"
+    ],
+    "gok": "acik"
+   },
+   {
+    "ad": "Sahte geri çekilme",
+    "ogeler": [
+     "memluk.okcu"
+    ],
+    "gok": "parcali"
+   },
+   {
+    "ad": "Tepelerden kapanan tuzak",
+    "ogeler": [
+     "memluk.suvari",
+     "mogol.agir_suvari"
+    ],
+    "gok": "parcali"
+   },
+   {
+    "ad": "Kutuz'un hücumu",
+    "ogeler": [
+     "kutuz"
+    ],
+    "gok": "acik"
+   },
+   {
+    "ad": "Ketboğa'nın sonu",
+    "ogeler": [
+     "ketboga"
+    ],
+    "gok": "gun_batimi"
+   }
+  ],
+  "konusma": [
+   [
+    "kutuz",
+    "baybars",
+    "savaş öncesi"
+   ]
+  ],
+  "on_test": [],
+  "risk": [
+   "ilk düzenli yenilgi mi tartışması; 'ilk' iddiası doğrulanacak"
+  ]
+ },
+ {
+  "tarih": "2027-02-18",
+  "savas": "malazgirt",
+  "baslik": "Malazgirt 1071: Anadolu'nun Kapısı",
+  "kanca": "Bir imparator, ilk kez bir Müslüman hükümdarın esiri oldu.",
+  "sahneler": [
+   {
+    "ad": "Alparslan beyaz kıyafetle",
+    "ogeler": [
+     "alparslan"
+    ],
+    "gok": "acik"
+   },
+   {
+    "ad": "Hilal düzeni",
+    "ogeler": [
+     "selcuklu.atli_okcu"
+    ],
+    "gok": "parcali"
+   },
+   {
+    "ad": "Katafrakt hücumu",
+    "ogeler": [
+     "bizans_orta.katafrakt"
+    ],
+    "gok": "parcali"
+   },
+   {
+    "ad": "Vareg muhafızların direnişi",
+    "ogeler": [
+     "bizans_orta.vareg",
+     "selcuklu.gulam"
+    ],
+    "gok": "gun_batimi"
+   },
+   {
+    "ad": "Diyojen esir",
+    "ogeler": [
+     "romen_diyojen"
+    ],
+    "gok": "gun_batimi"
+   }
+  ],
+  "konusma": [
+   [
+    "alparslan",
+    "romen_diyojen",
+    "meşhur esaret konuşması (kaynaklı)"
+   ]
+  ],
+  "on_test": [],
+  "risk": [
+   "eski Malazgirt denemesindeki ok hatası tekrarlanmaz",
+   "imparator 'ilk esir' iddiası doğrulanacak"
+  ]
+ },
+ {
+  "tarih": "2027-02-25",
+  "savas": "viyana2",
+  "baslik": "Viyana Önlerinde: 1683",
+  "kanca": "Altmış gün kuşatma. Sonra dağdan inen süvari.",
+  "sahneler": [
+   {
+    "ad": "Lağım patlaması",
+    "ogeler": [
+     "osmanli_gerileme.yeniceri"
+    ],
+    "gok": "parcali"
+   },
+   {
+    "ad": "Siperlerde kuşatma",
+    "ogeler": [
+     "osmanli_gerileme.yeniceri"
+    ],
+    "gok": "kapali"
+   },
+   {
+    "ad": "Kanatlı süvarilerin inişi",
+    "ogeler": [
+     "lehistan.kanatli_husar"
+    ],
+    "gok": "parcali"
+   },
+   {
+    "ad": "Sipahi ile husar",
+    "ogeler": [
+     "osmanli_gerileme.sipahi",
+     "lehistan.kanatli_husar"
+    ],
+    "gok": "gun_batimi"
+   },
+   {
+    "ad": "Kara Mustafa'nın çadırı",
+    "ogeler": [
+     "kara_mustafa"
+    ],
+    "gok": null
+   }
+  ],
+  "konusma": [
+   [
+    "kara_mustafa",
+    "kara_mustafa",
+    "iç ses/monolog"
+   ]
+  ],
+  "on_test": [
+   "patlama"
+  ],
+  "risk": [
+   "yenilgi saygılı anlatılır"
+  ]
+ },
+ {
+  "tarih": "2027-03-04",
+  "savas": "stalingrad_savasi",
+  "baslik": "Stalingrad 1942: Donan Ordu",
+  "kanca": "Her oda bir cephe, her kat bir savaş.",
+  "sahneler": [
+   {
+    "ad": "Yıkık şehir üstünde uçaklar",
+    "ogeler": [
+     "stuka"
+    ],
+    "gok": "yag_dumani"
+   },
+   {
+    "ad": "Fabrikada tank",
+    "ogeler": [
+     "t34"
+    ],
+    "gok": "kapali"
+   },
+   {
+    "ad": "Keskin nişancı",
+    "ogeler": [
+     "sovyet_ww2.keskin_nisanci"
+    ],
+    "gok": "kar"
+   },
+   {
+    "ad": "Sokak savaşı",
+    "ogeler": [
+     "sovyet_ww2.piyade",
+     "alman_ww2.piyade"
+    ],
+    "gok": "kapali"
+   },
+   {
+    "ad": "Karda esir kafilesi",
+    "ogeler": [
+     "alman_ww2.piyade"
+    ],
+    "gok": "kar"
+   }
+  ],
+  "konusma": [],
+  "on_test": [
+   "tank",
+   "uçak",
+   "yıkık şehir"
+  ],
+  "risk": [
+   "siyasi sembol yok",
+   "yakın tarih: konuşma sahnesi yok"
+  ]
+ },
+ {
+  "tarih": "2027-03-18",
+  "savas": "canakkale_savasi",
+  "baslik": "Çanakkale 1915: Boğazın Bekçileri",
+  "kanca": "Dünyanın en büyük donanması, dar bir boğaz ve bir gece döşenen mayınlar.",
+  "sahneler": [
+   {
+    "ad": "Nusret gecesi",
+    "ogeler": [
+     "nusret"
+    ],
+    "gok": "kapali"
+   },
+   {
+    "ad": "Zırhlıların girişi",
+    "ogeler": [
+     "ing_zirhli_ww1"
+    ],
+    "gok": "yag_dumani"
+   },
+   {
+    "ad": "Tabyada top",
+    "ogeler": [
+     "osmanli_modern.topcu"
+    ],
+    "gok": "yag_dumani"
+   },
+   {
+    "ad": "Mermi taşıyan er (arkadan)",
+    "ogeler": [
+     "seyit_onbasi"
+    ],
+    "gok": "yag_dumani"
+   },
+   {
+    "ad": "Siperde bekleyiş",
+    "ogeler": [
+     "osmanli_modern.mehmetcik"
+    ],
+    "gok": "safak"
+   },
+   {
+    "ad": "Karşı siper",
+    "ogeler": [
+     "ingiliz_ww1.anzak"
+    ],
+    "gok": "acik"
+   }
+  ],
+  "konusma": [],
+  "on_test": [
+   "savaş gemisi",
+   "siper"
+  ],
+  "risk": [
+   "Atatürk ve yakın tarih kişileri canlandırılmaz",
+   "18 Mart yayını için 11 Mart ek süre"
+  ]
+ }
+]

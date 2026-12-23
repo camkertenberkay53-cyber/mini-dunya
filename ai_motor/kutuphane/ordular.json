@@ -6,7 +6,8 @@
    "birlikler": {
     "akinci": "light Turkish frontier horseman, tall felt cap wrapped with a small white turban, long-sleeved wool kaftan crossed at the chest with a cloth sash, baggy trousers, soft leather boots, composite recurve bow, quiver at the hip, curved sabre, round shield",
     "sipahi": "early Ottoman armoured horseman, conical iron helmet with mail aventail, knee-length mail shirt over a long-sleeved kaftan, round shield, lance and sabre",
-    "yaya": "early Ottoman foot archer, white felt cap, plain long-sleeved kaftan tucked into a sash, baggy trousers, composite bow"
+    "yaya": "early Ottoman foot archer, white felt cap, plain long-sleeved kaftan tucked into a sash, baggy trousers, composite bow",
+    "yeniceri": "early Ottoman janissary around 1400, tall white felt cap folded back, long-sleeved plain kaftan with a wide sash, baggy trousers, composite bow and quiver, curved sabre or axe, no firearm"
    },
    "kacin": "firearms, plate armour, Roman armour, vests, bare arms, tall janissary sleeve cap before the late 14th century",
    "durum": "taslak",
@@ -21,7 +22,10 @@
     "sipahi": "Ottoman sipahi cavalryman, conical steel helmet wrapped with white turban cloth, long knee-length mail shirt with mirror plates over a long-sleeved red or dark green kaftan, baggy trousers, high leather boots, round shield, lance, curved kilij sabre",
     "yeniceri": "Ottoman janissary, tall white felt cap with a flap folded down behind the neck, long-sleeved blue or red kaftan with the front skirts tucked into the sash, baggy trousers, leather boots, moustache, matchlock arquebus or composite bow, curved sabre",
     "topcu": "Ottoman gunner, felt cap, long-sleeved kaftan, holding a smouldering linstock beside a bronze cannon on a wooden carriage",
-    "azap": "Ottoman azap light infantryman, red felt cap, simple wool kaftan and sash, spear or bow"
+    "azap": "Ottoman azap light infantryman, red felt cap, simple wool kaftan and sash, spear or bow",
+    "topcu_baslangic": "Ottoman artillery crew loading a short bronze field cannon with ramrod and powder, felt caps, long-sleeved kaftans",
+    "levent": "Ottoman galley marine of the 16th century, small turban or red felt cap, short jacket over a long-sleeved shirt, wide sash, baggy trousers, curved sabre, bow or matchlock",
+    "akinci": "Ottoman akinci raider, tall fur or felt cap with a feather, long-sleeved short kaftan, animal pelt over the shoulder, sabre, bow, fast small horse"
    },
    "kacin": "Roman armour, vests, shirts, bare arms, flintlock pistols, European plate armour, crosses on flags",
    "durum": "otlukbeli'de denendi",
@@ -59,7 +63,8 @@
   "memluk": {
    "ad": "Memlük",
    "birlikler": {
-    "suvari": "Mamluk heavy cavalryman, tall conical helmet with nose guard and mail aventail, mail-and-plate coat over a long yellow robe, round shield, lance, curved sabre, richly caparisoned horse"
+    "suvari": "Mamluk heavy cavalryman, tall conical helmet with nose guard and mail aventail, mail-and-plate coat over a long yellow robe, round shield, lance, curved sabre, richly caparisoned horse",
+    "okcu": "Mamluk mounted archer, turban over a small helmet, long yellow or white robe, composite bow, quiver"
    },
    "kacin": "firearms on horseback, European knights' great helms, Roman armour",
    "durum": "taslak",
@@ -84,7 +89,8 @@
    "ad": "Moğol",
    "birlikler": {
     "atli_okcu": "Mongol horse archer on a small stocky steppe horse, fur-trimmed hat with ear flaps, long deel robe fastened on the right side with a wide sash, felt boots, composite recurve bow, two quivers",
-    "agir_suvari": "Mongol heavy lancer, iron helmet with leather neck guard, laced lamellar armour to the knees over a deel robe, lance with a hook, sabre, horse with lamellar barding"
+    "agir_suvari": "Mongol heavy lancer, iron helmet with leather neck guard, laced lamellar armour to the knees over a deel robe, lance with a hook, sabre, horse with lamellar barding",
+    "komutan": "Mongol commander, ornate iron helmet with plume, fine lamellar armour over a silk deel, sabre"
    },
    "kacin": "tall European horses, plate armour, samurai armour, firearms on horseback",
    "durum": "taslak",
@@ -163,7 +169,8 @@
    "ad": "Macaristan",
    "birlikler": {
     "agir_suvari": "Hungarian man-at-arms of the early 16th century, full steel plate armour, sallet or close helmet, heavy lance, armoured war horse",
-    "hafif_suvari": "early Hungarian hussar, tall felt cap with a feather, short braided coat, asymmetrical wing-shaped shield, light lance, sabre"
+    "hafif_suvari": "early Hungarian hussar, tall felt cap with a feather, short braided coat, asymmetrical wing-shaped shield, light lance, sabre",
+    "topcu": "Hungarian gunner of 1526 beside a bronze cannon on a wooden carriage, simple cap, wool coat, linstock"
    },
    "kacin": "Roman armour, 18th century hussar uniforms, winged Polish hussars",
    "durum": "taslak",
@@ -207,7 +214,8 @@
    "birlikler": {
     "mehmetcik": "Ottoman infantryman of 1915, khaki wool tunic and trousers, cloth kabalak sun helmet, wrapped puttees, worn leather boots or sandals, leather ammunition pouches, long bolt-action Mauser rifle with bayonet",
     "topcu": "Ottoman coastal artilleryman of 1915, khaki uniform, kabalak or cloth cap, beside a large steel fortress gun",
-    "subay": "Ottoman officer of 1915, khaki tunic with stand collar, kalpak lambskin hat, riding boots, leather belt, binoculars"
+    "subay": "Ottoman officer of 1915, khaki tunic with stand collar, kalpak lambskin hat, riding boots, leather belt, binoculars",
+    "hemsire_yarali": "Ottoman field hospital orderly of 1915 with khaki uniform and white armband helping a wounded soldier with a clean bandage"
    },
    "kacin": "steel helmets in the ranks, janissary caps, turbans, modern camouflage, Republic-era insignia",
    "durum": "taslak"
@@ -297,7 +305,8 @@
    ],
    "birlikler": {
     "piyade": "Soviet infantryman of 1942-1943, khaki padded telogreika jacket or greatcoat, steel helmet, high boots, submachine gun with drum magazine or bolt-action rifle",
-    "tankci": "Soviet tank crewman, padded black canvas helmet, dark overalls, beside a green T-34 tank"
+    "tankci": "Soviet tank crewman, padded black canvas helmet, dark overalls, beside a green T-34 tank",
+    "keskin_nisanci": "Soviet sniper of 1942, white camouflage cape over a padded jacket, scoped bolt-action rifle, lying in rubble"
    },
    "kacin": "modern weapons, digital camouflage, 19th century uniforms",
    "durum": "taslak"
@@ -511,7 +520,9 @@
     1500
    ],
    "birlikler": {
-    "suvari": "Timurid heavy cavalryman, tall pointed helmet with mail aventail and plume, lamellar and mail coat over a long robe, round shield, composite bow, lance, armoured horse"
+    "suvari": "Timurid heavy cavalryman, tall pointed helmet with mail aventail and plume, lamellar and mail coat over a long robe, round shield, composite bow, lance, armoured horse",
+    "fil": "Indian war elephant with cloth and leather armour on its head and flanks, a mahout on the neck, a small wooden tower with two or three archers on its back, long tusks, walking slowly",
+    "atli_okcu": "Timurid horse archer, felt or fur-trimmed cap, long belted robe, soft boots, composite recurve bow drawn at the gallop"
    },
    "kacin": "firearms on horseback, Roman armour, janissary caps",
    "durum": "taslak"
@@ -523,7 +534,8 @@
     1718
    ],
    "birlikler": {
-    "deniz_piyadesi": "Venetian marine of 1571, morion or open helmet, steel breastplate over padded doublet, breeches and hose, arquebus, sword"
+    "deniz_piyadesi": "Venetian marine of 1571, morion or open helmet, steel breastplate over padded doublet, breeches and hose, arquebus, sword",
+    "asker": "Venetian galley soldier of 1538, open steel helmet, breastplate over a padded doublet, hose, matchlock arquebus or short pike"
    },
    "kacin": "medieval great helms, tricorne hats before 1690, ancient Roman armour",
    "durum": "taslak"
@@ -727,6 +739,18 @@
     "piyade": "Italian infantryman of 1911, khaki colonial uniform, sun helmet, puttees, bolt-action rifle"
    },
    "kacin": "steel helmets, fascist symbols, modern weapons",
+   "durum": "taslak"
+  },
+  "kara_tatar": {
+   "ad": "Kara Tatarlar ve Anadolu beylikleri",
+   "yil": [
+    1300,
+    1410
+   ],
+   "birlikler": {
+    "suvari": "Anatolian Turkmen and Tatar cavalryman around 1400, felt or fur-trimmed cap, long belted kaftan, soft boots, composite bow, round shield, sabre"
+   },
+   "kacin": "firearms, janissary caps, plate armour",
    "durum": "taslak"
   }
  }
