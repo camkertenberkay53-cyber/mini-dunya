@@ -213,7 +213,7 @@ class Sahne:
         else:
             t = A.uydu_doku(uydu, dem * (s.ab if s.genis else 1.2), s.m_px, 0.45 + 0.55 * g if s.genis else g)
             t = cv2.addWeighted(t, 1.5, cv2.GaussianBlur(t, (0, 0), 2.2), -0.5, 0)              # keskinlik
-            if s.genis: t = cv2.convertScaleAbs(t, alpha=1.25, beta=12)
+            if s.genis: t = cv2.convertScaleAbs(t, alpha=1.08, beta=10)
         t.tofile(s.d + "/tex"); s.D, L = figurler(); L.tofile(s.d + "/sp")
         s.F = W / (2 * math.tan(math.radians(float(S.get("gorus", 50)) / 2))); s.rng = np.random.default_rng(S.get("tohum", 5))
         for b in S.get("birlikler", []): s.kur(b)
@@ -263,7 +263,7 @@ class Sahne:
             W_ = c + (np.outer(P[:, 0], yan) + np.outer(P[:, 1], on)) / m
             if da: W_ = W_ + np.outer(q * (0.6 + 0.8 * b["_f"]), kac) / m; hz = np.maximum(hz, (q > 0.02) * (q < 1) * 60)
             if b.get("dus"): al = al * (1 - np.clip((u - b["dus"][0] - b["_f"] * 0.3) / 0.05, 0, 1) * (b["_f"] < b["dus"][1]))
-            yuru = hz > 3; boy = b.get("boy", 27.0) / m; dir_ = 1 if (c2 - c1) @ sag >= -1e-6 and (np.hypot(*(c2 - c1)) > 1e-6 or on @ sag >= 0) else 0
+            yuru = hz > 3; boy = b.get("boy", 34.0) / m; dir_ = 1 if (c2 - c1) @ sag >= -1e-6 and (np.hypot(*(c2 - c1)) > 1e-6 or on @ sag >= 0) else 0
             geri = da and len(da) > 3
             for i in range(len(P)):
                 if al[i] < 0.02: continue
