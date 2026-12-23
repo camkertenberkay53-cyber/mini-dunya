@@ -1,0 +1,249 @@
+{
+ "konu": "Japonya'nın ordusu neden bu kadar küçük",
+ "format": "shorts",
+ "kimlik": "s-2026-12-24-p1-japonya-nin-ordusu-neden-bu-kadar-kucuk",
+ "motor": "anlatim",
+ "notlar": [
+  "haritalar: []",
+  "anlatım temposu 12.7 → 13.7 kr/sn (%8 hızlandırıldı)"
+ ],
+ "tarz": "dunya",
+ "parca": 1,
+ "cesitlilik": {
+  "kanca": "gun",
+  "aci": "hata",
+  "kapanis": "olmasaydi"
+ },
+ "dil": "tr",
+ "arama": [
+  "Japonya Öz Savunma Kuvvetleri",
+  "Japonya Anayasası'nın 9. maddesi",
+  "Japonya'nın işgali"
+ ],
+ "kanca_benzerligi": {
+  "oran": 0.53,
+  "en_benzer": "Tarihin akışı, 1921'de imzalanan tek bir diplomatik uzlaşmayla kökten değişti."
+ },
+ "dogrulama": [
+  "düzeltildi: 'Tarihin akışı, Tokyo Körfezi'nde 2 Eylül 1945 günü' → 'Tarihin akışı, Tokyo Körfezi'nde 2 Eylül 1945 günü' (kartlarda 'tek bir teslimiyet belgesi' değil, çoğul olarak ')",
+  "çıkarıldı: 'Yedi yıl sürecek Amerikan işgali başladı ve Japonya'nın bir ' (kartlarda 'bir daha asla ordu kuramayacağı ilan edildi' ifad)",
+  "çıkarıldı: '1947'de yürürlüğe giren yeni anayasa ile ülke resmen silahsı' (kartlarda ülkenin resmen silahsızlandırıldığına dair kesin b)",
+  "çıkarıldı: 'Türkiye aynı dönemde Kore'ye asker yollarken, Japonya ordusu' (Türkiye'nin Kore'ye asker yolladığı bilgisi kartlarda yer al)",
+  "çıkarıldı: 'Peki bu gizli polis gücü dünyanın en pahalı savunma sistemin' ('gizli polis gücü' ve 'dünyanın en pahalı savunma sistemi' i)",
+  "2 sahne cümlesi kalmadığı için çıkarıldı"
+ ],
+ "tamamlanan_konumlar": 0,
+ "atilan_ogeler": [],
+ "kelime": 69,
+ "diyalog_cumle": 2,
+ "ses_modeli": "gemini-3.8-flash-tts",
+ "ses_motoru": [
+  "gemini"
+ ],
+ "anlamsal_plan": [
+  {
+   "sahne": 1,
+   "tur": "dunya",
+   "anlam": "olay",
+   "fiil_uyumu": null,
+   "kamera_niyeti": "yaklas",
+   "kamera": "yaklas"
+  },
+  {
+   "sahne": 2,
+   "tur": "dunya",
+   "anlam": "tanim",
+   "fiil_uyumu": null,
+   "kamera_niyeti": "serbest",
+   "kamera": "sabit"
+  },
+  {
+   "sahne": 3,
+   "tur": "dunya",
+   "anlam": "degisim",
+   "fiil_uyumu": true,
+   "kamera_niyeti": "sabit",
+   "kamera": "yaklas"
+  },
+  {
+   "sahne": 4,
+   "tur": "dunya",
+   "anlam": "hareket",
+   "fiil_uyumu": true,
+   "kamera_niyeti": "takip",
+   "kamera": "sabit"
+  },
+  {
+   "sahne": 5,
+   "tur": "dunya",
+   "anlam": "neden",
+   "fiil_uyumu": null,
+   "kamera_niyeti": "kay",
+   "kamera": "sabit"
+  },
+  {
+   "sahne": 6,
+   "tur": "olcek",
+   "anlam": "buyukluk",
+   "fiil_uyumu": true,
+   "kamera_niyeti": "uzaklas",
+   "kamera": "yok"
+  }
+ ],
+ "gorsel_birlesim": {
+  "palet": "canli",
+  "yazi": "modern",
+  "gecis": "kayma",
+  "kamera": "suzulme",
+  "doku": "vinyet",
+  "yon": 3,
+  "cerceve": "tam",
+  "dekor_tohum": 548116,
+  "gecis_sn": 0.48
+ },
+ "gorunum": "canli",
+ "resim": {
+  "planli": 0,
+  "uretilen": 0
+ },
+ "duzen": {
+  "gorsel": 0.0,
+  "harita": 0.0,
+  "infografik": 1.0
+ },
+ "ses_temposu": {
+  "once": 12.68,
+  "sonra": 13.68,
+  "hedef": 15.0
+ },
+ "_tempo_orani": 1.08,
+ "sure_sn": 40.0,
+ "klip": {
+  "adet": 0,
+  "ekran_sn": 0,
+  "oran": 0.0
+ },
+ "gorsel_atif": [],
+ "foto_sayisi": 0,
+ "yakin_sayisi": 0,
+ "olcek_hesap": [],
+ "fizik_model": [],
+ "arsiv_sayisi": 0,
+ "yazi_cakismasi": 0,
+ "uydu_doku": {
+  "ad": "nasa_21600",
+  "genislik": 16384
+ },
+ "gorsel_tekrar": {
+  "kare": 27,
+  "tekrar_orani": 0.0
+ },
+ "sinir_kaynaklari": [],
+ "gorsel_imza": [
+  "dunya:buyuk_yazi",
+  "dunya:damga",
+  "dunya:ulkeler",
+  "dunya:ordular",
+  "dunya:toplar",
+  "olcek"
+ ],
+ "gorsel_kimlik": {
+  "sahne": [
+   "dunya:buyuk_yazi",
+   "dunya:damga",
+   "dunya:ulkeler",
+   "dunya:ordular",
+   "dunya:toplar",
+   "olcek"
+  ],
+  "animasyon": [
+   "buyuk_yazi",
+   "damga",
+   "dunya",
+   "olcek",
+   "ordular",
+   "toplar",
+   "ulkeler"
+  ],
+  "kamera": [
+   "yaklas",
+   "sabit",
+   "yaklas",
+   "sabit",
+   "sabit",
+   "yok"
+  ],
+  "varlik": [
+   "ikon:asker",
+   "ikon:sehir"
+  ],
+  "zemin": [
+   "gorunum:canli",
+   "aile:dunya",
+   "aile:olcek",
+   "palet:canli",
+   "yazi:modern",
+   "gecis:kayma",
+   "kameradili:suzulme",
+   "doku:vinyet",
+   "cerceve:tam"
+  ]
+ },
+ "kare_izi": [
+  "e0e5f8b083918096|573e3d545ea89a4834403c38|33a69b343c5d77244932141021232116",
+  "61f1f8d082925a5e|502f485361a3bc5134402730|31b2a9363e658132442a1517110a1016",
+  "68d1d87213044864|4448505946929c4a42453547|339db03c314eb1244b2c17111016110e",
+  "61e9d0f352160a4d|4a42595d4a77bb3b40452d4b|2692ad3c2947b34e3c2c181d170e110e",
+  "695990b9510628cd|534453644c8493405142383c|2b88c0403b5aa726462d220f100f110d",
+  "3169c8b8b2997956|6150505a4e6790493b444d42|2770793a483a592a5a65562a16141626",
+  "49a889115dcc4d84|69544e5f5b6e814c27354852|4c3759267743572f3950624537221b0d",
+  "797730ae991ae8d1|503b4a5c5494a3523a41323c|2e6a6f335a4e4e44471d64362d2a200c",
+  "6977240e3a304811|52403f585e95b1383c492d3e|267d7d2d634b4c503a1d4b303327240c",
+  "69e3c4499870c298|4647486459a6aa472a403034|227f81385e54563d1f295f2a33231d10",
+  "69738e5930b593b1|4b50536055989d4032403734|197f803d5b4c604228385826321b1419",
+  "69e38e9972728a32|574b55646f79b13d382e2d32|1c817d3d533e55482a4b452b3521161c",
+  "788b21636030262c|5c57436b5b7d7f36374b3d49|2f65682c405e2b4c4b8d412d251e131b",
+  "792b69cbc94052ce|5f56616e578b7f2c194d2e51|2464702f3e4e29525787412e2127171a",
+  "712b3dcdc8c57444|60445665507e9e3e2c433448|2a6b732d354532296c904c361e261612",
+  "796b54c5cac470c4|534d55604d8c9232354b3a4a|256e772f34553625788245341724190f",
+  "392b64c7888264ed|58465867547794372e4b4842|2864722f3b4b23298e7d4e3518261613",
+  "e9d9b89991b0388b|59484a5f46a6a23743393835|247b862e423eaa1c4a48441d26191910",
+  "69f9f89892923016|51514e634478b243394e303b|1a7a8d28323ac62752494a271611120e",
+  "6895c839b0b0361c|674c4f5b477ab8353e433139|2077913a3231ac244748591c1510191c",
+  "6969e839b1303a61|4c4d6258465db9413c444d3a|1f7c8c2e3d3cc8294b43441813161111",
+  "78994839d2136a6e|51415463497e96484542344d|2b748d332b28ae34535c4420110f141b",
+  "f4fc688e4db2b186|572515395266ff4d2f2a1716|52bceb631e21241f1a3c401d35121409",
+  "fcf482f030714d60|a219221c266dff1f1c300571|3a8eaf4d090a080905ebff0606060606",
+  "fcf4baea28f08f70|ff1219131f59fa1a101f06cf|255d703305cccf0504858d0404040404",
+  "f8f0aae828f00f54|ff0a0d0f184bea1f12140bc8|227c8f2d05bbbd05047d840404030304",
+  "fcf0aae828f08f07|ff0608142042db27120815c9|22758f2c05bdbe060480850404030304"
+ ],
+ "ozgunluk": {
+  "puan": 82,
+  "karsilastirilan": 10,
+  "en_benzer": [
+   {
+    "video": "s-2026-12-22-suveys-kanali-kapansaydi-gemiler-hangi-yoldan-gi",
+    "sahne": 0.174,
+    "animasyon": 0.5,
+    "kamera": 0.286,
+    "varlik": 0.0,
+    "zemin": 0.4,
+    "kare": 0.0,
+    "toplam": 0.178
+   }
+  ]
+ },
+ "kalite_hatalari": [],
+ "gecti": true,
+ "mp4": {
+  "yol": "/tmp/otonom_cikti/video/s-2026-12-24-p1-japonya-nin-ordusu-neden-bu-kadar-kucuk.mp4",
+  "boyut": 30412302
+ },
+ "bolumler": null,
+ "sure_toplam_sn": 395.1,
+ "maliyet": {
+  "usd": 0.0701,
+  "tl": 3.5
+ }
+}

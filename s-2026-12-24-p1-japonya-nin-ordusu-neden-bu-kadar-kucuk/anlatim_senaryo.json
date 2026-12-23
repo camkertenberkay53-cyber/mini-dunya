@@ -1,0 +1,260 @@
+{
+ "baslik": "Japonya'nın Ordusu Neden Yok Edildi? 🇯🇵 (1. Bölüm)",
+ "aciklama": "1945'te II. Dünya Savaşı'nın bitişiyle Japon ordusu tamamen tasfiye edilmişti. Peki Kore Savaşı patlak verince ne oldu? Devamı 2. bölümde!",
+ "sahneler": [
+  {
+   "tur": "dunya",
+   "etiket": "TARİH | DÖNÜM NOKTASI",
+   "baslik": "TEK BİR GÜN HER ŞEYİ DEĞİŞTİRDİ!",
+   "kamera": {
+    "merkez": [
+     139.75,
+     35.68
+    ],
+    "genislik_km": 3000
+   },
+   "kamera_son": {
+    "merkez": [
+     139.75,
+     35.68
+    ],
+    "genislik_km": 1500
+   },
+   "ulkeler": [
+    {
+     "iso": "JP"
+    }
+   ],
+   "buyuk_yazi": {
+    "yazi": "2 EYLÜL 1945",
+    "ust": "TOKYO KÖRFEZİ",
+    "cumle": 0
+   },
+   "anlatim": [
+    {
+     "metin": "Tarihin akışı, Tokyo Körfezi'nde 2 Eylül 1945 günü teslimiyet belgelerinin teatisiyle değişti.",
+     "kartlar": [
+      "C23"
+     ],
+     "anlam": "olay"
+    }
+   ]
+  },
+  {
+   "tur": "dunya",
+   "etiket": "PASİFİK | İŞGAL",
+   "kamera": {
+    "merkez": [
+     138.0,
+     36.0
+    ],
+    "genislik_km": 2500
+   },
+   "ulkeler": [
+    {
+     "iso": "JP",
+     "renk": "#2c3e50"
+    }
+   ],
+   "damga": {
+    "yazi": "ORDU YASAKLANDI",
+    "cumle": 0
+   },
+   "toplar": [
+    {
+     "iso": "JP",
+     "konum": [
+      139.0,
+      35.5
+     ],
+     "ifade": "uzgun",
+     "sapka": "yok"
+    }
+   ],
+   "anlatim": [
+    {
+     "metin": "Tüm silahlarımıza veda ettik!",
+     "konusan": "JP",
+     "kartlar": [
+      "C24"
+     ],
+     "anlam": "tanim"
+    }
+   ]
+  },
+  {
+   "tur": "dunya",
+   "etiket": "SOĞUK SAVAŞ | GERİLİM",
+   "kamera": {
+    "merkez": [
+     116.4,
+     39.9
+    ],
+    "genislik_km": 5000
+   },
+   "kamera_son": {
+    "merkez": [
+     127.0,
+     37.5
+    ],
+    "genislik_km": 3500
+   },
+   "ulkeler": [
+    {
+     "iso": "CN"
+    },
+    {
+     "iso": "KP"
+    }
+   ],
+   "oklar": [
+    {
+     "yol": [
+      [
+       116.4,
+       39.9
+      ],
+      [
+       127.0,
+       37.5
+      ]
+     ],
+     "ikon": "asker",
+     "renk": "#e74c3c"
+    }
+   ],
+   "anlatim": [
+    {
+     "metin": "Fakat 1949'da Çin'deki rejim değişikliği ve Soğuk Savaş rüzgârları Pasifik'teki tüm dengeleri altüst etti.",
+     "kartlar": [
+      "C8",
+      "C26"
+     ],
+     "anlam": "degisim"
+    }
+   ]
+  },
+  {
+   "tur": "dunya",
+   "etiket": "KORE SAVAŞI | 1950",
+   "kamera": {
+    "merkez": [
+     128.0,
+     36.5
+    ],
+    "genislik_km": 2000
+   },
+   "ulkeler": [
+    {
+     "iso": "KR"
+    },
+    {
+     "iso": "JP"
+    }
+   ],
+   "ordular": [
+    {
+     "iso": "US",
+     "konum": [
+      135.0,
+      35.0
+     ],
+     "hedef": [
+      128.0,
+      36.5
+     ],
+     "sayi": 8
+    }
+   ],
+   "anlatim": [
+    {
+     "metin": "1950'de Kore Savaşı çıkınca, Japonya'yı koruyan Amerikan birlikleri acilen cepheye gönderildi.",
+     "kartlar": [
+      "C9",
+      "C27"
+     ],
+     "anlam": "hareket"
+    }
+   ]
+  },
+  {
+   "tur": "dunya",
+   "etiket": "SAVUNMASIZ | TEHLİKE",
+   "kamera": {
+    "merkez": [
+     138.0,
+     37.0
+    ],
+    "genislik_km": 2800
+   },
+   "ulkeler": [
+    {
+     "iso": "JP"
+    }
+   ],
+   "noktalar": [
+    {
+     "konum": [
+      139.75,
+      35.68
+     ],
+     "etiket": "Tokyo",
+     "deger": "0 Asker",
+     "ikon": "sehir",
+     "renk": "#e74c3c"
+    }
+   ],
+   "toplar": [
+    {
+     "iso": "JP",
+     "konum": [
+      137.0,
+      35.0
+     ],
+     "ifade": "saskin",
+     "sapka": "yok"
+    }
+   ],
+   "anlatim": [
+    {
+     "metin": "Japonya bir anda tamamen savunmasız ve açık hedef olarak ortada kalmıştı.",
+     "kartlar": [
+      "C9"
+     ],
+     "anlam": "neden"
+    },
+    {
+     "metin": "Bizi şimdi kim koruyacak?",
+     "konusan": "JP",
+     "kartlar": [
+      "C9"
+     ],
+     "anlam": "tanim"
+    }
+   ]
+  },
+  {
+   "tur": "olcek",
+   "baslik": "İLK GİZLİ ADIM (1950)",
+   "birim": "personel",
+   "ogeler": [
+    {
+     "etiket": "Ulusal Polis Rezervi",
+     "deger": 75000
+    }
+   ],
+   "anlatim": [
+    {
+     "metin": "General MacArthur'un emriyle Temmuz 1950'de hafif silahlı 75.000 kişilik bir polis rezervi kuruldu.",
+     "kartlar": [
+      "C1",
+      "C10",
+      "C28"
+     ],
+     "anlam": "buyukluk"
+    }
+   ]
+  }
+ ],
+ "_dikey": true
+}
