@@ -154,6 +154,13 @@ def figurler():
         elips(cr, 48, 88, 34, 6, (0, 0, 0), 0.4); cizgi(cr, 20, 84, 46, 70, 7, (0.35, 0.24, 0.14)); cizgi(cr, 34, 68, 84, 52, 13, (0.52, 0.40, 0.18)); cizgi(cr, 36, 65, 84, 49, 3, (0.85, 0.72, 0.42))
         cr.arc(46, 76, 12, 0, 7); cr.set_source_rgb(0.2, 0.14, 0.08); cr.set_line_width(4.5); cr.stroke()
     for yn in (0, 1): yeni(("top", yn), top, yn == 1)
+    for v_ in range(4):
+        def cali(cr, r=np.random.default_rng(20 + v_), v_=v_):
+            elips(cr, 52, 86, 34, 8, (0, 0, 0), 0.34)
+            for _ in range(34):
+                x, y = 48 + r.normal(0, 14), 70 + r.normal(0, 9); k = r.uniform(0.7, 1.15)
+                elips(cr, x, min(y, 84), r.uniform(5, 11), r.uniform(4, 8), (0.30 * k, 0.31 * k, 0.17 * k) if v_ < 3 else (0.62 * k, 0.57 * k, 0.48 * k), 0.92)
+        yeni(("cali", v_), cali)
     rng = np.random.default_rng(3); yy, xx = np.mgrid[0:SP, 0:SP]; import cv2
     for ad, r in (("toz", (196, 172, 132)), ("duman", (226, 224, 218))):
         for v in range(4):
@@ -219,7 +226,10 @@ class Sahne:
         t.tofile(s.d + "/tex"); s.D, L = figurler(); L.tofile(s.d + "/sp")
         s.F0 = s.F = W / (2 * math.tan(math.radians(float(S.get("gorus", 50)) / 2))); s.rng = np.random.default_rng(S.get("tohum", 5))
         for b in S.get("birlikler", []): s.kur(b)
-        s.yuva = {}
+        s.cali = []
+        if not s.genis:                                    # bozkır çalıları ve kayalar: ölçek duygusu, kamera hareketinde derinlik
+            q = s.rng.normal(0, 1300 / s.m_px, (3400, 2)) + s.yer(S["kamera"]["bak"][0]); kume = np.sin(q[:, 0] * 0.021) + np.cos(q[:, 1] * 0.017) + s.rng.normal(0, 0.7, len(q))
+            s.cali = [(x, y, s.rng.uniform(7, 19) / s.m_px, 1.0, 0, s.D[("cali", int(s.rng.integers(0, 4)))]) for (x, y), k_ in zip(q, kume) if k_ > 0.35]
 
     def yer(s, p):
         """[x,y] → piksel: savaş alanında şema birimi (konu.json 10x10), seferde [enlem, boylam]."""
@@ -255,7 +265,7 @@ class Sahne:
         return W / 2 + (-dx * math.sin(yaw) + dy * math.cos(yaw)) / d * s.F, hor + (ch - s.zemin(x, y) - lift) / d * s.F
 
     def figur(s, u, kam):
-        D, out, t = s.D, [], u * s.sure; m = s.m_px; yaw = kam[3]; sag = np.array([-math.sin(yaw), math.cos(yaw)])
+        D, out, t = s.D, list(s.cali), u * s.sure; m = s.m_px; yaw = kam[3]; sag = np.array([-math.sin(yaw), math.cos(yaw)])
         for bi, b in enumerate(s.S.get("birlikler", [])):
             yol = [[q[0], *s.yer(q[1:])] for q in b["yol"]]; c = ara(yol, u); c2 = ara(yol, min(1, u + 0.01)); c1 = ara(yol, max(0, u - 0.01)); hiz = np.hypot(*(c2 - c1)) * m / (0.02 * s.sure)
             bak = b.get("bak", 0); on = np.array([math.sin(math.radians(bak)), -math.cos(math.radians(bak))]); yan = np.array([-on[1], on[0]])
