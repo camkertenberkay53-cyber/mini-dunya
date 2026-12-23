@@ -1,0 +1,267 @@
+{
+ "konu": "gundem",
+ "format": "shorts",
+ "kimlik": "s-2026-12-24-gundem",
+ "motor": "anlatim",
+ "notlar": [
+  "haritalar: ['savas']",
+  "anlamsal kamera: 1 sahneye anlama göre kamera hareketi verildi",
+  "anlatım temposu 13.6 → 14.7 kr/sn (%8 hızlandırıldı)"
+ ],
+ "tarz": "dunya",
+ "cesitlilik": {
+  "kanca": "gun",
+  "aci": "ekonomi",
+  "kapanis": "sen"
+ },
+ "dil": "tr",
+ "arama": [
+  "Gündem belirleme teorisi",
+  "Haber",
+  "Kamuoyu"
+ ],
+ "kanca_benzerligi": {
+  "oran": 0.68,
+  "en_benzer": "Tarihin akışı, tek bir komutanın verdiği tek bir kararla baştan yazıldı."
+ },
+ "dogrulama": [
+  "düzeltildi: '15. yüzyılda Stanisław, ticaret ve toprak savaşı v' → '15. yüzyılda Stanisław, Töton Şövalyeleri'ne karşı' (Kart C20'de Stanisław'ın eseri 'De bellis justis' vaazıdır v)",
+  "düzeltildi: 'Kızılhaç verilerine göre, meskûn mahallerde patlay' → 'Kızılhaç'a göre, 2011-2020 arasında meskûn mahalle' (Kart C27'ye göre bu veri 2011 ile 2020 yılları arasında mesk)",
+  "çıkarıldı: 'Savaşlar yalnız can almadı; Osmanlı döneminde kervanların ak' (Osmanlı dönemi ve kervan ticaret yolları kartlarda yer almam)",
+  "düzeltildi: 'İstanbul gibi devasa ticaret ve nüfus merkezlerind' → 'Kasaba ve şehirler gibi nüfus merkezlerinde ağır p' (İstanbul adı kartlarda yer almamaktadır (kart C26 genel olar)",
+  "çıkarıldı: 'Sonuçta patlayan tek bir mühimmat, küresel ticaret ağlarını ' (Küresel ticaret ağlarının ve hava yollarının kilitlenmesi ka)",
+  "2 sahne cümlesi kalmadığı için çıkarıldı"
+ ],
+ "tamamlanan_konumlar": 3,
+ "atilan_ogeler": [
+  "sahne 3 devletler: {\"ad\": \"Töton Şövalyeleri\", \"rakip\": true, \"yayilma_merkezi\" → 'Töton Şövalyeleri' 1400 sınır verisinde yok"
+ ],
+ "kelime": 101,
+ "diyalog_cumle": 1,
+ "ses_modeli": "gemini-3.8-flash-tts",
+ "ses_motoru": [
+  "gemini"
+ ],
+ "anlamsal_plan": [
+  {
+   "sahne": 1,
+   "tur": "dunya",
+   "anlam": "olay",
+   "fiil_uyumu": null,
+   "kamera_niyeti": "yaklas",
+   "kamera": "yaklas"
+  },
+  {
+   "sahne": 2,
+   "tur": "olcek",
+   "anlam": "karsilastirma",
+   "fiil_uyumu": true,
+   "kamera_niyeti": "kay",
+   "kamera": "yok"
+  },
+  {
+   "sahne": 3,
+   "tur": "harita",
+   "anlam": "neden",
+   "fiil_uyumu": null,
+   "kamera_niyeti": "kay",
+   "kamera": "sabit"
+  },
+  {
+   "sahne": 4,
+   "tur": "nokta",
+   "anlam": "buyukluk",
+   "fiil_uyumu": true,
+   "kamera_niyeti": "uzaklas",
+   "kamera": "yok"
+  },
+  {
+   "sahne": 5,
+   "tur": "akis",
+   "anlam": "karsilastirma",
+   "fiil_uyumu": false,
+   "kamera_niyeti": "kay",
+   "kamera": "yok"
+  },
+  {
+   "sahne": 6,
+   "tur": "dunya",
+   "anlam": "degisim",
+   "fiil_uyumu": true,
+   "kamera_niyeti": "sabit",
+   "kamera": "yaklas"
+  }
+ ],
+ "gorsel_birlesim": {
+  "palet": "sepya",
+  "yazi": "modern",
+  "gecis": "murekkep",
+  "kamera": "suzulme",
+  "doku": "temiz",
+  "yon": 3,
+  "cerceve": "tam",
+  "dekor_tohum": 501117,
+  "gecis_sn": 0.41
+ },
+ "gorunum": "sepya",
+ "resim": {
+  "planli": 0,
+  "uretilen": 0
+ },
+ "duzen": {
+  "gorsel": 0.0,
+  "harita": 0.14,
+  "infografik": 0.86
+ },
+ "ses_temposu": {
+  "once": 13.62,
+  "sonra": 14.68,
+  "hedef": 15.0
+ },
+ "_tempo_orani": 1.08,
+ "sure_sn": 52.57,
+ "klip": {
+  "adet": 0,
+  "ekran_sn": 0,
+  "oran": 0.0
+ },
+ "gorsel_atif": [],
+ "foto_sayisi": 0,
+ "yakin_sayisi": 0,
+ "olcek_hesap": [],
+ "fizik_model": [],
+ "arsiv_sayisi": 0,
+ "yazi_cakismasi": 0,
+ "uydu_doku": {
+  "ad": "nasa_21600",
+  "genislik": 16384
+ },
+ "gorsel_tekrar": {
+  "kare": 35,
+  "tekrar_orani": 0.0
+ },
+ "sinir_kaynaklari": [
+  {
+   "devlet": "Polonya",
+   "kaynak": "Poland-Lithuania",
+   "sinir_yili": 1400
+  }
+ ],
+ "gorsel_imza": [
+  "dunya:toplar",
+  "olcek",
+  "harita:savas",
+  "nokta",
+  "akis",
+  "dunya:toplar"
+ ],
+ "gorsel_kimlik": {
+  "sahne": [
+   "dunya:toplar",
+   "olcek",
+   "harita:savas",
+   "nokta",
+   "akis",
+   "dunya:toplar"
+  ],
+  "animasyon": [
+   "akis",
+   "buyuk_yazi",
+   "dunya",
+   "harita",
+   "nokta",
+   "olcek",
+   "savas",
+   "toplar",
+   "ulkeler"
+  ],
+  "kamera": [
+   "yaklas",
+   "yok",
+   "sabit",
+   "yok",
+   "yok",
+   "yaklas"
+  ],
+  "varlik": [],
+  "zemin": [
+   "gorunum:sepya",
+   "aile:akis",
+   "aile:dunya",
+   "aile:harita",
+   "aile:nokta",
+   "aile:olcek",
+   "palet:sepya",
+   "yazi:modern",
+   "gecis:murekkep",
+   "kameradili:suzulme",
+   "doku:temiz",
+   "cerceve:tam"
+  ]
+ },
+ "kare_izi": [
+  "78d2a47890a67ab3|573b3a56597ebb53493a3239|2493a33b2732361d40372c3c23273e4e",
+  "78fa44d89a366957|473432455799d05350383833|1c96b44129404419312b2e3423303341",
+  "79e854b4b23765db|492f3d6144bca94e4645302d|24a1b545212e341e3327303a2b37333a",
+  "7947d1347157633b|4d3b3c5b419eb74e4c3c3b30|1c9799382a3d4427322f34382d3b3435",
+  "79c759797557e7e9|5238454a5384ac5650473b32|298a842d264176322f2b3536253a2e30",
+  "f197d179f47565c5|43403c4b4984c24b4c51393d|358a8c2f3245703825333d3b2534151f",
+  "8af0e8a2878eb080|4b37238148baff35131f0f30|64dfd7712129261c3926161a2d0e0e05",
+  "8af0906590910201|5d2a172c24a0ff361f122f2a|53b5b75105040404b0a7600904040404",
+  "caf0303aac960000|ff1a19181f6fff1d1a151ca2|2d63662b023f481e596fa8b502020202",
+  "ca72347cac960000|ff1c08181f3dda22121813cb|244f553b01309d9c4454787001010101",
+  "8ecc440c0826cc33|523c5a6e584956565e6f3553|112f2a1285587b7e8146374f1220150f",
+  "292c51232c8d0846|5829356161766850595c5447|3843573e697051391d333e2e61311a1a",
+  "6b6d13d368bc0d08|50383f576583845551553042|365a5a4f817957271c35342a3e1d1e19",
+  "ef6cd9d9683c6632|4c35436b6477824f5e572c3b|375b574d817766212e42372825191918",
+  "6e6c39c3693c4426|563f416e6969844e51543833|3b5651507676691c3347362b201c1b1e",
+  "ace8306970000000|831d12154cacff332409104d|4fc6dc51047d87040646440604040404",
+  "8ce8b26968b00000|881024154193ff381f1a1443|4ab2d74f0477860406555e0604040404",
+  "9ce82c2038b00000|511d2d3f2e9fff31382d121f|47c5f45104749d14052a380504040404",
+  "96e8ac69987a0000|5a142a432f6aff3235271627|41b3df4a336d85122f30300503030303",
+  "8cf8ad6998b10000|531a3043306fff3a362f1223|45b7dd4b3473800f2d2f2d0503030303",
+  "ace8a52191700000|4b1a3e33466eff493836172f|47c0d549307a840a2f2d290503030303",
+  "aa73c8915dd80000|4d1a25242e8aff382327270f|5fbfd16535423c222533402e01010101",
+  "aa33c89159d80000|441d12323d88ff3c352e2a1c|53a5b85e3d524e352c353f3101010101",
+  "aa33cad159d80000|461a1925448eff39403a221c|509fb45d3e564e382e363f3201010101",
+  "aa338ad159c80000|4d1d1523419aff593126281d|5197a85f405851402e333d3901010101",
+  "aa3388d159c80000|4c14232c4993ff523d2d251b|5096a560425f5c3f2f2d383501010101",
+  "f137cbad3c747665|473138465195d75b3e3b3a34|166e702723231f2136456f6f2e3e3d51",
+  "71a38dcb1ae5aca7|443433435799ca5c4e333041|1c7c79232728222c3138755d2c363e47",
+  "719b0b7b98e4ecae|4b3b34424cbea1574a3f3935|1d727c281d212332303b88532e373b46",
+  "f113db5b1aed4c4e|542e3f424595d04744463f39|247b892c21282a2a303782572529363f",
+  "f0a3c4e83859cc8c|49322c405ea0d4494c3e4128|15636926386d6c3b2e3077481f192d21",
+  "7033a0f0f4b9581c|46353c3d53afb7553b454034|10636027397172432353763221143217",
+  "70e5a1f1e01ab018|61383a4d4887974154484b48|186f6c2c2c593d2e306a7b421a203c19",
+  "71cba9e3e89370b8|5834413e457f9e54504f4d49|20766f273862422e2c675f3a172e3a15",
+  "f1d394ebe832e170|5f3742503f7e9146565e4045|227466213a72472e2c6e553217383112"
+ ],
+ "ozgunluk": {
+  "puan": 66,
+  "karsilastirilan": 10,
+  "en_benzer": [
+   {
+    "video": "s-2026-12-22-gundem",
+    "sahne": 0.25,
+    "animasyon": 0.8,
+    "kamera": 0.667,
+    "varlik": 0.0,
+    "zemin": 0.412,
+    "kare": 0.171,
+    "toplam": 0.338
+   }
+  ]
+ },
+ "kalite_hatalari": [],
+ "gecti": true,
+ "mp4": {
+  "yol": "/tmp/otonom_cikti/video/s-2026-12-24-gundem.mp4",
+  "boyut": 31760265
+ },
+ "bolumler": null,
+ "sure_toplam_sn": 510.6,
+ "maliyet": {
+  "usd": 0.0796,
+  "tl": 3.98
+ }
+}

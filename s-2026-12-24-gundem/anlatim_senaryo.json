@@ -1,0 +1,220 @@
+{
+ "baslik": "Savaşların En Karanlık Bedeli! ⚖️ Bombalar Kimi Vuruyor?",
+ "aciklama": "Tarih boyunca savaş kararları tek bir günde alındı ama ticaret, kaynaklar ve siviller devasa bedeller ödedi. 20. yüzyıldan günümüze patlayan bombaların çarpıcı bilançosuna yakından bakıyoruz.",
+ "sahneler": [
+  {
+   "tur": "dunya",
+   "etiket": "GÜNDEM | SAVAŞ VE BEDEL",
+   "baslik": "TEK BİR GÜNDE DÜNYA DEĞİŞTİ!",
+   "kamera": {
+    "merkez": [
+     15.0,
+     48.0
+    ],
+    "genislik_km": 4000
+   },
+   "ulkeler": [
+    {
+     "iso": "PL",
+     "renk": "#e74c3c"
+    }
+   ],
+   "toplar": [
+    {
+     "iso": "PL",
+     "konum": [
+      19.0,
+      52.0
+     ],
+     "ifade": "uzgun",
+     "sapka": "yok"
+    }
+   ],
+   "anlatim": [
+    {
+     "metin": "Tarihin akışı, tek bir günde ilan edilen savaş kararlarıyla baştan sona değişti.",
+     "anlam": "olay",
+     "kartlar": [
+      "C19",
+      "C20"
+     ]
+    },
+    {
+     "metin": "Savaş kapımıza dayandığında her şey yıkılır!",
+     "anlam": "tanim",
+     "konusan": "PL"
+    }
+   ]
+  },
+  {
+   "tur": "olcek",
+   "baslik": "SAVAŞLARDA SİVİL KAYIP ORANI",
+   "birim": "%",
+   "ogeler": [
+    {
+     "etiket": "Geleneksel",
+     "deger": 10
+    },
+    {
+     "etiket": "II. Dünya Savaşı",
+     "deger": 50
+    },
+    {
+     "etiket": "20. Yüzyıl Sonu",
+     "deger": 75
+    }
+   ],
+   "anlatim": [
+    {
+     "metin": "Eski savaşlarda yüzde 10 olan sivil kayıplar, 20. yüzyıl sonunda yüzde 75'e fırladı.",
+     "anlam": "karsilastirma",
+     "kartlar": [
+      "C2"
+     ]
+    }
+   ]
+  },
+  {
+   "tur": "harita",
+   "harita_turu": "savas",
+   "yil": 1410,
+   "gorunum": "eski",
+   "kamera": {
+    "merkez": [
+     20.0,
+     53.5
+    ],
+    "genislik_km": 1200
+   },
+   "devletler": [
+    {
+     "ad": "Polonya",
+     "rakip": false,
+     "yayilma_merkezi": "Krakov"
+    },
+    {
+     "ad": "Töton Şövalyeleri",
+     "rakip": true,
+     "yayilma_merkezi": "Malbork"
+    }
+   ],
+   "savas": {
+    "yer": "Grunwald",
+    "taraflar": [
+     "Polonya",
+     "Töton Şövalyeleri"
+    ],
+    "kazanan": "Polonya",
+    "etiket": "Grunwald 1410"
+   },
+   "anlatim": [
+    {
+     "metin": "15. yüzyılda Stanisław, Töton Şövalyeleri'ne karşı savaşan Polonya için ilk 'haklı savaş' vaazını yazdı.",
+     "anlam": "neden",
+     "kartlar": [
+      "C20"
+     ]
+    }
+   ]
+  },
+  {
+   "tur": "nokta",
+   "baslik": "ŞEHİR PATLAMALARINDA VURULANLAR",
+   "birim": "1 nokta = %1 insan",
+   "gruplar": [
+    {
+     "etiket": "Siviller",
+     "deger": 91
+    },
+    {
+     "etiket": "Askerler",
+     "deger": 9
+    }
+   ],
+   "anlatim": [
+    {
+     "metin": "Kızılhaç'a göre, 2011-2020 arasında meskûn mahallerde patlayıcı silahlarla ölen veya yaralananların yüzde 91'i sivillerdi.",
+     "anlam": "buyukluk",
+     "kartlar": [
+      "C26",
+      "C27"
+     ]
+    }
+   ]
+  },
+  {
+   "tur": "akis",
+   "model": "nufus",
+   "baslik": "KENTSEL ALANLAR VE NÜFUS YOĞUNLUĞU",
+   "odak": "IST",
+   "anlatim": [
+    {
+     "metin": "Kasaba ve şehirler gibi nüfus merkezlerinde ağır patlayıcı silahlar kullanıldığında ayrım gözetmeyen etkiler oluşuyor.",
+     "anlam": "karsilastirma",
+     "kartlar": [
+      "C26",
+      "C27"
+     ]
+    }
+   ]
+  },
+  {
+   "tur": "dunya",
+   "etiket": "SON KARAR | SİZ OLSAYDINIZ?",
+   "kamera": {
+    "merkez": [
+     20.0,
+     45.0
+    ],
+    "genislik_km": 5000
+   },
+   "kamera_son": {
+    "merkez": [
+     35.0,
+     39.0
+    ],
+    "genislik_km": 2000
+   },
+   "ulkeler": [
+    {
+     "iso": "TR"
+    }
+   ],
+   "toplar": [
+    {
+     "iso": "TR",
+     "konum": [
+      35.0,
+      39.0
+     ],
+     "ifade": "kararli",
+     "sapka": "asker"
+    }
+   ],
+   "buyuk_yazi": {
+    "ust": "TARİHİ BİR GÜN",
+    "yazi": "SEN HANGİ KARARI VERİRDİN?",
+    "cumle": 1
+   },
+   "anlatim": [
+    {
+     "metin": "Tarihin akışı işte böyle tek bir günün kararıyla değişip kaynakları ve şehirleri yok edebiliyor.",
+     "anlam": "degisim",
+     "kartlar": [
+      "C19",
+      "C20"
+     ]
+    },
+    {
+     "metin": "Siz o gün o masada otursaydınız kaynakları ve insanları korumak için hangi kararı verirdiniz?",
+     "anlam": "tanim",
+     "kartlar": [
+      "C2",
+      "C17"
+     ]
+    }
+   ]
+  }
+ ],
+ "_dikey": true
+}
