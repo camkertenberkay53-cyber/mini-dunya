@@ -1,6 +1,8 @@
 """Uzak arka plandaki modern yerleşimi (beton evler, ağaç sıraları) siler: öndeki kişi/at ayrılır (rembg), arka planın verilen
 bandındaki küçük parlak/koyu benekler arazi rengine eritilir, üstüne ince toz pusu biner → boş bozkır/uzak sis görünümü.
-Kullanım: python uzak_temizle.py GIRDI(.jpg|.mp4) CIKTI UST ALT [PUS=0.35]   (UST/ALT: bandın 0–1 yükseklik oranı)"""
+Kullanım: python uzak_temizle.py GIRDI(.jpg|.mp4) CIKTI UST ALT [PUS=0.35]   (UST/ALT: bandın 0–1 yükseklik oranı)
+Ortam: UST2/ALT2 = videonun son karesindeki bant (kamera hareketi), X0/X1 = yalnız bu yatay aralık (0–1), X2 = son karedeki X0."""
+KOY = lambda ad, v: float(os.environ.get(ad, v))
 import os, subprocess, sys
 import cv2, numpy as np
 from rembg import new_session, remove
@@ -15,7 +17,7 @@ def on_plan(im):
     return cv2.GaussianBlur(cv2.dilate((m > 60).astype(np.uint8) * 255, np.ones((5, 5), np.uint8)), (0, 0), 1.6).astype(np.float32) / 255
 
 
-def temizle(im, ust, alt, pus, m=None):
+def temizle(im, ust, alt, pus, m=None, x0=0.0, x1=1.0):
     H, W = im.shape[:2]; o = H / 704
     m = on_plan(im) if m is None else m
     # ön plan rengi arka plana bulaşmasın: maske içi önce doldurulur (küçük ölçekte inpaint)
@@ -35,14 +37,16 @@ def temizle(im, ust, alt, pus, m=None):
     a += np.random.default_rng(5).normal(0, 2.2, (H, W, 1)).astype(np.float32)
     y = np.arange(H, dtype=np.float32); f = max(6, 0.045 * H)
     bant = np.clip((y - b0) / f + 0.5, 0, 1) * np.clip((b1 - y) / (f * 1.4) + 0.5, 0, 1)
-    al = (bant[:, None] * (1 - m))[..., None]
+    x = np.arange(W, dtype=np.float32) / W
+    yat = (np.clip((x - x0) / 0.04 + 0.5, 0, 1) if x0 > 0 else 1.0) * (np.clip((x1 - x) / 0.04 + 0.5, 0, 1) if x1 < 1 else 1.0) * np.ones(W, np.float32)
+    al = (bant[:, None] * yat[None, :] * (1 - m))[..., None]
     return np.clip(im * (1 - al) + a * al, 0, 255).astype(np.uint8)
 
 
 def main():
     g, c = sys.argv[1:3]; ust, alt = float(sys.argv[3]), float(sys.argv[4]); pus = float(sys.argv[5]) if len(sys.argv) > 5 else 0.35
     if not g.endswith(".mp4"):
-        cv2.imwrite(c, temizle(cv2.imread(g), ust, alt, pus), [cv2.IMWRITE_JPEG_QUALITY, 96]); return
+        cv2.imwrite(c, temizle(cv2.imread(g), ust, alt, pus, None, KOY("X0", 0), KOY("X1", 1)), [cv2.IMWRITE_JPEG_QUALITY, 96]); return
     v = cv2.VideoCapture(g); fps = v.get(5); kare = []
     while True:
         r, im = v.read()
@@ -54,8 +58,10 @@ def main():
     H, W = kare[0].shape[:2]
     p = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "bgr24", "-s", f"{W}x{H}", "-r", str(fps), "-i", "-",
                           "-c:v", "libx264", "-crf", "12", "-preset", "slow", "-pix_fmt", "yuv420p", c], stdin=subprocess.PIPE)
-    for im, m in zip(kare, ms):
-        p.stdin.write(temizle(im, ust, alt, pus, m).tobytes())
+    u2, a2, xa, xb = KOY("UST2", ust), KOY("ALT2", alt), KOY("X0", 0), KOY("X2", os.environ.get("X0", 0))
+    for i, (im, m) in enumerate(zip(kare, ms)):
+        t = i / max(1, len(kare) - 1)
+        p.stdin.write(temizle(im, ust + (u2 - ust) * t, alt + (a2 - alt) * t, pus, m, xa + (xb - xa) * t, KOY("X1", 1)).tobytes())
     p.stdin.close()
     if p.wait():
         sys.exit("ffmpeg hatası")
