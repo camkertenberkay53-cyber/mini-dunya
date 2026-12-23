@@ -8,10 +8,11 @@ import os, subprocess, sys, time, json, urllib.request
 import numpy as np
 import torch
 
-GIRDI, CIKTI = sys.argv[1], sys.argv[2]
+GIRDI, CIKTI = (sys.argv[1], sys.argv[2]) if len(sys.argv) > 2 else (None, None)
 OW, OH = (1080, 1920) if os.environ.get("DIKEY") == "1" else (1920, 1080)
-MODEL_URL = "https://github.com/xinntao/Real-ESRGAN/releases/download/v0.1.0/RealESRGAN_x4plus.pth"
-MODEL_YOL = os.environ.get("ESRGAN_YOL", "/content/modeller/RealESRGAN_x4plus.pth")
+KAT = int(os.environ.get("ESRGAN_KAT", "2"))      # 1280x704 → 1080p yalnız 1.53 kat: x2 yeter, x4'ten ~4 kat hızlı
+MODEL_URL = "https://github.com/xinntao/Real-ESRGAN/releases/download/" + {2: "v0.2.1/RealESRGAN_x2plus.pth", 4: "v0.1.0/RealESRGAN_x4plus.pth"}[KAT]
+MODEL_YOL = os.environ.get("ESRGAN_YOL", f"/content/modeller/RealESRGAN_x{KAT}plus.pth")
 ZAMAN_KARISIM = float(os.environ.get("ZAMAN_KARISIM", "0.15"))
 CIHAZ = "cuda" if torch.cuda.is_available() else "cpu"; DT = torch.float16 if CIHAZ == "cuda" else torch.float32
 
@@ -39,7 +40,7 @@ def buyut(model, x):      # x: 1x3xHxW yarım hassas; bellek yetmezse 2x2 karoyl
         return model(x)
     except torch.cuda.OutOfMemoryError:
         torch.cuda.empty_cache()
-        _, _, h, w = x.shape; p = 16; s = 4
+        _, _, h, w = x.shape; p = 16; s = KAT
         out = torch.zeros(1, 3, h * s, w * s, dtype=x.dtype, device=x.device)
         for y0, y1 in ((0, h // 2), (h // 2, h)):
             for x0, x1 in ((0, w // 2), (w // 2, w)):
@@ -50,16 +51,16 @@ def buyut(model, x):      # x: 1x3xHxW yarım hassas; bellek yetmezse 2x2 karoyl
 
 
 @torch.inference_mode()
-def main():
+def main(GIRDI=GIRDI, CIKTI=CIKTI, model=None):
     t = time.time()
     w, h, fps = bilgi(GIRDI)
-    model = model_yukle()
+    model = model or model_yukle()
     oku = subprocess.Popen(["ffmpeg", "-v", "error", "-i", GIRDI, "-f", "rawvideo", "-pix_fmt", "rgb24", "-"], stdout=subprocess.PIPE)
     yaz = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{OW}x{OH}", "-r", str(fps),
                             "-i", "-", "-c:v", "libx264", "-crf", "14", "-preset", "medium", "-pix_fmt", "yuv420p", CIKTI + ".tmp.mp4"],
                            stdin=subprocess.PIPE)
     # hedef en-boy: önce 4x büyüt, sonra 1080 yüksekliğe ölçekle ve ortadan 1920 genişliğe kırp
-    oran = OH / (h * 4); yw = max(OW, round(w * 4 * oran / 2) * 2)
+    oran = OH / (h * KAT); yw = max(OW, round(w * KAT * oran / 2) * 2)
     onceki, n = None, 0
     while True:
         b = oku.stdout.read(w * h * 3)
@@ -75,7 +76,7 @@ def main():
         yaz.stdin.write((y[0].permute(1, 2, 0) * 255).round().byte().cpu().numpy().tobytes()); n += 1
     yaz.stdin.close(); yaz.wait(); oku.wait()
     if yaz.returncode or n == 0:
-        sys.exit(1)
+        raise RuntimeError("iyileştirme yazılamadı: " + GIRDI)
     os.replace(CIKTI + ".tmp.mp4", CIKTI)
     print(f"IYILESTIR_TAMAM {n} kare, {time.time() - t:.0f} sn -> {CIKTI}", flush=True)
 

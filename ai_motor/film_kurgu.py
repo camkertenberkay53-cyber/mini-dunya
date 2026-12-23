@@ -11,6 +11,7 @@ Akış (her bölüm sırayla):
   5. Çıktı: FILM.mp4 (1920x1080, 30 fps, AAC 256k) + FILM.srt (altyazı).
 Kullanım: python ai_motor/film_kurgu.py PLAN.json KLIP_KLASORU CIKTI.mp4
 Test (ağ/GPU yok): ANLATIM_SAHTE=1 MUZIK=yedek ile sahte anlatım + yedek müzik."""
+import time
 import json, math, os, re, subprocess, sys
 
 import numpy as np
@@ -110,6 +111,13 @@ def _sure_daraldi():
     return False
 
 
+def _toplu_calisiyor():
+    try:
+        return "iyi_toplu" in open(f"/proc/{int(open('/tmp/iyi_toplu.pid').read())}/cmdline").read()
+    except Exception:
+        return False
+
+
 def klip_bul(klasor, ad):
     """Dönüş (yol, kip). IYILESTIR=1 (varsayılan) ve GPU varsa ham klip Real-ESRGAN ile 1080p'ye çıkarılır (kip 'iyi');
     yoksa motorun HD kopyası (_esit_NN, kip 'hd'); o da yoksa ham klip (kip 'ham')."""
@@ -117,9 +125,12 @@ def klip_bul(klasor, ad):
     if ham and os.environ.get("IYILESTIR", "1") == "1" and not _sure_daraldi():
         iyi = os.path.join(klasor, f"_iyi_film_{ad}.mp4")
         kaynak = os.path.join(klasor, ham[0])
+        eski_mi = lambda: not os.path.exists(iyi) or os.path.getmtime(iyi) < os.path.getmtime(kaynak)
+        while eski_mi() and _toplu_calisiyor():        # iyi_toplu.py önden netleştiriyor: sırası gelen klibi bekle
+            time.sleep(2)
         if not os.path.exists(iyi) or os.path.getmtime(iyi) < os.path.getmtime(kaynak):
             r = None
-            if os.environ.get("BUYUTME", "seedvr") == "seedvr" and not getattr(klip_bul, "_seedvr_yok", False):
+            if os.environ.get("BUYUTME", "esrgan") == "seedvr" and not getattr(klip_bul, "_seedvr_yok", False):
                 r = subprocess.run([sys.executable, os.path.join(BURASI, "seedvr_uret.py"), kaynak, iyi])   # zamansal tutarlı
                 if r.returncode:
                     klip_bul._seedvr_yok = True                   # bir kez çökerse film boyunca Real-ESRGAN
@@ -479,6 +490,11 @@ def main():
                           {f"b{i:02d}": b.get("ton", "") for i, b in enumerate(B)},
                           {f"b{i:02d}" for i, b in enumerate(B) if b.get("alinti")})
     foley_hazirla(P, B, klasor, dizin)
+    if os.environ.get("IYILESTIR", "1") == "1" and os.environ.get("BUYUTME", "esrgan") != "seedvr" and not _sure_daraldi():
+        subprocess.Popen([sys.executable, os.path.join(BURASI, "iyi_toplu.py"), os.path.abspath(plan_yol), os.path.abspath(klasor)])
+        for _ in range(20):
+            time.sleep(1)
+            if _toplu_calisiyor(): break
     sesler = {i: wav_oku(p) for i, p in wavlar.items()}
 
     # üretilemeyen klip/kare bölümleri atlanır (film çökmez); anlatımları da atlanır

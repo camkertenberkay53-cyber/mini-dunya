@@ -52,8 +52,9 @@ kareler = np.frombuffer(ham, np.uint8).reshape(-1, H, W, 3)
 n = len(kareler)
 if n < 2:
     sys.exit(2)
-ph, pw = ((H - 1) // 64 + 1) * 64, ((W - 1) // 64 + 1) * 64
 olcek = 0.5 if W * H > 1400 * 800 else 1.0      # 1080p'de akışı yarım çözünürlükte tahmin et (RIFE önerisi)
+KT = int(64 / olcek)                            # yarım ölçekte kenar 128'in katı olmalı (1088 çöküyordu)
+ph, pw = ((H - 1) // KT + 1) * KT, ((W - 1) // KT + 1) * KT
 
 
 def tensor(a):
