@@ -211,9 +211,20 @@ def renk_lut(yol, cikti_cube, kare=False):
         return None
 
 
+AGIR_SINIR = float(os.environ.get("AGIR_SINIR", "2.6"))   # RIFE gerçek ara kare üretir: ağır çekim, donmuş kareden iyidir (eski sınır 1.3 → 20+ yerde görüntü donuyordu)
+
+
+def _hazir(p, hedef):
+    """DEVAM=1: önceki turda çizilmiş, süresi tutan bölüm yeniden çizilmez (yalnız değişenler + ses)."""
+    try:
+        return os.environ.get("DEVAM") == "1" and os.path.exists(p) and abs(sure_olc(p) - hedef) < 0.07
+    except Exception:
+        return False
+
+
 def bolum_klip(girdi, kip, hedef_sn, cikti, ilk, son, yavas=True):
     d = sure_olc(girdi)
-    hiz = min(max(hedef_sn / d, 1.0), 1.3) if yavas else 1.0   # konuşan karakter: hız sabit (dudak senkronu)
+    hiz = min(max(hedef_sn / d, 1.0), AGIR_SINIR) if yavas else 1.0   # konuşan karakter: hız sabit (dudak senkronu)
     vf = []
     ara = ARA
     if kip in ("iyi", "ham") and os.environ.get("ARA_KARE", "rife") == "rife" and not getattr(bolum_klip, "_rife_yok", False):
@@ -531,7 +542,10 @@ def main():
                     ham_ = sorted(f for f in os.listdir(klasor) if re.fullmatch(rf"\d+_{re.escape(b['dosya'])}\.mp4", f))
                     if ham_ and not konusma_onayli(klasor, b["dosya"]):
                         print(f"  {b['dosya']}: konuşma videosu onay bekliyor → kare + ses", flush=True); ham_ = []
-                    if ham_:
+                    hazir_ = _hazir(p, hedef)
+                    if hazir_:
+                        pass
+                    elif ham_:
                         g_, k_ = klip_bul(klasor, b["dosya"]); v_sn = int(sure_olc(g_) * FPS - 1) / FPS
                         kars = os.path.join(klasor, b.get("karsi") or "")
                         if hedef - v_sn > 0.9 and os.path.isfile(kars):      # konuşan → dinleyen kesmesi (ses kesintisiz)
@@ -544,14 +558,16 @@ def main():
                             bolum_klip(g_, k_, hedef, p, False, False, yavas=False)
                     else:
                         bolum_kare(os.path.join(klasor, b["kare"]), hedef, p, "ic")
-                    if not DIKEY:
+                    if not DIKEY and not hazir_:
                         ust_katman(p, hedef, {"sablon": "etiket", "etiket": "CANLANDIRMA" if b.get("canlandirma") else "",
                                               "altyazi": b["metin"], "konusan": b.get("karakter", "")})
                     konusmalar.append((zaman, ses_)); alt.append((zaman, zaman + s_sn, f"{b.get('karakter', '')}: {b['metin']}"))
                 else:
                     taban = float(b.get("sure", 5))
                     hedef = round(max(taban, (a_sn + PAY_BAS + PAY_SON) if a_sn else 0) * FPS) / FPS
-                    if b["tip"] == "arazi":
+                    if _hazir(p, hedef):
+                        pass
+                    elif b["tip"] == "arazi":
                         bolum_arazi(b, hedef, p, klasor)
                     else:
                         S = {k: v for k, v in b.items() if k not in ("tip", "anlatim", "sure", "alinti")}
@@ -583,8 +599,12 @@ def main():
         hedef = round(hedef * FPS) / FPS
         p = os.path.join(dizin, f"bol_{i:02d}.mp4")
         print(f"[{i + 1}/{len(B)}] {b['tip']} {b.get('dosya') or b.get('spec')}: {hedef:.2f} sn (anlatım {a_sn:.2f})", flush=True)
+        hazir_ = _hazir(p, hedef) and not (b["tip"] == "klip" and hedef / taban > 1.32 and str(i) not in os.environ.get("KORU", "").split(","))
+        if not hazir_: print("    çiziliyor", flush=True)
         try:
-            if b["tip"] == "klip":
+            if hazir_:
+                pass
+            elif b["tip"] == "klip":
                 bolum_klip(girdi, kip, hedef, p, i == 0, i == len(B) - 1)
             elif b["tip"] == "kare":
                 bolum_kare(kp_, hedef, p, b.get("hareket", "ic"))
@@ -603,7 +623,7 @@ def main():
                 bolum_kare(yed, hedef, p, "ic")
             except Exception as e2:
                 print(f"    yedek de olmadı, bölüm atlandı: {type(e2).__name__}", flush=True); sesler.pop(bid, None); continue
-        if b.get("etiket") and not DIKEY:
+        if b.get("etiket") and not DIKEY and not hazir_:
             try:
                 ust_katman(p, hedef, {"sablon": "etiket", "etiket": b["etiket"]})
             except Exception as e:
@@ -614,12 +634,12 @@ def main():
             son_kare = kp_
         elif b["tip"] == "klip":
             son_kare = girdi
-        if b.get("alt_yazi") and not DIKEY and b["tip"] == "klip" and os.environ.get("DONMA", "1") == "1":
+        if b.get("alt_yazi") and not DIKEY and not hazir_ and b["tip"] == "klip" and os.environ.get("DONMA", "1") == "1":
             try:
                 donan_kare(p, hedef)
             except Exception as e:
                 print("donan kare atlandı:", e, flush=True)
-        if b.get("alt_yazi") and not DIKEY:   # komutan adı / tarih-yer kartı (saydam, klibin üstüne)
+        if b.get("alt_yazi") and not DIKEY and not hazir_:   # komutan adı / tarih-yer kartı (saydam, klibin üstüne)
             try:
                 S = {"sablon": "alt_yazi", "sure": round(hedef, 3), "arka": p, **b["alt_yazi"]}
                 sp = p + ".alt.json"; json.dump(S, open(sp, "w"), ensure_ascii=False)
@@ -649,7 +669,9 @@ def main():
             if not src or "audio" not in kos(["ffprobe", "-v", "error", "-show_entries", "stream=codec_type", "-of", "csv=p=0", src]):
                 continue
             w_ = os.path.join(dizin, f"sahne_{bid}.wav")
-            kos(["ffmpeg", "-v", "error", "-y", "-i", src, "-vn", "-ac", "1", "-ar", str(SR), w_])
+            hz_ = min(max(sure_olc(p) / sure_olc(src), 1.0), AGIR_SINIR)      # görüntü ağırlaştıysa sesi de aynı oranda uzat (nal/kılıç senkronu)
+            at_ = [] if hz_ < 1.05 else ["-af", f"atempo={1 / hz_:.4f}" if hz_ <= 2 else f"atempo=0.5,atempo={2 / hz_:.4f}"]
+            kos(["ffmpeg", "-v", "error", "-y", "-i", src, "-vn", *at_, "-ac", "1", "-ar", str(SR), w_])
             x = wav_oku(w_); x = x / (np.abs(x).max() + 1e-6)
             # J-kesme: sahnenin sesi görüntüden JKES sn önce, yumuşak girişle başlar (izleyiciyi sonraki plana çeker);
             # sonunda kısa yumuşak çıkış — kesmelerde tık/ani kopma olmaz
