@@ -1,0 +1,1746 @@
+{
+ "tepe": {
+  "konum": {
+   "lat": 40.006,
+   "lon": 39.995,
+   "yari_km": 7
+  },
+  "baslik": "Tepeler Osmanlı'nın elinde",
+  "alt": "11 Ağustos 1473 · sabah",
+  "kamera": {
+   "bak": [
+    [
+     3.0,
+     5.6
+    ],
+    [
+     3.1,
+     6.3
+    ]
+   ],
+   "uzak": [
+    2.6,
+    2.0
+   ],
+   "yon": [
+    118,
+    96
+   ],
+   "egim": [
+    34,
+    30
+   ]
+  },
+  "birlikler": [
+   {
+    "tur": "piyade",
+    "taraf": 0,
+    "cephe": 5,
+    "derin": 2,
+    "yol": [
+     [
+      0,
+      2.6,
+      4.9
+     ],
+     [
+      1,
+      2.9,
+      6.4
+     ]
+    ],
+    "bak": 0,
+    "boy": 22
+   },
+   {
+    "tur": "suvari",
+    "taraf": 0,
+    "cephe": 3,
+    "derin": 2,
+    "yol": [
+     [
+      0,
+      1.5,
+      4.9
+     ],
+     [
+      1,
+      1.9,
+      6.3
+     ]
+    ],
+    "bak": 10
+   },
+   {
+    "tur": "suvari",
+    "taraf": 1,
+    "cephe": 5,
+    "derin": 2,
+    "yol": [
+     [
+      0,
+      3.2,
+      6.6
+     ],
+     [
+      0.25,
+      3.3,
+      7.0
+     ],
+     [
+      1,
+      4.4,
+      8.4
+     ]
+    ],
+    "bak": 180,
+    "dagil": [
+     0.05,
+     0.6,
+     60,
+     120,
+     260
+    ]
+   }
+  ],
+  "oklar": [
+   {
+    "taraf": 0,
+    "yol": [
+     [
+      2.5,
+      3.6
+     ],
+     [
+      2.6,
+      4.6
+     ],
+     [
+      2.9,
+      6.0
+     ]
+    ],
+    "u": [
+     0.05,
+     0.6
+    ],
+    "kalin_m": 70
+   }
+  ],
+  "etiketler": [
+   {
+    "birlik": 0,
+    "ad": "Koca Davud Paşa",
+    "taraf": 0
+   },
+   {
+    "birlik": 2,
+    "ad": "Gâvur İshak",
+    "taraf": 1
+   }
+  ]
+ },
+ "zeynel": {
+  "konum": {
+   "lat": 40.006,
+   "lon": 39.995,
+   "yari_km": 7
+  },
+  "baslik": "Zeynel Mirza vadiye iniyor",
+  "alt": "Akkoyunlu sağ kanadının taarruzu",
+  "kamera": {
+   "bak": [
+    [
+     2.5,
+     6.2
+    ],
+    [
+     2.6,
+     4.9
+    ]
+   ],
+   "uzak": [
+    3.0,
+    2.5
+   ],
+   "yon": [
+    62,
+    84
+   ],
+   "egim": [
+    36,
+    32
+   ]
+  },
+  "birlikler": [
+   {
+    "tur": "suvari",
+    "taraf": 1,
+    "cephe": 7,
+    "derin": 3,
+    "yol": [
+     [
+      0,
+      2.3,
+      7.9
+     ],
+     [
+      1,
+      2.6,
+      5.3
+     ]
+    ],
+    "bak": 180
+   },
+   {
+    "tur": "suvari",
+    "taraf": 0,
+    "cephe": 7,
+    "derin": 2,
+    "yol": [
+     [
+      0,
+      2.6,
+      3.7
+     ],
+     [
+      0.5,
+      2.6,
+      3.8
+     ],
+     [
+      1,
+      2.6,
+      4.3
+     ]
+    ],
+    "bak": 0
+   }
+  ],
+  "etiketler": [
+   {
+    "birlik": 0,
+    "ad": "Zeynel Mirza",
+    "taraf": 1
+   },
+   {
+    "birlik": 1,
+    "ad": "Şehzade Mustafa",
+    "taraf": 0,
+    "u": 0.35
+   }
+  ]
+ },
+ "hucum": {
+  "konum": {
+   "lat": 40.006,
+   "lon": 39.995,
+   "yari_km": 7
+  },
+  "baslik": "Uzun Hasan'ın son taarruzu",
+  "alt": "Bütün merkez ordusu ileri",
+  "kamera": {
+   "bak": [
+    [
+     5.0,
+     7.0
+    ],
+    [
+     5.0,
+     5.4
+    ]
+   ],
+   "uzak": [
+    3.3,
+    2.5
+   ],
+   "yon": [
+    58,
+    76
+   ],
+   "egim": [
+    31,
+    27
+   ]
+  },
+  "birlikler": [
+   {
+    "tur": "suvari",
+    "taraf": 1,
+    "cephe": 9,
+    "derin": 4,
+    "yol": [
+     [
+      0,
+      5.0,
+      8.2
+     ],
+     [
+      1,
+      5.0,
+      5.4
+     ]
+    ],
+    "bak": 180
+   },
+   {
+    "tur": "suvari",
+    "taraf": 1,
+    "cephe": 3,
+    "derin": 3,
+    "yol": [
+     [
+      0,
+      3.0,
+      8.4
+     ],
+     [
+      1,
+      3.5,
+      5.7
+     ]
+    ],
+    "bak": 172,
+    "sancak": 1
+   },
+   {
+    "tur": "suvari",
+    "taraf": 1,
+    "cephe": 3,
+    "derin": 3,
+    "yol": [
+     [
+      0,
+      7.0,
+      8.4
+     ],
+     [
+      1,
+      6.5,
+      5.7
+     ]
+    ],
+    "bak": 188
+   },
+   {
+    "tur": "araba",
+    "taraf": 0,
+    "cephe": 1,
+    "derin": 1,
+    "blok": [
+     40,
+     1
+    ],
+    "ara": 34,
+    "boy": 30,
+    "yol": [
+     [
+      0,
+      5.0,
+      3.45
+     ]
+    ],
+    "bak": 0
+   },
+   {
+    "tur": "piyade",
+    "taraf": 0,
+    "cephe": 8,
+    "derin": 2,
+    "yol": [
+     [
+      0,
+      5.0,
+      3.3
+     ]
+    ],
+    "bak": 0,
+    "boy": 22
+   }
+  ],
+  "etiketler": [
+   {
+    "birlik": 0,
+    "ad": "Uzun Hasan · merkez ordusu",
+    "taraf": 1
+   },
+   {
+    "birlik": 4,
+    "ad": "Osmanlı araba hattı",
+    "taraf": 0,
+    "u": 0.4
+   }
+  ]
+ },
+ "hedef": {
+  "konum": {
+   "lat": 40.006,
+   "lon": 39.995,
+   "yari_km": 7
+  },
+  "baslik": "Hedef: Fatih'in karargâhı",
+  "alt": "Yeniçeriler araba hattının ardında",
+  "kamera": {
+   "bak": [
+    [
+     5.0,
+     3.4
+    ],
+    [
+     5.0,
+     3.0
+    ]
+   ],
+   "uzak": [
+    2.0,
+    1.6
+   ],
+   "yon": [
+    116,
+    104
+   ],
+   "egim": [
+    34,
+    31
+   ]
+  },
+  "birlikler": [
+   {
+    "tur": "araba",
+    "taraf": 0,
+    "cephe": 1,
+    "derin": 1,
+    "blok": [
+     40,
+     1
+    ],
+    "ara": 34,
+    "boy": 30,
+    "yol": [
+     [
+      0,
+      5.0,
+      3.45
+     ]
+    ],
+    "bak": 0
+   },
+   {
+    "tur": "piyade",
+    "taraf": 0,
+    "cephe": 8,
+    "derin": 2,
+    "yol": [
+     [
+      0,
+      5.0,
+      3.3
+     ]
+    ],
+    "bak": 0,
+    "boy": 22
+   },
+   {
+    "tur": "top",
+    "taraf": 0,
+    "cephe": 1,
+    "derin": 1,
+    "blok": [
+     13,
+     1
+    ],
+    "ara": 105,
+    "boy": 26,
+    "yol": [
+     [
+      0,
+      5.0,
+      3.55
+     ]
+    ],
+    "bak": 0
+   },
+   {
+    "tur": "suvari",
+    "taraf": 0,
+    "cephe": 4,
+    "derin": 1,
+    "yol": [
+     [
+      0,
+      5.0,
+      2.35
+     ]
+    ],
+    "bak": 0
+   },
+   {
+    "tur": "cadir",
+    "taraf": 0,
+    "cephe": 1,
+    "derin": 1,
+    "blok": [
+     5,
+     2
+    ],
+    "ara": 75,
+    "boy": 62,
+    "yol": [
+     [
+      0,
+      5.0,
+      1.95
+     ]
+    ],
+    "bak": 0
+   },
+   {
+    "tur": "suvari",
+    "taraf": 1,
+    "cephe": 9,
+    "derin": 4,
+    "yol": [
+     [
+      0,
+      5.0,
+      6.2
+     ],
+     [
+      1,
+      5.0,
+      5.0
+     ]
+    ],
+    "bak": 180
+   }
+  ],
+  "etiketler": [
+   {
+    "birlik": 4,
+    "ad": "Fatih Sultan Mehmed",
+    "taraf": 0
+   },
+   {
+    "birlik": 1,
+    "ad": "Yeniçeriler",
+    "taraf": 0,
+    "dx": -330
+   },
+   {
+    "birlik": 5,
+    "ad": "Akkoyunlu süvarisi",
+    "taraf": 1
+   }
+  ]
+ },
+ "duvar": {
+  "konum": {
+   "lat": 40.006,
+   "lon": 39.995,
+   "yari_km": 7
+  },
+  "baslik": "Hücum ateş duvarında kırılıyor",
+  "alt": "Darbzen topları ve fitilli tüfekler",
+  "kamera": {
+   "bak": [
+    [
+     5.0,
+     4.1
+    ],
+    [
+     5.0,
+     4.5
+    ]
+   ],
+   "uzak": [
+    1.9,
+    2.3
+   ],
+   "yon": [
+    52,
+    70
+   ],
+   "egim": [
+    31,
+    33
+   ]
+  },
+  "birlikler": [
+   {
+    "tur": "suvari",
+    "taraf": 1,
+    "cephe": 9,
+    "derin": 4,
+    "yol": [
+     [
+      0,
+      5.0,
+      5.4
+     ],
+     [
+      0.38,
+      5.0,
+      4.35
+     ],
+     [
+      1,
+      5.0,
+      4.5
+     ]
+    ],
+    "bak": 180,
+    "dagil": [
+     0.34,
+     0.95,
+     70,
+     90,
+     520
+    ],
+    "dus": [
+     0.3,
+     0.28
+    ]
+   },
+   {
+    "tur": "araba",
+    "taraf": 0,
+    "cephe": 1,
+    "derin": 1,
+    "blok": [
+     40,
+     1
+    ],
+    "ara": 34,
+    "boy": 30,
+    "yol": [
+     [
+      0,
+      5.0,
+      3.45
+     ]
+    ],
+    "bak": 0
+   },
+   {
+    "tur": "piyade",
+    "taraf": 0,
+    "cephe": 8,
+    "derin": 2,
+    "yol": [
+     [
+      0,
+      5.0,
+      3.3
+     ]
+    ],
+    "bak": 0,
+    "boy": 22
+   },
+   {
+    "tur": "top",
+    "taraf": 0,
+    "cephe": 1,
+    "derin": 1,
+    "blok": [
+     13,
+     1
+    ],
+    "ara": 105,
+    "boy": 26,
+    "yol": [
+     [
+      0,
+      5.0,
+      3.55
+     ]
+    ],
+    "bak": 0
+   }
+  ],
+  "ates": [
+   {
+    "hat": [
+     [
+      4.0,
+      3.56
+     ],
+     [
+      6.0,
+      3.56
+     ]
+    ],
+    "u": [
+     0.16,
+     0.24
+    ],
+    "adet": 70
+   },
+   {
+    "hat": [
+     [
+      4.0,
+      3.5
+     ],
+     [
+      6.0,
+      3.5
+     ]
+    ],
+    "u": [
+     0.3,
+     0.95
+    ],
+    "adet": 170
+   }
+  ],
+  "etiketler": [
+   {
+    "birlik": 2,
+    "ad": "Osmanlı ateş hattı",
+    "taraf": 0
+   },
+   {
+    "birlik": 0,
+    "ad": "Akkoyunlu hücumu",
+    "taraf": 1,
+    "son": 0.5
+   }
+  ]
+ },
+ "adim": {
+  "konum": {
+   "lat": 40.006,
+   "lon": 39.995,
+   "yari_km": 7
+  },
+  "baslik": "Aşılamayan mesafe",
+  "alt": "Hiçbir süvari araba siperine ulaşamadı",
+  "kamera": {
+   "bak": [
+    [
+     5.0,
+     3.75
+    ],
+    [
+     5.1,
+     3.75
+    ]
+   ],
+   "uzak": [
+    1.35,
+    1.1
+   ],
+   "yon": [
+    20,
+    42
+   ],
+   "egim": [
+    36,
+    33
+   ]
+  },
+  "birlikler": [
+   {
+    "tur": "araba",
+    "taraf": 0,
+    "cephe": 1,
+    "derin": 1,
+    "blok": [
+     40,
+     1
+    ],
+    "ara": 34,
+    "boy": 30,
+    "yol": [
+     [
+      0,
+      5.0,
+      3.45
+     ]
+    ],
+    "bak": 0
+   },
+   {
+    "tur": "piyade",
+    "taraf": 0,
+    "cephe": 8,
+    "derin": 2,
+    "yol": [
+     [
+      0,
+      5.0,
+      3.3
+     ]
+    ],
+    "bak": 0,
+    "boy": 22
+   },
+   {
+    "tur": "top",
+    "taraf": 0,
+    "cephe": 1,
+    "derin": 1,
+    "blok": [
+     13,
+     1
+    ],
+    "ara": 105,
+    "boy": 26,
+    "yol": [
+     [
+      0,
+      5.0,
+      3.55
+     ]
+    ],
+    "bak": 0
+   },
+   {
+    "tur": "suvari",
+    "taraf": 1,
+    "cephe": 8,
+    "derin": 2,
+    "yol": [
+     [
+      0,
+      5.0,
+      4.12
+     ],
+     [
+      0.4,
+      5.0,
+      4.02
+     ],
+     [
+      1,
+      5.0,
+      4.1
+     ]
+    ],
+    "bak": 180,
+    "dagil": [
+     0.35,
+     1.0,
+     60,
+     60,
+     420
+    ]
+   }
+  ],
+  "ates": [
+   {
+    "hat": [
+     [
+      4.0,
+      3.52
+     ],
+     [
+      6.0,
+      3.52
+     ]
+    ],
+    "u": [
+     0.0,
+     0.9
+    ],
+    "adet": 130
+   }
+  ],
+  "seritler": [
+   {
+    "a": [
+     5.0,
+     3.55
+    ],
+    "b": [
+     5.0,
+     3.98
+    ],
+    "u": 0.12,
+    "ad": "≈ 100 adım"
+   }
+  ],
+  "etiketler": [
+   {
+    "birlik": 0,
+    "ad": "Araba siperleri",
+    "taraf": 0,
+    "dx": -300
+   }
+  ]
+ },
+ "cekilis": {
+  "konum": {
+   "lat": 40.006,
+   "lon": 39.995,
+   "yari_km": 7
+  },
+  "baslik": "Uzun Hasan doğuya çekiliyor",
+  "alt": "Kalan muhafızlarıyla dağların ardına",
+  "kamera": {
+   "bak": [
+    [
+     5.8,
+     7.6
+    ],
+    [
+     7.6,
+     8.4
+    ]
+   ],
+   "uzak": [
+    2.4,
+    2.9
+   ],
+   "yon": [
+    128,
+    112
+   ],
+   "egim": [
+    33,
+    30
+   ]
+  },
+  "birlikler": [
+   {
+    "tur": "suvari",
+    "taraf": 1,
+    "cephe": 3,
+    "derin": 3,
+    "yol": [
+     [
+      0,
+      5.4,
+      7.7
+     ],
+     [
+      1,
+      8.0,
+      8.9
+     ]
+    ],
+    "bak": 65
+   },
+   {
+    "tur": "suvari",
+    "taraf": 1,
+    "cephe": 4,
+    "derin": 2,
+    "yol": [
+     [
+      0,
+      4.7,
+      7.0
+     ],
+     [
+      1,
+      7.0,
+      8.5
+     ]
+    ],
+    "bak": 65,
+    "dagil": [
+     0.0,
+     0.7,
+     110,
+     90,
+     60
+    ]
+   },
+   {
+    "tur": "suvari",
+    "taraf": 0,
+    "cephe": 6,
+    "derin": 2,
+    "yol": [
+     [
+      0,
+      4.0,
+      5.4
+     ],
+     [
+      1,
+      5.2,
+      6.9
+     ]
+    ],
+    "bak": 40
+   }
+  ],
+  "oklar": [
+   {
+    "taraf": 1,
+    "yol": [
+     [
+      5.6,
+      7.9
+     ],
+     [
+      7.2,
+      8.5
+     ],
+     [
+      9.4,
+      9.3
+     ]
+    ],
+    "u": [
+     0.1,
+     0.85
+    ],
+    "kalin_m": 60,
+    "alfa": 0.6
+   }
+  ],
+  "etiketler": [
+   {
+    "birlik": 0,
+    "ad": "Uzun Hasan",
+    "taraf": 1
+   },
+   {
+    "birlik": 2,
+    "ad": "Osmanlı takibi",
+    "taraf": 0,
+    "u": 0.25
+   }
+  ]
+ },
+ "kayip": {
+  "konum": {
+   "lat": 40.006,
+   "lon": 39.995,
+   "yari_km": 7
+  },
+  "baslik": "Kayıplar tartışmalı",
+  "alt": "Kaynaklar farklı rakamlar veriyor",
+  "kamera": {
+   "bak": [
+    [
+     5.0,
+     5.0
+    ],
+    [
+     5.0,
+     5.6
+    ]
+   ],
+   "uzak": [
+    2.6,
+    3.2
+   ],
+   "yon": [
+    80,
+    96
+   ],
+   "egim": [
+    38,
+    40
+   ]
+  },
+  "birlikler": [],
+  "kartlar": [
+   {
+    "ust": "VENEDİKLİ ANGIOLELLO",
+    "sayi": 10000,
+    "alt": "Akkoyunlu kaybı",
+    "u": 0.2
+   },
+   {
+    "ust": "OSMANLI VEKAYİNAMELERİ",
+    "sayi": 50000,
+    "ek": "+",
+    "alt": "Akkoyunlu kaybı",
+    "u": 0.52
+   }
+  ]
+ },
+ "denge": {
+  "olcek": "sefer",
+  "konum": {
+   "lat": 39.5,
+   "lon": 30.5,
+   "yari_km": 1900
+  },
+  "baslik": "Doğu ile Batı arasında Anadolu",
+  "alt": "15. yüzyılın ikinci yarısı",
+  "kamera": {
+   "bak": [
+    [
+     40.2,
+     24.0
+    ],
+    [
+     39.4,
+     36.0
+    ]
+   ],
+   "uzak": [
+    2300,
+    1700
+   ],
+   "yon": [
+    96,
+    88
+   ],
+   "egim": [
+    52,
+    46
+   ]
+  },
+  "etiketler": [
+   {
+    "yer": [
+     45.44,
+     12.33
+    ],
+    "ad": "Venedik",
+    "nokta": 1,
+    "dy": -50
+   },
+   {
+    "yer": [
+     41.01,
+     28.97
+    ],
+    "ad": "Osmanlı Devleti",
+    "taraf": 0,
+    "nokta": 1,
+    "dy": -60,
+    "punto": 36,
+    "u": 0.2
+   },
+   {
+    "yer": [
+     37.9,
+     40.2
+    ],
+    "ad": "Akkoyunlu Devleti",
+    "taraf": 1,
+    "nokta": 1,
+    "dy": -60,
+    "punto": 36,
+    "u": 0.4
+   }
+  ]
+ },
+ "karasu": {
+  "olcek": "sefer",
+  "abarti": 4,
+  "konum": {
+   "lat": 39.85,
+   "lon": 39.4,
+   "yari_km": 190
+  },
+  "baslik": "Karasu vadisine doğru",
+  "alt": "1473 yazı · ordunun yaklaşma yönü",
+  "kamera": {
+   "bak": [
+    [
+     39.75,
+     38.6
+    ],
+    [
+     39.85,
+     39.6
+    ]
+   ],
+   "uzak": [
+    220,
+    150
+   ],
+   "yon": [
+    112,
+    92
+   ],
+   "egim": [
+    42,
+    36
+   ]
+  },
+  "birlikler": [
+   {
+    "tur": "suvari",
+    "taraf": 0,
+    "cephe": 1,
+    "derin": 3,
+    "blok": [
+     3,
+     2
+    ],
+    "ara": 2100,
+    "boy": 5200,
+    "sancak": 0,
+    "yol": [
+     [
+      0,
+      39.85,
+      38.1
+     ],
+     [
+      0.4,
+      39.72,
+      38.9
+     ],
+     [
+      1,
+      39.76,
+      39.45
+     ]
+    ],
+    "bak": 90
+   }
+  ],
+  "oklar": [
+   {
+    "taraf": 0,
+    "yol": [
+     [
+      39.95,
+      37.4
+     ],
+     [
+      39.85,
+      38.1
+     ],
+     [
+      39.7,
+      38.95
+     ],
+     [
+      39.76,
+      39.7
+     ]
+    ],
+    "u": [
+     0.05,
+     0.85
+    ],
+    "kalin_m": 2600,
+    "alfa": 0.6
+   }
+  ],
+  "etiketler": [
+   {
+    "yer": [
+     39.6,
+     39.03
+    ],
+    "ad": "Kemah Kalesi",
+    "nokta": 1,
+    "dy": 60
+   },
+   {
+    "yer": [
+     39.75,
+     39.49
+    ],
+    "ad": "Erzincan",
+    "nokta": 1,
+    "dy": -60,
+    "u": 0.25
+   },
+   {
+    "yer": [
+     40.26,
+     40.22
+    ],
+    "ad": "Bayburt Kalesi",
+    "nokta": 1,
+    "dy": -60,
+    "u": 0.15
+   }
+  ]
+ },
+ "karaman": {
+  "olcek": "sefer",
+  "abarti": 7,
+  "konum": {
+   "lat": 37.6,
+   "lon": 33.4,
+   "yari_km": 420
+  },
+  "baslik": "Orta ve Güney Anadolu",
+  "alt": "Karaman direnişinin sonu",
+  "kamera": {
+   "bak": [
+    [
+     38.0,
+     33.2
+    ],
+    [
+     36.9,
+     33.4
+    ]
+   ],
+   "uzak": [
+    520,
+    380
+   ],
+   "yon": [
+    84,
+    98
+   ],
+   "egim": [
+    48,
+    42
+   ]
+  },
+  "oklar": [
+   {
+    "taraf": 0,
+    "yol": [
+     [
+      39.3,
+      31.9
+     ],
+     [
+      38.4,
+      32.4
+     ],
+     [
+      37.45,
+      33.1
+     ]
+    ],
+    "u": [
+     0.08,
+     0.5
+    ],
+    "kalin_m": 9000,
+    "alfa": 0.7
+   },
+   {
+    "taraf": 0,
+    "yol": [
+     [
+      37.1,
+      33.3
+     ],
+     [
+      36.75,
+      33.5
+     ],
+     [
+      36.45,
+      33.8
+     ]
+    ],
+    "u": [
+     0.5,
+     0.92
+    ],
+    "kalin_m": 7000,
+    "alfa": 0.7
+   }
+  ],
+  "etiketler": [
+   {
+    "yer": [
+     37.87,
+     32.49
+    ],
+    "ad": "Konya",
+    "nokta": 1,
+    "dx": -60
+   },
+   {
+    "yer": [
+     37.18,
+     33.22
+    ],
+    "ad": "Karaman",
+    "nokta": 1,
+    "dx": 90,
+    "dy": -60
+   },
+   {
+    "yer": [
+     36.45,
+     33.1
+    ],
+    "ad": "Taşeli · Kasım Bey",
+    "nokta": 1,
+    "dy": 70,
+    "u": 0.45
+   }
+  ]
+ },
+ "iran": {
+  "olcek": "sefer",
+  "abarti": 6,
+  "konum": {
+   "lat": 38.9,
+   "lon": 43.0,
+   "yari_km": 560
+  },
+  "baslik": "Uzun Hasan doğuya çekiliyor",
+  "alt": "Azerbaycan ve İran toprakları",
+  "kamera": {
+   "bak": [
+    [
+     39.6,
+     41.0
+    ],
+    [
+     38.5,
+     45.2
+    ]
+   ],
+   "uzak": [
+    620,
+    560
+   ],
+   "yon": [
+    104,
+    86
+   ],
+   "egim": [
+    48,
+    42
+   ]
+  },
+  "birlikler": [
+   {
+    "tur": "suvari",
+    "taraf": 1,
+    "cephe": 1,
+    "derin": 3,
+    "blok": [
+     3,
+     2
+    ],
+    "ara": 7000,
+    "boy": 17000,
+    "sancak": 0,
+    "yol": [
+     [
+      0,
+      40.0,
+      40.3
+     ],
+     [
+      0.45,
+      39.6,
+      42.6
+     ],
+     [
+      1,
+      38.2,
+      45.7
+     ]
+    ],
+    "bak": 110
+   }
+  ],
+  "oklar": [
+   {
+    "taraf": 1,
+    "yol": [
+     [
+      40.0,
+      40.0
+     ],
+     [
+      39.9,
+      41.3
+     ],
+     [
+      39.3,
+      43.6
+     ],
+     [
+      38.08,
+      46.29
+     ]
+    ],
+    "u": [
+     0.03,
+     0.9
+    ],
+    "kalin_m": 9000,
+    "alfa": 0.6
+   }
+  ],
+  "etiketler": [
+   {
+    "yer": [
+     40.0,
+     40.0
+    ],
+    "ad": "Otlukbeli",
+    "nokta": 1,
+    "dy": -60
+   },
+   {
+    "yer": [
+     38.08,
+     46.29
+    ],
+    "ad": "Tebriz",
+    "nokta": 1,
+    "taraf": 1,
+    "dy": -60,
+    "u": 0.35
+   },
+   {
+    "yer": [
+     39.9,
+     41.27
+    ],
+    "ad": "Erzurum",
+    "nokta": 1,
+    "dy": -60,
+    "u": 0.1
+   }
+  ]
+ },
+ "kiskac": {
+  "olcek": "sefer",
+  "konum": {
+   "lat": 39.5,
+   "lon": 28.5,
+   "yari_km": 1900
+  },
+  "baslik": "İki cepheli kıskaç çöküyor",
+  "alt": "Venedik ile Akkoyunlu ittifakı",
+  "kamera": {
+   "bak": [
+    [
+     40.2,
+     27.5
+    ],
+    [
+     39.6,
+     30.0
+    ]
+   ],
+   "uzak": [
+    2300,
+    1900
+   ],
+   "yon": [
+    94,
+    88
+   ],
+   "egim": [
+    54,
+    48
+   ]
+  },
+  "oklar": [
+   {
+    "taraf": -1,
+    "yol": [
+     [
+      44.8,
+      13.4
+     ],
+     [
+      41.5,
+      17.8
+     ],
+     [
+      36.8,
+      20.8
+     ],
+     [
+      36.6,
+      24.5
+     ],
+     [
+      39.2,
+      25.4
+     ]
+    ],
+    "u": [
+     0.05,
+     0.42
+    ],
+    "kalin_m": 32000
+   },
+   {
+    "taraf": 1,
+    "yol": [
+     [
+      38.2,
+      46.0
+     ],
+     [
+      39.4,
+      42.5
+     ],
+     [
+      39.8,
+      37.0
+     ],
+     [
+      40.0,
+      33.0
+     ]
+    ],
+    "u": [
+     0.05,
+     0.42
+    ],
+    "kalin_m": 32000,
+    "kopar": 0.6
+   }
+  ],
+  "etiketler": [
+   {
+    "yer": [
+     45.44,
+     12.33
+    ],
+    "ad": "Venedik",
+    "nokta": 1,
+    "dy": -50
+   },
+   {
+    "yer": [
+     41.01,
+     28.97
+    ],
+    "ad": "İstanbul",
+    "taraf": 0,
+    "nokta": 1,
+    "dy": -60
+   },
+   {
+    "yer": [
+     38.08,
+     46.29
+    ],
+    "ad": "Akkoyunlu",
+    "taraf": 1,
+    "nokta": 1,
+    "dy": -60
+   },
+   {
+    "yer": [
+     40.0,
+     40.0
+    ],
+    "ad": "Otlukbeli 1473",
+    "taraf": 0,
+    "nokta": 1,
+    "dy": -120,
+    "punto": 38,
+    "u": 0.55
+   }
+  ]
+ },
+ "ikmal": {
+  "olcek": "sefer",
+  "abarti": 9,
+  "konum": {
+   "lat": 39.8,
+   "lon": 35.0,
+   "yari_km": 950
+  },
+  "baslik": "Uzayan ikmal hattı",
+  "alt": "Payitahttan doğuya · kuş uçuşu yaklaşık 930 km",
+  "kamera": {
+   "bak": [
+    [
+     40.3,
+     32.0
+    ],
+    [
+     39.8,
+     37.5
+    ]
+   ],
+   "uzak": [
+    1050,
+    900
+   ],
+   "yon": [
+    100,
+    88
+   ],
+   "egim": [
+    50,
+    44
+   ]
+  },
+  "oklar": [
+   {
+    "taraf": 0,
+    "yol": [
+     [
+      41.01,
+      28.97
+     ],
+     [
+      40.6,
+      31.6
+     ],
+     [
+      40.4,
+      34.5
+     ],
+     [
+      39.75,
+      37.0
+     ],
+     [
+      40.0,
+      40.0
+     ]
+    ],
+    "u": [
+     0.05,
+     0.7
+    ],
+    "kalin_m": 13000,
+    "alfa": 0.7
+   }
+  ],
+  "etiketler": [
+   {
+    "yer": [
+     41.01,
+     28.97
+    ],
+    "ad": "İstanbul",
+    "taraf": 0,
+    "nokta": 1,
+    "dy": -60
+   },
+   {
+    "yer": [
+     39.75,
+     37.0
+    ],
+    "ad": "Sivas",
+    "nokta": 1,
+    "dy": -60,
+    "u": 0.35
+   },
+   {
+    "yer": [
+     40.0,
+     40.0
+    ],
+    "ad": "Otlukbeli",
+    "taraf": 0,
+    "nokta": 1,
+    "dy": -60,
+    "u": 0.55
+   },
+   {
+    "yer": [
+     38.08,
+     46.29
+    ],
+    "ad": "Tebriz",
+    "taraf": 1,
+    "nokta": 1,
+    "dy": -60,
+    "u": 0.7
+   }
+  ]
+ }
+}

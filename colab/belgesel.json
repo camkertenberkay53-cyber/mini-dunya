@@ -1,0 +1,103 @@
+{
+ "atla": [
+  3,
+  13,
+  18,
+  19,
+  55,
+  57,
+  62,
+  70,
+  75,
+  79,
+  81,
+  88,
+  91,
+  96,
+  98,
+  100,
+  104,
+  110,
+  116,
+  120,
+  121,
+  124
+ ],
+ "ordu": {
+  "11": [
+   "denge",
+   ""
+  ],
+  "26": [
+   "karasu",
+   "s022"
+  ],
+  "54": [
+   "tepe",
+   "s044"
+  ],
+  "64": [
+   "zeynel",
+   "s060"
+  ],
+  "86": [
+   "hucum",
+   "s060"
+  ],
+  "87": [
+   "hedef",
+   "s060"
+  ],
+  "99": [
+   "duvar",
+   "s085"
+  ],
+  "101": [
+   "adim",
+   "s085"
+  ],
+  "105": [
+   "cekilis",
+   "s060"
+  ],
+  "114": [
+   "kayip",
+   ""
+  ],
+  "117": [
+   "karaman",
+   ""
+  ],
+  "118": [
+   "iran",
+   ""
+  ],
+  "119": [
+   "kiskac",
+   ""
+  ],
+  "122": [
+   "ikmal",
+   ""
+  ]
+ },
+ "video": {
+  "s029": "The sultan sits still in the lamplit field pavilion, slow breathing, a slight grim turn of the eyes, lamp flame flickers, officers behind him stand quietly, very slow push in",
+  "s038": "Dust drifts slowly over the empty wooden crate, a loose cloth and bowstrings stir in the wind, light shifts gently, very slow sideways camera move",
+  "s053": "The prince sits calmly on his white horse, the horse shifts its weight and flicks its ears, banners and cloaks wave in the wind, dust drifts behind, slow push in",
+  "s057": "He breathes heavily and narrows his eyes looking ahead, wind moves his cloak, the horse tosses its head slightly, dust drifts, slow push in",
+  "s063": "Two mounted warriors face each other at a distance, their horses step slowly sideways and snort, dust swirls between them, tense standoff, slow camera arc",
+  "s068": "The armoured rider advances at a steady walk through drifting dust, his horse lifting its legs naturally, soldiers around him step back with shields raised, slow tracking shot",
+  "s075": "The exhausted messenger kneels and bows his head, the ruler on horseback leans forward slightly in shock, cloaks move in the wind, slow push in",
+  "s076": "Extreme close up, his jaw tightens, eyes fill with grief and anger, slow breathing, wind moves his beard slightly, very slow push in",
+  "s080": "The sultan sits motionless on his warhorse, only his cloak and the banners behind him move in the wind, the horse breathes, distant dust rises on the horizon, very slow push in",
+  "s083": "Janissaries stand ready behind the chained wagons, one lowers a glowing linstock slowly toward the small cannon, thin smoke rises, banners flutter, slow dolly along the line",
+  "s084": "The sultan lowers his raised right arm once in a calm decisive gesture, cloak moves in the wind, officers behind him watch, slow push in",
+  "s093": "The defeated ruler sits on his horse and stares in disbelief, gunsmoke drifts past him, his cloak moves in the wind, slow push in",
+  "s097": "Ottoman cavalry rides forward past the opened wagon line in good order, natural horse gallop, dust rising, banners flying, steady wide camera",
+  "s100": "The sun sinks slowly behind the ridge, long shadows, torn banners flutter, smoke drifts low across the quiet battlefield, slow lateral camera move",
+  "s101": "The sultan stays kneeling in prayer on the rug, his robe moves gently in the evening wind, soldiers stand silent far behind, very slow push in",
+  "s103": "Solitary horsemen ride slowly across the quiet battlefield at twilight, thin smoke drifts, distant campfires flicker, slow lateral camera move",
+  "s113": "Cloud shadows move across the silent hills, dry grass waves in the wind, light changes gently, very slow aerial push forward"
+ }
+}

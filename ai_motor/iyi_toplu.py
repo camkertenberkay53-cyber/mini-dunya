@@ -5,7 +5,7 @@ open("/tmp/iyi_toplu.pid", "w").write(str(os.getpid()))
 import film_kurgu, iyilestir
 P, K = json.load(open(sys.argv[1])), sys.argv[2]; model = iyilestir.model_yukle(); sira = []
 for b in film_kurgu.diyalog_ac(P["bolumler"]):
-    ad = b.get("dosya") or ("arazi" if b.get("tip") == "arazi" else None)
+    ad = None if b.get("atla") else b.get("dosya") or ("arazi" if b.get("tip") == "arazi" else None)
     if ad and ad not in sira and b.get("tip") in ("klip", "konusma", "arazi"): sira.append(ad)
 for n, ad in enumerate(sira):
     ham = sorted(f for f in os.listdir(K) if re.fullmatch(rf"\d+_{re.escape(ad)}\.mp4", f)); iyi = os.path.join(K, f"_iyi_film_{ad}.mp4")

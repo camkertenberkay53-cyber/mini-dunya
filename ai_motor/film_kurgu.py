@@ -23,6 +23,7 @@ SR, FPS, W, H = 48000, 30, 1920, 1080
 DIKEY = os.environ.get("DIKEY") == "1"     # Shorts: 9:16 dikey (1080x1920)
 if DIKEY:
     W, H = 1080, 1920
+ORDU_SPEC = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "colab", "ordu_sahneleri.json")
 PAY_BAS, PAY_SON = 0.35, 0.7          # anlatım öncesi/sonrası nefes payı (sn)
 
 
@@ -485,6 +486,8 @@ def main():
     P = json.load(open(plan_yol))
     dizin = os.path.join(os.path.dirname(os.path.abspath(cikti)), "_kurgu_" + P["ad"]); os.makedirs(dizin, exist_ok=True)
     B = diyalog_ac(P["bolumler"])
+    for b in B:                                       # atla: süre için çıkarılan bölüm (sıra numaraları ve hazır bölümler kaymaz)
+        if b.get("atla"): b.update(tip="atla", anlatim="")
     # Klibi üretilemeyen çekim: anlatımıyla birlikte atılmaz, aynı çekimin sinematik başlangıç karesine düşer (hareketli kare)
     try:
         sira_ = {c["ad"]: n for n, c in enumerate(json.load(open(os.path.join(BURASI, "isler", P["ad"] + ".json")))["cekimler"])}
@@ -510,6 +513,8 @@ def main():
 
     # üretilemeyen klip/kare bölümleri atlanır (film çökmez); anlatımları da atlanır
     def _var(b):
+        if b["tip"] == "atla":
+            return False
         try:
             if b["tip"] == "klip":
                 return bool(sorted(f for f in os.listdir(klasor) if re.fullmatch(rf"\d+_{re.escape(b['dosya'])}\.mp4", f)))
@@ -601,7 +606,7 @@ def main():
         print(f"[{i + 1}/{len(B)}] {b['tip']} {b.get('dosya') or b.get('spec')}: {hedef:.2f} sn (anlatım {a_sn:.2f})", flush=True)
         koru_ = os.environ.get("KORU", "").strip()
         hazir_ = _hazir(p, hedef) and not (b["tip"] == "klip" and koru_ != "hepsi" and hedef / taban > 1.32 and str(i) not in koru_.split(","))
-        kay_ = girdi if b["tip"] == "klip" else kp_ if b["tip"] == "kare" else None
+        kay_ = girdi if b["tip"] == "klip" else kp_ if b["tip"] == "kare" else ORDU_SPEC if b["tip"] == "ordu" else None
         if hazir_ and kay_ and os.path.exists(kay_) and os.path.getmtime(kay_) > os.path.getmtime(p): hazir_ = False     # kaynağı yenilenen bölüm yeniden çizilir
         if not hazir_: print("    çiziliyor", flush=True)
         try:
@@ -611,6 +616,9 @@ def main():
                 bolum_klip(girdi, kip, hedef, p, i == 0, i == len(B) - 1)
             elif b["tip"] == "kare":
                 bolum_kare(kp_, hedef, p, b.get("hareket", "ic"))
+            elif b["tip"] == "ordu":                   # gerçek arazi üzerinde ordu animasyonu (arazi_ordu.py)
+                out = kos([sys.executable, os.path.join(BURASI, "arazi_ordu.py"), ORDU_SPEC, b["ordu"], p, f"{hedef:.3f}"])
+                if "ORDU_TAMAM" not in out: raise RuntimeError("ordu animasyonu çizilemedi: " + out[-300:])
             elif b["tip"] == "harita":
                 zh = os.path.join(klasor, b["zemin"]) if b.get("zemin") else None
                 bolum_harita(b["konu"], b["evreler"], hedef, p, b.get("baslik"), zh if zh and os.path.exists(zh) else None)
@@ -663,6 +671,13 @@ def main():
     sahne = np.zeros(n, np.float32)
     for (p, bas, bid) in parcalar:
         b = B[int(bid[1:])]
+        if b["tip"] == "ordu" and b.get("ses"):        # animasyonun altına aynı savaşın sahne sesi (alçak, döngülü)
+            try:
+                fol = os.path.join(klasor, f"_foley_{b['ses']}.wav"); w_ = os.path.join(dizin, f"sahne_{bid}.wav"); sn_ = sure_olc(p)
+                kos(["ffmpeg", "-v", "error", "-y", "-stream_loop", "-1", "-i", fol, "-t", f"{sn_:.3f}", "-af", f"afade=t=in:d=0.5,afade=t=out:st={max(0, sn_ - 0.6):.2f}:d=0.6", "-ac", "1", "-ar", str(SR), w_])
+                x = wav_oku(w_).astype(np.float32); x = x / (np.abs(x).max() + 1e-6) * 0.55; k = int(bas * SR); m = min(len(x), n - k); sahne[k:k + m] += x[:m]
+            except Exception as e:
+                print("animasyon sesi atlandı:", b.get("ses"), str(e)[:120], flush=True)
         if b["tip"] != "klip":
             continue
         try:
