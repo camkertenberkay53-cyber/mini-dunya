@@ -25,6 +25,12 @@ def kur():
         # torch ailesi Colab'dakiyle ortak kalır; geri kalan gereksinimler ayrı ortama
         kos(f"grep -viE '^(torch|torchvision|torchaudio)([=<> ]|$)' {KOK}/requirements.txt > /tmp/foley_req.txt; "
             f"{ENV}/bin/pip -q install -r /tmp/foley_req.txt 2>&1 | tail -2")
+    # Colab'ın ortak flax/jax/tensorflow'u numpy 1.26 ile çöküyor → bu ortamda hiç yüklenmesinler (23 Aralık: 45 klip sessiz kalmıştı)
+    for sp in glob.glob(f"{ENV}/lib/python3*/site-packages"):
+        open(f"{sp}/aa_flaxsiz.pth", "w").write('import os; os.environ.update(USE_FLAX="0", USE_JAX="0", USE_TF="0")\n')
+        if os.path.isdir(f"{sp}/tensorboard/compat"): open(f"{sp}/tensorboard/compat/notf.py", "w").close()
+    if not os.path.exists(f"{ENV}/_mldtypes"):
+        kos(f"{ENV}/bin/pip -q install --no-deps ml_dtypes==0.5.1 2>&1 | tail -1 && touch {ENV}/_mldtypes")
     if not glob.glob(f"{MODEL}/*xl*.pth"):
         kos(f"{ENV}/bin/python -c \"from huggingface_hub import snapshot_download; snapshot_download('tencent/HunyuanVideo-Foley', "
             f"local_dir='{MODEL}', allow_patterns=['*xl*', '*.json', '*.yaml', 'vae*', '*synchformer*', '*.txt', 'config*'])\"")
