@@ -1,0 +1,67 @@
+{
+ "tohum": 5,
+ "sure_kare": 81,
+ "kamera": {
+  "yer": [
+   [
+    30,
+    -9,
+    2.2
+   ],
+   [
+    24,
+    -8,
+    2.0
+   ]
+  ],
+  "bakis": [
+   [
+    0,
+    2,
+    3.2
+   ],
+   [
+    -2,
+    2,
+    3.4
+   ]
+  ],
+  "mercek": 40
+ },
+ "birlikler": [
+  {
+   "ad": "filler",
+   "tur": "fil",
+   "sayi": 8,
+   "duzen": "hat",
+   "merkez": [
+    2,
+    2
+   ],
+   "yon": 0,
+   "derinlik": 2,
+   "aralik": [
+    7.5,
+    11
+   ],
+   "hiz": 1.9
+  },
+  {
+   "ad": "piyade",
+   "tur": "yaya",
+   "sayi": 120,
+   "duzen": "dagilik",
+   "merkez": [
+    -12,
+    2
+   ],
+   "yon": 0,
+   "derinlik": 6,
+   "aralik": [
+    1.6,
+    2.0
+   ],
+   "hiz": 1.7
+  }
+ ]
+}

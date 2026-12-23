@@ -40,4 +40,15 @@ kd = os.path.join(d, "ses_katman"); os.makedirs(kd); t = np.linspace(0, 1, 48000
 sf.write(kd + "/anlatim.flac", a / 4, 48000, subtype="PCM_24"); sf.write(kd + "/muzik.flac", b / 4, 48000, subtype="PCM_24")
 ok("ses: katmanlar toplamı aynı karışımı verir", np.abs(sd.karistir(kd, {})[0] - (a + b)).max() < 1e-4)
 ok("ses: müzik kapatılır, anlatım aynı kalır", np.abs(sd.karistir(kd, {"muzik": "kapali"})[0] - a).max() < 1e-4)
+import kalabalik as kb, alev_katmani as al, cv2
+P = json.load(open(os.path.join(K, "kutuphane", "duzenler", "suvari_carpisma.json"))); P["sure_kare"] = 60
+for b in P["birlikler"]: b["sayi"] = 40
+kim, kr = kb.benzet(P); A0, A1 = kr[0][0], kr[-1][0]; u = np.linalg.norm(A1[:, None] - A1[None], axis=2) + np.eye(80) * 99
+ok("kalabalık: iki ordu birbirine yaklaşır", np.abs(A1[kim == 0].mean(0) - A1[kim == 1].mean(0))[0] < np.abs(A0[kim == 0].mean(0) - A0[kim == 1].mean(0))[0] * .6)
+ok("kalabalık: atlar iç içe geçmez", (u.min(1) > .9).mean() > .95); ok("kalabalık: temasta dövüş başlar", kr[-1][3].any())
+P["birlikler"][0]["hedef"] = "yok"; ok("kalabalık: yanlış hedef reddedilir", red(lambda: kb.benzet(P)))
+r = np.full((704, 1280, 3), 120, np.uint8); cv2.imwrite(d + "/r.jpg", r); al.main(d + "/r.jpg", d + "/a.mp4", [{"an": .5, "x": .5, "y": .5, "aci": 180, "boy": .2}], 2)
+c = cv2.VideoCapture(d + "/a.mp4"); F = [c.read()[1].astype(float) for _ in range(30)]
+ok("alev: ateşten önce görüntü değişmez", np.abs(F[3] - 120).mean() < 2); ok("alev: ateş anında namlu solunda turuncu parlama", (F[8][330:370, 480:600, 2] - F[8][330:370, 480:600, 0]).mean() > 40)
+ok("alev: alev söner, duman kalır", F[24][250:400, 380:620].mean() > 128 and (F[24][330:370, 480:600, 2] - F[24][330:370, 480:600, 0]).mean() < 15)
 print(sum(T), "/", len(T)); sys.exit(not all(T))
