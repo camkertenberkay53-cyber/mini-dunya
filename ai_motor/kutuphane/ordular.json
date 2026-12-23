@@ -629,6 +629,105 @@
    },
    "kacin": "jets, modern camouflage, First World War puttees",
    "durum": "taslak"
+  },
+  "sirp": {
+   "ad": "Sırp prensliği",
+   "yil": [
+    1371,
+    1459
+   ],
+   "birlikler": {
+    "sovalye": "Serbian heavy cavalryman around 1389, bascinet or conical helmet, mail and early plate armour under a cloth surcoat, kite or triangular shield, lance, straight sword",
+    "piyade": "Serbian foot soldier of 1389, simple iron helmet, padded gambeson, spear, wooden shield"
+   },
+   "kacin": "firearms in hand, Roman armour, 19th century uniforms",
+   "durum": "taslak"
+  },
+  "eflak": {
+   "ad": "Eflak",
+   "yil": [
+    1330,
+    1600
+   ],
+   "birlikler": {
+    "suvari": "Wallachian light cavalryman of the 15th century, fur or felt cap, long wool coat, sabre, bow",
+    "koylu": "Wallachian peasant fighter, sheepskin cap and vest over a long-sleeved shirt, spear or axe"
+   },
+   "kacin": "vampires, horror imagery, plate armour in the ranks",
+   "durum": "taslak"
+  },
+  "karaman": {
+   "ad": "Karamanoğulları",
+   "yil": [
+    1256,
+    1487
+   ],
+   "birlikler": {
+    "suvari": "Karamanid Turkmen cavalryman, conical helmet, mail over a long-sleeved kaftan, round shield, sabre, composite bow"
+   },
+   "kacin": "firearms, janissary caps",
+   "durum": "taslak"
+  },
+  "rodos_malta": {
+   "ad": "Rodos ve Malta şövalyeleri",
+   "yil": [
+    1310,
+    1798
+   ],
+   "birlikler": {
+    "sovalye": "Knight Hospitaller of the 16th century, steel plate armour under a red cloth surcoat with a white cross, morion or closed helmet, sword"
+   },
+   "kacin": "Templar red cross on white, Napoleonic uniforms, ancient Roman armour",
+   "durum": "taslak"
+  },
+  "ispanya": {
+   "ad": "İspanya ve Kutsal İttifak",
+   "yil": [
+    1500,
+    1600
+   ],
+   "birlikler": {
+    "tercio": "Spanish soldier of the 16th century, morion helmet, steel breastplate, puffed breeches and hose, long pike or matchlock arquebus"
+   },
+   "kacin": "conquistador fantasy, tricorne hats",
+   "durum": "taslak"
+  },
+  "rusya_petro": {
+   "ad": "Rusya (Petro ve Katerina)",
+   "yil": [
+    1700,
+    1800
+   ],
+   "birlikler": {
+    "piyade": "Russian infantryman of the 18th century, black tricorne hat, dark green coat with red cuffs, breeches, flintlock musket with bayonet"
+   },
+   "kacin": "shako, bolt-action rifles, Soviet symbols",
+   "durum": "taslak"
+  },
+  "osmanli_93": {
+   "ad": "Osmanlı (19. yy)",
+   "yil": [
+    1826,
+    1907
+   ],
+   "birlikler": {
+    "piyade": "Ottoman infantryman of 1877, red fez, dark blue tunic and trousers, leather belts, breech-loading rifle with bayonet",
+    "subay": "Ottoman officer of 1877, red fez, dark blue coat, sword"
+   },
+   "kacin": "turbans in the line infantry, janissary caps, khaki, steel helmets",
+   "durum": "taslak"
+  },
+  "italya_1911": {
+   "ad": "İtalya (Trablusgarp)",
+   "yil": [
+    1911,
+    1912
+   ],
+   "birlikler": {
+    "piyade": "Italian infantryman of 1911, khaki colonial uniform, sun helmet, puttees, bolt-action rifle"
+   },
+   "kacin": "steel helmets, fascist symbols, modern weapons",
+   "durum": "taslak"
   }
  }
 }

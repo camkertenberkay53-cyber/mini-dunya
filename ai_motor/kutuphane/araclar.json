@@ -288,7 +288,7 @@
   "ordu": "venedik",
   "yil": [
    1400,
-   1700
+   1718
   ],
   "ortam": "deniz",
   "tarif": "Venetian war galley, long low wooden hull, long oars, lateen sail, bow cannons, dark red banner"
@@ -332,5 +332,15 @@
   ],
   "ortam": "hava",
   "tarif": "allied straight-wing or swept-wing jet fighter of 1950, bare silver metal, high above the mountains"
+ },
+ "isp_kadirga": {
+  "ad": "İspanyol-Ceneviz kadırgası",
+  "ordu": "ispanya",
+  "yil": [
+   1500,
+   1600
+  ],
+  "ortam": "deniz",
+  "tarif": "Spanish war galley, long low wooden hull, long oars, lateen sail, raised bow platform with cannons"
  }
 }

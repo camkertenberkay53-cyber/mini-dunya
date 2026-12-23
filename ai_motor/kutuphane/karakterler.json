@@ -1,0 +1,534 @@
+{
+ "fatih": {
+  "ad": "Fatih Sultan Mehmed",
+  "ordu": "osmanli_klasik",
+  "dogum": 1432,
+  "olum": 1481,
+  "rol": "padişah",
+  "gorunus": "long arched nose, thin arched eyebrows, pointed reddish-brown beard and moustache, large white turban over a red cap, dark kaftan with fur collar; in battle a gilded conical helmet and fine mail with mirror plates",
+  "savaslar": [
+   "istanbul",
+   "otlukbeli",
+   "eflak_gece"
+  ],
+  "durum": "taslak"
+ },
+ "mahmud_pasa": {
+  "ad": "Mahmud Paşa (Angeloviç)",
+  "ordu": "osmanli_klasik",
+  "dogum": 1420,
+  "olum": 1474,
+  "rol": "sadrazam",
+  "gorunus": "mature statesman in his early fifties, trimmed grey-brown beard, calm serious eyes, large white turban, dark green fur-lined kaftan",
+  "savaslar": [
+   "otlukbeli",
+   "eflak_gece"
+  ],
+  "durum": "taslak"
+ },
+ "davud_pasa": {
+  "ad": "Koca Davud Paşa",
+  "ordu": "osmanli_klasik",
+  "dogum": 1446,
+  "olum": 1498,
+  "rol": "Anadolu beylerbeyi",
+  "gorunus": "broad-shouldered commander, dense dark beard, turbaned conical helmet, mail with steel plates over a red kaftan",
+  "savaslar": [
+   "otlukbeli"
+  ],
+  "durum": "taslak",
+  "belirsiz": [
+   "doğum yılı"
+  ]
+ },
+ "zaganos": {
+  "ad": "Zağanos Paşa",
+  "ordu": "osmanli_klasik",
+  "dogum": 1426,
+  "olum": 1464,
+  "rol": "vezir",
+  "gorunus": "energetic commander, short dark beard, white turban, deep red kaftan, mail beneath",
+  "savaslar": [
+   "istanbul"
+  ],
+  "durum": "taslak",
+  "belirsiz": [
+   "doğum yılı"
+  ]
+ },
+ "candarli_halil": {
+  "ad": "Çandarlı Halil Paşa",
+  "ordu": "osmanli_klasik",
+  "dogum": 1390,
+  "olum": 1453,
+  "rol": "sadrazam",
+  "gorunus": "elderly grand vizier, long white beard, very large white turban, dark fur-lined robe",
+  "savaslar": [
+   "istanbul",
+   "varna"
+  ],
+  "durum": "taslak",
+  "belirsiz": [
+   "doğum yılı"
+  ]
+ },
+ "aksemseddin": {
+  "ad": "Akşemseddin",
+  "ordu": "osmanli_klasik",
+  "dogum": 1389,
+  "olum": 1459,
+  "rol": "âlim",
+  "gorunus": "elderly scholar, long white beard, white turban, plain light wool robe",
+  "savaslar": [
+   "istanbul"
+  ],
+  "durum": "taslak"
+ },
+ "murad1": {
+  "ad": "I. Murad",
+  "ordu": "osmanli_kurulus",
+  "dogum": 1326,
+  "olum": 1389,
+  "rol": "padişah",
+  "gorunus": "elderly ruler, grey beard, white turban wrapped around a tall cap, plain long kaftan",
+  "savaslar": [
+   "kosova1"
+  ],
+  "durum": "taslak"
+ },
+ "yildirim": {
+  "ad": "Yıldırım Bayezid",
+  "ordu": "osmanli_kurulus",
+  "dogum": 1360,
+  "olum": 1403,
+  "rol": "padişah",
+  "gorunus": "strong ruler, thick reddish-brown beard, intense eyes, conical helmet or tall turban, mail over a red kaftan",
+  "savaslar": [
+   "kosova1",
+   "nigbolu",
+   "ankara"
+  ],
+  "durum": "taslak"
+ },
+ "murad2": {
+  "ad": "II. Murad",
+  "ordu": "osmanli_klasik",
+  "dogum": 1404,
+  "olum": 1451,
+  "rol": "padişah",
+  "gorunus": "calm ruler around forty, round brown beard, white turban, dark blue kaftan",
+  "savaslar": [
+   "varna",
+   "kosova2"
+  ],
+  "durum": "taslak"
+ },
+ "yavuz": {
+  "ad": "Yavuz Sultan Selim",
+  "ordu": "osmanli_klasik",
+  "dogum": 1470,
+  "olum": 1520,
+  "rol": "padişah",
+  "gorunus": "tall ruler in his forties, very long thick moustache, no long beard, fierce eyes, turban with a plume, armour over a dark kaftan",
+  "savaslar": [
+   "caldiran",
+   "mercidabik",
+   "ridaniye"
+  ],
+  "durum": "taslak",
+  "kacin": "earring and red cap portrait (yanlış kişiye ait)"
+ },
+ "kanuni": {
+  "ad": "Kanuni Sultan Süleyman",
+  "ordu": "osmanli_klasik",
+  "dogum": 1494,
+  "olum": 1566,
+  "rol": "padişah",
+  "gorunus": "tall thin ruler, long neck, aquiline nose, thin moustache and short beard, tall white turban with a feather, rich kaftan",
+  "savaslar": [
+   "mohac"
+  ],
+  "durum": "taslak"
+ },
+ "ibrahim_pasa": {
+  "ad": "Pargalı İbrahim Paşa",
+  "ordu": "osmanli_klasik",
+  "dogum": 1495,
+  "olum": 1536,
+  "rol": "sadrazam",
+  "gorunus": "young grand vizier around thirty, short dark beard, large white turban, richly patterned kaftan",
+  "savaslar": [
+   "mohac"
+  ],
+  "durum": "taslak"
+ },
+ "barbaros": {
+  "ad": "Barbaros Hayreddin Paşa",
+  "ordu": "osmanli_klasik",
+  "dogum": 1478,
+  "olum": 1546,
+  "rol": "kaptan-ı derya",
+  "gorunus": "stout old admiral, full white beard once red, white turban, dark red sea coat",
+  "savaslar": [
+   "preveze"
+  ],
+  "durum": "taslak",
+  "belirsiz": [
+   "doğum yılı"
+  ]
+ },
+ "turgut_reis": {
+  "ad": "Turgut Reis",
+  "ordu": "osmanli_klasik",
+  "dogum": 1514,
+  "olum": 1565,
+  "rol": "denizci",
+  "gorunus": "weathered old sea captain, grey beard, simple turban, sash with a curved sabre",
+  "savaslar": [
+   "preveze",
+   "malta_kusatmasi"
+  ],
+  "durum": "taslak",
+  "belirsiz": [
+   "doğum yılı"
+  ]
+ },
+ "kara_mustafa": {
+  "ad": "Merzifonlu Kara Mustafa Paşa",
+  "ordu": "osmanli_gerileme",
+  "dogum": 1634,
+  "olum": 1683,
+  "rol": "sadrazam",
+  "gorunus": "stern grand vizier around fifty, dark beard, very large white turban, fur-lined red kaftan",
+  "savaslar": [
+   "viyana2"
+  ],
+  "durum": "taslak"
+ },
+ "baltaci": {
+  "ad": "Baltacı Mehmed Paşa",
+  "ordu": "osmanli_gerileme",
+  "dogum": 1662,
+  "olum": 1712,
+  "rol": "sadrazam",
+  "gorunus": "grand vizier around fifty, greying beard, large conical ceremonial turban, green fur-lined robe",
+  "savaslar": [
+   "prut_savasi"
+  ],
+  "durum": "taslak"
+ },
+ "gazi_osman": {
+  "ad": "Gazi Osman Paşa",
+  "ordu": "osmanli_93",
+  "dogum": 1832,
+  "olum": 1900,
+  "rol": "kumandan",
+  "gorunus": "commander in his mid forties, full dark beard, red fez, dark blue general's coat with sword",
+  "savaslar": [
+   "plevne"
+  ],
+  "durum": "taslak"
+ },
+ "ataturk": {
+  "ad": "Mustafa Kemal (Atatürk)",
+  "ordu": "osmanli_modern",
+  "dogum": 1881,
+  "olum": 1938,
+  "rol": "kumandan",
+  "gorunus": "seen from behind or in distant silhouette only, officer's coat and kalpak",
+  "savaslar": [
+   "canakkale_savasi",
+   "trablusgarp",
+   "sakarya",
+   "dumlupinar"
+  ],
+  "durum": "taslak",
+  "konusma": false,
+  "yakin_plan": false,
+  "neden": "5816 sayılı Kanun ve hatıraya saygı; yapay yüz ve uydurma söz yok, arşiv fotoğrafı ve belgeli sözler anlatıcıdan",
+  "ek_ordu": [
+   "turkiye_kurtulus"
+  ]
+ },
+ "uzun_hasan": {
+  "ad": "Uzun Hasan",
+  "ordu": "akkoyunlu",
+  "dogum": 1423,
+  "olum": 1478,
+  "rol": "hükümdar",
+  "gorunus": "very tall lean ruler of fifty, long dark beard with grey, high turban wrapped around a pointed cap, deep blue robe, lamellar armour in battle",
+  "savaslar": [
+   "otlukbeli"
+  ],
+  "durum": "taslak"
+ },
+ "zeynel_mirza": {
+  "ad": "Zeynel Mirza",
+  "ordu": "akkoyunlu",
+  "dogum": 1450,
+  "olum": 1473,
+  "rol": "şehzade",
+  "gorunus": "young prince in his early twenties, short dark beard, pointed steel helmet, fine lamellar armour over a blue kaftan",
+  "savaslar": [
+   "otlukbeli"
+  ],
+  "durum": "taslak",
+  "belirsiz": [
+   "doğum yılı"
+  ]
+ },
+ "konstantin": {
+  "ad": "XI. Konstantinos",
+  "ordu": "bizans_son",
+  "dogum": 1405,
+  "olum": 1453,
+  "rol": "imparator",
+  "gorunus": "emperor in his late forties, brown forked beard greying, simple steel armour with a purple cloak",
+  "savaslar": [
+   "istanbul"
+  ],
+  "durum": "taslak"
+ },
+ "giustiniani": {
+  "ad": "Giovanni Giustiniani",
+  "ordu": "bizans_son",
+  "dogum": 1418,
+  "olum": 1453,
+  "rol": "komutan",
+  "gorunus": "Genoese commander, short dark beard, Italian plate armour, open sallet helmet",
+  "savaslar": [
+   "istanbul"
+  ],
+  "durum": "taslak",
+  "belirsiz": [
+   "doğum yılı"
+  ]
+ },
+ "lazar": {
+  "ad": "Knez Lazar",
+  "ordu": "sirp",
+  "dogum": 1329,
+  "olum": 1389,
+  "rol": "hükümdar",
+  "gorunus": "ruler around sixty, long grey beard, simple crown or steel helmet, mail under a red cloak",
+  "savaslar": [
+   "kosova1"
+  ],
+  "durum": "taslak"
+ },
+ "sigismund": {
+  "ad": "Sigismund",
+  "ordu": "macar",
+  "dogum": 1368,
+  "olum": 1437,
+  "rol": "kral",
+  "gorunus": "king of twenty-eight, long light beard, plate armour, fur-trimmed cloak",
+  "savaslar": [
+   "nigbolu"
+  ],
+  "durum": "taslak",
+  "ek_ordu": [
+   "fransa_ortacag"
+  ]
+ },
+ "timur": {
+  "ad": "Timur",
+  "ordu": "timur",
+  "dogum": 1336,
+  "olum": 1405,
+  "rol": "hükümdar",
+  "gorunus": "old conqueror of sixty-six, broad face, thin grey beard, lame right leg, pointed helmet or fur-trimmed cap, lamellar under a dark robe",
+  "savaslar": [
+   "ankara"
+  ],
+  "durum": "taslak"
+ },
+ "ladislas": {
+  "ad": "III. Władysław",
+  "ordu": "macar",
+  "dogum": 1424,
+  "olum": 1444,
+  "rol": "kral",
+  "gorunus": "very young king of twenty, light hair, no beard, polished plate armour",
+  "savaslar": [
+   "varna"
+  ],
+  "durum": "taslak"
+ },
+ "hunyadi": {
+  "ad": "János Hunyadi",
+  "ordu": "macar",
+  "dogum": 1406,
+  "olum": 1456,
+  "rol": "komutan",
+  "gorunus": "war commander around forty, long dark moustache, plate armour, dark cloak",
+  "savaslar": [
+   "varna",
+   "kosova2"
+  ],
+  "durum": "taslak"
+ },
+ "vlad": {
+  "ad": "III. Vlad",
+  "ordu": "eflak",
+  "dogum": 1431,
+  "olum": 1476,
+  "rol": "voyvoda",
+  "gorunus": "prince of about thirty, long dark curled hair, large moustache, red cap with a jewel, dark red coat",
+  "savaslar": [
+   "eflak_gece"
+  ],
+  "durum": "taslak",
+  "kacin": "vampire features"
+ },
+ "sah_ismail": {
+  "ad": "Şah İsmail",
+  "ordu": "safevi",
+  "dogum": 1487,
+  "olum": 1524,
+  "rol": "şah",
+  "gorunus": "young ruler of twenty-seven, reddish hair and moustache, tall red cap wrapped in a white turban, rich patterned robe over mail",
+  "savaslar": [
+   "caldiran"
+  ],
+  "durum": "taslak"
+ },
+ "kansu_gavri": {
+  "ad": "Kansu Gavri",
+  "ordu": "memluk",
+  "dogum": 1441,
+  "olum": 1516,
+  "rol": "sultan",
+  "gorunus": "old sultan in his mid seventies, white beard, very large light turban, ornate yellow robe",
+  "savaslar": [
+   "mercidabik"
+  ],
+  "durum": "taslak"
+ },
+ "tomanbay": {
+  "ad": "Tomanbay",
+  "ordu": "memluk",
+  "dogum": 1476,
+  "olum": 1517,
+  "rol": "sultan",
+  "gorunus": "sultan around forty, dark beard, conical helmet with turban, mail over a yellow robe",
+  "savaslar": [
+   "ridaniye"
+  ],
+  "durum": "taslak"
+ },
+ "lajos2": {
+  "ad": "II. Lajos",
+  "ordu": "macar",
+  "dogum": 1506,
+  "olum": 1526,
+  "rol": "kral",
+  "gorunus": "very young king of twenty, light short beard, full plate armour",
+  "savaslar": [
+   "mohac"
+  ],
+  "durum": "taslak"
+ },
+ "andrea_doria": {
+  "ad": "Andrea Doria",
+  "ordu": "ispanya",
+  "dogum": 1466,
+  "olum": 1560,
+  "rol": "amiral",
+  "gorunus": "old admiral over seventy, long white beard, black cap and dark coat over a breastplate",
+  "savaslar": [
+   "preveze"
+  ],
+  "durum": "taslak"
+ },
+ "don_juan": {
+  "ad": "Don Juan de Austria",
+  "ordu": "ispanya",
+  "dogum": 1547,
+  "olum": 1578,
+  "rol": "komutan",
+  "gorunus": "young commander of twenty-four, light hair and moustache, polished half armour with a sash",
+  "savaslar": [
+   "inebahti"
+  ],
+  "durum": "taslak"
+ },
+ "sobieski": {
+  "ad": "III. Jan Sobieski",
+  "ordu": "lehistan",
+  "dogum": 1629,
+  "olum": 1696,
+  "rol": "kral",
+  "gorunus": "large heavy king in his fifties, thick moustache, shaved temples, fur-trimmed coat, scale armour",
+  "savaslar": [
+   "viyana2"
+  ],
+  "durum": "taslak"
+ },
+ "petro": {
+  "ad": "I. Petro",
+  "ordu": "rusya_petro",
+  "dogum": 1672,
+  "olum": 1725,
+  "rol": "çar",
+  "gorunus": "very tall tsar of thirty-nine, short dark curly hair, small moustache, green officer's coat",
+  "savaslar": [
+   "prut_savasi"
+  ],
+  "durum": "taslak"
+ },
+ "alparslan": {
+  "ad": "Sultan Alparslan",
+  "ordu": "selcuklu",
+  "dogum": 1029,
+  "olum": 1072,
+  "rol": "sultan",
+  "gorunus": "ruler of about forty-two, very long moustache, dark beard, white battle clothes over lamellar armour, conical helmet",
+  "savaslar": [
+   "malazgirt"
+  ],
+  "durum": "taslak"
+ },
+ "romen_diyojen": {
+  "ad": "IV. Romanos Diogenes",
+  "ordu": "bizans_orta",
+  "dogum": 1030,
+  "olum": 1072,
+  "rol": "imparator",
+  "gorunus": "emperor around forty, full dark beard, gilded lamellar armour, purple cloak",
+  "savaslar": [
+   "malazgirt"
+  ],
+  "durum": "taslak",
+  "belirsiz": [
+   "doğum yılı"
+  ]
+ },
+ "selahaddin": {
+  "ad": "Selahaddin Eyyubi",
+  "ordu": "eyyubi",
+  "dogum": 1137,
+  "olum": 1193,
+  "rol": "sultan",
+  "gorunus": "lean ruler of fifty, short greying beard, simple turban over a helmet, mail under a dark robe",
+  "savaslar": [
+   "hittin"
+  ],
+  "durum": "taslak"
+ },
+ "kutuz": {
+  "ad": "Seyfeddin Kutuz",
+  "ordu": "memluk",
+  "dogum": 1220,
+  "olum": 1260,
+  "rol": "sultan",
+  "gorunus": "commander with a full light-brown beard, conical helmet with turban, mail over a yellow robe",
+  "savaslar": [
+   "ayn_calut"
+  ],
+  "durum": "taslak",
+  "belirsiz": [
+   "doğum yılı"
+  ]
+ }
+}

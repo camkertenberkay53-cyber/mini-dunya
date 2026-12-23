@@ -177,10 +177,8 @@
   "yil": 1389,
   "mekan": "balkan",
   "ordular": [
-   "osmanli_kurulus"
-  ],
-  "eksik_ordu": [
-   "Sırp ordusu"
+   "osmanli_kurulus",
+   "sirp"
   ],
   "ay": 6,
   "ortam": [
@@ -320,7 +318,8 @@
   "mekan": "akdeniz_deniz",
   "ordular": [
    "osmanli_klasik",
-   "venedik"
+   "venedik",
+   "ispanya"
   ],
   "ay": 10,
   "ortam": [
@@ -416,12 +415,10 @@
   "yil": 1877,
   "mekan": "balkan",
   "ordular": [
-   "rus_93harbi"
+   "rus_93harbi",
+   "osmanli_93"
   ],
   "hava": "earthwork redoubts and trenches",
-  "eksik_ordu": [
-   "Osmanlı (1877)"
-  ],
   "ay": 7,
   "ortam": [
    "kara"
@@ -611,6 +608,101 @@
   "ortam": [
    "hava",
    "kara"
+  ]
+ },
+ "kosova2": {
+  "ad": "II. Kosova",
+  "yil": 1448,
+  "mekan": "balkan",
+  "ordular": [
+   "osmanli_klasik",
+   "macar"
+  ],
+  "ay": 10,
+  "ortam": [
+   "kara"
+  ]
+ },
+ "mercidabik": {
+  "ad": "Mercidabık",
+  "yil": 1516,
+  "mekan": "suriye_misir",
+  "ordular": [
+   "osmanli_klasik",
+   "memluk"
+  ],
+  "ay": 8,
+  "ortam": [
+   "kara"
+  ]
+ },
+ "preveze": {
+  "ad": "Preveze Deniz Savaşı",
+  "yil": 1538,
+  "mekan": "yunan_denizi",
+  "ordular": [
+   "osmanli_klasik",
+   "venedik",
+   "ispanya"
+  ],
+  "ay": 9,
+  "ortam": [
+   "deniz"
+  ]
+ },
+ "malta_kusatmasi": {
+  "ad": "Malta Kuşatması",
+  "yil": 1565,
+  "mekan": "malta",
+  "ordular": [
+   "osmanli_klasik",
+   "rodos_malta"
+  ],
+  "ay": 7,
+  "ortam": [
+   "kara"
+  ]
+ },
+ "prut_savasi": {
+  "ad": "Prut",
+  "yil": 1711,
+  "mekan": "prut",
+  "ordular": [
+   "osmanli_gerileme",
+   "rusya_petro"
+  ],
+  "ay": 7,
+  "ortam": [
+   "kara"
+  ]
+ },
+ "trablusgarp": {
+  "ad": "Trablusgarp",
+  "yil": 1911,
+  "mekan": "libya",
+  "ordular": [
+   "osmanli_modern",
+   "italya_1911"
+  ],
+  "ay": 10,
+  "ortam": [
+   "kara"
+  ]
+ },
+ "eflak_gece": {
+  "ad": "Tirgovişte Gece Baskını",
+  "yil": 1462,
+  "mekan": "balkan",
+  "ordular": [
+   "osmanli_klasik",
+   "eflak"
+  ],
+  "ay": 6,
+  "ortam": [
+   "kara"
+  ],
+  "saat": [
+   "gece"
   ]
  }
 }

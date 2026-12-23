@@ -20,6 +20,11 @@ S = [
  ("Sarıkamış: kar var", "kar" in k.gokler("sarikamis")),
  ("Mohaç metninde tank yakalanır", bool(k.uyumsuz("a tank", 1526))),
  ("'no tanks' yanlış alarm vermez", not k.uyumsuz("cavalry, no tanks", 1526)),
+ ("Otlukbeli: Fatih geçer, 41 yaşında", not red(k.istem, "otlukbeli", "fatih") and k.yas("fatih", "otlukbeli") == 41),
+ ("Mohaç: Fatih reddedilir", red(k.istem, "mohac", "fatih")),
+ ("İstanbul: Fatih 21 yaşında", k.yas("fatih", "istanbul") == 21),
+ ("Çaldıran: Şah İsmail geçer", not red(k.istem, "caldiran", "sah_ismail", "yavuz")),
+ ("Ankara: Timur geçer, Fatih reddedilir", not red(k.istem, "ankara", "timur") and red(k.istem, "ankara", "fatih")),
 ]
 for a, ok in S: print("✓" if ok else "✗ HATA", a)
 raise SystemExit(not all(ok for _, ok in S))

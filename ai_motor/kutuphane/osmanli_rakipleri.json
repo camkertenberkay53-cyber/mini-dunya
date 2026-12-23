@@ -1,0 +1,236 @@
+[
+ {
+  "rakip": "Bizans",
+  "yil": [
+   1299,
+   1461
+  ],
+  "savaslar": [
+   "istanbul"
+  ]
+ },
+ {
+  "rakip": "Sırplar",
+  "yil": [
+   1364,
+   1459
+  ],
+  "savaslar": [
+   "kosova1"
+  ]
+ },
+ {
+  "rakip": "Haçlı orduları",
+  "yil": [
+   1396,
+   1444
+  ],
+  "savaslar": [
+   "nigbolu",
+   "varna"
+  ]
+ },
+ {
+  "rakip": "Macaristan",
+  "yil": [
+   1375,
+   1526
+  ],
+  "savaslar": [
+   "varna",
+   "kosova2",
+   "mohac"
+  ]
+ },
+ {
+  "rakip": "Karamanoğulları",
+  "yil": [
+   1386,
+   1487
+  ],
+  "savaslar": [],
+  "yapilacak": "savaş kartı yok"
+ },
+ {
+  "rakip": "Timurlular",
+  "yil": [
+   1400,
+   1402
+  ],
+  "savaslar": [
+   "ankara"
+  ]
+ },
+ {
+  "rakip": "Eflak ve Boğdan",
+  "yil": [
+   1394,
+   1600
+  ],
+  "savaslar": [
+   "eflak_gece"
+  ]
+ },
+ {
+  "rakip": "Arnavutluk (İskender Bey)",
+  "yil": [
+   1443,
+   1479
+  ],
+  "savaslar": [],
+  "yapilacak": "savaş kartı yok"
+ },
+ {
+  "rakip": "Venedik",
+  "yil": [
+   1416,
+   1718
+  ],
+  "savaslar": [
+   "preveze",
+   "inebahti"
+  ]
+ },
+ {
+  "rakip": "Akkoyunlular",
+  "yil": [
+   1461,
+   1473
+  ],
+  "savaslar": [
+   "otlukbeli"
+  ]
+ },
+ {
+  "rakip": "Memlükler",
+  "yil": [
+   1485,
+   1517
+  ],
+  "savaslar": [
+   "mercidabik",
+   "ridaniye"
+  ]
+ },
+ {
+  "rakip": "Safeviler",
+  "yil": [
+   1514,
+   1736
+  ],
+  "savaslar": [
+   "caldiran"
+  ]
+ },
+ {
+  "rakip": "Rodos ve Malta şövalyeleri",
+  "yil": [
+   1480,
+   1565
+  ],
+  "savaslar": [
+   "malta_kusatmasi"
+  ]
+ },
+ {
+  "rakip": "Portekiz",
+  "yil": [
+   1509,
+   1589
+  ],
+  "savaslar": [],
+  "yapilacak": "savaş kartı yok"
+ },
+ {
+  "rakip": "İspanya",
+  "yil": [
+   1515,
+   1580
+  ],
+  "savaslar": [
+   "preveze",
+   "inebahti"
+  ]
+ },
+ {
+  "rakip": "Habsburg / Avusturya",
+  "yil": [
+   1526,
+   1791
+  ],
+  "savaslar": [
+   "viyana2"
+  ]
+ },
+ {
+  "rakip": "Lehistan",
+  "yil": [
+   1485,
+   1699
+  ],
+  "savaslar": [
+   "viyana2"
+  ]
+ },
+ {
+  "rakip": "Rusya",
+  "yil": [
+   1568,
+   1918
+  ],
+  "savaslar": [
+   "prut_savasi",
+   "plevne",
+   "sarikamis"
+  ]
+ },
+ {
+  "rakip": "Fransa (Napolyon)",
+  "yil": [
+   1798,
+   1801
+  ],
+  "savaslar": [],
+  "yapilacak": "savaş kartı yok"
+ },
+ {
+  "rakip": "Yunanistan",
+  "yil": [
+   1821,
+   1922
+  ],
+  "savaslar": [
+   "sakarya",
+   "dumlupinar"
+  ]
+ },
+ {
+  "rakip": "İtalya",
+  "yil": [
+   1911,
+   1912
+  ],
+  "savaslar": [
+   "trablusgarp"
+  ]
+ },
+ {
+  "rakip": "Balkan devletleri",
+  "yil": [
+   1912,
+   1913
+  ],
+  "savaslar": [],
+  "yapilacak": "savaş kartı yok"
+ },
+ {
+  "rakip": "Britanya ve ANZAK",
+  "yil": [
+   1807,
+   1918
+  ],
+  "savaslar": [
+   "canakkale_savasi"
+  ]
+ }
+]

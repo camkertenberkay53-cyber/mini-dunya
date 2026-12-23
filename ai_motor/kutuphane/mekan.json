@@ -208,5 +208,33 @@
   "bitki": "hedgerows, wheat fields",
   "isik": "summer light with high clouds",
   "yapi": "grass airfields, villages with church towers"
+ },
+ "yunan_denizi": {
+  "ad": "İyon Denizi kıyısı",
+  "arazi": "narrow gulf mouth between low rocky shores, calm blue sea",
+  "bitki": "scrub and olive trees on the shore",
+  "isik": "clear autumn light, light wind",
+  "yapi": "coastal fortresses"
+ },
+ "malta": {
+  "ad": "Malta",
+  "arazi": "deep harbour between bare limestone peninsulas",
+  "bitki": "almost none",
+  "isik": "blazing summer sun",
+  "yapi": "pale stone star forts"
+ },
+ "prut": {
+  "ad": "Prut nehri",
+  "arazi": "river plain with marshes and low hills",
+  "bitki": "reeds, dry summer grass, willows",
+  "isik": "hot July haze",
+  "yapi": "field camps and earthworks"
+ },
+ "libya": {
+  "ad": "Trablusgarp",
+  "arazi": "desert coast with an oasis and low dunes",
+  "bitki": "date palms",
+  "isik": "white glare",
+  "yapi": "flat-roofed mud-brick town"
  }
 }
