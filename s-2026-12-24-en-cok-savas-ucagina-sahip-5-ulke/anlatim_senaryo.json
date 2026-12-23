@@ -1,0 +1,235 @@
+{
+ "baslik": "İlk Hava Savaşı Osmanlı Cephesinde Başladı! ✈️🇹🇷",
+ "aciklama": "Bugünün dev savaş filoları ve hayalet uçakları savaşı nasıl dönüştürdü? 1911 Trablusgarp Savaşı'nda başlayan askeri havacılık serüvenini ve göklerdeki teknoloji yarışını inceliyoruz.",
+ "sahneler": [
+  {
+   "tur": "dunya",
+   "etiket": "HAVACILIK | İLK HAVA SAVAŞI",
+   "baslik": "GÖKLERİN KADERİ BURADA DEĞİŞTİ!",
+   "kamera": {
+    "merkez": [
+     15.0,
+     31.0
+    ],
+    "genislik_km": 3200
+   },
+   "ulkeler": [
+    {
+     "iso": "LY",
+     "renk": "#e74c3c"
+    },
+    {
+     "iso": "IT"
+    }
+   ],
+   "toplar": [
+    {
+     "iso": "IT",
+     "konum": [
+      12.5,
+      41.9
+     ],
+     "ifade": "kararli",
+     "sapka": "asker"
+    }
+   ],
+   "anlatim": [
+    {
+     "metin": "Bugün gökleri yöneten dev hava filolarının temeli, 1911'de Trablusgarp semalarında atıldı.",
+     "anlam": "olay",
+     "kartlar": [
+      "C5",
+      "C24"
+     ]
+    },
+    {
+     "metin": "Göklerden gelen bu gücü durduramazsınız!",
+     "anlam": "tanim",
+     "konusan": "IT",
+     "kartlar": [
+      "C24"
+     ]
+    }
+   ]
+  },
+  {
+   "tur": "harita",
+   "harita_turu": "buyume",
+   "yil": 1909,
+   "kamera": {
+    "merkez": [
+     -95.0,
+     38.0
+    ],
+    "genislik_km": 4200
+   },
+   "devletler": [
+    {
+     "ad": "ABD",
+     "rakip": false,
+     "yayilma_merkezi": "Washington"
+    }
+   ],
+   "buyume": {
+    "devlet": "ABD",
+    "yillar": [
+     1909,
+     1911
+    ]
+   },
+   "anlatim": [
+    {
+     "metin": "Peki nasıl başladı? 1909'da Amerikan ordusu iki kişilik bir gözlem uçağı olan Wright Military Flyer'ı satın aldı.",
+     "anlam": "degisim",
+     "kartlar": [
+      "C12",
+      "C17"
+     ]
+    }
+   ]
+  },
+  {
+   "tur": "harita",
+   "harita_turu": "savas",
+   "yil": 1911,
+   "kamera": {
+    "merkez": [
+     14.0,
+     32.5
+    ],
+    "genislik_km": 1400
+   },
+   "devletler": [
+    {
+     "ad": "Osmanlı",
+     "rakip": false,
+     "yayilma_merkezi": "Trablus"
+    },
+    {
+     "ad": "İtalya",
+     "rakip": true,
+     "yayilma_merkezi": "Roma"
+    }
+   ],
+   "savas": {
+    "yer": "Trablusgarp",
+    "taraflar": [
+     "Osmanlı",
+     "İtalya"
+    ],
+    "kazanan": "İtalya",
+    "etiket": "İlk Keşif ve Bombardıman 1911"
+   },
+   "rotalar": [
+    {
+     "yol": [
+      "Roma",
+      "Trablus"
+     ],
+     "ikon": "ordu",
+     "tur": "ok",
+     "etiket": "Hava Taarruzu"
+    }
+   ],
+   "anlatim": [
+    {
+     "metin": "1911'de İtalya, Türk mevzilerine karşı tarihte ilk kez uçak ve zeplinlerle hava taarruzu yaptı.",
+     "anlam": "hareket",
+     "kartlar": [
+      "C5",
+      "C24",
+      "C25"
+     ]
+    }
+   ]
+  },
+  {
+   "tur": "akis",
+   "baslik": "KÜRESEL HAVA HÂKİMİYETİ",
+   "model": "ucus",
+   "odak": "IST",
+   "anlatim": [
+    {
+     "metin": "Havadan gelen taktik üstünlük hızla yayıldı ve dünya orduları kendi hava filolarını kurdu.",
+     "anlam": "degisim",
+     "kartlar": [
+      "C6",
+      "C13",
+      "C18",
+      "C23"
+     ]
+    }
+   ]
+  },
+  {
+   "tur": "teleskop",
+   "baslik": "GİZLİ TEKNOLOJİ VE RADAR",
+   "boyut": "uzunluk",
+   "yon": "kucult",
+   "nesneler": [
+    {
+     "katalog": "insan"
+    },
+    {
+     "katalog": "kum"
+    }
+   ],
+   "anlatim": [
+    {
+     "metin": "1970'lerde başlayan teknoloji yarışıyla B-2 ve F-22 gibi radarda neredeyse görünmeyen hayalet uçaklar üretildi.",
+     "anlam": "buyukluk",
+     "kartlar": [
+      "C8",
+      "C14"
+     ]
+    }
+   ]
+  },
+  {
+   "tur": "olcek",
+   "baslik": "STRATEJİK DESTEK FİLOLARI",
+   "birim": "Model Kodu",
+   "ogeler": [
+    {
+     "etiket": "Ağır Bombardıman (B-52)",
+     "deger": 52
+    },
+    {
+     "etiket": "Yakıt Tankeri (KC-135)",
+     "deger": 135
+    }
+   ],
+   "anlatim": [
+    {
+     "metin": "Hava gücü yalnızca avcılarla değil, dev B-52 bombardıman ve KC-135 tanker uçaklarıyla küresel güç kazandı.",
+     "anlam": "karsilastirma",
+     "kartlar": [
+      "C3",
+      "C4"
+     ]
+    }
+   ]
+  },
+  {
+   "tur": "alternatif",
+   "baslik": "HAVA SAVUNMASI OLSAYDI?",
+   "model": "eksen_egikligi",
+   "degerler": [
+    0,
+    23.44,
+    45
+   ],
+   "anlatim": [
+    {
+     "metin": "1911'de Trablusgarp'ta tarihin akışı göklerden değişirken orada siz olsaydınız, uçaklara karşı hangi kararı verirdiniz?",
+     "anlam": "neden",
+     "kartlar": [
+      "C5",
+      "C24"
+     ]
+    }
+   ]
+  }
+ ],
+ "_dikey": true
+}

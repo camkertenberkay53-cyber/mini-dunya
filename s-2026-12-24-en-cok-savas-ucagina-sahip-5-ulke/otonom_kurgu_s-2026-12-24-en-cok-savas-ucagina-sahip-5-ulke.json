@@ -1,0 +1,294 @@
+{
+ "konu": "En çok savaş uçağına sahip 5 ülke",
+ "format": "shorts",
+ "kimlik": "s-2026-12-24-en-cok-savas-ucagina-sahip-5-ulke",
+ "motor": "anlatim",
+ "notlar": [
+  "haritalar: ['buyume', 'savas']",
+  "anlamsal kamera: 2 sahneye anlama göre kamera hareketi verildi",
+  "anlatım temposu 13.0 → 14.1 kr/sn (%8 hızlandırıldı)"
+ ],
+ "tarz": "dunya",
+ "cesitlilik": {
+  "kanca": "sonbas",
+  "aci": "teknoloji",
+  "kapanis": "sen"
+ },
+ "dil": "tr",
+ "arama": [
+  "Savaş uçağı",
+  "Hava kuvvetleri",
+  "Hava savaşı"
+ ],
+ "kanca_benzerligi": {
+  "oran": 0.44,
+  "en_benzer": "Dün o kritik anda kalmıştık: 8 milyar insanın tamamı tek bir günde tek şehre toplandı!"
+ },
+ "dogrulama": [
+  "düzeltildi: 'Peki nasıl başladı? 1909'da Amerikan ordusu ilk gö' → 'Peki nasıl başladı? 1909'da Amerikan ordusu iki ki' (Amerikan ordusunun askeri havacılığı başlattığı kartlarda ye)"
+ ],
+ "tamamlanan_konumlar": 1,
+ "atilan_ogeler": [
+  "sahne 2 buyume: {\"devlet\": \"ABD\", \"yillar\": [1909, 1911]} → büyüme için en az 2 yılın sınırı bulunamadı",
+  "sahne 2 devletler: {\"ad\": \"ABD\", \"rakip\": false, \"yayilma_merkezi\": \"Washington → 'ABD' 1960 sınır verisinde yok"
+ ],
+ "kelime": 103,
+ "diyalog_cumle": 1,
+ "ses_modeli": "gemini-3.8-flash-tts",
+ "ses_motoru": [
+  "gemini"
+ ],
+ "anlamsal_plan": [
+  {
+   "sahne": 1,
+   "tur": "dunya",
+   "anlam": "olay",
+   "fiil_uyumu": null,
+   "kamera_niyeti": "yaklas",
+   "kamera": "yaklas"
+  },
+  {
+   "sahne": 2,
+   "tur": "harita",
+   "anlam": "degisim",
+   "fiil_uyumu": false,
+   "kamera_niyeti": "sabit",
+   "kamera": "sabit"
+  },
+  {
+   "sahne": 3,
+   "tur": "harita",
+   "anlam": "hareket",
+   "fiil_uyumu": true,
+   "kamera_niyeti": "takip",
+   "kamera": "sabit"
+  },
+  {
+   "sahne": 4,
+   "tur": "akis",
+   "anlam": "degisim",
+   "fiil_uyumu": false,
+   "kamera_niyeti": "sabit",
+   "kamera": "yok"
+  },
+  {
+   "sahne": 5,
+   "tur": "teleskop",
+   "anlam": "buyukluk",
+   "fiil_uyumu": false,
+   "kamera_niyeti": "uzaklas",
+   "kamera": "yok"
+  },
+  {
+   "sahne": 6,
+   "tur": "olcek",
+   "anlam": "karsilastirma",
+   "fiil_uyumu": true,
+   "kamera_niyeti": "kay",
+   "kamera": "yok"
+  },
+  {
+   "sahne": 7,
+   "tur": "alternatif",
+   "anlam": "neden",
+   "fiil_uyumu": null,
+   "kamera_niyeti": "kay",
+   "kamera": "yok"
+  }
+ ],
+ "gorsel_birlesim": {
+  "palet": "buz",
+  "yazi": "klasik",
+  "gecis": "sil",
+  "kamera": "itis",
+  "doku": "temiz",
+  "yon": 3,
+  "cerceve": "tam",
+  "dekor_tohum": 910934,
+  "gecis_sn": 0.55
+ },
+ "gorunum": "buz",
+ "resim": {
+  "planli": 0,
+  "uretilen": 0
+ },
+ "duzen": {
+  "gorsel": 0.0,
+  "harita": 0.3,
+  "infografik": 0.7
+ },
+ "ses_temposu": {
+  "once": 13.03,
+  "sonra": 14.06,
+  "hedef": 15.0
+ },
+ "_tempo_orani": 1.08,
+ "sure_sn": 56.47,
+ "klip": {
+  "adet": 0,
+  "ekran_sn": 0,
+  "oran": 0.0
+ },
+ "gorsel_atif": [],
+ "foto_sayisi": 0,
+ "yakin_sayisi": 0,
+ "olcek_hesap": [
+  [
+   "boyut: uzunluk · taban birim: m",
+   "Kum tanesi: 0.5 mm = 0.0005 m [yaklasik; kaynak katalog: Wentworth ölçeği: orta-iri kum 0,25-1 mm]",
+   "İnsan: 1.7 m = 1.7 m [yaklasik; kaynak katalog: Yetişkin ortalama boyu ≈ 1,6-1,8 m]",
+   "İnsan / Kum tanesi = 1.7 / 0.0005 = ×3400",
+   "uç oran: ×3400"
+  ]
+ ],
+ "fizik_model": [],
+ "arsiv_sayisi": 0,
+ "yazi_cakismasi": 0,
+ "uydu_doku": {
+  "ad": "nasa_21600",
+  "genislik": 16384
+ },
+ "gorsel_tekrar": {
+  "kare": 38,
+  "tekrar_orani": 0.026
+ },
+ "sinir_kaynaklari": [
+  {
+   "devlet": "Osmanlı",
+   "kaynak": "Ottoman Empire",
+   "sinir_yili": 1900
+  },
+  {
+   "devlet": "İtalya",
+   "kaynak": "Italy",
+   "sinir_yili": 1900
+  }
+ ],
+ "gorsel_imza": [
+  "dunya:toplar",
+  "harita",
+  "harita:savas",
+  "akis",
+  "teleskop",
+  "olcek",
+  "alternatif"
+ ],
+ "gorsel_kimlik": {
+  "sahne": [
+   "dunya:toplar",
+   "harita",
+   "harita:savas",
+   "akis",
+   "teleskop",
+   "olcek",
+   "alternatif"
+  ],
+  "animasyon": [
+   "akis",
+   "alternatif",
+   "dunya",
+   "harita",
+   "olcek",
+   "rotalar",
+   "savas",
+   "teleskop",
+   "toplar",
+   "ulkeler"
+  ],
+  "kamera": [
+   "yaklas",
+   "sabit",
+   "sabit",
+   "yok",
+   "yok",
+   "yok",
+   "yok"
+  ],
+  "varlik": [
+   "ikon:ordu"
+  ],
+  "zemin": [
+   "gorunum:buz",
+   "aile:akis",
+   "aile:alternatif",
+   "aile:dunya",
+   "aile:harita",
+   "aile:olcek",
+   "aile:teleskop",
+   "palet:buz",
+   "yazi:klasik",
+   "gecis:sil",
+   "kameradili:itis",
+   "doku:temiz",
+   "cerceve:tam"
+  ]
+ },
+ "kare_izi": [
+  "71d963e45bd9d966|36332f4a5dbcd15d48332929|359b993d374e3036272333292c34302e",
+  "71e971e5dad25a68|392f323c56aec1604c44313a|37aca23d2f7d26251f212a2c262b3123",
+  "71e177e65bcad8f4|4a2e2f475599bf624e453135|36b39c3a31732c2624232a2e24283222",
+  "60e376c65dc9f9cd|4b3b37383e92ad4963544142|2ce4903a366e2f2626202b2b1d1f2a1e",
+  "f1e3f2c65d8b3999|593e304f4481a64a5955433a|31d4983b396f2324271c2e31241c2b1f",
+  "f1e3f353c2dc8d28|56402e504184a45a604c393b|36e29a3b34653e2b2033202326191f12",
+  "f1e3b3d3c2dc0828|6c3a244b5773ae51604a432c|3dd993362e5a432c2533252d25172414",
+  "cc152d971eb2fc3f|652e4f28243a8c5c82813e65|1b3b9c78090111485b2a386a05396062",
+  "6d322ecd1eb6791d|613b453f33518e55636a4e55|373a625913183f4f552f394e0b3a6b54",
+  "39322a8d1e96791c|68413e4f29558e536d554658|3934686315193c52582e344f0a38654f",
+  "2db23ecd1e96793c|683e443932578c5265684b53|3d32635e16183d535d31325509366250",
+  "2db23acd1e96793d|6a3b45432f568c55695d4f4e|3e32625914163a505c33365709386651",
+  "b099c84b8787546c|45503e484b7f8654765e2d36|6158733d535f322a6f400e341a232829",
+  "a8d1d0c9dc97d778|51384c4e5566ad535a552a3e|65605d3c4467361a492d131626424d48",
+  "e0e1c0ccd8cef37e|793c505f4d51894c51553742|4e8452274b913e1a59381d161f283a2f",
+  "e8d4d6c48c4ca27a|71404269377e844b564e3a38|5487602f3f863028553b1a1724263829",
+  "e0f4d4cd9a4e926a|70374e5f495d925b534d2a46|43845f2c449a54295434151526262722",
+  "e871c9a55db00000|511312342fb3ff4423231f27|22d3e2276a7938232626392e01010101",
+  "e871c8b53df80000|3f181c304380ff5f32212412|1fbbc72465863e192742592801010101",
+  "e873c8b15dd80000|3c1a16344b76ff643e341c16|1d9ca524658d5a282d455b2d01010101",
+  "e88c333173f0f033|55352d22298cff2e202c3256|325557321f6f6e1f4e918a4b05060605",
+  "e48e333173f0f02b|583625232d92ff2a24293348|345a59321e6e6d1e4d90894904060604",
+  "e41e3f731fccb88e|1f0f0b243be2ff5220131510|4f747849221c1f2c6c68696b1f0c0c07",
+  "e4e8314cccf0e0f0|3a3b5f3b3368ff544b33312f|296e6f28199e7e2639737625080a0a08",
+  "e4f8314cccf0e071|49395a392a7fff49433b292f|2970712a199d7d273a717325070b0a07",
+  "e48a314cccf0f068|4c3f55402c7bff4940303e2e|2b55572d1ca8852a3f777928080b0b08",
+  "b4b64886b2ccb286|360d185154b0ff4e37170f0c|9fcac29e191a1711283d1515260a0a06",
+  "b4b600c4e2c40034|7d19121b3e4bff301c150e64|6d87877118220606b4ef080804040404",
+  "a4b600c5accc0000|8721141a2d6dff2b18161868|5c71725f1e2d050596bc683b03030303",
+  "a4be3acaaacc1a00|ff150a0d1774ff160f0e0ecb|3d495c4a151e8478657e5d4f02020202",
+  "a9bc0acaaacc8900|ff160712166bff1b0e070dd6|3b466a53151e7b74657d5c4e02020202",
+  "a1bc0acaaacc0000|ff170b10255bff2109111ec0|3f486d57151d7872647b5a4e02020202",
+  "f048cc4000e80000|3b1308163483ff341b191b19|5fffff4410330d08081e200804040404",
+  "f06898c2b0b40000|572b362d2961ff4130333a34|2997921d3e7c544e5574461301010101",
+  "f478b8c2b0b40000|522f37292f6bff3e30333739|2a928e1d3f7c54505675491402020202",
+  "f468b8c2b0b40000|562f352f276fff3d3032343e|2a87851d417f555357794e1502020202",
+  "d468b8c2b0b40000|4b342e2e336fff4632363047|2b84821f427e5455567b501602020202",
+  "f448bac2b0b40000|512c2a322c69ff4133313541|2d898520417a51535479511601010101"
+ ],
+ "ozgunluk": {
+  "puan": 66,
+  "karsilastirilan": 10,
+  "en_benzer": [
+   {
+    "video": "s-2026-12-22-p1-butun-insanlar-tek-bir-sehirde-yasasaydi-sehir-n",
+    "sahne": 0.174,
+    "animasyon": 0.533,
+    "kamera": 0.875,
+    "varlik": 0.0,
+    "zemin": 0.444,
+    "kare": 0.263,
+    "toplam": 0.339
+   }
+  ]
+ },
+ "kalite_hatalari": [],
+ "gecti": true,
+ "mp4": {
+  "yol": "/tmp/otonom_cikti/video/s-2026-12-24-en-cok-savas-ucagina-sahip-5-ulke.mp4",
+  "boyut": 26335596
+ },
+ "bolumler": null,
+ "sure_toplam_sn": 293.6,
+ "maliyet": {
+  "usd": 0.0771,
+  "tl": 3.85
+ }
+}
