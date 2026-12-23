@@ -94,7 +94,7 @@ def wav_oku(p):
 # "temiz CGI" görünümünü kırar) + tahıl + vinyet
 HALASYON = ("split[fa][fb];[fb]lutyuv=y='if(gt(val\\,190)\\,val\\,0)':u=128:v=128,gblur=sigma=14,"
             "colorchannelmixer=rr=1:gg=0.45:bb=0.25[fh];[fa][fh]blend=all_mode=screen:all_opacity=0.20")
-FILM_GORUNUM = os.environ.get("FILM_GORUNUM", "curves=all='0/0 0.25/0.22 0.75/0.79 1/1'," + HALASYON + ",noise=c0s=5:c0f=t+u,vignette=PI/6")
+FILM_GORUNUM = os.environ.get("FILM_GORUNUM", "curves=all='0/0 0.25/0.22 0.75/0.79 1/1'," + HALASYON + ",noise=c0s=5:c0f=t+u,vignette=PI/7.5")
 RENK = "colorbalance=rm=-0.04:gm=-0.01:bm=0.05:rh=-0.03:bh=0.04,eq=contrast=1.06:saturation=1.04"
 ARA = "minterpolate=fps=30:mi_mode=mci:mc_mode=aobmc:me_mode=bidir:vsbmc=1"
 
@@ -157,6 +157,7 @@ def klip_bul(klasor, ad):
 
 # ------------------------------------------------------------------ çekimler arası renk eşleme
 RENK_HEDEF = {}
+RENK_SURUM = os.environ.get("RENK_SURUM", "2")
 
 
 def _lab_ist(yol, kare=False):
@@ -191,6 +192,9 @@ def renk_lut(yol, cikti_cube, kare=False):
         ist = _lab_ist(yol, kare)
         if ist is None:
             return None
+        hk = os.environ.get("RENK_HEDEF_KLIP")                      # sabit hedef: her turda aynı ışık (ilk çekim ters ışıklıysa bütün film kararıyordu)
+        if "m" not in RENK_HEDEF and hk and os.path.exists(hk):
+            RENK_HEDEF["m"], RENK_HEDEF["s"] = _lab_ist(hk)
         if "m" not in RENK_HEDEF:
             RENK_HEDEF["m"], RENK_HEDEF["s"] = ist; return None       # ilk çekim hedeftir (kendisi değişmez)
         (ms, ss), mt, st = ist, RENK_HEDEF["m"], RENK_HEDEF["s"]
@@ -682,7 +686,7 @@ def main():
         elif os.path.exists(p + ".ek.json"): os.remove(p + ".ek.json"); hazir_ = False
         iz_ = hud_iz(b) if b["tip"] == "klip" else ""; izy_ = p + ".hud.json"
         if iz_ != (open(izy_).read() if os.path.exists(izy_) else ""): hazir_ = False
-        if b["tip"] == "klip" and b.get("alt_yazi") and not os.path.exists(p + ".akar"): hazir_ = False      # ilk karesi donan eski çizim bir kez yenilenir
+        if b["tip"] == "klip" and (open(p + ".akar").read() if os.path.exists(p + ".akar") else "") != RENK_SURUM: hazir_ = False      # renk/görünüm sürümü değişince bir kez yenilenir
         if not hazir_: print("    çiziliyor", flush=True)
         try:
             if hazir_:
@@ -712,7 +716,7 @@ def main():
             except Exception as e2:
                 print(f"    yedek de olmadı, bölüm atlandı: {type(e2).__name__}", flush=True); sesler.pop(bid, None); continue
         if not hazir_ and b["tip"] == "klip":
-            open(izy_, "w").write(iz_); open(p + ".akar", "w").close()
+            open(izy_, "w").write(iz_); open(p + ".akar", "w").write(RENK_SURUM)
         if b.get("etiket") and not DIKEY and not hazir_:
             try:
                 ust_katman(p, hedef, {"sablon": "etiket", "etiket": b["etiket"]})

@@ -31,6 +31,7 @@ L=/content/film_$IS; mkdir -p $L; export SES_ONBELLEK=$C/_ses
 if [ ! -d $L/_kurgu_$PLAN ] && [ -d $C/_kurgu_$PLAN ]; then cp -r $C/_kurgu_$PLAN $L/ && echo "YEREL_KOPYA $(du -sh $L | cut -f1)"; fi
 # Devam işareti: içinde korunacak (elle düzeltilmiş) bölüm numaraları
 if [ -f $L/_kurgu_$PLAN/DEVAM ]; then export DEVAM=1 KORU=$(cat $L/_kurgu_$PLAN/DEVAM); echo "DEVAM koru=$KORU"; fi
+[ -f $C/57_s061.mp4 ] && export RENK_HEDEF_KLIP=${RENK_HEDEF_KLIP:-$C/57_s061.mp4} RENK_GUC=${RENK_GUC:-0.35}
 python ai_motor/film_kurgu.py ai_motor/isler/film/$PLAN.json $C $L/${PLAN}.mp4
 # Uzun filmden dikey Shorts (günde 1 Shorts: haftada 2 filmden ~7)
 SHORTS_BASLIK=${SHORTS_BASLIK:-$(python -c "import json;print(json.load(open('ai_motor/isler/film/$PLAN.json')).get('shorts_baslik',''))")}
