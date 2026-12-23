@@ -1,17 +1,82 @@
 {
-"47_kare.jpg": {"ad":"u058","k":"two long dense wings of Akkoyunlu steppe cavalry, thousands of tiny horsemen in blue and grey, pour down from both sides of a wide limestone valley like two rivers, each wing trailing a long dust cloud, a long ordered Ottoman line in red waits far below in the centre","h":"The two cavalry wings stream forward down the slopes at a steady gallop, dust trails growing behind them, the drone glides slowly forward high above the valley"},
-"48_kare.jpg": {"ad":"u059","k":"a huge wedge of thousands of steppe horsemen in blue and grey charges across a pale plain toward a long straight Ottoman battle line in red with banners, a dry stream bed winds between the two armies","h":"The cavalry wedge surges forward across the plain toward the waiting red line, dust rolling behind it, the drone tracks sideways high above"},
-"50_kare.jpg": {"ad":"u062","k":"a mass of thousands of steppe horsemen is stopped and bunched along a winding dry stream bed, on the other bank a solid straight line of Ottoman infantry with shields and spears in red holds firm, dust hanging over the bank","h":"The horsemen swirl and turn back along the stream bank while the red infantry line stays still, slow drone drift to the right high above"},
-"51_kare.jpg": {"ad":"u063","k":"the whole battlefield seen from very high: two enormous armies face each other across a wide pale valley, dozens of rectangular regiments in red on one side with rows of wagons and tents behind them, wide blue and grey cavalry blocks on the other side, long shadows, thin dust","h":"Very slow majestic drone flight sideways over the whole battlefield, small regiments shift position far below, banners flutter"},
-"54_kare.jpg": {"ad":"u066","k":"several rectangular regiments of Ottoman sipahi cavalry in red, hundreds of riders in each, leave the main battle line together and accelerate across the plain in clean parallel columns, dust streaks behind every column","h":"The red cavalry columns accelerate forward together in formation, dust streaks lengthening, the drone follows them from behind and above"},
-"55_kare.jpg": {"ad":"u067","k":"two gigantic waves of cavalry gallop straight toward each other across a flat pale valley floor, thousands of riders in red on the left and thousands in blue and grey on the right, a narrowing empty strip of ground between them, two walls of dust rising behind","h":"Both cavalry waves rush toward each other and the empty strip between them closes quickly, dust walls rising, the drone holds high above the gap"},
-"58_kare.jpg": {"ad":"u070","k":"the moment after two cavalry armies collided: a huge dense churning mass of thousands of tiny horsemen in red, blue and grey mixed together in the middle of a pale valley, a wide ring of dust spreading around them, more squadrons riding in from both sides","h":"The dense mass of riders churns and slowly turns, dust spreads outward, fresh squadrons ride into the edges, slow drone orbit high above"},
-"63_kare.jpg": {"ad":"u075","k":"a battle front several kilometres long winding across a limestone valley, thousands of tiny soldiers in red pressed against thousands in blue and grey, clouds of dust and thin white smoke along the whole line, reserve regiments waiting in blocks behind","h":"The long front line sways back and forth, smoke and dust drift across it, slow drone flight along the length of the line"},
-"65_kare.jpg": {"ad":"u077","k":"steep high view: a wide ring of hundreds of Ottoman foot soldiers in red with long spears closes around a small group of armoured horsemen in blue and grey in the middle of a dusty plain, more infantry running in to thicken the ring","h":"The ring of spearmen steps inward and tightens around the trapped horsemen, more soldiers join from outside, the drone slowly rises"},
-"69_kare.jpg": {"ad":"u082","k":"thousands of steppe horsemen in blue and grey flee in broken scattered groups across a pale plain toward the hills, Ottoman cavalry regiments in red pursue them in wide ordered lines, dust everywhere","h":"The scattered riders flee toward the hills while the ordered red lines chase them, the drone flies forward above the pursuit"},
-"77_kare.jpg": {"ad":"u092","k":"a huge rectangular Ottoman wagon fortress on a pale plain: hundreds of wooden war wagons chained end to end form four long walls, rows of bronze cannons between the wagons, thousands of janissaries in white caps in neat blocks inside, a large red imperial tent in the centre","h":"Slow drone descent toward the wagon fortress, neat blocks of soldiers move into place along the walls, banners flutter, light smoke from match cords"},
-"82_kare.jpg": {"ad":"u097","k":"a long line of Ottoman war wagons and cannons fires at once, a continuous wall of thick white gunpowder smoke with orange flashes along it, in front of it a great mass of charging steppe horsemen in blue and grey breaks apart, gaps opening in their ranks","h":"Orange flashes run along the wagon line and white smoke rolls forward, the charging cavalry mass splits and turns away, the drone holds high above"},
-"90_kare.jpg": {"ad":"u106","k":"an entire steppe army in blue and grey dissolves into thousands of scattered riders streaming away through a mountain valley, abandoned tents and wagons behind them, low sun, long shadows, golden dust","h":"Thousands of riders stream away up the valley like flowing water, golden dust hangs in the air, slow drone rise"},
-"92_kare.jpg": {"ad":"u109","k":"late golden hour, long parallel columns of Ottoman cavalry in red sweep across a vast steppe after a thin scattered line of fleeing horsemen near the horizon, very long shadows, glowing dust","h":"The red columns sweep forward across the golden steppe toward the horizon, dust glowing in the low sun, the drone follows from high behind"},
-"105_kare.jpg": {"ad":"u123","k":"an endless victorious Ottoman army column marches home along a winding road through wide green and golden hills, thousands of soldiers in red, cavalry squadrons, cannons on wagons and hundreds of banners stretching to the horizon","h":"The endless column marches steadily along the winding road, banners fluttering, slow drone flight along the column"}
+ "47_kare.jpg": {
+  "ad": "u058",
+  "k": "two long dense wings of Akkoyunlu steppe cavalry, thousands of tiny horsemen in blue and grey, pour down from both sides of a wide limestone valley like two rivers, each wing trailing a long dust cloud, a long ordered Ottoman line in red waits far below in the centre",
+  "h": "The two cavalry wings stream forward down the slopes at a steady gallop, dust trails growing behind them, the drone glides slowly forward high above the valley"
+ },
+ "48_kare.jpg": {
+  "ad": "u059",
+  "k": "a huge wedge of thousands of steppe horsemen in blue and grey charges across a pale plain toward a long straight Ottoman battle line in red with banners, a dry stream bed winds between the two armies",
+  "h": "The cavalry wedge surges forward across the plain toward the waiting red line, dust rolling behind it, the drone tracks sideways high above"
+ },
+ "50_kare.jpg": {
+  "ad": "u062",
+  "k": "a mass of thousands of steppe horsemen is stopped and bunched along a winding dry stream bed, on the other bank a solid straight line of Ottoman infantry with shields and spears in red holds firm, dust hanging over the bank",
+  "h": "The horsemen swirl and turn back along the stream bank while the red infantry line stays still, slow drone drift to the right high above"
+ },
+ "51_kare.jpg": {
+  "ad": "u063",
+  "k": "the whole battlefield seen from very high: two enormous armies face each other across a wide pale valley, dozens of rectangular regiments in red on one side with rows of wagons and tents behind them, wide blue and grey cavalry blocks on the other side, long shadows, thin dust",
+  "h": "Very slow majestic drone flight sideways over the whole battlefield, small regiments shift position far below, banners flutter"
+ },
+ "54_kare.jpg": {
+  "ad": "u066",
+  "k": "several rectangular regiments of Ottoman sipahi cavalry in red, hundreds of riders in each, leave the main battle line together and accelerate across the plain in clean parallel columns, dust streaks behind every column",
+  "h": "The red cavalry columns accelerate forward together in formation, dust streaks lengthening, the drone follows them from behind and above"
+ },
+ "55_kare.jpg": {
+  "ad": "u067",
+  "k": "two gigantic waves of cavalry gallop straight toward each other across a flat pale valley floor, thousands of riders in red on the left and thousands in blue and grey on the right, a narrowing empty strip of ground between them, two walls of dust rising behind",
+  "h": "Both cavalry waves rush toward each other and the empty strip between them closes quickly, dust walls rising, the drone holds high above the gap"
+ },
+ "58_kare.jpg": {
+  "ad": "u070",
+  "k": "the moment after two cavalry armies collided: a huge dense churning mass of thousands of tiny horsemen in red, blue and grey mixed together in the middle of a pale valley, a wide ring of dust spreading around them, more squadrons riding in from both sides",
+  "h": "The dense mass of riders churns and slowly turns, dust spreads outward, fresh squadrons ride into the edges, slow drone orbit high above"
+ },
+ "63_kare.jpg": {
+  "ad": "u075",
+  "k": "a battle front several kilometres long winding across a limestone valley, thousands of tiny soldiers in red pressed against thousands in blue and grey, clouds of dust and thin white smoke along the whole line, reserve regiments waiting in blocks behind",
+  "h": "The long front line sways back and forth, smoke and dust drift across it, slow drone flight along the length of the line"
+ },
+ "65_kare.jpg": {
+  "ad": "u077",
+  "k": "steep high view: a wide ring of hundreds of Ottoman foot soldiers in red with long spears closes around a small group of armoured horsemen in blue and grey in the middle of a dusty plain, more infantry running in to thicken the ring",
+  "h": "The ring of spearmen steps inward and tightens around the trapped horsemen, more soldiers join from outside, the drone slowly rises"
+ },
+ "69_kare.jpg": {
+  "ad": "u082",
+  "k": "thousands of steppe horsemen in blue and grey flee in broken scattered groups across a pale plain toward the hills, Ottoman cavalry regiments in red pursue them in wide ordered lines, dust everywhere",
+  "h": "The scattered riders flee toward the hills while the ordered red lines chase them, the drone flies forward above the pursuit"
+ },
+ "77_kare.jpg": {
+  "ad": "u092",
+  "k": "a huge rectangular Ottoman wagon fortress on a pale plain: hundreds of wooden war wagons chained end to end form four long walls, rows of bronze cannons between the wagons, thousands of janissaries in white caps in neat blocks inside, a large red imperial tent in the centre",
+  "h": "Slow drone descent toward the wagon fortress, neat blocks of soldiers move into place along the walls, banners flutter, light smoke from match cords"
+ },
+ "82_kare.jpg": {
+  "ad": "u097",
+  "k": "a long line of Ottoman war wagons and cannons fires at once, a continuous wall of thick white gunpowder smoke with orange flashes along it, in front of it a great mass of charging steppe horsemen in blue and grey breaks apart, gaps opening in their ranks",
+  "h": "Orange flashes run along the wagon line and white smoke rolls forward, the charging cavalry mass splits and turns away, the drone holds high above"
+ },
+ "90_kare.jpg": {
+  "ad": "u106",
+  "k": "an entire steppe army in blue and grey dissolves into thousands of scattered riders streaming away through a mountain valley, abandoned tents and wagons behind them, low sun, long shadows, golden dust",
+  "h": "Thousands of riders stream away up the valley like flowing water, golden dust hangs in the air, slow drone rise"
+ },
+ "92_kare.jpg": {
+  "ad": "u109",
+  "k": "late golden hour, long parallel columns of Ottoman cavalry in red sweep across a vast steppe after a thin scattered line of fleeing horsemen near the horizon, very long shadows, glowing dust",
+  "h": "The red columns sweep forward across the golden steppe toward the horizon, dust glowing in the low sun, the drone follows from high behind"
+ },
+ "105_kare.jpg": {
+  "ad": "u123",
+  "k": "an endless victorious Ottoman army column marches home along a winding road through wide green and golden hills, thousands of soldiers in red, cavalry squadrons, cannons on wagons and hundreds of banners stretching to the horizon",
+  "h": "The endless column marches steadily along the winding road, banners fluttering, slow drone flight along the column"
+ },
+ "s028": {
+  "ad": "u028",
+  "k": "a wide fast brown river cuts through the valley, hundreds of tiny Ottoman cavalrymen in red are caught in the middle of the water in disorder, thousands of steppe horsemen in blue and grey pour down from the rocky banks on both sides and surround the crossing, spray and dust",
+  "h": "The riders in the river struggle against the strong current while horsemen rush down both banks and close in, muddy water churns, the drone circles slowly high above the crossing"
+ }
 }
