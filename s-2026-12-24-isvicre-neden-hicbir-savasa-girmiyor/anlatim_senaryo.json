@@ -1,0 +1,269 @@
+{
+ "baslik": "İsviçre Neden Hiçbir Savaşa Girmiyor? 🇨🇭💥",
+ "aciklama": "Avrupa kan gölüne dönerken İsviçre nasıl 200 yıldan uzun süre savaş dışı kaldı? Domino etkisiyle işleyen tarafsızlık stratejisi ve son kararlarını inceledik.",
+ "sahneler": [
+  {
+   "tur": "dunya",
+   "etiket": "TARAFSIZLIK | GİZEM",
+   "baslik": "İSVİÇRE NASIL SAVAŞ DIŞI KALDI?",
+   "kamera": {
+    "merkez": [
+     8.2,
+     46.8
+    ],
+    "genislik_km": 1600
+   },
+   "ulkeler": [
+    {
+     "iso": "CH"
+    },
+    {
+     "iso": "DE",
+     "renk": "#2c3e50"
+    },
+    {
+     "iso": "FR",
+     "renk": "#2c3e50"
+    },
+    {
+     "iso": "IT",
+     "renk": "#2c3e50"
+    }
+   ],
+   "toplar": [
+    {
+     "iso": "CH",
+     "konum": [
+      8.2,
+      46.8
+     ],
+     "ifade": "kararli",
+     "sapka": "asker"
+    }
+   ],
+   "anlatim": [
+    {
+     "metin": "İki dünya savaşında da Avrupa alev alev yanarken İsviçre nasıl ayakta kaldı?",
+     "anlam": "neden"
+    },
+    {
+     "metin": "Bizim kuralımız belli, savaşa girmeyiz!",
+     "konusan": "CH",
+     "kartlar": [
+      "C1",
+      "C3"
+     ],
+     "anlam": "tanim"
+    }
+   ]
+  },
+  {
+   "tur": "harita",
+   "harita_turu": "savas",
+   "yil": 1515,
+   "kamera": {
+    "merkez": [
+     9.3,
+     45.4
+    ],
+    "genislik_km": 800
+   },
+   "devletler": [
+    {
+     "ad": "İsviçre",
+     "rakip": false
+    },
+    {
+     "ad": "Fransa",
+     "rakip": true
+    }
+   ],
+   "savas": {
+    "yer": "Marignano",
+    "taraflar": [
+     "İsviçre",
+     "Fransa"
+    ],
+    "kazanan": "Fransa",
+    "etiket": "Marignano 1515"
+   },
+   "anlatim": [
+    {
+     "metin": "Domino taşlarının ilki 1515 Marignano yenilgisiyle devrildi.",
+     "kartlar": [
+      "C16"
+     ],
+     "anlam": "olay"
+    },
+    {
+     "metin": "Yenilmezlik unvanı sarsılan kantonlar yayılmacılıktan vazgeçti.",
+     "kartlar": [
+      "C16"
+     ],
+     "anlam": "degisim"
+    }
+   ]
+  },
+  {
+   "tur": "harita",
+   "harita_turu": "rota",
+   "yil": 1815,
+   "kamera": {
+    "merkez": [
+     16.37,
+     48.2
+    ],
+    "genislik_km": 2600
+   },
+   "devletler": [
+    {
+     "ad": "Habsburg",
+     "rakip": false
+    }
+   ],
+   "sehirler": [
+    {
+     "ad": "Viyana",
+     "vurgu": true,
+     "konum": [
+      16.37,
+      48.2
+     ]
+    }
+   ],
+   "rotalar": [
+    {
+     "yol": [
+      "Paris",
+      "Viyana"
+     ],
+     "ikon": "atli",
+     "etiket": "1815 Kararları",
+     "tur": "rota"
+    }
+   ],
+   "anlatim": [
+    {
+     "metin": "1. SEBEP: 1815'te Napolyon yenilince Viyana Kongresi daimi tarafsızlığı resmen tanıdı.",
+     "kartlar": [
+      "C5",
+      "C6",
+      "C13"
+     ],
+     "anlam": "neden"
+    },
+    {
+     "metin": "Böylece dünyada resmi tarafsızlığı uygulayan en eski ülke oldu.",
+     "kartlar": [
+      "C1",
+      "C3"
+     ],
+     "anlam": "tanim"
+    }
+   ]
+  },
+  {
+   "tur": "olcek",
+   "baslik": "ORDU SEFERBERLİĞİ (KİŞİ)",
+   "birim": "asker",
+   "ogeler": [
+    {
+     "etiket": "1. Dünya Savaşı",
+     "deger": 250000
+    },
+    {
+     "etiket": "2. Dünya Savaşı",
+     "deger": 400000
+    }
+   ],
+   "anlatim": [
+    {
+     "metin": "2. SEBEP: Tarafsızlık silahsızlık değildi; 100 bini cephede 400 bin asker seferber edildi.",
+     "kartlar": [
+      "C22",
+      "C30"
+     ],
+     "anlam": "buyukluk"
+    }
+   ]
+  },
+  {
+   "tur": "panel",
+   "baslik": "KÜRESEL EKONOMİ VE VARLIKLAR",
+   "paneller": [
+    {
+     "etiket": "Bölge Uçuşları",
+     "tur": "akis",
+     "model": "ucus",
+     "odak": "ZRH"
+    },
+    {
+     "etiket": "Nüfus Dağılımı",
+     "tur": "akis",
+     "model": "nufus",
+     "odak": "IST"
+    }
+   ],
+   "anlatim": [
+    {
+     "metin": "3. SEBEP: Yalnızca Rus varlıkları bile İsviçre bankalarında 11 milyar dolardan fazladır.",
+     "kartlar": [
+      "C10"
+     ],
+     "anlam": "buyukluk"
+    },
+    {
+     "metin": "Fakat bu 207 yıllık tarafsızlık zinciri yaptırımlarla resmen kırıldı.",
+     "kartlar": [
+      "C2",
+      "C9"
+     ],
+     "anlam": "degisim"
+    }
+   ]
+  },
+  {
+   "tur": "dunya",
+   "etiket": "TARTIŞMA | KARAR",
+   "kamera": {
+    "merkez": [
+     8.2,
+     46.8
+    ],
+    "genislik_km": 1200
+   },
+   "ulkeler": [
+    {
+     "iso": "CH"
+    }
+   ],
+   "toplar": [
+    {
+     "iso": "CH",
+     "konum": [
+      8.2,
+      46.8
+     ],
+     "ifade": "saskin",
+     "sapka": "yok"
+    }
+   ],
+   "buyuk_yazi": {
+    "yazi": "SENCE KİM HAKLIYDI?",
+    "ust": "TARAFSIZLIK BOZULDU",
+    "cumle": 0
+   },
+   "anlatim": [
+    {
+     "metin": "İki cihan harbinden kaçan İsviçre sence tarafsızlığı terk etmekte haklı mıydı?",
+     "kartlar": [
+      "C1",
+      "C9"
+     ],
+     "anlam": "neden"
+    }
+   ]
+  }
+ ],
+ "_dikey": true
+}
