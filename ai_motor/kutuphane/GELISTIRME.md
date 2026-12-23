@@ -14,3 +14,14 @@ Durum: bütün kartlar taslak, kütüphane üretime bağlı değil. Otlukbeli ya
 10. **Hata defteri:** Her filmde bulunan hata karta "kaçın" olarak eklenir; aynı hata ikinci kez yapılmaz.
 
 Sınır: Atatürk ve yakın tarih kişileri yapay yüzle ya da uydurma sözle canlandırılmaz. Peygamber ve sahabe tasvir edilmez.
+
+## 23 Aralık: dış öneri incelemesinden alınanlar (ChatGPT listesi)
+
+Otlukbeli yayınlandıktan sonra, bu sırayla:
+1. **Üretim manifestosu:** Film başına tek JSON; her sahnenin durumu (kare/video/ses/onay), sürüm sayısı, istem, tohum, model sürümü, kaynak kare, elle kurgu kaydı (ör. 60_s064 = çekim1 0–43 + çekim2 42–80).
+2. **Ret kuralı:** Kritik dönem hatası (yanlış silah, kıyafet, bayrak) varsa puana bakılmaz, sahne reddedilir. Ağırlıklı ortalama tek başına karar vermez.
+3. **Ayrı ses katmanları:** konuşma, anlatım, müzik, efekt, ortam ayrı dosya olarak saklanır; tek ses için film baştan kurulmaz.
+4. **Karakter referans seti:** ön/yan/yarım boy + kıyafet + renk paleti (karakterler.json'a bağlanır).
+5. **Sahne türüne göre kamera + mercek + süre tablosu** (yonetmen.py'de kamera alanı var; mercek ve süre eklenecek).
+
+Alınmayanlar / sonraya: yüzdelik "genel film puanı" (yanıltıcı güven), ayrı "ritim motoru" (önce izleyici tutma verisi), karmaşık kuyruk sistemi (tek makinede gereksiz).
