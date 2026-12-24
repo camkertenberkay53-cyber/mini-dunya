@@ -86,7 +86,11 @@ def alan_ciz(cr, o, H, w, h, t, W, Hh):
     if a <= .01: return
     P = np.array(o["kose"], float); Q = []
     for i in range(len(P)): Q += [P[i] * (1 - s) + P[(i + 1) % len(P)] * s for s in np.linspace(0, 1, 16, endpoint=False)]
-    Q = yere(H, Q, w, h) * [W, Hh]; R = RENK[o["taraf"]]; k_ = Hh / 1080; yol_ciz(cr, Q); cr.set_source_rgba(*R, .07 * a); cr.fill_preserve(); cr.set_source_rgba(0, 0, 0, .4 * a); cr.set_line_width(5 * k_); cr.stroke(); u = yum((t - o["ac"]) / 1.1); n = max(2, int(len(Q) * u)); cr.move_to(*Q[0]); [cr.line_to(*q) for q in Q[1:n]]
+    Q = yere(H, Q, w, h) * [W, Hh]; R = RENK[o["taraf"]]; k_ = Hh / 1080
+    if o.get('yumusak'):                                    # sınır çizgisi yok: birliğin üstünde hafif renk, kenarı eriyen
+        for g_, q in ((26, .05), (16, .06), (7, .08)): yol_ciz(cr, Q); cr.set_source_rgba(*R, q * a); cr.set_line_width(g_ * k_); cr.set_line_join(cairo.LINE_JOIN_ROUND); cr.stroke()
+        yol_ciz(cr, Q); cr.set_source_rgba(*R, o.get('dolgu', .15) * a); cr.fill(); return
+    yol_ciz(cr, Q); cr.set_source_rgba(*R, o.get('dolgu', .07) * a); cr.fill_preserve(); cr.set_source_rgba(0, 0, 0, .4 * a); cr.set_line_width(5 * k_); cr.stroke(); u = yum((t - o["ac"]) / 1.1); n = max(2, int(len(Q) * u)); cr.move_to(*Q[0]); [cr.line_to(*q) for q in Q[1:n]]
     if u >= .99: cr.close_path()
     cr.set_source_rgba(*(np.array(R) * .55 + .45), .95 * a); cr.set_line_width(2.6 * k_); cr.set_dash([16 * k_, 9 * k_], -t * 22 * k_); cr.stroke(); cr.set_dash([])
 
@@ -95,10 +99,44 @@ def ust_ciz(cr, s, t, W, Hh, sure):
     a = yum((t - .2) / .6) * yum((sure - .2 - t) / .4); k = Hh / 1080; cr.select_font_face("Cinzel", 0, 1); cr.set_font_size(24 * k); g = cr.text_extents(s)[4]; x, y = 62 * k, Hh - 62 * k; cr.rectangle(x - 18 * k, y - 34 * k, g + 36 * k, 50 * k); cr.set_source_rgba(.04, .035, .03, .62 * a); cr.fill(); cr.rectangle(x - 18 * k, y - 34 * k, 3 * k, 50 * k); cr.set_source_rgba(*bk.ALTIN, a); cr.fill(); cr.move_to(x, y); cr.set_source_rgba(*bk.KREM, a); cr.show_text(s)
 
 
+def etiket_ciz(cr, o, H, w, h, t, W, Hh):
+    """Küçük birlik etiketi: ad + komutan; ince çizgi birliğe iner. Gerçek görüntüyü kapatmayacak kadar sade."""
+    a = yum((t - o["ac"]) / .5) * yum((o["kapa"] - t) / .4)
+    if a <= .01 or not onde(H, o["yer"], w, h)[0]: return
+    k = Hh / 1080; px, py = yere(H, o["yer"], w, h)[0] * [W, Hh]; cr.select_font_face("Cinzel", 0, 1); cr.set_font_size(21 * k); g1 = cr.text_extents(o["ad"])[4]; cr.select_font_face("EB Garamond", 0, 0); cr.set_font_size(24 * k); g2 = cr.text_extents(o.get("alt", ""))[4]; gw = max(g1, g2) + 40 * k; gh = (72 if o.get("alt") else 42) * k
+    x = min(max(px + o.get("dx", 0) * W - gw / 2, 24 * k), W - gw - 24 * k); y = max(py - o.get("yuk", .10) * Hh - gh, 120 * k) - 6 * k * (1 - a); cx = min(max(px, x + 14 * k), x + gw - 14 * k); R = bk.TARAF[o["taraf"]]
+    cr.set_line_cap(cairo.LINE_CAP_ROUND)
+    for r, l in (((0, 0, 0, .45 * a), 5.5), ((*bk.ALTIN, .95 * a), 2.6)): cr.move_to(cx, y + gh); cr.line_to(cx + (px - cx) * yum((t - o["ac"]) / .7), y + gh + (py - y - gh) * yum((t - o["ac"]) / .7)); cr.set_source_rgba(*r); cr.set_line_width(l * k); cr.stroke()
+    cr.new_path(); cr.arc(px, py, 6.5 * k, 0, 7); cr.set_source_rgba(*bk.KREM, a); cr.fill_preserve(); cr.set_source_rgba(0, 0, 0, .6 * a); cr.set_line_width(2 * k); cr.stroke()
+    lg = cairo.LinearGradient(x, y, x, y + gh); lg.add_color_stop_rgba(0, *(np.array(R) * .42), .86 * a); lg.add_color_stop_rgba(1, .03, .03, .035, .82 * a); cr.rectangle(x, y, gw, gh); cr.set_source(lg); cr.fill_preserve(); cr.set_source_rgba(*bk.ALTIN, .9 * a); cr.set_line_width(2.4 * k); cr.stroke()
+    cr.select_font_face("Cinzel", 0, 1); cr.set_font_size(21 * k); cr.move_to(x + gw / 2 - g1 / 2, y + 29 * k); cr.set_source_rgba(*bk.KREM, a); cr.show_text(o["ad"])
+    if o.get("alt"): cr.select_font_face("EB Garamond", 0, 0); cr.set_font_size(24 * k); cr.move_to(x + gw / 2 - g2 / 2, y + 58 * k); cr.set_source_rgba(.88, .80, .62, a); cr.show_text(o["alt"])
+
+
+def serit_ciz(cr, o, t, W, Hh, sure):
+    """Üstte ince zaman şeridi: savaşın hangi evresindeyiz."""
+    a = yum((t - .1) / .6) * yum((sure - .1 - t) / .4); k = Hh / 1080; E = o["evreler"]; n = len(E); g = 1040 * k; x0 = W / 2 - g / 2; y = 50 * k; lg = cairo.LinearGradient(0, 0, 0, 135 * k); lg.add_color_stop_rgba(0, 0, 0, 0, .62 * a); lg.add_color_stop_rgba(1, 0, 0, 0, 0); cr.set_source(lg); cr.rectangle(0, 0, W, 135 * k); cr.fill()
+    cr.move_to(x0, y); cr.line_to(x0 + g, y); cr.set_source_rgba(*bk.KREM, .45 * a); cr.set_line_width(2 * k); cr.stroke(); cr.move_to(x0, y); cr.line_to(x0 + g * o["simdi"] / (n - 1), y); cr.set_source_rgba(*bk.ALTIN, a); cr.set_line_width(4 * k); cr.stroke()
+    for i, e in enumerate(E):
+        x = x0 + g * i / (n - 1); s = i == o["simdi"]; cr.new_path(); cr.arc(x, y, (10 if s else 6) * k, 0, 7); cr.set_source_rgba(*(bk.ALTIN if i <= o["simdi"] else (.7, .68, .62)), a); cr.fill(); cr.select_font_face("Cinzel", 0, 1 if s else 0); cr.set_font_size((23 if s else 19) * k); cr.move_to(x - cr.text_extents(e)[4] / 2, y + 40 * k); cr.set_source_rgba(*(bk.ALTIN if s else bk.KREM), (1 if s else .75) * a); cr.show_text(e)
+
+
+def an_ciz(cr, o, t, W, Hh):
+    """Savaşın dönüm noktası: alt ortada başlık ve en çok iki satır açıklama."""
+    a = yum((t - o["ac"]) / .6) * yum((o["kapa"] - t) / .5); k = Hh / 1080
+    if a <= .01: return
+    cr.select_font_face("EB Garamond", 0, 0); cr.set_font_size(31 * k); gw = max([cr.text_extents(s)[4] for s in o["satir"]] + [420 * k]) + 90 * k; gh = (78 + 42 * len(o["satir"])) * k; x, y = W / 2 - gw / 2, Hh - gh - 58 * k; cr.save(); u = yum((t - o["ac"]) / .7); cr.rectangle(W / 2 - gw / 2 * u - 3, y - 4, gw * u + 6, gh + 8); cr.clip()
+    lg = cairo.LinearGradient(x, 0, x + gw, 0); [lg.add_color_stop_rgba(p, .03, .028, .025, q * a) for p, q in ((0, 0), (.12, .8), (.88, .8), (1, 0))]; cr.rectangle(x, y, gw, gh); cr.set_source(lg); cr.fill(); lg = cairo.LinearGradient(x, 0, x + gw, 0); [lg.add_color_stop_rgba(p, *bk.ALTIN, q * a) for p, q in ((0, 0), (.2, 1), (.8, 1), (1, 0))]
+    for yy in (y, y + gh): cr.move_to(x, yy); cr.line_to(x + gw, yy); cr.set_source(lg); cr.set_line_width(3 * k); cr.stroke()
+    cr.select_font_face("Cinzel", 0, 1); cr.set_font_size(33 * k); cr.move_to(W / 2 - cr.text_extents(o["baslik"])[4] / 2, y + 48 * k); cr.set_source_rgba(*bk.ALTIN, a); cr.show_text(o["baslik"]); cr.select_font_face("EB Garamond", 0, 0); cr.set_font_size(31 * k)
+    for i, s in enumerate(o["satir"]): q = a * yum((t - o["ac"] - .5 - .35 * i) / .5); cr.move_to(W / 2 - cr.text_extents(s)[4] / 2, y + (90 + 42 * i) * k); cr.set_source_rgba(*bk.KREM, q); cr.show_text(s)
+    cr.restore()
+
+
 def main(tan, gir, cik):
     bk.yazitipi(); D = json.load(open(tan)); D = D.get(os.path.basename(gir).split(".")[0].split("_")[0], D) if "oklar" not in D and "kutular" not in D else D; Hm, w, h = kamera_izle(gir)
     q = subprocess.run(["ffprobe", "-v", "error", "-select_streams", "v", "-show_entries", "stream=width,height,avg_frame_rate", "-of", "csv=p=0", gir], capture_output=True, text=True).stdout.strip().split(","); W, Hh = int(q[0]), int(q[1]); a, b = q[2].split("/"); fps = int(a) / int(b); sure = len(Hm) / fps
-    for o in D.get("oklar", []) + D.get("alanlar", []) + D.get("kutular", []): o["kapa"] = min(o["kapa"], sure - .05)
+    for o in D.get("oklar", []) + D.get("alanlar", []) + D.get("kutular", []) + D.get("etiketler", []) + D.get("anlar", []): o["kapa"] = min(o["kapa"], sure - .05)
     for k in D.get("kutular", []):
         if k.get("takip"): k["_iz"] = birlik_izle(gir, k)
     st = {"n": 0}; bk.izdusum = lambda P, k, t, W_, H_: tuple(k["_iz"][min(st["n"], len(k["_iz"]) - 1)] * [W_, H_]) if k.get("takip") else tuple(yere(Hm[min(st["n"], len(Hm) - 1)], k["yer"], w, h)[0] * [W_, H_])     # kutunun çizgisi araziye bağlı
@@ -109,7 +147,10 @@ def main(tan, gir, cik):
         buf = bytearray(ham); su = cairo.ImageSurface(cairo.FORMAT_ARGB32, W, Hh, memoryview(buf), W * 4); cr = cairo.Context(su); n = st["n"]; t = n / fps; H = Hm[min(n, len(Hm) - 1)]
         for o in D.get("alanlar", []): alan_ciz(cr, o, H, w, h, t, W, Hh)
         for o in D.get("oklar", []): ok_ciz(cr, o, H, w, h, t, W, Hh)
+        for o in D.get('etiketler', []): etiket_ciz(cr, o, H, w, h, t, W, Hh)
         bk.ciz(cr, D, t, W, Hh)
+        if D.get('serit'): serit_ciz(cr, D['serit'], t, W, Hh, sure)
+        for o in D.get('anlar', []): an_ciz(cr, o, t, W, Hh)
         if D.get("ust"): ust_ciz(cr, D["ust"], t, W, Hh, sure)
         su.flush(); c.stdin.write(bytes(buf)); st["n"] += 1
     c.stdin.close(); c.wait(); print("KATMAN_TAMAM", st["n"], "kare")
