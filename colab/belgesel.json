@@ -205,6 +205,10 @@
   },
   "s101": {
    "ek": "s113"
+  },
+  "s097": {
+   "ek": "e_takip",
+   "ek_once": true
   }
  },
  "zemin_klip": {
