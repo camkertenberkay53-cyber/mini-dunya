@@ -1,0 +1,235 @@
+{
+ "baslik": "Japonya'nın Ordusu Neden Bu Kadar Küçük? 🇯🇵 (2. Bölüm)",
+ "aciklama": "Tokyo Körfezi'nde imzalanan teslimiyetten Öz Savunma Kuvvetleri'ne uzanan süreç: 1950 Kore Savaşı'nın değiştirdiği dengeler ve Japonya'nın savunma yapısı.",
+ "sahneler": [
+  {
+   "tur": "harita",
+   "harita_turu": "rota",
+   "yil": 1950,
+   "kamera": {
+    "merkez": [
+     132.0,
+     36.0
+    ],
+    "genislik_km": 2400
+   },
+   "devletler": [
+    {
+     "ad": "Japonya",
+     "rakip": false,
+     "yayilma_merkezi": "Tokyo"
+    }
+   ],
+   "sehirler": [
+    {
+     "ad": "Tokyo",
+     "vurgu": true,
+     "konum": [
+      139.7,
+      35.7
+     ]
+    }
+   ],
+   "rotalar": [
+    {
+     "yol": [
+      "Tokyo",
+      "Pusan"
+     ],
+     "ikon": "ordu",
+     "etiket": "Kore'ye Sevk",
+     "tur": "ok"
+    }
+   ],
+   "isaretler": [
+    {
+     "ikon": "savas",
+     "yer": "Pusan",
+     "etiket": "Kore Savaşı 1950"
+    }
+   ],
+   "anlatim": [
+    {
+     "metin": "1950'de Kore Savaşı çıkınca Japonya'daki ABD birlikleri hemen cepheye kaydırıldı.",
+     "kartlar": [
+      "C9",
+      "C27"
+     ],
+     "anlam": "hareket"
+    }
+   ]
+  },
+  {
+   "tur": "harita",
+   "harita_turu": "buyume",
+   "yil": 1954,
+   "kamera": {
+    "merkez": [
+     138.0,
+     37.0
+    ],
+    "genislik_km": 2000
+   },
+   "devletler": [
+    {
+     "ad": "Japonya",
+     "rakip": false,
+     "yayilma_merkezi": "Tokyo"
+    }
+   ],
+   "buyume": {
+    "devlet": "Japonya",
+    "yillar": [
+     1950,
+     1952,
+     1954
+    ]
+   },
+   "sayac": {
+    "deger": "75.000 polis",
+    "etiket": "Başlangıç Gücü",
+    "ikon": "asker"
+   },
+   "anlatim": [
+    {
+     "metin": "General MacArthur 75.000 kişilik Polis Rezervi kurdurdu; bu güç Öz Savunma Kuvvetleri'ne dönüştü.",
+     "kartlar": [
+      "C1",
+      "C7",
+      "C10",
+      "C11"
+     ],
+     "anlam": "degisim"
+    }
+   ]
+  },
+  {
+   "tur": "olcek",
+   "baslik": "SAVUNMA PERSONELİ (2015)",
+   "birim": "kişi",
+   "ogeler": [
+    {
+     "etiket": "Aktif Personel",
+     "deger": 247150
+    },
+    {
+     "etiket": "Rezerv Personel",
+     "deger": 56000
+    }
+   ],
+   "anlatim": [
+    {
+     "metin": "Japon Öz Savunma Kuvvetleri'nin 2015 itibarıyla 247.150 aktif personeli bulunmaktadır.",
+     "kartlar": [
+      "C18"
+     ],
+     "anlam": "buyukluk"
+    }
+   ]
+  },
+  {
+   "tur": "akis",
+   "model": "ucus",
+   "baslik": "KÜRESEL BAĞLANTI HATTI",
+   "odak": "HND",
+   "anlatim": [
+    {
+     "metin": "Ordu küçük kalsa da Tokyo küresel ticaret ve diplomasinin merkezinde kalmayı başardı.",
+     "kartlar": [
+      "C19"
+     ],
+     "anlam": "tanim"
+    }
+   ]
+  },
+  {
+   "tur": "dunya",
+   "etiket": "BÜTÇE | KIYAS",
+   "kamera": {
+    "merkez": [
+     85.0,
+     35.0
+    ],
+    "genislik_km": 9500
+   },
+   "kamera_son": {
+    "merkez": [
+     35.0,
+     39.0
+    ],
+    "genislik_km": 3500
+   },
+   "ulkeler": [
+    {
+     "iso": "JP"
+    },
+    {
+     "iso": "TR"
+    }
+   ],
+   "toplar": [
+    {
+     "iso": "TR",
+     "konum": [
+      35.0,
+      39.0
+     ],
+     "ifade": "saskin",
+     "sapka": "yok"
+    }
+   ],
+   "rozetler": [
+    {
+     "ikon": "para",
+     "deger": "%1,1 Bütçe",
+     "konum": [
+      139.7,
+      35.7
+     ],
+     "renk": "#2ecc71"
+    }
+   ],
+   "tasi": {
+    "iso": "JP",
+    "hedef": [
+     35.0,
+     39.0
+    ]
+   },
+   "anlatim": [
+    {
+     "metin": "GSYİH'sinin sadece yüzde 1,1'ini harcasa da dünyanın 10. büyük askeri bütçesine ulaşıyor.",
+     "kartlar": [
+      "C19"
+     ],
+     "anlam": "karsilastirma"
+    },
+    {
+     "metin": "Türkiye'den binlerce kilometre uzakta ama devasa bir güç!",
+     "konusan": "TR",
+     "anlam": "tanim"
+    }
+   ]
+  },
+  {
+   "tur": "alternatif",
+   "model": "gun_uzunlugu",
+   "baslik": "DÜNYA DENGELERİ DEĞİŞSEYDİ?",
+   "degerler": [
+    12,
+    24,
+    36
+   ],
+   "anlatim": [
+    {
+     "metin": "1945'teki o teslim belgesi imzalanmasaydı harita nasıl olurdu, yorumlarda tartışalım!",
+     "kartlar": [
+      "C23"
+     ],
+     "anlam": "neden"
+    }
+   ]
+  }
+ ],
+ "_dikey": true
+}

@@ -1,0 +1,278 @@
+{
+ "konu": "Japonya'nın ordusu neden bu kadar küçük",
+ "format": "shorts",
+ "kimlik": "s-2026-12-25-p2-japonya-nin-ordusu-neden-bu-kadar-kucuk",
+ "motor": "anlatim",
+ "notlar": [
+  "haritalar: ['rota', 'buyume']",
+  "anlamsal kamera: 1 sahneye anlama göre kamera hareketi verildi",
+  "anlatım temposu 13.1 → 14.1 kr/sn (%8 hızlandırıldı)"
+ ],
+ "tarz": "dunya",
+ "parca": 2,
+ "cesitlilik": {
+  "kanca": "gun",
+  "aci": "hata",
+  "kapanis": "olmasaydi"
+ },
+ "dil": "tr",
+ "arama": [
+  "Japonya Öz Savunma Kuvvetleri",
+  "Japonya Anayasası'nın 9. maddesi",
+  "Japonya'nın işgali"
+ ],
+ "kanca_benzerligi": {
+  "oran": 0.58,
+  "en_benzer": "Dün o kritik anda kalmıştık: 8 milyar insanın tamamı tek bir günde tek şehre toplandı!"
+ },
+ "dogrulama": [
+  "çıkarıldı: 'Dün o kritik anda kalmıştık: 2 Eylül 1945'te Japon ordusu ta' (C23'te 2 Eylül 1945'te Tokyo Körfezi'nde teslim belgesi imza)",
+  "çıkarıldı: 'İmparatorluk ordusundan geriye hiçbir şey kalmadı!' (İmparatorluk ordusundan geriye hiçbir şey kalmadığına dair k)",
+  "düzeltildi: 'Japonya 247.150 aktif personeliyle devasa ekonomis' → 'Japon Öz Savunma Kuvvetleri'nin 2015 itibarıyla 24' (247.150 aktif personel sayısı C18'de 2015 yılı itibarıyla ve)",
+  "1 sahne cümlesi kalmadığı için çıkarıldı"
+ ],
+ "tamamlanan_konumlar": 1,
+ "atilan_ogeler": [],
+ "kelime": 75,
+ "diyalog_cumle": 1,
+ "ses_modeli": "gemini-3.8-flash-tts",
+ "ses_motoru": [
+  "gemini"
+ ],
+ "anlamsal_plan": [
+  {
+   "sahne": 1,
+   "tur": "harita",
+   "anlam": "hareket",
+   "fiil_uyumu": true,
+   "kamera_niyeti": "takip",
+   "kamera": "sabit"
+  },
+  {
+   "sahne": 2,
+   "tur": "harita",
+   "anlam": "degisim",
+   "fiil_uyumu": true,
+   "kamera_niyeti": "sabit",
+   "kamera": "sabit"
+  },
+  {
+   "sahne": 3,
+   "tur": "olcek",
+   "anlam": "buyukluk",
+   "fiil_uyumu": true,
+   "kamera_niyeti": "uzaklas",
+   "kamera": "yok"
+  },
+  {
+   "sahne": 4,
+   "tur": "akis",
+   "anlam": "tanim",
+   "fiil_uyumu": null,
+   "kamera_niyeti": "serbest",
+   "kamera": "yok"
+  },
+  {
+   "sahne": 5,
+   "tur": "dunya",
+   "anlam": "karsilastirma",
+   "fiil_uyumu": true,
+   "kamera_niyeti": "kay",
+   "kamera": "yaklas"
+  },
+  {
+   "sahne": 6,
+   "tur": "alternatif",
+   "anlam": "neden",
+   "fiil_uyumu": null,
+   "kamera_niyeti": "kay",
+   "kamera": "yok"
+  }
+ ],
+ "gorsel_birlesim": {
+  "palet": "altin",
+  "yazi": "klasik",
+  "gecis": "kayma",
+  "kamera": "suzulme",
+  "doku": "temiz",
+  "yon": 1,
+  "cerceve": "tam",
+  "dekor_tohum": 836597,
+  "gecis_sn": 0.42
+ },
+ "gorunum": "altin",
+ "resim": {
+  "planli": 0,
+  "uretilen": 0
+ },
+ "duzen": {
+  "gorsel": 0.0,
+  "harita": 0.31,
+  "infografik": 0.69
+ },
+ "ses_temposu": {
+  "once": 13.1,
+  "sonra": 14.12,
+  "hedef": 15.0
+ },
+ "_tempo_orani": 1.08,
+ "sure_sn": 43.08,
+ "klip": {
+  "adet": 0,
+  "ekran_sn": 0,
+  "oran": 0.0
+ },
+ "gorsel_atif": [],
+ "foto_sayisi": 0,
+ "yakin_sayisi": 0,
+ "olcek_hesap": [],
+ "fizik_model": [],
+ "arsiv_sayisi": 0,
+ "yazi_cakismasi": 0,
+ "uydu_doku": {
+  "ad": "nasa_21600",
+  "genislik": 16384
+ },
+ "gorsel_tekrar": {
+  "kare": 29,
+  "tekrar_orani": 0.034
+ },
+ "sinir_kaynaklari": [
+  {
+   "devlet": "Japonya",
+   "kaynak": "Japan (USA)",
+   "sinir_yili": 1945
+  },
+  {
+   "devlet": "Japonya",
+   "kaynak": "Japan (USA)",
+   "sinir_yili": 1945
+  },
+  {
+   "buyume": "Japonya",
+   "sinir_yillari": [
+    1945,
+    1945,
+    1945
+   ]
+  }
+ ],
+ "gorsel_imza": [
+  "harita:rotalar",
+  "harita:buyume",
+  "olcek",
+  "akis",
+  "dunya:toplar",
+  "alternatif"
+ ],
+ "gorsel_kimlik": {
+  "sahne": [
+   "harita:rotalar",
+   "harita:buyume",
+   "olcek",
+   "akis",
+   "dunya:toplar",
+   "alternatif"
+  ],
+  "animasyon": [
+   "akis",
+   "alternatif",
+   "buyume",
+   "dunya",
+   "harita",
+   "isaretler",
+   "olcek",
+   "rotalar",
+   "sayac",
+   "toplar",
+   "ulkeler"
+  ],
+  "kamera": [
+   "sabit",
+   "sabit",
+   "yok",
+   "yok",
+   "yaklas",
+   "yok"
+  ],
+  "varlik": [
+   "ikon:asker",
+   "ikon:ordu",
+   "ikon:para",
+   "ikon:savas"
+  ],
+  "zemin": [
+   "gorunum:altin",
+   "aile:akis",
+   "aile:alternatif",
+   "aile:dunya",
+   "aile:harita",
+   "aile:olcek",
+   "palet:altin",
+   "yazi:klasik",
+   "gecis:kayma",
+   "kameradili:suzulme",
+   "doku:temiz",
+   "cerceve:tam"
+  ]
+ },
+ "kare_izi": [
+  "b7476e0cb8c4611c|533f406e535d8544495e3f56|3f2e2e9404053267366053141154744d",
+  "1ed2848c25190c66|9b4f697b505b7c222a243a56|2534607cb56b332d982f34081b070a10",
+  "6e7563b9d023c686|6b4773664791a137282f2b3a|192e4c476db0883d4f45412f100d0512",
+  "373a305468314647|5a5a6072568a9e2a2b342645|191542427e9c8848503741244813040b",
+  "1cf58c3921092e2e|844d809560485a1827333567|2546bd27864a6e258e512c0710070712",
+  "1cfdc819299ac436|6d31515f486aff21252e3c40|1f3b9d296e352315804d432f22393727",
+  "3cfdca39019ac42b|6442425e4d7eef1927332a59|1e3d9b356d362216834e422c21363425",
+  "3cf9cc19019ec633|6f41475d438fe51d272f2c4c|1e428c35663822168954472f1e343226",
+  "1cf9c8390196e433|743946643e79f823242e304a|1e3f9b2e6c362516885348311c313021",
+  "ecf000c0e0c14a00|a92017171ba8ff30181b097a|3dc2c94016290303abe3060604040404",
+  "ecf2e8a0accc1361|ff050e132053ff19111106c1|3ba5892f9faf0202677e100c03030203",
+  "ece0e5aaaccc4900|ff121614223eff21151509b0|338d742988950101576b604b02030302",
+  "ecf0a9a4accc2900|ff140f152355ff21141210b4|3592782888940101566a5e4603030303",
+  "e871c8a55dba0000|2f1a1530418dff3b29281f23|1adddf1f6a7335192d2f413101010101",
+  "e871c8a55de80000|3b181b2b427fff332b241c23|18c0d01d6171341a2851662c01010101",
+  "e873c8a51df80000|321b24295c8eff45222a241c|17b9c91e63733b27264b613001010101",
+  "e833c8a51df80000|3b191a424896ff4a242b1e15|18b7c0246a773f2726455b3001010101",
+  "305b21d6c848c95d|3f383b605b83b9544d453c2b|3c608d4155563e40594f39250a0f1d26",
+  "3089215360446c76|42393f525b83b658464f3336|3d608b4b6153443e5f513521080e0e20",
+  "32a99143684c66bc|3f36475f5a7ebb5448442a3e|38658546664b403b5f563b21090c1426",
+  "b0a9994b614c6697|42314055507cd5425447323e|33698842724f473e57533a200a0b0c24",
+  "b1c7c42930a53ae7|413d4161667fa05d43433935|286e7547554a503b65543f2c190b0d25",
+  "300b0b564048cd9c|4735455b4474c6614348442d|3866873f675642475a4c3c1f090b1520",
+  "308b1b564948cd1d|4c3c44694b76a96544423537|3c657a3e575446495f5338220a0c1927",
+  "f040c44000e80000|3a0a08171f97ff3b151b1218|6fffff4a103106020922240904040404",
+  "f0f095d090e00000|721a1925306fff2a25120a0e|52f4f33c3847383124382a0703030303",
+  "e8f0859090e00000|761120223d89ff3c15181011|53eeec3f3a473832253b2b0803030303",
+  "ecf0859090e00000|7d1719223a84ff470e101417|56e6e7433d4a3833273a290803030303",
+  "e4f085d090c00000|781821263a86ff32181a0d15|59e9ea443d4e36312635240703030303"
+ ],
+ "ozgunluk": {
+  "puan": 58,
+  "karsilastirilan": 10,
+  "en_benzer": [
+   {
+    "video": "s-2026-12-25-napolyon-waterloo-yu-kazansaydi-ne-olurdu",
+    "sahne": 0.333,
+    "animasyon": 0.667,
+    "kamera": 0.778,
+    "varlik": 0.25,
+    "zemin": 0.389,
+    "kare": 0.31,
+    "toplam": 0.417
+   }
+  ]
+ },
+ "kalite_hatalari": [],
+ "gecti": true,
+ "mp4": {
+  "yol": "/tmp/otonom_cikti/video/s-2026-12-25-p2-japonya-nin-ordusu-neden-bu-kadar-kucuk.mp4",
+  "boyut": 20127173
+ },
+ "bolumler": null,
+ "sure_toplam_sn": 318.0,
+ "maliyet": {
+  "usd": 0.0735,
+  "tl": 3.67
+ }
+}
