@@ -3275,8 +3275,8 @@
     ]
    ],
    "uzak": [
-    6.4,
-    5.8
+    5.4,
+    4.7
    ],
    "yon": [
     84,
@@ -3462,28 +3462,36 @@
     "birlik": 1,
     "ad": "Uzun Hasan",
     "taraf": 1,
-    "punto": 40
+    "punto": 40,
+    "dx": 0,
+    "dy": -215
    },
    {
     "birlik": 0,
     "ad": "Zeynel Mirza",
     "taraf": 1,
     "u": 0.15,
-    "punto": 40
+    "punto": 40,
+    "dx": -150,
+    "dy": -105
    },
    {
     "birlik": 2,
     "ad": "Uğurlu Mehmed",
     "taraf": 1,
     "u": 0.25,
-    "punto": 40
+    "punto": 40,
+    "dx": 150,
+    "dy": -105
    },
    {
     "birlik": 3,
     "ad": "Fatih Sultan Mehmed",
     "taraf": 0,
     "u": 0.1,
-    "punto": 40
+    "punto": 40,
+    "dx": 0,
+    "dy": -74
    }
   ]
  }
