@@ -6,7 +6,7 @@ import json, math, os, subprocess, sys
 import numpy as np
 BURASI = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, BURASI)
 import arazi_3b as A
-W, H, FPS, SS, N = 1920, 1080, 30, 2, int(os.environ.get("ARAZI_N", "3072"))
+(W, H), FPS, SS, N = map(int, os.environ.get("ORDU_BOY", "1920x1080").split("x")), 30, 2, int(os.environ.get("ARAZI_N", "3072"))
 A.N = N
 SP = 96                                                       # figür karesi
 RENK = {0: (0.70, 0.13, 0.10), 1: (0.14, 0.30, 0.50), -1: (0.95, 0.88, 0.70)}
@@ -359,8 +359,8 @@ class Sahne:
             metin(cr, k["alt"], x, y + 208, 28, METIN_FONT, KREM, 0.9 * a, "orta", en_cok=gw - 60)
         gr = cairo.LinearGradient(0, H - 210, 0, H); gr.add_color_stop_rgba(0, 0, 0, 0, 0); gr.add_color_stop_rgba(1, 0, 0, 0, 0.62 * gir); cr.set_source(gr); cr.rectangle(0, H - 210, W, 210); cr.fill()
         cr.set_source_rgba(*ALTIN, gir); cr.rectangle(90, H - 138, 5, 84); cr.fill()
-        metin(cr, buyuk(s.S["baslik"]), 114, H - 100, 42, BASLIK_FONT, KREM, gir, kalin=True, aralik=2, en_cok=1300); metin(cr, s.S.get("alt", ""), 114, H - 60, 27, METIN_FONT, ALTIN, gir)
-        for j, z in enumerate(["Uydu: Sentinel-2 cloudless, EOX (Copernicus 2016), CC BY 4.0 · Yükseklik: SRTM / AWS", "Temsilî canlandırma · konumlar yaklaşık"]): metin(cr, z, W - 40, H - 26 - 20 * j, 15, METIN_FONT, KREM, gir * 0.6, "sag")
+        metin(cr, buyuk(s.S["baslik"]), 114, H - 100, 42, BASLIK_FONT, KREM, gir, kalin=True, aralik=2, en_cok=min(1300, W - 180)); metin(cr, s.S.get("alt", ""), 114, H - 60, 27, METIN_FONT, ALTIN, gir)
+        for j, z in enumerate([] if W < H else ["Uydu: Sentinel-2 cloudless, EOX (Copernicus 2016), CC BY 4.0 · Yükseklik: SRTM / AWS", "Temsilî canlandırma · konumlar yaklaşık"]): metin(cr, z, W - 40, H - 26 - 20 * j, 15, METIN_FONT, KREM, gir * 0.6, "sag")
 
     def ciz(s, cikti, kareler=None):
         import cairo, cv2

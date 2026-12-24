@@ -1,10 +1,107 @@
-{"cekimler":[
- {"dosya":"123_u067","bas":0.6,"sure":1.8,"x":0.5,"kararma":0.4,"yazi":"İki süvari","efekt":0.4,"vurus":true},
- {"dosya":"59_s063","bas":0.8,"sure":2.2,"x":0.45,"yazi":"Tek bir düello","efekt":0.4},
- {"dosya":"230_e_duello","bas":0.0,"sure":2.4,"x":0.45,"efekt":0.7,"vurus":true},
- {"dosya":"60_s064","bas":0.5,"sure":2.6,"x":0.5,"efekt":0.7},
- {"dosya":"61_s065","bas":0.8,"sure":2.6,"x":0.5,"efekt":0.7,"vurus":true},
- {"dosya":"62_s066","bas":0.6,"sure":2.4,"x":0.5,"efekt":0.8,"vurus":true},
- {"dosya":"62_s066","bas":3.8,"sure":1.8,"x":0.35,"efekt":0.4},
- {"dosya":"229_e_meydan","bas":2.6,"sure":2.4,"x":0.5,"efekt":0.6}],
- "kart":{"baslik":"Otlukbeli 1473","alt":"Sinematik belgesel","cagri":"Tam film Harp Sineması'nda","sure":3.2}}
+{
+ "cekimler": [
+  {
+   "dosya": "229_e_meydan",
+   "hud": "e_meydan",
+   "bas": 0.4,
+   "sure": 3.6,
+   "x": [
+    0.46,
+    0.48
+   ],
+   "alt": "11 Ağustos 1473 · Otlukbeli",
+   "efekt": 0.4,
+   "vurus": true
+  },
+  {
+   "ordu": "kusatma_d",
+   "sure": 3.8,
+   "alt": "Uzun Hasan tepeleri tuttu"
+  },
+  {
+   "dosya": "119_u063",
+   "hud": "u063",
+   "bas": 0.5,
+   "sure": 3.0,
+   "x": [
+    0.44,
+    0.42
+   ],
+   "alt": "Kanatlar karşı karşıya",
+   "efekt": 0.4
+  },
+  {
+   "dosya": "127_u092",
+   "hud": "u092",
+   "etiket": [
+    1,
+    0
+   ],
+   "bas": 1.6,
+   "sure": 3.2,
+   "x": [
+    0.52,
+    0.52
+   ],
+   "alt": "Zincirli arabalardan bir kale",
+   "efekt": 0.3,
+   "vurus": true
+  },
+  {
+   "dosya": "129_u097",
+   "hud": "u097",
+   "bas": 0.2,
+   "sure": 2.6,
+   "x": [
+    0.55,
+    0.48
+   ],
+   "alt": "Toplar konuşuyor",
+   "efekt": 0.8,
+   "vurus": true
+  },
+  {
+   "dosya": "123_u067",
+   "hud": "u067",
+   "bas": 2.2,
+   "sure": 2.8,
+   "x": [
+    0.5,
+    0.5
+   ],
+   "alt": "Ve iki süvari çarpışıyor",
+   "efekt": 0.7,
+   "vurus": true
+  },
+  {
+   "dosya": "126_u077",
+   "hud": "u077",
+   "bas": 1.0,
+   "sure": 2.6,
+   "x": [
+    0.4,
+    0.42
+   ],
+   "alt": "Çember kapanıyor",
+   "efekt": 0.4
+  },
+  {
+   "dosya": "131_u106",
+   "hud": "u106",
+   "bas": 1.5,
+   "sure": 2.4,
+   "x": [
+    0.5,
+    0.5
+   ],
+   "alt": "Bozgun",
+   "efekt": 0.4
+  }
+ ],
+ "kart": {
+  "baslik": "Otlukbeli 1473",
+  "alt": "Sinematik belgesel",
+  "cagri": "Tam film Harp Sineması'nda",
+  "sure": 3.0
+ }
+}
