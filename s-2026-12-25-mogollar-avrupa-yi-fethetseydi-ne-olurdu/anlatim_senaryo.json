@@ -1,0 +1,365 @@
+{
+ "baslik": "Moğollar Avrupa'yı Neden Fethetmedi? 🏹",
+ "aciklama": "Moğol orduları 1241'de Avrupa'nın içlerine kadar girdi ama aniden geri çekildiler. Yaygın efsanenin aksine onları durduran şövalyeler değil, bir hanın ölümü ve doğa şartlarıydı. Peki Avrupa tamamen fethedilseydi ne olurdu?",
+ "sahneler": [
+  {
+   "tur": "dunya",
+   "etiket": "EFSANE | GERÇEK",
+   "baslik": "AVRUPA'YI KİM KURTARDI?",
+   "kamera": {
+    "merkez": [
+     19.0,
+     47.5
+    ],
+    "genislik_km": 2800
+   },
+   "ulkeler": [
+    {
+     "iso": "HU"
+    },
+    {
+     "iso": "PL"
+    }
+   ],
+   "toplar": [
+    {
+     "iso": "HU",
+     "konum": [
+      19.0,
+      47.5
+     ],
+     "ifade": "kizgin",
+     "sapka": "asker"
+    },
+    {
+     "iso": "MN",
+     "konum": [
+      24.0,
+      49.0
+     ],
+     "ifade": "kararli",
+     "sapka": "asker"
+    }
+   ],
+   "anlatim": [
+    {
+     "metin": "Yaygın efsaneye göre Avrupa şövalyeleri Moğolları durdurdu, oysa gerçek tamamen farklıydı.",
+     "anlam": "tanim"
+    },
+    {
+     "metin": "Biz durdurduk sanıyordum!",
+     "konusan": "HU"
+    }
+   ]
+  },
+  {
+   "tur": "harita",
+   "harita_turu": "savas",
+   "yil": "1241",
+   "kamera": {
+    "merkez": [
+     20.9,
+     47.9
+    ],
+    "genislik_km": 1200
+   },
+   "devletler": [
+    {
+     "ad": "Macaristan",
+     "rakip": true,
+     "yayilma_merkezi": "Budapeşte"
+    },
+    {
+     "ad": "Altın Orda",
+     "rakip": false,
+     "yayilma_merkezi": "Saray"
+    }
+   ],
+   "savas": {
+    "yer": "Mohi",
+    "taraflar": [
+     "Altın Orda",
+     "Macaristan"
+    ],
+    "kazanan": "Altın Orda",
+    "etiket": "Mohi 1241"
+   },
+   "anlatim": [
+    {
+     "metin": "11 Nisan 1241'deki Mohi Muharebesinde yaklaşık 60 bin kişilik Macar ordusu hezimete uğradı.",
+     "kartlar": [
+      "C3",
+      "C24"
+     ],
+     "anlam": "olay"
+    }
+   ]
+  },
+  {
+   "tur": "dunya",
+   "etiket": "İŞGAL | 1241-1242",
+   "kamera": {
+    "merkez": [
+     16.5,
+     46.0
+    ],
+    "genislik_km": 2200
+   },
+   "kamera_son": {
+    "merkez": [
+     15.0,
+     45.0
+    ],
+    "genislik_km": 1800
+   },
+   "ulkeler": [
+    {
+     "iso": "AT"
+    },
+    {
+     "iso": "HR"
+    }
+   ],
+   "ordular": [
+    {
+     "iso": "MN",
+     "konum": [
+      19.0,
+      47.5
+     ],
+     "hedef": [
+      16.0,
+      48.0
+     ],
+     "sayi": 8
+    }
+   ],
+   "efekt": {
+    "tur": "yangin",
+    "ulkeler": [
+     "AT",
+     "HR"
+    ],
+    "cumle": 0
+   },
+   "damga": {
+    "yazi": "DURDURULAMAZ",
+    "cumle": 0
+   },
+   "anlatim": [
+    {
+     "metin": "1242 boyunca Avusturya ve Dalmaçya kıyılarına kadar yayılan ordu hızla ilerledi.",
+     "kartlar": [
+      "C25"
+     ],
+     "anlam": "hareket"
+    }
+   ]
+  },
+  {
+   "tur": "olcek",
+   "baslik": "1. SEBEP: LİDERİN KARARI",
+   "birim": "km",
+   "ogeler": [
+    {
+     "etiket": "Macaristan - Moğolistan Mesafesi",
+     "deger": 6000
+    },
+    {
+     "etiket": "Türkiye Doğu - Batı Genişliği",
+     "deger": 1600
+    }
+   ],
+   "anlatim": [
+    {
+     "metin": "1. LİDERİN KARARI: Ögeday Han Aralık 1241'de ölünce kurultay için sefer askıya alındı.",
+     "kartlar": [
+      "C8",
+      "C26"
+     ],
+     "anlam": "neden"
+    },
+    {
+     "metin": "Bu mesafe Türkiye'nin doğusu ile batısının neredeyse dört katıydı.",
+     "anlam": "karsilastirma"
+    }
+   ]
+  },
+  {
+   "tur": "panel",
+   "baslik": "2. DOĞAL ŞARTLAR: ÇAMUR",
+   "paneller": [
+    {
+     "etiket": "Atlar Aç Kaldı",
+     "tur": "olcek",
+     "baslik": "OTLAKLAR TÜKENDİ",
+     "birim": "gün",
+     "ogeler": [
+      {
+       "etiket": "Otlak Süresi",
+       "deger": 30
+      }
+     ]
+    },
+    {
+     "etiket": "Nemli Hava",
+     "tur": "olcek",
+     "baslik": "YAYLAR ZAYIFLADI",
+     "birim": "nem",
+     "ogeler": [
+      {
+       "etiket": "Bahar Yağışı",
+       "deger": 90
+      }
+     ]
+    }
+   ],
+   "anlatim": [
+    {
+     "metin": "2. DOĞAL ŞARTLAR: 1242 ilkbaharında bataklığa dönen Macar ovaları atların beslenmesini bitirdi.",
+     "kartlar": [
+      "C6"
+     ],
+     "anlam": "neden"
+    },
+    {
+     "metin": "Aşırı yağışlar Moğolların kompozit yaylarını da zayıflatarak savaş gücünü düşürdü.",
+     "kartlar": [
+      "C6"
+     ],
+     "anlam": "neden"
+    }
+   ]
+  },
+  {
+   "tur": "teleskop",
+   "baslik": "İMPARATORLUĞUN AKILALMAZ BOYUTU",
+   "boyut": "alan",
+   "yon": "buyut",
+   "nesneler": [
+    {
+     "ad": "Macaristan",
+     "deger": 93000,
+     "birim": "km²",
+     "kaynak": "C27",
+     "guven": "yaklasik"
+    },
+    {
+     "ad": "Türkiye",
+     "deger": 783562,
+     "birim": "km²",
+     "kaynak": "C27",
+     "guven": "yaklasik"
+    }
+   ],
+   "anlatim": [
+    {
+     "metin": "Batu Han fethe devam etseydi feodal Avrupa büyük ihtimalle tamamen düşerdi.",
+     "kartlar": [
+      "C27"
+     ],
+     "anlam": "degisim"
+    }
+   ]
+  },
+  {
+   "tur": "harita",
+   "harita_turu": "buyume",
+   "yil": "1242",
+   "kamera": {
+    "merkez": [
+     20.0,
+     48.0
+    ],
+    "genislik_km": 1500
+   },
+   "devletler": [
+    {
+     "ad": "Macaristan",
+     "rakip": false,
+     "yayilma_merkezi": "Budapeşte"
+    }
+   ],
+   "buyume": {
+    "devlet": "Macaristan",
+    "yillar": [
+     1241,
+     1245
+    ]
+   },
+   "isaretler": [
+    {
+     "ikon": "kale",
+     "yer": "Budin",
+     "etiket": "Taş Kaleler"
+    }
+   ],
+   "anlatim": [
+    {
+     "metin": "Nitekim Macarlar 1241 sonrasında hızla alınması zor kaleler inşa edip taktiklerini yeniledi.",
+     "kartlar": [
+      "C4"
+     ],
+     "anlam": "degisim"
+    }
+   ]
+  },
+  {
+   "tur": "dunya",
+   "etiket": "KARAR | SONUÇ",
+   "kamera": {
+    "merkez": [
+     15.0,
+     50.0
+    ],
+    "genislik_km": 3000
+   },
+   "ulkeler": [
+    {
+     "iso": "HU"
+    },
+    {
+     "iso": "DE"
+    },
+    {
+     "iso": "FR"
+    }
+   ],
+   "toplar": [
+    {
+     "iso": "MN",
+     "konum": [
+      15.0,
+      50.0
+     ],
+     "ifade": "kararli",
+     "sapka": "asker"
+    }
+   ],
+   "buyuk_yazi": {
+    "yazi": "SEN NE YAPARDIN?",
+    "ust": "TAHT MI, AVRUPA MI?",
+    "cumle": 1
+   },
+   "anlatim": [
+    {
+     "metin": "Avrupa'yı şövalyeler değil, Ögeday'ın ölümü ve çamurlu bataklıklar kurtardı.",
+     "kartlar": [
+      "C6",
+      "C8"
+     ],
+     "anlam": "tanim"
+    },
+    {
+     "metin": "Siz 1241'de Batu Han'ın yerinde olsaydınız taht için döner miydiniz?",
+     "kartlar": [
+      "C8",
+      "C26"
+     ],
+     "anlam": "olay"
+    }
+   ]
+  }
+ ],
+ "_dikey": true
+}

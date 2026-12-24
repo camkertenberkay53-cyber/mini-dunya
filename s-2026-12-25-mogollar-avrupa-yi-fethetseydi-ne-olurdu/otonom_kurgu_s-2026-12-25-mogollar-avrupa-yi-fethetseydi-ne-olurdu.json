@@ -1,0 +1,324 @@
+{
+ "konu": "Moğollar Avrupa'yı fethetseydi ne olurdu",
+ "format": "shorts",
+ "kimlik": "s-2026-12-25-mogollar-avrupa-yi-fethetseydi-ne-olurdu",
+ "motor": "anlatim",
+ "notlar": [
+  "haritalar: ['savas', 'buyume']",
+  "anlamsal kamera: 3 sahneye anlama göre kamera hareketi verildi",
+  "anlatım temposu 12.9 → 13.9 kr/sn (%8 hızlandırıldı)"
+ ],
+ "tarz": "dunya",
+ "cesitlilik": {
+  "kanca": "efsane",
+  "aci": "lider",
+  "kapanis": "sen"
+ },
+ "dil": "tr",
+ "arama": [
+  "Moğolların Avrupa'yı istilası",
+  "Moğol İmparatorluğu",
+  "Ögedey Han"
+ ],
+ "kanca_benzerligi": {
+  "oran": 0.51,
+  "en_benzer": "Depremlerin tüm dünyaya rastgele dağıldığı söylenir ama gerçek tamamen farklıdır."
+ },
+ "dogrulama": [
+  "düzeltildi: 'Nitekim Macarlar 1241 sonrasında hızla taş kaleler' → 'Nitekim Macarlar 1241 sonrasında hızla alınması zo' (C4'te kalelerin 'taş' olduğuna dair bir ifade bulunmamaktadı)"
+ ],
+ "tamamlanan_konumlar": 3,
+ "atilan_ogeler": [],
+ "kelime": 124,
+ "diyalog_cumle": 1,
+ "ses_modeli": "gemini-3.8-flash-tts",
+ "ses_motoru": [
+  "gemini"
+ ],
+ "anlamsal_plan": [
+  {
+   "sahne": 1,
+   "tur": "dunya",
+   "anlam": "tanim",
+   "fiil_uyumu": null,
+   "kamera_niyeti": "serbest",
+   "kamera": "sabit"
+  },
+  {
+   "sahne": 2,
+   "tur": "harita",
+   "anlam": "olay",
+   "fiil_uyumu": null,
+   "kamera_niyeti": "yaklas",
+   "kamera": "yaklas"
+  },
+  {
+   "sahne": 3,
+   "tur": "dunya",
+   "anlam": "hareket",
+   "fiil_uyumu": true,
+   "kamera_niyeti": "takip",
+   "kamera": "kay"
+  },
+  {
+   "sahne": 4,
+   "tur": "olcek",
+   "anlam": "neden",
+   "fiil_uyumu": null,
+   "kamera_niyeti": "kay",
+   "kamera": "yok"
+  },
+  {
+   "sahne": 5,
+   "tur": "panel",
+   "anlam": "neden",
+   "fiil_uyumu": null,
+   "kamera_niyeti": "kay",
+   "kamera": "yok"
+  },
+  {
+   "sahne": 6,
+   "tur": "teleskop",
+   "anlam": "degisim",
+   "fiil_uyumu": false,
+   "kamera_niyeti": "sabit",
+   "kamera": "yok"
+  },
+  {
+   "sahne": 7,
+   "tur": "harita",
+   "anlam": "degisim",
+   "fiil_uyumu": true,
+   "kamera_niyeti": "sabit",
+   "kamera": "sabit"
+  },
+  {
+   "sahne": 8,
+   "tur": "dunya",
+   "anlam": "olay",
+   "fiil_uyumu": null,
+   "kamera_niyeti": "yaklas",
+   "kamera": "yaklas"
+  }
+ ],
+ "gorsel_birlesim": {
+  "palet": "gece",
+  "yazi": "klasik",
+  "gecis": "sil",
+  "kamera": "itis",
+  "doku": "isik",
+  "yon": 3,
+  "cerceve": "tam",
+  "dekor_tohum": 321961,
+  "gecis_sn": 0.6
+ },
+ "gorunum": "gece",
+ "resim": {
+  "planli": 0,
+  "uretilen": 0
+ },
+ "duzen": {
+  "gorsel": 0.0,
+  "harita": 0.2,
+  "infografik": 0.8
+ },
+ "ses_temposu": {
+  "once": 12.88,
+  "sonra": 13.9,
+  "hedef": 15.0
+ },
+ "_tempo_orani": 1.08,
+ "sure_sn": 69.23,
+ "klip": {
+  "adet": 0,
+  "ekran_sn": 0,
+  "oran": 0.0
+ },
+ "gorsel_atif": [],
+ "foto_sayisi": 0,
+ "yakin_sayisi": 0,
+ "olcek_hesap": [
+  [
+   "boyut: alan · taban birim: m²",
+   "Macaristan: 93000 km² = 9.3e+10 m² → çizim çapı 344109 m [yaklasik; kaynak C27]",
+   "Türkiye: 783562 km² = 7.83562e+11 m² → çizim çapı 998830 m [yaklasik; kaynak C27]",
+   "Türkiye / Macaristan = 7.83562e+11 / 9.3e+10 = ×8.4254",
+   "uç oran: ×8.4254"
+  ]
+ ],
+ "fizik_model": [],
+ "arsiv_sayisi": 0,
+ "yazi_cakismasi": 0,
+ "uydu_doku": {
+  "ad": "nasa_21600",
+  "genislik": 16384
+ },
+ "gorsel_tekrar": {
+  "kare": 46,
+  "tekrar_orani": 0.065
+ },
+ "sinir_kaynaklari": [
+  {
+   "devlet": "Macaristan",
+   "kaynak": "Hungary",
+   "sinir_yili": 1279
+  },
+  {
+   "devlet": "Altın Orda",
+   "kaynak": "Khanate of the Golden Horde",
+   "sinir_yili": 1279
+  },
+  {
+   "devlet": "Macaristan",
+   "kaynak": "Hungary",
+   "sinir_yili": 1279
+  },
+  {
+   "buyume": "Macaristan",
+   "sinir_yillari": [
+    1279,
+    1279
+   ]
+  }
+ ],
+ "gorsel_imza": [
+  "dunya:toplar",
+  "harita:savas",
+  "dunya:ordular",
+  "olcek",
+  "panel",
+  "teleskop",
+  "harita:buyume",
+  "dunya:toplar"
+ ],
+ "gorsel_kimlik": {
+  "sahne": [
+   "dunya:toplar",
+   "harita:savas",
+   "dunya:ordular",
+   "olcek",
+   "panel",
+   "teleskop",
+   "harita:buyume",
+   "dunya:toplar"
+  ],
+  "animasyon": [
+   "buyuk_yazi",
+   "buyume",
+   "damga",
+   "dunya",
+   "harita",
+   "isaretler",
+   "olcek",
+   "ordular",
+   "panel",
+   "savas",
+   "teleskop",
+   "toplar",
+   "ulkeler"
+  ],
+  "kamera": [
+   "sabit",
+   "yaklas",
+   "kay",
+   "yok",
+   "yok",
+   "yok",
+   "sabit",
+   "yaklas"
+  ],
+  "varlik": [
+   "ikon:kale"
+  ],
+  "zemin": [
+   "gorunum:gece",
+   "aile:dunya",
+   "aile:harita",
+   "aile:olcek",
+   "aile:panel",
+   "aile:teleskop",
+   "palet:gece",
+   "yazi:klasik",
+   "gecis:sil",
+   "kameradili:itis",
+   "doku:isik",
+   "cerceve:tam"
+  ]
+ },
+ "kare_izi": [
+  "33e1af72737acb37|58322b4a57abb75c3e382c40|1dc0bf41232a2a321f3c45341d262236",
+  "32e1f2ebf275cf76|403034436b9ccd5c3a2f3740|1cb1a3311b6a6235114649261817182a",
+  "b3e16aeaf26d8bd5|503437404da4df4b363d3933|1ea193291a6c6c38124d582c1c161a1f",
+  "b30fe8eaf1ee8bcd|4140394044b2c8453e384043|1f5f5f2b228a8939165a663c20141b1e",
+  "310b68f1f2ef8b89|3e472a50539cc4463d45403d|1e585a2626918f3c1a5f654020121518",
+  "334b6868e0cf4e8d|5a4929445183d24e3143433a|1b5b5b2729a0902c216260441c0b0f1a",
+  "2813b969572feb1b|7741414c3e5061476d714557|76533a04071a1b19653f204a734c6b61",
+  "d121d49f0807ad35|5c333b483b668a4a7f513e60|3730240c3c2024366546271f8a537267",
+  "9068f0b3390eae25|4f393f525a5e74616a653946|333a2b1a393b432d6c4a463d6947393c",
+  "7070b8b9390563a4|5232324b60687e637e583147|3138291d403b402e7246514158512a3d",
+  "e0e8b2392d15ca2e|41333f4d6f668166794f3240|323d2b214139483365474e435a4b2040",
+  "b3c3a6c2f1d6ca56|47433949527ba54e5b484d3a|1e7b753736633d471b43544f1b2c2127",
+  "b3ab69caf2d6c6d7|52392e463b89cf4b49573c3c|1a827d363b644240193e58521a2c142b",
+  "f3ab55d272d6c6c6|4b3341465a92a94c55474035|177f7a3533694b391e34574a1c30143b",
+  "d6d2e18e1eccb0a8|441813485dd6ff2a152d100c|79cddd8f25231c152533181a2b080703",
+  "d6d623c5ecc00000|98190a183a82ff4719201262|559fa3691a2a090aa5d90a0902020202",
+  "d6d6e7afa8c02600|ff0a0a122b78ff29100b1bc8|4482754e9eaf06087288070502020202",
+  "d6c6a6a7accc0000|ff0f0f191b71ff1d0c071dc9|49896e4d99a406086c801a0f02020202",
+  "d6c6ada6accc2000|ee1a161d1b79ff210e151bca|3f765e43838c06075e6e6a4502020101",
+  "d6c6abacaccc2400|ff1f1124187aea1805171ec6|3d7056417f8807075c6b785502020202",
+  "d6c6a6a8accc6b00|ff260a1e2365e424090b23cf|3d6e5542808907075e6c775401010101",
+  "d6c6a5a2accc0000|ff1f0d202b66df20140327c5|3f6e55427f8807065f6c765502020202",
+  "d6c6cc9e74c48884|50262c5b55abff381e122024|77cdb38f2f3b25231b222112340c0804",
+  "f89369330f0fa9ac|911517432dc8ff1e161c1a45|bb959242a4201f312b19182b23080703",
+  "f88b11330773b886|9f180e422efeff20161b184a|9a87833f9a3d3d2c26292a261f070704",
+  "f8ab733131310000|ac250e2a29c7ff1f1c122748|95767138865e5e231e4d4c1c02020202",
+  "f0b3733331310000|fb20161d2795fb2413201881|7d75722e6d61611c1a706e1802020202",
+  "f033733131710000|ff181e1c2676f01d152017a5|777f7d2b6370701b1763621602020202",
+  "f833733131310000|ff131b202c64f41d152016aa|758382295f7678161461601302020202",
+  "f831703131310000|fa0e1d203663fb1f152714ac|778587255d7a7d0f0e65640d02020202",
+  "d831313131310000|f411201f2b5bff1c0e2b11b6|768688255d7a7c0e0d66650b02020202",
+  "a8f371ccdce8f0b0|682229333aa3ff2a28441a26|54a5a375166046233035362b0d11110d",
+  "a2f0336053d87802|5f1724362cd7ff1f282f1d37|51cad0560e5f40124c412c2205060705",
+  "a2f0710c04285000|6020393c2e9dff31233b261f|50c8bd4a4c573c1d602d2c1901020201",
+  "b090cf248d456449|572d2830436fb3446f7f4042|555a543c0e121312664a1b3d4f606157",
+  "28b1b3208f21e5cd|60373c4c3d5b63507774465b|614f40190d2a2721564c324244635c55",
+  "2c91b2308f21e5cd|643436404e516a4d6c7f4165|6350411c0e292921584e2d413e615d52",
+  "ac09b231af3165cd|673239464a55624e6d765458|5e4b3b1c0e2829215a52314246615956",
+  "ad89b234af2165cd|7433403e524b6b3f80694e54|6956401d0e25261e554d3042465c5a53",
+  "737797f0d83165dd|583c3b5e4f8db23e4c373643|176c68332e4831253a4d9b34262d2c38",
+  "315761e2f914663c|57403e4a5390a64f48413541|2063613724772e243067962f1d23212c",
+  "33d763e35834456c|4b443d484eafa14c3b493143|2367612e246a2e2e2771a52c20281f21",
+  "7353b0c1d8325b64|522d35424fc3e4492c35322c|145956225e7779501d55762f1a1d1012",
+  "73c3e0d8dc553361|47363a464adcd641343b2628|0f514b235c818047254c6e5f1115110e",
+  "f3e362d0d6c43b31|503a3a3c46b1d13f443f3536|146d62293a714c182b617d7d14171611",
+  "f1c3c290d6d6ca6b|593e42394695dd483f3d2d3a|1f685b263c66491b275d778b191b1717"
+ ],
+ "ozgunluk": {
+  "puan": 76,
+  "karsilastirilan": 10,
+  "en_benzer": [
+   {
+    "video": "s-2026-12-24-isvicre-neden-hicbir-savasa-girmiyor",
+    "sahne": 0.333,
+    "animasyon": 0.571,
+    "kamera": 0.545,
+    "varlik": 0.0,
+    "zemin": 0.278,
+    "kare": 0.0,
+    "toplam": 0.235
+   }
+  ]
+ },
+ "kalite_hatalari": [],
+ "gecti": true,
+ "mp4": {
+  "yol": "/tmp/otonom_cikti/video/s-2026-12-25-mogollar-avrupa-yi-fethetseydi-ne-olurdu.mp4",
+  "boyut": 40114204
+ },
+ "bolumler": null,
+ "sure_toplam_sn": 727.4,
+ "maliyet": {
+  "usd": 0.0882,
+  "tl": 4.41
+ }
+}
