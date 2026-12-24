@@ -221,11 +221,11 @@ def proto_yaya(ad, mal, kumas, varyantlar, nf=16, savas=False, yap=None):
 def cogalt(ad, col, n):
     """n nokta → her noktada koleksiyondan seçilen ağ (idx, yön, boy, ton öznitelikleri kare kare değişir)."""
     me = bpy.data.meshes.new(ad); me.vertices.add(n); o = bpy.data.objects.new(ad, me); bpy.context.scene.collection.objects.link(o)
-    for a, t in (("idx", "INT"), ("yonu", "FLOAT"), ("boyu", "FLOAT"), ("ton", "FLOAT")): me.attributes.new(a, t, "POINT")
+    for a, t in (("idx", "INT"), ("yonu", "FLOAT"), ("boyu", "FLOAT"), ("ton", "FLOAT"), ("devir", "FLOAT"), ("yana", "FLOAT")): me.attributes.new(a, t, "POINT")
     ng = bpy.data.node_groups.new(ad, "GeometryNodeTree"); ng.interface.new_socket("Geometry", in_out="INPUT", socket_type="NodeSocketGeometry"); ng.interface.new_socket("Geometry", in_out="OUTPUT", socket_type="NodeSocketGeometry"); N, L = ng.nodes, ng.links
     i, u = N.new("NodeGroupInput"), N.new("NodeGroupOutput"); ci = N.new("GeometryNodeCollectionInfo"); ci.inputs[0].default_value = col; ci.inputs["Separate Children"].default_value = True; ci.inputs["Reset Children"].default_value = True; ip = N.new("GeometryNodeInstanceOnPoints"); ip.inputs["Pick Instance"].default_value = True
     def oz(a, t): q = N.new("GeometryNodeInputNamedAttribute"); q.data_type = t; q.inputs[0].default_value = a; return q.outputs[0]
-    cx = N.new("ShaderNodeCombineXYZ"); L.new(oz("yonu", "FLOAT"), cx.inputs[2]); L.new(i.outputs[0], ip.inputs["Points"]); L.new(ci.outputs[0], ip.inputs["Instance"]); L.new(oz("idx", "INT"), ip.inputs["Instance Index"]); L.new(cx.outputs[0], ip.inputs["Rotation"]); L.new(oz("boyu", "FLOAT"), ip.inputs["Scale"]); L.new(ip.outputs[0], u.inputs[0])
+    cx = N.new("ShaderNodeCombineXYZ"); L.new(oz("yonu", "FLOAT"), cx.inputs[2]); L.new(oz("devir", "FLOAT"), cx.inputs[0]); L.new(oz("yana", "FLOAT"), cx.inputs[1]); L.new(i.outputs[0], ip.inputs["Points"]); L.new(ci.outputs[0], ip.inputs["Instance"]); L.new(oz("idx", "INT"), ip.inputs["Instance Index"]); L.new(cx.outputs[0], ip.inputs["Rotation"]); L.new(oz("boyu", "FLOAT"), ip.inputs["Scale"]); L.new(ip.outputs[0], u.inputs[0])
     o.modifiers.new("gn", "NODES").node_group = ng; return o
 
 
@@ -351,9 +351,9 @@ def ot_oncesi(merkez, n=26000, yar=70):
     o = cogalt("otlar", col, n); u = np.sqrt(r.random(n)) * yar; q = r.uniform(.12, math.pi - .12, n); x, y = merkez[0] + u * np.cos(q), merkez[1] + u * np.sin(q); s = _gur(x / 6, y / 6, 8, 3); yaz(o, x, y, yukseklik(x, y), r.integers(0, 6, n), r.uniform(0, 6.3, n), np.where(s > .42, r.uniform(.6, 1.5, n), 0.01), r.random(n))
 
 
-def yaz(o, x, y, z, idx, yon, boy, ton):
+def yaz(o, x, y, z, idx, yon, boy, ton, devir=None, yana=None):
     me = o.data; me.vertices.foreach_set("co", np.stack([x, y, z], 1).astype(np.float32).ravel())
-    for a, w in (("idx", np.asarray(idx, np.int32)), ("yonu", np.asarray(yon, np.float32)), ("boyu", np.asarray(boy, np.float32)), ("ton", np.asarray(ton, np.float32))): me.attributes[a].data.foreach_set("value", w)
+    for a, w in (("idx", np.asarray(idx, np.int32)), ("yonu", np.asarray(yon, np.float32)), ("boyu", np.asarray(boy, np.float32)), ("ton", np.asarray(ton, np.float32)), *((k, np.asarray(w, np.float32)) for k, w in (("devir", devir), ("yana", yana)) if w is not None)): me.attributes[a].data.foreach_set("value", w)
     me.update()
 
 
@@ -414,30 +414,63 @@ def kur(P):
 
 
 def catisma(P, B, r):
-    """Çarpışma hesabı: süvari hızla girer ve yavaşlar, fil durmaz, yaya mızrakla karşılar; vurulan düşer. Kimse iç içe geçmez."""
+    """Çarpışma hesabı. Fil durmaz: önündekini savurur, savrulan yanındakini devirir, yakındakiler kaçışır, hat yarılır.
+    Süvari hızla girer, çarptığını devirir ve yavaşlar. Yaya mızrakla karşılar. Düşen, düşme hareketiyle iner. Kimse iç içe geçmez.
+    dur: 0 yürür, 1 dövüşür, 2 yerde, 3 havada/düşüyor."""
     from scipy.spatial import cKDTree
     dt = 1 / FPS; on = int(P.get("onceden", 0) * FPS); K = int(P["sure"] * FPS) + 2; X = np.concatenate([np.stack([q["x"], q["y"]], 1) for q in B]); kim = np.concatenate([np.full(q["n"], i) for i, q in enumerate(B)]); N = len(X); al = lambda f: np.array([f(q) for q in B])[kim]
     tar = al(lambda q: q["b"].get("taraf", 0)); tur = al(lambda q: {"yaya": 0, "atli": 1, "fil": 2}[q["b"]["tur"]]); yon = al(lambda q: q["a"]).astype(float); V0 = np.concatenate([np.broadcast_to(q["hz"], q["n"]) for q in B]).astype(float); hz = V0.copy(); cap = np.array([.36, 1.0, 1.9])[tur]; er = np.array([2.1, 2.3, 3.4])[tur]; agir = np.array([1., 5, 60])[tur]
-    faz = np.concatenate([q["faz"] for q in B]); sf = r.random(N); dur = np.zeros(N, int); kay = P.get("kayip", 1.0); H = [[] for _ in B]; olay = []; bol = np.concatenate([[0], np.cumsum([q["n"] for q in B])]); tempo = r.uniform(.8, 1.2, N)
+    faz = np.concatenate([q["faz"] for q in B]); sf = r.random(N); dur = np.zeros(N, int); kay = P.get("kayip", 1.0); H = [[] for _ in B]; bol = np.concatenate([[0], np.cumsum([q["n"] for q in B])]); tempo = r.uniform(.8, 1.2, N)
+    z = np.zeros(N); vz = np.zeros(N); vx = np.zeros((N, 2)); aci = np.zeros(N); w_ = np.zeros(N); kac = np.zeros(N); kyon = np.zeros(N); savrulan = 0; ileri = lambda a: np.stack([-np.sin(a), np.cos(a)], 1); aci0 = lambda v: np.arctan2(-v[:, 0], v[:, 1])
+
+    def firlat(k, v, yuk):
+        """k askerleri v (m/s) hızıyla savrulur, yuk (m/s) yukarı; sırtı savrulduğu yöne döner."""
+        dur[k] = 3; vx[k] = v; vz[k] = yuk; z[k] = 0; hz[k] = 0; yon[k] = aci0(-v); hava = np.maximum(.45, 2 * yuk / 9.8 + .12); w_[k] = (math.pi / 2) / hava
     for f in range(on + K):
         c = dur < 2; yak = np.full(N, 99.0); es = np.zeros(N, int)
         for t in (0, 1):
             m, d_ = np.where(c & (tar == t))[0], np.where(c & (tar != t))[0]
             if len(m) and len(d_): u, e = cKDTree(X[d_]).query(X[m]); yak[m], es[m] = u, d_[e]
-        temas = c & (yak < er + cap[es] * .6); F = X[es] - X; hd = np.arctan2(-F[:, 0], F[:, 1]); fk = (hd - yon + math.pi) % (2 * math.pi) - math.pi; yon = yon + np.where(c & (yak < 9) & (tur < 2), np.clip(fk, -3.2 * dt, 3.2 * dt), 0)
-        dur[c] = np.where(temas[c], 1, 0); fren = np.array([.02, .16, .80])[tur]; hz = np.where(temas, hz * fren ** (dt * 1.6), np.minimum(hz + 3.5 * dt, V0)); hz[dur == 2] = 0
-        ez = temas & (tur == 0) & ((tur[es] == 2) | ((tur[es] == 1) & (hz[es] > 3.2))); dus = c & (r.random(N) < dt * kay * np.where(ez, 1.5, np.where(temas, np.array([.10, .13, .0])[tur], 0))); olay += [(f - on, int(q)) for q in np.where(dus)[0]]; dur[dus] = 2
-        X = X + np.stack([-np.sin(yon), np.cos(yon)], 1) * (hz * dt)[:, None]; ay = np.where(dur < 2)[0]
+        temas = c & (yak < er + cap[es] * .6) & (kac <= 0); F = X[es] - X; hd = np.where(kac > 0, kyon, np.arctan2(-F[:, 0], F[:, 1])); fk = (hd - yon + math.pi) % (2 * math.pi) - math.pi; yon = yon + np.where(c & ((yak < 9) | (kac > 0)) & (tur < 2), np.clip(fk, -5 * dt, 5 * dt), 0)
+        dur[c] = np.where(temas[c], 1, 0); fren = np.array([.02, .16, .97])[tur]; hz = np.where(temas, hz * fren ** (dt * 1.6), np.where(kac > 0, np.minimum(hz + 9 * dt, 4.2 * tempo), np.minimum(hz + 3.5 * dt, V0))); hz[dur >= 2] = 0; kac = np.maximum(0, kac - dt)
+        # ---- gövde çarpması: fil ve hızlı at
+        yy = np.where((dur < 2) & (tur == 0))[0]; ag = cKDTree(X[yy]) if len(yy) else None
+        for q in np.where((dur < 2) & ((tur == 2) | ((tur == 1) & (hz > 3.0) & (yak < 4))))[0] if len(yy) else ():
+            F_ = ileri(yon[q:q + 1])[0]; S_ = np.array([F_[1], -F_[0]]); fl = tur[q] == 2; a = yy[ag.query_ball_point(X[q] + F_ * (4 if fl else .8), 8.5 if fl else 1.6)]; a = a[(tar[a] != tar[q]) & (dur[a] < 2)]
+            if not len(a): continue
+            D = X[a] - X[q]; ug, yn = D @ F_, D @ S_; sg = np.where(yn >= 0, 1., -1.); v_ = max(hz[q], 1.5)
+            if fl:
+                vur = (ug > -1.6) & (ug < 3.9) & (np.abs(yn) < np.where(ug > 1.2, 2.1, 1.35)); on_ = vur & (ug > 1.2); k = a[vur]; n = len(k)
+                if n:
+                    guc = np.where(on_[vur], r.uniform(.45, 1.35, n), r.uniform(.25, .6, n)); firlat(k, F_ * (v_ * .7 + 3.2 * guc)[:, None] + S_ * (sg[vur] * r.uniform(1.2, 3.8, n) * (.5 + guc * .6))[:, None], 4.6 * guc); savrulan += n
+                kc = ~vur & (ug > -2) & (ug < 6.0) & (np.abs(yn) < 3.6) & (r.random(len(a)) < 1.1 * dt); k = a[kc]
+                if len(k): kac[k] = r.uniform(.9, 2.2, len(k)); kyon[k] = aci0(F_ * .75 + S_ * (sg[kc] * r.uniform(.5, 1.4, len(k)))[:, None])
+            else:
+                vur = (ug > 0) & (ug < 1.9) & (np.abs(yn) < .75); k = a[vur]; n = len(k)
+                if n: firlat(k, F_ * (v_ * r.uniform(.35, .7, n))[:, None] + S_ * (sg[vur] * r.uniform(.4, 1.8, n))[:, None], r.uniform(.8, 2.2, n)); hz[q] *= .72 ** n; savrulan += n
+        # ---- savrulan, yanındakini devirir
+        hv, ay = np.where((dur == 3) & (tur == 0) & (np.abs(vx).sum(1) > 2.6) & (z < 1.0))[0], np.where((dur < 2) & (tur == 0))[0]
+        if len(hv) and len(ay):
+            u, e = cKDTree(X[hv]).query(X[ay], distance_upper_bound=.75); k = u < .75; k &= r.random(len(ay)) < 4.5 * dt; d_ = ay[k]
+            if len(d_): firlat(d_, vx[hv[e[k]]] * .45 + r.normal(0, .3, (len(d_), 2)), r.uniform(.3, 1.0, len(d_)))
+        dus = (dur < 2) & (r.random(N) < dt * kay * np.where(temas, np.array([.10, .13, .0])[tur], 0)); k = np.where(dus & (tur == 0))[0]
+        if len(k): firlat(k, -ileri(yon[k]) * r.uniform(.5, 1.4, len(k))[:, None], r.uniform(.1, .6, len(k)))
+        k = np.where(dus & (tur == 1))[0]; dur[k] = 3; w_[k] = (math.pi / 2) / .6; vx[k] = ileri(yon[k]) * (hz[k] * .5)[:, None]; hz[k] = 0
+        # ---- havadakiler
+        h = dur == 3; X[h] += vx[h] * dt; z[h] += vz[h] * dt; vz[h] -= 9.8 * dt; ye = h & (z <= 0); z[ye] = 0; vz[ye] = 0; vx[ye] *= .25 ** (dt * 4); aci[h] = np.minimum(aci[h] + w_[h] * dt, math.pi / 2); dur[h & (z <= 0) & (aci >= math.pi / 2 - 1e-6)] = 2
+        yr = dur == 2; X[yr] += vx[yr] * dt; vx[yr] *= .02 ** dt
+        X = X + ileri(yon) * (hz * dt)[:, None]; ay = np.where(dur < 2)[0]
         for _ in range(3):                                   # omuz omuza: itişme
-            p = cKDTree(X[ay]).query_pairs(2.6, output_type="ndarray")
+            p = cKDTree(X[ay]).query_pairs(2.9, output_type="ndarray")
             if not len(p): break
-            a, b = ay[p[:, 0]], ay[p[:, 1]]; D = X[a] - X[b]; u = np.linalg.norm(D, axis=1) + 1e-6; g = np.clip((cap[a] + cap[b]) * .95 - u, 0, .5); w = agir[b] / (agir[a] + agir[b]); it = D / u[:, None] * (g * .6)[:, None]; np.add.at(X, a, it * w[:, None]); np.add.at(X, b, -it * (1 - w)[:, None])
-        faz = (faz + hz * dt / np.array([1.5, 5.8, 3.4])[tur]) % 1; sf = (sf + dt * np.array([1.1, .9, .35])[tur] * tempo) % 1
+            a, b = ay[p[:, 0]], ay[p[:, 1]]; D = X[a] - X[b]; u = np.linalg.norm(D, axis=1) + 1e-6; fy = (np.maximum(tur[a], tur[b]) == 2) & (np.minimum(tur[a], tur[b]) == 0) & (tar[a] != tar[b]); g = np.clip(np.where(fy, 1.0, (cap[a] + cap[b]) * .95) - u, 0, .5); w = agir[b] / (agir[a] + agir[b]); it = D / u[:, None] * (g * .6)[:, None]; np.add.at(X, a, it * w[:, None]); np.add.at(X, b, -it * (1 - w)[:, None])
+        faz = (faz + hz * dt / np.array([1.5, 5.8, 3.4])[tur]) % 1; sf = (sf + dt * np.array([1.1, .9, .35])[tur] * tempo * np.where(dur == 3, 1.8, 1)) % 1
         if f >= on:
+            F_ = ileri(yon); S_ = np.stack([np.cos(yon), np.sin(yon)], 1); si = np.sin(aci); dv = np.where((dur == 3) & (tur == 0), aci, 0); yn = np.where((dur == 3) & (tur == 1), aci, 0); Y = X + F_ * (np.sin(dv) * .9)[:, None] - S_ * np.sin(yn)[:, None]; zz = z + np.where(dur == 3, np.where(tur == 0, .9 * (1 - np.cos(dv)) * np.clip(z, 0, 1) + .2 * si, .42 * si), 0); yo = yon + np.where((dur == 2) & (tur == 0), math.pi, 0)
             for i, q in enumerate(B):
-                z = slice(bol[i], bol[i + 1]); nf = q["nf"]; k = np.where(dur[z] == 2, nf + NS, np.where((dur[z] == 1) & ((tur[z] != 1) | (hz[z] < 3)), nf + (sf[z] * NS).astype(int) % NS, (faz[z] * nf).astype(int) % nf)); H[i].append((X[z, 0].copy(), X[z, 1].copy(), yon[z].copy(), q["v"] * (nf + NS + 1) + k))
+                s_ = slice(bol[i], bol[i + 1]); nf = q["nf"]; k = np.where(dur[s_] == 2, nf + NS, np.where((dur[s_] == 3) | ((dur[s_] == 1) & (tur[s_] == 0)) | ((dur[s_] == 1) & (hz[s_] < (3 if tur[bol[i]] == 1 else 1.2))), nf + (sf[s_] * NS).astype(int) % NS, (faz[s_] * nf).astype(int) % nf)); H[i].append((Y[s_, 0].copy(), Y[s_, 1].copy(), yo[s_].copy(), q["v"] * (nf + NS + 1) + k, zz[s_].copy(), dv[s_].copy(), yn[s_].copy()))
     for i, q in enumerate(B): q["iz"] = H[i]
-    print("CATISMA", N, "asker,", int((dur == 1).sum()), "dovusen,", int((dur == 2).sum()), "dusen", flush=True)
+    print("CATISMA", N, "asker,", int((dur == 1).sum()), "dovusen,", int((dur == 2).sum()), "yerde,", int((dur == 3).sum()), "havada,", savrulan, "savrulan,", int((kac > 0).sum()), "kacan", flush=True)
 
 
 def konum(q, t):
@@ -447,7 +480,7 @@ def konum(q, t):
 def an(P, S, t):
     s, B, Tz, co, K, bulut = S
     for q in B:
-        if "iz" in q: x, y, yo, ix = q["iz"][min(int(round(t * FPS)), len(q["iz"]) - 1)]; yaz(q["o"], x, y, yukseklik(x, y), ix, yo, q["boy"], q["ton"]); continue
+        if "iz" in q: x, y, yo, ix, zz, dv, yn = q["iz"][min(int(round(t * FPS)), len(q["iz"]) - 1)]; yaz(q["o"], x, y, yukseklik(x, y) + zz, ix, yo, q["boy"], q["ton"], dv, yn); continue
         x, y = konum(q, t); f = (q["faz"] + t * np.where(q["atli"], 24 / 14.0, 1) * np.where(q["atli"], q["hz"] / 9.5, q["hz"] / q["adim"])) % 1; k = (f * q["nf"]).astype(int) % q["nf"]; yaz(q["o"], x, y, yukseklik(x, y), q["v"] * q["nf"] + k, q["a"] + q["sap"], q["boy"], q["ton"])
     u = t / P["sure"]; u = u if K.get("dogrusal", True) else u * u * (3 - 2 * u); i = lambda a: Vector(a[0]).lerp(Vector(a[-1]), u); c = i(K["yer"]); c.z += float(yukseklik(c.x, c.y)); co.location = c; co.rotation_euler = (i(K["bakis"]) - c).to_track_quat("-Z", "Y").to_euler()
     for z in Tz:

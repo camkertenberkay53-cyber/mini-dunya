@@ -4,8 +4,8 @@
  "fps": 16,
  "tohum": 11,
  "savas": true,
- "onceden": 2.6,
- "kayip": 1.5,
+ "onceden": 2.9,
+ "kayip": 1.0,
  "cali": 500,
  "ot": 60000,
  "dere": 470,
@@ -25,25 +25,25 @@
  "kamera": {
   "yer": [
    [
-    -46,
     -34,
-    31
+    -10,
+    22
    ],
    [
-    -28,
-    -28,
-    25
+    -20,
+    -9,
+    18
    ]
   ],
   "bakis": [
    [
-    4,
-    30,
+    0,
+    24,
     0
    ],
    [
-    10,
-    31,
+    4,
+    14,
     0
    ]
   ],
@@ -65,7 +65,7 @@
     0.95,
     1.2
    ],
-   "hiz": 0.7,
+   "hiz": 1.1,
    "duzensiz": 0.3,
    "sancak": 0.006,
    "varyant": [
@@ -151,19 +151,19 @@
    "taraf": 1,
    "merkez": [
     4,
-    30
+    36
    ],
    "yon": 180,
    "en": 11,
-   "derinlik": 2,
+   "derinlik": 1,
    "aralik": [
     13,
     16
    ],
-   "hiz": 2.2,
+   "hiz": 4.4,
    "duzensiz": 0.12,
    "sancak": 0,
-   "toz": 420,
+   "toz": 900,
    "varyant": [
     0,
     1,
@@ -223,14 +223,14 @@
      ]
     ],
     "ortu": [
-     0.04,
-     0.055,
-     0.13
+     0.016,
+     0.02,
+     0.04
     ],
     "serit": [
-     0.45,
      0.3,
-     0.09
+     0.19,
+     0.06
     ]
    }
   },
@@ -240,7 +240,7 @@
    "taraf": 1,
    "merkez": [
     0,
-    48
+    62
    ],
    "yon": 180,
    "en": 92,
@@ -249,7 +249,7 @@
     2.5,
     4.2
    ],
-   "hiz": 7.5,
+   "hiz": 6.5,
    "duzensiz": 0.26,
    "sancak": 0.02,
    "toz": 2200,
@@ -329,10 +329,10 @@
    "x": 0.7,
    "y": 0.05,
    "nokta": [
-    -12,
-    4
+    -7,
+    2
    ]
   }
  ],
- "rotus": "Aerial helicopter footage of a real medieval battle from a big-budget live-action film. Far below, a line of war elephants with dark cloths and wooden towers crashes into an immense dense crowd of thousands of tiny foot soldiers in worn dark red, brown and grey wool clothing with white felt caps and dull helmets, a forest of long spears, a few red banners. Masses of brown and black cavalry surge behind them through drifting tan dust. Dry Anatolian steppe, hazy bare mountains, soft warm low sun, atmospheric haze, muted earthy colors, realistic scale, telephoto, 35mm film grain, raw documentary footage, no blood."
+ "rotus": "Aerial helicopter footage of a real medieval battle from a big-budget live-action film. Far below, a line of war elephants with dark cloths and wooden towers charges through and breaks open an immense dense crowd of thousands of tiny foot soldiers in worn dark red, brown and grey wool clothing with white felt caps and dull helmets, a forest of long spears, soldiers thrown aside, tumbling and scattering in panic in front of the elephants, gaps torn in the line, a few red banners. Masses of brown and black cavalry surge behind them through drifting tan dust. Dry Anatolian steppe, hazy bare mountains, soft warm low sun, atmospheric haze, muted earthy colors, realistic scale, telephoto, 35mm film grain, raw documentary footage, no blood."
 }
