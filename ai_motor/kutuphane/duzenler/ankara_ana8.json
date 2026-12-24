@@ -1,0 +1,92 @@
+[
+ {
+  "id": "k01",
+  "zemin": "p0_2",
+  "faz": "0",
+  "plan": "ankara_plan_k1.json",
+  "aday": 3,
+  "boy": 0.8,
+  "guc": [
+   0.58,
+   0.62,
+   0.66
+  ],
+  "k": "Dramatic clouds with sun rays, rich natural light, thick dust. Exactly the same layout as in the picture. Two immense dense armies, thousands of men, have collided and fight along one long line of contact marked by rising dust: Ottoman horsemen in dark red coats fill the left side, Timurid horsemen in dark blue and grey coats fill the right side, colours never mix, raised swords flashing, no blood.",
+  "h": "Swords and spears move, horses rear up at the front. The two armies push against each other along one clear front line, nobody crosses the line, riders and soldiers fight fast on the spot, dust rises from the line, each figure stays a separate solid body, real footage, steady drone flight along the front line. Fast energetic real-time combat at full natural speed, not slow motion: swords swing quickly and flash in the sun, small bright sparks jump where blades and shields meet, both armies keep to their own side of the line"
+ },
+ {
+  "id": "k03",
+  "zemin": "p0_2",
+  "faz": "0",
+  "plan": "ankara_plan_k3.json",
+  "aday": 3,
+  "boy": 0.8,
+  "guc": [
+   0.58,
+   0.62,
+   0.66
+  ],
+  "k": "Dramatic clouds with sun rays, rich natural light, thick dust. Exactly the same layout as in the picture. Two immense dense armies, thousands of men, have collided and fight along one long line of contact marked by rising dust: Ottoman foot soldiers in dark red coats and white caps with shields and spears fill the left side, Timurid horsemen in dark blue and grey coats fill the right side, colours never mix, raised swords flashing, no blood.",
+  "h": "Spears thrust, horses rear up in front of the shield wall and step back. The two armies push against each other along one clear front line, nobody crosses the line, riders and soldiers fight fast on the spot, dust rises from the line, each figure stays a separate solid body, real footage, steady drone flight along the front line. Fast energetic real-time combat at full natural speed, not slow motion: swords swing quickly and flash in the sun, small bright sparks jump where blades and shields meet, both armies keep to their own side of the line"
+ },
+ {
+  "id": "k02",
+  "zemin": "p0_2",
+  "faz": "0",
+  "plan": "ankara_plan_k2.json",
+  "aday": 3,
+  "boy": 0.8,
+  "guc": [
+   0.58,
+   0.62,
+   0.66
+  ],
+  "k": "Dramatic clouds with sun rays, rich natural light, thick dust. Exactly the same layout as in the picture. Two immense dense armies, thousands of men, have collided and fight along one long line of contact marked by rising dust: Heavy cavalry in shining steel armour with lances fill the left side, Timurid horsemen in dark blue and grey coats fill the right side, colours never mix, raised swords flashing, no blood.",
+  "h": "Lances and swords strike shields, horses rear up at the front. The two armies push against each other along one clear front line, nobody crosses the line, riders and soldiers fight fast on the spot, dust rises from the line, each figure stays a separate solid body, real footage, steady drone flight along the front line. Fast energetic real-time combat at full natural speed, not slow motion: swords swing quickly and flash in the sun, small bright sparks jump where blades and shields meet, both armies keep to their own side of the line"
+ },
+ {
+  "id": "k04",
+  "zemin": "p0_2",
+  "faz": "0",
+  "plan": "ankara_plan_k4.json",
+  "aday": 3,
+  "boy": 0.6,
+  "guc": [
+   0.58,
+   0.62,
+   0.66
+  ],
+  "k": "Dramatic clouds with sun rays, rich natural light, thick dust. Exactly the same layout as in the picture. Seen from very high. Two immense dense armies, thousands of men, have collided and fight along one long line of contact marked by rising dust: Ottoman horsemen in dark red coats and foot soldiers fill the left side, Timurid horsemen in dark blue and grey coats fill the right side, colours never mix, raised swords flashing, no blood.",
+  "h": "The long front line sways slightly back and forth, dust drifts, The two armies push against each other along one clear front line, nobody crosses the line, riders and soldiers fight fast on the spot, dust rises from the line, each figure stays a separate solid body, real footage, steady drone flight along the front line. Fast energetic real-time combat at full natural speed, not slow motion: swords swing quickly and flash in the sun, small bright sparks jump where blades and shields meet, both armies keep to their own side of the line"
+ },
+ {
+  "id": "g01",
+  "zemin": "p0_2",
+  "faz": "0",
+  "plan": "ankara_plan_g1.json",
+  "aday": 3,
+  "boy": 1.25,
+  "guc": [
+   0.62,
+   0.66,
+   0.7
+  ],
+  "k": "Dramatic clouds with sun rays, rich natural light, thick dust. Exactly the same layout as in the picture. A wide row of huge grey war elephants with small wooden towers carrying archers side by side charges to the left across open grass toward a long dense line of Ottoman foot soldiers in dark red coats and white caps with shields and spears behind a row of pointed wooden stakes, open grass between them, dark blue horsemen far behind the elephants.",
+  "h": "The elephants charge to the left with heavy fast steps, water and dust splash up under their feet, the soldiers brace behind the stakes, the drone flies alongside, every elephant and every soldier stays a separate solid body, natural heavy weight, powerful motion at full natural speed, not slow motion, real footage"
+ },
+ {
+  "id": "g03",
+  "zemin": "p0_2",
+  "faz": "0",
+  "plan": "ankara_plan_g3.json",
+  "aday": 3,
+  "boy": 1.25,
+  "guc": [
+   0.62,
+   0.66,
+   0.7
+  ],
+  "k": "Dramatic clouds with sun rays, rich natural light, thick dust. Exactly the same layout as in the picture. The long line of Ottoman foot soldiers in dark red coats and white caps with shields and spears is broken by wide gaps; in the gaps and in front of the line stand huge grey war elephants with small wooden towers carrying archers with empty ground around them; scattered soldiers run back to the left, no blood.",
+  "h": "The soldiers run back to the left and form a new line, the elephants walk slowly forward with empty ground around them, dust drifts over the field, high slow drone flight, every elephant and every soldier stays a separate solid body, natural heavy weight, powerful motion at full natural speed, not slow motion, real footage"
+ }
+]
