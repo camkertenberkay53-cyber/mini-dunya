@@ -1,0 +1,332 @@
+{
+ "aciklama": "Filli çarpışma: Timur'un filleri ve süvarisi Osmanlı hattına girer; kamera savaşın yanından yukarıda süzülür.",
+ "sure": 5.07,
+ "fps": 16,
+ "tohum": 11,
+ "savas": true,
+ "onceden": 2.2,
+ "kayip": 0.9,
+ "cali": 500,
+ "ot": 60000,
+ "dere": 470,
+ "gokyuzu": "kloofendal_48d_partly_cloudy_puresky",
+ "gok_guc": 0.36,
+ "gunes": 8.5,
+ "gunes_yukseklik": 14,
+ "gunes_yonu": 300,
+ "pozlama": 0.2,
+ "dag": 210,
+ "pus": {
+  "mesafe": 2600
+ },
+ "pus_isik": 0.44,
+ "bulut_esik": 0.52,
+ "bulut_olcek": 0.006,
+ "kamera": {
+  "yer": [
+   [
+    -34,
+    -20,
+    15
+   ],
+   [
+    -24,
+    -16,
+    12.5
+   ]
+  ],
+  "bakis": [
+   [
+    6,
+    26,
+    0
+   ],
+   [
+    9,
+    26,
+    0
+   ]
+  ],
+  "mercek": 30
+ },
+ "birlikler": [
+  {
+   "ad": "Osmanlı merkezi",
+   "tur": "yaya",
+   "taraf": 0,
+   "merkez": [
+    0,
+    14
+   ],
+   "yon": 0,
+   "en": 95,
+   "derinlik": 22,
+   "aralik": [
+    0.95,
+    1.2
+   ],
+   "hiz": 0.7,
+   "duzensiz": 0.22,
+   "sancak": 0.012,
+   "varyant": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8
+   ],
+   "renk": {
+    "kumas": [
+     0.3,
+     0.035,
+     0.028
+    ],
+    "salvar": [
+     0.1,
+     0.07,
+     0.05
+    ],
+    "kalkan": [
+     0.33,
+     0.05,
+     0.03
+    ],
+    "kumaslar": [
+     [
+      0.24,
+      0.035,
+      0.025
+     ],
+     [
+      0.2,
+      0.13,
+      0.08
+     ],
+     [
+      0.13,
+      0.07,
+      0.045
+     ],
+     [
+      0.3,
+      0.05,
+      0.03
+     ],
+     [
+      0.27,
+      0.21,
+      0.14
+     ],
+     [
+      0.2,
+      0.03,
+      0.025
+     ],
+     [
+      0.15,
+      0.1,
+      0.06
+     ],
+     [
+      0.26,
+      0.05,
+      0.035
+     ],
+     [
+      0.3,
+      0.26,
+      0.19
+     ]
+    ]
+   }
+  },
+  {
+   "ad": "Timur filleri",
+   "tur": "fil",
+   "taraf": 1,
+   "merkez": [
+    4,
+    30
+   ],
+   "yon": 180,
+   "en": 7,
+   "derinlik": 2,
+   "aralik": [
+    11,
+    14
+   ],
+   "hiz": 2.2,
+   "duzensiz": 0.12,
+   "sancak": 0,
+   "toz": 260,
+   "varyant": [
+    0,
+    1,
+    2
+   ],
+   "renk": {
+    "kumas": [
+     0.12,
+     0.09,
+     0.07
+    ],
+    "salvar": [
+     0.09,
+     0.08,
+     0.07
+    ],
+    "kalkan": [
+     0.08,
+     0.09,
+     0.13
+    ],
+    "eyer": [
+     0.05,
+     0.07,
+     0.15
+    ],
+    "sancak": [
+     0.02,
+     0.06,
+     0.25
+    ],
+    "kumaslar": [
+     [
+      0.05,
+      0.06,
+      0.1
+     ],
+     [
+      0.11,
+      0.09,
+      0.07
+     ],
+     [
+      0.07,
+      0.075,
+      0.08
+     ],
+     [
+      0.15,
+      0.11,
+      0.07
+     ],
+     [
+      0.04,
+      0.05,
+      0.075
+     ]
+    ],
+    "ortu": [
+     0.09,
+     0.12,
+     0.26
+    ]
+   }
+  },
+  {
+   "ad": "Timur süvarisi",
+   "tur": "atli",
+   "taraf": 1,
+   "merkez": [
+    0,
+    48
+   ],
+   "yon": 180,
+   "en": 52,
+   "derinlik": 16,
+   "aralik": [
+    2.5,
+    4.2
+   ],
+   "hiz": 7.5,
+   "duzensiz": 0.26,
+   "sancak": 0.02,
+   "toz": 1500,
+   "varyant": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "renk": {
+    "kumas": [
+     0.05,
+     0.06,
+     0.1
+    ],
+    "salvar": [
+     0.09,
+     0.08,
+     0.07
+    ],
+    "kalkan": [
+     0.08,
+     0.09,
+     0.13
+    ],
+    "eyer": [
+     0.05,
+     0.07,
+     0.15
+    ],
+    "sancak": [
+     0.02,
+     0.06,
+     0.25
+    ],
+    "kumaslar": [
+     [
+      0.05,
+      0.06,
+      0.1
+     ],
+     [
+      0.11,
+      0.09,
+      0.07
+     ],
+     [
+      0.07,
+      0.075,
+      0.08
+     ],
+     [
+      0.15,
+      0.11,
+      0.07
+     ],
+     [
+      0.04,
+      0.05,
+      0.075
+     ]
+    ]
+   }
+  }
+ ],
+ "kutular": [
+  {
+   "birlik": 1,
+   "ad": "TİMUR'UN FİLLERİ",
+   "birim": "Zırhlı savaş filleri",
+   "gorev": "Osmanlı hattını yarmak",
+   "taraf": "timur",
+   "ac": 0.6,
+   "kapa": 4.7,
+   "x": 0.7,
+   "y": 0.05,
+   "nokta": [
+    -14,
+    3
+   ]
+  }
+ ],
+ "rotus": "Documentary-style aerial drone footage of a real medieval battle re-enactment on a dry Anatolian steppe. Armoured war elephants with blue cloth coverings and wooden towers carrying archers push through a huge dense crowd. Thousands of foot soldiers in dark red, brown and cream wool caftans with white felt caps and dull steel helmets hold long spears and round shields, a few plain red banners. Behind the elephants masses of cavalry on brown, grey and black horses crash into the line, tan dust billowing in low golden sunlight. Bare hazy mountains, muted earthy colors, atmospheric haze, natural light, 35mm film grain, realistic scale, raw footage, no blood."
+}
