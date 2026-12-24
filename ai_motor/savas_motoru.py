@@ -122,14 +122,14 @@ def kamera(kam, x, y, en=0, d=0):
     m, n, o = kam; return (x - m) * o, (y - n) * o + 300, en * o, d * o
 
 
-def taslak(P, zem, faz, cikti, ufuk=.215, odak=.72, yuk=100., tohum=3, kam=None):
+def taslak(P, zem, faz, cikti, ufuk=.215, odak=.72, yuk=100., tohum=3, kam=None, boy=1.):
     """Birlikleri koordinatlardan, drone kamerasıyla gerçek arazi fotoğrafının üstüne kabaca dizer (uzaktan yakına). Üstünü görüntü modeli boyar."""
     I = cv2.imread(zem); h, w = I.shape[:2]; f = odak * w; t = float(faz) if str(faz).replace(".", "").isdigit() else next(x["t"] for x in P["fazlar"] if x["id"] == faz); g = np.random.default_rng(tohum); L = []; TOZ = []
     tepe_ = P["tepe"][:2]
     for b in P["birlikler"]:
         x, y, en, d = durum(b, t); tip = b["tip"]; r = renk(b, t)
         if kam: x, y, en, d = kamera(kam, x, y, en, d)
-        ar = {"yaya": 3.4, "atli": 5, "agir": 5, "fil": 13, "kazik": 4}[tip]; en, d = (en * 1.25, d * 1.12) if tip in ("yaya", "atli", "agir") else (en, d); yon = 1 if b["taraf"] == "osmanli" and renk(b, t) == R["osmanli"] else -1
+        ar = {"yaya": 3.4, "atli": 5, "agir": 5, "fil": 13, "kazik": 4}[tip] * boy; en, d = (en * 1.25, d * 1.12) if tip in ("yaya", "atli", "agir") else (en, d); yon = 1 if b["taraf"] == "osmanli" and renk(b, t) == R["osmanli"] else -1
         if tip == "kazik" and t > 7: continue
         q = durum(b, max(0, t - .15)); q = kamera(kam, *q) if kam else q; hiz = math.hypot(q[0] - x, q[1] - y)
         if hiz > 4 and tip != "kazik": TOZ.append((x - (x - q[0]) * 1.2, y, en, min(1, hiz / 25)))
@@ -143,7 +143,7 @@ def taslak(P, zem, faz, cikti, ufuk=.215, odak=.72, yuk=100., tohum=3, kam=None)
         if y < 120: continue
         p = f / y; yer = 78 * math.exp(-((x - tx) / 150) ** 2 - ((y - ty) / 260) ** 2) if t > 7.4 and not kam else 0; u = w / 2 + x * p; v = ufuk * h + (yuk - yer) * p; p = max(p, 1.25)
         if not -30 < u < w + 30 or v > h + 40: continue
-        bw, bh = {"yaya": (.9, 1.8), "atli": (2.3, 2.5), "agir": (2.4, 2.6), "fil": (5.2, 4.6), "kazik": (.35, 1.4)}[tip]; bw, bh = max(1.1, bw * p), max(1.6, bh * p); k = (np.array(r[::-1]) * 125 + 12) * g.uniform(.7, 1.25)
+        bw, bh = {"yaya": (.9, 1.8), "atli": (2.3, 2.5), "agir": (2.4, 2.6), "fil": (5.2, 4.6), "kazik": (.35, 1.4)}[tip]; bw, bh = max(1., bw * p * boy), max(1.4, bh * p * boy); k = (np.array(r[::-1]) * 125 + 12) * g.uniform(.7, 1.25)
         if tip == "fil": k = np.array([72, 74, 78]) * g.uniform(.85, 1.1)
         if tip == "agir": k = np.array([150, 146, 140]) * g.uniform(.6, 1.2)
         if tip == "kazik": k = np.array([60, 95, 130])

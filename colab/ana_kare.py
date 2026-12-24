@@ -16,7 +16,7 @@ for s in P:
             kw = dict(prompt=YB + ALAN + s["k"] + YS, width=1280, height=720, guidance_scale=0.0, generator=torch.Generator("cpu").manual_seed(300 + 1000 * a))
             if s.get("faz") is not None:                                         # yerleşimi koordinat planı belirler, model yalnız boyar
                 sys.path.insert(0, "ai_motor"); import savas_motoru as sm; z = f"{K}/{s['zemin']}.jpg"; b = f"/content/taslak_{s['id']}_{a}.jpg"
-                sm.taslak(json.load(open("ai_motor/kutuphane/duzenler/ankara_savas.json")), z, s["faz"], b, tohum=a + 3, kam=s.get('kam')); im = g(image=Image.open(b).convert("RGB").resize((1280, 720)), strength=s.get("guc", [.64, .68, .72])[a] if not isinstance(s.get('guc'), float) else s['guc'], num_inference_steps=16, **kw).images[0]
+                sm.taslak(json.load(open("ai_motor/kutuphane/duzenler/ankara_savas.json")), z, s["faz"], b, tohum=a + 3, kam=s.get('kam'), boy=s.get('boy', 1.)); im = g(image=Image.open(b).convert("RGB").resize((1280, 720)), strength=s.get("guc", [.64, .68, .72])[a] if not isinstance(s.get('guc'), float) else s['guc'], num_inference_steps=16, **kw).images[0]
             elif s.get("kaynak"): im = g(image=Image.open(f"{K}/{s['kaynak']}.jpg").convert("RGB").resize((1280, 720)), strength=s.get("guc", .6), num_inference_steps=14, **kw).images[0]
             else: im = p(num_inference_steps=9, **kw).images[0]
             im.save(y, quality=95)
