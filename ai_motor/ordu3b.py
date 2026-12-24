@@ -491,10 +491,22 @@ def an(P, S, t):
     bulut.location.x = 9 * t * 1.0
 
 
+def iz_yaz(P, B, yol):
+    """Bilgi kutusunun çizgisi için: gösterilen askerin/filin her karedeki gerçek yeri."""
+    C = []
+    for k in P.get("kutular", []):
+        q = B[k["birlik"]]; b = q["b"]; a = q["a"]; sx, sy = k.get("nokta", [0, 0]); X, Y = b["merkez"][0] + sx * math.cos(a) - sy * math.sin(a), b["merkez"][1] + sx * math.sin(a) + sy * math.cos(a)
+        if "iz" not in q: C.append(None); continue
+        n = int(np.argmin((q["x"] - X) ** 2 + (q["y"] - Y) ** 2)); yk = {"fil": 3.3, "atli": 2.0}.get(b["tur"], 1.5); C.append([[float(h[0][n]), float(h[1][n]), float(yukseklik(h[0][n], h[1][n])) + yk] for h in q["iz"]])
+    json.dump(dict(fps=FPS, iz=C), open(yol, "w"))
+
+
 def main():
     a = sys.argv; P = json.load(open(a[1])); globals().__setitem__("FPS", P.get("fps", FPS)); cik = a[2]; os.makedirs(cik, exist_ok=True); al = lambda k, d: a[a.index(k) + 1] if k in a else d; S = kur(P); s = S[0]; s.render.engine = "CYCLES"; W, H = map(int, al("--boy", "1280x720").split("x")); s.render.resolution_x, s.render.resolution_y = W, H; cy = s.cycles; cy.samples = int(al("--ornek", "48")); cy.use_denoising = True; cy.max_bounces = 4; cy.transparent_max_bounces = 256; cy.use_adaptive_sampling = True
     cy.denoiser = "OPENIMAGEDENOISE"; cy.denoising_use_gpu = "--gpu" in a
     if "--gpu" in a: p = bpy.context.preferences.addons["cycles"].preferences; p.compute_device_type = "OPTIX"; p.get_devices(); [setattr(d, "use", d.type == "OPTIX") for d in p.devices]; cy.device = "GPU"
+    iz_yaz(P, S[1], os.path.join(os.path.dirname(os.path.abspath(cik)), "iz.json"))
+    if "--iz" in a: return
     s.render.use_persistent_data = True; s.view_settings.view_transform = "AgX"; s.view_settings.look = "AgX - Medium High Contrast"; s.view_settings.exposure = P.get("pozlama", .15); s.render.image_settings.file_format = "PNG"; N = int(P["sure"] * FPS); L = [int(x) for x in al("--kare", "").split(",") if x] or range(int(al("--bas", 0)), N, int(al("--adim", 1)))
     for k in L:
         y = os.path.join(cik, f"k{k:04d}.png")

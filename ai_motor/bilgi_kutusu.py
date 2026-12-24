@@ -18,10 +18,14 @@ def yazitipi():
 yum = lambda x: (lambda q: q * q * (3 - 2 * q))(min(1, max(0, x)))
 
 
+def iz_yer(k, t):
+    f = min(max(0, t * k["iz_fps"]), len(k["iz"]) - 1.001); i = int(f); return np.array(k["iz"][i]) * (1 - f + i) + np.array(k["iz"][i + 1]) * (f - i)
+
+
 def izdusum(P, k, t, W, H):
-    """Birliğin seçilen noktası → ekran (x, y)."""
+    """Birliğin seçilen noktası → ekran (x, y). iz.json varsa gösterilen askerin gerçek yolu izlenir."""
     b = P["birlikler"][k["birlik"]]; a = math.radians(b["yon"]); sx, sy = k.get("nokta", [0, 0]); d = b.get("hiz", 0) * t; X = b["merkez"][0] + sx * math.cos(a) - (sy + d) * math.sin(a); Y = b["merkez"][1] + sx * math.sin(a) + (sy + d) * math.cos(a)
-    K = P["kamera"]; u = t / P["sure"]; i = lambda q: np.array(q[0], float) * (1 - u) + np.array(q[-1], float) * u; c, h = i(K["yer"]), i(K["bakis"]); f = h - c; f /= np.linalg.norm(f); r = np.cross(f, [0, 0, 1]); r /= np.linalg.norm(r); y = np.cross(r, f); w = np.array([X, Y, 2.0 if b["tur"] == "atli" else 1.5]) - c; de = float(w @ f)
+    K = P["kamera"]; u = t / P["sure"]; i = lambda q: np.array(q[0], float) * (1 - u) + np.array(q[-1], float) * u; c, h = i(K["yer"]), i(K["bakis"]); f = h - c; f /= np.linalg.norm(f); r = np.cross(f, [0, 0, 1]); r /= np.linalg.norm(r); y = np.cross(r, f); w = np.array([X, Y, 2.0 if b["tur"] == "atli" else 1.5]) if not k.get("iz") else iz_yer(k, t); w = w - c; de = float(w @ f)
     F = W * K.get("mercek", 35) / 36; return W / 2 + F * float(w @ r) / de, H / 2 - F * float(w @ y) / de
 
 
@@ -50,7 +54,9 @@ def ciz(cr, P, t, W, H):
 
 
 def main(plan, gir, cik):
-    yazitipi(); P = json.load(open(plan)); q = subprocess.run(["ffprobe", "-v", "error", "-select_streams", "v", "-show_entries", "stream=width,height,avg_frame_rate", "-of", "csv=p=0", gir], capture_output=True, text=True).stdout.strip().split(","); W, H = int(q[0]), int(q[1]); a, b = q[2].split("/"); fps = int(a) / int(b); n = 0
+    yazitipi(); P = json.load(open(plan)); yol = os.path.join(os.path.dirname(os.path.abspath(gir)), "iz.json")
+    if os.path.exists(yol): Z = json.load(open(yol)); [k.update(iz=z, iz_fps=Z["fps"]) for k, z in zip(P.get("kutular", []), Z["iz"])]
+    q = subprocess.run(["ffprobe", "-v", "error", "-select_streams", "v", "-show_entries", "stream=width,height,avg_frame_rate", "-of", "csv=p=0", gir], capture_output=True, text=True).stdout.strip().split(","); W, H = int(q[0]), int(q[1]); a, b = q[2].split("/"); fps = int(a) / int(b); n = 0
     g = subprocess.Popen(["ffmpeg", "-nostdin", "-v", "error", "-i", gir, "-f", "rawvideo", "-pix_fmt", "bgra", "-"], stdout=subprocess.PIPE); c = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "bgr0", "-s", f"{W}x{H}", "-r", q[2], "-i", "-", "-c:v", "libx264", "-crf", "15", "-pix_fmt", "yuv420p", cik], stdin=subprocess.PIPE)
     while True:
         h = g.stdout.read(W * H * 4)
