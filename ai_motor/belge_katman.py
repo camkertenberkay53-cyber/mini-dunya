@@ -98,6 +98,7 @@ def ust_ciz(cr, s, t, W, Hh, sure):
 def main(tan, gir, cik):
     bk.yazitipi(); D = json.load(open(tan)); D = D.get(os.path.basename(gir).split(".")[0].split("_")[0], D) if "oklar" not in D and "kutular" not in D else D; Hm, w, h = kamera_izle(gir)
     q = subprocess.run(["ffprobe", "-v", "error", "-select_streams", "v", "-show_entries", "stream=width,height,avg_frame_rate", "-of", "csv=p=0", gir], capture_output=True, text=True).stdout.strip().split(","); W, Hh = int(q[0]), int(q[1]); a, b = q[2].split("/"); fps = int(a) / int(b); sure = len(Hm) / fps
+    for o in D.get("oklar", []) + D.get("alanlar", []) + D.get("kutular", []): o["kapa"] = min(o["kapa"], sure - .05)
     for k in D.get("kutular", []):
         if k.get("takip"): k["_iz"] = birlik_izle(gir, k)
     st = {"n": 0}; bk.izdusum = lambda P, k, t, W_, H_: tuple(k["_iz"][min(st["n"], len(k["_iz"]) - 1)] * [W_, H_]) if k.get("takip") else tuple(yere(Hm[min(st["n"], len(Hm) - 1)], k["yer"], w, h)[0] * [W_, H_])     # kutunun çizgisi araziye bağlı
