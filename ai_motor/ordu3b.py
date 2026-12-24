@@ -169,8 +169,15 @@ def _gur(x, y, tohum, okt=5, sirt=False):
     return s / 1.94
 
 
+DERE = dict(y=250.0)
+
+
+def dere(x): return DERE["y"] + 34 * np.sin(np.asarray(x) / 74.0) + 13 * np.sin(np.asarray(x) / 29.0 + 1)
+
+
 def yukseklik(x, y):
     x, y = np.asarray(x, float), np.asarray(y, float); R = np.hypot(x, y); ova = 1.6 * (_gur(x / 90, y / 90, 3, 3) - .5) + .25 * (_gur(x / 14, y / 14, 5, 2) - .5)
+    ova = ova - 1.5 * np.exp(-((y - dere(x)) / 7.0) ** 2)
     t = np.clip((R - 900) / 1500, 0, 1); t = t * t * (3 - 2 * t); return ova + t * (30 + 330 * _gur(x / 900, y / 900, 11, 6, True) ** 2.4)
 
 
@@ -187,9 +194,70 @@ def arazi():
             if isinstance(w, tuple): x.inputs[s_].default_value = (*w, 1)
             else: L.new(w, x.inputs[s_])
         return x.outputs[2]
-    ot = karis(gur(.9, 10, .7), (.105, .095, .038), (.235, .185, .085)); top = karis(gur(2.2, 10, .7), (.20, .145, .085), (.30, .225, .135)); yer = karis(gur(.028, 6), ot, top, .47, .62); yer = karis(gur(.11, 8), yer, ot, .45, .75)
-    sp = N.new("ShaderNodeSeparateXYZ"); L.new(g.outputs["True Normal"], sp.inputs[0]); kaya = karis(gur(.02, 12, .7), (.085, .075, .06), (.17, .145, .11)); yer = karis(sp.outputs[2], kaya, yer, .80, .94)
-    p = N.new("ShaderNodeBsdfPrincipled"); p.inputs["Roughness"].default_value = .95; p.inputs["Specular IOR Level"].default_value = .15; L.new(yer, p.inputs["Base Color"]); bu = N.new("ShaderNodeBump"); bu.inputs["Strength"].default_value = .55; bu.inputs["Distance"].default_value = .12; L.new(gur(3.5, 10, .75), bu.inputs["Height"]); L.new(bu.outputs[0], p.inputs["Normal"]); pus_bagla(nt, p.outputs[0]); me.materials.append(m)
+    def doku(ad, metre, h=.5, sat=1.0, v=1.0):
+        """Fotoğraf dokusu; iki ayrı ölçekte harmanlanır ki döşeme tekrarı görünmesin."""
+        im = bpy.data.images.load(os.path.join(PH, ad), check_existing=True); q = []
+        for k, a_ in ((1 / metre, 0.0), (1 / (metre * 4.3), .7)):
+            mp = N.new("ShaderNodeMapping"); mp.inputs["Scale"].default_value = (k, k, k); mp.inputs["Rotation"].default_value = (0, 0, a_); L.new(g.outputs["Position"], mp.inputs[0]); t = N.new("ShaderNodeTexImage"); t.image = im; L.new(mp.outputs[0], t.inputs[0]); q.append(t.outputs[0])
+        c = karis(gur(.05, 4), q[0], q[1], .35, .65); hs = N.new("ShaderNodeHueSaturation"); hs.inputs["Hue"].default_value = h; hs.inputs["Saturation"].default_value = sat; hs.inputs["Value"].default_value = v; L.new(c, hs.inputs["Color"]); return hs.outputs[0]
+    kuru = doku("sparse_grass/diff.jpg", 6, .485, .85, 2.6); yesil = doku("rocky_terrain_02/diff.jpg", 16, .455, .62, 1.55); top = doku("coast_sand_01/diff.jpg", 5, .5, 1.25, .95); saman = karis(gur(.6, 8, .7), kuru, (.33, .255, .12), .35, .8)
+    yer = karis(gur(.016, 6), yesil, saman, .40, .56); yer = karis(gur(.045, 9, .65), yer, top, .54, .70)
+    sp = N.new("ShaderNodeSeparateXYZ"); L.new(g.outputs["True Normal"], sp.inputs[0]); kaya = doku("aerial_rocks_02/diff.jpg", 130, .47, .55, .95); yama = doku("rocky_terrain_02/diff.jpg", 210, .45, .60, 1.0); yer2 = karis(sp.outputs[2], kaya, yama, .74, .90)
+    uz = N.new("ShaderNodeCameraData"); mz = N.new("ShaderNodeMapRange"); mz.inputs[1].default_value = 800; mz.inputs[2].default_value = 1500; L.new(uz.outputs["View Distance"], mz.inputs[0]); mx = N.new("ShaderNodeMix"); mx.data_type = "RGBA"; L.new(mz.outputs[0], mx.inputs[0]); L.new(yer, mx.inputs[6]); L.new(yer2, mx.inputs[7]); yer = mx.outputs[2]
+    p = N.new("ShaderNodeBsdfPrincipled"); p.inputs["Roughness"].default_value = .95; p.inputs["Specular IOR Level"].default_value = .15; L.new(yer, p.inputs["Base Color"]); bu = N.new("ShaderNodeBump"); bu.inputs["Strength"].default_value = .55; bu.inputs["Distance"].default_value = .12; L.new(gur(3.5, 10, .75), bu.inputs["Height"]); L.new(bu.outputs[0], p.inputs["Normal"]); pus_bagla(nt, p.outputs[0]); me.materials.append(m); su()
+
+
+def su():
+    """Çubuk çayı: arazideki yatağı izleyen, göğü yansıtan ince su."""
+    x = np.linspace(-900, 900, 700); y = dere(x); z = yukseklik(x, y) + .55; V = np.concatenate([np.stack([x, y - 6.5, z], 1), np.stack([x, y + 6.5, z], 1)]); n = len(x); me = bpy.data.meshes.new("su"); me.from_pydata(V.tolist(), [], [(i, i + 1, n + i + 1, n + i) for i in range(n - 1)]); o = bpy.data.objects.new("su", me); bpy.context.scene.collection.objects.link(o)
+    m = bpy.data.materials.new("su"); m.use_nodes = True; nt = m.node_tree; N, L = nt.nodes, nt.links; N.clear(); p = N.new("ShaderNodeBsdfPrincipled"); p.inputs["Base Color"].default_value = (.035, .045, .035, 1); p.inputs["Roughness"].default_value = .06; b = N.new("ShaderNodeBump"); b.inputs["Strength"].default_value = .25; t = N.new("ShaderNodeTexNoise"); t.inputs["Scale"].default_value = 260; L.new(t.outputs[0], b.inputs["Height"]); L.new(b.outputs[0], p.inputs["Normal"]); pus_bagla(nt, p.outputs[0]); me.materials.append(m)
+
+
+def _pus_ekle(col):
+    """Dışarıdan gelen modellerin (ağaç, kaya) malzemesine de aynı hava pusunu bağlar."""
+    for o in col.objects:
+        for sl in o.material_slots:
+            m = sl.material
+            if not m or m.get("puslu"): continue
+            nt = m.node_tree; u = next((q for q in nt.nodes if q.type == "OUTPUT_MATERIAL"), None)
+            if u and u.inputs[0].links: k = u.inputs[0].links[0].from_socket; nt.nodes.remove(u); pus_bagla(nt, k); m["puslu"] = 1
+
+
+def indir_ph(ad):
+    """Poly Haven modeli (CC0): depoda yoksa resmî adresinden indirir."""
+    import urllib.request; h = os.path.join(os.environ.get("HDRI_KLASOR", "/content/hdri"), "model", ad); yol = os.path.join(h, ad + "_1k.gltf")
+    if os.path.exists(yol): return yol
+    al = lambda u: urllib.request.urlopen(urllib.request.Request(u, headers={"User-Agent": "mini-dunya"}), timeout=120).read(); q = json.loads(al("https://api.polyhaven.com/files/" + ad))["gltf"]["1k"]["gltf"]
+    for f, v in q["include"].items(): os.makedirs(os.path.dirname(os.path.join(h, f)), exist_ok=True); open(os.path.join(h, f), "wb").write(al(v["url"]))
+    open(yol, "wb").write(al(q["url"])); return yol
+
+
+def varlik(ad, gltf, boy):
+    y = os.path.join(PH, gltf); y = y if os.path.exists(y) else indir_ph(gltf.split("/")[0]); once = set(bpy.data.objects); bpy.ops.import_scene.gltf(filepath=y); yeni = [o for o in bpy.data.objects if o not in once]; col = koleksiyon(ad)
+    for o in yeni:
+        if o.type != "MESH": continue
+        w = o.matrix_world.copy(); me = o.data.copy(); me.transform(w); V = np.array([v.co for v in me.vertices]); k = boy / max(1e-3, V[:, 2].max() - V[:, 2].min()); me.transform(Matrix.Translation((-V[:, 0].mean(), -V[:, 1].mean(), -V[:, 2].min()))); me.transform(Matrix.Scale(k, 4)); col.objects.link(bpy.data.objects.new(ad + "_" + o.name, me))
+    for o in yeni: bpy.data.objects.remove(o, do_unlink=True)
+    _pus_ekle(col); return col
+
+
+def doga(P):
+    """Dere boyu ağaçlar, bozkır çalıları ve taşlar; ordunun durduğu şerit boş bırakılır."""
+    r = np.random.default_rng(21); ag = varlik("agac", "tree_small_02/tree_small_02_1k.gltf" if not P.get("agacsiz") else "rock_moss_set_01/rock_moss_set_01_1k.gltf", 5.5); n = P.get("agac", 170); x = r.uniform(-620, 620, n); y = dere(x) + r.normal(0, 1, n) * 9 + np.where(r.random(n) < .5, 13, -13); uz = r.random(n) < .35; y[uz] = r.uniform(330, 850, uz.sum()); o = cogalt("agaclar", ag, n); yaz(o, x, y, yukseklik(x, y) - .1, r.integers(0, len(ag.objects), n), r.uniform(0, 6.3, n), r.uniform(.7, 1.9, n), r.random(n))
+    n = P.get("cali", 420); x, y = r.uniform(-420, 420, n), r.uniform(8, 800, n); b = r.uniform(.10, .28, n); o = cogalt("calilar", ag, n); yaz(o, x, y, yukseklik(x, y) - .05, r.integers(0, len(ag.objects), n), r.uniform(0, 6.3, n), b, r.random(n))
+    ta = varlik("tas", "rock_moss_set_01/rock_moss_set_01_1k.gltf", .55); n = P.get("tas", 900); x, y = r.uniform(-300, 300, n), r.uniform(4, 500, n); o = cogalt("taslar", ta, n); yaz(o, x, y, yukseklik(x, y) - .08, r.integers(0, len(ta.objects), n), r.uniform(0, 6.3, n), r.lognormal(-.6, .6, n).clip(.15, 2.6), r.random(n))
+
+
+def gok_oku(P):
+    """Gerçek gökyüzü (Poly Haven HDRI, CC0): güneşin yeri resimden bulunur, pus rengi ufuktan alınır."""
+    ad = P.get("gokyuzu")
+    if not ad: return None
+    y = os.path.join(os.environ.get("HDRI_KLASOR", "/content/hdri"), f"{ad}_4k.hdr")
+    if not os.path.exists(y): import urllib.request; os.makedirs(os.path.dirname(y), exist_ok=True); q = urllib.request.Request(f"https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/4k/{ad}_4k.hdr", headers={"User-Agent": "mini-dunya"}); open(y, "wb").write(urllib.request.urlopen(q, timeout=120).read())
+    im = bpy.data.images.load(y); w, h = im.size; A = np.empty(w * h * 4, np.float32); im.pixels.foreach_get(A); A = A.reshape(h, w, 4)[..., :3]; lum = A.mean(2); j, i = np.unravel_index(lum.argmax(), lum.shape); u, v = (i + .5) / w, (j + .5) / h; ah = math.atan2(math.sin((u - .5) * 2 * math.pi), -math.cos((u - .5) * 2 * math.pi)); yuk = (v - .5) * math.pi
+    aw = math.pi / 2 - math.radians(P.get("gunes_yonu", 292)); rz = ah - aw; guc = P.get("gok_guc", .9) / max(1e-3, float(np.median(lum[int(h * .52):int(h * .8)])))
+    kb = math.pi / 2 + rz; U = [((math.atan2(math.sin(kb + q), -math.cos(kb + q)) / (2 * math.pi)) + .5) % 1 for q in np.linspace(-.5, .5, 21)]; uf = np.stack([np.minimum(A[int(h * .505):int(h * .535), int(q * w) % w], 6).mean(0) for q in U]).mean(0) * guc; PUS["renk"] = tuple(float(c) * P.get("pus_oran", .92) for c in uf)
+    print("GOK", ad, "güneş yük", round(math.degrees(yuk), 1), "pus", [round(c, 2) for c in PUS["renk"]], flush=True); return dict(im=im, rz=rz, yuk=max(yuk, math.radians(P.get("en_az_yukseklik", 9))), guc=guc)
 
 
 def ot_oncesi(merkez, n=26000, yar=70):
@@ -198,7 +266,7 @@ def ot_oncesi(merkez, n=26000, yar=70):
     for k in range(6):
         v, f = [], []
         for _ in range(16):
-            x, y = r.normal(0, .10, 2); h, a, e = r.uniform(.12, .38), r.uniform(0, 6.3), r.uniform(.03, .16); dx, dy = .007 * math.cos(a), .007 * math.sin(a); i = len(v); v += [(x - dx, y - dy, 0), (x + dx, y + dy, 0), (x + e * math.sin(a), y + e * math.cos(a), h)]; f.append((i, i + 1, i + 2))
+            x, y = r.normal(0, .12, 2); h, a, e = r.uniform(.14, .50), r.uniform(0, 6.3), r.uniform(.03, .16); dx, dy = .007 * math.cos(a), .007 * math.sin(a); i = len(v); v += [(x - dx, y - dy, 0), (x + dx, y + dy, 0), (x + e * math.sin(a), y + e * math.cos(a), h)]; f.append((i, i + 1, i + 2))
         g = Govde(); g.ekle(v, f, "ot"); col.objects.link(bpy.data.objects.new(f"ot_{k}", g.ag(f"ot_{k}", mal)))
     o = cogalt("otlar", col, n); u = np.sqrt(r.random(n)) * yar; q = r.uniform(.12, math.pi - .12, n); x, y = merkez[0] + u * np.cos(q), merkez[1] + u * np.sin(q); s = _gur(x / 6, y / 6, 8, 3); yaz(o, x, y, yukseklik(x, y), r.integers(0, 6, n), r.uniform(0, 6.3, n), np.where(s > .42, r.uniform(.6, 1.5, n), 0.01), r.random(n))
 
@@ -222,11 +290,13 @@ def toz_proto():
 
 
 # ---------- ışık, kamera ----------
-def isik(P):
-    s = bpy.context.scene; w = bpy.data.worlds.new("gok"); s.world = w; w.use_nodes = True; N, L = w.node_tree.nodes, w.node_tree.links; N.clear(); yuk, az = math.radians(P.get("gunes_yukseklik", 17)), math.radians(P.get("gunes_yonu", 200))
+def isik(P, G=None):
+    s = bpy.context.scene; w = bpy.data.worlds.new("gok"); s.world = w; w.use_nodes = True; N, L = w.node_tree.nodes, w.node_tree.links; N.clear(); yuk, az = G["yuk"] if G else math.radians(P.get("gunes_yukseklik", 17)), math.radians(P.get("gunes_yonu", 200))
     tc = N.new("ShaderNodeTexCoord"); sp = N.new("ShaderNodeSeparateXYZ"); L.new(tc.outputs["Generated"], sp.inputs[0]); r = N.new("ShaderNodeValToRGB"); L.new(sp.outputs[2], r.inputs[0]); e = r.color_ramp.elements; e[0].position = 0; e[0].color = (.66, .63, .56, 1); e[1].position = .55; e[1].color = (.12, .22, .40, 1); q = e.new(.10); q.color = (.50, .56, .60, 1)
     mp = N.new("ShaderNodeMapping"); mp.inputs["Scale"].default_value = (1.3, 1.3, 7); n = N.new("ShaderNodeTexNoise"); n.inputs["Scale"].default_value = 2.1; n.inputs["Detail"].default_value = 9; n.inputs["Roughness"].default_value = .58; L.new(tc.outputs["Generated"], mp.inputs[0]); L.new(mp.outputs[0], n.inputs["Vector"]); k = N.new("ShaderNodeMapRange"); k.interpolation_type = "SMOOTHSTEP"; k.inputs[1].default_value = .50; k.inputs[2].default_value = .72; k.inputs[4].default_value = .75; L.new(n.outputs[0], k.inputs[0])
     x = N.new("ShaderNodeMix"); x.data_type = "RGBA"; x.inputs[7].default_value = (.86, .82, .75, 1); L.new(k.outputs[0], x.inputs[0]); L.new(r.outputs[0], x.inputs[6]); b = N.new("ShaderNodeBackground"); b.inputs[1].default_value = P.get("gok", .85); L.new(x.outputs[2], b.inputs[0]); o = N.new("ShaderNodeOutputWorld"); L.new(b.outputs[0], o.inputs[0])
+    if G:
+        mp2 = N.new("ShaderNodeMapping"); mp2.inputs["Rotation"].default_value = (0, 0, G["rz"]); L.new(tc.outputs["Generated"], mp2.inputs[0]); ev = N.new("ShaderNodeTexEnvironment"); ev.image = G["im"]; L.new(mp2.outputs[0], ev.inputs[0]); mn = N.new("ShaderNodeVectorMath"); mn.operation = "MINIMUM"; mn.inputs[1].default_value = (P.get("gok_tavan", 9),) * 3; L.new(ev.outputs[0], mn.inputs[0]); L.new(mn.outputs[0], b.inputs[0]); b.inputs[1].default_value = G["guc"]
     g = bpy.data.lights.new("gunes", "SUN"); g.energy = P.get("gunes", 5.0); g.angle = .0095; g.color = (1, .74, .48); go = bpy.data.objects.new("gunes", g); s.collection.objects.link(go); d = Vector((math.cos(yuk) * math.sin(az), math.cos(yuk) * math.cos(az), math.sin(yuk))); go.rotation_euler = d.to_track_quat("Z", "Y").to_euler()
     # bulut gölgeleri: ovadan geçen ışık-gölge lekeleri (kameraya görünmez yüksek levha)
     me = bpy.data.meshes.new("bulut"); me.from_pydata([(-6000, -6000, 0), (6000, -6000, 0), (6000, 6000, 0), (-6000, 6000, 0)], [], [(0, 1, 2, 3)]); bo = bpy.data.objects.new("bulut", me); bo.location = (0, 0, 900); s.collection.objects.link(bo)
@@ -244,14 +314,14 @@ def saf(b, r):
 
 
 def kur(P):
-    bpy.ops.wm.read_factory_settings(use_empty=True); s = bpy.context.scene; PUS.update(P.get("pus", {})); r = np.random.default_rng(P.get("tohum", 7))
+    bpy.ops.wm.read_factory_settings(use_empty=True); s = bpy.context.scene; PUS.update(P.get("pus", {})); G = gok_oku(P); r = np.random.default_rng(P.get("tohum", 7))
     ort = {k: malzeme(k, v, .85 if k not in ("celik",) else .38, 0 if k != "celik" else .9) for k, v in RENK.items()}; ort["zincir"] = malzeme("zincir", (.20, .20, .21), .5, .7); ort["yele"] = malzeme("yele", (.018, .013, .01), .8, 0, .5, .25); ort["at"] = malzeme("at", (.12, .062, .032), .62, 0, .85, .35)
     B = []
     for i, b in enumerate(P["birlikler"]):
         T = b["renk"]; mal = dict(ort); [mal.__setitem__(k, malzeme(f"{k}{i}", tuple(T.get(k, d)), .9)) for k, d in (("kumas", (.3, .05, .04)), ("kumas2", (.2, .12, .08)), ("salvar", (.12, .09, .07)), ("kalkan", (.28, .05, .04)), ("eyer", (.25, .05, .04)), ("serit", (.4, .3, .1)), ("sancak", (.42, .02, .018)))]
         x, y, a = saf(b, r); n = len(x); atli = b["tur"] == "atli"; c1 = (proto_at if atli else proto_yaya)(f"b{i}a", mal, "kumas", [*b.get("varyant", [0, 1, 2, 3]), 9]); o = cogalt(f"birlik{i}", c1[0], n); hz = b.get("hiz", 0) * r.normal(1, .05, n)
         B.append(dict(o=o, x=x, y=y, a=a, n=n, nv=c1[1], nf=c1[2], v=np.where(r.random(n) < b.get("sancak", .012), c1[1] - 1, r.integers(0, c1[1] - 1, n)), faz=r.random(n), hz=hz, boy=r.normal(1, .04, n).clip(.9, 1.1), ton=r.random(n), sap=r.normal(0, .05 if atli else .035, n), atli=atli, adim=6.0 if atli else 1.5, salin=r.random(n) * 6.3, b=b))
-    arazi(); K = P["kamera"]; ot_oncesi((K["yer"][0][0], K["yer"][0][1] + 4), P.get("ot", 26000)); bulut = isik(P); Tz = []
+    arazi(); doga(P); K = P["kamera"]; ot_oncesi((K["yer"][0][0], K["yer"][0][1] + 4), P.get("ot", 26000)); bulut = isik(P, G); Tz = []
     for q in B:                                              # toz: atların ardından doğar, büyür, rüzgârla savrulur
         if not q["b"].get("toz"): continue
         n = q["b"]["toz"]; o = cogalt("toz" + q["o"].name, toz_proto(), n); o.data.attributes.new("soluk", "FLOAT", "POINT"); o.visible_shadow = False; Tz.append(dict(o=o, q=q, n=n, kim=r.integers(0, q["n"], n), dog=r.uniform(-5, P["sure"], n), omur=r.uniform(2.5, 5, n), ton=r.random(n), dx=r.normal(0, 1.2, n), don=r.uniform(-.5, .5, n)))
@@ -278,7 +348,7 @@ def main():
     a = sys.argv; P = json.load(open(a[1])); cik = a[2]; os.makedirs(cik, exist_ok=True); al = lambda k, d: a[a.index(k) + 1] if k in a else d; S = kur(P); s = S[0]; s.render.engine = "CYCLES"; W, H = map(int, al("--boy", "1280x720").split("x")); s.render.resolution_x, s.render.resolution_y = W, H; cy = s.cycles; cy.samples = int(al("--ornek", "48")); cy.use_denoising = True; cy.max_bounces = 4; cy.transparent_max_bounces = 256; cy.use_adaptive_sampling = True
     cy.denoiser = "OPENIMAGEDENOISE"; cy.denoising_use_gpu = "--gpu" in a
     if "--gpu" in a: p = bpy.context.preferences.addons["cycles"].preferences; p.compute_device_type = "OPTIX"; p.get_devices(); [setattr(d, "use", d.type == "OPTIX") for d in p.devices]; cy.device = "GPU"
-    s.render.use_persistent_data = True; s.view_settings.view_transform = "AgX"; s.view_settings.look = "AgX - Medium High Contrast"; s.view_settings.exposure = P.get("pozlama", .15); s.render.image_settings.file_format = "PNG"; N = int(P["sure"] * FPS); L = [int(x) for x in al("--kare", "").split(",") if x] or range(N)
+    s.render.use_persistent_data = True; s.view_settings.view_transform = "AgX"; s.view_settings.look = "AgX - Medium High Contrast"; s.view_settings.exposure = P.get("pozlama", .15); s.render.image_settings.file_format = "PNG"; N = int(P["sure"] * FPS); L = [int(x) for x in al("--kare", "").split(",") if x] or range(int(al("--bas", 0)), N, int(al("--adim", 1)))
     for k in L:
         y = os.path.join(cik, f"k{k:04d}.png")
         if os.path.exists(y) and "--kare" not in a: continue

@@ -3,34 +3,34 @@
  "sure": 5,
  "tohum": 7,
  "gunes_yukseklik": 13,
- "gunes_yonu": 292,
+ "gunes_yonu": 305,
  "bulut_esik": 0.47,
  "kamera": {
   "yer": [
    [
-    0,
-    0,
-    15
+    -2,
+    -16,
+    25
    ],
    [
     5,
-    7,
-    13
+    12,
+    15.5
    ]
   ],
   "bakis": [
    [
-    -8,
+    -10,
     95,
-    -4
+    -6
    ],
    [
     -6,
-    102,
-    -4
+    118,
+    -3
    ]
   ],
-  "mercek": 32
+  "mercek": 30
  },
  "birlikler": [
   {
@@ -173,16 +173,11 @@
    }
   }
  ],
- "gunes": 6.5,
+ "gunes": 5.5,
  "gok": 0.6,
- "pozlama": 0.1,
+ "pozlama": 0.0,
  "pus": {
-  "mesafe": 3600,
-  "renk": [
-   0.6,
-   0.55,
-   0.46
-  ]
+  "mesafe": 4200
  },
  "bulut_olcek": 0.006,
  "kutular": [
@@ -218,5 +213,8 @@
     -6
    ]
   }
- ]
+ ],
+ "gokyuzu": "qwantani_puresky",
+ "gok_guc": 0.8,
+ "ot": 60000
 }
