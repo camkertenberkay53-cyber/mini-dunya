@@ -1,6 +1,6 @@
 #!/bin/bash
 # Ankara drone planları (Otlukbeli yöntemi): gerçekçi kare → Wan 2.2 I2V. ASAMA=kur|kare|video
-cd /content/md2; exec >> /content/drone.log 2>&1; I=/content/drive/MyDrive/ai_video_motoru/cikti/prova/izle; J=ai_motor/kutuphane/duzenler/ankara_drone.json; K=/content/drive/MyDrive/ai_video_motoru/isler/ankara_1402/drone; mkdir -p $K; export HF_HUB_ENABLE_HF_TRANSFER=0 MPLBACKEND=Agg PYTHONUNBUFFERED=1
+cd /content/md2; exec >> /content/drone.log 2>&1; I=/content/drive/MyDrive/ai_video_motoru/cikti/prova/izle; J=${PLAN:-ai_motor/kutuphane/duzenler/ankara_film.json}; K=/content/drive/MyDrive/ai_video_motoru/isler/ankara_1402/drone; mkdir -p $K; export HF_HUB_ENABLE_HF_TRANSFER=0 MPLBACKEND=Agg PYTHONUNBUFFERED=1
 echo "DRONE_BASLA $1 $(date)"
 if [ "$1" = kur ]; then
   [ -x /content/ltx_env/bin/python ] || { pip -q install virtualenv; python -m virtualenv -q --system-site-packages /content/ltx_env; /content/ltx_env/bin/pip -q install -U diffusers transformers accelerate huggingface_hub google-genai 2>&1 | tail -2; }
@@ -8,7 +8,7 @@ if [ "$1" = kur ]; then
   python ai_motor/wan14_kur.py /content 2>&1 | tail -4; echo "KUR_TAMAM $(date)"
 elif [ "$1" = kare ]; then
   while ! grep -q "ASAMA_BITTI kur" /content/drone.log || pgrep -f "[r]otus_uret.py|[s]eedvr_uret.py|[r]ife_ara.py" > /dev/null; do sleep 5; done
-  /content/ltx_env/bin/python colab/drone_kare.py $J $K $I/ANKARA_DRONE_KARELER.jpg 2>&1 | grep -v "it/s\|Warn" | tail -15 | cut -c1-300
+  /content/ltx_env/bin/python colab/drone_kare.py $J $K $I/ANKARA_FILM_KARELER.jpg 2>&1 | grep -v "it/s\|Warn" | tail -15 | cut -c1-300
 elif [ "$1" = video ]; then                          # $2: "a01_1 a03_0 ..." seçilen kareler
   mkdir -p /content/dv; NEG="static, frozen, slow motion, cartoon, video game, CGI, blurry, warped horses, extra legs, melting, text, crescent symbol, modern objects"
   for s in $2; do id=${s%_*}; [ -f $I/drone_$s.mp4 ] && continue

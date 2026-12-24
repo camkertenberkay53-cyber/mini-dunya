@@ -1,0 +1,261 @@
+[
+ {
+  "id": "a01",
+  "k": "two enormous medieval armies stand facing each other across a wide empty strip of dry plain, on the near left dozens of rectangular regiments of Ottoman foot soldiers in dark red and undyed wool with tall white felt caps and plain solid red banners, on the far right wide dark blue and grey blocks of steppe cavalry, a dry stream bed between them",
+  "h": "The drone glides slowly forward and sideways over the waiting armies, plain red banners flutter, a few riders gallop along the lines, thin dust drifts, soldiers keep their formation",
+  "b": "d1"
+ },
+ {
+  "id": "a02",
+  "k": "thousands of steppe horsemen in dark blue and grey coats charge at full gallop across the dry plain in two broad waves, long trails of pale dust behind them, racing toward a long straight line of Ottoman infantry in dark red with white caps and long spears in the distance",
+  "h": "The cavalry waves gallop forward at high speed, horses at a natural full gallop, dust trails growing behind them, the drone flies fast behind and above the charge, following it",
+  "b": "e2"
+ },
+ {
+  "id": "a03",
+  "k": "a wide line of about twenty large grey war elephants with dark cloths and small wooden towers walks straight into a dense mass of thousands of Ottoman foot soldiers in dark red with white caps, open lanes are torn into the crowd where the elephants pass, soldiers scatter away from them, dust rising around the elephants' legs",
+  "h": "The war elephants push forward through the crowd, soldiers run aside and fall back in front of them, lanes open behind the elephants, dust bursts up, the drone glides slowly sideways above the clash",
+  "b": "d4"
+ },
+ {
+  "id": "a05",
+  "k": "a small round low hill at sunset completely surrounded: a tight ring of about two thousand Ottoman soldiers in dark red with white caps and spears stands on the hill around one plain red banner, tens of thousands of dark blue and grey horsemen encircle the hill on all sides in thick rings, long shadows, golden dusty light",
+  "h": "The dark rings of horsemen slowly tighten around the hill, the small red circle holds its ground, dust drifts in the low golden light, the drone slowly orbits the hill",
+  "b": "g2"
+ },
+ {
+  "id": "a06",
+  "yakin": 1,
+  "k": "low helicopter view from the side, about fifteen metres above the ground, flying alongside a dense cavalry charge: hundreds of steppe riders in worn dark blue and brown coats and dull steel helmets on real brown and black horses at full gallop, manes flying, curved bows and lances, clods of earth and dust thrown up by the hooves, more riders disappearing into the dust behind",
+  "h": "The camera flies alongside the galloping cavalry at the same speed, horses run with natural powerful strides, manes and coats whip in the wind, dust and earth fly up from the hooves",
+  "b": "e1"
+ },
+ {
+  "id": "s01",
+  "b": "a1",
+  "k": "an endless empty dry steppe plain at early morning with a shallow dry stream bed winding through it, two dark masses of armies barely visible as thin lines on opposite edges of the plain",
+  "h": "The drone flies steadily forward over the empty plain toward the two distant armies, thin dust in the air"
+ },
+ {
+  "id": "s02",
+  "b": "a2",
+  "k": "dozens of dense rectangular regiments of Ottoman foot soldiers in dark red and undyed wool with tall white felt caps and long spears, thousands of men, plain solid red banners above them, a large plain red command tent on a low rise in the centre of the army",
+  "h": "The drone descends slowly toward the red command tent, banners flutter in the wind, soldiers stand ready"
+ },
+ {
+  "id": "s03",
+  "b": "a3",
+  "k": "a vast army of thousands of steppe horsemen in dark blue and grey coats with dull steel helmets drawn up in wide deep blocks across the plain, plain solid blue banners, a line of large grey war elephants standing in front of them",
+  "h": "The drone glides sideways along the front of the huge cavalry army, horses shift, elephants sway, blue banners flutter"
+ },
+ {
+  "id": "s04",
+  "b": "a4",
+  "k": "two enormous armies seconds before contact on a pale plain, a wide dark red infantry line on the left and a wide dark blue cavalry line on the right, a narrowing strip of empty ground between them, dust walls behind the cavalry",
+  "h": "The cavalry line surges toward the infantry line, the empty strip closes quickly, dust walls rise, the drone holds high above the gap"
+ },
+ {
+  "id": "s10",
+  "b": "c1",
+  "k": "an enormous Ottoman army on the march eastward, a long wide column of thousands of foot soldiers in dark red with white caps, pack horses and wooden supply carts, stretching from the foreground to the horizon along a dusty track through rolling dry hills",
+  "h": "The endless column marches steadily forward along the track, dust drifts to the side, the drone flies slowly along the column"
+ },
+ {
+  "id": "s11",
+  "b": "c1",
+  "k": "a narrow rocky mountain pass in dry Anatolian highlands with scattered oaks, a long thin column of Ottoman soldiers in dark red winding through the bottom of the pass",
+  "h": "The column winds through the narrow pass, the drone rises slowly along the rock walls"
+ },
+ {
+  "id": "s12",
+  "b": "c2",
+  "k": "many parallel columns of thousands of steppe horsemen in dark blue and grey coats with dull steel helmets riding fast across a wide open golden steppe, long dust trails, herds of spare horses at the sides",
+  "h": "The cavalry columns ride forward at a fast steady trot, dust trails streaming, the drone follows from behind and above"
+ },
+ {
+  "id": "s13",
+  "b": "c2",
+  "k": "a medieval walled hilltop citadel of pale stone above a small town of flat roofed mud brick houses in dry hills, a huge camp of thousands of round grey felt tents and horses spread on the plain around the hill",
+  "h": "The drone orbits slowly around the citadel hill, smoke rises from camp fires between the tents, riders move around the camp"
+ },
+ {
+  "id": "s14",
+  "b": "c3",
+  "k": "a huge Ottoman army turning around on a wide plain, long dark red columns bending into a great curve, carts and pack animals in the middle, dust haze",
+  "h": "The long columns bend and turn back in a great curve, dust drifting, very high slow drone shot"
+ },
+ {
+  "id": "s15",
+  "b": "c4",
+  "k": "an exhausted Ottoman infantry column of thousands walking slowly along a completely dry cracked stream bed under a blazing white sun, some men resting beside the bank, heat haze",
+  "h": "The tired soldiers trudge slowly forward along the dry stream bed, heat haze shimmers, the drone drifts slowly alongside"
+ },
+ {
+  "id": "s16",
+  "b": "c4",
+  "k": "a green shaded stream with a large orderly camp of thousands of steppe horsemen in dark blue and grey coats with dull steel helmets, horses drinking along both banks, rows of round grey felt tents behind",
+  "h": "Horses drink and move along the stream, camp smoke drifts, slow drone flight along the water"
+ },
+ {
+  "id": "s20",
+  "b": "d1",
+  "k": "two complete medieval armies in full battle order facing each other across a pale plain seen from very high, long dark red formations on the near side, long dark blue formations on the far side, clear separate left wing, centre and right wing blocks on both sides",
+  "h": "Very slow majestic drone flight sideways over the whole battlefield, dust drifts, small riders gallop between the blocks"
+ },
+ {
+  "id": "s21",
+  "b": "d2",
+  "k": "the centre of the Ottoman line: several deep dense rectangular blocks of Ottoman foot soldiers in dark red and undyed wool with tall white felt caps and long spears shoulder to shoulder, one large plain red banner in the middle",
+  "h": "The drone glides slowly forward above the dense infantry blocks, spears sway slightly, banners flutter"
+ },
+ {
+  "id": "s22",
+  "b": "d2",
+  "k": "a wedge formation of about one thousand heavily armoured Serbian knights in dark steel plate and mail with long lances on brown and black horses, waiting on the plain beside red infantry blocks",
+  "h": "The armoured horsemen hold their wedge, horses shift and stamp, lances glint, the drone slowly circles them"
+ },
+ {
+  "id": "s23",
+  "b": "d3",
+  "k": "a separate reserve force of about two thousand Ottoman horsemen in dark red waiting alone on a low rise far behind the main battle line, the long main line visible in the distance ahead",
+  "h": "The drone slowly rises behind the waiting reserve cavalry revealing the whole battle line ahead"
+ },
+ {
+  "id": "s24",
+  "b": "d4",
+  "k": "a line of about thirty large grey war elephants with dark cloths and small wooden towers standing side by side in front of dense blocks of thousands of steppe horsemen in dark blue and grey coats with dull steel helmets, facing the camera",
+  "h": "The elephants sway, flap their ears and lift their trunks, dust drifts, the drone flies slowly along the elephant line"
+ },
+ {
+  "id": "s25",
+  "b": "d5",
+  "k": "a seemingly endless mass of tens of thousands of steppe horsemen in dark blue and grey coats with dull steel helmets filling the plain up to the horizon, rank after rank of mounted blocks",
+  "h": "The drone climbs slowly revealing more and more mounted blocks up to the horizon"
+ },
+ {
+  "id": "s30",
+  "b": "e2",
+  "k": "two huge crescent shaped wings of thousands of steppe horsemen in dark blue and grey coats with dull steel helmets sweeping around both ends of a long straight dark red infantry line on a pale plain, seen from very high, long dust trails behind each wing",
+  "h": "Both cavalry wings sweep forward and curve around the ends of the red line like closing pincers, dust trails growing, very high drone shot"
+ },
+ {
+  "id": "s31",
+  "b": "e2",
+  "k": "a dense mass of thousands of steppe horsemen in dark blue and grey coats with dull steel helmets crashing at full gallop into the side of a deep dark red infantry formation, the edge of the formation buckling, a thick band of dust along the contact line",
+  "h": "The cavalry mass slams into the infantry edge, men are pushed back, dust bursts along the contact line, the drone slides sideways above"
+ },
+ {
+  "id": "s32",
+  "b": "e2",
+  "k": "thousands of mounted archers in dark blue riding in loops in front of a red infantry line, a dark cloud of thousands of arrows in the air between them",
+  "h": "The mounted archers wheel and shoot, waves of arrows fly through the air toward the red line, the drone holds above"
+ },
+ {
+  "id": "s33",
+  "b": "e3",
+  "k": "a tight wedge of about one thousand heavily armoured knights with lances galloping at full speed into a much larger mass of dark blue steppe cavalry, splitting it open, dust behind the wedge",
+  "h": "The armoured wedge drives deep into the cavalry mass and splits it apart, dust rolling behind, the drone follows the charge from above"
+ },
+ {
+  "id": "s34",
+  "b": "e4",
+  "k": "seen from above and in front: ten enormous grey war elephants with small wooden towers pushing deep into a tightly packed crowd of thousands of soldiers in dark red with white caps, open empty lanes behind every elephant, soldiers pressed aside and falling back on both sides of each elephant, dust",
+  "h": "The elephants push forward step by step into the packed crowd, soldiers fall back and scatter to both sides, lanes open behind the elephants, dust bursts up"
+ },
+ {
+  "id": "s35",
+  "b": "e4",
+  "k": "close aerial view about twenty metres above one huge grey war elephant with a small wooden tower and two archers breaking through a dense crowd of soldiers in dark red with white caps, men stumbling and running out of its way, spears pointing at it, thick dust",
+  "h": "The elephant drives forward swinging its head and trunk, soldiers stumble and run aside, dust swirls around its legs, the drone circles it"
+ },
+ {
+  "id": "s36",
+  "b": "e4",
+  "k": "a long dark red infantry line bending backwards in several places but still unbroken, dense spear front, elephants and dark blue cavalry pressing against it, a long band of dust",
+  "h": "The red line bends slowly backwards and closes its gaps, dust drifts across the front, slow sideways drone flight"
+ },
+ {
+  "id": "s37",
+  "b": "e5",
+  "k": "a gigantic chaotic melee of tens of thousands of foot soldiers in dark red and horsemen in dark blue mixed together under a blazing midday sun, a huge dust cloud over the centre",
+  "h": "The enormous melee churns and sways, dust rolls outward, high slow drone orbit"
+ },
+ {
+  "id": "s40",
+  "b": "f2",
+  "k": "a block of several thousand Tatar horsemen with brown fur caps standing completely still at the edge of a battle while the dark red army beside them fights, a clear empty gap around them",
+  "h": "The horsemen stand still, then the whole block begins to turn around, the drone moves slowly closer"
+ },
+ {
+  "id": "s41",
+  "b": "f2",
+  "k": "a mass of several thousand horsemen with brown fur caps riding into the back of a dark red infantry formation from behind, the formation breaking apart, dust",
+  "h": "The horsemen gallop into the rear of the red formation, soldiers turn around in confusion and the formation breaks, the drone tracks from above"
+ },
+ {
+  "id": "s42",
+  "b": "f3",
+  "k": "several separate groups of hundreds of horsemen leaving a broken dark red battle line and streaming across the empty ground toward the dark blue army on the other side",
+  "h": "The groups of horsemen stream across the gap to the other army, the red line grows thin, very high drone shot"
+ },
+ {
+  "id": "s43",
+  "b": "f4",
+  "k": "a column of about two thousand Ottoman horsemen in dark red riding away fast from a dust covered battlefield toward the west into a low golden sun, long shadows",
+  "h": "The column gallops away from the battlefield into the low sun, dust glowing behind it, the drone lets it ride away"
+ },
+ {
+  "id": "s44",
+  "b": "f5",
+  "k": "a small compact dark red formation with one large plain red banner standing alone and motionless on a low hill while a broken army streams away on both sides, late afternoon light",
+  "h": "The small formation stands firm around the banner while soldiers stream past on both sides, slow drone push in"
+ },
+ {
+  "id": "s50",
+  "b": "g1",
+  "k": "a low hill at late golden hour with about three thousand soldiers in dark red with white caps standing in a dense ring on its slope around one plain red banner, a vast dark blue army covering the whole plain around the hill",
+  "h": "The drone slowly circles the hill, the vast army closes in on all sides, long shadows, golden dust"
+ },
+ {
+  "id": "s51",
+  "b": "g2",
+  "k": "close aerial view of the edge of the ring: a dense wall of Ottoman soldiers in dark red with white caps and levelled spears on a slope facing a mass of dark blue horsemen pressing against them at dusk, dust and low orange light",
+  "h": "The horsemen press forward again and again, the spear wall holds and slowly steps back, dust swirls in orange light"
+ },
+ {
+  "id": "s52",
+  "b": "g3",
+  "k": "blue dusk after sunset, a small group of about twenty riders galloping away from a dark hill toward black mountains, long lines of hundreds of torches closing in from both sides across the plain",
+  "h": "The small group of riders gallops toward the mountains, the lines of torches close in and cut off the way ahead, high drone shot in blue dusk"
+ },
+ {
+  "id": "s53",
+  "b": "g4",
+  "k": "a silent empty battlefield at night under moonlight, abandoned plain red banner leaning on the ground, scattered shields and spears, faint camp fires on the horizon, no bodies",
+  "h": "The banner moves slowly in the wind, thin mist drifts, the drone glides forward very slowly"
+ },
+ {
+  "id": "s54",
+  "b": "g5",
+  "k": "a lonely medieval Anatolian town with a pale stone castle under heavy dark clouds, two small armies in dark red facing each other outside the walls",
+  "h": "The two small armies ride toward each other under the dark clouds, slow drone flight"
+ },
+ {
+  "id": "s55",
+  "b": "g7",
+  "k": "a triumphant Ottoman army of thousands in dark red under many plain red banners riding in ordered columns across a wide green plain at sunrise",
+  "h": "The ordered columns ride forward into the sunrise, banners streaming, the drone rises slowly"
+ },
+ {
+  "id": "s56",
+  "b": "g7",
+  "k": "the massive triple stone land walls and towers of medieval Constantinople at sunrise seen from the air, the sea behind the city, a huge Ottoman army with tents and plain red banners covering the plain in front of the walls",
+  "h": "The drone flies slowly over the army camp toward the great stone walls, banners flutter, morning mist"
+ },
+ {
+  "id": "s57",
+  "b": "g8",
+  "k": "a single young oak tree growing on a wide golden steppe hill at sunrise, a long column of horsemen with plain red banners passing far below",
+  "h": "The drone rises slowly past the oak revealing the column and the endless land, warm sunrise light"
+ }
+]
