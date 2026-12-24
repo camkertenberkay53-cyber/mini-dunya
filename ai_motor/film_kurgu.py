@@ -385,6 +385,19 @@ def bolum_sablon(S, hedef_sn, cikti):
          "-c:v", "libx264", "-crf", "15", "-preset", "medium", "-r", str(FPS), cikti])
 
 
+def bolum_canli_yazi(S, klip, hedef_sn, cikti, klasor):
+    """Alıntı/kart yazısı duran resim yerine karartılmış HAREKETLİ sahnenin üstünde görünür."""
+    siyah, y_, v_ = cikti + ".siyah.png", cikti + ".yazi.mp4", cikti + ".arka.mp4"
+    kos(["ffmpeg", "-v", "error", "-y", "-f", "lavfi", "-i", f"color=black:s={W}x{H}", "-frames:v", "1", siyah])
+    bolum_sablon(dict(S, zemin=siyah, bulanik=0, karart=0.0), hedef_sn, y_)
+    g, k = klip_bul(klasor, klip); bolum_klip(g, k, hedef_sn, v_, False, False)
+    kos(["ffmpeg", "-v", "error", "-y", "-i", v_, "-i", y_, "-filter_complex",
+         "[0:v]gblur=sigma=5,format=gbrp,colorlevels=romax=0.42:gomax=0.42:bomax=0.42[a];[1:v]format=gbrp[b];[a][b]blend=all_mode=screen,format=yuv420p[v]",
+         "-map", "[v]", "-t", f"{hedef_sn:.3f}", "-c:v", "libx264", "-crf", "15", "-preset", "medium", "-r", str(FPS), cikti])
+    for x in (siyah, y_, v_): os.remove(x)
+    open(cikti + ".canli", "w").write(klip)
+
+
 def bolum_arazi(b, hedef_sn, cikti, klasor=None):
     """Arazi: (1) yapay zekâ dron çekimi (gerçek coğrafyadan gerçekçileştirilmiş kare → Wan) + optik akışla izlenen etiketler;
     (2) yoksa gerçek yükseklik verisiyle 3B arazi uçuşu (arazi_3b.py)."""
@@ -643,19 +656,20 @@ def main():
                 else:
                     taban = float(b.get("sure", 5))
                     hedef = round(max(taban, (a_sn + PAY_BAS + PAY_SON) if a_sn else 0) * FPS) / FPS
-                    if _hazir(p, hedef):
+                    if _hazir(p, hedef) and (not b.get("zemin_klip") or os.path.exists(p + ".canli") and open(p + ".canli").read() == b["zemin_klip"]):
                         pass
                     elif b["tip"] == "arazi":
                         bolum_arazi(b, hedef, p, klasor)
                     else:
-                        S = {k: v for k, v in b.items() if k not in ("tip", "anlatim", "sure", "alinti")}
+                        S = {k: v for k, v in b.items() if k not in ("tip", "anlatim", "sure", "alinti", "zemin_klip")}
                         S["sablon"] = b["tip"]
                         if b["tip"] == "arsiv":
                             S.update(gorsel=os.path.join(klasor, b["gorsel"]), zemin=os.path.join(klasor, b["gorsel"]),
                                      bulanik=22, karart=0.72)
                         elif son_kare:
                             S.update(zemin=son_kare, bulanik=12, karart=0.7)
-                        bolum_sablon(S, hedef, p)
+                        if b.get("zemin_klip"): bolum_canli_yazi(S, b["zemin_klip"], hedef, p, klasor)
+                        else: bolum_sablon(S, hedef, p)
                     if bid in sesler:
                         alt.append((zaman + PAY_BAS, zaman + PAY_BAS + a_sn, b["anlatim"]))
             except Exception as e:

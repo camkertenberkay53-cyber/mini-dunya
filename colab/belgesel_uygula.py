@@ -7,6 +7,7 @@ I, F = json.load(open(iy)), json.load(open(fy)); B = F["bolumler"]; ad = [c["ad"
 for i in S["atla"]: B[i]["atla"] = True
 for i, (o, ses) in S["ordu"].items():
     b = B[int(i)]; assert b["tip"] in ("kare", "ordu", "harita"), (i, b["tip"]); b.update(tip="ordu", ordu=o, ses=ses); b.pop("kare", None); b.pop("hareket", None)
+for i, k in S.get("zemin_klip", {}).items(): assert B[int(i)]["tip"] == "alinti"; B[int(i)]["zemin_klip"] = k
 for b in B:
     e = S.get("ek", {}).get(b.get("dosya")) if b["tip"] == "klip" else None
     b.pop("ek", None); b.pop("ek_once", None)
