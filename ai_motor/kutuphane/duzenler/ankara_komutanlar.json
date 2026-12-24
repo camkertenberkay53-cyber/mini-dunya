@@ -1,0 +1,66 @@
+{
+ "osmanli": [
+  [
+   "MERKEZ",
+   "Yıldırım Bayezid",
+   "Azaplar ve yeniçeriler"
+  ],
+  [
+   "SOL KANAT",
+   "Süleyman Çelebi",
+   "Rumeli sipahileri"
+  ],
+  [
+   "SAĞ KANAT",
+   "Kara Timurtaş Paşa",
+   "Anadolu askeri"
+  ],
+  [
+   "ZIRHLI SÜVARİ",
+   "Stefan Lazareviç",
+   "Sırp atlıları"
+  ],
+  [
+   "İHTİYAT",
+   "Mehmed Çelebi",
+   "Amasya askeri"
+  ],
+  [
+   "KARA TATARLAR",
+   "",
+   "Atlı okçular"
+  ]
+ ],
+ "timur": [
+  [
+   "MERKEZ",
+   "Emir Timur",
+   ""
+  ],
+  [
+   "SAĞ KANAT",
+   "Miranşah",
+   ""
+  ],
+  [
+   "SAĞ ÖNCÜ",
+   "Ebu Bekir Mirza",
+   ""
+  ],
+  [
+   "SOL KANAT",
+   "Şahruh",
+   ""
+  ],
+  [
+   "FİLLER",
+   "İsen Buga",
+   "32 zırhlı fil"
+  ],
+  [
+   "İHTİYAT",
+   "Muhammed Sultan",
+   "Seçme atlılar"
+  ]
+ ]
+}
