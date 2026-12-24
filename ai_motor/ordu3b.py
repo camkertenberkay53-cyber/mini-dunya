@@ -169,7 +169,7 @@ def _gur(x, y, tohum, okt=5, sirt=False):
     return s / 1.94
 
 
-DERE = dict(y=250.0)
+DERE = dict(y=250.0); DAG = dict(boy=190.0)
 
 
 def dere(x): return DERE["y"] + 34 * np.sin(np.asarray(x) / 74.0) + 13 * np.sin(np.asarray(x) / 29.0 + 1)
@@ -178,7 +178,7 @@ def dere(x): return DERE["y"] + 34 * np.sin(np.asarray(x) / 74.0) + 13 * np.sin(
 def yukseklik(x, y):
     x, y = np.asarray(x, float), np.asarray(y, float); R = np.hypot(x, y); ova = 1.6 * (_gur(x / 90, y / 90, 3, 3) - .5) + .25 * (_gur(x / 14, y / 14, 5, 2) - .5)
     ova = ova - 1.5 * np.exp(-((y - dere(x)) / 7.0) ** 2)
-    t = np.clip((R - 900) / 1500, 0, 1); t = t * t * (3 - 2 * t); return ova + t * (30 + 330 * _gur(x / 900, y / 900, 11, 6, True) ** 2.4)
+    t = np.clip((R - 900) / 1500, 0, 1); t = t * t * (3 - 2 * t); return ova + t * (12 + DAG["boy"] * _gur(x / 900, y / 900, 11, 6, True) ** 2.4)
 
 
 def arazi():
@@ -256,8 +256,8 @@ def gok_oku(P):
     if not os.path.exists(y): import urllib.request; os.makedirs(os.path.dirname(y), exist_ok=True); q = urllib.request.Request(f"https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/4k/{ad}_4k.hdr", headers={"User-Agent": "mini-dunya"}); open(y, "wb").write(urllib.request.urlopen(q, timeout=120).read())
     im = bpy.data.images.load(y); w, h = im.size; A = np.empty(w * h * 4, np.float32); im.pixels.foreach_get(A); A = A.reshape(h, w, 4)[..., :3]; lum = A.mean(2); j, i = np.unravel_index(lum.argmax(), lum.shape); u, v = (i + .5) / w, (j + .5) / h; ah = math.atan2(math.sin((u - .5) * 2 * math.pi), -math.cos((u - .5) * 2 * math.pi)); yuk = (v - .5) * math.pi
     aw = math.pi / 2 - math.radians(P.get("gunes_yonu", 292)); rz = ah - aw; guc = P.get("gok_guc", .9) / max(1e-3, float(np.median(lum[int(h * .52):int(h * .8)])))
-    kb = math.pi / 2 + rz; U = [((math.atan2(math.sin(kb + q), -math.cos(kb + q)) / (2 * math.pi)) + .5) % 1 for q in np.linspace(-.5, .5, 21)]; uf = np.stack([np.minimum(A[int(h * .505):int(h * .535), int(q * w) % w], 6).mean(0) for q in U]).mean(0) * guc; PUS["renk"] = tuple(float(c) * P.get("pus_oran", .92) for c in uf)
-    print("GOK", ad, "güneş yük", round(math.degrees(yuk), 1), "pus", [round(c, 2) for c in PUS["renk"]], flush=True); return dict(im=im, rz=rz, yuk=max(yuk, math.radians(P.get("en_az_yukseklik", 9))), guc=guc)
+    kb = math.pi / 2 + rz; U = [((math.atan2(math.sin(kb + q), -math.cos(kb + q)) / (2 * math.pi)) + .5) % 1 for q in np.linspace(-.5, .5, 21)]; uf = np.stack([np.minimum(A[int(h * .505):int(h * .535), int(q * w) % w], 6).mean(0) for q in U]).mean(0) * guc; uf = uf / max(1e-3, uf.mean()); uf = 1 + (uf - 1) * .6; PUS["renk"] = tuple(float(c) * P.get("pus_isik", .42) for c in uf)
+    print("GOK", ad, "güneş yük", round(math.degrees(yuk), 1), "pus", [round(c, 2) for c in PUS["renk"]], flush=True); return dict(im=im, rz=rz, yuk=math.radians(P["gunes_yukseklik"]) if P.get("gunes_yukseklik") else max(yuk, math.radians(9)), guc=guc)
 
 
 def ot_oncesi(merkez, n=26000, yar=70):
@@ -314,7 +314,7 @@ def saf(b, r):
 
 
 def kur(P):
-    bpy.ops.wm.read_factory_settings(use_empty=True); s = bpy.context.scene; PUS.update(P.get("pus", {})); G = gok_oku(P); r = np.random.default_rng(P.get("tohum", 7))
+    bpy.ops.wm.read_factory_settings(use_empty=True); s = bpy.context.scene; PUS.update(P.get("pus", {})); G = gok_oku(P); DAG["boy"] = P.get("dag", 190); DERE["y"] = P.get("dere", 250); r = np.random.default_rng(P.get("tohum", 7))
     ort = {k: malzeme(k, v, .85 if k not in ("celik",) else .38, 0 if k != "celik" else .9) for k, v in RENK.items()}; ort["zincir"] = malzeme("zincir", (.20, .20, .21), .5, .7); ort["yele"] = malzeme("yele", (.018, .013, .01), .8, 0, .5, .25); ort["at"] = malzeme("at", (.12, .062, .032), .62, 0, .85, .35)
     B = []
     for i, b in enumerate(P["birlikler"]):
