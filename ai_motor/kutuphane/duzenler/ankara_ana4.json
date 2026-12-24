@@ -1,0 +1,165 @@
+[
+ {
+  "id": "r01",
+  "zemin": "p0_2",
+  "faz": "0",
+  "aday": 2,
+  "k": "Dramatic clouds with sun rays breaking through, rich natural light. Epic scale, thousands of tiny soldiers in dense orderly formations exactly where they stand in the picture, wide open empty grass between all formations: on the left dense formations of Ottoman soldiers in dark red coats and white caps with long spears, on the right dense formations of Timurid horsemen in dark blue and grey coats. Light dust haze. ",
+  "h": "Very slow drone flight forward along the stream, soldiers and horses shift slightly in place, all formations keep their distance, open grass always stays between them"
+ },
+ {
+  "id": "r02",
+  "zemin": "p0_2",
+  "faz": "0",
+  "aday": 2,
+  "k": "Dramatic clouds with sun rays breaking through, rich natural light. Epic scale, thousands of tiny soldiers in dense orderly formations exactly where they stand in the picture, wide open empty grass between all formations: on the left dense formations of Ottoman soldiers in dark red coats and white caps with long spears, on the right dense formations of Timurid horsemen in dark blue and grey coats. Light dust haze. Seen from above the Ottoman side.",
+  "h": "Slow drone flight over the red formations, soldiers stand still, slight movement, all formations keep their distance, open grass always stays between them",
+  "kam": [
+   -60,
+   560,
+   0.8
+  ]
+ },
+ {
+  "id": "r03",
+  "zemin": "p0_2",
+  "faz": "0",
+  "aday": 2,
+  "k": "Dramatic clouds with sun rays breaking through, rich natural light. Epic scale, thousands of tiny soldiers in dense orderly formations exactly where they stand in the picture, wide open empty grass between all formations: on the left dense formations of Ottoman soldiers in dark red coats and white caps with long spears, on the right dense formations of Timurid horsemen in dark blue and grey coats. Light dust haze. Seen from above the Timurid side.",
+  "h": "Slow drone flight over the blue horsemen, horses shift their feet in place, all formations keep their distance, open grass always stays between them",
+  "kam": [
+   60,
+   520,
+   0.8
+  ]
+ },
+ {
+  "id": "r04",
+  "zemin": "p0_2",
+  "faz": "0",
+  "aday": 2,
+  "k": "Dramatic clouds with sun rays breaking through, rich natural light. Epic scale, thousands of tiny soldiers in dense orderly formations exactly where they stand in the picture, wide open empty grass between all formations: on the left dense formations of Ottoman soldiers in dark red coats and white caps with long spears, on the right dense formations of Timurid horsemen in dark blue and grey coats. Light dust haze. In the middle right a long single line of grey war elephants with small wooden towers.",
+  "h": "The elephants sway and flap their ears in place, slow drone flight, all formations keep their distance, open grass always stays between them",
+  "kam": [
+   -20,
+   430,
+   0.95
+  ]
+ },
+ {
+  "id": "r05",
+  "zemin": "p0_2",
+  "faz": "1.7",
+  "aday": 2,
+  "k": "Dramatic clouds with sun rays breaking through, rich natural light. Epic scale, thousands of tiny soldiers in dense orderly formations exactly where they stand in the picture, wide open empty grass between all formations: on the left dense formations of Ottoman soldiers in dark red coats and white caps with long spears, on the right dense formations of Timurid horsemen in dark blue and grey coats. Light dust haze. In the middle a group of blue horsemen gallops to the left with a dust trail behind it.",
+  "h": "The middle group of blue horsemen gallops to the left with a growing dust trail, the other formations stand still, slow drone flight, all formations keep their distance, open grass always stays between them",
+  "kam": [
+   -30,
+   690,
+   1.0
+  ]
+ },
+ {
+  "id": "r06",
+  "zemin": "p0_2",
+  "faz": "2.7",
+  "aday": 2,
+  "k": "Dramatic clouds with sun rays breaking through, rich natural light. Epic scale, thousands of tiny soldiers in dense orderly formations exactly where they stand in the picture, wide open empty grass between all formations: on the left dense formations of Ottoman soldiers in dark red coats and white caps with long spears, on the right dense formations of Timurid horsemen in dark blue and grey coats. Light dust haze. The red horsemen gallop to the right, the group of blue horsemen flees ahead of them, dust.",
+  "h": "The red horsemen gallop to the right, the blue horsemen flee ahead at the same speed, dust trails, slow drone flight, all formations keep their distance, open grass always stays between them",
+  "kam": [
+   -10,
+   690,
+   1.0
+  ]
+ },
+ {
+  "id": "r07",
+  "zemin": "p0_2",
+  "faz": "3.7",
+  "aday": 2,
+  "k": "Dramatic clouds with sun rays breaking through, rich natural light. Epic scale, thousands of tiny soldiers in dense orderly formations exactly where they stand in the picture, wide open empty grass between all formations: on the left dense formations of Ottoman soldiers in dark red coats and white caps with long spears, on the right dense formations of Timurid horsemen in dark blue and grey coats. Light dust haze. Heavy cavalry in shining steel armour gallops to the right with dust behind.",
+  "h": "The steel armoured cavalry gallops to the right with a dust trail, the blue horsemen wait, slow drone flight, all formations keep their distance, open grass always stays between them",
+  "kam": [
+   -20,
+   235,
+   1.0
+  ]
+ },
+ {
+  "id": "r08",
+  "zemin": "p0_2",
+  "faz": "4.7",
+  "aday": 2,
+  "k": "Dramatic clouds with sun rays breaking through, rich natural light. Epic scale, thousands of tiny soldiers in dense orderly formations exactly where they stand in the picture, wide open empty grass between all formations: on the left dense formations of Ottoman soldiers in dark red coats and white caps with long spears, on the right dense formations of Timurid horsemen in dark blue and grey coats. Light dust haze. In the middle a long single line of grey war elephants with small wooden towers walks to the left through the stream.",
+  "h": "The elephants walk slowly to the left with heavy steps, the red soldiers stand firm, slow drone flight, all formations keep their distance, open grass always stays between them",
+  "kam": [
+   -20,
+   430,
+   0.95
+  ]
+ },
+ {
+  "id": "r09",
+  "zemin": "p0_2",
+  "faz": "5.2",
+  "aday": 2,
+  "k": "Dramatic clouds with sun rays breaking through, rich natural light. Epic scale, thousands of tiny soldiers in dense orderly formations exactly where they stand in the picture, wide open empty grass between all formations: on the left dense formations of Ottoman soldiers in dark red coats and white caps with long spears, on the right dense formations of Timurid horsemen in dark blue and grey coats. Light dust haze. At the left behind the red formation a separate group of horse archers waits.",
+  "h": "The horse archers at the left slowly start to move, dust rises behind them, the red formation stands still, very slow drone flight, all formations keep their distance, open grass always stays between them",
+  "kam": [
+   -60,
+   690,
+   1.0
+  ]
+ },
+ {
+  "id": "r10",
+  "zemin": "p0_2",
+  "faz": "5.9",
+  "aday": 2,
+  "k": "Dramatic clouds with sun rays breaking through, rich natural light. Epic scale, thousands of tiny soldiers in dense orderly formations exactly where they stand in the picture, wide open empty grass between all formations: on the left dense formations of Ottoman soldiers in dark red coats and white caps with long spears, on the right dense formations of Timurid horsemen in dark blue and grey coats. Light dust haze. The red formation in the middle stands between dark blue horsemen behind it on the left and a mass of dark blue horsemen in front of it on the right, dust.",
+  "h": "Both groups of blue horsemen advance very slowly, dust rises, the red formation in the middle stands still, slow high drone flight, all formations keep their distance, open grass always stays between them",
+  "kam": [
+   -60,
+   690,
+   1.0
+  ]
+ },
+ {
+  "id": "r11",
+  "zemin": "p0_2",
+  "faz": "6.8",
+  "aday": 2,
+  "k": "Dramatic clouds with sun rays breaking through, rich natural light. Epic scale, thousands of tiny soldiers in dense orderly formations exactly where they stand in the picture, wide open empty grass between all formations: on the left dense formations of Ottoman soldiers in dark red coats and white caps with long spears, on the right dense formations of Timurid horsemen in dark blue and grey coats. Light dust haze. Hundreds of scattered tiny red riders flee to the left in dust, a wide empty gap where their formation stood.",
+  "h": "The scattered red riders flee away to the left, dust drifts, blue horsemen follow far behind them, high slow drone flight, all formations keep their distance, open grass always stays between them",
+  "kam": [
+   -80,
+   690,
+   0.9
+  ]
+ },
+ {
+  "id": "r12",
+  "zemin": "p0_2",
+  "faz": "7.6",
+  "aday": 2,
+  "k": "Dramatic clouds with sun rays breaking through, rich natural light. Epic scale, thousands of tiny soldiers in dense orderly formations exactly where they stand in the picture, wide open empty grass between all formations: on the left dense formations of Ottoman soldiers in dark red coats and white caps with long spears, on the right dense formations of Timurid horsemen in dark blue and grey coats. Light dust haze. The red formation withdraws to the left, seen from behind.",
+  "h": "The red formation marches steadily to the left, the blue horsemen follow far behind, slow drone flight, all formations keep their distance, open grass always stays between them",
+  "kam": [
+   -130,
+   560,
+   0.8
+  ]
+ },
+ {
+  "id": "r13",
+  "aday": 3,
+  "k": "Sunset, glowing orange clouds, golden dust. The rounded hill is close in the centre of the picture: its top is covered by one dense crowd of Ottoman soldiers in dark red coats and white caps with long spears, at the foot of the hill all around it stand huge dense masses of Timurid horsemen in dark blue and grey coats in a wide ring, bare empty grass slope between the ring and the crowd.",
+  "h": "The ring of horsemen moves slowly around the foot of the hill, the red soldiers stand still on top, slow drone orbit, golden dust, all formations keep their distance, open grass always stays between them"
+ },
+ {
+  "id": "r14",
+  "aday": 3,
+  "k": "Blue dusk, last orange light on the horizon. The rounded hill is close in the centre, a small red crowd on its top, hundreds of torches of horsemen in a wide ring on the dark plain around it.",
+  "h": "The torch lights move slowly on the plain, thin smoke drifts, slow drone flight backward, all formations keep their distance, open grass always stays between them"
+ }
+]

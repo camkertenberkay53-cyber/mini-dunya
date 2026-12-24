@@ -117,13 +117,21 @@ def harita(P, cikti, anlar=None):
 
 
 # ---------- drone karesi taslağı ----------
-def taslak(P, zem, faz, cikti, ufuk=.215, odak=.72, yuk=100., tohum=3):
+def kamera(kam, x, y, en=0, d=0):
+    """Drone'u bir kanada götürür: kam = [bakılan x, bakılan y, ölçek]; bakılan yer kameradan 300 m öteye gelir."""
+    m, n, o = kam; return (x - m) * o, (y - n) * o + 300, en * o, d * o
+
+
+def taslak(P, zem, faz, cikti, ufuk=.215, odak=.72, yuk=100., tohum=3, kam=None):
     """Birlikleri koordinatlardan, drone kamerasıyla gerçek arazi fotoğrafının üstüne kabaca dizer (uzaktan yakına). Üstünü görüntü modeli boyar."""
     I = cv2.imread(zem); h, w = I.shape[:2]; f = odak * w; t = float(faz) if str(faz).replace(".", "").isdigit() else next(x["t"] for x in P["fazlar"] if x["id"] == faz); g = np.random.default_rng(tohum); L = []; TOZ = []
+    tepe_ = P["tepe"][:2]
     for b in P["birlikler"]:
-        x, y, en, d = durum(b, t); tip = b["tip"]; r = renk(b, t); ar = {"yaya": 3.4, "atli": 5, "agir": 5, "fil": 13, "kazik": 4}[tip]; en, d = (en * 1.25, d * 1.12) if tip in ("yaya", "atli", "agir") else (en, d); yon = 1 if b["taraf"] == "osmanli" and renk(b, t) == R["osmanli"] else -1
+        x, y, en, d = durum(b, t); tip = b["tip"]; r = renk(b, t)
+        if kam: x, y, en, d = kamera(kam, x, y, en, d)
+        ar = {"yaya": 3.4, "atli": 5, "agir": 5, "fil": 13, "kazik": 4}[tip]; en, d = (en * 1.25, d * 1.12) if tip in ("yaya", "atli", "agir") else (en, d); yon = 1 if b["taraf"] == "osmanli" and renk(b, t) == R["osmanli"] else -1
         if tip == "kazik" and t > 7: continue
-        q = durum(b, max(0, t - .15)); hiz = math.hypot(q[0] - x, q[1] - y)
+        q = durum(b, max(0, t - .15)); q = kamera(kam, *q) if kam else q; hiz = math.hypot(q[0] - x, q[1] - y)
         if hiz > 4 and tip != "kazik": TOZ.append((x - (x - q[0]) * 1.2, y, en, min(1, hiz / 25)))
         n0, n1 = max(1, int(en / ar)), max(1, int(d / ar)); dag = 1 if b["id"] == "sol" and t >= 7 else 0
         for i in range(n0):
@@ -133,7 +141,7 @@ def taslak(P, zem, faz, cikti, ufuk=.215, odak=.72, yuk=100., tohum=3):
     tx, ty = foto(*P["tepe"][:2]); L = [(*foto(x, max(y, 1))[::-1], tip, r) for y, x, tip, r in L]
     for y, x, tip, r in sorted(L, reverse=True, key=lambda q: q[0]):
         if y < 120: continue
-        p = f / y; yer = 78 * math.exp(-((x - tx) / 150) ** 2 - ((y - ty) / 260) ** 2) if t > 7.4 else 0; u = w / 2 + x * p; v = ufuk * h + (yuk - yer) * p; p = max(p, 1.25)
+        p = f / y; yer = 78 * math.exp(-((x - tx) / 150) ** 2 - ((y - ty) / 260) ** 2) if t > 7.4 and not kam else 0; u = w / 2 + x * p; v = ufuk * h + (yuk - yer) * p; p = max(p, 1.25)
         if not -30 < u < w + 30 or v > h + 40: continue
         bw, bh = {"yaya": (.9, 1.8), "atli": (2.3, 2.5), "agir": (2.4, 2.6), "fil": (5.2, 4.6), "kazik": (.35, 1.4)}[tip]; bw, bh = max(1.1, bw * p), max(1.6, bh * p); k = (np.array(r[::-1]) * 125 + 12) * g.uniform(.7, 1.25)
         if tip == "fil": k = np.array([72, 74, 78]) * g.uniform(.85, 1.1)
@@ -151,12 +159,14 @@ def taslak(P, zem, faz, cikti, ufuk=.215, odak=.72, yuk=100., tohum=3):
     cv2.imwrite(cikti, I, [1, 95])
 
 
-def ekrana(P, x, y, ufuk=.215, odak=.72, yuk=100., en_boy=16 / 9):
+def ekrana(P, x, y, ufuk=.215, odak=.72, yuk=100., en_boy=16 / 9, kam=None):
     """Plan koordinatı → drone karesindeki yer (0-1). taslak() ile aynı kamera."""
+    if kam: x, y = kamera(kam, x, y)[:2]
     Y = y if y < 500 else 500 + (y - 500) * 2.6; return [.5 + x * Y / y * .78 / Y * odak, ufuk + yuk * odak / Y * en_boy]
 
 
-def katman(P, faz, cikti, birlikler, oklar="", evre=0, ust="", an=None):
+def katman(P, faz, cikti, birlikler, oklar="", evre=0, ust="", an=None, kam=None):
+    from functools import partial; ekrana = partial(globals()["ekrana"], kam=json.loads(kam) if isinstance(kam, str) and kam else kam or None)
     """Bilgi katmanı tanımı plandan çıkar: etiket ve oklar birliğin gerçekten çizildiği yere düşer."""
     t = float(faz); B = {b["id"]: b for b in P["birlikler"]}; D = {"serit": {"evreler": ["Hazırlık", "İlk Temas", "Ana Çarpışma", "Kırılma", "Kuşatma", "Sonuç"], "simdi": int(evre)}, "etiketler": [], "alanlar": [], "oklar": [], "kutular": []}
     for i, k in enumerate(x for x in birlikler.split(",") if x):
