@@ -136,7 +136,7 @@ def proto_at(ad, mal, kumas, varyantlar, eylem="Gallop", nf=14):
         if bas_yon < 0: V[:, :2] *= -1
         orta = V[(np.abs(V[:, 0]) < .12) & (np.abs(V[:, 1] - V[:, 1].mean()) < .25)]; sz = orta[:, 2].max(); sirt = V[:, 1].mean() if sirt is None else sirt
         for v in varyantlar:
-            g = binici(2 * math.pi * k / nf, v, kumas, sz + .10, sirt - .12); n0 = g.n; g.ekle(V, Fc, "at"); g.m[-len(Fc):] = ["at" if hedef[i] is mal["at"] else "yele" for i in mi]
+            g = binici(2 * math.pi * k / nf, v, f"{kumas}_{v}" if f"{kumas}_{v}" in mal else kumas, sz + .10, sirt - .12); n0 = g.n; g.ekle(V, Fc, "at"); g.m[-len(Fc):] = ["at" if hedef[i] is mal["at"] else "yele" for i in mi]
             o = bpy.data.objects.new(f"{ad}_{v}_{k:02d}", g.ag(f"{ad}_{v}_{k:02d}", mal)); col.objects.link(o)
     for o in yeni: bpy.data.objects.remove(o, do_unlink=True)
     return col, len(varyantlar), nf
@@ -145,7 +145,7 @@ def proto_at(ad, mal, kumas, varyantlar, eylem="Gallop", nf=14):
 def proto_yaya(ad, mal, kumas, varyantlar, nf=16):
     col = koleksiyon(ad)
     for v in varyantlar:
-        for k in range(nf): col.objects.link(bpy.data.objects.new(f"{ad}_{v}_{k:02d}", yaya(2 * math.pi * k / nf, v, kumas).ag(f"{ad}_{v}_{k:02d}", mal)))
+        for k in range(nf): col.objects.link(bpy.data.objects.new(f"{ad}_{v}_{k:02d}", yaya(2 * math.pi * k / nf, v, f"{kumas}_{v}" if f"{kumas}_{v}" in mal else kumas).ag(f"{ad}_{v}_{k:02d}", mal)))
     return col, len(varyantlar), nf
 
 
@@ -254,7 +254,7 @@ def agaclar():
 
 def doga(P):
     """Dere boyu kavaklar, bozkır çalıları ve taşlar; ordunun durduğu şerit boş bırakılır."""
-    r = np.random.default_rng(21); ag = agaclar(); n = P.get("agac", 260); ob = r.uniform(-620, 620, 34); x = ob[r.integers(0, 34, n)] + r.normal(0, 13, n); y = dere(x) + np.where(r.random(n) < .4, 12, -11) + r.normal(0, 3, n); uz = r.random(n) < .3; y[uz] = r.uniform(420, 1000, uz.sum()); o = cogalt("agaclar", ag, n); yaz(o, x, y, yukseklik(x, y) - .1, r.integers(0, 8, n), r.uniform(0, 6.3, n), r.uniform(.6, 1.25, n), r.random(n))
+    r = np.random.default_rng(21); ag = agaclar(); n = P.get("agac", 170); ob = r.uniform(-900, 900, 26); x = ob[r.integers(0, len(ob), n)] + r.normal(0, 13, n); y = dere(x) + np.where(r.random(n) < .4, 12, -11) + r.normal(0, 3, n); uz = r.random(n) < .3; y[uz] = r.uniform(DERE["y"] + 60, 1300, uz.sum()); o = cogalt("agaclar", ag, n); yaz(o, x, y, yukseklik(x, y) - .1, r.integers(0, 8, n), r.uniform(0, 6.3, n), r.uniform(.6, 1.25, n), r.random(n))
     n = P.get("cali", 700); x, y = r.uniform(-420, 420, n), r.uniform(6, 800, n); o = cogalt("calilar", ag, n); yaz(o, x, y, yukseklik(x, y) - .45, r.integers(5, 8, n), r.uniform(0, 6.3, n), r.uniform(.08, .24, n), r.random(n))
     ta = varlik("tas", "rock_moss_set_01/rock_moss_set_01_1k.gltf", .55); n = P.get("tas", 900); x, y = r.uniform(-300, 300, n), r.uniform(4, 500, n); o = cogalt("taslar", ta, n); yaz(o, x, y, yukseklik(x, y) - .08, r.integers(0, len(ta.objects), n), r.uniform(0, 6.3, n), r.lognormal(-.6, .6, n).clip(.15, 2.0), r.random(n))
 
@@ -330,6 +330,7 @@ def kur(P):
     B = []
     for i, b in enumerate(P["birlikler"]):
         T = b["renk"]; mal = dict(ort); [mal.__setitem__(k, malzeme(f"{k}{i}", tuple(T.get(k, d)), .9)) for k, d in (("kumas", (.3, .05, .04)), ("kumas2", (.2, .12, .08)), ("salvar", (.12, .09, .07)), ("kalkan", (.28, .05, .04)), ("eyer", (.25, .05, .04)), ("serit", (.4, .3, .1)), ("sancak", (.42, .02, .018)))]
+        KU = T.get("kumaslar", []); [mal.__setitem__(f"kumas_{v}", malzeme(f"kumas{i}_{v}", tuple(KU[q % len(KU)]), .92)) for q, v in enumerate([*b.get("varyant", [0, 1, 2, 3]), 9]) if KU]
         x, y, a = saf(b, r); n = len(x); atli = b["tur"] == "atli"; c1 = (proto_at if atli else proto_yaya)(f"b{i}a", mal, "kumas", [*b.get("varyant", [0, 1, 2, 3]), 9]); o = cogalt(f"birlik{i}", c1[0], n); hz = b.get("hiz", 0) * r.normal(1, .05, n)
         B.append(dict(o=o, x=x, y=y, a=a, n=n, nv=c1[1], nf=c1[2], v=np.where(r.random(n) < b.get("sancak", .012), c1[1] - 1, r.integers(0, c1[1] - 1, n)), faz=r.random(n), hz=hz, boy=r.normal(1, .04, n).clip(.9, 1.1), ton=r.random(n), sap=r.normal(0, .05 if atli else .035, n), atli=atli, adim=6.0 if atli else 1.5, salin=r.random(n) * 6.3, b=b))
     arazi(); doga(P); K = P["kamera"]; ot_oncesi((K["yer"][0][0], K["yer"][0][1] + 4), P.get("ot", 26000)); bulut = isik(P, G); Tz = []
@@ -356,7 +357,7 @@ def an(P, S, t):
 
 
 def main():
-    a = sys.argv; P = json.load(open(a[1])); cik = a[2]; os.makedirs(cik, exist_ok=True); al = lambda k, d: a[a.index(k) + 1] if k in a else d; S = kur(P); s = S[0]; s.render.engine = "CYCLES"; W, H = map(int, al("--boy", "1280x720").split("x")); s.render.resolution_x, s.render.resolution_y = W, H; cy = s.cycles; cy.samples = int(al("--ornek", "48")); cy.use_denoising = True; cy.max_bounces = 4; cy.transparent_max_bounces = 256; cy.use_adaptive_sampling = True
+    a = sys.argv; P = json.load(open(a[1])); globals().__setitem__("FPS", P.get("fps", FPS)); cik = a[2]; os.makedirs(cik, exist_ok=True); al = lambda k, d: a[a.index(k) + 1] if k in a else d; S = kur(P); s = S[0]; s.render.engine = "CYCLES"; W, H = map(int, al("--boy", "1280x720").split("x")); s.render.resolution_x, s.render.resolution_y = W, H; cy = s.cycles; cy.samples = int(al("--ornek", "48")); cy.use_denoising = True; cy.max_bounces = 4; cy.transparent_max_bounces = 256; cy.use_adaptive_sampling = True
     cy.denoiser = "OPENIMAGEDENOISE"; cy.denoising_use_gpu = "--gpu" in a
     if "--gpu" in a: p = bpy.context.preferences.addons["cycles"].preferences; p.compute_device_type = "OPTIX"; p.get_devices(); [setattr(d, "use", d.type == "OPTIX") for d in p.devices]; cy.device = "GPU"
     s.render.use_persistent_data = True; s.view_settings.view_transform = "AgX"; s.view_settings.look = "AgX - Medium High Contrast"; s.view_settings.exposure = P.get("pozlama", .15); s.render.image_settings.file_format = "PNG"; N = int(P["sure"] * FPS); L = [int(x) for x in al("--kare", "").split(",") if x] or range(int(al("--bas", 0)), N, int(al("--adim", 1)))

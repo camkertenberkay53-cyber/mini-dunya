@@ -1,54 +1,54 @@
 {
  "aciklama": "Ankara 1402 denemesi: önde Osmanlı yayası saf tutar, karşıdan Timur'un süvari dalgası gelir; kamera üstten süzülür.",
- "sure": 5.05,
+ "sure": 5.07,
  "tohum": 7,
- "gunes_yukseklik": 13,
+ "gunes_yukseklik": 14,
  "gunes_yonu": 305,
  "bulut_esik": 0.47,
  "kamera": {
   "yer": [
    [
-    -2,
-    -16,
-    24
+    -4,
+    -30,
+    31
    ],
    [
     5,
-    12,
-    15.5
+    6,
+    21
    ]
   ],
   "bakis": [
    [
     -10,
-    95,
-    3
+    120,
+    0
    ],
    [
     -6,
-    118,
-    3
+    140,
+    0
    ]
   ],
-  "mercek": 28
+  "mercek": 30
  },
  "birlikler": [
   {
    "ad": "Osmanlı yayası",
    "tur": "yaya",
    "merkez": [
-    -14,
-    52
+    -10,
+    58
    ],
    "yon": 24,
-   "en": 130,
-   "derinlik": 14,
+   "en": 170,
+   "derinlik": 20,
    "aralik": [
     0.95,
     1.35
    ],
    "hiz": 1.1,
-   "duzensiz": 0.16,
+   "duzensiz": 0.24,
    "varyant": [
     0,
     1,
@@ -74,25 +74,73 @@
      0.33,
      0.05,
      0.03
+    ],
+    "kumaslar": [
+     [
+      0.17,
+      0.03,
+      0.025
+     ],
+     [
+      0.2,
+      0.14,
+      0.09
+     ],
+     [
+      0.11,
+      0.075,
+      0.05
+     ],
+     [
+      0.24,
+      0.055,
+      0.035
+     ],
+     [
+      0.27,
+      0.21,
+      0.14
+     ],
+     [
+      0.1,
+      0.09,
+      0.075
+     ],
+     [
+      0.15,
+      0.1,
+      0.06
+     ],
+     [
+      0.2,
+      0.045,
+      0.03
+     ],
+     [
+      0.3,
+      0.26,
+      0.19
+     ]
     ]
-   }
+   },
+   "sancak": 0.007
   },
   {
    "ad": "Osmanlı yayası 2",
    "tur": "yaya",
    "merkez": [
-    -44,
-    31
+    -48,
+    30
    ],
    "yon": 24,
-   "en": 70,
-   "derinlik": 12,
+   "en": 90,
+   "derinlik": 14,
    "aralik": [
     0.95,
     1.35
    ],
    "hiz": 1.1,
-   "duzensiz": 0.16,
+   "duzensiz": 0.24,
    "varyant": [
     1,
     4,
@@ -115,28 +163,56 @@
      0.33,
      0.05,
      0.03
+    ],
+    "kumaslar": [
+     [
+      0.2,
+      0.14,
+      0.09
+     ],
+     [
+      0.12,
+      0.085,
+      0.06
+     ],
+     [
+      0.27,
+      0.22,
+      0.15
+     ],
+     [
+      0.16,
+      0.045,
+      0.03
+     ],
+     [
+      0.09,
+      0.08,
+      0.07
+     ]
     ]
-   }
+   },
+   "sancak": 0.005
   },
   {
    "ad": "Timur süvarisi",
    "tur": "atli",
    "merkez": [
     10,
-    128
+    165
    ],
    "yon": 176,
-   "en": 120,
-   "derinlik": 40,
+   "en": 170,
+   "derinlik": 46,
    "aralik": [
-    2.4,
-    4.6
+    2.5,
+    5.0
    ],
    "hiz": 10,
    "duzensiz": 0.28,
    "kabarti": 16,
    "seyrek": 0.75,
-   "toz": 3400,
+   "toz": 4200,
    "varyant": [
     0,
     1,
@@ -169,15 +245,43 @@
      0.02,
      0.06,
      0.25
+    ],
+    "kumaslar": [
+     [
+      0.05,
+      0.06,
+      0.1
+     ],
+     [
+      0.11,
+      0.09,
+      0.07
+     ],
+     [
+      0.07,
+      0.075,
+      0.08
+     ],
+     [
+      0.15,
+      0.11,
+      0.07
+     ],
+     [
+      0.04,
+      0.05,
+      0.075
+     ]
     ]
-   }
+   },
+   "sancak": 0.006
   }
  ],
  "gunes": 8.5,
  "gok": 0.6,
- "pozlama": -0.05,
+ "pozlama": 0.25,
  "pus": {
-  "mesafe": 7500
+  "mesafe": 3600
  },
  "bulut_olcek": 0.006,
  "kutular": [
@@ -215,10 +319,12 @@
   }
  ],
  "gokyuzu": "kloofendal_48d_partly_cloudy_puresky",
- "gok_guc": 0.34,
+ "gok_guc": 0.36,
  "ot": 60000,
  "dag": 210,
- "pus_isik": 0.4,
- "dere": 205,
- "rotus": "Aerial helicopter shot from a live-action historical epic film set in Anatolia in 1402. Thousands of Ottoman foot soldiers in dark crimson and brown caftans with white felt caps and pointed steel helmets, holding round shields and tall spears, stand in dense ranks in the foreground, a few plain red banners above them. Across the dry golden steppe a huge mass of Timurid heavy cavalry in dark blue and steel armor gallops toward them, brown, bay and grey horses, great clouds of dust glowing in the low sun. Poplar trees along a small river, rugged mountains, towering dramatic clouds, moving cloud shadows on the plain. Late afternoon golden light, long shadows, moody cinematic color grade, 35mm film, natural contrast, real people, real horses, fine detail, photorealistic."
+ "pus_isik": 0.44,
+ "dere": 470,
+ "rotus": "Documentary-style aerial drone footage of a real medieval battlefield re-enactment on a vast dry Anatolian steppe. In the foreground a deep, dense formation of thousands of foot soldiers seen from above and behind, weathered brown, grey, cream and dark red wool caftans, dull steel helmets and white felt caps, round shields, a forest of long spears. In the middle distance an enormous dark mass of thousands of cavalry gallops toward them across the open plain, brown and black horses, huge clouds of tan dust drifting in low sunlight. Bare hazy mountains on the horizon, soft overcast clouds with sun breaking through, cloud shadows. Muted earthy desaturated colors, atmospheric haze, natural light, telephoto lens, 35mm film grain, realistic scale, raw footage.",
+ "fps": 16,
+ "cali": 1100
 }
