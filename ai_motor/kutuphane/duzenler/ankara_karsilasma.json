@@ -1,0 +1,188 @@
+{
+ "aciklama": "Ankara 1402 denemesi: önde Osmanlı yayası saf tutar, karşıdan Timur'un süvari dalgası gelir; kamera üstten süzülür.",
+ "sure": 5,
+ "tohum": 7,
+ "gunes_yukseklik": 13,
+ "gunes_yonu": 292,
+ "bulut_esik": 0.47,
+ "kamera": {
+  "yer": [
+   [
+    0,
+    0,
+    15
+   ],
+   [
+    5,
+    7,
+    13
+   ]
+  ],
+  "bakis": [
+   [
+    -8,
+    95,
+    -4
+   ],
+   [
+    -6,
+    102,
+    -4
+   ]
+  ],
+  "mercek": 32
+ },
+ "birlikler": [
+  {
+   "ad": "Osmanlı yayası",
+   "tur": "yaya",
+   "merkez": [
+    -14,
+    52
+   ],
+   "yon": 24,
+   "en": 130,
+   "derinlik": 14,
+   "aralik": [
+    0.95,
+    1.35
+   ],
+   "hiz": 1.1,
+   "duzensiz": 0.16,
+   "varyant": [
+    0,
+    1,
+    3,
+    4,
+    5,
+    6,
+    7,
+    2
+   ],
+   "renk": {
+    "kumas": [
+     0.3,
+     0.035,
+     0.028
+    ],
+    "salvar": [
+     0.1,
+     0.07,
+     0.05
+    ],
+    "kalkan": [
+     0.33,
+     0.05,
+     0.03
+    ]
+   }
+  },
+  {
+   "ad": "Osmanlı yayası 2",
+   "tur": "yaya",
+   "merkez": [
+    -34,
+    30
+   ],
+   "yon": 24,
+   "en": 46,
+   "derinlik": 12,
+   "aralik": [
+    0.95,
+    1.35
+   ],
+   "hiz": 1.1,
+   "duzensiz": 0.16,
+   "varyant": [
+    1,
+    4,
+    6,
+    7,
+    8
+   ],
+   "renk": {
+    "kumas": [
+     0.36,
+     0.24,
+     0.13
+    ],
+    "salvar": [
+     0.1,
+     0.07,
+     0.05
+    ],
+    "kalkan": [
+     0.33,
+     0.05,
+     0.03
+    ]
+   }
+  },
+  {
+   "ad": "Timur süvarisi",
+   "tur": "atli",
+   "merkez": [
+    10,
+    128
+   ],
+   "yon": 176,
+   "en": 120,
+   "derinlik": 40,
+   "aralik": [
+    2.4,
+    4.6
+   ],
+   "hiz": 10,
+   "duzensiz": 0.28,
+   "kabarti": 16,
+   "seyrek": 0.75,
+   "toz": 3400,
+   "varyant": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "renk": {
+    "kumas": [
+     0.05,
+     0.06,
+     0.1
+    ],
+    "salvar": [
+     0.09,
+     0.08,
+     0.07
+    ],
+    "kalkan": [
+     0.08,
+     0.09,
+     0.13
+    ],
+    "eyer": [
+     0.05,
+     0.07,
+     0.15
+    ],
+    "sancak": [
+     0.02,
+     0.06,
+     0.25
+    ]
+   }
+  }
+ ],
+ "gunes": 6.5,
+ "gok": 0.6,
+ "pozlama": 0.1,
+ "pus": {
+  "mesafe": 3600,
+  "renk": [
+   0.6,
+   0.55,
+   0.46
+  ]
+ },
+ "bulut_olcek": 0.006
+}
