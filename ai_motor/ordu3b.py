@@ -241,11 +241,22 @@ def varlik(ad, gltf, boy):
     _pus_ekle(col); return col
 
 
+def agaclar():
+    """Anadolu dere boyu: ince uzun kavak ve yuvarlak söğüt (silüet; yaprak dokusunu rötuş verir)."""
+    col = koleksiyon("agac"); r = np.random.default_rng(5); mal = {"yaprak": malzeme("yaprak", (.075, .10, .032), .9, 0, .4, 0), "ahsap": malzeme("govde", (.13, .10, .075), .9, 0, .2, 0)}
+    for k in range(8):
+        g = Govde(); kv = k < 5; boy = r.uniform(9, 13) if kv else r.uniform(5, 7); g.boru([(0, 0, -.3, .24), (0, 0, boy * .5, .14), (0, 0, boy * .9, .04)], "ahsap", 6)
+        for _ in range(420 if kv else 520):
+            u = r.random(); a, q = r.uniform(0, 6.3), r.random() ** .4; w = (1.15 * math.sin(math.pi * min(1, u * 1.05 + .06)) ** .6 if kv else 3.0 * math.sin(math.pi * (.12 + .8 * u)) ** .7) * q; z = boy * (.14 + .86 * u) if kv else boy * (.28 + .72 * u); c = np.array([w * math.cos(a), w * math.sin(a), z]); e = r.normal(0, .30 if kv else .36, (4, 3)); g.ekle([c + e[0], c + e[1], c + e[2], c + e[3]], [(0, 1, 2), (0, 2, 3)], "yaprak")
+        col.objects.link(bpy.data.objects.new(f"agac_{k}", g.ag(f"agac_{k}", mal)))
+    return col
+
+
 def doga(P):
-    """Dere boyu ağaçlar, bozkır çalıları ve taşlar; ordunun durduğu şerit boş bırakılır."""
-    r = np.random.default_rng(21); ag = varlik("agac", "tree_small_02/tree_small_02_1k.gltf" if not P.get("agacsiz") else "rock_moss_set_01/rock_moss_set_01_1k.gltf", 5.5); n = P.get("agac", 170); x = r.uniform(-620, 620, n); y = dere(x) + r.normal(0, 1, n) * 9 + np.where(r.random(n) < .5, 13, -13); uz = r.random(n) < .35; y[uz] = r.uniform(330, 850, uz.sum()); o = cogalt("agaclar", ag, n); yaz(o, x, y, yukseklik(x, y) - .1, r.integers(0, len(ag.objects), n), r.uniform(0, 6.3, n), r.uniform(.7, 1.9, n), r.random(n))
-    n = P.get("cali", 420); x, y = r.uniform(-420, 420, n), r.uniform(8, 800, n); b = r.uniform(.10, .28, n); o = cogalt("calilar", ag, n); yaz(o, x, y, yukseklik(x, y) - .05, r.integers(0, len(ag.objects), n), r.uniform(0, 6.3, n), b, r.random(n))
-    ta = varlik("tas", "rock_moss_set_01/rock_moss_set_01_1k.gltf", .55); n = P.get("tas", 900); x, y = r.uniform(-300, 300, n), r.uniform(4, 500, n); o = cogalt("taslar", ta, n); yaz(o, x, y, yukseklik(x, y) - .08, r.integers(0, len(ta.objects), n), r.uniform(0, 6.3, n), r.lognormal(-.6, .6, n).clip(.15, 2.6), r.random(n))
+    """Dere boyu kavaklar, bozkır çalıları ve taşlar; ordunun durduğu şerit boş bırakılır."""
+    r = np.random.default_rng(21); ag = agaclar(); n = P.get("agac", 260); ob = r.uniform(-620, 620, 34); x = ob[r.integers(0, 34, n)] + r.normal(0, 13, n); y = dere(x) + np.where(r.random(n) < .4, 12, -11) + r.normal(0, 3, n); uz = r.random(n) < .3; y[uz] = r.uniform(420, 1000, uz.sum()); o = cogalt("agaclar", ag, n); yaz(o, x, y, yukseklik(x, y) - .1, r.integers(0, 8, n), r.uniform(0, 6.3, n), r.uniform(.6, 1.25, n), r.random(n))
+    n = P.get("cali", 700); x, y = r.uniform(-420, 420, n), r.uniform(6, 800, n); o = cogalt("calilar", ag, n); yaz(o, x, y, yukseklik(x, y) - .45, r.integers(5, 8, n), r.uniform(0, 6.3, n), r.uniform(.08, .24, n), r.random(n))
+    ta = varlik("tas", "rock_moss_set_01/rock_moss_set_01_1k.gltf", .55); n = P.get("tas", 900); x, y = r.uniform(-300, 300, n), r.uniform(4, 500, n); o = cogalt("taslar", ta, n); yaz(o, x, y, yukseklik(x, y) - .08, r.integers(0, len(ta.objects), n), r.uniform(0, 6.3, n), r.lognormal(-.6, .6, n).clip(.15, 2.0), r.random(n))
 
 
 def gok_oku(P):
