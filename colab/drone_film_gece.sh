@@ -7,6 +7,16 @@ if [ "$1" = kur ]; then
   /content/ltx_env/bin/python -c "from huggingface_hub import snapshot_download as s; s('Tongyi-MAI/Z-Image-Turbo')" 2>&1 | tail -1
   python ai_motor/wan14_kur.py /content 2>&1 | tail -4; echo "KUR_TAMAM $(date)"
 elif [ "$1" = kare ]; then
+  while ! grep -q "ASAMA_BITTI kur" /content/drone.log || pgrep -f "[r]otus_uret.py|[s]eedvr_uret.py|[r]ife_ara.py" > /dev/null; do sleep 5; done
   /content/ltx_env/bin/python colab/drone_kare.py $J $K $I/ANKARA_DRONE_KARELER.jpg 2>&1 | grep -v "it/s\|Warn" | tail -15 | cut -c1-300
+elif [ "$1" = video ]; then                          # $2: "a01_1 a03_0 ..." seçilen kareler
+  mkdir -p /content/dv; NEG="static, frozen, slow motion, cartoon, video game, CGI, blurry, warped horses, extra legs, melting, text, crescent symbol, modern objects"
+  for s in $2; do id=${s%_*}; [ -f $I/drone_$s.mp4 ] && continue
+    H=$(python3 -c "import json;print(next(x['h'] for x in json.load(open('$J')) if x['id']=='$id'))")
+    /content/lx_env/bin/python ai_motor/wan14_uret.py $K/$s.jpg /content/dv/$s.mp4 "$H, real footage, natural speed, realistic motion, steady smooth aerial shot, live-action historical epic film" "$NEG" 5 1280 720 2>&1 | grep -iE "error|tamam" | tail -2
+    python3 ai_motor/seedvr_uret.py /content/dv/$s.mp4 /content/dv/${s}_sv.mp4 2>&1 | tail -1 | cut -c1-200; [ -f /content/dv/${s}_sv.mp4 ] || cp /content/dv/$s.mp4 /content/dv/${s}_sv.mp4
+    python3 ai_motor/rife_ara.py /content/dv/${s}_sv.mp4 /content/dv/${s}_24.mp4 24 2>&1 | tail -1
+    ffmpeg -nostdin -v error -y -i /content/dv/${s}_24.mp4 -vf "scale=1920:1080:flags=lanczos,eq=saturation=0.96:contrast=1.03" -c:v libx264 -crf 14 -pix_fmt yuv420p $I/drone_$s.mp4; ffmpeg -nostdin -v error -y -i $I/drone_$s.mp4 -vf 'fps=1.2,scale=960:-2,tile=2x3' -frames:v 1 -q:v 2 $I/drone_$s.jpg; echo "VIDEO $s $(date)"
+  done
 fi
-echo "ASAMA_BITTI $1 $(date)"
+echo "ASAMA_BITTI $1 $(date)"; [ "$1" = kur ] || sleep 5400
