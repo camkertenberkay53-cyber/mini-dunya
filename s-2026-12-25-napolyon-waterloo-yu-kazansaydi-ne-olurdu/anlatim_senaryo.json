@@ -1,0 +1,288 @@
+{
+ "baslik": "Napolyon Waterloo'yu Kazansaydı Ne Olurdu? ⚔️",
+ "aciklama": "Napolyon Waterloo Muharebesi'ni kazansaydı Avrupa haritası ve Osmanlı ile dengeler nasıl değişirdi? Tek bir kararın tetiklediği domino zincirini inceliyoruz.",
+ "sahneler": [
+  {
+   "tur": "dunya",
+   "etiket": "KADER ANI | WATERLOO",
+   "baslik": "TEK BİR KARAR DEĞİŞTİRSEYDİ?",
+   "kamera": {
+    "merkez": [
+     4.4,
+     50.68
+    ],
+    "genislik_km": 1500
+   },
+   "kamera_son": {
+    "merkez": [
+     4.4,
+     50.68
+    ],
+    "genislik_km": 750
+   },
+   "ulkeler": [
+    {
+     "iso": "FR"
+    }
+   ],
+   "toplar": [
+    {
+     "iso": "FR",
+     "konum": [
+      4.3,
+      50.6
+     ],
+     "ifade": "kararli",
+     "sapka": "asker"
+    }
+   ],
+   "anlatim": [
+    {
+     "metin": "Hücum erken başlasaydı tarih bambaşka akacaktı!",
+     "anlam": "tanim",
+     "konusan": "FR"
+    }
+   ]
+  },
+  {
+   "tur": "fizik",
+   "model": "tsunami_harita",
+   "baslik": "WATERLOO'NUN KITA ETKİSİ",
+   "bolge": [
+    -5,
+    42,
+    15,
+    55
+   ],
+   "merkez": [
+    4.4,
+    50.68
+   ],
+   "genlik_m": 4,
+   "yaricap_km": 30,
+   "sure_saat": 4,
+   "yerler": [
+    {
+     "ad": "Brüksel",
+     "lon": 4.35,
+     "lat": 50.85
+    },
+    {
+     "ad": "Paris",
+     "lon": 2.35,
+     "lat": 48.85
+    }
+   ],
+   "kaynak": "C25",
+   "anlatim": [
+    {
+     "metin": "1. DOMİNO: Fransız topları Wellington'ın merkezini yarsaydı, müttefik koalisyonu bir şok dalgasıyla anında dağılırdı.",
+     "anlam": "neden",
+     "kartlar": [
+      "C10",
+      "C11",
+      "C25"
+     ]
+    }
+   ]
+  },
+  {
+   "tur": "dunya",
+   "etiket": "DOMİNO | SÜRGÜN İPTAL",
+   "gorunum": "eski",
+   "yil": "1815",
+   "kamera": {
+    "merkez": [
+     -5.7,
+     -15.9
+    ],
+    "genislik_km": 2500
+   },
+   "kamera_son": {
+    "merkez": [
+     2.35,
+     48.85
+    ],
+    "genislik_km": 1800
+   },
+   "ulkeler": [
+    {
+     "iso": "FR"
+    }
+   ],
+   "toplar": [
+    {
+     "iso": "FR",
+     "konum": [
+      2.35,
+      48.85
+     ],
+     "ifade": "mutlu",
+     "sapka": "asker"
+    }
+   ],
+   "efekt": {
+    "tur": "yangin",
+    "ulkeler": [
+     "FR"
+    ],
+    "cumle": 0
+   },
+   "anlatim": [
+    {
+     "metin": "Böylece Napolyon Saint Helena adasına hiç sürülmez, 1821'de esaret altında ölmezdi.",
+     "anlam": "degisim",
+     "kartlar": [
+      "C3",
+      "C26",
+      "C29"
+     ]
+    }
+   ]
+  },
+  {
+   "tur": "harita",
+   "harita_turu": "rota",
+   "yil": 1815,
+   "kamera": {
+    "merkez": [
+     10.0,
+     51.5
+    ],
+    "genislik_km": 1800
+   },
+   "devletler": [
+    {
+     "ad": "Fransa",
+     "rakip": false,
+     "yayilma_merkezi": "Paris"
+    },
+    {
+     "ad": "Prusya",
+     "rakip": true,
+     "yayilma_merkezi": "Berlin"
+    }
+   ],
+   "sehirler": [
+    {
+     "ad": "Berlin",
+     "vurgu": true,
+     "konum": [
+      13.4,
+      52.52
+     ]
+    }
+   ],
+   "rotalar": [
+    {
+     "yol": [
+      "Brüksel",
+      "Köln",
+      "Berlin"
+     ],
+     "ikon": "ordu",
+     "etiket": "İleri Harekât",
+     "tur": "ok"
+    }
+   ],
+   "anlatim": [
+    {
+     "metin": "2. DOMİNO: Fransız ilerleyişi, Prusya'yı ezip Viyana Kongresi planlarını derhal çökertecekti.",
+     "anlam": "hareket",
+     "kartlar": [
+      "C18",
+      "C28"
+     ]
+    }
+   ]
+  },
+  {
+   "tur": "alternatif",
+   "model": "gun_uzunlugu",
+   "baslik": "KITA ABLUKASI VE GÜÇ DENGESİ",
+   "degerler": [
+    12,
+    16,
+    20,
+    24
+   ],
+   "anlatim": [
+    {
+     "metin": "3. DOMİNO: Britanya adasına yönelik Kıta Ablukası tavizsiz biçimde hayata geçerdi.",
+     "anlam": "neden",
+     "kartlar": [
+      "C5",
+      "C12"
+     ]
+    }
+   ]
+  },
+  {
+   "tur": "olcek",
+   "baslik": "SAVUNMA KUVVETİ KARŞILAŞTIRMASI",
+   "birim": "bin asker",
+   "ogeler": [
+    {
+     "etiket": "Fransa Kraliyet",
+     "deger": 46
+    },
+    {
+     "etiket": "İttifak Ordusu",
+     "deger": 93
+    }
+   ],
+   "anlatim": [
+    {
+     "metin": "İngiltere kıtadan tamamen soyutlanırken Fransa, Avrupa'nın tartışmasız tek süper gücü haline gelirdi.",
+     "anlam": "karsilastirma",
+     "kartlar": [
+      "C22",
+      "C25",
+      "C30"
+     ]
+    }
+   ]
+  },
+  {
+   "tur": "akis",
+   "model": "nufus",
+   "baslik": "OSMANLI VE DOĞU AVRUPA HATTI",
+   "odak": "IST",
+   "anlatim": [
+    {
+     "metin": "TÜRKİYE BAĞI: Güçlü bir Napolyon Rusya'yı batıda bağlar, Osmanlı üzerindeki baskı hafiflerdi.",
+     "anlam": "neden",
+     "kartlar": [
+      "C12"
+     ]
+    }
+   ]
+  },
+  {
+   "tur": "olcek",
+   "baslik": "KUVVET DENGESİ",
+   "birim": "bin asker",
+   "ogeler": [
+    {
+     "etiket": "Avusturya Cephesi",
+     "deger": 75
+    },
+    {
+     "etiket": "Britanya İttifakı",
+     "deger": 93
+    }
+   ],
+   "anlatim": [
+    {
+     "metin": "Tarihin akışını değiştiren o ilk kararda sence kim haklıydı: Napolyon mu, Wellington mı?",
+     "anlam": "karsilastirma",
+     "kartlar": [
+      "C25",
+      "C27"
+     ]
+    }
+   ]
+  }
+ ],
+ "_dikey": true
+}

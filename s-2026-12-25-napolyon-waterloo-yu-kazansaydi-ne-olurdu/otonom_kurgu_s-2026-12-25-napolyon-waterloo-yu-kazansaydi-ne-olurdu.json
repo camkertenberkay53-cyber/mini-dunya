@@ -1,0 +1,290 @@
+{
+ "konu": "Napolyon Waterloo'yu kazansaydı ne olurdu",
+ "format": "shorts",
+ "kimlik": "s-2026-12-25-napolyon-waterloo-yu-kazansaydi-ne-olurdu",
+ "motor": "anlatim",
+ "notlar": [
+  "haritalar: ['rota']",
+  "sahne 1: konuşan 'FR' sahnede top değil — anlatıcıya verildi",
+  "anlatım temposu 13.5 → 14.5 kr/sn (%8 hızlandırıldı)"
+ ],
+ "tarz": "dunya",
+ "cesitlilik": {
+  "kanca": "karar",
+  "aci": "zincir",
+  "kapanis": "haklı"
+ },
+ "dil": "tr",
+ "arama": [
+  "Waterloo Muharebesi",
+  "I. Napolyon",
+  "Yüz Gün"
+ ],
+ "kanca_benzerligi": {
+  "oran": 0.58,
+  "en_benzer": "Tarihin akışı, tek bir komutanın verdiği tek bir kararla baştan yazıldı."
+ },
+ "dogrulama": [
+  "çıkarıldı: 'Tarihin akışı, Napolyon'un çamurlu Waterloo zemininde hücumu' (Napolyon'un hücumu saatlerce geciktirme kararı ve Waterloo z)"
+ ],
+ "tamamlanan_konumlar": 2,
+ "atilan_ogeler": [
+  "sahne 4 devletler: {\"ad\": \"Prusya\", \"rakip\": true, \"yayilma_merkezi\": \"Berlin\"} → 'Prusya' 1880 sınır verisinde yok"
+ ],
+ "kelime": 90,
+ "diyalog_cumle": 0,
+ "ses_modeli": "gemini-3.8-flash-tts",
+ "ses_motoru": [
+  "gemini"
+ ],
+ "anlamsal_plan": [
+  {
+   "sahne": 1,
+   "tur": "dunya",
+   "anlam": "tanim",
+   "fiil_uyumu": null,
+   "kamera_niyeti": "serbest",
+   "kamera": "yaklas"
+  },
+  {
+   "sahne": 2,
+   "tur": "fizik",
+   "anlam": "neden",
+   "fiil_uyumu": null,
+   "kamera_niyeti": "kay",
+   "kamera": "yok"
+  },
+  {
+   "sahne": 3,
+   "tur": "dunya",
+   "anlam": "degisim",
+   "fiil_uyumu": true,
+   "kamera_niyeti": "sabit",
+   "kamera": "yaklas"
+  },
+  {
+   "sahne": 4,
+   "tur": "harita",
+   "anlam": "hareket",
+   "fiil_uyumu": true,
+   "kamera_niyeti": "takip",
+   "kamera": "sabit"
+  },
+  {
+   "sahne": 5,
+   "tur": "alternatif",
+   "anlam": "neden",
+   "fiil_uyumu": null,
+   "kamera_niyeti": "kay",
+   "kamera": "yok"
+  },
+  {
+   "sahne": 6,
+   "tur": "olcek",
+   "anlam": "karsilastirma",
+   "fiil_uyumu": true,
+   "kamera_niyeti": "kay",
+   "kamera": "yok"
+  },
+  {
+   "sahne": 7,
+   "tur": "akis",
+   "anlam": "neden",
+   "fiil_uyumu": null,
+   "kamera_niyeti": "kay",
+   "kamera": "yok"
+  },
+  {
+   "sahne": 8,
+   "tur": "olcek",
+   "anlam": "karsilastirma",
+   "fiil_uyumu": true,
+   "kamera_niyeti": "kay",
+   "kamera": "yok"
+  }
+ ],
+ "gorsel_birlesim": {
+  "palet": "canli",
+  "yazi": "modern",
+  "gecis": "murekkep",
+  "kamera": "sabit",
+  "doku": "temiz",
+  "yon": 0,
+  "cerceve": "tam",
+  "dekor_tohum": 411361,
+  "gecis_sn": 0.52
+ },
+ "gorunum": "canli",
+ "resim": {
+  "planli": 0,
+  "uretilen": 0
+ },
+ "duzen": {
+  "gorsel": 0.0,
+  "harita": 0.12,
+  "infografik": 0.88
+ },
+ "ses_temposu": {
+  "once": 13.49,
+  "sonra": 14.54,
+  "hedef": 15.0
+ },
+ "_tempo_orani": 1.08,
+ "sure_sn": 50.52,
+ "klip": {
+  "adet": 0,
+  "ekran_sn": 0,
+  "oran": 0.0
+ },
+ "gorsel_atif": [],
+ "foto_sayisi": 0,
+ "yakin_sayisi": 0,
+ "olcek_hesap": [],
+ "fizik_model": [
+  {
+   "hata": "merkez karada — kaynak denizde olmalı"
+  }
+ ],
+ "arsiv_sayisi": 0,
+ "yazi_cakismasi": 0,
+ "uydu_doku": {
+  "ad": "nasa_21600",
+  "genislik": 16384
+ },
+ "gorsel_tekrar": {
+  "kare": 34,
+  "tekrar_orani": 0.059
+ },
+ "sinir_kaynaklari": [
+  {
+   "devlet": "Fransa",
+   "kaynak": "France",
+   "sinir_yili": 1815
+  }
+ ],
+ "gorsel_imza": [
+  "dunya:toplar",
+  "fizik",
+  "dunya:toplar",
+  "harita:rotalar",
+  "alternatif",
+  "olcek",
+  "akis",
+  "olcek"
+ ],
+ "gorsel_kimlik": {
+  "sahne": [
+   "dunya:toplar",
+   "fizik",
+   "dunya:toplar",
+   "harita:rotalar",
+   "alternatif",
+   "olcek",
+   "akis",
+   "olcek"
+  ],
+  "animasyon": [
+   "akis",
+   "alternatif",
+   "dunya",
+   "fizik",
+   "harita",
+   "olcek",
+   "rotalar",
+   "toplar",
+   "ulkeler"
+  ],
+  "kamera": [
+   "yaklas",
+   "yok",
+   "yaklas",
+   "sabit",
+   "yok",
+   "yok",
+   "yok",
+   "yok"
+  ],
+  "varlik": [
+   "ikon:ordu"
+  ],
+  "zemin": [
+   "gorunum:canli",
+   "aile:akis",
+   "aile:alternatif",
+   "aile:dunya",
+   "aile:fizik",
+   "aile:harita",
+   "aile:olcek",
+   "palet:canli",
+   "yazi:modern",
+   "gecis:murekkep",
+   "kameradili:sabit",
+   "doku:temiz",
+   "cerceve:tam"
+  ]
+ },
+ "kare_izi": [
+  "78f19bb2f08ac744|504741643f81855443514943|218aa02a2e403433354249313d352125",
+  "7855d1f3b48d8346|46493b5c50a39f334847413c|219db12c29413a2c3c35412e362e1d28",
+  "78af52f1ccad9306|4c514d5643729c4942504248|2063723825474a37473f4d3e4438202d",
+  "d41468ae8accb080|3d281d5030a5ff231d1d1b21|68fbe43e212d2b201e20211e410a0b01",
+  "d400488a9eccb985|4825118c54bfff3c16251116|68f7e13d332c2b1f1b1d1f213e090b03",
+  "c448e08e2accb084|4c1320b05fa4ff41171b2105|60f2dd5231352c1d1f1c1d1c3c0a0a01",
+  "c49af0828ec4a184|462228d13ac8ff3c1915110b|4fe7d55f2d38321e3022191b370b0a02",
+  "d4eaf49e12ccb984|3f3042bd36c4ff1f14141116|3cdbc95e2b31352e352f211c420a0a01",
+  "f90bf2d2c6d3a22f|6036434d4b8cb04f413b4637|5f7d8c312c3f42343140212f38371d2e",
+  "710bf2d2d26383cf|583e36504c8fc746403d3a3b|758b7f321e45492e2c3e2a3a36301224",
+  "718b70b2d2e583c7|674233524ab4ac433a353239|728b843322394e2e2b382e3d35311520",
+  "710ff372d26383c3|5f45384b4e9eb74238363b40|72928a352039482e273c2b3933311325",
+  "710bd04628b1ab4d|6a43615c40568c4e563f4047|495551204094374439636e27201d1413",
+  "735779a80a79f83d|88395b7b47583c2f5163435f|083527583d5d6d475e112313454d694b",
+  "6b791ca66732769e|723f41654169532e65684860|0e3458474a3562593e421b13362b5971",
+  "86b2e198274a987c|7a3f4a6643655331625b475c|36463646257879474c3c0d142b406426",
+  "ba7469974e64d87c|55245071446176416b693e4d|3a6165460506064f3a593f5a324c762e",
+  "e860d44c00d80000|48040b1028b0ff382c2a1e22|60ffff3e103c2b06071b1e0704040404",
+  "e470b59a9dd80000|7f19241d387fff3a151e190e|44e0d633394d45462230362403030303",
+  "cc70959a9de80000|861a1b292d80ff2820161516|45d2c9373b4f474723363b2603030303",
+  "d450688a869cb09c|392537614b6aff4024291820|66ceff5a2622241721181213310a0e0c",
+  "c4f8001bc0c0004b|911a151539b6ff2815191468|2effe12e040404049ced080704040404",
+  "e4d800c5accc009d|ae25190f3986ff1f1c121984|24c2b1253a5a0303819c4d2a03030303",
+  "c4ec0acaaacc0059|ff0f1119224dff1713160ec8|18848f2824387e735061534702010202",
+  "c4ec0acaaacc0069|ff120826204aea30110b14c6|1981932c25377b745161534801010101",
+  "f83189d159d80000|531a24213e7dff392c283523|3abacc364056543c2936403401010101",
+  "f83188d159d80000|46221a353b7eff4336352620|36b9c4364560573b31323c3001010101",
+  "f83188d159d80000|4c1a1e2d4390ff5529342e22|35b0b83848615a3b34323e3901010101",
+  "f83388d159d80000|4b1b1b315080ff54392e2427|34a6af384762624234343f3a01010101",
+  "ecf9f88e40c4819b|573429944c96ff3019240f13|0ebde92817242828579c221a3e100c06",
+  "6c68c0a9a0c400a5|ff1413121748ff11141015ae|09809b0ba6d1030388a6060603030303",
+  "6c68c5acaacc0093|ff110f121459e314180d0cd0|06576908759048325d71716002020202",
+  "586ccaaaaacc00e9|ff11080c1545b3190b0b0cef|06456c1763797f774e5e574b01020202",
+  "586ccaaaaacc002c|ff0e0a0c153fb6120c0510fe|06446919647a7f774e5e584c01010101"
+ ],
+ "ozgunluk": {
+  "puan": 58,
+  "karsilastirilan": 10,
+  "en_benzer": [
+   {
+    "video": "s-2026-12-24-en-cok-savas-ucagina-sahip-5-ulke",
+    "sahne": 0.182,
+    "animasyon": 0.727,
+    "kamera": 0.667,
+    "varlik": 1.0,
+    "zemin": 0.368,
+    "kare": 0.206,
+    "toplam": 0.421
+   }
+  ]
+ },
+ "kalite_hatalari": [],
+ "gecti": true,
+ "mp4": {
+  "yol": "/tmp/otonom_cikti/video/s-2026-12-25-napolyon-waterloo-yu-kazansaydi-ne-olurdu.mp4",
+  "boyut": 19224700
+ },
+ "bolumler": null,
+ "sure_toplam_sn": 437.9,
+ "maliyet": {
+  "usd": 0.0795,
+  "tl": 3.98
+ }
+}
