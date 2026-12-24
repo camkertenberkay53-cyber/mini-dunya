@@ -17,4 +17,4 @@ P, z, S = [], 0.0, []; bolum = None
 for a in A:
     x = fk.wav_oku(r[a["id"]]["wav"]); ara = 0 if bolum is None else 1.8 if a["id"][0] != bolum else .7; P.append(np.zeros(int(ara * fk.SR), np.float32)); z += ara; S.append(dict(id=a["id"], bas=round(z, 2), sure=round(len(x) / fk.SR, 2))); P.append(x); z += len(x) / fk.SR; bolum = a["id"][0]
 json.dump(S, open(f"{K}/anlatim_sure.json", "w"), indent=1); sf.write("/content/anlatim.wav", np.concatenate(P), fk.SR)
-subprocess.run(["ffmpeg", "-nostdin", "-v", "error", "-y", "-i", "/content/anlatim.wav", "-af", "loudnorm=I=-16:TP=-1.5", "-b:a", "192k", f"{D}/cikti/prova/izle/ANKARA_SES.mp3"]); print("SES_TAMAM", len(A), "parca", round(z / 60, 2), "dk", {v["motor"] for v in r.values()})
+subprocess.run(["ffmpeg", "-nostdin", "-v", "error", "-y", "-i", "/content/anlatim.wav", "-af", "loudnorm=I=-16:TP=-1.5", "-b:a", "192k", f"{D}/cikti/prova/izle/ANKARA_SES2.mp3"]); print("SES_TAMAM", len(A), "parca", round(z / 60, 2), "dk", {v["motor"] for v in r.values()})
