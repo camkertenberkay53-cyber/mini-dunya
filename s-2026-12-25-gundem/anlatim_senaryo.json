@@ -1,0 +1,189 @@
+{
+ "baslik": "Dünyanın En Çok Kar Yağan Ülkesi! ❄️🇯🇵 Şaşıracaksınız",
+ "aciklama": "Dünyanın en yoğun kar yağışına maruz kalan Japonya'nın rekor kıran kış şartlarını ve dev ekonomisini inceliyoruz. Türkiye ile nüfus kıyası ve büyüleyici kar iklimi videomuzda. İyi seyirler!",
+ "sahneler": [
+  {
+   "tur": "astronomi",
+   "baslik": "KIŞ FIRTINALARI VE RÜZGÂR",
+   "model": "gun",
+   "tarih": "01-15",
+   "egimler": [
+    23.44
+   ],
+   "merkez": [
+    138,
+    38
+   ],
+   "anlatim": [
+    {
+     "metin": "Saatte 56 kilometreyi aşan dondurucu fırtınalar, dağlarda tipi oluşturarak devasa kar kütleleri yığar.",
+     "kartlar": [
+      "C4"
+     ],
+     "anlam": "neden"
+    }
+   ]
+  },
+  {
+   "tur": "olcek",
+   "baslik": "AOMORI SICAKLIK DEĞİŞİMİ",
+   "birim": "°C",
+   "ogeler": [
+    {
+     "etiket": "Ocak (En Düşük)",
+     "deger": -2.1
+    },
+    {
+     "etiket": "Yıllık Ortalama",
+     "deger": 10.7
+    },
+    {
+     "etiket": "Ağustos (En Yüksek)",
+     "deger": 23.5
+    }
+   ],
+   "anlatim": [
+    {
+     "metin": "Aomori şehrinde yıllık ortalama sıcaklık 10,7 dereceyken ocakta -2,1 dereceye kadar düşer.",
+     "kartlar": [
+      "C10",
+      "C11"
+     ],
+     "anlam": "karsilastirma"
+    }
+   ]
+  },
+  {
+   "tur": "dunya",
+   "etiket": "KIŞ | REKOR ŞEHİR",
+   "kamera": {
+    "merkez": [
+     140.74,
+     40.82
+    ],
+    "genislik_km": 700
+   },
+   "ulkeler": [
+    {
+     "iso": "JP"
+    }
+   ],
+   "noktalar": [
+    {
+     "konum": [
+      140.74,
+      40.82
+     ],
+     "etiket": "Aomori",
+     "deger": "-2,1 °C",
+     "ikon": "kar",
+     "renk": "#00bcd4"
+    }
+   ],
+   "toplar": [
+    {
+     "iso": "JP",
+     "konum": [
+      142.0,
+      41.2
+     ],
+     "ifade": "saskin",
+     "sapka": "yok"
+    }
+   ],
+   "anlatim": [
+    {
+     "metin": "Buralarda her gün kar kürekle geçer!",
+     "konusan": "JP",
+     "anlam": "tanim"
+    }
+   ]
+  },
+  {
+   "tur": "akis",
+   "model": "nufus",
+   "baslik": "NÜFUS DAĞILIMI",
+   "odak": "HND",
+   "anlatim": [
+    {
+     "metin": "125 milyonu aşan nüfusuyla Japonya, dünyanın en kalabalık 11. ülkesidir.",
+     "kartlar": [
+      "C14"
+     ],
+     "anlam": "buyukluk"
+    }
+   ]
+  },
+  {
+   "tur": "alternatif",
+   "baslik": "EKSEN EĞİKLİĞİ DEĞİŞSEYDİ?",
+   "model": "eksen_egikligi",
+   "degerler": [
+    0,
+    23.44,
+    45
+   ],
+   "anlatim": [
+    {
+     "metin": "Eksen eğikliği farklı olsaydı kış fırtınaları ve kar yağışı bambaşka bölgeleri etkilerdi.",
+     "kartlar": [
+      "C4"
+     ],
+     "anlam": "neden"
+    }
+   ]
+  },
+  {
+   "tur": "dunya",
+   "etiket": "SORU | SİZCE HANGİSİ?",
+   "kamera": {
+    "merkez": [
+     138,
+     37
+    ],
+    "genislik_km": 1800
+   },
+   "ulkeler": [
+    {
+     "iso": "JP"
+    }
+   ],
+   "toplar": [
+    {
+     "iso": "TR",
+     "konum": [
+      134,
+      38
+     ],
+     "ifade": "saskin",
+     "sapka": "yok"
+    },
+    {
+     "iso": "JP",
+     "konum": [
+      141,
+      36
+     ],
+     "ifade": "mutlu",
+     "sapka": "yok"
+    }
+   ],
+   "buyuk_yazi": {
+    "yazi": "SOĞUK MU, TİPİ Mİ?",
+    "ust": "SEN OLSAN HANGİSİ?",
+    "cumle": 0
+   },
+   "anlatim": [
+    {
+     "metin": "Tam 14.125 adalı bu ülkede yaşasaydın sence en zor etken soğuk mu yoksa tipi miydi?",
+     "kartlar": [
+      "C4",
+      "C13"
+     ],
+     "anlam": "tanim"
+    }
+   ]
+  }
+ ],
+ "_dikey": true
+}

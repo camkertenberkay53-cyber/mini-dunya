@@ -1,0 +1,252 @@
+{
+ "konu": "Dünyanın En Çok Kar Yağan Ülkesi Neresi?",
+ "format": "shorts",
+ "kimlik": "s-2026-12-25-gundem",
+ "motor": "anlatim",
+ "notlar": [
+  "haritalar: []",
+  "anlatım temposu 12.2 → 13.1 kr/sn (%8 hızlandırıldı)"
+ ],
+ "tarz": "dunya",
+ "cesitlilik": {
+  "kanca": "sayi",
+  "aci": "miras",
+  "kapanis": "en"
+ },
+ "dil": "tr",
+ "gundem": {
+  "konu": "Dünyanın En Çok Kar Yağan Ülkesi Neresi?",
+  "gundem": "yağış",
+  "neden": "Türkiye genelinde beklenen kar ve sağanak yağış gündeminden yola çıkarak harita üstünde yeryüzünün en yoğun kar alan bölgelerini ilgi çekici şekilde anlatır."
+ },
+ "arama": [
+  "Japonya",
+  "Kar",
+  "Aomori"
+ ],
+ "kanca_benzerligi": {
+  "oran": 0.4,
+  "en_benzer": "Bazen ilk başlayanlar en geride kalır, devasa sistemler ise küçücük bir tünelden doğar."
+ },
+ "dogrulama": [
+  "çıkarıldı: 'Tam 14.125 adadan oluşan Japonya, yeryüzünün en çok kar alan' (Japonya'nın 'yeryüzünün en çok kar alan yerlerinden biri' ol)",
+  "çıkarıldı: 'Önemli merkezlerden Aomori'de kar kalınlığı kış aylarında me' (Aomori'de kar kalınlığının kış aylarında metreleri aştığı bi)",
+  "çıkarıldı: 'Japonya'nın nüfusu Türkiye'nin yaklaşık bir buçuk katına ula' (Japonya'nın nüfusunun Türkiye'nin yaklaşık bir buçuk katına )",
+  "2 sahne cümlesi kalmadığı için çıkarıldı"
+ ],
+ "tamamlanan_konumlar": 0,
+ "atilan_ogeler": [],
+ "kelime": 68,
+ "diyalog_cumle": 1,
+ "ses_modeli": "gemini-3.8-flash-tts",
+ "ses_motoru": [
+  "gemini"
+ ],
+ "anlamsal_plan": [
+  {
+   "sahne": 1,
+   "tur": "astronomi",
+   "anlam": "neden",
+   "fiil_uyumu": null,
+   "kamera_niyeti": "kay",
+   "kamera": "yok"
+  },
+  {
+   "sahne": 2,
+   "tur": "olcek",
+   "anlam": "karsilastirma",
+   "fiil_uyumu": true,
+   "kamera_niyeti": "kay",
+   "kamera": "yok"
+  },
+  {
+   "sahne": 3,
+   "tur": "dunya",
+   "anlam": "tanim",
+   "fiil_uyumu": null,
+   "kamera_niyeti": "serbest",
+   "kamera": "sabit"
+  },
+  {
+   "sahne": 4,
+   "tur": "akis",
+   "anlam": "buyukluk",
+   "fiil_uyumu": false,
+   "kamera_niyeti": "uzaklas",
+   "kamera": "yok"
+  },
+  {
+   "sahne": 5,
+   "tur": "alternatif",
+   "anlam": "neden",
+   "fiil_uyumu": null,
+   "kamera_niyeti": "kay",
+   "kamera": "yok"
+  },
+  {
+   "sahne": 6,
+   "tur": "dunya",
+   "anlam": "tanim",
+   "fiil_uyumu": null,
+   "kamera_niyeti": "serbest",
+   "kamera": "sabit"
+  }
+ ],
+ "gorsel_birlesim": {
+  "palet": "sepya",
+  "yazi": "modern",
+  "gecis": "yakinlas",
+  "kamera": "nefes",
+  "doku": "gren",
+  "yon": 1,
+  "cerceve": "tam",
+  "dekor_tohum": 483390,
+  "gecis_sn": 0.57
+ },
+ "gorunum": "sepya",
+ "resim": {
+  "planli": 0,
+  "uretilen": 0
+ },
+ "duzen": {
+  "gorsel": 0.0,
+  "harita": 0.0,
+  "infografik": 1.0
+ },
+ "ses_temposu": {
+  "once": 12.17,
+  "sonra": 13.12,
+  "hedef": 15.0
+ },
+ "_tempo_orani": 1.08,
+ "sure_sn": 37.84,
+ "klip": {
+  "adet": 0,
+  "ekran_sn": 0,
+  "oran": 0.0
+ },
+ "gorsel_atif": [],
+ "foto_sayisi": 0,
+ "yakin_sayisi": 0,
+ "olcek_hesap": [],
+ "fizik_model": [],
+ "arsiv_sayisi": 0,
+ "yazi_cakismasi": 0,
+ "uydu_doku": {
+  "ad": "nasa_21600",
+  "genislik": 16384
+ },
+ "gorsel_tekrar": {
+  "kare": 25,
+  "tekrar_orani": 0.04
+ },
+ "sinir_kaynaklari": [],
+ "gorsel_imza": [
+  "astronomi",
+  "olcek",
+  "dunya:toplar",
+  "akis",
+  "alternatif",
+  "dunya:toplar"
+ ],
+ "gorsel_kimlik": {
+  "sahne": [
+   "astronomi",
+   "olcek",
+   "dunya:toplar",
+   "akis",
+   "alternatif",
+   "dunya:toplar"
+  ],
+  "animasyon": [
+   "akis",
+   "alternatif",
+   "astronomi",
+   "buyuk_yazi",
+   "dunya",
+   "olcek",
+   "toplar",
+   "ulkeler"
+  ],
+  "kamera": [
+   "yok",
+   "yok",
+   "sabit",
+   "yok",
+   "yok",
+   "sabit"
+  ],
+  "varlik": [
+   "ikon:kar"
+  ],
+  "zemin": [
+   "gorunum:sepya",
+   "aile:akis",
+   "aile:alternatif",
+   "aile:astronomi",
+   "aile:dunya",
+   "aile:olcek",
+   "palet:sepya",
+   "yazi:modern",
+   "gecis:yakinlas",
+   "kameradili:nefes",
+   "doku:gren",
+   "cerceve:tam"
+  ]
+ },
+ "kare_izi": [
+  "e860c0c2f0d40000|3c1c23373574ff3f3c522c33|11706c135b9f260a2bceaf2001010101",
+  "e860c0c6d0d40000|561b51303675ff37261b1521|15918719587d170c33b2a52901010101",
+  "e878dcc6f0d40000|320f1e233980ff4247241e17|179ba41b14204c2835bcb72e01010101",
+  "e870dcd6f0d40000|4a2238303199ff312e211923|15868716111f64362ac9d42801010101",
+  "e060f0c6f0d40000|4821223241bbff3b262a2031|127570122a8a3f2123d0c11f01010101",
+  "dad6b08233c4a982|3b31276f4edaff3915221711|8aaeb6972a2f22152329221a310e0e0a",
+  "da9630cdc0c550a0|842b0a1720b2ff4907162644|7896a081040404049fec0a0b05050505",
+  "da9669c5a0cc5aa5|da07160f2294ff4312091f78|637b83682e4e04049fc2221604040404",
+  "ded6accaaac80000|ff0d141f1c54ff22220e0ab7|445959481d3375606880564902020202",
+  "969cc8caaac81100|ff190c192041ff251f0a13b8|40556a491c33756b637c514502020202",
+  "84acdacaaacee932|ff1c123b247cb6291221189a|415368512433615b5f734e440c0d0d09",
+  "7063903072923d28|554c635f4c71953c3d4d3c40|1986852d2c4e892d1f5b442b20282a17",
+  "e97192b471d136e5|682e354f3e93f057383a2929|16b1c5153b4c5b302c4d4a2f1615160f",
+  "687388d159d80000|52222232507bff4837293133|01b7c60c546e66403a3d493c01010101",
+  "6873c8d159d80000|50212231586dff5130373030|01b4c10d557165403f3f493b01010101",
+  "687188d15bd80000|571e22373c85ff5a35312331|02b8c70b536e634a3c38423f01010101",
+  "c860900000c80000|3d0e050848a9ff1b0e1a0d11|6affff2d0b0000000a20220a06060606",
+  "c878b4c400fc0000|4616150d349cff4a13101821|3cd8d92d5477411d072e4e2203030303",
+  "c878b8c2b0b40000|5532342d2e73ff4d2b343d37|2586851643825656587c511502020202",
+  "c878b8c2b0b40000|52333827297cff3d2d363c34|25918d154180565257784b1302020202",
+  "f078b8c2b1b40000|572c3b2c2875ff3d32343c32|248e8a1440825851587b4b1202020202",
+  "68d5aed84811182d|553c3c6c559fa7393d353840|1d839631444c8f5848334a1513081210",
+  "70acc8d8c841492d|663a5a5b4095a3353f46323d|1e849c4c4536a5334d3e4d0e160a0a06",
+  "606dc89cc8a84a5c|4e404b6c429aa5324849303d|1f8e9c513b318b2f4a3f5c1b0e0d0e0b",
+  "684d488d8c7066d5|6150415d597a973e483e3e3a|237d9860422f9b2e4535571b0f12070e"
+ ],
+ "ozgunluk": {
+  "puan": 68,
+  "karsilastirilan": 10,
+  "en_benzer": [
+   {
+    "video": "s-2026-12-24-en-cok-savas-ucagina-sahip-5-ulke",
+    "sahne": 0.211,
+    "animasyon": 0.5,
+    "kamera": 0.5,
+    "varlik": 0.0,
+    "zemin": 0.25,
+    "kare": 0.36,
+    "toplam": 0.318
+   }
+  ]
+ },
+ "kalite_hatalari": [],
+ "gecti": true,
+ "mp4": {
+  "yol": "/tmp/otonom_cikti/video/s-2026-12-25-gundem.mp4",
+  "boyut": 30925004
+ },
+ "bolumler": null,
+ "sure_toplam_sn": 251.9,
+ "maliyet": {
+  "usd": 0.0687,
+  "tl": 3.44
+ }
+}
