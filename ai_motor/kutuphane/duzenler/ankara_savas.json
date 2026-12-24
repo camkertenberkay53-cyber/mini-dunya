@@ -1,0 +1,278 @@
+{
+"not": "Tek doğru kaynak: her birliğin yeri ve zamanı. x: solda Osmanlı (-) sağda Timur (+), y: dere boyunca uzaklık (m, temsili ölçek). Osmanlı sağa bakar; sol kanadı uzakta, sağ kanadı yakında. Kara Tatarların kanadı kaynaklarda tartışmalı.",
+"tepe": [ -480, 870, 150 ],
+"fazlar": [
+{
+"id": "dizilis",
+"t": 0,
+"sn": 6,
+"ust": "Sabah · İki ordu saf tutar",
+"kutu": [ "Yıldırım Bayezid", "Yaya ağırlıklı ordu", "Merkezi kazıkların ardında tutmak", "Timur'un atlılarını durdurmak" ],
+"taraf": "osmanli"
+},
+{
+"id": "gorus",
+"t": 1,
+"sn": 6,
+"ust": "Bayezid'in görebildiği alan",
+"gorus": true,
+"basliklar": [ "KOMUTAN", "YERİ", "GÖRDÜĞÜ", "GÖREMEDİĞİ" ],
+"kutu": [ "Yıldırım Bayezid", "Merkez", "Timur'un ön hattı ve filler", "Gizli ihtiyat · Kara Tatarların niyeti" ],
+"taraf": "osmanli"
+},
+{
+"id": "yoklama",
+"t": 2,
+"sn": 6,
+"ust": "İlk hamle · Sol kanat yoklanır",
+"kutu": [ "Ebu Bekir Mirza", "Hafif süvari", "Osmanlı sol kanadı", "Hattın zayıf yerini bulmak" ],
+"taraf": "timur",
+"ok": [ "ebubekir" ]
+},
+{
+"id": "sipahi",
+"t": 3,
+"sn": 6,
+"ust": "Rumeli sipahileri karşı hücumda",
+"kutu": [ "Süleyman Çelebi", "Rumeli sipahileri", "Ebu Bekir'in atlıları", "Yoklamayı geri püskürtmek" ],
+"taraf": "osmanli",
+"ok": [ "sol", "ebubekir" ]
+},
+{
+"id": "sirp",
+"t": 4,
+"sn": 6,
+"ust": "Sağ kanatta zırhlı hücum",
+"kutu": [ "Stefan Lazareviç", "Ağır süvari", "Şahruh'un atlıları", "Baskıyı kırıp hattı korumak" ],
+"taraf": "osmanli",
+"ok": [ "sirp" ]
+},
+{
+"id": "filler",
+"t": 5,
+"sn": 6,
+"ust": "Filler merkeze yürür",
+"kutu": [ "İsen Buga", "32 zırhlı fil", "Osmanlı merkezi", "Atları ürkütmek, hattı geriletmek" ],
+"taraf": "timur",
+"ok": [ "fil" ]
+},
+{
+"id": "tatar",
+"t": 6,
+"sn": 8,
+"ust": "Kırılma · Kara Tatarlar saf değiştirir",
+"kutu": [ "Emir Timur", "Kara Tatarlar", "Rumeli sipahilerinin arkası", "Sol kanadı iki ateş arasında bırakmak" ],
+"taraf": "timur",
+"ok": [ "tatar", "miransah" ]
+},
+{
+"id": "cokus",
+"t": 7,
+"sn": 6,
+"ust": "Sol kanat çöker, boşluk açılır",
+"kutu": [ "Miranşah", "Sağ kanat atlıları", "Açılan boşluk", "Merkezi yandan kuşatmak" ],
+"taraf": "timur",
+"ok": [ "sol", "miransah" ],
+"bosluk": [ -150, 640 ]
+},
+{
+"id": "cekilme",
+"t": 8,
+"sn": 6,
+"ust": "Çataltepe'ye çekiliş",
+"kutu": [ "Yıldırım Bayezid", "Yaklaşık 3.000 asker", "Çataltepe", "Yüksek yerde direnmek" ],
+"taraf": "osmanli",
+"ok": [ "merkez" ]
+},
+{
+"id": "cember",
+"t": 9,
+"sn": 7,
+"ust": "Gün batımı · Çember kapanır",
+"kutu": [ "Emir Timur", "Bütün ordu", "Çataltepe", "Kaçış yolunu kapatmak" ],
+"taraf": "timur",
+"ok": [ "timur", "sahruh", "miransah" ]
+}
+],
+"birlikler": [
+{
+"id": "merkez",
+"ad": "MERKEZ",
+"taraf": "osmanli",
+"tip": "yaya",
+"yol": [
+[ 0, -140, 435, 90, 150 ],
+[ 5, -140, 435, 90, 150 ],
+[ 5.8, -175, 435, 80, 150 ],
+[ 7, -190, 430, 80, 150 ],
+[ 7.5, -430, 560, 80, 120 ],
+[ 8, -470, 800, 80, 80 ],
+[ 9, -480, 870, 85, 70 ]
+]
+},
+{
+"id": "kazik",
+"ad": "",
+"taraf": "osmanli",
+"tip": "kazik",
+"yol": [
+[ 0, -80, 420, 6, 170 ],
+[ 7, -80, 420, 6, 170 ]
+]
+},
+{
+"id": "sol",
+"ad": "SOL KANAT",
+"taraf": "osmanli",
+"tip": "atli",
+"yol": [
+[ 0, -150, 680, 80, 130 ],
+[ 2, -150, 680, 80, 130 ],
+[ 3, 10, 690, 90, 120 ],
+[ 4, -90, 680, 80, 130 ],
+[ 6, -95, 680, 80, 120 ],
+[ 6.5, -140, 820, 120, 80 ],
+[ 7, -330, 820, 170, 120 ],
+[ 8, -900, 700, 200, 150 ]
+]
+},
+{
+"id": "sag",
+"ad": "SAĞ KANAT",
+"taraf": "osmanli",
+"tip": "yaya",
+"yol": [
+[ 0, -165, 270, 80, 70 ],
+[ 7, -170, 270, 80, 70 ],
+[ 7.4, -400, 240, 100, 70 ],
+[ 8, -650, 280, 140, 80 ],
+[ 9, -950, 300, 200, 90 ]
+]
+},
+{
+"id": "sirp",
+"ad": "SIRP ZIRHLILARI",
+"taraf": "osmanli",
+"tip": "agir",
+"yol": [
+[ 0, -170, 190, 70, 60 ],
+[ 3, -170, 190, 70, 60 ],
+[ 4, -10, 200, 70, 60 ],
+[ 5, -130, 190, 70, 60 ],
+[ 7, -140, 190, 70, 60 ],
+[ 8, -560, 170, 80, 60 ],
+[ 9, -950, 190, 80, 60 ]
+]
+},
+{
+"id": "ihtiyat",
+"ad": "İHTİYAT",
+"taraf": "osmanli",
+"tip": "atli",
+"yol": [
+[ 0, -330, 480, 70, 90 ],
+[ 6.6, -330, 480, 70, 90 ],
+[ 7.1, -600, 450, 80, 90 ],
+[ 8, -900, 480, 90, 90 ]
+]
+},
+{
+"id": "tatar",
+"ad": "KARA TATARLAR",
+"taraf": "osmanli",
+"tip": "atli",
+"degis": 5.55,
+"yol": [
+[ 0, -270, 690, 55, 90 ],
+[ 5, -270, 690, 55, 90 ],
+[ 6, -205, 690, 55, 110 ],
+[ 7, -235, 590, 60, 90 ],
+[ 8, -330, 650, 60, 80 ],
+[ 9, -300, 640, 60, 70 ]
+]
+},
+{
+"id": "fil",
+"ad": "FİLLER",
+"taraf": "timur",
+"tip": "fil",
+"yol": [
+[ 0, 75, 420, 14, 200 ],
+[ 4, 75, 420, 14, 200 ],
+[ 5, -40, 420, 14, 200 ],
+[ 7, -60, 430, 14, 190 ],
+[ 8, -170, 390, 14, 170 ],
+[ 9, -200, 400, 14, 170 ]
+]
+},
+{
+"id": "ebubekir",
+"ad": "ÖNCÜ",
+"taraf": "timur",
+"tip": "atli",
+"yol": [
+[ 0, 150, 690, 50, 90 ],
+[ 1, 150, 690, 50, 90 ],
+[ 2, -45, 690, 60, 100 ],
+[ 3, 145, 745, 50, 80 ],
+[ 5, 150, 850, 60, 70 ],
+[ 7, -60, 860, 70, 70 ],
+[ 8, -300, 1000, 80, 60 ],
+[ 9, -470, 1005, 150, 40 ]
+]
+},
+{
+"id": "miransah",
+"ad": "SAĞ KANAT",
+"taraf": "timur",
+"tip": "atli",
+"yol": [
+[ 0, 235, 690, 80, 130 ],
+[ 5, 200, 690, 80, 130 ],
+[ 6, 10, 685, 80, 130 ],
+[ 7, -150, 650, 90, 130 ],
+[ 8, -250, 790, 90, 130 ],
+[ 9, -305, 870, 60, 130 ]
+]
+},
+{
+"id": "timur",
+"ad": "MERKEZ",
+"taraf": "timur",
+"tip": "atli",
+"yol": [
+[ 0, 200, 430, 90, 170 ],
+[ 5, 190, 430, 90, 170 ],
+[ 7, 60, 440, 100, 170 ],
+[ 8, -90, 560, 110, 140 ],
+[ 9, -470, 725, 170, 50 ]
+]
+},
+{
+"id": "sahruh",
+"ad": "SOL KANAT",
+"taraf": "timur",
+"tip": "atli",
+"yol": [
+[ 0, 190, 235, 80, 90 ],
+[ 3, 170, 235, 80, 90 ],
+[ 4, 95, 220, 80, 90 ],
+[ 7, 40, 235, 80, 90 ],
+[ 7.5, -150, 250, 80, 90 ],
+[ 8, -400, 420, 90, 90 ],
+[ 9, -660, 830, 60, 150 ]
+]
+},
+{
+"id": "ihtiyat_t",
+"ad": "GİZLİ İHTİYAT",
+"taraf": "timur",
+"tip": "atli",
+"yol": [
+[ 0, 430, 450, 80, 150 ],
+[ 7, 400, 450, 80, 150 ],
+[ 9, 40, 500, 90, 150 ]
+]
+}
+]
+}

@@ -1,0 +1,48 @@
+[
+ {
+  "id": "p0",
+  "aday": 3,
+  "k": "Bright summer day. The plain is completely empty: only grass, the stream, the hill and the mountains. No people, no animals, no soldiers.",
+  "h": "slow drone flight"
+ },
+ {
+  "id": "p1",
+  "zemin": "p0_0",
+  "faz": "dizilis",
+  "aday": 3,
+  "k": "Exactly the same formations as in the picture: on the left bank separate rectangular blocks of Ottoman soldiers in dark red, on the right bank separate rectangular blocks of Timurid horsemen in dark blue and grey, wide empty grass between all blocks. Hundreds of tiny foot soldiers with spears and riders on horses, seen from high above.",
+  "h": "Very slow drone flight forward, soldiers stay in formation"
+ },
+ {
+  "id": "p3",
+  "zemin": "p0_0",
+  "faz": "2",
+  "aday": 3,
+  "k": "Exactly the same formations as in the picture: on the left bank separate rectangular blocks of Ottoman soldiers in dark red, on the right bank separate rectangular blocks of Timurid horsemen in dark blue and grey, wide empty grass between all blocks. One group of blue horsemen has crossed the stream and gallops to the left toward the far red block, dust trail behind.",
+  "h": "The small group of blue horsemen gallops to the left, all other blocks stay still, slow drone flight"
+ },
+ {
+  "id": "p6",
+  "zemin": "p0_0",
+  "faz": "tatar",
+  "aday": 3,
+  "k": "Exactly the same formations as in the picture: on the left bank separate rectangular blocks of Ottoman soldiers in dark red, on the right bank separate rectangular blocks of Timurid horsemen in dark blue and grey, wide empty grass between all blocks. Far away a red block stands between a group of horsemen behind it on the left and a mass of blue horsemen in front of it on the right, light dust.",
+  "h": "The horsemen behind the far red block move slowly toward it, dust rises, everything else stays in place, very slow drone flight"
+ },
+ {
+  "id": "p7",
+  "zemin": "p0_0",
+  "faz": "7",
+  "aday": 3,
+  "k": "Exactly the same formations as in the picture: on the left bank separate rectangular blocks of Ottoman soldiers in dark red, on the right bank separate rectangular blocks of Timurid horsemen in dark blue and grey, wide empty grass between all blocks. Far away many scattered tiny red riders flee to the left toward the hill in dust, a wide gap opens in the red line.",
+  "h": "The scattered riders flee to the left, dust drifts, the blocks do not move, high slow drone flight"
+ },
+ {
+  "id": "p9",
+  "zemin": "p0_0",
+  "faz": "9",
+  "aday": 3,
+  "k": "Late golden light. On top of the single hill at the left one dense crowd of Ottoman soldiers in dark red, all around the foot of the hill long lines of Timurid horsemen in dark blue and grey form a ring, the rest of the plain is empty.",
+  "h": "The lines of horsemen close in slowly around the hill, slow drone flight toward the hill, golden dust"
+ }
+]
