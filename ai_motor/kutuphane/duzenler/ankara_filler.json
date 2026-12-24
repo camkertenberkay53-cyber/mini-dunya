@@ -4,8 +4,8 @@
  "fps": 16,
  "tohum": 11,
  "savas": true,
- "onceden": 2.2,
- "kayip": 0.9,
+ "onceden": 2.6,
+ "kayip": 1.5,
  "cali": 500,
  "ot": 60000,
  "dere": 470,
@@ -14,7 +14,7 @@
  "gunes": 8.5,
  "gunes_yukseklik": 14,
  "gunes_yonu": 300,
- "pozlama": 0.2,
+ "pozlama": 0.3,
  "dag": 210,
  "pus": {
   "mesafe": 2600
@@ -25,26 +25,26 @@
  "kamera": {
   "yer": [
    [
-    -34,
-    -20,
-    15
+    -27,
+    -9,
+    11.5
    ],
    [
-    -24,
-    -16,
-    12.5
+    -13,
+    -7,
+    9.5
    ]
   ],
   "bakis": [
    [
-    6,
-    26,
-    0
+    3,
+    27,
+    0.5
    ],
    [
-    9,
-    26,
-    0
+    8,
+    27,
+    0.5
    ]
   ],
   "mercek": 30
@@ -142,7 +142,8 @@
       0.19
      ]
     ]
-   }
+   },
+   "toz": 260
   },
   {
    "ad": "Timur filleri",
@@ -162,7 +163,7 @@
    "hiz": 2.2,
    "duzensiz": 0.12,
    "sancak": 0,
-   "toz": 260,
+   "toz": 420,
    "varyant": [
     0,
     1,
@@ -180,9 +181,9 @@
      0.07
     ],
     "kalkan": [
-     0.08,
-     0.09,
-     0.13
+     0.22,
+     0.13,
+     0.06
     ],
     "eyer": [
      0.05,
@@ -222,9 +223,14 @@
      ]
     ],
     "ortu": [
-     0.09,
-     0.12,
-     0.26
+     0.04,
+     0.055,
+     0.13
+    ],
+    "serit": [
+     0.45,
+     0.3,
+     0.09
     ]
    }
   },
@@ -237,8 +243,8 @@
     48
    ],
    "yon": 180,
-   "en": 52,
-   "derinlik": 16,
+   "en": 56,
+   "derinlik": 18,
    "aralik": [
     2.5,
     4.2
@@ -246,7 +252,7 @@
    "hiz": 7.5,
    "duzensiz": 0.26,
    "sancak": 0.02,
-   "toz": 1500,
+   "toz": 1900,
    "varyant": [
     0,
     1,
@@ -320,13 +326,13 @@
    "taraf": "timur",
    "ac": 0.6,
    "kapa": 4.7,
-   "x": 0.7,
+   "x": 0.72,
    "y": 0.05,
    "nokta": [
     -14,
-    3
+    4
    ]
   }
  ],
- "rotus": "Documentary-style aerial drone footage of a real medieval battle re-enactment on a dry Anatolian steppe. Armoured war elephants with blue cloth coverings and wooden towers carrying archers push through a huge dense crowd. Thousands of foot soldiers in dark red, brown and cream wool caftans with white felt caps and dull steel helmets hold long spears and round shields, a few plain red banners. Behind the elephants masses of cavalry on brown, grey and black horses crash into the line, tan dust billowing in low golden sunlight. Bare hazy mountains, muted earthy colors, atmospheric haze, natural light, 35mm film grain, realistic scale, raw footage, no blood."
+ "rotus": "Cinematic aerial drone shot from a big-budget live-action historical war film, shot on ARRI Alexa. A line of armoured war elephants with dark blue embroidered cloths and wooden towers full of archers smashes into a dense army of foot soldiers. Soldiers in dark red, brown and cream wool caftans with white felt caps and steel helmets thrust long spears, raise round shields, some fall. Bay and dark brown horses with armoured riders rear up and crash into the line, thick tan dust, chaos of hand-to-hand fighting. Dry golden Anatolian steppe, hazy mountains, warm low sun, crisp fine detail on faces, fabric, armour and animals, natural skin and fur, realistic motion blur, muted earthy film colors, no blood."
 }

@@ -154,10 +154,17 @@ def fil(faz, varyant, kumas, savas=None):
     kal = .9 * (.5 + .5 * sv) if savas is not None else 0; g.boru([(.10 * q * math.sin(faz + q * 2), 2.6 + .32 * math.sin(q * 1.5) + kal * q, 2.35 + zb + bk - 1.85 * q + kal * 2.1 * q, .25 - .16 * q) for q in np.linspace(0, 1, 8)], "fil", 9)
     for t in (-1, 1):
         g.boru([(t * .26, 2.48, 2.18 + zb + bk, .085), (t * .34, 2.95, 1.92 + zb + bk, .07), (t * .33, 3.42, 2.02 + zb + bk, .02)], "dis", 7); c = .12 * math.sin(faz * 1.5 + t); g.ekle([(t * .50, 1.95, 3.0 + zb), (t * (1.05 + c), 1.62, 2.95 + zb), (t * (1.12 + c), 1.50, 2.35 + zb), (t * (.80 + c), 1.62, 1.92 + zb), (t * .50, 1.95, 2.25 + zb)], [(0, 1, 2, 3, 4)], "fil")
-    g.boru([(0, -1.2, 2.12 + zb, 1.03), (0, -.6, 2.14 + zb, 1.08), (0, .4, 2.16 + zb, 1.06), (0, .95, 2.22 + zb, .95)], "ortu", 14); g.boru([(0, 2.05, 2.78 + zb + bk * .4, .63), (0, 2.38, 2.66 + zb + bk, .46)], "celik", 12); z = 3.10 + zb
-    for x0, y0, x1, y1 in ((-.75, -1.05, .75, -1.05), (.75, -1.05, .75, .65), (.75, .65, -.75, .65), (-.75, .65, -.75, -1.05)): g.ekle([(x0, y0, z - .1), (x1, y1, z - .1), (x1 * 1.08, y1 * 1.08, z + .82), (x0 * 1.08, y0 * 1.08, z + .82)], [(0, 1, 2, 3)], "ahsap")
-    for x, y in ((-.72, -1.0), (.72, -1.0), (.72, .6), (-.72, .6)): g.boru([(x, y, z - .15, .05), (x * 1.08, y * 1.08, z + .95, .045)], "ahsap", 6)
-    g.ekle([(-.75, -1.05, z + .02), (.75, -1.05, z + .02), (.75, .65, z + .02), (-.75, .65, z + .02)], [(0, 1, 2, 3)], "ahsap")
+    g.boru([(0, -1.2, 2.12 + zb, 1.03), (0, -.6, 2.14 + zb, 1.08), (0, .4, 2.16 + zb, 1.06), (0, .95, 2.22 + zb, .95)], "ortu", 14); g.boru([(0, 2.05, 2.78 + zb + bk * .4, .63), (0, 2.38, 2.66 + zb + bk, .46)], "ortu", 12); g.disk((0, 2.72, 2.86 + zb + bk), (0, 1, .5), .20, "celik", .05); z = 3.10 + zb
+    KOS = ((-.70, -1.0), (.70, -1.0), (.70, .62), (-.70, .62))
+    for q in range(4):
+        (x0, y0), (x1, y1) = KOS[q], KOS[(q + 1) % 4]
+        for h, r_ in ((-.05, .06), (.30, .035), (.62, .05)): g.boru([(x0 * 1.05, y0 * 1.05, z + h, r_), (x1 * 1.05, y1 * 1.05, z + h, r_)], "ahsap", 6)
+        for u in np.linspace(0, 1, 6)[:-1]: x, y = x0 + (x1 - x0) * u, y0 + (y1 - y0) * u; g.boru([(x * 1.05, y * 1.05, z - .08, .04), (x * 1.05, y * 1.05, z + .66, .035)], "ahsap", 5)
+        n = np.array([(y1 - y0), -(x1 - x0), 0.]); n /= np.linalg.norm(n)
+        for u in (.28, .72): c_ = np.array([x0 + (x1 - x0) * u, y0 + (y1 - y0) * u, z + .30]) * [1.05, 1.05, 1]; g.disk(c_ + n * .05, n, .27, "kalkan", .06)
+    g.ekle([(-.72, -1.02, z), (.72, -1.02, z), (.72, .64, z), (-.72, .64, z)], [(0, 1, 2, 3)], "deri")
+    for t in (-1, 1):                                       # yandan sarkan örtü
+        U = np.linspace(-1.35, 1.0, 9); V = [(t * (1.05 + .05 * math.sin(3 * u + faz)), u, 2.5 + zb) for u in U] + [(t * (1.13 + .08 * math.sin(4 * u + faz * 1.0)), u, 1.28 + zb + .10 * math.sin(7 * u)) for u in U]; g.ekle(V, [(q, q + 1, 10 + q, 9 + q) for q in range(8)], "ortu"); g.boru([(*v, .045) for v in V[9:]], "serit", 5)
     for k, (x, y) in enumerate(((-.32, .15), (.32, -.45))):
         h = Govde(); h.boru([(x, y, z, .24), (x, y, z + .55, .19), (x, y, z + 1.0, .20), (x, y, z + 1.18, .10)], kumas, 10, .8); e = (x - .2, y + .55, z + 1.02); kol(h, (x - .2, y, z + 1.02), e, kumas, (0, 0, 0)); kol(h, (x + .2, y, z + 1.02), (x + .05, y + .1 + .1 * math.sin(faz * 2 + k), z + 1.05), kumas); h.boru([(e[0], e[1] - .16 + .2 * (1 - q * q), e[2] + .55 * q, .016) for q in np.linspace(-1, 1, 7)], "ahsap", 5); h.bas((x, y + .02, z + 1.33), "serit", "migfer"); kat(h)
     h = Govde(); h.boru([(0, 1.55, 2.95 + zb, .24), (0, 1.5, 3.45 + zb, .19), (0, 1.5, 3.62 + zb, .09)], kumas, 9, .8); h.bas((0, 1.53, 3.78 + zb), "serit", "sarik"); kat(h)
@@ -388,12 +395,12 @@ def saf(b, r):
 
 def kur(P):
     bpy.ops.wm.read_factory_settings(use_empty=True); s = bpy.context.scene; PUS.update(P.get("pus", {})); G = gok_oku(P); DAG["boy"] = P.get("dag", 190); DERE["y"] = P.get("dere", 250); r = np.random.default_rng(P.get("tohum", 7))
-    ort = {k: malzeme(k, v, .85 if k not in ("celik",) else .38, 0 if k != "celik" else .9) for k, v in RENK.items()}; ort["zincir"] = malzeme("zincir", (.20, .20, .21), .5, .7); ort["yele"] = malzeme("yele", (.018, .013, .01), .8, 0, .5, .25); ort["at"] = malzeme("at", (.12, .062, .032), .62, 0, .85, .35); ort["fil"] = malzeme("fil", (.17, .145, .125), .9, 0, .25, .5); ort["dis"] = malzeme("dis", (.62, .55, .42), .5, 0, .1, .2)
-    for v, c in enumerate(((.21, .10, .045), (.13, .06, .03), (.34, .27, .20), (.055, .035, .025), (.27, .15, .07), (.42, .38, .33))): ort[f"at_{v}"] = malzeme(f"at_{v}", c, .6, 0, .4, .3)
+    ort = {k: malzeme(k, v, .85 if k not in ("celik",) else .38, 0 if k != "celik" else .9) for k, v in RENK.items()}; ort["zincir"] = malzeme("zincir", (.20, .20, .21), .5, .7); ort["yele"] = malzeme("yele", (.018, .013, .01), .8, 0, .5, .25); ort["at"] = malzeme("at", (.12, .062, .032), .62, 0, .85, .35); ort["fil"] = malzeme("fil", (.125, .108, .095), .9, 0, .25, .5); ort["dis"] = malzeme("dis", (.62, .55, .42), .5, 0, .1, .2)
+    for v, c in enumerate(((.17, .08, .038), (.11, .052, .027), (.075, .045, .03), (.045, .03, .022), (.21, .115, .055), (.24, .20, .165))): ort[f"at_{v}"] = malzeme(f"at_{v}", c, .6, 0, .4, .3)
     SV = bool(P.get("savas"))
     B = []
     for i, b in enumerate(P["birlikler"]):
-        T = b["renk"]; mal = dict(ort); [mal.__setitem__(k, malzeme(f"{k}{i}", tuple(T.get(k, d)), .9)) for k, d in (("kumas", (.3, .05, .04)), ("kumas2", (.2, .12, .08)), ("salvar", (.12, .09, .07)), ("kalkan", (.28, .05, .04)), ("eyer", (.25, .05, .04)), ("serit", (.4, .3, .1)), ("sancak", (.42, .02, .018)), ("ortu", (.10, .13, .26)))]
+        T = b["renk"]; mal = dict(ort); [mal.__setitem__(k, malzeme(f"{k}{i}", tuple(T.get(k, d)), .9)) for k, d in (("kumas", (.3, .05, .04)), ("kumas2", (.2, .12, .08)), ("salvar", (.12, .09, .07)), ("kalkan", (.28, .05, .04)), ("eyer", (.25, .05, .04)), ("serit", (.4, .3, .1)), ("sancak", (.42, .02, .018)), ("ortu", (.045, .06, .14)))]
         KU = T.get("kumaslar", []); [mal.__setitem__(f"kumas_{v}", malzeme(f"kumas{i}_{v}", tuple(KU[q % len(KU)]), .92)) for q, v in enumerate([*b.get("varyant", [0, 1, 2, 3]), 9]) if KU]
         x, y, a = saf(b, r); n = len(x); atli = b["tur"] == "atli"; c1 = (proto_at if atli else proto_yaya)(f"b{i}a", mal, "kumas", [*b.get("varyant", [0, 1, 2, 3]), 9], savas=SV, **({"yap": fil} if b["tur"] == "fil" else {})); o = cogalt(f"birlik{i}", c1[0], n); hz = b.get("hiz", 0) * r.normal(1, .05, n)
         B.append(dict(o=o, x=x, y=y, a=a, n=n, nv=c1[1], nf=c1[2], v=np.where(r.random(n) < b.get("sancak", .012), c1[1] - 1, r.integers(0, c1[1] - 1, n)), faz=r.random(n), hz=hz, boy=r.normal(1, .04, n).clip(.9, 1.1), ton=r.random(n), sap=r.normal(0, .05 if atli else .035, n), atli=atli, adim=6.0 if atli else 3.4 if b["tur"] == "fil" else 1.5, salin=r.random(n) * 6.3, b=b))
