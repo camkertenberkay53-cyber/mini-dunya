@@ -184,5 +184,39 @@
    0.46
   ]
  },
- "bulut_olcek": 0.006
+ "bulut_olcek": 0.006,
+ "kutular": [
+  {
+   "birlik": 0,
+   "ad": "OSMANLI SOL KOLU",
+   "komutan": "Süleyman Çelebi",
+   "birim": "Rumeli askerleri",
+   "gorev": "Hattı tutmak",
+   "taraf": "osmanli",
+   "ac": 0.5,
+   "kapa": 4.7,
+   "x": 0.25,
+   "y": 0.06,
+   "nokta": [
+    6,
+    -4
+   ]
+  },
+  {
+   "birlik": 2,
+   "ad": "TİMUR SAĞ KOLU",
+   "komutan": "Miranşah",
+   "birim": "Süvari",
+   "gorev": "Kanattan sarmak",
+   "taraf": "timur",
+   "ac": 1.4,
+   "kapa": 4.7,
+   "x": 0.76,
+   "y": 0.06,
+   "nokta": [
+    -24,
+    -6
+   ]
+  }
+ ]
 }
