@@ -251,7 +251,7 @@ def yukseklik(x, y):
 
 
 def arazi():
-    r = np.concatenate([np.linspace(0, 160, 110), np.geomspace(161.5, 5200, 240)]); q = np.linspace(-1.25, 1.25, 620) + math.pi / 2; Rr, Q = np.meshgrid(r, q, indexing="ij"); X, Y = Rr * np.cos(Q), Rr * np.sin(Q) - 12; Z = yukseklik(X, Y)
+    r = np.concatenate([np.linspace(0, 160, 110), np.geomspace(161.5, 5200, 240)]); q = np.linspace(-math.pi, math.pi, 1400) + math.pi / 2; Rr, Q = np.meshgrid(r, q, indexing="ij"); X, Y = Rr * np.cos(Q), Rr * np.sin(Q) - 12; Z = yukseklik(X, Y)
     a, b = X.shape; I = np.arange(a * b).reshape(a, b); F = np.stack([I[:-1, :-1], I[1:, :-1], I[1:, 1:], I[:-1, 1:]], -1).reshape(-1, 4)
     me = bpy.data.meshes.new("arazi"); me.from_pydata(np.stack([X, Y, Z], -1).reshape(-1, 3).tolist(), [], F.tolist()); me.polygons.foreach_set("use_smooth", [True] * len(F)); o = bpy.data.objects.new("arazi", me); bpy.context.scene.collection.objects.link(o)
     m = bpy.data.materials.new("zemin"); m.use_nodes = True; nt = m.node_tree; N, L = nt.nodes, nt.links; N.clear(); g = N.new("ShaderNodeNewGeometry")
