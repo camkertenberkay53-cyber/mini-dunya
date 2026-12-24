@@ -353,7 +353,7 @@
   "id": "t31",
   "b": "e2",
   "k": "thousands of steppe horsemen in dark blue and grey in one massive dense wave at full gallop about to hit the flank of a deep dark red infantry block, spears levelled, wall of dust behind the riders. Landscape: a broad green and golden valley below a dramatic range of rugged blue mountains, moving cloud shadows on the ground, low warm side light",
-  "h": "The dense cavalry wave slams into the infantry flank, the block is pushed back, dust bursts along the contact line",
+  "h": "The cavalry gallops forward along the infantry line, both groups stay separate with open grass between them, dust trails growing, the drone follows from above",
   "yeni": 1
  },
  {
@@ -374,7 +374,7 @@
   "id": "t37",
   "b": "e5",
   "k": "a gigantic dense melee of tens of thousands of soldiers in dark red and dark blue completely mixed together, filling most of the plain, brown dust cloud in the middle. Landscape: wide dry golden plain with darker green patches, a cracked dry stream bed, a rugged mountain ridge on the horizon, tall white summer clouds",
-  "h": "The enormous melee churns and sways, dust rolls outward, high slow drone orbit",
+  "h": "Slow high drone orbit far above the battlefield, dust clouds roll across the plain, the crowd sways only slightly",
   "yeni": 1
  },
  {
@@ -388,7 +388,7 @@
   "id": "t41",
   "b": "f2",
   "k": "one large mass of horsemen in brown fur charging into the rear of a dense dark red infantry block that is breaking into pieces, dust. Landscape: a broad green and golden valley below a dramatic range of rugged blue mountains, moving cloud shadows on the ground, low warm side light",
-  "h": "The horsemen gallop into the rear of the red block, it breaks apart into scattered groups",
+  "h": "The horsemen gallop forward together in the same direction, everyone keeps their spacing, dust rising, slow drone flight",
   "yeni": 1
  },
  {
@@ -458,7 +458,7 @@
   "id": "v30",
   "b": "e2",
   "k": "a deep straight dark red block of thousands of Ottoman foot soldiers in dark red with white caps and long spears in the middle of the plain, on its left side a separate dense mass of hundreds of steppe horsemen in dark blue and grey galloping diagonally towards it, on its right side another separate dense mass of steppe horsemen in dark blue and grey galloping diagonally towards it, both leaving long dust trails, open grass between the three groups. Landscape: a wide winding river with green banks and tall poplar trees behind the armies, golden steppe and layered hills",
-  "h": "Both cavalry masses gallop inward from left and right toward the red block in the middle, closing on it from both sides, dust trails growing, slow high drone shot",
+  "h": "The two cavalry groups on the left and right gallop forward in parallel along the sides of the red block, wide open grass always stays between the groups, dust trails growing, slow high drone shot",
   "yeni": 1
  },
  {
@@ -472,21 +472,21 @@
   "id": "v33",
   "b": "e3",
   "k": "on the left hundreds of heavy cavalry in shining steel plate armour with long levelled lances on armoured horses at full gallop, crashing into the front of a large dense crowd of horsemen in dark blue on the right, broken gap opening where they hit, dust and flying earth. Landscape: a broad green and golden valley below a dramatic range of rugged blue mountains, moving cloud shadows, low warm side light",
-  "h": "The steel armoured cavalry charges forward into the crowd of blue horsemen and pushes a gap through it, dust and earth flying, the drone tracks the charge from above and behind",
+  "h": "The armoured horsemen gallop fast across the open grass toward the distant crowd, a wide strip of empty grass always stays between them and the crowd, the crowd stands still, dust grows behind the horses, the drone flies alongside the riders",
   "yeni": 1
  },
  {
   "id": "v34",
   "b": "e4",
   "k": "eight huge grey war elephants with small wooden towers side by side walking away from the camera into a packed dark red crowd of thousands of Ottoman foot soldiers in dark red with white caps and long spears, soldiers running aside in front of every elephant, clear trampled lanes behind them, dust. Landscape: a broad green and golden valley below a dramatic range of rugged blue mountains, moving cloud shadows, low warm side light",
-  "h": "The elephants push forward step by step into the packed crowd, soldiers fall back and scatter aside, lanes open behind the elephants, dust bursts up",
+  "h": "The elephants walk slowly forward in a line with heavy steps, dust around their feet, the soldiers in front run away from them and keep a clear distance, nobody touches the elephants, slow drone flight",
   "yeni": 1
  },
  {
   "id": "v50",
   "b": "g2",
   "k": "one low grassy hill whose whole slope is densely packed with thousands of Ottoman foot soldiers in dark red with white caps and long spears around a plain red banner on top, surrounded on the plain on every side by huge masses of steppe horsemen in dark blue and grey, only a thin strip of empty ground between them. Landscape: a wide plain at sunset, glowing orange sky with dramatic clouds, dark blue mountains",
-  "h": "The masses of horsemen press closer from all sides, the red soldiers hold the hill, the drone slowly circles, golden dust",
+  "h": "The ring of horsemen stands around the hill and moves slowly along the circle, the red soldiers stand still on the hilltop, a wide empty slope stays between them, slow drone orbit, golden dust",
   "yeni": 1
  }
 ]
