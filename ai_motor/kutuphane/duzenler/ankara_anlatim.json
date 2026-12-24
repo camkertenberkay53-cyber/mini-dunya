@@ -1,0 +1,182 @@
+[
+ {
+  "id": "a1",
+  "ton": "merak",
+  "metin": "Temmuz bin dört yüz iki. Ankara'nın kuzeyinde, Çubuk Ovası. Güneş bozkırı kavuruyor."
+ },
+ {
+  "id": "a2",
+  "ton": "destansi",
+  "metin": "Bir yanda Niğbolu'nun galibi, İstanbul'u yıllardır kuşatan padişah: Yıldırım Bayezid. Öte yanda Delhi'den Şam'a kadar uzanan seferlerin hükümdarı: Emir Timur."
+ },
+ {
+  "id": "a3",
+  "ton": "destansi",
+  "metin": "İkisi de Türk. İkisi de Müslüman. Ve bu ova, ikisine birden dar gelecek."
+ },
+ {
+  "id": "a4",
+  "ton": "gergin",
+  "metin": "Birkaç saat sonra Osmanlı tarihinde hiç yaşanmamış bir şey olacak. Bir padişah, savaş meydanında esir düşecek."
+ },
+ {
+  "id": "b1",
+  "ton": "destansi",
+  "metin": "Yıl bin üç yüz doksan altı. Niğbolu'da Haçlı ordusu dağılıyor. Bayezid'in adı Avrupa'dan Mısır'a kadar duyuluyor. Hızıyla anılıyor: Yıldırım."
+ },
+ {
+  "id": "b2",
+  "ton": "sakin",
+  "metin": "Aynı yıllarda doğuda başka bir güç yükseliyor. Timur, İran'ı aldı. Bin üç yüz doksan sekizde Delhi'ye girdi. Ordusunda artık savaş filleri var."
+ },
+ {
+  "id": "b3",
+  "ton": "sakin",
+  "metin": "İki devlet sonunda komşu oldu. Timur'dan kaçan beyler Bayezid'e sığındı. Bayezid'in topraklarını aldığı Anadolu beyleri ise Timur'un kapısını çaldı."
+ },
+ {
+  "id": "b4",
+  "ton": "gergin",
+  "metin": "Mektuplar gidip geldi. Dört mektup, dört cevap. Her birinde dil biraz daha sertleşti."
+ },
+ {
+  "id": "b5",
+  "ton": "gergin",
+  "metin": "Bin dört yüz yazında Timur Sivas'ı aldı. Artık geri dönüş yoktu."
+ },
+ {
+  "id": "c1",
+  "ton": "sakin",
+  "metin": "Bin dört yüz iki yazı. Bayezid, İstanbul kuşatmasını kaldırdı ve doğuya yürüdü. Ordusunun gücü piyadeydi. Bu yüzden Timur'u dağlık arazide karşılamak istedi."
+ },
+ {
+  "id": "c2",
+  "ton": "merak",
+  "metin": "Timur bunu gördü. Dağlara girmedi. Güneyden dolaşıp Osmanlı ordusunun arkasına geçti ve Ankara'yı kuşattı."
+ },
+ {
+  "id": "c3",
+  "ton": "gergin",
+  "metin": "Bayezid'in önünde tek yol kalmıştı: geri dönmek. Ordu, yaz sıcağında günlerce yürüdü."
+ },
+ {
+  "id": "c4",
+  "ton": "sakin",
+  "metin": "Ovaya vardıklarında Timur oradaydı. Yerini seçmiş, ordusunu dinlendirmişti. Kaynaklar, suyun da onun elinde olduğunu anlatır. Çubuk Çayı'nın yönünü değiştirdiği söylenir."
+ },
+ {
+  "id": "c5",
+  "ton": "gergin",
+  "metin": "Yorgun ordu, susuz bir ovada savaşa hazırlanıyordu."
+ },
+ {
+  "id": "d1",
+  "ton": "destansi",
+  "metin": "Yirmi sekiz Temmuz bin dört yüz iki. İki ordu saf tuttu."
+ },
+ {
+  "id": "d2",
+  "ton": "destansi",
+  "metin": "Merkezde Yıldırım Bayezid ve yeniçeriler. Sol kolda oğlu Süleyman Çelebi. Sağ kolda Sırp despotu Stefan Lazareviç ve zırhlı atlıları. Geride, ihtiyatta genç bir şehzade: Mehmed Çelebi. O ismi unutmayın."
+ },
+ {
+  "id": "d3",
+  "ton": "destansi",
+  "metin": "Karşıda Timur merkezde. Sağ kolunda oğlu Miranşah, sol kolunda oğlu Şahruh. Ve hattın önünde, Hindistan'dan gelen otuz kadar fil."
+ },
+ {
+  "id": "d4",
+  "ton": "sakin",
+  "metin": "Kaç kişiydiler? Kaynaklar anlaşamıyor. Osmanlı için yetmiş binle seksen beş bin arası, Timur için yüz kırk bin civarı denir. Kesin olan şu: Timur'un ordusu daha kalabalıktı ve büyük bölümü atlıydı."
+ },
+ {
+  "id": "e1",
+  "ton": "merak",
+  "metin": "Davullar sustu. Sonra yer titremeye başladı."
+ },
+ {
+  "id": "e2",
+  "ton": "gergin",
+  "metin": "Timur'un süvarisi iki kanattan birden yüklendi. Ok yağmuru göğü kararttı. Osmanlı hattı sarsıldı ama kırılmadı."
+ },
+ {
+  "id": "e3",
+  "ton": "gergin",
+  "metin": "Sağda Stefan'ın zırhlı atlıları karşı hücuma kalktı. Oklar ağır zırhlara işlemiyordu. Sırplar o gün öyle vuruştu ki, düşmanlarının bile övgüsünü kazandıkları anlatılır."
+ },
+ {
+  "id": "e4",
+  "ton": "gergin",
+  "metin": "Merkezde filler yürüdü. Ağır, yavaş ve durdurulamaz. Yeniçeriler mızraklarını indirdi. Hat, adım adım geri çekildi ama dağılmadı."
+ },
+ {
+  "id": "e5",
+  "ton": "gergin",
+  "metin": "Öğle güneşi tepedeydi. Susuzluk, düşman kadar ağırdı. Ve savaşın kaderi hâlâ ortadaydı."
+ },
+ {
+  "id": "f1",
+  "ton": "merak",
+  "metin": "Sonra beklenmedik bir şey oldu."
+ },
+ {
+  "id": "f2",
+  "ton": "gergin",
+  "metin": "Osmanlı safındaki Kara Tatarlar durdu. Atlarını çevirdiler ve kendi ordularına saldırdılar. Timur, savaştan önce onlarla gizlice anlaşmıştı."
+ },
+ {
+  "id": "f3",
+  "ton": "gergin",
+  "metin": "Ardından Anadolu beyliklerinin askerleri koptu. Karşı safta eski beylerinin sancaklarını görmüşlerdi."
+ },
+ {
+  "id": "f4",
+  "ton": "huzunlu",
+  "metin": "Bir ordu, savaşın ortasında ikiye bölündü."
+ },
+ {
+  "id": "f5",
+  "ton": "gergin",
+  "metin": "Sol kol çöktü. Süleyman Çelebi askerlerinin bir kısmıyla batıya çekildi. Mehmed Çelebi doğuya, Amasya'ya doğru yol aldı. Stefan, padişaha çekilmesini söyledi."
+ },
+ {
+  "id": "f6",
+  "ton": "destansi",
+  "metin": "Yıldırım Bayezid yerinden kıpırdamadı."
+ },
+ {
+  "id": "g1",
+  "ton": "huzunlu",
+  "metin": "Gün batıyordu. Padişahın yanında üç bin kadar asker kalmıştı."
+ },
+ {
+  "id": "g2",
+  "ton": "huzunlu",
+  "metin": "Çataltepe'de çember daraldı. Yeniçeriler son mızrağa, son oka kadar direndi. Hava karardığında Bayezid atını dağlara sürdü. Ama yol kesilmişti."
+ },
+ {
+  "id": "g3",
+  "ton": "huzunlu",
+  "metin": "Yıldırım esir düştü."
+ },
+ {
+  "id": "g4",
+  "ton": "sakin",
+  "metin": "Sonrasında anlatılan demir kafes hikâyesi tarihçiler arasında tartışmalıdır. Bilinen şu: Bayezid ertesi yıl, bin dört yüz üçte, esaret altında Akşehir'de öldü."
+ },
+ {
+  "id": "g5",
+  "ton": "huzunlu",
+  "metin": "Osmanlı on bir yıl boyunca bölündü. Kardeş kardeşle savaştı. Bu yıllara Fetret Devri denir."
+ },
+ {
+  "id": "g6",
+  "ton": "destansi",
+  "metin": "Peki o genç şehzade? Mehmed Çelebi, on bir yıl sonra devleti yeniden birleştirdi. Torunu da onun adını taşıyacaktı. Ve o Mehmed, bin dört yüz elli üçte İstanbul'un kapısını açacaktı."
+ },
+ {
+  "id": "g7",
+  "ton": "destansi",
+  "metin": "Ankara'da bir ordu yenildi. Ama bir devlet, bittiği sanılan yerden yeniden doğdu."
+ }
+]

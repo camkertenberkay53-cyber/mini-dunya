@@ -1,0 +1,20 @@
+"""Ankara filminin anlatımı: her cümle öbeği kendi duygusuyla okunur (Gemini TTS, Otlukbeli'nin anlatıcısı). Yedek sese DÜŞMEZ.
+Kullanım (Colab, film2 klonu): python3 colab/ses_ankara.py → Drive/isler/ankara_1402/_ses + birleşik dinleme dosyası"""
+import json, os, subprocess, sys
+sys.path[:0] = ["ai_motor", "."]
+D = "/content/drive/MyDrive/ai_video_motoru"; K = f"{D}/isler/ankara_1402"; os.makedirs(f"{K}/_ses", exist_ok=True); os.environ["SES_ONBELLEK"] = f"{K}/_ses"
+os.environ["GEMINI_API_KEY"] = open("/root/.gemini_anahtar").read().strip(); os.environ["MOTOR_TTS"] = "gemini"
+import film_kurgu as fk, numpy as np, soundfile as sf
+from motor.uretim import seslendirme
+from pathlib import Path
+seslendirme.ONBELLEK = Path(os.environ["SES_ONBELLEK"]); A = json.load(open("ai_motor/kutuphane/duzenler/ankara_anlatim.json"))
+import time
+for n in range(10):
+    try: r = seslendirme.olc([dict(id=a["id"], metin=a["metin"], ton=a["ton"]) for a in A], "anlatici", yedek=False); break
+    except Exception as e: print("deneme", n + 1, type(e).__name__, str(e)[:160], flush=True); time.sleep(min(30 * (n + 1), 180))
+else: sys.exit("SES_OLMADI")
+P, z, S = [], 0.0, []; bolum = None
+for a in A:
+    x = fk.wav_oku(r[a["id"]]["wav"]); ara = 0 if bolum is None else 1.8 if a["id"][0] != bolum else .7; P.append(np.zeros(int(ara * fk.SR), np.float32)); z += ara; S.append(dict(id=a["id"], bas=round(z, 2), sure=round(len(x) / fk.SR, 2))); P.append(x); z += len(x) / fk.SR; bolum = a["id"][0]
+json.dump(S, open(f"{K}/anlatim_sure.json", "w"), indent=1); sf.write("/content/anlatim.wav", np.concatenate(P), fk.SR)
+subprocess.run(["ffmpeg", "-nostdin", "-v", "error", "-y", "-i", "/content/anlatim.wav", "-af", "loudnorm=I=-16:TP=-1.5", "-b:a", "192k", f"{D}/cikti/prova/izle/ANKARA_SES.mp3"]); print("SES_TAMAM", len(A), "parca", round(z / 60, 2), "dk", {v["motor"] for v in r.values()})
