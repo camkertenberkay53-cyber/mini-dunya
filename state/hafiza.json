@@ -786,6 +786,9 @@
   ],
   "2026-12-23": [
    "fikir"
+  ],
+  "2026-12-24": [
+   "fikir"
   ]
  },
  "en_bolumler": [
@@ -941,79 +944,9 @@
  "oynatma_en": {
   "Mini World · Season 1": "PLIvGBQws7jrw"
  },
- "_gun": 7,
+ "_gun": 8,
  "fikir_havuzu": {
   "tr": {
-   "2026-12-22": {
-    "sabah": {
-     "slot": "sabah",
-     "ad": "Deri Zirvesine Paraşüt",
-     "ana_karakter": "tuna",
-     "mekan": "zemin",
-     "nesne": "peçete",
-     "tehlike": "rüzgâr/vantilatör",
-     "mekanizma": "keşif",
-     "ilk_saniye": "Açık pencereden esen ani bir rüzgârla peçeteden paraşüt dev bir balon gibi kameraya doğru şişer.",
-     "problem": "Tuna, döner sandalyenin deri yüzeyine ulaşmak için vantilatör esintisini kullanmak ister ancak hava akımı yön değiştirir.",
-     "surpriz": "Sandalyenin dikiş aralığından sarkan minik bir iplik paraşütün ucuna kanca gibi takılır.",
-     "cozum": "Tuna peçetenin köşesini serbest bırakıp ipliğe asılarak deri mindere yumuşak bir iniş yapar.",
-     "final": "Tuna deri gözeneklerin üzerinde dimdik durup ekibe 'Zirve güvenli!' diye el sallar.",
-     "final_turu": "tatmin",
-     "yenilik_puani": 9,
-     "izlenme_potansiyeli": 9
-    },
-    "oglen": {
-     "slot": "oglen",
-     "ad": "Bozuk Para Dengesi",
-     "ana_karakter": "pire",
-     "mekan": "zemin",
-     "nesne": "bozuk para",
-     "tehlike": "büyük bir nesnenin yuvarlanması",
-     "mekanizma": "yarış",
-     "ilk_saniye": "Minderin kıvrımından aşağı diklemesine yuvarlanan parlak bir bozuk para görünür.",
-     "problem": "Yuvarlanan para Pire'nin salıncak ipini kesme rotasındadır.",
-     "surpriz": "Pire salıncağın ivmesini kullanarak paranın üstüne tam tepeden basar.",
-     "cozum": "Paranın yuvarlanma açısı değişir ve kolçağın metal vidasına çarparak durur.",
-     "final": "Pire duran paranın üstünde tek ayak üstünde cambaz gibi durur.",
-     "final_turu": "tatmin",
-     "yenilik_puani": 9,
-     "izlenme_potansiyeli": 9
-    },
-    "aksam": {
-     "slot": "aksam",
-     "ad": "Mıknatısla Hidrolik Freni",
-     "ana_karakter": "bulut",
-     "mekan": "baharat",
-     "nesne": "mıknatıs",
-     "tehlike": "kaygan yüzey",
-     "mekanizma": "yeni icat",
-     "ilk_saniye": "Kamera sandalyenin altındaki parlayan hidrolik demir miline hızla yaklaşır.",
-     "problem": "Dönüş hareketi durmaz ve sandalye masadan hızla uzaklaşacak yöne döner.",
-     "surpriz": "Bulut'un çantasından fırlayan mıknatıs metal mile yapışarak sürtünme oluşturur.",
-     "cozum": "Tuna ekibi mıknatısın tam üst hizasındaki mindere yönlendirerek sürtünmeyi artırıp sandalyeyi kilitler.",
-     "final": "Mıknatıs tık diye yerine oturur, sandalye sabitlenir.",
-     "final_turu": "tatmin",
-     "yenilik_puani": 9,
-     "izlenme_potansiyeli": 9
-    },
-    "gece": {
-     "slot": "gece",
-     "ad": "Kibrit Kutusu Siperliği",
-     "ana_karakter": "nil",
-     "mekan": "cekmece",
-     "nesne": "kibrit kutusu",
-     "tehlike": "rüzgâr/vantilatör",
-     "mekanizma": "takım çalışması",
-     "ilk_saniye": "Aralık kapıdan sızan gece cereyanı koltuğun kumaş kıvrımlarını dalgalandırır.",
-     "problem": "Hafif esinti Benek'in anten ritmini bozup ekibin uyumasını engeller.",
-     "surpriz": "Kibrit kutusunun çekmecesi kumaş kıvrımının üzerine tam oturan bir çatı oluşturur.",
-     "cozum": "Nil ve Tuna kutuyu yerleştirip borudan gelen ılık tıslamayı içeri hapseder.",
-     "final": "Kutunun içi sıcacık olur, Benek'in anteni tık tık kutunun duvarına huzurla vurur.",
-     "final_turu": "tatmin",
-     "yenilik_puani": 9,
-     "izlenme_potansiyeli": 9
-    }
-   },
    "2026-12-23": {
     "sabah": {
      "slot": "sabah",
@@ -1149,6 +1082,76 @@
      "surpriz": "Pil gövdesinin ağırlığı kablonun dengesini sabitleyen bir denge ağırlığına dönüşür.",
      "cozum": "Bulut pili kablonun ters ucuna kaydırarak hattı dengeler ve Pire'yi yukarı çeker.",
      "final": "Pire güvenle ışığın altına oturur, Bulut'a teşekkür eder.",
+     "final_turu": "komik",
+     "yenilik_puani": 9,
+     "izlenme_potansiyeli": 9
+    }
+   },
+   "2026-12-25": {
+    "sabah": {
+     "slot": "sabah",
+     "ad": "Ataş Kancası Seferi",
+     "ana_karakter": "nil",
+     "mekan": "cekmece",
+     "nesne": "ataş",
+     "tehlike": "çekmecenin açılması",
+     "mekanizma": "zamanla yarış",
+     "ilk_saniye": "Büyüteç POV açısından dev bir çekmece rayının gıcırtıyla hızla öne fırlaması.",
+     "problem": "Kurutma kâğıdı haritasını çekmece kenarından sümenin üstüne taşımak için sadece saniyeleri vardır.",
+     "surpriz": "Çekmece aniden tamamen dışarı kayar ve aradaki boşluk dev bir kanyona dönüşür.",
+     "cozum": "Nil, ataşı büküp bir kanca haline getirir ve sümenin liflerine fırlatarak zipline kurar.",
+     "final": "Kanyonun üzerinden tam vaktinde sümen çölüne süzülürler.",
+     "final_turu": "sasirtici",
+     "yenilik_puani": 9,
+     "izlenme_potansiyeli": 9
+    },
+    "oglen": {
+     "slot": "oglen",
+     "ad": "Karanlık Mürekkep Aynası",
+     "ana_karakter": "tuna",
+     "mekan": "tezgah",
+     "nesne": "pipet",
+     "tehlike": "yapışkan bir sıvı",
+     "mekanizma": "yanlış anlaşılma",
+     "ilk_saniye": "Simsiyah dev bir gölet gibi parlayan lekenin önünde Tuna'nın dur emri veren silueti belirir.",
+     "problem": "Tuna lekeyi dipsiz bir bataklık sanıp saatler sürecek riskli bir çevre rotası çizer.",
+     "surpriz": "Benek neşeyle lekenin pürüzsüz yüzeyine atlayıp paten gibi kaymaya başlar; leke çoktan kurumuş sert bir filmdir.",
+     "cozum": "Tuna hatasını kabul eder ve pipeti bir itme sırığı olarak kullanarak ekibi kestirmeden geçirir.",
+     "final": "Ekip göletin karşısına saniyeler içinde geçerken Tuna bıyık altından güler.",
+     "final_turu": "komik",
+     "yenilik_puani": 9,
+     "izlenme_potansiyeli": 9
+    },
+    "aksam": {
+     "slot": "aksam",
+     "ad": "Şeker Tanesinin Freni",
+     "ana_karakter": "bulut",
+     "mekan": "tezgah",
+     "nesne": "şeker",
+     "tehlike": "kaygan yüzey",
+     "mekanizma": "yeni icat",
+     "ilk_saniye": "Islak çay halkasında kayan Pire çığlık atarak derin lif yarığına doğru sürüklenir.",
+     "problem": "Islak liflerde hiçbir bot tutunamamakta ve su akıntısı Pire'yi çekmektedir.",
+     "surpriz": "Kupanın kenarından düşmüş tek bir kristalize şeker tanesi suda erimeden durmaktadır.",
+     "cozum": "Bulut şeker tanesini fırlatıp yarığın ağzına tıkaç yapar ve Pire'nin kaymasını durdurur.",
+     "final": "Pire şekere tutunup tırmanır, cebine hatıra olarak minik bir parça atar.",
+     "final_turu": "tatmin",
+     "yenilik_puani": 8,
+     "izlenme_potansiyeli": 8
+    },
+    "gece": {
+     "slot": "gece",
+     "ad": "Pire ve Işıklı Anahtar",
+     "ana_karakter": "pire",
+     "mekan": "zemin",
+     "nesne": "lastik bant",
+     "tehlike": "ışığın kapanması",
+     "mekanizma": "hata",
+     "ilk_saniye": "Pire masanın arkasındaki üçlü prizin parlayan kırmızı anahtarını trambolin sanıp zıplar.",
+     "problem": "Pire'nin ağırlığıyla anahtar 'klik' diye kapanır; masa lambası söner ve oda zifiri karanlığa bürünür.",
+     "surpriz": "Isı tehlikesi anında biter ancak ekip kurutma lifleri arasında yönünü tamamen kaybeder.",
+     "cozum": "Bulut lastik bandı gerip Benek'in fosforlu sırtını yukarı fırlatır, Benek havada parlayarak kampı buldurur.",
+     "final": "Tuna karanlıkta Pire'nin kulağını hafifçe çekerken herkes gülmeye başlar.",
      "final_turu": "komik",
      "yenilik_puani": 9,
      "izlenme_potansiyeli": 9
