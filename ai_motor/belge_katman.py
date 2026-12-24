@@ -28,6 +28,25 @@ def kamera_izle(yol):
     A = np.stack([A[max(0, i - W_ // 2):i + W_ // 2 + 1].mean(0) if 0 < i < n - 1 else A[i] for i in range(n)]); return A, w, h
 
 
+def birlik_izle(yol, k):
+    """Kutunun çizgisi HAREKETLİ birliği izler: birliğin bulunduğu bölgenin ortanca hareketi (askerler zeminden ayrı ölçülür)."""
+    c = cv2.VideoCapture(yol); ok, f = c.read(); O = 960 / f.shape[1]; gri = lambda a: cv2.cvtColor(cv2.resize(a, None, fx=O, fy=O, interpolation=cv2.INTER_AREA), cv2.COLOR_BGR2GRAY); g0 = gri(f); h, w = g0.shape; q = np.array(k["yer"], float) * [w, h]; r = k.get("bolge", [.05, .05]); Y = [q.copy()]
+    while True:
+        ok, f = c.read()
+        if not ok: break
+        g = gri(f); m = np.zeros_like(g0); x0, x1, y0, y1 = int(max(0, q[0] - r[0] * w)), int(min(w, q[0] + r[0] * w)), int(max(0, q[1] - r[1] * h)), int(min(h, q[1] + r[1] * h)); m[y0:y1, x0:x1] = 255; p = cv2.goodFeaturesToTrack(g0, 60, .05, 4, mask=m) if x1 > x0 + 3 and y1 > y0 + 3 else None
+        if p is not None:
+            n, st, _ = cv2.calcOpticalFlowPyrLK(g0, g, p, None, winSize=(15, 15), maxLevel=3); st = st.ravel() == 1
+            if st.sum() >= 4: q = q + np.median((n - p).reshape(-1, 2)[st], axis=0)
+        Y.append(q.copy()); g0 = g
+    Y = np.array(Y) / [w, h]; z = np.pad(Y, ((6, 6), (0, 0)), "edge"); return np.stack([z[i:i + 13].mean(0) for i in range(len(Y))])
+
+
+def onde(H, p, w, h):
+    """Nokta kameranın önünde ve kadraja yakın mı? (drone üstünden geçtiği yer ters dönmesin)"""
+    p = np.atleast_2d(np.asarray(p, float)) * [w, h]; q = np.c_[p, np.ones(len(p))] @ H.T; y = q[:, 1] / np.where(q[:, 2] > .05, q[:, 2], .05) / h; return (q[:, 2] > .18) & (y < 1.35)
+
+
 def yere(H, p, w, h):
     p = np.atleast_2d(np.asarray(p, float)) * [w, h]; q = np.c_[p, np.ones(len(p))] @ H.T; return q[:, :2] / q[:, 2:3] / [w, h]
 
@@ -48,7 +67,9 @@ def yol_ciz(cr, P): cr.move_to(*P[0]); [cr.line_to(*q) for q in P[1:]]; cr.close
 def ok_ciz(cr, o, H, w, h, t, W, Hh):
     a = yum((t - o["ac"]) / .3) * yum((o["kapa"] - t) / .4); u = yum((t - o["ac"]) / o.get("sur", 1.6))
     if a <= .01 or u < .02: return
-    C = egri(o["yol"]); asp = W / Hh; L = np.r_[0, np.cumsum(np.hypot(np.diff(C[:, 0]) * asp, np.diff(C[:, 1]) * 2.2))]; son = L[-1] * u; s = np.linspace(0, son, 60); K = np.c_[np.interp(s, L, C[:, 0]), np.interp(s, L, C[:, 1])]
+    C = egri(o["yol"]); asp = W / Hh; L = np.r_[0, np.cumsum(np.hypot(np.diff(C[:, 0]) * asp, np.diff(C[:, 1]) * 2.2))]; son = L[-1] * u; s = np.linspace(0, son, 60); K = np.c_[np.interp(s, L, C[:, 0]), np.interp(s, L, C[:, 1])]; g_ = onde(H, K, w, h)
+    if not g_[-1]: return
+    if not g_.all(): b0 = s[np.where(~g_)[0].max() + 1]; s = np.linspace(b0, son, 60); K = np.c_[np.interp(s, L, C[:, 0]), np.interp(s, L, C[:, 1])]
     en = o.get("en", .026); bas = en * 3.0; T = np.gradient(K, axis=0) * [asp, 2.2]; T /= np.linalg.norm(T, axis=1, keepdims=True) + 1e-9; N = np.c_[-T[:, 1] / asp, T[:, 0] / 2.2]; der = .45 + 1.1 * K[:, 1:2]           # uzakta ince, yakında geniş; yere yatık
     ig = max(3, 60 - int(60 * min(.6, bas / max(son, 1e-6)))); dl = (.35 + .65 * np.linspace(0, 1, 60) ** .7)[:, None]; g = en * der * dl; sol, sag = K[:ig] + N[:ig] * g[:ig], K[:ig] - N[:ig] * g[:ig]; b = K[ig - 1]; gb = en * 2.3 * der[ig - 1]
     P = np.vstack([sol, b + N[ig - 1] * gb, K[-1], b - N[ig - 1] * gb, sag[::-1]]); P = yere(H, P, w, h) * [W, Hh]; R = RENK[o["taraf"]]; k_ = Hh / 1080
@@ -77,7 +98,9 @@ def ust_ciz(cr, s, t, W, Hh, sure):
 def main(tan, gir, cik):
     bk.yazitipi(); D = json.load(open(tan)); D = D.get(os.path.basename(gir).split(".")[0].split("_")[0], D) if "oklar" not in D and "kutular" not in D else D; Hm, w, h = kamera_izle(gir)
     q = subprocess.run(["ffprobe", "-v", "error", "-select_streams", "v", "-show_entries", "stream=width,height,avg_frame_rate", "-of", "csv=p=0", gir], capture_output=True, text=True).stdout.strip().split(","); W, Hh = int(q[0]), int(q[1]); a, b = q[2].split("/"); fps = int(a) / int(b); sure = len(Hm) / fps
-    st = {"n": 0}; bk.izdusum = lambda P, k, t, W_, H_: tuple(yere(Hm[min(st["n"], len(Hm) - 1)], k["yer"], w, h)[0] * [W_, H_])     # kutunun çizgisi araziye bağlı
+    for k in D.get("kutular", []):
+        if k.get("takip"): k["_iz"] = birlik_izle(gir, k)
+    st = {"n": 0}; bk.izdusum = lambda P, k, t, W_, H_: tuple(k["_iz"][min(st["n"], len(k["_iz"]) - 1)] * [W_, H_]) if k.get("takip") else tuple(yere(Hm[min(st["n"], len(Hm) - 1)], k["yer"], w, h)[0] * [W_, H_])     # kutunun çizgisi araziye bağlı
     g = subprocess.Popen(["ffmpeg", "-nostdin", "-v", "error", "-i", gir, "-f", "rawvideo", "-pix_fmt", "bgra", "-"], stdout=subprocess.PIPE); c = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "bgr0", "-s", f"{W}x{Hh}", "-r", q[2], "-i", "-", "-c:v", "libx264", "-crf", "14", "-pix_fmt", "yuv420p", cik], stdin=subprocess.PIPE)
     while True:
         ham = g.stdout.read(W * Hh * 4)
