@@ -1,0 +1,22 @@
+"""Tek savaş alanı: ana kare ve ondan türeyen durumlar (aynı arazi, değişen ordu düzeni).
+python ana_kare.py LISTE.json KLASOR SAYFA.jpg — öğe: {id, k, h, kaynak?: "id_n", guc?: .6, aday?: 3}"""
+import json, os, sys
+import torch; from diffusers import DiffusionPipeline, ZImageImg2ImgPipeline; from PIL import Image, ImageDraw
+YB = "Breathtaking real cinematic aerial photograph from a helicopter about one hundred metres up, horizon and sky visible, early 15th century Anatolia. "
+ALAN = "The place: one broad open plain of golden green summer grass, a shallow winding dry stream bed running through the middle from the foreground to the distance, one single rounded grassy hill standing alone at the far left, a long ridge of rugged blue mountains along the whole horizon, white summer clouds. "
+YS = " Dense real crowds with real shadows, crisp ultra detailed ground texture, light haze far away, big-budget live-action historical film shot on real location, sharp focus, not CGI, not a video game, not a miniature, no circles, no symbols on banners, no crescent, no text, no modern objects, no roads"
+P = json.load(open(sys.argv[1])); K = sys.argv[2]; os.makedirs(K, exist_ok=True)
+p = DiffusionPipeline.from_pretrained("Tongyi-MAI/Z-Image-Turbo", torch_dtype=torch.bfloat16); g = ZImageImg2ImgPipeline(**p.components) if any(s.get("kaynak") for s in P) else None
+(g or p).enable_model_cpu_offload(); T = []
+for s in P:
+    A = []
+    for a in range(s.get("aday", 3)):
+        y = f"{K}/{s['id']}_{a}.jpg"
+        if not os.path.exists(y):
+            kw = dict(prompt=YB + ALAN + s["k"] + YS, width=1280, height=720, guidance_scale=0.0, generator=torch.Generator("cpu").manual_seed(300 + 1000 * a))
+            if s.get("kaynak"): im = g(image=Image.open(f"{K}/{s['kaynak']}.jpg").convert("RGB").resize((1280, 720)), strength=s.get("guc", .6), num_inference_steps=14, **kw).images[0]
+            else: im = p(num_inference_steps=9, **kw).images[0]
+            im.save(y, quality=95)
+        i = Image.open(y).resize((640, 360)); ImageDraw.Draw(i).text((8, 6), f"{s['id']}_{a}", fill=(255, 0, 0), font_size=34); A.append(i)
+    T.append(A); print("KARE", s["id"], flush=True)
+W = Image.new("RGB", (640 * max(map(len, T)), 360 * len(T))); [W.paste(i, (640 * x, 360 * y)) for y, A in enumerate(T) for x, i in enumerate(A)]; W.save(sys.argv[3], quality=90); print("ANA_KARE_TAMAM", flush=True)
