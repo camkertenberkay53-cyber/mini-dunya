@@ -150,6 +150,8 @@ def taslak(P, zem, faz, cikti, ufuk=.215, odak=.72, yuk=100., tohum=3, kam=None,
         cv2.ellipse(I, (B(u + bw * .7), B(v)), (B(bw * .9), B(bh * .16)), 0, 0, 360, (28, 40, 38), -1, cv2.LINE_AA, S)
         if tip in ("atli", "agir"): cv2.ellipse(I, (B(u), B(v - bh * .28)), (B(bw * .5), B(bh * .24)), 0, 0, 360, tuple(map(float, np.array([26, 34, 46]) * g.uniform(.6, 1.7))), -1, cv2.LINE_AA, S); cv2.ellipse(I, (B(u), B(v - bh * .7)), (B(bw * .27), B(bh * .33)), 0, 0, 360, tuple(map(float, k)), -1, cv2.LINE_AA, S)
         else: cv2.ellipse(I, (B(u), B(v - bh * .5)), (B(bw * .5), B(bh * .5)), 0, 0, 360, tuple(map(float, k)), -1, cv2.LINE_AA, S)
+        if tip == "fil":                                                       # baş, hortum ve dişler: gittiği yöne (sola) bakar
+            cv2.ellipse(I, (B(u - bw * .55), B(v - bh * .62)), (B(bw * .2), B(bh * .26)), 0, 0, 360, tuple(map(float, k * .95)), -1, cv2.LINE_AA, S); cv2.line(I, (int(u - bw * .7), int(v - bh * .55)), (int(u - bw * .8), int(v - bh * .05)), tuple(map(float, k * .9)), max(1, int(bw * .09)), cv2.LINE_AA); cv2.line(I, (int(u - bw * .66), int(v - bh * .42)), (int(u - bw * .92), int(v - bh * .36)), (205, 225, 235), max(1, int(bw * .035)), cv2.LINE_AA)
         if tip == "fil": cv2.rectangle(I, (int(u - bw * .2), int(v - bh * 1.35)), (int(u + bw * .2), int(v - bh * .85)), (40, 60, 95), -1)
     D = np.zeros((h, w), np.float32)                                             # hareket eden birliğin ardında toz
     for x, y, en, a in TOZ:
