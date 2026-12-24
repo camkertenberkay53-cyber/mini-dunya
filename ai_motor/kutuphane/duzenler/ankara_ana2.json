@@ -1,0 +1,86 @@
+[
+ {
+  "id": "n01",
+  "b": "d2",
+  "k": "Early morning, low golden sun from the left, long shadows. On the left bank of the stream the Ottoman army: three clearly separate big blocks of Ottoman foot soldiers in dark red with white caps and long spears, one near, one in the middle, one far away, with wide open gaps of grass between the blocks. On the right bank Timur's army: three clearly separate big blocks of horsemen in dark blue and grey with wide gaps between them.",
+  "h": "Very slow drone flight forward along the stream between the two armies, soldiers and horses shift slightly, all blocks stay in place",
+  "aday": 2
+ },
+ {
+  "id": "n02",
+  "b": "d6",
+  "k": "Early morning, low golden sun from the left, long shadows. On the right bank a long line of about thirty grey war elephants with small wooden towers stands side by side along the stream, behind the elephants big blocks of horsemen in dark blue and grey. On the left bank opposite them the blocks of Ottoman foot soldiers in dark red with white caps and long spears.",
+  "h": "The elephants sway and flap their ears but stay in place, slow drone flight along the elephant line",
+  "aday": 2
+ },
+ {
+  "id": "n03",
+  "b": "e2",
+  "k": "Early morning, low golden sun from the left, long shadows. Far away in the background one large group of horsemen in dark blue and grey has left the right bank, crossed the stream and gallops to the left toward the far red block, dust trail behind the group, wide open grass still between them; the near and middle blocks of both armies stand still.",
+  "h": "The far group of horsemen gallops to the left with a growing dust trail, the other blocks stay still, slow drone flight forward",
+  "aday": 2
+ },
+ {
+  "id": "n04",
+  "b": "e3",
+  "k": "Early morning, low golden sun from the left, long shadows. Far away in the background a large group of Ottoman horsemen in dark red gallops to the right toward the stream, chasing a fleeing group of horsemen in dark blue and grey across it, open grass between the two groups, long dust trails; near and middle blocks of both armies stand still.",
+  "h": "The red horsemen gallop to the right, the blue horsemen flee ahead of them and keep their distance, dust trails, slow drone flight",
+  "aday": 2
+ },
+ {
+  "id": "n05",
+  "b": "e4",
+  "k": "Bright midday sun, short shadows. In the foreground a dense group of hundreds of heavy cavalry in shining steel armour with long lances gallops from the left bank toward the stream; on the right bank a big block of horsemen in dark blue and grey waits; wide open grass and the stream between them.",
+  "h": "The steel armoured cavalry gallops to the right toward the stream with a growing dust trail, the blue block stands still, the drone flies alongside",
+  "aday": 2
+ },
+ {
+  "id": "n06",
+  "b": "e5",
+  "k": "Bright midday sun, short shadows. A line of about twenty grey war elephants with small wooden towers walks through the shallow stream from right to left toward a long dense block of Ottoman foot soldiers in dark red with white caps and long spears, who stand behind a row of pointed wooden stakes, open grass between the elephants and the soldiers, dust.",
+  "h": "The elephants walk slowly to the left with heavy steps, the red soldiers stand firm behind the stakes, open grass stays between them, slow drone flight",
+  "aday": 2
+ },
+ {
+  "id": "n07",
+  "b": "f2",
+  "k": "Late afternoon, warm low sun, long shadows, dusty air. Far away in the background, on the left bank, a separate dark brown block of horsemen stands directly behind the far red block with open grass between them, and in front of that red block across the stream a large mass of horsemen in dark blue and grey; near and middle red blocks stand in line.",
+  "h": "The brown block of horsemen moves slowly forward toward the red block, dust rising, everything else stays in place, very slow drone flight",
+  "aday": 2
+ },
+ {
+  "id": "n08",
+  "b": "f3",
+  "k": "Late afternoon, warm low sun, long shadows, dusty air. On the left bank the far red block has broken apart into thousands of scattered tiny running soldiers and riders streaming away to the left toward the hill, dust clouds; only the middle and near blocks of Ottoman foot soldiers in dark red with white caps and long spears still stand in order; on the right bank a huge army of horsemen in dark blue and grey.",
+  "h": "The scattered soldiers stream away to the left toward the hill, dust drifts, the standing blocks do not move, slow high drone flight",
+  "aday": 2
+ },
+ {
+  "id": "n09",
+  "b": "f4",
+  "k": "Late afternoon, warm low sun, long shadows, dusty air. Three separate small groups of riders leave the red line on the left bank and ride across the stream to the right toward the huge army of horsemen in dark blue and grey, long shadows, the red line is thin with big gaps.",
+  "h": "The groups of riders trot across the stream to the right, the thin red line stands still, very slow high drone flight",
+  "aday": 2
+ },
+ {
+  "id": "n10",
+  "b": "g1",
+  "k": "Sunset, glowing orange sky with dramatic clouds, dark ground. The single rounded hill at the left is now covered on its top by one dense dark red crowd of Ottoman foot soldiers in dark red with white caps and long spears around one plain red banner, on the plain below thousands of horsemen in dark blue and grey approach the hill in wide masses from the right, open slope between them.",
+  "h": "The masses of horsemen move slowly toward the hill, the red soldiers stand still on top, slow drone flight toward the hill, golden dust",
+  "aday": 2
+ },
+ {
+  "id": "n11",
+  "b": "g3",
+  "k": "Blue dusk after sunset, deep blue sky with a last orange line on the horizon. The single rounded hill at the left stands dark, hundreds of small torches of horsemen form long lines on the plain around it, a small group of about twenty riders gallops away from the hill toward the mountains.",
+  "h": "The small group gallops away, the lines of torches move slowly, thin smoke drifts, high drone shot",
+  "aday": 2
+ },
+ {
+  "id": "n12",
+  "b": "g4",
+  "k": "Blue dusk after sunset, deep blue sky with a last orange line on the horizon. The plain is empty and silent, the stream reflects the sky, one plain red banner leans in the grass in the foreground, shields and spears lie on the ground, tiny camp fires far away on the right, no people.",
+  "h": "The banner moves in the wind, thin mist drifts over the stream, very slow drone flight forward",
+  "aday": 2
+ }
+]
