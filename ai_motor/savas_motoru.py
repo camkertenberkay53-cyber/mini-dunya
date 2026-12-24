@@ -119,13 +119,15 @@ def harita(P, cikti, anlar=None):
 # ---------- drone karesi taslağı ----------
 def taslak(P, zem, faz, cikti, ufuk=.215, odak=.72, yuk=100., tohum=3):
     """Birlikleri koordinatlardan, drone kamerasıyla gerçek arazi fotoğrafının üstüne kabaca dizer (uzaktan yakına). Üstünü görüntü modeli boyar."""
-    I = cv2.imread(zem); h, w = I.shape[:2]; f = odak * w; t = float(faz) if str(faz).replace(".", "").isdigit() else next(x["t"] for x in P["fazlar"] if x["id"] == faz); g = np.random.default_rng(tohum); L = []
+    I = cv2.imread(zem); h, w = I.shape[:2]; f = odak * w; t = float(faz) if str(faz).replace(".", "").isdigit() else next(x["t"] for x in P["fazlar"] if x["id"] == faz); g = np.random.default_rng(tohum); L = []; TOZ = []
     for b in P["birlikler"]:
-        x, y, en, d = durum(b, t); tip = b["tip"]; r = renk(b, t); ar = {"yaya": 5, "atli": 7.5, "agir": 7.5, "fil": 13, "kazik": 4}[tip]
+        x, y, en, d = durum(b, t); tip = b["tip"]; r = renk(b, t); ar = {"yaya": 3.4, "atli": 5, "agir": 5, "fil": 13, "kazik": 4}[tip]; en, d = (en * 1.25, d * 1.12) if tip in ("yaya", "atli", "agir") else (en, d); yon = 1 if b["taraf"] == "osmanli" and renk(b, t) == R["osmanli"] else -1
         if tip == "kazik" and t > 7: continue
+        q = durum(b, max(0, t - .15)); hiz = math.hypot(q[0] - x, q[1] - y)
+        if hiz > 4 and tip != "kazik": TOZ.append((x - (x - q[0]) * 1.2, y, en, min(1, hiz / 25)))
         n0, n1 = max(1, int(en / ar)), max(1, int(d / ar)); dag = 1 if b["id"] == "sol" and t >= 7 else 0
         for i in range(n0):
-            for j in range(n1): L.append((y - d / 2 + d * (j + .5) / n1 + g.normal(0, .8 + 22 * dag), x - en / 2 + en * (i + .5) / n0 + g.normal(0, .8 + 22 * dag), tip, r))
+            for j in range(n1): L.append((y - d / 2 + d * (j + .5) / n1 + g.normal(0, 1.3 + 22 * dag), x - en / 2 + en * (i + .5) / n0 - yon * 22 * (2 * (j + .5) / n1 - 1) ** 2 * (tip != "fil") + g.normal(0, 1.3 + 22 * dag), tip, r))
     S = 4; B = lambda v: int(round(v * 2 ** S))
     foto = lambda x, y: (lambda Y: (x * Y / y * .78, Y))(y if y < 500 else 500 + (y - 500) * 2.6)      # uzak araziyi fotoğraftaki derinliğe açar
     tx, ty = foto(*P["tepe"][:2]); L = [(*foto(x, max(y, 1))[::-1], tip, r) for y, x, tip, r in L]
@@ -141,6 +143,11 @@ def taslak(P, zem, faz, cikti, ufuk=.215, odak=.72, yuk=100., tohum=3):
         if tip in ("atli", "agir"): cv2.ellipse(I, (B(u), B(v - bh * .28)), (B(bw * .5), B(bh * .24)), 0, 0, 360, tuple(map(float, np.array([26, 34, 46]) * g.uniform(.6, 1.7))), -1, cv2.LINE_AA, S); cv2.ellipse(I, (B(u), B(v - bh * .7)), (B(bw * .17), B(bh * .3)), 0, 0, 360, tuple(map(float, k)), -1, cv2.LINE_AA, S)
         else: cv2.ellipse(I, (B(u), B(v - bh * .5)), (B(bw * .5), B(bh * .5)), 0, 0, 360, tuple(map(float, k)), -1, cv2.LINE_AA, S)
         if tip == "fil": cv2.rectangle(I, (int(u - bw * .2), int(v - bh * 1.35)), (int(u + bw * .2), int(v - bh * .85)), (40, 60, 95), -1)
+    D = np.zeros((h, w), np.float32)                                             # hareket eden birliğin ardında toz
+    for x, y, en, a in TOZ:
+        X, Y = foto(x, y); p = f / Y
+        for _ in range(26): cv2.circle(D, (int(w / 2 + (X + g.normal(0, en * .5)) * p), int(ufuk * h + (yuk - abs(g.normal(0, 7))) * p)), max(2, int(g.uniform(4, 13) * p)), float(a * g.uniform(.25, .6)), -1)
+    D = cv2.GaussianBlur(D, (0, 0), 9)[..., None].clip(0, .6); I = (I * (1 - D) + np.array([150, 185, 205]) * D).astype(np.uint8)
     cv2.imwrite(cikti, I, [1, 95])
 
 

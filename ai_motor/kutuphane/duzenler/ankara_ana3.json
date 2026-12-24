@@ -2,7 +2,7 @@
  {
   "id": "p0",
   "aday": 3,
-  "k": "Bright summer day. The plain is completely empty: only grass, the stream, the hill and the mountains. No people, no animals, no soldiers.",
+  "k": "Dramatic heavy clouds with sun rays breaking through, rich natural light. The plain is completely empty: only grass, scattered bushes, the stream, the hill and the mountains. No people, no animals, no soldiers.",
   "h": "slow drone flight"
  },
  {
@@ -10,39 +10,47 @@
   "zemin": "p0_0",
   "faz": "dizilis",
   "aday": 3,
-  "k": "Exactly the same formations as in the picture: on the left bank separate rectangular blocks of Ottoman soldiers in dark red, on the right bank separate rectangular blocks of Timurid horsemen in dark blue and grey, wide empty grass between all blocks. Hundreds of tiny foot soldiers with spears and riders on horses, seen from high above.",
-  "h": "Very slow drone flight forward, soldiers stay in formation"
+  "k": "Dramatic heavy clouds with sun rays breaking through, rich natural light. Epic scale: two gigantic medieval armies, tens of thousands of tiny soldiers in huge dense masses exactly where they stand in the picture: on the left bank massive dense formations of Ottoman soldiers in dark red with many plain red banners, on the right bank massive dense formations of Timurid horsemen in dark blue and grey with many plain dark blue banners, open grass between the formations, thin dust haze. ",
+  "h": "Very slow drone flight forward, banners wave, soldiers and horses shift slightly, all formations stay in place"
  },
  {
   "id": "p3",
   "zemin": "p0_0",
-  "faz": "2",
+  "faz": "1.9",
   "aday": 3,
-  "k": "Exactly the same formations as in the picture: on the left bank separate rectangular blocks of Ottoman soldiers in dark red, on the right bank separate rectangular blocks of Timurid horsemen in dark blue and grey, wide empty grass between all blocks. One group of blue horsemen has crossed the stream and gallops to the left toward the far red block, dust trail behind.",
-  "h": "The small group of blue horsemen gallops to the left, all other blocks stay still, slow drone flight"
+  "k": "Dramatic heavy clouds with sun rays breaking through, rich natural light. Epic scale: two gigantic medieval armies, tens of thousands of tiny soldiers in huge dense masses exactly where they stand in the picture: on the left bank massive dense formations of Ottoman soldiers in dark red with many plain red banners, on the right bank massive dense formations of Timurid horsemen in dark blue and grey with many plain dark blue banners, open grass between the formations, thin dust haze. Far away one group of blue horsemen has crossed the stream and gallops to the left toward the far red formation, long dust trail.",
+  "h": "The far group of blue horsemen gallops to the left with a dust trail, all other formations stay still, slow drone flight forward"
+ },
+ {
+  "id": "p4",
+  "zemin": "p0_0",
+  "faz": "3.8",
+  "aday": 3,
+  "k": "Dramatic heavy clouds with sun rays breaking through, rich natural light. Epic scale: two gigantic medieval armies, tens of thousands of tiny soldiers in huge dense masses exactly where they stand in the picture: on the left bank massive dense formations of Ottoman soldiers in dark red with many plain red banners, on the right bank massive dense formations of Timurid horsemen in dark blue and grey with many plain dark blue banners, open grass between the formations, thin dust haze. In the foreground heavy cavalry in steel armour gallops from the left toward the stream with dust behind.",
+  "h": "The steel armoured cavalry gallops to the right toward the stream, dust trail, the other formations stay still, the drone flies slowly"
  },
  {
   "id": "p6",
   "zemin": "p0_0",
-  "faz": "tatar",
+  "faz": "5.85",
   "aday": 3,
-  "k": "Exactly the same formations as in the picture: on the left bank separate rectangular blocks of Ottoman soldiers in dark red, on the right bank separate rectangular blocks of Timurid horsemen in dark blue and grey, wide empty grass between all blocks. Far away a red block stands between a group of horsemen behind it on the left and a mass of blue horsemen in front of it on the right, light dust.",
-  "h": "The horsemen behind the far red block move slowly toward it, dust rises, everything else stays in place, very slow drone flight"
+  "k": "Dramatic heavy clouds with sun rays breaking through, rich natural light. Epic scale: two gigantic medieval armies, tens of thousands of tiny soldiers in huge dense masses exactly where they stand in the picture: on the left bank massive dense formations of Ottoman soldiers in dark red with many plain red banners, on the right bank massive dense formations of Timurid horsemen in dark blue and grey with many plain dark blue banners, open grass between the formations, thin dust haze. Far away the far red formation stands between horsemen approaching from behind on the left and a mass of blue horsemen in front on the right, dust.",
+  "h": "The horsemen behind the far red formation move slowly toward it, dust rises, everything else stays in place, very slow drone flight"
  },
  {
   "id": "p7",
   "zemin": "p0_0",
   "faz": "7",
   "aday": 3,
-  "k": "Exactly the same formations as in the picture: on the left bank separate rectangular blocks of Ottoman soldiers in dark red, on the right bank separate rectangular blocks of Timurid horsemen in dark blue and grey, wide empty grass between all blocks. Far away many scattered tiny red riders flee to the left toward the hill in dust, a wide gap opens in the red line.",
-  "h": "The scattered riders flee to the left, dust drifts, the blocks do not move, high slow drone flight"
+  "k": "Dramatic heavy clouds with sun rays breaking through, rich natural light. Epic scale: two gigantic medieval armies, tens of thousands of tiny soldiers in huge dense masses exactly where they stand in the picture: on the left bank massive dense formations of Ottoman soldiers in dark red with many plain red banners, on the right bank massive dense formations of Timurid horsemen in dark blue and grey with many plain dark blue banners, open grass between the formations, thin dust haze. Far away thousands of scattered tiny red riders flee to the left toward the hill in dust, a wide empty gap opens in the red line.",
+  "h": "The scattered riders flee to the left, dust drifts, the formations do not move, high slow drone flight"
  },
  {
   "id": "p9",
   "zemin": "p0_0",
   "faz": "9",
   "aday": 3,
-  "k": "Late golden light. On top of the single hill at the left one dense crowd of Ottoman soldiers in dark red, all around the foot of the hill long lines of Timurid horsemen in dark blue and grey form a ring, the rest of the plain is empty.",
-  "h": "The lines of horsemen close in slowly around the hill, slow drone flight toward the hill, golden dust"
+  "k": "Sunset, warm golden light, glowing clouds. On top of the single hill at the left one dense crowd of Ottoman soldiers in dark red with red banners, all around the foot of the hill huge dense masses of Timurid horsemen in dark blue and grey form a ring, dust haze.",
+  "h": "The masses of horsemen close in slowly around the hill, slow drone flight toward the hill, golden dust"
  }
 ]
