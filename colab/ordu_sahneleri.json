@@ -2436,5 +2436,823 @@
     "u": 0.5
    }
   ]
+ },
+ "kusatma": {
+  "konum": {
+   "lat": 40.006,
+   "lon": 39.995,
+   "yari_km": 7
+  },
+  "baslik": "Uzun Hasan tepeleri tuttu",
+  "alt": "11 Ağustos 1473 · dar vadide kuşatma planı",
+  "kamera": {
+   "bak": [
+    [
+     4.9,
+     5.0
+    ],
+    [
+     4.9,
+     4.7
+    ]
+   ],
+   "uzak": [
+    3.6,
+    3.1
+   ],
+   "yon": [
+    72,
+    92
+   ],
+   "egim": [
+    43,
+    40
+   ]
+  },
+  "birlikler": [
+   {
+    "tur": "suvari",
+    "taraf": 1,
+    "cephe": 6,
+    "derin": 3,
+    "yol": [
+     [
+      0,
+      2.7,
+      7.0
+     ],
+     [
+      1,
+      2.8,
+      6.5
+     ]
+    ],
+    "bak": 180
+   },
+   {
+    "tur": "suvari",
+    "taraf": 1,
+    "cephe": 8,
+    "derin": 3,
+    "yol": [
+     [
+      0,
+      5.0,
+      6.9
+     ],
+     [
+      1,
+      5.0,
+      6.2
+     ]
+    ],
+    "bak": 180
+   },
+   {
+    "tur": "suvari",
+    "taraf": 1,
+    "cephe": 6,
+    "derin": 3,
+    "yol": [
+     [
+      0,
+      7.1,
+      7.0
+     ],
+     [
+      1,
+      7.0,
+      6.4
+     ]
+    ],
+    "bak": 180
+   },
+   {
+    "tur": "piyade",
+    "taraf": 0,
+    "cephe": 8,
+    "derin": 3,
+    "yol": [
+     [
+      0,
+      4.9,
+      2.3
+     ],
+     [
+      1,
+      4.9,
+      3.3
+     ]
+    ],
+    "bak": 0,
+    "boy": 28
+   },
+   {
+    "tur": "suvari",
+    "taraf": 0,
+    "cephe": 5,
+    "derin": 2,
+    "yol": [
+     [
+      0,
+      3.7,
+      2.1
+     ],
+     [
+      1,
+      3.6,
+      3.2
+     ]
+    ],
+    "bak": 0
+   },
+   {
+    "tur": "suvari",
+    "taraf": 0,
+    "cephe": 5,
+    "derin": 2,
+    "yol": [
+     [
+      0,
+      6.1,
+      2.1
+     ],
+     [
+      1,
+      6.2,
+      3.2
+     ]
+    ],
+    "bak": 0
+   }
+  ],
+  "oklar": [
+   {
+    "taraf": 1,
+    "yol": [
+     [
+      2.7,
+      6.3
+     ],
+     [
+      2.6,
+      5.2
+     ],
+     [
+      3.3,
+      4.2
+     ]
+    ],
+    "u": [
+     0.35,
+     0.85
+    ],
+    "kalin_m": 60,
+    "alfa": 0.6
+   },
+   {
+    "taraf": 1,
+    "yol": [
+     [
+      7.1,
+      6.2
+     ],
+     [
+      7.2,
+      5.2
+     ],
+     [
+      6.6,
+      4.2
+     ]
+    ],
+    "u": [
+     0.4,
+     0.9
+    ],
+    "kalin_m": 60,
+    "alfa": 0.6
+   }
+  ],
+  "etiketler": [
+   {
+    "birlik": 1,
+    "ad": "Uzun Hasan",
+    "taraf": 1
+   },
+   {
+    "birlik": 0,
+    "ad": "Zeynel Mirza",
+    "taraf": 1,
+    "u": 0.15
+   },
+   {
+    "birlik": 2,
+    "ad": "Uğurlu Mehmed",
+    "taraf": 1,
+    "u": 0.25
+   },
+   {
+    "birlik": 3,
+    "ad": "Fatih Sultan Mehmed",
+    "taraf": 0,
+    "u": 0.1
+   }
+  ]
+ },
+ "tirmanis": {
+  "konum": {
+   "lat": 40.006,
+   "lon": 39.995,
+   "yari_km": 7
+  },
+  "baslik": "Davud Paşa yokuş yukarı hücumda",
+  "alt": "Hâkim tepeler için ilk çarpışma",
+  "kamera": {
+   "bak": [
+    [
+     2.8,
+     4.5
+    ],
+    [
+     3.0,
+     5.4
+    ]
+   ],
+   "uzak": [
+    2.0,
+    1.8
+   ],
+   "yon": [
+    58,
+    78
+   ],
+   "egim": [
+    37,
+    35
+   ]
+  },
+  "birlikler": [
+   {
+    "tur": "piyade",
+    "taraf": 0,
+    "cephe": 6,
+    "derin": 2,
+    "yol": [
+     [
+      0,
+      2.7,
+      3.6
+     ],
+     [
+      1,
+      2.9,
+      5.3
+     ]
+    ],
+    "bak": 0,
+    "boy": 28
+   },
+   {
+    "tur": "suvari",
+    "taraf": 0,
+    "cephe": 4,
+    "derin": 2,
+    "yol": [
+     [
+      0,
+      1.6,
+      3.6
+     ],
+     [
+      1,
+      1.9,
+      5.3
+     ]
+    ],
+    "bak": 10
+   },
+   {
+    "tur": "suvari",
+    "taraf": 1,
+    "cephe": 5,
+    "derin": 2,
+    "yol": [
+     [
+      0,
+      3.2,
+      6.6
+     ],
+     [
+      1,
+      3.2,
+      6.2
+     ]
+    ],
+    "bak": 180
+   }
+  ],
+  "oklar": [
+   {
+    "taraf": 0,
+    "yol": [
+     [
+      2.6,
+      3.2
+     ],
+     [
+      2.7,
+      4.4
+     ],
+     [
+      3.0,
+      5.9
+     ]
+    ],
+    "u": [
+     0.05,
+     0.6
+    ],
+    "kalin_m": 45,
+    "alfa": 0.6
+   }
+  ],
+  "etiketler": [
+   {
+    "birlik": 0,
+    "ad": "Koca Davud Paşa",
+    "taraf": 0
+   },
+   {
+    "birlik": 2,
+    "ad": "Gâvur İshak",
+    "taraf": 1,
+    "u": 0.15
+   }
+  ]
+ },
+ "bayezid": {
+  "konum": {
+   "lat": 40.006,
+   "lon": 39.995,
+   "yari_km": 7
+  },
+  "baslik": "Dere yatağında savunma",
+  "alt": "Osmanlı sağ kanadı yerinden kımıldamıyor",
+  "kamera": {
+   "bak": [
+    [
+     7.2,
+     5.2
+    ],
+    [
+     7.2,
+     4.5
+    ]
+   ],
+   "uzak": [
+    2.0,
+    1.8
+   ],
+   "yon": [
+    118,
+    98
+   ],
+   "egim": [
+    37,
+    36
+   ]
+  },
+  "birlikler": [
+   {
+    "tur": "suvari",
+    "taraf": 1,
+    "cephe": 7,
+    "derin": 3,
+    "yol": [
+     [
+      0,
+      7.2,
+      6.6
+     ],
+     [
+      0.5,
+      7.2,
+      4.8
+     ],
+     [
+      1,
+      7.2,
+      5.1
+     ]
+    ],
+    "bak": 180,
+    "dagil": [
+     0.5,
+     1.0,
+     60,
+     80,
+     200
+    ]
+   },
+   {
+    "tur": "piyade",
+    "taraf": 0,
+    "cephe": 8,
+    "derin": 2,
+    "yol": [
+     [
+      0,
+      7.2,
+      4.05
+     ],
+     [
+      1,
+      7.2,
+      4.15
+     ]
+    ],
+    "bak": 0,
+    "boy": 28
+   },
+   {
+    "tur": "suvari",
+    "taraf": 0,
+    "cephe": 5,
+    "derin": 2,
+    "yol": [
+     [
+      0,
+      8.2,
+      3.7
+     ],
+     [
+      1,
+      8.2,
+      4.0
+     ]
+    ],
+    "bak": 0
+   }
+  ],
+  "oklar": [
+   {
+    "taraf": 1,
+    "yol": [
+     [
+      7.2,
+      7.0
+     ],
+     [
+      7.2,
+      6.0
+     ],
+     [
+      7.2,
+      5.0
+     ]
+    ],
+    "u": [
+     0.05,
+     0.45
+    ],
+    "kalin_m": 45,
+    "alfa": 0.6
+   }
+  ],
+  "etiketler": [
+   {
+    "birlik": 0,
+    "ad": "Uğurlu Mehmed",
+    "taraf": 1
+   },
+   {
+    "birlik": 1,
+    "ad": "Şehzade Bayezid",
+    "taraf": 0,
+    "u": 0.12
+   }
+  ]
+ },
+ "cokus": {
+  "konum": {
+   "lat": 40.006,
+   "lon": 39.995,
+   "yari_km": 7
+  },
+  "baslik": "Akkoyunlu sağ kanadı çöktü",
+  "alt": "Şehzade Mustafa merkeze dönüyor",
+  "kamera": {
+   "bak": [
+    [
+     3.0,
+     5.2
+    ],
+    [
+     3.9,
+     4.9
+    ]
+   ],
+   "uzak": [
+    2.2,
+    2.4
+   ],
+   "yon": [
+    70,
+    92
+   ],
+   "egim": [
+    38,
+    38
+   ]
+  },
+  "birlikler": [
+   {
+    "tur": "suvari",
+    "taraf": 1,
+    "cephe": 6,
+    "derin": 3,
+    "yol": [
+     [
+      0,
+      2.6,
+      5.6
+     ],
+     [
+      1,
+      3.0,
+      8.0
+     ]
+    ],
+    "bak": 10,
+    "dagil": [
+     0.0,
+     0.7,
+     110,
+     90,
+     300
+    ]
+   },
+   {
+    "tur": "suvari",
+    "taraf": 0,
+    "cephe": 7,
+    "derin": 2,
+    "yol": [
+     [
+      0,
+      2.6,
+      4.7
+     ],
+     [
+      0.4,
+      2.8,
+      5.1
+     ],
+     [
+      1,
+      4.3,
+      4.9
+     ]
+    ],
+    "bak": 60
+   },
+   {
+    "tur": "suvari",
+    "taraf": 1,
+    "cephe": 6,
+    "derin": 3,
+    "yol": [
+     [
+      0,
+      5.2,
+      6.0
+     ],
+     [
+      1,
+      5.2,
+      5.7
+     ]
+    ],
+    "bak": 180
+   }
+  ],
+  "oklar": [
+   {
+    "taraf": 0,
+    "yol": [
+     [
+      2.7,
+      5.0
+     ],
+     [
+      3.4,
+      5.2
+     ],
+     [
+      4.8,
+      5.2
+     ]
+    ],
+    "u": [
+     0.35,
+     0.85
+    ],
+    "kalin_m": 55,
+    "alfa": 0.65
+   }
+  ],
+  "etiketler": [
+   {
+    "birlik": 1,
+    "ad": "Şehzade Mustafa",
+    "taraf": 0
+   },
+   {
+    "birlik": 0,
+    "ad": "Dağılan sağ kanat",
+    "taraf": 1,
+    "u": 0.08
+   },
+   {
+    "birlik": 2,
+    "ad": "Akkoyunlu merkezi",
+    "taraf": 1,
+    "u": 0.4
+   }
+  ]
+ },
+ "bozgun": {
+  "konum": {
+   "lat": 40.006,
+   "lon": 39.995,
+   "yari_km": 7
+  },
+  "baslik": "Merkez çöktü",
+  "alt": "Ateş gücü karşısında bozgun",
+  "kamera": {
+   "bak": [
+    [
+     5.0,
+     4.2
+    ],
+    [
+     5.2,
+     5.0
+    ]
+   ],
+   "uzak": [
+    1.9,
+    2.5
+   ],
+   "yon": [
+    104,
+    84
+   ],
+   "egim": [
+    38,
+    37
+   ]
+  },
+  "birlikler": [
+   {
+    "tur": "suvari",
+    "taraf": 1,
+    "cephe": 8,
+    "derin": 4,
+    "yol": [
+     [
+      0,
+      5,
+      4.4
+     ],
+     [
+      1,
+      5.6,
+      7.2
+     ]
+    ],
+    "bak": 15,
+    "dagil": [
+     0.0,
+     0.8,
+     130,
+     110,
+     420
+    ],
+    "dus": [
+     0.0,
+     0.2
+    ]
+   },
+   {
+    "tur": "araba",
+    "taraf": 0,
+    "cephe": 1,
+    "derin": 1,
+    "blok": [
+     40,
+     1
+    ],
+    "ara": 34,
+    "boy": 30,
+    "yol": [
+     [
+      0,
+      5.0,
+      3.45
+     ]
+    ],
+    "bak": 0
+   },
+   {
+    "tur": "piyade",
+    "taraf": 0,
+    "cephe": 8,
+    "derin": 2,
+    "yol": [
+     [
+      0,
+      5,
+      3.3
+     ]
+    ],
+    "bak": 0,
+    "boy": 28
+   },
+   {
+    "tur": "suvari",
+    "taraf": 0,
+    "cephe": 6,
+    "derin": 2,
+    "yol": [
+     [
+      0,
+      3.6,
+      3.6
+     ],
+     [
+      0.4,
+      3.6,
+      3.7
+     ],
+     [
+      1,
+      4.2,
+      5.2
+     ]
+    ],
+    "bak": 20
+   }
+  ],
+  "ates": [
+   {
+    "hat": [
+     [
+      4.0,
+      3.56
+     ],
+     [
+      6.0,
+      3.56
+     ]
+    ],
+    "u": [
+     0.04,
+     0.12
+    ],
+    "adet": 60
+   },
+   {
+    "hat": [
+     [
+      4.0,
+      3.5
+     ],
+     [
+      6.0,
+      3.5
+     ]
+    ],
+    "u": [
+     0.22,
+     0.3
+    ],
+    "adet": 60
+   }
+  ],
+  "etiketler": [
+   {
+    "birlik": 0,
+    "ad": "Uzun Hasan · çekiliş",
+    "taraf": 1
+   },
+   {
+    "birlik": 2,
+    "ad": "Osmanlı ateş hattı",
+    "taraf": 0,
+    "u": 0.1
+   }
+  ]
  }
 }

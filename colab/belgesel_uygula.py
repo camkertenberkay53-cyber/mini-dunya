@@ -6,7 +6,7 @@ for y in (iy, fy): os.path.exists(y[:-5] + "_belgesel_oncesi.json") or shutil.co
 I, F = json.load(open(iy)), json.load(open(fy)); B = F["bolumler"]; ad = [c["ad"] for c in I["cekimler"]]
 for i in S["atla"]: B[i]["atla"] = True
 for i, (o, ses) in S["ordu"].items():
-    b = B[int(i)]; assert b["tip"] in ("kare", "ordu"), (i, b["tip"]); b.update(tip="ordu", ordu=o, ses=ses); b.pop("kare", None); b.pop("hareket", None)
+    b = B[int(i)]; assert b["tip"] in ("kare", "ordu", "harita"), (i, b["tip"]); b.update(tip="ordu", ordu=o, ses=ses); b.pop("kare", None); b.pop("hareket", None)
 for b in B:
     e = S.get("ek", {}).get(b.get("dosya")) if b["tip"] == "klip" else None
     b.pop("ek", None); b.pop("ek_once", None)
