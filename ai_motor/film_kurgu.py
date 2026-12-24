@@ -679,12 +679,12 @@ def main():
         print(f"[{i + 1}/{len(B)}] {b['tip']} {b.get('dosya') or b.get('spec')}: {hedef:.2f} sn (anlatım {a_sn:.2f})", flush=True)
         koru_ = os.environ.get("KORU", "").strip()
         hazir_ = _hazir(p, hedef) and not (b["tip"] == "klip" and koru_ != "hepsi" and hedef / taban > 1.32 and str(i) not in koru_.split(","))
-        kay_ = girdi if b["tip"] == "klip" else kp_ if b["tip"] == "kare" else ORDU_SPEC if b["tip"] == "ordu" else None
+        kay_ = girdi if b["tip"] == "klip" else kp_ if b["tip"] == "kare" else None
         if hazir_ and kay_ and os.path.exists(kay_) and os.path.getmtime(kay_) > os.path.getmtime(p): hazir_ = False     # kaynağı yenilenen bölüm yeniden çizilir
         ekli_ = b["tip"] == "klip" and bool(b.get("ek")) and hedef / taban > 1.15
         if ekli_: hazir_ = _hazir(p, hedef) and ek_hazir(b, p, klasor) and os.path.getmtime(girdi) <= os.path.getmtime(p)
         elif os.path.exists(p + ".ek.json"): os.remove(p + ".ek.json"); hazir_ = False
-        iz_ = hud_iz(b) if b["tip"] == "klip" else ""; izy_ = p + ".hud.json"
+        iz_ = hud_iz(b) if b["tip"] == "klip" else "ordu:" + json.dumps(json.load(open(ORDU_SPEC))[b["ordu"]], sort_keys=True) if b["tip"] == "ordu" else ""; izy_ = p + ".hud.json"
         if iz_ != (open(izy_).read() if os.path.exists(izy_) else ""): hazir_ = False
         if b["tip"] == "klip" and (open(p + ".akar").read() if os.path.exists(p + ".akar") else "") != RENK_SURUM: hazir_ = False      # renk/görünüm sürümü değişince bir kez yenilenir
         if not hazir_: print("    çiziliyor", flush=True)
@@ -715,6 +715,7 @@ def main():
                 bolum_kare(yed, hedef, p, "ic")
             except Exception as e2:
                 print(f"    yedek de olmadı, bölüm atlandı: {type(e2).__name__}", flush=True); sesler.pop(bid, None); continue
+        if not hazir_ and b["tip"] == "ordu": open(izy_, "w").write(iz_)      # eski duran kare çizimi "hazır" sanılmasın
         if not hazir_ and b["tip"] == "klip":
             open(izy_, "w").write(iz_); open(p + ".akar", "w").write(RENK_SURUM)
         if b.get("etiket") and not DIKEY and not hazir_:
