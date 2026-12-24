@@ -87,7 +87,7 @@ def ok(c, b, t0, u, t):
 
 
 def karar(c, F, u, a):
-    x, y, w, h = 60, 330, 432, 338; r = R[F["taraf"]]; c.save(); c.rectangle(x - 6, y + h / 2 * (1 - yum(u)) - 6, w + 12, h * yum(u) + 12); c.clip(); c.rectangle(x, y, w, h); c.set_source_rgba(.045, .04, .035, .88 * a); c.fill_preserve(); c.set_source_rgba(*ALTIN, a); c.set_line_width(4); c.stroke(); c.rectangle(x + 2, y + 2, 12, h - 4); c.set_source_rgba(*r, a); c.fill()
+    x, y, w, h = (W - 492 if F.get('sag') else 60), 330, 432, 338; r = R[F["taraf"]]; c.save(); c.rectangle(x - 6, y + h / 2 * (1 - yum(u)) - 6, w + 12, h * yum(u) + 12); c.clip(); c.rectangle(x, y, w, h); c.set_source_rgba(.045, .04, .035, .88 * a); c.fill_preserve(); c.set_source_rgba(*ALTIN, a); c.set_line_width(4); c.stroke(); c.rectangle(x + 2, y + 2, 12, h - 4); c.set_source_rgba(*r, a); c.fill()
     for i, (e, d) in enumerate(zip(F.get("basliklar", ("KOMUTAN", "BİRLİK", "HEDEF", "AMAÇ")), F["kutu"])):
         yy = y + 42 + i * 80; q = a * yum((u - .5 - i * .45) / .4); c.select_font_face("Cinzel", 0, 1); c.set_font_size(17); c.set_source_rgba(*ALTIN, q); c.move_to(x + 34, yy); c.show_text(e); c.select_font_face("EB Garamond", 0, 0); f = 31
         c.set_font_size(f)
@@ -102,7 +102,7 @@ def harita(P, cikti, anlar=None):
     bas = np.cumsum([0] + [x["sn"] for x in F]); say = range(int(bas[-1] * FPS)) if anlar is None else [int(a * FPS) for a in anlar]
     for k in say:
         sn = k / FPS; i = int(np.searchsorted(bas, sn, "right") - 1); G = F[i]; s = sn - bas[i]; o = F[i - 1]["t"] if i else 0; t = o + (G["t"] - o) * min(1, max(0, (s - 1.0) / (G["sn"] - 2.2)))
-        S = cairo.ImageSurface(cairo.FORMAT_ARGB32, W, HH); c = cairo.Context(S); u = sn / bas[-1]; c.save(); z = 1.0 + .05 * yum(u); c.translate(W / 2, HH / 2); c.scale(z, z); c.translate(-W / 2, -HH / 2); c.set_source_surface(Z); c.paint(); a = yum(s / .5) * yum((G["sn"] - s) / .5); px, py, r = P["tepe"]; yazi(c, "ÇATALTEPE", *ekran(px + 10, py - 135), 20, (.93, .87, .7), .95, "Cinzel", 0, .5)
+        S = cairo.ImageSurface(cairo.FORMAT_ARGB32, W, HH); c = cairo.Context(S); u = sn / bas[-1]; c.save(); z = 1.0 + .05 * yum(u); c.translate(W / 2, HH / 2); c.scale(z, z); c.translate(-W / 2, -HH / 2); c.set_source_surface(Z); c.paint(); a = yum(s / .5) * yum((G["sn"] - s) / .5); px, py, r = P["tepe"]; yazi(c, "ÇATALTEPE", *ekran(px, py + 103), 20, (.93, .87, .7), .95, "Cinzel", 0, .5)
         if G.get("bosluk"): x, y = ekran(*G["bosluk"]); q = a * (.5 + .25 * math.sin(sn * 5)); c.save(); c.translate(x, y); c.scale(1, .8); c.arc(0, 0, 105, 0, 7); c.restore(); c.set_source_rgba(1, .75, .2, .22 * q); c.fill_preserve(); c.set_source_rgba(1, .82, .35, q); c.set_line_width(4); c.set_dash([14, 9]); c.stroke(); c.set_dash([])
         for b in P["birlikler"]: birlik_ciz(c, b, t, sn, 1 if not (G.get("gorus") and b["id"] == "ihtiyat_t") else .45)
         if G.get("gorus"):                                                      # komutanın görüş alanı: temsili
