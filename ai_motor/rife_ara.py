@@ -52,7 +52,7 @@ kareler = np.frombuffer(ham, np.uint8).reshape(-1, H, W, 3)
 n = len(kareler)
 if n < 2:
     sys.exit(2)
-ph, pw = ((H - 1) // 64 + 1) * 64, ((W - 1) // 64 + 1) * 64
+ph, pw = ((H - 1) // 128 + 1) * 128, ((W - 1) // 128 + 1) * 128
 olcek = 0.5 if W * H > 1400 * 800 else 1.0      # 1080p'de akışı yarım çözünürlükte tahmin et (RIFE önerisi)
 
 
