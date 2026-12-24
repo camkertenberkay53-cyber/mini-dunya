@@ -1,0 +1,348 @@
+{
+ "baslik": "Osmanlı Amerika'ya Gitseydi Ne Olurdu? ⛵️🗺️",
+ "aciklama": "Pîrî Reis 1513'te çizdiği haritayı Yavuz Sultan Selim'e sunduğunda rota Atlas Okyanusu'na çevrilseydi tarih nasıl yazılırdı? Bir domino taşının yıkılışı gibi Akdeniz'den Yeni Dünya'ya uzanabilecek alternatif bir senaryo.",
+ "sahneler": [
+  {
+   "tur": "dunya",
+   "etiket": "YA OLSAYDI | YENİ DÜNYA",
+   "baslik": "OSMANLI AMERİKA'YA GİTSEYDİ?",
+   "kamera": {
+    "merkez": [
+     28.97,
+     41.0
+    ],
+    "genislik_km": 3000
+   },
+   "ulkeler": [
+    {
+     "iso": "TR"
+    }
+   ],
+   "toplar": [
+    {
+     "iso": "TR",
+     "konum": [
+      28.97,
+      41.0
+     ],
+     "ifade": "kararli",
+     "sapka": "asker"
+    }
+   ],
+   "buyuk_yazi": {
+    "yazi": "YA OLSAYDI?",
+    "ust": "ALTERNATİF TARİH",
+    "cumle": 0
+   },
+   "anlatim": [
+    {
+     "metin": "Pîrî Reis haritayı sunduğunda rota batıya çevrilseydi ne olurdu?",
+     "anlam": "neden",
+     "kartlar": [
+      "C3",
+      "C4"
+     ]
+    },
+    {
+     "metin": "Okyanusa açılma vakti geldi!",
+     "konusan": "TR",
+     "anlam": "olay"
+    }
+   ]
+  },
+  {
+   "tur": "arsiv",
+   "ara": "Piri Reis map of Europe and the Mediterranean Basin",
+   "tip": "harita",
+   "baslik": "PÎRÎ REİS'İN HARİTASI",
+   "alt": "Gelibolu, 1513",
+   "anlatim": [
+    {
+     "metin": "1. BELGE: Pîrî Reis 1513'te Gelibolu'da Amerika kıyılarını da içeren bir dünya haritası çizdi.",
+     "anlam": "tanim",
+     "kartlar": [
+      "C1",
+      "C23"
+     ]
+    }
+   ]
+  },
+  {
+   "tur": "harita",
+   "harita_turu": "rota",
+   "yil": 1517,
+   "kamera": {
+    "merkez": [
+     31.23,
+     30.04
+    ],
+    "genislik_km": 2500
+   },
+   "kamera_son": {
+    "merkez": [
+     28.97,
+     41.0
+    ],
+    "genislik_km": 1500
+   },
+   "devletler": [
+    {
+     "ad": "Osmanlı",
+     "rakip": false,
+     "yayilma_merkezi": "İstanbul"
+    }
+   ],
+   "sehirler": [
+    {
+     "ad": "Kahire",
+     "vurgu": true,
+     "konum": [
+      31.23,
+      30.04
+     ]
+    },
+    {
+     "ad": "İstanbul",
+     "vurgu": true,
+     "konum": [
+      28.97,
+      41.0
+     ]
+    }
+   ],
+   "rotalar": [
+    {
+     "yol": [
+      "Kahire",
+      "İstanbul"
+     ],
+     "ikon": "gemi",
+     "etiket": "Takdim Yolu",
+     "tur": "rota"
+    }
+   ],
+   "anlatim": [
+    {
+     "metin": "1517'de Mısır fethinden sonra bu harita Yavuz Sultan Selim'e bizzat takdim edilmişti.",
+     "anlam": "hareket",
+     "kartlar": [
+      "C4",
+      "C9"
+     ]
+    }
+   ]
+  },
+  {
+   "tur": "olcek",
+   "baslik": "HARİTA PARÇASI BOYUTU",
+   "birim": "cm",
+   "ogeler": [
+    {
+     "etiket": "En",
+     "deger": 63
+    },
+    {
+     "etiket": "Boy",
+     "deger": 87
+    }
+   ],
+   "anlatim": [
+    {
+     "metin": "Günümüze kalan 87'ye 63 santimetrelik bu ceylan derisi parça domino taşını devirebilirdi.",
+     "anlam": "buyukluk",
+     "kartlar": [
+      "C11"
+     ]
+    }
+   ]
+  },
+  {
+   "tur": "dunya",
+   "etiket": "DOMİNO ETKİSİ | İLK ADIM",
+   "kamera": {
+    "merkez": [
+     -15.0,
+     25.0
+    ],
+    "genislik_km": 7000
+   },
+   "kamera_son": {
+    "merkez": [
+     -40.0,
+     15.0
+    ],
+    "genislik_km": 5000
+   },
+   "ulkeler": [
+    {
+     "iso": "TR"
+    },
+    {
+     "iso": "ES",
+     "renk": "#c0392b"
+    }
+   ],
+   "oklar": [
+    {
+     "yol": [
+      [
+       -5.98,
+       36.14
+      ],
+      [
+       -25.0,
+       20.0
+      ],
+      [
+       -60.0,
+       15.0
+      ]
+     ],
+     "ikon": "gemi",
+     "renk": "#f39c12"
+    }
+   ],
+   "toplar": [
+    {
+     "iso": "ES",
+     "konum": [
+      -3.7,
+      40.4
+     ],
+     "ifade": "saskin",
+     "sapka": "asker"
+    }
+   ],
+   "anlatim": [
+    {
+     "metin": "2. SEFER: Osmanlı donanması Cebelitarık'ı aşıp Atlas Okyanusu'na yönelseydi İspanyol tekelini doğrudan kırardı.",
+     "anlam": "hareket",
+     "kartlar": [
+      "C6"
+     ]
+    },
+    {
+     "metin": "Okyanusta kim var orada?",
+     "konusan": "ES",
+     "anlam": "olay"
+    }
+   ]
+  },
+  {
+   "tur": "akis",
+   "model": "ucus",
+   "baslik": "KÜRESEL TİCARET AKIŞI",
+   "odak": "IST",
+   "anlatim": [
+    {
+     "metin": "Yeni Dünya'nın altın ve gümüşü Avrupa yerine doğrudan İstanbul hazinesine akabilirdi.",
+     "anlam": "degisim",
+     "kartlar": [
+      "C4"
+     ]
+    }
+   ]
+  },
+  {
+   "tur": "dunya",
+   "etiket": "JEOPOLİTİK | YENİ DÜNYA",
+   "kamera": {
+    "merkez": [
+     -55.0,
+     -10.0
+    ],
+    "genislik_km": 6000
+   },
+   "ulkeler": [
+    {
+     "iso": "BR"
+    }
+   ],
+   "rozetler": [
+    {
+     "ikon": "para",
+     "deger": "Koloni",
+     "konum": [
+      -47.9,
+      -15.7
+     ],
+     "renk": "#27ae60"
+    }
+   ],
+   "foto": [
+    {
+     "ara": "Topkapi Palace Istanbul",
+     "konum": [
+      -40.0,
+      -5.0
+     ],
+     "alt": "Topkapı Arşivi",
+     "cumle": 0
+    }
+   ],
+   "anlatim": [
+    {
+     "metin": "3. KOLONİLEŞME: Güney Amerika kıyılarında İspanyolca ve Portekizce yerine Osmanlı Türkçesi konuşulabilirdi.",
+     "anlam": "degisim",
+     "kartlar": [
+      "C8",
+      "C24"
+     ]
+    }
+   ]
+  },
+  {
+   "tur": "dunya",
+   "etiket": "SORU | SENİN FİKRİN",
+   "kamera": {
+    "merkez": [
+     0.0,
+     20.0
+    ],
+    "genislik_km": 11000
+   },
+   "kamera_son": {
+    "merkez": [
+     28.97,
+     41.0
+    ],
+    "genislik_km": 4000
+   },
+   "ulkeler": [
+    {
+     "iso": "TR"
+    },
+    {
+     "iso": "US"
+    }
+   ],
+   "toplar": [
+    {
+     "iso": "TR",
+     "konum": [
+      28.97,
+      41.0
+     ],
+     "ifade": "mutlu",
+     "sapka": "yok"
+    }
+   ],
+   "buyuk_yazi": {
+    "yazi": "TARİH NASIL YAZILIRDI?",
+    "ust": "YORUMLARDA BULUŞALIM",
+    "cumle": 0
+   },
+   "anlatim": [
+    {
+     "metin": "Pîrî Reis'in haritası batıya açılsaydı bugün dünya haritası nasıl görünürdü?",
+     "anlam": "neden",
+     "kartlar": [
+      "C3",
+      "C17"
+     ]
+    }
+   ]
+  }
+ ],
+ "_dikey": true
+}

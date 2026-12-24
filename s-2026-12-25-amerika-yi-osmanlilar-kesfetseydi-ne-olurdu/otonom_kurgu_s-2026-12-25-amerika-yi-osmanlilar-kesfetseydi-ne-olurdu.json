@@ -1,0 +1,290 @@
+{
+ "konu": "Amerika'yı Osmanlılar keşfetseydi ne olurdu",
+ "format": "shorts",
+ "kimlik": "s-2026-12-25-amerika-yi-osmanlilar-kesfetseydi-ne-olurdu",
+ "motor": "anlatim",
+ "notlar": [
+  "haritalar: ['rota']",
+  "anlamsal kamera: 1 sahneye anlama göre kamera hareketi verildi",
+  "anlatım temposu 13.4 → 14.5 kr/sn (%8 hızlandırıldı)"
+ ],
+ "tarz": "dunya",
+ "cesitlilik": {
+  "kanca": "soru",
+  "aci": "zincir",
+  "kapanis": "olmasaydi"
+ },
+ "dil": "tr",
+ "arama": [
+  "Pîrî Reis Haritası",
+  "Osmanlı İmparatorluğu'nun deniz aşırı seferleri",
+  "Coğrafi keşifler"
+ ],
+ "kanca_benzerligi": {
+  "oran": 0.4,
+  "en_benzer": "Haritada adeta dev bir şerit gibi duruyorum!"
+ },
+ "dogrulama": [
+  "düzeltildi: '1. BELGE: Pîrî Reis 1513'te Gelibolu'da Amerika kı' → '1. BELGE: Pîrî Reis 1513'te Gelibolu'da Amerika kı' ('eşsiz' iddiası araştırma kartlarında yer almamaktadır.)"
+ ],
+ "tamamlanan_konumlar": 0,
+ "atilan_ogeler": [],
+ "kelime": 101,
+ "diyalog_cumle": 2,
+ "ses_modeli": "gemini-3.8-flash-tts",
+ "ses_motoru": [
+  "gemini"
+ ],
+ "anlamsal_plan": [
+  {
+   "sahne": 1,
+   "tur": "dunya",
+   "anlam": "neden",
+   "fiil_uyumu": null,
+   "kamera_niyeti": "kay",
+   "kamera": "sabit"
+  },
+  {
+   "sahne": 2,
+   "tur": "arsiv",
+   "anlam": "tanim",
+   "fiil_uyumu": null,
+   "kamera_niyeti": "serbest",
+   "kamera": "yok"
+  },
+  {
+   "sahne": 3,
+   "tur": "harita",
+   "anlam": "hareket",
+   "fiil_uyumu": true,
+   "kamera_niyeti": "takip",
+   "kamera": "yaklas"
+  },
+  {
+   "sahne": 4,
+   "tur": "olcek",
+   "anlam": "buyukluk",
+   "fiil_uyumu": true,
+   "kamera_niyeti": "uzaklas",
+   "kamera": "yok"
+  },
+  {
+   "sahne": 5,
+   "tur": "dunya",
+   "anlam": "hareket",
+   "fiil_uyumu": true,
+   "kamera_niyeti": "takip",
+   "kamera": "yaklas"
+  },
+  {
+   "sahne": 6,
+   "tur": "akis",
+   "anlam": "degisim",
+   "fiil_uyumu": false,
+   "kamera_niyeti": "sabit",
+   "kamera": "yok"
+  },
+  {
+   "sahne": 7,
+   "tur": "dunya",
+   "anlam": "degisim",
+   "fiil_uyumu": true,
+   "kamera_niyeti": "sabit",
+   "kamera": "sabit"
+  },
+  {
+   "sahne": 8,
+   "tur": "dunya",
+   "anlam": "neden",
+   "fiil_uyumu": null,
+   "kamera_niyeti": "kay",
+   "kamera": "yaklas"
+  }
+ ],
+ "gorsel_birlesim": {
+  "palet": "canli",
+  "yazi": "klasik",
+  "gecis": "sil",
+  "kamera": "nefes",
+  "doku": "isik",
+  "yon": 0,
+  "cerceve": "tam",
+  "dekor_tohum": 40396,
+  "gecis_sn": 0.54
+ },
+ "gorunum": "canli",
+ "resim": {
+  "planli": 0,
+  "uretilen": 0
+ },
+ "duzen": {
+  "gorsel": 0.0,
+  "harita": 0.12,
+  "infografik": 0.88
+ },
+ "ses_temposu": {
+  "once": 13.43,
+  "sonra": 14.48,
+  "hedef": 15.0
+ },
+ "_tempo_orani": 1.08,
+ "sure_sn": 55.05,
+ "klip": {
+  "adet": 0,
+  "ekran_sn": 0,
+  "oran": 0.0
+ },
+ "gorsel_atif": [],
+ "foto_sayisi": 0,
+ "yakin_sayisi": 0,
+ "olcek_hesap": [],
+ "fizik_model": [],
+ "arsiv_sayisi": 0,
+ "yazi_cakismasi": 0,
+ "uydu_doku": {
+  "ad": "nasa_21600",
+  "genislik": 16384
+ },
+ "gorsel_tekrar": {
+  "kare": 37,
+  "tekrar_orani": 0.0
+ },
+ "sinir_kaynaklari": [
+  {
+   "devlet": "Osmanlı",
+   "kaynak": "Ottoman Empire",
+   "sinir_yili": 1500
+  }
+ ],
+ "gorsel_imza": [
+  "dunya:toplar",
+  "arsiv",
+  "harita:rotalar",
+  "olcek",
+  "dunya:toplar",
+  "akis",
+  "dunya:foto",
+  "dunya:toplar"
+ ],
+ "gorsel_kimlik": {
+  "sahne": [
+   "dunya:toplar",
+   "arsiv",
+   "harita:rotalar",
+   "olcek",
+   "dunya:toplar",
+   "akis",
+   "dunya:foto",
+   "dunya:toplar"
+  ],
+  "animasyon": [
+   "akis",
+   "arsiv",
+   "buyuk_yazi",
+   "dunya",
+   "foto",
+   "harita",
+   "olcek",
+   "rotalar",
+   "toplar",
+   "ulkeler"
+  ],
+  "kamera": [
+   "sabit",
+   "yok",
+   "yaklas",
+   "yok",
+   "yaklas",
+   "yok",
+   "sabit",
+   "yaklas"
+  ],
+  "varlik": [
+   "eser:piri reis map of europe and the mediterranean basin",
+   "foto:topkapi palace istanbul",
+   "ikon:gemi",
+   "ikon:para"
+  ],
+  "zemin": [
+   "gorunum:canli",
+   "aile:akis",
+   "aile:arsiv",
+   "aile:dunya",
+   "aile:harita",
+   "aile:olcek",
+   "palet:canli",
+   "yazi:klasik",
+   "gecis:sil",
+   "kameradili:nefes",
+   "doku:isik",
+   "cerceve:tam"
+  ]
+ },
+ "kare_izi": [
+  "71f1c8e07cd9a88e|403b3740549cb85449433c41|3290892a2d4646293334593c2b1a302b",
+  "68e9c8d174b9181c|5335383b549eb6574646353b|2c818531334e51262645653f2713331e",
+  "e9a1415b748d381c|5639455442858e3d565e4148|1b6665252b3f44272856804f351f4c26",
+  "684d41d9f2cd385c|5a3d3c504c789447515b4443|1a70702a2d4348212146715432254f26",
+  "714bd8f1f2b8685c|514147524f648a4d5a5a404e|1c5e5e202e5357241c3f765e332b4b27",
+  "871ce8c81bc4b1a4|7c4348643c95fe2b1a2d2e1d|3e2b1e2257b6ba5429211f284422211a",
+  "f1a3e8c80786b0a9|6b55498b428bef2a1a261d20|2d32272567b0ae572e241d2341202019",
+  "9cf1e8c859c6b386|674b508d5086f82c12161f25|1f242c2461b1af582f2c26254921201a",
+  "958cf8c85fc4a289|5b4e4a7d6ca5db280d1d1b2e|211a1c2151b3ad4e362e2d2f522e221b",
+  "1171c48aaec6f117|793f5b81413645365974485b|050c0a06867f956c6e95406f020a0907",
+  "fc66a949391ca65f|54313842374f7a3d6e7c6d63|38505a3b6b706b18130a7f290d0d2577",
+  "4de39e1df91c1c9a|542d2f453e5d8e5453765863|273b3941472e6542273e8c3112103087",
+  "1975f2d7d294ecae|483445454d649e70495d3259|2f3447571d332b34496587470e0f3f6c",
+  "97b34b9f5f97bb97|cb2c0f213062af1e132131ff|50605daf141212670c0c0db61805069d",
+  "b4b45dc1aec00049|dc0e0e0f288fff3d101a118d|6b827f575f7b0c0c83a00a0a02020202",
+  "94b4caa5accc0025|ff0a15093176f63c0e1815af|4d5e5c40687e0a095d70845d02020202",
+  "94bccaaaaacc0053|ff1307171f5ac3271c100eec|3e4f603e4d5f78704655514202020202",
+  "f8321e7a321a1e1e|bf3f41433c7283392b2b4272|406c6b3e201b61700d2965722b0a173c",
+  "f80db1edeaf67ca6|39373e3c589ae6484b373633|41718044203a4e4d0a6d6361060c1429",
+  "f9a75576e9f67a33|4a2d36464f8aef57443a382e|417c7d392236555109645d6b08091528",
+  "f857d83762bb5a59|33323a3d4498ff50383d353a|42848a3b222d5c5c0b4c64590d061228",
+  "f9ab6a3b31bf6b0c|47373f4a5595c05e3a403439|447a874a302f5c65092f675e1606101a",
+  "71df9598b09e2a9e|4a413c4d527bf2533a302f37|3a85944e302b5a5b11147b611a070d13",
+  "71fb9c9ad215790e|473a4b4b518bda4c3f31323a|137c8d4b2b34616c223f70590a071313",
+  "e873c8855dba0000|3424223e419eff50312b2022|18cdd025737c3b1e2f2e3f3001010101",
+  "e871c8b53df80000|3a201e3a467fff6f362b231d|15b3b82068893f1a2e4b602e01010101",
+  "e871cab15df80000|3b1d1b403b90ff6e4536221c|13a8af1b658a59292c465b2c01010101",
+  "e871caf16dfc0000|47181c3535a1ff613e322323|11aeb818608c592b2948582901010101",
+  "71cff2a88cb1928f|463643743d80984863582943|0f595c1f5170541f4159833b341e1320",
+  "71cfe2e89cb1a70e|49374776407e914c5755343e|0b54571d5b865c2041587b333a1c0a1e",
+  "718be2e89cb2a68e|56314a6c466ab240524d3741|0c57591f507f5a213d5388313a1b0f21",
+  "704ff2a89cb08686|49454c634c708c455b5c3440|0f4f512362815b1f3f59892b311c0b24",
+  "b113f3e8d8b2ce8e|58444b75465a9e42514b3748|445152242e7c57212f638f2b251c1127",
+  "f28fe96d626c3d24|28353d4358a9f85e32362c2f|515f58381e73895007464e6308091923",
+  "329937b3d6c6f9ed|4b373b485a8bdc5937393037|355e6e3c1f383f5421655c7c07152b28",
+  "7879c66eda0edaa9|433244456194ce6244322e2f|175e6f321d36214b4b3d536031374337",
+  "78d16dceda2414fc|4b283e536492b95953372f30|155f6a302a2e29464244565b3433433d"
+ ],
+ "ozgunluk": {
+  "puan": 73,
+  "karsilastirilan": 10,
+  "en_benzer": [
+   {
+    "video": "s-2026-12-25-napolyon-waterloo-yu-kazansaydi-ne-olurdu",
+    "sahne": 0.182,
+    "animasyon": 0.583,
+    "kamera": 0.6,
+    "varlik": 0.0,
+    "zemin": 0.389,
+    "kare": 0.135,
+    "toplam": 0.27
+   }
+  ]
+ },
+ "kalite_hatalari": [],
+ "gecti": true,
+ "mp4": {
+  "yol": "/tmp/otonom_cikti/video/s-2026-12-25-amerika-yi-osmanlilar-kesfetseydi-ne-olurdu.mp4",
+  "boyut": 38163566
+ },
+ "bolumler": null,
+ "sure_toplam_sn": 587.8,
+ "maliyet": {
+  "usd": 0.0822,
+  "tl": 4.11
+ }
+}
