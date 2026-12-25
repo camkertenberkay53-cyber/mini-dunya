@@ -92,6 +92,10 @@ if os.environ.get("HAREKET_LORA") == "1":
                                                       {"name": "low_noise_model", "path": hd[0], "strength": g_}])
         config["lora_mode"] = "separate"
         print(f"Hareket LoRA açık: güç={g_}", flush=True)
+# Başlangıç + bitiş karesi (FLF): manevrayı biz belirleriz, model arayı doldurur — SON_KARE=yol
+SON_KARE = os.environ.get("SON_KARE", "")
+if SON_KARE:
+    config["task"] = "flf2v"
 print(f"WAN14 ayar: {H}x{W}, {KARE} kare, dikkat={ATTN}, nicemleme={QUANT}", flush=True)
 t = time.time()
 from lightx2v import LightX2VPipeline
@@ -110,7 +114,7 @@ def uret(cfg):
     with LightX2VPipeline(cfg) as pipe:
         print(f"WAN14 yüklendi ({round(time.time() - t)} sn)", flush=True)
         pipe.generate(seed=int(os.environ.get("TOHUM", "42")), image_path=GIRDI, prompt=ISTEM,
-                      negative_prompt=NEG, save_result_path=CIKTI)
+                      negative_prompt=NEG, save_result_path=CIKTI, **({"last_frame_path": SON_KARE} if SON_KARE else {}))
 
 
 t1 = time.time()
