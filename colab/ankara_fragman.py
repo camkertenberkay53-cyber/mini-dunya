@@ -71,7 +71,7 @@ for dik in (0, 1):
         if not c["ad"]: kos("ffmpeg", "-v", "error", "-y", "-f", "lavfi", "-i", f"color=c=0x080706:s={W}x{H}:r={FPS}", *enc); continue
         y = f"{I}/drone_{c['ad']}.mp4"; kr = c.get("kirp", "iw:ih:0:0")
         cr = f"crop={kr},scale=1920:1080:flags=lanczos," + (f"crop=608:1080:{int(max(0, min(1312, 1920 * c.get('x', .5) - 304)))}:0,scale=1080:1920:flags=lanczos," if dik else "")
-        kos("ffmpeg", "-v", "error", "-y", "-ss", c.get("bas", 0), "-i", y, "-vf", f"{cr}setsar=1,setpts=(PTS-STARTPTS)/{c.get('hiz', 1)},fps={FPS},tpad=stop_mode=clone:stop_duration=1,{GOR}" + (",fade=t=in:st=0:d=0.8" if j == 0 else ""), *enc)
+        kos("ffmpeg", "-v", "error", "-y", "-ss", c.get("bas", 0), "-i", y, "-vf", f"{cr}setsar=1,setpts=(PTS-STARTPTS)/{c.get('hiz', 1)},fps={FPS},tpad=stop_mode=clone:stop_duration=1,{c.get('renk', 'null')},{GOR}" + (",fade=t=in:st=0:d=0.8" if j == 0 else ""), *enc)
     k = next(c for c in C if c.get("kart")); ks, ke = k["u"], k["u"] + k["s"] / FPS
     st = lambda ad, f, b, r, al, mv, bold=1, ko=3: f"Style: {ad},{f},{b},{r},&H00FFFFFF,&H00101010,&H90000000,{bold},0,0,0,100,100,2,0,1,{ko},2,{al},90,90,{mv},1"
     B = ["[Script Info]", "ScriptType: v4.00+", f"PlayResX: {W}", f"PlayResY: {H}", "WrapStyle: 0", "[V4+ Styles]", "Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding",

@@ -31,7 +31,8 @@
     {
      "ad": "kv09_0",
      "x": 0.3,
-     "pay": 1.15
+     "pay": 1.15,
+     "renk": "eq=saturation=0.82:contrast=0.95:brightness=0.01"
     },
     {
      "ad": "d01_0",
@@ -104,7 +105,8 @@
     {
      "ad": "kv06_0",
      "bas": 0.8,
-     "x": 0.5
+     "x": 0.5,
+     "renk": "eq=saturation=0.82:contrast=0.95:brightness=0.01"
     }
    ]
   },
@@ -115,7 +117,8 @@
     {
      "ad": "kv05_0",
      "bas": 0.4,
-     "x": 0.68
+     "x": 0.68,
+     "renk": "eq=saturation=0.62:contrast=0.93:brightness=0.01"
     }
    ],
    "efekt": [
@@ -151,12 +154,6 @@
      "bas": 1.5,
      "x": 0.5,
      "pay": 1.2
-    },
-    {
-     "ad": "kv05_0",
-     "bas": 2.6,
-     "x": 0.35,
-     "pay": 0.9
     }
    ],
    "efekt": [
