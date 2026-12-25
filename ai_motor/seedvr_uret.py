@@ -23,7 +23,7 @@ def main():
         kos(f"grep -viE '^(torch|torchvision|torchaudio)([=<> ]|$)' {KOK}/requirements.txt > /tmp/seedvr_req.txt; {ENV}/bin/pip -q install -r /tmp/seedvr_req.txt 2>&1 | tail -2")
     gecici = CIKTI + ".sv.mp4"
     temel = [f"{ENV}/bin/python", "inference_cli.py", GIRDI, "--resolution", "1080", "--batch_size", "21",
-             "--temporal_overlap", "4", "--vae_encode_tiled", "--vae_decode_tiled", "--output", gecici]   # karolu VAE: L4'te bellek taşıyordu
+             "--temporal_overlap", "4", "--vae_encode_tiled", "--vae_decode_tiled", "--video_backend", "ffmpeg", "--output", gecici]   # karolu VAE: L4'te bellek taşıyordu
     # 7B (FP8, ~8 GB): 3B'den belirgin daha yüksek doğruluk (Apache-2.0). Bayrak/sürüm uymazsa varsayılan 3B ile tekrar.
     model = os.environ.get("SEEDVR_MODEL", "seedvr2_ema_7b_fp8_e4m3fn.safetensors")
     r = subprocess.run(temel + (["--dit_model", model] if model else []), cwd=KOK, capture_output=True, text=True)
@@ -39,8 +39,8 @@ def main():
         os.remove(out)
     elif os.path.exists(gecici):
         os.remove(gecici)
-    if k.returncode or not os.path.exists(CIKTI):
-        sys.exit(1)
+    if k.returncode or not os.path.exists(CIKTI) or os.path.getsize(CIKTI) < 10000:                # boş dosya = arıza (opencv yazıcısı)
+        os.path.exists(CIKTI) and os.remove(CIKTI); print('SEEDVR_HATA boş çıktı', (r.stderr or r.stdout)[-400:], flush=True); sys.exit(1)
     print("SEEDVR_TAMAM", CIKTI, flush=True)
 
 

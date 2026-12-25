@@ -14,8 +14,9 @@ elif [ "$1" = video ]; then                          # $2: "a01_1 a03_0 ..." se�
   for s in $2; do id=${s%_*}; [ -f $I/drone_$s.mp4 ] && continue
     H=$(python3 -c "import json;print(next(x['h'] for x in json.load(open('$J')) if x['id']=='$id'))")
     B=$(python3 -c "import json;print(next((x.get('bitis','') for x in json.load(open('$J')) if x['id']=='$id'),''))"); export HAREKET_LORA=${HAREKET_LORA:-1} HAREKET_GUC=${HAREKET_GUC:-0.35} SON_KARE=""; [ -n "$B" ] && export SON_KARE=$K/$B.jpg
-    /content/lx_env/bin/python ai_motor/wan14_uret.py $K/$s.jpg /content/dv/$s.mp4 "$H, real footage, natural speed, realistic motion, steady smooth aerial shot, live-action historical epic film" "$NEG" 5 1280 720 2>&1 | grep -v DEBUG | grep -iE "error|tamam|lora açık|ayar" | tail -5 | cut -c1-240
-    python3 ai_motor/seedvr_uret.py /content/dv/$s.mp4 /content/dv/${s}_sv.mp4 2>&1 | tail -1 | cut -c1-200; [ -f /content/dv/${s}_sv.mp4 ] || cp /content/dv/$s.mp4 /content/dv/${s}_sv.mp4
+    [ -s /content/dv/$s.mp4 ] || /content/lx_env/bin/python ai_motor/wan14_uret.py $K/$s.jpg /content/dv/$s.mp4 "$H, real footage, natural speed, realistic motion, steady smooth aerial shot, live-action historical epic film" "$NEG" 5 1280 720 2>&1 | grep -v DEBUG | grep -iE "error|tamam|lora açık|ayar" | tail -5 | cut -c1-240
+    mkdir -p $I/ham; cp /content/dv/$s.mp4 $I/ham/
+    python3 ai_motor/seedvr_uret.py /content/dv/$s.mp4 /content/dv/${s}_sv.mp4 2>&1 | tail -1 | cut -c1-200; [ -s /content/dv/${s}_sv.mp4 ] || cp /content/dv/$s.mp4 /content/dv/${s}_sv.mp4
     python3 ai_motor/rife_ara.py /content/dv/${s}_sv.mp4 /content/dv/${s}_24.mp4 24 2>&1 | tail -1
     ffmpeg -nostdin -v error -y -i /content/dv/${s}_24.mp4 -vf "scale=1920:1080:flags=lanczos,eq=saturation=0.96:contrast=1.03" -c:v libx264 -crf 14 -pix_fmt yuv420p $I/drone_$s.mp4; ffmpeg -nostdin -v error -y -i $I/drone_$s.mp4 -vf 'fps=1.2,scale=960:-2,tile=2x3' -frames:v 1 -q:v 2 $I/drone_$s.jpg; echo "VIDEO $s $(date)"
   done
