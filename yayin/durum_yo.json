@@ -5858,6 +5858,14 @@
   "video": "s-2026-12-25-p2-japonya-nin-ordusu-neden-bu-kadar-kucuk.mp4",
   "video_id": "Z_4oc1eeOds"
  },
+ "s-2026-12-26-alaska-neden-rusya-dan-abd-ye-satildi": {
+  "bosa_tl": 5.41,
+  "deneme": 1,
+  "durum": "hata",
+  "guncelleme": "2026-12-25T10:04:10+00:00",
+  "kimlik": "s-2026-12-26-alaska-neden-rusya-dan-abd-ye-satildi",
+  "neden": "kurgu: failure; rapor var: seslendirme: Gemini seslendirme tamamlanamadı: parça 3 seslendirilemedi: dinleme denetimi: kapsam 0.93, fazla 0.07, eklenti 21 — duyulan: Bir kırm yenilgisi Rusya 1856'da Osmanlı İngiltere ve Fransa İttifakına yenilerek ağır dar"
+ },
  "s-2026-12-26-gundem": {
   "cesitlilik": {
    "aci": "ekonomi",
