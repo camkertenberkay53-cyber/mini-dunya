@@ -5,23 +5,23 @@
   "h": "Smoke rises from the tents, soldiers and horses move through the camp, a catapult arm swings and throws a stone at the wall, dust bursts from the stones, the camera circles slowly around the castle hill. Everything moves with natural weight at natural speed, buildings stay solid and unchanged, slow majestic aerial camera movement"
  },
  {
-  "id": "kle2",
-  "k": "Grey smoky afternoon, August 1400. Aerial view from about thirty metres up: the siege of a walled Seljuk city on a high plateau, long grey stone walls with square towers, a wet moat, one tower breaking and collapsing in dust; in front of it Timurid soldiers in dark blue padded coats and pointed helmets behind wooden shields and earth ramps, big wooden trebuchets, defenders in red coats on the wall walk shooting arrows down, snow streaked mountains far behind",
-  "h": "The trebuchets swing and throw stones, dust bursts from the wall, stones fall from the broken tower, soldiers in blue run forward behind their shields, arrows fly down, the camera glides along the wall. Everything moves with natural weight at natural speed, buildings stay solid and unchanged, slow majestic aerial camera movement"
- },
- {
-  "id": "kle3",
-  "k": "Cool blue hour before sunrise, spring 1402. Aerial view from about fifty metres up along the great triple land walls of Constantinople: a moat, a low outer wall and a high inner wall with huge striped towers of pale limestone and red brick bands, running over green hills down to the Sea of Marmara, torches on the walls, on the left outside the walls a long Ottoman siege camp with rows of cream tents, camp fires and soldiers in deep red coats",
-  "h": "Torches flicker on the walls, camp fire smoke drifts, soldiers in red walk between the tents, small waves glitter on the sea, the camera flies slowly along the walls toward the sea. Everything moves with natural weight at natural speed, buildings stay solid and unchanged, slow majestic aerial camera movement"
- },
- {
-  "id": "kle4",
-  "k": "Cold stormy winter light, December 1402. Aerial view from about forty metres up over the bay of Izmir: a grey stone sea castle with round and square towers on a small headland surrounded by dark green waves, defenders on the battlements; on the land side a mass of Timurid soldiers in dark blue padded coats and pointed helmets with ladders and siege towers at a deep ditch, soldiers throw rocks from wooden rafts into the harbour mouth, smoke and spray",
-  "h": "Waves break on the castle rocks, soldiers push siege towers and raise ladders, rocks fall into the harbour mouth, smoke blows sideways in the wind, the camera circles the castle from the sea side. Everything moves with natural weight at natural speed, buildings stay solid and unchanged, slow majestic aerial camera movement"
- },
- {
   "id": "kle5",
   "k": "Clear warm autumn evening, 1396. Aerial view from about fifty metres up: the fortress of Nicopolis on a high pale cliff above the wide shining Danube river, thick stone walls and square towers, autumn forest around, on the plain in front of the fortress a large Ottoman army of horsemen and foot soldiers in deep red coats with plain red banners rests between the tents",
   "h": "Banners move in the wind, horsemen ride along the camp, birds fly over the river, sunlight glitters on the water, the camera rises slowly over the fortress toward the river. Everything moves with natural weight at natural speed, buildings stay solid and unchanged, slow majestic aerial camera movement"
+ },
+ {
+  "id": "kle6",
+  "k": "Grey smoky afternoon in the year 1400, a lonely medieval fortress city alone on a bare windswept grassland plateau with empty snow streaked mountains behind it. High view from thirty metres: long grey stone walls with square towers fill the picture from left to right, only low mud brick houses with flat earth roofs and one stone dome inside the walls, one tower collapsing in a cloud of dust; in front Timurid soldiers in dark blue padded coats and pointed helmets behind big wooden shields and earth ramps, three huge wooden trebuchets, a few defenders in red coats on the wall walk shoot arrows down",
+  "h": "The trebuchets swing and throw stones, dust bursts from the wall, stones fall from the broken tower, soldiers in blue run forward behind their shields, arrows fly down, the camera glides along the wall. Everything moves with natural weight at natural speed, buildings stay solid and unchanged, slow majestic aerial camera movement"
+ },
+ {
+  "id": "kle7",
+  "k": "Cool blue hour before sunrise in the year 1402. High view from fifty metres along the great land walls of medieval Constantinople: a wide moat, a low outer wall and a high inner wall with huge towers of pale limestone and red brick bands, torches on the walls, inside the walls only dark orchards, vineyards and one domed stone church, outside the walls on bare open grassland an Ottoman siege camp of round and pointed cream tents, camp fires and soldiers in deep red coats, thick morning fog hides the horizon",
+  "h": "Torches flicker on the walls, camp fire smoke drifts, soldiers in red walk between the tents, small waves glitter on the sea, the camera flies slowly along the walls toward the sea. Everything moves with natural weight at natural speed, buildings stay solid and unchanged, slow majestic aerial camera movement"
+ },
+ {
+  "id": "kle8",
+  "k": "Cold stormy winter light in the year 1402. High view from the sea: a grey stone medieval sea castle with round and square towers alone on a rocky headland surrounded by dark green waves and white spray, empty wild hills with pine trees behind it in fog and rain; on the shore a mass of Timurid soldiers in dark blue padded coats and pointed helmets with ladders and two wooden siege towers at the castle ditch, soldiers on wooden rafts throw rocks into the harbour mouth, smoke blowing sideways",
+  "h": "Waves break on the castle rocks, soldiers push siege towers and raise ladders, rocks fall into the harbour mouth, smoke blows sideways in the wind, the camera circles the castle from the sea side. Everything moves with natural weight at natural speed, buildings stay solid and unchanged, slow majestic aerial camera movement"
  }
 ]
