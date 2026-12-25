@@ -10,7 +10,7 @@ elif [ "$1" = kare ]; then
   while ! grep -q "ASAMA_BITTI kur" /content/drone.log || pgrep -f "[r]otus_uret.py|[s]eedvr_uret.py|[r]ife_ara.py" > /dev/null; do sleep 5; done
   /content/ltx_env/bin/python colab/drone_kare.py $J $K $I/ANKARA_FILM_KARELER.jpg 2>&1 | grep -v "it/s\|Warn" | tail -15 | cut -c1-300
 elif [ "$1" = video ]; then                          # $2: "a01_1 a03_0 ..." seçilen kareler
-  mkdir -p /content/dv; NEG="static, frozen, slow motion, cartoon, video game, CGI, blurry, warped horses, extra legs, melting, text, crescent symbol, modern objects"
+  mkdir -p /content/dv; NEG="static, frozen, slow motion, cartoon, video game, CGI, 3D render, plastic skin, floating movement, clones moving in sync, blurry, warped horses, extra legs, melting, text, crescent symbol, modern objects"
   for s in $2; do id=${s%_*}; [ -f $I/drone_$s.mp4 ] && continue
     H=$(python3 -c "import json;print(next(x['h'] for x in json.load(open('$J')) if x['id']=='$id'))")
     B=$(python3 -c "import json;print(next((x.get('bitis','') for x in json.load(open('$J')) if x['id']=='$id'),''))"); export HAREKET_LORA=${HAREKET_LORA:-1} HAREKET_GUC=${HAREKET_GUC:-0.35} SON_KARE=""; [ -n "$B" ] && export SON_KARE=$K/$B.jpg
