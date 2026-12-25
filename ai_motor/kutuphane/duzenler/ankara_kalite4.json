@@ -1,0 +1,78 @@
+{
+ "bas": "",
+ "son": ", natural muted colours, soft atmospheric haze, crisp ground texture with stones, dry bushes and hoof tracks, photorealistic large scale historical epic film still shot from a helicopter, real wild landscape without any fields, houses or roads near the horizon, not a video game, plain cloth banners without emblems, no text, no modern objects",
+ "sahneler": [
+  {
+   "id": "e1",
+   "k": "High aerial drone photograph from a helicopter looking forward and down, the horizon near the top of the picture, an empty wide dry stony valley between pale limestone slopes, midday, no people",
+   "aday": 2
+  },
+  {
+   "id": "e2",
+   "k": "High aerial drone photograph from a helicopter looking forward and down, the horizon near the top of the picture, an empty dry golden steppe plain with a shallow stony stream bed and willow bushes, dark blue ridges behind, dramatic clouds, late afternoon, no people",
+   "aday": 2
+  },
+  {
+   "id": "e3",
+   "k": "High aerial drone photograph from a helicopter looking forward and down, the horizon near the top of the picture, an empty wild rolling plain with rocky outcrops, low golden evening sun, long shadows, no people",
+   "aday": 2
+  },
+  {
+   "id": "y08",
+   "zemin": "e1_0",
+   "k": "High aerial drone photograph from a helicopter looking forward and down, the horizon near the top of the picture, midday dust in a dry stony valley: a gigantic cavalry battle, on the left masses of Ottoman horsemen in red coats and white turbans on brown horses with red banners, on the right masses of Timurid horsemen in deep blue coats and steel helmets on dark horses with blue banners, they fight along one long dusty line in the middle, flashing swords, rearing horses, no blood. Loose natural dense crowds with uneven edges, every man different, exactly where the figures stand in the picture",
+   "aday": 3,
+   "guc": [
+    0.58,
+    0.66,
+    0.74
+   ],
+   "plan": "ankara_plan_k1.json",
+   "boy": 0.95
+  },
+  {
+   "id": "y03",
+   "zemin": "e2_0",
+   "k": "High aerial drone photograph from a helicopter looking forward and down, the horizon near the top of the picture, late afternoon: on the left dense ranks of Ottoman foot soldiers in red coats and white caps with spears with red banners hold a shield wall against masses of Timurid horsemen in deep blue coats and steel helmets on dark horses on the right with blue banners, dust along the line, no blood. Loose natural dense crowds with uneven edges, every man different, exactly where the figures stand in the picture",
+   "aday": 3,
+   "guc": [
+    0.58,
+    0.66,
+    0.74
+   ],
+   "plan": "ankara_plan_k3.json",
+   "boy": 0.95
+  },
+  {
+   "id": "y10",
+   "zemin": "e3_0",
+   "k": "High aerial drone photograph from a helicopter looking forward and down, the horizon near the top of the picture, low golden sun, dust: in the middle a big mass of Ottoman horsemen in red coats and white turbans on brown horses with red banners, behind them on the left a mass of steppe horse archers in brown fur coats and fur hats draws bows, on the right a mass of Timurid horsemen in deep blue coats and steel helmets on dark horses with blue banners, open ground between the three groups. Loose natural dense crowds with uneven edges, every man different, exactly where the figures stand in the picture",
+   "aday": 3,
+   "guc": [
+    0.58,
+    0.66,
+    0.74
+   ],
+   "faz": "5.9",
+   "kam": [
+    -60,
+    690,
+    1.0
+   ],
+   "boy": 0.8
+  },
+  {
+   "id": "y13",
+   "zemin": "e2_1",
+   "k": "High aerial drone photograph from a helicopter looking forward and down, the horizon near the top of the picture, before the battle: on the left wide dense masses of Ottoman foot soldiers in red coats and white caps with spears with red banners, on the right across the stony stream bed wide dense masses of Timurid horsemen in deep blue coats and steel helmets on dark horses with blue banners, a line of war elephants in front of the blue army. Loose natural dense crowds with uneven edges, every man different, exactly where the figures stand in the picture",
+   "aday": 3,
+   "guc": [
+    0.58,
+    0.66,
+    0.74
+   ],
+   "faz": "0",
+   "boy": 0.75
+  }
+ ]
+}
