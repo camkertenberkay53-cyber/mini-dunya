@@ -789,6 +789,9 @@
   ],
   "2026-12-24": [
    "fikir"
+  ],
+  "2026-12-25": [
+   "fikir"
   ]
  },
  "en_bolumler": [
@@ -944,79 +947,9 @@
  "oynatma_en": {
   "Mini World · Season 1": "PLIvGBQws7jrw"
  },
- "_gun": 8,
+ "_gun": 9,
  "fikir_havuzu": {
   "tr": {
-   "2026-12-23": {
-    "sabah": {
-     "slot": "sabah",
-     "ad": "Pire'nin Gerilim Testi",
-     "ana_karakter": "pire",
-     "mekan": "cekmece",
-     "nesne": "ataş",
-     "tehlike": "kaygan yüzey",
-     "mekanizma": "hata",
-     "ilk_saniye": "Pire'nin esneyen renkli bir lastik bandın üzerinde trambolindeymiş gibi zıplarken kameranın sarsılması.",
-     "problem": "Pire köprü test edilmeden üzerine atlayınca katlanır köprünün kurşun kalem gövdesi sandalyeden kaymaya başlar.",
-     "surpriz": "Kalem düşmek yerine çekmecenin kulpundaki ataşa takılıp havada asılı bir teleferiğe dönüşür.",
-     "cozum": "Nil ataşın açısını hesaplayıp Tuna'ya işaret verir; Tuna ipi çekerek köprüyü kilitler.",
-     "final": "Pire kendini çekmecenin yumuşak keçe zemininde bulup neşeyle takla atar.",
-     "final_turu": "komik",
-     "yenilik_puani": 9,
-     "izlenme_potansiyeli": 9
-    },
-    "oglen": {
-     "slot": "oglen",
-     "ad": "Mıknatıs Fırtınası",
-     "ana_karakter": "bulut",
-     "mekan": "cekmece",
-     "nesne": "mıknatıs",
-     "tehlike": "büyük bir titreşim",
-     "mekanizma": "ters köşe",
-     "ilk_saniye": "Çekmece köşesindeki yuvarlak buzdolabı magnetinin metal ataşları kendine doğru çekmesi.",
-     "problem": "Çekmecedeki demir ataşlar yer değiştirince haritacıların yürüdüğü zemin çökmeye başlar.",
-     "surpriz": "Ekibin metal tokaları da mıknatısa doğru sürüklenir.",
-     "cozum": "Bulut tahta bir cetvel parçasını araya sokarak manyetik alanı peradeler ve ataşları kilitler.",
-     "final": "Ataşlar sağlam bir köprü oluşturur ve bozuk paraya giden yol açılır.",
-     "final_turu": "sasirtici",
-     "yenilik_puani": 9,
-     "izlenme_potansiyeli": 9
-    },
-    "aksam": {
-     "slot": "aksam",
-     "ad": "Çekmece Tüneli Kaçışı",
-     "ana_karakter": "nil",
-     "mekan": "cekmece",
-     "nesne": "kürdan",
-     "tehlike": "rüzgâr/vantilatör",
-     "mekanizma": "hayatta kalma",
-     "ilk_saniye": "Pencereden gelen ani rüzgârla çekmecenin santim santim içe kayışının gerilimli sesi.",
-     "problem": "Çekmecenin ahşap kenarı köprüyü ezerken ekibin tırmanma koridoru her saniye daralır.",
-     "surpriz": "Kürdan destek kolu basınç altında bükülür.",
-     "cozum": "Nil kürdanı ataş yayının ortasına kama gibi sokarak kapanmayı milimetrik bir noktada durdurur.",
-     "final": "Oluşan dar bacadan tüm ekip tek sıra halinde masanın üstüne sızar.",
-     "final_turu": "tatmin",
-     "yenilik_puani": 8,
-     "izlenme_potansiyeli": 8
-    },
-    "gece": {
-     "slot": "gece",
-     "ad": "Dev Kürenin Gölgesi",
-     "ana_karakter": "tuna",
-     "mekan": "cekmece",
-     "nesne": "düğme",
-     "tehlike": "ışığın kapanması",
-     "mekanizma": "keşif",
-     "ilk_saniye": "Karanlık odada masa lambasının aniden yanıp devasa bir dünya küresinin yuvarlak silüetini duvara yansıtması.",
-     "problem": "Çekmece kenarında dinlenen ekip, karşılarında beliren dev küre silüetini dev bir gök cismi sanıp ürker.",
-     "surpriz": "Kürenin üzerindeki okyanus ve kıta çizgileri Tuna'nın çizdiği haritalara inanılmaz derecede benzemektedir.",
-     "cozum": "Tuna düğmeyi fener gibi yansıtıcı kullanarak silüeti inceler ve bunun devlerin bir haritası olduğunu anlar.",
-     "final": "Haritacılar 'Bizden önce tüm dünyayı çizmişler!' hayranlığıyla parlayan küreye bakar.",
-     "final_turu": "sasirtici",
-     "yenilik_puani": 9,
-     "izlenme_potansiyeli": 9
-    }
-   },
    "2026-12-24": {
     "sabah": {
      "slot": "sabah",
@@ -1153,6 +1086,76 @@
      "cozum": "Bulut lastik bandı gerip Benek'in fosforlu sırtını yukarı fırlatır, Benek havada parlayarak kampı buldurur.",
      "final": "Tuna karanlıkta Pire'nin kulağını hafifçe çekerken herkes gülmeye başlar.",
      "final_turu": "komik",
+     "yenilik_puani": 9,
+     "izlenme_potansiyeli": 9
+    }
+   },
+   "2026-12-26": {
+    "sabah": {
+     "slot": "sabah",
+     "ad": "İplik Makarasının İnişi",
+     "ana_karakter": "nil",
+     "mekan": "zemin",
+     "nesne": "iplik makarası",
+     "tehlike": "büyük bir nesnenin yuvarlanması",
+     "mekanizma": "zamanla yarış",
+     "ilk_saniye": "Ekrana kırmızı bir tehlike sayacı girerken dev ahşap makara rampa gibi duran süpürgelikten aşağı yuvarlanmaya başlar.",
+     "problem": "Köprü gergisi için kullanılan iplik makarası sümenin eğimli kenarından boşluğa doğru hızla kayar.",
+     "surpriz": "Makaranın çözülen ipi cetvelin altındaki metal ayaklara dolanarak kendi kendini frenler.",
+     "cozum": "Nil, saniyeler içinde ipin serbest ucunu yakalayıp ağırlık merkezini cetvelin altına sabitler.",
+     "final": "Makara boşluğa düşmeden durdurulur ve taşıyıcı halat olarak yerini alır.",
+     "final_turu": "sasirtici",
+     "yenilik_puani": 9,
+     "izlenme_potansiyeli": 9
+    },
+    "oglen": {
+     "slot": "oglen",
+     "ad": "Trambolin Çizgisi",
+     "ana_karakter": "pire",
+     "mekan": "cekmece",
+     "nesne": "düğme",
+     "tehlike": "büyük bir titreşim",
+     "mekanizma": "yanlış anlaşılma",
+     "ilk_saniye": "Büyüteç POV: Pire çelik cetvelin üzerinde zıpladıkça altındaki dev uçurum yaylanarak yaklaşır ve uzaklaşır.",
+     "problem": "Pire cetvelin yaylanmasını oyun parkı trambolini sanıp hızla zıplamaya başlar, bu da tüm köprüyü sarsar.",
+     "surpriz": "Sarsıntı köprünün altında unutulmuş ağır bir düğmeyi tam da destek noktasına doğru kaydırır.",
+     "cozum": "Nil'in uyarısıyla Pire son zıplayışında düğmenin deliğine basarak köprünün aşırı esnemesini durdurur.",
+     "final": "Pire yorulup düğmeye otururken köprü dengeli bir duruşa kavuşur.",
+     "final_turu": "komik",
+     "yenilik_puani": 9,
+     "izlenme_potansiyeli": 9
+    },
+    "aksam": {
+     "slot": "aksam",
+     "ad": "Uğuldayan Çelik",
+     "ana_karakter": "bulut",
+     "mekan": "tezgah",
+     "nesne": "lastik bant",
+     "tehlike": "rüzgâr/vantilatör",
+     "mekanizma": "yeni icat",
+     "ilk_saniye": "Aralık pencereden vuran rüzgârın etkisiyle çelik cetvel dev bir diyapazon gibi vınlayıp flulaşır.",
+     "problem": "Pencere esintisi cetveli tehlikeli bir rezonansa sokarak ekibin karşıya geçiş yolunu tamamen kapatır.",
+     "surpriz": "Cetvelin ucuna sıkıştırılacak kauçuk bir parçanın tüm titreşimi anında emeceği anlaşılır.",
+     "cozum": "Bulut, lastik bantla kapladığı silgi takozunu cetvelin kitapla birleştiği yarığa var gücüyle çakar.",
+     "final": "Uğultu bir anda kesilir; çelik cetvel taş gibi hareketsizleşir ve ekip güvenle karşıya geçer.",
+     "final_turu": "tatmin",
+     "yenilik_puani": 9,
+     "izlenme_potansiyeli": 9
+    },
+    "gece": {
+     "slot": "gece",
+     "ad": "Kitap Eteklerinde Kıvılcım",
+     "ana_karakter": "tuna",
+     "mekan": "tezgah",
+     "nesne": "kibrit kutusu",
+     "tehlike": "ışığın kapanması",
+     "mekanizma": "gizli bölge",
+     "ilk_saniye": "Karanlık mutfakta kibrit kutusunun kapağı hafifçe aralanır, içeriden minik bir fosforlu ışıltı sızar.",
+     "problem": "Oda zifiri karanlığa bürününce nöbetteki Tuna kitap yığınının eteklerindeki cetvel köprüsünü göremez.",
+     "surpriz": "Çelik cetvelin cilalı sırtı uzaktaki koridor ışığını bir ayna gibi toplayıp kampa yansıtır.",
+     "cozum": "Tuna kibrit kutusunu açık bırakıp cetvelin parıltısına doğru çevirerek kampı aydınlatır.",
+     "final": "Kitapların dibinde kurulan minik çadırlar yumuşak bir ışıkla aydınlanır.",
+     "final_turu": "tatmin",
      "yenilik_puani": 9,
      "izlenme_potansiyeli": 9
     }
