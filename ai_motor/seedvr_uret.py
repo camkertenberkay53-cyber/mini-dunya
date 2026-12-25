@@ -25,7 +25,7 @@ def main():
     temel = [f"{ENV}/bin/python", "inference_cli.py", GIRDI, "--resolution", "1080", "--batch_size", "21",
              "--temporal_overlap", "4", "--vae_encode_tiled", "--vae_decode_tiled", "--video_backend", "ffmpeg", "--output", gecici]   # karolu VAE: L4'te bellek taşıyordu
     # 7B (FP8, ~8 GB): 3B'den belirgin daha yüksek doğruluk (Apache-2.0). Bayrak/sürüm uymazsa varsayılan 3B ile tekrar.
-    model = os.environ.get("SEEDVR_MODEL", "seedvr2_ema_7b_fp8_e4m3fn.safetensors")
+    model = os.environ.get("SEEDVR_MODEL", "seedvr2_ema_7b_fp8_e4m3fn_mixed_block35_fp16.safetensors")
     r = subprocess.run(temel + (["--dit_model", model] if model else []), cwd=KOK, capture_output=True, text=True)
     if r.returncode and model:
         print("SeedVR2 7B olmadı → varsayılan model:", (r.stderr or r.stdout)[-300:], flush=True)
@@ -33,7 +33,7 @@ def main():
     out = gecici if os.path.exists(gecici) else (sorted(glob.glob(f"{KOK}/output/*.mp4"), key=os.path.getmtime) or [None])[-1]
     if r.returncode or not out or not os.path.exists(out):
         print("SEEDVR_HATA", (r.stderr or r.stdout)[-600:], flush=True); sys.exit(1)
-    k = subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", out, "-vf", ("scale=1080:-2:flags=lanczos,crop=1080:1920,format=yuv420p" if os.environ.get("DIKEY") == "1" else "scale=-2:1080:flags=lanczos,crop=1920:1080,format=yuv420p"),
+    k = subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", out, "-vf", ("scale=1080:-2:flags=lanczos,crop=1080:1920,format=yuv420p" if os.environ.get("DIKEY") == "1" else "scale=1920:1080:force_original_aspect_ratio=increase:flags=lanczos,crop=1920:1080,format=yuv420p"),
                         "-an", "-c:v", "libx264", "-crf", "14", "-preset", "medium", CIKTI])
     if out != gecici:
         os.remove(out)
