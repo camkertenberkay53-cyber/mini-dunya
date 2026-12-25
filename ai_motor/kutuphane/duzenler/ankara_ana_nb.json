@@ -132,7 +132,7 @@
  {
   "id": "nb27",
   "k": "Seen from behind and above, steppe horsemen in grey-blue ride toward a line of stakes, Ottoman archers in dark red shoot from behind it",
-  "h": "The archers behind the stakes draw and shoot, arrows fly toward the riders, the horsemen gallop toward the stakes then swerve along them to both sides, horses toss their heads and rear, dust rises, the camera follows from behind and above. Fast real-time action at full natural speed, every body stays a separate solid shape, nobody passes through another, natural weight, faded natural colours, cinematic moving camera"
+  "h": "The archers behind the stakes draw and shoot, arrows fly toward the riders, the horsemen pull their reins and stop before the stakes, horses rear and toss their heads, some turn around and ride back toward the camera, the wooden stakes stand firm between the two sides, dust rises, the camera glides slowly sideways above the riders. Fast real-time action at full natural speed, every body stays a separate solid shape, nobody passes through another, natural weight, faded natural colours, cinematic moving camera"
  },
  {
   "id": "nb28",
@@ -168,5 +168,55 @@
   "id": "nb34",
   "k": "Seen from behind and above, six war elephants with wooden towers walk toward a long line of Ottoman infantry in dark red",
   "h": "The elephants walk forward away from the camera with heavy slow steps, ears and tails swing, archers in the towers shoot, the red line raises shields and spears and steps back, dust rolls at their feet, the camera follows slowly above the elephants. Fast real-time action at full natural speed, every body stays a separate solid shape, nobody passes through another, natural weight, faded natural colours, cinematic moving camera"
+ },
+ {
+  "id": "nb35",
+  "k": "From a broken stone wall two defenders look down at an Ottoman siege camp, horsemen in dark red ride along the muddy road",
+  "h": "The horsemen ride along the muddy road through the camp, tent cloth and red flags stir, smoke drifts, the two defenders shift and turn their heads, the camera glides slowly forward over the wall toward the camp. Natural real-time speed, every body stays a separate solid shape, natural weight, faded natural colours, cinematic moving camera"
+ },
+ {
+  "id": "nb36",
+  "k": "Timur's column in worn grey-blue coats rides toward the camera between tall rock cones, camels, oxcarts and elephants behind",
+  "h": "The riders come steadily toward the camera at a walk, horses nod their heads, camels and elephants follow, dust rises around the hooves, the camera glides slowly backwards above the column. Natural real-time speed, every body stays a separate solid shape, natural weight, faded natural colours, cinematic moving camera"
+ },
+ {
+  "id": "nb37",
+  "k": "Behind an Ottoman army with white flags, horsemen with plain red flags wade across a misty river toward them",
+  "h": "The horsemen push through the shallow water with splashing white spray, white flags wave, the waiting soldiers raise their spears and shields, crows fly past, mist drifts, the camera glides slowly forward above the heads of the soldiers. Fast real-time action at full natural speed, every body stays a separate solid shape, nobody passes through another, natural weight, faded natural colours, cinematic moving camera"
+ },
+ {
+  "id": "nb38",
+  "k": "From behind and above, an Ottoman reserve of horsemen with a young prince in a dark coat on a grey horse rides away along a dry valley",
+  "h": "The horsemen ride away from the camera at a trot along the valley, cloaks stir, dust trails behind the hooves, smoke rises far away on the plain, the camera follows slowly behind and above them. Natural real-time speed, every body stays a separate solid shape, natural weight, faded natural colours, cinematic moving camera"
+ },
+ {
+  "id": "nb39",
+  "k": "Five cloaked riders and a pack horse arrive at the arched stone gate of a snowy caravanserai, a man with a lantern waits",
+  "h": "The riders walk their horses through the snow toward the gate, breath steams, the man lifts the lantern and steps aside, snow blows off the walls, the camera glides slowly down toward the gate. Natural real-time speed, every body stays a separate solid shape, natural weight, faded natural colours, cinematic moving camera"
+ },
+ {
+  "id": "nb40",
+  "k": "A steppe army hauls siege towers and carts of stone on the shore before a stone sea castle, waves on the right",
+  "h": "Men push carts and carry stones into the shallow water, others haul the wooden tower forward with ropes, waves break on the rocks with white spray, flags whip in the wind, the camera glides slowly forward toward the castle. Natural real-time speed, every body stays a separate solid shape, natural weight, faded natural colours, cinematic moving camera"
+ },
+ {
+  "id": "nb41",
+  "k": "A walled hill fortress above a dry river, a camp of round felt tents and siege engines in front of it",
+  "h": "Riders and carts move between the tents, men pull ropes on the siege engines, smoke drifts across the camp, horses shift, the camera glides slowly forward above the camp toward the fortress. Natural real-time speed, every body stays a separate solid shape, natural weight, faded natural colours, cinematic moving camera"
+ },
+ {
+  "id": "nb42",
+  "k": "A weary Ottoman column rides away along a river road between pine slopes, dark smoke far away",
+  "h": "The horsemen ride slowly away from the camera along the road, some lower their heads, the red flag stirs, the river flows over stones, the smoke column rises far away, the camera follows slowly from behind. Natural real-time speed, every body stays a separate solid shape, natural weight, faded natural colours, cinematic moving camera"
+ },
+ {
+  "id": "nb43",
+  "k": "A long column of steppe horsemen in grey-blue rides across a plain with thorn trees toward the red walls of Delhi",
+  "h": "The column rides steadily forward toward the walls, dust rises along it, elephants move before the gate, smoke drifts over the city, the camera glides slowly forward high above the column. Natural real-time speed, every body stays a separate solid shape, natural weight, faded natural colours, cinematic moving camera"
+ },
+ {
+  "id": "nb44",
+  "k": "Armoured Serbian horsemen on dark horses with lances charge into light steppe riders on a green rocky hillside",
+  "h": "The armoured horsemen gallop forward down the slope with lowered lances, the light riders turn their horses and scatter away to the right, mud flies from the hooves, pennants stream, the camera follows beside them. Fast real-time action at full natural speed, every body stays a separate solid shape, nobody passes through another, natural weight, faded natural colours, cinematic moving camera"
  }
 ]
