@@ -1,0 +1,262 @@
+{
+ "konu": "Musul neden Türkiye'nin sınırları dışında kaldı",
+ "format": "shorts",
+ "kimlik": "s-2026-12-26-p1-musul-neden-turkiye-nin-sinirlari-disinda-kaldi",
+ "motor": "anlatim",
+ "notlar": [
+  "haritalar: ['rota', 'kusatma']",
+  "anlamsal kamera: 3 sahneye anlama göre kamera hareketi verildi",
+  "anlatım temposu 13.8 → 14.9 kr/sn (%8 hızlandırıldı)"
+ ],
+ "tarz": "dunya",
+ "parca": 1,
+ "cesitlilik": {
+  "kanca": "sayi",
+  "aci": "cografya",
+  "kapanis": "en"
+ },
+ "dil": "tr",
+ "arama": [
+  "Musul Sorunu",
+  "Ankara Antlaşması (1926)",
+  "Şeyh Said İsyanı"
+ ],
+ "kanca_benzerligi": {
+  "oran": 0.37,
+  "en_benzer": "13 Ekim 1921 günü atılan tek bir imza, Kafkasya haritasını bir asır boyunca kilitledi."
+ },
+ "dogrulama": [
+  "düzeltildi: 'Musul, tam 800 yıl boyunca Türk egemenliğinde kald' → 'Musul, yaklaşık 800 yıl kadar egemenliğimizde kald' (Kartta 'tam 800 yıl' değil 'yaklaşık 800 yıl kadar' ifadesi )",
+  "düzeltildi: '1919'da Mustafa Kemal Paşa, Musul'un Misak-ı Millî' → '1919'da Mustafa Kemal Paşa, Musul'un ayrılmaz bir ' (C6'da Mustafa Kemal'in 28 Aralık 1919'da Musul'un ayrılmaz b)",
+  "çıkarıldı: 'İlk büyük etken, Anadolu ile Musul arasındaki aşılmaz sarp d' (Anadolu ile Musul arasındaki aşılmaz sarp dağlar bilgisi kar)",
+  "düzeltildi: 'İngiltere 1920 San Remo kararlarıyla bölgede kendi' → 'İngiltere 1920 San Remo kararlarıyla bölgede kendi' (C12'ye göre İngilizler manda yönetimi kuracağını ilan etmişt)",
+  "çıkarıldı: 'Ordunun dikkati dağılınca sınırın kaderi tek bir günde değiş' (Sınırın kaderinin 'tek bir günde değiştiği' iddiası kartlard)",
+  "2 sahne cümlesi kalmadığı için çıkarıldı"
+ ],
+ "tamamlanan_konumlar": 0,
+ "atilan_ogeler": [],
+ "kelime": 69,
+ "diyalog_cumle": 2,
+ "ses_modeli": "gemini-3.8-flash-tts",
+ "ses_motoru": [
+  "gemini"
+ ],
+ "anlamsal_plan": [
+  {
+   "sahne": 1,
+   "tur": "dunya",
+   "anlam": "buyukluk",
+   "fiil_uyumu": false,
+   "kamera_niyeti": "uzaklas",
+   "kamera": "yaklas"
+  },
+  {
+   "sahne": 2,
+   "tur": "harita",
+   "anlam": "olay",
+   "fiil_uyumu": null,
+   "kamera_niyeti": "yaklas",
+   "kamera": "yaklas"
+  },
+  {
+   "sahne": 3,
+   "tur": "yazi",
+   "anlam": "karsilastirma",
+   "fiil_uyumu": false,
+   "kamera_niyeti": "kay",
+   "kamera": "yok"
+  },
+  {
+   "sahne": 4,
+   "tur": "panel",
+   "anlam": "olay",
+   "fiil_uyumu": null,
+   "kamera_niyeti": "yaklas",
+   "kamera": "yok"
+  },
+  {
+   "sahne": 5,
+   "tur": "harita",
+   "anlam": "sure",
+   "fiil_uyumu": false,
+   "kamera_niyeti": "sabit",
+   "kamera": "sabit"
+  },
+  {
+   "sahne": 6,
+   "tur": "dunya",
+   "anlam": "olay",
+   "fiil_uyumu": null,
+   "kamera_niyeti": "yaklas",
+   "kamera": "yaklas"
+  }
+ ],
+ "gorsel_birlesim": {
+  "palet": "canli",
+  "yazi": "klasik",
+  "gecis": "capraz",
+  "kamera": "itis",
+  "doku": "isik",
+  "yon": 2,
+  "cerceve": "tam",
+  "dekor_tohum": 249679,
+  "gecis_sn": 0.35
+ },
+ "gorunum": "canli",
+ "resim": {
+  "planli": 0,
+  "uretilen": 0
+ },
+ "duzen": {
+  "gorsel": 0.0,
+  "harita": 0.3,
+  "infografik": 0.7
+ },
+ "ses_temposu": {
+  "once": 13.79,
+  "sonra": 14.86,
+  "hedef": 15.0
+ },
+ "_tempo_orani": 1.08,
+ "sure_sn": 36.64,
+ "klip": {
+  "adet": 0,
+  "ekran_sn": 0,
+  "oran": 0.0
+ },
+ "gorsel_atif": [],
+ "foto_sayisi": 0,
+ "yakin_sayisi": 0,
+ "olcek_hesap": [],
+ "fizik_model": [],
+ "arsiv_sayisi": 0,
+ "yazi_cakismasi": 0,
+ "uydu_doku": {
+  "ad": "nasa_21600",
+  "genislik": 16384
+ },
+ "gorsel_tekrar": {
+  "kare": 24,
+  "tekrar_orani": 0.0
+ },
+ "sinir_kaynaklari": [
+  {
+   "devlet": "Osmanlı",
+   "kaynak": "Ottoman Empire",
+   "sinir_yili": 1914
+  },
+  {
+   "devlet": "Osmanlı",
+   "kaynak": "Ottoman Sultanate",
+   "sinir_yili": 1920
+  }
+ ],
+ "gorsel_imza": [
+  "dunya:toplar",
+  "harita:rotalar",
+  "yazi",
+  "panel",
+  "harita:kusatma",
+  "dunya:toplar"
+ ],
+ "gorsel_kimlik": {
+  "sahne": [
+   "dunya:toplar",
+   "harita:rotalar",
+   "yazi",
+   "panel",
+   "harita:kusatma",
+   "dunya:toplar"
+  ],
+  "animasyon": [
+   "dunya",
+   "harita",
+   "kusatma",
+   "panel",
+   "rotalar",
+   "toplar",
+   "ulkeler",
+   "yazi"
+  ],
+  "kamera": [
+   "yaklas",
+   "yaklas",
+   "yok",
+   "yok",
+   "sabit",
+   "yaklas"
+  ],
+  "varlik": [
+   "ikon:ordu",
+   "ikon:sehir",
+   "ikon:tank"
+  ],
+  "zemin": [
+   "gorunum:canli",
+   "aile:dunya",
+   "aile:harita",
+   "aile:panel",
+   "aile:yazi",
+   "palet:canli",
+   "yazi:klasik",
+   "gecis:capraz",
+   "kameradili:itis",
+   "doku:isik",
+   "cerceve:tam"
+  ]
+ },
+ "kare_izi": [
+  "b3a83a94d28cc7e7|4b383c453f79794c68646444|325854302d2c4c50503a4a4928431c4c",
+  "30af795adb9a8645|463834494463a2485b685552|345d5c3c242f4f49443d4e433a361846",
+  "73afb8f1999803c3|4e3c373b3f896c4f65786239|1f4c4a371d2661455241633b50351852",
+  "b3799c9aa89c0b23|3f4732405782895d5e53503d|20595f353f20534f4a4269344f2b192b",
+  "713dde9cac8c0708|4b413a5241768f6065594832|205461303c21456048426c4a4e251a21",
+  "97e35934d26dd7ca|5336304e343e664365996e67|3b630c0641285227666636562b8d341d",
+  "b860476db466bb49|662c4b5c65747e4c5447344c|4b6d67162530164d3d50362e375a4f34",
+  "4373acc42a528d47|612e3f2238516e5c658c546d|4644203f4c49473e4c493a525a23252f",
+  "4373ccc46a138d47|7a29302d2460714975916250|42402241454f4a3b514a325456232537",
+  "4a69f48ad400004a|3f213740516aff4454383c38|040404048795987b5a877a5601010101",
+  "4c6bd4dad4000065|50223e354f70ff3e4a473731|040404048b939679598a7a5801010101",
+  "956ad44ad4000021|571c383d4f6aff3e3f4e333f|040404048e929579598a795900000000",
+  "f0a4c13dd1a90000|621a152734d4ff371e2c1a2f|a881803c5b723d323332352f03030303",
+  "f0a0c1b5e8ab0000|551e27242db5ff412e272128|8767672e5e7e452e3a4f543e02020202",
+  "f024c13cbaab0000|4b251f1f419eff63312d2222|825c5b2b5d8761373a484e3e02020202",
+  "d025c13cb02b0000|562a18223ea1ff5533282a24|7e59552f648564383c474c4002020202",
+  "4cf666d149367f55|302749526a9daa775d2e252d|121b28384c7338195e58548d2b2a2f3c",
+  "b74dc76bae196e74|51303a61538ca15e52332b4c|1029304568572d2c6d386e6823252644",
+  "93cdc723ae197e74|4b3042586372b45c502c354a|1027304664632e2f6a37676a24272740",
+  "31279a620a8c8527|464d414f3e6a815a755d4a33|264442364043505c5b4848314e2c1c31",
+  "b16718e764a48623|503b404d53697f6b685c3f36|23504e3240494c5556594332442b192a",
+  "3127186764c4ce21|503f394c505c946861644133|2a524f3645494d52535640333f2c1927",
+  "f1279c6764c48621|454731495174945a67534f35|225854363f494f5051544033452d1829",
+  "b12558f32484860d|47483b53406f8967605a4839|2253532f3c5453505951423140291e29"
+ ],
+ "ozgunluk": {
+  "puan": 80,
+  "karsilastirilan": 10,
+  "en_benzer": [
+   {
+    "video": "s-2026-12-24-isvicre-neden-hicbir-savasa-girmiyor",
+    "sahne": 0.176,
+    "animasyon": 0.545,
+    "kamera": 0.6,
+    "varlik": 0.0,
+    "zemin": 0.222,
+    "kare": 0.0,
+    "toplam": 0.199
+   }
+  ]
+ },
+ "kalite_hatalari": [],
+ "gecti": true,
+ "mp4": {
+  "yol": "/tmp/otonom_cikti/video/s-2026-12-26-p1-musul-neden-turkiye-nin-sinirlari-disinda-kaldi.mp4",
+  "boyut": 24341721
+ },
+ "bolumler": null,
+ "sure_toplam_sn": 377.9,
+ "maliyet": {
+  "usd": 0.0721,
+  "tl": 3.6
+ }
+}

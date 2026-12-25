@@ -1,0 +1,294 @@
+{
+ "baslik": "Musul Neden Sınırlarımız Dışında Kaldı? 🇹🇷 (1. Bölüm)",
+ "aciklama": "800 yıl Türk hâkimiyetinde kalan Musul, Misak-ı Millî sınırları içindeyken neden kaybedildi? Dağlık coğrafya ve petrol hesapları tarihin akışını nasıl değiştirdi? Kritik eşiği ilk bölümde inceliyoruz.",
+ "sahneler": [
+  {
+   "tur": "dunya",
+   "etiket": "MUSUL | TARİH",
+   "baslik": "800 YILLIK TÜRK YURDU",
+   "kamera": {
+    "merkez": [
+     43.13,
+     36.34
+    ],
+    "genislik_km": 2500
+   },
+   "kamera_son": {
+    "merkez": [
+     43.13,
+     36.34
+    ],
+    "genislik_km": 1200
+   },
+   "ulkeler": [
+    {
+     "iso": "TR",
+     "renk": "#e74c3c"
+    }
+   ],
+   "noktalar": [
+    {
+     "konum": [
+      43.13,
+      36.34
+     ],
+     "etiket": "Musul",
+     "deger": "800 Yıl",
+     "ikon": "sehir",
+     "renk": "#f39c12"
+    }
+   ],
+   "toplar": [
+    {
+     "iso": "TR",
+     "konum": [
+      35.24,
+      38.96
+     ],
+     "ifade": "kararli",
+     "sapka": "asker"
+    }
+   ],
+   "anlatim": [
+    {
+     "metin": "Musul, yaklaşık 800 yıl kadar egemenliğimizde kaldı.",
+     "anlam": "buyukluk",
+     "kartlar": [
+      "C25"
+     ]
+    },
+    {
+     "metin": "Burası bizim ayrılmaz vatan toprağımızdır!",
+     "konusan": "TR",
+     "anlam": "tanim",
+     "kartlar": [
+      "C6"
+     ]
+    }
+   ]
+  },
+  {
+   "tur": "harita",
+   "harita_turu": "rota",
+   "yil": "1919",
+   "kamera": {
+    "merkez": [
+     38.5,
+     37.5
+    ],
+    "genislik_km": 1800
+   },
+   "devletler": [
+    {
+     "ad": "Osmanlı",
+     "rakip": false,
+     "yayilma_merkezi": "İstanbul"
+    }
+   ],
+   "sehirler": [
+    {
+     "ad": "Ankara",
+     "vurgu": true,
+     "konum": [
+      32.85,
+      39.93
+     ]
+    },
+    {
+     "ad": "Musul",
+     "vurgu": true,
+     "konum": [
+      43.13,
+      36.34
+     ]
+    }
+   ],
+   "rotalar": [
+    {
+     "yol": [
+      "Ankara",
+      "Musul"
+     ],
+     "ikon": "ordu",
+     "etiket": "Misak-ı Millî",
+     "tur": "ok"
+    }
+   ],
+   "anlatim": [
+    {
+     "metin": "1919'da Mustafa Kemal Paşa, Musul'un ayrılmaz bir Türk yurdu olduğunu dile getirmişti.",
+     "anlam": "olay",
+     "kartlar": [
+      "C6"
+     ]
+    }
+   ]
+  },
+  {
+   "tur": "yazi",
+   "satirlar": [
+    "16 DEVLET",
+    "800 YIL TÜRK HÂKİMİYETİ"
+   ],
+   "vurgu": 0,
+   "alt": "Tarih boyunca el değiştiren kilit coğrafya",
+   "anlatim": [
+    {
+     "metin": "Şehir Asur'dan beri 16 devlet görmüş, yarısını Türkler yönetmişti.",
+     "anlam": "karsilastirma",
+     "kartlar": [
+      "C25"
+     ]
+    }
+   ]
+  },
+  {
+   "tur": "panel",
+   "baslik": "STRATEJİK DÜĞÜM NOKTASI",
+   "paneller": [
+    {
+     "etiket": "Bölge Ölçeği",
+     "tur": "dunya",
+     "kamera": {
+      "merkez": [
+       43.13,
+       36.34
+      ],
+      "genislik_km": 1500
+     },
+     "noktalar": [
+      {
+       "konum": [
+        43.13,
+        36.34
+       ],
+       "etiket": "Musul",
+       "ikon": "sehir"
+      }
+     ]
+    },
+    {
+     "etiket": "Hava Hatları",
+     "tur": "akis",
+     "model": "ucus",
+     "odak": "IST"
+    }
+   ],
+   "anlatim": [
+    {
+     "metin": "İngiltere 1920 San Remo kararlarıyla bölgede kendi manda yönetimini kuracağını ilan etti.",
+     "anlam": "olay",
+     "kartlar": [
+      "C12"
+     ]
+    }
+   ]
+  },
+  {
+   "tur": "harita",
+   "harita_turu": "kusatma",
+   "yil": "1924",
+   "kamera": {
+    "merkez": [
+     41.0,
+     38.0
+    ],
+    "genislik_km": 1100
+   },
+   "devletler": [
+    {
+     "ad": "Osmanlı",
+     "rakip": false,
+     "yayilma_merkezi": "Ankara"
+    }
+   ],
+   "sehirler": [
+    {
+     "ad": "Haliç",
+     "vurgu": true,
+     "konum": [
+      28.96,
+      41.02
+     ]
+    },
+    {
+     "ad": "Musul",
+     "vurgu": true,
+     "konum": [
+      43.13,
+      36.34
+     ]
+    }
+   ],
+   "kusatma": {
+    "yer": "Musul",
+    "kusatan": "Osmanlı",
+    "sonuc": "dayandi",
+    "etiket": "Diplomasi Masası 1924"
+   },
+   "anlatim": [
+    {
+     "metin": "1924 Haliç Konferansı'nda diplomatik temaslar sürse de uzlaşma sağlanamadı.",
+     "anlam": "sure",
+     "kartlar": [
+      "C10",
+      "C16"
+     ]
+    }
+   ]
+  },
+  {
+   "tur": "dunya",
+   "etiket": "KRİZ | 1925",
+   "kamera": {
+    "merkez": [
+     40.5,
+     38.5
+    ],
+    "genislik_km": 800
+   },
+   "rozetler": [
+    {
+     "ikon": "tank",
+     "deger": "70 Uçak",
+     "konum": [
+      41.0,
+      38.8
+     ],
+     "renk": "#e74c3c"
+    }
+   ],
+   "toplar": [
+    {
+     "iso": "TR",
+     "konum": [
+      39.0,
+      38.5
+     ],
+     "ifade": "kizgin",
+     "sapka": "asker"
+    }
+   ],
+   "anlatim": [
+    {
+     "metin": "Tam askerî harekât planlanırken Doğu Anadolu'da büyük bir isyan patlak verdi.",
+     "anlam": "olay",
+     "kartlar": [
+      "C16",
+      "C20"
+     ]
+    },
+    {
+     "metin": "Bütün planlar altüst oldu!",
+     "konusan": "TR",
+     "anlam": "degisim",
+     "kartlar": [
+      "C16",
+      "C21"
+     ]
+    }
+   ]
+  }
+ ],
+ "_dikey": true
+}
