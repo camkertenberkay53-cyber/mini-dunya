@@ -64,7 +64,7 @@ for a, b in P.get("sessiz", []):                                       # ihanett
 M[int((t - 1.2) * SR):] *= np.linspace(1, 0, n - int((t - 1.2) * SR)) ** 1.5; X = np.tanh((S + M) * .95); sf.write("/tmp/frag.wav", X[:int(t * SR)], SR)
 GOR = "curves=all='0/0 0.25/0.24 0.75/0.765 1/1',noise=c0s=3:c0f=t+u,vignette=PI/8"
 z = lambda q: f"0:{int(q // 60):02d}:{q % 60:05.2f}"; UST = lambda q: q.replace("i", "İ").replace("ı", "I").upper()
-for dik in (0, 1):
+for dik in ((1,) if "dikey" in sys.argv else (0, 1)):   # "kur dikey": yalnız Short
     W, H = (1080, 1920) if dik else (1920, 1080); td = tempfile.mkdtemp(); L = []
     for j, c in enumerate(C):
         p = f"{td}/{j:02d}.mp4"; L.append(p); enc = ["-frames:v", c["s"], "-an", "-r", FPS, "-c:v", "libx264", "-crf", "12", "-preset", "veryfast", "-pix_fmt", "yuv420p", p]
