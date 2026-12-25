@@ -1,41 +1,51 @@
 {
  "bas": "",
- "son": ", photographed from a helicopter with a long lens, dramatic cinematic light, high contrast, natural muted colours, layers of dust with sunbeams, trampled ground, dropped shields and broken spears, photorealistic large scale historical epic film still, dynamic composition, every person in a different pose, nobody stands in rows, no parade, no circle, no fields or buildings, not a video game, plain cloth banners without emblems, no blood, no text, no modern objects",
+ "son": ", photographed from a helicopter with a long lens, dramatic cinematic light, high contrast, natural muted colours, layers of dust with sunbeams, trampled ground, dropped shields and broken spears, photorealistic large scale historical epic film still, dynamic composition, sharp fine detail of cloth, metal, leather, horse hair and skin, authentic worn museum quality costumes and armour, correct anatomy of people, horses and elephants, every person in a different pose, nobody stands in rows, no parade, no circle, no fields or buildings, not a video game, plain cloth banners without emblems, no blood, no text, no modern objects",
  "sahneler": [
   {
+   "id": "s08",
+   "k": "Aerial view from about eight metres up, morning side light: three huge Asian war elephants walk side by side toward the camera, deeply wrinkled dusty grey skin, small amber eyes, long curved tusks with bronze rings, studded leather and iron scale armour on forehead and chest, sturdy wooden towers tied with thick ropes, archers in deep blue coats and steel helmets inside, mahouts on the necks, Timurid foot soldiers in blue walk loosely between and behind them in the dust",
+   "aday": 3
+  },
+  {
+   "id": "s05",
+   "k": "Aerial view from about ten metres up, golden dust: one huge Asian war elephant with deeply wrinkled dusty grey skin, long curved tusks with bronze rings, studded leather and iron scale armour on its forehead and chest, a sturdy wooden tower tied with thick ropes and two archers in blue coats turns its head and swings its trunk, red coated Ottoman soldiers with white caps leap aside and jab long spears toward it from a safe distance, splintered wooden stakes on the ground, two more elephants behind in the dust",
+   "aday": 3
+  },
+  {
    "id": "s01",
-   "k": "Aerial view from about ten metres up, low sun through dust: a wild melee on a stony slope. In the foreground a rider in a red coat on a rearing brown horse clashes his sabre against the sabre of a rider in a blue coat on a black horse, a bright spark between the blades; behind them dozens of separate duels between Ottoman soldiers in red coats and white turbans with round shields and curved sabres and Timurid warriors in deep blue coats and pointed steel helmets with round shields and curved sabres are scattered over the whole slope into the dust",
-   "aday": 2
+   "k": "Aerial view from about ten metres up, low sun through dust: a wild melee on a stony slope. In the foreground an Ottoman sipahi in a worn deep red kaftan over chainmail with a white turban on a rearing brown horse with leather harness clashes his sabre against the sabre of a Timurid rider in blue coat with steel lamellar armour and pointed helmet on a black horse, a bright spark between the blades; behind them dozens of separate duels between Ottoman soldiers in worn deep red wool kaftans over chainmail shirts, leather belts and quivers, white turbans or tall white felt caps, round shields and curved sabres and Timurid warriors in deep blue padded coats under steel lamellar plates, pointed steel helmets with chainmail neck guards, fur trimmed boots, round shields and curved sabres are scattered over the whole slope into the dust",
+   "aday": 3
   },
   {
    "id": "s02",
-   "k": "Aerial view from about twelve metres up, hot midday: foot soldiers fight man against man among rocks and dry bushes, Ottoman soldiers in red coats and white turbans with round shields and curved sabres on the lower left, Timurid warriors in deep blue coats and pointed steel helmets with round shields and curved sabres on the upper right, small groups of two and three fighters spread over the whole ground with open ground between the groups, shields raised, sabres swung overhead, some men on one knee behind their shields",
-   "aday": 2
-  },
-  {
-   "id": "s03",
-   "k": "High aerial view from about thirty metres up, a wide stony valley with thick drifting dust: a huge chaotic battlefield seen between dust clouds, hundreds of separate fights between red coated Ottoman horsemen and blue coated Timurid horsemen everywhere, riderless horses run across, arrows in the air, red and blue banners sway",
-   "aday": 2
+   "k": "Aerial view from about twelve metres up, hot midday: foot soldiers fight man against man among rocks and dry bushes, Ottoman soldiers in worn deep red wool kaftans over chainmail shirts, leather belts and quivers, white turbans or tall white felt caps, round shields and curved sabres on the lower left, Timurid warriors in deep blue padded coats under steel lamellar plates, pointed steel helmets with chainmail neck guards, fur trimmed boots, round shields and curved sabres on the upper right, small groups of two and three fighters spread over the whole ground with open ground between the groups, shields raised, sabres swung overhead, some men on one knee behind their shields",
+   "aday": 3
   },
   {
    "id": "s04",
    "k": "Aerial view from about fifteen metres up from the side: the moment of a cavalry charge, a wide wedge of Ottoman heavy horsemen in polished steel armour and red cloaks with levelled lances gallops at full speed down a slope toward a wall of blue coated Timurid horsemen who raise their shields, only a few metres of open ground between them, clods of earth fly up",
-   "aday": 2
+   "aday": 3
   },
   {
-   "id": "s05",
-   "k": "Aerial view from about ten metres up, golden dust: one huge grey war elephant with leather armour and a wooden tower with two archers in blue coats turns its head and swings its trunk, red coated Ottoman soldiers with white caps leap aside and jab long spears toward it from a safe distance, splintered wooden stakes on the ground, two more elephants behind in the dust",
-   "aday": 2
+   "id": "s09",
+   "k": "Aerial view from about eight metres up, warm side light: a loose crowd of Ottoman janissaries waits behind sharpened wooden stakes, tall white felt caps with brass holders, worn deep red wool kaftans over chainmail, leather belts, quivers, long bows and spears, some kneel, some lean on their shields, some drink water, one plain red banner, distant dust cloud of the enemy",
+   "aday": 3
+  },
+  {
+   "id": "s03",
+   "k": "High aerial view from about thirty metres up, a wide stony valley with thick drifting dust: a huge chaotic battlefield seen between dust clouds, hundreds of separate fights between red coated Ottoman horsemen and blue coated Timurid horsemen everywhere, riderless horses run across, arrows in the air, red and blue banners sway",
+   "aday": 3
   },
   {
    "id": "s06",
    "k": "Aerial view from about twenty metres up: a storm of arrows. Hundreds of steppe horse archers in brown fur coats gallop in loose zigzag swarms across a dry riverbed and shoot sideways, on the bank Ottoman soldiers in red coats crouch behind raised shields stuck with arrows, dust and splashing water",
-   "aday": 2
+   "aday": 3
   },
   {
    "id": "s07",
    "k": "Aerial view from about fifteen metres up, stormy orange sunset on a steep rocky hill: exhausted Ottoman janissaries in red coats and white caps fight on the rocks below a tall red banner against blue coated Timurid warriors who climb up the slope from below, sabres and spears crossed, sparks, smoke, torches",
-   "aday": 2
+   "aday": 3
   }
  ]
 }
