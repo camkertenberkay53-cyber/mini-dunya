@@ -1,0 +1,290 @@
+{
+ "konu": "Dünyanın En Rüzgarlı ve Fırtınalı 5 Yeri",
+ "format": "shorts",
+ "kimlik": "s-2026-12-26-gundem",
+ "motor": "anlatim",
+ "notlar": [
+  "haritalar: []",
+  "anlamsal kamera: 1 sahneye anlama göre kamera hareketi verildi",
+  "anlatım temposu 13.4 → 14.5 kr/sn (%8 hızlandırıldı)"
+ ],
+ "tarz": "dunya",
+ "cesitlilik": {
+  "kanca": "soru",
+  "aci": "ekonomi",
+  "kapanis": "olmasaydi"
+ },
+ "dil": "tr",
+ "gundem": {
+  "konu": "Dünyanın En Rüzgarlı ve Fırtınalı 5 Yeri",
+  "gundem": "meteorolojik uyarı",
+  "neden": "Türkiye genelinde sağanak ve fırtına uyarıları gündemdeyken, uydu haritasında gezegenin en şiddetli rüzgarlarına ve fırtına koridorlarına sahip noktaları ilgi çeker."
+ },
+ "arama": [
+  "Rüzgâr",
+  "Tropikal siklon",
+  "Katabatik rüzgâr"
+ ],
+ "kanca_benzerligi": {
+  "oran": 0.38,
+  "en_benzer": "Akdeniz'in ortasındaki bu adanın başkentini tam ortadan ikiye bölen çizgi nereden çıktı?"
+ },
+ "dogrulama": [
+  "çıkarıldı: 'Buradaki batı rüzgârları, hiçbir kara engeline çarpmadan tüc' (Kartlarda rüzgârların hiçbir kara engeline çarpmadan gemiler)",
+  "düzeltildi: 'Yeryüzünde her yıl ortalama 86 tropikal siklon tic' → 'Yeryüzünde her yıl ortalama 86 tropikal siklon tro' (Kartlarda yılda ortalama 86 tropikal siklonun 'tropikal fırt)",
+  "düzeltildi: 'Genişliği 800 kilometreye ulaşan bir kasırga, nere' → 'Bir kasırganın genişliği 50 ila 800 kilometreye ka' (Kart C15 kasırganın çapının 50–800 km genişliğinde olduğunu )",
+  "çıkarıldı: 'Akdeniz'de böylesi görülmedi!' (Akdeniz'e dair kartlarda hiçbir bilgi bulunmamaktadır.)"
+ ],
+ "tamamlanan_konumlar": 0,
+ "atilan_ogeler": [],
+ "kelime": 101,
+ "diyalog_cumle": 1,
+ "ses_modeli": "gemini-3.8-flash-tts",
+ "ses_motoru": [
+  "gemini"
+ ],
+ "anlamsal_plan": [
+  {
+   "sahne": 1,
+   "tur": "dunya",
+   "anlam": "neden",
+   "fiil_uyumu": null,
+   "kamera_niyeti": "kay",
+   "kamera": "yaklas"
+  },
+  {
+   "sahne": 2,
+   "tur": "kure",
+   "anlam": "tanim",
+   "fiil_uyumu": null,
+   "kamera_niyeti": "serbest",
+   "kamera": "yok"
+  },
+  {
+   "sahne": 3,
+   "tur": "dunya",
+   "anlam": "buyukluk",
+   "fiil_uyumu": true,
+   "kamera_niyeti": "uzaklas",
+   "kamera": "uzaklas"
+  },
+  {
+   "sahne": 4,
+   "tur": "olcek",
+   "anlam": "karsilastirma",
+   "fiil_uyumu": true,
+   "kamera_niyeti": "kay",
+   "kamera": "yok"
+  },
+  {
+   "sahne": 5,
+   "tur": "dunya",
+   "anlam": "neden",
+   "fiil_uyumu": null,
+   "kamera_niyeti": "kay",
+   "kamera": "yaklas"
+  },
+  {
+   "sahne": 6,
+   "tur": "yazi",
+   "anlam": "buyukluk",
+   "fiil_uyumu": true,
+   "kamera_niyeti": "uzaklas",
+   "kamera": "yok"
+  },
+  {
+   "sahne": 7,
+   "tur": "dunya",
+   "anlam": "karsilastirma",
+   "fiil_uyumu": false,
+   "kamera_niyeti": "kay",
+   "kamera": "sabit"
+  },
+  {
+   "sahne": 8,
+   "tur": "dunya",
+   "anlam": "neden",
+   "fiil_uyumu": null,
+   "kamera_niyeti": "kay",
+   "kamera": "sabit"
+  }
+ ],
+ "gorsel_birlesim": {
+  "palet": "altin",
+  "yazi": "klasik",
+  "gecis": "capraz",
+  "kamera": "nefes",
+  "doku": "temiz",
+  "yon": 2,
+  "cerceve": "tam",
+  "dekor_tohum": 976276,
+  "gecis_sn": 0.35
+ },
+ "gorunum": "altin",
+ "resim": {
+  "planli": 0,
+  "uretilen": 0
+ },
+ "duzen": {
+  "gorsel": 0.0,
+  "harita": 0.0,
+  "infografik": 1.0
+ },
+ "ses_temposu": {
+  "once": 13.42,
+  "sonra": 14.47,
+  "hedef": 15.0
+ },
+ "_tempo_orani": 1.08,
+ "sure_sn": 52.61,
+ "klip": {
+  "adet": 0,
+  "ekran_sn": 0,
+  "oran": 0.0
+ },
+ "gorsel_atif": [],
+ "foto_sayisi": 0,
+ "yakin_sayisi": 0,
+ "olcek_hesap": [],
+ "fizik_model": [],
+ "arsiv_sayisi": 0,
+ "yazi_cakismasi": 0,
+ "uydu_doku": {
+  "ad": "nasa_21600",
+  "genislik": 16384
+ },
+ "gorsel_tekrar": {
+  "kare": 35,
+  "tekrar_orani": 0.0
+ },
+ "sinir_kaynaklari": [],
+ "gorsel_imza": [
+  "dunya:toplar",
+  "kure:akis",
+  "dunya:ulkeler",
+  "olcek",
+  "dunya:foto",
+  "yazi",
+  "dunya:toplar",
+  "dunya:buyuk_yazi"
+ ],
+ "gorsel_kimlik": {
+  "sahne": [
+   "dunya:toplar",
+   "kure:akis",
+   "dunya:ulkeler",
+   "olcek",
+   "dunya:foto",
+   "yazi",
+   "dunya:toplar",
+   "dunya:buyuk_yazi"
+  ],
+  "animasyon": [
+   "akis",
+   "bilgi_karti",
+   "buyuk_yazi",
+   "dunya",
+   "foto",
+   "kure",
+   "olcek",
+   "toplar",
+   "ulkeler",
+   "yazi"
+  ],
+  "kamera": [
+   "yaklas",
+   "yok",
+   "uzaklas",
+   "yok",
+   "yaklas",
+   "yok",
+   "sabit",
+   "sabit"
+  ],
+  "varlik": [
+   "foto:hurricane from space orbit",
+   "ikon:gemi",
+   "ikon:rekor",
+   "ikon:sicak",
+   "ikon:ulasim"
+  ],
+  "zemin": [
+   "gorunum:altin",
+   "aile:dunya",
+   "aile:kure",
+   "aile:olcek",
+   "aile:yazi",
+   "palet:altin",
+   "yazi:klasik",
+   "gecis:capraz",
+   "kameradili:nefes",
+   "doku:temiz",
+   "cerceve:tam"
+  ]
+ },
+ "kare_izi": [
+  "71aef2e4ac20500c|472c2e5355c1d450373a2730|479d9556436d735a0d1f261218110e0e",
+  "f9aefaa8d851e60c|422d3a4452d5cf503d2f2630|42a7a35d4863714c0e1f220d0e160d17",
+  "71a51038a685c6cf|4c423c5044b0a94c3f423e34|4fb2a4743e465b272528151a10120a2d",
+  "e961e1c8981b7999|513d46524e7f9b5050454e36|69bca54f33482308341f41320f083423",
+  "f98301a06c7462e5|6f4834584f608a4646485453|75ae9a4443462a0e19564b2d0923100f",
+  "f9f18999aa58c845|6b584b5d3d49754e4a634a4c|3d7b8037872f3442315e5c290b1e100b",
+  "d6e09dabb2f0600b|593b3a4a545dc24e544c3748|2f7d6b358815544b3181812a03050503",
+  "d6c87123aaf0e00d|3e3b415f6168ac51435b3a3f|3b7776384a5e35443380832f03040402",
+  "d2d04d96aaf0e90b|4f415f524168bf4d50472941|38807531762f3461257e7f2c03040403",
+  "d2e00cb7aaf06815|643d53523f6dbc4347463146|377c7230811f4564247e7c2b03040403",
+  "70cd070763210d62|442f2953449ffe503c212a4e|128f984538200a3a5c6522144538392d",
+  "f14f07232200688b|482a22534698ff4d392a382f|0a838c44432e0a376d3e2a413835342f",
+  "f097c5a39690204d|432e2e553cb5ff542e2c263c|0f7d82363a31133c664533533433322c",
+  "784f87839684a22f|4e262c44438cff524239264d|0e757e384032113e6b49333d38373234",
+  "86304609c0c15300|2a1d0b325d58ff4d311a0d13|8afff28e040404043865080807070707",
+  "86300000ccccab00|4e211d1f5b4dff492d172123|64c6b066030303034d8c764705050505",
+  "86340a0acacc1200|ff1f08203548ff3419151a95|42858f4f0202887e33615a4c03030303",
+  "f871ca4a4accd5c3|ba2e2f353f71bd3f3a3b3157|427c8338453c4846424c3f351024181f",
+  "79a36864d0c0f531|3a432c4647b6ca5a3044353c|25a8a72b30715a262c4b3d160b211f1d",
+  "f0b93279b998f936|40493550579ccd403940412f|2a9ba93233435d3a2b2661280a1b291f",
+  "78bd5131f98bea3b|383d2d63489be04544353e31|2f9cad40333f3b2b272856440e1a272c",
+  "f98f38323c8cc6b9|4c334059448dd83f41483537|3897993c3e3d4820392752351a282221",
+  "f9d59832bc566873|48383d565285d737454f3832|269292373d32401f413544511a2f2c25",
+  "57bde1dc3cc08199|73242b825a6ed54a234a0954|03050c1534ffff261f1e1e1533100a06",
+  "980060ccb4005b00|8112212e462eff4b284e0f3f|0201020243ffff332d5a572e04030403",
+  "4d0061ccb0000d00|7d121d324232ff4e2e430f40|020102023fffff303366633503030304",
+  "d80069dcb0001300|69171b303f30ff4b3546114d|020102013dffff2e3367653403030303",
+  "71bb81c496b2b694|4f30283f4aa6ff4c36263b35|204851237f835d48644336410c111a1e",
+  "318391cca653a6b4|5b372b4051a3f142312d3b37|184d501e84805745614f3b3c0d111823",
+  "b09391e68653a6b6|513b353b4da0f53f36293941|1b484d207f81584764543b3e0d11171d",
+  "79dbe9bdf6b4b112|3c2e37436897b8544f414039|306067273c738c6723343d4a13161e10",
+  "713bf8d6bad7f69c|3230274b5893ec6d3731482e|1d5265263899924e30354950080b1a1d",
+  "79bbccd6bad5da9a|4c2f39415781ce664034443d|205d7229406e3753403f5f650a0e2326",
+  "717bccc6bad5d29a|403937426174dc59443c4a2f|1b657525456b2f5e413d58660a0d1d2c",
+  "797bcac63ad9d3dd|423938515284c851433d443e|1a5a6d26476a2d60483e5e670a0f2426"
+ ],
+ "ozgunluk": {
+  "puan": 78,
+  "karsilastirilan": 10,
+  "en_benzer": [
+   {
+    "video": "s-2026-12-26-osmanli-da-istanbul-dan-mekke-ye-hac-yolu-ne-kad",
+    "sahne": 0.25,
+    "animasyon": 0.571,
+    "kamera": 0.438,
+    "varlik": 0.091,
+    "zemin": 0.278,
+    "kare": 0.0,
+    "toplam": 0.216
+   }
+  ]
+ },
+ "kalite_hatalari": [],
+ "gecti": true,
+ "mp4": {
+  "yol": "/tmp/otonom_cikti/video/s-2026-12-26-gundem.mp4",
+  "boyut": 33209443
+ },
+ "bolumler": null,
+ "sure_toplam_sn": 556.5,
+ "maliyet": {
+  "usd": 0.0853,
+  "tl": 4.26
+ }
+}

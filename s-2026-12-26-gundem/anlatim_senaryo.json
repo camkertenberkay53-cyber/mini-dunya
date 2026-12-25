@@ -1,0 +1,333 @@
+{
+ "baslik": "Dünyanın En Tehlikeli Rüzgâr Kuşakları! 🌪️💨",
+ "aciklama": "Gezegenin en şiddetli rüzgârları ve fırtınaları ticaret yollarını nasıl belirledi? Tropikal fırtınalardan Kükreyen Kırklar'a kadar tarihin akışını değiştiren hava akımlarını inceliyoruz.",
+ "sahneler": [
+  {
+   "tur": "dunya",
+   "etiket": "FIRTINA | BAŞLANGIÇ",
+   "baslik": "DEV GEMİLERİ BATIRAN RÜZGÂRLAR NEREDE?",
+   "kamera": {
+    "merkez": [
+     20.0,
+     10.0
+    ],
+    "genislik_km": 11000
+   },
+   "kamera_son": {
+    "merkez": [
+     60.0,
+     -45.0
+    ],
+    "genislik_km": 8000
+   },
+   "ulkeler": [
+    {
+     "iso": "TR"
+    }
+   ],
+   "toplar": [
+    {
+     "iso": "TR",
+     "konum": [
+      35.0,
+      39.0
+     ],
+     "ifade": "saskin",
+     "sapka": "yok"
+    }
+   ],
+   "buyuk_yazi": {
+    "yazi": "NEDEN BURADALAR?",
+    "ust": "TİCARET YOLLARI",
+    "cumle": 0
+   },
+   "anlatim": [
+    {
+     "metin": "Okyanusları aşan ticaret gemilerini asırlarca yönlendiren bu korkunç güç nereden geliyor?",
+     "anlam": "neden"
+    },
+    {
+     "metin": "Rotayı rüzgâr çizer!",
+     "konusan": "TR",
+     "anlam": "tanim"
+    }
+   ]
+  },
+  {
+   "tur": "kure",
+   "merkez": [
+    0.0,
+    -45.0
+   ],
+   "merkez_son": [
+    80.0,
+    -45.0
+   ],
+   "akis": "ruzgar",
+   "baslik": "KÜKREYEN KIRKLAR KUŞAĞI",
+   "panel": [
+    {
+     "baslik": "ENLEM",
+     "deger": "40°-50° G"
+    }
+   ],
+   "anlatim": [
+    {
+     "metin": "Güney Yarımküre'de 40 ile 50 derece enlemleri arasında Kükreyen Kırklar kuşağı uzanır.",
+     "kartlar": [
+      "C5"
+     ],
+     "anlam": "tanim"
+    }
+   ]
+  },
+  {
+   "tur": "dunya",
+   "etiket": "RÜZGÂR | BATI KUŞAĞI",
+   "kamera": {
+    "merkez": [
+     70.0,
+     -48.0
+    ],
+    "genislik_km": 5000
+   },
+   "ulkeler": [
+    {
+     "iso": "ZA"
+    },
+    {
+     "iso": "AU"
+    }
+   ],
+   "oklar": [
+    {
+     "yol": [
+      [
+       20.0,
+       -45.0
+      ],
+      [
+       60.0,
+       -48.0
+      ],
+      [
+       110.0,
+       -45.0
+      ]
+     ],
+     "ikon": "gemi",
+     "renk": "#3498db"
+    }
+   ],
+   "rozetler": [
+    {
+     "ikon": "ulasim",
+     "deger": "93 km/sa",
+     "konum": [
+      65.0,
+      -46.0
+     ],
+     "renk": "#2980b9"
+    }
+   ],
+   "anlatim": [
+    {
+     "metin": "Hızı 93 kilometreye varan sert rüzgârlar, ticaret için hem servet hem mezar oldu.",
+     "kartlar": [
+      "C2"
+     ],
+     "anlam": "buyukluk"
+    }
+   ]
+  },
+  {
+   "tur": "olcek",
+   "baslik": "FIRTINA ŞİDDETİ VE YIKIM GÜCÜ",
+   "birim": "%",
+   "ogeler": [
+    {
+     "etiket": "Hız Artışı",
+     "deger": 5
+    },
+    {
+     "etiket": "Yıkım Artışı",
+     "deger": 50
+    }
+   ],
+   "anlatim": [
+    {
+     "metin": "Bir fırtınanın rüzgâr hızı yalnızca yüzde 5 arttığında, yıkıcı gücü yaklaşık yüzde 50 yükselir.",
+     "kartlar": [
+      "C22"
+     ],
+     "anlam": "karsilastirma"
+    }
+   ]
+  },
+  {
+   "tur": "dunya",
+   "etiket": "KASIRGA | ENERJİ VE ISI",
+   "kamera": {
+    "merkez": [
+     -70.0,
+     22.0
+    ],
+    "genislik_km": 4000
+   },
+   "kamera_son": {
+    "merkez": [
+     -80.0,
+     26.0
+    ],
+    "genislik_km": 2500
+   },
+   "ulkeler": [
+    {
+     "iso": "US"
+    }
+   ],
+   "noktalar": [
+    {
+     "konum": [
+      -75.0,
+      24.0
+     ],
+     "etiket": "Deniz Sıcaklığı",
+     "deger": "27 °C",
+     "ikon": "sicak",
+     "renk": "#e74c3c"
+    }
+   ],
+   "foto": [
+    {
+     "ara": "Hurricane from space orbit",
+     "konum": [
+      -65.0,
+      28.0
+     ],
+     "alt": "Kasırga Girdabı",
+     "cumle": 0
+    }
+   ],
+   "anlatim": [
+    {
+     "metin": "Gök gürültülü dev sistemlerin kasırgaya dönüşmesi için deniz suyu sıcaklığının yaklaşık 27 derece olması gerekir.",
+     "kartlar": [
+      "C11",
+      "C18"
+     ],
+     "anlam": "neden"
+    }
+   ]
+  },
+  {
+   "tur": "yazi",
+   "satirlar": [
+    "HER YIL",
+    "86 SİKLON"
+   ],
+   "vurgu": 1,
+   "alt": "Dünya genelinde oluşan ortalama tropikal fırtına",
+   "anlatim": [
+    {
+     "metin": "Yeryüzünde her yıl ortalama 86 tropikal siklon tropikal fırtına yoğunluğuna ulaşır.",
+     "kartlar": [
+      "C12",
+      "C19"
+     ],
+     "anlam": "buyukluk"
+    }
+   ]
+  },
+  {
+   "tur": "dunya",
+   "etiket": "BOYUT | KIYAS",
+   "kamera": {
+    "merkez": [
+     0.0,
+     32.0
+    ],
+    "genislik_km": 5500
+   },
+   "ulkeler": [
+    {
+     "iso": "TR"
+    }
+   ],
+   "noktalar": [
+    {
+     "konum": [
+      -20.0,
+      20.0
+     ],
+     "etiket": "Kasırga Çapı",
+     "deger": "800 km",
+     "ikon": "rekor",
+     "renk": "#e67e22"
+    }
+   ],
+   "toplar": [
+    {
+     "iso": "TR",
+     "konum": [
+      35.0,
+      39.0
+     ],
+     "ifade": "kararli",
+     "sapka": "yok"
+    }
+   ],
+   "bilgi_karti": {
+    "ust": "KASIRGA ÇAPI",
+    "baslik": "800 KM GENİŞLİK",
+    "alt": "Türkiye'nin doğu-batı mesafesinin yarısından fazla",
+    "deger": "800 km",
+    "ikon": "ulasim",
+    "cumle": 0
+   },
+   "anlatim": [
+    {
+     "metin": "Bir kasırganın genişliği 50 ila 800 kilometreye kadar ulaşabilir.",
+     "kartlar": [
+      "C15"
+     ],
+     "anlam": "karsilastirma"
+    }
+   ]
+  },
+  {
+   "tur": "dunya",
+   "etiket": "TARTIŞMA | SONUÇ",
+   "kamera": {
+    "merkez": [
+     15.0,
+     20.0
+    ],
+    "genislik_km": 9000
+   },
+   "ulkeler": [
+    {
+     "iso": "TR"
+    },
+    {
+     "iso": "GB"
+    },
+    {
+     "iso": "ES"
+    }
+   ],
+   "buyuk_yazi": {
+    "yazi": "RÜZGÂR OLMASAYDI?",
+    "ust": "HARİTA NASIL OLURDU?",
+    "cumle": 0
+   },
+   "anlatim": [
+    {
+     "metin": "Okyanusları aşan bu dev rüzgârlar olmasaydı küresel ticaret ve dünya haritası nasıl şekillenirdi?",
+     "anlam": "neden"
+    }
+   ]
+  }
+ ],
+ "_dikey": true
+}
