@@ -21,7 +21,7 @@ def ses():
     K = f"{D}/isler/ankara_1402/_ses"; os.makedirs(K, exist_ok=True); os.environ["GEMINI_API_KEY"] = open("/root/.gemini_anahtar").read().strip(); os.environ["MOTOR_TTS"] = "gemini"
     from motor.uretim import seslendirme; seslendirme.ONBELLEK = Path(K)
     for n in range(8):
-        try: r = seslendirme.olc([dict(id=i, metin=m, ton=t, okunus=m.replace('Bayezid', 'Bâ-ye-zîd')) if 'Bayezid' in m else dict(id=i, metin=m, ton=t) for i, t, m in F], "anlatici", yedek=False); break
+        try: r = seslendirme.olc([dict(id=i, metin=m, ton=t, okunus=m.replace('Bayezid', 'Bâyezîd')) if 'Bayezid' in m else dict(id=i, metin=m, ton=t) for i, t, m in F], "anlatici", yedek=False); break
         except Exception as e: print("deneme", n + 1, type(e).__name__, str(e)[:120], flush=True); time.sleep(20 * (n + 1))
     else: sys.exit("SES_OLMADI")
     o = {}
