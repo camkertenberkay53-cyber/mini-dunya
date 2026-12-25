@@ -1,0 +1,226 @@
+{
+ "muzik_bas": 465.4,
+ "kart": [
+  "Ankara 1402",
+  "Çok yakında Harp Sineması'nda"
+ ],
+ "akis": [
+  {
+   "ses": "f1",
+   "sure": 4.2,
+   "gec": 0.9,
+   "klip": [
+    {
+     "ad": "kle1_0",
+     "x": 0.45
+    }
+   ],
+   "efekt": [
+    [
+     "motor/studyo/ambiyans/ambiyans_ruzgar_bozkir.wav",
+     0,
+     0.35,
+     10
+    ]
+   ]
+  },
+  {
+   "ses": "f2",
+   "pay": 0.5,
+   "klip": [
+    {
+     "ad": "kv09_0",
+     "x": 0.3
+    }
+   ],
+   "etiket": [
+    "Yıldırım Bayezid",
+    "Osmanlı padişahı"
+   ],
+   "efekt": [
+    [
+     "motor/studyo/sfx_kutuphanesi/impact_low_blow.wav",
+     0,
+     0.5
+    ]
+   ]
+  },
+  {
+   "ses": "f3",
+   "pay": 0.5,
+   "klip": [
+    {
+     "ad": "z05_0",
+     "x": 0.5,
+     "kirp": "1728:972:96:86"
+    }
+   ],
+   "etiket": [
+    "Emir Timur",
+    "Timurlu hükümdarı"
+   ],
+   "efekt": [
+    [
+     "motor/studyo/sfx_kutuphanesi/impact_deep_down.wav",
+     0,
+     0.5
+    ]
+   ]
+  },
+  {
+   "ses": "f4",
+   "sure": 2.0,
+   "klip": [
+    {
+     "ad": "s05_0",
+     "bas": 0.4,
+     "x": 0.42
+    }
+   ],
+   "efekt": [
+    [
+     "motor/studyo/sfx_kutuphanesi/impact_stormy_one.wav",
+     0,
+     0.5
+    ],
+    [
+     "motor/studyo/ambiyans/ambiyans_savas_ugultu.wav",
+     0,
+     0.4,
+     12
+    ]
+   ]
+  },
+  {
+   "ses": "f5",
+   "sure": 1.8,
+   "klip": [
+    {
+     "ad": "kv06_0",
+     "bas": 0.8,
+     "x": 0.5
+    }
+   ]
+  },
+  {
+   "ses": "f6",
+   "sure": 3.0,
+   "klip": [
+    {
+     "ad": "kv05_0",
+     "bas": 0.4,
+     "x": 0.68
+    }
+   ],
+   "efekt": [
+    [
+     "motor/studyo/sfx_kutuphanesi/riser_gathering_mana.wav",
+     0,
+     0.35,
+     3.1
+    ]
+   ]
+  },
+  {
+   "sure": 0.7,
+   "klip": []
+  },
+  {
+   "sure": 5.0,
+   "klip": [
+    {
+     "ad": "kv01_0",
+     "bas": 0.5,
+     "x": 0.4,
+     "pay": 1.3
+    },
+    {
+     "ad": "d01_0",
+     "bas": 1.2,
+     "x": 0.5,
+     "pay": 1.2
+    },
+    {
+     "ad": "s05_0",
+     "bas": 2.6,
+     "x": 0.42,
+     "pay": 0.9
+    },
+    {
+     "ad": "kv05_0",
+     "bas": 2.6,
+     "x": 0.35,
+     "pay": 0.9
+    }
+   ],
+   "efekt": [
+    [
+     "motor/studyo/sfx_kutuphanesi/impact_nuclear_winter.wav",
+     0,
+     0.7
+    ],
+    [
+     "motor/studyo/ambiyans/ambiyans_savas_ugultu.wav",
+     0,
+     0.6,
+     8
+    ],
+    [
+     "motor/varlik/oga/kilic_starninjas/sword_clash.1.ogg",
+     0.35,
+     0.55
+    ],
+    [
+     "motor/varlik/oga/kilic_starninjas/sword_clash.4.ogg",
+     0.8,
+     0.55
+    ],
+    [
+     "motor/varlik/oga/kilic_starninjas/sword_clash.7.ogg",
+     1.2,
+     0.55
+    ],
+    [
+     "motor/varlik/oga/kilic_starninjas/sword_clash.2.ogg",
+     2.9,
+     0.55
+    ],
+    [
+     "motor/varlik/oga/kilic_starninjas/sword_clash.9.ogg",
+     3.6,
+     0.55
+    ],
+    [
+     "motor/varlik/oga/kilic_starninjas/sword_clash.5.ogg",
+     4.2,
+     0.55
+    ]
+   ]
+  },
+  {
+   "ses": "f7",
+   "sure": 4.2,
+   "gec": 0.5,
+   "klip": [
+    {
+     "ad": "s07_0",
+     "x": 0.33
+    }
+   ]
+  },
+  {
+   "ses": "f8",
+   "sure": 5.2,
+   "gec": 0.5,
+   "klip": [],
+   "kart": 1,
+   "efekt": [
+    [
+     "motor/studyo/sfx_kutuphanesi/impact_braam_show_title.wav",
+     0,
+     0.6
+    ]
+   ]
+  }
+ ]
+}
