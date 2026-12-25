@@ -174,7 +174,7 @@ def katman(P, faz, cikti, birlikler, oklar="", evre=0, ust="", an=None, kam=None
     for i, k in enumerate(x for x in birlikler.split(",") if x):
         b = B[k]; x, y, en, d = durum(b, t); tr = "osmanli" if renk(b, t)[0] > renk(b, t)[2] else "timur"; en *= 1.25
         D["etiketler"].append({"ad": b["ad"], "alt": b.get("komutan", ""), "taraf": tr, "yer": ekrana(P, x, y), "ac": .5 + .3 * i, "kapa": 99, "yuk": .045 + .035 * (i % 2)})
-        D["alanlar"].append({"kose": [ekrana(P, x + sx * en / 2, y + sy * d / 2) for sx, sy in ((-1, -1), (-1, 1), (1, 1), (1, -1))], "taraf": tr, "ac": .4 + .3 * i, "kapa": 99, "dolgu": .14, "yumusak": True})
+        D["alanlar"].append({"kose": [ekrana(P, x + sx * en / 2, y + sy * d / 2) for sx, sy in ((-1, -1), (-1, 1), (1, 1), (1, -1))], "taraf": tr, "ac": .4 + .3 * i, "kapa": 99, "dolgu": .06, "yumusak": True})
     E = sorted(D["etiketler"], key=lambda e: e["yer"][0]); en_ = lambda e: max(len(e["ad"]) * 15.5, len(e["alt"]) * 11.5) / 1920 + .03; koy = []
     for e in E:                                                                 # etiketler birbirini örtmesin: çakışan yukarı çıkar
         for yuk in np.arange(.045, .40, .012):
@@ -182,7 +182,7 @@ def katman(P, faz, cikti, birlikler, oklar="", evre=0, ust="", an=None, kam=None
             if all(k[2] < o[0] or o[2] < k[0] or k[3] < o[1] or o[3] < k[1] for o in koy) and not any(o is not e and k[0] < o["yer"][0] < k[2] and k[1] < o["yer"][1] < k[3] + .02 for o in E): break
         e["yuk"] = float(yuk); koy.append(k)
     for k in (x for x in oklar.split(",") if x):
-        b = B[k]; p, q = durum(b, t - .85), durum(b, t + .15); yon = np.sign(q[0] - p[0]) or 1; X = q[0] + yon * q[2] * .75; D["oklar"].append({"yol": [ekrana(P, p[0] + (X - p[0]) * f, p[1] + (q[1] - p[1]) * f) for f in (0, .5, 1)], "taraf": "osmanli" if renk(b, t)[0] > renk(b, t)[2] else "timur", "ac": 1.4, "kapa": 99, "en": .02})
+        b = B[k]; p, q = durum(b, t - .85), durum(b, t + .15); yon = np.sign(q[0] - p[0]) or 1; X = q[0] + yon * q[2] * .75; D["oklar"].append({"yol": [ekrana(P, p[0] + (X - p[0]) * f, p[1] + (q[1] - p[1]) * f) for f in (0, .5, 1)], "taraf": "osmanli" if renk(b, t)[0] > renk(b, t)[2] else "timur", "ac": 1.4, "kapa": 99, "en": .014, "saydam": .72})
     if an: D["anlar"] = [{"baslik": an.split("|")[0], "satir": an.split("|")[1:], "ac": 1.8, "kapa": 99}]
     json.dump(D, open(cikti, "w"), ensure_ascii=False, indent=1)
 

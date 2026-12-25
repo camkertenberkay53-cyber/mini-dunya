@@ -65,7 +65,7 @@ def yol_ciz(cr, P): cr.move_to(*P[0]); [cr.line_to(*q) for q in P[1:]]; cr.close
 
 
 def ok_ciz(cr, o, H, w, h, t, W, Hh):
-    a = yum((t - o["ac"]) / .3) * yum((o["kapa"] - t) / .4); u = yum((t - o["ac"]) / o.get("sur", 1.6))
+    a = yum((t - o["ac"]) / .3) * yum((o["kapa"] - t) / .4) * o.get("saydam", 1); u = yum((t - o["ac"]) / o.get("sur", 1.6))
     if a <= .01 or u < .02: return
     C = egri(o["yol"]); asp = W / Hh; L = np.r_[0, np.cumsum(np.hypot(np.diff(C[:, 0]) * asp, np.diff(C[:, 1]) * 2.2))]; son = L[-1] * u; s = np.linspace(0, son, 60); K = np.c_[np.interp(s, L, C[:, 0]), np.interp(s, L, C[:, 1])]; g_ = onde(H, K, w, h)
     if not g_[-1]: return
@@ -88,7 +88,7 @@ def alan_ciz(cr, o, H, w, h, t, W, Hh):
     for i in range(len(P)): Q += [P[i] * (1 - s) + P[(i + 1) % len(P)] * s for s in np.linspace(0, 1, 16, endpoint=False)]
     Q = yere(H, Q, w, h) * [W, Hh]; R = RENK[o["taraf"]]; k_ = Hh / 1080
     if o.get('yumusak'):                                    # sınır çizgisi yok: birliğin üstünde hafif renk, kenarı eriyen
-        for g_, q in ((26, .05), (16, .06), (7, .08)): yol_ciz(cr, Q); cr.set_source_rgba(*R, q * a); cr.set_line_width(g_ * k_); cr.set_line_join(cairo.LINE_JOIN_ROUND); cr.stroke()
+        for g_, q in ((26, .02), (16, .025), (7, .03)): yol_ciz(cr, Q); cr.set_source_rgba(*R, q * a); cr.set_line_width(g_ * k_); cr.set_line_join(cairo.LINE_JOIN_ROUND); cr.stroke()
         yol_ciz(cr, Q); cr.set_source_rgba(*R, o.get('dolgu', .15) * a); cr.fill(); return
     yol_ciz(cr, Q); cr.set_source_rgba(*R, o.get('dolgu', .07) * a); cr.fill_preserve(); cr.set_source_rgba(0, 0, 0, .4 * a); cr.set_line_width(5 * k_); cr.stroke(); u = yum((t - o["ac"]) / 1.1); n = max(2, int(len(Q) * u)); cr.move_to(*Q[0]); [cr.line_to(*q) for q in Q[1:n]]
     if u >= .99: cr.close_path()
