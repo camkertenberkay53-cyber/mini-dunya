@@ -43,7 +43,7 @@ t = 0.0; C, Y, A, E = [], [], [], []
 for o in P["akis"]:
     s = max(o.get("sure", 0), (len(V[o["ses"]]) / SR + o.get("pay", .45)) if o.get("ses") else 0); s = round(s * FPS) / FPS
     if o.get("ses"): A.append((t + o.get("gec", .15), V[o["ses"]]))
-    if o.get("etiket"): Y.append((t + .3, t + s - .15, o["etiket"]))
+    if o.get("etiket"): Y.append((t + o.get('etiket_gec', .3), t + s - .15, o["etiket"]))
     if o.get("ses") and o["ses"] != "f8": E.append((t + .1, t + s - .05, next(m for i, _, m in F if i == o["ses"])))
     for e in o.get("efekt", []): A.append((t + e[1], wav(e[0], 0, e[3] if len(e) > 3 else None) * e[2]))
     top = sum(k.get("pay", 1) for k in o["klip"]) if o["klip"] else 1; u = t
