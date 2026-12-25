@@ -1,0 +1,268 @@
+{
+ "konu": "Panama Kanalı açılmadan gemiler hangi yoldan giderdi",
+ "format": "shorts",
+ "kimlik": "s-2026-12-26-panama-kanali-acilmadan-gemiler-hangi-yoldan-gid",
+ "motor": "anlatim",
+ "notlar": [
+  "haritalar: ['rota']",
+  "anlatım temposu 13.4 → 14.5 kr/sn (%8 hızlandırıldı)"
+ ],
+ "tarz": "dunya",
+ "cesitlilik": {
+  "kanca": "karar",
+  "aci": "hata",
+  "kapanis": "haklı"
+ },
+ "dil": "tr",
+ "arama": [
+  "Horn Burnu",
+  "Macellan Boğazı",
+  "Panama Kanalı"
+ ],
+ "kanca_benzerligi": {
+  "oran": 0.58,
+  "en_benzer": "Tarihin akışı, tek bir liderin nükleer silah teknolojisiyle Ay'ı vurma kararıyla baştan yazılabilirdi."
+ },
+ "dogrulama": [
+  "çıkarıldı: 'Ağustos 1914'te açılan 82 kilometrelik kanal, yolu binlerce ' (Kanalın yolu binlerce kilometre kısalttığı bilgisi kartlarda)",
+  "1 sahne cümlesi kalmadığı için çıkarıldı"
+ ],
+ "tamamlanan_konumlar": 1,
+ "atilan_ogeler": [
+  "sahne 5 devletler: {\"ad\": \"Şili\", \"rakip\": false, \"yayilma_merkezi\": \"Santiago\" → 'Şili' 1960 sınır verisinde yok",
+  "sahne 5 rotalar: {\"yol\": [\"Atlantik\", \"Macellan Boğazı\", \"Pasifik\"], \"ikon\":  → 'Macellan Boğazı' konumu bilinmiyor (konum: [boylam, enlem] verilmeli)"
+ ],
+ "kelime": 97,
+ "diyalog_cumle": 1,
+ "ses_modeli": "gemini-3.8-flash-tts",
+ "ses_motoru": [
+  "gemini"
+ ],
+ "anlamsal_plan": [
+  {
+   "sahne": 1,
+   "tur": "dunya",
+   "anlam": "olay",
+   "fiil_uyumu": null,
+   "kamera_niyeti": "yaklas",
+   "kamera": "yaklas"
+  },
+  {
+   "sahne": 2,
+   "tur": "kure",
+   "anlam": "neden",
+   "fiil_uyumu": null,
+   "kamera_niyeti": "kay",
+   "kamera": "yok"
+  },
+  {
+   "sahne": 3,
+   "tur": "dunya",
+   "anlam": "tanim",
+   "fiil_uyumu": null,
+   "kamera_niyeti": "serbest",
+   "kamera": "yaklas"
+  },
+  {
+   "sahne": 4,
+   "tur": "olcek",
+   "anlam": "buyukluk",
+   "fiil_uyumu": true,
+   "kamera_niyeti": "uzaklas",
+   "kamera": "yok"
+  },
+  {
+   "sahne": 5,
+   "tur": "harita",
+   "anlam": "hareket",
+   "fiil_uyumu": false,
+   "kamera_niyeti": "takip",
+   "kamera": "yaklas"
+  },
+  {
+   "sahne": 6,
+   "tur": "nokta",
+   "anlam": "sure",
+   "fiil_uyumu": false,
+   "kamera_niyeti": "sabit",
+   "kamera": "yok"
+  },
+  {
+   "sahne": 7,
+   "tur": "dunya",
+   "anlam": "karsilastirma",
+   "fiil_uyumu": false,
+   "kamera_niyeti": "kay",
+   "kamera": "sabit"
+  }
+ ],
+ "gorsel_birlesim": {
+  "palet": "altin",
+  "yazi": "modern",
+  "gecis": "murekkep",
+  "kamera": "sabit",
+  "doku": "vinyet",
+  "yon": 1,
+  "cerceve": "tam",
+  "dekor_tohum": 641206,
+  "gecis_sn": 0.57
+ },
+ "gorunum": "altin",
+ "resim": {
+  "planli": 0,
+  "uretilen": 0
+ },
+ "duzen": {
+  "gorsel": 0.0,
+  "harita": 0.12,
+  "infografik": 0.88
+ },
+ "ses_temposu": {
+  "once": 13.43,
+  "sonra": 14.48,
+  "hedef": 15.0
+ },
+ "_tempo_orani": 1.08,
+ "sure_sn": 49.47,
+ "klip": {
+  "adet": 0,
+  "ekran_sn": 0,
+  "oran": 0.0
+ },
+ "gorsel_atif": [],
+ "foto_sayisi": 0,
+ "yakin_sayisi": 0,
+ "olcek_hesap": [],
+ "fizik_model": [],
+ "arsiv_sayisi": 0,
+ "yazi_cakismasi": 0,
+ "uydu_doku": {
+  "ad": "nasa_21600",
+  "genislik": 16384
+ },
+ "gorsel_tekrar": {
+  "kare": 33,
+  "tekrar_orani": 0.0
+ },
+ "sinir_kaynaklari": [],
+ "gorsel_imza": [
+  "dunya:toplar",
+  "kure:akis",
+  "dunya:buyuk_yazi",
+  "olcek",
+  "harita",
+  "nokta",
+  "dunya:toplar"
+ ],
+ "gorsel_kimlik": {
+  "sahne": [
+   "dunya:toplar",
+   "kure:akis",
+   "dunya:buyuk_yazi",
+   "olcek",
+   "harita",
+   "nokta",
+   "dunya:toplar"
+  ],
+  "animasyon": [
+   "akis",
+   "buyuk_yazi",
+   "dunya",
+   "harita",
+   "kure",
+   "nokta",
+   "olcek",
+   "toplar",
+   "ulkeler"
+  ],
+  "kamera": [
+   "yaklas",
+   "yok",
+   "yaklas",
+   "yok",
+   "yaklas",
+   "yok",
+   "sabit"
+  ],
+  "varlik": [
+   "ikon:sicak"
+  ],
+  "zemin": [
+   "gorunum:altin",
+   "aile:dunya",
+   "aile:harita",
+   "aile:kure",
+   "aile:nokta",
+   "aile:olcek",
+   "palet:altin",
+   "yazi:modern",
+   "gecis:murekkep",
+   "kameradili:sabit",
+   "doku:vinyet",
+   "cerceve:tam"
+  ]
+ },
+ "kare_izi": [
+  "f0d9f4f5f2eaf82c|5f4e3f5b4684ad4b3c472842|2ea3a844335041431b3140370d182b1d",
+  "f1daeac9e994fabc|5f4d52435292a54c3c31373d|2ca9a94336503e3127434d210a112a20",
+  "f1dab1c9cdcdf838|5a4e4e4d4f7daa4636403d46|2fa5b24130494836203a4f270c132b1b",
+  "719bd558edf5f8b9|625c57474377bf38363f2f45|198da43a3a51543b1d455b2d0c142d1f",
+  "719bd4d4e4ddfc39|6856504b3e7cb4373851353a|1e849f3d3042553f1e545c360d142d1f",
+  "71999ad0f4ddfcb8|6f48564d3775be3d33473942|1786a23d343d5f3d1f4669350c122d1c",
+  "71bd9a92d1ccfc39|7158444b4766c0472f483938|1e7f974836305544223c61470c122f27",
+  "aac03513b2f0ab87|6b444d57545d9f4243563345|33785f304c4c74573071763204030305",
+  "aac83933b2f02a0f|643e4f61455f9c464e4c463d|326f5930455a6b4e2b7f853005050504",
+  "aac83977aaf06907|4f444e664b4cb1405549404b|31666033456059472986933004050504",
+  "aaf82373aaf069a7|533a5c6a4c439f574a543749|30646233407153452a89873304060605",
+  "e06bf4c131b9fce4|5c534c584d8180484a3b4b3e|197e5c2d3d8a652c203e3a1c0f3a641a",
+  "7847d0c470f0ce7c|6241415a507d974144434c3e|108077352b8c6e2c15564e170c2a3d23",
+  "f9c3e0c7e3f9cb7e|634a4459388c9e2f44474649|1d958331355d25251f675c460f182241",
+  "e9c9c0c7e1f9e863|633c3e4646919a3745584747|1f9f942e454d201e217a61290f2c241f",
+  "94e0c4a283cea08b|442e2f8c6189ff322b160c16|6bbaab6b2a2e291d405a1b1b2b0d0c05",
+  "96b286cca1c6f082|ce1f132d3146ff3023131797|497b6e4a36610304c5ed070b04070704",
+  "b2b28ccaaaccf082|ff1115290f55dc1814220fd9|2a4c412d223c7c69748b685c02040402",
+  "a2bc9acaaaccc49e|ff200c151658c61a0d0f1ae0|25454f3521397d767085615702040402",
+  "3c7606040d0cb4ac|ab8c52552f3555253f592181|1515477112082389120699d31415633c",
+  "e4e9c9d3b918e53e|73675c733d40723e36544254|156c6421148f9241453c6b0d0a0a1854",
+  "e4ccc8cbb818e6af|8b4e545b34396d3a4b654a61|14826c2a27989e1442468515090a0a17",
+  "c4c6c8c97418b64c|7043505b324176553b6a466f|305e4a40319aa1093a43873a0909090e",
+  "d684c8c8fa1cb659|793d4e44433a7e5e5d604e4a|4b4f274c3c899c0f3047805c0708080c",
+  "ccc4b2e8618ff053|ae161f1b1edbff2814281a43|36c0cd3d0587890509595a0903070704",
+  "cceca0e025b9f0a6|6c1a304e3090ff33313f1333|2fa9ba3704627c06077b9f0c04070704",
+  "c8f8a0a8a529e882|542b2c314c78ff32303d1931|2a97ad2f4b6460063171820c03050503",
+  "c8d8b09a3a1491c8|4c2c365b5f74d03d3d4d4140|19586a1b524f6e3348244a3b24234d36",
+  "69e3f478dadad3d5|5a3c33404391b55045483f49|24845b232072832f0e227130192f5020",
+  "79e3f2737bfaf39d|72523645317893414c4b4b58|2ba77a29174234280c288f391c2a6523",
+  "69e3f2337979b35d|5f5a38354577b34746444050|2d9c852a1c4b3824122394350b206b23",
+  "69e360b33838f37d|6752363c3779ac463d544256|29a98a271f4b3a2a0e1ca4300b1d601f",
+  "69e3a2b33838f258|5557463a478ba5492d464255|2daa802a253e3727151ea62f0b20631b"
+ ],
+ "ozgunluk": {
+  "puan": 74,
+  "karsilastirilan": 10,
+  "en_benzer": [
+   {
+    "video": "s-2026-12-26-gundem",
+    "sahne": 0.238,
+    "animasyon": 0.583,
+    "kamera": 0.6,
+    "varlik": 0.2,
+    "zemin": 0.353,
+    "kare": 0.03,
+    "toplam": 0.261
+   }
+  ]
+ },
+ "kalite_hatalari": [],
+ "gecti": true,
+ "mp4": {
+  "yol": "/tmp/otonom_cikti/video/s-2026-12-26-panama-kanali-acilmadan-gemiler-hangi-yoldan-gid.mp4",
+  "boyut": 26241046
+ },
+ "bolumler": null,
+ "sure_toplam_sn": 597.7,
+ "maliyet": {
+  "usd": 0.0802,
+  "tl": 4.01
+ }
+}

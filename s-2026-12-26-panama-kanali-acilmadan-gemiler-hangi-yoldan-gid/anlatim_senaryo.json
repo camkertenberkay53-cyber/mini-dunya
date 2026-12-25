@@ -1,0 +1,295 @@
+{
+ "baslik": "Panama Kanalı Yokken Gemiler Nereden Geçiyordu? 🚢🌊",
+ "aciklama": "1914 yılında Panama Kanalı açılmadan önce gemilerin okyanus değiştirmek için göze aldığı ölümcül rota ve tek bir kararın değiştirdiği denizcilik tarihi! Horn Burnu ve Macellan Boğazı'nın bilinmeyen hikâyesi.",
+ "sahneler": [
+  {
+   "tur": "dunya",
+   "etiket": "DENİZCİLİK | BÜYÜK KARAR",
+   "baslik": "TEK BİR KARAR HER ŞEYİ DEĞİŞTİRDİ!",
+   "kamera": {
+    "merkez": [
+     -79.5,
+     9.0
+    ],
+    "genislik_km": 1500
+   },
+   "kamera_son": {
+    "merkez": [
+     -79.6,
+     9.1
+    ],
+    "genislik_km": 600
+   },
+   "ulkeler": [
+    {
+     "iso": "PA",
+     "renk": "#e74c3c"
+    }
+   ],
+   "toplar": [
+    {
+     "iso": "PA",
+     "konum": [
+      -79.5,
+      9.0
+     ],
+     "ifade": "kararli"
+    }
+   ],
+   "anlatim": [
+    {
+     "metin": "Tarihin akışı, Ferdinand de Lesseps'in 1881'de Panama'da kazmayı vurma kararıyla baştan yazıldı.",
+     "kartlar": [
+      "C17",
+      "C23"
+     ],
+     "anlam": "olay"
+    },
+    {
+     "metin": "Artık dev kıtayı dolaşmak yok!",
+     "konusan": "PA",
+     "anlam": "tanim"
+    }
+   ]
+  },
+  {
+   "tur": "kure",
+   "baslik": "DÜNYANIN EN TEHLİKELİ SULARI",
+   "merkez": [
+    -70.0,
+    -40.0
+   ],
+   "merkez_son": [
+    -67.0,
+    -56.0
+   ],
+   "akis": "ruzgar",
+   "panel": [
+    {
+     "baslik": "RÜZGÂR HIZI",
+     "deger": "100 km/sa"
+    }
+   ],
+   "anlatim": [
+    {
+     "metin": "Çünkü o kanal açılmadan önce gemiler, dünyanın en fırtınalı rotasını aşmak zorundaydı.",
+     "kartlar": [
+      "C3",
+      "C5",
+      "C6"
+     ],
+     "anlam": "neden"
+    }
+   ]
+  },
+  {
+   "tur": "dunya",
+   "etiket": "1. GEÇİT | HORN BURNU",
+   "buyuk_yazi": {
+    "yazi": "1. HORN BURNU",
+    "ust": "GÜNEY AMERİKA'NIN UCU",
+    "cumle": 0
+   },
+   "kamera": {
+    "merkez": [
+     -67.29,
+     -55.98
+    ],
+    "genislik_km": 2500
+   },
+   "kamera_son": {
+    "merkez": [
+     -67.29,
+     -55.98
+    ],
+    "genislik_km": 1200
+   },
+   "ulkeler": [
+    {
+     "iso": "CL"
+    }
+   ],
+   "noktalar": [
+    {
+     "konum": [
+      -67.29,
+      -55.98
+     ],
+     "etiket": "Horn Burnu",
+     "deger": "56° Güney",
+     "ikon": "sicak",
+     "renk": "#3498db"
+    }
+   ],
+   "anlatim": [
+    {
+     "metin": "Birinci yol: Güney Amerika'nın en güney ucundaki 56 derece enlemindeki buz gibi Horn Burnu'ydu.",
+     "kartlar": [
+      "C2",
+      "C6",
+      "C30"
+     ],
+     "anlam": "tanim"
+    }
+   ]
+  },
+  {
+   "tur": "olcek",
+   "baslik": "KORKUNÇ DEV DALGALAR",
+   "birim": "m",
+   "ogeler": [
+    {
+     "etiket": "Horn Burnu Canavar Dalgaları",
+     "deger": 30
+    },
+    {
+     "etiket": "Boğaziçi Köprüsü Yüksekliği",
+     "deger": 64
+    }
+   ],
+   "anlatim": [
+    {
+     "metin": "Burada rüzgâr saatte 100 kilometreyi, dev canavar dalgalar ise tam 30 metreyi buluyordu!",
+     "kartlar": [
+      "C5",
+      "C7"
+     ],
+     "anlam": "buyukluk"
+    }
+   ]
+  },
+  {
+   "tur": "harita",
+   "yil": 1900,
+   "harita_turu": "rota",
+   "kamera": {
+    "merkez": [
+     -70.0,
+     -53.0
+    ],
+    "genislik_km": 1800
+   },
+   "kamera_son": {
+    "merkez": [
+     -71.0,
+     -53.5
+    ],
+    "genislik_km": 900
+   },
+   "devletler": [
+    {
+     "ad": "Şili",
+     "rakip": false,
+     "yayilma_merkezi": "Santiago"
+    }
+   ],
+   "rotalar": [
+    {
+     "yol": [
+      "Atlantik",
+      "Macellan Boğazı",
+      "Pasifik"
+     ],
+     "ikon": "gemi",
+     "etiket": "Buharlı Gemi Rotası",
+     "tur": "rota"
+    }
+   ],
+   "sehirler": [
+    {
+     "ad": "Punta Arenas",
+     "vurgu": true,
+     "konum": [
+      -70.9,
+      -53.15
+     ]
+    }
+   ],
+   "anlatim": [
+    {
+     "metin": "İkinci alternatif olan Macellan Boğazı ise özellikle buharlı gemilerin ana geçiş kapısıydı.",
+     "kartlar": [
+      "C14"
+     ],
+     "anlam": "hareket"
+    }
+   ]
+  },
+  {
+   "tur": "nokta",
+   "baslik": "BOUNTY GEMİSİNİN ÇARESİZLİĞİ (GÜN)",
+   "birim": "1 nokta = 1 gün mücadele",
+   "gruplar": [
+    {
+     "etiket": "İlerleyemeden Geçen",
+     "deger": 31
+    },
+    {
+     "etiket": "Kalan Ay",
+     "deger": 69
+    }
+   ],
+   "anlatim": [
+    {
+     "metin": "Meşhur Bounty gemisi batıya geçmek için 31 gün savaşıp sadece 85 mil ilerleyebilmişti.",
+     "kartlar": [
+      "C11"
+     ],
+     "anlam": "sure"
+    }
+   ]
+  },
+  {
+   "tur": "dunya",
+   "etiket": "KARAR ANI | SEN OLSAN?",
+   "buyuk_yazi": {
+    "yazi": "SEN HANGİSİNİ SEÇERDİN?",
+    "ust": "FIRTINA MI KANAL MI?",
+    "cumle": 0
+   },
+   "kamera": {
+    "merkez": [
+     -75.0,
+     -20.0
+    ],
+    "genislik_km": 9000
+   },
+   "ulkeler": [
+    {
+     "iso": "PA"
+    },
+    {
+     "iso": "CL"
+    }
+   ],
+   "toplar": [
+    {
+     "iso": "PA",
+     "konum": [
+      -79.5,
+      9.0
+     ],
+     "ifade": "mutlu"
+    },
+    {
+     "iso": "CL",
+     "konum": [
+      -70.0,
+      -33.0
+     ],
+     "ifade": "uzgun"
+    }
+   ],
+   "anlatim": [
+    {
+     "metin": "Tarihin akışını değiştiren o karardan önce kaptan olsaydın, 30 metrelik dev dalgalarla savaşmayı göze alır mıydın?",
+     "kartlar": [
+      "C7"
+     ],
+     "anlam": "karsilastirma"
+    }
+   ]
+  }
+ ],
+ "_dikey": true
+}
