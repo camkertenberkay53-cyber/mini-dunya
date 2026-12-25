@@ -1,0 +1,18 @@
+"""Ankara üretim hücresi: taze makinede her şeyi tek başına kurar ve üretir.
+Hücre: import urllib.request as u; exec(u.urlopen("<raw>/film2/colab/hucre_ankara.py").read().decode())"""
+import os, subprocess, time
+from google.colab import drive, userdata
+print(subprocess.run(["nvidia-smi", "--query-gpu=name,memory.total", "--format=csv,noheader"], capture_output=True, text=True).stdout.strip() or "GPU YOK", flush=True)
+drive.mount("/content/drive")
+try:
+    with open(os.open("/root/.gemini_anahtar", os.O_WRONLY | os.O_CREAT | os.O_TRUNC, 0o600), "w") as f: f.write(userdata.get("GEMINI_API_KEY").strip())
+except Exception as e: print("Gemini anahtarı atlandı:", type(e).__name__)              # kare ve klip üretimi için gerekmez
+if not os.path.exists("/content/md2"): subprocess.run(["git", "clone", "-q", "--depth", "1", "-b", "film2", "https://github.com/camkertenberkay53-cyber/mini-dunya", "/content/md2"], check=True)
+if subprocess.run(["pgrep", "-f", r"film_gece\.sh"], capture_output=True).returncode != 0:
+    subprocess.Popen(["bash", "/content/md2/colab/ankara_film_gece.sh"], cwd="/content/md2", start_new_session=True, stdin=subprocess.DEVNULL, stdout=open("/content/ankara.log", "a"), stderr=subprocess.STDOUT); print("ANKARA_BASLADI", flush=True); time.sleep(20)
+son = None
+while subprocess.run(["pgrep", "-f", r"film_gece\.sh"], capture_output=True).returncode == 0:
+    s = subprocess.run("grep -aE 'VIDEO |KARE |KUR_TAMAM|ANA_KARE|OLMADI|rror' /content/drone.log | tail -n 1", shell=True, capture_output=True, text=True).stdout.strip()[:160]
+    if s != son: print(time.strftime("%H:%M"), s, flush=True); son = s
+    time.sleep(60)
+print("IS_BITTI", flush=True)
