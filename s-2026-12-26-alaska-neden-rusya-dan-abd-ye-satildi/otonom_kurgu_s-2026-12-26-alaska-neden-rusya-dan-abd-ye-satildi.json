@@ -1,0 +1,289 @@
+{
+ "konu": "Alaska neden Rusya'dan ABD'ye satıldı",
+ "format": "shorts",
+ "kimlik": "s-2026-12-26-alaska-neden-rusya-dan-abd-ye-satildi",
+ "motor": "anlatim",
+ "notlar": [
+  "haritalar: ['savas']",
+  "anlamsal kamera: 2 sahneye anlama göre kamera hareketi verildi",
+  "anlatım temposu 12.2 → 13.2 kr/sn (%8 hızlandırıldı)"
+ ],
+ "tarz": "dunya",
+ "cesitlilik": {
+  "kanca": "soru",
+  "aci": "miras",
+  "kapanis": "en"
+ },
+ "dil": "tr",
+ "arama": [
+  "Alaska'nın satın alımı",
+  "Rus Amerikası",
+  "Kırım Savaşı"
+ ],
+ "kanca_benzerligi": {
+  "oran": 0.41,
+  "en_benzer": "Bir kentin göbeğinde bağımsız bir ülke olabileceğini hiç düşündün mü?"
+ },
+ "dogrulama": [
+  "düzeltildi: 'Satılan bu devasa bölge 1.518.800 kilometrekareydi' → 'Satılan bu devasa bölge 1.518.800 kilometrekareydi' (Türkiye ile karşılaştırma kartlarda bulunmamaktadır.)",
+  "düzeltildi: '2. BİTEN KAYNAKLAR: Bölgedeki üç yüz binlik deniz ' → '2. BİTEN KAYNAKLAR: Bölgedeki üç yüz binlik deniz ' (Kartta deniz samuru nüfusunun tamamen tükendiği değil, nered)",
+  "çıkarıldı: '1896'da Klondike'da zengin altın bulunmasıyla ABD tarihi bir' (Klondike Altına Hücumu 1896'da belirtilse de ABD'nin 'tarihi)"
+ ],
+ "tamamlanan_konumlar": 1,
+ "atilan_ogeler": [],
+ "kelime": 109,
+ "diyalog_cumle": 2,
+ "ses_modeli": "gemini-3.8-flash-tts",
+ "ses_motoru": [
+  "gemini"
+ ],
+ "anlamsal_plan": [
+  {
+   "sahne": 1,
+   "tur": "dunya",
+   "anlam": "neden",
+   "fiil_uyumu": null,
+   "kamera_niyeti": "kay",
+   "kamera": "sabit"
+  },
+  {
+   "sahne": 2,
+   "tur": "olcek",
+   "anlam": "karsilastirma",
+   "fiil_uyumu": true,
+   "kamera_niyeti": "kay",
+   "kamera": "yok"
+  },
+  {
+   "sahne": 3,
+   "tur": "harita",
+   "anlam": "olay",
+   "fiil_uyumu": null,
+   "kamera_niyeti": "yaklas",
+   "kamera": "yaklas"
+  },
+  {
+   "sahne": 4,
+   "tur": "dunya",
+   "anlam": "degisim",
+   "fiil_uyumu": true,
+   "kamera_niyeti": "sabit",
+   "kamera": "sabit"
+  },
+  {
+   "sahne": 5,
+   "tur": "dunya",
+   "anlam": "neden",
+   "fiil_uyumu": null,
+   "kamera_niyeti": "kay",
+   "kamera": "kay"
+  },
+  {
+   "sahne": 6,
+   "tur": "yazi",
+   "anlam": "olay",
+   "fiil_uyumu": null,
+   "kamera_niyeti": "yaklas",
+   "kamera": "yok"
+  },
+  {
+   "sahne": 7,
+   "tur": "dunya",
+   "anlam": "tanim",
+   "fiil_uyumu": null,
+   "kamera_niyeti": "serbest",
+   "kamera": "sabit"
+  }
+ ],
+ "gorsel_birlesim": {
+  "palet": "gece",
+  "yazi": "manset",
+  "gecis": "capraz",
+  "kamera": "itis",
+  "doku": "vinyet",
+  "yon": 1,
+  "cerceve": "tam",
+  "dekor_tohum": 270351,
+  "gecis_sn": 0.35
+ },
+ "gorunum": "gece",
+ "resim": {
+  "planli": 0,
+  "uretilen": 0
+ },
+ "duzen": {
+  "gorsel": 0.0,
+  "harita": 0.13,
+  "infografik": 0.87
+ },
+ "ses_temposu": {
+  "once": 12.22,
+  "sonra": 13.19,
+  "hedef": 15.0
+ },
+ "_tempo_orani": 1.08,
+ "sure_sn": 63.74,
+ "klip": {
+  "adet": 0,
+  "ekran_sn": 0,
+  "oran": 0.0
+ },
+ "gorsel_atif": [
+  "Centro histórico de Skagway, Alaska, Estados Unidos, 2017-08-18, DD 41.jpg — Diego Delso, CC BY-SA 4.0 (Wikimedia Commons)"
+ ],
+ "foto_sayisi": 1,
+ "yakin_sayisi": 0,
+ "olcek_hesap": [],
+ "fizik_model": [],
+ "arsiv_sayisi": 0,
+ "yazi_cakismasi": 0,
+ "uydu_doku": {
+  "ad": "nasa_21600",
+  "genislik": 16384
+ },
+ "gorsel_tekrar": {
+  "kare": 42,
+  "tekrar_orani": 0.024
+ },
+ "sinir_kaynaklari": [
+  {
+   "devlet": "Osmanlı",
+   "kaynak": "Ottoman Empire",
+   "sinir_yili": 1880
+  },
+  {
+   "devlet": "Rusya",
+   "kaynak": "Russian Empire",
+   "sinir_yili": 1880
+  }
+ ],
+ "gorsel_imza": [
+  "dunya:toplar",
+  "olcek",
+  "harita:savas",
+  "dunya:ulkeler",
+  "dunya:toplar",
+  "yazi",
+  "dunya:foto"
+ ],
+ "gorsel_kimlik": {
+  "sahne": [
+   "dunya:toplar",
+   "olcek",
+   "harita:savas",
+   "dunya:ulkeler",
+   "dunya:toplar",
+   "yazi",
+   "dunya:foto"
+  ],
+  "animasyon": [
+   "buyuk_yazi",
+   "dunya",
+   "foto",
+   "harita",
+   "olcek",
+   "savas",
+   "toplar",
+   "ulkeler",
+   "yazi"
+  ],
+  "kamera": [
+   "sabit",
+   "yok",
+   "yaklas",
+   "sabit",
+   "kay",
+   "yok",
+   "sabit"
+  ],
+  "varlik": [
+   "foto:alaska gold rush klondike historical",
+   "ikon:hayvan"
+  ],
+  "zemin": [
+   "gorunum:gece",
+   "aile:dunya",
+   "aile:harita",
+   "aile:olcek",
+   "aile:yazi",
+   "palet:gece",
+   "yazi:manset",
+   "gecis:capraz",
+   "kameradili:itis",
+   "doku:vinyet",
+   "cerceve:tam"
+  ]
+ },
+ "kare_izi": [
+  "f0f0f4e4f52a8b04|3c242f4768b9da4a37492636|2b9f9f363972682d3032423f0a070d12",
+  "33f0f4d00c1aba2e|38222a374ad9df4441492e3d|2fb3a44755858a24190829230704091f",
+  "33f02cd00c5e2b17|432d213e4eb3c5444d583345|40d3bb54474d56271c08362f0a06081f",
+  "73a38c501d763b87|572d243f3a5ce7465d6b473e|1e8e894d6e6970311e113a4010090f28",
+  "f3abc8521c1a6b1d|5528344c3b8b9a4754655446|20807e40817962382c0e3d41130a0d21",
+  "71c3ccfa4c0eab85|4d282d373f6ecf4b556b4c49|178c88365f6f5d453a1f3f4b0e090b1d",
+  "ecece08ecccca198|5120166b61dcff442320131a|37d0ea311e21180c5fb1161621080703",
+  "e4e434c0a0cc8000|e70918173166ff3b1c0d158a|1cacb61e5170020294b62c1801020201",
+  "c4eceacaaacc8a00|ff0e0d1a2144bd1d1d110bd3|105d7c243041897f576a5c4d01010101",
+  "d4ec3acaaaccc000|ff100a12293bba20130c10cf|11587c283041867e586a5c4e01010101",
+  "810e8861d713ab31|4c404d3e41506e4f5b8a446a|7c150d093f391b1d76492b61504e7241",
+  "2cf0e8d40f287da9|4731455955668c61674b4343|31342b19456187475e28292f30424c3a",
+  "5890cc8e2e28a65d|49564072565a86485a53413a|34382f1d8476674a77292f3210202d32",
+  "a890c8b2391e6a62|4a3d526b6a778a4d5350282f|35382c1f8c6f71526a2235331c262327",
+  "f11bd46acc97cfc3|4a2e23483c82cb4760633d42|437a7b263661513f52493d4c0d150d1a",
+  "7047456334647066|6f3d334b3472c4444f443c4e|83a4812634481f14354c593817291b0a",
+  "70474521356c71a7|67473c403490a43b5543434f|7d9f7e273b4c2a182f4d56371927180a",
+  "7947e530247432a3|693f3a444491a04146563945|79a682253c4e2c14334b50321c241112",
+  "714761312c7421ad|5c3d3046437da94f3f59474f|7ca78424394d321735504b2e1b22140c",
+  "7947e128746422a3|56393a3c4c7fca473a4e4a42|7fad8a22354734182b5248321c240f0e",
+  "7947e128747421a3|60402f473e7bc6523c424648|7da986213c49381a3351442c1b24110c",
+  "7953591a2e8fceaa|72443044519d9b4c393c4041|85a89e2139212a2b4225244f21191f27",
+  "79135b1a268eceab|7a3939353e9ea54536533c49|85a8a622331e2b393a2320571f191c22",
+  "79535b1a2e8f8aab|72453a5045ac87393c473e44|89a39c23321f2d333d242a57201a1b21",
+  "f0f11e24d3cbc188|4e424c483f84954b4c5e5036|3c909550563938363d311b1925373117",
+  "7071070e19a62244|624141444576835c49564353|529897415a351b2b35351f21353b221e",
+  "f073ae0d2b86a24c|504542554e7a964a4a604038|56a59340552929313f22212b3b361e13",
+  "f1730f091a848b55|4934384d4b8c9a535d56413e|5cb09e544f2928303c2321212c201c1e",
+  "f0e6242bcccc84e6|4d3f46455881905c504e4635|5bab904c432b312d453c311e1b1e1b24",
+  "e8a41c151828dcf4|51313f49498e975854594236|5dbd9f4d50332f223a233d1716172319",
+  "f1e9564d364266b9|4a3639475490a35b4f514232|3b9ca04c442e292d44632934111c1820",
+  "f8ab124576f663ba|4b2e3944478da5635057413d|3c9fa24e51322a2d3c6132300c17141a",
+  "3850a68a6033d000|6e3523288162ff583c253d27|00000100aad9dd970282750201010101",
+  "daaca68af0c08000|50382e445c60ff5033273b27|000101009fcacc8f0b90860a01010101",
+  "0030a68af0c08000|5e392d475b55ff52342e2e25|00000000a2cbca920a8f850a01010101",
+  "c8c4a48af0c8b400|61432e435359ff5437332226|00010100a2ccc6930a8f840a01010101",
+  "0c52a48af0c0ac00|5e37363f4e5cff4840252d33|00000000a4cdc3920a90850a01010101",
+  "f36b9998ad5f3716|62282c4d4b8bae484e523a4c|16626b556265af9b140e1d330a060921",
+  "7369d9d00c56730e|61233b344887c64e45434055|10616b606b75a494170a23220d060820",
+  "b3bdefd08c16ab8f|64262d3c4cb08b354d534165|194b7e703b6c91aa2f0e232a0a09071e",
+  "73bdcfd2a4a60ba7|582f3236558da3404a55435f|114f866e39708795372e1c2b08070919",
+  "33bdcfd29c42a31d|4f343544529a894c434a4764|164a7c6935777f8f2e202b2b1e130d15"
+ ],
+ "ozgunluk": {
+  "puan": 78,
+  "karsilastirilan": 10,
+  "en_benzer": [
+   {
+    "video": "s-2026-12-26-osmanli-da-istanbul-dan-mekke-ye-hac-yolu-ne-kad",
+    "sahne": 0.167,
+    "animasyon": 0.615,
+    "kamera": 0.533,
+    "varlik": 0.0,
+    "zemin": 0.438,
+    "kare": 0.0,
+    "toplam": 0.223
+   }
+  ]
+ },
+ "kalite_hatalari": [],
+ "gecti": true,
+ "mp4": {
+  "yol": "/tmp/otonom_cikti/video/s-2026-12-26-alaska-neden-rusya-dan-abd-ye-satildi.mp4",
+  "boyut": 39978543
+ },
+ "bolumler": null,
+ "sure_toplam_sn": 597.2,
+ "maliyet": {
+  "usd": 0.0812,
+  "tl": 4.06
+ }
+}
