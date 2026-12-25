@@ -1,0 +1,472 @@
+{
+ "baslik": "Osmanlı'da Hac Yolu Kaç Gün Sürerdi? 🕋 90 Günlük Çöl Seferi!",
+ "aciklama": "İstanbul'dan Mekke'ye uzanan Osmanlı hac yolculuğu aylar sürüyordu. Surre Alayı'nın 54 menzillik çöl macerasını ve Hicaz Demiryolu ile değişen tarihi keşfedin.",
+ "sahneler": [
+  {
+   "tur": "dunya",
+   "etiket": "HAC YOLU | BAŞLANGIÇ",
+   "baslik": "İSTANBUL'DAN MEKKE'YE HAC YOLU",
+   "kamera": {
+    "merkez": [
+     35.0,
+     32.0
+    ],
+    "genislik_km": 3200
+   },
+   "ulkeler": [
+    {
+     "iso": "TR"
+    },
+    {
+     "iso": "SA",
+     "renk": "#2ecc71"
+    }
+   ],
+   "buyuk_yazi": {
+    "yazi": "TEK BİR GÜN",
+    "ust": "SARAYDAN ÇÖLE",
+    "cumle": 0
+   },
+   "toplar": [
+    {
+     "iso": "TR",
+     "konum": [
+      29.0,
+      41.0
+     ],
+     "ifade": "kararli"
+    }
+   ],
+   "anlatim": [
+    {
+     "metin": "Tarihin akışı, Surre Alayı'nın payitahttan dualarla uğurlandığı tek bir günle başlardı.",
+     "anlam": "olay",
+     "kartlar": [
+      "C15"
+     ]
+    },
+    {
+     "metin": "İstanbul'dan Mekke'ye gitmek aylar süren bir çöl seferiydi!",
+     "anlam": "sure",
+     "konusan": "TR"
+    }
+   ]
+  },
+  {
+   "tur": "harita",
+   "harita_turu": "rota",
+   "yil": 1750,
+   "kamera": {
+    "merkez": [
+     34.0,
+     35.0
+    ],
+    "genislik_km": 2000
+   },
+   "kamera_son": {
+    "merkez": [
+     37.0,
+     27.0
+    ],
+    "genislik_km": 2200
+   },
+   "devletler": [
+    {
+     "ad": "Osmanlı",
+     "rakip": false,
+     "yayilma_merkezi": "İstanbul"
+    }
+   ],
+   "sehirler": [
+    {
+     "ad": "İstanbul",
+     "vurgu": true,
+     "konum": [
+      28.97,
+      41.0
+     ]
+    },
+    {
+     "ad": "Konya",
+     "vurgu": false,
+     "konum": [
+      32.49,
+      37.87
+     ]
+    },
+    {
+     "ad": "Şam",
+     "vurgu": true,
+     "konum": [
+      36.29,
+      33.51
+     ]
+    },
+    {
+     "ad": "Mekke",
+     "vurgu": true,
+     "konum": [
+      39.82,
+      21.42
+     ]
+    }
+   ],
+   "rotalar": [
+    {
+     "yol": [
+      "İstanbul",
+      "Konya",
+      "Şam",
+      "Mekke"
+     ],
+     "ikon": "deve",
+     "etiket": "Hac Yolu",
+     "tur": "rota"
+    }
+   ],
+   "anlatim": [
+    {
+     "metin": "1. COĞRAFYA engeli büyüktü: Kervan Mekke'ye ulaşana kadar tam 54 menzilde konaklardı.",
+     "anlam": "hareket",
+     "kartlar": [
+      "C15"
+     ]
+    }
+   ]
+  },
+  {
+   "tur": "olcek",
+   "baslik": "HAC YOLUNDA MENZİL KONAKLAMALARI",
+   "birim": "gün",
+   "ogeler": [
+    {
+     "etiket": "Dönüş Konaklama",
+     "deger": 32
+    },
+    {
+     "etiket": "Gidiş Konaklama",
+     "deger": 58
+    },
+    {
+     "etiket": "Toplam Menzil",
+     "deger": 90
+    }
+   ],
+   "anlatim": [
+    {
+     "metin": "Gidişte 58, dönüşte 32 olmak üzere menzillerde sadece bekleme süresi 90 günü buluyordu.",
+     "anlam": "buyukluk",
+     "kartlar": [
+      "C16"
+     ]
+    }
+   ]
+  },
+  {
+   "tur": "dunya",
+   "etiket": "HAC YOLU | SURRE ALAYI",
+   "kamera": {
+    "merkez": [
+     36.0,
+     34.0
+    ],
+    "genislik_km": 1400
+   },
+   "gorunum": "eski",
+   "yil": "1800",
+   "ulkeler": [
+    {
+     "iso": "SY",
+     "renk": "#d4ac0d"
+    }
+   ],
+   "noktalar": [
+    {
+     "konum": [
+      36.29,
+      33.51
+     ],
+     "etiket": "Şam Menkıbesi",
+     "deger": "31 Gün",
+     "ikon": "ulasim",
+     "renk": "#e67e22"
+    }
+   ],
+   "foto": [
+    {
+     "ara": "Damascus old city street",
+     "konum": [
+      36.29,
+      33.51
+     ],
+     "alt": "Tarihî Şam Kervan Yolu",
+     "cumle": 0
+    }
+   ],
+   "anlatim": [
+    {
+     "metin": "Kervan Ramazan ayını geçirmek için sadece Şam'da tam 31 gün boyunca duraklardı.",
+     "anlam": "sure",
+     "kartlar": [
+      "C15"
+     ]
+    }
+   ]
+  },
+  {
+   "tur": "arsiv",
+   "ara": "Sultan Abdulhamid II",
+   "tip": "portre",
+   "baslik": "II. ABDÜLHAMİD",
+   "alt": "Hicaz Demiryolu Hamisi, 1900",
+   "anlatim": [
+    {
+     "metin": "2. MODERN DÖNÜŞÜM: II. Abdülhamid 50.000 liralık bağışıyla tarihi projeyi başlattı.",
+     "anlam": "neden",
+     "kartlar": [
+      "C4",
+      "C17"
+     ]
+    }
+   ]
+  },
+  {
+   "tur": "harita",
+   "harita_turu": "ticaret",
+   "yil": 1908,
+   "kamera": {
+    "merkez": [
+     37.0,
+     28.0
+    ],
+    "genislik_km": 1800
+   },
+   "devletler": [
+    {
+     "ad": "Osmanlı",
+     "rakip": false,
+     "yayilma_merkezi": "Şam"
+    }
+   ],
+   "sehirler": [
+    {
+     "ad": "Şam",
+     "vurgu": true,
+     "konum": [
+      36.29,
+      33.51
+     ]
+    },
+    {
+     "ad": "Hayfa",
+     "vurgu": false,
+     "konum": [
+      34.99,
+      32.81
+     ]
+    },
+    {
+     "ad": "Medine",
+     "vurgu": true,
+     "konum": [
+      39.61,
+      24.47
+     ]
+    }
+   ],
+   "rotalar": [
+    {
+     "yol": [
+      "Şam",
+      "Hayfa",
+      "Medine"
+     ],
+     "ikon": "kervan",
+     "etiket": "1.464 km Hat",
+     "tur": "ticaret"
+    }
+   ],
+   "anlatim": [
+    {
+     "metin": "Ana hat ile Hayfa şubesinin toplam uzunluğu 1.464 kilometreye ulaştı.",
+     "anlam": "buyukluk",
+     "kartlar": [
+      "C5"
+     ]
+    }
+   ]
+  },
+  {
+   "tur": "yazi",
+   "satirlar": [
+    "1908 - 1913",
+    "970.000 YOLCU"
+   ],
+   "vurgu": 1,
+   "alt": "Hicaz Demiryolu Yolcu Sayısı",
+   "anlatim": [
+    {
+     "metin": "Aylar süren yolculuk günlere indi ve 1908–1913 arasında hattı yaklaşık 970.000 yolcu kullandı.",
+     "anlam": "degisim",
+     "kartlar": [
+      "C9"
+     ]
+    }
+   ]
+  },
+  {
+   "tur": "dunya",
+   "etiket": "HAC YOLU | YOLCU AKIŞI",
+   "kamera": {
+    "merkez": [
+     38.0,
+     27.0
+    ],
+    "genislik_km": 1600
+   },
+   "ulkeler": [
+    {
+     "iso": "SA"
+    }
+   ],
+   "bilgi_karti": {
+    "ust": "MEDİNE İSTASYONU",
+    "baslik": "1911 HACI SAYISI",
+    "alt": "Trenle Gelen Ziyaretçiler",
+    "deger": "13.102 Hacı",
+    "ikon": "insan",
+    "cumle": 0
+   },
+   "toplar": [
+    {
+     "iso": "SA",
+     "konum": [
+      39.61,
+      24.47
+     ],
+     "ifade": "mutlu"
+    }
+   ],
+   "anlatim": [
+    {
+     "metin": "Sadece 1911 yılında 13.102 hacı Medine'ye tren konforuyla vardı.",
+     "anlam": "buyukluk",
+     "kartlar": [
+      "C10"
+     ]
+    },
+    {
+     "metin": "Çölde tren sesi harikaydı!",
+     "anlam": "tanim",
+     "konusan": "SA"
+    }
+   ]
+  },
+  {
+   "tur": "harita",
+   "harita_turu": "savas",
+   "yil": 1919,
+   "kamera": {
+    "merkez": [
+     39.6,
+     24.5
+    ],
+    "genislik_km": 900
+   },
+   "devletler": [
+    {
+     "ad": "Osmanlı",
+     "rakip": false,
+     "yayilma_merkezi": "Medine"
+    }
+   ],
+   "sehirler": [
+    {
+     "ad": "Medine",
+     "vurgu": true,
+     "konum": [
+      39.61,
+      24.47
+     ]
+    }
+   ],
+   "isaretler": [
+    {
+     "ikon": "bayrak",
+     "yer": "Medine",
+     "etiket": "10 Ocak 1919"
+    }
+   ],
+   "anlatim": [
+    {
+     "metin": "Fakat 10 Ocak 1919'da Medine'nin teslimiyle demiryolundaki Osmanlı hâkimiyeti bitti.",
+     "anlam": "olay",
+     "kartlar": [
+      "C1",
+      "C11",
+      "C14"
+     ]
+    }
+   ]
+  },
+  {
+   "tur": "dunya",
+   "etiket": "HAC YOLU | TARTIŞMA",
+   "kamera": {
+    "merkez": [
+     35.0,
+     30.0
+    ],
+    "genislik_km": 2800
+   },
+   "ulkeler": [
+    {
+     "iso": "TR"
+    },
+    {
+     "iso": "SA"
+    }
+   ],
+   "buyuk_yazi": {
+    "yazi": "SENCE KİM HAKLIYDI?",
+    "ust": "ÇÖLDE BÜYÜK ÇATIŞMA",
+    "cumle": 1
+   },
+   "toplar": [
+    {
+     "iso": "TR",
+     "konum": [
+      32.0,
+      39.0
+     ],
+     "ifade": "kararli"
+    },
+    {
+     "iso": "SA",
+     "konum": [
+      39.0,
+      24.0
+     ],
+     "ifade": "kizgin"
+    }
+   ],
+   "anlatim": [
+    {
+     "metin": "Tarihin akışını değiştiren o dualı seferler yerini çöl hatlarına bırakmıştı.",
+     "anlam": "tanim",
+     "kartlar": [
+      "C15"
+     ]
+    },
+    {
+     "metin": "Bedevilerin karşı çıktığı demiryolunda sence Osmanlı mı yoksa yerel kabileler mi haklıydı?",
+     "anlam": "neden",
+     "kartlar": [
+      "C22"
+     ]
+    }
+   ]
+  }
+ ],
+ "_dikey": true
+}

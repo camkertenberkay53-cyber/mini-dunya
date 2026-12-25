@@ -1,0 +1,338 @@
+{
+ "konu": "Osmanlı'da İstanbul'dan Mekke'ye hac yolu ne kadar sürerdi",
+ "format": "shorts",
+ "kimlik": "s-2026-12-26-osmanli-da-istanbul-dan-mekke-ye-hac-yolu-ne-kad",
+ "motor": "anlatim",
+ "notlar": [
+  "haritalar: ['rota', 'ticaret', 'savas']",
+  "anlamsal kamera: 5 sahneye anlama göre kamera hareketi verildi",
+  "anlatım temposu 12.2 → 13.1 kr/sn (%8 hızlandırıldı)"
+ ],
+ "tarz": "dunya",
+ "cesitlilik": {
+  "kanca": "gun",
+  "aci": "miras",
+  "kapanis": "haklı"
+ },
+ "dil": "tr",
+ "arama": [
+  "Surre Alayı",
+  "Hicaz Demiryolu",
+  "Hac"
+ ],
+ "kanca_benzerligi": {
+  "oran": 0.54,
+  "en_benzer": "Tarihin akışı, tek bir komutanın verdiği tek bir kararla baştan yazıldı."
+ },
+ "dogrulama": [
+  "düzeltildi: 'Aylar süren yolculuk günlere indi ve hat üzerinden' → 'Aylar süren yolculuk günlere indi ve 1908–1913 ara' (Yaklaşık 970.000 yolcu sayısı tüm dönem için değil, sadece 1)"
+ ],
+ "tamamlanan_konumlar": 1,
+ "atilan_ogeler": [],
+ "kelime": 135,
+ "diyalog_cumle": 2,
+ "ses_modeli": "gemini-3.8-flash-tts",
+ "ses_motoru": [
+  "gemini"
+ ],
+ "anlamsal_plan": [
+  {
+   "sahne": 1,
+   "tur": "dunya",
+   "anlam": "olay",
+   "fiil_uyumu": null,
+   "kamera_niyeti": "yaklas",
+   "kamera": "yaklas"
+  },
+  {
+   "sahne": 2,
+   "tur": "harita",
+   "anlam": "hareket",
+   "fiil_uyumu": true,
+   "kamera_niyeti": "takip",
+   "kamera": "kay"
+  },
+  {
+   "sahne": 3,
+   "tur": "olcek",
+   "anlam": "buyukluk",
+   "fiil_uyumu": true,
+   "kamera_niyeti": "uzaklas",
+   "kamera": "yok"
+  },
+  {
+   "sahne": 4,
+   "tur": "dunya",
+   "anlam": "sure",
+   "fiil_uyumu": false,
+   "kamera_niyeti": "sabit",
+   "kamera": "sabit"
+  },
+  {
+   "sahne": 5,
+   "tur": "arsiv",
+   "anlam": "neden",
+   "fiil_uyumu": null,
+   "kamera_niyeti": "kay",
+   "kamera": "yok"
+  },
+  {
+   "sahne": 6,
+   "tur": "harita",
+   "anlam": "buyukluk",
+   "fiil_uyumu": false,
+   "kamera_niyeti": "uzaklas",
+   "kamera": "uzaklas"
+  },
+  {
+   "sahne": 7,
+   "tur": "yazi",
+   "anlam": "degisim",
+   "fiil_uyumu": false,
+   "kamera_niyeti": "sabit",
+   "kamera": "yok"
+  },
+  {
+   "sahne": 8,
+   "tur": "dunya",
+   "anlam": "buyukluk",
+   "fiil_uyumu": true,
+   "kamera_niyeti": "uzaklas",
+   "kamera": "uzaklas"
+  },
+  {
+   "sahne": 9,
+   "tur": "harita",
+   "anlam": "olay",
+   "fiil_uyumu": null,
+   "kamera_niyeti": "yaklas",
+   "kamera": "yaklas"
+  },
+  {
+   "sahne": 10,
+   "tur": "dunya",
+   "anlam": "neden",
+   "fiil_uyumu": null,
+   "kamera_niyeti": "kay",
+   "kamera": "sabit"
+  }
+ ],
+ "gorsel_birlesim": {
+  "palet": "buz",
+  "yazi": "manset",
+  "gecis": "kayma",
+  "kamera": "nefes",
+  "doku": "vinyet",
+  "yon": 0,
+  "cerceve": "tam",
+  "dekor_tohum": 191090,
+  "gecis_sn": 0.44
+ },
+ "gorunum": "buz",
+ "resim": {
+  "planli": 0,
+  "uretilen": 0
+ },
+ "duzen": {
+  "gorsel": 0.0,
+  "harita": 0.24,
+  "infografik": 0.76
+ },
+ "ses_temposu": {
+  "once": 12.16,
+  "sonra": 13.12,
+  "hedef": 15.0
+ },
+ "_tempo_orani": 1.08,
+ "sure_sn": 77.64,
+ "klip": {
+  "adet": 0,
+  "ekran_sn": 0,
+  "oran": 0.0
+ },
+ "gorsel_atif": [],
+ "foto_sayisi": 0,
+ "yakin_sayisi": 0,
+ "olcek_hesap": [],
+ "fizik_model": [],
+ "arsiv_sayisi": 0,
+ "yazi_cakismasi": 0,
+ "uydu_doku": {
+  "ad": "nasa_21600",
+  "genislik": 16384
+ },
+ "gorsel_tekrar": {
+  "kare": 52,
+  "tekrar_orani": 0.0
+ },
+ "sinir_kaynaklari": [
+  {
+   "devlet": "Osmanlı",
+   "kaynak": "Ottoman Empire",
+   "sinir_yili": 1715
+  },
+  {
+   "devlet": "Osmanlı",
+   "kaynak": "Ottoman Empire",
+   "sinir_yili": 1900
+  },
+  {
+   "devlet": "Osmanlı",
+   "kaynak": "Ottoman Empire",
+   "sinir_yili": 1914
+  }
+ ],
+ "gorsel_imza": [
+  "dunya:toplar",
+  "harita:rotalar",
+  "olcek",
+  "dunya:foto",
+  "arsiv",
+  "harita:rotalar",
+  "yazi",
+  "dunya:toplar",
+  "harita:isaretler",
+  "dunya:toplar"
+ ],
+ "gorsel_kimlik": {
+  "sahne": [
+   "dunya:toplar",
+   "harita:rotalar",
+   "olcek",
+   "dunya:foto",
+   "arsiv",
+   "harita:rotalar",
+   "yazi",
+   "dunya:toplar",
+   "harita:isaretler",
+   "dunya:toplar"
+  ],
+  "animasyon": [
+   "arsiv",
+   "bilgi_karti",
+   "buyuk_yazi",
+   "dunya",
+   "foto",
+   "harita",
+   "isaretler",
+   "olcek",
+   "rotalar",
+   "toplar",
+   "ulkeler",
+   "yazi"
+  ],
+  "kamera": [
+   "yaklas",
+   "kay",
+   "yok",
+   "sabit",
+   "yok",
+   "uzaklas",
+   "yok",
+   "uzaklas",
+   "yaklas",
+   "sabit"
+  ],
+  "varlik": [
+   "eser:sultan abdulhamid ii",
+   "foto:damascus old city street",
+   "ikon:bayrak",
+   "ikon:deve",
+   "ikon:insan",
+   "ikon:kervan",
+   "ikon:ulasim"
+  ],
+  "zemin": [
+   "gorunum:buz",
+   "aile:arsiv",
+   "aile:dunya",
+   "aile:harita",
+   "aile:olcek",
+   "aile:yazi",
+   "palet:buz",
+   "yazi:manset",
+   "gecis:kayma",
+   "kameradili:nefes",
+   "doku:vinyet",
+   "cerceve:tam"
+  ]
+ },
+ "kare_izi": [
+  "7097f5397339bdcd|343c314a4e9aa7525453453c|3b6c5e352a44623f363d363928283e3b",
+  "71d3d565e375791d|3d442e3a577da162555a4841|356c683c46645638253f233e21253f2d",
+  "71d0d174e771787d|3b3533326571a350536c4d4d|386b6430496e523a29521e341d284622",
+  "71e5d176e772f8fc|433b3d414a728e4c54696345|2a7156314f6c5e41325b1f2a16254721",
+  "f1c3d276c7e2787c|563a41434666874c5a764e44|3f674d3450605e3b37621f2b182a4719",
+  "b1e7c9e9736171dc|4f383d5a44668c52625c484a|34754b2758707d352d532b2017293c15",
+  "79e7d9e973e2f05c|563a414b42688e4c64673953|3a754723526a843e2d522c21162a3d16",
+  "ac49326b47691d94|5f2a64765e6965514b67283b|635f56301351746d1e3f30381e16333a",
+  "70346e1c3938783c|81252d34377ca54d403b2ea1|5a3e4833332730515f3e621553156426",
+  "7d9cc2f5e2b074b8|51303635304e766668867153|36304e26213d394d4088633915266c2c",
+  "9dc2f56761b4f5f6|4e30313a2a49574d78a37766|2421223d38894560176f6617141f5e56",
+  "d4603382038c5501|3f10072a438fff49200d0c1a|34ffff2c080505081a110c0c0c0b0b0c",
+  "d06033b28a964d11|fd051524325cff2d102205aa|148d98120f4c4a038ab4704204040404",
+  "d46436b48e964d29|ff0f15151a56b9200f1b09cb|0d626e1e093299725b787e5603030303",
+  "d06436b68e964529|ff0b1d0f1559bb18141310ce|0c626c1a09339c745b7a7f5503030303",
+  "7913d57373c2c0e0|424b3c50507fc84d41483738|606d632d2f5140353f60372a213c2c18",
+  "7913d5f3a3c2c0e8|4a3e40474c8fb5503a4b3c45|5c68602b2f5a46394064372a1f372a17",
+  "7983c5f363d2c468|51373d4c518bb54f454a3f36|5e6c622a285841363967372b21393019",
+  "790356f363d2e4ea|573b39504f74c9434e483b39|5b665c2e2d5b4b393766382c1d382c1a",
+  "bcf0f0796386b28d|61313c8d6a87cd391f25223e|22343b2d48a2b037372b232d4527281f",
+  "bf38f0794996a09d|6a39347c7f61ff3e12141d37|1f242f303aa8a93e3c2f29314d2d281f",
+  "b2fbf0794b9eb29c|67292859456de754324d3344|1220272434bfd135342525354c2c2e24",
+  "147af0f95b86b28c|762818504173f63e33563648|281a23232ac6d834322425324a2b2c23",
+  "f3f31fd227b1b8f5|422a333549396f5870aa6659|1b32263547334664395f5e6013164c5e",
+  "d73a35567bb5fece|50313a4042567448679b5352|30322e574c605768143f694712193343",
+  "d73a35567bb5feec|51323f3d42606b3e77935e45|31332b50465a5369153f724d121b3643",
+  "8e84e8e807c4a181|562c34695160e14637242c79|14120f0a77ffff83110f0d101d0c0b08",
+  "0130e8eaf08f5d8d|6f2e24484c40ff6234282c64|0000000081f1d7863458543205050505",
+  "0130e8eaf00f4d11|6c2f2440533eff633527325f|0000000080f0d784345a573105040405",
+  "0030ece8f00e4557|702134344c4dff603b193f4e|000000007eeede7c345d5b3005040405",
+  "0030ece8f04e4525|6c2336244f58ff7428203b4c|000101007eecdf79325e5d3005050505",
+  "71d793bbbdcee8d5|5e33324244abbd513e38314c|1f4a413171656063272f4c59162a281e",
+  "f1d7d396dc68f1fd|503b413a3ea3bb4f3d443b48|1e4a472b6e695e642737514d1628291f",
+  "bab993d4d4a9f4b4|502d2b4247a4d44846453a41|21404b3066705f661e3c4e4b18232b23",
+  "729b91ced5aef817|462e294b43a5c94d4c413c48|1f41462f747763581c37435219202d2c",
+  "eb5a93eef9f6fa72|4c2f39444ca3bc514d492f3c|2040432f667e6b5d1b3a454d19212c2a",
+  "b268b079acb98ce6|6e27131616346c699db36e5a|2d3b262f375074208026405d404e1932",
+  "9a68b079acb98ce7|6d1b14141433715cabb45c76|2b3b252d3552841f86253e583d4d1730",
+  "9268b069ac99cce7|741a101812376b5fadb55675|2938252b34547f208d253f573b521632",
+  "9a68b079acb9cce6|6e1d1112162d6f66a2bb5b78|2a3c252e365171208b25425b3c531633",
+  "b3a3eab2713838ae|393d364c516a8f5958624a56|2b594d2b3b776a4620364b282a2a403a",
+  "73cbd170eb7ff7dd|433539525390935051544d3a|275742254c5b67341d45586619223939",
+  "73c3d170ea7c79dd|472f35554f84a24a5e58463b|28533e24495d67341d46626b19223934",
+  "71c7d170eb7d7ffd|42333d585388a0465455453d|2659452a495d62361d405a661721393c",
+  "f3c7d0b0eb7afbf4|492d3d4a53849f63434e4b44|25503b27535b683f2044576b15203636",
+  "f3c3d8b0ea7a547d|3e3142544b889b54585a403d|2f54472a586362351b465861121b3632",
+  "b3d3d831eb6b547a|48383e564983954b545c4244|345d4f2c46525e301d45556a131c3a38",
+  "f29bda74eaecd47a|3f393b4b4b7d9451635b4844|3f5f5e293d4f503321495c6f121a332c"
+ ],
+ "ozgunluk": {
+  "puan": 77,
+  "karsilastirilan": 10,
+  "en_benzer": [
+   {
+    "video": "s-2026-12-25-amerika-yi-osmanlilar-kesfetseydi-ne-olurdu",
+    "sahne": 0.318,
+    "animasyon": 0.692,
+    "kamera": 0.312,
+    "varlik": 0.0,
+    "zemin": 0.333,
+    "kare": 0.0,
+    "toplam": 0.232
+   }
+  ]
+ },
+ "kalite_hatalari": [],
+ "gecti": true,
+ "mp4": {
+  "yol": "/tmp/otonom_cikti/video/s-2026-12-26-osmanli-da-istanbul-dan-mekke-ye-hac-yolu-ne-kad.mp4",
+  "boyut": 51339605
+ },
+ "bolumler": null,
+ "sure_toplam_sn": 877.0,
+ "maliyet": {
+  "usd": 0.0963,
+  "tl": 4.81
+ }
+}
