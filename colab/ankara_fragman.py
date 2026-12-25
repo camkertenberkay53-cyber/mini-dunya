@@ -21,7 +21,7 @@ def ses():
     K = f"{D}/isler/ankara_1402/_ses"; os.makedirs(K, exist_ok=True); os.environ["GEMINI_API_KEY"] = open("/root/.gemini_anahtar").read().strip(); os.environ["MOTOR_TTS"] = "gemini"
     from motor.uretim import seslendirme; seslendirme.ONBELLEK = Path(K)
     for n in range(8):
-        try: r = seslendirme.olc([dict(id=i, metin=m, ton=t) for i, t, m in F], "anlatici", yedek=False); break
+        try: r = seslendirme.olc([dict(id=i, metin=m, ton=t, okunus=m.replace('Bayezid', 'Bâ-ye-zîd')) if 'Bayezid' in m else dict(id=i, metin=m, ton=t) for i, t, m in F], "anlatici", yedek=False); break
         except Exception as e: print("deneme", n + 1, type(e).__name__, str(e)[:120], flush=True); time.sleep(20 * (n + 1))
     else: sys.exit("SES_OLMADI")
     o = {}
@@ -62,15 +62,15 @@ M /= np.abs(M).max() + 1e-6; g = np.convolve(G[::480], np.ones(35) / 35, "same")
 for a, b in P.get("sessiz", []):                                       # ihanetten sonraki kısa sessizlik
     i = next(c["u"] for c in C if c.get("isaret") == a); z = np.ones(n); q = np.arange(n) / SR; z = np.where((q > i - .05) & (q < i + b), .0, 1); M *= np.convolve(z[::48], np.ones(60) / 60, "same").repeat(48)[:n]
 M[int((t - 1.2) * SR):] *= np.linspace(1, 0, n - int((t - 1.2) * SR)) ** 1.5; X = np.tanh((S + M) * .95); sf.write("/tmp/frag.wav", X[:int(t * SR)], SR)
-GOR = "curves=all='0/0 0.25/0.22 0.75/0.79 1/1',noise=c0s=3:c0f=t+u,vignette=PI/6.5"
+GOR = "curves=all='0/0 0.25/0.24 0.75/0.765 1/1',noise=c0s=3:c0f=t+u,vignette=PI/8"
 z = lambda q: f"0:{int(q // 60):02d}:{q % 60:05.2f}"; UST = lambda q: q.replace("i", "İ").replace("ı", "I").upper()
 for dik in (0, 1):
     W, H = (1080, 1920) if dik else (1920, 1080); td = tempfile.mkdtemp(); L = []
     for j, c in enumerate(C):
         p = f"{td}/{j:02d}.mp4"; L.append(p); enc = ["-frames:v", c["s"], "-an", "-r", FPS, "-c:v", "libx264", "-crf", "12", "-preset", "veryfast", "-pix_fmt", "yuv420p", p]
         if not c["ad"]: kos("ffmpeg", "-v", "error", "-y", "-f", "lavfi", "-i", f"color=c=0x080706:s={W}x{H}:r={FPS}", *enc); continue
-        y = f"{I}/drone_{c['ad']}.mp4"; kr = c.get("kirp", "iw:ih:0:0")
-        cr = f"crop={kr},scale=1920:1080:flags=lanczos," + (f"crop=608:1080:{int(max(0, min(1312, 1920 * c.get('x', .5) - 304)))}:0,scale=1080:1920:flags=lanczos," if dik else "")
+        yd = dik and c.get('dikey'); y = f"{I}/drone_{yd or c['ad']}.mp4"; kr = c.get("kirp", "iw:ih:0:0")   # dikey: yerli 9:16 klip (kırpma/büyütme yok → keskin)
+        cr = "scale=1080:1920:flags=lanczos," if yd else f"crop={kr},scale=1920:1080:flags=lanczos," + (f"crop=608:1080:{int(max(0, min(1312, 1920 * c.get('x', .5) - 304)))}:0,scale=1080:1920:flags=lanczos," if dik else "")
         kos("ffmpeg", "-v", "error", "-y", "-ss", c.get("bas", 0), "-i", y, "-vf", f"{cr}setsar=1,setpts=(PTS-STARTPTS)/{c.get('hiz', 1)},fps={FPS},tpad=stop_mode=clone:stop_duration=1,{c.get('renk', 'null')},{GOR}" + (",fade=t=in:st=0:d=0.8" if j == 0 else ""), *enc)
     k = next(c for c in C if c.get("kart")); ks, ke = k["u"], k["u"] + k["s"] / FPS
     st = lambda ad, f, b, r, al, mv, bold=1, ko=3: f"Style: {ad},{f},{b},{r},&H00FFFFFF,&H00101010,&H90000000,{bold},0,0,0,100,100,2,0,1,{ko},2,{al},90,90,{mv},1"

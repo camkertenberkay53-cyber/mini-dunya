@@ -12,7 +12,14 @@
    "klip": [
     {
      "ad": "nb08_0",
-     "x": 0.36
+     "x": 0.36,
+     "pay": 1.9
+    },
+    {
+     "ad": "nb09_0",
+     "bas": 0.5,
+     "x": 0.62,
+     "pay": 2.3
     }
    ],
    "efekt": [
@@ -29,15 +36,15 @@
    "pay": 0.5,
    "klip": [
     {
-     "ad": "kv09_0",
-     "x": 0.3,
-     "pay": 1.15,
-     "renk": "eq=saturation=0.82:contrast=0.95:brightness=0.01"
+     "ad": "nb10_0",
+     "dikey": "nb10_D",
+     "x": 0.6,
+     "pay": 3.2
     },
     {
      "ad": "d01_0",
      "x": 0.5,
-     "pay": 1
+     "pay": 3
     }
    ],
    "etiket": [
@@ -57,9 +64,16 @@
    "pay": 0.5,
    "klip": [
     {
-     "ad": "z05_0",
+     "ad": "nb11_0",
+     "dikey": "nb11_D",
+     "x": 0.66,
+     "pay": 3.4
+    },
+    {
+     "ad": "kv06_0",
+     "bas": 0.3,
      "x": 0.5,
-     "kirp": "1728:972:96:86"
+     "pay": 2
     }
    ],
    "etiket": [
@@ -103,10 +117,10 @@
    "sure": 1.8,
    "klip": [
     {
-     "ad": "kv06_0",
-     "bas": 0.8,
-     "x": 0.5,
-     "renk": "eq=saturation=0.82:contrast=0.95:brightness=0.01"
+     "ad": "nb10_0",
+     "dikey": "nb10_D",
+     "bas": 3.1,
+     "x": 0.6
     }
    ]
   },
@@ -115,10 +129,10 @@
    "sure": 3.0,
    "klip": [
     {
-     "ad": "kv05_0",
+     "ad": "nb13_0",
+     "dikey": "nb13_D",
      "bas": 0.4,
-     "x": 0.68,
-     "renk": "eq=saturation=0.62:contrast=0.93:brightness=0.01"
+     "x": 0.55
     }
    ],
    "efekt": [
@@ -147,7 +161,8 @@
      "ad": "nb05_0",
      "bas": 0.6,
      "x": 0.5,
-     "pay": 1.5
+     "pay": 1.5,
+     "dikey": "nb05_D"
     },
     {
      "ad": "nb01_0",
