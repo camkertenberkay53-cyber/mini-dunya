@@ -117,7 +117,7 @@
  {
   "id": "nb24",
   "k": "A small group of Ottoman riders gallops through a gap between horsemen with torches at night",
-  "h": "The small group gallops hard forward through the gap, the torch riders on both sides turn and ride after them, torch flames stream and flicker, dust glows in the light, the camera flies backwards in front of them. Fast real-time action at full natural speed, every body stays a separate solid shape, nobody passes through another, natural weight, faded natural colours, cinematic moving camera"
+  "h": "The small group gallops hard forward through the gap, the torch riders on both sides turn and ride after them, torch flames stream and flicker, dust glows in the light, the camera follows close behind and above them. Fast real-time action at full natural speed, every body stays a separate solid shape, nobody passes through another, natural weight, faded natural colours, cinematic moving camera"
  },
  {
   "id": "nb25",
@@ -128,5 +128,45 @@
   "id": "nb26",
   "k": "Two Ottoman armies with red flags and white flags face each other across a misty river",
   "h": "The river flows slowly, mist drifts over the water, flags stir, some soldiers shift and turn their heads, crows fly up from the trees, the camera glides slowly forward above the river between the two armies. Natural real-time speed, every body stays a separate solid shape, natural weight, faded natural colours, cinematic moving camera"
+ },
+ {
+  "id": "nb27",
+  "k": "Seen from behind and above, steppe horsemen in grey-blue ride toward a line of stakes, Ottoman archers in dark red shoot from behind it",
+  "h": "The archers behind the stakes draw and shoot, arrows fly toward the riders, the horsemen gallop toward the stakes then swerve along them to both sides, horses toss their heads and rear, dust rises, the camera follows from behind and above. Fast real-time action at full natural speed, every body stays a separate solid shape, nobody passes through another, natural weight, faded natural colours, cinematic moving camera"
+ },
+ {
+  "id": "nb28",
+  "k": "High view, two bodies of cavalry in dark red and grey-blue fight on a dusty plain",
+  "h": "The horsemen gallop past each other and strike with sabres, shields rise, horses turn and rear, dust rolls over the plain, the far ranks ride in, the camera glides slowly sideways high above them. Fast real-time action at full natural speed, every body stays a separate solid shape, nobody passes through another, natural weight, faded natural colours, cinematic moving camera"
+ },
+ {
+  "id": "nb29",
+  "k": "From behind the Ottoman line in dark red with red flags, a long grey-blue army stands across a dry plain at sunrise",
+  "h": "Red flags wave in the wind, horses shift and toss their heads, some soldiers lift their spears, the far army slowly rides forward raising dust, the camera glides slowly forward above the heads of the red line. Natural real-time speed, every body stays a separate solid shape, natural weight, faded natural colours, cinematic moving camera"
+ },
+ {
+  "id": "nb30",
+  "k": "A group of Ottoman horsemen in dark red stands in the middle, mounted archers in brown close around them from two sides",
+  "h": "The mounted archers draw and shoot toward the group in the middle, the red horsemen raise their shields and turn their horses around, dust rises, the outer riders move sideways closing the ring, the camera moves slowly forward above the archers. Fast real-time action at full natural speed, every body stays a separate solid shape, nobody passes through another, natural weight, faded natural colours, cinematic moving camera"
+ },
+ {
+  "id": "nb31",
+  "k": "From behind a line of Janissaries in dark red with tall white caps on a hill, a red flag, grey warriors climb toward them",
+  "h": "The Janissaries push forward with shields and spears, the grey warriors climb the slope and strike at the shields, some slip back down the stones, the red flag waves, dust blows across, the camera glides slowly sideways behind the red line. Fast real-time action at full natural speed, every body stays a separate solid shape, nobody passes through another, natural weight, faded natural colours, cinematic moving camera"
+ },
+ {
+  "id": "nb32",
+  "k": "Groups of Anatolian horsemen in brown and green ride toward the grey-blue army, seen from beside the grey-blue horsemen",
+  "h": "The groups of horsemen trot forward to the grey-blue army, the waiting riders open their ranks for them, flags sway, dust trails behind the horses, the far red line stays still, the camera glides slowly backwards with the riders. Natural real-time speed, every body stays a separate solid shape, natural weight, faded natural colours, cinematic moving camera"
+ },
+ {
+  "id": "nb33",
+  "k": "Moonlit night, a small group of Ottoman riders gallops toward the camera, riders with torches chase behind them",
+  "h": "The small group gallops hard toward the camera, cloaks stream, the torch riders chase behind, torch flames stream and flicker, dust glows in their light, the camera flies backwards in front of them. Fast real-time action at full natural speed, every body stays a separate solid shape, nobody passes through another, natural weight, faded natural colours, cinematic moving camera"
+ },
+ {
+  "id": "nb34",
+  "k": "Seen from behind and above, six war elephants with wooden towers walk toward a long line of Ottoman infantry in dark red",
+  "h": "The elephants walk forward away from the camera with heavy slow steps, ears and tails swing, archers in the towers shoot, the red line raises shields and spears and steps back, dust rolls at their feet, the camera follows slowly above the elephants. Fast real-time action at full natural speed, every body stays a separate solid shape, nobody passes through another, natural weight, faded natural colours, cinematic moving camera"
  }
 ]
