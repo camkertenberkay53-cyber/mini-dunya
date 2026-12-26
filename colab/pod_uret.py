@@ -13,7 +13,7 @@ def tur(L):
     L = [k for k in L if not os.path.exists(f"{C}/drone_{k}.mp4")]
     for k in L:
         a = k.replace("u_0", "_0")
-        if k.endswith("u_0") and not os.path.exists(f"{K}/{k}.jpg") and os.path.exists(f"{C}/drone_{a}.mp4"): kos(["ffmpeg", "-nostdin", "-v", "error", "-y", "-sseof", "-0.12", "-i", f"{C}/drone_{a}.mp4", "-update", "1", "-q:v", "1", f"{K}/{k}.jpg"])
+        if k.endswith("u_0") and not os.path.exists(f"{K}/{k}.jpg") and os.path.exists(f"{C}/drone_{a}.mp4"): kos(["ffmpeg", "-nostdin", "-v", "error", "-y", "-sseof", "-0.12", "-i", f"{C}/drone_{a}.mp4", "-update", "1", "-q:v", "1", f"{K}/{k}.jpg"]); kos(["python3", "colab/renk_sabitle.py", "kare", f"{C}/drone_{a}.mp4", f"{K}/{k}.jpg"])
     yok = [k for k in L if not os.path.exists(f"{K}/{k}.jpg") or k.rsplit("_", 1)[0] not in T]; L = [k for k in L if k not in yok]; print("KLİP", len(L), "· eksik kare/istem:", *yok, flush=True)
     if not L: return
     t = time.time(); json.dump([dict(girdi=f"{K}/{k}.jpg", cikti=f"{D}/{k}.mp4", istem=T[k.rsplit("_", 1)[0]] + SON) for k in L], open("/content/liste.json", "w"))
