@@ -51,3 +51,18 @@ Ana kişiler için sahnelerden ÖNCE üç açılı set üretilir (`yuz_setleri.j
 | Fragman gibi Shorts tutmadı (97 izlenme) | Fragman değil, tek hikâye |
 | Atlılar askerlerin içinden geçti (ilk hamle ve ihanet haritası) | Karede iki taraf arasında geniş boş alan; harekette "nobody touches anybody"; klibin SON karesine de bakılır |
 | Yaklaşık 36 klip filme girmedi | Kare kontrolü sıkı, riskli hareket önce kısa önizleme |
+
+## 26–27 Aralık: LTX-2.5 ve FlashVSR denemesi (RTX 5090, 5 sn'lik klip)
+| Yol | Ölçülen süre | 100 klip (1,41 $/saat, yükleme dahil, tekrar üretim hariç) |
+|---|---|---|
+| 1 Wan + SeedVR2 | (eski tahmin) | ~10,3 $ |
+| 2 Wan + FlashVSR | netleştirme 70 sn | ~8 $ |
+| 3 LTX 720p + FlashVSR | 62 + 106 sn | ~6,5 $ |
+| 4 LTX 1080p tek başına | 99 sn | ~3,9 $ |
+| **5 LTX 1080p + FlashVSR** | 99 + 106 sn | ~8 $ — en iyi görüntü; doğal hareket ve kumaş + keskin detay |
+
+- Uzun tek çekim: 10 sn 1080p 240 sn'de, 20 sn 720p 156 sn'de çıktı; 20 sn'de sahne dağılmadı.
+- LTX riski: sahneyi değiştirebiliyor (çadır sahnesinde kamera içeri girdi). Her klip gözle denetlenir, yeni filmde önce 10 kliplik parti.
+- Kurulum: `colab/ltx_kart.sh` (anahtar gerekmez; `uv sync` whl.natten.org kapalı olduğu için çalışmaz). FlashVSR'ın derlenmiş hâli Drive `FILMLER/3_DENEMELER/KURULUM/flashvsr_derlenmis_py312_cu.tar.gz` (Python 3.12.3; paket listeleri içinde) → yeniden derleme.
+- FlashVSR'da sürenin çoğu görüntüyü açma adımı (70 sn'nin ~50'si); FlashVSR'ın hafif açıcısı denenmedi, hız kazancı orada olabilir.
+- Denetim dersi: bayrak simgesi ve yabancı nesne kontrolü KLİP aşamasında tam boyda yapılır, film kurulduktan sonra değil.
