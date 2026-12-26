@@ -5,7 +5,7 @@ tam(){ [ $(( $(date +%s) - $(stat -c %Y $1) )) -gt 8 ] && [ "$(ffprobe -v error 
 while :; do
   L=""; for f in $(ls $@ 2>/dev/null); do b=$(basename $f .mp4); b=${b#drone_}; [ -e $Y/$b ] && continue; [ "$LI" = - ] || grep -qx "$b" $LI || continue; tam $f && L="$L $f"; done
   if [ -n "$L" ]; then rm -f ${t}_*.tar; T=${t}_$(date +%H%M%S).tar; tar -cf $T $L
-    if timeout 900 runpodctl send --code $KOD $T > $t.log 2>&1; then for f in $L; do b=$(basename $f .mp4); touch $Y/${b#drone_}; done; echo "$(date +%T) YOLLANDI" $L; else echo "$(date +%T) olmadı, tekrar"; sleep 3; fi; bos=0; continue; fi
+    if timeout 900 runpodctl send --code $KOD $T > $t.log 2>&1 && grep -aq '100%' $t.log; then sleep 12; for f in $L; do b=$(basename $f .mp4); touch $Y/${b#drone_}; done; echo "$(date +%T) YOLLANDI" $L; else echo "$(date +%T) olmadı, tekrar: $(tail -c 120 $t.log | tr "\r\n" "  ")"; sleep 8; fi; bos=0; continue; fi
   if [ "$SIL" = 1 ] && [ -e SILINEBILIR ] && [ ! -e BEKLE ]; then bos=$((bos+1)); [ $bos -ge 4 ] && { echo "$(date +%T) İŞ BİTTİ, makine siliniyor"; runpodctl remove pod $RUNPOD_POD_ID; sleep 600; }; fi
   sleep 10
 done
