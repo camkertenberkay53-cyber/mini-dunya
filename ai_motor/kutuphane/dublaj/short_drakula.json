@@ -1,0 +1,303 @@
+{
+ "muzik_bas": 0,
+ "hiz": 1.06,
+ "sessiz": [
+  [
+   "h3",
+   0.35
+  ]
+ ],
+ "satir": [
+  {
+   "id": "h1",
+   "ton": "gergin",
+   "gec": 0.05,
+   "tr": "Bir gece, Drakula, Fatih'i öldürmek için yola çıktı.",
+   "en": "One night, Dracula set out to kill Mehmed the Conqueror.",
+   "yazi": [
+    [
+     "Bir gece Drakula",
+     "One night, Dracula"
+    ],
+    [
+     "Fatih'i öldürmek için\\Nyola çıktı.",
+     "set out to kill\\NMehmed the Conqueror."
+    ]
+   ],
+   "klip": [
+    {
+     "ad": "D01_1",
+     "bas": 0.2,
+     "pay": 1,
+     "ses": 0.35
+    }
+   ],
+   "efekt": [
+    [
+     "motor/studyo/sfx_kutuphanesi/impact_deep_down.wav",
+     0,
+     0.6
+    ]
+   ],
+   "pay": 0.2
+  },
+  {
+   "id": "h2",
+   "ton": "sakin",
+   "tr": "Bin dört yüz altmış iki yazı. Fatih Sultan Mehmed, ordusuyla Eflak'ta.",
+   "en": "Summer, fourteen sixty-two. Sultan Mehmed is in Wallachia with his army.",
+   "yazi": [
+    [
+     "1462 yazı",
+     "Summer 1462"
+    ],
+    [
+     "Fatih Sultan Mehmed,\\Nordusuyla Eflak'ta.",
+     "Sultan Mehmed is in\\NWallachia with his army."
+    ]
+   ],
+   "klip": [
+    {
+     "ad": "F01b_1",
+     "bas": 0.2,
+     "pay": 1,
+     "ses": 0.35
+    }
+   ],
+   "pay": 0.15
+  },
+  {
+   "id": "h3",
+   "ton": "merak",
+   "tr": "Karşısında Kazıklı Voyvoda var: Drakula efsanesine adını veren adam. Açık savaşta şansı yok. O da geceyi seçiyor.",
+   "en": "Facing him: Vlad the Impaler, the man who gave Dracula his name. In open battle he has no chance. So he chooses the night.",
+   "yazi": [
+    [
+     "Karşısında\\NKazıklı Voyvoda var:",
+     "Facing him:\\NVlad the Impaler,"
+    ],
+    [
+     "Drakula efsanesine\\Nadını veren adam.",
+     "the man who gave\\NDracula his name."
+    ],
+    [
+     "Açık savaşta şansı yok.",
+     "In open battle\\Nhe has no chance."
+    ],
+    [
+     "O da geceyi seçiyor.",
+     "So he chooses the night."
+    ]
+   ],
+   "klip": [
+    {
+     "ad": "D04_1",
+     "bas": 0.3,
+     "pay": 1.15,
+     "ses": 0.35
+    },
+    {
+     "ad": "D05_1",
+     "bas": 0.2,
+     "pay": 1,
+     "ses": 0.5
+    }
+   ],
+   "pay": 0.2
+  },
+  {
+   "id": "h4",
+   "ton": "gergin",
+   "tr": "On yedi Haziran gecesi. Ordugâh uykuda. Binlerce atlı karanlıktan çıkıp çadırların arasına dalıyor. Hedef tek: Fatih'in çadırı.",
+   "en": "The night of June seventeenth. The camp is asleep. Thousands of riders burst out of the dark and in among the tents. One target: the Sultan's tent.",
+   "yazi": [
+    [
+     "17 Haziran gecesi.\\NOrdugâh uykuda.",
+     "The night of June 17.\\NThe camp is asleep."
+    ],
+    [
+     "Binlerce atlı\\Nkaranlıktan çıkıyor,",
+     "Thousands of riders\\Nburst out of the dark"
+    ],
+    [
+     "çadırların arasına dalıyor.",
+     "and in among the tents."
+    ],
+    [
+     "Hedef tek:\\NFatih'in çadırı.",
+     "One target:\\Nthe Sultan's tent."
+    ]
+   ],
+   "klip": [
+    {
+     "ad": "D02_1",
+     "bas": 0.3,
+     "pay": 1,
+     "ses": 0.35
+    },
+    {
+     "ad": "D06_1",
+     "bas": 0.6,
+     "pay": 1.7,
+     "ses": 0.6
+    },
+    {
+     "ad": "D03_1",
+     "bas": 0.3,
+     "pay": 0.85,
+     "ses": 0.35
+    }
+   ],
+   "efekt": [
+    [
+     "motor/studyo/sfx_kutuphanesi/impact_low_blow.wav",
+     0,
+     0.45
+    ]
+   ],
+   "pay": 0.3
+  },
+  {
+   "id": "h5",
+   "ton": "merak",
+   "tr": "Ama anlatılanlara göre, karanlıkta yanlış çadıra yöneliyorlar. Orada padişah yok, vezirler var.",
+   "en": "But, the story goes, in the darkness they head for the wrong tent. Not the Sultan's, but the viziers'.",
+   "yazi": [
+    [
+     "Ama anlatılanlara göre",
+     "But, the story goes,"
+    ],
+    [
+     "karanlıkta yanlış çadıra\\Nyöneliyorlar.",
+     "in the dark they head\\Nfor the wrong tent."
+    ],
+    [
+     "Orada padişah yok,\\Nvezirler var.",
+     "Not the Sultan's,\\Nbut the viziers'."
+    ]
+   ],
+   "klip": [
+    {
+     "ad": "D08_1",
+     "bas": 0.2,
+     "pay": 1,
+     "ses": 0.35
+    }
+   ],
+   "pay": 0.3
+  },
+  {
+   "id": "h6",
+   "ton": "destansi",
+   "tr": "Ordugâh toparlanıyor. Yeniçeriler saf tutuyor. Baskın sabaha karşı kırılıyor.",
+   "en": "The camp rallies. The Janissaries form their line. Toward dawn, the raid is broken.",
+   "yazi": [
+    [
+     "Ordugâh toparlanıyor.",
+     "The camp rallies."
+    ],
+    [
+     "Yeniçeriler saf tutuyor.",
+     "The Janissaries\\Nform their line."
+    ],
+    [
+     "Baskın sabaha karşı\\Nkırılıyor.",
+     "Toward dawn,\\Nthe raid is broken."
+    ]
+   ],
+   "klip": [
+    {
+     "ad": "D07_1",
+     "bas": 0.2,
+     "pay": 0.8,
+     "ses": 0.5
+    },
+    {
+     "ad": "D09_1",
+     "bas": 0.2,
+     "pay": 1.2,
+     "ses": 0.4
+    }
+   ],
+   "efekt": [
+    [
+     "motor/studyo/sfx_kutuphanesi/impact_low_blow.wav",
+     0,
+     0.4
+    ]
+   ],
+   "pay": 0.15
+  },
+  {
+   "id": "h7",
+   "ton": "sakin",
+   "tr": "Drakula ormana çekiliyor, Fatih yoluna devam ediyor. Kısa süre sonra Eflak tahtında artık kardeşi Radu vardı.",
+   "en": "Dracula withdraws into the forest. Mehmed marches on. Soon it was his brother Radu who held the throne of Wallachia.",
+   "yazi": [
+    [
+     "Drakula ormana çekiliyor,",
+     "Dracula withdraws\\Ninto the forest."
+    ],
+    [
+     "Fatih yoluna\\Ndevam ediyor.",
+     "Mehmed marches on."
+    ],
+    [
+     "Kısa süre sonra\\NEflak tahtında",
+     "Soon the throne\\Nof Wallachia"
+    ],
+    [
+     "artık kardeşi Radu vardı.",
+     "belonged to\\Nhis brother Radu."
+    ]
+   ],
+   "klip": [
+    {
+     "ad": "D04_1",
+     "bas": 6.6,
+     "pay": 0.55,
+     "ses": 0.35
+    },
+    {
+     "ad": "D10_1",
+     "bas": 0.3,
+     "pay": 1.5,
+     "ses": 0.35
+    }
+   ],
+   "pay": 0.2
+  },
+  {
+   "id": "h8",
+   "ton": "merak",
+   "tr": "Bu savaşın filmi yakında, Harp Sineması'nda.",
+   "en": "The film of this war is coming soon, on Harp Sineması.",
+   "yazi": [
+    [
+     "Bu savaşın filmi yakında,",
+     "The film is coming soon,"
+    ],
+    [
+     "Harp Sineması'nda.",
+     "on Harp Sineması."
+    ]
+   ],
+   "klip": [
+    {
+     "ad": "D02_1",
+     "bas": 6.2,
+     "pay": 1,
+     "ses": 0.35
+    }
+   ],
+   "efekt": [
+    [
+     "motor/studyo/sfx_kutuphanesi/impact_deep_down.wav",
+     0,
+     0.5
+    ]
+   ],
+   "pay": 0.7
+  }
+ ]
+}

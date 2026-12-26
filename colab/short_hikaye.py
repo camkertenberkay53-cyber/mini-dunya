@@ -5,7 +5,8 @@ from pathlib import Path
 import numpy as np, soundfile as sf
 sys.path[:0] = ["ai_motor", "."]
 D = json.load(open(sys.argv[1])); KL, MZ, C = sys.argv[2:5]; SR, FPS, W, H = 48000, 30, 1080, 1920; td = tempfile.mkdtemp()
-os.environ.update(MOTOR_TTS="gemini", GEMINI_API_KEY=open("/root/.gemini_anahtar").read().strip(), GEMINI_TTS_MODELLERI="gemini-3.8-flash-tts", SES_ONBELLEK=C + "_ses")
+SUS = bool(os.environ.get("SESSIZ"))                             # SESSIZ=1: anlatımsız izleme kopyası (süreler harf sayısından), Gemini kullanılmaz
+os.environ.update(MOTOR_TTS="gemini", GEMINI_API_KEY="yok" if SUS else open("/root/.gemini_anahtar").read().strip(), GEMINI_TTS_MODELLERI="gemini-3.8-flash-tts", SES_ONBELLEK=C + "_ses")
 import film_kurgu as F
 from motor.uretim import seslendirme as T
 T.ONBELLEK = Path(C + "_ses"); TR_TON = dict(T.TONLAR)
@@ -14,6 +15,7 @@ kos = lambda *k: subprocess.run([str(x) for x in k], check=True)
 
 
 def ses(dil):
+    if SUS: return {x["id"]: np.zeros(int(len(x[dil]) / (15.5 if dil == "tr" else 17.5) * SR), np.float32) for x in D["satir"] if x.get(dil)}
     os.environ["ANLATIM_DIL"] = dil; T.TONLAR.clear(); T.TONLAR.update(EN_TON if dil == "en" else TR_TON)
     S = [dict(id=x["id"], metin=x[dil], ton=x["ton"]) for x in D["satir"] if x.get(dil)]
     for n in range(8):
@@ -47,7 +49,7 @@ for x in D["satir"]:
 print("SURE", round(t, 2), [(z["id"], round(z["t"], 1), round(z["s"], 1), {k: round(v, 1) for k, v in z["L"].items()}) for z in Z], flush=True)
 n = int(t * SR); P = []
 for i, k in enumerate(K):
-    v = f"{KL}/_iyi_film_{k['ad']}.mp4"; v = v if os.path.exists(v) else glob.glob(f"{KL}/[0-9]*_{k['ad']}.mp4")[0]; sn = k["n"] / FPS
+    v = next((q for q in (f"{KL}/_iyi_film_{k['ad']}.mp4", f"{KL}/{k['ad']}.mp4") if os.path.exists(q)), ""); v = v if v else glob.glob(f"{KL}/[0-9]*_{k['ad']}.mp4")[0]; sn = k["n"] / FPS
     if k.get("ses"):                                              # klibin kendi sahne sesi
         ham = (glob.glob(f"{KL}/[0-9]*_{k['ad']}.mp4") + [v])[0]; w = wav(ham, k.get("bas", 0), sn)
         if len(w) and np.abs(w).max() > .01: w = w / np.abs(w).max() * k["ses"]; r = min(3000, len(w) // 4); w[:r] *= np.linspace(0, 1, r); w[-r:] *= np.linspace(1, 0, r); A.append((k["u"], w))
@@ -62,7 +64,7 @@ def karis(d, cik):
     for z in Z:
         if z["id"] not in V[d]: continue
         w = V[d][z["id"]]; yer = z["s"] - z.get("gec", .1) - .08; w = tempo(w, len(w) / SR / yer) if len(w) / SR > yer else w
-        i = int((z["t"] + z.get("gec", .1)) * SR); m = min(len(w), n - i); S[i:i + m] += w[:m]; G[i:i + m] = 1
+        i = int((z["t"] + z.get("gec", .1)) * SR); m = min(len(w), n - i); S[i:i + m] += w[:m]; G[i:i + m] = 0 if SUS else 1
     g = np.interp(np.arange(n), np.arange(len(G[::480])) * 480, np.convolve(G[::480], np.ones(25) / 25, "same")); X = S + E_ * (1 - .45 * g) + M0 * .55 * (1 - .62 * g)
     for a, s in D.get("sessiz", []):                              # patlama öncesi nefes: müzik susar
         z = next(q for q in Z if q["id"] == a); i = int((z["t"] + z["s"] - s) * SR); X[i:i + int(s * SR)] *= np.linspace(1, .08, int(s * SR))[:len(X[i:i + int(s * SR)])]
