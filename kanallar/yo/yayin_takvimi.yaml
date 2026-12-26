@@ -4,7 +4,7 @@
 # Uzun video haftada 2 (salı ve cuma 20:00) — Faz-120: Bilgi Topu'nda uzunlar ucuz ve izleniyor, seyreltilmedi.
 uretim_on_suresi_saat: 30
 otomatik:
-  acik: true
+  acik: false   # Duraklatıldı (26 Ara, kullanıcı kararı): Gemini kredisi Ankara filmine ayrıldı; yeniden açmak için true
   # Faz-126 (büyüme): günde 5 Shorts (≈2,3 TL'den) — 09:30 sabah yolu, 18:30 iki bölümlü hikâye
   shorts_saatleri:
     - {saat: "09:30", baslangic: "2026-12-10"}
