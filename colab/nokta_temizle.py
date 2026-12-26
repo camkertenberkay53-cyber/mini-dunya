@@ -91,5 +91,9 @@ def isle(ad, f):
 
 
 if sys.argv[1] == "yildiz": [isle(a, yildiz) for a in sys.argv[2:]]
+elif sys.argv[1] == "kirp":                                                      # kirp KLIP x0 y0 x1 y1 : kenardaki yabancı cismi kadraj dışında bırakır
+    a, b, c, d = map(float, sys.argv[3:7])
+    def kirp(im, _): H, W = im.shape[:2]; return cv2.resize(im[int(b * H):int(d * H), int(a * W):int(c * W)], (W, H), interpolation=cv2.INTER_LANCZOS4)
+    isle(sys.argv[2], kirp)
 elif sys.argv[1] == "flama": [isle(a, flama) for a in sys.argv[2:]]
 else: isle(sys.argv[2], Cisim(*map(float, sys.argv[3:7])))
