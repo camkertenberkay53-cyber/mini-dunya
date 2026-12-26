@@ -5,7 +5,7 @@ nvidia-smi --query-gpu=name,memory.total --format=csv,noheader; python3 -c "impo
 (apt-get -qq update; apt-get -qq install -y ffmpeg git tmux wget >/dev/null) 2>&1 | tail -2
 [ -d md2 ] || git clone -q --depth 1 -b film2 https://github.com/camkertenberkay53-cyber/mini-dunya md2; cd md2; pip -q install -U huggingface_hub virtualenv 2>&1 | tail -1
 ln -sf "$(command -v python3)" /usr/local/bin/python 2>/dev/null
-python3 ai_motor/wan14_kur.py /content > /content/kur_wan.log 2>&1 & W=$!
+[ "$SADECE_NETLE" = 1 ] && { echo "yalnız netleştirme" > /content/kur_wan.log; sleep 0 & W=$!; } || { python3 ai_motor/wan14_kur.py /content > /content/kur_wan.log 2>&1 & W=$!; }
 # netleştirme ve ara kare, küçük bir deneme klibiyle önceden kurulur
 ( ffmpeg -nostdin -v error -y -f lavfi -i testsrc2=size=320x180:rate=16:duration=1.4 -pix_fmt yuv420p /content/t.mp4; python3 ai_motor/seedvr_uret.py /content/t.mp4 /content/t_sv.mp4 2>&1 | tail -1 | cut -c1-300; pip -q install opencv-python-headless 2>&1 | tail -1; python3 ai_motor/rife_ara.py /content/t_sv.mp4 /content/t_24.mp4 24 2>&1 | tail -2; ls -la /content/t_24.mp4 ) & S=$!
 wait $W; tail -2 /content/kur_wan.log; wait $S; command -v runpodctl || { wget -q https://github.com/runpod/runpodctl/releases/latest/download/runpodctl-linux-amd64 -O /usr/local/bin/runpodctl && chmod +x /usr/local/bin/runpodctl; }
