@@ -29,9 +29,10 @@ Ana kişiler için sahnelerden ÖNCE üç açılı set üretilir (`yuz_setleri.j
 4. Makine 24 saatte kapanır: ikinci hücre yeniden çalıştırılır, Drive izni verilir, sıra kaldığı yerden sürer.
 
 ## 6. Ses
-1. Katmanlar: anlatım, müzik, klibe özel sahne sesi (`foley_ankara.py`), sürekli yataklar (`ses_katman.py`: rüzgâr, nal, uğultu, kös).
-2. Anlatım konuşurken müzik ve efekt kendiliğinden kısılır. Hedef −14 LUFS.
-3. En önemli iki üç anda ses kesilir. Sessizlik, patlamadan güçlüdür.
+1. Katmanlar: anlatım, müzik, klibe özel sahne sesi (`foley_ankara.py`), sürekli yataklar (`ses_katman.py`: görüntüden üretilmiş nal ve ordu sesi).
+2. Kodla üretilen doğa sesi kullanılmaz, cızırtı gibi duyulur. Ses telefonda ve laptopta kontrol edilir.
+3. Anlatım konuşurken müzik ve efekt kendiliğinden kısılır. Hedef −14 LUFS.
+4. En önemli iki üç anda ses kesilir. Sessizlik, patlamadan güçlüdür.
 
 ## 7. Kontrol ve yayın
 1. Bütün film baştan sona izlenir, kullanıcıya gönderilir. **Onaysız yayın yok.**
