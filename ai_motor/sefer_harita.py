@@ -74,7 +74,7 @@ class Harita(O.Sahne):
         for a in s.alan:                                       # ülke / bölge: araziye yatan boya + parlayan sınır
             f = yum((t - z(a, "ac", .2)) / z(a, "sur", 1.2)) * (1 - yum((t - z(a, "kapa", 99)) / .6)); R = RENK[a["taraf"]]
             if f <= 0 or not s.cokgen(cr, s.pr(a["_p"], kam)): continue
-            cr.set_source_rgba(*R, .27 * f); cr.fill_preserve(); cr.set_source_rgba(*R, .20 * f); cr.set_line_width(20); cr.stroke_preserve(); cr.set_source_rgba(*R, .34 * f); cr.set_line_width(9); cr.stroke_preserve()
+            cr.set_source_rgba(*R, .17 * f); cr.fill_preserve(); cr.set_source_rgba(*R, .22 * f); cr.set_line_width(26); cr.stroke_preserve(); cr.set_source_rgba(*R, .34 * f); cr.set_line_width(9); cr.stroke_preserve()
             cr.set_source_rgba(*(min(1, c * .6 + .42) for c in R), .92 * f); cr.set_line_width(2.6); cr.stroke()
         for b in S.get("birlikler", []): s.birlik(cr, b, t, kam)
         for y in s.yol: s.yuru(cr, y, t, kam)

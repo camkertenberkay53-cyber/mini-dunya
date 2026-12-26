@@ -196,7 +196,31 @@ def veri_al(lat, lon, yari_km):
 
     def piksel(la, lo):
         X, Y = A.merc(la, lo, 10); return (X - x0) / (x1 - x0) * N, (Y - y0) / (y1 - y0) * N
+    if uydu is not None: uydu = baraj_sil(uydu, piksel, 2 * yari_km * 1000 / N)
     return uydu, dem, 2 * yari_km * 1000 / N, piksel
+
+
+BARAJ = [(39.10, 33.62, 48), (39.38, 33.42, 14), (39.68, 33.47, 14), (38.92, 35.30, 24), (38.85, 38.95, 75), (38.40, 38.55, 45), (37.62, 38.75, 62), (37.05, 37.95, 26), (41.25, 35.55, 42), (41.05, 36.10, 16),
+         (40.90, 36.65, 26), (40.38, 36.95, 18), (40.22, 38.05, 26), (40.02, 31.80, 32), (40.02, 31.05, 26), (39.90, 41.0, 10), (40.35, 39.7, 12), (37.35, 41.80, 34), (38.80, 40.3, 28), (39.15, 40.4, 20)]
+
+
+def baraj_sil(uydu, piksel, m_px):
+    """20. yüzyıl baraj göllerini (Hirfanlı, Keban, Atatürk …) uydu görüntüsünden siler: 1402'de yoktular. Doğal göllere dokunmaz."""
+    import cv2
+    uydu = uydu.copy()
+    for la, lo, km in BARAJ:
+        x, y = piksel(la, lo); r = km * 1000 / m_px
+        if not (-r < x < N + r and -r < y < N + r) or r < 3: continue
+        x0, x1, y0, y1 = (int(np.clip(v, 0, N)) for v in (x - r, x + r, y - r, y + r)); b = uydu[y0:y1, x0:x1]
+        if min(b.shape[:2]) < 8: continue
+        f = b.astype(np.float32); yy, xx = np.mgrid[y0:y1, x0:x1]; ic = np.hypot(xx - x, yy - y) < r
+        su = (f.mean(2) < 74) & (f[..., 0] < f[..., 2] * 1.12) & ic; su = cv2.morphologyEx(su.astype(np.uint8), cv2.MORPH_OPEN, np.ones((2, 2), np.uint8))
+        if not su.any(): continue
+        su = cv2.dilate(su, np.ones((7, 7), np.uint8)); w = (1 - su).astype(np.float32); sg = max(6., r / 9)
+        pay = cv2.GaussianBlur(f * w[..., None], (0, 0), sg); bol = cv2.GaussianBlur(w, (0, 0), sg)[..., None] + 1e-4; dolu = pay / bol
+        ince = f - cv2.GaussianBlur(f, (0, 0), 5); ince = np.roll(ince, int(r * .45), 0) * np.roll(w, int(r * .45), 0)[..., None]   # komşu arazinin dokusu
+        m = cv2.GaussianBlur(su.astype(np.float32), (0, 0), 1.2)[..., None]; uydu[y0:y1, x0:x1] = np.clip(f * (1 - m) + (dolu + ince) * m, 0, 255).astype(np.uint8)
+    return uydu
 
 
 def ara(yol, t):

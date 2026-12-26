@@ -7,23 +7,23 @@
    "lon": 41.5,
    "yari_km": 1700
   },
-  "abarti": 12,
+  "abarti": 6.5,
   "baslik": "İki devletin sınırı",
   "alt": "1400 · Anadolu'da karşı karşıya",
   "kamera": {
    "bak": [
     [
      39.0,
-     38.0
+     39.5
     ],
     [
-     39.3,
-     36.0
+     39.2,
+     37.6
     ]
    ],
    "uzak": [
     2300,
-    1650
+    1800
    ],
    "yon": [
     96,
@@ -255,13 +255,13 @@
     "alt": "Emir Timur",
     "taraf": 1,
     "yer": [
-     35.6,
-     49.5
+     37.6,
+     46.0
     ],
     "ac": 1.8,
     "ofs": [
      60,
-     -170
+     150
     ]
    }
   ],
@@ -308,7 +308,7 @@
    "lon": 34.6,
    "yari_km": 600
   },
-  "abarti": 7,
+  "abarti": 4.5,
   "baslik": "Timur tuzağa girmiyor",
   "alt": "Yaz 1402 · Kayseri ve Kırşehir üzerinden Ankara'ya",
   "kamera": {
@@ -499,7 +499,7 @@
    ]
   ],
   "pencere": {
-   "klip": "nb06_0",
+   "klip": "z05_0",
    "bas": 0.3,
    "ac": 2.2,
    "ad": "Timur'un ordusu",
@@ -720,7 +720,7 @@
    "lon": 32.8,
    "yari_km": 560
   },
-  "abarti": 8,
+  "abarti": 5,
   "sure": 7,
   "baslik": "Bayezid'in planı",
   "alt": "Yaz 1402 · Timur'u dağ geçitlerinde karşılamak",
@@ -883,7 +883,7 @@
    ]
   ],
   "pencere": {
-   "klip": "nb04_0",
+   "klip": "w02_0",
    "bas": 0.3,
    "ac": 1.4,
    "ad": "Osmanlı ordusu yolda",
@@ -899,7 +899,7 @@
    "lon": 34.6,
    "yari_km": 600
   },
-  "abarti": 7,
+  "abarti": 4.5,
   "sure": 6,
   "baslik": "Düşman artık arkada",
   "alt": "Bütün ordu Ankara'ya geri dönüyor",
@@ -1916,7 +1916,7 @@
    ]
   ],
   "pencere": {
-   "klip": "nb08_0",
+   "klip": "a02_1",
    "bas": 0.3,
    "ac": 3.0,
    "ad": "Ebu Bekir'in atlıları",
@@ -2268,7 +2268,7 @@
    "lon": 30.5,
    "yari_km": 900
   },
-  "abarti": 10,
+  "abarti": 6,
   "baslik": "Fetret Devri",
   "alt": "1402 - 1413 · Kardeş kardeşe karşı",
   "kamera": {
