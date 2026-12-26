@@ -3,7 +3,7 @@
  "a2": "z04_0 nb17_0 F01_0+bayezid",
  "a3": "nb43u_0 F02_0+timur",
  "a4": "nb29_0 nb29u_0 kv09_0:0-3.5",
- "b1": "kle5_0:0-3 nb12_0+nigbolu nb12u_0 nb15_0:0-2.2 F03_0",
+ "b1": "kle5v_1:0-3 nb12_0+nigbolu nb12u_0 nb15_0:0-2.2 F03_0",
  "b2": "nb43_0 nb11_0+delhi nb11u_0 w06_1",
  "b3": "nb39_0 F04_0 H:iki_devlet",
  "b4": "nb19_0+mektup nb18_0+sivas nb18u_0 kle6_0:0-3.5",
@@ -20,7 +20,7 @@
  "d7": "h2_0 K:kac_kisi:9:m1_2,t20_2 F11u_0",
  "d8": "nb41_0 nb41u_0 kv02_0:0-3 d01_0:0-2.6 F06u_0:0-4 F12_0",
  "e1": "F13_0:0-4.2 nb05_0:0-2.2",
- "e2": "kv06_0+ebubekir H:ilk_hamle v28_0:0-5.8",
+ "e2": "kv06v_1+ebubekir H:ilk_hamle v28_0:0-5.8",
  "e3": "kv04_0 v05_0 nb02_0:0-3 om1_0:0.7-4.5 nb01_0",
  "e4": "nb06_0+sahruh v44_0:4.6-8 v44u_0 kv01_0:2.2-4.5 kv03_0",
  "e5": "nb34_0 nb34u_0:0-4 nb27_0:0-3 K:ogle:8:e1a_0,q05_1",
@@ -33,11 +33,11 @@
  "g1": "nb07_0 nb07u_0+cataltepe z11_1",
  "g2": "nb31_0+tepe nb31u_0:0-2.6 v15_0 om3_0:0-4.5",
  "g3": "nb24_0:0-3 F20_0 F20u_0 F21_0+esir",
- "g3b": "F21u_0 K:neden:15.5:k03_0,g13_1,f04_0,r08_1 nb14u_0",
+ "g3b": "F21u_0 K:neden:15.5:k03_0,g13_1,f04_0,r08_1 nb14u_0:0-3",
  "g3c": "nb25_0+izmir nb40_0 kle8_0:0-3",
- "g4": "nb42u_0 F22_0 F22u_0+kafes",
+ "g4": "nb42u_0 F22_0 F22v_1+kafes",
  "g5": "nb37_0:0-4+onbir H:fetret",
  "g6": "nb38u_0 nb26_0:0-3",
- "g7": "nb16_0:0-4 K:yillar:9:c03_2,q10_1 kle7_0:0-3.2 F24_0",
- "g8": "F23_0 F23u_0 F23uu_0"
+ "g7": "nb16v_1:0-4 K:yillar:9:c03_2,q10_1 kle7v_1:0-3.2 F24_0",
+ "g8": "F23_0 F23v_1"
 }
