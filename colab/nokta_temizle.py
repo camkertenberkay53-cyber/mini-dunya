@@ -31,26 +31,28 @@ def yildiz(im, _):
 
 
 class Cisim:
-    def __init__(s, x, y, w, h): s.k = [x, y, w, h]; s.once = None
+    """İlk karede cismi yanındaki toprakla örter; o temiz kareyi, izlenen yüzeyin hareketiyle (afin) her kareye taşır."""
+    def __init__(s, x, y, w, h): s.k = [x, y, w, h]; s.once = None; s.A = np.eye(3)
+    def maske(s, W, H, b=1.0):
+        m = np.zeros((H, W), np.float32); cv2.ellipse(m, (tuple(s.c0), tuple(s.b0 * b), 0), 1, -1); return m
     def __call__(s, im, _):
         H, W = im.shape[:2]; g = cv2.cvtColor(im, cv2.COLOR_BGR2GRAY)
         if s.once is None:
-            x, y, w, h = s.k; s.c = np.array([x * W, y * H]); s.b = np.array([w * W, h * H])
-        else:
-            m = np.zeros((H, W), np.uint8); a = (s.c - s.b).astype(int); b = (s.c + s.b).astype(int); m[max(0, a[1]):max(0, b[1]), max(0, a[0]):max(0, b[0])] = 255
-            p = cv2.goodFeaturesToTrack(s.once, 200, .01, 5, mask=m) if m.any() else None
-            if p is not None and len(p) > 8:
-                q, st, _e = cv2.calcOpticalFlowPyrLK(s.once, g, p, None, winSize=(31, 31), maxLevel=4); ok = st[:, 0] == 1
-                A, _i = cv2.estimateAffinePartial2D(p[ok], q[ok], ransacReprojThreshold=2)
-                if A is not None: s.v = A
-            s.c = s.v[:, :2] @ s.c + s.v[:, 2]; s.b = s.b * np.hypot(s.v[0, 0], s.v[1, 0])
-        s.once = g; cx, cy = s.c; w, h = s.b
-        if cy - h * .7 > H or cx - w * .7 > W: return im
-        dx = w * 1.15; ms = np.zeros((H, W), np.float32); cv2.ellipse(ms, ((cx, cy), (w, h), 0), 1, -1); ms = cv2.GaussianBlur(ms, (0, 0), w * .05)
-        M = np.float32([[1, 0, -dx], [0, 1, 0]]); src = cv2.warpAffine(im, M, (W, H), borderMode=cv2.BORDER_REFLECT)
-        hal = np.zeros((H, W), np.uint8); cv2.ellipse(hal, ((cx, cy), (w * 1.35, h * 1.35), 0), 1, -1); cv2.ellipse(hal, ((cx, cy), (w * 1.05, h * 1.05), 0), 0, -1)
-        fark = (np.median(im[hal == 1], 0) - np.median(src[hal == 1], 0)) if hal.any() else 0
-        return np.clip(im * (1 - ms[..., None]) + (src + fark) * ms[..., None], 0, 255).astype(np.uint8)
+            x, y, w, h = s.k; s.c0 = np.array([x * W, y * H]); s.b0 = np.array([w * W, h * H]); s.once = g
+            ms = cv2.GaussianBlur(s.maske(W, H), (0, 0), 9)[..., None]; src = cv2.warpAffine(im, np.float32([[1, 0, -s.b0[0] * 1.15], [0, 1, 0]]), (W, H), borderMode=cv2.BORDER_REFLECT)
+            hal = (s.maske(W, H, 1.35) - s.maske(W, H, 1.05)) > 0; s.temiz = np.clip(im * (1 - ms) + (src + np.median(im[hal], 0) - np.median(src[hal], 0)) * ms, 0, 255).astype(np.float32)
+            s.ms = cv2.GaussianBlur(s.maske(W, H, .97), (0, 0), 9); s.hal = hal.astype(np.uint8); return s.temiz.astype(np.uint8)
+        m = (cv2.warpAffine(s.maske(W, H, 1.7), s.A[:2], (W, H)) > .5).astype(np.uint8) * 255
+        p = cv2.goodFeaturesToTrack(s.once, 400, .005, 5, mask=m) if m.any() else None
+        if p is not None and len(p) > 12:
+            q, st, _e = cv2.calcOpticalFlowPyrLK(s.once, g, p, None, winSize=(31, 31), maxLevel=4); ok = st[:, 0] == 1
+            A, _i = cv2.estimateAffine2D(p[ok], q[ok], ransacReprojThreshold=1.5)
+            if A is not None: s.v = A
+        s.A = np.vstack([s.v, [0, 0, 1]]) @ s.A; s.once = g; ms = cv2.warpAffine(s.ms, s.A[:2], (W, H))
+        if ms.max() < .01: return im
+        src = cv2.warpAffine(s.temiz, s.A[:2], (W, H), flags=cv2.INTER_CUBIC, borderMode=cv2.BORDER_REFLECT); hal = cv2.warpAffine(s.hal, s.A[:2], (W, H)) > 0
+        f = (np.median(im[hal], 0) - np.median(src[hal], 0)) if hal.sum() > 500 else getattr(s, "f", 0); s.f = f if _ == 1 else .85 * getattr(s, "f", f) + .15 * f
+        return np.clip(im * (1 - ms[..., None]) + (src + s.f) * ms[..., None], 0, 255).astype(np.uint8)
 
 
 def isle(ad, f):
