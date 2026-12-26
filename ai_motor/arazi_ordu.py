@@ -219,7 +219,7 @@ def baraj_sil(uydu, piksel, m_px):
         su = cv2.dilate(su, np.ones((7, 7), np.uint8)); w = (1 - su).astype(np.float32); sg = max(6., r / 9)
         pay = cv2.GaussianBlur(f * w[..., None], (0, 0), sg); bol = cv2.GaussianBlur(w, (0, 0), sg)[..., None] + 1e-4; dolu = pay / bol
         for k_ in (3, 9): p2, b2 = cv2.GaussianBlur(f * w[..., None], (0, 0), sg * k_), cv2.GaussianBlur(w, (0, 0), sg * k_)[..., None] + 1e-4; dolu = np.where(bol < .04, p2 / b2, dolu); bol = np.maximum(bol, b2 * (bol < .04))
-        ince = f - cv2.GaussianBlur(f, (0, 0), 5); ince = np.roll(ince, int(r * .45), 0) * np.roll(w, int(r * .45), 0)[..., None]   # komşu arazinin dokusu
+        ince = f - cv2.GaussianBlur(f, (0, 0), 5); ince = np.clip(np.roll(ince, int(r * .45), 0), -12, 12) * np.roll(w, int(r * .45), 0)[..., None]   # komşu arazinin dokusu
         m = cv2.GaussianBlur(su.astype(np.float32), (0, 0), 1.2)[..., None]; uydu[y0:y1, x0:x1] = np.clip(f * (1 - m) + (dolu + ince) * m, 0, 255).astype(np.uint8)
     return uydu
 
