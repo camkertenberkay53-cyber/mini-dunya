@@ -1,0 +1,20 @@
+{
+ "konu": "Drakula'nın Fatih'e gece baskını, 1462",
+ "dikey": true,
+ "cekim": [
+  {
+   "id": "F01b",
+   "sure": 5,
+   "deneme": 1,
+   "tur": "yakin",
+   "referans": "ref_fatih.jpg",
+   "kare": "Live-action historical epic film frame, vertical 9:16, photographic, natural worn clothes, unposed, 1462. Use exactly the same man from the reference image: same face, same eyes, same black beard, same white turban over a red cap, same dark red embroidered kaftan over chainmail. He stands at dusk in front of a plain dark red tent on the edge of a wide army camp, seen from the waist up in three-quarter view, looking past the camera toward distant dark woods, calm and serious, mouth closed. Behind him, out of focus, pale tents, small campfires and thin smoke. No text, no symbols, no emblems, plain cloth flags, no modern objects.",
+   "hareket": "A still portrait shot of the man. He keeps the same pose and the same three-quarter view the whole time, his face stays visible to the camera, he looks steadily into the distance, breathes calmly and blinks once. He does not turn around and does not walk. His mouth stays closed. Only the smoke, the small fires and the cloth of his sleeves move slightly in the wind. The camera moves very slowly closer to his face. One continuous shot, natural real-time speed. Sound: evening wind, distant camp murmur, no music, no speech.",
+   "sor": [
+    "Adamın yüzü klip boyunca başka birine dönüşüyor ya da şekli bozuluyor mu?",
+    "Ağzı konuşur gibi hareket ediyor mu?",
+    "Sarık, sakal ya da kaftan şekil değiştiriyor mu?"
+   ]
+  }
+ ]
+}
