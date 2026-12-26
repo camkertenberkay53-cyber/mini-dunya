@@ -3,7 +3,7 @@ python3 colab/sancak_duz.py KLIP…      asıl kopya /content/dv_eski/SANCAK_<ad
 import os, shutil, subprocess, sys
 import cv2, numpy as np
 os.chdir("/content/md2"); sys.path.insert(0, "ai_motor"); import kurgu2 as K
-E, C = "/content/dv_eski", "/content/sancak"; os.makedirs(E, exist_ok=True); os.makedirs(C, exist_ok=True); AR = 5
+E, C = "/content/dv_eski", "/content/sancak"; os.makedirs(E, exist_ok=True); os.makedirs(C, exist_ok=True); AR = 8
 
 
 _M = {}
@@ -43,7 +43,7 @@ def ara(idx, B, n):
 def duzle(im, k):
     """Kutudaki kumaşın rengini bulur, kapalı alanın içinde o renkten sapanı komşu kumaşla doldurur."""
     H, W = im.shape[:2]; w, h = k[2] - k[0], k[3] - k[1]; p = .18 * max(w, h) + 4; x0, y0, x1, y1 = int(max(0, k[0] - p)), int(max(0, k[1] - p)), int(min(W, k[2] + p)), int(min(H, k[3] + p)); g = im[y0:y1, x0:x1]
-    if min(g.shape[:2]) < 10: return 0
+    if min(w, h) < 20: return 0                                                      # uzaktaki minik sancakta simge okunmaz, dokunma
     L = cv2.cvtColor(g.astype(np.float32) / 255, cv2.COLOR_BGR2LAB); gh, gw = g.shape[:2]; ic = np.zeros((gh, gw), bool); ic[int(p):gh - int(p), int(p):gw - int(p)] = True; cev = np.median(L[~ic], 0)
     q = L * np.array([.45, 1, 1], np.float32); v = q[ic].reshape(-1, 3)
     if len(v) < 60: return 0
@@ -57,7 +57,14 @@ def duzle(im, k):
     kn, _h = cv2.findContours(dolu, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_NONE); dolu[:] = 0; cv2.drawContours(dolu, kn, -1, 1, -1)
     ark = ((np.linalg.norm(q - cev * [.45, 1, 1], axis=2) < 9) & (kum == 0)).astype(np.uint8); _n, ea = cv2.connectedComponents(ark, connectivity=4); dis = set(np.unique(np.concatenate([ea[0], ea[-1], ea[:, 0], ea[:, -1]]))) - {0}
     ek = dolu & (1 - kum) & (~np.isin(ea, list(dis))).astype(np.uint8); ek = cv2.dilate(ek, np.ones((3, 3), np.uint8)) & cv2.erode(dolu, np.ones((3, 3), np.uint8))
-    if ek.sum() > .62 * dolu.sum() or ek.sum() < .025 * dolu.sum(): return 0
+    al = float(dolu.sum()); hu = cv2.convexHull(np.vstack(kn)) if kn else None                 # yalnız kumaşla çevrili, kutunun ortasında, küçük delikler; aksi hâlde komşu cisim (araba, çit) boyanıyor
+    if hu is None or al < .62 * cv2.contourArea(hu): return 0
+    nk, ke, ki, km = cv2.connectedComponentsWithStats(ek); tem = np.zeros_like(ek)
+    for t in range(1, nk):
+        X, Y, bw, bh, alan = ki[t]; c0 = (ke == t).astype(np.uint8); hal = cv2.dilate(c0, np.ones((7, 7), np.uint8)) & (1 - cv2.dilate(c0, np.ones((3, 3), np.uint8)))
+        mx, my = (km[t][0] - (k[0] - x0)) / w, (km[t][1] - (k[1] - y0)) / h
+        if .012 * al < alan < .34 * al and .16 < mx < .84 and .16 < my < .84 and X > k[0] - x0 + 1 and Y > k[1] - y0 + 1 and X + bw < k[2] - x0 - 1 and Y + bh < k[3] - y0 - 1 and (hal & kum).sum() > .72 * hal.sum(): tem |= c0
+    ek = tem
     if ek.sum() < 3: return 0
     ag = cv2.erode(kum, np.ones((3, 3), np.uint8)) if min(w, h) > 26 else kum; ag = (ag & (1 - ek)).astype(np.float32); sg = max(2., min(w, h) * .16); f = g.astype(np.float32)
     c = cv2.GaussianBlur(f * ag[..., None], (0, 0), sg) / (cv2.GaussianBlur(ag, (0, 0), sg)[..., None] + 1e-4); az = cv2.GaussianBlur(ag, (0, 0), sg) < 1e-3; c[az] = f[kum > 0].mean(0)
