@@ -8,5 +8,5 @@ grep -viE '^(torch|torchvision|torchaudio)([=<>~ ]|$)' FlashVSR/requirements.txt
 echo /content/FlashVSR > $(python -c "import site;print(site.getsitepackages()[0])")/flashvsr.pth      # kurulum betiği ayrı derleme ortamında çöküyor; yol eklemek yeter
 hf download JunhaoZhuang/FlashVSR-v1.1 --local-dir FlashVSR/examples/WanVSR/FlashVSR-v1.1 > /dev/null
 echo AGIRLIK_TAMAM; du -sh FlashVSR/examples/WanVSR/FlashVSR-v1.1
-(cd Block-Sparse-Attention && nice -n 15 python setup.py install > ../bsa.log 2>&1) && echo BSA_TAMAM || { tail -5 bsa.log; exit 1; }
+(cd Block-Sparse-Attention && nice -n 15 python /content/md2/colab/bsa_derle.py > ../bsa.log 2>&1) && echo BSA_TAMAM || { tail -5 bsa.log; exit 1; }
 echo KURULUM_TAMAM
