@@ -39,13 +39,14 @@ def tur(L):
         if k.endswith("u_0") and not os.path.exists(f"{K}/{k}.jpg") and os.path.exists(f"{C}/drone_{a}.mp4"): kos(["ffmpeg", "-nostdin", "-v", "error", "-y", "-sseof", "-0.12", "-i", f"{C}/drone_{a}.mp4", "-update", "1", "-q:v", "1", f"{K}/{k}.jpg"]); kos(["python3", "colab/renk_sabitle.py", "kare", f"{C}/drone_{a}.mp4", f"{K}/{k}.jpg"])
     yok = [k for k in L if not os.path.exists(f"{K}/{k}.jpg") or k.rsplit("_", 1)[0] not in T]; L = [k for k in L if k not in yok]; print("KLİP", len(L), "· eksik kare/istem:", *yok, flush=True)
     if not L: return
-    uret(L); t = time.time()
+    E = [k for k in L if not os.path.exists(f"{D}/{k}.mp4")]; E and uret(E); t = time.time()
     G = "/content/sv_girdi"; subprocess.run(["rm", "-rf", G]); os.makedirs(G); [os.link(f"{D}/{k}.mp4", f"{G}/{k}.mp4") for k in L if os.path.exists(f"{D}/{k}.mp4") and not os.path.exists(f"{S}/{k}.mp4")]
     if os.listdir(G):
         r = subprocess.run([SV + "_env/bin/python", "inference_cli.py", G, "--resolution", "1080", "--batch_size", "21", "--temporal_overlap", "4", "--vae_encode_tiled", "--vae_decode_tiled", "--video_backend", "ffmpeg", "--dit_model", MODEL, "--dit_offload_device", "cpu", "--vae_offload_device", "cpu", "--cache_dit", "--cache_vae", "--output", S], cwd=SV, env=O, text=True, capture_output=True)
         open("/content/sv.log", "a").write(r.stdout + r.stderr)
         if r.returncode: print("NETLEŞTİRME HATASI", (r.stderr or r.stdout)[-500:], flush=True)
     print(f"NETLEŞTİRME {round(time.time() - t)} sn", flush=True); t = time.time()
+    if os.environ.get("YALNIZ_NETLE") == "1": return      # ara kareyi Colab yapar
     for k in L:
         y = f"{S}/{k}.mp4"
         if not os.path.exists(y): print("OLMADI", k, flush=True); continue
@@ -56,4 +57,6 @@ def tur(L):
     print(f"ARA KARE {round(time.time() - t)} sn · hazır {len(os.listdir(C))}", flush=True)
 
 
-t0 = time.time(); A = sys.argv[1:]; tur([k for k in A if not k.endswith("u_0")]); tur([k for k in A if k.endswith("u_0")]); print(f"HEPSİ BİTTİ {round(time.time() - t0)} sn", flush=True)
+t0 = time.time(); A = sys.argv[1:]
+if os.environ.get("YALNIZ_NETLE") == "1": tur(A); print("NETLEŞTİRME PAYI BİTTİ", flush=True); sys.exit()
+tur([k for k in A if not k.endswith("u_0")]); tur([k for k in A if k.endswith("u_0")]); print(f"HEPSİ BİTTİ {round(time.time() - t0)} sn", flush=True)

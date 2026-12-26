@@ -1,7 +1,7 @@
 # Colab'da: kiralık karttan gelen ham klipleri netleştirir (SeedVR2 → ara kare → renk) ve izle/ klasörüne koyar. Klip varken Colab'ın kendi sırası bekler (/content/DUR).
 I=/content/drive/MyDrive/ai_video_motoru/cikti/prova/izle; G=/content/podgelen; cd /content/md2; D=/content/dv; mkdir -p $D
 while :; do
-  s=""; for f in $(ls -tr $G/sv/*.mp4 $G/dv/*.mp4 2>/dev/null); do b=$(basename $f .mp4); [ -s $I/drone_$b.mp4 ] || [ -e $G/hata_$b ] || { s=$b; break; }; done
+  s=""; for f in $(ls -tr $G/sv/*.mp4 $G/dv/*.mp4 2>/dev/null); do b=$(basename $f .mp4); [ -s $I/drone_$b.mp4 ] || [ -e $G/hata_$b ] || { [ ! -s $G/sv/$b.mp4 ] && grep -qx "$b" /content/pod_payi 2>/dev/null; } || { s=$b; break; }; done
   if [ -z "$s" ]; then rm -f /content/DUR; sleep 20; continue; fi
   touch /content/DUR; while pgrep -f "[d]6_film_gece.sh|[w]an14_uret.py|[s]eedvr_uret.py|[r]ife_ara.py" > /dev/null; do sleep 4; done
   t0=$(date +%s); x=$D/pod_$s; if [ -s $G/sv/$s.mp4 ]; then ffmpeg -nostdin -v error -y -i $G/sv/$s.mp4 -vf "scale=1920:1080:force_original_aspect_ratio=increase:flags=lanczos,crop=1920:1080,format=yuv420p" -an -c:v libx264 -crf 14 -preset medium ${x}_sv.mp4
