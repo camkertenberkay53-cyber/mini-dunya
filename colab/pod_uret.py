@@ -9,20 +9,37 @@ O = dict(os.environ, HAREKET_LORA="1", HAREKET_GUC="0.35", PYTORCH_CUDA_ALLOC_CO
 SV = "/content/seedvr2"; MODEL = "seedvr2_ema_7b_fp8_e4m3fn_mixed_block35_fp16.safetensors"
 
 
-def tur(L):
-    L = [k for k in L if not os.path.exists(f"{C}/drone_{k}.mp4")]
-    for k in L:
-        a = k.replace("u_0", "_0")
-        if k.endswith("u_0") and not os.path.exists(f"{K}/{k}.jpg") and os.path.exists(f"{C}/drone_{a}.mp4"): kos(["ffmpeg", "-nostdin", "-v", "error", "-y", "-sseof", "-0.12", "-i", f"{C}/drone_{a}.mp4", "-update", "1", "-q:v", "1", f"{K}/{k}.jpg"]); kos(["python3", "colab/renk_sabitle.py", "kare", f"{C}/drone_{a}.mp4", f"{K}/{k}.jpg"])
-    yok = [k for k in L if not os.path.exists(f"{K}/{k}.jpg") or k.rsplit("_", 1)[0] not in T]; L = [k for k in L if k not in yok]; print("KLİP", len(L), "· eksik kare/istem:", *yok, flush=True)
-    if not L: return
+def uret(L):
     t = time.time(); json.dump([dict(girdi=f"{K}/{k}.jpg", cikti=f"{D}/{k}.mp4", istem=T[k.rsplit("_", 1)[0]] + SON) for k in L], open("/content/liste.json", "w"))
     p = subprocess.Popen(["/content/lx_env/bin/python", "ai_motor/wan14_uret.py", "--liste", "/content/liste.json", "-", NEG, "5", "1280", "720"], env=O, text=True, stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
     with open("/content/wan.log", "a") as g:
         for s in p.stdout:
             g.write(s)
             if re.search(r"^KLIP|kart modu|yüklendi|WAN14 ayar|Error|OutOfMemory", s): print(time.strftime("%H:%M:%S"), s.strip()[:220], flush=True)
-    p.wait(); print(f"ÜRETİM {round(time.time() - t)} sn", flush=True); t = time.time()
+    p.wait(); print(f"ÜRETİM {round(time.time() - t)} sn", flush=True)
+
+
+HAM = os.environ.get("YALNIZ_URETIM") == "1"      # ucuz yol: kiralık kart yalnız üretir, netleştirme Colab'da (colab/pod_netle.sh)
+
+
+def ham_tur(L):
+    L = [k for k in L if not os.path.exists(f"{D}/{k}.mp4") and not os.path.exists(f"{C}/drone_{k}.mp4")]
+    for k in L:
+        a = k.replace("u_0", "_0")
+        if k.endswith("u_0") and not os.path.exists(f"{K}/{k}.jpg") and os.path.exists(f"{D}/{a}.mp4"): kos(["ffmpeg", "-nostdin", "-v", "error", "-y", "-sseof", "-0.12", "-i", f"{D}/{a}.mp4", "-update", "1", "-q:v", "1", f"{K}/{k}.jpg"]); kos(["python3", "colab/renk_sabitle.py", "kare", f"{D}/{a}.mp4", f"{K}/{k}.jpg"])
+    yok = [k for k in L if not os.path.exists(f"{K}/{k}.jpg") or k.rsplit("_", 1)[0] not in T]; L = [k for k in L if k not in yok]; print("KLİP", len(L), "· eksik kare/istem:", *yok, flush=True)
+    return L
+
+
+def tur(L):
+    if HAM: L = ham_tur(L); return uret(L) if L else None
+    L = [k for k in L if not os.path.exists(f"{C}/drone_{k}.mp4")]
+    for k in L:
+        a = k.replace("u_0", "_0")
+        if k.endswith("u_0") and not os.path.exists(f"{K}/{k}.jpg") and os.path.exists(f"{C}/drone_{a}.mp4"): kos(["ffmpeg", "-nostdin", "-v", "error", "-y", "-sseof", "-0.12", "-i", f"{C}/drone_{a}.mp4", "-update", "1", "-q:v", "1", f"{K}/{k}.jpg"]); kos(["python3", "colab/renk_sabitle.py", "kare", f"{C}/drone_{a}.mp4", f"{K}/{k}.jpg"])
+    yok = [k for k in L if not os.path.exists(f"{K}/{k}.jpg") or k.rsplit("_", 1)[0] not in T]; L = [k for k in L if k not in yok]; print("KLİP", len(L), "· eksik kare/istem:", *yok, flush=True)
+    if not L: return
+    uret(L); t = time.time()
     G = "/content/sv_girdi"; subprocess.run(["rm", "-rf", G]); os.makedirs(G); [os.link(f"{D}/{k}.mp4", f"{G}/{k}.mp4") for k in L if os.path.exists(f"{D}/{k}.mp4") and not os.path.exists(f"{S}/{k}.mp4")]
     if os.listdir(G):
         r = subprocess.run([SV + "_env/bin/python", "inference_cli.py", G, "--resolution", "1080", "--batch_size", "21", "--temporal_overlap", "4", "--vae_encode_tiled", "--vae_decode_tiled", "--video_backend", "ffmpeg", "--dit_model", MODEL, "--dit_offload_device", "cpu", "--vae_offload_device", "cpu", "--cache_dit", "--cache_vae", "--output", S], cwd=SV, env=O, text=True, capture_output=True)
