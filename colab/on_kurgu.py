@@ -1,0 +1,44 @@
+"""Bekleme yok: klipler geldikçe renklerini sabitler ve filmdeki parçalarını önceden kurar (/content/k2 önbelleği). Hepsi bitince filmi birleştirir.
+python3 colab/on_kurgu.py [CIKTI.mp4]      /content/KURMA dosyası varken beklemede kalır; klip değişirse eski parçayı kendisi atar."""
+import glob, os, subprocess, sys, time
+sys.path.insert(0, "/content/md2/ai_motor"); os.chdir("/content/md2"); import kurgu2 as K
+I, E = K.KLIP, "/content/dv_eski"; os.makedirs(K.G, exist_ok=True); sys.argv = sys.argv[:2]
+var = lambda y: bool(y) and os.path.exists(y) and time.time() - os.path.getmtime(y) > 12
+
+
+def renk():
+    """asıl + devam ikisi de geldiyse ve düzeltilmediyse: düzelt"""
+    for y in sorted(glob.glob(f"{I}/drone_*u_0.mp4")):
+        u = os.path.basename(y)[6:-6]; a = next((f"{I}/drone_{u[:-1]}_{n}.mp4" for n in (0, 1) if os.path.exists(f"{I}/drone_{u[:-1]}_{n}.mp4")), None)
+        if a and var(y) and var(a) and not os.path.exists(f"{E}/RENK_{os.path.basename(y)}"): print(subprocess.run([sys.executable, "colab/renk_sabitle.py", "duzelt", u], capture_output=True, text=True).stdout.strip(), flush=True)
+
+
+def hazir(o, U):
+    if o["tur"] == "harita": return var(f"{K.IS}/harita/{o['ad']}.mp4") and o["ad"] not in os.environ.get("HARITA_BEKLE", "").split(",")
+    for ad in (o["zemin"] if o["tur"] == "kart" else [o["ad"]]):
+        y = K.klip(ad)
+        if not var(y): return False
+        b, n = ad.rsplit("_", 1); cift = b if b.endswith("u") else b + "u"
+        if cift in U and not os.path.exists(f"{E}/RENK_drone_{cift}_0.mp4"): return False      # eşi gelip renkleri eşitlenmeden kurma
+    return True
+
+
+son = -1
+while True:
+    while os.path.exists("/content/KURMA"): time.sleep(5)
+    K._s.clear(); renk(); L, top, uy, S = K.zamanla(); U = {o["ad"][:-2] for o in L if o["tur"] == "klip" and o["ad"].endswith("u_0")}; n = 0; ek = []
+    for i, o in enumerate(L):
+        c = f"{K.G}/{i:03d}_{o['ad']}_{o['kare']}{'_' + o['kart'] if o.get('kart') else ''}.mp4"
+        kay = [K.klip(a) for a in o["zemin"]] if o["tur"] == "kart" else [f"{K.IS}/harita/{o['ad']}.mp4"] if o["tur"] == "harita" else [o["yol"]]
+        if os.path.exists(c) and all(y and os.path.exists(y) and os.path.getmtime(y) < os.path.getmtime(c) for y in kay): n += 1; continue
+        if not hazir(o, U): ek.append(o["ad"]); continue
+        [os.remove(x) for x in (c, f"{K.G}/zemin_{o['ad']}.mp4") if os.path.exists(x)]
+        try: K.parca(i, o, i == 0, i == len(L) - 1); n += 1
+        except Exception as h: print("PARÇA HATASI", o["ad"], str(h)[-300:], flush=True); ek.append(o["ad"])
+    if n != son: print(time.strftime("%H:%M:%S"), f"parça {n}/{len(L)} · bekleyen:", *ek, flush=True); son = n
+    if not ek: break
+    time.sleep(15)
+print(time.strftime("%H:%M:%S"), "BÜTÜN PARÇALAR HAZIR", *uy, flush=True)
+if len(sys.argv) > 1:
+    while not os.path.exists(K.G + "/muzik.wav"): time.sleep(5)
+    sys.argv = ["kurgu2.py", "kur", sys.argv[1]]; K.main()
