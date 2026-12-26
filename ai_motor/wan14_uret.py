@@ -51,6 +51,7 @@ config = {
     "high_noise_quantized_ckpt": yuksek, "low_noise_quantized_ckpt": dusuk,
     "request_defaults": {"num_frames": KARE, "size": [H, W]},
 }
+METIN_ONCE = False
 # Büyük kart (G4 96 GB / A100 80 GB / H100): her şey GPU'da kalsın — boşaltma ve parça VAE yavaşlatır
 try:
     import torch
@@ -64,7 +65,8 @@ if _vram >= 60 and os.environ.get("BUYUK_KART", "1") == "1":
 elif _vram >= 28 and os.environ.get("ORTA_KART", "1") == "1":
     try: _ram = min(int(open("/sys/fs/cgroup/memory.max").read()) / 2**30, os.sysconf("SC_PAGE_SIZE") * os.sysconf("SC_PHYS_PAGES") / 2**30)   # kiralık kutuda gerçek sınır cgroup'tadır
     except Exception: _ram = os.sysconf("SC_PAGE_SIZE") * os.sysconf("SC_PHYS_PAGES") / 2**30
-    config.update({"offload_granularity": "model", "unload_modules": _ram < 85})     # 62 GB'ta iki uzman + T5 birlikte sığmadı (26 Aralık)
+    if GIRDI == "--liste": config.update({"offload_granularity": "model", "unload_modules": False, "t5_cpu_offload": False}); METIN_ONCE = True     # bütün istemler baştan karta alınan T5 ile işlenir, sonra T5 bellekten atılır: 62 GB RAM iki uzmana yeter
+    elif _ram >= 85: config.update({"offload_granularity": "model", "unload_modules": False})
     print(f"Orta kart modu: {_vram:.0f} GB VRAM, {_ram:.0f} GB RAM, bütün model taşıma", flush=True)
 # SVI 2.0 Pro (Stable Video Infinity, MIT): devam çekimlerinde (önceki klibin son karesinden) kayma/bozulma birikmeden
 # uzun kesintisiz plan — düello, takip eden hücum. Varsayılan açık (SVI=0 kapatır); yalnız girdi '_son.jpg' (devam) iken LoRA yüklenir.
@@ -116,7 +118,26 @@ if os.environ.get("NAG", "0") == "1" and NEG.strip():   # A/B E testi sonucuna g
         print("NAG yüklenemedi:", e, flush=True)
 
 
+def metin_once():
+    """Toplu kipte metin kodlayıcı yalnız bir kez çalışır; sonuçlar saklanır, model silinir."""
+    import gc, json, torch
+    from lightx2v.models.runners.wan.wan_runner import Wan22MoeRunner as R
+    asil = R.load_text_encoder; istem = list(dict.fromkeys(i["istem"] for i in json.load(open(CIKTI, encoding="utf-8"))))
+
+    class Hazir:
+        def __init__(self, d): self.d = d
+        def infer(self, metinler): return [self.d[m].cuda() for m in metinler]
+
+    def yukle(self):
+        t3 = time.time(); e = asil(self); d = {}
+        with torch.no_grad():
+            for m in istem: d[m] = e[0].infer([m])[0].float().cpu().to(torch.bfloat16)
+        e.clear(); gc.collect(); torch.cuda.empty_cache(); print(f"KLIP metinleri hazır: {len(d)} ({round(time.time() - t3)} sn)", flush=True); return [Hazir(d)]
+    R.load_text_encoder = yukle
+
+
 def uret(cfg):
+    if METIN_ONCE: metin_once()
     with LightX2VPipeline(cfg) as pipe:
         print(f"WAN14 yüklendi ({round(time.time() - t)} sn)", flush=True)
         if GIRDI == "--liste":                          # toplu kip: [{"girdi","cikti","istem"}…] tek yüklemeyle peş peşe; hatalı klip diğerlerini durdurmaz
