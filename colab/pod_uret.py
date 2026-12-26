@@ -37,7 +37,7 @@ def tur(L):
     for k in L:
         a = k.replace("u_0", "_0")
         if k.endswith("u_0") and not os.path.exists(f"{K}/{k}.jpg") and os.path.exists(f"{C}/drone_{a}.mp4"): kos(["ffmpeg", "-nostdin", "-v", "error", "-y", "-sseof", "-0.12", "-i", f"{C}/drone_{a}.mp4", "-update", "1", "-q:v", "1", f"{K}/{k}.jpg"]); kos(["python3", "colab/renk_sabitle.py", "kare", f"{C}/drone_{a}.mp4", f"{K}/{k}.jpg"])
-    yok = [k for k in L if not os.path.exists(f"{K}/{k}.jpg") or k.rsplit("_", 1)[0] not in T]; L = [k for k in L if k not in yok]; print("KLİP", len(L), "· eksik kare/istem:", *yok, flush=True)
+    yok = [k for k in L if not os.path.exists(f"{D}/{k}.mp4") and (not os.path.exists(f"{K}/{k}.jpg") or k.rsplit("_", 1)[0] not in T)]; L = [k for k in L if k not in yok]; print("KLİP", len(L), "· eksik kare/istem:", *yok, flush=True)
     if not L: return
     E = [k for k in L if not os.path.exists(f"{D}/{k}.mp4")]; E and uret(E); t = time.time()
     G = "/content/sv_girdi"; subprocess.run(["rm", "-rf", G]); os.makedirs(G); [os.link(f"{D}/{k}.mp4", f"{G}/{k}.mp4") for k in L if os.path.exists(f"{D}/{k}.mp4") and not os.path.exists(f"{S}/{k}.mp4")]
@@ -59,4 +59,4 @@ def tur(L):
 
 t0 = time.time(); A = sys.argv[1:]
 if os.environ.get("YALNIZ_NETLE") == "1": tur(A); print("NETLEŞTİRME PAYI BİTTİ", flush=True); sys.exit()
-tur([k for k in A if not k.endswith("u_0")]); tur([k for k in A if k.endswith("u_0")]); print(f"HEPSİ BİTTİ {round(time.time() - t0)} sn", flush=True)
+B = [k for k in A if not k.endswith("u_0") or (not HAM and os.path.exists(f"{D}/{k}.mp4"))]; tur(B); tur([k for k in A if k not in B]); print(f"HEPSİ BİTTİ {round(time.time() - t0)} sn", flush=True)
