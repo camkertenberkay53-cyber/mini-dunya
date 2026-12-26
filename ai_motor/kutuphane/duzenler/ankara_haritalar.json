@@ -509,7 +509,7 @@
   }
  },
  "osmanli_duzeni": {
-  "sure": 8,
+  "sure": 9,
   "konum": {
    "lat": 40.16,
    "lon": 33.02,
@@ -1940,7 +1940,7 @@
   },
   "abarti": 1.9,
   "not": "Temsilî · Kara Tatarların yeri kaynaklarda tartışmalı",
-  "sure": 8,
+  "sure": 9.5,
   "baslik": "İki ateş arasında",
   "alt": "Kara Tatarlar saf değiştiriyor",
   "kamera": {
