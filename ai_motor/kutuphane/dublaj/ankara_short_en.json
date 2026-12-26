@@ -1,0 +1,56 @@
+{
+"film": "ankara_short",
+"sure": 38.34,
+"dil": "en",
+"satir": [
+{
+"bas": 0.5,
+"son": 4.2,
+"ton": "destansi",
+"metin": "1402. The plain of Chubuk."
+},
+{
+"bas": 4.2,
+"son": 10.6,
+"ton": "destansi",
+"metin": "On one side, the sultan who shattered a crusade at Nicopolis: Bayezid, the Thunderbolt."
+},
+{
+"bas": 10.6,
+"son": 16.4,
+"ton": "destansi",
+"metin": "Facing him, a ruler whose lands ran from Delhi to Damascus: Timur."
+},
+{
+"bas": 16.4,
+"son": 18.4,
+"ton": "gergin",
+"metin": "Armoured elephants."
+},
+{
+"bas": 18.4,
+"son": 20.2,
+"ton": "gergin",
+"metin": "A rain of arrows."
+},
+{
+"bas": 20.2,
+"son": 23.5,
+"ton": "gergin",
+"metin": "And a betrayal from within the ranks."
+},
+{
+"bas": 28.2,
+"son": 33.0,
+"ton": "destansi",
+"metin": "That day, the fate of an empire changed."
+},
+{
+"bas": 33.0,
+"son": 38.3,
+"ton": "destansi",
+"metin": "The Battle of Ankara. Coming soon, on War Cinema."
+}
+],
+"konusma": []
+}
