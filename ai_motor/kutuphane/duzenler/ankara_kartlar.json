@@ -1,0 +1,209 @@
+{
+ "bayezid": {
+  "tur": "isim",
+  "taraf": 0,
+  "ad": "Yıldırım Bayezid",
+  "satir": [
+   "Osmanlı padişahı",
+   "1389'dan beri tahtta"
+  ]
+ },
+ "timur": {
+  "tur": "isim",
+  "taraf": 1,
+  "sag": true,
+  "ad": "Emir Timur",
+  "satir": [
+   "Semerkant'ın hükümdarı",
+   "Delhi'den Şam'a uzanan seferler"
+  ]
+ },
+ "nigbolu": {
+  "tur": "tarih",
+  "ad": "Niğbolu",
+  "alt": "25 Eylül 1396 · Haçlı ordusu tek günde dağıldı"
+ },
+ "delhi": {
+  "tur": "tarih",
+  "ad": "Delhi",
+  "alt": "Aralık 1398 · Timur'un Hindistan seferi"
+ },
+ "sivas": {
+  "tur": "tarih",
+  "ad": "Sivas",
+  "alt": "Yaz 1400 · Timur şehri kuşatıp aldı"
+ },
+ "ankara_kale": {
+  "tur": "tarih",
+  "ad": "Ankara Kalesi",
+  "alt": "Temmuz 1402 · Timur surların önünde"
+ },
+ "kazik": {
+  "tur": "tek",
+  "ad": "Neden kazık?",
+  "satir": [
+   "Dörtnala gelen atlıyı",
+   "durdurmanın en ucuz yolu"
+  ]
+ },
+ "fil": {
+  "tur": "tek",
+  "sag": true,
+  "buyuk": "32",
+  "ad": "Zırhlı fil",
+  "satir": [
+   "Hindistan seferinden getirildi",
+   "Osmanlı atları bu hayvanı",
+   "hiç tanımıyordu"
+  ]
+ },
+ "kac_kisi": {
+  "tur": "sayi",
+  "baslik": "Kaç kişiydiler?",
+  "alt": "Kaynaklar anlaşamıyor",
+  "ordular": [
+   {
+    "taraf": 0,
+    "ad": "Osmanlı",
+    "sayi": 70000,
+    "satir": [
+     "Belkemiği yaya asker",
+     "Günlerdir yürüyor"
+    ]
+   },
+   {
+    "taraf": 1,
+    "ad": "Timur",
+    "sayi": 140000,
+    "satir": [
+     "Çoğu atlı",
+     "Suyun başında dinlendi"
+    ]
+   }
+  ],
+  "not": "Sayılar kaynaklarda geçen tahminlerdir, kesin değildir"
+ },
+ "ogle": {
+  "tur": "durum",
+  "baslik": "Öğle vakti",
+  "alt": "Osmanlı hattı hâlâ ayakta",
+  "kanat": [
+   {
+    "ad": "Sol kanat",
+    "oran": 0.55,
+    "hal": "orta",
+    "durum": "Yorgun ama yerinde",
+    "satir": [
+     "Süleyman Çelebi"
+    ]
+   },
+   {
+    "ad": "Merkez",
+    "oran": 0.8,
+    "hal": "iyi",
+    "durum": "Eğildi, kopmadı",
+    "satir": [
+     "Yıldırım Bayezid"
+    ]
+   },
+   {
+    "ad": "Sağ kanat",
+    "oran": 0.9,
+    "hal": "iyi",
+    "durum": "Ayakta",
+    "satir": [
+     "Timurtaş Paşa",
+     "Stefan Lazareviç"
+    ]
+   }
+  ]
+ },
+ "cataltepe": {
+  "tur": "tek",
+  "buyuk": "3.000",
+  "ad": "Çataltepe",
+  "satir": [
+   "Padişahın yanında kalan",
+   "son askerler, yaklaşık"
+  ]
+ },
+ "neden": {
+  "tur": "liste",
+  "baslik": "Neden kaybetti?",
+  "alt": "28 Temmuz 1402",
+  "madde": [
+   {
+    "ad": "Susuzluk",
+    "satir": [
+     "Ordu günlerce yürüdü,",
+     "suya ulaşamadı"
+    ]
+   },
+   {
+    "ad": "Sol kanat",
+    "satir": [
+     "Kara Tatarlar",
+     "arkadan vurdu"
+    ]
+   },
+   {
+    "ad": "Küskün beyler",
+    "satir": [
+     "Beylik askerleri",
+     "karşı tarafa geçti"
+    ]
+   }
+  ]
+ },
+ "izmir": {
+  "tur": "tarih",
+  "ad": "İzmir",
+  "alt": "Aralık 1402 · Şövalyelerin kalesi iki haftada düştü"
+ },
+ "kafes": {
+  "tur": "tek",
+  "ad": "Demir kafes",
+  "satir": [
+   "Sonradan anlatılan bir hikâye.",
+   "Tarihçiler hâlâ tartışıyor.",
+   "Bayezid, 8 Mart 1403'te",
+   "Akşehir'de vefat etti."
+  ]
+ },
+ "yillar": {
+  "tur": "cizelge",
+  "baslik": "Küllerinden doğan devlet",
+  "aralik": [
+   1402,
+   1453
+  ],
+  "sur": 5,
+  "yillar": [
+   {
+    "yil": 1402,
+    "ac": 0.8,
+    "taraf": 0,
+    "satir": [
+     "Ankara Savaşı",
+     "Devlet parçalandı"
+    ]
+   },
+   {
+    "yil": 1413,
+    "ac": 2.2,
+    "satir": [
+     "Mehmed Çelebi",
+     "Devlet yeniden bir"
+    ]
+   },
+   {
+    "yil": 1453,
+    "ac": 4.4,
+    "satir": [
+     "Fatih Sultan Mehmed",
+     "İstanbul'un fethi"
+    ]
+   }
+  ]
+ }
+}

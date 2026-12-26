@@ -40,6 +40,16 @@ class Harita(O.Sahne):
         for b in S.get("birlikler", []):
             nx, ny = max(4, int(b["en"] / b.get("ara", 11))), max(2, int(b["derin"] / b.get("ara", 11))); X, Y = np.meshgrid(np.linspace(-.5, .5, nx), np.linspace(-.5, .5, ny))
             q = np.stack([X.ravel() * b["en"], Y.ravel() * b["derin"]], 1); b["_q"] = q + r.normal(0, b.get("ara", 11) * .24, q.shape); b["_t"] = r.uniform(.55, 1.25, len(q))
+        g = cv2.resize(r.random((9, 16)).astype(np.float32), (960, 540), interpolation=cv2.INTER_CUBIC) + .5 * cv2.resize(r.random((22, 40)).astype(np.float32), (960, 540), interpolation=cv2.INTER_CUBIC)
+        g = np.clip((g - .82) / .42, 0, 1); g = np.concatenate([g, g[:, ::-1]], 1); s._bulut = np.ascontiguousarray((g * 255).astype(np.uint8)); s.bulut = cairo.ImageSurface.create_for_data(memoryview(s._bulut), cairo.FORMAT_A8, 1920, 540, 1920)
+        for y in s.yol: n = y.get("asker", 260); y["_s"] = np.stack([r.uniform(0, 1, n) ** .8, r.normal(0, .33, n), r.uniform(.6, 1.25, n)], 1)
+        s.pen = None; P = S.get("pencere")
+        if P:                                                   # köşede filmden canlı görüntü
+            yol = P["klip"] if os.path.exists(P["klip"]) else os.path.join(os.environ.get("KLIP_DIR", "/content/drive/MyDrive/ai_video_motoru/cikti/prova/izle"), "drone_" + P["klip"] + ".mp4")
+            if not os.path.exists(yol): yol = yol.replace("drone_", "")
+            q = subprocess.run(["ffmpeg", "-v", "error", "-ss", str(P.get("bas", 0)), "-i", yol, "-vf", f"scale=528:297:flags=lanczos,fps={FPS}", "-pix_fmt", "bgra", "-f", "rawvideo", "-"], capture_output=True).stdout
+            if len(q) < 528 * 297 * 4: print("PENCERE_YOK", yol, flush=True)
+            else: s.pen = np.frombuffer(q[:len(q) // (528 * 297 * 4) * 528 * 297 * 4], np.uint8).reshape(-1, 297, 528, 4).copy()
 
     def yer(s, p):
         if s.genis: return np.array(s.piksel(p[0], p[1]))
@@ -57,6 +67,10 @@ class Harita(O.Sahne):
     def ustu(s, cr, u, kam):
         t = u * s.sure; gir = yum(t / .5); S = s.S; z = lambda e, ad, v: e.get(ad, v)
         cr.set_line_join(1); cr.set_line_cap(1)
+        cr.save(); cr.scale(2, 2); cr.set_source_rgba(.02, .02, .02, .30); cr.mask_surface(s.bulut, -40 - 16 * t, 0); cr.restore()   # süzülen bulut gölgesi
+        for e in S.get("yazilar", []):                          # deniz / ülke adı: geniş aralıklı, silik
+            f = yum((t - z(e, "ac", .1)) / 1.) * z(e, "al", .55); q = s.iz(*s.yer(e["yer"]), kam)
+            if q: metin(cr, e["ad"], q[0], q[1], z(e, "punto", 34), METIN_FONT, KREM, f, "orta", aralik=z(e, "aralik", 9))
         for a in s.alan:                                       # ülke / bölge: araziye yatan boya + parlayan sınır
             f = yum((t - z(a, "ac", .2)) / z(a, "sur", 1.2)) * (1 - yum((t - z(a, "kapa", 99)) / .6)); R = RENK[a["taraf"]]
             if f <= 0 or not s.cokgen(cr, s.pr(a["_p"], kam)): continue
@@ -72,7 +86,36 @@ class Harita(O.Sahne):
             by = z(e, "punto", 31); dx, dy = z(e, "ofs", [18, 10]); hz = z(e, "hiza", "sol")
             for ox, oy, al in ((2, 3, .75), (-1.5, 1.5, .55), (0, 0, 1)): metin(cr, e["ad"], q[0] + dx + ox, q[1] + dy + oy, by, METIN_FONT, KREM if al == 1 else (.03, .02, .01), al * f, hz, True)
         for e in S.get("etiketler", []): s.levha(cr, e, t, kam)
-        s.kunye(cr, t, gir)
+        s.pencere(cr, t); s.kunye(cr, t, gir); s.olay(cr, t)
+
+    def pencere(s, cr, t):
+        P = s.S.get("pencere")
+        if s.pen is None: return
+        z = P.get("ac", 1.5); f = cik((t - z) / .7) * (1 - yum((t - P.get("kapa", 99)) / .5))
+        if f <= .01: return
+        w, h = 528, 297; x = W - w - 70 if P.get("kose", "sag") == "sag" else 70; x = P.get("x", x); y = P.get("y", 70) - 30 * (1 - f); n = min(int((t - z) * FPS), 10 ** 6); m = len(s.pen); i = n if n < m else m - 1
+        k = s.pen[max(0, i)].copy(); im = cairo.ImageSurface.create_for_data(memoryview(k), cairo.FORMAT_ARGB32, w, h)
+        cr.new_path(); cr.set_source_rgba(0, 0, 0, .45 * f); cr.rectangle(x - 4, y + 4, w + 14, h + 14); cr.fill()
+        cr.save(); cr.rectangle(x, y, w, h); cr.clip(); cr.set_source_surface(im, x, y); cr.paint_with_alpha(f); lg = cairo.LinearGradient(0, y + h - 90, 0, y + h); lg.add_color_stop_rgba(0, 0, 0, 0, 0); lg.add_color_stop_rgba(1, 0, 0, 0, .75 * f); cr.set_source(lg); cr.paint(); cr.restore()
+        cr.rectangle(x, y, w, h); cr.set_source_rgba(*ALTIN, .85 * f); cr.set_line_width(2.2); cr.stroke(); metin(cr, P.get("ad", ""), x + 20, y + h - 20, 29, METIN_FONT, KREM, f, "sol", True)
+
+    def olay(s, cr, t):
+        """Sırayla değişen kısa bilgi satırı (alt ortada-sağda): seyirci her 2-3 saniyede yeni bir şey okur."""
+        L = s.S.get("olaylar", [])
+        for i, (z, y) in enumerate(L):
+            son = L[i + 1][0] if i + 1 < len(L) else 99; f = yum((t - z) / .4) * (1 - yum((t - son + .3) / .3))
+            if f > .01:
+                x = W - 74; cr.new_path(); cr.set_source_rgba(*ALTIN, f); cr.rectangle(x + 14, H - 142, 4, 52 * cik((t - z) / .5)); cr.fill()
+                for ox, a, r in ((2, .7, (0, 0, 0)), (0, 1, KREM)): metin(cr, y, x + ox, H - 104 + ox + 8 * (1 - f), 40, METIN_FONT, r, f * a, "sag", True)
+
+    def kol(s, cr, y, t, kam, f):
+        """Yol boyunca yürüyen asker kolu: küçük noktalar, ok ucunun arkasında akar."""
+        P = y["_p"]; R = RENK[y["taraf"]]; so = 1 - .75 * yum((t - y.get("sol", 99)) / .8); uz = y.get("kol", .34); n = len(P) - 1; A = max(f - uz, 0); g = y.get("en", 11) * (2.2 if s.genis else 3.6)
+        for a, b, w in y["_s"]:
+            v = A + (f - A) * ((a + t * .055 * w) % 1) * .93; i = min(int(v * n), n - 1); d = P[i + 1] - P[i]; d = d / (np.hypot(*d) + 1e-6); c = P[i] + (P[i + 1] - P[i]) * (v * n - i); q = s.iz(c[0], c[1], kam, 1); q2 = s.iz(c[0] - d[1] * 4, c[1] + d[0] * 4, kam, 1)
+            if not q or not q2: continue
+            m = math.hypot(q2[0] - q[0], q2[1] - q[1]) + 1e-6; k = b * g / m; x, yy = q[0] + (q2[0] - q[0]) * k, q[1] + (q2[1] - q[1]) * k + math.sin(t * 9 + w * 50) * .7; al = so * min(1, (v - A) / (f - A + 1e-6) * 5)
+            cr.set_source_rgba(0, 0, 0, .5 * al); cr.rectangle(x, yy, 4, 2.6); cr.fill(); cr.set_source_rgba(*(min(1, c_ * w + .14) for c_ in R), al); cr.rectangle(x - 1.4, yy - 4.4, 2.9, 5.2); cr.fill(); cr.set_source_rgba(.94, .90, .80, .85 * al); cr.rectangle(x - 1, yy - 6, 2.1, 1.9); cr.fill()
 
     def yuru(s, cr, y, t, kam):
         """Yürüyüş yolu / hamle: gölge + parıltı + dolu çizgi, ucunda ok; ince kesikli rota önceden görünmez."""
@@ -91,6 +134,7 @@ class Harita(O.Sahne):
         cr.save(); cr.translate(0, 7); govde(k * .5, k * 1.3); cr.set_source_rgba(0, 0, 0, .38 * so); cr.fill(); cr.restore()
         govde(k * .9, k * 2.3); cr.set_source_rgba(*R, .22 * so); cr.fill(); govde(k * .32, k); lg = cairo.LinearGradient(*gv[0], *uc); lg.add_color_stop_rgba(0, *R, .35 * so); lg.add_color_stop_rgba(.35, *R, .92 * so); lg.add_color_stop_rgba(1, *(min(1, c * 1.18 + .05) for c in R), so); cr.set_source(lg); cr.fill_preserve()
         cr.set_source_rgba(1, .94, .80, .80 * so); cr.set_line_width(1.8); cr.stroke()
+        if y.get("asker", 260): s.kol(cr, y, t, kam, f)
 
     def birlik(s, cr, b, t, kam):
         Y = np.array(b["yol"], float); c = np.array([np.interp(t, Y[:, 0], Y[:, 1]), np.interp(t, Y[:, 0], Y[:, 2])]); yon = math.radians(np.interp(t, Y[:, 0], Y[:, 3]) if Y.shape[1] > 3 else b.get("yon", 0)); f = yum((t - b.get("ac", .2)) / .6) * (1 - yum((t - b.get("kapa", 99)) / 1.2))

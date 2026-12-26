@@ -264,6 +264,40 @@
      -170
     ]
    }
+  ],
+  "yazilar": [
+   {
+    "ad": "KARADENİZ",
+    "yer": [
+     42.6,
+     34.8
+    ]
+   },
+   {
+    "ad": "AKDENİZ",
+    "yer": [
+     35.2,
+     31.0
+    ]
+   },
+   {
+    "ad": "HAZAR",
+    "yer": [
+     41.5,
+     50.6
+    ],
+    "punto": 28
+   }
+  ],
+  "olaylar": [
+   [
+    1.2,
+    "Batıda Osmanlı, doğuda Timur"
+   ],
+   [
+    4.6,
+    "İki sınır Anadolu'da birbirine değdi"
+   ]
   ]
  },
  "dolanma": {
@@ -272,7 +306,7 @@
   "konum": {
    "lat": 39.5,
    "lon": 34.6,
-   "yari_km": 430
+   "yari_km": 600
   },
   "abarti": 7,
   "baslik": "Timur tuzağa girmiyor",
@@ -449,7 +483,30 @@
      190
     ]
    }
-  ]
+  ],
+  "olaylar": [
+   [
+    0.6,
+    "Timur tuzağa girmedi"
+   ],
+   [
+    3.2,
+    "Kayseri üzerinden güneye kıvrıldı"
+   ],
+   [
+    6.2,
+    "Osmanlı ordusunun arkasına düştü"
+   ]
+  ],
+  "pencere": {
+   "klip": "nb06_0",
+   "bas": 0.3,
+   "ac": 2.2,
+   "ad": "Timur'un ordusu",
+   "kose": "sol",
+   "y": 440,
+   "x": 70
+  }
  },
  "osmanli_duzeni": {
   "sure": 8,
@@ -644,6 +701,16 @@
      60
     ]
    }
+  ],
+  "olaylar": [
+   [
+    0.8,
+    "Önde azaplar"
+   ],
+   [
+    3.2,
+    "Arkada yeniçeriler ve kazıklar"
+   ]
   ]
  },
  "doguya": {
@@ -660,12 +727,12 @@
   "kamera": {
    "bak": [
     [
-     40.1,
+     40.2,
      31.6
     ],
     [
-     40.1,
-     34.0
+     40.25,
+     33.6
     ]
    ],
    "uzak": [
@@ -799,14 +866,38 @@
      -120
     ]
    }
-  ]
+  ],
+  "yazilar": [],
+  "olaylar": [
+   [
+    0.8,
+    "İstanbul kuşatması kaldırıldı"
+   ],
+   [
+    3.0,
+    "Yaya ordusu doğuya yürüyor"
+   ],
+   [
+    5.0,
+    "Hedef: dağlık, dar geçitler"
+   ]
+  ],
+  "pencere": {
+   "klip": "nb04_0",
+   "bas": 0.3,
+   "ac": 1.4,
+   "ad": "Osmanlı ordusu yolda",
+   "kose": "sol",
+   "y": 60,
+   "x": 660
+  }
  },
  "geri_donus": {
   "olcek": "sefer",
   "konum": {
    "lat": 39.5,
    "lon": 34.6,
-   "yari_km": 430
+   "yari_km": 600
   },
   "abarti": 7,
   "sure": 6,
@@ -967,6 +1058,20 @@
      -110
     ]
    }
+  ],
+  "olaylar": [
+   [
+    0.5,
+    "Tek seçenek kaldı"
+   ],
+   [
+    2.6,
+    "Bütün ordu geri döndü"
+   ],
+   [
+    4.4,
+    "Yaz sıcağında, durmadan"
+   ]
   ]
  },
  "kanatlar": {
@@ -1193,6 +1298,16 @@
      -150
     ]
    }
+  ],
+  "olaylar": [
+   [
+    0.8,
+    "Sol kanat ovaya açılıyor"
+   ],
+   [
+    2.8,
+    "Sağ kanat tepelere yaslanmış"
+   ]
   ]
  },
  "timur_duzeni": {
@@ -1478,6 +1593,20 @@
      -70
     ]
    }
+  ],
+  "olaylar": [
+   [
+    0.8,
+    "Filler en önde"
+   ],
+   [
+    2.8,
+    "Kanatlarda iki oğlu"
+   ],
+   [
+    4.8,
+    "Seçme atlılar son an için saklanıyor"
+   ]
   ]
  },
  "ilk_hamle": {
@@ -1495,11 +1624,11 @@
    "bak": [
     [
      -0.3,
-     0.9
+     0.55
     ],
     [
-     -0.8,
-     0.7
+     -0.75,
+     0.3
     ]
    ],
    "uzak": [
@@ -1775,7 +1904,25 @@
      150
     ]
    }
-  ]
+  ],
+  "olaylar": [
+   [
+    0.8,
+    "Hedef: açıktaki sol kanat"
+   ],
+   [
+    3.8,
+    "Bu bir yoklamaydı"
+   ]
+  ],
+  "pencere": {
+   "klip": "nb08_0",
+   "bas": 0.3,
+   "ac": 3.0,
+   "ad": "Ebu Bekir'in atlıları",
+   "kose": "sag",
+   "y": 70
+  }
  },
  "ihanet": {
   "konum": {
@@ -2097,6 +2244,20 @@
      -90
     ]
    }
+  ],
+  "olaylar": [
+   [
+    0.8,
+    "Kara Tatarlar atlarını çeviriyor"
+   ],
+   [
+    3.4,
+    "Önden Miranşah, arkadan Tatarlar"
+   ],
+   [
+    5.6,
+    "Sol kanat çöktü"
+   ]
   ]
  },
  "fetret": {
@@ -2113,11 +2274,11 @@
   "kamera": {
    "bak": [
     [
-     40.1,
+     40.9,
      29.8
     ],
     [
-     40.2,
+     41.0,
      30.6
     ]
    ],
@@ -2315,6 +2476,36 @@
      -130
     ]
    }
+  ],
+  "yazilar": [
+   {
+    "ad": "KARADENİZ",
+    "yer": [
+     42.9,
+     33.0
+    ]
+   },
+   {
+    "ad": "AKDENİZ",
+    "yer": [
+     35.6,
+     29.6
+    ]
+   }
+  ],
+  "olaylar": [
+   [
+    0.8,
+    "Devlet parçalandı"
+   ],
+   [
+    3.6,
+    "Kardeşler taht için savaştı"
+   ],
+   [
+    6.0,
+    "Tam on bir yıl"
+   ]
   ]
  }
 }
