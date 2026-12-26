@@ -28,7 +28,7 @@ A, OZ = st(ark), st(ses); n = min(len(A), len(OZ)); A, OZ = A[:n], OZ[:n]
 m = np.zeros(n, np.float32)                                    # 1: özgün ses (konuşma sahneleri ve anlatımsız yerler), 0: anlatımı alınmış ses
 m[:] = 1
 for x in D["satir"]: m[int(x["bas"] * SR):int(x["son"] * SR)] = 0
-k = np.hanning(int(.12 * SR)); m = np.convolve(m, k / k.sum(), "same").astype(np.float32)[:, None]
+g = int(.12 * SR); t_ = np.cumsum(np.pad(m, (g, 0), "edge").astype(np.float64)); m = np.roll((t_[g:] - t_[:-g]) / g, -g // 2).clip(0, 1).astype(np.float32)[:, None]   # yumuşak geçiş (kayan ortalama, hızlı)
 B = OZ * m + A * (1 - m); V = np.zeros(n, np.float32); uz = []; alt = []
 for i, x in enumerate(D["satir"]):
     w = F.wav_oku(r[S[i]["id"]]["wav"]); yer = x["son"] - x["bas"] - .45; h = len(w) / SR / yer
