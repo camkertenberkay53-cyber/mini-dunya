@@ -7,7 +7,7 @@ Y = {"--transformer-path": "diffusion_models/ltx-2.5-22b-distilled-transformer-b
 
 
 def komut(x, n):
-    en, boy = (1920, 1088) if x["deneme"] == 1 else (1280, 704)
+    en, boy = (1920, 1088) if x["deneme"] == 1 or os.environ.get("HD") else (1280, 704)      # HD=1: iki deneme de 1080p (netleştirme gerekmez, iki 720p + FlashVSRdan ucuz)
     if P.get("dikey"): en, boy = boy, en
     k = ["flock", "/content/ekran.kilit", D + "/.venv/bin/python", "-m", "ltx_pipelines.distilled"]
     for a, b in Y.items(): k += [a, f"{M}{b}.safetensors"]
@@ -17,11 +17,12 @@ def komut(x, n):
 
 
 if __name__ == "__main__":
-    for x in P["cekim"]:
-        for n in range(1, x["deneme"] + 1):
+    for n in (1, 2):                                             # önce her çekimin ilk denemesi, sonra riskli olanların ikincisi
+        for x in P["cekim"]:
+            if n > x["deneme"]: continue
             o = f"{C}/{x['id']}_{n}.mp4"
             if os.path.exists(o): continue
-            if not os.path.exists(f"{KR}/{x['id']}.jpg"): print("KARE YOK", x["id"], flush=True); break
+            if not os.path.exists(f"{KR}/{x['id']}.jpg"): print("KARE YOK", x["id"], flush=True); continue
             t = time.time(); r = subprocess.run(komut(x, n), cwd=D, capture_output=True, text=True, env=dict(os.environ, PYTORCH_CUDA_ALLOC_CONF="expandable_segments:True"))
             print("TAMAM" if os.path.exists(o) else "OLMADI " + r.stderr[-300:], x["id"], n, round(time.time() - t), "sn", flush=True)
     print("PARTI_BITTI", flush=True)

@@ -225,5 +225,110 @@
    "Sağ kanat · tepeler",
    "Zırhlı Sırp süvarisi"
   ]
+ },
+ "ova": {
+  "tur": "tarih",
+  "ad": "Çubuk Ovası",
+  "alt": "28 Temmuz 1402 · Ankara'nın kuzeyi"
+ },
+ "mektup": {
+  "tur": "tek",
+  "buyuk": "4",
+  "ad": "Mektup",
+  "satir": [
+   "Dört mektup, dört cevap",
+   "Her satırda öfke büyüdü"
+  ]
+ },
+ "yuruyus": {
+  "tur": "tarih",
+  "ad": "Doğuya yürüyüş",
+  "alt": "Yaz 1402 · İstanbul kuşatması kaldırıldı"
+ },
+ "susuz": {
+  "tur": "tek",
+  "ad": "İlk darbe: susuzluk",
+  "satir": [
+   "Kaynaklara göre",
+   "suyun başını Timur tuttu"
+  ]
+ },
+ "mehmed": {
+  "tur": "isim",
+  "taraf": 0,
+  "ad": "Mehmed Çelebi",
+  "satir": [
+   "İhtiyat · en geride",
+   "Yıldırım'ın genç şehzadesi"
+  ]
+ },
+ "ebubekir": {
+  "tur": "isim",
+  "taraf": 1,
+  "sag": true,
+  "ad": "Ebu Bekir",
+  "satir": [
+   "Timur'un torunu",
+   "İlk hücumun başında"
+  ]
+ },
+ "sahruh": {
+  "tur": "isim",
+  "taraf": 1,
+  "ad": "Şahruh",
+  "satir": [
+   "Timur'un oğlu",
+   "Osmanlı'nın sağına yüklendi"
+  ]
+ },
+ "tatar": {
+  "tur": "tek",
+  "ad": "Kara Tatarlar",
+  "satir": [
+   "Anadolu'ya yerleşmiş",
+   "usta atlı okçular.",
+   "Timur'la aynı soydan"
+  ]
+ },
+ "beylik": {
+  "tur": "tek",
+  "sag": true,
+  "ad": "Saf değiştirenler",
+  "satir": [
+   "Aydın · Menteşe",
+   "Saruhan · Germiyan",
+   "Eski beylerinin yanına geçtiler"
+  ]
+ },
+ "amasya": {
+  "tur": "tarih",
+  "ad": "Geri çekiliş",
+  "alt": "Süleyman Çelebi batıya · Mehmed Çelebi Amasya'ya"
+ },
+ "tepe": {
+  "tur": "tek",
+  "ad": "Neden tepe?",
+  "satir": [
+   "Yokuş yukarı çıkan atlı",
+   "hızını kaybeder"
+  ]
+ },
+ "esir": {
+  "tur": "tek",
+  "sag": true,
+  "ad": "Tarihte tek",
+  "satir": [
+   "Savaş meydanında esir düşen",
+   "ilk ve tek Osmanlı padişahı"
+  ]
+ },
+ "onbir": {
+  "tur": "tek",
+  "buyuk": "11",
+  "ad": "Yıl",
+  "satir": [
+   "Fetret Devri",
+   "Kardeş kardeşe karşı"
+  ]
  }
 }
