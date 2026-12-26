@@ -32,21 +32,20 @@ def yildiz(im, _):
     return x
 
 
-def flama(im, _):
-    """Çimenin önünde tek başına duran küçük beyaz flamayı koyu kırmızıya çevirir (miğferlerin altı koyu gövde olduğu için onlara dokunmaz)."""
-    H, W = im.shape[:2]; a, b = int(.55 * H), int(.76 * H); p = im[a:b]; h = cv2.cvtColor(p, cv2.COLOR_BGR2HSV)
-    beyaz = ((h[..., 1] < 95) & (h[..., 2] > 135)).astype(np.uint8); kir = (((h[..., 0] < 9) | (h[..., 0] > 168)) & (h[..., 1] > 90) & (h[..., 2] > 60)).astype(np.uint8)
-    cim = ((h[..., 0] > 12) & (h[..., 0] < 50) & (h[..., 1] > 50) & (h[..., 2] > 55)).astype(np.uint8); n, et, ist, mer = cv2.connectedComponentsWithStats(cv2.dilate(beyaz | kir, np.ones((3, 3), np.uint8))); x = im
-    for i in range(1, n):
-        X, Y, w, hh, al = ist[i]; b_ = (et == i) & (beyaz == 1)
-        if not (60 < al < 2500 and w < 80 and hh < 60 and b_.sum() > 30): continue
-        y0, y1, x0, x1 = max(0, Y - 14), min(b - a, Y + hh + 14), max(0, X - 14), min(W, X + w + 14); dis = et[y0:y1, x0:x1] != i
-        alt = cim[min(b - a - 1, Y + hh + 2):min(b - a, Y + hh + 16), X:X + w]
-        if cim[y0:y1, x0:x1][dis].mean() < .72 or alt.size == 0 or alt.mean() < .6: continue
-        if x is im: x = im.copy(); 
-        m = cv2.GaussianBlur((et == i).astype(np.float32) * np.maximum(cv2.dilate(beyaz, np.ones((3, 3), np.uint8)), kir), (0, 0), .8)[..., None]; v = p.astype(np.float32).mean(2, keepdims=True) / 200
-        x[a:b] = np.clip(x[a:b] * (1 - m) + v * np.float32([38, 32, 128]) * m, 0, 255).astype(np.uint8)
-    return x
+YOL = {"F07_0": [(.2, 933, 753), (.7, 927, 748), (1.2, 888, 740), (1.7, 881, 728), (2.2, 855, 715), (2.7, 796, 698), (3.3, 755, 681), (4, 713, 661), (4.7, 665, 641)]}      # flamanın sn, x, y yolu
+
+
+def flama(im, n, yol=YOL["F07_0"]):
+    """Uzaktaki tek beyaz flamayı koyu kırmızıya çevirir; yalnız elle ölçülen yolun çevresinde çalışır, başka yere dokunmaz."""
+    t = n / 24; T, X, Y = zip(*yol); cx, cy = int(np.interp(t, T, X)), int(np.interp(t, T, Y)); H, W = im.shape[:2]
+    a, b, c, d = max(0, cy - 42), min(H, cy + 26), max(0, cx - 50), min(W, cx + 50); p = im[a:b, c:d]; h = cv2.cvtColor(p, cv2.COLOR_BGR2HSV)
+    zemin = np.median(h[..., 2]); m = (((h[..., 1] < 110) & (h[..., 2] > max(118, zemin * 1.15))) | (((h[..., 0] < 9) | (h[..., 0] > 165)) & (h[..., 1] > 80) & (h[..., 2] > 70))).astype(np.uint8)
+    k, et, ist, _c = cv2.connectedComponentsWithStats(cv2.morphologyEx(m, cv2.MORPH_CLOSE, np.ones((5, 5), np.uint8)))
+    if k < 2: return im
+    i = 1 + int(np.argmax(ist[1:, 4])); al = ist[i, 4]
+    if al < 40 or al > 2200: return im
+    y = cv2.GaussianBlur(cv2.dilate((et == i).astype(np.float32), np.ones((3, 3), np.uint8)), (0, 0), .8)[..., None]; v = np.clip(p.astype(np.float32).mean(2, keepdims=True) / 190, .35, 1)
+    x = im.copy(); x[a:b, c:d] = np.clip(p * (1 - y) + v * np.float32([38, 32, 128]) * y, 0, 255).astype(np.uint8); return x
 
 
 class Cisim:
