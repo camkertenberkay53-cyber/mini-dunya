@@ -66,3 +66,12 @@ Ana kişiler için sahnelerden ÖNCE üç açılı set üretilir (`yuz_setleri.j
 - Kurulum: `colab/ltx_kart.sh` (anahtar gerekmez; `uv sync` whl.natten.org kapalı olduğu için çalışmaz). FlashVSR'ın derlenmiş hâli Drive `FILMLER/3_DENEMELER/KURULUM/flashvsr_derlenmis_py312_cu.tar.gz` (Python 3.12.3; paket listeleri içinde) → yeniden derleme.
 - FlashVSR'da sürenin çoğu görüntüyü açma adımı (70 sn'nin ~50'si); FlashVSR'ın hafif açıcısı denenmedi, hız kazancı orada olabilir.
 - Denetim dersi: bayrak simgesi ve yabancı nesne kontrolü KLİP aşamasında tam boyda yapılır, film kurulduktan sonra değil.
+
+## 27 Aralık: boşa giden klibi azaltma (ölçülen)
+- **Temiz ilk kare + LTX-2.5 + yalnız hareketi anlatan istem: 17 çekimin 16'sı ilk denemede kullanıldı.** Tek kayıp: Fatih'in "başını yavaşça çevirir" istemi (tam arkasını döndü); "yüzü kameraya görünür kalır, dönmez, yürümez" yazınca ilk denemede düzeldi. İkinci denemeler peşin üretilmez, yalnız bozuk çıkan yeniden çekilir.
+- Taslak denemesi (`colab/ltx_taslak.py`): aynı tohum ve boyla yalnız birinci aşama → ilk 2-3 saniye benzer, sonra kamera ayrışıyor. **Taslak tam çekimin garantisi değil**, kararı ona bırakma. 720p'de tohum denemek de başka sahne veriyor.
+- Yeni sıra: (1) kare tam boyda gözle elenir (araba, amblem, modern bina, birleşik gövde varsa klip çekilmez), (2) istemde ne yapmayacağı da yazılır, (3) yön değiştiren sahnede son kare de verilir (`ID_son.jpg`), (4) klip gelir gelmez `colab/sayfa.py` ile bakılır, (5) iki bozuk denemeden sonra istem değil sahne değişir.
+- Drakula filmi: önce 10 kliplik parti, geçen/kalan sayısı buraya yazılır.
+- Kurgudan sonra her filmde: `marka.markala_film(film, 24)` (HS mührü + 6 sn kapanış kartı). Ankara v2'de unutuldu; artık `colab/film_v3.sh` zincirinde.
+- Sancak simgesi: `colab/sancak_duz.py` yalnız kumaşla çevrili simgeyi kapatır; önce/sonra sayfasına bakmadan filme girmez.
+- Sıradaki film: **Fatih ve Drakula (1462)**, kullanıcı 27 Aralık'ta seçti. Sonrası önerilen sıra: Trabzon 1461, Belgrad 1456, Rodos 1480, Eğriboz 1470.
