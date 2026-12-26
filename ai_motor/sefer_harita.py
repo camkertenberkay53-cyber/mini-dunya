@@ -11,7 +11,7 @@ except ImportError:
 import arazi_3b as A, arazi_ordu as O
 from bilgi_ekrani import metin, buyuk, yazitiplerini_kur, BASLIK_FONT, METIN_FONT, KREM, ALTIN
 W, H, N = O.W, O.H, O.N; FPS = 24; O.FPS = FPS
-RENK = {0: (.78, .13, .09), 1: (.20, .45, .80), 2: (.80, .60, .22), -1: (.96, .89, .72)}
+RENK = {0: (.78, .13, .09), 1: (.17, .38, .66), 2: (.80, .60, .22), -1: (.96, .89, .72)}
 yum = lambda x: (lambda q: q * q * (3 - 2 * q))(min(1., max(0., x)))
 cik = lambda x: 1 - (1 - min(1., max(0., x))) ** 3
 
@@ -101,12 +101,12 @@ class Harita(O.Sahne):
         yan, on = np.array([math.cos(yon), -math.sin(yon)]), np.array([math.sin(yon), math.cos(yon)]); dn = lambda q: s.yer(c + (q[0] * yan + q[1] * on) / 1000)
         e, r = b["en"] / 2 + 12, b["derin"] / 2 + 12; ku = [(-e, -r), (e, -r), (e, r), (-e, r)]; ke = [np.array(ku[i]) + (np.array(ku[(i + 1) % 4]) - ku[i]) * j / 14 for i in range(4) for j in range(14)]
         if da < 1.04 and s.cokgen(cr, s.pr([dn(q) for q in ke], kam, .3)):
-            cr.set_source_rgba(0, 0, 0, .30 * f); cr.fill_preserve(); cr.set_source_rgba(*R, .42 * f); cr.fill_preserve(); cr.set_source_rgba(*(min(1, v * .5 + .5) for v in R), .85 * f); cr.set_line_width(2.2); cr.stroke()
+            cr.set_source_rgba(0, 0, 0, .30 * f); cr.fill_preserve(); cr.set_source_rgba(*R, .34 * f); cr.fill_preserve(); cr.set_source_rgba(*R, .25 * f); cr.set_line_width(9); cr.stroke_preserve(); cr.set_source_rgba(*(min(1, v * .55 + .45) for v in R), .9 * f); cr.set_line_width(1.8); cr.stroke()
         tit = np.sin(t * 5 + b["_t"] * 40) * 1.6 if len(Y) > 1 else 0
         for i, (q, w) in enumerate(zip(b["_q"] * da, b["_t"])):
             p = s.iz(*dn(q + (0, tit[i] if len(Y) > 1 else 0)), kam, .4)
             if not p: continue
-            cr.set_source_rgba(0, 0, 0, .5 * f); cr.rectangle(p[0] - .6, p[1] - 1, 4.2, 4); cr.fill(); cr.set_source_rgba(*(min(1, v * w + .10 * w) for v in R), f / da ** .6); cr.rectangle(p[0] - 1.6, p[1] - 3.2, 3.6, 4.4); cr.fill()
+            cr.set_source_rgba(0, 0, 0, .5 * f); cr.rectangle(p[0] - .4, p[1] - .4, 3.2, 2.6); cr.fill(); cr.set_source_rgba(*(min(1, v * w + .16 * w) for v in R), f / da ** .6); cr.rectangle(p[0] - 1.2, p[1] - 3.4, 2.4, 4.4); cr.fill(); cr.set_source_rgba(.93, .89, .80, .8 * f / da ** .6); cr.rectangle(p[0] - .9, p[1] - 4.6, 1.8, 1.6); cr.fill()
 
     def levha(s, cr, e, t, kam):
         """İnce bilgi levhası: renk çubuğu, ad (Cinzel), alt satır; ince çizgiyle yerine bağlı."""

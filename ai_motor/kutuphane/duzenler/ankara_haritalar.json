@@ -1,21 +1,649 @@
 {
- "iki_devlet": {"sure": 8, "olcek": "sefer", "konum": {"lat": 38.6, "lon": 41.5, "yari_km": 1700}, "abarti": 12, "baslik": "İki devletin sınırı", "alt": "1400 · Anadolu'da karşı karşıya",
-  "kamera": {"bak": [[39.0, 38.0], [39.3, 36.0]], "uzak": [2300, 1650], "yon": [96, 88], "egim": [58, 50]},
+ "iki_devlet": {
+  "sure": 8,
+  "olcek": "sefer",
+  "konum": {
+   "lat": 38.6,
+   "lon": 41.5,
+   "yari_km": 1700
+  },
+  "abarti": 12,
+  "baslik": "İki devletin sınırı",
+  "alt": "1400 · Anadolu'da karşı karşıya",
+  "kamera": {
+   "bak": [
+    [
+     39.0,
+     38.0
+    ],
+    [
+     39.3,
+     36.0
+    ]
+   ],
+   "uzak": [
+    2300,
+    1650
+   ],
+   "yon": [
+    96,
+    88
+   ],
+   "egim": [
+    58,
+    50
+   ]
+  },
   "alanlar": [
-   {"taraf": 0, "ac": 0.3, "kose": [[41.9, 19.9], [43.9, 22.4], [44.1, 26.0], [43.3, 28.3], [41.6, 28.6], [41.2, 31.0], [42.0, 34.2], [41.1, 36.8], [40.4, 38.3], [38.7, 38.6], [38.0, 36.6], [37.0, 34.4], [36.4, 32.0], [36.4, 29.4], [37.8, 27.0], [39.7, 26.2], [40.7, 24.2], [39.6, 22.3], [40.4, 20.4]]},
-   {"taraf": 1, "ac": 1.3, "kose": [[41.7, 44.0], [41.9, 47.5], [38.6, 48.9], [37.0, 50.2], [37.2, 54.0], [39.4, 56.0], [39.0, 60.0], [33.0, 61.0], [27.0, 60.0], [26.8, 55.0], [28.6, 51.0], [30.1, 48.6], [31.6, 45.4], [34.6, 41.6], [36.9, 40.6], [38.6, 39.6], [40.2, 40.4], [41.1, 42.2]]}],
-  "yerler": [{"ad": "Bursa", "yer": [40.19, 29.06], "ac": 0.9}, {"ad": "Sivas", "yer": [39.75, 37.02], "ac": 3.2, "ofs": [0, -20], "hiza": "orta"}, {"ad": "Tebriz", "yer": [38.08, 46.29], "ac": 1.9}, {"ad": "Bağdat", "yer": [33.31, 44.4], "ac": 2.1}],
-  "etiketler": [{"ad": "OSMANLI DEVLETİ", "alt": "Yıldırım Bayezid", "taraf": 0, "yer": [40.6, 27.0], "ac": 0.8, "ofs": [-30, -150]}, {"ad": "TİMUR'UN DEVLETİ", "alt": "Emir Timur", "taraf": 1, "yer": [35.6, 49.5], "ac": 1.8, "ofs": [60, -170]}]},
- "dolanma": {"sure": 9, "olcek": "sefer", "konum": {"lat": 39.5, "lon": 34.6, "yari_km": 430}, "abarti": 7, "baslik": "Timur tuzağa girmiyor", "alt": "Yaz 1402 · Kayseri ve Kırşehir üzerinden Ankara'ya",
-  "kamera": {"bak": [[39.35, 35.3], [39.45, 34.3]], "uzak": [640, 520], "yon": [92, 84], "egim": [57, 50]},
-  "yollar": [{"taraf": 1, "ac": 1.0, "sur": 5.4, "en": 13, "yol": [[39.75, 37.02], [39.2, 36.2], [38.72, 35.49], [38.75, 34.8], [39.15, 34.17], [39.45, 33.4], [39.9, 32.95]]}, {"taraf": 0, "ac": 0.3, "sur": 1.6, "sol": 3.0, "en": 10, "yol": [[39.95, 32.86], [40.15, 34.0], [40.3, 35.3], [40.32, 36.2]]}],
-  "yerler": [{"ad": "Sivas", "yer": [39.75, 37.02], "ac": 0.6}, {"ad": "Kayseri", "yer": [38.72, 35.49], "ac": 2.7, "ofs": [14, 34]}, {"ad": "Kırşehir", "yer": [39.15, 34.17], "ac": 4.3, "ofs": [14, 34]}, {"ad": "Ankara", "yer": [39.94, 32.86], "ac": 0.2, "ofs": [-18, 8], "hiza": "sag", "punto": 36}, {"ad": "Tokat", "yer": [40.31, 36.55], "ac": 0.5}],
-  "etiketler": [{"ad": "BAYEZİD", "alt": "Dağ geçitlerinde bekliyor", "taraf": 0, "yer": [40.31, 35.6], "ac": 1.4, "ofs": [-120, -110]}, {"ad": "TİMUR", "alt": "Güneyden dolanıyor", "taraf": 1, "yer": [38.74, 35.1], "ac": 3.2, "ofs": [150, 190]}]},
- "osmanli_duzeni": {"sure": 8, "konum": {"lat": 40.16, "lon": 33.02, "yari_km": 9}, "abarti": 1.9, "baslik": "Osmanlı düzeni", "alt": "28 Temmuz 1402 · Çubuk Ovası", "not": "Temsilî · birlik yerleri yaklaşık",
-  "kamera": {"bak": [[0, 0.1], [0.1, 0.3]], "uzak": [5.6, 4.5], "yon": [98, 86], "egim": [44, 38]},
+   {
+    "taraf": 0,
+    "ac": 0.3,
+    "kose": [
+     [
+      41.9,
+      19.9
+     ],
+     [
+      43.9,
+      22.4
+     ],
+     [
+      44.1,
+      26.0
+     ],
+     [
+      43.3,
+      28.3
+     ],
+     [
+      41.6,
+      28.6
+     ],
+     [
+      41.2,
+      31.0
+     ],
+     [
+      42.0,
+      34.2
+     ],
+     [
+      41.1,
+      36.8
+     ],
+     [
+      40.4,
+      38.3
+     ],
+     [
+      38.7,
+      38.6
+     ],
+     [
+      38.0,
+      36.6
+     ],
+     [
+      37.0,
+      34.4
+     ],
+     [
+      36.4,
+      32.0
+     ],
+     [
+      36.4,
+      29.4
+     ],
+     [
+      37.8,
+      27.0
+     ],
+     [
+      39.7,
+      26.2
+     ],
+     [
+      40.7,
+      24.2
+     ],
+     [
+      39.6,
+      22.3
+     ],
+     [
+      40.4,
+      20.4
+     ]
+    ]
+   },
+   {
+    "taraf": 1,
+    "ac": 1.3,
+    "kose": [
+     [
+      41.7,
+      44.0
+     ],
+     [
+      41.9,
+      47.5
+     ],
+     [
+      38.6,
+      48.9
+     ],
+     [
+      37.0,
+      50.2
+     ],
+     [
+      37.2,
+      54.0
+     ],
+     [
+      39.4,
+      56.0
+     ],
+     [
+      39.0,
+      60.0
+     ],
+     [
+      33.0,
+      61.0
+     ],
+     [
+      27.0,
+      60.0
+     ],
+     [
+      26.8,
+      55.0
+     ],
+     [
+      28.6,
+      51.0
+     ],
+     [
+      30.1,
+      48.6
+     ],
+     [
+      31.6,
+      45.4
+     ],
+     [
+      34.6,
+      41.6
+     ],
+     [
+      36.9,
+      40.6
+     ],
+     [
+      38.6,
+      39.6
+     ],
+     [
+      40.2,
+      40.4
+     ],
+     [
+      41.1,
+      42.2
+     ]
+    ]
+   }
+  ],
+  "yerler": [
+   {
+    "ad": "Bursa",
+    "yer": [
+     40.19,
+     29.06
+    ],
+    "ac": 0.9
+   },
+   {
+    "ad": "Sivas",
+    "yer": [
+     39.75,
+     37.02
+    ],
+    "ac": 3.2,
+    "ofs": [
+     0,
+     -20
+    ],
+    "hiza": "orta"
+   },
+   {
+    "ad": "Tebriz",
+    "yer": [
+     38.08,
+     46.29
+    ],
+    "ac": 1.9
+   },
+   {
+    "ad": "Bağdat",
+    "yer": [
+     33.31,
+     44.4
+    ],
+    "ac": 2.1
+   }
+  ],
+  "etiketler": [
+   {
+    "ad": "OSMANLI DEVLETİ",
+    "alt": "Yıldırım Bayezid",
+    "taraf": 0,
+    "yer": [
+     40.6,
+     27.0
+    ],
+    "ac": 0.8,
+    "ofs": [
+     -30,
+     -150
+    ]
+   },
+   {
+    "ad": "TİMUR'UN DEVLETİ",
+    "alt": "Emir Timur",
+    "taraf": 1,
+    "yer": [
+     35.6,
+     49.5
+    ],
+    "ac": 1.8,
+    "ofs": [
+     60,
+     -170
+    ]
+   }
+  ]
+ },
+ "dolanma": {
+  "sure": 9,
+  "olcek": "sefer",
+  "konum": {
+   "lat": 39.5,
+   "lon": 34.6,
+   "yari_km": 430
+  },
+  "abarti": 7,
+  "baslik": "Timur tuzağa girmiyor",
+  "alt": "Yaz 1402 · Kayseri ve Kırşehir üzerinden Ankara'ya",
+  "kamera": {
+   "bak": [
+    [
+     38.95,
+     35.2
+    ],
+    [
+     39.1,
+     34.5
+    ]
+   ],
+   "uzak": [
+    860,
+    720
+   ],
+   "yon": [
+    92,
+    84
+   ],
+   "egim": [
+    57,
+    50
+   ]
+  },
+  "yollar": [
+   {
+    "taraf": 1,
+    "ac": 1.0,
+    "sur": 5.4,
+    "en": 13,
+    "yol": [
+     [
+      39.75,
+      37.02
+     ],
+     [
+      39.2,
+      36.2
+     ],
+     [
+      38.72,
+      35.49
+     ],
+     [
+      38.75,
+      34.8
+     ],
+     [
+      39.15,
+      34.17
+     ],
+     [
+      39.45,
+      33.4
+     ],
+     [
+      39.9,
+      32.95
+     ]
+    ]
+   },
+   {
+    "taraf": 0,
+    "ac": 0.3,
+    "sur": 1.6,
+    "sol": 3.0,
+    "en": 10,
+    "yol": [
+     [
+      39.95,
+      32.86
+     ],
+     [
+      40.15,
+      34.0
+     ],
+     [
+      40.3,
+      35.3
+     ],
+     [
+      40.32,
+      36.2
+     ]
+    ]
+   }
+  ],
+  "yerler": [
+   {
+    "ad": "Sivas",
+    "yer": [
+     39.75,
+     37.02
+    ],
+    "ac": 0.6
+   },
+   {
+    "ad": "Kayseri",
+    "yer": [
+     38.72,
+     35.49
+    ],
+    "ac": 2.7,
+    "ofs": [
+     14,
+     34
+    ]
+   },
+   {
+    "ad": "Kırşehir",
+    "yer": [
+     39.15,
+     34.17
+    ],
+    "ac": 4.3,
+    "ofs": [
+     14,
+     34
+    ]
+   },
+   {
+    "ad": "Ankara",
+    "yer": [
+     39.94,
+     32.86
+    ],
+    "ac": 0.2,
+    "ofs": [
+     -18,
+     8
+    ],
+    "hiza": "sag",
+    "punto": 36
+   },
+   {
+    "ad": "Tokat",
+    "yer": [
+     40.31,
+     36.55
+    ],
+    "ac": 0.5
+   }
+  ],
+  "etiketler": [
+   {
+    "ad": "BAYEZİD",
+    "alt": "Dağ geçitlerinde bekliyor",
+    "taraf": 0,
+    "yer": [
+     40.31,
+     35.6
+    ],
+    "ac": 1.4,
+    "ofs": [
+     -120,
+     -110
+    ]
+   },
+   {
+    "ad": "TİMUR",
+    "alt": "Güneyden dolanıyor",
+    "taraf": 1,
+    "yer": [
+     38.74,
+     35.1
+    ],
+    "ac": 3.2,
+    "ofs": [
+     150,
+     190
+    ]
+   }
+  ]
+ },
+ "osmanli_duzeni": {
+  "sure": 8,
+  "konum": {
+   "lat": 40.16,
+   "lon": 33.02,
+   "yari_km": 9
+  },
+  "abarti": 1.9,
+  "baslik": "Osmanlı düzeni",
+  "alt": "28 Temmuz 1402 · Çubuk Ovası",
+  "not": "Temsilî · birlik yerleri yaklaşık",
+  "kamera": {
+   "bak": [
+    [
+     0,
+     -0.05
+    ],
+    [
+     0.1,
+     0.1
+    ]
+   ],
+   "uzak": [
+    6.4,
+    5.4
+   ],
+   "yon": [
+    98,
+    86
+   ],
+   "egim": [
+    44,
+    38
+   ]
+  },
   "birlikler": [
-   {"ad": "merkez", "taraf": 0, "en": 900, "derin": 170, "ara": 26, "yol": [[0, 0, 0]], "yon": 0}, {"ad": "azap", "taraf": 0, "en": 900, "derin": 80, "ara": 26, "yol": [[0, 0, 0.3]], "yon": 0},
-   {"ad": "sol", "taraf": 0, "en": 800, "derin": 130, "ara": 26, "yol": [[0, -1.15, 0.05]], "yon": -6, "ac": 0.8}, {"ad": "sag", "taraf": 0, "en": 800, "derin": 130, "ara": 26, "yol": [[0, 1.15, 0.05]], "yon": 6, "ac": 1.2},
-   {"ad": "sirp", "taraf": 0, "en": 330, "derin": 110, "ara": 26, "yol": [[0, 1.55, 0.36]], "yon": 6, "ac": 1.5}, {"ad": "ihtiyat", "taraf": 0, "en": 520, "derin": 110, "ara": 26, "yol": [[0, 0.1, -0.75]], "yon": 0, "ac": 2}],
-  "etiketler": [{"ad": "MERKEZ", "alt": "Yıldırım Bayezid · yeniçeriler", "taraf": 0, "birlik": 0, "ac": 0.7, "ofs": [0, -190]}, {"ad": "SOL KANAT", "alt": ["Süleyman Çelebi", "Rumeli sipahileri"], "taraf": 0, "birlik": 2, "ac": 1.7, "ofs": [-60, -110]}, {"ad": "SAĞ KANAT", "alt": ["Kara Timurtaş Paşa", "Anadolu askeri"], "taraf": 0, "birlik": 3, "ac": 2.6, "ofs": [60, -110]}, {"ad": "ZIRHLI SÜVARİ", "alt": "Stefan Lazareviç", "taraf": 0, "birlik": 4, "ac": 3.4, "ofs": [190, 210]}, {"ad": "İHTİYAT", "alt": "Şehzade Mehmed", "taraf": 0, "birlik": 5, "ac": 4.2, "ofs": [-210, 130]}]}
+   {
+    "ad": "merkez",
+    "taraf": 0,
+    "en": 900,
+    "derin": 170,
+    "ara": 15,
+    "yol": [
+     [
+      0,
+      0,
+      0
+     ]
+    ],
+    "yon": 0
+   },
+   {
+    "ad": "azap",
+    "taraf": 0,
+    "en": 900,
+    "derin": 80,
+    "ara": 15,
+    "yol": [
+     [
+      0,
+      0,
+      0.3
+     ]
+    ],
+    "yon": 0
+   },
+   {
+    "ad": "sol",
+    "taraf": 0,
+    "en": 800,
+    "derin": 130,
+    "ara": 15,
+    "yol": [
+     [
+      0,
+      -1.15,
+      0.05
+     ]
+    ],
+    "yon": -6,
+    "ac": 0.8
+   },
+   {
+    "ad": "sag",
+    "taraf": 0,
+    "en": 800,
+    "derin": 130,
+    "ara": 15,
+    "yol": [
+     [
+      0,
+      1.15,
+      0.05
+     ]
+    ],
+    "yon": 6,
+    "ac": 1.2
+   },
+   {
+    "ad": "sirp",
+    "taraf": 0,
+    "en": 330,
+    "derin": 110,
+    "ara": 15,
+    "yol": [
+     [
+      0,
+      1.55,
+      0.36
+     ]
+    ],
+    "yon": 6,
+    "ac": 1.5
+   },
+   {
+    "ad": "ihtiyat",
+    "taraf": 0,
+    "en": 520,
+    "derin": 110,
+    "ara": 15,
+    "yol": [
+     [
+      0,
+      0.1,
+      -0.55
+     ]
+    ],
+    "yon": 0,
+    "ac": 2
+   }
+  ],
+  "etiketler": [
+   {
+    "ad": "MERKEZ",
+    "alt": "Yıldırım Bayezid · yeniçeriler",
+    "taraf": 0,
+    "birlik": 0,
+    "ac": 0.7,
+    "ofs": [
+     0,
+     -210
+    ]
+   },
+   {
+    "ad": "SOL KANAT",
+    "alt": [
+     "Süleyman Çelebi",
+     "Rumeli sipahileri"
+    ],
+    "taraf": 0,
+    "birlik": 2,
+    "ac": 1.7,
+    "ofs": [
+     -60,
+     -110
+    ]
+   },
+   {
+    "ad": "SAĞ KANAT",
+    "alt": [
+     "Kara Timurtaş Paşa",
+     "Anadolu askeri"
+    ],
+    "taraf": 0,
+    "birlik": 3,
+    "ac": 2.6,
+    "ofs": [
+     -150,
+     150
+    ]
+   },
+   {
+    "ad": "ZIRHLI SÜVARİ",
+    "alt": "Stefan Lazareviç",
+    "taraf": 0,
+    "birlik": 4,
+    "ac": 3.4,
+    "ofs": [
+     170,
+     -130
+    ]
+   },
+   {
+    "ad": "İHTİYAT",
+    "alt": "Şehzade Mehmed",
+    "taraf": 0,
+    "birlik": 5,
+    "ac": 4.2,
+    "ofs": [
+     260,
+     60
+    ]
+   }
+  ]
+ }
 }
