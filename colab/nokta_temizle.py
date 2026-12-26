@@ -32,7 +32,7 @@ def yildiz(im, _):
 
 class Cisim:
     """İlk karede cismi yanındaki toprakla örter; o temiz kareyi, izlenen yüzeyin hareketiyle (afin) her kareye taşır."""
-    def __init__(s, x, y, w, h): s.k = [x, y, w, h]; s.once = None; s.A = np.eye(3)
+    def __init__(s, x, y, w, h): s.k = [x, y, w, h]; s.once = None; s.A = np.eye(3); s.v = np.eye(3)[:2]
     def maske(s, W, H, b=1.0):
         m = np.zeros((H, W), np.float32); cv2.ellipse(m, (tuple(s.c0), tuple(s.b0 * b), 0), 1, -1); return m
     def __call__(s, im, _):
@@ -43,7 +43,7 @@ class Cisim:
             hal = (s.maske(W, H, 1.35) - s.maske(W, H, 1.05)) > 0; s.temiz = np.clip(im * (1 - ms) + (src + np.median(im[hal], 0) - np.median(src[hal], 0)) * ms, 0, 255).astype(np.float32)
             s.ms = cv2.GaussianBlur(s.maske(W, H, .97), (0, 0), 9); s.hal = hal.astype(np.uint8); return s.temiz.astype(np.uint8)
         m = (cv2.warpAffine(s.maske(W, H, 1.7), s.A[:2], (W, H)) > .5).astype(np.uint8) * 255
-        p = cv2.goodFeaturesToTrack(s.once, 400, .005, 5, mask=m) if m.any() else None
+        p = cv2.goodFeaturesToTrack(s.once, 500, .0008, 5, mask=m) if m.any() else None
         if p is not None and len(p) > 12:
             q, st, _e = cv2.calcOpticalFlowPyrLK(s.once, g, p, None, winSize=(31, 31), maxLevel=4); ok = st[:, 0] == 1
             A, _i = cv2.estimateAffine2D(p[ok], q[ok], ransacReprojThreshold=1.5)
