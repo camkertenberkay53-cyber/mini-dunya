@@ -711,7 +711,9 @@
     3.2,
     "Arkada yeniçeriler ve kazıklar"
    ]
-  ]
+  ],
+  "zemin": "bozkir",
+  "isik": 1.0
  },
  "doguya": {
   "olcek": "sefer",
@@ -1308,7 +1310,9 @@
     2.8,
     "Sağ kanat tepelere yaslanmış"
    ]
-  ]
+  ],
+  "zemin": "bozkir",
+  "isik": 1.0
  },
  "timur_duzeni": {
   "konum": {
@@ -1607,7 +1611,9 @@
     4.8,
     "Seçme atlılar son an için saklanıyor"
    ]
-  ]
+  ],
+  "zemin": "bozkir",
+  "isik": 1.0
  },
  "ilk_hamle": {
   "konum": {
@@ -1922,7 +1928,9 @@
    "ad": "Ebu Bekir'in atlıları",
    "kose": "sag",
    "y": 70
-  }
+  },
+  "zemin": "bozkir",
+  "isik": 1.0
  },
  "ihanet": {
   "konum": {
@@ -2258,7 +2266,9 @@
     5.6,
     "Sol kanat çöktü"
    ]
-  ]
+  ],
+  "zemin": "bozkir",
+  "isik": 1.0
  },
  "fetret": {
   "sure": 8,

@@ -33,7 +33,7 @@ class Harita(O.Sahne):
         if S.get("olcek") != "sefer": ham["olcek"] = "alan"
         super().__init__(ham, sure); s.S = S; s.cali = []; r = np.random.default_rng(4)
         import cv2                                              # renk: soluk, sıcak, hafif koyu — üst katman okunur kalsın
-        t = np.fromfile(s.d + "/tex", np.uint8).reshape(N, N, 3).astype(np.float32); g = t.mean(2, keepdims=True); k = .62 if s.genis else .55
+        t = np.fromfile(s.d + "/tex", np.uint8).reshape(N, N, 3).astype(np.float32); g = t.mean(2, keepdims=True); k = .62 if s.genis else (.95 if S.get("zemin") == "bozkir" else .55)
         t = (g + (t - g) * k) * np.array([1.03, .985, .90]) * S.get("isik", .84 if s.genis else .92); np.clip(t, 0, 255).astype(np.uint8).tofile(s.d + "/tex")
         s.alan = [dict(a, _p=egri([s.yer(p) for p in a["kose"]], 320, True)) for a in S.get("alanlar", [])]
         s.yol = [dict(a, _p=egri([s.yer(p) for p in a["yol"]], 420)) for a in S.get("yollar", [])]

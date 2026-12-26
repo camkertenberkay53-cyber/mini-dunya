@@ -223,6 +223,32 @@ def baraj_sil(uydu, piksel, m_px):
     return uydu
 
 
+def bozkir(dem, m_px, g, uydu=None, tohum=11):
+    """1402 bozkırı: gerçek yükselti + dere yatakları + ot, çalı, taş dokusu. Uydudan yalnız geniş renk alınır; bugünün yolu, evi, tarlası görünmez."""
+    import cv2
+    r = np.random.default_rng(tohum)
+
+    def gur(m, k=1):                                         # m metrelik lekeler (0 ort., 1 sapma)
+        n = max(4, int(N * m_px / m)); n = min(n, N); q = cv2.resize(r.standard_normal((n, max(4, n // k))).astype(np.float32), (N, N), interpolation=cv2.INTER_CUBIC if n < N else cv2.INTER_NEAREST); return q / (q.std() + 1e-6)
+    alc = lambda sg: cv2.resize(cv2.GaussianBlur(cv2.resize(dem, (N // 4, N // 4), interpolation=cv2.INTER_AREA), (0, 0), max(.8, sg / m_px / 4)), (N, N), interpolation=cv2.INTER_CUBIC)
+    d1 = cv2.GaussianBlur(dem, (0, 0), max(1., 12 / m_px)); cukur = alc(70.) - d1; genis = alc(420.) - d1        # +: çukur / vadi tabanı
+    kr = cukur / (cukur.std() + 1e-6); vad = np.clip(genis / (genis.std() * 2.2 + 1e-6) + .10 * gur(160), -1, 1); dere = np.clip((kr - 1.55 + .22 * gur(45)) / 1.2, 0, 1)
+    gy, gx = np.gradient(cv2.GaussianBlur(dem, (0, 0), max(1., 8 / m_px)) / m_px); eg = np.hypot(gx, gy)
+    ust = lambda a, b, k: a * (1 - k[..., None]) + np.array(b, np.float32) * k[..., None]
+    t = np.empty((N, N, 3), np.float32); t[:] = (164, 140, 98)                                                      # kuru ot
+    t = ust(t, (186, 166, 128), np.clip(.30 + .24 * gur(420) + .16 * gur(120) - .35 * vad, 0, .85))               # açık toprak
+    t = ust(t, (122, 113, 74), np.clip(.16 + .55 * vad + .16 * gur(260) + .12 * gur(60), 0, .75))                   # yeşile çalan ot
+    t = ust(t, (150, 138, 120), np.clip((eg - .20) * 3.2 + .12 * gur(40), 0, .75))                                  # taşlı yamaç
+    t = ust(t, (88, 84, 56), dere * .62)
+    if uydu is not None:                                     # bölgenin gerçek geniş rengi (1 km'den ince ayrıntı atılır)
+        k = cv2.GaussianBlur(cv2.resize(uydu, (N // 16, N // 16), interpolation=cv2.INTER_AREA).astype(np.float32), (0, 0), 700 / m_px / 16); k = k / k.mean((0, 1)); t *= np.clip(cv2.resize(k, (N, N), interpolation=cv2.INTER_CUBIC), .82, 1.2)
+    ince = 1 + .055 * gur(26) + .060 * gur(11) + .055 * gur(max(5., m_px * 1.8)) + .025 * gur(m_px)
+    cal = gur(max(7., m_px * 1.9)); yog = np.clip(.45 + .5 * vad + .35 * gur(180) + .5 * dere, 0, 1.5); m = np.clip((cal - 2.35 + .75 * yog) * 1.6, 0, 1)   # çalı öbekleri ve gölgeleri
+    ince *= (1 - .42 * np.roll(np.roll(m, 1, 1), -1, 0)); t = ust(t * ince[..., None], (74, 72, 44), m * .72)
+    gu = np.array([-.55, .45, .62]); gu /= np.linalg.norm(gu); sg = 1.9; isik = np.clip((-gx * sg * gu[0] - gy * sg * gu[1] + gu[2]) / np.sqrt(1 + (gx * sg) ** 2 + (gy * sg) ** 2), 0, 1) / gu[2]
+    return np.clip(t * (np.clip(.30 + .70 * isik, .35, 1.45) * (.62 + .38 * g))[..., None], 0, 255).astype(np.uint8)
+
+
 def ara(yol, t):
     """yol: [[u,x,y],...] parçalı doğrusal, köşeleri yumuşak."""
     y = np.array(yol, float); return np.array([np.interp(t, y[:, 0], y[:, 1]), np.interp(t, y[:, 0], y[:, 2])])
@@ -242,7 +268,8 @@ class Sahne:
         subprocess.run([ge, "golge", str(ng), s.d + "/hmg", s.d + "/g", f"{-0.55 / nn}", f"{0.45 / nn}", "0.62"], check=True)
         g = np.fromfile(s.d + "/g", np.uint8).reshape(ng, ng).astype(np.float32) / 255
         g = cv2.GaussianBlur(g if kg == 1 else cv2.resize(g, (N, N), interpolation=cv2.INTER_CUBIC), (0, 0), 1.6)
-        if uydu is None:
+        if S.get("zemin") == "bozkir": t = bozkir(dem, s.m_px, g, uydu)
+        elif uydu is None:
             t = A.doku_uret(dem, s.m_px)
         else:
             t = A.uydu_doku(uydu, dem * (s.ab if s.genis else 1.2), s.m_px, 0.45 + 0.55 * g if s.genis else g)
