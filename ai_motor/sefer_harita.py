@@ -5,9 +5,7 @@ python sefer_harita.py SPEC.json AD CIKTI.mp4 SURE [--kare u1,u2]   ·   ARAZI_S
 import json, math, os, subprocess, sys
 import numpy as np
 BUR = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, BUR)
-try: import cairo
-except ImportError:
-    import cairocffi; cairocffi.install_as_pycairo(); import cairo
+import cairo                                   # pycairo gerekir (cairocffi yetmez)
 import arazi_3b as A, arazi_ordu as O
 from bilgi_ekrani import metin, buyuk, yazitiplerini_kur, BASLIK_FONT, METIN_FONT, KREM, ALTIN
 W, H, N = O.W, O.H, O.N; FPS = 24; O.FPS = FPS
