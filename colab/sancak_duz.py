@@ -1,29 +1,32 @@
-"""Sancaklardaki simgeyi kapatır: Gemini sancakların kutusunu yarım saniyede bir verir, aradaki kareler aradeğerlenir, kutunun içinde kumaşın kendi rengi bulunup kumaş olmayan iç kısım o renkle doldurulur.
+"""Sancaklardaki simgeyi kapatır: Grounding DINO sancakların kutusunu her 5 karede bir verir, aradaki kareler aradeğerlenir, kutunun içinde kumaşın kendi rengi bulunup kumaş olmayan iç kısım o renkle doldurulur.
 python3 colab/sancak_duz.py KLIP…      asıl kopya /content/dv_eski/SANCAK_<ad>; önce/sonra sayfası /content/sancak/<ad>.jpg"""
-import base64, json, os, shutil, subprocess, sys, urllib.request
+import os, shutil, subprocess, sys
 import cv2, numpy as np
 os.chdir("/content/md2"); sys.path.insert(0, "ai_motor"); import kurgu2 as K
-from hakem import _anahtar, MODELLER
-E, C = "/content/dv_eski", "/content/sancak"; os.makedirs(E, exist_ok=True); os.makedirs(C, exist_ok=True); AR = 10
+E, C = "/content/dv_eski", "/content/sancak"; os.makedirs(E, exist_ok=True); os.makedirs(C, exist_ok=True); AR = 5
+
+
+_M = {}
 
 
 def kutular(F, W, H):
-    a = _anahtar(); idx = list(range(0, len(F), AR)); p = []
-    for n in idx: p += [{"text": f"image {len(p) // 2 + 1}"}, {"inline_data": {"mime_type": "image/jpeg", "data": base64.b64encode(cv2.imencode(".jpg", cv2.resize(F[n], (1536, 864), interpolation=cv2.INTER_AREA), [1, 88])[1]).decode()}}]
-    m = ("Consecutive frames of one film shot. Find the flags, banners and pennants that carry ANY mark: crescent, star, circle, ring, cross, letter, tamga or other emblem of a second colour. "
-         "A flag that shows a mark in at least one image must be listed in EVERY image where it is visible (also small far ones, also when the mark is hidden by a fold). Do not list plain flags. Tight box around the whole cloth, without the pole. "
-         'Return ONLY JSON: [{"image":1,"box_2d":[ymin,xmin,ymax,xmax]}] with coordinates 0-1000; [] if none.')
-    g = {"contents": [{"parts": p + [{"text": m}]}], "generationConfig": {"temperature": 0, "responseMimeType": "application/json", "maxOutputTokens": 60000}}
-    for md in MODELLER * 2:
-        try:
-            r = urllib.request.Request(f"https://generativelanguage.googleapis.com/v1beta/models/{md}:generateContent", data=json.dumps(g).encode(), headers={"Content-Type": "application/json", "x-goog-api-key": a})
-            c = json.loads(json.loads(urllib.request.urlopen(r, timeout=240).read())["candidates"][0]["content"]["parts"][0]["text"]); B = [[] for _ in idx]
-            for x in c:
-                y0, x0, y1, x1 = [float(v) for v in x["box_2d"]]; i = int(x["image"]) - 1
-                if 0 <= i < len(idx) and x1 > x0 and y1 > y0: B[i].append(np.array([x0 * W, y0 * H, x1 * W, y1 * H]) / 1000)
-            return idx, B
-        except Exception as h: print(md, type(h).__name__, str(h)[:100], file=sys.stderr)
-    sys.exit("KUTU YOK")
+    """Grounding DINO (Apache-2.0, Colab kartında, ücretsiz): her 5 karede bir bütün sancaklar. Düz sancağa duzle() zaten dokunmaz (kapalı ve ayrı renkli iç bölge yoktur)."""
+    import torch
+    from transformers import AutoModelForZeroShotObjectDetection as A, AutoProcessor as P
+    if not _M: _M["p"] = P.from_pretrained("IDEA-Research/grounding-dino-base"); _M["m"] = A.from_pretrained("IDEA-Research/grounding-dino-base").to("cuda").eval()
+    idx = list(range(0, len(F), AR)); B = []
+    from torchvision.ops import nms
+    for n in idx:
+        K_ = []; S_ = []
+        for x0, y0, w, h in [(0, 0, W, H)] + [(x, y, W // 2, H // 2) for y in (0, H // 2) for x in (0, W // 4, W // 2)]:      # tüm kare + 6 yakın parça (uzaktaki küçük sancaklar)
+            im = cv2.cvtColor(F[n][y0:y0 + h, x0:x0 + w], cv2.COLOR_BGR2RGB); g = _M["p"](images=im, text="a flag. a banner. a pennant.", return_tensors="pt").to("cuda")
+            with torch.no_grad(), torch.autocast("cuda", torch.float16): o = _M["m"](**g)
+            sk = o.logits.float().sigmoid().max(-1)[0][0]; bx = o.pred_boxes.float()[0]; ok = sk > .30
+            for (cx, cy, bw, bh), q in zip(bx[ok].tolist(), sk[ok].tolist()):
+                k = [x0 + (cx - bw / 2) * w, y0 + (cy - bh / 2) * h, x0 + (cx + bw / 2) * w, y0 + (cy + bh / 2) * h]
+                if (k[2] - k[0]) < .3 * W and (k[3] - k[1]) < .45 * H and min(k[2] - k[0], k[3] - k[1]) > 9: K_.append(k); S_.append(q)
+        B.append([np.array(K_[i]) for i in nms(torch.tensor(K_), torch.tensor(S_), .45).tolist()] if K_ else [])
+    return idx, B
 
 
 def ara(idx, B, n):
@@ -54,7 +57,7 @@ def duzle(im, k):
     kn, _h = cv2.findContours(dolu, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_NONE); dolu[:] = 0; cv2.drawContours(dolu, kn, -1, 1, -1)
     ark = ((np.linalg.norm(q - cev * [.45, 1, 1], axis=2) < 9) & (kum == 0)).astype(np.uint8); _n, ea = cv2.connectedComponents(ark, connectivity=4); dis = set(np.unique(np.concatenate([ea[0], ea[-1], ea[:, 0], ea[:, -1]]))) - {0}
     ek = dolu & (1 - kum) & (~np.isin(ea, list(dis))).astype(np.uint8); ek = cv2.dilate(ek, np.ones((3, 3), np.uint8)) & cv2.erode(dolu, np.ones((3, 3), np.uint8))
-    if ek.sum() > .62 * dolu.sum(): return 0
+    if ek.sum() > .62 * dolu.sum() or ek.sum() < .025 * dolu.sum(): return 0
     if ek.sum() < 3: return 0
     ag = cv2.erode(kum, np.ones((3, 3), np.uint8)) if min(w, h) > 26 else kum; ag = (ag & (1 - ek)).astype(np.float32); sg = max(2., min(w, h) * .16); f = g.astype(np.float32)
     c = cv2.GaussianBlur(f * ag[..., None], (0, 0), sg) / (cv2.GaussianBlur(ag, (0, 0), sg)[..., None] + 1e-4); az = cv2.GaussianBlur(ag, (0, 0), sg) < 1e-3; c[az] = f[kum > 0].mean(0)
@@ -73,9 +76,9 @@ def isle(ad):
     p = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "bgr24", "-s", f"{W}x{H}", "-r", str(fps), "-i", "-", "-i", asil, "-map", "0:v", "-map", "1:a?", "-c:v", "libx264", "-crf", "12", "-preset", "medium", "-pix_fmt", "yuv420p", "-c:a", "copy", c], stdin=subprocess.PIPE)
     for n, im in enumerate(F):
         o = im.copy() if n in (4, len(F) // 2, len(F) - 6) else None; A = ara(idx, B, n)
-        for k in A: top += duzle(im, k) > 0
+        SX = [k for k in A if duzle(im, k) > 0]; top += len(SX)
         if o is not None:
-            for k in sorted(A, key=lambda k: -(k[2] - k[0]) * (k[3] - k[1]))[:4]:
+            for k in sorted(SX, key=lambda k: -(k[2] - k[0]) * (k[3] - k[1]))[:4]:
                 m = (k[:2] + k[2:]) / 2; r = max(45, max(k[2] - k[0], k[3] - k[1]) * .9); q = [int(max(0, m[0] - r)), int(max(0, m[1] - r)), int(min(W, m[0] + r)), int(min(H, m[1] + r))]
                 S.append(np.vstack([cv2.resize(z[q[1]:q[3], q[0]:q[2]], (240, 240), interpolation=cv2.INTER_CUBIC) for z in (o, im)]))
         p.stdin.write(im.tobytes())
