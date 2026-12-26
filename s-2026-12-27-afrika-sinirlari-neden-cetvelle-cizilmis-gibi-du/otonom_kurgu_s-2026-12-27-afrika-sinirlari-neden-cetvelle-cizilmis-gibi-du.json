@@ -1,0 +1,267 @@
+{
+ "konu": "Afrika sınırları neden cetvelle çizilmiş gibi düz",
+ "format": "shorts",
+ "kimlik": "s-2026-12-27-afrika-sinirlari-neden-cetvelle-cizilmis-gibi-du",
+ "motor": "anlatim",
+ "notlar": [
+  "haritalar: ['rota']",
+  "anlatım temposu 13.3 → 14.4 kr/sn (%8 hızlandırıldı)"
+ ],
+ "tarz": "dunya",
+ "cesitlilik": {
+  "kanca": "sayi",
+  "aci": "cografya",
+  "kapanis": "haklı"
+ },
+ "dil": "tr",
+ "arama": [
+  "Berlin Konferansı (1884)",
+  "Afrika Talanı",
+  "Sömürgecilik"
+ ],
+ "kanca_benzerligi": {
+  "oran": 0.45,
+  "en_benzer": "Dün o anda kalmıştık: sokakların ortasından geçen sınırlar Baarle kasabasını bölmüştü."
+ },
+ "dogrulama": [
+  "çıkarıldı: 'Afrika haritasında sınırların tam 14 devlet tarafından cetve' (Kartlara göre konferansta sınırların cetvelle çizildiği veya)",
+  "düzeltildi: 'Belçika Kralı Leopold ve Fransa, Kongo Nehri çevre' → 'Belçika Kralı II. Leopold ve Portekiz, Kongo halic' (C10'a göre anlaşmazlık Belçika Kralı II. Leopold ile Porteki)",
+  "çıkarıldı: 'Osmanlı Devleti ise Kuzey Afrika'daki Trablusgarp ve çevresi' (Osmanlı'nın konferansta Trablusgarp ve Kuzey Afrika'daki hak)",
+  "çıkarıldı: '3. ENGELSİZ ÇÖLLER: Sahra'da ayırıcı nehir veya sıradağ bulu' (Sahra çölünde nehir veya sıradağ olmadığı için sınırların ce)",
+  "düzeltildi: '26 Şubat 1885'te imzalanan genel senet, kıtanın ka' → '26 Şubat 1885'te imzalanan genel senet, Afrika'da ' (C18'e göre konferansta belirlenen tek sınırlar Kongo bölgesi)",
+  "3 sahne cümlesi kalmadığı için çıkarıldı"
+ ],
+ "tamamlanan_konumlar": 0,
+ "atilan_ogeler": [],
+ "kelime": 81,
+ "diyalog_cumle": 1,
+ "ses_modeli": "gemini-3.8-flash-tts",
+ "ses_motoru": [
+  "gemini"
+ ],
+ "anlamsal_plan": [
+  {
+   "sahne": 1,
+   "tur": "olcek",
+   "anlam": "karsilastirma",
+   "fiil_uyumu": true,
+   "kamera_niyeti": "kay",
+   "kamera": "yok"
+  },
+  {
+   "sahne": 2,
+   "tur": "harita",
+   "anlam": "neden",
+   "fiil_uyumu": null,
+   "kamera_niyeti": "kay",
+   "kamera": "yaklas"
+  },
+  {
+   "sahne": 3,
+   "tur": "dunya",
+   "anlam": "olay",
+   "fiil_uyumu": null,
+   "kamera_niyeti": "yaklas",
+   "kamera": "yaklas"
+  },
+  {
+   "sahne": 4,
+   "tur": "akis",
+   "anlam": "hareket",
+   "fiil_uyumu": false,
+   "kamera_niyeti": "takip",
+   "kamera": "yok"
+  },
+  {
+   "sahne": 5,
+   "tur": "yazi",
+   "anlam": "degisim",
+   "fiil_uyumu": false,
+   "kamera_niyeti": "sabit",
+   "kamera": "yok"
+  },
+  {
+   "sahne": 6,
+   "tur": "dunya",
+   "anlam": "tanim",
+   "fiil_uyumu": null,
+   "kamera_niyeti": "serbest",
+   "kamera": "sabit"
+  }
+ ],
+ "gorsel_birlesim": {
+  "palet": "altin",
+  "yazi": "manset",
+  "gecis": "yakinlas",
+  "kamera": "suzulme",
+  "doku": "vinyet",
+  "yon": 3,
+  "cerceve": "tam",
+  "dekor_tohum": 229042,
+  "gecis_sn": 0.53
+ },
+ "gorunum": "altin",
+ "resim": {
+  "planli": 0,
+  "uretilen": 0
+ },
+ "duzen": {
+  "gorsel": 0.0,
+  "harita": 0.17,
+  "infografik": 0.83
+ },
+ "ses_temposu": {
+  "once": 13.32,
+  "sonra": 14.38,
+  "hedef": 15.0
+ },
+ "_tempo_orani": 1.08,
+ "sure_sn": 44.54,
+ "klip": {
+  "adet": 0,
+  "ekran_sn": 0,
+  "oran": 0.0
+ },
+ "gorsel_atif": [],
+ "foto_sayisi": 0,
+ "yakin_sayisi": 0,
+ "olcek_hesap": [],
+ "fizik_model": [],
+ "arsiv_sayisi": 0,
+ "yazi_cakismasi": 0,
+ "uydu_doku": {
+  "ad": "nasa_21600",
+  "genislik": 16384
+ },
+ "gorsel_tekrar": {
+  "kare": 30,
+  "tekrar_orani": 0.0
+ },
+ "sinir_kaynaklari": [
+  {
+   "devlet": "Almanya",
+   "kaynak": "Germany",
+   "sinir_yili": 1880
+  },
+  {
+   "devlet": "Osmanlı",
+   "kaynak": "Ottoman Empire",
+   "sinir_yili": 1880
+  }
+ ],
+ "gorsel_imza": [
+  "olcek",
+  "harita:rotalar",
+  "dunya:isgal",
+  "akis",
+  "yazi",
+  "dunya:toplar"
+ ],
+ "gorsel_kimlik": {
+  "sahne": [
+   "olcek",
+   "harita:rotalar",
+   "dunya:isgal",
+   "akis",
+   "yazi",
+   "dunya:toplar"
+  ],
+  "animasyon": [
+   "akis",
+   "buyuk_yazi",
+   "dunya",
+   "harita",
+   "isgal",
+   "olcek",
+   "rotalar",
+   "toplar",
+   "ulkeler",
+   "yazi"
+  ],
+  "kamera": [
+   "yok",
+   "yaklas",
+   "yaklas",
+   "yok",
+   "yok",
+   "sabit"
+  ],
+  "varlik": [
+   "ikon:atli"
+  ],
+  "zemin": [
+   "gorunum:altin",
+   "aile:akis",
+   "aile:dunya",
+   "aile:harita",
+   "aile:olcek",
+   "aile:yazi",
+   "palet:altin",
+   "yazi:manset",
+   "gecis:yakinlas",
+   "kameradili:suzulme",
+   "doku:vinyet",
+   "cerceve:tam"
+  ]
+ },
+ "kare_izi": [
+  "8eacf89e69ce908c|38242e78687fff3a281e0a14|83c0c3811a1e221f2f431a1a2b0f0f05",
+  "8eceeea4a1c74482|ff021610295af61f171507b4|4d76694aa3bf0203758a040703040403",
+  "8eceaea0acccf082|ff0e160c265dfa1e131309be|4d7e60449ba90202687c2c2102040402",
+  "accca6a8acccd482|ff11180e2176d426101210b5|4a785a3f98a602026578402e02040402",
+  "8cc0a4a6a8cc3386|ff2127232f60b526212d25aa|496b47328a9e1c21596f543903040403",
+  "3ae9681237b22739|63315c704f6e5e3761543f4f|0523412f59605d2a545545542d373542",
+  "50b0e69f8dd113db|5534415d3c5e5c4471834c55|4f534d2541341c3a8b6d532626193234",
+  "d9d4e833e7e6a8ac|5f465368475e5a3558614d5a|393f5b3d454b4d1f4b72344433363812",
+  "b6c8e25650f33956|683f507a535858374f5d445b|1627344337674f533f5d3d1c3a42533c",
+  "b6cce25450f17856|723f597b4660583f48642e5b|1629373d3a654d4b3d5d3e283a42503e",
+  "b6ccea1452f17056|693e637746585a3956534853|16293d383e655444405c382e37454b3c",
+  "f1575be4e8d9cdc6|493f7f8a5b72794235442f35|234c5733246e475823636d5612281f26",
+  "781fb5e4ea79c9ce|4d3c72a9696c793545322a2d|1e4757311e7f5359235e705510231f25",
+  "714df1e6f67c5b4d|4e3c6bc75f817b322b312927|184c5d242680505d24556f57131d2628",
+  "715b70e6e6d85bd0|46384fde59867d3d2b311c3c|164f652e3393515422555a571217211f",
+  "e9cd72d4d3daf69b|763c52544a7c8e3c41324754|144e66342e877a2e2f4976330d1a2032",
+  "f833c8a41db80000|391616223d9dff3f1b1e282e|41d3e5454b5b31132e2d3f2c01010101",
+  "e833c8a55db00000|361c142a4db7ff3f28232527|38bfcc3f6c7c371a27283b2b01010101",
+  "f833c8955df80000|3d1e0f3644bbff392e242822|32b3bb3c61713d1922455d2801010101",
+  "e833c8915df00000|351b23394591ff532a312224|31abac3d6573481b214e5c2701010101",
+  "e833c8b15df00000|321a2342477fff75333c1d26|32a7a73c667e501b2046572701010101",
+  "8682aaf83107c482|7e2c18306156ff442f402f4c|050000058bffff880510150503050503",
+  "8682aae860c6cc92|89232c385c5cf7474937363b|040000047effff7e086c600902030302",
+  "8682aae860c4f082|7620363a4a66fe473f462254|030000047dffff7f076e600902030302",
+  "8682aae8e0c4d482|6e242d5e4162f05c343e3642|040000037fffff810767580902030302",
+  "8682aae8e0c4e492|76243a4c3f86e7562e433035|040000037fffff7f0764540902030302",
+  "f3dbc9f99fd8c973|303840605794ab4b4a573a33|1d54714d406282512a313a3112352b18",
+  "7359e1d88fd8caf3|41333849548abe58434a3f40|1a52875d3e6d81472b2a373914231c1b",
+  "721bd1d48798ae98|3437395058b9ae4c4a3b3a39|265082542f649d4330293b3a16141e1f",
+  "72b9d058961abc8c|43383b3f4ac2af58394a3d2e|26538a512c64ba3c2c26363714121d19"
+ ],
+ "ozgunluk": {
+  "puan": 71,
+  "karsilastirilan": 10,
+  "en_benzer": [
+   {
+    "video": "s-2026-12-25-p2-japonya-nin-ordusu-neden-bu-kadar-kucuk",
+    "sahne": 0.222,
+    "animasyon": 0.5,
+    "kamera": 0.6,
+    "varlik": 0.0,
+    "zemin": 0.5,
+    "kare": 0.167,
+    "toplam": 0.288
+   }
+  ]
+ },
+ "kalite_hatalari": [],
+ "gecti": true,
+ "mp4": {
+  "yol": "/tmp/otonom_cikti/video/s-2026-12-27-afrika-sinirlari-neden-cetvelle-cizilmis-gibi-du.mp4",
+  "boyut": 26724928
+ },
+ "bolumler": null,
+ "sure_toplam_sn": 429.5,
+ "maliyet": {
+  "usd": 0.0781,
+  "tl": 3.91
+ }
+}

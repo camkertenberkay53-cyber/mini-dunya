@@ -1,0 +1,258 @@
+{
+ "baslik": "Afrika Sınırları Neden Cetvelle Çizildi? 🌍📏",
+ "aciklama": "Afrika haritasındaki düz çizgilerin ardında yatan 1884 Berlin Konferansı ve sömürge pazarlıklarının hikâyesi. Doğal coğrafya hiçe sayılarak masa başında paylaşılan bir kıta.",
+ "sahneler": [
+  {
+   "tur": "olcek",
+   "baslik": "DÖNEMİN PAYLAŞIM GÜÇLERİ",
+   "birim": "devlet",
+   "ogeler": [
+    {
+     "etiket": "Avrupa ve ABD",
+     "deger": 13
+    },
+    {
+     "etiket": "Osmanlı Devleti",
+     "deger": 1
+    }
+   ],
+   "anlatim": [
+    {
+     "metin": "15 Kasım 1884'te toplanan Berlin Konferansı'na Osmanlı İmparatorluğu dahil tam 14 ülke katıldı.",
+     "kartlar": [
+      "C1",
+      "C15",
+      "C17"
+     ],
+     "anlam": "karsilastirma"
+    }
+   ]
+  },
+  {
+   "tur": "harita",
+   "harita_turu": "rota",
+   "yil": 1884,
+   "kamera": {
+    "merkez": [
+     15.0,
+     50.0
+    ],
+    "genislik_km": 3000
+   },
+   "kamera_son": {
+    "merkez": [
+     13.4,
+     52.5
+    ],
+    "genislik_km": 1500
+   },
+   "devletler": [
+    {
+     "ad": "Almanya",
+     "rakip": false,
+     "yayilma_merkezi": "Berlin"
+    },
+    {
+     "ad": "Osmanlı",
+     "rakip": false,
+     "yayilma_merkezi": "İstanbul"
+    }
+   ],
+   "sehirler": [
+    {
+     "ad": "Berlin",
+     "vurgu": true,
+     "konum": [
+      13.4,
+      52.5
+     ]
+    },
+    {
+     "ad": "İstanbul",
+     "vurgu": false,
+     "konum": [
+      28.97,
+      41.0
+     ]
+    }
+   ],
+   "rotalar": [
+    {
+     "yol": [
+      "İstanbul",
+      "Berlin"
+     ],
+     "ikon": "atli",
+     "etiket": "Konferans Çağrısı",
+     "tur": "rota"
+    }
+   ],
+   "anlatim": [
+    {
+     "metin": "1. MASA DİPLOMASİSİ: Şansölye Bismarck, Avrupalı güçlerin sömürge kavgalarını önlemek için Berlin'de kuralları belirledi.",
+     "kartlar": [
+      "C4",
+      "C9",
+      "C10",
+      "C11"
+     ],
+     "anlam": "neden"
+    }
+   ]
+  },
+  {
+   "tur": "dunya",
+   "etiket": "KONGO HAVZASI | MÜCADELE",
+   "kamera": {
+    "merkez": [
+     18.0,
+     -2.0
+    ],
+    "genislik_km": 3200
+   },
+   "kamera_son": {
+    "merkez": [
+     15.3,
+     -4.3
+    ],
+    "genislik_km": 1800
+   },
+   "ulkeler": [
+    {
+     "iso": "CD"
+    },
+    {
+     "iso": "CG"
+    }
+   ],
+   "isgal": {
+    "saldiran": "BE",
+    "hedef": "CD"
+   },
+   "toplar": [
+    {
+     "iso": "BE",
+     "konum": [
+      20.0,
+      -1.0
+     ],
+     "ifade": "kararli",
+     "sapka": "asker"
+    },
+    {
+     "iso": "FR",
+     "konum": [
+      14.0,
+      -3.0
+     ],
+     "ifade": "kizgin",
+     "sapka": "asker"
+    }
+   ],
+   "anlatim": [
+    {
+     "metin": "Belçika Kralı II. Leopold ve Portekiz, Kongo halicinin kontrolü için anlaşmazlık yaşıyordu.",
+     "kartlar": [
+      "C5",
+      "C10",
+      "C19",
+      "C23"
+     ],
+     "anlam": "olay"
+    },
+    {
+     "metin": "Bu nehir havzası tamamen benim olacak!",
+     "konusan": "BE",
+     "kartlar": [
+      "C19",
+      "C22"
+     ],
+     "anlam": "tanim"
+    }
+   ]
+  },
+  {
+   "tur": "akis",
+   "baslik": "KÜRESEL TİCARET VE NÜFUS AKIŞI",
+   "model": "ucus",
+   "odak": "CAI",
+   "anlatim": [
+    {
+     "metin": "2. STRATEJİK TİCARET: İngiltere, Mısır ve Hindistan ticaret yolunu güvenceye almak için hamleler yaptı.",
+     "kartlar": [
+      "C4",
+      "C27"
+     ],
+     "anlam": "hareket"
+    }
+   ]
+  },
+  {
+   "tur": "yazi",
+   "satirlar": [
+    "DOĞAL SINIR YOK",
+    "MASABAŞI CETVEL"
+   ],
+   "vurgu": 1,
+   "alt": "26 Şubat 1885 Berlin Genel Senedi",
+   "anlatim": [
+    {
+     "metin": "26 Şubat 1885'te imzalanan genel senet, Afrika'da Avrupa sömürgeciliği ve ticaretini düzenledi.",
+     "kartlar": [
+      "C4",
+      "C17"
+     ],
+     "anlam": "degisim"
+    }
+   ]
+  },
+  {
+   "tur": "dunya",
+   "etiket": "TARTIŞMA | MİRAS",
+   "kamera": {
+    "merkez": [
+     20.0,
+     2.0
+    ],
+    "genislik_km": 6500
+   },
+   "ulkeler": [
+    {
+     "iso": "TR"
+    },
+    {
+     "iso": "EG"
+    },
+    {
+     "iso": "ZA"
+    }
+   ],
+   "toplar": [
+    {
+     "iso": "TR",
+     "konum": [
+      35.0,
+      39.0
+     ],
+     "ifade": "saskin",
+     "sapka": "yok"
+    }
+   ],
+   "buyuk_yazi": {
+    "yazi": "KİM HAKLIYDI?",
+    "ust": "DOĞAL MI YAPAY MI?",
+    "cumle": 0
+   },
+   "anlatim": [
+    {
+     "metin": "Başta sorduğumuz 14 devletlik bu cetvel düzeninde sence kim haklıydı?",
+     "kartlar": [
+      "C15"
+     ],
+     "anlam": "tanim"
+    }
+   ]
+  }
+ ],
+ "_dikey": true
+}
