@@ -1,0 +1,77 @@
+{
+ "konu": "Ankara: modern nesne çıkan kliplerin temiz ilk kareden yeniden çekimi",
+ "cekim": [
+  {
+   "id": "F23v",
+   "sure": 10,
+   "deneme": 1,
+   "tur": "ek",
+   "hareket": "The long columns of soldiers and wagons walk steadily away toward the city gate, plain red flags move in the wind, thin mist drifts over the green hills, ships glitter far on the water. The camera rises very slowly and gently. The place stays exactly as it is, nothing new appears, no vehicles, no modern objects. One continuous shot, natural real-time speed, natural faded colours, live-action historical epic film. Sound: marching feet, morning wind, no music, no speech.",
+   "sor": [
+    "Araba, kamyon, modern bina ya da direk var mı?",
+    "Bayrakta simge var mı?",
+    "Atlar ya da insanlar birleşiyor mu?"
+   ]
+  },
+  {
+   "id": "nb16v",
+   "sure": 5,
+   "deneme": 1,
+   "tur": "ek",
+   "hareket": "The procession rides and walks slowly up the dirt road toward the town gate, plain red flags wave, people beside the road raise their hands, blossoms move in the wind. The camera glides very slowly forward. The place stays exactly as it is, nothing new appears, no vehicles, no modern objects. One continuous shot, natural real-time speed, natural faded colours, live-action historical epic film. Sound: horses walking, birds, no music, no speech.",
+   "sor": [
+    "Araba, kamyon, modern bina ya da direk var mı?",
+    "Bayrakta simge var mı?",
+    "Atlar ya da insanlar birleşiyor mu?"
+   ]
+  },
+  {
+   "id": "F22v",
+   "sure": 5,
+   "deneme": 1,
+   "tur": "ek",
+   "hareket": "Smoke rises slowly from the chimneys, light snow drifts, a few people and a horse walk slowly along the snowy street, birds glide far away. The camera glides very slowly forward. The place stays exactly as it is, nothing new appears, no vehicles, no modern objects. One continuous shot, natural real-time speed, natural faded colours, live-action historical epic film. Sound: quiet winter wind, no music, no speech.",
+   "sor": [
+    "Araba, kamyon, modern bina ya da direk var mı?",
+    "Bayrakta simge var mı?",
+    "Atlar ya da insanlar birleşiyor mu?"
+   ]
+  },
+  {
+   "id": "kle7v",
+   "sure": 5,
+   "deneme": 1,
+   "tur": "ek",
+   "hareket": "Camp fires flicker, soldiers walk slowly between the tents, tent cloth moves in the wind, thin mist drifts along the old stone walls. The camera glides very slowly forward along the wall. The place stays exactly as it is, nothing new appears, no vehicles, no modern objects. One continuous shot, natural real-time speed, natural faded colours, live-action historical epic film. Sound: quiet dawn wind, fires, no music, no speech.",
+   "sor": [
+    "Araba, kamyon, modern bina ya da direk var mı?",
+    "Bayrakta simge var mı?",
+    "Atlar ya da insanlar birleşiyor mu?"
+   ]
+  },
+  {
+   "id": "kle5v",
+   "sure": 5,
+   "deneme": 1,
+   "tur": "ek",
+   "hareket": "Horsemen ride slowly through the courtyard of the fortress, plain red banners move in the wind, birds fly over the river, sunlight glitters on the water. The camera glides very slowly forward. The place stays exactly as it is, nothing new appears, no vehicles, no modern objects. One continuous shot, natural real-time speed, natural faded colours, live-action historical epic film. Sound: horses, wind, no music, no speech.",
+   "sor": [
+    "Araba, kamyon, modern bina ya da direk var mı?",
+    "Bayrakta simge var mı?",
+    "Atlar ya da insanlar birleşiyor mu?"
+   ]
+  },
+  {
+   "id": "kv06v",
+   "sure": 5,
+   "deneme": 1,
+   "tur": "ek",
+   "hareket": "The horse archers gallop from left to right through the shallow water, water splashes from the hooves, every rider keeps his own distance. The soldiers in front stand behind their shields and watch, reeds move in the wind. The camera stays almost still. The place stays exactly as it is, nothing new appears, no vehicles, no modern objects. One continuous shot, natural real-time speed, natural faded colours, live-action historical epic film. Sound: galloping hooves in water, no music, no speech.",
+   "sor": [
+    "Araba, kamyon, modern bina ya da direk var mı?",
+    "Bayrakta simge var mı?",
+    "Atlar ya da insanlar birleşiyor mu?"
+   ]
+  }
+ ]
+}
