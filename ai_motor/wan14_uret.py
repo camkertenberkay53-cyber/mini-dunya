@@ -60,6 +60,10 @@ except Exception:
 if _vram >= 60 and os.environ.get("BUYUK_KART", "1") == "1":
     config.update({"cpu_offload": False, "t5_cpu_offload": False, "unload_modules": False, "use_tiling_vae": False})
     print(f"Büyük kart modu: {_vram:.0f} GB VRAM, boşaltma kapalı", flush=True)
+# RTX 5090 sınıfı (28-59 GB VRAM) + ≥55 GB RAM: uzman modeller RAM'de hazır bekler, sırayla BÜTÜN olarak karta alınır (blok blok taşımadan hızlı); klipler arasında yeniden yüklenmez
+elif _vram >= 28 and os.sysconf("SC_PAGE_SIZE") * os.sysconf("SC_PHYS_PAGES") / 2**30 >= 55 and os.environ.get("ORTA_KART", "1") == "1":
+    config.update({"offload_granularity": "model", "unload_modules": False})
+    print(f"Orta kart modu: {_vram:.0f} GB VRAM, bütün model taşıma", flush=True)
 # SVI 2.0 Pro (Stable Video Infinity, MIT): devam çekimlerinde (önceki klibin son karesinden) kayma/bozulma birikmeden
 # uzun kesintisiz plan — düello, takip eden hücum. Varsayılan açık (SVI=0 kapatır); yalnız girdi '_son.jpg' (devam) iken LoRA yüklenir.
 if os.environ.get("SVI", "1") == "1" and os.path.basename(GIRDI).endswith("_son.jpg"):
@@ -113,6 +117,17 @@ if os.environ.get("NAG", "0") == "1" and NEG.strip():   # A/B E testi sonucuna g
 def uret(cfg):
     with LightX2VPipeline(cfg) as pipe:
         print(f"WAN14 yüklendi ({round(time.time() - t)} sn)", flush=True)
+        if GIRDI == "--liste":                          # toplu kip: [{"girdi","cikti","istem"}…] tek yüklemeyle peş peşe; hatalı klip diğerlerini durdurmaz
+            import json
+            for it in json.load(open(CIKTI, encoding="utf-8")):
+                if os.path.exists(it["cikti"]): continue
+                t2 = time.time(); g2 = it["cikti"][:-4] + ".g.mp4"
+                try:
+                    pipe.generate(seed=int(os.environ.get("TOHUM", "42")), image_path=it["girdi"], prompt=it["istem"], negative_prompt=NEG, save_result_path=g2); os.replace(g2, it["cikti"])
+                    print(f"KLIP {os.path.basename(it['cikti'])} {round(time.time() - t2)} sn", flush=True)
+                except Exception as e:
+                    print(f"KLIP_HATA {os.path.basename(it['cikti'])} {type(e).__name__} {str(e)[:300]}", flush=True)
+            return
         pipe.generate(seed=int(os.environ.get("TOHUM", "42")), image_path=GIRDI, prompt=ISTEM,
                       negative_prompt=NEG, save_result_path=CIKTI, **({"last_frame_path": SON_KARE} if SON_KARE else {}))
 
