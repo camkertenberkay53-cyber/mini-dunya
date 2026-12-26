@@ -67,14 +67,14 @@ class Harita(O.Sahne):
     def ustu(s, cr, u, kam):
         t = u * s.sure; gir = yum(t / .5); S = s.S; z = lambda e, ad, v: e.get(ad, v)
         cr.set_line_join(1); cr.set_line_cap(1)
-        cr.save(); cr.scale(2, 2); cr.set_source_rgba(.02, .02, .02, .30); cr.mask_surface(s.bulut, -40 - 16 * t, 0); cr.restore()   # süzülen bulut gölgesi
+        if s.bulut: cr.save(); cr.scale(2, 2); cr.set_source_rgba(.02, .02, .02, .30); cr.mask_surface(s.bulut, -40 - 16 * t, 0); cr.restore()   # süzülen bulut gölgesi
         for e in S.get("yazilar", []):                          # deniz / ülke adı: geniş aralıklı, silik
             f = yum((t - z(e, "ac", .1)) / 1.) * z(e, "al", .55); q = s.iz(*s.yer(e["yer"]), kam)
             if q: metin(cr, e["ad"], q[0], q[1], z(e, "punto", 34), METIN_FONT, KREM, f, "orta", aralik=z(e, "aralik", 9))
         for a in s.alan:                                       # ülke / bölge: araziye yatan boya + parlayan sınır
             f = yum((t - z(a, "ac", .2)) / z(a, "sur", 1.2)) * (1 - yum((t - z(a, "kapa", 99)) / .6)); R = RENK[a["taraf"]]
             if f <= 0 or not s.cokgen(cr, s.pr(a["_p"], kam)): continue
-            cr.set_source_rgba(*R, .17 * f); cr.fill_preserve(); cr.set_source_rgba(*R, .22 * f); cr.set_line_width(26); cr.stroke_preserve(); cr.set_source_rgba(*R, .34 * f); cr.set_line_width(9); cr.stroke_preserve()
+            cr.set_source_rgba(*R, a.get("dolgu", .17) * f); cr.fill_preserve(); cr.set_source_rgba(*R, .22 * f); cr.set_line_width(12 if isinstance(s, Plaka) else 26); cr.stroke_preserve(); cr.set_source_rgba(*R, .34 * f); cr.set_line_width(9); cr.stroke_preserve()
             cr.set_source_rgba(*(min(1, c * .6 + .42) for c in R), .92 * f); cr.set_line_width(2.6); cr.stroke()
         for b in S.get("birlikler", []): s.birlik(cr, b, t, kam)
         for y in s.yol: s.yuru(cr, y, t, kam)
@@ -170,9 +170,45 @@ class Harita(O.Sahne):
     def kunye(s, cr, t, gir):
         lg = cairo.LinearGradient(0, H - 230, 0, H); lg.add_color_stop_rgba(0, 0, 0, 0, 0); lg.add_color_stop_rgba(1, 0, 0, 0, .72 * gir); cr.set_source(lg); cr.rectangle(0, H - 230, W, 230); cr.fill(); f = cik((t - .15) / .7)
         cr.set_source_rgba(*ALTIN, gir); cr.rectangle(90, H - 60 - 82 * f, 4, 82 * f); cr.fill(); metin(cr, buyuk(s.S["baslik"]), 114, H - 100, 40, BASLIK_FONT, KREM, f, kalin=True, aralik=2, en_cok=1250); metin(cr, s.S.get("alt", ""), 114, H - 62, 27, METIN_FONT, ALTIN, f)
-        for j, z in enumerate(["Uydu: Sentinel-2 cloudless, EOX (Copernicus 2016), CC BY 4.0 · Yükseklik: SRTM / AWS", s.S.get("not", "Temsilî · konumlar ve sınırlar yaklaşık")]): metin(cr, z, W - 40, H - 26 - 20 * j, 15, METIN_FONT, KREM, gir * .55, "sag")
+        for j, z in enumerate([s.S["not"]] if isinstance(s, Plaka) else ["Uydu: Sentinel-2 cloudless, EOX (Copernicus 2016), CC BY 4.0 · Yükseklik: SRTM / AWS", s.S.get("not", "Temsilî · konumlar ve sınırlar yaklaşık")]): metin(cr, z, W - 40, H - 26 - 20 * j, 15, METIN_FONT, KREM, gir * .55, "sag")
+
+
+class Plaka(Harita):
+    """Savaş düzeni gerçek görüntü üstünde: motorun canlandırdığı kuş bakışı çekim (kamera sabit) + ince sınır, ok, levha.
+    Yerler görüntü oranıyla verilir: [0-1 sağa, 0-1 aşağı]. "klip": ["g1_0","g1u_0"] art arda oynar; sona kadar yetmezse durur (hata)."""
+    def __init__(s, S, sure):
+        s.S, s.sure, s.genis, s.pen, s.bulut = dict(S), sure, False, None, None; s.S.setdefault("not", "Temsilî canlandırma · birlik yerleri yaklaşık"); r = np.random.default_rng(4)
+        s.alan = [dict(a, _p=egri([s.yer(p) for p in a["kose"]], 200, True)) for a in S.get("alanlar", [])]; s.yol = [dict(a, asker=0, _p=egri([s.yer(p) for p in a["yol"]], 420)) for a in S.get("yollar", [])]
+
+    def yer(s, p): return np.array([p[0] * W, p[1] * H], float)
+
+    def iz(s, x, y, kam, lift=0.):
+        z, mx, my = kam; return (x - mx) * z + mx, (y - my) * z + my
+
+    def ciz(s, cikti, kareler=None):
+        import cv2
+        yazitiplerini_kur(); n = int(round(s.sure * FPS)); kok = os.environ.get("KLIP_DIR", "/content/drive/MyDrive/ai_video_motoru/cikti/prova/izle"); ist = {int(u * (n - 1)): u for u in kareler} if kareler else None
+        def kaynak():
+            for k in s.S["klip"]:
+                y = k if os.path.exists(k) else f"{kok}/drone_{k}.mp4"; p = subprocess.Popen(["ffmpeg", "-v", "error", "-i", y, "-vf", f"scale={W}:{H}:flags=lanczos,fps={FPS}", "-f", "rawvideo", "-pix_fmt", "bgr24", "-"], stdout=subprocess.PIPE)
+                while len(h := p.stdout.read(W * H * 3)) == W * H * 3: yield np.frombuffer(h, np.uint8).reshape(H, W, 3)
+        ff = None if kareler else subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "bgra", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-", "-c:v", "libx264", "-crf", "15", "-preset", "medium", "-pix_fmt", "yuv420p", cikti + ".tmp.mp4"], stdin=subprocess.PIPE)
+        mx, my = s.yer(s.S.get("merkez", [.5, .5])); z0, z1 = s.S.get("yakin", [1., 1.07]); i = 0
+        for q in kaynak():
+            if i >= n: break
+            if ist is None or i in ist:
+                u = i / (n - 1); z = z0 + (z1 - z0) * u; q = cv2.warpAffine(q, np.float32([[z, 0, mx - z * mx], [0, z, my - z * my]]), (W, H), flags=cv2.INTER_CUBIC, borderMode=cv2.BORDER_REPLICATE)
+                b = cv2.cvtColor(cv2.convertScaleAbs(q, alpha=s.S.get("isik", .90)), cv2.COLOR_BGR2BGRA); y = cairo.ImageSurface.create_for_data(memoryview(b), cairo.FORMAT_ARGB32, W, H); s.ustu(cairo.Context(y), u, (z, mx, my)); y.flush()
+                if ist: cv2.imwrite(f"{cikti}_{ist[i]:.2f}.jpg", b[..., :3], [1, 92])
+                else: ff.stdin.write(b.tobytes())
+            i += 1
+        if ff:
+            ff.stdin.close()
+            if ff.wait() or i < n: print("PLAKA_KISA", i, n); return False
+            os.replace(cikti + ".tmp.mp4", cikti)
+        return True
 
 
 if __name__ == "__main__":
     S = json.load(open(sys.argv[1]))[sys.argv[2]]; k = [float(x) for x in sys.argv[6].split(",")] if "--kare" in sys.argv else None
-    ok = Harita(S, float(sys.argv[4])).ciz(sys.argv[3], k); print("HARITA_TAMAM" if ok else "HARITA_HATA", flush=True); sys.exit(0 if ok else 1)
+    ok = (Plaka if "klip" in S else Harita)(S, float(sys.argv[4])).ciz(sys.argv[3], k); print("HARITA_TAMAM" if ok else "HARITA_HATA", flush=True); sys.exit(0 if ok else 1)
