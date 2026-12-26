@@ -7,6 +7,10 @@ drive.mount("/content/drive")
 try:
     with open(os.open("/root/.gemini_anahtar", os.O_WRONLY | os.O_CREAT | os.O_TRUNC, 0o600), "w") as f: f.write(userdata.get("GEMINI_API_KEY").strip())
 except Exception as e: print("Gemini anahtarı atlandı:", type(e).__name__)              # kare ve klip üretimi için gerekmez
+try:                                                                                 # yalnız LTX-2.5 denemesi için; yoksa sorun değil
+    _t = userdata.get("HF_TOKEN").strip(); os.makedirs("/root/.cache/huggingface", exist_ok=True)
+    with open(os.open("/root/.cache/huggingface/token", os.O_WRONLY | os.O_CREAT | os.O_TRUNC, 0o600), "w") as f: f.write(_t)
+except Exception as e: print("HF_TOKEN yok:", type(e).__name__)
 if not os.path.exists("/content/md2"): subprocess.run(["git", "clone", "-q", "--depth", "1", "-b", "film2", "https://github.com/camkertenberkay53-cyber/mini-dunya", "/content/md2"], check=True)
 if subprocess.run(["pgrep", "-f", r"film_gece\.sh"], capture_output=True).returncode != 0:
     subprocess.Popen(["bash", "/content/md2/colab/ankara_film_gece.sh"], cwd="/content/md2", start_new_session=True, stdin=subprocess.DEVNULL, stdout=open("/content/ankara.log", "a"), stderr=subprocess.STDOUT); print("ANKARA_BASLADI", flush=True); time.sleep(20)

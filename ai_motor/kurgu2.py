@@ -84,8 +84,14 @@ def ses(toplam, L, S, cikti):
         x = F.wav_oku(y); a = int(o["a"] * F.SR); x = x[a:a + int((o["sn"] + .3) * F.SR)].astype(np.float32); f = min(len(x) // 3, int(.3 * F.SR)); x = x / (np.abs(x).max() + 1e-6)
         x[:f] *= np.linspace(0, 1, f); x[-f:] *= np.linspace(1, 0, f); k = max(0, int((o["bas"] - .15) * F.SR)); m = min(len(x), n - k); efk[k:k + m] += x[:m]
     muz, kay = F.muzik_al(G, toplam, "epic cinematic orchestral documentary score, Ottoman and Central Asian colours, ney, kopuz, deep frame drums, low strings, tension and grief, instrumental", [dict(bas=o["bas"], son=o["bas"] + o["sn"], tip=o["tur"], anlatim="", ad=o["ad"]) for o in L]); z = F.zarf(anl)
-    kaz = 10 ** ((-13 - 10 * z) / 20); s = int(1.5 * F.SR); kaz[:s] *= np.linspace(0, 1, s); kaz[-2 * s:] *= np.linspace(1, 0, 2 * s)
-    kar = anl + muz[:n] * kaz + efk * 10 ** ((-13 - 8 * z) / 20) + F.ortam_yatagi(n) * 10 ** (-36 / 20); h = f"{G}/karisim.wav"; sf.write(h, kar / max(1., float(np.abs(kar).max())), F.SR); print("ses", F.loudnorm(h, cikti), kay, flush=True)
+    kaz = 10 ** ((-13 - 10 * z) / 20); s = int(1.5 * F.SR); kaz[:s] *= np.linspace(0, 1, s); kaz[-2 * s:] *= np.linspace(1, 0, 2 * s); mz = muz[:n, None]; my = f"{G}/muzik.wav"
+    if os.path.exists(my):                                     # müzik stereo üretildiyse stereo kalsın
+        q, r = sf.read(my, dtype="float32", always_2d=True)
+        if r == F.SR and q.shape[1] == 2 and len(q) >= n: mz = q[:n] / (np.abs(q[:n]).max() + 1e-6)
+    pl = DUZ + "/ankara_ses.json"; yat, sus = np.zeros((n, 2), np.float32), np.ones(n, np.float32)
+    if os.path.exists(pl):
+        import ses_katman; b = {}; [b.setdefault(o["parca"], o["bas"]) for o in L]; yat, sus = ses_katman.yataklar(oku(pl), b, toplam); yat, sus = yat[:n], sus[:n]
+    kar = anl[:, None] + (mz * (kaz * (.12 + .88 * sus))[:, None]) + (efk * sus * 10 ** ((-13 - 8 * z) / 20))[:, None] + yat * (10 ** (-5 * z / 20))[:, None]; h = f"{G}/karisim.wav"; sf.write(h, kar / max(1., float(np.abs(kar).max())), F.SR); print("ses", F.loudnorm(h, cikti), kay, flush=True)
 
 
 def main():

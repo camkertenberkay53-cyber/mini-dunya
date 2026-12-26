@@ -23,7 +23,7 @@ def kopya(y, h):
 
 
 # 1) Drive kökü (sıra önemli; eşleşmeyen dosya yerinde kalır)
-KURAL = [(r"OTLUKBELI_SHORT_|SHORT_KAPAK_100", O + "/4_SHORTS"), (r"OTLUKBELI_KAPAK_EN", O + "/2_KAPAKLAR/Ingilizce"), (r"OTLUKBELI_INGILIZCE_SES", O + "/3_INGILIZCE"), (r"SHORT_(SEC|KONTROL)", O + "/5_KONTROL"),
+KURAL = [(r"Man_show", N + "/4_GORSELLER/Yuz_setleri"), (r"Two_men_and_war", N + "/8_KAPAK"), (r"OTLUKBELI_SHORT_|SHORT_KAPAK_100", O + "/4_SHORTS"), (r"OTLUKBELI_KAPAK_EN", O + "/2_KAPAKLAR/Ingilizce"), (r"OTLUKBELI_INGILIZCE_SES", O + "/3_INGILIZCE"), (r"SHORT_(SEC|KONTROL)", O + "/5_KONTROL"),
          (r"ANKARA_SHORT_", N + "/6_SHORTS"), (r"(PLAKA_KONTROL|F_KLIP1|G_KONTROL)\.jpg$", N + "/7_KONTROL"),
          (r"[A-Z][a-z]+('s)?_[A-Za-z]+_.*\.mp4$", N + "/4_GORSELLER/Flow_videolari"), (r"[A-Z][a-z]+('s)?_[A-Za-z]+_.*\.(jpe?g|png)$", N + "/4_GORSELLER/Flow_resimleri")]
 for y in sorted(glob.glob(M + "/*")):
@@ -59,5 +59,6 @@ kopya(A + "/isler/ankara_1402/anlatim.wav", N + "/3_SES/ANKARA_ANLATIM_TURKCE.wa
 for a, b in (("DIKEY", "SHORT_FRAGMAN"), ("YATAY", "FRAGMAN_YATAY")): kopya(f"{I}/ANKARA_FRAGMAN_{a}.mp4", f"{N}/6_SHORTS/ANKARA_{b}.mp4")
 kopya(A + "/isler/ankara_1402/dublaj_short/ankara_short_EN.srt", N + "/6_SHORTS/ANKARA_SHORT_INGILIZCE_ALTYAZI.srt")
 if not KURU: os.makedirs(N + "/5_FILM", exist_ok=True)
+kopya(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "FILM_TARIFI.md"), F + "/FILM_TARIFI.md")
 for (t, d), n in sorted(say.items(), key=lambda x: x[0][1]): print(f"{t:6}{n:4}  {d}")
 print("KURU DENEME" if KURU else "DUZEN TAMAM", time.strftime("%H:%M"), "· kökte kalan:", sum(os.path.isfile(x) for x in glob.glob(M + "/*")))
