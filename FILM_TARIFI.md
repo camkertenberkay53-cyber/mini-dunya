@@ -49,4 +49,5 @@ Ana kişiler için sahnelerden ÖNCE üç açılı set üretilir (`yuz_setleri.j
 | Shorts 53 saniye, yavaş | 40 saniyenin altı, ilk karede olay |
 | Haritalar boş ve oyun gibi | Uydu görüntüsü + arazi + birlikler + olay yazısı |
 | Fragman gibi Shorts tutmadı (97 izlenme) | Fragman değil, tek hikâye |
+| Atlılar askerlerin içinden geçti (ilk hamle ve ihanet haritası) | Karede iki taraf arasında geniş boş alan; harekette "nobody touches anybody"; klibin SON karesine de bakılır |
 | Yaklaşık 36 klip filme girmedi | Kare kontrolü sıkı, riskli hareket önce kısa önizleme |
