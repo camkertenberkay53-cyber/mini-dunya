@@ -21,6 +21,8 @@ if not os.path.exists(f"{ENV}/bin/python"):
     kos(f"python -m virtualenv -q --system-site-packages {ENV}")
 if not os.path.exists(LX):
     kos(f"git clone -q --depth 1 https://github.com/ModelTC/LightX2V.git {LX}")
+    # sürüm sabit: 25 Aralık 2026 sabahı çalıştığı kanıtlı hâl (sonraki güncelleme fp8-triton çekirdeğini ayrı pakete taşıdı, üretim durdu)
+    kos(f"cd {LX} && git fetch -q --shallow-since=2026-12-10 origin HEAD && git checkout -q $(git rev-list -1 --before='2026-12-25 05:15 +0000' FETCH_HEAD) && git log -1 --format=%h_%cI")
 # Sunucu/bulut paketleri ve derleme isteyen çekirdekler gerekmez → süzülür; FP8 için triton (torch ile gelir) kullanılır
 import re
 ATLA = {"sgl-kernel", "comfy-kitchen", "alibabacloud_dypnsapi20170525", "redis", "tos", "pymongo", "aio-pika", "asyncpg",
