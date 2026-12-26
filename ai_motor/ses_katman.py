@@ -17,12 +17,13 @@ def yavas(rng, n, adim, alt, ust):
 def ruzgar(n, rng):
     k = []
     for _ in range(2):
-        x = rng.standard_normal(n).astype(np.float32); k.append(suz(x, 90, 420) * yavas(rng, n, 2.7, .25, 1) + .35 * suz(x, 500, 1500, 1) * yavas(rng, n, 1.6, 0, 1) ** 2)
+        x = rng.standard_normal(n).astype(np.float32); k.append(.6 * suz(x, 110, 420) * yavas(rng, n, 2.7, .25, 1) + 1.0 * suz(x, 450, 1100) * yavas(rng, n, 1.9, .1, 1) ** 2 + .35 * suz(x, 1100, 3200, 1) * yavas(rng, n, 1.3, 0, 1) ** 3)
     return norm(np.stack(k, 1))
 
 
 def _darbe(rng, f, sn, g):
-    t = np.arange(int(sn * SR)) / SR; return (np.sin(2 * np.pi * np.cumsum(f * (1 + .7 * np.exp(-t * 45))) / SR) * np.exp(-t * 26) + g * suz(rng.standard_normal(len(t)), 250, 2400, 1) * np.exp(-t * 60)).astype(np.float32)
+    """Toprağa vuran nal: kalın gövde + duyulur 'tok' (350-900 Hz) + toprak hışırtısı."""
+    t = np.arange(int(sn * SR)) / SR; return (np.sin(2 * np.pi * np.cumsum(f * (1 + .7 * np.exp(-t * 45))) / SR) * np.exp(-t * 26) * .55 + g * 1.1 * np.sin(2 * np.pi * np.cumsum(f * 5.5 * (1 + .5 * np.exp(-t * 70))) / SR) * np.exp(-t * 48) + g * 1.6 * suz(rng.standard_normal(len(t)), 400, 3000, 1) * np.exp(-t * 55)).astype(np.float32)
 
 
 def nal(n, rng, hiz=2.1, at=46):
@@ -51,13 +52,13 @@ def dongu(y, n, cf=2 * SR):
 def ugultu(n, rng):
     k = []
     for _ in range(2):
-        x = sum(suz(rng.standard_normal(n).astype(np.float32), f * .8, f * 1.25) * yavas(rng, n, .45, .1, 1) * g for f, g in ((180, 1), (420, .6), (760, .28)))
+        x = sum(suz(rng.standard_normal(n).astype(np.float32), f * .8, f * 1.25) * yavas(rng, n, .45, .1, 1) * g for f, g in ((210, .8), (460, 1), (820, .6), (1500, .2)))
         k.append(x)
     return norm(np.stack(k, 1))
 
 
 def kos_vur(rng, g=1.0):
-    t = np.arange(int(2.0 * SR)) / SR; x = np.sin(2 * np.pi * np.cumsum(46 * (1 + .9 * np.exp(-t * 28))) / SR) * np.exp(-t * 3.4) + .4 * np.sin(2 * np.pi * 108 * t) * np.exp(-t * 9) + .5 * suz(rng.standard_normal(len(t)), 200, 1800, 1) * np.exp(-t * 48)
+    t = np.arange(int(2.0 * SR)) / SR; x = np.sin(2 * np.pi * np.cumsum(46 * (1 + .9 * np.exp(-t * 28))) / SR) * np.exp(-t * 3.4) + .55 * np.sin(2 * np.pi * 108 * t) * np.exp(-t * 8) + .5 * np.sin(2 * np.pi * 214 * t) * np.exp(-t * 11) + .32 * np.sin(2 * np.pi * 331 * t) * np.exp(-t * 15) + 1.5 * suz(rng.standard_normal(len(t)), 300, 2600, 1) * np.exp(-t * 42)
     oda = np.zeros(len(t)); [oda.__iadd__(np.r_[np.zeros(int(d * SR)), x[:len(t) - int(d * SR)]] * a) for d, a in ((.043, .22), (.097, .16), (.181, .1))]; return ((x + oda) * g).astype(np.float32)
 
 
@@ -70,7 +71,7 @@ def kos(n, rng, vurus=(0, .38, 1.5, 3.0, 3.38, 3.76), olcu=4.5):
 
 
 def patlama(rng):
-    t = np.arange(int(3.2 * SR)) / SR; x = np.sin(2 * np.pi * np.cumsum(58 * np.exp(-t * .8) + 27) / SR) * np.exp(-t * 1.7) + .3 * suz(rng.standard_normal(len(t)), 80, 900, 1) * np.exp(-t * 13); return (x / np.abs(x).max()).astype(np.float32)
+    t = np.arange(int(3.2 * SR)) / SR; x = np.sin(2 * np.pi * np.cumsum(58 * np.exp(-t * .8) + 27) / SR) * np.exp(-t * 1.7) + 1.4 * suz(rng.standard_normal(len(t)), 150, 1600, 1) * np.exp(-t * 6); return (x / np.abs(x).max()).astype(np.float32)
 
 
 def yataklar(plan, bas, toplam):
