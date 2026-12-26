@@ -214,10 +214,11 @@ def baraj_sil(uydu, piksel, m_px):
         x0, x1, y0, y1 = (int(np.clip(v, 0, N)) for v in (x - r, x + r, y - r, y + r)); b = uydu[y0:y1, x0:x1]
         if min(b.shape[:2]) < 8: continue
         f = b.astype(np.float32); yy, xx = np.mgrid[y0:y1, x0:x1]; ic = np.hypot(xx - x, yy - y) < r
-        su = (f.mean(2) < 74) & (f[..., 0] < f[..., 2] * 1.12) & ic; su = cv2.morphologyEx(su.astype(np.uint8), cv2.MORPH_OPEN, np.ones((2, 2), np.uint8))
+        su = (f.mean(2) < 78) & (f[..., 2] > f[..., 1] * .98) & (f[..., 0] < f[..., 2] * 1.05) & ic; su = cv2.morphologyEx(su.astype(np.uint8), cv2.MORPH_OPEN, np.ones((2, 2), np.uint8))
         if not su.any(): continue
         su = cv2.dilate(su, np.ones((7, 7), np.uint8)); w = (1 - su).astype(np.float32); sg = max(6., r / 9)
         pay = cv2.GaussianBlur(f * w[..., None], (0, 0), sg); bol = cv2.GaussianBlur(w, (0, 0), sg)[..., None] + 1e-4; dolu = pay / bol
+        for k_ in (3, 9): p2, b2 = cv2.GaussianBlur(f * w[..., None], (0, 0), sg * k_), cv2.GaussianBlur(w, (0, 0), sg * k_)[..., None] + 1e-4; dolu = np.where(bol < .04, p2 / b2, dolu); bol = np.maximum(bol, b2 * (bol < .04))
         ince = f - cv2.GaussianBlur(f, (0, 0), 5); ince = np.roll(ince, int(r * .45), 0) * np.roll(w, int(r * .45), 0)[..., None]   # komşu arazinin dokusu
         m = cv2.GaussianBlur(su.astype(np.float32), (0, 0), 1.2)[..., None]; uydu[y0:y1, x0:x1] = np.clip(f * (1 - m) + (dolu + ince) * m, 0, 255).astype(np.uint8)
     return uydu

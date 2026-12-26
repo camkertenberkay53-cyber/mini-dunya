@@ -81,8 +81,8 @@ class Harita(O.Sahne):
         for e in S.get("yerler", []):                           # şehir noktası
             f = cik((t - z(e, "ac", .3)) / .5); q = s.iz(*s.yer(e["yer"]), kam)
             if f <= 0 or not q: continue
-            r = 7.5 * f; hal = max(0, 1 - (t - z(e, "ac", .3)) / 1.3); cr.set_source_rgba(1, .9, .65, .55 * hal); cr.set_line_width(2.5); cr.arc(*q, 8 + 46 * (1 - hal), 0, 7); cr.stroke()
-            cr.arc(*q, r + 3.5, 0, 7); cr.set_source_rgba(.04, .03, .02, .8 * f); cr.fill(); cr.arc(*q, r, 0, 7); cr.set_source_rgba(1, .95, .82, f); cr.fill()
+            cr.new_path(); r = 7.5 * f; hal = max(0, 1 - (t - z(e, "ac", .3)) / 1.3); cr.set_source_rgba(1, .9, .65, .55 * hal); cr.set_line_width(2.5); cr.arc(*q, 8 + 46 * (1 - hal), 0, 7); cr.stroke()
+            cr.new_path(); cr.arc(*q, r + 3.5, 0, 7); cr.set_source_rgba(.04, .03, .02, .8 * f); cr.fill(); cr.arc(*q, r, 0, 7); cr.set_source_rgba(1, .95, .82, f); cr.fill()
             by = z(e, "punto", 31); dx, dy = z(e, "ofs", [18, 10]); hz = z(e, "hiza", "sol")
             for ox, oy, al in ((2, 3, .75), (-1.5, 1.5, .55), (0, 0, 1)): metin(cr, e["ad"], q[0] + dx + ox, q[1] + dy + oy, by, METIN_FONT, KREM if al == 1 else (.03, .02, .01), al * f, hz, True)
         for e in S.get("etiketler", []): s.levha(cr, e, t, kam)
@@ -162,7 +162,7 @@ class Harita(O.Sahne):
         cr.select_font_face(METIN_FONT, 0, 0); cr.set_font_size(b2); g = max([g] + [cr.text_extents(a)[4] for a in al]); gw, gh = g + 52, b1 * 1.62 + len(al) * b2 * 1.2; dx, dy = e.get("ofs", [0, -120]); x = min(max(q[0] + dx - gw / 2, 46), W - gw - 46); yy = min(max(q[1] + dy - gh, 40), H - 190 - gh)
         ax, ay = min(max(q[0], x + 20), x + gw - 20), (yy + gh if yy + gh < q[1] else yy); ks = lambda v: (ax + (q[0] - ax) * v, ay + (q[1] - ay) * v)
         for en, c, a in ((6, (0, 0, 0), .4), (2.2, ALTIN, .95)): cr.set_line_width(en); cr.set_source_rgba(*c, a * f); cr.move_to(ax, ay); cr.line_to(*ks(f)); cr.stroke()
-        cr.arc(*ks(f), 5, 0, 7); cr.set_source_rgba(*ALTIN, f); cr.fill(); yy += 14 * (1 - f)
+        cr.new_path(); cr.arc(*ks(f), 5, 0, 7); cr.set_source_rgba(*ALTIN, f); cr.fill(); yy += 14 * (1 - f)
         cr.rectangle(x, yy, gw, gh); lg = cairo.LinearGradient(x, yy, x, yy + gh); lg.add_color_stop_rgba(0, .075, .062, .052, .90 * f); lg.add_color_stop_rgba(1, .035, .030, .027, .90 * f); cr.set_source(lg); cr.fill_preserve(); cr.set_source_rgba(*ALTIN, .55 * f); cr.set_line_width(1.4); cr.stroke()
         cr.rectangle(x, yy, 7, gh); cr.set_source_rgba(*R, f); cr.fill(); metin(cr, e["ad"], x + 28, yy + b1 * 1.18, b1, BASLIK_FONT, KREM, f, "sol", True)
         for i, a in enumerate(al): metin(cr, a, x + 28, yy + b1 * 1.18 + (i + 1) * b2 * 1.2, b2, METIN_FONT, (.88, .80, .62), f)

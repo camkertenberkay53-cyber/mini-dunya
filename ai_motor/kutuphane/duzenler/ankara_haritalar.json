@@ -5,7 +5,7 @@
   "konum": {
    "lat": 38.6,
    "lon": 41.5,
-   "yari_km": 1700
+   "yari_km": 1900
   },
   "abarti": 6.5,
   "baslik": "İki devletin sınırı",
@@ -720,7 +720,7 @@
   "konum": {
    "lat": 40.1,
    "lon": 32.8,
-   "yari_km": 560
+   "yari_km": 720
   },
   "abarti": 5,
   "sure": 7,
@@ -2276,7 +2276,7 @@
   "konum": {
    "lat": 40.2,
    "lon": 30.5,
-   "yari_km": 900
+   "yari_km": 1100
   },
   "abarti": 6,
   "baslik": "Fetret Devri",
