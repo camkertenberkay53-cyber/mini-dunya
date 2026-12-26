@@ -10,24 +10,26 @@ import kurgu2 as K; I = K.KLIP
 
 
 def yildiz(im, _):
+    """Her kırmızı kumaşın içindeki kırmızı olmayan ya da belirgin açık renkli yerleri çevredeki kumaş rengiyle doldurur."""
     h = cv2.cvtColor(im, cv2.COLOR_BGR2HSV); H, W = im.shape[:2]
-    r = (((h[..., 0] < 12) | (h[..., 0] > 166)) & (h[..., 1] > 110) & (h[..., 2] > 45)).astype(np.uint8)
-    r = cv2.morphologyEx(r, cv2.MORPH_CLOSE, np.ones((5, 5), np.uint8)); n, et, ist, _c = cv2.connectedComponentsWithStats(r)
-    beyaz = ((h[..., 1] < 120) & (h[..., 2] > 95)).astype(np.uint8); delik = np.zeros((H, W), np.uint8)
+    r = (((h[..., 0] < 11) | (h[..., 0] > 167)) & (h[..., 1] > 135) & (h[..., 2] > 40)).astype(np.uint8)
+    r = cv2.morphologyEx(r, cv2.MORPH_OPEN, np.ones((3, 3), np.uint8)); n, et, ist, _c = cv2.connectedComponentsWithStats(cv2.dilate(r, np.ones((9, 9), np.uint8))); x = im
     for i in range(1, n):
-        if ist[i, 4] < 250: continue
-        q = np.argwhere(et == i)[:, ::-1].astype(np.int32); d = np.zeros((H, W), np.uint8); cv2.fillConvexPoly(d, cv2.convexHull(q), 1); delik |= d & beyaz
-    if not delik.any(): return im
-    delik = cv2.dilate(delik, np.ones((7, 7), np.uint8)); x = im.copy(); say = 0
-    ic = cv2.dilate(r, np.ones((3, 3), np.uint8)); n, et, ist, _c = cv2.connectedComponentsWithStats(delik); m = np.zeros((H, W), np.uint8)
-    for i in range(1, n):
-        b = (et == i).astype(np.uint8); hal = cv2.dilate(b, np.ones((9, 9), np.uint8)) & (1 - b)
-        if (ic & hal).sum() > .6 * hal.sum(): m |= b; say += 1      # simgenin çevresi çoğunlukla kumaşsa simge kumaşın üstündedir
-    if not say: return im
-    src = im.copy(); src[(m == 0) & (r == 0)] = 0; ag = ((m == 0) & (r == 1)).astype(np.float32)
-    pay = cv2.GaussianBlur(im.astype(np.float32) * ag[..., None], (0, 0), 7); bol = cv2.GaussianBlur(ag, (0, 0), 7)[..., None] + 1e-4
-    y = cv2.GaussianBlur(m.astype(np.float32), (0, 0), 1.2)[..., None]; y = np.maximum(y, m[..., None] * .92)
-    return np.clip(im * (1 - y) + pay / bol * y, 0, 255).astype(np.uint8)
+        X, Y, w, hh, al = ist[i]
+        if al < 900 or al < .25 * w * hh: continue
+        k = max(9, int(min(w, hh) * .45)) | 1; p = k; a, b, c, d = max(0, Y - p), min(H, Y + hh + p), max(0, X - p), min(W, X + w + p)
+        q = (r[a:b, c:d] & (et[a:b, c:d] == i)).astype(np.uint8); v = h[a:b, c:d, 2].astype(np.float32)
+        if q.sum() < 300: continue
+        q &= (v < np.percentile(v[q == 1], 80) * 1.35).astype(np.uint8)
+        dolu = cv2.morphologyEx(cv2.copyMakeBorder(q, k, k, k, k, cv2.BORDER_CONSTANT), cv2.MORPH_CLOSE, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (k, k)))[k:-k, k:-k]
+        m = cv2.dilate(dolu & (1 - q), np.ones((3, 3), np.uint8)) & dolu
+        if not m.any(): continue
+        g = im[a:b, c:d].astype(np.float32); ag = cv2.erode(q, np.ones((3, 3), np.uint8)).astype(np.float32); s = max(4, k * .3)
+        pay = cv2.GaussianBlur(g * ag[..., None], (0, 0), s); bol = cv2.GaussianBlur(ag, (0, 0), s)[..., None] + 1e-4
+        y = np.maximum(cv2.GaussianBlur(m.astype(np.float32), (0, 0), 1.2), m * .95)[..., None]
+        if x is im: x = im.copy()
+        x[a:b, c:d] = np.clip(g * (1 - y) + pay / bol * y, 0, 255).astype(np.uint8)
+    return x
 
 
 class Cisim:
