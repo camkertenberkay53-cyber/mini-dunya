@@ -1,0 +1,312 @@
+{
+ "konu": "Dünyanın En Büyük 5 Barajı ve Rezervuarı",
+ "format": "shorts",
+ "kimlik": "s-2026-12-27-gundem",
+ "motor": "anlatim",
+ "notlar": [
+  "haritalar: []",
+  "anlamsal kamera: 1 sahneye anlama göre kamera hareketi verildi",
+  "anlatım temposu 12.9 → 13.9 kr/sn (%8 hızlandırıldı)",
+  "anlatım %5 hızlandırıldı (Shorts süre sınırı)"
+ ],
+ "tarz": "dunya",
+ "cesitlilik": {
+  "kanca": "sayi",
+  "aci": "lider",
+  "kapanis": "en"
+ },
+ "dil": "tr",
+ "gundem": {
+  "konu": "Dünyanın En Büyük 5 Barajı ve Rezervuarı",
+  "gundem": "iski",
+  "neden": "İSKİ ve baraj doluluk oranları gündeminden yola çıkarak dünya haritasında devasa barajların kapladığı alanlar ve su rezervleri görselleştirilebilir."
+ },
+ "arama": [
+  "Dünyanın en büyük barajları listesi",
+  "Üç Boğaz Barajı",
+  "Kariba Barajı"
+ ],
+ "kanca_benzerligi": {
+  "oran": 0.44,
+  "en_benzer": "Yılda sadece 85 mm yağmur alan kurak bir çöl kasabası, dev tarım merkezlerini yenebilir mi?"
+ },
+ "dogrulama": [
+  "düzeltildi: '51 bin Tonga yerlisi göç ettirildi ve baraj nehir ' → '51 bin Tonga yerlisi göç ettirildi ve baraj nehir ' (Kart C17 nehir akışının yüzde 90'ının kontrol edildiğini bel)"
+ ],
+ "tamamlanan_konumlar": 0,
+ "atilan_ogeler": [],
+ "kelime": 175,
+ "diyalog_cumle": 2,
+ "ses_modeli": "gemini-3.8-flash-tts",
+ "ses_motoru": [
+  "gemini"
+ ],
+ "anlamsal_plan": [
+  {
+   "sahne": 1,
+   "tur": "dunya",
+   "anlam": "buyukluk",
+   "fiil_uyumu": true,
+   "kamera_niyeti": "uzaklas",
+   "kamera": "yaklas"
+  },
+  {
+   "sahne": 2,
+   "tur": "olcek",
+   "anlam": "karsilastirma",
+   "fiil_uyumu": true,
+   "kamera_niyeti": "kay",
+   "kamera": "yok"
+  },
+  {
+   "sahne": 3,
+   "tur": "dunya",
+   "anlam": "olay",
+   "fiil_uyumu": null,
+   "kamera_niyeti": "yaklas",
+   "kamera": "yaklas"
+  },
+  {
+   "sahne": 4,
+   "tur": "teleskop",
+   "anlam": "neden",
+   "fiil_uyumu": null,
+   "kamera_niyeti": "kay",
+   "kamera": "yok"
+  },
+  {
+   "sahne": 5,
+   "tur": "dunya",
+   "anlam": "neden",
+   "fiil_uyumu": null,
+   "kamera_niyeti": "kay",
+   "kamera": "yaklas"
+  },
+  {
+   "sahne": 6,
+   "tur": "akis",
+   "anlam": "degisim",
+   "fiil_uyumu": false,
+   "kamera_niyeti": "sabit",
+   "kamera": "yok"
+  },
+  {
+   "sahne": 7,
+   "tur": "dunya",
+   "anlam": "karsilastirma",
+   "fiil_uyumu": false,
+   "kamera_niyeti": "kay",
+   "kamera": "yaklas"
+  },
+  {
+   "sahne": 8,
+   "tur": "dunya",
+   "anlam": "neden",
+   "fiil_uyumu": null,
+   "kamera_niyeti": "kay",
+   "kamera": "sabit"
+  }
+ ],
+ "gorsel_birlesim": {
+  "palet": "buz",
+  "yazi": "klasik",
+  "gecis": "yakinlas",
+  "kamera": "suzulme",
+  "doku": "isik",
+  "yon": 1,
+  "cerceve": "tam",
+  "dekor_tohum": 37321,
+  "gecis_sn": 0.54
+ },
+ "gorunum": "buz",
+ "resim": {
+  "planli": 0,
+  "uretilen": 0
+ },
+ "duzen": {
+  "gorsel": 0.0,
+  "harita": 0.0,
+  "infografik": 1.0
+ },
+ "ses_temposu": {
+  "once": 12.87,
+  "sonra": 13.89,
+  "hedef": 15.0
+ },
+ "_tempo_orani": 1.08,
+ "sure_sn": 88.73,
+ "klip": {
+  "adet": 0,
+  "ekran_sn": 0,
+  "oran": 0.0
+ },
+ "gorsel_atif": [
+  "EOxCloudless https://cloudless.eox.at by EOX IT Services GmbH (Contains modified Copernicus Sentinel data 2016 & 2017), CC BY 4.0"
+ ],
+ "foto_sayisi": 0,
+ "yakin_sayisi": 1,
+ "olcek_hesap": [
+  [
+   "boyut: uzunluk · taban birim: m",
+   "İnsan: 1.7 m = 1.7 m [yaklasik; kaynak katalog: Yetişkin ortalama boyu ≈ 1,6-1,8 m]",
+   "Grande Dixence Barajı: 285 m = 285 m [olculmus; kaynak C1]",
+   "Burj Halife: 828 m = 828 m [olculmus; kaynak katalog: Emaar / CTBUH resmî yükseklik]",
+   "Grande Dixence Barajı / İnsan = 285 / 1.7 = ×167.647",
+   "Burj Halife / Grande Dixence Barajı = 828 / 285 = ×2.90526",
+   "uç oran: ×487.059"
+  ]
+ ],
+ "fizik_model": [],
+ "arsiv_sayisi": 0,
+ "yazi_cakismasi": 0,
+ "uydu_doku": {
+  "ad": "nasa_21600",
+  "genislik": 16384
+ },
+ "gorsel_tekrar": {
+  "kare": 59,
+  "tekrar_orani": 0.0
+ },
+ "sinir_kaynaklari": [],
+ "gorsel_imza": [
+  "dunya:toplar",
+  "olcek",
+  "dunya:yakin",
+  "teleskop",
+  "dunya:ulkeler",
+  "akis",
+  "dunya:damga",
+  "dunya:buyuk_yazi"
+ ],
+ "gorsel_kimlik": {
+  "sahne": [
+   "dunya:toplar",
+   "olcek",
+   "dunya:yakin",
+   "teleskop",
+   "dunya:ulkeler",
+   "akis",
+   "dunya:damga",
+   "dunya:buyuk_yazi"
+  ],
+  "animasyon": [
+   "akis",
+   "bilgi_karti",
+   "buyuk_yazi",
+   "damga",
+   "dunya",
+   "olcek",
+   "teleskop",
+   "toplar",
+   "ulkeler",
+   "yakin"
+  ],
+  "kamera": [
+   "yaklas",
+   "yok",
+   "yaklas",
+   "yok",
+   "yaklas",
+   "yok",
+   "yaklas",
+   "sabit"
+  ],
+  "varlik": [
+   "ikon:insan",
+   "ikon:rekor",
+   "ikon:sehir",
+   "ikon:sicak"
+  ],
+  "zemin": [
+   "gorunum:buz",
+   "aile:akis",
+   "aile:dunya",
+   "aile:olcek",
+   "aile:teleskop",
+   "palet:buz",
+   "yazi:klasik",
+   "gecis:yakinlas",
+   "kameradili:suzulme",
+   "doku:isik",
+   "cerceve:tam"
+  ]
+ },
+ "kare_izi": [
+  "b2c67dc49ca4e8f5|40403c595d82a25f42423e3f|4d7c6a36405b6c433a3233200f282c20",
+  "b0c579de9eb4a6ec|4131464b6d8faa604139393b|4b8b883b4154523c352a282d19232325",
+  "32e3dba39b86a2a6|5947455b5b8278574545423d|44888347333830424b2f2c392a2d222a",
+  "71d7dabb0e6e2323|573a46484e7c994e4b5a4a38|366e76443d4044434224334235302030",
+  "b1b719685e4bad45|564c3f615f6989564a523c37|375f6c4a5747523d3720344135382a18",
+  "e4d0bb661e844400|2b1c031c22e6ff351a2e1112|80ffff780a0e0e0f411e0c0d05050505",
+  "e4d89b969e8d6000|ff0e110a2881ff251b1a137d|48ad9a48977908087e66060702030202",
+  "e4c89b9693930000|ff110d133488f733141a1995|43917d3e917d0707688d450702020202",
+  "e4d09b8a8a910000|ff130d151c6bb42d15150dd8|34796b2f70bb6105507e420501010101",
+  "c8d48ccccc968949|ff1409101549a711170917ff|275356315085915a38565c4401010101",
+  "d4d48ccccc965200|ff14090e1d42a01e0d110bff|275458315382935839545d4201010101",
+  "d4d48ecccc968849|ff100a101447a51b0a0e11ff|29545931577d92573c525d4201010101",
+  "b37391f83a763a94|64473f395793b933363e3d4c|214d59319a8b7a3c1c2331301a20271f",
+  "fb9d917c71ae7a79|60373f3f45aad1442c3e254d|3256673d9c9469451720282611171f21",
+  "318f93f3b1f7a6dd|7b32313037a8ed3c2c412d46|1e5d663da89e594b15242b261418191c",
+  "709b9122c4c22325|603936454594c54738413b49|3b5a60288c7c472151462b2331231716",
+  "f2c391b650224434|694634495388be4e35393342|29645f32896b4a293b463526352d1e12",
+  "33939346b194d483|643e54494d87964649433844|484e4328725f3b355a453d392a3b2314",
+  "b1939349e4caad25|643c3d4a478a9f443e453c5c|2a5046267d68472e2f47363346383124",
+  "e2b2337373f0e8cc|56291d2c25a2ff3430242d54|4167604a175f611a4588884604060604",
+  "f2f0272b71f0e0cc|2719131a37cdff3c2b161c2a|5192875d1d1d1f1f529b5b5305070705",
+  "b2d0436b63dcf0ce|2c1a0e2635d4ff361c13171a|5ba3885923261e1e5c5e5d5e06080806",
+  "f2d22a671dc4f060|7c43131c1ed1ff242114274f|46756d8b162c258142425a6704060604",
+  "b2d033b733f4f061|3b27101e31edff3022152221|558a815c2640301e56705c4e04070705",
+  "b2d033b733f4f023|3b24101b2dffff3c2215192d|568b7e5a26402f1e56715d4f05070605",
+  "b2b6339333f6f023|402a0d1e2be1ff4226101829|537b7355294330205b7b615505070705",
+  "307d54d870a85ac6|5c4048594a888c4c4c404045|1a697e4b2b365e2a2e617c20332e1d15",
+  "30d5d4d8f0a84844|604a464b4b8aaf423b47393a|1f69723d2e2d5b342a599c25352a210f",
+  "70dbdc1c70784834|644140504daab942283d3635|2265713f3a285a332759ad232a24240c",
+  "709b949cf1786c39|563c3f52569c9f453e443d3f|2861633728235943276da92f23222712",
+  "b197be7cf4f8c88e|6d2f344941bfc13e3539323d|24434f32292b5e572671b05816171d19",
+  "7157bd7c7074e84d|5d34304246c2b24043393943|234f543823305755257c9d5b13152018",
+  "71479d78707078cd|503b2f4836bece463c393442|1e504b3a1b26554d298ab05c12142018",
+  "a833c8915dd80000|4d13242f2e97ff3434302c1f|4abacb483d4d492f2b38423301010101",
+  "a871cad159d00000|491a1b293da3ff2e3e3e2b1b|45b4c4473e5349362f38413301010101",
+  "a87188d15bd80000|461b133349aaff5e39272132|42a7af49405b5d3f2e323c3b01010101",
+  "3103236aeab37138|54444048556e76564c5c445b|29474d2233513b3d377475491733461f",
+  "714343cacaf26070|5e40424a4d66865553505743|234d4b223a6b42393b716b41143e3817",
+  "730326cbc832e070|53373b4b4a76984a545d4b47|2147491f406149373b647542184c3415",
+  "73cb4f99c9f2c9e0|5c393b5355698f56525f3d43|1647481e704a3c364655664b2f4e2615",
+  "7165c718c8f960c5|57433d485f878a5351404141|1f4c4f257a5d471b4a516d322a442410",
+  "b127c319c8f96084|483b47555d847f4751662a4e|1c46442876544d1b4f536f3c2c462411",
+  "b05febbd73c38a96|39383655678db3553d523739|265b724a4d5e816a3b4a27132015111c",
+  "f2dd69b571e38bdf|3e3a3e535a9ea753453b4238|27667e504c5d7d51354a290e21181121",
+  "fadd2db571e58bd7|393a4050588db0544046483b|23637e5254638151334b2b0d20160a21",
+  "b2dda9b579c38a96|3f3b405e607eac554a413d37|29667e4c4b5c7d4f3a49290d26180f22",
+  "32cd69b579c54a96|4639484759849d5b4c4f3f3a|22647e52506c84483244280b2b180f1a",
+  "7acde5b450726c0a|45423e5655849d4f48543f3c|23596e4a3d65764e3a4c4d0c2f231118"
+ ],
+ "ozgunluk": {
+  "puan": 79,
+  "karsilastirilan": 10,
+  "en_benzer": [
+   {
+    "video": "s-2026-12-26-gundem",
+    "sahne": 0.16,
+    "animasyon": 0.538,
+    "kamera": 0.455,
+    "varlik": 0.286,
+    "zemin": 0.222,
+    "kare": 0.0,
+    "toplam": 0.209
+   }
+  ]
+ },
+ "kalite_hatalari": [],
+ "gecti": true,
+ "mp4": {
+  "yol": "/tmp/otonom_cikti/video/s-2026-12-27-gundem.mp4",
+  "boyut": 62185113
+ },
+ "bolumler": null,
+ "sure_toplam_sn": 1236.6,
+ "maliyet": {
+  "usd": 0.1017,
+  "tl": 5.08
+ }
+}

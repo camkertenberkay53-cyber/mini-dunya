@@ -1,0 +1,371 @@
+{
+ "baslik": "Dünyanın En Büyük Barajları! ⚡🇨🇳 Dev Yapılar ve Bedelleri",
+ "aciklama": "Liderlerin devasa projelerle doğaya meydan okuduğu dünyanın en dev barajlarını inceliyoruz! Çin'deki Üç Boğaz'dan Afrika'daki Kariba'ya kadar devasa mühendislik harikaları ve arkasındaki çarpıcı kararlar Bilgi Topu TV'de.",
+ "sahneler": [
+  {
+   "tur": "dunya",
+   "etiket": "REKOR | GÜÇ",
+   "baslik": "22.500 MEGAVAT GÜÇ!",
+   "kamera": {
+    "merkez": [
+     111.0,
+     30.8
+    ],
+    "genislik_km": 5000
+   },
+   "kamera_son": {
+    "merkez": [
+     111.0,
+     30.8
+    ],
+    "genislik_km": 1800
+   },
+   "ulkeler": [
+    {
+     "iso": "CN"
+    }
+   ],
+   "toplar": [
+    {
+     "iso": "CN",
+     "konum": [
+      114.0,
+      32.0
+     ],
+     "ifade": "kararli"
+    }
+   ],
+   "buyuk_yazi": {
+    "yazi": "22.500 MW",
+    "ust": "DÜNYANIN EN BÜYÜĞÜ",
+    "cumle": 0
+   },
+   "anlatim": [
+    {
+     "metin": "Tam 22.500 megavatlık kapasiteyle tek bir baraj devasa bir ülkeyi aydınlatabilir mi?",
+     "anlam": "buyukluk",
+     "kartlar": [
+      "C13",
+      "C24"
+     ]
+    },
+    {
+     "metin": "Biz yaptık, rekor kırdık!",
+     "anlam": "olay",
+     "konusan": "CN"
+    }
+   ]
+  },
+  {
+   "tur": "olcek",
+   "baslik": "DÜNYANIN EN YÜKSEK BARAJ GÖVDELERİ",
+   "birim": "m",
+   "ogeler": [
+    {
+     "etiket": "Grande Dixence",
+     "deger": 285
+    },
+    {
+     "etiket": "Nurek Barajı",
+     "deger": 300
+    },
+    {
+     "etiket": "Jinping-I",
+     "deger": 305
+    }
+   ],
+   "anlatim": [
+    {
+     "metin": "1. Çin liderliğinin Jinping-I kemer barajı tam 305 metreyle insan yapımı en yüksek gövdedir.",
+     "anlam": "karsilastirma",
+     "kartlar": [
+      "C21"
+     ]
+    },
+    {
+     "metin": "Sovyet döneminden kalan Nurek Barajı ise 300 metreyle onu hemen arkasından takip eder.",
+     "anlam": "karsilastirma",
+     "kartlar": [
+      "C22"
+     ]
+    }
+   ]
+  },
+  {
+   "tur": "dunya",
+   "etiket": "ÇİN | ÜÇ BOĞAZ",
+   "kamera": {
+    "merkez": [
+     111.0,
+     30.8
+    ],
+    "genislik_km": 1200
+   },
+   "yakin": {
+    "konum": [
+     111.0,
+     30.82
+    ]
+   },
+   "bilgi_karti": {
+    "ust": "ÜÇ BOĞAZ BARAJI",
+    "baslik": "DÜNYA REKORU",
+    "alt": "2020 Yıllık Üretim",
+    "deger": "112 TWh",
+    "ikon": "rekor",
+    "cumle": 0
+   },
+   "toplar": [
+    {
+     "iso": "CN",
+     "konum": [
+      112.5,
+      31.5
+     ],
+     "ifade": "mutlu"
+    }
+   ],
+   "anlatim": [
+    {
+     "metin": "2. Pekin yönetiminin prestij projesi Üç Boğaz Barajı, 2020'de yaklaşık 112 teravatsaat elektrik üretti.",
+     "anlam": "olay",
+     "kartlar": [
+      "C26",
+      "C29"
+     ]
+    },
+    {
+     "metin": "Gövdesi 2006'da tamamlanan bu devasa yapı, Itaipu Barajı'nın tarihi rekorunu geride bıraktı.",
+     "anlam": "degisim",
+     "kartlar": [
+      "C3",
+      "C26"
+     ]
+    }
+   ]
+  },
+  {
+   "tur": "teleskop",
+   "baslik": "MÜHENDİSLİK ÖLÇEĞİ: ATOMDAN BARAJA",
+   "boyut": "uzunluk",
+   "yon": "buyut",
+   "nesneler": [
+    {
+     "katalog": "insan"
+    },
+    {
+     "ad": "Grande Dixence Barajı",
+     "deger": 285,
+     "birim": "m",
+     "kaynak": "C1"
+    },
+    {
+     "katalog": "burj"
+    }
+   ],
+   "anlatim": [
+    {
+     "metin": "Liderler sadece elektrik üretmek değil, doğaya hükmeden anıtlar dikmek istediler.",
+     "anlam": "neden",
+     "kartlar": [
+      "C1"
+     ]
+    },
+    {
+     "metin": "İsviçre'deki 285 metrelik Grande Dixence gibi yapılar dağları adeta baştan şekillendirdi.",
+     "anlam": "tanim",
+     "kartlar": [
+      "C1"
+     ]
+    }
+   ]
+  },
+  {
+   "tur": "dunya",
+   "etiket": "AFRİKA | ZAMBEZİ",
+   "kamera": {
+    "merkez": [
+     28.7,
+     -16.5
+    ],
+    "genislik_km": 3000
+   },
+   "kamera_son": {
+    "merkez": [
+     28.76,
+     -16.52
+    ],
+    "genislik_km": 900
+   },
+   "ulkeler": [
+    {
+     "iso": "ZM"
+    },
+    {
+     "iso": "ZW"
+    }
+   ],
+   "noktalar": [
+    {
+     "konum": [
+      28.76,
+      -16.52
+     ],
+     "etiket": "Kariba Barajı",
+     "deger": "%90 Akış Kontrolü",
+     "ikon": "sicak",
+     "renk": "#3498db"
+    }
+   ],
+   "rozetler": [
+    {
+     "ikon": "insan",
+     "deger": "51.000 göç",
+     "konum": [
+      26.5,
+      -17.2
+     ],
+     "renk": "#e67e22"
+    }
+   ],
+   "anlatim": [
+    {
+     "metin": "3. Ancak hırslı kararlar büyük bedeller doğurdu; Zambezi Nehri'ndeki Kariba Barajı buna en çarpıcı örnektir.",
+     "anlam": "neden",
+     "kartlar": [
+      "C14",
+      "C17"
+     ]
+    },
+    {
+     "metin": "51 bin Tonga yerlisi göç ettirildi ve baraj nehir akışının yüzde 90'ını kontrol altına aldı.",
+     "anlam": "hareket",
+     "kartlar": [
+      "C14",
+      "C17"
+     ]
+    }
+   ]
+  },
+  {
+   "tur": "akis",
+   "model": "nufus",
+   "baslik": "KÜRESEL ENERJİ VE YERLEŞİM AĞI",
+   "anlatim": [
+    {
+     "metin": "Büyük hidroelektrik santralleri yüz binlerce insanın hayatını ve yerleşim alanlarını kökten dönüştürdü.",
+     "anlam": "degisim",
+     "kartlar": [
+      "C14"
+     ]
+    }
+   ]
+  },
+  {
+   "tur": "dunya",
+   "etiket": "TÜRKİYE | KIYAS",
+   "kamera": {
+    "merkez": [
+     35.0,
+     39.0
+    ],
+    "genislik_km": 2500
+   },
+   "kamera_son": {
+    "merkez": [
+     36.8,
+     38.0
+    ],
+    "genislik_km": 1100
+   },
+   "ulkeler": [
+    {
+     "iso": "TR"
+    }
+   ],
+   "noktalar": [
+    {
+     "konum": [
+      36.9,
+      37.8
+     ],
+     "etiket": "Sarıgüzel HES",
+     "deger": "103 MW",
+     "ikon": "sehir",
+     "renk": "#2ecc71"
+    }
+   ],
+   "toplar": [
+    {
+     "iso": "TR",
+     "konum": [
+      32.5,
+      39.0
+     ],
+     "ifade": "saskin"
+    }
+   ],
+   "damga": {
+    "yazi": "218 KAT FARK",
+    "cumle": 1
+   },
+   "anlatim": [
+    {
+     "metin": "Türkiye'deki 103 megavatlık Sarıgüzel Barajı ile kıyaslandığında, Üç Boğaz tam 218 kat daha büyüktür!",
+     "anlam": "karsilastirma",
+     "kartlar": [
+      "C19",
+      "C24"
+     ]
+    },
+    {
+     "metin": "Gerçekten inanılmaz bir güç farkı!",
+     "anlam": "tanim",
+     "konusan": "TR"
+    }
+   ]
+  },
+  {
+   "tur": "dunya",
+   "etiket": "SONUÇ | GELECEK",
+   "kamera": {
+    "merkez": [
+     30.0,
+     15.0
+    ],
+    "genislik_km": 9000
+   },
+   "ulkeler": [
+    {
+     "iso": "CN"
+    },
+    {
+     "iso": "ZM"
+    },
+    {
+     "iso": "TR"
+    }
+   ],
+   "buyuk_yazi": {
+    "yazi": "EN BÜYÜK ETKEN?",
+    "ust": "SEN OLSAN NE YAPARDIN?",
+    "cumle": 0
+   },
+   "anlatim": [
+    {
+     "metin": "Liderlerin 22.500 megavatlık devasa güç kararları doğayı dize getirdi mi yoksa ekolojik bir felaketi mi tetikledi?",
+     "anlam": "neden",
+     "kartlar": [
+      "C13",
+      "C17"
+     ]
+    },
+    {
+     "metin": "Sence bu dev projelerde en kritik etken hangisiydi?",
+     "anlam": "tanim"
+    }
+   ]
+  }
+ ],
+ "_dikey": true
+}
