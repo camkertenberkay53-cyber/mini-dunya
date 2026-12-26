@@ -792,6 +792,9 @@
   ],
   "2026-12-25": [
    "fikir"
+  ],
+  "2026-12-26": [
+   "fikir"
   ]
  },
  "en_bolumler": [
@@ -947,79 +950,9 @@
  "oynatma_en": {
   "Mini World · Season 1": "PLIvGBQws7jrw"
  },
- "_gun": 9,
+ "_gun": 10,
  "fikir_havuzu": {
   "tr": {
-   "2026-12-24": {
-    "sabah": {
-     "slot": "sabah",
-     "ad": "Yaylı Blokların Dansı",
-     "ana_karakter": "pire",
-     "mekan": "tezgah",
-     "nesne": "lastik bant",
-     "tehlike": "büyük bir titreşim",
-     "mekanizma": "hata",
-     "ilk_saniye": "Devasa bir klavye tuşunun mekanik bir gürültüyle çekiç gibi yere inmesi.",
-     "problem": "Pire klavyenin mekanik yaylarını trambolin sanıp zıplarken ardışık tuşlar sertçe titreyerek ekibin rotasını kapatır.",
-     "surpriz": "Tuşun altındaki toz filtresi havaya kalkarak mini bir paraşüt görevi görür.",
-     "cozum": "Pire elindeki lastik bandı iki komşu tuş sütununa gerip titreşimi sönümler ve ekibe esnek bir geçit açar.",
-     "final": "Ekip güvenle tuş bloklarının arasına iner, Pire ise saçları elektriklenmiş halde kıkırdar.",
-     "final_turu": "komik",
-     "yenilik_puani": 9,
-     "izlenme_potansiyeli": 9
-    },
-    "oglen": {
-     "slot": "oglen",
-     "ad": "Harf Labirentinin Kodu",
-     "ana_karakter": "nil",
-     "mekan": "cekmece",
-     "nesne": "bozuk para",
-     "tehlike": "kaygan yüzey",
-     "mekanizma": "keşif",
-     "ilk_saniye": "Dev harf kabartmalarının oluşturduğu dik duvarların labirent gibi uzanışı.",
-     "problem": "Q, W, E diziliminin karmaşık koridorlarında ekip yönünü kaybedip çıkmaz boşluklara saplanır.",
-     "surpriz": "F ve J tuşlarının üzerindeki minik kabartma çizgiler doğal pusula kerterizidir.",
-     "cozum": "Nil bozuk paranın parlak kenarından bu kabartmalara ışık yansıtıp nirengi noktalarını haritaya geçirir.",
-     "final": "Klavye labirentinin ilk eksiksiz krokisi parşömene kusursuzca işlenir.",
-     "final_turu": "tatmin",
-     "yenilik_puani": 9,
-     "izlenme_potansiyeli": 9
-    },
-    "aksam": {
-     "slot": "aksam",
-     "ad": "Enter Tuşunun Bedeli",
-     "ana_karakter": "tuna",
-     "mekan": "baharat",
-     "nesne": "ataş",
-     "tehlike": "evcil hayvanın yaklaşması",
-     "mekanizma": "ters köşe",
-     "ilk_saniye": "Tuna'nın 'Kıpırdamayın!' diye fısıldadığı anda dev bir yeşil kedi gözünün aralıkta parlaması.",
-     "problem": "Enter tuşuna basan Pire donup kalmıştır; Paşa'nın pati gölgesi tam üzerindedir.",
-     "surpriz": "Ataşın ucu Enter tuşunun yay boşluğuna takılarak onu yukarı fırlatabilir.",
-     "cozum": "Tuna ataşla tuşu alttan serbest bırakır; aniden yukarı zıplayan tuş Paşa'nın burnuna hafifçe çarparak onu ürkütür.",
-     "final": "Paşa şaşkınlıkla geri adım atar, ekip kablo kanalında birleşir.",
-     "final_turu": "sasirtici",
-     "yenilik_puani": 9,
-     "izlenme_potansiyeli": 9
-    },
-    "gece": {
-     "slot": "gece",
-     "ad": "Mavi Gece Dansı",
-     "ana_karakter": "bulut",
-     "mekan": "lonca",
-     "nesne": "pil",
-     "tehlike": "kaygan yüzey",
-     "mekanizma": "yeni icat",
-     "ilk_saniye": "Tükenmiş küçük saat pilinin mavi LED altında fosforlu bir taş gibi parlaması.",
-     "problem": "Pire mavi ışığın vurduğu kaygan kablo üzerinde dans ederken ayağı kayıp boşluğa doğru sarkar.",
-     "surpriz": "Pil gövdesinin ağırlığı kablonun dengesini sabitleyen bir denge ağırlığına dönüşür.",
-     "cozum": "Bulut pili kablonun ters ucuna kaydırarak hattı dengeler ve Pire'yi yukarı çeker.",
-     "final": "Pire güvenle ışığın altına oturur, Bulut'a teşekkür eder.",
-     "final_turu": "komik",
-     "yenilik_puani": 9,
-     "izlenme_potansiyeli": 9
-    }
-   },
    "2026-12-25": {
     "sabah": {
      "slot": "sabah",
@@ -1158,6 +1091,76 @@
      "final_turu": "tatmin",
      "yenilik_puani": 9,
      "izlenme_potansiyeli": 9
+    }
+   },
+   "2026-12-27": {
+    "sabah": {
+     "slot": "sabah",
+     "ad": "Kürdan Kazıkları",
+     "ana_karakter": "bulut",
+     "mekan": "zemin",
+     "nesne": "kürdan",
+     "tehlike": "rüzgâr/vantilatör",
+     "mekanizma": "yeni icat",
+     "ilk_saniye": "Vantilatörün aniden dönmesiyle mini haritacıların pelerinleri havalanır, kâğıt tozları savrulur.",
+     "problem": "Şiddetli rüzgâr tırmanış yapan ekibi kitap sırtından zemine savurmak üzeredir.",
+     "surpriz": "Kürdanların ucu cilt bezinin gözeneklerine tam oturarak tırmanma kazması işlevi görür.",
+     "cozum": "Bulut kürdanlardan yaptığı çiftli kazmaları yaldızlı harflerin arasına saplayarak ekibi sabitler.",
+     "final": "Rüzgâr diner, ekip sağlam kazıklar sayesinde uçurumun kenarında dimdik durur.",
+     "final_turu": "tatmin",
+     "yenilik_puani": 8,
+     "izlenme_potansiyeli": 9
+    },
+    "oglen": {
+     "slot": "oglen",
+     "ad": "Gizli Dikiş Geçidi",
+     "ana_karakter": "nil",
+     "mekan": "lonca",
+     "nesne": "yapışkan not",
+     "tehlike": "ışığın kapanması",
+     "mekanizma": "gizli bölge",
+     "ilk_saniye": "Nil yapışkan notun sarı yansımasını atlasın sırt dikişindeki dar aralığa tutar.",
+     "problem": "Cildin bez şeridinin arkasında karanlık ve dar bir geçit vardır, harita yolu içeride kaybolur.",
+     "surpriz": "Yapışkan notun parlak yüzeyi dışarıdaki ışığı tünelin derinliklerine yansıtır.",
+     "cozum": "Nil açılı yerleştirdiği notlarla geçidi aydınlatıp bez şeridin bağlandığı gizli lonca cebini bulur.",
+     "final": "Cepte eski haritacıların bıraktığı minik bir işaret pini keşfedilir.",
+     "final_turu": "tatmin",
+     "yenilik_puani": 9,
+     "izlenme_potansiyeli": 9
+    },
+    "aksam": {
+     "slot": "aksam",
+     "ad": "Zirve Kayması",
+     "ana_karakter": "tuna",
+     "mekan": "zemin",
+     "nesne": "lastik bant",
+     "tehlike": "kaygan yüzey",
+     "mekanizma": "yarış",
+     "ilk_saniye": "Tuna zirveye ilk varan olmak için fırlarken kuşe sayfaların cilalı kenarında ayağı kayar.",
+     "problem": "Tuna hızla açılan sayfaların arasındaki derin yarığa doğru düşmektedir.",
+     "surpriz": "Ekibin gerdiği lastik bant Tuna'yı belinden yakalayıp sayfaların arasına gömülmekten kurtarır.",
+     "cozum": "Nil ve Bulut lastik bandın iki ucunu sımsıkı tutup Tuna'yı yukarı çeker; Tuna tek başına değil ekiple kazanacağını anlar.",
+     "final": "Tuna mahcupça gülümser, ekip zirveye hep birlikte kol kola basar.",
+     "final_turu": "tatmin",
+     "yenilik_puani": 8,
+     "izlenme_potansiyeli": 9
+    },
+    "gece": {
+     "slot": "gece",
+     "ad": "Gece Devriyesi",
+     "ana_karakter": "pire",
+     "mekan": "zemin",
+     "nesne": "pil",
+     "tehlike": "evcil hayvanın yaklaşması",
+     "mekanizma": "ters köşe",
+     "ilk_saniye": "Karanlık koridorda parlayan iki yeşil kedi gözü ansiklopedilerin yırtığına doğru yaklaşır.",
+     "problem": "Evcil kedi yırtığı koklamaya başlar, minik bir pati darbesi sığınağı çökertebilir.",
+     "surpriz": "Kedi yırtığın önüne konulan parlak pilin metal parıltısına patisiyle dokunup onunla oynamaya başlar.",
+     "cozum": "Pire pili hafifçe yuvarlayarak kedinin dikkatini yırtıktan uzağa, koridora çeker.",
+     "final": "Kedi pilin peşinden koşup uzaklaşır; haritacılar sessizce kıkırdayıp uykuya dalar.",
+     "final_turu": "merak",
+     "yenilik_puani": 9,
+     "izlenme_potansiyeli": 10
     }
    }
   },
