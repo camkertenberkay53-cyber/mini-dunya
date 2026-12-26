@@ -61,9 +61,11 @@ if _vram >= 60 and os.environ.get("BUYUK_KART", "1") == "1":
     config.update({"cpu_offload": False, "t5_cpu_offload": False, "unload_modules": False, "use_tiling_vae": False})
     print(f"Büyük kart modu: {_vram:.0f} GB VRAM, boşaltma kapalı", flush=True)
 # RTX 5090 sınıfı (28-59 GB VRAM) + ≥55 GB RAM: uzman modeller RAM'de hazır bekler, sırayla BÜTÜN olarak karta alınır (blok blok taşımadan hızlı); klipler arasında yeniden yüklenmez
-elif _vram >= 28 and os.sysconf("SC_PAGE_SIZE") * os.sysconf("SC_PHYS_PAGES") / 2**30 >= 55 and os.environ.get("ORTA_KART", "1") == "1":
-    config.update({"offload_granularity": "model", "unload_modules": False})
-    print(f"Orta kart modu: {_vram:.0f} GB VRAM, bütün model taşıma", flush=True)
+elif _vram >= 28 and os.environ.get("ORTA_KART", "1") == "1":
+    try: _ram = min(int(open("/sys/fs/cgroup/memory.max").read()) / 2**30, os.sysconf("SC_PAGE_SIZE") * os.sysconf("SC_PHYS_PAGES") / 2**30)   # kiralık kutuda gerçek sınır cgroup'tadır
+    except Exception: _ram = os.sysconf("SC_PAGE_SIZE") * os.sysconf("SC_PHYS_PAGES") / 2**30
+    config.update({"offload_granularity": "model", "unload_modules": _ram < 85})     # 62 GB'ta iki uzman + T5 birlikte sığmadı (26 Aralık)
+    print(f"Orta kart modu: {_vram:.0f} GB VRAM, {_ram:.0f} GB RAM, bütün model taşıma", flush=True)
 # SVI 2.0 Pro (Stable Video Infinity, MIT): devam çekimlerinde (önceki klibin son karesinden) kayma/bozulma birikmeden
 # uzun kesintisiz plan — düello, takip eden hücum. Varsayılan açık (SVI=0 kapatır); yalnız girdi '_son.jpg' (devam) iken LoRA yüklenir.
 if os.environ.get("SVI", "1") == "1" and os.path.basename(GIRDI).endswith("_son.jpg"):
