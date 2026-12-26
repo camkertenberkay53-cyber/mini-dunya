@@ -31,7 +31,7 @@ while True:
         c = f"{K.G}/{i:03d}_{o['ad']}_{o['kare']}{'_' + o['kart'] if o.get('kart') else ''}.mp4"
         kay = [K.klip(a) for a in o["zemin"]] if o["tur"] == "kart" else [f"{K.IS}/harita/{o['ad']}.mp4"] if o["tur"] == "harita" else [o["yol"]]
         if os.path.exists(c) and all(y and os.path.exists(y) and os.path.getmtime(y) < os.path.getmtime(c) for y in kay): n += 1; continue
-        if not hazir(o, U): ek.append(o["ad"]); continue
+        if o["tur"] == "klip" and not o["yol"] or not hazir(o, U): ek.append(o["ad"]); continue      # liste kurulurken klip yoktuysa sıradaki turu bekle (yoksa yazılı kara ekran girer)
         [os.remove(x) for x in (c, f"{K.G}/zemin_{o['ad']}.mp4") if os.path.exists(x)]
         try: K.parca(i, o, i == 0, i == len(L) - 1); n += 1
         except Exception as h: print("PARÇA HATASI", o["ad"], str(h)[-300:], flush=True); ek.append(o["ad"])
