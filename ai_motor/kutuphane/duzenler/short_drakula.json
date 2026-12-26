@@ -8,7 +8,7 @@
    "deneme": 1,
    "tur": "tek",
    "kare": "Live-action historical epic film frame, vertical 9:16, photographic, natural worn clothes, unposed, 1462. At night, cold moonlight and low mist, Wallachian riders in dark grey and brown wool cloaks and simple iron helmets stand on horses at the dark edge of a pine forest, seen from slightly above and behind; far below them hundreds of small campfires glow on a wide plain. No text, no symbols, no emblems, plain cloth flags, no modern objects, no wide-brimmed hats.",
-   "hareket": "The riders start to walk forward out of the trees one after another, mist drifts between the horses. The camera glides slowly forward above them. One continuous shot, natural real-time speed. Sound: quiet night wind, fire crackle, no music, no speech.",
+   "hareket": "The riders sit still on their horses and watch the camp below, horses breathe, shift their weight and toss their heads, cloaks and dark cloth move slightly, mist drifts between the trees, far campfires flicker. Nobody rides away. The camera glides very slowly forward. One continuous shot, natural real-time speed. Sound: quiet night wind, horses breathing, no music, no speech.",
    "sor": [
     "Bir atın bacak sayısı bozuk mu ya da at başka atla birleşiyor mu?",
     "Modern nesne ya da elektrik ışığı var mı?"
@@ -40,6 +40,20 @@
    ]
   },
   {
+   "id": "F01",
+   "sure": 5,
+   "deneme": 2,
+   "tur": "yakin",
+   "referans": "ref_fatih.jpg",
+   "kare": "Live-action historical epic film frame, vertical 9:16, photographic, natural worn clothes, unposed, 1462. Use exactly the same man from the reference image: same face, same eyes, same black beard, same white turban over a red cap, same dark red embroidered kaftan over chainmail. He stands at dusk in front of a plain dark red tent on the edge of a wide army camp, seen from the waist up in three-quarter view, looking past the camera toward distant dark woods, calm and serious, mouth closed. Behind him, out of focus, pale tents, small campfires and thin smoke. No text, no symbols, no emblems, plain cloth flags, no modern objects.",
+   "hareket": "The man stands still and looks into the distance, blinks once and slowly turns his head a little toward the dark woods. His mouth stays closed. His kaftan moves slightly in the wind, smoke drifts behind him. The camera moves very slowly closer. One continuous shot, natural real-time speed. Sound: evening wind, distant camp murmur, no music, no speech.",
+   "sor": [
+    "Adamın yüzü klip boyunca başka birine dönüşüyor ya da şekli bozuluyor mu?",
+    "Ağzı konuşur gibi hareket ediyor mu?",
+    "Sarık, sakal ya da kaftan şekil değiştiriyor mu?"
+   ]
+  },
+  {
    "id": "D04",
    "sure": 10,
    "deneme": 1,
@@ -57,7 +71,7 @@
    "deneme": 1,
    "tur": "yakin",
    "kare": "Live-action historical epic film frame, vertical 9:16, photographic, natural worn clothes, unposed, 1462. Low close view at night of horses' legs and muddy hooves on a forest path, torchlight from the side, dark cloaks above. No text, no symbols, no emblems, plain cloth flags, no modern objects, no wide-brimmed hats.",
-   "hareket": "The horses walk past from left to right, mud and small stones move under the hooves. The camera stays low and still. One continuous shot, natural real-time speed. Sound: horses, wind, distant voices, no music, no speech.",
+   "hareket": "The two horses walk slowly toward the camera with heavy natural steps, hooves press into the wet mud and lift again, cloaks sway. The camera stays low and moves slowly backward. One continuous shot, natural real-time speed. Sound: hooves in mud, leather creaking, no music, no speech.",
    "sor": [
     "Bacaklar birbirine karışıyor ya da sayısı değişiyor mu?",
     "Toynaklar yere kayarak mı gidiyor?"
@@ -69,7 +83,7 @@
    "deneme": 2,
    "tur": "riskli",
    "kare": "Live-action historical epic film frame, vertical 9:16, photographic, natural worn clothes, unposed, 1462. High view at night of the edge of the Ottoman camp, Wallachian riders in dark grey and brown wool cloaks and simple iron helmets with torches gallop in a loose line toward the first tents, a wide empty strip of grass between the riders and the tents, nobody stands in their way. No text, no symbols, no emblems, plain cloth flags, no modern objects, no wide-brimmed hats.",
-   "hareket": "The riders gallop forward along the open lanes between the tents, torches leave trails of light, tents stay in place. Nobody touches anybody. The camera follows from above. One continuous shot, natural real-time speed. Sound: horses, wind, distant voices, no music, no speech.",
+   "hareket": "The riders gallop away from the camera across the open grass toward the camp, torch flames stream back, dust and small pieces of grass fly from the hooves. Each rider keeps his own distance, the tents stay in place. The camera follows from above and behind. One continuous shot, natural real-time speed. Sound: galloping hooves, wind, no music, no speech.",
    "sor": [
     "Bir at ya da atlı çadırın, insanın ya da başka atın içinden geçiyor mu?",
     "Atlı aniden beliriyor ya da kayboluyor mu?",
@@ -82,7 +96,7 @@
    "deneme": 2,
    "tur": "riskli",
    "kare": "Live-action historical epic film frame, vertical 9:16, photographic, natural worn clothes, unposed, 1462. At night between rows of pale tents, Ottoman soldiers in dark red wool kaftans and white felt caps come out of the tents holding shields and spears, torchlight, dust, seen from above at an angle. No text, no symbols, no emblems, plain cloth flags, no modern objects, no wide-brimmed hats.",
-   "hareket": "The soldiers hurry out of the tents and gather into one line, each man keeps his own space. The camera rises slowly. One continuous shot, natural real-time speed. Sound: horses, wind, distant voices, no music, no speech.",
+   "hareket": "The soldiers hurry along the lane between the tents in the direction they already face, each man keeps his own space, torch flames move, dust rises. The tents stand still. The camera rises slowly. One continuous shot, natural real-time speed. Sound: hurried footsteps, distant shouts, no music, no words.",
    "sor": [
     "Askerler birbiriyle birleşiyor mu?",
     "Fazla kol ya da bacak var mı?",
@@ -95,7 +109,7 @@
    "deneme": 1,
    "tur": "yakin",
    "kare": "Live-action historical epic film frame, vertical 9:16, photographic, natural worn clothes, unposed, 1462. At night a pale round tent stands alone in torchlight, Wallachian riders in dark grey and brown wool cloaks and simple iron helmets have stopped their horses in a loose half circle at a distance in front of it, seen from behind the riders. No text, no symbols, no emblems, plain cloth flags, no modern objects, no wide-brimmed hats.",
-   "hareket": "The riders hold their horses in place, horses toss their heads, one rider raises his torch higher to see. The tent stays closed. The camera moves slowly sideways. One continuous shot, natural real-time speed. Sound: horses, wind, distant voices, no music, no speech.",
+   "hareket": "The riders hold their horses in place and look at the tent, horses toss their heads and breathe steam, torch flames move, the tent cloth stirs. Nobody comes out of the tent. The camera moves slowly sideways. One continuous shot, natural real-time speed. Sound: torches, horses breathing, no music, no speech.",
    "sor": [
     "Atların başı ya da dizgini şekil değiştiriyor mu?",
     "Meşale elden ayrılıyor mu?"
@@ -107,7 +121,7 @@
    "deneme": 2,
    "tur": "riskli",
    "kare": "Live-action historical epic film frame, vertical 9:16, photographic, natural worn clothes, unposed, 1462. At night a firm line of Ottoman soldiers in dark red wool kaftans and white felt caps with round shields and level spears stands in front of a large plain dark red tent, torches behind them; far away dark riders turn their horses, wide empty ground between them. No text, no symbols, no emblems, plain cloth flags, no modern objects, no wide-brimmed hats.",
-   "hareket": "The line stands firm and spears stay level, the distant riders turn and ride away into the dark. Nobody touches anybody. The camera stays high and moves slowly back. One continuous shot, natural real-time speed. Sound: horses, wind, distant voices, no music, no speech.",
+   "hareket": "The soldiers stand firm in line, their spears stay level and still, their eyes follow the far riders, breath and smoke drift, torch flames move. The far riders ride away into the dark. The camera moves slowly back. One continuous shot, natural real-time speed. Sound: torches, distant hooves fading, no music, no speech.",
    "sor": [
     "İki taraf birbirinin içine giriyor mu?",
     "Mızraklar eğiliyor ya da birleşiyor mu?",
@@ -120,7 +134,7 @@
    "deneme": 1,
    "tur": "tek",
    "kare": "Live-action historical epic film frame, vertical 9:16, photographic, natural worn clothes, unposed, 1462. Early morning, pale clear light over the Ottoman camp plain, thin smoke, a long column of Ottoman soldiers in dark red wool kaftans and white felt caps and horsemen with plain dark red flags marches toward distant green hills, high aerial view. No text, no symbols, no emblems, plain cloth flags, no modern objects, no wide-brimmed hats.",
-   "hareket": "The column marches steadily away toward the hills, flags move in the wind, smoke thins out. The camera rises slowly above the army. One continuous shot, natural real-time speed. Sound: horses, wind, distant voices, no music, no speech.",
+   "hareket": "The long column marches steadily toward the camera along the dirt road, flags move in the wind, smoke rises from the campfires, tied horses graze. The camera rises slowly above the army. One continuous shot, natural real-time speed. Sound: marching feet, morning wind, no music, no speech.",
    "sor": [
     "Bayrakta simge var mı?",
     "Yürüyenler kayıyor ya da birleşiyor mu?",
