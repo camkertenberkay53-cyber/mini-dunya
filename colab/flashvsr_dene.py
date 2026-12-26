@@ -1,7 +1,7 @@
 """FlashVSR v1.1 (full) denemesi: ham Wan klibi (1280x720) → 1.5x → 1920x1080'e yakın. python /content/md2/colab/flashvsr_dene.py KLIP…
 girdi /content/dv/<klip>.mp4 · çıktı /content/fvsr/<klip>.mp4 (24 kareye çıkarma yok; yalnız netleştirme karşılaştırılır)"""
 import os, sys, time
-os.chdir("/content/FlashVSR/examples/WanVSR"); sys.path.insert(0, os.getcwd())
+sys.setdlopenflags(os.RTLD_LAZY | os.RTLD_GLOBAL); os.chdir("/content/FlashVSR/examples/WanVSR"); sys.path.insert(0, os.getcwd())
 import torch, infer_flashvsr_v1_1_full as M
 C = "/content/fvsr"; os.makedirs(C, exist_ok=True); t = time.time(); pipe = M.init_pipeline(); print("YÜKLENDİ", round(time.time() - t), "sn", flush=True)
 for k in sys.argv[1:]:

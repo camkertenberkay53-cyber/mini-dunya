@@ -1,5 +1,5 @@
 # FlashVSR v1.1 kurulumu (ayrı ortam; üretim ortamına dokunmaz). bash colab/flashvsr_kur.sh
-set -e; export CUDA_HOME=${CUDA_HOME:-/usr/local/cuda} MAX_JOBS=3; cd /content
+set -e; export CUDA_HOME=${CUDA_HOME:-/usr/local/cuda} MAX_JOBS=4; cd /content
 [ -d FlashVSR ] || git clone -q --depth 1 https://github.com/OpenImagingLab/FlashVSR
 [ -d Block-Sparse-Attention ] || git clone -q --depth 1 https://github.com/mit-han-lab/Block-Sparse-Attention
 [ -d fvsr_env ] || python3 -m venv --system-site-packages fvsr_env
