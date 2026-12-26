@@ -9,4 +9,4 @@ echo /content/FlashVSR > $(python -c "import site;print(site.getsitepackages()[0
 hf download JunhaoZhuang/FlashVSR-v1.1 --local-dir FlashVSR/examples/WanVSR/FlashVSR-v1.1 > /dev/null
 echo AGIRLIK_TAMAM; du -sh FlashVSR/examples/WanVSR/FlashVSR-v1.1
 (cd Block-Sparse-Attention && nice -n 15 python /content/md2/colab/bsa_derle.py > ../bsa.log 2>&1) && echo BSA_TAMAM || { tail -5 bsa.log; exit 1; }
-echo KURULUM_TAMAM
+ln -sf infer_flashvsr_v1.1_full.py /content/FlashVSR/examples/WanVSR/infer_flashvsr_v1_1_full.py; echo KURULUM_TAMAM
