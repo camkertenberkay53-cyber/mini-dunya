@@ -1,0 +1,12 @@
+# FlashVSR v1.1 kurulumu (ayrı ortam; üretim ortamına dokunmaz). bash colab/flashvsr_kur.sh
+set -e; export CUDA_HOME=${CUDA_HOME:-/usr/local/cuda} MAX_JOBS=3; cd /content
+[ -d FlashVSR ] || git clone -q --depth 1 https://github.com/OpenImagingLab/FlashVSR
+[ -d Block-Sparse-Attention ] || git clone -q --depth 1 https://github.com/mit-han-lab/Block-Sparse-Attention
+[ -d fvsr_env ] || python3 -m venv --system-site-packages fvsr_env
+. fvsr_env/bin/activate; python -c "import torch;print('torch',torch.__version__,torch.version.cuda)"; which nvcc || ls $CUDA_HOME/bin/nvcc
+grep -viE '^(torch|torchvision|torchaudio)([=<>~ ]|$)' FlashVSR/requirements.txt > fvsr_req.txt; pip install -q -r fvsr_req.txt packaging ninja huggingface_hub
+pip install -q --no-deps -e FlashVSR
+hf download JunhaoZhuang/FlashVSR-v1.1 --local-dir FlashVSR/examples/WanVSR/FlashVSR-v1.1 > /dev/null
+echo AGIRLIK_TAMAM; du -sh FlashVSR/examples/WanVSR/FlashVSR-v1.1
+(cd Block-Sparse-Attention && nice -n 15 python setup.py install > ../bsa.log 2>&1) && echo BSA_TAMAM || { tail -5 bsa.log; exit 1; }
+echo KURULUM_TAMAM
