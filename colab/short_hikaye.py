@@ -71,12 +71,12 @@ karis("tr", f"{td}/tr_son.wav"); karis("en", f"{td}/en_son.wav")
 z_ = lambda q: f"0:{int(q // 60):02d}:{q % 60:05.2f}"; Y = {"tr": [], "en": []}
 st = lambda ad, f, b, r, mv, ko: f"Style: {ad},{f},{b},{r},&H00FFFFFF,&H00101010,&H90000000,1,0,0,0,100,100,1,0,1,{ko},2,2,70,70,{mv},1"
 B = ["[Script Info]", "ScriptType: v4.00+", f"PlayResX: {W}", f"PlayResY: {H}", "WrapStyle: 0", "[V4+ Styles]", "Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding",
-     st("Tr", "EB Garamond", 88, "&H00FFFFFF", 600, 5), st("En", "EB Garamond", 50, "&H00A8D4F0", 520, 4), st("Dev", "Cinzel", 150, "&H00FFFFFF", 1180, 6), "[Events]", "Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text"]
+     st("Tr", "EB Garamond", 92, "&H00FFFFFF", 450, 5), st("En", "EB Garamond", 50, "&H00A8D4F0", 520, 4), st("Dev", "Cinzel", 150, "&H00FFFFFF", 1180, 6), "[Events]", "Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text"]
 for z in Z:
     top = sum(len(p[0]) for p in z.get("yazi", [])); a = z["t"] + z.get("gec", .1); son = z["t"] + z["s"] - .04; boy = max(z["L"]["tr"], .6)
     for i, p in enumerate(z.get("yazi", [])):
         b = son if i == len(z["yazi"]) - 1 else a + boy * len(p[0]) / top
-        B += [f"Dialogue: 0,{z_(a)},{z_(b)},Tr,,0,0,0,,{{\\fad(90,60)}}{p[0]}", f"Dialogue: 0,{z_(a)},{z_(b)},En,,0,0,0,,{{\\fad(90,60)}}{p[1]}"]; [Y[d].append((a, b, p[j])) for j, d in enumerate(("tr", "en"))]; a = b
+        en_ = re.sub(r"\\N", " ", p[1]) if len(p[1]) < 40 else p[1]; B.append(f"Dialogue: 0,{z_(a)},{z_(b)},Tr,,0,0,0,,{{\\fad(90,60)}}{p[0]}\\N{{\\fs54\\bord4\\c&H00A8D4F0&}}{en_}"); [Y[d].append((a, b, p[j].replace("\\N", " "))) for j, d in enumerate(("tr", "en"))]; a = b
     if z.get("dev"): B.append(f"Dialogue: 0,{z_(z['t'] + z['dev'][1])},{z_(z['t'] + z['s'] - .1)},Dev,,0,0,0,,{{\\fad(120,150)\\fscx88\\fscy88\\t(0,220,\\fscx100\\fscy100)}}{z['dev'][0]}")
 open(f"{td}/y.ass", "w").write("\n".join(B) + "\n"); open(f"{td}/l.txt", "w").write("".join(f"file '{p}'\n" for p in P))
 kos("ffmpeg", "-nostdin", "-v", "error", "-y", "-f", "concat", "-safe", "0", "-i", f"{td}/l.txt", "-loop", "1", "-i", "ai_motor/marka/hs_logo.png", "-i", f"{td}/tr_son.wav", "-filter_complex",
