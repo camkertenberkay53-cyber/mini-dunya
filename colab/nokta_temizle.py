@@ -95,5 +95,12 @@ elif sys.argv[1] == "kirp":                                                     
     a, b, c, d = map(float, sys.argv[3:7])
     def kirp(im, _): H, W = im.shape[:2]; return cv2.resize(im[int(b * H):int(d * H), int(a * W):int(c * W)], (W, H), interpolation=cv2.INTER_LANCZOS4)
     isle(sys.argv[2], kirp)
+elif sys.argv[1] == "pus":                                                       # pus KLIP x0 x1 y yarıçap güç : uzak ufuk şeridini gökyüzü rengindeki pusla örter
+    a, b, y, r, g = map(float, sys.argv[3:8])
+    def pus(im, _):
+        H, W = im.shape[:2]; Y = np.exp(-((np.arange(H) / H - y) / r) ** 2)[:, None]; X = np.clip(np.minimum(np.arange(W) / W - a, b - np.arange(W) / W) / .06 + 1, 0, 1)[None]
+        m = (g * Y * X)[..., None].astype(np.float32); c = np.median(im[int((y - 3 * r) * H):int((y - 2 * r) * H) + 2, int(max(0, a) * W):int(min(1, b) * W)].reshape(-1, 3), 0)
+        return np.clip(im * (1 - m) + (c * .97) * m, 0, 255).astype(np.uint8)
+    isle(sys.argv[2], pus)
 elif sys.argv[1] == "flama": [isle(a, flama) for a in sys.argv[2:]]
 else: isle(sys.argv[2], Cisim(*map(float, sys.argv[3:7])))

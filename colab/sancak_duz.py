@@ -10,8 +10,9 @@ E, C = "/content/dv_eski", "/content/sancak"; os.makedirs(E, exist_ok=True); os.
 def kutular(F, W, H):
     a = _anahtar(); idx = list(range(0, len(F), AR)); p = []
     for n in idx: p += [{"text": f"image {len(p) // 2 + 1}"}, {"inline_data": {"mime_type": "image/jpeg", "data": base64.b64encode(cv2.imencode(".jpg", cv2.resize(F[n], (1536, 864), interpolation=cv2.INTER_AREA), [1, 88])[1]).decode()}}]
-    m = ("Consecutive frames of one film shot. In EVERY image find every flag, banner and pennant (the cloth part only, not the pole), also small far ones. Tight boxes. "
-         'Return ONLY JSON: [{"image":1,"box_2d":[ymin,xmin,ymax,xmax]}] with coordinates 0-1000.')
+    m = ("Consecutive frames of one film shot. Find the flags, banners and pennants that carry ANY mark: crescent, star, circle, ring, cross, letter, tamga or other emblem of a second colour. "
+         "A flag that shows a mark in at least one image must be listed in EVERY image where it is visible (also small far ones, also when the mark is hidden by a fold). Do not list plain flags. Tight box around the whole cloth, without the pole. "
+         'Return ONLY JSON: [{"image":1,"box_2d":[ymin,xmin,ymax,xmax]}] with coordinates 0-1000; [] if none.')
     g = {"contents": [{"parts": p + [{"text": m}]}], "generationConfig": {"temperature": 0, "responseMimeType": "application/json", "maxOutputTokens": 60000}}
     for md in MODELLER * 2:
         try:
@@ -49,9 +50,11 @@ def duzle(im, k):
     if n < 2: return 0
     j = 1 + int(np.argmax(ist[1:, 4])); 
     if ist[j, 4] < .16 * w * h: return 0
-    kum &= (e2 == j).astype(np.uint8); z = max(3, int(min(w, h) * .62)) | 1; dolu = cv2.copyMakeBorder(kum, z, z, z, z, cv2.BORDER_CONSTANT); dolu = cv2.morphologyEx(dolu, cv2.MORPH_CLOSE, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (z, z)))[z:-z, z:-z]
-    ys, xs = np.where(kum); hl = np.zeros_like(kum); cv2.fillConvexPoly(hl, cv2.convexHull(np.stack([xs, ys], 1).astype(np.int32)), 1); dolu &= hl
-    ek = dolu & (1 - kum); ek = cv2.dilate(ek, np.ones((3, 3), np.uint8)) & cv2.erode(dolu, np.ones((3, 3), np.uint8))
+    kum &= (e2 == j).astype(np.uint8); z = max(3, int(min(w, h) * .42)) | 1; dolu = cv2.copyMakeBorder(kum, z, z, z, z, cv2.BORDER_CONSTANT); dolu = cv2.morphologyEx(dolu, cv2.MORPH_CLOSE, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (z, z)))[z:-z, z:-z]
+    kn, _h = cv2.findContours(dolu, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_NONE); dolu[:] = 0; cv2.drawContours(dolu, kn, -1, 1, -1)
+    ark = ((np.linalg.norm(q - cev * [.45, 1, 1], axis=2) < 9) & (kum == 0)).astype(np.uint8); _n, ea = cv2.connectedComponents(ark, connectivity=4); dis = set(np.unique(np.concatenate([ea[0], ea[-1], ea[:, 0], ea[:, -1]]))) - {0}
+    ek = dolu & (1 - kum) & (~np.isin(ea, list(dis))).astype(np.uint8); ek = cv2.dilate(ek, np.ones((3, 3), np.uint8)) & cv2.erode(dolu, np.ones((3, 3), np.uint8))
+    if ek.sum() > .62 * dolu.sum(): return 0
     if ek.sum() < 3: return 0
     ag = cv2.erode(kum, np.ones((3, 3), np.uint8)) if min(w, h) > 26 else kum; ag = (ag & (1 - ek)).astype(np.float32); sg = max(2., min(w, h) * .16); f = g.astype(np.float32)
     c = cv2.GaussianBlur(f * ag[..., None], (0, 0), sg) / (cv2.GaussianBlur(ag, (0, 0), sg)[..., None] + 1e-4); az = cv2.GaussianBlur(ag, (0, 0), sg) < 1e-3; c[az] = f[kum > 0].mean(0)
