@@ -1,6 +1,6 @@
 {
-"muzik_bas": 664,
-"hiz": 1.06,
+"muzik_bas": 669,
+"hiz": 1.1,
 "sessiz": [
 [
 "h5",
@@ -12,31 +12,31 @@
 "id": "h1",
 "ton": "gergin",
 "gec": 0.05,
-"tr": "Bunlar, çağının en korkulan atlılarıydı. Ve birazdan, hiçbiri hedefine ulaşamayacak.",
-"en": "These were some of the most feared horsemen of their age. And in a moment, not one of them will reach his target.",
+"tr": "Bu atlıların hiçbiri, birazdan hedefine ulaşamayacak.",
+"en": "In a moment, not one of these horsemen will reach his target.",
 "yazi": [
 [
-"Çağının en korkulan\\Natlılarıydı.",
-"Some of the most feared\\Nhorsemen of their age."
+"Bu atlıların hiçbiri",
+"In a moment, not one"
 ],
 [
-"Birazdan hiçbiri\\Nhedefine ulaşamayacak.",
-"In a moment, not one\\Nwill reach his target."
+"hedefine ulaşamayacak.",
+"will reach his target."
 ]
 ],
 "klip": [
 {
 "ad": "s060",
-"bas": 0.25,
+"bas": 0.3,
 "x": 0.5,
 "pay": 1,
 "ses": 0.5
 },
 {
 "ad": "s006",
-"bas": 2.4,
+"bas": 2.6,
 "x": 0.45,
-"pay": 1.2,
+"pay": 1,
 "ses": 0.5
 }
 ],
@@ -46,25 +46,22 @@
 0,
 0.6
 ]
-]
+],
+"pay": 0.15
 },
 {
 "id": "h2",
 "ton": "sakin",
-"tr": "Bin dört yüz yetmiş üç, Otlukbeli. Uzun Hasan'ın ordusunda tek bir top bile yoktu. Venedik'in söz verdiği silahlar hiç gelmemişti.",
-"en": "Fourteen seventy-three, Otlukbeli. Uzun Hasan's army did not have a single cannon. The weapons Venice had promised never came.",
+"tr": "Uzun Hasan'ın tek bir topu bile yoktu. Venedik'in söz verdiği silahlar hiç gelmemişti.",
+"en": "Uzun Hasan had no cannon. The guns Venice had promised never came.",
 "yazi": [
 [
-"1473, Otlukbeli.",
-"Otlukbeli, 1473."
-],
-[
 "Uzun Hasan'ın\\Ntek bir topu bile yoktu.",
-"Uzun Hasan did not have\\Na single cannon."
+"Uzun Hasan had no cannon."
 ],
 [
 "Venedik'in söz verdiği\\Nsilahlar gelmemişti.",
-"The weapons Venice\\Npromised never came."
+"The guns Venice promised\\Nnever came."
 ]
 ],
 "klip": [
@@ -72,29 +69,34 @@
 "ad": "s036",
 "bas": 0.6,
 "x": 0.78,
-"pay": 1.3
+"pay": 1
 },
 {
 "ad": "s038",
 "bas": 0.4,
 "x": 0.42,
-"pay": 1
+"pay": 1.15
 }
-]
+],
+"dev": [
+"1473",
+0.1
+],
+"pay": 0.15
 },
 {
 "id": "h3",
 "ton": "gergin",
-"tr": "Karşısında ise zincirlenmiş arabalar vardı. Ve arkalarında, Fatih'in topları.",
-"en": "Facing him stood a wall of chained wagons. And behind them, the guns of Mehmed the Conqueror.",
+"tr": "Karşısında ise zincirlenmiş arabalar ve Fatih'in topları.",
+"en": "Facing him: chained wagons, and the guns of Mehmed the Conqueror.",
 "yazi": [
 [
-"Karşısında zincirlenmiş\\Narabalar vardı.",
-"Facing him: a wall\\Nof chained wagons."
+"Karşısında zincirlenmiş\\Narabalar",
+"Facing him:\\Nchained wagons"
 ],
 [
-"Arkalarında Fatih'in\\Ntopları.",
-"And behind them,\\NMehmed's guns."
+"ve Fatih'in topları.",
+"and Mehmed's guns."
 ]
 ],
 "klip": [
@@ -117,38 +119,35 @@
 0,
 0.5
 ]
-]
+],
+"pay": 0.15
 },
 {
 "id": "h4",
 "ton": "merak",
-"tr": "Yeniçeriler ateş etmedi. Beklediler. Atlılar menzile girene kadar.",
-"en": "The Janissaries did not fire. They waited, until the horsemen were in range.",
+"tr": "Yeniçeriler ateş etmedi. Beklediler.",
+"en": "The Janissaries held their fire. They waited.",
 "yazi": [
 [
 "Yeniçeriler ateş etmedi.",
-"The Janissaries\\Ndid not fire."
+"The Janissaries\\Nheld their fire."
 ],
 [
 "Beklediler.",
 "They waited."
-],
-[
-"Atlılar menzile\\Ngirene kadar.",
-"Until the horsemen\\Nwere in range."
 ]
 ],
 "klip": [
 {
 "ad": "s083",
-"bas": 1.6,
+"bas": 1.8,
 "x": 0.3,
-"pay": 1.3
+"pay": 1.4
 },
 {
-"ad": "s060",
-"bas": 2.2,
-"x": 0.5,
+"ad": "s006",
+"bas": 4.0,
+"x": 0.3,
 "pay": 1,
 "ses": 0.6
 }
@@ -156,18 +155,19 @@
 "efekt": [
 [
 "motor/studyo/sfx_kutuphanesi/riser_gathering_mana.wav",
-1.2,
+0.6,
 0.35,
 4
 ]
-]
+],
+"pay": 0.7
 },
 {
 "id": "h5",
 "ton": "destansi",
-"tr": "Ve Fatih, işaretini verdi.",
+"tr": "Ve Fatih işaretini verdi.",
 "en": "Then Mehmed gave the signal.",
-"pay": 0.5,
+"pay": 0.4,
 "yazi": [
 [
 "Ve Fatih işaretini verdi.",
@@ -185,7 +185,7 @@
 },
 {
 "id": "ates",
-"sure": 3.3,
+"sure": 2.9,
 "dev": [
 "ATEŞ!",
 0.75
@@ -218,7 +218,7 @@
 "id": "h6",
 "ton": "destansi",
 "tr": "Hiçbir atlı, arabalara yüz adımdan fazla yaklaşamadı.",
-"en": "Not one rider came closer than about a hundred paces.",
+"en": "No rider came closer than about a hundred paces.",
 "yazi": [
 [
 "Hiçbir atlı arabalara\\N100 adımdan fazla\\Nyaklaşamadı.",
@@ -239,18 +239,19 @@
 "x": 0.5,
 "pay": 0.9
 }
-]
+],
+"pay": 0.15
 },
 {
 "id": "h7",
 "ton": "merak",
 "tr": "Peki Uzun Hasan, topların üstüne neden atlı sürdü?",
-"en": "So why did Uzun Hasan send horsemen against cannons?",
-"pay": 0.45,
+"en": "So why did he charge cannons with horsemen?",
+"pay": 0.3,
 "yazi": [
 [
 "Peki Uzun Hasan topların\\Nüstüne neden atlı sürdü?",
-"So why did he send\\Nhorsemen against cannons?"
+"So why did he charge\\Ncannons with horsemen?"
 ]
 ],
 "klip": [
@@ -266,12 +267,12 @@
 "id": "h8",
 "ton": "huzunlu",
 "tr": "Az önce, en sevdiği oğlunun ölüm haberini almıştı.",
-"en": "Moments before, he had learned that his favourite son was dead.",
-"pay": 0.5,
+"en": "He had just learned that his favourite son was dead.",
+"pay": 0.4,
 "yazi": [
 [
 "Az önce, en sevdiği oğlunun\\Nölüm haberini almıştı.",
-"Moments before, he learned\\Nhis favourite son was dead."
+"He had just learned that\\Nhis favourite son was dead."
 ]
 ],
 "klip": [
@@ -299,13 +300,13 @@
 {
 "id": "h9",
 "ton": "sakin",
-"tr": "Bu savaşın tamamı, kanalımızda.",
+"tr": "Savaşın tamamı kanalımızda.",
 "en": "The full battle is on our channel.",
-"pay": 0.2,
+"pay": 0.15,
 "yazi": [
 [
-"Filmin tamamı kanalda.",
-"Full film on the channel."
+"Savaşın tamamı kanalda.",
+"Full battle on the channel."
 ]
 ],
 "klip": [
