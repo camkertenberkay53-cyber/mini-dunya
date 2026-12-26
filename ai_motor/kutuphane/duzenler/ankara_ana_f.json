@@ -86,8 +86,8 @@
  },
  {
   "id": "F17",
-  "k": "Mounted archers in brown turn their horses and raise their bows toward the backs of Ottoman horsemen in dark red",
-  "h": "The archers in brown wheel their horses around, raise their bows and shoot forward, the red riders ahead look back over their shoulders, dust swirls, the camera glides slowly forward above the archers. Natural real-time speed, every body stays a separate solid shape, natural weight, faded natural colours, cinematic moving camera"
+  "k": "Side view, mounted archers in brown sheepskin coats on the left shoot at Ottoman horsemen in dark red riding away to the right",
+  "h": "The men wear round white cloth turbans wrapped tightly around their heads, the turbans keep their shape. The archers in brown gallop to the right, draw their bows and shoot, the red horsemen ahead gallop away to the right, look back over the shoulder and lift their shields, dust bursts from the hooves, the camera flies sideways along with them. Fast real-time action at full natural speed, every body stays a separate solid shape, natural weight, faded natural colours, cinematic moving camera"
  },
  {
   "id": "F18",
@@ -191,8 +191,8 @@
  },
  {
   "id": "F17u",
-  "k": "devam: Mounted archers in brown turn their horses and raise their bows toward the backs of Ottoman horsemen in dark red",
-  "h": "The archers in brown wheel their horses around, raise their bows and shoot forward, the red riders ahead look back over their shoulders, dust swirls, the same shot continues without a cut and the camera glides slowly sideways. Natural real-time speed, every body stays a separate solid shape, natural weight, faded natural colours, cinematic moving camera"
+  "k": "devam: Side view, mounted archers in brown sheepskin coats on the left shoot at Ottoman horsemen in dark red riding away to the right",
+  "h": "The men wear round white cloth turbans wrapped tightly around their heads, the turbans keep their shape. The archers in brown gallop to the right, draw their bows and shoot, the red horsemen ahead gallop away to the right, look back over the shoulder and lift their shields, dust bursts from the hooves, the same shot continues without a cut and the camera glides slowly sideways. Fast real-time action at full natural speed, every body stays a separate solid shape, natural weight, faded natural colours, cinematic moving camera"
  },
  {
   "id": "F18u",
@@ -223,5 +223,10 @@
   "id": "v44u",
   "k": "devam: Armoured horsemen in steel helmets on dark horses ride across a green rocky hillside toward light steppe riders",
   "h": "The armoured horsemen gallop forward to the right across the grass with lances, the light steppe riders ahead turn their horses and scatter, mud and dust fly from the hooves, bushes shake, the same shot continues without a cut and the camera glides slowly sideways. Fast real-time action at full natural speed, every body stays a separate solid shape, natural weight, faded natural colours, cinematic moving camera"
+ },
+ {
+  "id": "F09u",
+  "k": "devam: A long line of Ottoman cavalry in dark red waits on open flat steppe",
+  "h": "The men wear round white cloth turbans wrapped tightly around their heads, the turbans keep their shape. Horses stamp and toss their heads, riders pull the reins and look to the left, lances sway, dust drifts over the empty plain, the same shot continues without a cut and the camera glides slowly sideways. Natural real-time speed, every body stays a separate solid shape, natural weight, faded natural colours, cinematic moving camera"
  }
 ]

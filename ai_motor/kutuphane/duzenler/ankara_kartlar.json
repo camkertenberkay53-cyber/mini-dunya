@@ -205,5 +205,25 @@
     ]
    }
   ]
+ },
+ "suleyman": {
+  "tur": "isim",
+  "taraf": 0,
+  "sag": false,
+  "ad": "Süleyman Çelebi",
+  "satir": [
+   "Sol kanat · açık ova",
+   "Rumeli sipahileri"
+  ]
+ },
+ "stefan": {
+  "tur": "isim",
+  "taraf": 0,
+  "sag": true,
+  "ad": "Stefan Lazareviç",
+  "satir": [
+   "Sağ kanat · tepeler",
+   "Zırhlı Sırp süvarisi"
+  ]
  }
 }
