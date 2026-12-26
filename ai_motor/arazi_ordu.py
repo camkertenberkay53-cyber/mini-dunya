@@ -213,8 +213,11 @@ class Sahne:
         dem = cv2.GaussianBlur(dem, (0, 0), 1.4 if not s.genis else 0.8); s.ab = float(S.get("abarti", 14 if s.genis else 1.5))
         s.hpx = ((dem - dem.min()) / s.m_px * s.ab).astype(np.float32); s.exe = derle(); s.d = f"/tmp/arazi_ordu_{os.getpid()}"; os.makedirs(s.d, exist_ok=True)
         s.hpx.tofile(s.d + "/hm"); ge = A.derle(); nn = math.hypot(0.55, 0.45)
-        subprocess.run([ge, "golge", str(N), s.d + "/hm", s.d + "/g", f"{-0.55 / nn}", f"{0.45 / nn}", "0.62"], check=True)
-        g = cv2.GaussianBlur(np.fromfile(s.d + "/g", np.uint8).reshape(N, N).astype(np.float32) / 255, (0, 0), 1.6)
+        kg = max(1, N // 2048); ng = N // kg                # gölge yarım/üçte bir ızgarada hesaplanır (6144'te dakikalar sürüyordu), sonra büyütülür
+        (s.hpx if kg == 1 else cv2.resize(s.hpx, (ng, ng), interpolation=cv2.INTER_AREA) / kg).astype(np.float32).tofile(s.d + "/hmg")
+        subprocess.run([ge, "golge", str(ng), s.d + "/hmg", s.d + "/g", f"{-0.55 / nn}", f"{0.45 / nn}", "0.62"], check=True)
+        g = np.fromfile(s.d + "/g", np.uint8).reshape(ng, ng).astype(np.float32) / 255
+        g = cv2.GaussianBlur(g if kg == 1 else cv2.resize(g, (N, N), interpolation=cv2.INTER_CUBIC), (0, 0), 1.6)
         if uydu is None:
             t = A.doku_uret(dem, s.m_px)
         else:
