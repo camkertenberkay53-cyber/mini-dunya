@@ -13,7 +13,13 @@ T.ONBELLEK = Path(os.environ["SES_ONBELLEK"]); SR = F.SR
 T.TONLAR.clear(); T.TONLAR.update(gergin="High tension: slightly faster, low and pressing.", destansi="Epic: strong, broad, weighty, short pauses before key words.", huzunlu="Sorrowful: slow, soft and respectful.", sakin="Calm and informative documentary tone, clear and flowing.",
     merak="Mysterious, close to a whisper, leave the end hanging.", zafer="Triumphant but restrained, rising energy.", alinti="Reading an old royal chronicle: solemn, deep and measured.")
 kos = lambda k: subprocess.run(k, check=True)
-S = [dict(id=f"e{i:03d}", metin=x["metin"], ton=x["ton"]) for i, x in enumerate(D["satir"])]
+import re
+B_ = "zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen".split(); O_ = "- - twenty thirty forty fifty sixty seventy eighty ninety".split()
+iki = lambda n: B_[n] if n < 20 else O_[n // 10] + ("-" + B_[n % 10] if n % 10 else "")
+yil = lambda n: iki(n // 100) + " " + ("hundred" if n % 100 == 0 else ("oh " if n % 100 < 10 else "") + iki(n % 100))   # 1402 → fourteen oh two (rakam kalırsa Türkçe okunur)
+oku = lambda m: re.sub(r"\b1\d{3}\b", lambda g: yil(int(g[0])), m)
+assert not [x for x in D["satir"] if re.search(r"\d", oku(x["metin"]))], "metinde yıl dışında rakam var: yazıyla yaz"
+S = [dict(id=f"e{i:03d}", metin=x["metin"], okunus=oku(x["metin"]), ton=x["ton"]) for i, x in enumerate(D["satir"])]
 for n in range(10):
     try: r = T.olc(S, "anlatici", yedek=False); break
     except Exception as e: print("deneme", n + 1, type(e).__name__, str(e)[:160], flush=True); time.sleep(min(30 * (n + 1), 180))

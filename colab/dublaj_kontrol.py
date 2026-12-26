@@ -9,7 +9,7 @@ n = lambda s: re.sub(r"[^a-z ]", "", s.lower()).split()
 k = []
 for x in D["satir"]:
     t = " ".join(s.text for s in M.transcribe(al(sys.argv[2], x["bas"], x["son"], "/tmp/dk.wav"), language="en", beam_size=1)[0]); k.append((difflib.SequenceMatcher(None, n(x["metin"]), n(t)).ratio(), x["bas"], t))
-k.sort(); print("ORTALAMA", round(sum(q[0] for q in k) / len(k), 3)); [print(round(a, 2), b, t[:110]) for a, b, t in k[:7]]
+k.sort(); print("ORTALAMA", round(sum(q[0] for q in k) / len(k), 3)); [print(round(a, 2), b, t[:110]) for a, b, t in k if a < .9 or re.search(r'\bbin\b', t.lower())]
 kal = []
 for x in D["satir"][::4]:
     for s in M.transcribe(al(sys.argv[3], x["bas"], x["son"], "/tmp/dk.wav"), language="tr", beam_size=1)[0]:
