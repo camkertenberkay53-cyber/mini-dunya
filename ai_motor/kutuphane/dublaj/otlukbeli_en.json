@@ -1,0 +1,597 @@
+{
+"film": "otlukbeli_savasi",
+"sure": 899.3,
+"dil": "en",
+"satir": [
+{
+"bas": 0.0,
+"son": 8.37,
+"ton": "gergin",
+"metin": "In the August heat, the steep hills of the east awoke to one of the bloodiest reckonings in history."
+},
+{
+"bas": 8.37,
+"son": 16.77,
+"ton": "destansi",
+"metin": "The horsemen of the steppe faced the firepower of a world empire on the ridges of Otlukbeli."
+},
+{
+"bas": 16.77,
+"son": 23.2,
+"ton": "destansi",
+"metin": "Two Turkish rulers had drawn their swords for mastery of Anatolia."
+},
+{
+"bas": 23.2,
+"son": 31.67,
+"ton": "gergin",
+"metin": "Thousands of mounted archers drew their bows at once, and the sky went dark with iron."
+},
+{
+"bas": 31.67,
+"son": 39.47,
+"ton": "gergin",
+"metin": "Bronze barrels spat fire from the Ottoman lines. The field guns began to shake the steppe."
+},
+{
+"bas": 39.47,
+"son": 45.73,
+"ton": "gergin",
+"metin": "Armoured cavalry plunged headlong into the ring of fire."
+},
+{
+"bas": 45.73,
+"son": 51.2,
+"ton": "gergin",
+"metin": "Steel struck steel, and cries were lost in the powder smoke."
+},
+{
+"bas": 51.2,
+"son": 59.83,
+"ton": "destansi",
+"metin": "This was more than a clash of two armies. It was the old way of the steppe against the guns of a new age."
+},
+{
+"bas": 69.33,
+"son": 77.6,
+"ton": "sakin",
+"metin": "In the second half of the fifteenth century, the balance between East and West was knotted in the highlands of Anatolia."
+},
+{
+"bas": 77.6,
+"son": 90.03,
+"ton": "sakin",
+"metin": "Sultan Mehmed the Conqueror had ended the Empire of Trebizond in 1461. By 1468, he had taken most of the lands of the Karamanids as well."
+},
+{
+"bas": 90.03,
+"son": 98.23,
+"ton": "gergin",
+"metin": "Uzun Hasan saw this Ottoman expansion as an open and direct threat to his own existence."
+},
+{
+"bas": 98.23,
+"son": 105.27,
+"ton": "sakin",
+"metin": "The dispossessed Karamanid princes, Pir Ahmed and Kasim, took refuge at his court."
+},
+{
+"bas": 105.27,
+"son": 112.7,
+"ton": "gergin",
+"metin": "The Aq Qoyunlu leader armed them, and opened a proxy war against the Ottomans."
+},
+{
+"bas": 112.7,
+"son": 121.73,
+"ton": "gergin",
+"metin": "In 1472, Aq Qoyunlu forces struck without warning at Tokat, a vital trading city."
+},
+{
+"bas": 121.73,
+"son": 132.27,
+"ton": "alinti",
+"metin": "They fell upon Tokat. Those tyrants tore the city down, burned it, and plundered it."
+},
+{
+"bas": 132.27,
+"son": 143.83,
+"ton": "merak",
+"metin": "The danger did not come only from the east. Uzun Hasan had formed a secret alliance with Venice, Cyprus, and the Knights of Rhodes."
+},
+{
+"bas": 143.83,
+"son": 151.63,
+"ton": "sakin",
+"metin": "Venice had promised the Aq Qoyunlu army modern field guns and firearms."
+},
+{
+"bas": 151.63,
+"son": 161.23,
+"ton": "destansi",
+"metin": "Mehmed decided to move at once, before those western weapons could ever reach the Aq Qoyunlu ranks."
+},
+{
+"bas": 161.23,
+"son": 174.9,
+"ton": "alinti",
+"metin": "From now on, our envoy is the arrow, and our language is the sword. Did you think that ruining provinces was the same as being a king?"
+},
+{
+"bas": 174.9,
+"son": 184.0,
+"ton": "destansi",
+"metin": "In spring, the great Ottoman army left the capital and marched toward the harsh, broken country of the east."
+},
+{
+"bas": 184.0,
+"son": 192.87,
+"ton": "sakin",
+"metin": "In the shadow of the fortresses of Kemah, Bayburt and Erzincan, they closed in on the Karasu valley, step by step."
+},
+{
+"bas": 196.37,
+"son": 205.73,
+"ton": "gergin",
+"metin": "But one week before the great battle, on the fourth of August, a terrible ambush was laid on the banks of the Karasu."
+},
+{
+"bas": 205.73,
+"son": 212.7,
+"ton": "huzunlu",
+"metin": "Has Murad Pasha, governor of Rumelia, was about to fall victim to his youth and his hunger for victory."
+},
+{
+"bas": 212.7,
+"son": 221.87,
+"ton": "gergin",
+"metin": "With a feigned retreat, Uzun Hasan's son Ughurlu Mehmed drew the Ottoman vanguard across the river."
+},
+{
+"bas": 221.87,
+"son": 231.2,
+"ton": "gergin",
+"metin": "As Has Murad Pasha entered the deep water, the hidden Aq Qoyunlu horsemen burst from the rocky slopes."
+},
+{
+"bas": 231.2,
+"son": 239.0,
+"ton": "huzunlu",
+"metin": "The vanguard was wiped out. Has Murad Pasha drowned in the raging river."
+},
+{
+"bas": 239.0,
+"son": 249.07,
+"ton": "gergin",
+"metin": "The heavy defeat shook the Ottoman camp to its core. Mehmed tightened discipline at once."
+},
+{
+"bas": 276.33,
+"son": 286.6,
+"ton": "gergin",
+"metin": "There was no more room for error. Near the village of Bashkent, on the ridges of Otlukbeli, two giant armies would play their final hand."
+},
+{
+"bas": 295.6,
+"son": 304.47,
+"ton": "destansi",
+"metin": "At the heart of the Ottoman army stood more than ten thousand Janissaries, the deadliest force of the age."
+},
+{
+"bas": 304.47,
+"son": 313.37,
+"ton": "sakin",
+"metin": "They were placed behind a wall of wheeled wagons, locked together with heavy iron chains."
+},
+{
+"bas": 313.37,
+"son": 320.83,
+"ton": "sakin",
+"metin": "Between the wagons, light and medium bronze field guns were carefully hidden."
+},
+{
+"bas": 320.83,
+"son": 329.1,
+"ton": "sakin",
+"metin": "On the wings stood the elite sipahi cavalry of Rumelia and Anatolia, in their steel armour."
+},
+{
+"bas": 329.1,
+"son": 337.73,
+"ton": "sakin",
+"metin": "The Aq Qoyunlu had almost no infantry. Theirs was an army of swift steppe horsemen."
+},
+{
+"bas": 337.73,
+"son": 345.33,
+"ton": "destansi",
+"metin": "In the front rank waited the elite Inak cavalry, on armoured horses, in mirror plate."
+},
+{
+"bas": 345.33,
+"son": 358.03,
+"ton": "gergin",
+"metin": "But the firearms promised by Venice never arrived, held back by the Ottoman blockade. The Aq Qoyunlu did not have a single field gun."
+},
+{
+"bas": 358.03,
+"son": 368.07,
+"ton": "gergin",
+"metin": "On the morning of the eleventh of August, Uzun Hasan planned to hold the heights and trap the Ottoman army in the narrow valley."
+},
+{
+"bas": 368.07,
+"son": 375.5,
+"ton": "merak",
+"metin": "At first light, he watched the Ottoman column from the hills."
+},
+{
+"bas": 375.5,
+"son": 382.33,
+"ton": "gergin",
+"metin": "To be trapped in that narrow basin would mean disaster for Mehmed's army."
+},
+{
+"bas": 382.33,
+"son": 390.13,
+"ton": "destansi",
+"metin": "Koca Davud Pasha, governor of Anatolia, saw the danger, and seized the initiative."
+},
+{
+"bas": 390.13,
+"son": 398.7,
+"ton": "gergin",
+"metin": "His troops charged fast uphill, against the forces of Gavur Ishak, who held the crest."
+},
+{
+"bas": 398.7,
+"son": 406.27,
+"ton": "gergin",
+"metin": "The Ottoman vanguard climbed the steep, rocky slopes and fell on the enemy like lightning."
+},
+{
+"bas": 406.27,
+"son": 414.03,
+"ton": "gergin",
+"metin": "Arrows rained down from above. They raised their shields, and did not take one step back."
+},
+{
+"bas": 414.03,
+"son": 422.2,
+"ton": "destansi",
+"metin": "In the close fighting on the ridges, Davud Pasha's steel broke the enemy line."
+},
+{
+"bas": 422.2,
+"son": 430.33,
+"ton": "zafer",
+"metin": "Gavur Ishak was forced to withdraw. By morning, the commanding heights were in Ottoman hands."
+},
+{
+"bas": 433.83,
+"son": 442.17,
+"ton": "gergin",
+"metin": "Having lost the hills, Uzun Hasan launched a general attack on both wings to win back the initiative."
+},
+{
+"bas": 442.17,
+"son": 450.57,
+"ton": "gergin",
+"metin": "On the Aq Qoyunlu left, Ughurlu Mehmed struck hard at the Ottoman right, held by Prince Bayezid."
+},
+{
+"bas": 450.57,
+"son": 458.57,
+"ton": "gergin",
+"metin": "His assault broke against Bayezid's solid defence along the stream bed."
+},
+{
+"bas": 458.57,
+"son": 468.63,
+"ton": "destansi",
+"metin": "Prince Bayezid, the future sultan, held his ground with a cool head, and stopped the enemy tide right there."
+},
+{
+"bas": 468.63,
+"son": 476.43,
+"ton": "merak",
+"metin": "But the greater storm was about to break at the other end of the field, on the Ottoman left."
+},
+{
+"bas": 476.43,
+"son": 485.47,
+"ton": "gergin",
+"metin": "Zeynel Mirza, Uzun Hasan's favourite son, swept down to the valley floor with his heavy armoured cavalry."
+},
+{
+"bas": 485.47,
+"son": 494.1,
+"ton": "destansi",
+"metin": "Facing him were Prince Mustafa, governor of Karaman, and the iron-hearted horsemen of Anatolia."
+},
+{
+"bas": 494.1,
+"son": 501.9,
+"ton": "gergin",
+"metin": "Prince Mustafa did not wait for the enemy to come down. He ordered a lightning counter-charge."
+},
+{
+"bas": 501.9,
+"son": 509.73,
+"ton": "gergin",
+"metin": "Two great waves of cavalry raced toward each other across the valley floor."
+},
+{
+"bas": 509.73,
+"son": 516.73,
+"ton": "gergin",
+"metin": "Hooves made the earth groan. The gleam of drawn swords cut through the dust."
+},
+{
+"bas": 516.73,
+"son": 522.93,
+"ton": "destansi",
+"metin": "And the two armies of horsemen crashed head-on!"
+},
+{
+"bas": 522.93,
+"son": 530.73,
+"ton": "gergin",
+"metin": "In the heart of the dust cloud, an Ottoman sipahi came face to face with an armoured Aq Qoyunlu warrior."
+},
+{
+"bas": 530.73,
+"son": 539.6,
+"ton": "gergin",
+"metin": "The heavy lance shattered in a burst of sparks against the sipahi's steel shield."
+},
+{
+"bas": 539.6,
+"son": 546.3,
+"ton": "gergin",
+"metin": "The sipahi drew his sword at once. The two blades locked together."
+},
+{
+"bas": 546.3,
+"son": 553.53,
+"ton": "gergin",
+"metin": "Wheeling his horse, the sipahi swung his battle axe, and struck his rival from the saddle."
+},
+{
+"bas": 553.53,
+"son": 561.77,
+"ton": "gergin",
+"metin": "Zeynel Mirza, at the head of his armoured guards, plunged in among the Ottoman infantry."
+},
+{
+"bas": 561.77,
+"son": 569.6,
+"ton": "gergin",
+"metin": "But the azaps and the foot soldiers of Anatolia closed around the prince like a living wall."
+},
+{
+"bas": 569.6,
+"son": 579.47,
+"ton": "destansi",
+"metin": "And then, the moment that decided the battle. Struck by the spears of the Ottoman infantry, Zeynel Mirza fell from his horse."
+},
+{
+"bas": 579.47,
+"son": 588.43,
+"ton": "zafer",
+"metin": "With his fall, the Aq Qoyunlu right wing collapsed. Prince Mustafa turned his victorious troops toward the centre."
+},
+{
+"bas": 588.43,
+"son": 597.6,
+"ton": "gergin",
+"metin": "The wing was completely broken. Mustafa's cavalry chased the fleeing enemy toward the main body."
+},
+{
+"bas": 597.6,
+"son": 606.97,
+"ton": "huzunlu",
+"metin": "The bitter news soon reached the hill. Messengers told Uzun Hasan that his beloved Zeynel was dead."
+},
+{
+"bas": 606.97,
+"son": 615.5,
+"ton": "huzunlu",
+"metin": "Shaken by the death of his son, the ruler was seized by deep grief, and by a rage beyond control."
+},
+{
+"bas": 636.83,
+"son": 646.53,
+"ton": "gergin",
+"metin": "There were no more tactics, no more manoeuvres. Uzun Hasan sent his whole centre forward, to end the war with one blow."
+},
+{
+"bas": 646.53,
+"son": 652.7,
+"ton": "gergin",
+"metin": "His target was Mehmed himself, at the Ottoman command post."
+},
+{
+"bas": 656.2,
+"son": 664.4,
+"ton": "destansi",
+"metin": "Mehmed the Conqueror waited for that vast flood of cavalry with unshakable calm."
+},
+{
+"bas": 664.4,
+"son": 672.2,
+"ton": "merak",
+"metin": "The Ottoman wagon fortress had been turned into a perfect death trap."
+},
+{
+"bas": 672.2,
+"son": 680.33,
+"ton": "gergin",
+"metin": "Behind the chained wagons, the Janissaries stood by their guns, and waited for the order to fire."
+},
+{
+"bas": 680.33,
+"son": 689.03,
+"ton": "gergin",
+"metin": "As the horsemen came into range, the earth shook. Mehmed gave the signal."
+},
+{
+"bas": 689.03,
+"son": 697.13,
+"ton": "destansi",
+"metin": "Fire! Hundreds of field guns and thousands of matchlocks went off at the same moment!"
+},
+{
+"bas": 697.13,
+"son": 704.97,
+"ton": "gergin",
+"metin": "Iron shot and a rain of lead cut through the ranks of galloping horsemen."
+},
+{
+"bas": 704.97,
+"son": 712.6,
+"ton": "destansi",
+"metin": "The legendary charge of the Aq Qoyunlu broke to pieces against the Ottoman wall of fire."
+},
+{
+"bas": 712.6,
+"son": 719.37,
+"ton": "sakin",
+"metin": "Not one rider came closer than about a hundred paces to the wagons."
+},
+{
+"bas": 719.37,
+"son": 728.87,
+"ton": "huzunlu",
+"metin": "Under that firepower, the centre gave way. Uzun Hasan understood that defeat was certain, and left the field."
+},
+{
+"bas": 728.87,
+"son": 738.23,
+"ton": "huzunlu",
+"metin": "He looked on helplessly, as his army, and his shattered Inak guards, melted away before his eyes."
+},
+{
+"bas": 738.23,
+"son": 746.33,
+"ton": "huzunlu",
+"metin": "With the guards he had left, he was forced to withdraw to the east, beyond the mountains."
+},
+{
+"bas": 746.33,
+"son": 754.17,
+"ton": "gergin",
+"metin": "When they saw their ruler flee, the Aq Qoyunlu army came apart. A general rout began."
+},
+{
+"bas": 757.67,
+"son": 766.8,
+"ton": "zafer",
+"metin": "Seeing that victory was certain, Mehmed ordered his household cavalry and the sipahis to attack along the whole line."
+},
+{
+"bas": 766.8,
+"son": 774.63,
+"ton": "gergin",
+"metin": "Until evening, Ottoman horsemen pursued the scattered enemy across the steppe."
+},
+{
+"bas": 774.63,
+"son": 784.8,
+"ton": "destansi",
+"metin": "As the sun set behind the ridges of Otlukbeli, hours of relentless fighting ended in a decisive Ottoman victory."
+},
+{
+"bas": 784.8,
+"son": 794.43,
+"ton": "sakin",
+"metin": "Mehmed dismounted, and on the field of battle he bowed down in a prayer of thanks for this immense victory."
+},
+{
+"bas": 819.23,
+"son": 831.1,
+"ton": "sakin",
+"metin": "Historians disagree on the losses. The Venetian Angiolello speaks of ten thousand Aq Qoyunlu dead. Ottoman chronicles give figures above fifty thousand."
+},
+{
+"bas": 831.1,
+"son": 840.6,
+"ton": "sakin",
+"metin": "Modern historians find both numbers exaggerated. But the backbone of Aq Qoyunlu military power was broken in this valley."
+},
+{
+"bas": 840.6,
+"son": 847.73,
+"ton": "destansi",
+"metin": "The Ottoman state had sealed its rule over central and southern Anatolia."
+},
+{
+"bas": 847.73,
+"son": 856.67,
+"ton": "sakin",
+"metin": "Uzun Hasan never again challenged the Ottoman borders. He withdrew east, to Azerbaijan and Iran."
+},
+{
+"bas": 856.67,
+"son": 864.53,
+"ton": "sakin",
+"metin": "Venice's plan to strangle the Ottomans on two fronts collapsed on the ridges of Otlukbeli."
+},
+{
+"bas": 864.53,
+"son": 873.6,
+"ton": "sakin",
+"metin": "With his supply lines overstretched, and the land so harsh, the Sultan did not pursue him into Iran."
+},
+{
+"bas": 873.6,
+"son": 882.83,
+"ton": "zafer",
+"metin": "His victory complete, Mehmed set out for his capital, Istanbul, at the head of his army."
+},
+{
+"bas": 882.83,
+"son": 893.43,
+"ton": "destansi",
+"metin": "Otlukbeli was the turning point that confirmed Ottoman supremacy in Anatolia for centuries to come."
+}
+],
+"konusma": [
+{
+"bas": 255.17,
+"son": 266.43,
+"kisi": "Mahmud Pasha",
+"metin": "My Sultan, Has Murad fell victim to his own haste. But the order and courage of our army must not be shaken."
+},
+{
+"bas": 266.43,
+"son": 276.33,
+"kisi": "Mehmed the Conqueror",
+"metin": "There is no room for weakness, Pasha! We will form the wagon fortress at Otlukbeli and meet the enemy with iron discipline."
+},
+{
+"bas": 618.1,
+"son": 627.63,
+"kisi": "Pir Ahmed of Karaman",
+"metin": "My Sultan, the left wing has collapsed. Zeynel Mirza has fallen! We must pull back and regroup!"
+},
+{
+"bas": 627.63,
+"son": 636.83,
+"kisi": "Uzun Hasan",
+"metin": "My Zeynel is gone? There will be no retreat! With the whole army, we strike straight at the Ottoman centre!"
+},
+{
+"bas": 797.03,
+"son": 808.77,
+"kisi": "Mahmud Pasha",
+"metin": "My Sultan, the Aq Qoyunlu army is scattered. Their camp, standards and treasury are yours to command. The victory belongs to Islam."
+},
+{
+"bas": 808.77,
+"son": 819.23,
+"kisi": "Mehmed the Conqueror",
+"metin": "The victory belongs to God, Pasha. Let us bow in thanks. But we cannot chase the enemy beyond these steep mountains."
+}
+]
+}
