@@ -1,7 +1,7 @@
 """Bekleme yok: klipler geldikçe renklerini sabitler ve filmdeki parçalarını önceden kurar (/content/k2 önbelleği). Hepsi bitince filmi birleştirir.
 python3 colab/on_kurgu.py [CIKTI.mp4]      /content/KURMA dosyası varken beklemede kalır; klip değişirse eski parçayı kendisi atar."""
 import glob, os, subprocess, sys, time
-sys.path.insert(0, "/content/md2/ai_motor"); os.chdir("/content/md2"); import kurgu2 as K
+R = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); sys.path.insert(0, R + "/ai_motor"); os.chdir(R); import kurgu2 as K
 I, E = K.KLIP, "/content/dv_eski"; os.makedirs(K.G, exist_ok=True); sys.argv = sys.argv[:2]
 var = lambda y: bool(y) and os.path.exists(y) and time.time() - os.path.getmtime(y) > 12
 
@@ -18,7 +18,7 @@ def hazir(o, U):
     for ad in (o["zemin"] if o["tur"] == "kart" else [o["ad"]]):
         y = K.klip(ad)
         if not var(y): return False
-        b, n = ad.rsplit("_", 1); cift = b if b.endswith("u") else b + "u"
+        b = ad.rsplit("_", 1)[0]; cift = b if b.endswith("u") else b + "u"
         if cift in U and not os.path.exists(f"{E}/RENK_drone_{cift}_0.mp4"): return False      # eşi gelip renkleri eşitlenmeden kurma
     return True
 

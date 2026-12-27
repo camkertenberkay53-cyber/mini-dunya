@@ -16,5 +16,6 @@ command -v runpodctl || { wget -q https://github.com/runpod/runpodctl/releases/l
 sed '/^# ekran kartı sırası/,$d' md2/colab/ltx_kart.sh > ltx_kur.sh; bash ltx_kur.sh; wait %2 2>/dev/null; until ls kare/*.jpg > /dev/null 2>&1; do sleep 3; done; sleep 3
 [ -f kare/boyut.txt ] && (ltx25/.venv/bin/python md2/colab/buyut.py /content/kare /content/kare/boyut.txt 2>&1 | tail -3 || true)      # 1K kareler netleşir
 mkdir -p short; (SIL=1 bash md2/colab/pod_yolla3.sh $KLIP yollandi - '/content/short/*.mp4' > yolla.log 2>&1 &)
+[ -n "$MUZIK" ] && FILM=$MUZIK python3 md2/colab/muzik_film.py uret /content/short 2>&1 | grep -a "MÜZİK\|HATA\|rror" | tail -6      # MUZIK=drakula: film müziği de bu kartta
 HD=1 python3 md2/colab/ltx_parti.py md2/ai_motor/kutuphane/duzenler/$PLAN.json kare short
 touch SILINEBILIR; echo "URETIM_BITTI $(date +%T)"

@@ -35,7 +35,7 @@ def oge(m, HR):
     if m[:2] == "K:": _, ad, s, z = m.split(":"); return dict(tur="kart", ad=ad, a=0., en=float(s), az=float(s) - 1.5, zemin=z.split(","))
     kart = None
     if "+" in m: m, kart = m.split("+")
-    ad, _, ar = m.partition(":"); a, b = map(float, ar.split("-")) if ar else (0., 0.); y = klip(ad); d = sure(y) - .06 if y else 5.
+    ad, _, ar = m.partition(":"); a, b = map(float, ar.split("-")) if ar else (0., 0.); y = klip(ad); d = sure(y) - .06 if y else (5. if AD == "ankara" else 121 / 24 - .06)      # LTX 121 kare: klip gelmeden de süre aynı, önceden kurulan parça boşa gitmez
     return dict(tur="klip", ad=ad, a=a, en=(min(b, d) if b else d) - a, az=min(3.6, (min(b, d) if b else d) - a) if kart else 1.8, kart=kart, yol=y)
 
 
