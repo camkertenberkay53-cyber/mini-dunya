@@ -40,7 +40,7 @@ def atlas(t, dem, m_px):
     yuk = np.clip(kara, 0, 2600); gri = cv2.cvtColor(t, cv2.COLOR_RGB2GRAY).astype(np.float32); cik_ = np.empty_like(t)
     for c, (d, al) in enumerate(zip(((84, 38, 13), (118, 66, 30), (126, 84, 46)), ((96, 126, 150, 176, 214), (104, 118, 128, 156, 204), (70, 78, 92, 122, 186)))):
         tint = np.interp(yuk, (0, 250, 700, 1400, 2600), al).astype(np.float32); u = t[..., c].astype(np.float32); u = .55 * u + .45 * gri
-        k = (.50 * tint + .62 * u * (tint / 118.)) * golge                                           # kara
+        k = (.58 * tint + .70 * u * (tint / 118.)) * golge                                           # kara
         m = d[1] + (d[2] - d[1]) * der + (d[0] - d[1]) * np.clip(1 - kiyi, 0, 1) * 1.25               # deniz: kıyıda açık, açıkta koyu
         cik_[..., c] = np.clip(k * (1 - den) + m * den, 0, 255)
     return cik_
@@ -113,9 +113,12 @@ class Harita(O.Sahne):
             f = yum((t - z(a, "ac", .2)) / z(a, "sur", 1.2)) * (1 - yum((t - z(a, "kapa", 99)) / .6)); R = RENK[a["taraf"]]
             if f <= 0 or not s.cokgen(cr, s.pr(a["_p"], kam)): continue
             if s.atlas:                                          # sınırdan içeri sönen ışık: arazi görünür kalır
-                yol = cr.copy_path(); cr.set_source_rgba(*R, a.get("dolgu", .16) * f); cr.fill_preserve(); cr.save(); cr.clip()
+                yol = cr.copy_path(); cr.save(); y = a.get("yay")
+                if y:                                            # yayılma: boya bir noktadan dalga dalga genişler (iç içe binen parçalar yerine)
+                    m = s.yer(y["yer"]); r = y["km"] * 1000 / s.m_px * max(.02, yum((t - z(a, "ac", .2)) / y["sur"])); cr.new_path(); s.cokgen(cr, s.pr([m + r * (1 + .07 * math.sin(3 * b + 1) + .05 * math.sin(7 * b)) * np.array([math.cos(b), math.sin(b)]) for b in np.linspace(0, 2 * math.pi, 120)], kam)); dalga = cr.copy_path(); cr.clip(); cr.append_path(yol); cr.clip(); cr.append_path(dalga); cr.set_source_rgba(*R, .30 * f); cr.set_line_width(40); cr.stroke_preserve(); cr.set_source_rgba(1, .62, .50, .55 * f); cr.set_line_width(5); cr.stroke(); cr.append_path(yol)
+                cr.set_source_rgba(*R, a.get("dolgu", .16) * f); cr.fill_preserve(); cr.save(); cr.clip()
                 for en, al in [(190 - 10 * i, .016 + .0024 * i) for i in range(18)]: cr.new_path(); cr.append_path(yol); cr.set_source_rgba(*R, al * f); cr.set_line_width(en); cr.stroke()
-                cr.restore(); cr.new_path(); cr.append_path(yol); cr.set_source_rgba(.03, .02, .01, .55 * f); cr.set_line_width(6.5); cr.stroke_preserve(); cr.set_source_rgba(*(min(1, c * .62 + .44) for c in R), .97 * f); cr.set_line_width(3.); cr.stroke(); continue
+                cr.restore(); cr.new_path(); cr.append_path(yol); cr.set_source_rgba(.03, .02, .01, .55 * f); cr.set_line_width(6.5); cr.stroke_preserve(); cr.set_source_rgba(*(min(1, c * .62 + .44) for c in R), .97 * f); cr.set_line_width(3.); cr.stroke(); cr.restore(); continue
             cr.set_source_rgba(*R, a.get("dolgu", .17) * f); cr.fill_preserve(); cr.set_source_rgba(*R, .22 * f); cr.set_line_width(12 if isinstance(s, Plaka) else 26); cr.stroke_preserve(); cr.set_source_rgba(*R, .34 * f); cr.set_line_width(9); cr.stroke_preserve()
             cr.set_source_rgba(*(min(1, c * .6 + .42) for c in R), .92 * f); cr.set_line_width(2.6); cr.stroke()
         for e in s.nehir: s.nehir_ciz(cr, e, t, kam)
