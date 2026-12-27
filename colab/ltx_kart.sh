@@ -2,9 +2,10 @@
 # LTX-2.5'i kiralık kartta dener (anahtar gerekmez: açık kopya comfyicu/LTX-2.5; safetensors, boyutlar resmîyle aynı). FlashVSR denemesi bitince ekran kartını alır.
 # bash colab/ltx_kart.sh KLIP…   sonuç: /content/ltx/<klip>_{704,1088}.mp4 + FlashVSR'dan geçmiş /content/fvsr/ltx_<klip>.mp4
 D=/content/ltx25; M=$D/models; C=/content/ltx; mkdir -p $C; export PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True HF_HUB_ENABLE_HF_TRANSFER=0; unset PYTHONPATH
-[ -d $D ] || git clone -q --depth 1 https://github.com/Lightricks/LTX-2.git $D; cd $D || exit 1
+until [ -d $D/packages ]; do rm -rf $D; timeout 60 git clone -q --depth 1 https://github.com/Lightricks/LTX-2.git $D; done; cd $D || exit 1
 [ -x .venv/bin/python ] || { uv venv -q --python 3.12 .venv      # uv sync çalışmıyor: whl.natten.org kapalı (26 Ara)
-  uv pip install -q --python .venv/bin/python --torch-backend=auto torch torchvision torchaudio einops numpy colour-science 'transformers>=5.8.0,<5.15' safetensors accelerate 'scipy>=1.14' av tqdm pillow openimageio 'cloudpickle>=3.1'
+  yd() { for d in 1 2 3 4 5; do timeout 150 "$@" && return 0; echo "takıldı, tekrar $d: $1 $2"; done; }      # 27 Aralık: kart ağı asılı kaldı, 9 dk boşa gitti
+  yd uv pip install -q --python .venv/bin/python --torch-backend=auto torch torchvision torchaudio einops numpy colour-science 'transformers>=5.8.0,<5.15' safetensors accelerate 'scipy>=1.14' av tqdm pillow openimageio 'cloudpickle>=3.1'
   for p in core pipelines; do uv pip install -q --python .venv/bin/python --no-deps -e packages/ltx-$p; done; echo "KURULUM $(date +%T)"; }
 T=diffusion_models/ltx-2.5-22b-distilled-transformer-bf16.safetensors; G=text_encoders/gemma4-12b-with-proj-ltx-2.5-bf16.safetensors; V=vae/ltx-2.5-video-vae-bf16.safetensors; A=vae/ltx-2.5-audio-vae-bf16.safetensors; U=latent_upscale_models/ltx-2.5-latent-spatial-upscaler-x2-bf16-1.0.safetensors; H=model_patches/ltx-2.5-duration-head-bf16.safetensors
 for f in $T $G $V $A $U $H; do (mkdir -p $M/$(dirname $f); [ -s $M/$f.tamam ] || { if command -v aria2c > /dev/null; then rm -f $M/$f; aria2c -q -x16 -s16 -k8M --file-allocation=none -d $M -o $f "https://huggingface.co/comfyicu/LTX-2.5/resolve/main/$f"; else curl -sL --retry 5 -C - -o $M/$f "https://huggingface.co/comfyicu/LTX-2.5/resolve/main/$f"; fi && date > $M/$f.tamam; }; echo "INDI $f $(du -h $M/$f | cut -f1) $(date +%T)") & done; wait
