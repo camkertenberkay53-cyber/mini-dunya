@@ -1,0 +1,187 @@
+[
+ {
+  "id": "a1",
+  "ton": "gergin",
+  "metin": "Bin dört yüz altmış iki, Haziran. Gece yarısına az kalmış. Eflak topraklarında, binlerce çadırın arasında ateşler sönüyor."
+ },
+ {
+  "id": "a2",
+  "ton": "gergin",
+  "metin": "Ormanın kenarında atlılar bekliyor. Hiçbiri konuşmuyor. Başlarındaki adamın tek bir hedefi var: bu geceden sonra Fatih Sultan Mehmed'in yaşamaması."
+ },
+ {
+  "id": "a3",
+  "ton": "destansi",
+  "metin": "O adamı dünya, yüzyıllar sonra bir vampir adıyla tanıyacak: Drakula. Osmanlı ise ona çoktan başka bir isim vermişti. Kazıklı Voyvoda."
+ },
+ {
+  "id": "a4",
+  "ton": "merak",
+  "metin": "Peki bir zamanlar Osmanlı topraklarında yetişen bu prens, neden padişahın çadırına yürüdü? Ve o gece gerçekten ne oldu?"
+ },
+ {
+  "id": "b1",
+  "ton": "sakin",
+  "metin": "Hikâye yirmi yıl önce başlar. Eflak, Osmanlı ile Macaristan arasında sıkışmış küçük bir ülkedir. Voyvoda Drakul, sadakatinin karşılığı olarak iki oğlunu Osmanlı'ya rehin verir: Vlad ve Radu."
+ },
+ {
+  "id": "b2",
+  "ton": "merak",
+  "metin": "İki kardeş aynı yolu yürümez. Radu, Osmanlı'ya bağlı kalır. Vlad ise yıllar süren esaretten, içinde büyüyen bir öfkeyle ayrılır."
+ },
+ {
+  "id": "b3",
+  "ton": "sakin",
+  "metin": "Bin dört yüz elli altıda Vlad, Eflak tahtına oturur. İlk yıllarda haracını öder, sınır sakindir. Ama gözü artık başka bir ittifaktadır: Macar kralı."
+ },
+ {
+  "id": "b4",
+  "ton": "gergin",
+  "metin": "Sonra haraç kesilir. İstanbul'dan gelen çağrılar cevapsız kalır. Fatih, Niğbolu Beyi Hamza'yı gönderir. Hamza Bey, o görevden bir daha dönmeyecektir."
+ },
+ {
+  "id": "c1",
+  "ton": "gergin",
+  "metin": "Kış öyle serttir ki Tuna baştan başa donar. Vlad, atlılarını buzun üstünden karşıya geçirir. Kıyıdaki Osmanlı köyleri ve iskeleleri birer birer yanar."
+ },
+ {
+  "id": "c2",
+  "ton": "huzunlu",
+  "metin": "Vlad, Macar kralına yazdığı mektupta öldürdüklerini tek tek saydırdığını anlatır. Verdiği sayı yirmi üç binin üzerindedir. Çoğu asker değildi."
+ },
+ {
+  "id": "c3",
+  "ton": "destansi",
+  "metin": "Bu, artık bir sınır kavgası değildi. İstanbul'u alalı henüz dokuz yıl olmuştu. Fatih Sultan Mehmed, ordusunu topladı."
+ },
+ {
+  "id": "d1",
+  "ton": "sakin",
+  "metin": "Kaç asker yürüdü? Dönemin kaynakları yüz elli binden üç yüz bine kadar sayılar verir. Bugünün bazı tarihçileri ise çok daha azını, kırk bin civarını düşünür. Kesin olan şu: Vlad'ın gücü bunun yanında küçüktü."
+ },
+ {
+  "id": "d2",
+  "ton": "merak",
+  "metin": "Vlad'ın elinde birkaç on bin kişi vardı. Çoğu köylü, çoğu çoban. Açık bir ovada bu orduyla kazanamazdı. O da ovada savaşmamaya karar verdi."
+ },
+ {
+  "id": "d3",
+  "ton": "gergin",
+  "metin": "Önce Tuna geçilmeliydi. Karşı kıyıda Vlad bekliyordu. Bir gece, yeniçeriler seksen kadar kayığa bindi ve sessizce nehre açıldı."
+ },
+ {
+  "id": "d4",
+  "ton": "gergin",
+  "metin": "Kıyıya çıkar çıkmaz hendek kazdılar, mızraklarını toprağa dayadılar. Eflak atlıları üzerlerine geldi. Yüzlerce yeniçeri düştü. Ama siperler tutundu."
+ },
+ {
+  "id": "d5",
+  "ton": "destansi",
+  "metin": "Fatih, topların karşıya geçirilmesini emretti. Yüz yirmi kadar top konuşmaya başladığında Vlad geri çekildi. Tuna geçilmişti."
+ },
+ {
+  "id": "e1",
+  "ton": "merak",
+  "metin": "Sonra garip bir sessizlik başladı. Ordu yürüyor, ama kimseyle karşılaşmıyordu."
+ },
+ {
+  "id": "e2",
+  "ton": "gergin",
+  "metin": "Köyler boştu. Tarlalar yanmıştı. Kuyular zehirlenmişti. Vlad, kendi ülkesini düşmanına yem olmasın diye çöle çevirmişti."
+ },
+ {
+  "id": "e3",
+  "ton": "gergin",
+  "metin": "Haziran sıcağında günlerce yürüdüler. Geride kalan küçük birlikler, ormandan çıkan atlılarca vuruluyordu. Görünen bir ordu yoktu. Ama herkes izlendiğini biliyordu."
+ },
+ {
+  "id": "f1",
+  "ton": "destansi",
+  "metin": "On yedi Haziran akşamı ordu, başkent Târgovişte yakınlarında durdu. Ordugâhın çevresine hendekler kazıldı, kazıklar çakıldı, develer dizildi. Tam ortaya padişahın otağı kuruldu."
+ },
+ {
+  "id": "f2",
+  "ton": "merak",
+  "metin": "Bir kaynağa göre Vlad, gündüz kılık değiştirip bu ordugâhın içinde dolaştı. Fatih'in çadırının yerini kendi gözleriyle görmek istiyordu. Doğru mu, bilmiyoruz. Ama o gece, nereye gideceğini bilen bir adam gibi saldırdı."
+ },
+ {
+  "id": "f3",
+  "ton": "gergin",
+  "metin": "Gün batımından üç saat sonra, karanlık bir anda meşalelerle doldu. Yedi bin, belki on bin atlı, borular çalarak çadırların arasına daldı."
+ },
+ {
+  "id": "f4",
+  "ton": "gergin",
+  "metin": "Ordugâh karıştı. Uykudan fırlayanlar, dostla düşmanı ayıramıyordu. Çünkü saldırganların bir kısmı Osmanlı kıyafeti giymişti."
+ },
+ {
+  "id": "f5",
+  "ton": "destansi",
+  "metin": "Vlad, adamlarını tek bir noktaya sürdü. Büyük bir çadır. Önünde nöbetçiler. Fatih orada olmalıydı."
+ },
+ {
+  "id": "f6",
+  "ton": "merak",
+  "metin": "Ama orada değildi. Karanlıkta yanlış çadıra yönelmişlerdi. Orası padişahın değil, vezirleri Mahmud Paşa ile İshak Paşa'nın çadırıydı."
+ },
+ {
+  "id": "f7",
+  "ton": "destansi",
+  "metin": "Kaybedilen o birkaç dakika her şeyi değiştirdi. Yeniçeriler, otağın çevresinde saf tuttu. Hiç kimse yerini terk etmedi. Ve Vlad, Fatih'e bir daha o kadar yaklaşamadı."
+ },
+ {
+  "id": "g1",
+  "ton": "sakin",
+  "metin": "Çarpışma sabaha kadar sürdü. Gün ağarırken Vlad, kalan adamlarıyla ormana çekildi. Kayıplar üzerine anlatılanlar birbirini tutmaz. Osmanlı tarihçileri baskının püskürtüldüğünü yazar, Batılı kaynaklar ağır kayıptan söz eder."
+ },
+ {
+  "id": "g2",
+  "ton": "gergin",
+  "metin": "Ama tartışılmayan bir şey var: Fatih Sultan Mehmed hayattaydı. Ve geri dönmedi. Ertesi sabah ordu, Târgovişte'ye doğru yürüdü."
+ },
+ {
+  "id": "h1",
+  "ton": "huzunlu",
+  "metin": "Şehrin kapıları açıktı. İçeride kimse yoktu. Kaynaklar, yolda gördükleri manzaranın en cesur askerleri bile susturduğunu anlatır. Vlad'ın kurbanları, yol boyunca bir orman gibi dizilmişti."
+ },
+ {
+  "id": "h2",
+  "ton": "huzunlu",
+  "metin": "Aralarında, geri dönmeyen Hamza Bey de vardı. Fatih'in onları indirtip toprağa verdirdiği anlatılır."
+ },
+ {
+  "id": "h3",
+  "ton": "merak",
+  "metin": "Bu, bir ordunun değil, korkunun savaşıydı. Vlad, düşmanının dönüp gitmesini istiyordu. Fatih ise savaşı kılıçla değil, başka bir yoldan bitirecekti."
+ },
+ {
+  "id": "i1",
+  "ton": "destansi",
+  "metin": "O yolun adı Radu'ydu. Vlad'ın kardeşi. Yıllardır Osmanlı'nın yanında, sessizce bekleyen prens."
+ },
+ {
+  "id": "i2",
+  "ton": "sakin",
+  "metin": "Fatih, Radu'yu Eflak'ta bıraktı. Radu boyarlara tek bir şey önerdi: barış. Savaştan, yangından ve kendi voyvodalarından yorulan boyarlar, birer birer onun yanına geçti."
+ },
+ {
+  "id": "i3",
+  "ton": "gergin",
+  "metin": "Birkaç ay önce bütün Eflak'ı ayağa kaldıran Vlad, şimdi kendi ülkesinde yalnızdı. Dağlara, Macar kralına sığındı. Ama kral onu karşılamadı. Tutukladı."
+ },
+ {
+  "id": "j1",
+  "ton": "sakin",
+  "metin": "Drakula, yaklaşık on iki yıl esir kaldı. Bin dört yüz yetmiş altıda tahtına bir kez daha döndü. Aynı yıl içinde öldürüldü."
+ },
+ {
+  "id": "j2",
+  "ton": "merak",
+  "metin": "Yüzyıllar sonra bir yazar, onun adını bir romana verdi. Gerçek adam unutuldu, efsane kaldı."
+ },
+ {
+  "id": "j3",
+  "ton": "destansi",
+  "metin": "O gece karanlıkta yanlış çadıra giren atlılar, tarihi değiştirebilirdi. Değiştiremediler. Fatih Sultan Mehmed, on dokuz yıl daha hüküm sürdü."
+ }
+]
