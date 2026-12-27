@@ -1,6 +1,6 @@
 {
  "muzik_bas": 330,
- "hiz": 1.06,
+ "hiz": 1.18,
  "sessiz": [
   [
    "h3",
@@ -13,7 +13,7 @@
    "ton": "gergin",
    "gec": 0.05,
    "tr": "Bir gece, Drakula, Fatih'i öldürmek için yola çıktı.",
-   "en": "One night, Dracula set out to kill Mehmed the Conqueror.",
+   "en": "One night, Dracula rode out to kill Sultan Mehmed.",
    "yazi": [
     [
      "Bir gece Drakula",
@@ -21,7 +21,7 @@
     ],
     [
      "Fatih'i öldürmek için\\Nyola çıktı.",
-     "set out to kill\\NMehmed the Conqueror."
+     "rode out to kill\\NSultan Mehmed."
     ]
    ],
    "klip": [
@@ -45,7 +45,7 @@
    "id": "h2",
    "ton": "sakin",
    "tr": "Bin dört yüz altmış iki yazı. Fatih Sultan Mehmed, ordusuyla Eflak'ta.",
-   "en": "Summer, fourteen sixty-two. Sultan Mehmed is in Wallachia with his army.",
+   "en": "Summer, fourteen sixty-two. Sultan Mehmed's army is in Wallachia.",
    "yazi": [
     [
      "1462 yazı",
@@ -53,7 +53,7 @@
     ],
     [
      "Fatih Sultan Mehmed,\\Nordusuyla Eflak'ta.",
-     "Sultan Mehmed is in\\NWallachia with his army."
+     "Sultan Mehmed's army\\Nis in Wallachia."
     ]
    ],
    "klip": [
@@ -70,19 +70,19 @@
    "id": "h3",
    "ton": "merak",
    "tr": "Karşısında Kazıklı Voyvoda var: Drakula efsanesine adını veren adam. Açık savaşta şansı yok. O da geceyi seçiyor.",
-   "en": "Facing him: Vlad the Impaler, the man who gave Dracula his name. In open battle he has no chance. So he chooses the night.",
+   "en": "Against him: Vlad the Impaler, the real Dracula. He cannot win in the open. So he chooses the night.",
    "yazi": [
     [
      "Karşısında\\NKazıklı Voyvoda var:",
-     "Facing him:\\NVlad the Impaler,"
+     "Against him:\\NVlad the Impaler,"
     ],
     [
      "Drakula efsanesine\\Nadını veren adam.",
-     "the man who gave\\NDracula his name."
+     "the real Dracula."
     ],
     [
      "Açık savaşta şansı yok.",
-     "In open battle\\Nhe has no chance."
+     "He cannot win\\Nin the open."
     ],
     [
      "O da geceyi seçiyor.",
@@ -109,19 +109,19 @@
    "id": "h4",
    "ton": "gergin",
    "tr": "On yedi Haziran gecesi. Ordugâh uykuda. Binlerce atlı karanlıktan çıkıp çadırların arasına dalıyor. Hedef tek: Fatih'in çadırı.",
-   "en": "The night of June seventeenth. The camp is asleep. Thousands of riders burst out of the dark and in among the tents. One target: the Sultan's tent.",
+   "en": "The night of June seventeenth. The camp sleeps. Thousands of riders burst out of the dark. One target: the Sultan's tent.",
    "yazi": [
     [
      "17 Haziran gecesi.\\NOrdugâh uykuda.",
-     "The night of June 17.\\NThe camp is asleep."
+     "The night of June 17.\\NThe camp sleeps."
     ],
     [
      "Binlerce atlı\\Nkaranlıktan çıkıyor,",
-     "Thousands of riders\\Nburst out of the dark"
+     "Thousands of riders"
     ],
     [
      "çadırların arasına dalıyor.",
-     "and in among the tents."
+     "burst out of the dark."
     ],
     [
      "Hedef tek:\\NFatih'in çadırı.",
@@ -161,7 +161,7 @@
    "id": "h5",
    "ton": "merak",
    "tr": "Ama anlatılanlara göre, karanlıkta yanlış çadıra yöneliyorlar. Orada padişah yok, vezirler var.",
-   "en": "But, the story goes, in the darkness they head for the wrong tent. Not the Sultan's, but the viziers'.",
+   "en": "But, the story goes, they head for the wrong tent. Inside are the viziers, not the Sultan.",
    "yazi": [
     [
      "Ama anlatılanlara göre",
@@ -169,11 +169,11 @@
     ],
     [
      "karanlıkta yanlış çadıra\\Nyöneliyorlar.",
-     "in the dark they head\\Nfor the wrong tent."
+     "they head for\\Nthe wrong tent."
     ],
     [
      "Orada padişah yok,\\Nvezirler var.",
-     "Not the Sultan's,\\Nbut the viziers'."
+     "Inside are the viziers,\\Nnot the Sultan."
     ]
    ],
    "klip": [
@@ -196,7 +196,7 @@
    "id": "h6",
    "ton": "destansi",
    "tr": "Ordugâh toparlanıyor. Yeniçeriler saf tutuyor. Baskın sabaha karşı kırılıyor.",
-   "en": "The camp rallies. The Janissaries form their line. Toward dawn, the raid is broken.",
+   "en": "The camp rallies. The Janissaries form their line. By dawn, the raid is broken.",
    "yazi": [
     [
      "Ordugâh toparlanıyor.",
@@ -208,7 +208,7 @@
     ],
     [
      "Baskın sabaha karşı\\Nkırılıyor.",
-     "Toward dawn,\\Nthe raid is broken."
+     "By dawn,\\Nthe raid is broken."
     ]
    ],
    "klip": [
@@ -238,7 +238,7 @@
    "id": "h7",
    "ton": "sakin",
    "tr": "Drakula ormana çekiliyor, Fatih yoluna devam ediyor. Kısa süre sonra Eflak tahtında artık kardeşi Radu vardı.",
-   "en": "Dracula withdraws into the forest. Mehmed marches on. Soon it was his brother Radu who held the throne of Wallachia.",
+   "en": "Dracula withdraws into the forest. Mehmed marches on. Soon, his brother Radu held the throne of Wallachia.",
    "yazi": [
     [
      "Drakula ormana çekiliyor,",
@@ -250,7 +250,7 @@
     ],
     [
      "Kısa süre sonra\\NEflak tahtında",
-     "Soon the throne\\Nof Wallachia"
+     "Soon, the throne\\Nof Wallachia"
     ],
     [
      "artık kardeşi Radu vardı.",
@@ -277,7 +277,7 @@
    "id": "h8",
    "ton": "merak",
    "tr": "Bu savaşın filmi yakında, Harp Sineması'nda.",
-   "en": "The film of this war is coming soon, on Harp Sineması.",
+   "en": "The film is coming soon, on Harp Sineması.",
    "yazi": [
     [
      "Bu savaşın filmi yakında,",

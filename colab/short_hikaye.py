@@ -40,7 +40,7 @@ def tempo(w, h):
 V = {d: {k: tempo(w, hiz) for k, w in ses(d).items()} for d in ("tr", "en")}
 t = 0.0; Z = []; K = []; A = []
 for x in D["satir"]:
-    L = {d: len(V[d].get(x["id"], [])) / SR for d in V}; s = max(x.get("sure", 0), x.get("gec", .1) + max(L["tr"], L["en"] / 1.08) + x.get("pay", .25)); s = round(s * FPS) / FPS
+    L = {d: len(V[d].get(x["id"], [])) / SR for d in V}; s = max(x.get("sure", 0), x.get("gec", .1) + max(L["tr"], L["en"] / D.get("en_hiz", 1.2)) + x.get("pay", .25)); s = round(s * FPS) / FPS
     Z.append(dict(x, t=t, s=s, L=L)); top = sum(k.get("pay", 1) for k in x["klip"]); u = t
     for i, k in enumerate(x["klip"]):
         b = t + s if i == len(x["klip"]) - 1 else u + s * k.get("pay", 1) / top; K.append(dict(k, u=u, n=round(b * FPS) - round(u * FPS))); u = b
@@ -48,6 +48,11 @@ for x in D["satir"]:
     t += s
 print("SURE", round(t, 2), [(z["id"], round(z["t"], 1), round(z["s"], 1), {k: round(v, 1) for k, v in z["L"].items()}) for z in Z], flush=True)
 n = int(t * SR); P = []
+for k in K:                                                       # klip yetmezse son kare donar: önceden yakala
+    y = next((q for q in (f"{KL}/_iyi_film_{k['ad']}.mp4", f"{KL}/{k['ad']}.mp4") if os.path.exists(q)), None)
+    if y:
+        g_ = float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", y], capture_output=True, text=True).stdout) - k.get("bas", 0) - k["n"] / FPS
+        if g_ < 0: k["bas"] = max(0, k.get("bas", 0) + g_); print("KISA_KLIP", k["ad"], round(g_, 2), flush=True)
 for i, k in enumerate(K):
     v = next((q for q in (f"{KL}/_iyi_film_{k['ad']}.mp4", f"{KL}/{k['ad']}.mp4") if os.path.exists(q)), ""); v = v if v else glob.glob(f"{KL}/[0-9]*_{k['ad']}.mp4")[0]; sn = k["n"] / FPS
     if k.get("ses"):                                              # klibin kendi sahne sesi
@@ -82,7 +87,7 @@ for z in Z:
     if z.get("dev"): B.append(f"Dialogue: 0,{z_(z['t'] + z['dev'][1])},{z_(z['t'] + z['s'] - .1)},Dev,,0,0,0,,{{\\fad(120,150)\\fscx88\\fscy88\\t(0,220,\\fscx100\\fscy100)}}{z['dev'][0]}")
 open(f"{td}/y.ass", "w").write("\n".join(B) + "\n"); open(f"{td}/l.txt", "w").write("".join(f"file '{p}'\n" for p in P))
 kos("ffmpeg", "-nostdin", "-v", "error", "-y", "-f", "concat", "-safe", "0", "-i", f"{td}/l.txt", "-loop", "1", "-i", "ai_motor/marka/hs_logo.png", "-i", f"{td}/tr_son.wav", "-filter_complex",
-    f"[0:v]ass={td}/y.ass:fontsdir=ai_motor/yazitipi[a];[1]scale=104:104,format=rgba,colorchannelmixer=aa=0.6[l];[a][l]overlay=40:64:shortest=1,format=yuv420p[v]", "-map", "[v]", "-map", "2:a", "-t", f"{t:.3f}", "-c:v", "libx264", "-crf", "16", "-preset", "medium", "-c:a", "aac", "-b:a", "256k", "-movflags", "+faststart", C + ".mp4")
+    f"[0:v]ass={td}/y.ass:fontsdir=ai_motor/yazitipi[a];[1]scale=104:104,format=rgba,colorchannelmixer=aa=0.6[l];[a][l]overlay=40:64:shortest=1,format=yuv420p[v]", "-map", "[v]", "-map", "2:a", "-t", f"{t:.3f}", "-c:v", "libx264", "-crf", "15", "-preset", "veryfast", "-c:a", "aac", "-b:a", "256k", "-movflags", "+faststart", C + ".mp4")
 kos("ffmpeg", "-nostdin", "-v", "error", "-y", "-i", f"{td}/en_son.wav", "-t", f"{t:.3f}", "-c:a", "aac", "-b:a", "256k", "-movflags", "+faststart", C + "_EN_SES.m4a")
 for d in Y: open(f"{C}_{d}.srt", "w").write("".join(f"{i + 1}\n{F.srt_zaman(a)} --> {F.srt_zaman(b)}\n{m}\n\n" for i, (a, b, m) in enumerate(Y[d])))
 kos("ffmpeg", "-nostdin", "-v", "error", "-y", "-i", C + ".mp4", "-vf", f"fps=1/{t / 24:.4f},scale=216:-1,tile=12x2", "-frames:v", "1", C + "_kontrol.jpg")
