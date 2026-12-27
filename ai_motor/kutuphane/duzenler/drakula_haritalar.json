@@ -582,9 +582,9 @@
   "sure": 12,
   "olcek": "sefer",
   "konum": {
-   "lat": 44.8,
-   "lon": 25.2,
-   "yari_km": 600
+   "lat": 44.6,
+   "lon": 25.0,
+   "yari_km": 900
   },
   "abarti": 5,
   "baslik": "Vlad'ın hesabı",
@@ -721,13 +721,13 @@
     "alt": "Ordu nehri geçemesin",
     "taraf": 1,
     "yer": [
-     43.8,
-     25.4
+     43.89,
+     26.0
     ],
     "ac": 3.2,
     "ofs": [
-     60,
-     170
+     230,
+     50
     ]
    },
    {
@@ -910,9 +910,9 @@
   "sure": 8,
   "olcek": "sefer",
   "konum": {
-   "lat": 44.35,
+   "lat": 44.4,
    "lon": 25.3,
-   "yari_km": 260
+   "yari_km": 400
   },
   "abarti": 4,
   "baslik": "Boşaltılmış ülke",
@@ -1092,9 +1092,9 @@
   "sure": 8,
   "olcek": "sefer",
   "konum": {
-   "lat": 44.9,
+   "lat": 44.8,
    "lon": 25.2,
-   "yari_km": 420
+   "yari_km": 640
   },
   "abarti": 5,
   "baslik": "Eflak el değiştiriyor",
