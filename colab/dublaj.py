@@ -47,5 +47,5 @@ kar = B + V[:, None]; sf.write(f"{G}/kar.wav", kar / max(1., float(np.abs(kar).m
 c = f"{CIK}/{ad}_EN"; kos(["ffmpeg", "-nostdin", "-v", "error", "-y", "-i", f"{G}/son.wav", "-c:a", "aac", "-b:a", "256k", "-movflags", "+faststart", c + ".m4a"])
 alt += [(x["bas"] + .2, x["son"] - .2, f"{x['kisi']}: {x['metin']}") for x in D["konusma"]]; alt.sort()
 open(c + ".srt", "w").write("".join(f"{j + 1}\n{F.srt_zaman(a)} --> {F.srt_zaman(b)}\n{t}\n\n" for j, (a, b, t) in enumerate(alt)))
-kos(["ffmpeg", "-nostdin", "-v", "error", "-y", "-i", FILM, "-i", c + ".m4a", "-map", "0:v", "-map", "1:a", "-vf", "scale=854:-2", "-c:v", "libx264", "-crf", "28", "-preset", "veryfast", "-c:a", "copy", "-shortest", c + "_dinle.mp4"])
-print("HIZLANAN", len(uz), uz[:12]); print("DUBLAJ_TAMAM", F.sure_olc(FILM), F.sure_olc(c + ".m4a"))
+if os.environ.get("DINLE", "1") == "1": kos(["ffmpeg", "-nostdin", "-v", "error", "-y", "-i", FILM, "-i", c + ".m4a", "-map", "0:v", "-map", "1:a", "-vf", "scale=854:-2", "-c:v", "libx264", "-crf", "28", "-preset", "veryfast", "-c:a", "copy", "-shortest", c + "_dinle.mp4"])
+print("HIZLANAN", len(uz), "SIGMAYAN", [u for u in uz if u[0] > 1.15]); print("DUBLAJ_TAMAM", F.sure_olc(FILM), F.sure_olc(c + ".m4a"))
