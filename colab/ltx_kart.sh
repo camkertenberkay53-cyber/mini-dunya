@@ -7,7 +7,7 @@ D=/content/ltx25; M=$D/models; C=/content/ltx; mkdir -p $C; export PYTORCH_CUDA_
   uv pip install -q --python .venv/bin/python --torch-backend=auto torch torchvision torchaudio einops numpy colour-science 'transformers>=5.8.0,<5.15' safetensors accelerate 'scipy>=1.14' av tqdm pillow openimageio 'cloudpickle>=3.1'
   for p in core pipelines; do uv pip install -q --python .venv/bin/python --no-deps -e packages/ltx-$p; done; echo "KURULUM $(date +%T)"; }
 T=diffusion_models/ltx-2.5-22b-distilled-transformer-bf16.safetensors; G=text_encoders/gemma4-12b-with-proj-ltx-2.5-bf16.safetensors; V=vae/ltx-2.5-video-vae-bf16.safetensors; A=vae/ltx-2.5-audio-vae-bf16.safetensors; U=latent_upscale_models/ltx-2.5-latent-spatial-upscaler-x2-bf16-1.0.safetensors; H=model_patches/ltx-2.5-duration-head-bf16.safetensors
-for f in $T $G $V $A $U $H; do (mkdir -p $M/$(dirname $f); [ -s $M/$f.tamam ] || { curl -sL --retry 5 -C - -o $M/$f "https://huggingface.co/comfyicu/LTX-2.5/resolve/main/$f" && date > $M/$f.tamam; }; echo "INDI $f $(du -h $M/$f | cut -f1) $(date +%T)") & done; wait
+for f in $T $G $V $A $U $H; do (mkdir -p $M/$(dirname $f); [ -s $M/$f.tamam ] || { if command -v aria2c > /dev/null; then rm -f $M/$f; aria2c -q -x16 -s16 -k8M --file-allocation=none -d $M -o $f "https://huggingface.co/comfyicu/LTX-2.5/resolve/main/$f"; else curl -sL --retry 5 -C - -o $M/$f "https://huggingface.co/comfyicu/LTX-2.5/resolve/main/$f"; fi && date > $M/$f.tamam; }; echo "INDI $f $(du -h $M/$f | cut -f1) $(date +%T)") & done; wait
 echo "31eb3cad89b9e54e99dd3baf286f70825ac4f6c660a70d9184d895be76d7bff4  $M/$T" | sha256sum -c 2>&1 | tail -1
 # ekran kartı sırası: /content/ekran.kilit (FlashVSR denemesi de aynı kilidi bekler)
 istem() { python3 - "$1" <<'P'
