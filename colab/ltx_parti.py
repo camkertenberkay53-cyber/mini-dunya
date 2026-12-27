@@ -12,6 +12,7 @@ def komut(x, n):
     k = ["flock", "/content/ekran.kilit", D + "/.venv/bin/python", "-m", "ltx_pipelines.distilled"]
     for a, b in Y.items(): k += [a, f"{M}{b}.safetensors"]
     k += ["--image", f"{KR}/{x['id']}.jpg", "0", "1.0"]
+    for ad, t in x.get("ara", []): k += ["--image", f"{KR}/{ad}.jpg", str(int(t * 24)), str(x.get("guc", 0.7)), "guide"]      # ara ana kareler: [ad, saniye]
     if os.path.exists(f"{KR}/{x['id']}_son.jpg"): k += ["--image", f"{KR}/{x['id']}_son.jpg", str(x["sure"] * 24), "0.9", "guide"]      # son kare varsa bitişi sabitler
     return k + ["--prompt", x["hareket"], "--width", str(en), "--height", str(boy), "--num-frames", str(x["sure"] * 24 + 1), "--frame-rate", "24", "--seed", str(41 + n), "--quantization", "fp8-cast", "--output-path", f"{C}/{x['id']}_{n}.mp4"]
 
@@ -22,6 +23,8 @@ if __name__ == "__main__":
             if n > x["deneme"]: continue
             o = f"{C}/{x['id']}_{n}.mp4"
             if os.path.exists(o): continue
+            if x.get("onceki"):                                  # kesintisiz film: bu klip, önceki klibin son karesinden başlar
+                subprocess.run(["ffmpeg", "-nostdin", "-v", "error", "-y", "-sseof", "-0.5", "-i", f"{C}/{x['onceki']}_1.mp4", "-update", "1", "-q:v", "1", f"{KR}/{x['id']}.jpg"])
             if not os.path.exists(f"{KR}/{x['id']}.jpg"): print("KARE YOK", x["id"], flush=True); continue
             t = time.time(); r = subprocess.run(komut(x, n), cwd=D, capture_output=True, text=True, env=dict(os.environ, PYTORCH_CUDA_ALLOC_CONF="expandable_segments:True"))
             print("TAMAM" if os.path.exists(o) else "OLMADI " + r.stderr[-300:], x["id"], n, round(time.time() - t), "sn", flush=True)

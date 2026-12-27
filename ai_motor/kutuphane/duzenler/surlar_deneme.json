@@ -1,0 +1,43 @@
+{
+ "konu": "Surlar 1453, 30 sn kesintisiz deneme",
+ "cekim": [
+  {
+   "id": "z1",
+   "sure": 10,
+   "deneme": 1,
+   "ara": [
+    [
+     "s2_cekis",
+     5
+    ]
+   ],
+   "hareket": "First-person view through the eyes of the climbing soldier. His own hands in dark red sleeves climb the wooden ladder very fast, hand over hand, rung after rung, the camera shakes with every step and rushes upward along the stone wall. The defender above thrusts down a wooden pole; the climber grabs the pole with one hand and yanks it hard, the defender loses balance and tumbles away to the side out of view. The climber heaves himself over the battlement onto the wall walk, his curved sabre comes up in his right hand, and another defender with a round shield charges at him. One continuous unbroken handheld shot, no cut. Real-time full speed, fast sharp movement, abrupt weight shifts, short shutter, crisp motion, no slow motion, no blood, all bodies and blades stay solid and separate. Sound: roaring battle, heavy breathing, wood creaking, metal clashes, distant soldiers shouting, no music, no speech."
+  },
+  {
+   "id": "z2",
+   "sure": 10,
+   "deneme": 1,
+   "onceki": "z1",
+   "ara": [
+    [
+     "s4_omuz",
+     4
+    ]
+   ],
+   "hareket": "Starts as first-person view on the stone wall walk with his own hand and curved sabre in frame, the shield-bearing defender charges. The view whips fast to the left through thick smoke and slides out behind the shoulder of the same Ottoman soldier Hasan with the rolled red banner on his back. Hasan and the defender fight: the defender cuts down, Hasan sidesteps, parries and strikes at the round shield, they circle quickly. The camera whips around with them to the side. One continuous unbroken handheld shot, no cut. Real-time full speed, fast sharp movement, abrupt weight shifts, short shutter, crisp motion, no slow motion, no blood, all bodies and blades stay solid and separate. Sound: roaring battle, heavy breathing, wood creaking, metal clashes, distant soldiers shouting, no music, no speech."
+  },
+  {
+   "id": "z3",
+   "sure": 10,
+   "deneme": 1,
+   "onceki": "z2",
+   "ara": [
+    [
+     "s6_savrulma",
+     5
+    ]
+   ],
+   "hareket": "Hasan parries, shoves the defender hard with his shoulder; the defender stumbles back, drops his straight sword and sits down against the battlement. Hasan does not stop, he strides past toward the camera and breaks into a run along the stone wall walk, the camera races backwards in front of him, smoke streaming by, his sabre in hand, the rolled red banner on his back. One continuous unbroken handheld shot, no cut. Real-time full speed, fast sharp movement, abrupt weight shifts, short shutter, crisp motion, no slow motion, no blood, all bodies and blades stay solid and separate. Sound: roaring battle, heavy breathing, wood creaking, metal clashes, distant soldiers shouting, no music, no speech."
+  }
+ ]
+}
