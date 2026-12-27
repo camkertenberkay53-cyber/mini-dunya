@@ -1,0 +1,44 @@
+{
+ "konu": "Surlar 1453 açılış v2 (26 sn, amaç: sancağı devralır, kuleye koşar)",
+ "cekim": [
+  {
+   "id": "y1",
+   "sure": 5,
+   "deneme": 1,
+   "son_guc": 0.75,
+   "hareket": "The camera races close behind Hasan as he sprints toward the enormous city wall among running Ottoman soldiers in dark red, arrows hiss past, earth bursts up from a cannon impact far to the left. The young banner bearer running ahead of him stumbles and drops to one knee; Hasan reaches him at full speed, the camera swings around to the side of Hasan's face, and Hasan leans down and grabs the banner pole. Raw realistic live-action footage, real weight and gravity, true human speed, dust and debris. Nobody pauses or waits: everything keeps moving until the last frame. One continuous unbroken fast handheld shot, no cut, no slow motion, short shutter, crisp motion, no blood, all bodies and blades stay solid and separate, faces and clothes stay the same. Sound: roaring battle, heavy breathing, running boots, metal clashes, soldiers shouting far away, no music."
+  },
+  {
+   "id": "y2",
+   "sure": 4,
+   "deneme": 1,
+   "son_guc": 0.75,
+   "hareket": "Hasan pulls the banner pole out of the kneeling young soldier's hand, rolls the dark red banner around it and slings it on his back while already running to the ladder; the camera rushes forward over his shoulder into his own eyes, and his two hands in dark red sleeves seize the ladder rungs, looking steeply up at the defender on top. Raw realistic live-action footage, real weight and gravity, true human speed, dust and debris. Nobody pauses or waits: everything keeps moving until the last frame. One continuous unbroken fast handheld shot, no cut, no slow motion, short shutter, crisp motion, no blood, all bodies and blades stay solid and separate, faces and clothes stay the same. Sound: roaring battle, heavy breathing, running boots, metal clashes, soldiers shouting far away, no music.",
+   "onceki": "y1"
+  },
+  {
+   "id": "y3",
+   "sure": 6,
+   "deneme": 1,
+   "son_guc": 0.75,
+   "hareket": "First-person view through Hasan's eyes. He climbs the ladder very fast, hand over hand, the camera shaking with each rung. The defender above stabs down with a pole, Hasan grabs it and rips it aside in one quick pull, the defender tumbles away out of view. Hasan throws himself over the battlement onto the wall walk, his curved sabre comes up, and a shield-bearing defender is already charging at him. Raw realistic live-action footage, real weight and gravity, true human speed, dust and debris. Nobody pauses or waits: everything keeps moving until the last frame. One continuous unbroken fast handheld shot, no cut, no slow motion, short shutter, crisp motion, no blood, all bodies and blades stay solid and separate, faces and clothes stay the same. Sound: roaring battle, heavy breathing, running boots, metal clashes, soldiers shouting far away, no music.",
+   "onceki": "y2"
+  },
+  {
+   "id": "y4",
+   "sure": 5,
+   "deneme": 1,
+   "son_guc": 0.75,
+   "hareket": "First-person view through Hasan's eyes. The defender charges and cuts down, Hasan's curved sabre knocks the straight sword aside with one hard clash, Hasan spins past, the defender swings back with the shield, and Hasan kicks the round shield with full force; the defender flies backwards off his feet. Raw realistic live-action footage, real weight and gravity, true human speed, dust and debris. Nobody pauses or waits: everything keeps moving until the last frame. One continuous unbroken fast handheld shot, no cut, no slow motion, short shutter, crisp motion, no blood, all bodies and blades stay solid and separate, faces and clothes stay the same. Sound: roaring battle, heavy breathing, running boots, metal clashes, soldiers shouting far away, no music.",
+   "onceki": "y3"
+  },
+  {
+   "id": "y5",
+   "sure": 6,
+   "deneme": 1,
+   "son_guc": 0.75,
+   "hareket": "The kicked defender falls away behind the camera and is gone. The view bursts forward out of Hasan's eyes over his shoulder to just behind him as he breaks into a full sprint along the wall walk with the rolled red banner on his back and sabre in hand, toward the tall square tower; three defenders run at him from the tower, he does not slow down, the camera races after him. Raw realistic live-action footage, real weight and gravity, true human speed, dust and debris. Nobody pauses or waits: everything keeps moving until the last frame. One continuous unbroken fast handheld shot, no cut, no slow motion, short shutter, crisp motion, no blood, all bodies and blades stay solid and separate, faces and clothes stay the same. Sound: roaring battle, heavy breathing, running boots, metal clashes, soldiers shouting far away, no music.",
+   "onceki": "y4"
+  }
+ ]
+}

@@ -9,3 +9,6 @@ Talep kanıtı (YouTube araması 27 Aralık): Fetih 1453 sancak sahnesi 3:06 →
 KAMERA (kullanıcı, 20:53): iki bakış dönüşümlü, hep Hasan'da. A) omuz arkası/yanından hızlı takip, B) Hasan'ın gözünden (kendi elleri, kılıcı, kalkanı kadrajda). Geçişler kesmesiz: kamera omzundan başının içine girer gibi yaklaşır, savurmada (whip) ya da kalkan kadrajı kapatınca bakış değişir. Hızlı el kamerası, hızlı dövüş, soluksuz; hiçbir plan durmaz.
 Göz bakışı: koşu, merdiven tırmanışı, 3. rakibin mızrağı, son rakibin üstüne gelişi. Dış bakış: 1'e 1 hamleler, sancağın dikilişi.
 Yarar: göz bakışında yüz görünmez, yüz kayması sıfırlanır; her B bölümü bir yenileme noktasıdır.
+## Deneme 1 sonucu (27 Aralık 21:36, 0,34 $): kullanıcı BEĞENMEDİ ("çok anlamsız ve kötü")
+Neden: hikâye/amaç yok; ortaya konan kılavuz kareler (ara) ve birbirine benzeyen baş/son kare oyuncuyu bekletti (12-14, 18-20, 22-30. sn). Kural: ARA kare YOK; klip 4-6 sn, tek hamle; son kare hareketin ortasında; baş ve son kare birbirinden çok farklı; düşen rakip hemen kadrajdan çıkar.
+Yeni açılış (surlar_acilis2): hücum → sancaktar dizinin üstüne çöker, Hasan sancağı alır (AMAÇ) → merdiven (kendi gözünden) → sur, tekme → kuleye koşu, üç rakip.
