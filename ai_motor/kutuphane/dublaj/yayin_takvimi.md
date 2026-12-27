@@ -83,3 +83,6 @@ Maps: Sentinel-2 cloudless, EOX IT Services GmbH (Contains modified Copernicus S
 🎬 Son filmimiz, Otlukbeli 1473: https://youtu.be/CJracfV227Q
 Sahneler yapay zekâ ile üretilmiş temsilî canlandırmalardır.
 #fatihsultanmehmed #drakula #osmanlı #tarih #shorts
+
+## Fikir: kesintisiz özel film (27 Aralık, kullanıcının isteği)
+4-5 dakika, hiç kesme yok, tek kamera bir adamı takip eder. Çarşamba/pazar filmlerinin yerine değil, ek. Adaylar: Gemiler Karada 1453 (öneri), Truva Atı'nın içi, baskın gecesi. Klipler son kareden devam eder, geçişler duman/karanlık/önden geçenle gizlenir. Önce 30 sn deneme (onayla), 2 Ocak Cumartesi'den sonra.
