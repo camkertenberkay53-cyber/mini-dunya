@@ -88,8 +88,8 @@
   "tur": "tek",
   "ad": "Top",
   "satir": [
-   "Tuna'nın karşısına",
-   "geçirilen, yaklaşık"
+   "Yaklaşık sayı",
+   "Tuna'nın karşısına geçti"
   ],
   "buyuk": "120"
  },
@@ -222,8 +222,8 @@
   "tur": "tek",
   "ad": "Kayık",
   "satir": [
-   "gecenin karanlığında",
-   "yaklaşık"
+   "Yaklaşık sayı",
+   "gecenin karanlığında"
   ],
   "buyuk": "80"
  },
