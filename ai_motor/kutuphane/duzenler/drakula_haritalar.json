@@ -584,6 +584,25 @@
   ]
  },
  "yergogu": {
+  "nehirler": [
+   {
+    "ad": "tuna_ince",
+    "ac": 0.1,
+    "sur": 1.6
+   }
+  ],
+  "yazilar": [
+   {
+    "ad": "TUNA",
+    "yer": [
+     43.8,
+     26.12
+    ],
+    "ac": 0.8,
+    "punto": 30,
+    "al": 0.9
+   }
+  ],
   "sure": 8,
   "olcek": "sefer",
   "stil": "atlas",
@@ -1064,6 +1083,13 @@
   "not": "Geçiş yeri kaynaklarda farklı verilir; temsilî gösterim"
  },
  "yanik_ulke": {
+  "nehirler": [
+   {
+    "ad": "tuna_ince",
+    "ac": 0.1,
+    "sur": 1.6
+   }
+  ],
   "sure": 8,
   "olcek": "sefer",
   "stil": "atlas",
@@ -1102,6 +1128,8 @@
   "alanlar": [
    {
     "taraf": 2,
+    "sinir": 0,
+    "dolgu": 0.12,
     "ac": 2.2,
     "kose": [
      [

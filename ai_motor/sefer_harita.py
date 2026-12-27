@@ -27,7 +27,7 @@ def egri(P, n=260, kapali=False):
     u = np.r_[0, np.cumsum(np.hypot(*np.diff(q, axis=0).T))]; t = np.linspace(0, u[-1], n); return np.stack([np.interp(t, u, q[:, 0]), np.interp(t, u, q[:, 1])], 1)
 
 
-def atlas(t, dem, m_px):
+def atlas(t, dem, m_px, gr=.45):
     """ATLAS ZEMİNİ (geniş haritalar, 27 Aralık: kullanıcı "çok daha kaliteli harita" istedi): uydu dokusu + yükseklik renkleri + iki ölçekli kabartma gölgesi + derinliğe göre koyulaşan deniz + aydınlık kıyı.
     t: uydu RGB uint8 · dem: metre (deniz eksi) · dönüş: RGB uint8"""
     import cv2
@@ -39,14 +39,15 @@ def atlas(t, dem, m_px):
     den = cv2.GaussianBlur((dem < -1).astype(np.float32), (0, 0), 1.3); kiyi = cv2.GaussianBlur((dem < -1).astype(np.float32), (0, 0), max(3., 14000 / m_px)); der = np.clip(-dem / 2100, 0, 1) ** .55
     yuk = np.clip(kara, 0, 2600); gri = cv2.cvtColor(t, cv2.COLOR_RGB2GRAY).astype(np.float32); cik_ = np.empty_like(t)
     for c, (d, al) in enumerate(zip(((84, 38, 13), (118, 66, 30), (126, 84, 46)), ((96, 126, 150, 176, 214), (104, 118, 128, 156, 204), (70, 78, 92, 122, 186)))):
-        tint = np.interp(yuk, (0, 250, 700, 1400, 2600), al).astype(np.float32); u = t[..., c].astype(np.float32); u = .55 * u + .45 * gri
+        tint = np.interp(yuk, (0, 250, 700, 1400, 2600), al).astype(np.float32); u = t[..., c].astype(np.float32); u = (1 - gr) * u + gr * gri
         k = (.58 * tint + .70 * u * (tint / 118.)) * golge                                           # kara
         m = d[1] + (d[2] - d[1]) * der + (d[0] - d[1]) * np.clip(1 - kiyi, 0, 1) * 1.25               # deniz: kıyıda açık, açıkta koyu
         cik_[..., c] = np.clip(k * (1 - den) + m * den, 0, 255)
     return cik_
 
 
-NEHIR = dict(tuna=[[44.82, 20.45], [44.66, 20.93], [44.66, 21.63], [44.55, 22.0], [44.72, 22.40], [44.62, 22.67], [44.27, 22.60], [43.99, 22.93], [43.83, 23.24], [43.79, 23.73], [43.74, 23.96], [43.77, 24.50], [43.71, 24.90], [43.62, 25.35], [43.85, 25.95], [44.05, 26.61], [44.12, 27.26], [44.34, 28.03], [44.69, 27.95], [45.27, 27.97], [45.43, 28.05], [45.18, 28.80], [45.16, 29.66]])
+NEHIR = dict(tuna=[[44.82, 20.45], [44.66, 20.93], [44.66, 21.63], [44.55, 22.0], [44.72, 22.40], [44.62, 22.67], [44.27, 22.60], [43.99, 22.93], [43.83, 23.24], [43.79, 23.73], [43.74, 23.96], [43.77, 24.50], [43.71, 24.90], [43.62, 25.35], [43.85, 25.95], [44.05, 26.61], [44.12, 27.26], [44.34, 28.03], [44.69, 27.95], [45.27, 27.97], [45.43, 28.05], [45.18, 28.80], [45.16, 29.66]],
+             tuna_ince=[[43.78, 24.20], [43.76, 24.35], [43.735, 24.50], [43.72, 24.65], [43.70, 24.78], [43.71, 24.90], [43.69, 25.00], [43.66, 25.12], [43.64, 25.25], [43.62, 25.35], [43.635, 25.47], [43.65, 25.55], [43.69, 25.67], [43.75, 25.80], [43.81, 25.90], [43.87, 25.965], [43.93, 26.08], [43.975, 26.20], [44.005, 26.35], [44.03, 26.48], [44.055, 26.62], [44.09, 26.78], [44.12, 26.95], [44.12, 27.26]])
 
 
 class Harita(O.Sahne):
@@ -58,7 +59,7 @@ class Harita(O.Sahne):
         t = np.fromfile(s.d + "/tex", np.uint8).reshape(N, N, 3).astype(np.float32); g = t.mean(2, keepdims=True); k = .62 if s.genis else (.95 if S.get("zemin") == "bozkir" else .55)
         if S.get("stil") == "atlas":
             onb = f"/tmp/arazi_onbellek/{s.kon['lat']:.3f}_{s.kon['lon']:.3f}_{s.kon['yari_km']}_{N}.npz"; q = np.load(onb) if os.path.exists(onb) else None
-            t = atlas(q["u"] if q is not None else t.astype(np.uint8), (q["d"] if q is not None else s.hpx * s.m_px / s.ab).astype(np.float32), s.m_px); t = np.ascontiguousarray(t); S = dict(S, isik=S.get("isik", 1.)); g = 0; k = 1
+            t = atlas(q["u"] if q is not None else t.astype(np.uint8), (q["d"] if q is not None else s.hpx * s.m_px / s.ab).astype(np.float32), s.m_px, .45 if s.kon["yari_km"] > 500 else .72); t = np.ascontiguousarray(t); S = dict(S, isik=S.get("isik", 1.)); g = 0; k = 1
         t = (g + (t - g) * k) * np.array([1.03, .985, .90]) * S.get("isik", .84 if s.genis else .92); np.clip(t, 0, 255).astype(np.uint8).tofile(s.d + "/tex")
         s.atlas = s.S.get("stil") == "atlas"; s.nehir = [dict(e, _p=egri([s.yer(p) for p in NEHIR[e["ad"]]], 600)) for e in s.S.get("nehirler", [])]
         s.alan = [dict(a, _p=s.dogal(egri([s.yer(p) for p in a["kose"]], 900, True)) if s.atlas else egri([s.yer(p) for p in a["kose"]], 320, True)) for a in S.get("alanlar", [])]
@@ -118,7 +119,9 @@ class Harita(O.Sahne):
                     m = s.yer(y["yer"]); r = y["km"] * 1000 / s.m_px * max(.02, yum((t - z(a, "ac", .2)) / y["sur"])); cr.new_path(); s.cokgen(cr, s.pr([m + r * (1 + .07 * math.sin(3 * b + 1) + .05 * math.sin(7 * b)) * np.array([math.cos(b), math.sin(b)]) for b in np.linspace(0, 2 * math.pi, 120)], kam)); dalga = cr.copy_path(); cr.clip(); cr.append_path(yol); cr.clip(); cr.append_path(dalga); cr.set_source_rgba(*R, .30 * f); cr.set_line_width(40); cr.stroke_preserve(); cr.set_source_rgba(1, .62, .50, .55 * f); cr.set_line_width(5); cr.stroke(); cr.append_path(yol)
                 cr.set_source_rgba(*R, a.get("dolgu", .16) * f); cr.fill_preserve(); cr.save(); cr.clip()
                 for en, al in [(190 - 10 * i, .016 + .0024 * i) for i in range(18)]: cr.new_path(); cr.append_path(yol); cr.set_source_rgba(*R, al * f); cr.set_line_width(en); cr.stroke()
-                cr.restore(); cr.new_path(); cr.append_path(yol); cr.set_source_rgba(.03, .02, .01, .55 * f); cr.set_line_width(6.5); cr.stroke_preserve(); cr.set_source_rgba(*(min(1, c * .62 + .44) for c in R), .97 * f); cr.set_line_width(3.); cr.stroke(); cr.restore(); continue
+                cr.restore(); cr.new_path()
+                if not a.get("sinir", 1): cr.restore(); continue
+                cr.append_path(yol); cr.set_source_rgba(.03, .02, .01, .55 * f); cr.set_line_width(6.5); cr.stroke_preserve(); cr.set_source_rgba(*(min(1, c * .62 + .44) for c in R), .97 * f); cr.set_line_width(3.); cr.stroke(); cr.restore(); continue
             cr.set_source_rgba(*R, a.get("dolgu", .17) * f); cr.fill_preserve(); cr.set_source_rgba(*R, .22 * f); cr.set_line_width(12 if isinstance(s, Plaka) else 26); cr.stroke_preserve(); cr.set_source_rgba(*R, .34 * f); cr.set_line_width(9); cr.stroke_preserve()
             cr.set_source_rgba(*(min(1, c * .6 + .42) for c in R), .92 * f); cr.set_line_width(2.6); cr.stroke()
         for e in s.nehir: s.nehir_ciz(cr, e, t, kam)
