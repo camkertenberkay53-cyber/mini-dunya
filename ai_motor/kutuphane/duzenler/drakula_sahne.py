@@ -39,7 +39,7 @@ g2|c:fatih_safak c:sabah_yuruyus+devam
 g3|K:neden:14.8 c:sabah_ordugah c:yeniceri_yuz
 h1|c:acik_kapi+bos_sehir c:sisli_yol c:susan_asker
 h2|c:defin+defin2 c:hamza_sancak
-h3|c:fatih_dusunce+karar c:kaftan c:sisli_ova
+h3|c:fatih_dusunce+karar c:kaftan c:sisli_ova+abone
 i1|c:radu_atli+radu2 c:radu_yakin
 i2|H:radu_yayilma c:boyar_toplanti+boyar c:radu_boyar+baris
 i3|c:vlad_dag c:karpat+siginma c:tutuklama+tutsak
@@ -54,7 +54,7 @@ KART = dict(  # klip üstü yazılar: tür, ad, satırlar
  gales="isim1|Galeş|Gelmeyen ikinci kolun komutanı;bazı kaynaklara göre", bos_sehir="tarih|Târgovişte|Haziran 1462 · kapılar açık, şehir boş", radu2="isim0|Radu|Eflak'ın yeni voyvodası", baris="tek|Radu'nun teklifi|Barış, düşük haraç,;evine dönmek", tutsak="tarih|Karpatlar|Kasım 1462 · Vlad tutuklandı", pusu="canli|Eflak atlıları|7.000 - 10.000 atlı, meşaleler sönük", soru="canli|Osmanlı ordugâhı|Fatih'in otağı tam ortada", tuna="canli|Tuna|İki dünya arasındaki sınır", macar="isim1|Matthias Corvinus|Macar kralı;Vlad'ın beklediği müttefik", gecit="canli|Dar geçit|Hamza Bey'in yolu burada kesildi", yergogu2="canli|Yergöğü Kalesi|Kılık değiştirerek alındı", iskele="canli|Yanan iskeleler|Amaç: ordunun nehri geçememesi",
  topcu="canli|Topçu birliği|Tuna geçişinin anahtarı", gelmedi="canli|Macar yardımı|Hiç gelmedi", kayik="tek80|Kayık|Yaklaşık sayı;gecenin karanlığında", gecildi="canli|Tuna geçildi|Haziran 1462 başı", gunler="canli|Yürüyüş|Altı günden uzun, karşılarında kimse yok", susuz="canli|Su yok|Kuyular kullanılamaz hâlde", izlen="canli|Gerilla|Koldan ayrılan küçük birlikler hedefte", ikikol="canli|Plan|Biri saldıracak, öbürü arkadan vuracak", otag="canli|Hedef|Padişahın otağı",
  kacatli="canli|Baskın başladı|Meşale, boru sesi, dört yandan atlı", kilik2="canli|Kim kim?|Saldıranların bir kısmı Osmanlı kıyafetinde", hedef="canli|Vlad'ın hedefi|Tek çadır, tek kişi", saf="canli|Yeniçeriler|Otağın çevresinde saf tuttu", cember="canli|Çember daralıyor|İkinci kol hâlâ yok", safak="canli|Şafak|Saatler süren çarpışma bitti", devam="canli|Târgovişte'ye doğru|Ordu geri dönmedi", defin2="canli|Hamza Bey ve arkadaşları|Toprağa verildi",
- karar="canli|Yeni plan|Kılıç değil, Radu", boyar="tek|Boyar|Eflak'ın toprak;sahibi soyluları", siginma="canli|Vlad'ın kaçışı|Karpatlar üzerinden Macar topraklarına", kule2="canli|Vişegrad|Yaklaşık 12 yıl esaret", son="canli|1481|Fatih'in saltanatının son yılı", roman="tek1897|Dracula|Bram Stoker'ın romanı")
+ karar="canli|Yeni plan|Kılıç değil, Radu", boyar="tek|Boyar|Eflak'ın toprak;sahibi soyluları", siginma="canli|Vlad'ın kaçışı|Karpatlar üzerinden Macar topraklarına", kule2="canli|Vişegrad|Yaklaşık 12 yıl esaret", abone="canli|Abone ol|Çarşamba ve pazar 19:00: yeni savaş filmi", son="canli|1481|Fatih'in saltanatının son yılı", roman="tek1897|Dracula|Bram Stoker'ın romanı")
 DOVUS = "two fighters only, real-time full speed, fast sharp footwork, quick parry and counter, blades meet once or twice, abrupt weight shifts, handheld camera, short shutter, crisp motion, no slow motion, no floating movement, no blood, bodies stay separate"  # birebir dövüş; kurguda 1,5-2,5 sn kesilir, art arda iki açı
 EKRAN = dict(  # tam ekran bilgi animasyonları (kart.py türleri: sayi, liste, yillar, durum, duzen)
  mektup=dict(tur="liste", baslik="Vlad'ın mektubu", alt="11 Şubat 1462 · Macar kralına", madde=[["Sayı", "23.000'den fazla insan", "öldürdüğünü yazdı"], ["Liste", "Kasaba kasaba,", "köy köy döküm"], ["Şüphe", "Kendi iddiası,", "doğrulanamıyor"]]),
