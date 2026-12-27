@@ -27,6 +27,28 @@ def egri(P, n=260, kapali=False):
     u = np.r_[0, np.cumsum(np.hypot(*np.diff(q, axis=0).T))]; t = np.linspace(0, u[-1], n); return np.stack([np.interp(t, u, q[:, 0]), np.interp(t, u, q[:, 1])], 1)
 
 
+def atlas(t, dem, m_px):
+    """ATLAS ZEMİNİ (geniş haritalar, 27 Aralık: kullanıcı "çok daha kaliteli harita" istedi): uydu dokusu + yükseklik renkleri + iki ölçekli kabartma gölgesi + derinliğe göre koyulaşan deniz + aydınlık kıyı.
+    t: uydu RGB uint8 · dem: metre (deniz eksi) · dönüş: RGB uint8"""
+    import cv2
+    n = dem.shape[0]; kara = np.maximum(dem, 0); golge = np.zeros_like(dem, np.float32)
+    for km, guc, pay in ((.9, 9., .45), (4.5, 26., .55)):                                          # ince sırtlar + büyük dağ kütleleri
+        h = cv2.GaussianBlur(kara, (0, 0), max(.8, km * 1000 / m_px)); gy, gx = np.gradient(h); k = guc / m_px; gx *= k; gy *= k
+        golge += pay * np.clip((gx * .60 + gy * .60 + .62) / np.sqrt(1 + gx * gx + gy * gy) / .62, 0, 1.9); del h, gx, gy      # ışık kuzeybatıdan (atlas geleneği)
+    golge = np.clip(.30 + .70 * golge, .30, 1.55)
+    den = cv2.GaussianBlur((dem < -1).astype(np.float32), (0, 0), 1.3); kiyi = cv2.GaussianBlur((dem < -1).astype(np.float32), (0, 0), max(3., 14000 / m_px)); der = np.clip(-dem / 2100, 0, 1) ** .55
+    yuk = np.clip(kara, 0, 2600); gri = cv2.cvtColor(t, cv2.COLOR_RGB2GRAY).astype(np.float32); cik_ = np.empty_like(t)
+    for c, (d, al) in enumerate(zip(((84, 38, 13), (118, 66, 30), (126, 84, 46)), ((96, 126, 150, 176, 214), (104, 118, 128, 156, 204), (70, 78, 92, 122, 186)))):
+        tint = np.interp(yuk, (0, 250, 700, 1400, 2600), al).astype(np.float32); u = t[..., c].astype(np.float32); u = .55 * u + .45 * gri
+        k = (.50 * tint + .62 * u * (tint / 118.)) * golge                                           # kara
+        m = d[1] + (d[2] - d[1]) * der + (d[0] - d[1]) * np.clip(1 - kiyi, 0, 1) * 1.25               # deniz: kıyıda açık, açıkta koyu
+        cik_[..., c] = np.clip(k * (1 - den) + m * den, 0, 255)
+    return cik_
+
+
+NEHIR = dict(tuna=[[44.82, 20.45], [44.66, 20.93], [44.66, 21.63], [44.55, 22.0], [44.72, 22.40], [44.62, 22.67], [44.27, 22.60], [43.99, 22.93], [43.83, 23.24], [43.79, 23.73], [43.74, 23.96], [43.77, 24.50], [43.71, 24.90], [43.62, 25.35], [43.85, 25.95], [44.05, 26.61], [44.12, 27.26], [44.34, 28.03], [44.69, 27.95], [45.27, 27.97], [45.43, 28.05], [45.18, 28.80], [45.16, 29.66]])
+
+
 class Harita(O.Sahne):
     def __init__(s, S, sure):
         s.kon = S["konum"]; ham = dict(S, birlikler=[], etiketler=[], oklar=[]); ham.setdefault("alt", "")
@@ -34,8 +56,12 @@ class Harita(O.Sahne):
         super().__init__(ham, sure); s.S = S; s.cali = []; r = np.random.default_rng(4)
         import cv2                                              # renk: soluk, sıcak, hafif koyu — üst katman okunur kalsın
         t = np.fromfile(s.d + "/tex", np.uint8).reshape(N, N, 3).astype(np.float32); g = t.mean(2, keepdims=True); k = .62 if s.genis else (.95 if S.get("zemin") == "bozkir" else .55)
+        if S.get("stil") == "atlas":
+            onb = f"/tmp/arazi_onbellek/{s.kon['lat']:.3f}_{s.kon['lon']:.3f}_{s.kon['yari_km']}_{N}.npz"; q = np.load(onb) if os.path.exists(onb) else None
+            t = atlas(q["u"] if q is not None else t.astype(np.uint8), (q["d"] if q is not None else s.hpx * s.m_px / s.ab).astype(np.float32), s.m_px); t = np.ascontiguousarray(t); S = dict(S, isik=S.get("isik", 1.)); g = 0; k = 1
         t = (g + (t - g) * k) * np.array([1.03, .985, .90]) * S.get("isik", .84 if s.genis else .92); np.clip(t, 0, 255).astype(np.uint8).tofile(s.d + "/tex")
-        s.alan = [dict(a, _p=egri([s.yer(p) for p in a["kose"]], 320, True)) for a in S.get("alanlar", [])]
+        s.atlas = s.S.get("stil") == "atlas"; s.nehir = [dict(e, _p=egri([s.yer(p) for p in NEHIR[e["ad"]]], 600)) for e in s.S.get("nehirler", [])]
+        s.alan = [dict(a, _p=s.dogal(egri([s.yer(p) for p in a["kose"]], 900, True)) if s.atlas else egri([s.yer(p) for p in a["kose"]], 320, True)) for a in S.get("alanlar", [])]
         s.yol = [dict(a, _p=egri([s.yer(p) for p in a["yol"]], 420)) for a in S.get("yollar", [])]
         for b in S.get("birlikler", []):
             nx, ny = max(4, int(b["en"] / b.get("ara", 11))), max(2, int(b["derin"] / b.get("ara", 11))); X, Y = np.meshgrid(np.linspace(-.5, .5, nx), np.linspace(-.5, .5, ny))
@@ -57,6 +83,18 @@ class Harita(O.Sahne):
 
     def figur(s, u, kam): return []
 
+    def dogal(s, P):
+        """Sınırı cetvelle çizilmiş gibi durmaktan çıkarır: yere bağlı küçük kıvrımlar (komşu ülkelerde aynı kayma → sınırlar çakışır); nehir boyunca kıvrım yok."""
+        k = s.m_px / 1000; q = P * k; b = min(1., s.kon["yari_km"] / 700); d = np.zeros_like(P)
+        for g, dalga in ((8., 130.), (4., 57.), (1.8, 23.)): w = 2 * math.pi / (dalga * b); d += g * b * np.stack([np.sin(q[:, 1] * w + 1.3) * np.cos(q[:, 0] * w * .73 + .4), np.cos(q[:, 0] * w + 2.1) * np.sin(q[:, 1] * w * .81 + 1.7)], 1)
+        R = np.concatenate([egri([s.yer(p) for p in v], 300) for v in NEHIR.values()]) * k; u = np.sqrt(((q[:, None] - R[None]) ** 2).sum(2).min(1)); return P + d / k * np.clip(u / 45, 0, 1)[:, None]
+
+    def nehir_ciz(s, cr, e, t, kam):
+        f = yum((t - e.get("ac", .2)) / e.get("sur", 2.5))
+        if f <= .01: return
+        P = e["_p"][:max(3, int(f * len(e["_p"])))]; Q = [q for q in s.pr(P, kam, 1) if q]; par = yum((t - e.get("vurgu", 99)) / 1.)
+        for en, c, a in ((13 + 16 * par, (.35, .66, .90), .16 + .20 * par), (6.5 + 3 * par, (.10, .22, .34), .70), (3.6 + 1.8 * par, (.62, .84, .96), .95)): cr.new_path(); cr.move_to(*Q[0]); [cr.line_to(*q) for q in Q[1:]]; cr.set_source_rgba(*c, a); cr.set_line_width(en); cr.stroke()
+
     def pr(s, P, kam, lift=0.): return [s.iz(x, y, kam, lift) for x, y in P]
 
     def cokgen(s, cr, Q):
@@ -67,15 +105,20 @@ class Harita(O.Sahne):
     def ustu(s, cr, u, kam):
         t = u * s.sure; gir = yum(t / .5); S = s.S; z = lambda e, ad, v: e.get(ad, v)
         cr.set_line_join(1); cr.set_line_cap(1)
-        if s.bulut: cr.save(); cr.scale(2, 2); cr.set_source_rgba(.02, .02, .02, .30); cr.mask_surface(s.bulut, -40 - 16 * t, 0); cr.restore()   # süzülen bulut gölgesi
+        if s.bulut: cr.save(); cr.scale(2, 2); cr.set_source_rgba(.02, .02, .02, .14 if getattr(s, "atlas", False) else .30); cr.mask_surface(s.bulut, -40 - 16 * t, 0); cr.restore()   # süzülen bulut gölgesi
         for e in S.get("yazilar", []):                          # deniz / ülke adı: geniş aralıklı, silik
             f = yum((t - z(e, "ac", .1)) / 1.) * z(e, "al", .55); q = s.iz(*s.yer(e["yer"]), kam)
             if q: metin(cr, e["ad"], q[0], q[1], z(e, "punto", 34), METIN_FONT, KREM, f, "orta", aralik=z(e, "aralik", 9))
         for a in s.alan:                                       # ülke / bölge: araziye yatan boya + parlayan sınır
             f = yum((t - z(a, "ac", .2)) / z(a, "sur", 1.2)) * (1 - yum((t - z(a, "kapa", 99)) / .6)); R = RENK[a["taraf"]]
             if f <= 0 or not s.cokgen(cr, s.pr(a["_p"], kam)): continue
+            if s.atlas:                                          # sınırdan içeri sönen ışık: arazi görünür kalır
+                yol = cr.copy_path(); cr.set_source_rgba(*R, a.get("dolgu", .16) * f); cr.fill_preserve(); cr.save(); cr.clip()
+                for en, al in [(190 - 10 * i, .016 + .0024 * i) for i in range(18)]: cr.new_path(); cr.append_path(yol); cr.set_source_rgba(*R, al * f); cr.set_line_width(en); cr.stroke()
+                cr.restore(); cr.new_path(); cr.append_path(yol); cr.set_source_rgba(.03, .02, .01, .55 * f); cr.set_line_width(6.5); cr.stroke_preserve(); cr.set_source_rgba(*(min(1, c * .62 + .44) for c in R), .97 * f); cr.set_line_width(3.); cr.stroke(); continue
             cr.set_source_rgba(*R, a.get("dolgu", .17) * f); cr.fill_preserve(); cr.set_source_rgba(*R, .22 * f); cr.set_line_width(12 if isinstance(s, Plaka) else 26); cr.stroke_preserve(); cr.set_source_rgba(*R, .34 * f); cr.set_line_width(9); cr.stroke_preserve()
             cr.set_source_rgba(*(min(1, c * .6 + .42) for c in R), .92 * f); cr.set_line_width(2.6); cr.stroke()
+        for e in s.nehir: s.nehir_ciz(cr, e, t, kam)
         for b in S.get("birlikler", []): s.birlik(cr, b, t, kam)
         for y in s.yol: s.yuru(cr, y, t, kam)
         for e in S.get("yerler", []):                           # şehir noktası
@@ -177,7 +220,7 @@ class Plaka(Harita):
     """Savaş düzeni gerçek görüntü üstünde: motorun canlandırdığı kuş bakışı çekim (kamera sabit) + ince sınır, ok, levha.
     Yerler görüntü oranıyla verilir: [0-1 sağa, 0-1 aşağı]. "klip": ["g1_0","g1u_0"] art arda oynar; sona kadar yetmezse durur (hata)."""
     def __init__(s, S, sure):
-        s.S, s.sure, s.genis, s.pen, s.bulut = dict(S), sure, False, None, None; s.S.setdefault("not", "Temsilî canlandırma · birlik yerleri yaklaşık"); r = np.random.default_rng(4)
+        s.S, s.sure, s.genis, s.pen, s.bulut = dict(S), sure, False, None, None; s.atlas = False; s.nehir = []; s.S.setdefault("not", "Temsilî canlandırma · birlik yerleri yaklaşık"); r = np.random.default_rng(4)
         s.alan = [dict(a, _p=egri([s.yer(p) for p in a["kose"]], 200, True)) for a in S.get("alanlar", [])]; s.yol = [dict(a, asker=0, _p=egri([s.yer(p) for p in a["yol"]], 420)) for a in S.get("yollar", [])]
 
     def yer(s, p): return np.array([p[0] * W, p[1] * H], float)
