@@ -1,0 +1,496 @@
+{
+ "eflak": {
+  "tur": "tarih",
+  "ad": "Eflak",
+  "alt": "17 Haziran 1462 · gece yarısına doğru"
+ },
+ "vlad": {
+  "tur": "isim",
+  "taraf": 1,
+  "ad": "III. Vlad Drakula",
+  "satir": [
+   "Eflak voyvodası",
+   "Osmanlı'daki adı: Kazıklı Voyvoda"
+  ],
+  "sag": true
+ },
+ "fatih": {
+  "tur": "isim",
+  "taraf": 0,
+  "ad": "Fatih Sultan Mehmed",
+  "satir": [
+   "Osmanlı padişahı, 30 yaşında",
+   "İstanbul'un fethinden 9 yıl sonra"
+  ]
+ },
+ "rehin": {
+  "tur": "tarih",
+  "ad": "Edirne",
+  "alt": "1440'lar · Vlad ve Radu rehin"
+ },
+ "radu": {
+  "tur": "isim",
+  "taraf": 0,
+  "ad": "Güzel Radu",
+  "satir": [
+   "Vlad'ın kardeşi",
+   "Osmanlı'nın yanında kaldı"
+  ]
+ },
+ "taht": {
+  "tur": "tarih",
+  "ad": "Târgovişte",
+  "alt": "1456 · Vlad Eflak tahtında"
+ },
+ "harac": {
+  "tur": "tek",
+  "ad": "Haraç",
+  "satir": [
+   "Eflak'ın her yıl",
+   "Osmanlı'ya ödediği vergi"
+  ]
+ },
+ "hamza": {
+  "tur": "isim",
+  "taraf": 0,
+  "ad": "Hamza Bey",
+  "satir": [
+   "Niğbolu sancak beyi"
+  ]
+ },
+ "donmus": {
+  "tur": "tarih",
+  "ad": "Tuna",
+  "alt": "Kış 1461-1462 · nehir baştan başa dondu"
+ },
+ "sefer": {
+  "tur": "tarih",
+  "ad": "Sefer",
+  "alt": "Bahar 1462 · ordu Eflak'a yürüyor"
+ },
+ "gerilla": {
+  "tur": "tek",
+  "ad": "Vlad'ın yolu",
+  "satir": [
+   "Savaştan kaç,",
+   "yorgun olanı vur"
+  ]
+ },
+ "siper": {
+  "tur": "tek",
+  "ad": "Neden hendek?",
+  "satir": [
+   "Atlı hendeği aşamaz,",
+   "mızrağa yanaşamaz"
+  ]
+ },
+ "top120": {
+  "tur": "tek",
+  "ad": "Top",
+  "satir": [
+   "Tuna'nın karşısına",
+   "geçirilen, yaklaşık"
+  ],
+  "buyuk": "120"
+ },
+ "yanik": {
+  "tur": "tek",
+  "ad": "Yanık toprak",
+  "satir": [
+   "Düşmana yiyecek, su",
+   "ve yem bırakmamak"
+  ]
+ },
+ "targoviste": {
+  "tur": "tarih",
+  "ad": "Târgovişte yakınları",
+  "alt": "17 Haziran 1462 · akşam"
+ },
+ "kaynak": {
+  "tur": "canli",
+  "ad": "Kılık değiştirme",
+  "alt": "Tek kaynakta geçer, kesin değildir"
+ },
+ "baskin": {
+  "tur": "tarih",
+  "ad": "Gece baskını",
+  "alt": "Gün batımından üç saat sonra"
+ },
+ "vezir": {
+  "tur": "tek",
+  "ad": "Yanlış çadır",
+  "satir": [
+   "Mahmud Paşa ile",
+   "İshak Paşa'nın çadırları"
+  ]
+ },
+ "mahmud": {
+  "tur": "isim",
+  "taraf": 0,
+  "ad": "Mahmud Paşa",
+  "satir": [
+   "Sadrazam"
+  ]
+ },
+ "gales": {
+  "tur": "isim",
+  "taraf": 1,
+  "ad": "Galeş",
+  "satir": [
+   "Gelmeyen ikinci kolun komutanı",
+   "bazı kaynaklara göre"
+  ],
+  "sag": true
+ },
+ "bos_sehir": {
+  "tur": "tarih",
+  "ad": "Târgovişte",
+  "alt": "Haziran 1462 · kapılar açık, şehir boş"
+ },
+ "radu2": {
+  "tur": "isim",
+  "taraf": 0,
+  "ad": "Radu",
+  "satir": [
+   "Eflak'ın yeni voyvodası"
+  ]
+ },
+ "baris": {
+  "tur": "tek",
+  "ad": "Radu'nun teklifi",
+  "satir": [
+   "Barış, düşük haraç,",
+   "evine dönmek"
+  ]
+ },
+ "tutsak": {
+  "tur": "tarih",
+  "ad": "Karpatlar",
+  "alt": "Kasım 1462 · Vlad tutuklandı"
+ },
+ "pusu": {
+  "tur": "canli",
+  "ad": "Eflak atlıları",
+  "alt": "7.000 - 10.000 atlı, meşaleler sönük"
+ },
+ "soru": {
+  "tur": "canli",
+  "ad": "Osmanlı ordugâhı",
+  "alt": "Fatih'in otağı tam ortada"
+ },
+ "tuna": {
+  "tur": "canli",
+  "ad": "Tuna",
+  "alt": "İki dünya arasındaki sınır"
+ },
+ "macar": {
+  "tur": "isim",
+  "taraf": 1,
+  "ad": "Matthias Corvinus",
+  "satir": [
+   "Macar kralı",
+   "Vlad'ın beklediği müttefik"
+  ],
+  "sag": true
+ },
+ "gecit": {
+  "tur": "canli",
+  "ad": "Dar geçit",
+  "alt": "Hamza Bey'in yolu burada kesildi"
+ },
+ "yergogu2": {
+  "tur": "canli",
+  "ad": "Yergöğü Kalesi",
+  "alt": "Kılık değiştirerek alındı"
+ },
+ "iskele": {
+  "tur": "canli",
+  "ad": "Yanan iskeleler",
+  "alt": "Amaç: ordunun nehri geçememesi"
+ },
+ "topcu": {
+  "tur": "canli",
+  "ad": "Topçu birliği",
+  "alt": "Tuna geçişinin anahtarı"
+ },
+ "gelmedi": {
+  "tur": "canli",
+  "ad": "Macar yardımı",
+  "alt": "Hiç gelmedi"
+ },
+ "kayik": {
+  "tur": "tek",
+  "ad": "Kayık",
+  "satir": [
+   "gecenin karanlığında",
+   "yaklaşık"
+  ],
+  "buyuk": "80"
+ },
+ "gecildi": {
+  "tur": "canli",
+  "ad": "Tuna geçildi",
+  "alt": "Haziran 1462 başı"
+ },
+ "gunler": {
+  "tur": "canli",
+  "ad": "Yürüyüş",
+  "alt": "Altı günden uzun, karşılarında kimse yok"
+ },
+ "susuz": {
+  "tur": "canli",
+  "ad": "Su yok",
+  "alt": "Kuyular kullanılamaz hâlde"
+ },
+ "izlen": {
+  "tur": "canli",
+  "ad": "Gerilla",
+  "alt": "Koldan ayrılan küçük birlikler hedefte"
+ },
+ "ikikol": {
+  "tur": "canli",
+  "ad": "Plan",
+  "alt": "Biri saldıracak, öbürü arkadan vuracak"
+ },
+ "otag": {
+  "tur": "canli",
+  "ad": "Hedef",
+  "alt": "Padişahın otağı"
+ },
+ "kacatli": {
+  "tur": "canli",
+  "ad": "Baskın başladı",
+  "alt": "Meşale, boru sesi, dört yandan atlı"
+ },
+ "kilik2": {
+  "tur": "canli",
+  "ad": "Kim kim?",
+  "alt": "Saldıranların bir kısmı Osmanlı kıyafetinde"
+ },
+ "hedef": {
+  "tur": "canli",
+  "ad": "Vlad'ın hedefi",
+  "alt": "Tek çadır, tek kişi"
+ },
+ "saf": {
+  "tur": "canli",
+  "ad": "Yeniçeriler",
+  "alt": "Otağın çevresinde saf tuttu"
+ },
+ "cember": {
+  "tur": "canli",
+  "ad": "Çember daralıyor",
+  "alt": "İkinci kol hâlâ yok"
+ },
+ "safak": {
+  "tur": "canli",
+  "ad": "Şafak",
+  "alt": "Saatler süren çarpışma bitti"
+ },
+ "devam": {
+  "tur": "canli",
+  "ad": "Târgovişte'ye doğru",
+  "alt": "Ordu geri dönmedi"
+ },
+ "defin2": {
+  "tur": "canli",
+  "ad": "Hamza Bey ve arkadaşları",
+  "alt": "Toprağa verildi"
+ },
+ "karar": {
+  "tur": "canli",
+  "ad": "Yeni plan",
+  "alt": "Kılıç değil, Radu"
+ },
+ "boyar": {
+  "tur": "tek",
+  "ad": "Boyar",
+  "satir": [
+   "Eflak'ın toprak",
+   "sahibi soyluları"
+  ]
+ },
+ "siginma": {
+  "tur": "canli",
+  "ad": "Vlad'ın kaçışı",
+  "alt": "Karpatlar üzerinden Macar topraklarına"
+ },
+ "kule2": {
+  "tur": "canli",
+  "ad": "Vişegrad",
+  "alt": "Yaklaşık 12 yıl esaret"
+ },
+ "son": {
+  "tur": "canli",
+  "ad": "1481",
+  "alt": "Fatih'in saltanatının son yılı"
+ },
+ "roman": {
+  "tur": "tek",
+  "ad": "Dracula",
+  "satir": [
+   "Bram Stoker'ın romanı"
+  ],
+  "buyuk": "1897"
+ },
+ "K_mektup": {
+  "tur": "liste",
+  "baslik": "Vlad'ın mektubu",
+  "alt": "11 Şubat 1462 · Macar kralına",
+  "madde": [
+   {
+    "ad": "Sayı",
+    "satir": [
+     "23.000'den fazla insan",
+     "öldürdüğünü yazdı"
+    ],
+    "ac": 0.9
+   },
+   {
+    "ad": "Liste",
+    "satir": [
+     "Kasaba kasaba,",
+     "köy köy döküm"
+    ],
+    "ac": 2.1
+   },
+   {
+    "ad": "Şüphe",
+    "satir": [
+     "Kendi iddiası,",
+     "doğrulanamıyor"
+    ],
+    "ac": 3.3
+   }
+  ]
+ },
+ "K_kac_kisi": {
+  "tur": "sayi",
+  "baslik": "Kaç kişiydiler?",
+  "alt": "Kaynaklar anlaşamıyor",
+  "ordular": [
+   {
+    "taraf": 0,
+    "ad": "Osmanlı",
+    "aralik": "40.000 - 150.000",
+    "sayi": 150000,
+    "satir": [
+     "Yeniçeri, sipahi, topçu"
+    ]
+   },
+   {
+    "taraf": 1,
+    "ad": "Eflak",
+    "aralik": "20.000 - 30.000",
+    "sayi": 30000,
+    "satir": [
+     "Çoğu köylü ve çoban"
+    ]
+   }
+  ],
+  "not": "Dönem kaynaklarında 300.000 diyen de var; kesin değildir"
+ },
+ "K_ordugah_duzeni": {
+  "tur": "duzen",
+  "baslik": "Osmanlı ordugâhı",
+  "halka": [
+   "Hendek, kazık, develer",
+   "Hafif birlikler",
+   "Kapıkulu askerleri",
+   "Otağ-ı hümayun"
+  ]
+ },
+ "K_kayip": {
+  "tur": "liste",
+  "baslik": "Kim kazandı?",
+  "alt": "Kaynaklar farklı söylüyor",
+  "madde": [
+   {
+    "ad": "Aşıkpaşazade, Neşri",
+    "satir": [
+     "Baskın püskürtüldü"
+    ],
+    "ac": 0.9
+   },
+   {
+    "ad": "Batılı anlatılar",
+    "satir": [
+     "Osmanlı kaybı ağır"
+    ],
+    "ac": 2.1
+   },
+   {
+    "ad": "Halkokondil",
+    "satir": [
+     "İki taraf da az kayıp verdi"
+    ],
+    "ac": 3.3
+   }
+  ]
+ },
+ "K_neden": {
+  "tur": "liste",
+  "baslik": "Baskın neden başarısız oldu?",
+  "alt": "17-18 Haziran 1462",
+  "madde": [
+   {
+    "ad": "Yanlış çadır",
+    "satir": [
+     "Karanlık hedefi",
+     "şaşırttı"
+    ],
+    "ac": 0.9
+   },
+   {
+    "ad": "Gelmeyen kol",
+    "satir": [
+     "Vlad yalnız",
+     "kaldı"
+    ],
+    "ac": 2.1
+   },
+   {
+    "ad": "Dağılmayan ordu",
+    "satir": [
+     "Yeniçeriler",
+     "saf tuttu"
+    ],
+    "ac": 3.3
+   }
+  ]
+ },
+ "K_yillar": {
+  "tur": "cizelge",
+  "baslik": "Drakula'nın sonu",
+  "aralik": [
+   0,
+   2
+  ],
+  "yillar": [
+   {
+    "yil": 0,
+    "yazi": "1462",
+    "satir": [
+     "Tutuklandı"
+    ],
+    "ac": 0.9
+   },
+   {
+    "yil": 1,
+    "yazi": "1476",
+    "satir": [
+     "Tahta döndü, öldürüldü"
+    ],
+    "ac": 2.2
+   },
+   {
+    "yil": 2,
+    "yazi": "1897",
+    "satir": [
+     "Romana adını verdi"
+    ],
+    "ac": 3.5
+   }
+  ]
+ }
+}

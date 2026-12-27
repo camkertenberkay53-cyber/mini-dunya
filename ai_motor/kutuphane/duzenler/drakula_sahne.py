@@ -57,16 +57,35 @@ KART = dict(  # klip üstü yazılar: tür, ad, satırlar
  karar="canli|Yeni plan|Kılıç değil, Radu", boyar="tek|Boyar|Eflak'ın toprak;sahibi soyluları", siginma="canli|Vlad'ın kaçışı|Karpatlar üzerinden Macar topraklarına", kule2="canli|Vişegrad|Yaklaşık 12 yıl esaret", son="canli|1481|Fatih'in saltanatının son yılı", roman="tek1897|Dracula|Bram Stoker'ın romanı")
 DOVUS = "two fighters only, real-time full speed, fast sharp footwork, quick parry and counter, blades meet once or twice, abrupt weight shifts, handheld camera, short shutter, crisp motion, no slow motion, no floating movement, no blood, bodies stay separate"  # birebir dövüş; kurguda 1,5-2,5 sn kesilir, art arda iki açı
 EKRAN = dict(  # tam ekran bilgi animasyonları (kart.py türleri: sayi, liste, yillar, durum, duzen)
- mektup=dict(tur="liste", baslik="Vlad'ın mektubu", alt="11 Şubat 1462 · Macar kralına", madde=["23.000'den fazla: mektuptaki sayı", "Kasaba kasaba yazılmış", "Kendi iddiası, doğrulanamıyor"]),
+ mektup=dict(tur="liste", baslik="Vlad'ın mektubu", alt="11 Şubat 1462 · Macar kralına", madde=[["Sayı", "23.000'den fazla insan", "öldürdüğünü yazdı"], ["Liste", "Kasaba kasaba,", "köy köy döküm"], ["Şüphe", "Kendi iddiası,", "doğrulanamıyor"]]),
  kac_kisi=dict(tur="sayi", baslik="Kaç kişiydiler?", alt="Kaynaklar anlaşamıyor", ordular=[["Osmanlı", "40.000 - 150.000", "Yeniçeri, sipahi, topçu"], ["Eflak", "20.000 - 30.000", "Çoğu köylü ve çoban"]], uyari="Dönem kaynaklarında 300.000 diyen de var; kesin değildir"),
  ordugah_duzeni=dict(tur="duzen", baslik="Osmanlı ordugâhı", halka=["Hendek, kazık, develer", "Hafif birlikler", "Kapıkulu askerleri", "Otağ-ı hümayun"]),
  kayip=dict(tur="durum", baslik="Kim kazandı?", alt="Kaynaklar farklı söylüyor", satir=[["Aşıkpaşazade, Neşri", "Baskın püskürtüldü"], ["Batılı anlatılar", "Osmanlı kaybı ağır"], ["Halkokondil", "İki taraf da az kayıp verdi"]]),
- neden=dict(tur="liste", baslik="Baskın neden başarısız oldu?", alt="17-18 Haziran 1462", madde=["Yanlış çadır: karanlık hedefi şaşırttı", "Gelmeyen kol: Vlad yalnız kaldı", "Dağılmayan ordu: yeniçeriler saf tuttu"]),
+ neden=dict(tur="liste", baslik="Baskın neden başarısız oldu?", alt="17-18 Haziran 1462", madde=[["Yanlış çadır", "Karanlık hedefi", "şaşırttı"], ["Gelmeyen kol", "Vlad yalnız", "kaldı"], ["Dağılmayan ordu", "Yeniçeriler", "saf tuttu"]]),
  yillar=dict(tur="yillar", baslik="Drakula'nın sonu", yil=[["1462", "Tutuklandı"], ["1476", "Tahta döndü, öldürüldü"], ["1897", "Romana adını verdi"]]))
 HARITA = dict(uc_devlet="Osmanlı, Eflak, Macaristan; Tuna ve Karpat çizgisi", yergogu="Hamza'nın yolu ve Yergöğü pususu", vlad_hesap="yanan iskeleler ve gelmeyen Macar yardımı", tuna_gecis="Niğbolu karşısından gece geçişi, 80 kayık, top yerleri", yanik_ulke="Tuna'dan Târgovişte'ye yürüyüş, boşalan köyler",
  baskin_plani="iki kol, hedef otağ", baskin_gercek="gerçekte olan: tek kol, vezir çadırları, geri dönüş", radu_yayilma="Radu'ya geçen boyarlar, Vlad'ın Braşov'a çekilişi")
+def kartlar():
+    """KART + EKRAN → bilgi_kart.py biçimi."""
+    C = {}
+    for a, v in KART.items():
+        t, ad, m = v.split("|"); L = m.split(";")
+        if t[:4] == "isim": C[a] = dict(tur="isim", taraf=int(t[4]), ad=ad, satir=L, **({"sag": True} if t[4] == "1" else {}))
+        elif t[:3] == "tek": C[a] = dict(tur="tek", ad=ad, satir=L, **({"buyuk": t[3:]} if t[3:] else {}))
+        else: C[a] = dict(tur="tarih" if t == "tarih" else "canli", ad=ad, alt=m)
+    for a, e in EKRAN.items():
+        k = dict(tur=e["tur"], baslik=e["baslik"], **({"alt": e["alt"]} if e.get("alt") else {}))
+        if e["tur"] == "liste": k["madde"] = [dict(ad=x[0], satir=x[1:], ac=.9 + 1.2 * i) for i, x in enumerate(e["madde"])]
+        elif e["tur"] == "sayi": k["ordular"] = [dict(taraf=i, ad=x[0], aralik=x[1], sayi=int(x[1].split(" - ")[1].replace(".", "")), satir=x[2:]) for i, x in enumerate(e["ordular"])]; k["not"] = e["uyari"]
+        elif e["tur"] == "durum": k["tur"] = "liste"; k["madde"] = [dict(ad=x[0], satir=x[1:], ac=.9 + 1.2 * i) for i, x in enumerate(e["satir"])]
+        elif e["tur"] == "duzen": k["halka"] = e["halka"]
+        elif e["tur"] == "yillar": k["tur"] = "cizelge"; k["aralik"] = [0, len(e["yil"]) - 1]; k["yillar"] = [dict(yil=i, yazi=x[0], satir=x[1:], ac=.9 + 1.3 * i) for i, x in enumerate(e["yil"])]
+        C["K_" + a] = k
+    return C
+
+
 if __name__ == "__main__":
-    B = os.path.dirname(os.path.abspath(__file__)); L = {x["id"]: x for x in json.load(open(B + "/drakula_anlatim.json"))}; S = {}; T = dict(c=0, H=0, K=0); az = []
+    B = os.path.dirname(os.path.abspath(__file__)); json.dump(kartlar(), open(B + "/drakula_kartlar.json", "w"), ensure_ascii=False, indent=1); L = {x["id"]: x for x in json.load(open(B + "/drakula_anlatim.json"))}; S = {}; T = dict(c=0, H=0, K=0); az = []
     for s in P.split("\n"):
         i, r = s.split("|"); S[i] = r.split(); n = 0
         for x in S[i]:

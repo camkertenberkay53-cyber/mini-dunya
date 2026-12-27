@@ -1,6 +1,6 @@
 """BİLGİ KARTLARI (hareketli görüntünün üstünde; haritalarla aynı kimlik: Cinzel + EB Garamond, ince altın çizgi).
 Kart hiçbir zaman donmuş kare üstüne gelmez: arka klip oynamaya devam eder, yalnızca kararır/buğulanır.
-Türler: isim · tarih · sayi (iki ordu) · liste (sebepler) · durum (kanatların hâli) · cizelge (yıllar) · tek (tek büyük sayı)
+Türler: isim · tarih · sayi (iki ordu) · liste (sebepler) · durum (kanatların hâli) · cizelge (yıllar) · tek (tek büyük sayı) · canli (sahne sürerken ince şerit) · duzen (halkalar)
 python bilgi_kart.py SPEC.json AD ARKA.mp4 CIKTI.mp4 SURE [--bas SN] [--kare u]   (u: 0-1, yalnız o anın jpg'si)"""
 import json, os, subprocess, sys
 import cairo, cv2
@@ -64,7 +64,7 @@ def k_sayi(cr, t, S, q):
         x = W * (.27 if i == 0 else .73); r = TARAF[o['taraf']]; a = q * gir(t, .7 + i * .5); s = cik((t - .8 - i * .5) / 1.8)
         n = int(round(o['sayi'] * s / 1000.) * 1000)
         golge_metin(cr, buyuk(o['ad']), x, 420, 46, font=B, renk=KREM, alfa=a, hiza="orta", kalin=True, aralik=5)
-        golge_metin(cr, f"{n:,}".replace(",", "."), x, 560, 128, font=B, renk=r, alfa=a, hiza="orta", kalin=True)
+        golge_metin(cr, o.get('aralik') or f"{n:,}".replace(",", "."), x, 560, 76 if o.get('aralik') else 128, font=B, renk=r, alfa=a, hiza="orta", kalin=True)
         en = 560; oran = o['sayi'] / max(z['sayi'] for z in S['ordular'])
         cizgi(cr, x - en / 2, 622, x + en / 2, 622, 1, SOLUK, 10, a * .22); cizgi(cr, x - en / 2, 622, x + en / 2, 622, oran * s, r, 10, a)
         for j, y in enumerate(o['satir']): golge_metin(cr, y, x, 694 + j * 50, 38, font=M, renk=KREM, alfa=q * gir(t, 1.8 + i * .5 + j * .35), hiza="orta")
@@ -100,7 +100,7 @@ def k_cizelge(cr, t, S, q):
     for i, m in enumerate(yil):
         z = m['ac']; x = x0 + (x1 - x0) * (m['yil'] - bas) / (son - bas); a = q * gir(t, z); r = TARAF[m.get('taraf', 2)]; cr.new_path()
         cr.set_source_rgba(.05, .04, .03, a); cr.arc(x, y, 17, 0, 7); cr.fill(); cr.new_path(); cr.set_source_rgba(*r, a); cr.arc(x, y, 11 * cik((t - z) / .6), 0, 7); cr.fill()
-        golge_metin(cr, str(m['yil']), x, y - 50, 74, font=B, renk=KREM, alfa=a, hiza="orta", kalin=True)
+        golge_metin(cr, str(m.get('yazi', m['yil'])), x, y - 50, 74, font=B, renk=KREM, alfa=a, hiza="orta", kalin=True)
         for j, s in enumerate(m['satir']): golge_metin(cr, s, x, y + 72 + j * 46, 40 if j == 0 else 34, font=M, renk=ALTIN if j == 0 else KREM, alfa=q * gir(t, z + .3 + j * .2), hiza="orta")
 
 
@@ -115,8 +115,33 @@ def k_tek(cr, t, S, q):
     for j, s in enumerate(S['satir']): golge_metin(cr, s, x, y + 90 + j * 52, 40, font=M, renk=KREM, alfa=q * gir(t, .9 + j * .4), hiza=h)
 
 
-TUR = dict(isim=k_isim, tarih=k_tarih, sayi=k_sayi, liste=k_liste, durum=k_durum, cizelge=k_cizelge, tek=k_tek)
-ORTEN = {'sayi', 'liste', 'durum', 'cizelge'}     # tam ekran kartlar: arkadaki klip kararır ve buğulanır
+def k_canli(cr, t, S, q):
+    """Sahne oynarken görüntüyü kapatmayan ince şerit (sol alt): altın çizgi, küçük başlık, tek satır bilgi."""
+    x, y, a = 120, 958, q; en = 0
+    for m, boy, f, k in ((buyuk(S['ad']), 32, B, True), (S['alt'], 36, M, False)):
+        cr.select_font_face(f, cairo.FONT_SLANT_NORMAL, cairo.FONT_WEIGHT_BOLD if k else cairo.FONT_WEIGHT_NORMAL); cr.set_font_size(boy); en = max(en, cr.text_extents(m).width + (2.2 * len(m) if k else 0))
+    en += 76; s = cik(t / .6); cr.save(); cr.rectangle(x - 24, y - 58, en * s, 116); cr.clip()
+    g = cairo.LinearGradient(x - 24, 0, x - 24 + en, 0)
+    for p, u in ((0, .66), (.75, .5), (1, 0)): g.add_color_stop_rgba(p, .035, .03, .025, u * a)
+    cr.set_source(g); cr.paint(); cr.restore()
+    cizgi(cr, x - 24, y - 58, x - 24, y + 58, s, TARAF[S.get('taraf', 2)], 5, a)
+    golge_metin(cr, buyuk(S['ad']), x, y - 12, 32, font=B, renk=ALTIN, alfa=a * gir(t, .25, .5), kalin=True, aralik=2)
+    golge_metin(cr, S['alt'], x, y + 34, 36, font=M, renk=KREM, alfa=a * gir(t, .45, .5))
+
+
+def k_duzen(cr, t, S, q):
+    """İç içe halkalar: dıştan içe tek tek açılır (ordugâh düzeni)."""
+    ust(cr, t, S, q); n = len(S['halka']); X, Y = W * .36, 590
+    for i, h in enumerate(S['halka']):
+        z = .8 + i * 1.1; a = q * gir(t, z); r = 290 * (n - i) / n; ic = i == n - 1; renk = KIRMIZI if ic else ALTIN; cr.new_path()
+        cr.set_source_rgba(*renk, a * (.55 if ic else .07)); cr.arc(X, Y, r, 0, 7); cr.fill(); cr.new_path(); cr.set_source_rgba(*renk, a * .95); cr.set_line_width(3)
+        cr.arc(X, Y, r, -1.5708, -1.5708 + 6.2832 * cik((t - z) / 1.)); cr.stroke(); yy = Y - 210 + i * 420 / (n - 1); xx = W * .60
+        cx = (max(r * r - (yy - Y) ** 2, 0)) ** .5 if abs(yy - Y) < r else 0; cizgi(cr, X + cx, yy if cx else Y, xx - 24, yy, cik((t - z - .3) / .7), renk, 1.8, a * .7)
+        golge_metin(cr, h, xx, yy + 13, 42, font=M, renk=KREM, alfa=q * gir(t, z + .4))
+
+
+TUR = dict(canli=k_canli, duzen=k_duzen, isim=k_isim, tarih=k_tarih, sayi=k_sayi, liste=k_liste, durum=k_durum, cizelge=k_cizelge, tek=k_tek)
+ORTEN = {'sayi', 'liste', 'durum', 'cizelge', 'duzen'}     # tam ekran kartlar: arkadaki klip kararır ve buğulanır
 
 
 def ciz(kare, t, S, sure):
