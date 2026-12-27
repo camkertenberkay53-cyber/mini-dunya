@@ -20,8 +20,16 @@ TR açıklama:
 
 Asker sayıları ve bazı ayrıntılar kaynaklara göre değişir. Demir kafes hikâyesi tarihçiler arasında tartışmalıdır.
 
-{BOLUMLER}
-
+0:00 İki hükümdar, bir ova
+0:47 Savaşın sebepleri
+1:58 Timur'un büyük manevrası
+3:14 İki ordunun düzeni
+5:36 Savaş başlıyor
+7:04 Kara Tatarlar taraf değiştiriyor
+8:27 Çataltepe: son direniş
+9:16 Bayezid neden kaybetti?
+9:52 Demir kafes ve Fetret Devri
+10:20 Fatih'e uzanan yol
 🎬 Önceki film, Otlukbeli 1473: https://youtu.be/CJracfV227Q
 🔔 Yeni savaş filmleri çarşamba ve pazar 19:00'da, Harp Sineması'nda.
 
@@ -37,3 +45,35 @@ Etiketler: ankara savaşı, yıldırım bayezid, timur, emir timur, ankara sava�
 - 2: Osmanlı Askeri İlk Kez Savaş Fili Gördü | Ankara 1402 #shorts — When War Elephants Met the Janissaries
 - 3: Yıldırım Bayezid Neden Kaçmadı? | Ankara 1402 #shorts — The Only Ottoman Sultan Captured in Battle
 - 4: Bu Şehzade Olmasaydı Fatih de Olmayacaktı #shorts — The Prince Who Saved the Ottoman Empire
+
+## EN açıklamalar
+### Film: Ankara 1402
+July 28, 1402. Bayezid the Thunderbolt, victor of Nicopolis, faces Tamerlane, undefeated from Delhi to Damascus, on the plain of Chubuk near Ankara. Four letters, war elephants, troops who switch sides in the middle of battle, and the only Ottoman sultan ever captured on the battlefield.
+
+Army sizes and some details differ between sources. The iron cage story is still debated by historians.
+
+0:00 Two rulers, one plain
+0:47 Why they went to war
+1:58 Tamerlane's great manoeuvre
+3:14 The two battle lines
+5:36 The battle begins
+7:04 The Black Tatars switch sides
+8:27 Chataltepe: the last stand
+9:16 Why did Bayezid lose?
+9:52 The iron cage and the Interregnum
+10:20 The road to Mehmed the Conqueror
+
+🎬 Previous film, Otlukbeli 1473: https://youtu.be/CJracfV227Q
+🔔 New battle films every Wednesday and Sunday on Harp Sineması. English audio and subtitles available.
+
+Scenes are AI-generated reconstructions.
+Maps: Sentinel-2 cloudless, EOX IT Services GmbH (Contains modified Copernicus Sentinel data 2016), CC BY 4.0.
+
+### Short: Drakula
+1462. Vlad the Impaler rides into the Ottoman camp at night to kill Mehmed the Conqueror. The full film is coming soon to Harp Sineması. Scenes are AI-generated reconstructions.
+
+## TR açıklama, Short: Drakula
+1462, Eflak. Kazıklı Voyvoda, Fatih Sultan Mehmed'i öldürmek için gece yarısı Osmanlı ordugâhına daldı. Bu savaşın filmi yakında Harp Sineması'nda.
+🎬 Son filmimiz, Otlukbeli 1473: https://youtu.be/CJracfV227Q
+Sahneler yapay zekâ ile üretilmiş temsilî canlandırmalardır.
+#fatihsultanmehmed #drakula #osmanlı #tarih #shorts
