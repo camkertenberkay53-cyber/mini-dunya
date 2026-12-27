@@ -9,7 +9,13 @@ Film: **Çarşamba ve Pazar 19:00**. Shorts: **her gün**. Hepsi Türkçe + İng
 | 29 Aralık Salı | 18:00 | Short: Filler |
 | 30 Aralık Çarşamba | 18:00 | Short: Kaçmayan padişah |
 | 31 Aralık Perşembe | 18:00 | Short: Fatih'ten önce |
-| Sonraki film | Çarşamba/Pazar 19:00 | Fatih ve Drakula 1462 |
+| 30 Aralık Çarşamba | 19:00 | **Film: Fatih ve Drakula 1462** (kullanıcı onayıyla) |
+
+## Büyüme planı (27 Aralık 2026, kullanıcı onayı: "planla ve uygula")
+Hedef: 1 Şubat 2027'ye kadar 500 abone + 3.000 saat. Başlangıç: 39 abone, Otlukbeli 107 saat / 2,3 B görüntüleme / tıklanma %2,9.
+Her filmde şart: (1) film içinde bir kez "Abone ol · Çarşamba ve pazar 19:00" yazısı (kart "abone", doruk noktasından sonra, yazısız sahnede) (2) bitiş ekranı: abone düğmesi + "En son yükleme" (3) sabit yorum (4) her Short'ta "İlgili video" = film (5) önceki filme bilgi kartı + açıklamada yeni film bağlantısı (6) A/B testi: 2-3 kapak (+ başlık), Studio > Başlık > Denemeler.
+Konu sırası: bir Osmanlı, bir dünya tarihi.
+Yapıldı: Otlukbeli bitiş ekranı (önceden hiç yoktu), 2:40'ta Ankara kartı, açıklama bağlantısı; Ankara bitiş ekranı, 4 Short'un ilgili videosu. Yapılacak: Otlukbeli ve Ankara için ek kapaklar, A/B testi.
 
 ## Film: Ankara 1402
 TR başlık: Yıldırım Bayezid, Emir Timur'a Nasıl Esir Düştü? | Ankara Savaşı 1402
