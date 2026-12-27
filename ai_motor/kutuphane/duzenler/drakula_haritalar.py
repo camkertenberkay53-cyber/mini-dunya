@@ -2,18 +2,19 @@
 Sınırlar yaklaşık ve temsilîdir (15. yy ortası, Tuna güneyi Osmanlı, Karpat güneyi Eflak). Yerler gerçek koordinat."""
 import json, os
 IST, EDR, NIG, NIGK, YER, RUS, TAR, BUK, BRA, VID, SIL = [41.01, 28.97], [41.68, 26.56], [43.70, 24.90], [43.76, 24.87], [43.89, 25.97], [43.85, 25.97], [44.92, 25.46], [44.43, 26.10], [45.65, 25.61], [43.99, 22.87], [44.12, 27.26]
-OSM = [[43.95, 22.9], [43.68, 24.0], [43.6, 25.3], [43.82, 26.1], [44.05, 27.2], [43.6, 28.5], [42.4, 27.7], [41.5, 28.6], [41.0, 28.6], [40.7, 26.4], [40.6, 24.2], [39.8, 22.6], [40.6, 20.6], [42.3, 20.6], [43.4, 21.6]]
-EFL = [[44.55, 22.6], [44.05, 23.1], [43.85, 24.2], [43.78, 25.2], [44.0, 26.2], [44.2, 27.3], [45.1, 27.9], [45.6, 27.0], [45.4, 25.9], [45.45, 24.6], [45.3, 23.3]]
-MAC = [[45.8, 22.6], [45.75, 24.0], [45.75, 25.4], [46.2, 26.3], [47.6, 25.0], [48.4, 22.0], [48.6, 18.5], [47.6, 16.6], [46.0, 16.6], [45.2, 19.0], [44.9, 21.2]]
-TUNA = [[44.62, 22.68], [43.99, 22.87], [43.74, 23.9], [43.70, 24.9], [43.62, 25.35], [43.87, 25.97], [44.07, 26.65], [44.12, 27.26], [44.75, 27.9]]
+TUNA = [[44.62, 22.68], [43.99, 22.87], [43.80, 23.5], [43.72, 24.3], [43.70, 24.9], [43.62, 25.35], [43.87, 25.97], [44.06, 26.62], [44.12, 27.26], [44.35, 28.02], [45.2, 27.97]]
+KARPAT = [[45.25, 22.9], [45.4, 24.0], [45.45, 25.3], [45.75, 26.4]]                       # Eflak'ın kuzeyi = Macar toprağının güneydoğusu
+OSM = TUNA[1:10] + [[43.6, 28.5], [42.4, 27.7], [41.5, 28.6], [41.0, 28.6], [40.7, 26.4], [40.6, 24.2], [39.8, 22.6], [40.6, 20.6], [42.3, 20.6], [43.4, 21.6]]
+EFL = TUNA + KARPAT[::-1]
+MAC = KARPAT + [[46.9, 26.0], [47.8, 24.6], [48.4, 22.0], [48.6, 18.5], [47.6, 16.6], [46.0, 16.6], [45.2, 19.0], [44.9, 21.2]]
 yer = lambda ad, p, ac, **k: dict(ad=ad, yer=p, ac=ac, **k)
 kam = lambda b1, b2, u1, u2, y=(94, 88), e=(57, 50): dict(bak=[b1, b2], uzak=[u1, u2], yon=list(y), egim=list(e))
 H = dict(
- uc_devlet=dict(sure=11.5, olcek="sefer", konum=dict(lat=44.2, lon=24.6, yari_km=950), abarti=5, baslik="İki gücün arasında Eflak", alt="1450'ler · Tuna ve Karpatlar arasında", kamera=kam([43.7, 24.8], [44.2, 24.9], 1250, 980),
+ uc_devlet=dict(sure=11.5, olcek="sefer", konum=dict(lat=44.2, lon=24.6, yari_km=950), abarti=5, baslik="İki gücün arasında Eflak", alt="1450'ler · Tuna ve Karpatlar arasında", kamera=kam([44.2, 24.2], [44.5, 24.4], 1650, 1330),
   alanlar=[dict(taraf=0, ac=.6, kose=OSM), dict(taraf=2, ac=2.6, kose=MAC), dict(taraf=1, ac=4.8, kose=EFL)], yollar=[dict(taraf=-1, ac=7.0, sur=2.6, en=9, asker=0, yol=TUNA)],
   yerler=[yer("Edirne", EDR, 1.0), yer("Târgovişte", TAR, 5.4, ofs=[16, 34]), yer("Budin", [47.50, 19.04], 3.0)],
-  etiketler=[dict(ad="OSMANLI DEVLETİ", alt="Fatih Sultan Mehmed", taraf=0, yer=[42.4, 25.4], ac=1.0, ofs=[60, 150]), dict(ad="MACAR KRALLIĞI", alt="Matthias Corvinus", taraf=2, yer=[47.0, 21.6], ac=3.0, ofs=[-60, -120]), dict(ad="EFLAK", alt="Voyvoda Vlad", taraf=1, yer=[44.7, 24.2], ac=5.2, ofs=[-430, 60])],
-  yazilar=[yer("KARADENİZ", [43.3, 30.0], 0)], olaylar=[[1.0, "Güneyde Osmanlı"], [3.0, "Kuzeyde, dağların ardında Macaristan"], [5.2, "İkisinin arasında Eflak"], [7.6, "Sınırı çizen: Tuna"]]),
+  etiketler=[dict(ad="OSMANLI DEVLETİ", alt="Fatih Sultan Mehmed", taraf=0, yer=[42.4, 25.4], ac=1.0, ofs=[60, 60]), dict(ad="MACAR KRALLIĞI", alt="Matthias Corvinus", taraf=2, yer=[46.7, 21.6], ac=3.0, ofs=[-120, 60]), dict(ad="EFLAK", alt="Voyvoda Vlad", taraf=1, yer=[44.7, 24.2], ac=5.2, ofs=[-430, 60])],
+  yazilar=[yer("KARADENİZ", [43.6, 30.4], 0)], olaylar=[[1.0, "Güneyde Osmanlı"], [3.0, "Kuzeyde, dağların ardında Macaristan"], [5.2, "İkisinin arasında Eflak"], [7.6, "Sınırı çizen: Tuna"]]),
  yergogu=dict(sure=8, olcek="sefer", konum=dict(lat=43.95, lon=25.7, yari_km=260), abarti=4, baslik="Pusu ve Yergöğü", alt="Kış 1461-1462", kamera=kam([43.8, 25.5], [43.9, 25.8], 360, 290),
   yollar=[dict(taraf=0, ac=.6, sur=2.6, en=11, yol=[NIG, [43.66, 25.35], [43.78, 25.75], [43.96, 25.86]]), dict(taraf=1, ac=2.8, sur=2.2, en=12, yol=[TAR, [44.5, 25.7], [44.12, 25.88]]), dict(taraf=1, ac=5.2, sur=1.2, en=12, yol=[[44.12, 25.88], [43.98, 25.93], YER])],
   yerler=[yer("Niğbolu", NIG, .3, ofs=[0, 40], hiza="orta"), yer("Yergöğü", YER, 4.6, ofs=[18, 6], punto=36), yer("Târgovişte", TAR, 2.4)],
@@ -24,7 +25,7 @@ H = dict(
   etiketler=[dict(ad="YANAN İSKELELER", alt="Ordu nehri geçemesin", taraf=1, yer=[43.8, 25.4], ac=3.2, ofs=[60, 170]), dict(ad="MACAR YARDIMI", alt="Hiç gelmedi", taraf=2, yer=[46.3, 24.0], ac=6.2, ofs=[-330, -70])], olaylar=[[.9, "Osmanlı ordusu Tuna'ya yürüyecek"], [3.2, "İskeleler yanarsa geçiş zorlaşır"], [6.2, "Zaman kazan, Macar ordusunu bekle"], [9.2, "Beklenen ordu gelmedi"]]),
  tuna_gecis=dict(sure=8, olcek="alan", konum=dict(lat=43.735, lon=24.88, yari_km=16), abarti=2.2, baslik="Tuna'yı gece geçiş", alt="Haziran 1462 başı · Niğbolu karşısı", kamera=dict(bak=[[0, -1.5], [0, 1.2]], uzak=[24, 19], yon=[92, 88], egim=[56, 48]),
   yollar=[dict(taraf=0, ac=1.0, sur=2.6, en=11, yol=[[-1.2, -4.0], [-.8, -1.6], [-.4, .8], [0, 3.2]]), dict(taraf=1, ac=4.0, sur=2.0, en=12, yol=[[2.5, 9.0], [1.6, 6.6], [.4, 4.4]])],
-  yerler=[yer("Niğbolu", [1.6, -3.9], .3, ofs=[18, 8], punto=36)], etiketler=[dict(ad="YENİÇERİLER", alt="Yaklaşık 80 kayık", taraf=0, yer=[-.6, .2], ac=1.6, ofs=[-430, 40]), dict(ad="EFLAK ATLILARI", alt="Karşı kıyıda bekliyor", taraf=1, yer=[2.0, 7.6], ac=4.4, ofs=[120, -110])],
+  yerler=[yer("Niğbolu", [1.6, -3.9], .3, ofs=[18, 8], punto=36)], etiketler=[dict(ad="YENİÇERİLER", alt="Yaklaşık 80 kayık", taraf=0, yer=[-.6, .2], ac=1.6, ofs=[-430, 40]), dict(ad="EFLAK ATLILARI", alt="Karşı kıyıda bekliyor", taraf=1, yer=[1.4, 6.2], ac=4.4, ofs=[140, 40])],
   olaylar=[[.8, "Kayıklar karanlıkta açıldı"], [3.4, "Karşıda hendek ve mızrak hattı"], [5.6, "Atlılar siperi aşamadı"]], **{"not": "Geçiş yeri kaynaklarda farklı verilir; temsilî gösterim"}),
  yanik_ulke=dict(sure=8, olcek="sefer", konum=dict(lat=44.35, lon=25.3, yari_km=260), abarti=4, baslik="Boşaltılmış ülke", alt="Haziran 1462 · Tuna'dan Târgovişte'ye", kamera=kam([44.1, 25.2], [44.55, 25.35], 370, 310),
   alanlar=[dict(taraf=2, ac=2.2, kose=[[43.85, 24.6], [43.9, 25.8], [44.3, 26.4], [44.85, 26.0], [45.0, 25.3], [44.7, 24.7], [44.2, 24.4]])], yollar=[dict(taraf=0, ac=.6, sur=5.6, en=13, yol=[NIGK, [44.0, 25.0], [44.3, 25.25], [44.6, 25.3], [44.86, 25.42]])],
