@@ -2,7 +2,7 @@
 
 - Film (16:9): sol üst köşede mühür (sağ alt YouTube filigranına ayrıldı) + sonda SON_KART_SN sn logo kartı
   (YouTube bitiş ekranı öğeleri en az 5 sn ister). Açılışa logo konmaz: ilk saniyeler izleyiciyi tutmak içindir.
-- Shorts (9:16): sol üstte mühür; Shorts döngüsünü bozmamak için kart yok (shorts_kes.py bu modülün overlay'ini kullanır).
+- Shorts (9:16): sol üstte mühür; Shorts döngüsünü bozmamak için kart yok; hikâye Shorts'unda colab/short_bitir.py dikey kartı ekler (shorts_kes.py bu modülün overlay'ini kullanır).
 MARKA=0 ile kapatılır. Hata olursa markasız film olduğu gibi kalır (kurgu asla bu adım yüzünden düşmez).
 Kullanım (elle): python ai_motor/marka.py FILM.mp4  → FILM.mp4 markalı olur, markasız kopya FILM_markasiz.mp4"""
 import json, os, shutil, subprocess, sys

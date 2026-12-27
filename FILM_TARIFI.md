@@ -75,3 +75,5 @@ Ana kişiler için sahnelerden ÖNCE üç açılı set üretilir (`yuz_setleri.j
 - Kurgudan sonra her filmde: `marka.markala_film(film, 24)` (HS mührü + 6 sn kapanış kartı). Ankara v2'de unutuldu; artık `colab/film_v3.sh` zincirinde.
 - Sancak simgesi: `colab/sancak_duz.py` yalnız kumaşla çevrili simgeyi kapatır; önce/sonra sayfasına bakmadan filme girmez.
 - Sıradaki film: **Fatih ve Drakula (1462)**, kullanıcı 27 Aralık'ta seçti. Sonrası önerilen sıra: Trabzon 1461, Belgrad 1456, Rodos 1480, Eğriboz 1470.
+
+- 27 Aralık kararı (kullanıcı): video motoru **yalnız LTX-2.5 1080p**, FlashVSR yok. Hikâye Shorts'ları dikey kapanış kartıyla biter (`colab/short_bitir.py`: Harp Sineması + ABONE OLUN).
