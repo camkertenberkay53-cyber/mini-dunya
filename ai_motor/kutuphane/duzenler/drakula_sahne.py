@@ -26,7 +26,7 @@ e2|c:bos_koy+yanik c:yanik_tarla c:kuyu+susuz
 e3|c:sicak_yuruyus H:yanik_ulke c:orman_goz+izlen
 f1|c:ordugah_kurulus+targoviste c:hendek_kazik c:ota_kurulus
 f2|c:kilik c:golge_yuruyus c:vlad_bakar c:ordugah_ici+kaynak
-f2b|H:baskin_plani:10.5 c:iki_kol+ikikol
+f2b|H:baskin_plani:10 c:iki_kol+ikikol
 f2c|K:ordugah_duzeni c:yeniceri_nobet c:ota_genis+otag
 f3|c:mesale_yan+baskin c:gece_akin+kacatli c:cadir_arasi
 f4|c:uyanan_asker c:kargasa_kus+kilik2 c:teke_cadir
@@ -84,8 +84,25 @@ def kartlar():
     return C
 
 
+ZEMIN = dict(mektup="macar_elci,mektup_yaz", kac_kisi="ordu_kol,ordu_genis", ordugah_duzeni="ordugah_ici,ota_genis", kayip="safak_duman,ormana_cekilis", neden="sabah_ordugah,cadir_arasi,vlad_saskin", yillar="kule,karpat")   # tam ekran bilginin arkasında buğulu akan klipler
+
+
+def kurgu():
+    """P → kurgu2.py planı. teke_* (birebir dövüş) gerçek hızda 2,4 sn kesilir."""
+    C = {}
+    for s in P.split("\n"):
+        i, r = s.split("|"); o = []
+        for x in r.split():
+            t, ad, *sn = x.split(":")
+            if t == "c": k, a, y = ad.partition("+"); o.append(k + (":0.5-2.9" if k.startswith("teke_") else "") + a + y)
+            elif t == "H": o.append("H:" + ad)
+            else: o.append(f"K:K_{ad}:{sn[0] if sn else 8.5}:{ZEMIN[ad]}")
+        C[i] = " ".join(o)
+    return C
+
+
 if __name__ == "__main__":
-    B = os.path.dirname(os.path.abspath(__file__)); json.dump(kartlar(), open(B + "/drakula_kartlar.json", "w"), ensure_ascii=False, indent=1); L = {x["id"]: x for x in json.load(open(B + "/drakula_anlatim.json"))}; S = {}; T = dict(c=0, H=0, K=0); az = []
+    B = os.path.dirname(os.path.abspath(__file__)); json.dump(kartlar(), open(B + "/drakula_kartlar.json", "w"), ensure_ascii=False, indent=1); json.dump(kurgu(), open(B + "/drakula_kurgu2.json", "w"), ensure_ascii=False, indent=1); L = {x["id"]: x for x in json.load(open(B + "/drakula_anlatim.json"))}; S = {}; T = dict(c=0, H=0, K=0); az = []
     for s in P.split("\n"):
         i, r = s.split("|"); S[i] = r.split(); n = 0
         for x in S[i]:

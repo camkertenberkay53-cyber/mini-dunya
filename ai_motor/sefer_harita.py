@@ -190,7 +190,7 @@ class Plaka(Harita):
         yazitiplerini_kur(); n = int(round(s.sure * FPS)); kok = os.environ.get("KLIP_DIR", "/content/drive/MyDrive/ai_video_motoru/cikti/prova/izle"); ist = {int(u * (n - 1)): u for u in kareler} if kareler else None
         def kaynak():
             for k in s.S["klip"]:
-                y = k if os.path.exists(k) else f"{kok}/drone_{k}.mp4"; p = subprocess.Popen(["ffmpeg", "-v", "error", "-i", y, "-vf", f"scale={W}:{H}:flags=lanczos,fps={FPS}", "-f", "rawvideo", "-pix_fmt", "bgr24", "-"], stdout=subprocess.PIPE)
+                y = next((z for z in (k, f"{kok}/drone_{k}.mp4", f"{kok}/{k}_2.mp4", f"{kok}/{k}_1.mp4") if os.path.exists(z)), k); p = subprocess.Popen(["ffmpeg", "-v", "error", "-i", y, "-vf", f"scale={W}:{H}:flags=lanczos,fps={FPS}", "-f", "rawvideo", "-pix_fmt", "bgr24", "-"], stdout=subprocess.PIPE)
                 while len(h := p.stdout.read(W * H * 3)) == W * H * 3: yield np.frombuffer(h, np.uint8).reshape(H, W, 3)
         ff = None if kareler else subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "bgra", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-", "-c:v", "libx264", "-crf", "15", "-preset", "medium", "-pix_fmt", "yuv420p", cikti + ".tmp.mp4"], stdin=subprocess.PIPE)
         mx, my = s.yer(s.S.get("merkez", [.5, .5])); z0, z1 = s.S.get("yakin", [1., 1.07]); i = 0

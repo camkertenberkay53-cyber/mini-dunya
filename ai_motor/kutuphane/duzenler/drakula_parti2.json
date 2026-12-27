@@ -648,6 +648,22 @@
    "ref": "-",
    "kare": "Live-action historical epic film frame, 16:9, photographic, natural slightly faded colours, plain worn clothes, unposed, summer 1462. Night, the very large plain dark red tent glowing warmly from inside, alone on open dark ground under a sky full of stars. No text, no symbols, no emblems, plain cloth flags, no modern objects, no roads, no wide-brimmed hats, every body separate.",
    "hareket": "The warm light inside flickers gently, tent cloth moves in the wind. The camera moves very slowly backward. One continuous shot, natural real-time speed, nobody touches or passes through anybody. Sound: soft night wind, tent cloth, no music, no speech."
+  },
+  {
+   "id": "harita_ordugah",
+   "sure": 10,
+   "deneme": 1,
+   "ref": "-",
+   "kare": "Flow: overhead view",
+   "hareket": "Campfires flicker, thin smoke drifts slowly, tiny soldiers walk between the tents. The camera is completely locked, straight down, it does not move, rotate or zoom. One continuous shot, natural real-time speed, tents stay exactly in place. Sound: night insects, distant voices, no music, no speech."
+  },
+  {
+   "id": "harita_ordugah2",
+   "sure": 8,
+   "deneme": 1,
+   "ref": "-",
+   "kare": "Flow: from above",
+   "hareket": "Torches flicker around the three pale pavilions, the ring of tiny soldiers around the red pavilion stands still, smoke drifts, a few soldiers run between the tents. The camera is completely locked, straight down, it does not move, rotate or zoom. One continuous shot, natural real-time speed, tents stay exactly in place. Sound: night insects, distant voices, no music, no speech."
   }
  ]
 }
