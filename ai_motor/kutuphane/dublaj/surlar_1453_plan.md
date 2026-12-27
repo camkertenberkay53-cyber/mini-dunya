@@ -1,0 +1,6 @@
+# SURLAR 1453 · kesintisiz film (aday: 3 Ocak Pazar 19:00) · 4-5 dakika, tek kamera, hiç kesme yok
+Kamera hep Hasan'ın omuz arkasında / çevresinde. Anlatıcı yalnız başta ve sonda. Arada 5-6 çok kısa söz (TR ve EN ayrı kanal), gerçek asker/kalabalık sesi. Kan yok, haç/uydurma arma yok, sancak düz kırmızı. Fatih'in yüzü Otlukbeli'dekiyle aynı.
+Dürüstlük: "Ulubatlı Hasan" adı tartışmalı; anlatı Sphrantzes'in sonradan genişletilmiş metninde (Melissinos) geçer. Açılış yazısı: "Bir Bizans kroniğinin anlattığına göre". Açıklamada kaynak notu.
+1 0:00 siperde sabah karanlığı, elinde sarılı sancak, "Hazır mısın Hasan?" · 2 0:25 siper boyunca yürüyüş, top ateşi · 3 0:50 işaret, hendeğe koşu · 4 1:20 hendek, duman, merdiven · 5 1:50 tırmanış, yukarıdan taş, yanındaki kayar, devam · 6 2:25 sur üstü, 1'e 1 (gerçek hız) · 7 3:00 ikinci dövüş, burca koşu · 8 3:30 sancak açılır, dikilir, kamera etrafında döner · 9 3:55 aşağıda ordunun görmesi, uzakta Fatih · 10 4:15 Hasan sancağa yaslanır, güneş, yazı.
+Teknik: klip k son karesi = klip k+1 ilk karesi; her 4-5 klipte duman/karanlık/önden geçen kalkanla yeni ana kareye bağlan (yüz kaymasını sıfırlar). Deneme: 5-6 klip, ~30 sn (bölüm 5-6), ~0,5 $. Tamamı ~50 klip, 2-2,5 $.
+Talep kanıtı (YouTube araması 27 Aralık): Fetih 1453 sancak sahnesi 3:06 → 3,7 Mn; Mehmed dizisi aynı sahne 823 B; The Northman tek plan baskın 1,8 Mn.
