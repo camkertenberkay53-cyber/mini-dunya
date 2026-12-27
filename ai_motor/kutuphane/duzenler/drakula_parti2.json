@@ -1,0 +1,653 @@
+{
+ "konu": "Fatih ve Drakula 1462, 2. parti",
+ "cekim": [
+  {
+   "id": "sonen_ates",
+   "sure": 5,
+   "deneme": 1,
+   "ref": "-",
+   "kare": "Live-action historical epic film frame, 16:9, photographic, natural slightly faded colours, plain worn clothes, unposed, summer 1462. Night, low close view of a dying campfire between two pale tents, glowing embers, thin smoke, a sleeping soldier wrapped in a blanket out of focus behind it. No text, no symbols, no emblems, plain cloth flags, no modern objects, no roads, no wide-brimmed hats, every body separate.",
+   "hareket": "The last flames sink into glowing embers, smoke curls up, the sleeping man breathes slowly. The camera is almost still. One continuous shot, natural real-time speed, nobody touches or passes through anybody. Sound: embers crackling, night insects, no music, no speech."
+  },
+  {
+   "id": "orman_atli",
+   "sure": 5,
+   "deneme": 1,
+   "ref": "-",
+   "kare": "Live-action historical epic film frame, 16:9, photographic, natural slightly faded colours, plain worn clothes, unposed, summer 1462. Night, moonlight through tall pines, about twenty Wallachian riders in dark brown and grey wool cloaks and simple iron helmets stand in a loose line among the trees, seen from the side, mist at the horses' knees, no torches. No text, no symbols, no emblems, plain cloth flags, no modern objects, no roads, no wide-brimmed hats, every body separate.",
+   "hareket": "The riders sit still, horses shift their weight and breathe steam, mist drifts between the trunks. The camera glides slowly sideways. One continuous shot, natural real-time speed, nobody touches or passes through anybody. Sound: horses breathing, night forest, no music, no speech."
+  },
+  {
+   "id": "radu_genc",
+   "sure": 5,
+   "deneme": 1,
+   "ref": "R",
+   "kare": "Live-action historical epic film frame, 16:9, photographic, natural slightly faded colours, plain worn clothes, unposed, summer 1462. Use exactly the same young man from the reference image: same face, same light brown shoulder-length hair, same red kaftan. He stands under a stone arcade of an Ottoman palace in soft daylight, seen from the waist up in three-quarter view, calm, looking at the courtyard, mouth closed. One single man, one single picture. No text, no symbols, no emblems, plain cloth flags, no modern objects, no roads, no wide-brimmed hats, every body separate.",
+   "hareket": "The young man looks at the courtyard and blinks once. His face stays visible to the camera, he does not turn away, his mouth stays closed. His hair moves a little in the wind. The camera moves very slowly closer. One continuous shot, natural real-time speed, nobody touches or passes through anybody. Sound: quiet courtyard, birds, no music, no speech."
+  },
+  {
+   "id": "vlad_ayrilis",
+   "sure": 5,
+   "deneme": 1,
+   "ref": "V",
+   "kare": "Live-action historical epic film frame, 16:9, photographic, natural slightly faded colours, plain worn clothes, unposed, summer 1462. Use exactly the same man from the reference image: same face, same moustache, same long dark hair, same dark green coat with black fur collar. Grey cold morning, he rides a dark horse alone through an open stone gate toward the camera, waist up, serious, mouth closed, the gate and wall behind him out of focus. One single man, one single picture. No text, no symbols, no emblems, plain cloth flags, no modern objects, no roads, no wide-brimmed hats, every body separate.",
+   "hareket": "The horse walks slowly toward the camera, he looks straight ahead. His face stays visible to the camera, he does not turn away, his mouth stays closed. His fur collar moves in the wind. One continuous shot, natural real-time speed, nobody touches or passes through anybody. Sound: slow hooves on stone, cold wind, no music, no speech."
+  },
+  {
+   "id": "vlad_taht",
+   "sure": 5,
+   "deneme": 1,
+   "ref": "V",
+   "kare": "Live-action historical epic film frame, 16:9, photographic, natural slightly faded colours, plain worn clothes, unposed, summer 1462. Use exactly the same man from the reference image: same face, same moustache, same long dark hair, same dark green coat with black fur collar. He sits on a heavy plain carved wooden throne in a dim stone hall with a few candles, seen from the front, waist up, hands on the armrests, looking at the camera, mouth closed, plain dark cloth behind. One single man, one single picture. No text, no symbols, no emblems, plain cloth flags, no modern objects, no roads, no wide-brimmed hats, every body separate.",
+   "hareket": "He sits still and looks ahead, blinks once. His face stays visible to the camera, he does not turn away, his mouth stays closed. Candle flames flicker. The camera moves very slowly closer. One continuous shot, natural real-time speed, nobody touches or passes through anybody. Sound: candles, a silent hall, no music, no speech."
+  },
+  {
+   "id": "iskele_duman",
+   "sure": 5,
+   "deneme": 1,
+   "ref": "-",
+   "kare": "Live-action historical epic film frame, 16:9, photographic, natural slightly faded colours, plain worn clothes, unposed, summer 1462. Winter dusk, wide aerial view of a wooden river landing with burning jetties and three empty burning wooden boats beside the icy bank, thick black smoke, no people. No text, no symbols, no emblems, plain cloth flags, no modern objects, no roads, no wide-brimmed hats, every body separate.",
+   "hareket": "Flames move along the jetties, black smoke rolls over the ice, sparks fly. The camera circles slowly. One continuous shot, natural real-time speed, nobody touches or passes through anybody. Sound: large fire crackling, wind, no music, no speech."
+  },
+  {
+   "id": "mektup_yaz",
+   "sure": 5,
+   "deneme": 1,
+   "ref": "-",
+   "kare": "Live-action historical epic film frame, 16:9, photographic, natural slightly faded colours, plain worn clothes, unposed, summer 1462. Night close view of a man's hand with a dark green wool sleeve holding a quill above an old parchment covered with blurred unreadable ink strokes, one candle, a clay ink pot. No text, no symbols, no emblems, plain cloth flags, no modern objects, no roads, no wide-brimmed hats, every body separate.",
+   "hareket": "The quill moves slowly over the parchment, the candle flame flickers. The camera is almost still. One continuous shot, natural real-time speed, nobody touches or passes through anybody. Sound: a quill scratching on parchment, no music, no speech."
+  },
+  {
+   "id": "divan",
+   "sure": 5,
+   "deneme": 1,
+   "ref": "F",
+   "kare": "Live-action historical epic film frame, 16:9, photographic, natural slightly faded colours, plain worn clothes, unposed, summer 1462. Use exactly the same man as in the portrait of the reference image (ignore the dark browser frame around it): same face, same black beard, same white turban over a red cap, same dark red embroidered kaftan over chainmail. He sits on a low cushioned seat in a simple Ottoman council chamber with plain tiles and soft window light, seen from the front, waist up, three old viziers in white turbans sit far apart along the wall out of focus, mouth closed. No text, no symbols, no emblems, plain cloth flags, no modern objects, no roads, no wide-brimmed hats, every body separate.",
+   "hareket": "He listens and looks ahead, blinks once. His face stays visible to the camera, he does not turn away, his mouth stays closed. Dust moves in the window light, the viziers sit still. The camera moves very slowly closer. One continuous shot, natural real-time speed, nobody touches or passes through anybody. Sound: a quiet room, no music, no speech."
+  },
+  {
+   "id": "ordu_toplanma",
+   "sure": 5,
+   "deneme": 1,
+   "ref": "-",
+   "kare": "Live-action historical epic film frame, 16:9, photographic, natural slightly faded colours, plain worn clothes, unposed, summer 1462. Spring morning, high aerial view of a huge Ottoman army gathering on a green plain near a river, separate square blocks of soldiers in dark red, riders, plain dark red cloth banners, rows of pale tents behind. No text, no symbols, no emblems, plain cloth flags, no modern objects, no roads, no wide-brimmed hats, every body separate.",
+   "hareket": "Blocks of soldiers move slowly into place with clear gaps, banners wave, a few riders cross between the blocks. The camera flies slowly forward. One continuous shot, natural real-time speed, nobody touches or passes through anybody. Sound: thousands of feet, distant horns, no music, no speech."
+  },
+  {
+   "id": "topcu_yol",
+   "sure": 5,
+   "deneme": 1,
+   "ref": "-",
+   "kare": "Live-action historical epic film frame, 16:9, photographic, natural slightly faded colours, plain worn clothes, unposed, summer 1462. Spring daylight, a long line of oxen teams pulling heavy bronze cannons on wooden carts along a muddy grassland, crews in plain brown and dark red clothes walk beside them, seen from a high side angle. No text, no symbols, no emblems, plain cloth flags, no modern objects, no roads, no wide-brimmed hats, every body separate.",
+   "hareket": "The oxen pull slowly forward from left to right, cart wheels turn in the mud, the crews walk beside. The camera glides beside them. One continuous shot, natural real-time speed, nobody touches or passes through anybody. Sound: creaking carts, oxen, mud, no music, no speech."
+  },
+  {
+   "id": "macar_bos",
+   "sure": 5,
+   "deneme": 1,
+   "ref": "-",
+   "kare": "Live-action historical epic film frame, 16:9, photographic, natural slightly faded colours, plain worn clothes, unposed, summer 1462. High aerial view of an empty snowy mountain pass between dark pine forests at dawn, no people at all, low clouds. No text, no symbols, no emblems, plain cloth flags, no modern objects, no roads, no wide-brimmed hats, every body separate.",
+   "hareket": "Clouds drift slowly through the empty pass, snow blows off the trees. The camera flies slowly forward. One continuous shot, natural real-time speed, nobody touches or passes through anybody. Sound: lonely mountain wind, no music, no speech."
+  },
+  {
+   "id": "ordu_kol",
+   "sure": 5,
+   "deneme": 1,
+   "ref": "-",
+   "kare": "Live-action historical epic film frame, 16:9, photographic, natural slightly faded colours, plain worn clothes, unposed, summer 1462. Low side view in warm morning light of a marching block of Ottoman soldiers in worn dark red kaftans and white felt caps with long spears on their shoulders passing on dry grass, dust, more blocks far behind. No text, no symbols, no emblems, plain cloth flags, no modern objects, no roads, no wide-brimmed hats, every body separate.",
+   "hareket": "The soldiers march steadily from right to left in step, spears sway, dust rises. The camera stands almost still. One continuous shot, natural real-time speed, nobody touches or passes through anybody. Sound: marching feet, creaking leather, no music, no speech."
+  },
+  {
+   "id": "eflak_koylu",
+   "sure": 5,
+   "deneme": 1,
+   "ref": "-",
+   "kare": "Live-action historical epic film frame, 16:9, photographic, natural slightly faded colours, plain worn clothes, unposed, summer 1462. A grey morning in a forest clearing, about thirty Wallachian peasants in rough linen and sheepskin vests with scythes, axes and simple spears stand in a loose group, seen from the side. No text, no symbols, no emblems, plain cloth flags, no modern objects, no roads, no wide-brimmed hats, every body separate.",
+   "hareket": "The men wait, one looks up, another tightens his grip on his axe, breath steams. The camera glides slowly sideways past them. One continuous shot, natural real-time speed, nobody touches or passes through anybody. Sound: forest, a crow, low wind, no music, no speech."
+  },
+  {
+   "id": "coban",
+   "sure": 5,
+   "deneme": 1,
+   "ref": "-",
+   "kare": "Live-action historical epic film frame, 16:9, photographic, natural slightly faded colours, plain worn clothes, unposed, summer 1462. A weathered Wallachian shepherd about sixty in a sheepskin cloak and fur cap stands on a grassy hill at dusk leaning on a long staff, waist up, looking into the distance, mouth closed, sheep far behind. No text, no symbols, no emblems, plain cloth flags, no modern objects, no roads, no wide-brimmed hats, every body separate.",
+   "hareket": "The old man looks into the distance and blinks, the wind moves his fur cap and cloak, his mouth stays closed. The camera moves very slowly closer. One continuous shot, natural real-time speed, nobody touches or passes through anybody. Sound: wind on a hill, distant sheep bells, no music, no speech."
+  },
+  {
+   "id": "eflak_orman",
+   "sure": 5,
+   "deneme": 1,
+   "ref": "-",
+   "kare": "Live-action historical epic film frame, 16:9, photographic, natural slightly faded colours, plain worn clothes, unposed, summer 1462. High aerial view over an endless dark green Wallachian forest with morning mist in the valleys, a thin hidden line of riders on a narrow path between the trees. No text, no symbols, no emblems, plain cloth flags, no modern objects, no roads, no wide-brimmed hats, every body separate.",
+   "hareket": "Mist flows slowly through the trees, the thin line of riders moves along the path. The camera flies slowly forward over the treetops. One continuous shot, natural real-time speed, nobody touches or passes through anybody. Sound: wind over a forest, a hawk, no music, no speech."
+  },
+  {
+   "id": "kayik_gece",
+   "sure": 5,
+   "deneme": 1,
+   "ref": "-",
+   "kare": "Live-action historical epic film frame, 16:9, photographic, natural slightly faded colours, plain worn clothes, unposed, summer 1462. Night, moonlit very wide river, about fifteen long wooden rowing boats full of silent Ottoman soldiers in worn dark red kaftans and white felt caps spread far apart cross toward a dark far bank, seen from above and behind. No text, no symbols, no emblems, plain cloth flags, no modern objects, no roads, no wide-brimmed hats, every body separate.",
+   "hareket": "The boats glide forward, oars dip together, moonlight breaks on the water. The camera follows slowly from above. One continuous shot, natural real-time speed, nobody touches or passes through anybody. Sound: oars in water, quiet night, no music, no speech."
+  },
+  {
+   "id": "siper_kaz",
+   "sure": 5,
+   "deneme": 1,
+   "ref": "-",
+   "kare": "Live-action historical epic film frame, 16:9, photographic, natural slightly faded colours, plain worn clothes, unposed, summer 1462. Before dawn, a sandy river bank, about twenty Ottoman soldiers in worn dark red kaftans and white felt caps dig a long trench with wooden shovels, a line of spears already planted in the ground at an angle, boats behind them on the water. No text, no symbols, no emblems, plain cloth flags, no modern objects, no roads, no wide-brimmed hats, every body separate.",
+   "hareket": "The men dig quickly at real speed, sand flies from the shovels, two men plant another spear. The camera glides slowly along the trench. One continuous shot, natural real-time speed, nobody touches or passes through anybody. Sound: shovels in sand, hurried breathing, no music, no speech."
+  },
+  {
+   "id": "eflak_hucum",
+   "sure": 5,
+   "deneme": 1,
+   "ref": "-",
+   "kare": "Live-action historical epic film frame, 16:9, photographic, natural slightly faded colours, plain worn clothes, unposed, summer 1462. Grey dawn, wide front view of a broad line of Wallachian riders in dark brown and grey wool cloaks and simple iron helmets with lances charging across a flat meadow toward the camera, wide gaps between horses, dust and mist, no enemy in frame. No text, no symbols, no emblems, plain cloth flags, no modern objects, no roads, no wide-brimmed hats, every body separate.",
+   "hareket": "The line gallops toward the camera at full real speed, grass and earth fly, lances lower. The camera moves backward fast in front of them. One continuous shot, natural real-time speed, nobody touches or passes through anybody. Sound: many galloping horses, no music, no speech."
+  },
+  {
+   "id": "mizrak_hat",
+   "sure": 5,
+   "deneme": 1,
+   "ref": "-",
+   "kare": "Live-action historical epic film frame, 16:9, photographic, natural slightly faded colours, plain worn clothes, unposed, summer 1462. Grey dawn, view from behind a shallow trench along a line of Ottoman soldiers in worn dark red kaftans and white felt caps kneeling behind planted spears pointing outward, shields beside them, an empty misty meadow in front. No text, no symbols, no emblems, plain cloth flags, no modern objects, no roads, no wide-brimmed hats, every body separate.",
+   "hareket": "The soldiers hold their spears steady and brace, dust drifts toward them, one man looks along the line. The camera moves slowly along the line. One continuous shot, natural real-time speed, nobody touches or passes through anybody. Sound: wind, approaching distant hooves, no music, no speech."
+  },
+  {
+   "id": "top_gecis",
+   "sure": 5,
+   "deneme": 1,
+   "ref": "-",
+   "kare": "Live-action historical epic film frame, 16:9, photographic, natural slightly faded colours, plain worn clothes, unposed, summer 1462. Morning, a wide flat wooden raft carrying one heavy bronze cannon and six Ottoman crewmen with long poles crosses the wide river, two more rafts far behind, seen from a high side angle. No text, no symbols, no emblems, plain cloth flags, no modern objects, no roads, no wide-brimmed hats, every body separate.",
+   "hareket": "The crew push with the poles, the raft moves slowly forward, water ripples. The camera glides beside it. One continuous shot, natural real-time speed, nobody touches or passes through anybody. Sound: water against wood, creaking raft, no music, no speech."
+  },
+  {
+   "id": "top_ates",
+   "sure": 5,
+   "deneme": 1,
+   "ref": "-",
+   "kare": "Live-action historical epic film frame, 16:9, photographic, natural slightly faded colours, plain worn clothes, unposed, summer 1462. Daylight on a grassy river bank, side view of a row of five heavy bronze cannons on wooden beds with wide gaps, crews standing well back, open sky, smoke already hanging. No text, no symbols, no emblems, plain cloth flags, no modern objects, no roads, no wide-brimmed hats, every body separate.",
+   "hareket": "The cannons fire one after another, flames flash from the muzzles, the barrels jump back, thick white smoke rolls away. The camera shakes slightly. One continuous shot, natural real-time speed, nobody touches or passes through anybody. Sound: loud cannon shots one after another, no music, no speech."
+  },
+  {
+   "id": "ordu_gecer",
+   "sure": 5,
+   "deneme": 1,
+   "ref": "-",
+   "kare": "Live-action historical epic film frame, 16:9, photographic, natural slightly faded colours, plain worn clothes, unposed, summer 1462. High aerial view in daylight of a large Ottoman army landing on a green river bank from many boats and rafts, separate groups in dark red forming on the meadow, plain red banners. No text, no symbols, no emblems, plain cloth flags, no modern objects, no roads, no wide-brimmed hats, every body separate.",
+   "hareket": "Groups walk from the boats up onto the meadow and form blocks, boats turn back, banners wave. The camera rises slowly. One continuous shot, natural real-time speed, nobody touches or passes through anybody. Sound: many voices far away, water, wind, no music, no speech."
+  },
+  {
+   "id": "bos_yol",
+   "sure": 5,
+   "deneme": 1,
+   "ref": "-",
+   "kare": "Live-action historical epic film frame, 16:9, photographic, natural slightly faded colours, plain worn clothes, unposed, summer 1462. Hot daylight, an empty dusty track through flat burned grassland to the horizon, one abandoned broken wooden cart, no people, heat haze. No text, no symbols, no emblems, plain cloth flags, no modern objects, no roads, no wide-brimmed hats, every body separate.",
+   "hareket": "Heat haze trembles, dust blows across the track, a crow lands on the cart. The camera moves slowly forward. One continuous shot, natural real-time speed, nobody touches or passes through anybody. Sound: dry wind, a crow, no music, no speech."
+  },
+  {
+   "id": "sessiz_kol",
+   "sure": 5,
+   "deneme": 1,
+   "ref": "-",
+   "kare": "Live-action historical epic film frame, 16:9, photographic, natural slightly faded colours, plain worn clothes, unposed, summer 1462. Hot hazy daylight, a long Ottoman column in dark red walks slowly through tall dry grass between two dark forests, seen from a high front angle, tired soldiers, no banners. No text, no symbols, no emblems, plain cloth flags, no modern objects, no roads, no wide-brimmed hats, every body separate.",
+   "hareket": "The column walks slowly toward the camera, some soldiers look at the forest on the sides, dust hangs. The camera drifts almost still above them. One continuous shot, natural real-time speed, nobody touches or passes through anybody. Sound: tired marching feet, insects, no music, no speech."
+  },
+  {
+   "id": "bos_koy",
+   "sure": 5,
+   "deneme": 1,
+   "ref": "-",
+   "kare": "Live-action historical epic film frame, 16:9, photographic, natural slightly faded colours, plain worn clothes, unposed, summer 1462. Hazy daylight, an abandoned burned Wallachian village of wooden houses, black roof beams, open doors, thin smoke, no people, no church, no crosses. No text, no symbols, no emblems, plain cloth flags, no modern objects, no roads, no wide-brimmed hats, every body separate.",
+   "hareket": "Smoke rises from the beams, an open door swings slowly in the wind, ash drifts. The camera moves slowly between the houses. One continuous shot, natural real-time speed, nobody touches or passes through anybody. Sound: a door creaking, dry wind, no music, no speech."
+  },
+  {
+   "id": "kuyu",
+   "sure": 5,
+   "deneme": 1,
+   "ref": "-",
+   "kare": "Live-action historical epic film frame, 16:9, photographic, natural slightly faded colours, plain worn clothes, unposed, summer 1462. Close view of an old stone village well with a broken rope and an overturned wooden bucket, dark dirty water deep below, dry cracked ground, harsh sun. No text, no symbols, no emblems, plain cloth flags, no modern objects, no roads, no wide-brimmed hats, every body separate.",
+   "hareket": "The loose rope swings slowly in the wind, dust blows over the stones. The camera moves slowly over the edge and looks down. One continuous shot, natural real-time speed, nobody touches or passes through anybody. Sound: rope creaking, dry wind, no music, no speech."
+  },
+  {
+   "id": "sicak_yuruyus",
+   "sure": 5,
+   "deneme": 1,
+   "ref": "-",
+   "kare": "Live-action historical epic film frame, 16:9, photographic, natural slightly faded colours, plain worn clothes, unposed, summer 1462. Close side view in harsh sun of five exhausted Ottoman soldiers in worn dark red kaftans and white felt caps walking in a line with dry lips and dusty faces, spears on shoulders, wide gaps between them, mouths closed. No text, no symbols, no emblems, plain cloth flags, no modern objects, no roads, no wide-brimmed hats, every body separate.",
+   "hareket": "The men walk slowly forward from left to right, one wipes sweat from his face, dust rises. The camera glides beside them. One continuous shot, natural real-time speed, nobody touches or passes through anybody. Sound: slow footsteps, insects, heat, no music, no speech."
+  },
+  {
+   "id": "orman_goz",
+   "sure": 5,
+   "deneme": 1,
+   "ref": "-",
+   "kare": "Live-action historical epic film frame, 16:9, photographic, natural slightly faded colours, plain worn clothes, unposed, summer 1462. View from inside a dark forest edge through leaves toward a bright hot plain where a small Ottoman column passes far away, in the foreground the dark shape of a hidden man in a hood seen from behind. No text, no symbols, no emblems, plain cloth flags, no modern objects, no roads, no wide-brimmed hats, every body separate.",
+   "hareket": "The hidden man watches without moving, leaves move in the wind, the far column passes slowly. The camera is almost still. One continuous shot, natural real-time speed, nobody touches or passes through anybody. Sound: leaves rustling, distant feet, no music, no speech."
+  },
+  {
+   "id": "ordugah_kurulus",
+   "sure": 5,
+   "deneme": 1,
+   "ref": "-",
+   "kare": "Live-action historical epic film frame, 16:9, photographic, natural slightly faded colours, plain worn clothes, unposed, summer 1462. Late afternoon, high aerial view of an Ottoman camp being built on a wide plain near a forest, half-raised pale tents in rings, ox carts, camels tied in a line, soldiers carrying poles. No text, no symbols, no emblems, plain cloth flags, no modern objects, no roads, no wide-brimmed hats, every body separate.",
+   "hareket": "Soldiers raise tents, ropes tighten, carts move slowly, camels kneel down. The camera flies slowly forward. One continuous shot, natural real-time speed, nobody touches or passes through anybody. Sound: hammering, camels, many voices far away, no music, no speech."
+  },
+  {
+   "id": "hendek_kazik",
+   "sure": 5,
+   "deneme": 1,
+   "ref": "-",
+   "kare": "Live-action historical epic film frame, 16:9, photographic, natural slightly faded colours, plain worn clothes, unposed, summer 1462. Evening light, low view along a fresh defensive ditch with a row of short sharpened wooden posts leaning outward, about ten Ottoman soldiers in worn dark red kaftans and white felt caps working with shovels and wooden hammers far apart. No text, no symbols, no emblems, plain cloth flags, no modern objects, no roads, no wide-brimmed hats, every body separate.",
+   "hareket": "The men hammer the posts and throw earth, dust rises in the low sun. The camera glides slowly along the ditch. One continuous shot, natural real-time speed, nobody touches or passes through anybody. Sound: hammering on wood, shovels, no music, no speech."
+  },
+  {
+   "id": "ota_kurulus",
+   "sure": 5,
+   "deneme": 1,
+   "ref": "-",
+   "kare": "Live-action historical epic film frame, 16:9, photographic, natural slightly faded colours, plain worn clothes, unposed, summer 1462. Sunset, a very large plain dark red Ottoman tent with several poles being raised in the centre of a camp by about twenty men pulling ropes, open empty ground around it. No text, no symbols, no emblems, plain cloth flags, no modern objects, no roads, no wide-brimmed hats, every body separate.",
+   "hareket": "The men pull the ropes together, the red cloth rises and tightens on the poles, dust in the low light. The camera moves slowly closer. One continuous shot, natural real-time speed, nobody touches or passes through anybody. Sound: ropes, heavy cloth, short distant calls, no music, no speech."
+  },
+  {
+   "id": "kilik",
+   "sure": 5,
+   "deneme": 1,
+   "ref": "-",
+   "kare": "Live-action historical epic film frame, 16:9, photographic, natural slightly faded colours, plain worn clothes, unposed, summer 1462. Dusk in a forest clearing, a hooded man seen from behind pulls a plain dark red Ottoman kaftan over his shoulders, a white turban cloth lies on a log beside him, face not visible. No text, no symbols, no emblems, plain cloth flags, no modern objects, no roads, no wide-brimmed hats, every body separate.",
+   "hareket": "The man pulls the red kaftan over his shoulders and reaches for the white cloth, his face stays hidden. The camera moves slowly closer behind him. One continuous shot, natural real-time speed, nobody touches or passes through anybody. Sound: cloth, evening birds, no music, no speech."
+  },
+  {
+   "id": "golge_yuruyus",
+   "sure": 5,
+   "deneme": 1,
+   "ref": "-",
+   "kare": "Live-action historical epic film frame, 16:9, photographic, natural slightly faded colours, plain worn clothes, unposed, summer 1462. Evening in an Ottoman camp, one man in a dark red kaftan and white turban seen from behind walks alone between pale tents, soldiers sit at fires far away on both sides. No text, no symbols, no emblems, plain cloth flags, no modern objects, no roads, no wide-brimmed hats, every body separate.",
+   "hareket": "The man walks slowly away from the camera between the tents without stopping, firelight flickers on the cloth. The camera follows him slowly. One continuous shot, natural real-time speed, nobody touches or passes through anybody. Sound: quiet footsteps, camp murmur, no music, no speech."
+  },
+  {
+   "id": "vlad_bakar",
+   "sure": 5,
+   "deneme": 1,
+   "ref": "V",
+   "kare": "Live-action historical epic film frame, 16:9, photographic, natural slightly faded colours, plain worn clothes, unposed, summer 1462. Use exactly the same man from the reference image: same face, same moustache, same long dark hair, same dark green coat with black fur collar. Dusk, but now he wears a plain white Ottoman turban and a plain dark red kaftan instead of the coat, seen from the chest up between two tent walls, half in shadow, looking past the camera, mouth closed. One single man, one single picture. No text, no symbols, no emblems, plain cloth flags, no modern objects, no roads, no wide-brimmed hats, every body separate.",
+   "hareket": "He looks past the camera and slowly narrows his eyes. His face stays visible to the camera, he does not turn away, his mouth stays closed. Firelight flickers on his face. The camera is almost still. One continuous shot, natural real-time speed, nobody touches or passes through anybody. Sound: distant camp murmur, fire, no music, no speech."
+  },
+  {
+   "id": "ordugah_ici",
+   "sure": 5,
+   "deneme": 1,
+   "ref": "-",
+   "kare": "Live-action historical epic film frame, 16:9, photographic, natural slightly faded colours, plain worn clothes, unposed, summer 1462. Evening inside an Ottoman camp, soldiers sit around three separate small fires with copper cauldrons, tents behind, in the far background a large plain dark red tent on open ground. No text, no symbols, no emblems, plain cloth flags, no modern objects, no roads, no wide-brimmed hats, every body separate.",
+   "hareket": "Steam rises from the cauldrons, men eat and warm their hands, fires flicker. The camera glides slowly toward the red tent. One continuous shot, natural real-time speed, nobody touches or passes through anybody. Sound: fires, copper bowls, low voices far away, no music, no speech."
+  },
+  {
+   "id": "iki_kol",
+   "sure": 5,
+   "deneme": 1,
+   "ref": "-",
+   "kare": "Live-action historical epic film frame, 16:9, photographic, natural slightly faded colours, plain worn clothes, unposed, summer 1462. Night, high aerial view of a dark forest edge, two separate long columns of riders in dark cloaks leave the trees in two different directions, wide empty dark grass between them, a few torches. No text, no symbols, no emblems, plain cloth flags, no modern objects, no roads, no wide-brimmed hats, every body separate.",
+   "hareket": "The two columns ride slowly apart in two directions, torches flicker, mist drifts. The camera rises slowly. One continuous shot, natural real-time speed, nobody touches or passes through anybody. Sound: many slow hooves, night wind, no music, no speech."
+  },
+  {
+   "id": "yeniceri_nobet",
+   "sure": 5,
+   "deneme": 1,
+   "ref": "-",
+   "kare": "Live-action historical epic film frame, 16:9, photographic, natural slightly faded colours, plain worn clothes, unposed, summer 1462. Night, two janissaries in dark red kaftans and tall plain white felt caps stand guard with spears three steps apart beside a torch, seen from the front, faces calm, mouths closed, pale tents behind. No text, no symbols, no emblems, plain cloth flags, no modern objects, no roads, no wide-brimmed hats, every body separate.",
+   "hareket": "The guards stand still, one turns his eyes toward the dark, the torch flame leans in the wind. The camera moves very slowly closer. One continuous shot, natural real-time speed, nobody touches or passes through anybody. Sound: a torch, night insects, no music, no speech."
+  },
+  {
+   "id": "ota_genis",
+   "sure": 5,
+   "deneme": 1,
+   "ref": "-",
+   "kare": "Live-action historical epic film frame, 16:9, photographic, natural slightly faded colours, plain worn clothes, unposed, summer 1462. Night, wide view of a very large plain dark red tent lit warmly from inside on open ground, a ring of guards in dark red standing far apart around it, smaller pale tents beyond. No text, no symbols, no emblems, plain cloth flags, no modern objects, no roads, no wide-brimmed hats, every body separate.",
+   "hareket": "The light inside flickers, the guards stand still, smoke drifts across. The camera glides slowly around the tent. One continuous shot, natural real-time speed, nobody touches or passes through anybody. Sound: night wind, tent cloth, no music, no speech."
+  },
+  {
+   "id": "mesale_yan",
+   "sure": 5,
+   "deneme": 1,
+   "ref": "-",
+   "kare": "Live-action historical epic film frame, 16:9, photographic, natural slightly faded colours, plain worn clothes, unposed, summer 1462. Night close view of a dark gloved hand holding a wooden torch toward a small covered flame, black forest behind. No text, no symbols, no emblems, plain cloth flags, no modern objects, no roads, no wide-brimmed hats, every body separate.",
+   "hareket": "The torch catches fire with a sudden bright flame, sparks fly, the hand lifts it up. The camera follows it upward. One continuous shot, natural real-time speed, nobody touches or passes through anybody. Sound: a torch bursting into flame, no music, no speech."
+  },
+  {
+   "id": "cadir_arasi",
+   "sure": 5,
+   "deneme": 1,
+   "ref": "-",
+   "kare": "Live-action historical epic film frame, 16:9, photographic, natural slightly faded colours, plain worn clothes, unposed, summer 1462. Night, low view along an open lane between two rows of pale tents, six Wallachian riders in dark brown and grey wool cloaks and simple iron helmets with torches gallop toward the camera with wide gaps, tents untouched. No text, no symbols, no emblems, plain cloth flags, no modern objects, no roads, no wide-brimmed hats, every body separate.",
+   "hareket": "The riders gallop toward the camera at full real speed and pass on both sides, torches stream sparks, tent cloth shakes. Handheld camera. One continuous shot, natural real-time speed, nobody touches or passes through anybody. Sound: galloping horses, torches, a war horn, no music, no speech."
+  },
+  {
+   "id": "uyanan_asker",
+   "sure": 5,
+   "deneme": 1,
+   "ref": "-",
+   "kare": "Live-action historical epic film frame, 16:9, photographic, natural slightly faded colours, plain worn clothes, unposed, summer 1462. Night, inside a dim pale tent, a young Ottoman soldier in a plain white undershirt sits up suddenly on a blanket, orange firelight moving on the tent wall, his helmet beside him. No text, no symbols, no emblems, plain cloth flags, no modern objects, no roads, no wide-brimmed hats, every body separate.",
+   "hareket": "The soldier sits up fast and looks at the light on the wall, then grabs his sword belt. Handheld camera, real speed. One continuous shot, natural real-time speed, nobody touches or passes through anybody. Sound: muffled hooves outside, a horn, no music, no speech."
+  },
+  {
+   "id": "kargasa_kus",
+   "sure": 5,
+   "deneme": 1,
+   "ref": "-",
+   "kare": "Live-action historical epic film frame, 16:9, photographic, natural slightly faded colours, plain worn clothes, unposed, summer 1462. Night, high aerial view of a large camp in confusion, small groups of soldiers run between pale tents in different directions, scattered torches and riders, two tents burning, smoke, wide gaps between groups. No text, no symbols, no emblems, plain cloth flags, no modern objects, no roads, no wide-brimmed hats, every body separate.",
+   "hareket": "Groups run in different directions at real speed, riders move through the lanes, flames and smoke rise. The camera drifts slowly over the camp. One continuous shot, natural real-time speed, nobody touches or passes through anybody. Sound: confused distant shouting, hooves, fire, no music, no speech."
+  },
+  {
+   "id": "teke_cadir",
+   "sure": 5,
+   "deneme": 1,
+   "ref": "-",
+   "kare": "Live-action historical epic film frame, 16:9, photographic, natural slightly faded colours, plain worn clothes, unposed, summer 1462. Night, beside a burning pale tent. Exactly two men two steps apart in fighting stance, full bodies visible: on the left an Ottoman soldier in a white undershirt and dark trousers with a curved sword, on the right a dismounted Wallachian in a dark cloak and iron helmet with a short axe. Empty ground around them. No text, no symbols, no emblems, plain cloth flags, no modern objects, no roads, no wide-brimmed hats, every body separate.",
+   "hareket": "The two men fight. The Wallachian swings the axe, the Ottoman ducks aside and cuts back, both circle quickly. Real-time full speed, fast sharp footwork, quick parry and counter, blades meet once or twice, abrupt weight shifts, handheld camera, short shutter, crisp motion, no slow motion, no floating movement, no blood, the two bodies stay separate and nobody falls. Sound: fire, quick footsteps, one metal clash, no music, no speech."
+  },
+  {
+   "id": "buyuk_cadir",
+   "sure": 5,
+   "deneme": 1,
+   "ref": "-",
+   "kare": "Live-action historical epic film frame, 16:9, photographic, natural slightly faded colours, plain worn clothes, unposed, summer 1462. Night, a large pale striped tent bigger than the others with four guards holding spears in front of its closed entrance, torches, open ground in front, seen from horse height. No text, no symbols, no emblems, plain cloth flags, no modern objects, no roads, no wide-brimmed hats, every body separate.",
+   "hareket": "The guards lower their spears and step closer together, torch flames lean, dust drifts in. The camera moves quickly forward toward the tent. One continuous shot, natural real-time speed, nobody touches or passes through anybody. Sound: torches, approaching hooves, no music, no speech."
+  },
+  {
+   "id": "vlad_atli",
+   "sure": 5,
+   "deneme": 1,
+   "ref": "V",
+   "kare": "Live-action historical epic film frame, 16:9, photographic, natural slightly faded colours, plain worn clothes, unposed, summer 1462. Use exactly the same man from the reference image: same face, same moustache, same long dark hair, same dark green coat with black fur collar. Night, he rides a dark horse at a gallop between pale tents, seen from the side, waist up, a straight sword held low in his right hand, torchlight on his face, black fur hat, mouth closed. One single man, one single picture. No text, no symbols, no emblems, plain cloth flags, no modern objects, no roads, no wide-brimmed hats, every body separate.",
+   "hareket": "He gallops forward at full real speed, his coat and hair stream back. His face stays visible to the camera, he does not turn away, his mouth stays closed. Torches flash past behind him. The camera flies beside him. One continuous shot, natural real-time speed, nobody touches or passes through anybody. Sound: one galloping horse, fire, distant shouting, no music, no speech."
+  },
+  {
+   "id": "yanlis_cadir",
+   "sure": 5,
+   "deneme": 1,
+   "ref": "-",
+   "kare": "Live-action historical epic film frame, 16:9, photographic, natural slightly faded colours, plain worn clothes, unposed, summer 1462. Night, inside a large tent with a carpet, low table, maps and an overturned lamp, the entrance flap torn open, nobody inside, orange firelight from outside. No text, no symbols, no emblems, plain cloth flags, no modern objects, no roads, no wide-brimmed hats, every body separate.",
+   "hareket": "The torn flap swings in the wind, the lamp rolls slowly on the carpet, light flickers. The camera moves quickly forward into the empty tent. One continuous shot, natural real-time speed, nobody touches or passes through anybody. Sound: cloth flapping, muffled shouting outside, no music, no speech."
+  },
+  {
+   "id": "mahmud_pasa",
+   "sure": 5,
+   "deneme": 1,
+   "ref": "-",
+   "kare": "Live-action historical epic film frame, 16:9, photographic, natural slightly faded colours, plain worn clothes, unposed, summer 1462. Night, an Ottoman grand vizier about forty with a short brown beard, large white turban and dark blue fur-lined kaftan stands with a drawn curved sword before a tent, waist up, determined, mouth closed, soldiers far behind. No text, no symbols, no emblems, plain cloth flags, no modern objects, no roads, no wide-brimmed hats, every body separate.",
+   "hareket": "The vizier looks along the camp and raises his sword a little, blinks once, his face stays visible, his mouth stays closed. Firelight flickers. The camera moves slowly closer. One continuous shot, natural real-time speed, nobody touches or passes through anybody. Sound: fire, distant fighting, no music, no speech."
+  },
+  {
+   "id": "vlad_saskin",
+   "sure": 5,
+   "deneme": 1,
+   "ref": "V",
+   "kare": "Live-action historical epic film frame, 16:9, photographic, natural slightly faded colours, plain worn clothes, unposed, summer 1462. Use exactly the same man from the reference image: same face, same moustache, same long dark hair, same dark green coat with black fur collar. Night, close view of his face on horseback in orange firelight, black fur hat, he has just stopped his horse, tense, looking to the side, mouth closed, burning tents out of focus behind. One single man, one single picture. No text, no symbols, no emblems, plain cloth flags, no modern objects, no roads, no wide-brimmed hats, every body separate.",
+   "hareket": "He looks quickly to one side and then ahead, breathing hard through his nose. His face stays visible to the camera, he does not turn away, his mouth stays closed. Sparks drift past. Handheld camera. One continuous shot, natural real-time speed, nobody touches or passes through anybody. Sound: a nervous horse, fire, no music, no speech."
+  },
+  {
+   "id": "yeniceri_saf",
+   "sure": 5,
+   "deneme": 1,
+   "ref": "-",
+   "kare": "Live-action historical epic film frame, 16:9, photographic, natural slightly faded colours, plain worn clothes, unposed, summer 1462. Night, wide front view of a long tight line of janissaries in dark red kaftans and tall plain white felt caps standing shoulder to shoulder with shields and spears in front of a very large plain dark red tent, torches behind. No text, no symbols, no emblems, plain cloth flags, no modern objects, no roads, no wide-brimmed hats, every body separate.",
+   "hareket": "The line lowers its spears together and holds, torch flames lean, dust drifts past. The camera moves slowly along the line. One continuous shot, natural real-time speed, nobody touches or passes through anybody. Sound: spears lowered together, torches, no music, no speech."
+  },
+  {
+   "id": "ota_koruma",
+   "sure": 5,
+   "deneme": 1,
+   "ref": "-",
+   "kare": "Live-action historical epic film frame, 16:9, photographic, natural slightly faded colours, plain worn clothes, unposed, summer 1462. Night, high view of three rings of janissaries with spears standing around a very large plain dark red tent, a few dark riders far outside on the edge of the light, wide empty ground between. No text, no symbols, no emblems, plain cloth flags, no modern objects, no roads, no wide-brimmed hats, every body separate.",
+   "hareket": "The rings hold still with spears outward, the riders turn their horses and move along the edge at real speed. The camera circles slowly above. One continuous shot, natural real-time speed, nobody touches or passes through anybody. Sound: distant hooves, torches, no music, no speech."
+  },
+  {
+   "id": "bos_orman",
+   "sure": 5,
+   "deneme": 1,
+   "ref": "-",
+   "kare": "Live-action historical epic film frame, 16:9, photographic, natural slightly faded colours, plain worn clothes, unposed, summer 1462. Night, a dark empty forest edge in moonlight with mist, trampled grass, nobody there. No text, no symbols, no emblems, plain cloth flags, no modern objects, no roads, no wide-brimmed hats, every body separate.",
+   "hareket": "Mist drifts through the empty trees, branches move. The camera moves slowly forward into the dark. One continuous shot, natural real-time speed, nobody touches or passes through anybody. Sound: an empty night forest, no music, no speech."
+  },
+  {
+   "id": "ikinci_kol",
+   "sure": 5,
+   "deneme": 1,
+   "ref": "-",
+   "kare": "Live-action historical epic film frame, 16:9, photographic, natural slightly faded colours, plain worn clothes, unposed, summer 1462. Night, a Wallachian nobleman about forty-five with a grey-brown beard, dark blue cloak and iron helmet sits on a horse among trees, waist up, uncertain, looking at a distant orange glow, a few still riders behind him, mouth closed. No text, no symbols, no emblems, plain cloth flags, no modern objects, no roads, no wide-brimmed hats, every body separate.",
+   "hareket": "The nobleman looks at the glow, lowers his eyes and pulls the reins back, his mouth stays closed. His horse steps back. The camera is almost still. One continuous shot, natural real-time speed, nobody touches or passes through anybody. Sound: a distant horn, night wind, no music, no speech."
+  },
+  {
+   "id": "vlad_cember",
+   "sure": 5,
+   "deneme": 1,
+   "ref": "-",
+   "kare": "Live-action historical epic film frame, 16:9, photographic, natural slightly faded colours, plain worn clothes, unposed, summer 1462. Night, high aerial view of a small group of about thirty dark riders in the middle of a camp, on all sides separate lines of Ottoman soldiers with torches and spears approach, a wide dark empty ring between them. No text, no symbols, no emblems, plain cloth flags, no modern objects, no roads, no wide-brimmed hats, every body separate.",
+   "hareket": "The torch lines slowly close in from all sides, the riders turn their horses in the middle, nobody touches. The camera slowly rises. One continuous shot, natural real-time speed, nobody touches or passes through anybody. Sound: horses, many feet, torches, no music, no speech."
+  },
+  {
+   "id": "vlad_bakis",
+   "sure": 5,
+   "deneme": 1,
+   "ref": "V",
+   "kare": "Live-action historical epic film frame, 16:9, photographic, natural slightly faded colours, plain worn clothes, unposed, summer 1462. Use exactly the same man from the reference image: same face, same moustache, same long dark hair, same dark green coat with black fur collar. Night, chest up on horseback, black fur hat, blood-free tired face with soot, he looks back over his shoulder toward the camera, far behind him the large dark red tent glows out of focus, mouth closed. One single man, one single picture. No text, no symbols, no emblems, plain cloth flags, no modern objects, no roads, no wide-brimmed hats, every body separate.",
+   "hareket": "He looks toward the camera for a moment, his eyes harden. His face stays visible to the camera, he does not turn away, his mouth stays closed. Smoke drifts between him and the tent. The camera moves very slowly closer. One continuous shot, natural real-time speed, nobody touches or passes through anybody. Sound: fire, a horse breathing, no music, no speech."
+  },
+  {
+   "id": "teke_safak",
+   "sure": 5,
+   "deneme": 1,
+   "ref": "-",
+   "kare": "Live-action historical epic film frame, 16:9, photographic, natural slightly faded colours, plain worn clothes, unposed, summer 1462. First pale dawn light, thin smoke over trampled grass at the camp edge. Exactly two men two steps apart in fighting stance, full bodies visible from the side: on the left a Wallachian in a dark cloak with a straight sword, on the right an Ottoman soldier in a dark red kaftan and chainmail with a curved sword and small round shield. Open ground. No text, no symbols, no emblems, plain cloth flags, no modern objects, no roads, no wide-brimmed hats, every body separate.",
+   "hareket": "The two men fight. The Ottoman blocks a cut with the shield and strikes back low, the Wallachian parries, turns and backs away. Real-time full speed, fast sharp footwork, quick parry and counter, blades meet once or twice, abrupt weight shifts, handheld camera, short shutter, crisp motion, no slow motion, no floating movement, no blood, the two bodies stay separate and nobody falls. Sound: sword on shield, quick breathing, no music, no speech."
+  },
+  {
+   "id": "safak_duman",
+   "sure": 5,
+   "deneme": 1,
+   "ref": "-",
+   "kare": "Live-action historical epic film frame, 16:9, photographic, natural slightly faded colours, plain worn clothes, unposed, summer 1462. Dawn, high aerial view of a large camp after a night battle, a few burned tents, thin smoke columns, loose horses, soldiers standing in small groups, the large dark red tent intact in the centre, no bodies. No text, no symbols, no emblems, plain cloth flags, no modern objects, no roads, no wide-brimmed hats, every body separate.",
+   "hareket": "Smoke rises straight up, loose horses walk, soldiers move slowly between the tents. The camera flies slowly forward. One continuous shot, natural real-time speed, nobody touches or passes through anybody. Sound: quiet morning, horses, embers, no music, no speech."
+  },
+  {
+   "id": "ormana_cekilis",
+   "sure": 5,
+   "deneme": 1,
+   "ref": "-",
+   "kare": "Live-action historical epic film frame, 16:9, photographic, natural slightly faded colours, plain worn clothes, unposed, summer 1462. Grey dawn, wide view from behind of a scattered group of about twenty Wallachian riders in dark brown and grey wool cloaks and simple iron helmets riding away across a misty meadow into a dark forest, wide gaps. No text, no symbols, no emblems, plain cloth flags, no modern objects, no roads, no wide-brimmed hats, every body separate.",
+   "hareket": "The riders gallop away from the camera into the trees at real speed and disappear in the mist. The camera slowly follows and stops. One continuous shot, natural real-time speed, nobody touches or passes through anybody. Sound: fading hooves, no music, no speech."
+  },
+  {
+   "id": "fatih_safak",
+   "sure": 5,
+   "deneme": 1,
+   "ref": "F",
+   "kare": "Live-action historical epic film frame, 16:9, photographic, natural slightly faded colours, plain worn clothes, unposed, summer 1462. Use exactly the same man as in the portrait of the reference image (ignore the dark browser frame around it): same face, same black beard, same white turban over a red cap, same dark red embroidered kaftan over chainmail. Dawn, he stands in front of the large plain dark red tent in soft first light, waist up, three-quarter view, tired but calm, looking at the horizon, mouth closed, thin smoke behind him. One single man, one single picture. No text, no symbols, no emblems, plain cloth flags, no modern objects, no roads, no wide-brimmed hats, every body separate.",
+   "hareket": "He looks at the horizon and blinks once. His face stays visible to the camera, he does not turn away, his mouth stays closed. Smoke drifts behind him, his kaftan moves in the wind. The camera moves very slowly closer. One continuous shot, natural real-time speed, nobody touches or passes through anybody. Sound: quiet dawn wind, distant horses, no music, no speech."
+  },
+  {
+   "id": "sabah_yuruyus",
+   "sure": 5,
+   "deneme": 1,
+   "ref": "-",
+   "kare": "Live-action historical epic film frame, 16:9, photographic, natural slightly faded colours, plain worn clothes, unposed, summer 1462. Early morning golden light, a long Ottoman column in dark red marches across a green meadow away from the camera toward distant hills, plain red banners, seen from a high rear angle. No text, no symbols, no emblems, plain cloth flags, no modern objects, no roads, no wide-brimmed hats, every body separate.",
+   "hareket": "The column marches steadily away from the camera, banners wave, long shadows move. The camera follows slowly from above. One continuous shot, natural real-time speed, nobody touches or passes through anybody. Sound: marching feet, morning birds, no music, no speech."
+  },
+  {
+   "id": "sabah_ordugah",
+   "sure": 5,
+   "deneme": 1,
+   "ref": "-",
+   "kare": "Live-action historical epic film frame, 16:9, photographic, natural slightly faded colours, plain worn clothes, unposed, summer 1462. Early morning, inside an Ottoman camp, soldiers quietly repair a torn pale tent and gather spears, smoke of a cooking fire, long low sunlight. No text, no symbols, no emblems, plain cloth flags, no modern objects, no roads, no wide-brimmed hats, every body separate.",
+   "hareket": "The men pull a rope, lift a tent pole, one stacks spears, smoke drifts in the sunlight. The camera glides slowly past. One continuous shot, natural real-time speed, nobody touches or passes through anybody. Sound: rope, wood, quiet voices far away, no music, no speech."
+  },
+  {
+   "id": "yeniceri_yuz",
+   "sure": 5,
+   "deneme": 1,
+   "ref": "-",
+   "kare": "Live-action historical epic film frame, 16:9, photographic, natural slightly faded colours, plain worn clothes, unposed, summer 1462. Early morning, close view of a weathered janissary about forty with a thick moustache, tall plain white felt cap and dark red kaftan, soot on his cheek, looking ahead calmly, mouth closed. No text, no symbols, no emblems, plain cloth flags, no modern objects, no roads, no wide-brimmed hats, every body separate.",
+   "hareket": "He looks ahead and blinks slowly, breathes out through his nose, his face stays visible, his mouth stays closed. The camera moves very slowly closer. One continuous shot, natural real-time speed, nobody touches or passes through anybody. Sound: quiet morning wind, no music, no speech."
+  },
+  {
+   "id": "acik_kapi",
+   "sure": 5,
+   "deneme": 1,
+   "ref": "-",
+   "kare": "Live-action historical epic film frame, 16:9, photographic, natural slightly faded colours, plain worn clothes, unposed, summer 1462. Overcast daylight, wide view of a medieval Wallachian town with a wooden and stone wall, its large wooden gate standing wide open, empty road, nobody visible, no crosses, no flags. No text, no symbols, no emblems, plain cloth flags, no modern objects, no roads, no wide-brimmed hats, every body separate.",
+   "hareket": "One gate wing moves slowly in the wind, dust blows through the opening. The camera moves slowly toward the open gate. One continuous shot, natural real-time speed, nobody touches or passes through anybody. Sound: wind, a creaking gate, no music, no speech."
+  },
+  {
+   "id": "sisli_yol",
+   "sure": 5,
+   "deneme": 1,
+   "ref": "-",
+   "kare": "Live-action historical epic film frame, 16:9, photographic, natural slightly faded colours, plain worn clothes, unposed, summer 1462. Thick grey fog over an empty dirt road, on both sides only vague tall dark shapes like bare tree trunks lost in the fog, nothing recognisable, crows in the sky. No text, no symbols, no emblems, plain cloth flags, no modern objects, no roads, no wide-brimmed hats, every body separate.",
+   "hareket": "Thick fog flows slowly over the road, crows circle high above. The camera moves very slowly forward and stops. One continuous shot, natural real-time speed, nobody touches or passes through anybody. Sound: crows, low wind, silence, no music, no speech."
+  },
+  {
+   "id": "susan_asker",
+   "sure": 5,
+   "deneme": 1,
+   "ref": "-",
+   "kare": "Live-action historical epic film frame, 16:9, photographic, natural slightly faded colours, plain worn clothes, unposed, summer 1462. Foggy grey daylight, a row of six Ottoman soldiers in worn dark red kaftans and white felt caps on foot has stopped, seen from the front, silent faces, some lower their eyes, one takes his cap in his hand, mouths closed. No text, no symbols, no emblems, plain cloth flags, no modern objects, no roads, no wide-brimmed hats, every body separate.",
+   "hareket": "The soldiers stand silent, one lowers his head, fog drifts past them. The camera moves very slowly along their faces. One continuous shot, natural real-time speed, nobody touches or passes through anybody. Sound: low wind, a crow far away, no music, no speech."
+  },
+  {
+   "id": "defin",
+   "sure": 5,
+   "deneme": 1,
+   "ref": "-",
+   "kare": "Live-action historical epic film frame, 16:9, photographic, natural slightly faded colours, plain worn clothes, unposed, summer 1462. Grey soft daylight on a green hillside, a respectful wide view of Ottoman soldiers standing in quiet rows with lowered heads before several fresh simple earth mounds, no bodies, no gravestones, no symbols. No text, no symbols, no emblems, plain cloth flags, no modern objects, no roads, no wide-brimmed hats, every body separate.",
+   "hareket": "The soldiers stand still with lowered heads, grass and clothes move in the wind. The camera moves very slowly sideways. One continuous shot, natural real-time speed, nobody touches or passes through anybody. Sound: soft wind on a hill, no music, no speech."
+  },
+  {
+   "id": "hamza_sancak",
+   "sure": 5,
+   "deneme": 1,
+   "ref": "-",
+   "kare": "Live-action historical epic film frame, 16:9, photographic, natural slightly faded colours, plain worn clothes, unposed, summer 1462. Close view of a folded dark red kaftan with a white turban placed on top on a wooden table in a dim tent, a single beam of daylight, dust. No text, no symbols, no emblems, plain cloth flags, no modern objects, no roads, no wide-brimmed hats, every body separate.",
+   "hareket": "Dust drifts through the beam of light, the cloth edge moves slightly in the draught. The camera moves very slowly closer. One continuous shot, natural real-time speed, nobody touches or passes through anybody. Sound: quiet tent cloth, no music, no speech."
+  },
+  {
+   "id": "fatih_dusunce",
+   "sure": 5,
+   "deneme": 1,
+   "ref": "F",
+   "kare": "Live-action historical epic film frame, 16:9, photographic, natural slightly faded colours, plain worn clothes, unposed, summer 1462. Use exactly the same man as in the portrait of the reference image (ignore the dark browser frame around it): same face, same black beard, same white turban over a red cap, same dark red embroidered kaftan over chainmail. Evening inside his large tent, he sits alone at a low wooden table with an old blank map, an oil lamp, waist up, looking down in thought, mouth closed. One single man, one single picture. No text, no symbols, no emblems, plain cloth flags, no modern objects, no roads, no wide-brimmed hats, every body separate.",
+   "hareket": "He looks at the map, then slowly raises his eyes. His face stays visible to the camera, he does not turn away, his mouth stays closed. The lamp flame flickers. The camera moves very slowly closer. One continuous shot, natural real-time speed, nobody touches or passes through anybody. Sound: an oil lamp, quiet night, no music, no speech."
+  },
+  {
+   "id": "kaftan",
+   "sure": 5,
+   "deneme": 1,
+   "ref": "-",
+   "kare": "Live-action historical epic film frame, 16:9, photographic, natural slightly faded colours, plain worn clothes, unposed, summer 1462. Close view of two hands holding out a folded fine dark red kaftan with simple gold trim toward the camera inside a tent, warm lamp light, faces not visible. No text, no symbols, no emblems, plain cloth flags, no modern objects, no roads, no wide-brimmed hats, every body separate.",
+   "hareket": "The hands slowly lift the folded kaftan forward, light moves on the cloth. The camera is almost still. One continuous shot, natural real-time speed, nobody touches or passes through anybody. Sound: soft cloth, quiet tent, no music, no speech."
+  },
+  {
+   "id": "sisli_ova",
+   "sure": 5,
+   "deneme": 1,
+   "ref": "-",
+   "kare": "Live-action historical epic film frame, 16:9, photographic, natural slightly faded colours, plain worn clothes, unposed, summer 1462. Dawn, aerial view of a wide empty Wallachian plain covered with low mist, scattered trees, a river shining far away, nobody. No text, no symbols, no emblems, plain cloth flags, no modern objects, no roads, no wide-brimmed hats, every body separate.",
+   "hareket": "Mist flows slowly over the plain, the light grows. The camera flies slowly forward. One continuous shot, natural real-time speed, nobody touches or passes through anybody. Sound: soft wind, a single bird, no music, no speech."
+  },
+  {
+   "id": "radu_atli",
+   "sure": 5,
+   "deneme": 1,
+   "ref": "R",
+   "kare": "Live-action historical epic film frame, 16:9, photographic, natural slightly faded colours, plain worn clothes, unposed, summer 1462. Use exactly the same young man from the reference image: same face, same light brown shoulder-length hair, same red kaftan. Morning, he rides a white horse at the head of a group of about thirty riders on a green meadow, seen from the front three-quarter, waist up, calm, mouth closed. No text, no symbols, no emblems, plain cloth flags, no modern objects, no roads, no wide-brimmed hats, every body separate.",
+   "hareket": "He rides toward the camera at a steady walk and looks ahead. His face stays visible to the camera, he does not turn away, his mouth stays closed. The riders behind keep their distance. The camera moves slowly backward. One continuous shot, natural real-time speed, nobody touches or passes through anybody. Sound: walking horses, morning birds, no music, no speech."
+  },
+  {
+   "id": "radu_yakin",
+   "sure": 5,
+   "deneme": 1,
+   "ref": "R",
+   "kare": "Live-action historical epic film frame, 16:9, photographic, natural slightly faded colours, plain worn clothes, unposed, summer 1462. Use exactly the same young man from the reference image: same face, same light brown shoulder-length hair, same red kaftan. Close portrait at a tent entrance in warm evening light, he looks toward the camera, calm and serious, mouth closed. One single man, one single picture. No text, no symbols, no emblems, plain cloth flags, no modern objects, no roads, no wide-brimmed hats, every body separate.",
+   "hareket": "He looks toward the camera and blinks once. His face stays visible to the camera, he does not turn away, his mouth stays closed. His hair moves in the wind. The camera moves very slowly closer. One continuous shot, natural real-time speed, nobody touches or passes through anybody. Sound: evening wind, no music, no speech."
+  },
+  {
+   "id": "boyar_toplanti",
+   "sure": 5,
+   "deneme": 1,
+   "ref": "-",
+   "kare": "Live-action historical epic film frame, 16:9, photographic, natural slightly faded colours, plain worn clothes, unposed, summer 1462. A dim wooden hall with a long table and candles, eight Wallachian noblemen in dark fur-trimmed coats and fur hats sit apart around it, serious, mouths closed. No text, no symbols, no emblems, plain cloth flags, no modern objects, no roads, no wide-brimmed hats, every body separate.",
+   "hareket": "The noblemen look at each other, one slowly nods, another lays his hand on the table, candles flicker. The camera glides slowly along the table. One continuous shot, natural real-time speed, nobody touches or passes through anybody. Sound: candles, a chair creaking, no music, no speech."
+  },
+  {
+   "id": "radu_boyar",
+   "sure": 5,
+   "deneme": 1,
+   "ref": "R",
+   "kare": "Live-action historical epic film frame, 16:9, photographic, natural slightly faded colours, plain worn clothes, unposed, summer 1462. Use exactly the same young man from the reference image: same face, same light brown shoulder-length hair, same red kaftan. A courtyard in daylight, he stands in the centre, waist up, facing the camera, behind him three Wallachian noblemen in dark fur-trimmed coats stand apart and bow their heads, mouth closed. No text, no symbols, no emblems, plain cloth flags, no modern objects, no roads, no wide-brimmed hats, every body separate.",
+   "hareket": "The noblemen behind him bow slowly, he stands calm. His face stays visible to the camera, he does not turn away, his mouth stays closed. The camera moves very slowly closer. One continuous shot, natural real-time speed, nobody touches or passes through anybody. Sound: quiet courtyard, wind, no music, no speech."
+  },
+  {
+   "id": "vlad_dag",
+   "sure": 5,
+   "deneme": 1,
+   "ref": "V",
+   "kare": "Live-action historical epic film frame, 16:9, photographic, natural slightly faded colours, plain worn clothes, unposed, summer 1462. Use exactly the same man from the reference image: same face, same moustache, same long dark hair, same dark green coat with black fur collar. Cold grey daylight on a rocky mountain path, he rides a tired horse alone, waist up, snow on his fur hat and shoulders, looking down the path, mouth closed. One single man, one single picture. No text, no symbols, no emblems, plain cloth flags, no modern objects, no roads, no wide-brimmed hats, every body separate.",
+   "hareket": "The horse walks slowly forward, he looks ahead, snow falls. His face stays visible to the camera, he does not turn away, his mouth stays closed. The camera moves slowly backward in front of him. One continuous shot, natural real-time speed, nobody touches or passes through anybody. Sound: slow hooves on stone, mountain wind, no music, no speech."
+  },
+  {
+   "id": "karpat",
+   "sure": 5,
+   "deneme": 1,
+   "ref": "-",
+   "kare": "Live-action historical epic film frame, 16:9, photographic, natural slightly faded colours, plain worn clothes, unposed, summer 1462. High aerial view of snowy Carpathian mountains with dark pine valleys, a tiny group of five riders on a narrow path along a ridge. No text, no symbols, no emblems, plain cloth flags, no modern objects, no roads, no wide-brimmed hats, every body separate.",
+   "hareket": "The tiny riders move slowly along the ridge, clouds pass between the peaks. The camera flies slowly beside them. One continuous shot, natural real-time speed, nobody touches or passes through anybody. Sound: strong mountain wind, no music, no speech."
+  },
+  {
+   "id": "tutuklama",
+   "sure": 5,
+   "deneme": 1,
+   "ref": "-",
+   "kare": "Live-action historical epic film frame, 16:9, photographic, natural slightly faded colours, plain worn clothes, unposed, summer 1462. Evening, the stone gate of a mountain castle, six soldiers in blue-grey cloaks and iron helmets with spears stand in a half circle around one man in a dark green coat seen from behind, two steps of space between them, his hands open at his sides. No text, no symbols, no emblems, plain cloth flags, no modern objects, no roads, no wide-brimmed hats, every body separate.",
+   "hareket": "The soldiers slowly lower their spears toward him, the man stands still and does not turn. Torch flames flicker. The camera moves slowly closer. One continuous shot, natural real-time speed, nobody touches or passes through anybody. Sound: torches, spears, wind, no music, no speech."
+  },
+  {
+   "id": "kule",
+   "sure": 5,
+   "deneme": 1,
+   "ref": "-",
+   "kare": "Live-action historical epic film frame, 16:9, photographic, natural slightly faded colours, plain worn clothes, unposed, summer 1462. Overcast daylight, wide view of a tall grey stone tower on a hill above a wide river, small windows, bare trees, no flags, no crosses. No text, no symbols, no emblems, plain cloth flags, no modern objects, no roads, no wide-brimmed hats, every body separate.",
+   "hareket": "Clouds move slowly behind the tower, birds circle it, the river flows below. The camera circles slowly. One continuous shot, natural real-time speed, nobody touches or passes through anybody. Sound: wind around a tower, birds, no music, no speech."
+  },
+  {
+   "id": "eski_kitap",
+   "sure": 5,
+   "deneme": 1,
+   "ref": "-",
+   "kare": "Live-action historical epic film frame, 16:9, photographic, natural slightly faded colours, plain worn clothes, unposed, summer 1462. Close view of a very old closed leather book without any title on a dark wooden desk, a candle, dust, a feather quill. No text, no symbols, no emblems, plain cloth flags, no modern objects, no roads, no wide-brimmed hats, every body separate.",
+   "hareket": "The candle flame flickers, the book cover slowly opens and blank old pages turn in the draught. The camera moves very slowly closer. One continuous shot, natural real-time speed, nobody touches or passes through anybody. Sound: old pages turning, no music, no speech."
+  },
+  {
+   "id": "bos_kale",
+   "sure": 5,
+   "deneme": 1,
+   "ref": "-",
+   "kare": "Live-action historical epic film frame, 16:9, photographic, natural slightly faded colours, plain worn clothes, unposed, summer 1462. Dusk, a ruined stone castle on a dark forest hill with broken walls, mist in the valley, crows, no lights. No text, no symbols, no emblems, plain cloth flags, no modern objects, no roads, no wide-brimmed hats, every body separate.",
+   "hareket": "Mist rises through the broken walls, crows fly up from a tower. The camera flies slowly toward the ruin. One continuous shot, natural real-time speed, nobody touches or passes through anybody. Sound: crows, evening wind, no music, no speech."
+  },
+  {
+   "id": "gece_son",
+   "sure": 5,
+   "deneme": 1,
+   "ref": "-",
+   "kare": "Live-action historical epic film frame, 16:9, photographic, natural slightly faded colours, plain worn clothes, unposed, summer 1462. Night, wide view of about thirty dark riders with torches seen from behind far away on a dark plain, riding toward a distant camp of small lights. No text, no symbols, no emblems, plain cloth flags, no modern objects, no roads, no wide-brimmed hats, every body separate.",
+   "hareket": "The riders ride away toward the lights, torches become smaller, mist closes behind them. The camera stands still. One continuous shot, natural real-time speed, nobody touches or passes through anybody. Sound: fading hooves, night wind, no music, no speech."
+  },
+  {
+   "id": "otag_isik",
+   "sure": 5,
+   "deneme": 1,
+   "ref": "-",
+   "kare": "Live-action historical epic film frame, 16:9, photographic, natural slightly faded colours, plain worn clothes, unposed, summer 1462. Night, the very large plain dark red tent glowing warmly from inside, alone on open dark ground under a sky full of stars. No text, no symbols, no emblems, plain cloth flags, no modern objects, no roads, no wide-brimmed hats, every body separate.",
+   "hareket": "The warm light inside flickers gently, tent cloth moves in the wind. The camera moves very slowly backward. One continuous shot, natural real-time speed, nobody touches or passes through anybody. Sound: soft night wind, tent cloth, no music, no speech."
+  }
+ ]
+}
