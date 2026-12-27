@@ -6,3 +6,6 @@ KULLANICI İSTEĞİ (27 Aralık 20:51): baştan sona aksiyon, hiç durmaz, ~4 dk
 Rakipler düşer/savrulur/silahını kaybeder; kan ve ölüm yakın planı yok.
 Teknik: klip k son karesi = klip k+1 ilk karesi; her 4-5 klipte duman/karanlık/önden geçen kalkanla yeni ana kareye bağlan (yüz kaymasını sıfırlar). Deneme: 5-6 klip, ~30 sn (bölüm 5-6), ~0,5 $. Tamamı ~50 klip, 2-2,5 $.
 Talep kanıtı (YouTube araması 27 Aralık): Fetih 1453 sancak sahnesi 3:06 → 3,7 Mn; Mehmed dizisi aynı sahne 823 B; The Northman tek plan baskın 1,8 Mn.
+KAMERA (kullanıcı, 20:53): iki bakış dönüşümlü, hep Hasan'da. A) omuz arkası/yanından hızlı takip, B) Hasan'ın gözünden (kendi elleri, kılıcı, kalkanı kadrajda). Geçişler kesmesiz: kamera omzundan başının içine girer gibi yaklaşır, savurmada (whip) ya da kalkan kadrajı kapatınca bakış değişir. Hızlı el kamerası, hızlı dövüş, soluksuz; hiçbir plan durmaz.
+Göz bakışı: koşu, merdiven tırmanışı, 3. rakibin mızrağı, son rakibin üstüne gelişi. Dış bakış: 1'e 1 hamleler, sancağın dikilişi.
+Yarar: göz bakışında yüz görünmez, yüz kayması sıfırlanır; her B bölümü bir yenileme noktasıdır.
