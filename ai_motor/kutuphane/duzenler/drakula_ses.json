@@ -1,0 +1,135 @@
+{
+ "not": "Yalnız görüntüden üretilmiş gerçekçi sesler; asıl sahne sesi LTX kliplerinin kendi sesi. f3 öncesi sessizlik: baskın sessizliğin içinden gelir. h1'de müzik geri çekilir.",
+ "taban": {},
+ "parcalar": {
+  "a1": {
+   "ugultu": -40
+  },
+  "a2": {
+   "nal": -36
+  },
+  "b5": {
+   "nal": -32
+  },
+  "c1": {
+   "nal": -30
+  },
+  "c3": {
+   "ugultu": -34,
+   "nal": -34
+  },
+  "d1": {
+   "ugultu": -34
+  },
+  "d4": {
+   "nal": -24,
+   "ugultu": -30
+  },
+  "d5": {
+   "ugultu": -32
+  },
+  "e1": {
+   "nal": -36
+  },
+  "e3": {
+   "nal": -34
+  },
+  "f1": {
+   "ugultu": -36
+  },
+  "f3": {
+   "nal": -18,
+   "ugultu": -29
+  },
+  "f4": {
+   "ugultu": -27,
+   "nal": -26
+  },
+  "f5": {
+   "nal": -20,
+   "ugultu": -29
+  },
+  "f6": {
+   "ugultu": -31
+  },
+  "f7": {
+   "ugultu": -28,
+   "nal": -25
+  },
+  "f8": {
+   "ugultu": -30,
+   "nal": -28
+  },
+  "g1": {
+   "ugultu": -32,
+   "nal": -32
+  },
+  "g2": {
+   "nal": -34
+  },
+  "i1": {
+   "nal": -34
+  },
+  "i3": {
+   "nal": -34
+  }
+ },
+ "vurus": [
+  [
+   "a1",
+   0.6,
+   -11
+  ],
+  [
+   "a4",
+   0.2,
+   -13
+  ],
+  [
+   "c1",
+   0.1,
+   -12
+  ],
+  [
+   "f3",
+   0.1,
+   -7
+  ],
+  [
+   "f7",
+   0.1,
+   -10
+  ],
+  [
+   "j3",
+   0.2,
+   -12
+  ]
+ ],
+ "sessiz": [
+  [
+   "f3",
+   0.0,
+   0.9
+  ],
+  [
+   "h1",
+   3.2,
+   1.2
+  ]
+ ],
+ "kaynak": {
+  "nal": [
+   "u066",
+   "u059",
+   "u109",
+   "u067",
+   "u106"
+  ],
+  "ugultu": [
+   "u077",
+   "u123",
+   "u058"
+  ]
+ }
+}
