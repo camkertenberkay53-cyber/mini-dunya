@@ -25,6 +25,7 @@ for n in range(10):
     except Exception as e: print("deneme", n + 1, type(e).__name__, str(e)[:160], flush=True); time.sleep(min(30 * (n + 1), 180))
 else: sys.exit("SES_OLMADI")
 print("SES", len(r), round(sum(v["sure_sn"] for v in r.values()) / 60, 2), "dk", flush=True)
+if os.environ.get("YALNIZ_SES"): sys.exit("YALNIZ_SES_TAMAM")
 ses = f"{G}/film.wav"; os.path.exists(ses) or kos(["ffmpeg", "-nostdin", "-v", "error", "-y", "-i", FILM, "-vn", "-ac", "2", "-ar", "44100", ses])
 ark = f"{G}/htdemucs/film/no_vocals.wav"
 if not os.path.exists(ark): kos([sys.executable, "-m", "demucs", "--two-stems", "vocals", "-n", "htdemucs", "-d", os.environ.get("DEMUCS_CIHAZ", "cpu"), "-j", "4", "-o", G, ses])
