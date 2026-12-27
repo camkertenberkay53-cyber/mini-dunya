@@ -1,0 +1,73 @@
+"""Fatih ve Drakula 1462: sahne listesi (27 Aralık). Satır: paragraf | parçalar. Parça türleri:
+ c:KOD = klip (~5 sn) · H:ad = harita (8 sn) · K:ad = tam ekran bilgi ekranı (8-9 sn) · klip sonunda +ad = klibin üstüne bilgi yazısı.
+Kullanıcı kararı: Ankara'daki bilgi ekranları bu filmde daha sık (27 Aralık 13:29). Kan ve kazık görüntüsü yok; h1 sis, siluet ve yüzlerle anlatılır."""
+import json, os
+P = """a1|c:gece_ordugah+eflak c:sonen_ates
+a2|c:orman_atli c:pusu_genis c:nefes_buhari
+a3|c:vlad_yuz+vlad c:vlad_siluet c:pelerin
+a4|c:fatih_otag+fatih c:ordugah_kus
+b1|c:edirne_saray c:iki_cocuk+rehin c:saray_avlu
+b2|c:radu_genc+radu c:vlad_ayrilis c:iki_yol
+b2b|H:uc_devlet:11.5 c:tuna_genis
+b3|c:vlad_taht+taht c:sinir_koy c:macar_elci
+b4|c:bos_sandik+harac c:ulak c:hamza_yola+hamza
+b5|c:gecit_pusu H:yergogu c:kale_kapi c:kapi_acilir
+c1|c:buz_tuna+donmus c:buz_atli c:iskele_duman
+c2|c:mektup_yaz K:mektup
+c3|c:divan c:ordu_toplanma+sefer c:topcu_yol
+c4|H:vlad_hesap:12 c:macar_bos
+d1|c:ordu_kol c:ordu_genis K:kac_kisi
+d2|c:eflak_koylu c:coban c:eflak_orman+gerilla
+d3|H:tuna_gecis c:kayik_gece
+d4|c:siper_kaz c:eflak_hucum c:mizrak_hat+siper
+d5|c:top_gecis+top120 c:top_ates c:ordu_gecer
+e1|c:bos_yol c:sessiz_kol
+e2|c:bos_koy+yanik c:yanik_tarla c:kuyu
+e3|c:sicak_yuruyus H:yanik_ulke c:orman_goz
+f1|c:ordugah_kurulus+targoviste c:hendek_kazik c:ota_kurulus
+f2|c:kilik c:golge_yuruyus c:vlad_bakar c:ordugah_ici+kaynak
+f2b|H:baskin_plani:10.5 c:iki_kol
+f2c|K:ordugah_duzeni c:yeniceri_nobet c:ota_genis
+f3|c:mesale_yan+baskin c:gece_akin c:cadir_arasi
+f4|c:uyanan_asker c:kargasa_kus
+f5|c:buyuk_cadir c:vlad_atli
+f6|c:yanlis_cadir+vezir c:mahmud_pasa+mahmud c:vlad_saskin
+f7|c:yeniceri_saf c:ota_koruma H:baskin_gercek
+f8|c:bos_orman+gales c:ikinci_kol c:vlad_cember c:vlad_bakis
+g1|c:safak_duman c:ormana_cekilis K:kayip
+g2|c:fatih_safak c:sabah_yuruyus
+g3|K:neden:12.5 c:sabah_ordugah c:yeniceri_yuz
+h1|c:acik_kapi+bos_sehir c:sisli_yol c:susan_asker
+h2|c:defin c:hamza_sancak
+h3|c:fatih_dusunce c:kaftan c:sisli_ova
+i1|c:radu_atli+radu2 c:radu_yakin
+i2|H:radu_yayilma c:boyar_toplanti c:radu_boyar+baris
+i3|c:vlad_dag c:karpat c:tutuklama+tutsak
+j1|c:kule K:yillar
+j2|c:eski_kitap+roman c:bos_kale
+j3|c:gece_son c:otag_isik c:fatih_ordu"""
+KART = dict(  # klip üstü yazılar: tür, ad, satırlar
+ eflak="tarih|Eflak|17 Haziran 1462 · gece yarısına doğru", vlad="isim1|III. Vlad Drakula|Eflak voyvodası;Osmanlı'daki adı: Kazıklı Voyvoda", fatih="isim0|Fatih Sultan Mehmed|Osmanlı padişahı, 30 yaşında;İstanbul'un fethinden 9 yıl sonra",
+ rehin="tarih|Edirne|1440'lar · Vlad ve Radu rehin", radu="isim0|Güzel Radu|Vlad'ın kardeşi;Osmanlı'nın yanında kaldı", taht="tarih|Târgovişte|1456 · Vlad Eflak tahtında", harac="tek|Haraç|Eflak'ın her yıl;Osmanlı'ya ödediği vergi", hamza="isim0|Hamza Bey|Niğbolu sancak beyi",
+ donmus="tarih|Tuna|Kış 1461-1462 · nehir baştan başa dondu", sefer="tarih|Sefer|Bahar 1462 · ordu Eflak'a yürüyor", gerilla="tek|Vlad'ın yolu|Savaştan kaç,;yorgun olanı vur", siper="tek|Neden hendek?|Atlı hendeği aşamaz,;mızrağa yanaşamaz", top120="tek120|Top|Tuna'nın karşısına;geçirilen, yaklaşık",
+ yanik="tek|Yanık toprak|Düşmana yiyecek, su;ve yem bırakmamak", targoviste="tarih|Târgovişte yakınları|17 Haziran 1462 · akşam", kaynak="not|Kılık değiştirme|Tek kaynakta geçer, kesin değildir", baskin="tarih|Gece baskını|Gün batımından üç saat sonra", vezir="tek|Yanlış çadır|Mahmud Paşa ile;İshak Paşa'nın çadırları", mahmud="isim0|Mahmud Paşa|Sadrazam",
+ gales="isim1|Galeş|Gelmeyen ikinci kolun komutanı;bazı kaynaklara göre", bos_sehir="tarih|Târgovişte|Haziran 1462 · kapılar açık, şehir boş", radu2="isim0|Radu|Eflak'ın yeni voyvodası", baris="tek|Radu'nun teklifi|Barış, düşük haraç,;evine dönmek", tutsak="tarih|Karpatlar|Kasım 1462 · Vlad tutuklandı", roman="tek1897|Dracula|Bram Stoker'ın romanı")
+EKRAN = dict(  # tam ekran bilgi animasyonları (kart.py türleri: sayi, liste, yillar, durum, duzen)
+ mektup=dict(tur="liste", baslik="Vlad'ın mektubu", alt="11 Şubat 1462 · Macar kralına", madde=["23.000'den fazla: mektuptaki sayı", "Kasaba kasaba yazılmış", "Kendi iddiası, doğrulanamıyor"]),
+ kac_kisi=dict(tur="sayi", baslik="Kaç kişiydiler?", alt="Kaynaklar anlaşamıyor", ordular=[["Osmanlı", "40.000 - 150.000", "Yeniçeri, sipahi, topçu"], ["Eflak", "20.000 - 30.000", "Çoğu köylü ve çoban"]], uyari="Dönem kaynaklarında 300.000 diyen de var; kesin değildir"),
+ ordugah_duzeni=dict(tur="duzen", baslik="Osmanlı ordugâhı", halka=["Hendek, kazık, develer", "Hafif birlikler", "Kapıkulu askerleri", "Otağ-ı hümayun"]),
+ kayip=dict(tur="durum", baslik="Kim kazandı?", alt="Kaynaklar farklı söylüyor", satir=[["Aşıkpaşazade, Neşri", "Baskın püskürtüldü"], ["Batılı anlatılar", "Osmanlı kaybı ağır"], ["Halkokondil", "İki taraf da az kayıp verdi"]]),
+ neden=dict(tur="liste", baslik="Baskın neden başarısız oldu?", alt="17-18 Haziran 1462", madde=["Yanlış çadır: karanlık hedefi şaşırttı", "Gelmeyen kol: Vlad yalnız kaldı", "Dağılmayan ordu: yeniçeriler saf tuttu"]),
+ yillar=dict(tur="yillar", baslik="Drakula'nın sonu", yil=[["1462", "Tutuklandı"], ["1476", "Tahta döndü, öldürüldü"], ["1897", "Romana adını verdi"]]))
+HARITA = dict(uc_devlet="Osmanlı, Eflak, Macaristan; Tuna ve Karpat çizgisi", yergogu="Hamza'nın yolu ve Yergöğü pususu", vlad_hesap="yanan iskeleler ve gelmeyen Macar yardımı", tuna_gecis="Niğbolu karşısından gece geçişi, 80 kayık, top yerleri", yanik_ulke="Tuna'dan Târgovişte'ye yürüyüş, boşalan köyler",
+ baskin_plani="iki kol, hedef otağ", baskin_gercek="gerçekte olan: tek kol, vezir çadırları, geri dönüş", radu_yayilma="Radu'ya geçen boyarlar, Vlad'ın Braşov'a çekilişi")
+if __name__ == "__main__":
+    B = os.path.dirname(os.path.abspath(__file__)); L = {x["id"]: x for x in json.load(open(B + "/drakula_anlatim.json"))}; S = {}; T = dict(c=0, H=0, K=0); az = []
+    for s in P.split("\n"):
+        i, r = s.split("|"); S[i] = r.split(); n = 0
+        for x in S[i]:
+            t, ad, *sn = x.split(":"); T[t] += 1; ad, *k = ad.split("+"); n += float(sn[0]) if sn else dict(c=4.9, H=8, K=8.5)[t]; assert t != "K" or ad in EKRAN, ad; assert t != "H" or ad in HARITA, ad; assert all(q in KART for q in k), k
+        g = len(L[i]["metin"]) / 13.4 + .6
+        if n < g - .3 or n > g + 6: az.append((i, round(g, 1), round(n, 1)))
+    assert list(S) == list(L), set(L) ^ set(S); c = [x.split(":")[1].split("+")[0] for r in S.values() for x in r if x[0] == "c"]; assert len(c) == len(set(c)), "tekrar eden klip"
+    print(T, "klip üstü yazı", sum("+" in x for r in S.values() for x in r), "yazı tanımlı", len(KART), "\nuymayan (paragraf, gereken sn, eldeki sn):", az)
