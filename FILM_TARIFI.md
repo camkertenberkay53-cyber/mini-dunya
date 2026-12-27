@@ -77,3 +77,5 @@ Ana kişiler için sahnelerden ÖNCE üç açılı set üretilir (`yuz_setleri.j
 - Sıradaki film: **Fatih ve Drakula (1462)**, kullanıcı 27 Aralık'ta seçti. Sonrası önerilen sıra: Trabzon 1461, Belgrad 1456, Rodos 1480, Eğriboz 1470.
 
 - 27 Aralık kararı (kullanıcı): video motoru **yalnız LTX-2.5 1080p**, FlashVSR yok. Hikâye Shorts'ları dikey kapanış kartıyla biter (`colab/short_bitir.py`: Harp Sineması + ABONE OLUN).
+- Kapak dersi (kullanıcı, 27 Aralık): art arda iki film aynı kapak kalıbını kullanmaz (karşılıklı iki yüz yalnız Otlukbeli). Tek yüz + dev arka plan + solda iki satır: `colab/kapak_tek.py`. Kapak yazısı padişahı küçültmez ("Esir Padişah" yerine "Yıldırım'ın Son Savaşı").
+- Bilgi ekranları Ankara'dakinden daha sık (kullanıcı, 27 Aralık). Drakula planı: `duzenler/drakula_sahne.py`.
