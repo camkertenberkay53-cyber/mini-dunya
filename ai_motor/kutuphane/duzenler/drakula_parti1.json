@@ -2,22 +2,6 @@
  "konu": "Fatih ve Drakula 1462, 1. parti",
  "cekim": [
   {
-   "id": "sonen_ates",
-   "sure": 5,
-   "deneme": 1,
-   "ref": "-",
-   "kare": "Live-action historical epic film frame, 16:9, photographic, natural slightly faded colours, plain worn clothes, unposed, summer 1462. Night, low close view of a dying campfire between two pale tents, glowing embers, thin smoke, a sleeping soldier wrapped in a blanket out of focus behind it. No text, no symbols, no emblems, plain cloth flags, no modern objects, no roads, no wide-brimmed hats, every body separate.",
-   "hareket": "The last flames sink into glowing embers, smoke curls up, the sleeping man breathes slowly. The camera is almost still. One continuous shot, natural real-time speed, nobody touches or passes through anybody. Sound: embers crackling, night insects, no music, no speech."
-  },
-  {
-   "id": "orman_atli",
-   "sure": 5,
-   "deneme": 1,
-   "ref": "-",
-   "kare": "Live-action historical epic film frame, 16:9, photographic, natural slightly faded colours, plain worn clothes, unposed, summer 1462. Night, moonlight through tall pines, about twenty Wallachian riders in dark brown and grey wool cloaks and simple iron helmets stand in a loose line among the trees, seen from the side, mist at the horses' knees, no torches. No text, no symbols, no emblems, plain cloth flags, no modern objects, no roads, no wide-brimmed hats, every body separate.",
-   "hareket": "The riders sit still, horses shift their weight and breathe steam, mist drifts between the trunks. The camera glides slowly sideways. One continuous shot, natural real-time speed, nobody touches or passes through anybody. Sound: horses breathing, night forest, no music, no speech."
-  },
-  {
    "id": "nefes_buhari",
    "sure": 5,
    "deneme": 1,
@@ -152,6 +136,22 @@
    "ref": "-",
    "kare": "Live-action historical epic film frame, 16:9, photographic, natural slightly faded colours, plain worn clothes, unposed, summer 1462. High aerial view of the very wide frozen Danube in deep winter, cracked white ice from bank to bank, snowy reeds, grey sky, a tiny line of riders on the far bank. No text, no symbols, no emblems, plain cloth flags, no modern objects, no roads, no wide-brimmed hats, every body separate.",
    "hareket": "Snow blows across the ice, the tiny riders begin to move onto the ice. The camera flies slowly forward over the ice. One continuous shot, natural real-time speed, nobody touches or passes through anybody. Sound: strong winter wind, ice cracking softly, no music, no speech."
+  },
+  {
+   "id": "buz_atli",
+   "sure": 5,
+   "deneme": 1,
+   "ref": "-",
+   "kare": "Live-action historical epic film frame, 16:9, photographic, natural slightly faded colours, plain worn clothes, unposed, summer 1462. Winter, low wide view of about thirty Wallachian riders in dark brown and grey wool cloaks and simple iron helmets riding in a loose line across the frozen snowy river toward the camera, clear gaps between all horses, breath steaming. No text, no symbols, no emblems, plain cloth flags, no modern objects, no roads, no wide-brimmed hats, every body separate.",
+   "hareket": "The riders come forward at a careful trot at real speed, snow flies from the hooves, cloaks move. The camera is low and moves slowly backward. One continuous shot, natural real-time speed, nobody touches or passes through anybody. Sound: hooves on ice, wind, no music, no speech."
+  },
+  {
+   "id": "fatih_ordu",
+   "sure": 5,
+   "deneme": 1,
+   "ref": "F",
+   "kare": "Live-action historical epic film frame, 16:9, photographic, natural slightly faded colours, plain worn clothes, unposed, summer 1462. Use exactly the same man as in the portrait of the reference image (ignore the dark browser frame around it): same face, same black beard, same white turban over a red cap, same dark red embroidered kaftan over chainmail. Golden morning light, he sits on a white horse on a hill, seen from the front three-quarter, waist up, calm, looking at the horizon, mouth closed, behind him far below a huge army in dark red blocks with plain red banners. No text, no symbols, no emblems, plain cloth flags, no modern objects, no roads, no wide-brimmed hats, every body separate.",
+   "hareket": "He looks at the horizon. His face stays visible to the camera, he does not turn away, his mouth stays closed. The horse stands still, the far army marches, banners wave. The camera moves very slowly closer. One continuous shot, natural real-time speed, nobody touches or passes through anybody. Sound: wind on a hill, a distant army, no music, no speech."
   }
  ]
 }
