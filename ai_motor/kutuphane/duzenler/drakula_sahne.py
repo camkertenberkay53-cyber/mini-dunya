@@ -36,7 +36,7 @@ f7|c:yeniceri_saf+saf c:teke_yeniceri c:ota_koruma H:baskin_gercek
 f8|c:bos_orman+gales c:ikinci_kol c:vlad_cember+cember c:vlad_bakis
 g1|c:teke_safak c:safak_duman+safak c:ormana_cekilis K:kayip
 g2|c:fatih_safak c:sabah_yuruyus+devam
-g3|K:neden:12.5 c:sabah_ordugah c:yeniceri_yuz
+g3|K:neden:14.8 c:sabah_ordugah c:yeniceri_yuz
 h1|c:acik_kapi+bos_sehir c:sisli_yol c:susan_asker
 h2|c:defin+defin2 c:hamza_sancak
 h3|c:fatih_dusunce+karar c:kaftan c:sisli_ova
