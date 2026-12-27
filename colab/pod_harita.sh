@@ -1,0 +1,5 @@
+#!/bin/bash
+# Haritaları kiralık kartın boş duran işlemcisinde çizer (Colab'da 18 dk süren harita burada 3-5 dk). bash pod_harita.sh FILM CIKTI ad…   → CIKTI/hr_<ad>_1.mp4 (klip yollayıcı Colab'a taşır)
+F=$1; C=$2; shift 2; cd /content; rm -rf mdh; git clone -q --depth 1 -b film2 https://github.com/camkertenberkay53-cyber/mini-dunya mdh; cd mdh; export ARAZI_N=6144 PIP_BREAK_SYSTEM_PACKAGES=1 PIP_ROOT_USER_ACTION=ignore; J=ai_motor/kutuphane/duzenler/${F}_haritalar.json; mkdir -p /content/hr
+apt-get -qq install -y libcairo2-dev pkg-config gcc python3-dev fontconfig > /dev/null 2>&1; python3 -m venv /content/hv; /content/hv/bin/pip -q install pycairo numpy opencv-python-headless pillow scipy soundfile 2>&1 | tail -2
+for a in $@; do (s=$(python3 -c "import json;print(json.load(open('$J'))['$a']['sure'])"); nice /content/hv/bin/python ai_motor/sefer_harita.py $J $a /content/hr/$a.mp4 $s < /dev/null 2>&1 | tail -3; [ -s /content/hr/$a.mp4 ] && cp /content/hr/$a.mp4 $C/.hr_$a && mv $C/.hr_$a $C/hr_${a}_1.mp4; echo "HARITA $a $(date +%T)") & sleep 5; done; wait; echo HARITA_BITTI
