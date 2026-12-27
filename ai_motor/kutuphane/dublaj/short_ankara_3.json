@@ -1,0 +1,222 @@
+{
+ "muzik_bas": 560,
+ "hiz": 1.06,
+ "sessiz": [
+  [
+   "a33",
+   0.3
+  ]
+ ],
+ "satir": [
+  {
+   "id": "a31",
+   "ton": "destansi",
+   "gec": 0.05,
+   "tr": "Ordusu dağılmıştı. Ama Yıldırım Bayezid, yerinden kıpırdamadı.",
+   "en": "His army was falling apart. But Bayezid the Thunderbolt did not move.",
+   "yazi": [
+    [
+     "Ordusu dağılmıştı.",
+     "His army\\Nwas falling apart."
+    ],
+    [
+     "Ama Yıldırım Bayezid\\Nkıpırdamadı.",
+     "But Bayezid\\Ndid not move."
+    ]
+   ],
+   "klip": [
+    {
+     "ad": "h4_0",
+     "bas": 0.15,
+     "x": 0.52,
+     "pay": 1
+    }
+   ],
+   "pay": 0.18,
+   "efekt": [
+    [
+     "motor/studyo/sfx_kutuphanesi/impact_deep_down.wav",
+     0,
+     0.5
+    ]
+   ]
+  },
+  {
+   "id": "a32",
+   "ton": "destansi",
+   "gec": 0.1,
+   "tr": "Bin dört yüz iki, Ankara. Askerlerinin bir kısmı, savaşın ortasında saf değiştirdi.",
+   "en": "Ankara, fourteen oh two. In the middle of the battle, part of his army changed sides.",
+   "yazi": [
+    [
+     "Ankara, 1402.",
+     "Ankara, 1402."
+    ],
+    [
+     "Askerlerinin bir kısmı\\Nsaf değiştirdi.",
+     "Part of his army\\Nchanged sides."
+    ]
+   ],
+   "klip": [
+    {
+     "ad": "nb23_0",
+     "bas": 0.15,
+     "x": 0.5,
+     "pay": 1
+    },
+    {
+     "ad": "nb32_0",
+     "bas": 0.15,
+     "x": 0.5,
+     "pay": 1
+    }
+   ],
+   "pay": 0.18
+  },
+  {
+   "id": "a33",
+   "ton": "destansi",
+   "gec": 0.1,
+   "tr": "Oğulları çekildi. Çekilmek için onun da hâlâ zamanı vardı.",
+   "en": "His sons withdrew. He still had time to do the same.",
+   "yazi": [
+    [
+     "Oğulları çekildi.",
+     "His sons withdrew."
+    ],
+    [
+     "Onun da hâlâ\\Nzamanı vardı.",
+     "He still had time."
+    ]
+   ],
+   "klip": [
+    {
+     "ad": "nb14_0",
+     "bas": 0.15,
+     "x": 0.5,
+     "pay": 1
+    }
+   ],
+   "pay": 0.18
+  },
+  {
+   "id": "a34",
+   "ton": "gergin",
+   "gec": 0.1,
+   "tr": "Bayezid, Çataltepe'de kaldı. Yanında yalnızca üç bin kadar asker vardı.",
+   "en": "He stayed on the hill of Chataltepe, with only about three thousand men.",
+   "yazi": [
+    [
+     "Ama Çataltepe'de kaldı.",
+     "But he stayed\\Non the hill."
+    ],
+    [
+     "Yanında 3 bin kadar\\Nasker vardı.",
+     "With him, only about\\N3,000 men."
+    ]
+   ],
+   "klip": [
+    {
+     "ad": "z11_1",
+     "bas": 0.15,
+     "x": 0.5,
+     "pay": 1
+    },
+    {
+     "ad": "nb31_0",
+     "bas": 0.15,
+     "x": 0.5,
+     "pay": 1
+    }
+   ],
+   "pay": 0.18,
+   "efekt": [
+    [
+     "motor/studyo/sfx_kutuphanesi/impact_low_blow.wav",
+     0,
+     0.5
+    ]
+   ]
+  },
+  {
+   "id": "a35",
+   "ton": "gergin",
+   "gec": 0.1,
+   "tr": "Yeniçeriler, oklar bitene, mızraklar kırılana kadar direndi.",
+   "en": "The Janissaries fought until the arrows were gone and the spears were broken.",
+   "yazi": [
+    [
+     "Yeniçeriler, oklar bitene,",
+     "The Janissaries fought\\Nuntil the arrows were gone"
+    ],
+    [
+     "mızraklar kırılana kadar\\Ndirendi.",
+     "and the spears\\Nwere broken."
+    ]
+   ],
+   "klip": [
+    {
+     "ad": "v15_0",
+     "bas": 0.15,
+     "x": 0.5,
+     "pay": 1
+    }
+   ],
+   "pay": 0.18
+  },
+  {
+   "id": "a36",
+   "ton": "destansi",
+   "gec": 0.1,
+   "tr": "O gece, savaş meydanında esir düşen ilk ve tek Osmanlı padişahı oldu.",
+   "en": "That night he became the only Ottoman sultan ever captured in battle.",
+   "yazi": [
+    [
+     "O gece, savaşta esir düşen",
+     "That night, he became"
+    ],
+    [
+     "ilk ve tek\\NOsmanlı padişahı oldu.",
+     "the only sultan\\Never captured in battle."
+    ]
+   ],
+   "klip": [
+    {
+     "ad": "nb24_0",
+     "bas": 0.15,
+     "x": 0.5,
+     "pay": 1
+    },
+    {
+     "ad": "F20_0",
+     "bas": 0.15,
+     "x": 0.5,
+     "pay": 1
+    }
+   ],
+   "pay": 0.18
+  },
+  {
+   "id": "a37",
+   "ton": "destansi",
+   "gec": 0.1,
+   "tr": "Bütün hikâye, Ankara Savaşı filmimizde.",
+   "en": "The full story is in our film, Ankara fourteen oh two.",
+   "yazi": [
+    [
+     "Bütün hikâye, Ankara Savaşı\\Nfilmimizde.",
+     "The full story is in our film,\\NAnkara 1402."
+    ]
+   ],
+   "klip": [
+    {
+     "ad": "F21_0",
+     "bas": 0.15,
+     "x": 0.5,
+     "pay": 1
+    }
+   ],
+   "pay": 0.5
+  }
+ ]
+}

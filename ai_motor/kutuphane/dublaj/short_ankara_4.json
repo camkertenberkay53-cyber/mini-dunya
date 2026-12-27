@@ -1,0 +1,226 @@
+{
+ "muzik_bas": 600,
+ "hiz": 1.06,
+ "sessiz": [
+  [
+   "a43",
+   0.3
+  ]
+ ],
+ "satir": [
+  {
+   "id": "a41",
+   "ton": "merak",
+   "gec": 0.05,
+   "tr": "Bu genç şehzade olmasaydı, Fatih Sultan Mehmed de olmayacaktı.",
+   "en": "Without this young prince, there would have been no Mehmed the Conqueror.",
+   "yazi": [
+    [
+     "Bu genç şehzade\\Nolmasaydı,",
+     "Without this\\Nyoung prince,"
+    ],
+    [
+     "Fatih Sultan Mehmed de\\Nolmayacaktı.",
+     "no Mehmed\\Nthe Conqueror."
+    ]
+   ],
+   "klip": [
+    {
+     "ad": "nb21_0",
+     "bas": 0.15,
+     "x": 0.7,
+     "pay": 1
+    }
+   ],
+   "pay": 0.18,
+   "efekt": [
+    [
+     "motor/studyo/sfx_kutuphanesi/impact_deep_down.wav",
+     0,
+     0.5
+    ]
+   ]
+  },
+  {
+   "id": "a42",
+   "ton": "destansi",
+   "gec": 0.1,
+   "tr": "Adı Mehmed Çelebi. Bin dört yüz ikide, Ankara Savaşı'nda ordunun en gerisindeydi.",
+   "en": "His name was also Mehmed. In fourteen oh two, at the Battle of Ankara, he waited at the rear.",
+   "yazi": [
+    [
+     "Adı Mehmed Çelebi.",
+     "His name\\Nwas also Mehmed."
+    ],
+    [
+     "1402'de, Ankara'da\\Nordunun en gerisindeydi.",
+     "In 1402, at Ankara,\\Nhe waited at the rear."
+    ]
+   ],
+   "klip": [
+    {
+     "ad": "nb21u_0",
+     "bas": 0.15,
+     "x": 0.6,
+     "pay": 1
+    },
+    {
+     "ad": "F06_0",
+     "bas": 0.15,
+     "x": 0.5,
+     "pay": 1
+    }
+   ],
+   "pay": 0.18
+  },
+  {
+   "id": "a43",
+   "ton": "destansi",
+   "gec": 0.1,
+   "tr": "Babası Yıldırım Bayezid esir düştü. Devlet parçalandı.",
+   "en": "His father, Bayezid, was captured. The state fell apart.",
+   "yazi": [
+    [
+     "Babası Yıldırım\\Nesir düştü.",
+     "His father, Bayezid,\\Nwas captured."
+    ],
+    [
+     "Devlet parçalandı.",
+     "The state fell apart."
+    ]
+   ],
+   "klip": [
+    {
+     "ad": "F21u_0",
+     "bas": 0.15,
+     "x": 0.5,
+     "pay": 1
+    }
+   ],
+   "pay": 0.18
+  },
+  {
+   "id": "a44",
+   "ton": "gergin",
+   "gec": 0.1,
+   "tr": "Tam on bir yıl, kardeş kardeşe kılıç çekti.",
+   "en": "For eleven years, brother drew sword against brother.",
+   "yazi": [
+    [
+     "Tam 11 yıl,",
+     "For 11 years,"
+    ],
+    [
+     "kardeş kardeşe\\Nkılıç çekti.",
+     "brother fought brother."
+    ]
+   ],
+   "klip": [
+    {
+     "ad": "nb37_0",
+     "bas": 0.15,
+     "x": 0.5,
+     "pay": 1
+    }
+   ],
+   "pay": 0.18,
+   "efekt": [
+    [
+     "motor/studyo/sfx_kutuphanesi/impact_low_blow.wav",
+     0,
+     0.5
+    ]
+   ]
+  },
+  {
+   "id": "a45",
+   "ton": "gergin",
+   "gec": 0.1,
+   "tr": "Sonunda Mehmed Çelebi kazandı ve devleti yeniden tek sancak altında topladı.",
+   "en": "In the end Mehmed won, and brought the state back under one banner.",
+   "yazi": [
+    [
+     "Sonunda\\NMehmed Çelebi kazandı",
+     "In the end,\\NMehmed won,"
+    ],
+    [
+     "ve devleti\\Nyeniden topladı.",
+     "and rebuilt the state."
+    ]
+   ],
+   "klip": [
+    {
+     "ad": "nb38_0",
+     "bas": 0.15,
+     "x": 0.5,
+     "pay": 1
+    },
+    {
+     "ad": "nb16v_1",
+     "bas": 0.15,
+     "x": 0.5,
+     "pay": 1
+    }
+   ],
+   "pay": 0.18
+  },
+  {
+   "id": "a46",
+   "ton": "destansi",
+   "gec": 0.1,
+   "tr": "Yıllar sonra torununa onun adı verildi. O torun, bin dört yüz elli üçte İstanbul'a girdi.",
+   "en": "Years later his grandson was given his name. In fourteen fifty-three, that grandson entered Constantinople.",
+   "yazi": [
+    [
+     "Torununa onun adı\\Nverildi: Mehmed.",
+     "His grandson\\Nwas given his name."
+    ],
+    [
+     "Ve o Mehmed, 1453'te\\Nİstanbul'a girdi.",
+     "In 1453, that Mehmed\\Nentered Constantinople."
+    ]
+   ],
+   "klip": [
+    {
+     "ad": "kle7v_1",
+     "bas": 0.15,
+     "x": 0.5,
+     "pay": 1
+    },
+    {
+     "ad": "F24_0",
+     "bas": 0.15,
+     "x": 0.5,
+     "pay": 1
+    }
+   ],
+   "pay": 0.18
+  },
+  {
+   "id": "a47",
+   "ton": "merak",
+   "gec": 0.1,
+   "tr": "Her şeyin kırıldığı gün, Ankara Savaşı filmimizde.",
+   "en": "The day it all broke apart is in our film, Ankara fourteen oh two.",
+   "yazi": [
+    [
+     "Her şeyin kırıldığı gün,",
+     "The day it all broke:"
+    ],
+    [
+     "Ankara Savaşı filmimizde.",
+     "our film, Ankara 1402."
+    ]
+   ],
+   "klip": [
+    {
+     "ad": "F23v_1",
+     "bas": 0.15,
+     "x": 0.5,
+     "pay": 1
+    }
+   ],
+   "pay": 0.5
+  }
+ ]
+}

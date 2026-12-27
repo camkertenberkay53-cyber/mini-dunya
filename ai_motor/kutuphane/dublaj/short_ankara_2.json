@@ -1,0 +1,226 @@
+{
+ "muzik_bas": 470,
+ "hiz": 1.06,
+ "sessiz": [
+  [
+   "a23",
+   0.3
+  ]
+ ],
+ "satir": [
+  {
+   "id": "a21",
+   "ton": "gergin",
+   "gec": 0.05,
+   "tr": "Osmanlı askeri o sabah, hayatında hiç görmediği bir şeyle karşılaştı.",
+   "en": "That morning, Ottoman soldiers faced something they had never seen before.",
+   "yazi": [
+    [
+     "Osmanlı askeri o sabah",
+     "That morning,\\NOttoman soldiers"
+    ],
+    [
+     "hiç görmediği bir şeyle\\Nkarşılaştı.",
+     "faced something\\Nthey had never seen."
+    ]
+   ],
+   "klip": [
+    {
+     "ad": "s08_0",
+     "bas": 0.15,
+     "x": 0.5,
+     "pay": 1
+    }
+   ],
+   "pay": 0.18,
+   "efekt": [
+    [
+     "motor/studyo/sfx_kutuphanesi/impact_deep_down.wav",
+     0,
+     0.5
+    ]
+   ]
+  },
+  {
+   "id": "a22",
+   "ton": "destansi",
+   "gec": 0.1,
+   "tr": "Emir Timur, Hindistan seferinden zırhlı savaş filleri getirmişti.",
+   "en": "Timur had brought armoured war elephants back from India.",
+   "yazi": [
+    [
+     "Timur, Hindistan'dan",
+     "From India,\\NTimur had brought"
+    ],
+    [
+     "zırhlı savaş filleri\\Ngetirmişti.",
+     "armoured\\Nwar elephants."
+    ]
+   ],
+   "klip": [
+    {
+     "ad": "w06_1",
+     "bas": 0.15,
+     "x": 0.5,
+     "pay": 1
+    }
+   ],
+   "pay": 0.18
+  },
+  {
+   "id": "a23",
+   "ton": "destansi",
+   "gec": 0.1,
+   "tr": "Bin dört yüz iki, Ankara. Otuzdan fazla fil, ordunun en önünde duruyordu.",
+   "en": "Ankara, fourteen oh two. More than thirty elephants stood before his army.",
+   "yazi": [
+    [
+     "Ankara, 1402.",
+     "Ankara, 1402."
+    ],
+    [
+     "30'dan fazla fil,\\Nordunun en önünde.",
+     "More than 30 elephants\\Nbefore his army."
+    ]
+   ],
+   "klip": [
+    {
+     "ad": "d04_0",
+     "bas": 0.15,
+     "x": 0.5,
+     "pay": 1
+    },
+    {
+     "ad": "nb22_0",
+     "bas": 0.15,
+     "x": 0.5,
+     "pay": 1
+    }
+   ],
+   "pay": 0.18
+  },
+  {
+   "id": "a24",
+   "ton": "gergin",
+   "gec": 0.1,
+   "tr": "Sonra filler yürüdü. Saflar yarıldı, askerler savruldu.",
+   "en": "Then the elephants advanced. Ranks split open, men were thrown aside.",
+   "yazi": [
+    [
+     "Sonra filler yürüdü.",
+     "Then the elephants\\Nadvanced."
+    ],
+    [
+     "Saflar yarıldı,\\Naskerler savruldu.",
+     "Ranks split open,\\Nmen were thrown aside."
+    ]
+   ],
+   "klip": [
+    {
+     "ad": "nb34_0",
+     "bas": 0.15,
+     "x": 0.5,
+     "pay": 1
+    }
+   ],
+   "pay": 0.18,
+   "efekt": [
+    [
+     "motor/studyo/sfx_kutuphanesi/impact_low_blow.wav",
+     0,
+     0.5
+    ]
+   ]
+  },
+  {
+   "id": "a25",
+   "ton": "gergin",
+   "gec": 0.1,
+   "tr": "Ama yeniçeriler mızraklarını birleştirip boşlukları kapattı. Hat geriledi, kırılmadı.",
+   "en": "But the Janissaries locked their spears and closed the gaps. The line fell back, but did not break.",
+   "yazi": [
+    [
+     "Yeniçeriler mızraklarını\\Nbirleştirdi.",
+     "The Janissaries\\Nlocked their spears."
+    ],
+    [
+     "Hat geriledi,\\Nama kırılmadı.",
+     "The line fell back,\\Nbut did not break."
+    ]
+   ],
+   "klip": [
+    {
+     "ad": "h3_0",
+     "bas": 0.15,
+     "x": 0.5,
+     "pay": 1
+    },
+    {
+     "ad": "kv03_0",
+     "bas": 0.15,
+     "x": 0.5,
+     "pay": 1
+    }
+   ],
+   "pay": 0.18
+  },
+  {
+   "id": "a26",
+   "ton": "destansi",
+   "gec": 0.1,
+   "tr": "Osmanlı'yı yıkan filler değildi. Asıl darbe, kendi saflarından geldi.",
+   "en": "It was not the elephants that broke the Ottomans. The real blow came from their own ranks.",
+   "yazi": [
+    [
+     "Osmanlı'yı yıkan\\Nfiller değildi.",
+     "It was not\\Nthe elephants."
+    ],
+    [
+     "Asıl darbe,\\Nkendi saflarından geldi.",
+     "The real blow came\\Nfrom their own ranks."
+    ]
+   ],
+   "klip": [
+    {
+     "ad": "F17_0",
+     "bas": 0.15,
+     "x": 0.5,
+     "pay": 1
+    },
+    {
+     "ad": "v13_0",
+     "bas": 0.15,
+     "x": 0.5,
+     "pay": 1
+    }
+   ],
+   "pay": 0.18
+  },
+  {
+   "id": "a27",
+   "ton": "gergin",
+   "gec": 0.1,
+   "tr": "Nasıl mı? Cevabı, Ankara Savaşı filmimizde.",
+   "en": "How? The answer is in our film, Ankara fourteen oh two.",
+   "yazi": [
+    [
+     "Nasıl mı?",
+     "How?"
+    ],
+    [
+     "Cevabı, Ankara Savaşı\\Nfilmimizde.",
+     "The answer is in our film,\\NAnkara 1402."
+    ]
+   ],
+   "klip": [
+    {
+     "ad": "nb29u_0",
+     "bas": 0.15,
+     "x": 0.5,
+     "pay": 1
+    }
+   ],
+   "pay": 0.5
+  }
+ ]
+}

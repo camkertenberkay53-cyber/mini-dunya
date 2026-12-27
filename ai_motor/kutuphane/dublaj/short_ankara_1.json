@@ -1,0 +1,222 @@
+{
+ "muzik_bas": 300,
+ "hiz": 1.06,
+ "sessiz": [
+  [
+   "a13",
+   0.3
+  ]
+ ],
+ "satir": [
+  {
+   "id": "a11",
+   "ton": "merak",
+   "gec": 0.05,
+   "tr": "Savaştan önce iki hükümdar, birbirine dört mektup yazdı.",
+   "en": "Before the battle, two rulers wrote each other four letters.",
+   "yazi": [
+    [
+     "Savaştan önce\\Niki hükümdar,",
+     "Before the battle,\\Ntwo rulers"
+    ],
+    [
+     "birbirine\\Ndört mektup yazdı.",
+     "wrote each other\\Nfour letters."
+    ]
+   ],
+   "klip": [
+    {
+     "ad": "nb19_0",
+     "bas": 0.15,
+     "x": 0.5,
+     "pay": 1
+    }
+   ],
+   "pay": 0.18,
+   "efekt": [
+    [
+     "motor/studyo/sfx_kutuphanesi/impact_deep_down.wav",
+     0,
+     0.5
+    ]
+   ]
+  },
+  {
+   "id": "a12",
+   "ton": "destansi",
+   "gec": 0.1,
+   "tr": "Biri Yıldırım Bayezid. Niğbolu'da Haçlı ordusunu bir günde dağıtan padişah.",
+   "en": "One was Bayezid the Thunderbolt, who had broken a crusade in a single day.",
+   "yazi": [
+    [
+     "Biri\\NYıldırım Bayezid.",
+     "One was Bayezid\\Nthe Thunderbolt,"
+    ],
+    [
+     "Haçlı ordusunu\\Nbir günde dağıtan padişah.",
+     "who broke a crusade\\Nin a single day."
+    ]
+   ],
+   "klip": [
+    {
+     "ad": "F01_0",
+     "bas": 0.15,
+     "x": 0.54,
+     "pay": 1
+    },
+    {
+     "ad": "nb12_0",
+     "bas": 0.15,
+     "x": 0.5,
+     "pay": 1
+    }
+   ],
+   "pay": 0.18
+  },
+  {
+   "id": "a13",
+   "ton": "destansi",
+   "gec": 0.1,
+   "tr": "Öteki Emir Timur. Delhi'den Şam'a kadar önüne çıkanı yenen hükümdar.",
+   "en": "The other was Timur, who had beaten every army from Delhi to Damascus.",
+   "yazi": [
+    [
+     "Öteki\\NEmir Timur.",
+     "The other was Timur,"
+    ],
+    [
+     "Delhi'den Şam'a kadar\\Nönüne çıkanı yenen.",
+     "who beat every army\\Nfrom Delhi to Damascus."
+    ]
+   ],
+   "klip": [
+    {
+     "ad": "F02_0",
+     "bas": 0.15,
+     "x": 0.32,
+     "pay": 1
+    },
+    {
+     "ad": "nb11_0",
+     "bas": 0.15,
+     "x": 0.5,
+     "pay": 1
+    }
+   ],
+   "pay": 0.18
+  },
+  {
+   "id": "a14",
+   "ton": "gergin",
+   "gec": 0.1,
+   "tr": "Her mektupta nezaket azaldı, öfke büyüdü.",
+   "en": "With every letter there was less courtesy, and more anger.",
+   "yazi": [
+    [
+     "Her mektupta\\Nnezaket azaldı,",
+     "With every letter,\\Nless courtesy,"
+    ],
+    [
+     "öfke büyüdü.",
+     "and more anger."
+    ]
+   ],
+   "klip": [
+    {
+     "ad": "nb39_0",
+     "bas": 0.15,
+     "x": 0.5,
+     "pay": 1
+    }
+   ],
+   "pay": 0.18,
+   "efekt": [
+    [
+     "motor/studyo/sfx_kutuphanesi/impact_low_blow.wav",
+     0,
+     0.5
+    ]
+   ]
+  },
+  {
+   "id": "a15",
+   "ton": "gergin",
+   "gec": 0.1,
+   "tr": "Bin dört yüz yazında Timur, Sivas'ı kuşatıp aldı. Artık söz bitmişti.",
+   "en": "In the summer of fourteen hundred, Timur took Sivas. The time for words was over.",
+   "yazi": [
+    [
+     "1400 yazında Timur,\\NSivas'ı kuşatıp aldı.",
+     "Summer 1400:\\NTimur took Sivas."
+    ],
+    [
+     "Artık söz bitmişti.",
+     "The time for words\\Nwas over."
+    ]
+   ],
+   "klip": [
+    {
+     "ad": "nb18_0",
+     "bas": 0.15,
+     "x": 0.5,
+     "pay": 1
+    },
+    {
+     "ad": "nb18u_0",
+     "bas": 0.15,
+     "x": 0.5,
+     "pay": 1
+    }
+   ],
+   "pay": 0.18
+  },
+  {
+   "id": "a16",
+   "ton": "destansi",
+   "gec": 0.1,
+   "tr": "İki yıl sonra iki ordu, Ankara'da karşı karşıya geldi.",
+   "en": "Two years later, the two armies met at Ankara.",
+   "yazi": [
+    [
+     "İki yıl sonra\\NAnkara'da",
+     "Two years later,\\Nat Ankara,"
+    ],
+    [
+     "karşı karşıya geldiler.",
+     "they came\\Nface to face."
+    ]
+   ],
+   "klip": [
+    {
+     "ad": "nb29_0",
+     "bas": 0.15,
+     "x": 0.5,
+     "pay": 1
+    }
+   ],
+   "pay": 0.18
+  },
+  {
+   "id": "a17",
+   "ton": "merak",
+   "gec": 0.1,
+   "tr": "Sonrası, Ankara Savaşı filmimizde.",
+   "en": "What came next is in our film, Ankara fourteen oh two.",
+   "yazi": [
+    [
+     "Sonrası,\\NAnkara Savaşı filmimizde.",
+     "The rest is in our film,\\NAnkara 1402."
+    ]
+   ],
+   "klip": [
+    {
+     "ad": "nb09_0",
+     "bas": 0.15,
+     "x": 0.5,
+     "pay": 1
+    }
+   ],
+   "pay": 0.5
+  }
+ ]
+}

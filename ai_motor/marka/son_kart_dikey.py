@@ -1,6 +1,6 @@
 """Shorts kapanış kartı (1080x1920): HS mührü, HARP SİNEMASI, ABONE OLUN. python3 ai_motor/marka/son_kart_dikey.py → son_kart_9x16.png
 Alt ~%20 ve sağ kenar YouTube düğmelerine ayrılır; yazılar ortada."""
-import os
+import os, sys
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
 B = os.path.dirname(os.path.abspath(__file__)); Y = B + "/../yazitipi/"; W, H = 1080, 1920
@@ -20,6 +20,6 @@ def orta(t, cy, f, c, ar=0):
     for h, w in zip(t, g): d.text((x, cy), h, font=f, fill=c, anchor="lm"); x += w + ar
 ALT, KREM = (222, 184, 112), (246, 240, 226)
 orta("HARP SİNEMASI", 930, yt("Cinzel.ttf", 98, 700), KREM, 5); d.line([(W / 2 - 230, 1010), (W / 2 + 230, 1010)], fill=ALT, width=3)
-orta("Filmi yakında bu kanalda", 1074, yt("EBGaramond.ttf", 58, 500), ALT)
+A, E, C = (sys.argv[1:4] + [None] * 3)[:3]; orta(A or "Filmi yakında bu kanalda", 1074, yt("EBGaramond.ttf", 58, 500), ALT)
 d.rounded_rectangle([W / 2 - 270, 1160, W / 2 + 270, 1282], 61, fill=(178, 30, 28), outline=ALT, width=3); orta("ABONE OLUN", 1220, yt("Cinzel.ttf", 60, 700), (255, 255, 255), 3)
-orta("Subscribe for the full film", 1334, yt("EBGaramond.ttf", 42, 500), (200, 190, 172)); im.save(B + "/son_kart_9x16.png")
+orta(E or "Subscribe for the full film", 1334, yt("EBGaramond.ttf", 42, 500), (200, 190, 172)); im.save(B + "/" + (C or "son_kart_9x16") + ".png")
