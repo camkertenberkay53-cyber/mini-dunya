@@ -79,3 +79,4 @@ Ana kişiler için sahnelerden ÖNCE üç açılı set üretilir (`yuz_setleri.j
 - 27 Aralık kararı (kullanıcı): video motoru **yalnız LTX-2.5 1080p**, FlashVSR yok. Hikâye Shorts'ları dikey kapanış kartıyla biter (`colab/short_bitir.py`: Harp Sineması + ABONE OLUN).
 - Kapak dersi (kullanıcı, 27 Aralık): art arda iki film aynı kapak kalıbını kullanmaz (karşılıklı iki yüz yalnız Otlukbeli). Tek yüz + dev arka plan + solda iki satır: `colab/kapak_tek.py`. Kapak yazısı padişahı küçültmez ("Esir Padişah" yerine "Yıldırım'ın Son Savaşı").
 - Bilgi ekranları Ankara'dakinden daha sık (kullanıcı, 27 Aralık). Drakula planı: `duzenler/drakula_sahne.py`.
+- Kullanıcı (27 Aralık 14:10): sahne akarken de ekranda bilgi olsun (ince "canlı" şerit); birebir dövüşler ağır çekim değil, gerçek hızda ve hızlı kesimli (LTX isteminde "real-time full speed, no slow motion", kurguda 1,5-2,5 sn).

@@ -1,57 +1,61 @@
 """Fatih ve Drakula 1462: sahne listesi (27 Aralık). Satır: paragraf | parçalar. Parça türleri:
  c:KOD = klip (~5 sn) · H:ad = harita (8 sn) · K:ad = tam ekran bilgi ekranı (8-9 sn) · klip sonunda +ad = klibin üstüne bilgi yazısı.
-Kullanıcı kararı: Ankara'daki bilgi ekranları bu filmde daha sık (27 Aralık 13:29). Kan ve kazık görüntüsü yok; h1 sis, siluet ve yüzlerle anlatılır."""
+Kullanıcı kararı: Ankara'daki bilgi ekranları bu filmde daha sık (27 Aralık 13:29). Sahne akarken de bilgi: "canli" türü, görüntüyü kapatmayan ince şerit (kullanıcı, 27 Aralık 14:10). teke_* = birebir dövüş: GERÇEK HIZDA, ağır çekim yok (DOVUS istemi). Kan ve kazık görüntüsü yok; h1 sis, siluet ve yüzlerle anlatılır."""
 import json, os
 P = """a1|c:gece_ordugah+eflak c:sonen_ates
-a2|c:orman_atli c:pusu_genis c:nefes_buhari
+a2|c:orman_atli c:pusu_genis+pusu c:nefes_buhari
 a3|c:vlad_yuz+vlad c:vlad_siluet c:pelerin
-a4|c:fatih_otag+fatih c:ordugah_kus
+a4|c:fatih_otag+fatih c:ordugah_kus+soru
 b1|c:edirne_saray c:iki_cocuk+rehin c:saray_avlu
 b2|c:radu_genc+radu c:vlad_ayrilis c:iki_yol
-b2b|H:uc_devlet:11.5 c:tuna_genis
-b3|c:vlad_taht+taht c:sinir_koy c:macar_elci
+b2b|H:uc_devlet:11.5 c:tuna_genis+tuna
+b3|c:vlad_taht+taht c:sinir_koy c:macar_elci+macar
 b4|c:bos_sandik+harac c:ulak c:hamza_yola+hamza
-b5|c:gecit_pusu H:yergogu c:kale_kapi c:kapi_acilir
-c1|c:buz_tuna+donmus c:buz_atli c:iskele_duman
+b5|c:gecit_pusu+gecit H:yergogu c:kale_kapi c:kapi_acilir+yergogu2
+c1|c:buz_tuna+donmus c:buz_atli c:iskele_duman+iskele
 c2|c:mektup_yaz K:mektup
-c3|c:divan c:ordu_toplanma+sefer c:topcu_yol
-c4|H:vlad_hesap:12 c:macar_bos
+c3|c:divan c:ordu_toplanma+sefer c:topcu_yol+topcu
+c4|H:vlad_hesap:12 c:macar_bos+gelmedi
 d1|c:ordu_kol c:ordu_genis K:kac_kisi
 d2|c:eflak_koylu c:coban c:eflak_orman+gerilla
-d3|H:tuna_gecis c:kayik_gece
-d4|c:siper_kaz c:eflak_hucum c:mizrak_hat+siper
-d5|c:top_gecis+top120 c:top_ates c:ordu_gecer
-e1|c:bos_yol c:sessiz_kol
-e2|c:bos_koy+yanik c:yanik_tarla c:kuyu
-e3|c:sicak_yuruyus H:yanik_ulke c:orman_goz
+d3|H:tuna_gecis c:kayik_gece+kayik
+d4|c:siper_kaz c:eflak_hucum c:mizrak_hat+siper c:teke_kiyi
+d5|c:top_gecis+top120 c:top_ates c:ordu_gecer+gecildi
+e1|c:bos_yol c:sessiz_kol+gunler
+e2|c:bos_koy+yanik c:yanik_tarla c:kuyu+susuz
+e3|c:sicak_yuruyus H:yanik_ulke c:orman_goz+izlen
 f1|c:ordugah_kurulus+targoviste c:hendek_kazik c:ota_kurulus
 f2|c:kilik c:golge_yuruyus c:vlad_bakar c:ordugah_ici+kaynak
-f2b|H:baskin_plani:10.5 c:iki_kol
-f2c|K:ordugah_duzeni c:yeniceri_nobet c:ota_genis
-f3|c:mesale_yan+baskin c:gece_akin c:cadir_arasi
-f4|c:uyanan_asker c:kargasa_kus
-f5|c:buyuk_cadir c:vlad_atli
+f2b|H:baskin_plani:10.5 c:iki_kol+ikikol
+f2c|K:ordugah_duzeni c:yeniceri_nobet c:ota_genis+otag
+f3|c:mesale_yan+baskin c:gece_akin+kacatli c:cadir_arasi
+f4|c:uyanan_asker c:kargasa_kus+kilik2 c:teke_cadir
+f5|c:buyuk_cadir c:vlad_atli+hedef
 f6|c:yanlis_cadir+vezir c:mahmud_pasa+mahmud c:vlad_saskin
-f7|c:yeniceri_saf c:ota_koruma H:baskin_gercek
-f8|c:bos_orman+gales c:ikinci_kol c:vlad_cember c:vlad_bakis
-g1|c:safak_duman c:ormana_cekilis K:kayip
-g2|c:fatih_safak c:sabah_yuruyus
+f7|c:yeniceri_saf+saf c:teke_yeniceri c:ota_koruma H:baskin_gercek
+f8|c:bos_orman+gales c:ikinci_kol c:vlad_cember+cember c:vlad_bakis
+g1|c:teke_safak c:safak_duman+safak c:ormana_cekilis K:kayip
+g2|c:fatih_safak c:sabah_yuruyus+devam
 g3|K:neden:12.5 c:sabah_ordugah c:yeniceri_yuz
 h1|c:acik_kapi+bos_sehir c:sisli_yol c:susan_asker
-h2|c:defin c:hamza_sancak
-h3|c:fatih_dusunce c:kaftan c:sisli_ova
+h2|c:defin+defin2 c:hamza_sancak
+h3|c:fatih_dusunce+karar c:kaftan c:sisli_ova
 i1|c:radu_atli+radu2 c:radu_yakin
-i2|H:radu_yayilma c:boyar_toplanti c:radu_boyar+baris
-i3|c:vlad_dag c:karpat c:tutuklama+tutsak
-j1|c:kule K:yillar
+i2|H:radu_yayilma c:boyar_toplanti+boyar c:radu_boyar+baris
+i3|c:vlad_dag c:karpat+siginma c:tutuklama+tutsak
+j1|c:kule+kule2 K:yillar
 j2|c:eski_kitap+roman c:bos_kale
-j3|c:gece_son c:otag_isik c:fatih_ordu"""
+j3|c:gece_son c:otag_isik c:fatih_ordu+son"""
 KART = dict(  # klip üstü yazılar: tür, ad, satırlar
  eflak="tarih|Eflak|17 Haziran 1462 · gece yarısına doğru", vlad="isim1|III. Vlad Drakula|Eflak voyvodası;Osmanlı'daki adı: Kazıklı Voyvoda", fatih="isim0|Fatih Sultan Mehmed|Osmanlı padişahı, 30 yaşında;İstanbul'un fethinden 9 yıl sonra",
  rehin="tarih|Edirne|1440'lar · Vlad ve Radu rehin", radu="isim0|Güzel Radu|Vlad'ın kardeşi;Osmanlı'nın yanında kaldı", taht="tarih|Târgovişte|1456 · Vlad Eflak tahtında", harac="tek|Haraç|Eflak'ın her yıl;Osmanlı'ya ödediği vergi", hamza="isim0|Hamza Bey|Niğbolu sancak beyi",
  donmus="tarih|Tuna|Kış 1461-1462 · nehir baştan başa dondu", sefer="tarih|Sefer|Bahar 1462 · ordu Eflak'a yürüyor", gerilla="tek|Vlad'ın yolu|Savaştan kaç,;yorgun olanı vur", siper="tek|Neden hendek?|Atlı hendeği aşamaz,;mızrağa yanaşamaz", top120="tek120|Top|Tuna'nın karşısına;geçirilen, yaklaşık",
  yanik="tek|Yanık toprak|Düşmana yiyecek, su;ve yem bırakmamak", targoviste="tarih|Târgovişte yakınları|17 Haziran 1462 · akşam", kaynak="not|Kılık değiştirme|Tek kaynakta geçer, kesin değildir", baskin="tarih|Gece baskını|Gün batımından üç saat sonra", vezir="tek|Yanlış çadır|Mahmud Paşa ile;İshak Paşa'nın çadırları", mahmud="isim0|Mahmud Paşa|Sadrazam",
- gales="isim1|Galeş|Gelmeyen ikinci kolun komutanı;bazı kaynaklara göre", bos_sehir="tarih|Târgovişte|Haziran 1462 · kapılar açık, şehir boş", radu2="isim0|Radu|Eflak'ın yeni voyvodası", baris="tek|Radu'nun teklifi|Barış, düşük haraç,;evine dönmek", tutsak="tarih|Karpatlar|Kasım 1462 · Vlad tutuklandı", roman="tek1897|Dracula|Bram Stoker'ın romanı")
+ gales="isim1|Galeş|Gelmeyen ikinci kolun komutanı;bazı kaynaklara göre", bos_sehir="tarih|Târgovişte|Haziran 1462 · kapılar açık, şehir boş", radu2="isim0|Radu|Eflak'ın yeni voyvodası", baris="tek|Radu'nun teklifi|Barış, düşük haraç,;evine dönmek", tutsak="tarih|Karpatlar|Kasım 1462 · Vlad tutuklandı", pusu="canli|Eflak atlıları|7.000 - 10.000 atlı, meşaleler sönük", soru="canli|Osmanlı ordugâhı|Fatih'in otağı tam ortada", tuna="canli|Tuna|İki dünya arasındaki sınır", macar="isim1|Matthias Corvinus|Macar kralı;Vlad'ın beklediği müttefik", gecit="canli|Dar geçit|Hamza Bey'in yolu burada kesildi", yergogu2="canli|Yergöğü Kalesi|Kılık değiştirerek alındı", iskele="canli|Yanan iskeleler|Amaç: ordunun nehri geçememesi",
+ topcu="canli|Topçu birliği|Tuna geçişinin anahtarı", gelmedi="canli|Macar yardımı|Hiç gelmedi", kayik="tek80|Kayık|gecenin karanlığında;yaklaşık", gecildi="canli|Tuna geçildi|Haziran 1462 başı", gunler="canli|Yürüyüş|Altı günden uzun, karşılarında kimse yok", susuz="canli|Su yok|Kuyular kullanılamaz hâlde", izlen="canli|Gerilla|Koldan ayrılan küçük birlikler hedefte", ikikol="canli|Plan|Biri saldıracak, öbürü arkadan vuracak", otag="canli|Hedef|Padişahın otağı",
+ kacatli="canli|Baskın başladı|Meşale, boru sesi, dört yandan atlı", kilik2="canli|Kim kim?|Saldıranların bir kısmı Osmanlı kıyafetinde", hedef="canli|Vlad'ın hedefi|Tek çadır, tek kişi", saf="canli|Yeniçeriler|Otağın çevresinde saf tuttu", cember="canli|Çember daralıyor|İkinci kol hâlâ yok", safak="canli|Şafak|Saatler süren çarpışma bitti", devam="canli|Târgovişte'ye doğru|Ordu geri dönmedi", defin2="canli|Hamza Bey ve arkadaşları|Toprağa verildi",
+ karar="canli|Yeni plan|Kılıç değil, Radu", boyar="tek|Boyar|Eflak'ın toprak;sahibi soyluları", siginma="canli|Vlad'ın kaçışı|Karpatlar üzerinden Macar topraklarına", kule2="canli|Vişegrad|Yaklaşık 12 yıl esaret", son="canli|1481|Fatih'in saltanatının son yılı", roman="tek1897|Dracula|Bram Stoker'ın romanı")
+DOVUS = "two fighters only, real-time full speed, fast sharp footwork, quick parry and counter, blades meet once or twice, abrupt weight shifts, handheld camera, short shutter, crisp motion, no slow motion, no floating movement, no blood, bodies stay separate"  # birebir dövüş; kurguda 1,5-2,5 sn kesilir, art arda iki açı
 EKRAN = dict(  # tam ekran bilgi animasyonları (kart.py türleri: sayi, liste, yillar, durum, duzen)
  mektup=dict(tur="liste", baslik="Vlad'ın mektubu", alt="11 Şubat 1462 · Macar kralına", madde=["23.000'den fazla: mektuptaki sayı", "Kasaba kasaba yazılmış", "Kendi iddiası, doğrulanamıyor"]),
  kac_kisi=dict(tur="sayi", baslik="Kaç kişiydiler?", alt="Kaynaklar anlaşamıyor", ordular=[["Osmanlı", "40.000 - 150.000", "Yeniçeri, sipahi, topçu"], ["Eflak", "20.000 - 30.000", "Çoğu köylü ve çoban"]], uyari="Dönem kaynaklarında 300.000 diyen de var; kesin değildir"),
