@@ -14,6 +14,7 @@ command -v runpodctl || { wget -q https://github.com/runpod/runpodctl/releases/l
 (apt-get -qq update; apt-get -qq install -y ffmpeg git > /dev/null) 2>&1 | tail -1 & command -v uv || pip -q install uv 2>&1 | tail -1
 (mkdir -p kare && cd kare && until ls *.jpg > /dev/null 2>&1; do timeout 300 runpodctl receive $KARE < /dev/null > ../kare.log 2>&1; ls *.tar > /dev/null 2>&1 && tar -xf *.tar; sleep 4; done; echo "KARELER $(ls *.jpg | wc -l) $(date +%T)") &
 sed '/^# ekran kartı sırası/,$d' md2/colab/ltx_kart.sh > ltx_kur.sh; bash ltx_kur.sh; wait %2 2>/dev/null; until ls kare/*.jpg > /dev/null 2>&1; do sleep 3; done; sleep 3
+[ -f kare/boyut.txt ] && (ltx25/.venv/bin/python md2/colab/buyut.py /content/kare /content/kare/boyut.txt 2>&1 | tail -3 || true)      # 1K kareler netleşir
 mkdir -p short; (SIL=1 bash md2/colab/pod_yolla3.sh $KLIP yollandi - '/content/short/*.mp4' > yolla.log 2>&1 &)
 HD=1 python3 md2/colab/ltx_parti.py md2/ai_motor/kutuphane/duzenler/$PLAN.json kare short
 touch SILINEBILIR; echo "URETIM_BITTI $(date +%T)"
