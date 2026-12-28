@@ -156,7 +156,7 @@ def nokta(cr, x, y, r, renk, a):
 
 def k_zincir(cr, t, S, q):
     """Birbirine bağlanan adımlar: çizgi ilerler, her durakta bilgi açılır. adim: [[ad, açıklama], ...]"""
-    n = len(S['adim']); ad = S.get('en', 1500) / n; x, y = panel(cr, S, q, t, S.get('en', 1500) + 40, 212); T = max(1.6, min(S.get('hiz', 3.2), 1. * n))
+    n = len(S['adim']); ad = S.get('en', 1420) / n; x, y = panel(cr, S, q, t, S.get('en', 1420) + 40, 212); T = max(1.6, min(S.get('hiz', 3.2), 1. * n))
     u = min(1., max(0., (t - .4) / T)); X = lambda i: x + 14 + ad * i; cizgi(cr, X(0), y + 92, X(n - 1), y + 92, 1, SOLUK, 2, q * .25); cizgi(cr, X(0), y + 92, X(n - 1), y + 92, u, ALTIN, 3, q)
     if 0 < u < 1: nokta(cr, X((n - 1) * u), y + 92, 15, ALTIN, q * .25); nokta(cr, X((n - 1) * u), y + 92, 6, KREM, q)
     for i, m in enumerate(S['adim']):
@@ -205,7 +205,9 @@ def ciz(kare, t, S, sure):
         kare = cv2.addWeighted(kare, 1 - q, k, q, 0)
     b = cv2.cvtColor(kare, cv2.COLOR_RGB2BGRA); y = cairo.ImageSurface.create_for_data(memoryview(b), cairo.FORMAT_ARGB32, W, H)
     if S['tur'] in ('zincir', 'saat', 'ordu', 'sayac') and sure < 3.8: t *= 3.8 / sure        # kısa sahnede animasyon hızlanır, okumaya süre kalır
-    TUR[S['tur']](cairo.Context(y), t, S, q); y.flush()
+    c = cairo.Context(y); o = S.get('olcek', 1.)
+    if o != 1: c.translate(96, H - 72); c.scale(o, o); c.translate(-96, -(H - 72))      # sol alt köşe sabit, kart büyür (telefonda okunsun)
+    TUR[S['tur']](c, t, S, q); y.flush()
     return cv2.cvtColor(b, cv2.COLOR_BGRA2RGB)
 
 

@@ -10,7 +10,8 @@
    "satir": [
     "Güneş batalı üç saat",
     "Yılın en kısa geceleri"
-   ]
+   ],
+   "olcek": 1.18
   }
  },
  {
@@ -34,7 +35,8 @@
     ]
    ],
    "vurgu": 2,
-   "en": 1150
+   "en": 1150,
+   "olcek": 1.18
   }
  },
  {
@@ -58,7 +60,8 @@
      150,
      0
     ]
-   ]
+   ],
+   "olcek": 1.18
   }
  },
  {
@@ -81,7 +84,8 @@
      "1897'de roman kahramanı"
     ]
    ],
-   "hiz": 2.6
+   "hiz": 2.6,
+   "olcek": 1.18
   }
  },
  {
@@ -90,7 +94,8 @@
   "kart": {
    "tur": "canli",
    "ad": "Edirne Sarayı",
-   "alt": "İstanbul'un fethine kadar Osmanlı'nın başkenti"
+   "alt": "İstanbul'un fethine kadar Osmanlı'nın başkenti",
+   "olcek": 1.18
   }
  },
  {
@@ -99,7 +104,8 @@
   "kart": {
    "tur": "canli",
    "ad": "Rehin prensler",
-   "alt": "Sarayda eğitim gördükleri anlatılır"
+   "alt": "Sarayda eğitim gördükleri anlatılır",
+   "olcek": 1.18
   }
  },
  {
@@ -123,7 +129,8 @@
     ]
    ],
    "hiz": 2.6,
-   "en": 1350
+   "en": 1350,
+   "olcek": 1.18
   }
  },
  {
@@ -136,7 +143,8 @@
    "satir": [
     "kilometreye yakın uzunluk",
     "Avrupa'nın en uzun ikinci nehri"
-   ]
+   ],
+   "olcek": 1.18
   }
  },
  {
@@ -160,7 +168,8 @@
     ]
    ],
    "hiz": 2.2,
-   "en": 1250
+   "en": 1250,
+   "olcek": 1.18
   }
  },
  {
@@ -169,7 +178,8 @@
   "kart": {
    "tur": "canli",
    "ad": "Yergöğü",
-   "alt": "Bugün Romanya'da: Giurgiu"
+   "alt": "Bugün Romanya'da: Giurgiu",
+   "olcek": 1.18
   }
  },
  {
@@ -178,7 +188,8 @@
   "kart": {
    "tur": "canli",
    "ad": "Buzdan yol",
-   "alt": "Donan nehirde gemiye gerek yok"
+   "alt": "Donan nehirde gemiye gerek yok",
+   "olcek": 1.18
   }
  },
  {
@@ -187,7 +198,8 @@
   "kart": {
    "tur": "canli",
    "ad": "11 Şubat 1462",
-   "alt": "Yergöğü'nden Macar kralına yazılan mektup"
+   "alt": "Yergöğü'nden Macar kralına yazılan mektup",
+   "olcek": 1.18
   }
  },
  {
@@ -196,7 +208,8 @@
   "kart": {
    "tur": "canli",
    "ad": "Dîvân-ı Hümâyun",
-   "alt": "Devletin en yüksek kurulu"
+   "alt": "Devletin en yüksek kurulu",
+   "olcek": 1.18
   }
  },
  {
@@ -223,7 +236,8 @@
      "ağır silahlar"
     ]
    ],
-   "hiz": 3.0
+   "hiz": 3.0,
+   "olcek": 1.18
   }
  },
  {
@@ -247,7 +261,8 @@
     ]
    ],
    "hiz": 2.6,
-   "en": 1150
+   "en": 1150,
+   "olcek": 1.18
   }
  },
  {
@@ -260,7 +275,8 @@
    "satir": [
     "yeniçeri düştü",
     "Orada savaşan Mihailović'in anlatımı"
-   ]
+   ],
+   "olcek": 1.18
   }
  },
  {
@@ -269,7 +285,8 @@
   "kart": {
    "tur": "canli",
    "ad": "Osmanlı topçusu",
-   "alt": "Dokuz yıl önce İstanbul surlarını dövmüştü"
+   "alt": "Dokuz yıl önce İstanbul surlarını dövmüştü",
+   "olcek": 1.18
   }
  },
  {
@@ -282,7 +299,8 @@
    "satir": [
     "kilometre kadar, kuş uçuşu",
     "Tuna'dan Târgovişte'ye"
-   ]
+   ],
+   "olcek": 1.18
   }
  },
  {
@@ -295,7 +313,8 @@
    "satir": [
     "Ruslar, Napolyon'a karşı"
    ],
-   "yil": true
+   "yil": true,
+   "olcek": 1.18
   }
  },
  {
@@ -304,7 +323,8 @@
   "kart": {
    "tur": "canli",
    "ad": "Haziran sıcağı",
-   "alt": "Zırhın altında, susuz günler"
+   "alt": "Zırhın altında, susuz günler",
+   "olcek": 1.18
   }
  },
  {
@@ -332,7 +352,8 @@
     ]
    ],
    "vurgu": 3,
-   "hiz": 2.8
+   "hiz": 2.8,
+   "olcek": 1.18
   }
  },
  {
@@ -341,7 +362,8 @@
   "kart": {
    "tur": "canli",
    "ad": "Vlad Türkçe biliyordu",
-   "alt": "Rehin yıllarından kalan bir silah"
+   "alt": "Rehin yıllarından kalan bir silah",
+   "olcek": 1.18
   }
  },
  {
@@ -365,7 +387,8 @@
     ]
    ],
    "hiz": 2.6,
-   "en": 1200
+   "en": 1200,
+   "olcek": 1.18
   }
  },
  {
@@ -374,7 +397,8 @@
   "kart": {
    "tur": "canli",
    "ad": "Kapıkulu",
-   "alt": "Doğrudan padişaha bağlı askerler"
+   "alt": "Doğrudan padişaha bağlı askerler",
+   "olcek": 1.18
   }
  },
  {
@@ -388,7 +412,8 @@
    "satir": [
     "Gün batımından üç saat sonra",
     "Şafağa daha saatler var"
-   ]
+   ],
+   "olcek": 1.18
   }
  },
  {
@@ -397,7 +422,8 @@
   "kart": {
    "tur": "canli",
    "ad": "İlk dakikalar",
-   "alt": "Karanlık, boru sesi, kargaşa"
+   "alt": "Karanlık, boru sesi, kargaşa",
+   "olcek": 1.18
   }
  },
  {
@@ -406,7 +432,8 @@
   "kart": {
    "tur": "canli",
    "ad": "Büyük çadır",
-   "alt": "Önünde nöbetçiler var. Peki kimin?"
+   "alt": "Önünde nöbetçiler var. Peki kimin?",
+   "olcek": 1.18
   }
  },
  {
@@ -415,7 +442,8 @@
   "kart": {
    "tur": "canli",
    "ad": "Kaybedilen dakikalar",
-   "alt": "Yeniçeriler toparlanıyor"
+   "alt": "Yeniçeriler toparlanıyor",
+   "olcek": 1.18
   }
  },
  {
@@ -424,7 +452,8 @@
   "kart": {
    "tur": "canli",
    "ad": "Otağ-ı hümayun",
-   "alt": "Padişahın sefer çadırı, ordugâhın kalbi"
+   "alt": "Padişahın sefer çadırı, ordugâhın kalbi",
+   "olcek": 1.18
   }
  },
  {
@@ -433,7 +462,8 @@
   "kart": {
    "tur": "canli",
    "ad": "İkinci kol",
-   "alt": "Plana göre öbür yandan vuracaktı"
+   "alt": "Plana göre öbür yandan vuracaktı",
+   "olcek": 1.18
   }
  },
  {
@@ -442,7 +472,8 @@
   "kart": {
    "tur": "canli",
    "ad": "Yeni hedef",
-   "alt": "Ordugâhtan çıkabilmek"
+   "alt": "Ordugâhtan çıkabilmek",
+   "olcek": 1.18
   }
  },
  {
@@ -456,7 +487,8 @@
    "satir": [
     "Çarpışma sabaha kadar sürdü",
     "Vlad ormana çekildi"
-   ]
+   ],
+   "olcek": 1.18
   }
  },
  {
@@ -465,7 +497,8 @@
   "kart": {
    "tur": "canli",
    "ad": "Fatih Sultan Mehmed",
-   "alt": "Hayatta ve ordusunun başında"
+   "alt": "Hayatta ve ordusunun başında",
+   "olcek": 1.18
   }
  },
  {
@@ -488,7 +521,8 @@
      "gün ağarana kadar"
     ]
    ],
-   "hiz": 2.6
+   "hiz": 2.6,
+   "olcek": 1.18
   }
  },
  {
@@ -501,7 +535,8 @@
    "satir": [
     "Halkokondil'in verdiği sayı",
     "Abartılı olabilir"
-   ]
+   ],
+   "olcek": 1.18
   }
  },
  {
@@ -510,7 +545,8 @@
   "kart": {
    "tur": "canli",
    "ad": "Sancak beyi",
-   "alt": "Bir sancağın hem yöneticisi hem komutanı"
+   "alt": "Bir sancağın hem yöneticisi hem komutanı",
+   "olcek": 1.18
   }
  },
  {
@@ -519,7 +555,8 @@
   "kart": {
    "tur": "canli",
    "ad": "Kaftan geleneği",
-   "alt": "Padişah, göreve getirdiği beye kaftan giydirirdi"
+   "alt": "Padişah, göreve getirdiği beye kaftan giydirirdi",
+   "olcek": 1.18
   }
  },
  {
@@ -532,7 +569,8 @@
    "satir": [
     "yıla yakın Osmanlı'nın yanında",
     "Şimdi sıra onda"
-   ]
+   ],
+   "olcek": 1.18
   }
  },
  {
@@ -541,7 +579,8 @@
   "kart": {
    "tur": "canli",
    "ad": "Voyvoda ne demek?",
-   "alt": "Eflak ve Boğdan beylerinin unvanı"
+   "alt": "Eflak ve Boğdan beylerinin unvanı",
+   "olcek": 1.18
   }
  },
  {
@@ -550,7 +589,8 @@
   "kart": {
    "tur": "canli",
    "ad": "Efsane",
-   "alt": "Vampir hikâyesi tarihten değil, romandan gelir"
+   "alt": "Vampir hikâyesi tarihten değil, romandan gelir",
+   "olcek": 1.18
   }
  },
  {
@@ -574,7 +614,8 @@
     ]
    ],
    "hiz": 2.2,
-   "en": 1200
+   "en": 1200,
+   "olcek": 1.18
   }
  },
  {
@@ -587,7 +628,8 @@
    "satir": [
     "yıl daha hüküm sürdü",
     "1462 - 1481"
-   ]
+   ],
+   "olcek": 1.18
   }
  }
 ]

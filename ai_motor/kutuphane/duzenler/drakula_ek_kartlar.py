@@ -52,4 +52,4 @@ E = [
 if __name__ == "__main__":
     B = os.path.dirname(os.path.abspath(__file__)); P = json.load(open(B + "/drakula_kurgu2.json")); X = [m for v in P.values() for m in v.split()]; bos = {m.split(":")[0] for m in X if m[:2] not in ("H:", "K:") and "+" not in m}; kul = set()
     for a, _ in E: s = a.split(">"); assert set(s) <= bos, s; kul |= set(s)
-    json.dump([dict(sahne=a.split(">")[0], son=a.split(">")[-1], kart=k) for a, k in E], open(B + "/drakula_ek_kartlar.json", "w"), ensure_ascii=False, indent=1); print(len(E), "kart · yazısız kalan:", bos - kul)
+    json.dump([dict(sahne=a.split(">")[0], son=a.split(">")[-1], kart=dict(k, olcek=1.18)) for a, k in E], open(B + "/drakula_ek_kartlar.json", "w"), ensure_ascii=False, indent=1); print(len(E), "kart · yazısız kalan:", bos - kul)
