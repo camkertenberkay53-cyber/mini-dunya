@@ -5,7 +5,7 @@ K=$1; mkdir -p /content/hkare /content/hv1; cd /content; T0=$(date +%s); export 
 (apt-get -qq update; apt-get -qq install -y ffmpeg git aria2 curl) > apt.log 2>&1; command -v uv > /dev/null || pip -q install uv 2>&1 | tail -1
 command -v runpodctl > /dev/null || { curl -sL https://github.com/runpod/runpodctl/releases/latest/download/runpodctl-linux-amd64 -o /usr/local/bin/runpodctl; chmod +x /usr/local/bin/runpodctl; }
 nvidia-smi --query-gpu=name,memory.total,driver_version --format=csv,noheader
-al() { mkdir -p /content/al_$1; cd /content/al_$1; while :; do timeout 600 runpodctl receive $K-$1 > son.log 2>&1 < /dev/null; T=$(ls *.tar 2>/dev/null | head -1); if [ -n "$T" ] && tar -tf $T > /dev/null 2>&1; then tar -C /content/hkare -xf $T; rm -f $T; echo "KARE $(ls /content/hkare | wc -l) $(date +%T)"; [ $1 = k ] && return; fi; rm -f *.tar; sleep 5; done; }
+al() { mkdir -p /content/al_$1; cd /content/al_$1; while :; do for i in $(seq 0 24); do timeout 600 runpodctl receive $K-$1-$i > son.log 2>&1 < /dev/null; ls *.tar > /dev/null 2>&1 && break; done; T=$(ls *.tar 2>/dev/null | head -1); if [ -n "$T" ] && tar -tf $T > /dev/null 2>&1; then tar -C /content/hkare -xf $T; rm -f $T; echo "KARE $(ls /content/hkare | wc -l) $(date +%T)"; [ $1 = k ] && return; fi; rm -f *.tar; sleep 5; done; }
 al k & AK=$!; (al e) &
 bash /content/md2/colab/pod_yolla3.sh $K-0 yollandi - "/content/hv1/*.mp4" > /content/yolla.log 2>&1 & 
 sed '/^# ekran kartı sırası/,$d' /content/md2/colab/ltx_kart.sh > kur.sh; bash kur.sh; wait $AK; echo "HAZIR $(( $(date +%s) - T0 )) sn"
