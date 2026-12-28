@@ -80,3 +80,9 @@ Ana kişiler için sahnelerden ÖNCE üç açılı set üretilir (`yuz_setleri.j
 - Kapak dersi (kullanıcı, 27 Aralık): art arda iki film aynı kapak kalıbını kullanmaz (karşılıklı iki yüz yalnız Otlukbeli). Tek yüz + dev arka plan + solda iki satır: `colab/kapak_tek.py`. Kapak yazısı padişahı küçültmez ("Esir Padişah" yerine "Yıldırım'ın Son Savaşı").
 - Bilgi ekranları Ankara'dakinden daha sık (kullanıcı, 27 Aralık). Drakula planı: `duzenler/drakula_sahne.py`.
 - Kullanıcı (27 Aralık 14:10): sahne akarken de ekranda bilgi olsun (ince "canlı" şerit); birebir dövüşler ağır çekim değil, gerçek hızda ve hızlı kesimli (LTX isteminde "real-time full speed, no slow motion", kurguda 1,5-2,5 sn).
+
+## 28 Aralık: Drakula ve Hasan'dan sonra yeni ölçü
+- Hata defteri artık `ai_motor/kutuphane/dersler.json`; yönetmen her senaryoda okur, `python3 ai_motor/film_denetim.py <film>` kart kiralanmadan önce kodla denetler. TEMİZ yazmadan çekime geçilmez.
+- Bilgi ekranları (kullanıcı): her klipte, detaylı, gerçek belgesel gibi ve teknolojik. Yeni türler: `taktik` (canlı kroki), `kesit` (yükseklik), `kalan` (eriyen ordu), `isaret` (sahnenin içini gösterir), `canli` + `ek` (iki satırlı cam panel).
+- Kiralık karttan önce kareler, ses, haritalar ve kartlar hazır olur; önce 10 klip çekilir, gerçek maliyet ölçülür.
+- `kiyas` kartındaki çizim kılıçlar belgesel havasına uymuyor: yerine Flow'da çekilmiş gerçekçi kılıç karesi ve üstüne `isaret`.

@@ -129,6 +129,7 @@
   "tur": "canli",
   "ad": "Roma elçileri",
   "alt": "Tek soru: bu saldırı Kartaca'nın kararı mı?",
+  "ek": "Senato'nun gönderdiği yaşlı ve saygın bir heyet",
   "olcek": 1.18
  },
  "secin": {
@@ -148,6 +149,7 @@
   "tur": "canli",
   "ad": "Rhône Nehri",
   "alt": "Fransa'nın en büyük nehirlerinden biri",
+  "ek": "Suyun genişliği ve akıntısı filleri ürküttü",
   "olcek": 1.18
  },
  "vadi": {
@@ -159,12 +161,14 @@
   "tur": "canli",
   "ad": "Romalı nöbetçiler",
   "alt": "Işıkları kaçan ordu sandılar",
+  "ek": "Geçidi bırakıp ışıkların peşine düştüler",
   "olcek": 1.18
  },
  "gecit": {
   "tur": "canli",
   "ad": "Boş kalan geçit",
   "alt": "Ordu sessizce çıktı",
+  "ek": "Fabius gece karanlığında tuzaktan korktu, saldırmadı",
   "olcek": 1.18
  },
  "gisgo": {
@@ -181,18 +185,21 @@
   "tur": "canli",
   "ad": "Hannibal'ın cevabı",
   "alt": "O kalabalıkta senin adında kimse yok",
+  "ek": "Plutarkhos bu sözü Fabius'un hayatında aktarır",
   "olcek": 1.18
  },
  "gulus": {
   "tur": "canli",
   "ad": "Bir şakanın gücü",
   "alt": "Kaygı yerini güvene bıraktı",
+  "ek": "Askerler, komutanlarının rahatlığını gördü",
   "olcek": 1.18
  },
  "moral": {
   "tur": "canli",
   "ad": "Hattın önünde",
   "alt": "Bire karşı neredeyse iki",
+  "ek": "Hafif birlikler ve sapancılar en önde",
   "olcek": 1.18
  },
  "mago": {
@@ -209,150 +216,182 @@
   "tur": "canli",
   "ad": "İki bin yıllık ders",
   "alt": "Bugün hâlâ harp okullarında anlatılıyor",
+  "ek": "Askerî dildeki adı: çift taraflı kuşatma",
   "olcek": 1.18
  },
  "soru1": {
   "tur": "canli",
   "ad": "Birinci soru",
   "alt": "Az olan, çok olanı nasıl çembere aldı?",
+  "ek": "Yaklaşık 50 bin kişi, 80 binden fazlasına karşı",
   "olcek": 1.18
  },
  "soru2": {
   "tur": "canli",
   "ad": "İkinci soru",
   "alt": "Kazanan neden savaşı kaybetti?",
+  "ek": "Cannae'den sonra savaş 14 yıl daha sürdü",
   "olcek": 1.18
  },
  "yemin": {
   "tur": "canli",
   "ad": "Hannibal'ın yemini",
   "alt": "Yıllar sonra kendisinin anlattığı aktarılır",
+  "ek": "Polibios: Suriye kralı Antiokhos'a anlatmış",
   "olcek": 1.18
  },
  "alp": {
   "tur": "canli",
   "ad": "Alpler",
   "alt": "Zirveleri dört bin metreyi aşan bir duvar",
+  "ek": "Yanlarında binlerce at ve yük hayvanı vardı",
   "olcek": 1.18
  },
  "kabile": {
   "tur": "canli",
   "ad": "Dağ kabileleri",
   "alt": "Dar geçitte yukarıdan saldırdılar",
+  "ek": "Kaynaklar en ağır kayıpların burada verildiğini yazar",
   "olcek": 1.18
  },
  "patika": {
   "tur": "canli",
   "ad": "En büyük tehlike",
   "alt": "Kılıç değil, yol",
+  "ek": "Ürken yük hayvanları kolu uçuruma sürüklüyordu",
   "olcek": 1.18
  },
  "yolac": {
   "tur": "canli",
   "ad": "Filler için yol",
   "alt": "Kayanın içinden günlerce açıldı",
+  "ek": "Livius: kaya ateş ve sirkeyle çatlatıldı, tartışmalı",
   "olcek": 1.18
  },
  "ovayi": {
   "tur": "canli",
   "ad": "Zirvede",
   "alt": "Askerlerine aşağıdaki İtalya'yı gösterdiği anlatılır",
+  "ek": "Orduyu iki gün dinlendirdi, geride kalanları bekledi",
   "olcek": 1.18
  },
  "goz": {
   "tur": "canli",
   "ad": "Arno bataklıkları",
   "alt": "Dört gün, üç gece neredeyse uykusuz",
+  "ek": "Göz iltihabı kaptı, tedavi olacak yer yoktu",
   "olcek": 1.18
  },
  "secim": {
   "tur": "canli",
   "ad": "Halkın isteği",
   "alt": "Beklemek değil, savaşmak",
+  "ek": "Fabius'a 'Cunctator' dediler: oyalayan",
   "olcek": 1.18
  },
  "depo": {
   "tur": "canli",
   "ad": "Erzak deposu",
   "alt": "Roma ordusunun tahılı artık Hannibal'da",
+  "ek": "Kocaman bir orduyu beslemek artık daha zordu",
   "olcek": 1.18
  },
  "cannae": {
   "tur": "canli",
   "ad": "Aufidus Nehri",
   "alt": "Bugünkü adı Ofanto",
+  "ek": "Güney İtalya'da, bugünkü Barletta yakınlarında",
   "olcek": 1.18
  },
  "dar": {
   "tur": "canli",
   "ad": "Dar alan",
   "alt": "Bir yanda nehir, öbür yanda piyade",
+  "ek": "Birçok atlı yere inip yaya dövüştü",
   "olcek": 1.18
  },
  "duvar": {
   "tur": "canli",
   "ad": "Lejyonlar",
   "alt": "Kalkan kalkana, omuz omuza",
+  "ek": "Bölükler her zamankinden sıkışık dizildi",
+  "olcek": 1.18
+ },
+ "direndi": {
+  "tur": "canli",
+  "ad": "Merkez direniyor",
+  "alt": "Galyalılar ve İberler ilk darbeyi karşıladı",
+  "ek": "Hannibal ve Mago da bu hattaydı",
   "olcek": 1.18
  },
  "sandi": {
   "tur": "canli",
   "ad": "Romalıların gördüğü",
   "alt": "Kaçan bir merkez. Gerçekte bir tuzak",
+  "ek": "Trebia'da merkezi gerçekten yarmışlardı",
   "olcek": 1.18
  },
  "cuval": {
   "tur": "canli",
   "ad": "Çuval",
   "alt": "İlerledikçe yanlar açıkta kalıyor",
+  "ek": "Arkadakiler öndekileri içeri itiyordu",
   "olcek": 1.18
  },
  "kapandi": {
   "tur": "canli",
   "ad": "Çember kapandı",
   "alt": "Önde piyade, yanlarda Afrikalılar, arkada atlılar",
+  "ek": "Sayıca az olan ordu, çok olanı kuşattı",
   "olcek": 1.18
  },
  "sikis": {
   "tur": "canli",
   "ad": "Kalabalığın bedeli",
   "alt": "Kılıç sallayacak yer kalmadı",
+  "ek": "Yalnızca dış sıradakiler dövüşebiliyordu",
   "olcek": 1.18
  },
  "paullus2": {
   "tur": "canli",
   "ad": "Paullus",
   "alt": "Polibios: savaşın ortasında, yara içinde düştü",
+  "ek": "Livius'ta ise bir taşın üstünde, kaçmayı reddeder",
   "olcek": 1.18
  },
  "kayip0": {
   "tur": "canli",
   "ad": "Savaştan sonra",
   "alt": "Dönemin kaynakları bile sayıda anlaşamıyor",
+  "ek": "Yazdıkları sayılar arasında 20 binden fazla fark var",
   "olcek": 1.18
  },
  "sur": {
   "tur": "canli",
   "ad": "Roma surları",
   "alt": "Yaklaşık on bir kilometre taş duvar",
+  "ek": "Kuşatma için makine, zaman ve erzak gerekirdi",
   "olcek": 1.18
  },
  "bekledi": {
   "tur": "canli",
   "ad": "Hannibal'ın hesabı",
   "alt": "Roma barış isteyecek",
+  "ek": "Esirler için fidye önerdi, elçi yolladı",
   "olcek": 1.18
  },
  "merkez": {
   "tur": "canli",
   "ad": "Hannibal'ın yeri",
   "alt": "Kardeşi Mago ile birlikte merkezde",
+  "ek": "Geri çekilen hattın dağılmaması ona bağlıydı",
   "olcek": 1.18
  },
  "abone": {
   "tur": "canli",
   "ad": "Abone ol",
   "alt": "Her hafta iki yeni savaş filmi",
+  "ek": "Savaşlar, taktikler, komutanlar",
   "olcek": 1.18
  },
  "enbuyuk": {
@@ -484,8 +523,8 @@
   "son": 26,
   "taraf": 1,
   "satir": [
-   "46 binden 26 bine",
-   "Polibios'un sayıları · bir nokta 1.000 kişi"
+   "asker İtalya'ya inebildi",
+   "Polibios · her ışık 1.000 kişi"
   ],
   "olcek": 1.18
  },
@@ -724,21 +763,27 @@
   "sag": true
  },
  "kiyas": {
-  "tur": "kiyas",
-  "ad": "İki kılıç",
-  "silah": [
+  "tur": "isaret",
+  "nokta": [
    [
+    0.36,
+    0.36,
+    420,
+    -120,
     "Gladius",
     "kısa: hem saplar hem keser",
     0
    ],
    [
+    0.36,
+    0.66,
+    420,
+    120,
     "Galya kılıcı",
     "uzun: savurmak için yer ister",
     1
    ]
-  ],
-  "olcek": 1.18
+  ]
  },
  "varro2": {
   "tur": "sayac",

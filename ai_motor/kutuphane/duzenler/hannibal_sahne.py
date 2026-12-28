@@ -28,7 +28,7 @@ f3|c:afrikali_bekler,afrikali_zirh+afrikali c:hannibal_merkez+merkez
 f4|c:subay_bakar+gisgo c:hannibal_doner+gisgo2 c:subay_guler+gulus c:hat_guler+moral
 g1|c:atli_nehir+suvari c:teke_atli+dar c:roma_atli_kacar+taktik3
 g2|c:lejyon_yurur,adimlar+duvar
-g3|c:hat_carpisma+kiyas c:geri_cekilis+taktik4 c:roma_yuklenir+sandi
+g3|c:iki_kilic+kiyas c:hat_carpisma+direndi c:geri_cekilis+taktik4 c:roma_yuklenir+sandi
 g4|c:cuval_kus+cuval
 h1|c:afrikali_doner+taktik5 c:yan_hucum+iki
 h2|c:hasdrubal_atli,ova_dortnal+hasdrubal c:arka_hucum+taktik6
@@ -54,7 +54,7 @@ KART = dict(
  ders="canli|İki bin yıllık ders|Bugün hâlâ harp okullarında anlatılıyor", soru1="canli|Birinci soru|Az olan, çok olanı nasıl çembere aldı?", soru2="canli|İkinci soru|Kazanan neden savaşı kaybetti?", yemin="canli|Hannibal'ın yemini|Yıllar sonra kendisinin anlattığı aktarılır",
  alp="canli|Alpler|Zirveleri dört bin metreyi aşan bir duvar", kabile="canli|Dağ kabileleri|Dar geçitte yukarıdan saldırdılar", patika="canli|En büyük tehlike|Kılıç değil, yol", yolac="canli|Filler için yol|Kayanın içinden günlerce açıldı", ovayi="canli|Zirvede|Askerlerine aşağıdaki İtalya'yı gösterdiği anlatılır",
  goz="canli|Arno bataklıkları|Dört gün, üç gece neredeyse uykusuz", secim="canli|Halkın isteği|Beklemek değil, savaşmak", depo="canli|Erzak deposu|Roma ordusunun tahılı artık Hannibal'da", cannae="canli|Aufidus Nehri|Bugünkü adı Ofanto", dar="canli|Dar alan|Bir yanda nehir, öbür yanda piyade", duvar="canli|Lejyonlar|Kalkan kalkana, omuz omuza",
- sandi="canli|Romalıların gördüğü|Kaçan bir merkez. Gerçekte bir tuzak", cuval="canli|Çuval|İlerledikçe yanlar açıkta kalıyor", kapandi="canli|Çember kapandı|Önde piyade, yanlarda Afrikalılar, arkada atlılar", sikis="canli|Kalabalığın bedeli|Kılıç sallayacak yer kalmadı", paullus2="canli|Paullus|Polibios: savaşın ortasında, yara içinde düştü",
+ direndi="canli|Merkez direniyor|Galyalılar ve İberler ilk darbeyi karşıladı", sandi="canli|Romalıların gördüğü|Kaçan bir merkez. Gerçekte bir tuzak", cuval="canli|Çuval|İlerledikçe yanlar açıkta kalıyor", kapandi="canli|Çember kapandı|Önde piyade, yanlarda Afrikalılar, arkada atlılar", sikis="canli|Kalabalığın bedeli|Kılıç sallayacak yer kalmadı", paullus2="canli|Paullus|Polibios: savaşın ortasında, yara içinde düştü",
  kayip0="canli|Savaştan sonra|Dönemin kaynakları bile sayıda anlaşamıyor", sur="canli|Roma surları|Yaklaşık on bir kilometre taş duvar", bekledi="canli|Hannibal'ın hesabı|Roma barış isteyecek", merkez="canli|Hannibal'ın yeri|Kardeşi Mago ile birlikte merkezde", abone="canli|Abone ol|Her hafta iki yeni savaş filmi")
 Z = lambda ad, *a, **k: dict(tur="zincir", ad=ad, adim=[x.split("|") for x in a], **k)
 N = lambda ad, say, *s, **k: dict(tur="sayac", ad=ad, say=say, satir=list(s), **k)
@@ -68,7 +68,7 @@ DIGER = dict(
  yol=Z("Hannibal'ın yolu", "İspanya|yola çıkış, ilkbahar", "Pireneler|Galya'ya geçiş", "Rhône|filler sallarla karşıya", "Alpler|sonbahar", vurgu=3, hiz=4.),
  fil=N("Savaş fili", 37, "fil dağa doğru yürüdü", "Çoğunun Kuzey Afrika fili olduğu düşünülür"),
  kesit1=dict(tur="kesit", ad="Alplere tırmanış", bas=.0, son=.42, satir=["9 günde zirve"]), kesit2=dict(tur="kesit", ad="Zirve ve iniş", bas=.42, son=.86, satir=["Yaklaşık 15 günlük geçiş"]),
- kalan=dict(tur="kalan", ad="Alplerin bedeli", bas=46, son=26, taraf=1, satir=["46 binden 26 bine", "Polibios'un sayıları · bir nokta 1.000 kişi"]),
+ kalan=dict(tur="kalan", ad="Alplerin bedeli", bas=46, son=26, taraf=1, satir=["asker İtalya'ya inebildi", "Polibios · her ışık 1.000 kişi"]),
  kalan2=N("Geçiş", 15, "gün kadar sürdü", "Hangi geçitten geçtiği hâlâ tartışılıyor"),
  fabius=Z("Fabius'un yolu", "İzle|yaklaşma", "Yor|yalnız bırak", "Bekle|erzağı bitsin", hiz=2.4, en=1100),
  lejyon=Z("Bir lejyon", "5.000|yaya kadar", "300|atlı", "3 sıra|genç, usta, tecrübeli", hiz=2.4, en=1150),
@@ -78,7 +78,7 @@ DIGER = dict(
  galyali=N("Merkez", 24000, "kadar Galyalı ve İber", "Modern tahmin"), afrikali=N("Afrikalı piyade", 10000, "kadar tecrübeli asker", "Roma zırhı kuşanmış"),
  suvari=O("Atlılar", ("Kartaca", "10 bin", 10, 10, 1), ("Roma", "6 bin", 6, 6, 0), not_="Hannibal'ın asıl üstünlüğü"),
  taktik3=T("Nehir kıyısı", "kavis", "nehir", "Roma süvarisi dağıldı", "Sağ kanat açık"), taktik4=T("Merkez çekiliyor", "nehir", "cokus", "Kavis düzleşti,", "sonra içe çöktü"), taktik5=T("Kapan", "cokus", "kanca", "Afrikalılar iki yandan", "içeri dönüyor"), taktik6=T("Son hamle", "kanca", "cember", "Atlılar arkadan geldi", "Çıkış yok"),
- kiyas=dict(tur="kiyas", ad="İki kılıç", silah=[["Gladius", "kısa: hem saplar hem keser", 0], ["Galya kılıcı", "uzun: savurmak için yer ister", 1]]),
+ kiyas=dict(tur="isaret", nokta=[[.36, .36, 420, -120, "Gladius", "kısa: hem saplar hem keser", 0], [.36, .66, 420, 120, "Galya kılıcı", "uzun: savurmak için yer ister", 1]]),   # iki_kilic karesi: gerçek kılıçlar; noktalar kare gelince ayarlanır
  varro2=N("Varro ile kaçan", 70, "atlı", "Polibios'un verdiği sayı"), roma_yol=N("Cannae'den Roma'ya", 400, "kilometre kadar", "Ordu için haftalar süren yol"),
  direnis=N("Silahlandırılan köleler", 8000, "gönüllü köle", "Livius'un verdiği sayı"), yenilejyon=Z("Roma'nın cevabı", "Barış yok|elçi geri çevrildi", "Fidye yok|esirler alınmadı", "Yeni ordu|köleler ve gençler", vurgu=2, hiz=2.6, en=1250),
  onuc=N("İtalya'da", 15, "yıl kaldı", "MÖ 218 - 203"), miras=Z("Cannae'den sonra", "MÖ 216|Cannae", "MÖ 203|İtalya'dan dönüş", "MÖ 202|Zama yenilgisi", hiz=2.6, en=1200))
@@ -90,6 +90,14 @@ ZEMIN = dict(ordular="lejyon_akar,kartaca_hat", cember_kesit="cember_kapandi,sik
 HARITA = dict(akdeniz="Batı Akdeniz: Kartaca, Roma, İspanya; Roma donanması ve Hannibal'ın kara yolu", italya_sefer="Po ovası → Trebia → Trasimene → Cannae, yıllarıyla")
 
 
+EK = dict(  # canlı panelin ikinci satırı (kullanıcı, 28 Aralık: her klipte detaylı bilgi)
+ ders="Askerî dildeki adı: çift taraflı kuşatma", soru1="Yaklaşık 50 bin kişi, 80 binden fazlasına karşı", soru2="Cannae'den sonra savaş 14 yıl daha sürdü", yemin="Polibios: Suriye kralı Antiokhos'a anlatmış", elci="Senato'nun gönderdiği yaşlı ve saygın bir heyet", rhone="Suyun genişliği ve akıntısı filleri ürküttü",
+ alp="Yanlarında binlerce at ve yük hayvanı vardı", kabile="Kaynaklar en ağır kayıpların burada verildiğini yazar", patika="Ürken yük hayvanları kolu uçuruma sürüklüyordu", yolac="Livius: kaya ateş ve sirkeyle çatlatıldı, tartışmalı", ovayi="Orduyu iki gün dinlendirdi, geride kalanları bekledi",
+ goz="Göz iltihabı kaptı, tedavi olacak yer yoktu", secim="Fabius'a 'Cunctator' dediler: oyalayan", nobetci="Geçidi bırakıp ışıkların peşine düştüler", gecit="Fabius gece karanlığında tuzaktan korktu, saldırmadı", depo="Kocaman bir orduyu beslemek artık daha zordu", cannae="Güney İtalya'da, bugünkü Barletta yakınlarında", gisgo2="Plutarkhos bu sözü Fabius'un hayatında aktarır", gulus="Askerler, komutanlarının rahatlığını gördü", moral="Hafif birlikler ve sapancılar en önde",
+ direndi="Hannibal ve Mago da bu hattaydı", merkez="Geri çekilen hattın dağılmaması ona bağlıydı", dar="Birçok atlı yere inip yaya dövüştü", duvar="Bölükler her zamankinden sıkışık dizildi", sandi="Trebia'da merkezi gerçekten yarmışlardı", cuval="Arkadakiler öndekileri içeri itiyordu", kapandi="Sayıca az olan ordu, çok olanı kuşattı", sikis="Yalnızca dış sıradakiler dövüşebiliyordu", paullus2="Livius'ta ise bir taşın üstünde, kaçmayı reddeder",
+ kayip0="Yazdıkları sayılar arasında 20 binden fazla fark var", sur="Kuşatma için makine, zaman ve erzak gerekirdi", bekledi="Esirler için fidye önerdi, elçi yolladı", abone="Savaşlar, taktikler, komutanlar")
+
+
 def kartlar():
     C = {}
     for a, v in KART.items():
@@ -97,7 +105,7 @@ def kartlar():
         if a == "sira": ad = "Bir gün sen, bir gün ben"
         if t[:4] == "isim": C[a] = dict(tur="isim", taraf=int(t[4]), ad=ad, satir=L, **({"sag": True} if t[4] == "1" else {}))
         elif t[:3] == "tek": C[a] = dict(tur="tek", ad=ad, satir=L, **({"buyuk": t[3:]} if t[3:] else {}))
-        else: C[a] = dict(tur=t, ad=ad, alt=m)
+        else: C[a] = dict(tur=t, ad=ad, alt=m, **({"ek": EK[a]} if t == "canli" else {}))
     C.update({a: {("not" if k == "not_" else k): x for k, x in v.items()} for a, v in DIGER.items()})
     for a in C:
         if C[a]["tur"] in ("canli", "zincir", "sayac", "saat", "ordu", "kesit", "kalan", "kiyas"): C[a]["olcek"] = 1.18

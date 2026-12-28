@@ -88,3 +88,6 @@ Sahneler yapay zekâ ile üretilmiş temsilî canlandırmalardır.
 4-5 dakika, hiç kesme yok, tek kamera bir adamı takip eder. Çarşamba/pazar filmlerinin yerine değil, ek. Adaylar: Gemiler Karada 1453 (öneri), Truva Atı'nın içi, baskın gecesi. Klipler son kareden devam eder, geçişler duman/karanlık/önden geçenle gizlenir. Önce 30 sn deneme (onayla), 2 Ocak Cumartesi'den sonra.
 
 **28 Aralık 10:49 kullanıcı kararı:** Yazı, kart ve açıklamalarda gün/saat verilmez ("her çarşamba ve pazar" kalktı); "haftada iki yeni savaş filmi" denebilir. Film başlığı padişahın tam adıyla başlar ("Fatih Sultan Mehmet ...").
+
+
+**28 Aralık 11:22-11:45 kullanıcı kararı:** Drakula (Eflak Seferi) salı 29 Aralık 19:00'da. Hasan filmi bekliyor. Sıradaki film **Hannibal ve Cannae** (7-9 dk), cumartesi akşamı ya da pazar 3 Ocak. Çarşamba 30 Aralık'ta film yok.

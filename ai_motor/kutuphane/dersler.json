@@ -1,0 +1,39 @@
+{
+ "_aciklama": "Harp Sineması'nın hata defteri. yonetmen.py her senaryo isteminin sonuna ekler; film_denetim.py kodla zorlar. Yeni hata → buraya satır.",
+ "surum": "2026-12-28",
+ "metin": [
+  "Film 7-9 dakika; 9 dakikayı geçmez. İlk 30 saniyede iki taraf ve ne kaybedilebileceği belli olur.",
+  "Tartışmalı bilgi 'anlatılır, kaynağa göre' diye söylenir; sayılar kaynak adıyla ya da aralıkla verilir.",
+  "Gün ve saat söylenmez ('her çarşamba' yok). En çok 'haftada iki yeni savaş filmi'.",
+  "Metin kısa kalırsa boş söz değil, kaynaklı gerçek bir olay eklenir (Rhône'da filler, Gisgo şakası gibi)."
+ ],
+ "bilgi_ekrani": [
+  "HER klipte bilgi ekranı vardır; yazısız klip filme girmez.",
+  "Görünüş gerçek belgesel ve teknolojik: buzlu cam panel, ince ışık çizgisi, köşe nişanları, sahne içindeki şeyi gösteren işaret. Düz renkli kutu, çizgi film ve oyun havası yasak.",
+  "Her bilgi en az iki katmanlı: ana bilgi ve altında bir ayrıntı. Aynı kart iki kez kullanılmaz.",
+  "Manevralar canlı savaş krokisiyle, gerçek arazi dokusu ve ışıklı birliklerle anlatılır.",
+  "Büyük harfler Türkçe olur (İ noktalı). Yazı ekrandan taşmaz, önemli yüzü ve olayı kapatmaz.",
+  "Ekran gerçek sahne üstünde denenir; boş zeminde kaliteye karar verilmez."
+ ],
+ "goruntu": [
+  "Kötü kareden iyi klip çıkmaz: kare tam boyda elenir (yapışık beden, fazla bacak, modern nesne, uydurma amblem, yazı).",
+  "Klip hareketi sık karelerle izlenerek denetlenir; seyrek duran karelere bakıp 'akıyor' denmez.",
+  "Son kareden zincirleme uzun çekim yapılmaz: yüz değişir, bedenler birbirine geçer.",
+  "İki taraf arasında geniş boşluk bırakılır; göğüs göğüse kalabalık yerine ilerleyen saf, geri çekilen hat ve kuş bakışı.",
+  "Birebir dövüş gerçek hızda, 1,5-2,5 saniye; ağır çekim, uzatma, kan yok.",
+  "Yakın yüzde 'yüzü kameraya görünür kalır, dönmez, ağzı kapalı' yazılır.",
+  "Bir klip filmde bir kez görünür. Resim kaydırma ve dondurma yok.",
+  "Döneme uymayan şey olmaz: Cannae'de fil yok, fil sırtında kule yok, üzengi yok (MÖ 3. yüzyıl)."
+ ],
+ "uretim": [
+  "Kart açmadan önce bütün kareler, ses, haritalar ve bilgi ekranları hazır olur; kiralık kartta yalnız klip çekilir.",
+  "Önce 10 kliplik parti: gerçek süre ve gerçek maliyet ölçülür, kalan bakiyeyle kıyaslanır, sonra devam edilir.",
+  "İkinci deneme yalnız bozuk klibe; iki bozuk denemeden sonra istem değil sahne değişir.",
+  "İş bitince kart hemen silinir ve harcanan yazılır."
+ ],
+ "yayin": [
+  "Yüklemeden önce kartlardaki her yazı okunur (Drakula v2, içinde gün ve saat yazdığı için yeniden yüklendi).",
+  "Art arda iki film aynı kapak kalıbını kullanmaz. Kapak, konuyu en çok arayan izleyiciye göre çizilir.",
+  "Başlık en çok aranan isimle başlar ve savaşın ya da seferin adını taşır."
+ ]
+}

@@ -355,6 +355,12 @@ def dogrula(K, konu):
     return K
 
 
+def dersler():
+    """Kanalın hata defteri (kutuphane/dersler.json): her senaryo isteminin sonuna eklenir ki aynı hata tekrarlanmasın."""
+    D = json.load(open(os.path.join(BURASI, "kutuphane", "dersler.json"), encoding="utf-8"))
+    return "\n\nLESSONS FROM OUR EARLIER FILMS (mandatory, they override anything above that conflicts):\n" + "\n".join(f"- {x}" for a in ("metin", "bilgi_ekrani", "goruntu") for x in D[a])
+
+
 def main():
     konu = sys.argv[1] if len(sys.argv) > 1 else konu_sec()
     ad = slug(konu) + ("_shorts" if KISA else "")
@@ -376,7 +382,7 @@ def main():
                 "vertical screen (subject centered, strong foreground). Narration max 14 words per section, fast and punchy. "
                 "The last section ends with a strong line that makes viewers want the full documentary. "
                 "Ignore the duel/charge long-take rule below except for at most one 2-section devam pair.").format(n=sn)
-    K = gemini(SENARYO.format(konu=konu, olgular=olgular[:12000], sn=sn, dk=HEDEF_DK, harita_notu=notu, kisa_notu=kisa, sahne_turleri="|".join(KAMERA)))
+    K = gemini(SENARYO.format(konu=konu, olgular=olgular[:12000], sn=sn, dk=HEDEF_DK, harita_notu=notu, kisa_notu=kisa, sahne_turleri="|".join(KAMERA)) + dersler())
     K = doktor(K)
     K = dogrula(K, konu)
     is_, film = derle(K, konu, ad)
