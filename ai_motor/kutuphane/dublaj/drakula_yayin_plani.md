@@ -30,7 +30,7 @@ Kaynaklar üzerine: Dönemin anlatıları (Halkokondil, Konstantin Mihailović, 
 Görüntüler yapay zekâ ile üretilmiş canlandırmadır. İngilizce ses ve altyazı ayarlardan seçilebilir.
 English audio and subtitles available in settings.
 
-Her çarşamba ve pazar 19:00'da yeni savaş filmi. Kaçırmamak için abone olun.
+Yeni savaş filmlerini kaçırmamak için abone olun.
 
 #Drakula #FatihSultanMehmed #OsmanlıTarihi
 

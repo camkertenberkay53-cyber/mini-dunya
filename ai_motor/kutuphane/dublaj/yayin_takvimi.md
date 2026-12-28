@@ -86,3 +86,5 @@ Sahneler yapay zekâ ile üretilmiş temsilî canlandırmalardır.
 
 ## Fikir: kesintisiz özel film (27 Aralık, kullanıcının isteği)
 4-5 dakika, hiç kesme yok, tek kamera bir adamı takip eder. Çarşamba/pazar filmlerinin yerine değil, ek. Adaylar: Gemiler Karada 1453 (öneri), Truva Atı'nın içi, baskın gecesi. Klipler son kareden devam eder, geçişler duman/karanlık/önden geçenle gizlenir. Önce 30 sn deneme (onayla), 2 Ocak Cumartesi'den sonra.
+
+**28 Aralık 10:49 kullanıcı kararı:** Yazı, kart ve açıklamalarda gün/saat verilmez ("her çarşamba ve pazar" kalktı); "haftada iki yeni savaş filmi" denebilir. Film başlığı padişahın tam adıyla başlar ("Fatih Sultan Mehmet ...").
