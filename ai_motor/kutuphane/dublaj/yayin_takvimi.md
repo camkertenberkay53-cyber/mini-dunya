@@ -116,3 +116,8 @@ Hepsinin altı: 🎬 Filmin tamamı: Fatih Sultan Mehmet'in Eflak Seferi, Harp S
 - Hannibal kareleri: 94/106 hazır (Flow'da 1K ve 2K'nın AYRI sınırı var, ikisi de 0 kredi; 2K ile yaklaşık 75 kare çıktı, ikisi de 13:10'da doldu). KALAN 12, hepsi yüz setiyle: G → hannibal_doner, hannibal_aksam, hannibal_yasli, hannibal_son; P → paullus, paullus_yarali; V → varro, varro_isaret, varro_kacis; S → skipio_genc; M → mago_yol; P+V → komuta_cadir.
 - Flow'da referans: + düğmesi, "character" yaz, listede seç (son kullanılan en üstte; seçili satıra bir kez basmak ekler), sonra istem.
 - Sonra: bütün kareler indirilip tam boyda elenir (yapışık beden, amblem, üzengi), bozuk olan yeniden çizilir.
+
+### Kare denetimi 28 Aralık 13:20 (ızgara görünümü, 437 px; tam boy denetim indirince)
+YENİDEN ÇİZ (5): cember_kus (Romalılar yonca gibi kümelenmiş → tek yoğun, düzensiz kütle), kartaca_hat (hat çok ince ve cansız, üstte ve altta siyah kenar → daha yakın, 3-4 sıra derin), toz_ova (boş ve ilgisiz → yere düşmüş kalkanlar görünür, toz bulutu), roma_sur ve elci_bekler (orta çağ kalesi gibi mazgal ve kemer → düz tepeli kaba tüf blok duvar, mazgalsız, kemersiz ahşap kapı).
+TAM BOYDA BAK: hannibal_hasta (bandaj yalnız sağ gözde mi), demirci (kılıç iki çekiç arasında), kaya_duser (havada asılı kaya), kavis_kus (kavis belirgin mi).
+Kalan yüzlü 12 + 5 yeniden = 17 kare. iki_kilic işaret noktaları: gladius (.38, .39), uzun kılıç (.55, .64).

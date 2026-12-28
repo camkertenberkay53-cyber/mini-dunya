@@ -78,7 +78,7 @@ DIGER = dict(
  galyali=N("Merkez", 24000, "kadar Galyalı ve İber", "Modern tahmin"), afrikali=N("Afrikalı piyade", 10000, "kadar tecrübeli asker", "Roma zırhı kuşanmış"),
  suvari=O("Atlılar", ("Kartaca", "10 bin", 10, 10, 1), ("Roma", "6 bin", 6, 6, 0), not_="Hannibal'ın asıl üstünlüğü"),
  taktik3=T("Nehir kıyısı", "kavis", "nehir", "Roma süvarisi dağıldı", "Sağ kanat açık"), taktik4=T("Merkez çekiliyor", "nehir", "cokus", "Kavis düzleşti,", "sonra içe çöktü"), taktik5=T("Kapan", "cokus", "kanca", "Afrikalılar iki yandan", "içeri dönüyor"), taktik6=T("Son hamle", "kanca", "cember", "Atlılar arkadan geldi", "Çıkış yok"),
- kiyas=dict(tur="isaret", nokta=[[.36, .36, 420, -120, "Gladius", "kısa: hem saplar hem keser", 0], [.36, .66, 420, 120, "Galya kılıcı", "uzun: savurmak için yer ister", 1]]),   # iki_kilic karesi: gerçek kılıçlar; noktalar kare gelince ayarlanır
+ kiyas=dict(tur="isaret", nokta=[[.38, .39, 420, -120, "Gladius", "kısa: hem saplar hem keser", 0], [.55, .64, 420, 120, "Galya kılıcı", "uzun: savurmak için yer ister", 1]]),   # iki_kilic karesi: gerçek kılıçlar; noktalar kare gelince ayarlanır
  varro2=N("Varro ile kaçan", 70, "atlı", "Polibios'un verdiği sayı"), roma_yol=N("Cannae'den Roma'ya", 400, "kilometre kadar", "Ordu için haftalar süren yol"),
  direnis=N("Silahlandırılan köleler", 8000, "gönüllü köle", "Livius'un verdiği sayı"), yenilejyon=Z("Roma'nın cevabı", "Barış yok|elçi geri çevrildi", "Fidye yok|esirler alınmadı", "Yeni ordu|köleler ve gençler", vurgu=2, hiz=2.6, en=1250),
  onuc=N("İtalya'da", 15, "yıl kaldı", "MÖ 218 - 203"), miras=Z("Cannae'den sonra", "MÖ 216|Cannae", "MÖ 203|İtalya'dan dönüş", "MÖ 202|Zama yenilgisi", hiz=2.6, en=1200))
