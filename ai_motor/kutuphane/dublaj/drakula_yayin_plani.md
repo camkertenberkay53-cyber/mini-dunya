@@ -43,3 +43,9 @@ Description: On the night of 17 June 1462, thousands of riders broke into the Ot
 
 ## Sabit yorum
 Sizce Vlad o gece doğru çadırı bulsaydı ne olurdu?
+
+## SON HÂL (28 Aralık 10:55)
+Başlık: Fatih Sultan Mehmet'in Eflak Seferi | Kazıklı Voyvoda Drakula'nın Gece Baskını
+Kapak (kullanıcı seçti): ai_motor/marka/drakula_kapak_TR.jpg (EFLAK SEFERİ / FATİH × DRAKULA). Deneme için TR2; İngilizce EN.
+Yayın: Salı 29 Aralık 19:00 (dizi "Mehmed: Fetihler Sultanı" TRT 1'de salı 20:00). Yüklenen v2 = 8FjFNANfn90 yedek; v3 (gün/saat yazısı kalktı) gelince v2 GİZLİ yapılacak.
+Kapak dersi: Fatih önde ve büyük, düşman arkada; Flow'da iki yüz referansıyla afiş çizimi.
