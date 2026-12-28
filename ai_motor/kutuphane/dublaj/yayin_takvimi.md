@@ -110,3 +110,9 @@ Hepsinin altı: 🎬 Filmin tamamı: Fatih Sultan Mehmet'in Eflak Seferi, Harp S
 - Drakula Shorts: `ad` = I0d1_KS6SHY (28 Aralık 15:00), `kale` = 7b7BdRqr9cQ (28 Aralık 21:00) planlandı; İngilizce başlık ve açıklama girildi, İngilizce ses ve altyazı yok. `radu` yeniden basıldı, 29 Aralık 12:30 için kullanıcının yüklemesi bekleniyor.
 - Hannibal: seslendirme hazır (Drive isler/hannibal_cannae, 7,9 dk; HIZ=1.06 ARA=0.6).
 - Flow kareleri hazır: lejyon_derin (ilk Cannae kuş bakışı), alp_patika, ova_safak, lejyon_akar, lejyon_yakin, kartaca_hat, toz_ova, kalkan_yakin, gunes_yukselir, cember_kus, kartaca_liman, yemin, cocuk_el, hamilkar, saguntum, elci_gelir, elci_kivrim, kartaca_meclis, savas_ilani (19). Flow kullanım sınırı 12:38'de doldu; sıradaki kare ispanya_yuruyus (hannibal_flow.txt sırası), yüzlü kareler referansla.
+
+### Durum 28 Aralık 13:15 (bir önceki durumun yerine)
+- `radu` = AsH9-z6C4FQ, 29 Aralık 12:30'a planlandı.
+- Hannibal kareleri: 94/106 hazır (Flow'da 1K ve 2K'nın AYRI sınırı var, ikisi de 0 kredi; 2K ile yaklaşık 75 kare çıktı, ikisi de 13:10'da doldu). KALAN 12, hepsi yüz setiyle: G → hannibal_doner, hannibal_aksam, hannibal_yasli, hannibal_son; P → paullus, paullus_yarali; V → varro, varro_isaret, varro_kacis; S → skipio_genc; M → mago_yol; P+V → komuta_cadir.
+- Flow'da referans: + düğmesi, "character" yaz, listede seç (son kullanılan en üstte; seçili satıra bir kez basmak ekler), sonra istem.
+- Sonra: bütün kareler indirilip tam boyda elenir (yapışık beden, amblem, üzengi), bozuk olan yeniden çizilir.
