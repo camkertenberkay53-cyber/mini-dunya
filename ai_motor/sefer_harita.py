@@ -31,6 +31,9 @@ def atlas(t, dem, m_px, gr=.45):
     """ATLAS ZEMİNİ (geniş haritalar, 27 Aralık: kullanıcı "çok daha kaliteli harita" istedi): uydu dokusu + yükseklik renkleri + iki ölçekli kabartma gölgesi + derinliğe göre koyulaşan deniz + aydınlık kıyı.
     t: uydu RGB uint8 · dem: metre (deniz eksi) · dönüş: RGB uint8"""
     import cv2
+    duz = cv2.morphologyEx((np.abs(dem) < .6).astype(np.uint8), cv2.MORPH_OPEN, np.ones((5, 5), np.uint8)); _, et, ist, _ = cv2.connectedComponentsWithStats(duz, connectivity=4); buyuk = np.flatnonzero(ist[:, 4] > 25000); buyuk = buyuk[buyuk > 0]
+    if len(buyuk):                                               # yükseklik verisinde derinliği olmayan (tam 0) deniz kara gibi boyanıyordu (Adriyatik, 28 Aralık)
+        m = cv2.dilate(np.isin(et, buyuk).astype(np.uint8), np.ones((3, 3), np.uint8)) > 0; dem = np.where(m & (dem < 1.5), -150, dem).astype(np.float32); y = cv2.GaussianBlur(dem, (0, 0), 25); dem = np.where((dem < -1) & (cv2.GaussianBlur(m.astype(np.float32), (0, 0), 40) > .02), np.minimum(y, -5), dem)
     n = dem.shape[0]; kara = np.maximum(dem, 0); golge = np.zeros_like(dem, np.float32)
     for km, guc, pay in ((.9, 9., .45), (4.5, 26., .55)):                                          # ince sırtlar + büyük dağ kütleleri
         h = cv2.GaussianBlur(kara, (0, 0), max(.8, km * 1000 / m_px)); gy, gx = np.gradient(h); k = guc / m_px; gx *= k; gy *= k
