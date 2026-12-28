@@ -1,5 +1,7 @@
 """Hannibal filminin çekimleri: ad | referans | kare | hareket | ses. Referans: H Hannibal (iki gözü sağlam, Alpler), G Hannibal (sağ gözü kör, Cannae), P Paullus, V Varro, S Skipio, M Mago, - yok.
-Dönem: MÖ 3. yüzyıl. Üzengi YOK, fil kulesi YOK, levha zırh (segmentata) YOK, dikdörtgen kalkan YOK. python3 hannibal_kareler.py → hannibal_cekim.json + hannibal_flow.txt"""
+Dönem: MÖ 3. yüzyıl. Üzengi YOK, fil kulesi YOK, levha zırh (segmentata) YOK, dikdörtgen kalkan YOK. python3 hannibal_kareler.py → hannibal_cekim.json + hannibal_flow.txt
+Flow'daki yüz setleri (28 Aralık, proje Ara 25): "Carthaginian general" = H; aynı setin referansla yapılmış kör gözlü hâli = G; "Roman consul" gri saçlı = P, siyah saçlı = V; "Roman officer" = S; kısa saçlı Kartacalı = M.
+Uzun saçlı ilk Mago seti KULLANILMAZ (dinî bir figürü andırıyor). Yüz görünen her karede ilgili set referans verilir; kare seti tutmuyorsa klip çekilmez."""
 import json, os
 R = "Roman legionaries of 216 BC in bronze helmets with short feathers, chainmail or a small square bronze chest plate, plain dark red tunics and tall oval shields with plain dark red faces"
 A = "Libyan infantry in captured chainmail and bronze helmets with plain blue-grey oval shields and spears"
