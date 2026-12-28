@@ -21,7 +21,7 @@ destansi|Fatih'in cevabı/gecikmedi. Bütün ordusuyla/Eflak'a yürüdü.|Sultan
 merak|Bu seferin filmi,/Harp Sineması'nda.|The full film/is on Harp Sineması.|fatih_otag:.4""",
  "radu": """merak|Drakula'yı bir ordu değil,/öz kardeşi devirdi.|Dracula was not brought down/by an army, but by his brother.|vlad_dag:.4 radu_yakin:.4
 sakin|İki kardeş, çocukken/Osmanlı'ya rehin verilmişti:/Vlad ve Radu.|Two brothers, given/to the Ottomans as hostages:/Vlad and Radu.|iki_cocuk:1.6
-gergin|Vlad öfkeyle ayrıldı./Radu kaldı.|Vlad left in anger./Radu stayed.|iki_yol:.4 radu_genc:.4
+gergin|Vlad öfkeyle ayrıldı./Radu kaldı.|Vlad left in anger./Radu stayed.|vlad_ayrilis:.4 radu_genc:.4
 destansi|Bin dört yüz altmış ikide=1462'de/Fatih, Eflak'a yürüdü.|In fourteen sixty-two,=In 1462,/Sultan Mehmed marched in.|ordu_genis:.4|1462
 gergin|Drakula'nın gece baskını/başarısız oldu./Ama kendisi hâlâ serbestti.|Dracula's night raid failed./But he was/still free.|cadir_arasi:.4 ormana_cekilis:.4
 merak|Fatih bu kez/kılıcı değil,/Radu'yu öne sürdü.|This time Mehmed/did not send the sword./He sent Radu.|fatih_dusunce:.4 radu_atli:.4
