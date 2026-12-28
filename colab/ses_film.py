@@ -13,8 +13,11 @@ for n in range(10):
     try: r = seslendirme.olc([dict(id=a["id"], metin=a["metin"], ton=a["ton"]) for a in A], "anlatici", yedek=False); break
     except Exception as e: print("deneme", n + 1, type(e).__name__, str(e)[:160], flush=True); time.sleep(min(30 * (n + 1), 180))
 else: sys.exit("SES_OLMADI")
-P, z, S = [], 0.0, []; bolum = None
+HIZ, ARA = float(os.environ.get("HIZ", 1)), float(os.environ.get("ARA", 1)); P, z, S = [], 0.0, []; bolum = None      # HIZ: ses perdesi değişmeden tempo · ARA: duraklama çarpanı (akıcı film: HIZ=1.06 ARA=0.6)
+def tempo(x):
+    if abs(HIZ - 1) < .01: return x
+    sf.write("/tmp/t0.wav", x, fk.SR); subprocess.run(["ffmpeg", "-nostdin", "-v", "error", "-y", "-i", "/tmp/t0.wav", "-af", f"atempo={HIZ}", "/tmp/t1.wav"], check=True); return fk.wav_oku("/tmp/t1.wav")
 for a in A:
-    x = fk.wav_oku(r[a["id"]]["wav"]); ara = 0 if bolum is None else 1.8 if a["id"][0] != bolum else .7; P.append(np.zeros(int(ara * fk.SR), np.float32)); z += ara; S.append(dict(id=a["id"], bas=round(z, 2), sure=round(len(x) / fk.SR, 2))); P.append(x); z += len(x) / fk.SR; bolum = a["id"][0]
+    x = tempo(fk.wav_oku(r[a["id"]]["wav"])); ara = 0 if bolum is None else (1.8 if a["id"][0] != bolum else .7) * ARA; P.append(np.zeros(int(ara * fk.SR), np.float32)); z += ara; S.append(dict(id=a["id"], bas=round(z, 2), sure=round(len(x) / fk.SR, 2))); P.append(x); z += len(x) / fk.SR; bolum = a["id"][0]
 json.dump(S, open(f"{K}/anlatim_sure.json", "w"), indent=1); sf.write("/content/anlatim.wav", np.concatenate(P), fk.SR)
 subprocess.run(["ffmpeg", "-nostdin", "-v", "error", "-y", "-i", "/content/anlatim.wav", "-af", "loudnorm=I=-16:TP=-1.5", "-b:a", "192k", f"{K}/ANLATIM.mp3"]); print("SES_TAMAM", len(A), "parca", round(z / 60, 2), "dk", {v["motor"] for v in r.values()})

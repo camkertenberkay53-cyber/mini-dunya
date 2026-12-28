@@ -2,9 +2,9 @@
 Satır: paragraf | parçalar. c:KOD+kart = klip (~5 sn) · c:A,B+kart = aynı kart iki klip boyunca sürer · H:ad:sn = harita · K:ad:sn = tam ekran bilgi.
 Renk: Roma kırmızı (0), Kartaca mavi (1). Yeni kart türleri: taktik (canlı savaş krokisi), kesit (dağ yolu), kalan (azalan ordu), kiyas (iki silah)."""
 import json, os
-P = """a1|c:ova_safak+yer c:lejyon_akar,lejyon_yakin+enbuyuk
-a2|c:kartaca_hat+guc c:hannibal_yuz+hannibal
-a3|c:toz_ova+ders c:kalkan_yakin,gunes_yukselir+gun
+P = """a1|c:lejyon_akar,lejyon_yakin+enbuyuk
+a2|c:hannibal_yuz+hannibal c:kartaca_hat,kalkan_yakin+guc
+a3|c:ova_safak+yer c:toz_ova+ders c:gunes_yukselir+gun
 a4|c:cember_kus+soru1 c:hannibal_sirt+soru2
 b1|c:kartaca_liman+kartaca c:yemin,cocuk_el+yemin c:hamilkar+hamilkar
 b2|H:akdeniz:10
@@ -17,8 +17,8 @@ c3|c:kar_zirve+kesit2 c:yol_acan+yolac c:hannibal_kar+ovayi
 c4|c:po_ovasi+kalan c:yorgun_asker,fil_ova+kalan2
 d1|c:trebia_nehir+trebia c:trasimene_sis+trasimene H:italya_sefer:8
 d2|c:bataklik,hannibal_hasta+goz c:yalniz_fil+filsiz
-d3|c:roma_forum,fabius_tepe+fabius c:roma_halk+secim
-d4|c:vadi_gece+vadi c:cira_isik,isik_yamac+okuz c:nobetci_kosar+nobetci c:gecit_bos+gecit
+d4|c:fabius_tepe+fabius c:vadi_gece+vadi c:cira_isik,isik_yamac+okuz c:nobetci_kosar+nobetci c:gecit_bos+gecit
+d3|c:roma_forum,roma_halk+secim
 e1|c:lejyon_toplanir+lejyon K:ordular:9
 e2|c:erzak_depo+depo c:cannae_tepe+cannae
 e3|c:paullus+paullus c:varro+varro c:komuta_cadir+sira
@@ -42,7 +42,7 @@ i3|c:roma_sur,sur_nobet+sur c:elci_bekler+bekledi
 i4|c:yeni_lejyon+direnis c:demirci+yenilejyon
 j1|c:guney_italya,hannibal_yasli+onuc
 j2|c:skipio_genc+skipio c:zama,zama_atli+zama
-j3|c:cannae_bugun+miras c:hannibal_son+abone"""
+j3|c:cannae_bugun+miras c:roma_ufuk+karar c:hannibal_son+abone"""
 KART = dict(
  yer="tarih|Cannae|2 Ağustos MÖ 216 · Güney İtalya", hannibal="isim1|Hannibal Barka|Kartaca ordusunun komutanı;MÖ 247 doğumlu, otuz yaşlarında", hamilkar="isim1|Hamilkar Barka|Hannibal'ın babası;Lakabı Barka: Şimşek", paullus="isim0|Aemilius Paullus|Konsül;Temkinli olan", varro="isim0|Terentius Varro|Konsül;Saldırmak isteyen",
  maharbal="isim1|Maharbal|Hannibal'ın süvari komutanı;Hemen Roma'ya yürümek istedi", skipio="isim0|Cornelius Skipio|Cannae'den kurtulan genç subay;Sonraki adı: Africanus", hasdrubal="isim1|Hasdrubal|Sol kanattaki ağır süvarinin başında;Hannibal'ın kardeşi değil, aynı adlı subay",
@@ -55,7 +55,7 @@ KART = dict(
  alp="canli|Alpler|Zirveleri dört bin metreyi aşan bir duvar", kabile="canli|Dağ kabileleri|Dar geçitte yukarıdan saldırdılar", patika="canli|En büyük tehlike|Kılıç değil, yol", yolac="canli|Filler için yol|Kayanın içinden günlerce açıldı", ovayi="canli|Zirvede|Askerlerine aşağıdaki İtalya'yı gösterdiği anlatılır",
  goz="canli|Arno bataklıkları|Dört gün, üç gece neredeyse uykusuz", secim="canli|Halkın isteği|Beklemek değil, savaşmak", depo="canli|Erzak deposu|Roma ordusunun tahılı artık Hannibal'da", cannae="canli|Aufidus Nehri|Bugünkü adı Ofanto", dar="canli|Dar alan|Bir yanda nehir, öbür yanda piyade", duvar="canli|Lejyonlar|Kalkan kalkana, omuz omuza",
  direndi="canli|Merkez direniyor|Galyalılar ve İberler ilk darbeyi karşıladı", sandi="canli|Romalıların gördüğü|Kaçan bir merkez. Gerçekte bir tuzak", cuval="canli|Çuval|İlerledikçe yanlar açıkta kalıyor", kapandi="canli|Çember kapandı|Önde piyade, yanlarda Afrikalılar, arkada atlılar", sikis="canli|Kalabalığın bedeli|Kılıç sallayacak yer kalmadı", paullus2="canli|Paullus|Polibios: savaşın ortasında, yara içinde düştü",
- kayip0="canli|Savaştan sonra|Dönemin kaynakları bile sayıda anlaşamıyor", sur="canli|Roma surları|Yaklaşık on bir kilometre taş duvar", bekledi="canli|Hannibal'ın hesabı|Roma barış isteyecek", merkez="canli|Hannibal'ın yeri|Kardeşi Mago ile birlikte merkezde", abone="canli|Abone ol|Her hafta iki yeni savaş filmi")
+ kayip0="canli|Savaştan sonra|Dönemin kaynakları bile sayıda anlaşamıyor", sur="canli|Roma surları|Yaklaşık on bir kilometre taş duvar", bekledi="canli|Hannibal'ın hesabı|Roma barış isteyecek", merkez="canli|Hannibal'ın yeri|Kardeşi Mago ile birlikte merkezde", karar="canli|Karar sizin|O akşam Roma'ya yürür müydünüz?", abone="canli|Abone ol|Her hafta iki yeni savaş filmi")
 Z = lambda ad, *a, **k: dict(tur="zincir", ad=ad, adim=[x.split("|") for x in a], **k)
 N = lambda ad, say, *s, **k: dict(tur="sayac", ad=ad, say=say, satir=list(s), **k)
 O = lambda ad, *o, **k: dict(tur="ordu", ad=ad, ordular=[list(x) for x in o], **k)
@@ -95,7 +95,10 @@ EK = dict(  # canlı panelin ikinci satırı (kullanıcı, 28 Aralık: her klipt
  alp="Yanlarında binlerce at ve yük hayvanı vardı", kabile="Kaynaklar en ağır kayıpların burada verildiğini yazar", patika="Ürken yük hayvanları kolu uçuruma sürüklüyordu", yolac="Livius: kaya ateş ve sirkeyle çatlatıldı, tartışmalı", ovayi="Orduyu iki gün dinlendirdi, geride kalanları bekledi",
  goz="Göz iltihabı kaptı, tedavi olacak yer yoktu", secim="Fabius'a 'Cunctator' dediler: oyalayan", nobetci="Geçidi bırakıp ışıkların peşine düştüler", gecit="Fabius gece karanlığında tuzaktan korktu, saldırmadı", depo="Kocaman bir orduyu beslemek artık daha zordu", cannae="Güney İtalya'da, bugünkü Barletta yakınlarında", gisgo2="Plutarkhos bu sözü Fabius'un hayatında aktarır", gulus="Askerler, komutanlarının rahatlığını gördü", moral="Hafif birlikler ve sapancılar en önde",
  direndi="Hannibal ve Mago da bu hattaydı", merkez="Geri çekilen hattın dağılmaması ona bağlıydı", dar="Birçok atlı yere inip yaya dövüştü", duvar="Bölükler her zamankinden sıkışık dizildi", sandi="Trebia'da merkezi gerçekten yarmışlardı", cuval="Arkadakiler öndekileri içeri itiyordu", kapandi="Sayıca az olan ordu, çok olanı kuşattı", sikis="Yalnızca dış sıradakiler dövüşebiliyordu", paullus2="Livius'ta ise bir taşın üstünde, kaçmayı reddeder",
- kayip0="Yazdıkları sayılar arasında 20 binden fazla fark var", sur="Kuşatma için makine, zaman ve erzak gerekirdi", bekledi="Esirler için fidye önerdi, elçi yolladı", abone="Savaşlar, taktikler, komutanlar")
+ kayip0="Yazdıkları sayılar arasında 20 binden fazla fark var", sur="Kuşatma için makine, zaman ve erzak gerekirdi", bekledi="Esirler için fidye önerdi, elçi yolladı", karar="Cevabınızı yorumlara yazın", abone="Savaşlar, taktikler, komutanlar")
+
+
+SERIT = dict(ad="Savaşın akışı", evre=["Atlılar", "Çarpışma", "Merkez çöküyor", "Kapan", "Çember"], paragraf=dict(g1=0, g2=1, g3=2, g4=2, h1=3, h2=3, h3=4, h4=4))   # savaş boyunca üstte duran ince akış şeridi (kart_ustu/kurgu ikinci katman olarak basar)
 
 
 def kartlar():

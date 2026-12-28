@@ -5,7 +5,8 @@
   "Film 7-9 dakika; 9 dakikayı geçmez. İlk 30 saniyede iki taraf ve ne kaybedilebileceği belli olur.",
   "Tartışmalı bilgi 'anlatılır, kaynağa göre' diye söylenir; sayılar kaynak adıyla ya da aralıkla verilir.",
   "Gün ve saat söylenmez ('her çarşamba' yok). En çok 'haftada iki yeni savaş filmi'.",
-  "Metin kısa kalırsa boş söz değil, kaynaklı gerçek bir olay eklenir (Rhône'da filler, Gisgo şakası gibi)."
+  "Metin kısa kalırsa boş söz değil, kaynaklı gerçek bir olay eklenir (Rhône'da filler, Gisgo şakası gibi).",
+  "Film bir çelişkiyle açılır (tarih ve yer sonra gelir). Bölüm sonu merak bırakır, film izleyiciye bir soruyla biter."
  ],
  "bilgi_ekrani": [
   "HER klipte bilgi ekranı vardır; yazısız klip filme girmez.",
@@ -24,7 +25,8 @@
   "Yakın yüzde 'yüzü kameraya görünür kalır, dönmez, ağzı kapalı' yazılır.",
   "Bir klip filmde bir kez görünür. Resim kaydırma ve dondurma yok.",
   "Döneme uymayan şey olmaz: Cannae'de fil yok, fil sırtında kule yok, üzengi yok (MÖ 3. yüzyıl).",
-  "Önemli her kişinin tek yüz seti vardır; yüzünün göründüğü her kare o setten referansla çizilir, sete uymayan kare klibe gitmez. Yaş ya da yara değişimi yeni kişi değil, aynı setin referanslı değişimidir."
+  "Önemli her kişinin tek yüz seti vardır; yüzünün göründüğü her kare o setten referansla çizilir, sete uymayan kare klibe gitmez. Yaş ya da yara değişimi yeni kişi değil, aynı setin referanslı değişimidir.",
+  "Film ağır ağır gitmez: ortalama plan 4 saniyenin altında, savaş bölümlerinde 2,5-3,5 saniye; her planda belirgin hareket vardır, uzun tutulan durgun plan olmaz."
  ],
  "uretim": [
   "Kart açmadan önce bütün kareler, ses, haritalar ve bilgi ekranları hazır olur; kiralık kartta yalnız klip çekilir.",

@@ -257,10 +257,10 @@ def _dolu(ad, v, n):
 def _zemin():
     """Kuş bakışı arazi: ışıklandırılmış yükselti ve nehir yatağı (bir kez hazırlanır)."""
     if not ZEM:
-        g = np.random.default_rng(216); h = np.zeros((520, 720), np.float32)
-        for k, a in ((5, 1.), (10, .5), (22, .24), (48, .12), (110, .07)): h += cv2.resize(g.random((k, int(k * 1.4))).astype(np.float32), (720, 520), interpolation=cv2.INTER_CUBIC) * a
-        gx, gy = np.gradient(h)[::-1]; l = np.clip(.5 + 9 * (gx * .8 + gy * .6), 0, 1); r = np.stack([.13 + .19 * l, .135 + .17 * l, .125 + .125 * l], 2); yy = np.arange(520); xx = 52 + 20 * np.sin(yy / 62.) + 10 * np.sin(yy / 23.); d = np.abs(np.arange(720)[None] - xx[:, None]); su = np.clip(1.6 - d / 13, 0, 1)[..., None]; kum = np.clip(1.9 - d / 19, 0, 1)[..., None] * .45
-        r = r * (1 - kum) + np.array([.42, .38, .29]) * kum; r = r * (1 - su) + np.array([.10, .22, .28]) * su; f = np.zeros((520, 720, 4), np.uint8); f[..., :3] = (np.clip(r[..., ::-1], 0, 1) * 255).astype(np.uint8); f[..., 3] = 255; ZEM.append((cairo.ImageSurface.create_for_data(memoryview(f), cairo.FORMAT_ARGB32, 720, 520), f))
+        g = np.random.default_rng(216); h = np.zeros((520, 1160), np.float32)
+        for k, a in ((5, 1.), (10, .5), (22, .24), (48, .12), (110, .07)): h += cv2.resize(g.random((k, int(k * 2.2))).astype(np.float32), (1160, 520), interpolation=cv2.INTER_CUBIC) * a
+        gx, gy = np.gradient(h)[::-1]; l = np.clip(.5 + 9 * (gx * .8 + gy * .6), 0, 1); r = np.stack([.13 + .19 * l, .135 + .17 * l, .125 + .125 * l], 2); yy = np.arange(520); xx = 272 + 20 * np.sin(yy / 62.) + 10 * np.sin(yy / 23.); d = np.abs(np.arange(1160)[None] - xx[:, None]); su = np.clip(1.6 - d / 13, 0, 1)[..., None]; kum = np.clip(1.9 - d / 19, 0, 1)[..., None] * .45
+        r = r * (1 - kum) + np.array([.42, .38, .29]) * kum; r = r * (1 - su) + np.array([.10, .22, .28]) * su; f = np.zeros((520, 1160, 4), np.uint8); f[..., :3] = (np.clip(r[..., ::-1], 0, 1) * 255).astype(np.uint8); f[..., 3] = 255; ZEM.append((cairo.ImageSurface.create_for_data(memoryview(f), cairo.FORMAT_ARGB32, 1160, 520), f))
     return ZEM[0][0]
 
 
@@ -268,24 +268,44 @@ ZEM, CAM = [], [None]
 ADET = dict(rm=300, rs=26, rl=44, g0=26, g1=30, g2=34, g3=30, g4=26, a0=34, a1=34, h=60, n=40)
 
 
+def _masa(u, v):
+    """Kuş bakışı (0-1) → hafif yatırılmış ekran (0-1): uzak kenar dar ve basık. Ölçek de döner."""
+    w = .74 + .26 * v; return .5 + (u - .5) * w, v * (.80 + .20 * v), w
+
+
 def k_taktik(cr, t, S, q):
-    """Canlı savaş krokisi: gerçek arazi üstünde ışıklı birlikler bir evreden ötekine yürür (uydu ekranı gibi)."""
-    e_, b_ = 784, 700; x, y = panel(cr, S, q, t, e_, b_); D = _evre(); A, Z = D[S['bas']], D[S['son']]; u = yum((t - 1.) / 2.7); x0, y0, G, boy = x, y + 78, 720, 520
-    cr.save(); cr.rectangle(x0, y0, G, boy); cr.clip(); cr.set_source_surface(_zemin(), x0, y0); cr.paint_with_alpha(.94 * q * gir(t, .15)); a = q * gir(t, .3)
-    for i in range(1, 6): cizgi(cr, x0 + G * i / 6, y0, x0 + G * i / 6, y0 + boy, 1, KREM, 1, a * .055)
-    for i in range(1, 5): cizgi(cr, x0, y0 + boy * i / 5, x0 + G, y0 + boy * i / 5, 1, KREM, 1, a * .055)
-    for ad in sorted(set(A) | set(Z)):
-        p, z = A.get(ad) or (*Z[ad][:5], 0), Z.get(ad) or (*A[ad][:5], 0); r = KIRMIZI if ad[0] == 'r' else MAVI; g = np.random.default_rng(len(ad) + ord(ad[-1])); gec = np.clip(u * 1.25 - g.random(ADET[ad]) * .25, 0, 1)[:, None]; N0, N1 = _dolu(ad, p, ADET[ad]), _dolu(ad, z, ADET[ad]); Q = N0 + (N1 - N0) * gec; al = a * (p[5] + (z[5] - p[5]) * u); m = Q.mean(0); hiz = np.abs(N1.mean(0) - N0.mean(0)).sum() * u * (1 - u) * 4
-        if al <= .01: continue
-        cx, cy = x0 + 26 + (G - 40) * m[0], y0 + boy * m[1]; isik(cr, cx, cy, 34 + 190 * max(p[2], p[3]), r, al * .34); k = KREM; acik = tuple(.62 * c + .38 for c in r)
-        cr.new_path()
-        for qx, qy in Q: X, Y = x0 + 26 + (G - 40) * qx, y0 + boy * qy; cr.new_sub_path(); cr.arc(X, Y, 2.7 if ad[0] in 'rga' else 2.9, 0, 6.3)
-        cr.set_source_rgba(*acik, al); cr.fill()
-        if hiz > .02:                                                              # yürüyüş izi: başlangıçtan bugünkü yere ince çizgi
-            bx, by = x0 + 26 + (G - 40) * p[0], y0 + boy * p[1]; cr.new_path(); cr.move_to(bx, by); cr.line_to(cx, cy); cr.set_dash([7, 8]); cr.set_source_rgba(*KREM, al * min(.6, hiz * 2)); cr.set_line_width(1.8); cr.stroke(); cr.set_dash([])
-    v = y0 + boy * ((t * .22) % 1.25 - .1); g = cairo.LinearGradient(0, v - 60, 0, v); g.add_color_stop_rgba(0, .8, .9, 1, 0); g.add_color_stop_rgba(1, .8, .9, 1, .07 * a); cr.set_source(g); cr.rectangle(x0, v - 60, G, 60); cr.fill(); cr.restore()
-    golge_metin(cr, S['satir'][0], x, y + b_ - 58, 38, font=M, renk=KREM, alfa=q * gir(t, 1.)); golge_metin(cr, S['satir'][1], x, y + b_ - 20, 32, font=M, renk=SOLUK, alfa=q * gir(t, 1.4))
-    for j, (ad, r) in enumerate((("Roma", KIRMIZI), ("Kartaca", MAVI))): Y = y + b_ - 68 + j * 40; isik(cr, x + 584, Y, 18, r, q * .7 * gir(t, .8)); nokta(cr, x + 584, Y, 5, tuple(.62 * c + .38 for c in r), q * gir(t, .8)); golge_metin(cr, ad, x + 606, Y + 10, 32, font=M, renk=KREM, alfa=q * gir(t, .8))
+    """Canlı savaş krokisi: yatırılmış gerçek arazi üstünde ışıklı birlikler bir evreden ötekine yürür."""
+    e_, b_ = 820, 690; x, y = panel(cr, S, q, t, e_, b_); D = _evre(); A, Z = D[S['bas']], D[S['son']]; u = yum((t - 1.) / 2.7); x0, y0, G, boy = x, y + 78, 756, 510; a = q * gir(t, .3)
+    if len(ZEM) < 2:
+        _zemin(); f = ZEM[0][1]; yy, xx = np.mgrid[0:510, 0:756].astype(np.float32); V = yy / 510; v = (-.80 + np.sqrt(.64 + .8 * V)) / .4; w = .74 + .26 * v; U = .5 + (xx / 756 - .5) / w
+        g = cv2.remap(f, 220 + U * 720, v * 520, cv2.INTER_LINEAR, borderMode=cv2.BORDER_REFLECT); pus = (np.clip(1.15 - v * 2.2, 0, 1) * .42)[..., None]; g = (g * (1 - pus) + np.array([70, 62, 56, 255]) * pus).astype(np.uint8); g[..., 3] = 255; g = np.ascontiguousarray(g); ZEM.append((cairo.ImageSurface.create_for_data(memoryview(g), cairo.FORMAT_ARGB32, 756, 510), g))
+    cr.save(); cr.rectangle(x0, y0, G, boy); cr.clip(); cr.set_source_surface(ZEM[1][0], x0, y0); cr.paint_with_alpha(.96 * q * gir(t, .15)); X_ = lambda uu, vv: (lambda m: (x0 + 30 + (G - 60) * m[0], y0 + 8 + (boy - 16) * m[1], m[2]))(_masa(uu, vv))
+    for i in range(0, 9): p, r = X_(i / 8, 0), X_(i / 8, 1); cizgi(cr, p[0], p[1], r[0], r[1], cik((t - .3) / 1.), KREM, 1, a * .07)
+    for i in range(0, 7): p, r = X_(-.1, i / 6), X_(1.1, i / 6); cizgi(cr, p[0], p[1], r[0], r[1], cik((t - .3) / 1.), KREM, 1, a * .07)
+    B_ = []
+    for ad in set(A) | set(Z):
+        p, z = A.get(ad) or (*Z[ad][:5], 0), Z.get(ad) or (*A[ad][:5], 0); g = np.random.default_rng(len(ad) + ord(ad[-1])); gec = np.clip(u * 1.25 - g.random(ADET[ad]) * .25, 0, 1)[:, None]; N0, N1 = _dolu(ad, p, ADET[ad]), _dolu(ad, z, ADET[ad]); al = a * (p[5] + (z[5] - p[5]) * u)
+        if al > .01: B_.append((ad, p, z, N0 + (N1 - N0) * gec, al, np.abs(N1.mean(0) - N0.mean(0)).sum() * u * (1 - u) * 4))
+    for ad, p, z, Q, al, hiz in B_:                                                # önce yerdeki ışık ve yürüyüş izi
+        r = KIRMIZI if ad[0] == 'r' else MAVI; m = X_(*Q.mean(0)); isik(cr, m[0], m[1], 40 + 210 * max(p[2], p[3]) * m[2], r, al * .38)
+        if hiz > .02: b = X_(p[0], p[1]); cr.new_path(); cr.move_to(b[0], b[1]); cr.line_to(m[0], m[1]); cr.set_dash([8, 8]); cr.set_source_rgba(*KREM, al * min(.65, hiz * 2)); cr.set_line_width(2); cr.stroke(); cr.set_dash([])
+    N = sorted(((X_(qx, qy), ad, al) for ad, p, z, Q, al, hiz in B_ for qx, qy in Q), key=lambda k: k[0][1])
+    for (X, Y, w), ad, al in N: cr.new_path(); cr.save(); cr.translate(X + 3.4 * w, Y + 1.4); cr.scale(1, .42); cr.arc(0, 0, 4.2 * w, 0, 6.3); cr.restore(); cr.set_source_rgba(0, 0, 0, .42 * al); cr.fill()
+    for (X, Y, w), ad, al in N:                                                    # her nokta küçük bir figür: gövde + parlak baş
+        r = KIRMIZI if ad[0] == 'r' else MAVI; h = (6.4 if ad[0] in 'ra' or ad[0] == 'g' else 7.4) * w; cr.set_line_cap(cairo.LINE_CAP_ROUND); cr.set_line_width(4.0 * w); cr.set_source_rgba(*[c * .92 for c in r], al); cr.new_path(); cr.move_to(X, Y); cr.line_to(X, Y - h); cr.stroke(); cr.new_path(); cr.arc(X, Y - h - .6, 1.75 * w, 0, 6.3); cr.set_source_rgba(*[.55 * c + .45 for c in r], al); cr.fill()
+    v = y0 + boy * ((t * .22) % 1.25 - .1); g = cairo.LinearGradient(0, v - 60, 0, v); g.add_color_stop_rgba(0, .8, .9, 1, 0); g.add_color_stop_rgba(1, .8, .9, 1, .06 * a); cr.set_source(g); cr.rectangle(x0, v - 60, G, 60); cr.fill(); cr.restore()
+    golge_metin(cr, S['satir'][0], x, y + b_ - 56, 39, font=M, renk=KREM, alfa=q * gir(t, 1.)); golge_metin(cr, S['satir'][1], x, y + b_ - 17, 33, font=M, renk=SOLUK, alfa=q * gir(t, 1.4))
+    for j, (ad, r) in enumerate((("Roma", KIRMIZI), ("Kartaca", MAVI))): Y = y + b_ - 66 + j * 40; isik(cr, x + 620, Y, 18, r, q * .7 * gir(t, .8)); nokta(cr, x + 620, Y, 5, tuple(.55 * c + .45 for c in r), q * gir(t, .8)); golge_metin(cr, ad, x + 642, Y + 10, 32, font=M, renk=KREM, alfa=q * gir(t, .8))
+
+
+def k_serit(cr, t, S, q):
+    """Üstte ince akış şeridi: savaşın evreleri, şimdiki evre parlak. simdi: evre no, once: önceki evre (değişim canlandırılır)."""
+    n = len(S['evre']); en = 1240; x = (W - en) / 2; y = 74; u = S['once'] + (S['simdi'] - S['once']) * yum((t - .3) / 1.) if S.get('once') is not None else S['simdi']; X = lambda i: x + en * i / (n - 1)
+    cr.save(); cr.rectangle(x - 110, 34, en + 220, 104); cr.clip()
+    if CAM[0] is not None: cr.save(); cr.identity_matrix(); cr.scale(4, 4); cr.set_source_surface(CAM[0], 0, 0); cr.paint_with_alpha(q); cr.restore()
+    cr.set_source_rgba(.030, .036, .045, .66 * q); cr.paint(); cr.restore(); cr.new_path(); cr.rectangle(x - 109.5, 34.5, en + 219, 103); cr.set_source_rgba(1, .95, .85, .17 * q); cr.set_line_width(1); cr.stroke()
+    cizgi(cr, x, y, x + en, y, 1, SOLUK, 2, q * .4); cizgi(cr, x, y, X(u), y, 1, ALTIN, 3, q); isik(cr, X(u), y, 26, (1., .86, .55), q * .75)
+    for i, ad in enumerate(S['evre']): k = max(0., 1 - abs(i - u)); gecti = i <= u + .02; nokta(cr, X(i), y, 6 + 3 * k, ALTIN if gecti else SOLUK, q * (1 if gecti else .55)); golge_metin(cr, ad, X(i), y + 44, 30 + 4 * k, font=M, renk=KREM if k > .5 else SOLUK, alfa=q * (.8 + .2 * k), hiza="orta")
 
 
 def k_kiyas(cr, t, S, q):
@@ -313,8 +333,8 @@ def k_isaret(cr, t, S, q):
             golge_metin(cr, buyuk(ad), x0 + 22, EY - 8, 36, font=B, renk=KREM, alfa=a * gir(t, z + .5, .4), kalin=True, aralik=2); golge_metin(cr, ac, x0 + 22, EY + 38, 35, font=M, renk=ALTIN, alfa=a * gir(t, z + .7, .4))
 
 
-TUR = dict(isaret=k_isaret, kesit=k_kesit, kalan=k_kalan, taktik=k_taktik, kiyas=k_kiyas, zincir=k_zincir, saat=k_saat, ordu=k_ordu, sayac=k_sayac, canli=k_canli, duzen=k_duzen, isim=k_isim, tarih=k_tarih, sayi=k_sayi, liste=k_liste, durum=k_durum, cizelge=k_cizelge, tek=k_tek)
-PANELLI = {'canli', 'isaret', 'zincir', 'saat', 'ordu', 'sayac', 'kesit', 'kalan', 'taktik', 'kiyas'}
+TUR = dict(serit=k_serit, isaret=k_isaret, kesit=k_kesit, kalan=k_kalan, taktik=k_taktik, kiyas=k_kiyas, zincir=k_zincir, saat=k_saat, ordu=k_ordu, sayac=k_sayac, canli=k_canli, duzen=k_duzen, isim=k_isim, tarih=k_tarih, sayi=k_sayi, liste=k_liste, durum=k_durum, cizelge=k_cizelge, tek=k_tek)
+PANELLI = {'serit', 'canli', 'isaret', 'zincir', 'saat', 'ordu', 'sayac', 'kesit', 'kalan', 'taktik', 'kiyas'}
 ORTEN = {'sayi', 'liste', 'durum', 'cizelge', 'duzen'}     # tam ekran kartlar: arkadaki klip kararır ve buğulanır
 
 

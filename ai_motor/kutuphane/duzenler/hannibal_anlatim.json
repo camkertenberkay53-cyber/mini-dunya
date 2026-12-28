@@ -2,17 +2,17 @@
  {
   "id": "a1",
   "ton": "gergin",
-  "metin": "Milattan önce iki yüz on altı, iki Ağustos. Güney İtalya'da, Cannae ovası. Roma, o güne kadar topladığı en büyük orduyu sahaya sürüyor."
+  "metin": "Bu ordu, düşmanının neredeyse iki katı. Ama akşam olduğunda, ondan geriye neredeyse hiçbir şey kalmayacak."
  },
  {
   "id": "a2",
   "ton": "gergin",
-  "metin": "Karşısındaki ordu, neredeyse yarısı kadar. Başında otuz yaşlarında, bir gözü görmeyen bir adam var: Hannibal."
+  "metin": "Çünkü karşısında, bir gözü görmeyen, otuz yaşlarında bir adam var. Adı Hannibal. Ve Roma, bu sabah tam da onun istediği yere yürüyor."
  },
  {
   "id": "a3",
   "ton": "destansi",
-  "metin": "Akşam olduğunda Roma, tarihinin en ağır yenilgisini yaşamış olacak. Ve bu tuzak, iki bin yıl sonra bile harp okullarında anlatılacak."
+  "metin": "Milattan önce iki yüz on altı, iki Ağustos. Güney İtalya'da, Cannae ovası. Burada kurulan tuzak, iki bin yıl sonra bile harp okullarında anlatılıyor."
  },
  {
   "id": "a4",
@@ -72,17 +72,17 @@
  {
   "id": "d2",
   "ton": "sakin",
-  "metin": "Bedeli ağırdı. Bir bataklığı geçerken hastalandı ve bir gözünü kaybetti. Fillerinin neredeyse hepsi ilk kışta öldü. Yani Cannae'de tek bir fil bile yoktu."
- },
- {
-  "id": "d3",
-  "ton": "merak",
-  "metin": "Roma bir süre savaşmaktan kaçındı, Hannibal'ı yormaya çalıştı. Ama halk sabırsızdı. Roma bu işi artık tek bir günde bitirmek istiyordu."
+  "metin": "Bedeli ağırdı. Bir bataklığı geçerken hastalandı ve bir gözünü kaybetti. Fillerinin neredeyse hepsi ilk kışta öldü. Bundan sonra filleriyle değil, aklıyla kazanacaktı."
  },
  {
   "id": "d4",
   "ton": "gergin",
-  "metin": "Hatta Fabius onu bir vadide kıstırmıştı. O gece Hannibal, iki bin öküzün boynuzuna yanan çıralar bağlattı. Karanlıkta ilerleyen ışıkları gören Romalı nöbetçiler yerlerinden ayrıldı. Hannibal'ın ordusu, boş kalan geçitten çıkıp gitti."
+  "metin": "Roma, başına yaşlı ve sabırlı bir komutan getirdi: Fabius. Savaşmıyor, sadece bekliyordu. Bir gün Hannibal'ı bir vadide kıstırdı. Hannibal o gece, iki bin öküzün boynuzuna yanan çıralar bağlattı. Işıkları kaçan ordu sanan nöbetçiler, geçidi bıraktı. Hannibal o geçitten çıkıp gitti."
+ },
+ {
+  "id": "d3",
+  "ton": "merak",
+  "metin": "Roma'nın sabrı taştı. Halk artık beklemek değil, bu işi tek bir günde bitirmek istiyordu. Hannibal'ın istediği de tam olarak buydu."
  },
  {
   "id": "e1",
@@ -112,7 +112,7 @@
  {
   "id": "f3",
   "ton": "sakin",
-  "metin": "En sağlam askerlerini, Afrikalı piyadeyi, iki uca ve biraz geriye sakladı. Üzerlerinde, önceki savaşlarda Romalılardan aldıkları zırhlar vardı. Kendisi ise en tehlikeli yerde, merkezde duruyordu."
+  "metin": "En sağlam askerlerini, Afrikalı piyadeyi, iki uca ve biraz geriye sakladı. Üzerlerinde, Romalılardan aldıkları zırhlar vardı. Kendisi ise en tehlikeli yerde, merkezde duruyordu. Tuzak hazırdı."
  },
  {
   "id": "f4",
@@ -177,7 +177,7 @@
  {
   "id": "i2b",
   "ton": "sakin",
-  "metin": "Hannibal'ın kardeşi Mago, zafer haberini Kartaca'ya götürdü. Senatonun zeminine avuç avuç altın yüzük döktü. Hepsi, savaş alanında kalan Romalı soyluların parmaklarından alınmıştı."
+  "metin": "Hannibal'ın kardeşi Mago, zafer haberini Kartaca'ya götürdü. Livius'a göre, senatonun zeminine avuç avuç altın yüzük döktü. Savaş alanında kalan Romalı soyluların yüzükleri."
  },
  {
   "id": "i3",
@@ -201,7 +201,7 @@
  },
  {
   "id": "j3",
-  "ton": "destansi",
-  "metin": "Hannibal, tarihin en kusursuz tuzaklarından birini kurdu. Ama bir ovayı kazanmak başka, bir savaşı bitirmek başkaydı."
+  "ton": "merak",
+  "metin": "Hannibal, tarihin en kusursuz tuzaklarından birini kurdu. Ama bir ovayı kazanmak başka, bir savaşı bitirmek başkaydı. Siz onun yerinde olsaydınız, o akşam Roma'ya yürür müydünüz?"
  }
 ]

@@ -387,6 +387,13 @@
   "ek": "Geri çekilen hattın dağılmaması ona bağlıydı",
   "olcek": 1.18
  },
+ "karar": {
+  "tur": "canli",
+  "ad": "Karar sizin",
+  "alt": "O akşam Roma'ya yürür müydünüz?",
+  "ek": "Cevabınızı yorumlara yazın",
+  "olcek": 1.18
+ },
  "abone": {
   "tur": "canli",
   "ad": "Abone ol",
