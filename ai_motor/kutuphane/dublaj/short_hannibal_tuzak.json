@@ -1,0 +1,269 @@
+{
+ "muzik_bas": 270,
+ "hiz": 1.12,
+ "satir": [
+  {
+   "id": "h1",
+   "ton": "merak",
+   "gec": 0.05,
+   "tr": "Kalabalık olan ordu, bu çemberin içindeki.",
+   "en": "The bigger army is the one inside this circle.",
+   "yazi": [
+    [
+     "Kalabalık olan ordu,",
+     "The bigger army is the one"
+    ],
+    [
+     "bu çemberin içindeki.",
+     "inside this circle."
+    ]
+   ],
+   "klip": [
+    {
+     "ad": "cember_kus",
+     "bas": 0.4,
+     "x": 0.5,
+     "pay": 1,
+     "ses": 0.35
+    }
+   ],
+   "pay": 0.2,
+   "efekt": [
+    [
+     "motor/studyo/sfx_kutuphanesi/impact_deep_down.wav",
+     0,
+     0.6
+    ]
+   ]
+  },
+  {
+   "id": "h2",
+   "ton": "gergin",
+   "gec": 0.1,
+   "tr": "Milattan önce iki yüz on altı, Cannae. Roma, sekiz lejyonla geliyor.",
+   "en": "Two sixteen BC, Cannae. Rome comes with eight legions.",
+   "yazi": [
+    [
+     "MÖ 216, Cannae.",
+     "216 BC, Cannae."
+    ],
+    [
+     "Roma, sekiz lejyonla geliyor.",
+     "Rome comes with eight legions."
+    ]
+   ],
+   "klip": [
+    {
+     "ad": "lejyon_toplanir",
+     "bas": 0.4,
+     "x": 0.5,
+     "pay": 1,
+     "ses": 0.35
+    },
+    {
+     "ad": "lejyon_derin",
+     "bas": 0.4,
+     "x": 0.5,
+     "pay": 1,
+     "ses": 0.35
+    }
+   ],
+   "pay": 0.2,
+   "dev": [
+    "8",
+    0.1
+   ],
+   "efekt": [
+    [
+     "motor/studyo/sfx_kutuphanesi/impact_deep_down.wav",
+     0,
+     0.6
+    ]
+   ]
+  },
+  {
+   "id": "h3",
+   "ton": "sakin",
+   "gec": 0.1,
+   "tr": "Hannibal merkezini öne doğru kavisli diziyor. Bu bir yem.",
+   "en": "Hannibal bends his centre forward. It is bait.",
+   "yazi": [
+    [
+     "Hannibal merkezini",
+     "Hannibal bends his centre"
+    ],
+    [
+     "öne doğru kavisli diziyor.",
+     "forward."
+    ],
+    [
+     "Bu bir yem.",
+     "It is bait."
+    ]
+   ],
+   "klip": [
+    {
+     "ad": "kavis_kus",
+     "bas": 0.4,
+     "x": 0.5,
+     "pay": 1,
+     "ses": 0.35
+    }
+   ],
+   "pay": 0.2
+  },
+  {
+   "id": "h4",
+   "ton": "gergin",
+   "gec": 0.1,
+   "tr": "Lejyonlar merkeze yükleniyor. Merkez yavaşça geri çekiliyor.",
+   "en": "The legions push into the centre. The centre slowly gives way.",
+   "yazi": [
+    [
+     "Lejyonlar merkeze yükleniyor.",
+     "The legions push into the centre."
+    ],
+    [
+     "Merkez yavaşça",
+     "The centre slowly"
+    ],
+    [
+     "geri çekiliyor.",
+     "gives way."
+    ]
+   ],
+   "klip": [
+    {
+     "ad": "lejyon_yurur",
+     "bas": 0.4,
+     "x": 0.5,
+     "pay": 1,
+     "ses": 0.35
+    },
+    {
+     "ad": "geri_cekilis",
+     "bas": 0.4,
+     "x": 0.5,
+     "pay": 1,
+     "ses": 0.35
+    }
+   ],
+   "pay": 0.2
+  },
+  {
+   "id": "h5",
+   "ton": "merak",
+   "gec": 0.1,
+   "tr": "Romalılar kazandıklarını sanıyor. Oysa çuvalın içine giriyorlar.",
+   "en": "The Romans think they are winning. They are walking into a sack.",
+   "yazi": [
+    [
+     "Romalılar kazandıklarını sanıyor.",
+     "The Romans think they are winning."
+    ],
+    [
+     "Oysa çuvalın içine giriyorlar.",
+     "They are walking into a sack."
+    ]
+   ],
+   "klip": [
+    {
+     "ad": "cuval_kus",
+     "bas": 0.4,
+     "x": 0.5,
+     "pay": 1,
+     "ses": 0.35
+    }
+   ],
+   "pay": 0.2
+  },
+  {
+   "id": "h6",
+   "ton": "destansi",
+   "gec": 0.1,
+   "tr": "Sonra iki kanat içeri dönüyor. Atlılar da arkadan vuruyor.",
+   "en": "Then both wings turn inward. The cavalry strikes from behind.",
+   "yazi": [
+    [
+     "Sonra iki kanat içeri dönüyor.",
+     "Then both wings turn inward."
+    ],
+    [
+     "Atlılar da arkadan vuruyor.",
+     "The cavalry strikes from behind."
+    ]
+   ],
+   "klip": [
+    {
+     "ad": "afrikali_doner",
+     "bas": 0.4,
+     "x": 0.5,
+     "pay": 1,
+     "ses": 0.35
+    },
+    {
+     "ad": "arka_hucum",
+     "bas": 0.4,
+     "x": 0.5,
+     "pay": 1,
+     "ses": 0.35
+    }
+   ],
+   "pay": 0.2
+  },
+  {
+   "id": "h7",
+   "ton": "destansi",
+   "gec": 0.1,
+   "tr": "Çember kapanıyor.",
+   "en": "The circle closes.",
+   "yazi": [
+    [
+     "Çember kapanıyor.",
+     "The circle closes."
+    ]
+   ],
+   "klip": [
+    {
+     "ad": "cember_kapandi",
+     "bas": 0.4,
+     "x": 0.5,
+     "pay": 1,
+     "ses": 0.35
+    }
+   ],
+   "pay": 0.2
+  },
+  {
+   "id": "h8",
+   "ton": "merak",
+   "gec": 0.1,
+   "tr": "Peki bu zafer, savaşı neden kazandırmadı? Filmi, Harp Sineması'nda.",
+   "en": "So why did this victory not win the war? The full film is on Harp Sineması.",
+   "yazi": [
+    [
+     "Peki bu zafer,",
+     "So why did this victory"
+    ],
+    [
+     "savaşı neden kazandırmadı?",
+     "not win the war?"
+    ],
+    [
+     "Filmi, Harp Sineması'nda.",
+     "The film is on Harp Sineması."
+    ]
+   ],
+   "klip": [
+    {
+     "ad": "hannibal_son",
+     "bas": 0.4,
+     "x": 0.5,
+     "pay": 1,
+     "ses": 0.35
+    }
+   ],
+   "pay": 0.2
+  }
+ ]
+}

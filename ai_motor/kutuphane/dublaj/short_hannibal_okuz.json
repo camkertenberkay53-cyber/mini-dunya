@@ -1,0 +1,255 @@
+{
+ "muzik_bas": 140,
+ "hiz": 1.12,
+ "satir": [
+  {
+   "id": "h1",
+   "ton": "merak",
+   "gec": 0.05,
+   "tr": "Hannibal, bu tuzaktan iki bin öküzle kurtuldu.",
+   "en": "Hannibal escaped this trap with two thousand oxen.",
+   "yazi": [
+    [
+     "Hannibal, bu tuzaktan",
+     "Hannibal escaped this trap"
+    ],
+    [
+     "iki bin öküzle kurtuldu.",
+     "with two thousand oxen."
+    ]
+   ],
+   "klip": [
+    {
+     "ad": "isik_yamac",
+     "bas": 0.4,
+     "x": 0.5,
+     "pay": 1,
+     "ses": 0.35
+    }
+   ],
+   "pay": 0.2,
+   "dev": [
+    "2000",
+    0.1
+   ],
+   "efekt": [
+    [
+     "motor/studyo/sfx_kutuphanesi/impact_deep_down.wav",
+     0,
+     0.6
+    ]
+   ]
+  },
+  {
+   "id": "h2",
+   "ton": "gergin",
+   "gec": 0.1,
+   "tr": "Romalı komutan Fabius, onu bir vadide kıstırmıştı. Geçitleri nöbetçiler tutuyordu.",
+   "en": "The Roman general Fabius had cornered him in a valley. Guards held the passes.",
+   "yazi": [
+    [
+     "Romalı komutan Fabius,",
+     "The Roman general Fabius"
+    ],
+    [
+     "onu bir vadide kıstırmıştı.",
+     "had cornered him in a valley."
+    ],
+    [
+     "Geçitleri nöbetçiler tutuyordu.",
+     "Guards held the passes."
+    ]
+   ],
+   "klip": [
+    {
+     "ad": "fabius_tepe",
+     "bas": 0.4,
+     "x": 0.5,
+     "pay": 1,
+     "ses": 0.35
+    },
+    {
+     "ad": "vadi_gece",
+     "bas": 0.4,
+     "x": 0.5,
+     "pay": 1,
+     "ses": 0.35
+    }
+   ],
+   "pay": 0.2,
+   "efekt": [
+    [
+     "motor/studyo/sfx_kutuphanesi/impact_deep_down.wav",
+     0,
+     0.6
+    ]
+   ]
+  },
+  {
+   "id": "h3",
+   "ton": "sakin",
+   "gec": 0.1,
+   "tr": "Hannibal geceyi bekledi. Öküzlerin boynuzuna kuru dallar bağlattı.",
+   "en": "Hannibal waited for night. He had dry branches tied to the horns of the oxen.",
+   "yazi": [
+    [
+     "Hannibal geceyi bekledi.",
+     "Hannibal waited for night."
+    ],
+    [
+     "Öküzlerin boynuzuna",
+     "He had dry branches tied"
+    ],
+    [
+     "kuru dallar bağlattı.",
+     "to the horns of the oxen."
+    ]
+   ],
+   "klip": [
+    {
+     "ad": "hannibal_aksam",
+     "bas": 0.4,
+     "x": 0.5,
+     "pay": 1,
+     "ses": 0.35
+    }
+   ],
+   "pay": 0.2
+  },
+  {
+   "id": "h4",
+   "ton": "destansi",
+   "gec": 0.1,
+   "tr": "Sonra dalları ateşe verdiler ve sürüyü yamaca sürdüler.",
+   "en": "Then they lit the branches and drove the herd up the slope.",
+   "yazi": [
+    [
+     "Sonra dalları ateşe verdiler",
+     "Then they lit the branches"
+    ],
+    [
+     "ve sürüyü yamaca sürdüler.",
+     "and drove the herd up the slope."
+    ]
+   ],
+   "klip": [
+    {
+     "ad": "cira_isik",
+     "bas": 0.4,
+     "x": 0.5,
+     "pay": 1,
+     "ses": 0.35
+    }
+   ],
+   "pay": 0.2
+  },
+  {
+   "id": "h5",
+   "ton": "gergin",
+   "gec": 0.1,
+   "tr": "Nöbetçiler, binlerce ışığı kaçan ordu sandı.",
+   "en": "The guards took thousands of lights for a fleeing army.",
+   "yazi": [
+    [
+     "Nöbetçiler, binlerce ışığı",
+     "The guards took thousands of lights"
+    ],
+    [
+     "kaçan ordu sandı.",
+     "for a fleeing army."
+    ]
+   ],
+   "klip": [
+    {
+     "ad": "isik_yamac",
+     "bas": 2.0,
+     "x": 0.5,
+     "pay": 1,
+     "ses": 0.35
+    }
+   ],
+   "pay": 0.2
+  },
+  {
+   "id": "h6",
+   "ton": "merak",
+   "gec": 0.1,
+   "tr": "Işıkların peşine düştüler ve geçidi bıraktılar.",
+   "en": "They chased the lights and left the pass.",
+   "yazi": [
+    [
+     "Işıkların peşine düştüler",
+     "They chased the lights"
+    ],
+    [
+     "ve geçidi bıraktılar.",
+     "and left the pass."
+    ]
+   ],
+   "klip": [
+    {
+     "ad": "nobetci_kosar",
+     "bas": 0.4,
+     "x": 0.5,
+     "pay": 1,
+     "ses": 0.35
+    }
+   ],
+   "pay": 0.2
+  },
+  {
+   "id": "h7",
+   "ton": "destansi",
+   "gec": 0.1,
+   "tr": "Asıl ordu, o karanlık geçitten sessizce çıkıp gitti.",
+   "en": "The real army slipped quietly out through that dark pass.",
+   "yazi": [
+    [
+     "Asıl ordu, o karanlık geçitten",
+     "The real army slipped quietly"
+    ],
+    [
+     "sessizce çıkıp gitti.",
+     "out through that dark pass."
+    ]
+   ],
+   "klip": [
+    {
+     "ad": "gecit_bos",
+     "bas": 0.4,
+     "x": 0.5,
+     "pay": 1,
+     "ses": 0.35
+    }
+   ],
+   "pay": 0.2
+  },
+  {
+   "id": "h8",
+   "ton": "merak",
+   "gec": 0.1,
+   "tr": "Hannibal'ın filmi, Harp Sineması'nda.",
+   "en": "The full film is on Harp Sineması.",
+   "yazi": [
+    [
+     "Hannibal'ın filmi,",
+     "The full film"
+    ],
+    [
+     "Harp Sineması'nda.",
+     "is on Harp Sineması."
+    ]
+   ],
+   "klip": [
+    {
+     "ad": "hannibal_merkez",
+     "bas": 0.4,
+     "x": 0.5,
+     "pay": 1,
+     "ses": 0.35
+    }
+   ],
+   "pay": 0.2
+  }
+ ]
+}

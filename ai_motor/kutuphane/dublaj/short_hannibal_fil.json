@@ -1,0 +1,293 @@
+{
+ "muzik_bas": 60,
+ "hiz": 1.12,
+ "satir": [
+  {
+   "id": "h1",
+   "ton": "merak",
+   "gec": 0.05,
+   "tr": "Hannibal, filleri nehirden nasıl geçirdi? Onları kandırarak.",
+   "en": "How did Hannibal get elephants across a river? He fooled them.",
+   "yazi": [
+    [
+     "Hannibal, filleri nehirden",
+     "How did Hannibal get"
+    ],
+    [
+     "nasıl geçirdi?",
+     "elephants across a river?"
+    ],
+    [
+     "Onları kandırarak.",
+     "He fooled them."
+    ]
+   ],
+   "klip": [
+    {
+     "ad": "sal_nehir",
+     "bas": 0.4,
+     "x": 0.5,
+     "pay": 1,
+     "ses": 0.35
+    }
+   ],
+   "pay": 0.2,
+   "efekt": [
+    [
+     "motor/studyo/sfx_kutuphanesi/impact_deep_down.wav",
+     0,
+     0.6
+    ]
+   ]
+  },
+  {
+   "id": "h2",
+   "ton": "gergin",
+   "gec": 0.1,
+   "tr": "Milattan önce iki yüz on sekiz. Ordusunda otuz yedi savaş fili var.",
+   "en": "Two eighteen BC. His army has thirty-seven war elephants.",
+   "yazi": [
+    [
+     "MÖ 218.",
+     "218 BC."
+    ],
+    [
+     "Ordusunda otuz yedi",
+     "His army has thirty-seven"
+    ],
+    [
+     "savaş fili var.",
+     "war elephants."
+    ]
+   ],
+   "klip": [
+    {
+     "ad": "fil_kolu",
+     "bas": 0.4,
+     "x": 0.5,
+     "pay": 1,
+     "ses": 0.35
+    }
+   ],
+   "pay": 0.2,
+   "dev": [
+    "37",
+    0.1
+   ],
+   "efekt": [
+    [
+     "motor/studyo/sfx_kutuphanesi/impact_deep_down.wav",
+     0,
+     0.6
+    ]
+   ]
+  },
+  {
+   "id": "h3",
+   "ton": "sakin",
+   "gec": 0.1,
+   "tr": "Önünde Rhône Nehri akıyor. Filler suya girmek istemiyor.",
+   "en": "Before him runs the Rhône. The elephants refuse the water.",
+   "yazi": [
+    [
+     "Önünde Rhône Nehri akıyor.",
+     "Before him runs the Rhône."
+    ],
+    [
+     "Filler suya girmek istemiyor.",
+     "The elephants refuse the water."
+    ]
+   ],
+   "klip": [
+    {
+     "ad": "rhone_kiyi",
+     "bas": 0.4,
+     "x": 0.5,
+     "pay": 1,
+     "ses": 0.35
+    }
+   ],
+   "pay": 0.2
+  },
+  {
+   "id": "h4",
+   "ton": "merak",
+   "gec": 0.1,
+   "tr": "Askerler dev sallar kuruyor ve üstlerini toprakla kaplıyor.",
+   "en": "His men build giant rafts and cover them with earth.",
+   "yazi": [
+    [
+     "Askerler dev sallar kuruyor",
+     "His men build giant rafts"
+    ],
+    [
+     "ve üstlerini toprakla kaplıyor.",
+     "and cover them with earth."
+    ]
+   ],
+   "klip": [
+    {
+     "ad": "fil_sal",
+     "bas": 0.4,
+     "x": 0.5,
+     "pay": 1,
+     "ses": 0.35
+    }
+   ],
+   "pay": 0.2
+  },
+  {
+   "id": "h5",
+   "ton": "destansi",
+   "gec": 0.1,
+   "tr": "Filler, hâlâ karada yürüdüklerini sanıyor.",
+   "en": "The elephants think they are still walking on land.",
+   "yazi": [
+    [
+     "Filler, hâlâ karada",
+     "The elephants think they are"
+    ],
+    [
+     "yürüdüklerini sanıyor.",
+     "still walking on land."
+    ]
+   ],
+   "klip": [
+    {
+     "ad": "sal_nehir",
+     "bas": 2.2,
+     "x": 0.5,
+     "pay": 1,
+     "ses": 0.35
+    }
+   ],
+   "pay": 0.2
+  },
+  {
+   "id": "h6",
+   "ton": "gergin",
+   "gec": 0.1,
+   "tr": "Sonra sıra Alplere geliyor. Kar, uçurum ve yukarıdan yuvarlanan kayalar.",
+   "en": "Then come the Alps. Snow, cliffs, and rocks rolling from above.",
+   "yazi": [
+    [
+     "Sonra sıra Alplere geliyor.",
+     "Then come the Alps."
+    ],
+    [
+     "Kar, uçurum ve yukarıdan",
+     "Snow, cliffs, and rocks"
+    ],
+    [
+     "yuvarlanan kayalar.",
+     "rolling from above."
+    ]
+   ],
+   "klip": [
+    {
+     "ad": "alp_patika",
+     "bas": 0.4,
+     "x": 0.5,
+     "pay": 1,
+     "ses": 0.35
+    },
+    {
+     "ad": "kaya_duser",
+     "bas": 0.4,
+     "x": 0.5,
+     "pay": 1,
+     "ses": 0.35
+    }
+   ],
+   "pay": 0.2
+  },
+  {
+   "id": "h7",
+   "ton": "huzunlu",
+   "gec": 0.1,
+   "tr": "Dağı aşıyor ama ordusunun neredeyse yarısını kaybediyor.",
+   "en": "He crosses them, but loses almost half his army.",
+   "yazi": [
+    [
+     "Dağı aşıyor ama ordusunun",
+     "He crosses them,"
+    ],
+    [
+     "neredeyse yarısını kaybediyor.",
+     "but loses almost half his army."
+    ]
+   ],
+   "klip": [
+    {
+     "ad": "kar_zirve",
+     "bas": 0.4,
+     "x": 0.5,
+     "pay": 1,
+     "ses": 0.35
+    },
+    {
+     "ad": "hannibal_kar",
+     "bas": 0.4,
+     "x": 0.5,
+     "pay": 1,
+     "ses": 0.35
+    }
+   ],
+   "pay": 0.2
+  },
+  {
+   "id": "h8",
+   "ton": "destansi",
+   "gec": 0.1,
+   "tr": "Geriye kalanlarla, Roma'yı titretecek.",
+   "en": "With the rest, he will make Rome tremble.",
+   "yazi": [
+    [
+     "Geriye kalanlarla,",
+     "With the rest,"
+    ],
+    [
+     "Roma'yı titretecek.",
+     "he will make Rome tremble."
+    ]
+   ],
+   "klip": [
+    {
+     "ad": "fil_ova",
+     "bas": 0.4,
+     "x": 0.5,
+     "pay": 1,
+     "ses": 0.35
+    }
+   ],
+   "pay": 0.2
+  },
+  {
+   "id": "h9",
+   "ton": "merak",
+   "gec": 0.1,
+   "tr": "Hannibal'ın filmi, Harp Sineması'nda.",
+   "en": "The full film is on Harp Sineması.",
+   "yazi": [
+    [
+     "Hannibal'ın filmi,",
+     "The full film"
+    ],
+    [
+     "Harp Sineması'nda.",
+     "is on Harp Sineması."
+    ]
+   ],
+   "klip": [
+    {
+     "ad": "hannibal_yuz",
+     "bas": 0.4,
+     "x": 0.5,
+     "pay": 1,
+     "ses": 0.35
+    }
+   ],
+   "pay": 0.2
+  }
+ ]
+}
