@@ -1,4 +1,4 @@
-# Drakula 1462 yayın planı (Çarşamba 30 Aralık 19:00)
+# Drakula 1462 yayın planı (Salı 29 Aralık 19:00; kullanıcı onayı 28 Aralık 10:43)
 Başlık denemesi (Studio > Denemeler):
 A) Drakula, Fatih'i Öldürmek İçin Gece Baskın Yaptı | 1462
 B) Drakula'nın Fatih Sultan Mehmed'e Kurduğu Gece Pususu | 1462

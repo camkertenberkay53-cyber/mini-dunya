@@ -18,3 +18,8 @@ Dövüş kuralı (kullanıcı 22:00): darbeler bedene/zırha DEĞSİN ve hasar v
 Devam hazır: surlar_devam.json (14 çekim), kareler Flow'dan bilgisayara indi, kullanıcı Drive'a yükleyecek. Her klibin son yarısı durduğu için kullanılan süre ~%65. İlk klip (f01) y5_1.mp4'ü short/ içinde ister.
 
 ## 28 Aralık 08:26 KULLANICI KARARI: göz bakışı YOK. Tek, normal dış kamera (Hasan'ın 3-5 adım yanında/arkasında), baştan sona. (v2'de merdivende adam basamakların içinden geçti, sur üstünde gövde dağıldı.) Yeni plan surlar_tek.json (18 çekim). Açılışın y1_2 (0-3.35) ve y2_1 (0.17-2.2) kısmı zaten dış kamera, kullanılır. Klip geldikçe bakılır, bozuksa kart durdurulur.
+
+## 28 Aralık 10:45: YÖNTEM DEĞİŞTİ
+- LTX zinciri (son kareden devam) kullanıcıya göre FİYASKO: hareket bütünlüğü yok, bedenler iç içe geçiyor, yüz değişiyor. Bu yolla yeni klip ÇEKİLMEZ.
+- Çalışan yol: Google Flow > Omni 1.2 Flash, "İçerik öğeleri" (referans: "Soldier Hasan walking…"), 10 sn çekim + "Uzat" 10'ar sn. 360p saniyesi 1 kredi, 720p 3 kredi. 20 sn kesintisiz deneme 20 kredi: iki sur dövüşü + kule kapısı + merdiven dövüşü + çatı; ek yeri görünmüyor, yüz aynı. Proje b9002b70…, edit/5b152808….
+- Bakiye 31 kredi (23 Ocak'ta yenilenir). Klibi yalnız hareketli/sık karelerle denetle, seyrek kareyle "akıyor" deme.
