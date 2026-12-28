@@ -208,7 +208,7 @@ def k_kalan(cr, t, S, q):
     x, y = panel(cr, S, q, t, 960, 300); u = yum((t - 1.) / 2.2); kal = S['bas'] - (S['bas'] - S['son']) * u; r = TARAF[S['taraf']]
     for j in range(S['bas']):
         v = min(1., max(0., kal - j)); X, Y = x + 16 + (j % 23) * 38, y + 92 + (j // 23) * 40; a = q * gir(t, .25 + j * .012, .3); nokta(cr, X, Y, 12, SOLUK, a * .16); nokta(cr, X, Y, 12 * (.5 + .5 * v), r, a * v)
-    for j, m in enumerate(S['satir']): golge_metin(cr, m, x, y + 206 + j * 52, 46 if j == 0 else 31, font=B if j == 0 else M, renk=KREM if j == 0 else SOLUK, alfa=q * gir(t, .8 + .4 * j), kalin=j == 0)
+    for j, m in enumerate(S['satir']): golge_metin(cr, buyuk(m) if j == 0 else m, x, y + 206 + j * 52, 40 if j == 0 else 31, font=B if j == 0 else M, renk=KREM if j == 0 else SOLUK, alfa=q * gir(t, .8 + .4 * j), kalin=j == 0)
 
 
 # Savaş krokisi evreleri: birlik -> (x, y, en, boy, açı) ; 0-1 alan, Kartaca üstte, Roma altta, nehir solda. Son değer: görünürlük.
