@@ -16,3 +16,5 @@ Dövüş kuralı (kullanıcı 22:00): darbeler bedene/zırha DEĞSİN ve hasar v
 
 ## Açılış v2 (27 Aralık 22:50): 16,9 sn, durma yok (kesintisiz.py ile duran uçlar atıldı) → Drive HASAN_ACILIS_2.mp4. KULLANICI ONAYI BEKLENİYOR.
 Devam hazır: surlar_devam.json (14 çekim), kareler Flow'dan bilgisayara indi, kullanıcı Drive'a yükleyecek. Her klibin son yarısı durduğu için kullanılan süre ~%65. İlk klip (f01) y5_1.mp4'ü short/ içinde ister.
+
+## 28 Aralık 08:26 KULLANICI KARARI: göz bakışı YOK. Tek, normal dış kamera (Hasan'ın 3-5 adım yanında/arkasında), baştan sona. (v2'de merdivende adam basamakların içinden geçti, sur üstünde gövde dağıldı.) Yeni plan surlar_tek.json (18 çekim). Açılışın y1_2 (0-3.35) ve y2_1 (0.17-2.2) kısmı zaten dış kamera, kullanılır. Klip geldikçe bakılır, bozuksa kart durdurulur.
