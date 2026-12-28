@@ -146,14 +146,6 @@
 "hareket": "The boats row, the rafts drift slowly across the current. The camera flies slowly beside them. One continuous shot, natural real-time speed, nobody touches or passes through anybody. Sound: oars, river water, no music, no speech."
 },
 {
-"id": "fil_kolu",
-"sure": 5,
-"deneme": 1,
-"ref": "-",
-"kare": "Live-action historical epic film frame, 16:9, photographic, natural slightly faded colours, plain worn clothes, unposed, 3rd century BC. Low wide view of three small North African war elephants with large ears, carrying only one driver, no towers walking in single file up a rocky mountain track, soldiers in wool cloaks between them with clear gaps, cold daylight, snowy peaks behind. No text, no symbols, no emblems, no flags, no modern objects, no roads, no stirrups, no towers on elephants, no rectangular shields, no plate-band armour, every body separate.",
-"hareket": "The elephants walk slowly uphill, ears move, breath steams. The camera glides slowly beside them. One continuous shot, natural real-time speed, nobody touches or passes through anybody. Sound: heavy steps, breath, wind, no music, no speech."
-},
-{
 "id": "kaya_duser",
 "sure": 5,
 "deneme": 1,
@@ -240,14 +232,6 @@
 "ref": "-",
 "kare": "Live-action historical epic film frame, 16:9, photographic, natural slightly faded colours, plain worn clothes, unposed, 3rd century BC. Wide view of a flooded grey marsh, exhausted soldiers and mules wade in a long loose line through shallow water and reeds, dim light. No text, no symbols, no emblems, no flags, no modern objects, no roads, no stirrups, no towers on elephants, no rectangular shields, no plate-band armour, every body separate.",
 "hareket": "The line wades slowly forward, reeds bend, water ripples. The camera flies slowly beside them. One continuous shot, natural real-time speed, nobody touches or passes through anybody. Sound: wading in water, frogs, no music, no speech."
-},
-{
-"id": "hannibal_hasta",
-"sure": 5,
-"deneme": 1,
-"ref": "G",
-"kare": "Live-action historical epic film frame, 16:9, photographic, natural slightly faded colours, plain worn clothes, unposed, 3rd century BC. Use exactly the same man from the reference image: same face, same short dark curly beard, his right eye blind and pale, same dark blue-grey wool cloak over a bronze muscle cuirass. He rides on the back of a small grey elephant through a misty marsh, waist up, wrapped in his cloak, tired, a linen bandage over his right eye. One single man, one single picture. No text, no symbols, no emblems, no flags, no modern objects, no roads, no stirrups, no towers on elephants, no rectangular shields, no plate-band armour, every body separate.",
-"hareket": "He sways with the slow steps and looks ahead with his left eye. His face stays visible to the camera, he does not turn away, his mouth stays closed. Mist drifts. The camera moves slowly beside him. One continuous shot, natural real-time speed, nobody touches or passes through anybody. Sound: slow heavy steps in water, no music, no speech."
 },
 {
 "id": "yalniz_fil",
@@ -352,14 +336,6 @@
 "ref": "-",
 "kare": "Live-action historical epic film frame, 16:9, photographic, natural slightly faded colours, plain worn clothes, unposed, 3rd century BC. Very high aerial view of a very deep and narrow block formation of thousands of Roman legionaries of 216 BC in bronze helmets with short feathers, chainmail or a small square bronze chest plate, plain dark red tunics and tall oval shields with plain dark red faces on a dry plain, smaller cavalry groups on both far sides, a river on the left. No text, no symbols, no emblems, no flags, no modern objects, no roads, no stirrups, no towers on elephants, no rectangular shields, no plate-band armour, every body separate.",
 "hareket": "The huge block closes its ranks and stands, dust drifts. The camera slowly rises. One continuous shot, natural real-time speed, nobody touches or passes through anybody. Sound: thousands of men, shields, no music, no speech."
-},
-{
-"id": "kocbasi",
-"sure": 5,
-"deneme": 1,
-"ref": "-",
-"kare": "Live-action historical epic film frame, 16:9, photographic, natural slightly faded colours, plain worn clothes, unposed, 3rd century BC. Front view from slightly above, a deep mass of Roman legionaries of 216 BC in bronze helmets with short feathers, chainmail or a small square bronze chest plate, plain dark red tunics and tall oval shields with plain dark red faces walks straight toward the camera on dry ground, dust behind. No text, no symbols, no emblems, no flags, no modern objects, no roads, no stirrups, no towers on elephants, no rectangular shields, no plate-band armour, every body separate.",
-"hareket": "The mass walks forward at a steady pace and stops with shields up. The camera moves slowly backward. One continuous shot, natural real-time speed, nobody touches or passes through anybody. Sound: heavy marching feet, no music, no speech."
 },
 {
 "id": "galyali_hat",

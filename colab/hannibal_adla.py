@@ -1,9 +1,9 @@
-"""Son 94 kareyi çekim sırasına göre adlandırır + adlı temas sayfası. python3 colab/hannibal_adla.py /content/h.zip /content/hkare"""
+"""Son 92 kareyi çekim sırasına göre adlandırır + adlı temas sayfası. python3 colab/hannibal_adla.py /content/h.zip /content/hkare"""
 import io, json, os, sys, zipfile
 from PIL import Image, ImageDraw
 os.chdir(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))); P = "ai_motor/kutuphane/duzenler/"
 C = [x["id"] for x in json.load(open(P + "hannibal_cekim.json"))["cekim"]]
-YOK = "hannibal_doner hannibal_aksam hannibal_yasli hannibal_son paullus paullus_yarali varro varro_isaret varro_kacis skipio_genc mago_yol komuta_cadir".split()
+YOK = "hannibal_doner hannibal_aksam hannibal_yasli hannibal_son paullus paullus_yarali varro varro_isaret varro_kacis skipio_genc mago_yol komuta_cadir alp_patika kocbasi".split()
 SON = "hannibal_yuz hannibal_kar hannibal_hasta hannibal_merkez hannibal_sirt".split()
 S = [c for c in C if c not in YOK + SON] + SON; O = sys.argv[2]; os.makedirs(O, exist_ok=True)
 Z = zipfile.ZipFile(sys.argv[1]); L = [i for i in Z.infolist() if i.filename.lower().endswith((".jpg", ".png"))][-len(S):]

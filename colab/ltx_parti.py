@@ -14,7 +14,7 @@ def komut(x, n):
     k += ["--image", f"{KR}/{x['id']}.jpg", "0", "1.0"]
     for ad, t in x.get("ara", []): k += ["--image", f"{KR}/{ad}.jpg", str(int(t * 24)), str(x.get("guc", 0.7)), "guide"]      # ara ana kareler: [ad, saniye]
     if os.path.exists(f"{KR}/{x['id']}_son.jpg"): k += ["--image", f"{KR}/{x['id']}_son.jpg", str(x["sure"] * 24), str(x.get("son_guc", 0.9)), "guide"]      # son kare varsa bitişi sabitler
-    return k + ["--prompt", x["hareket"], "--width", str(en), "--height", str(boy), "--num-frames", str(x["sure"] * 24 + 1), "--frame-rate", "24", "--seed", str(41 + n), "--quantization", "fp8-cast", "--output-path", f"{C}/{x['id']}_{n}.mp4"]
+    return k + ["--prompt", x["hareket"], "--width", str(en), "--height", str(boy), "--num-frames", str(x["sure"] * 24 + 1), "--frame-rate", "24", "--seed", str(41 + n), "--quantization", "fp8-cast", *os.environ.get("EK", "").split(), "--output-path", f"{C}/{x['id']}_{n}.mp4"]
 
 
 if __name__ == "__main__":
