@@ -4,9 +4,9 @@ import json, os, sys, time, traceback
 B = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, B); PL, KR, C = map(os.path.abspath, sys.argv[1:4]); sys.argv = [sys.argv[0], PL, KR, C]
 os.environ.setdefault("PYTORCH_CUDA_ALLOC_CONF", "expandable_segments:True"); import ltx_parti as LP
 os.chdir(LP.D); import torch, ltx_pipelines.distilled as D
-from ltx_core.loader.placement import Placement, RetentionPolicy
 from ltx_core.loader.registry import ModelRegistry
-R = ModelRegistry(placement_policy=RetentionPolicy(clean=Placement(torch.device("cpu"), pin_memory=True))); ASIL = D.DistilledPipeline; H = {}
+R = ModelRegistry();      # ağırlık bellekte TUTULMAZ: 117 GB sınırlı kartta işlemcide fp8 çevirisi 2,5 dk takıldı (28 Aralık); yalnız açılış ve iskelet tekrarı kalkar
+ASIL = D.DistilledPipeline; H = {}
 
 
 def boru(**k):
