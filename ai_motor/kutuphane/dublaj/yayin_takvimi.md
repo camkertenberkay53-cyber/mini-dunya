@@ -105,3 +105,8 @@ Sahneler yapay zekâ ile üretilmiş temsilî canlandırmalardır.
 Hepsinin altı: 🎬 Filmin tamamı: Fatih Sultan Mehmet'in Eflak Seferi, Harp Sineması kanalında. · Sahneler yapay zekâ ile üretilmiş temsilî canlandırmalardır. · #fatihsultanmehmet #drakula #osmanlı #tarih #shorts
 **EN description:** The true story behind the name Dracula and Sultan Mehmed II's Wallachia campaign of 1462. Full film on Harp Sineması. Scenes are AI-generated reconstructions.
 İlgili video: 9ihlxyEQK2M (film herkese açık olunca bağlanır; planlıyken bağlanmazsa salı 19:00'dan sonra).
+
+### Durum 28 Aralık 12:40
+- Drakula Shorts: `ad` = I0d1_KS6SHY (28 Aralık 15:00), `kale` = 7b7BdRqr9cQ (28 Aralık 21:00) planlandı; İngilizce başlık ve açıklama girildi, İngilizce ses ve altyazı yok. `radu` yeniden basıldı, 29 Aralık 12:30 için kullanıcının yüklemesi bekleniyor.
+- Hannibal: seslendirme hazır (Drive isler/hannibal_cannae, 7,9 dk; HIZ=1.06 ARA=0.6).
+- Flow kareleri hazır: lejyon_derin (ilk Cannae kuş bakışı), alp_patika, ova_safak, lejyon_akar, lejyon_yakin, kartaca_hat, toz_ova, kalkan_yakin, gunes_yukselir, cember_kus, kartaca_liman, yemin, cocuk_el, hamilkar, saguntum, elci_gelir, elci_kivrim, kartaca_meclis, savas_ilani (19). Flow kullanım sınırı 12:38'de doldu; sıradaki kare ispanya_yuruyus (hannibal_flow.txt sırası), yüzlü kareler referansla.
