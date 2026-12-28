@@ -1,0 +1,852 @@
+{
+ "konu": "Hannibal ve Cannae",
+ "portre": {
+  "H": "Character reference sheet, photographic, neutral grey background, one man shown three times side by side: front, three-quarter and profile, chest up. Carthaginian general about thirty, olive skin, short dark curly hair and short dark curly beard, both eyes healthy brown, strong nose, dark blue-grey wool cloak over a plain bronze muscle cuirass, calm serious face, mouth closed.",
+  "P": "one Roman consul about fifty-five, short grey hair, clean-shaven, lined thoughtful face, dark red cloak over a plain bronze cuirass",
+  "V": "one Roman consul about forty-five, short dark hair, heavy jaw, clean-shaven, confident face, dark red cloak over chainmail",
+  "S": "one young Roman officer about twenty, short light brown hair, clean-shaven, plain dark red tunic and chainmail, determined face",
+  "M": "one Carthaginian officer about twenty-five, short black beard, olive skin, blue-grey cloak"
+ },
+ "cekim": [
+  {
+   "id": "ova_safak",
+   "sure": 5,
+   "deneme": 1,
+   "ref": "-",
+   "kare": "Live-action historical epic film frame, 16:9, photographic, natural slightly faded colours, plain worn clothes, unposed, 3rd century BC. Dawn, very high aerial view of a wide dry summer plain in southern Italy with a shallow winding river on the left, two huge army camps of small tents far apart, thin smoke. No text, no symbols, no emblems, no flags, no modern objects, no roads, no stirrups, no towers on elephants, no rectangular shields, no plate-band armour, every body separate.",
+   "hareket": "Smoke rises, light spreads over the plain, tiny figures move in the camps. The camera flies slowly forward. One continuous shot, natural real-time speed, nobody touches or passes through anybody. Sound: soft wind, distant camp murmur, no music, no speech."
+  },
+  {
+   "id": "lejyon_akar",
+   "sure": 5,
+   "deneme": 1,
+   "ref": "-",
+   "kare": "Live-action historical epic film frame, 16:9, photographic, natural slightly faded colours, plain worn clothes, unposed, 3rd century BC. High aerial view of an enormous column of Roman legionaries of 216 BC in bronze helmets with short feathers, chainmail or a small square bronze chest plate, plain dark red tunics and tall oval shields with plain dark red faces pouring out of a camp onto a dry plain in many separate blocks, dust. No text, no symbols, no emblems, no flags, no modern objects, no roads, no stirrups, no towers on elephants, no rectangular shields, no plate-band armour, every body separate.",
+   "hareket": "The blocks march forward at a steady pace, dust rises behind them. The camera flies slowly beside them. One continuous shot, natural real-time speed, nobody touches or passes through anybody. Sound: thousands of marching feet, no music, no speech."
+  },
+  {
+   "id": "lejyon_yakin",
+   "sure": 5,
+   "deneme": 1,
+   "ref": "-",
+   "kare": "Live-action historical epic film frame, 16:9, photographic, natural slightly faded colours, plain worn clothes, unposed, 3rd century BC. Low side view of one rank of Roman legionaries of 216 BC in bronze helmets with short feathers, chainmail or a small square bronze chest plate, plain dark red tunics and tall oval shields with plain dark red faces, marching from left to right, wide gaps to the rank behind, dust at their feet. No text, no symbols, no emblems, no flags, no modern objects, no roads, no stirrups, no towers on elephants, no rectangular shields, no plate-band armour, every body separate.",
+   "hareket": "The rank marches past at a steady pace, shields swing slightly. The camera glides beside them. One continuous shot, natural real-time speed, nobody touches or passes through anybody. Sound: marching feet, shields and mail, no music, no speech."
+  },
+  {
+   "id": "kartaca_hat",
+   "sure": 5,
+   "deneme": 1,
+   "ref": "-",
+   "kare": "Live-action historical epic film frame, 16:9, photographic, natural slightly faded colours, plain worn clothes, unposed, 3rd century BC. High wide view of a long thin line of Gallic and Iberian infantry, Gauls bare-chested with long hair and long oval plain shields, Iberians in short white linen tunics with a thin purple edge and Carthaginian soldiers in worn wool cloaks, simple bronze helmets and plain blue-grey round shields standing on a dry plain, clearly thin, empty ground in front of them, a river far left. No text, no symbols, no emblems, no flags, no modern objects, no roads, no stirrups, no towers on elephants, no rectangular shields, no plate-band armour, every body separate.",
+   "hareket": "The men stand and shift their weight, cloaks move in the wind, dust drifts across the empty ground. The camera glides slowly along the line. One continuous shot, natural real-time speed, nobody touches or passes through anybody. Sound: wind over a silent army, no music, no speech."
+  },
+  {
+   "id": "hannibal_yuz",
+   "sure": 5,
+   "deneme": 1,
+   "ref": "G",
+   "kare": "Live-action historical epic film frame, 16:9, photographic, natural slightly faded colours, plain worn clothes, unposed, 3rd century BC. Use exactly the same man from the reference image: same face, same short dark curly beard, his right eye blind and pale, same dark blue-grey wool cloak over a bronze muscle cuirass. Morning light, he sits on a dark horse, chest up, three-quarter view, calm, looking across the plain, out-of-focus soldiers far behind. One single man, one single picture. No text, no symbols, no emblems, no flags, no modern objects, no roads, no stirrups, no towers on elephants, no rectangular shields, no plate-band armour, every body separate.",
+   "hareket": "He looks ahead and blinks once. His face stays visible to the camera, he does not turn away, his mouth stays closed. His cloak moves in the wind. The camera moves very slowly closer. One continuous shot, natural real-time speed, nobody touches or passes through anybody. Sound: wind, a horse breathing, no music, no speech."
+  },
+  {
+   "id": "toz_ova",
+   "sure": 5,
+   "deneme": 1,
+   "ref": "-",
+   "kare": "Live-action historical epic film frame, 16:9, photographic, natural slightly faded colours, plain worn clothes, unposed, 3rd century BC. Late afternoon, high aerial view of a wide empty trampled plain covered with drifting dust, scattered dropped shields and spears, no people. No text, no symbols, no emblems, no flags, no modern objects, no roads, no stirrups, no towers on elephants, no rectangular shields, no plate-band armour, every body separate.",
+   "hareket": "Dust drifts slowly over the plain, light fades. The camera moves slowly forward. One continuous shot, natural real-time speed, nobody touches or passes through anybody. Sound: low empty wind, no music, no speech."
+  },
+  {
+   "id": "kalkan_yakin",
+   "sure": 5,
+   "deneme": 1,
+   "ref": "-",
+   "kare": "Live-action historical epic film frame, 16:9, photographic, natural slightly faded colours, plain worn clothes, unposed, 3rd century BC. Close view of a row of tall oval plain dark red shields held edge to edge, bronze helmets above them out of focus, dust. No text, no symbols, no emblems, no flags, no modern objects, no roads, no stirrups, no towers on elephants, no rectangular shields, no plate-band armour, every body separate.",
+   "hareket": "The shields shift slightly and lock into place one after another. The camera glides slowly along the row. One continuous shot, natural real-time speed, nobody touches or passes through anybody. Sound: wood on wood, breathing, no music, no speech."
+  },
+  {
+   "id": "gunes_yukselir",
+   "sure": 5,
+   "deneme": 1,
+   "ref": "-",
+   "kare": "Live-action historical epic film frame, 16:9, photographic, natural slightly faded colours, plain worn clothes, unposed, 3rd century BC. Low view across dry grass toward a big hot rising sun, dark tiny silhouettes of distant infantry on the horizon. No text, no symbols, no emblems, no flags, no modern objects, no roads, no stirrups, no towers on elephants, no rectangular shields, no plate-band armour, every body separate.",
+   "hareket": "Grass moves in the wind, the heat shimmers, the distant line stands still. The camera is almost still. One continuous shot, natural real-time speed, nobody touches or passes through anybody. Sound: cicadas, hot wind, no music, no speech."
+  },
+  {
+   "id": "cember_kus",
+   "sure": 5,
+   "deneme": 1,
+   "ref": "-",
+   "kare": "Live-action historical epic film frame, 16:9, photographic, natural slightly faded colours, plain worn clothes, unposed, 3rd century BC. Straight top-down aerial view of a dense dark red mass of infantry on a dry plain, completely surrounded by a thinner pale and blue-grey ring of infantry with a clear gap of empty ground between them, dust. No text, no symbols, no emblems, no flags, no modern objects, no roads, no stirrups, no towers on elephants, no rectangular shields, no plate-band armour, every body separate.",
+   "hareket": "The ring slowly closes a few steps inward, dust drifts across, the gap stays open. The camera slowly descends. One continuous shot, natural real-time speed, nobody touches or passes through anybody. Sound: a far roar of thousands, no music, no speech."
+  },
+  {
+   "id": "hannibal_sirt",
+   "sure": 5,
+   "deneme": 1,
+   "ref": "G",
+   "kare": "Live-action historical epic film frame, 16:9, photographic, natural slightly faded colours, plain worn clothes, unposed, 3rd century BC. Use exactly the same man from the reference image: same face, same short dark curly beard, his right eye blind and pale, same dark blue-grey wool cloak over a bronze muscle cuirass. Seen from behind and slightly to the side on a low hill at sunset, he sits on a dark horse, looking over a huge quiet plain far below. One single man, one single picture. No text, no symbols, no emblems, no flags, no modern objects, no roads, no stirrups, no towers on elephants, no rectangular shields, no plate-band armour, every body separate.",
+   "hareket": "He sits still and looks at the horizon, the cloak and the mane move in the wind. The camera moves slowly backward. One continuous shot, natural real-time speed, nobody touches or passes through anybody. Sound: evening wind, no music, no speech."
+  },
+  {
+   "id": "kartaca_liman",
+   "sure": 5,
+   "deneme": 1,
+   "ref": "-",
+   "kare": "Live-action historical epic film frame, 16:9, photographic, natural slightly faded colours, plain worn clothes, unposed, 3rd century BC. Morning, high aerial view of ancient Carthage: a round harbour with ship sheds and moored oared galleys, white flat-roofed houses on a hill, blue sea. No text, no symbols, no emblems, no flags, no modern objects, no roads, no stirrups, no towers on elephants, no rectangular shields, no plate-band armour, every body separate.",
+   "hareket": "Small ships move slowly in the harbour, gulls cross, water glitters. The camera flies slowly forward over the harbour. One continuous shot, natural real-time speed, nobody touches or passes through anybody. Sound: gulls, harbour water, no music, no speech."
+  },
+  {
+   "id": "yemin",
+   "sure": 5,
+   "deneme": 1,
+   "ref": "-",
+   "kare": "Live-action historical epic film frame, 16:9, photographic, natural slightly faded colours, plain worn clothes, unposed, 3rd century BC. Dim stone hall with oil lamps, a tall bearded commander in a blue-grey cloak seen from behind and a boy about nine in a plain white tunic stand before a simple stone altar with a small fire. No text, no symbols, no emblems, no flags, no modern objects, no roads, no stirrups, no towers on elephants, no rectangular shields, no plate-band armour, every body separate.",
+   "hareket": "The small fire flickers, the boy slowly raises his hand toward the altar, the man stands still beside him. The camera moves very slowly closer. One continuous shot, natural real-time speed, nobody touches or passes through anybody. Sound: a small fire, a silent hall, no music, no speech."
+  },
+  {
+   "id": "cocuk_el",
+   "sure": 5,
+   "deneme": 1,
+   "ref": "-",
+   "kare": "Live-action historical epic film frame, 16:9, photographic, natural slightly faded colours, plain worn clothes, unposed, 3rd century BC. Close view of a boy's hand resting flat on a plain stone altar in warm lamp light, beside it a man's larger hand, a small fire behind out of focus. No text, no symbols, no emblems, no flags, no modern objects, no roads, no stirrups, no towers on elephants, no rectangular shields, no plate-band armour, every body separate.",
+   "hareket": "The boy's hand presses down on the stone, light flickers over both hands. The camera is almost still. One continuous shot, natural real-time speed, nobody touches or passes through anybody. Sound: a small fire, no music, no speech."
+  },
+  {
+   "id": "hamilkar",
+   "sure": 5,
+   "deneme": 1,
+   "ref": "-",
+   "kare": "Live-action historical epic film frame, 16:9, photographic, natural slightly faded colours, plain worn clothes, unposed, 3rd century BC. Chest-up view of a weathered Carthaginian commander about forty-five with a dark beard streaked with grey, blue-grey cloak, bronze cuirass, standing on the deck of a wooden ship, sea behind. No text, no symbols, no emblems, no flags, no modern objects, no roads, no stirrups, no towers on elephants, no rectangular shields, no plate-band armour, every body separate.",
+   "hareket": "He looks ahead over the sea and blinks once. His face stays visible to the camera, he does not turn away, his mouth stays closed. Cloak and beard move in the wind. The camera moves very slowly closer. One continuous shot, natural real-time speed, nobody touches or passes through anybody. Sound: sea wind, creaking wood, no music, no speech."
+  },
+  {
+   "id": "saguntum",
+   "sure": 5,
+   "deneme": 1,
+   "ref": "-",
+   "kare": "Live-action historical epic film frame, 16:9, photographic, natural slightly faded colours, plain worn clothes, unposed, 3rd century BC. Daylight, wide high view of a walled hill town in ancient Spain under siege, stone walls on a rocky ridge, wooden siege works and Carthaginian soldiers in worn wool cloaks, simple bronze helmets and plain blue-grey round shields in small groups at a distance below, smoke behind the wall. No text, no symbols, no emblems, no flags, no modern objects, no roads, no stirrups, no towers on elephants, no rectangular shields, no plate-band armour, every body separate.",
+   "hareket": "Smoke drifts over the wall, soldiers carry timber up the slope with wide gaps. The camera flies slowly around the hill. One continuous shot, natural real-time speed, nobody touches or passes through anybody. Sound: distant hammering, wind, no music, no speech."
+  },
+  {
+   "id": "elci_gelir",
+   "sure": 5,
+   "deneme": 1,
+   "ref": "-",
+   "kare": "Live-action historical epic film frame, 16:9, photographic, natural slightly faded colours, plain worn clothes, unposed, 3rd century BC. A stone street of ancient Carthage in daylight, five elderly Roman envoys in plain off-white togas walk in a loose row toward the camera, citizens stand far aside. No text, no symbols, no emblems, no flags, no modern objects, no roads, no stirrups, no towers on elephants, no rectangular shields, no plate-band armour, every body separate.",
+   "hareket": "The envoys walk calmly toward the camera, their togas move, citizens watch. The camera moves slowly backward. One continuous shot, natural real-time speed, nobody touches or passes through anybody. Sound: footsteps on stone, a hushed crowd, no music, no speech."
+  },
+  {
+   "id": "elci_kivrim",
+   "sure": 5,
+   "deneme": 1,
+   "ref": "-",
+   "kare": "Live-action historical epic film frame, 16:9, photographic, natural slightly faded colours, plain worn clothes, unposed, 3rd century BC. Close view of an old Roman envoy's hands gathering and holding a deep fold of his plain off-white toga at his chest, dim council hall behind out of focus. No text, no symbols, no emblems, no flags, no modern objects, no roads, no stirrups, no towers on elephants, no rectangular shields, no plate-band armour, every body separate.",
+   "hareket": "The hands slowly gather the fold of cloth and hold it tight. The camera moves very slowly closer. One continuous shot, natural real-time speed, nobody touches or passes through anybody. Sound: cloth, a silent hall, no music, no speech."
+  },
+  {
+   "id": "kartaca_meclis",
+   "sure": 5,
+   "deneme": 1,
+   "ref": "-",
+   "kare": "Live-action historical epic film frame, 16:9, photographic, natural slightly faded colours, plain worn clothes, unposed, 3rd century BC. Wide view of a dim columned council hall, about twenty bearded Carthaginian elders in long plain blue and ochre robes seated far apart on stone steps, one Roman envoy in an off-white toga standing alone in the centre. No text, no symbols, no emblems, no flags, no modern objects, no roads, no stirrups, no towers on elephants, no rectangular shields, no plate-band armour, every body separate.",
+   "hareket": "Several elders lean forward, one slowly raises a hand, lamp light flickers. The camera glides slowly sideways. One continuous shot, natural real-time speed, nobody touches or passes through anybody. Sound: murmur in a stone hall, no music, no speech."
+  },
+  {
+   "id": "savas_ilani",
+   "sure": 5,
+   "deneme": 1,
+   "ref": "-",
+   "kare": "Live-action historical epic film frame, 16:9, photographic, natural slightly faded colours, plain worn clothes, unposed, 3rd century BC. The old Roman envoy in an off-white toga stands alone in a dim columned hall, waist up, and lets the gathered fold of his toga fall open, stern face, mouth closed. No text, no symbols, no emblems, no flags, no modern objects, no roads, no stirrups, no towers on elephants, no rectangular shields, no plate-band armour, every body separate.",
+   "hareket": "He lets the fold of cloth drop and stands still, looking ahead. The camera moves very slowly closer. One continuous shot, natural real-time speed, nobody touches or passes through anybody. Sound: cloth falling, silence, no music, no speech."
+  },
+  {
+   "id": "ispanya_yuruyus",
+   "sure": 5,
+   "deneme": 1,
+   "ref": "-",
+   "kare": "Live-action historical epic film frame, 16:9, photographic, natural slightly faded colours, plain worn clothes, unposed, 3rd century BC. Spring, high aerial view of a very long army column with pack mules, riders without stirrups on small horses and a few small North African war elephants with large ears, carrying only one driver, no towers crossing a dry yellow Spanish plateau. No text, no symbols, no emblems, no flags, no modern objects, no roads, no stirrups, no towers on elephants, no rectangular shields, no plate-band armour, every body separate.",
+   "hareket": "The long column moves steadily forward, dust drifts. The camera flies slowly along it. One continuous shot, natural real-time speed, nobody touches or passes through anybody. Sound: marching, hooves, wind, no music, no speech."
+  },
+  {
+   "id": "galya_orman",
+   "sure": 5,
+   "deneme": 1,
+   "ref": "-",
+   "kare": "Live-action historical epic film frame, 16:9, photographic, natural slightly faded colours, plain worn clothes, unposed, 3rd century BC. Green Gallic river valley with oak forest, a long column of Carthaginian soldiers in worn wool cloaks, simple bronze helmets and plain blue-grey round shields and pack mules walking along a grassy track beside the trees, morning mist. No text, no symbols, no emblems, no flags, no modern objects, no roads, no stirrups, no towers on elephants, no rectangular shields, no plate-band armour, every body separate.",
+   "hareket": "The column walks steadily, mist drifts between the trees. The camera glides beside it. One continuous shot, natural real-time speed, nobody touches or passes through anybody. Sound: marching on grass, birds, no music, no speech."
+  },
+  {
+   "id": "alp_uzak",
+   "sure": 5,
+   "deneme": 1,
+   "ref": "-",
+   "kare": "Live-action historical epic film frame, 16:9, photographic, natural slightly faded colours, plain worn clothes, unposed, 3rd century BC. Wide view from low green foothills toward a gigantic wall of snowy Alpine peaks, in the foreground the backs of a few resting soldiers in wool cloaks, small. No text, no symbols, no emblems, no flags, no modern objects, no roads, no stirrups, no towers on elephants, no rectangular shields, no plate-band armour, every body separate.",
+   "hareket": "Clouds move slowly across the peaks, cloaks move in the wind. The camera rises slowly. One continuous shot, natural real-time speed, nobody touches or passes through anybody. Sound: cold wind, no music, no speech."
+  },
+  {
+   "id": "rhone_kiyi",
+   "sure": 5,
+   "deneme": 1,
+   "ref": "-",
+   "kare": "Live-action historical epic film frame, 16:9, photographic, natural slightly faded colours, plain worn clothes, unposed, 3rd century BC. Wide view of a broad fast grey-green river, on the near bank several small North African war elephants with large ears, carrying only one driver, no towers stand and refuse to enter the water, drivers beside them, soldiers far apart. No text, no symbols, no emblems, no flags, no modern objects, no roads, no stirrups, no towers on elephants, no rectangular shields, no plate-band armour, every body separate.",
+   "hareket": "An elephant steps back from the water and raises its trunk, water flows fast. The camera moves slowly sideways. One continuous shot, natural real-time speed, nobody touches or passes through anybody. Sound: a wide river, an elephant's trumpet, no music, no speech."
+  },
+  {
+   "id": "fil_sal",
+   "sure": 5,
+   "deneme": 1,
+   "ref": "-",
+   "kare": "Live-action historical epic film frame, 16:9, photographic, natural slightly faded colours, plain worn clothes, unposed, 3rd century BC. One small North African war elephant with large ears, carrying one driver, no towers stands on a big wide log raft completely covered with earth and grass, tied to a river bank, a few men stand apart on the bank. No text, no symbols, no emblems, no flags, no modern objects, no roads, no stirrups, no towers on elephants, no rectangular shields, no plate-band armour, every body separate.",
+   "hareket": "The elephant takes two calm steps onto the earth-covered raft, the raft dips slightly. The camera is almost still. One continuous shot, natural real-time speed, nobody touches or passes through anybody. Sound: heavy steps on wood and earth, water, no music, no speech."
+  },
+  {
+   "id": "sal_nehir",
+   "sure": 5,
+   "deneme": 1,
+   "ref": "-",
+   "kare": "Live-action historical epic film frame, 16:9, photographic, natural slightly faded colours, plain worn clothes, unposed, 3rd century BC. High aerial view of a broad river with two large earth-covered log rafts, each carrying two small grey elephants, towed by several rowing boats. No text, no symbols, no emblems, no flags, no modern objects, no roads, no stirrups, no towers on elephants, no rectangular shields, no plate-band armour, every body separate.",
+   "hareket": "The boats row, the rafts drift slowly across the current. The camera flies slowly beside them. One continuous shot, natural real-time speed, nobody touches or passes through anybody. Sound: oars, river water, no music, no speech."
+  },
+  {
+   "id": "fil_kolu",
+   "sure": 5,
+   "deneme": 1,
+   "ref": "-",
+   "kare": "Live-action historical epic film frame, 16:9, photographic, natural slightly faded colours, plain worn clothes, unposed, 3rd century BC. Low wide view of three small North African war elephants with large ears, carrying only one driver, no towers walking in single file up a rocky mountain track, soldiers in wool cloaks between them with clear gaps, cold daylight, snowy peaks behind. No text, no symbols, no emblems, no flags, no modern objects, no roads, no stirrups, no towers on elephants, no rectangular shields, no plate-band armour, every body separate.",
+   "hareket": "The elephants walk slowly uphill, ears move, breath steams. The camera glides slowly beside them. One continuous shot, natural real-time speed, nobody touches or passes through anybody. Sound: heavy steps, breath, wind, no music, no speech."
+  },
+  {
+   "id": "alp_patika",
+   "sure": 5,
+   "deneme": 1,
+   "ref": "-",
+   "kare": "Live-action historical epic film frame, 16:9, photographic, natural slightly faded colours, plain worn clothes, unposed, 3rd century BC. High in the snowy Alps under a grey sky, wide view, a long column of Carthaginian soldiers in worn wool cloaks, simple bronze helmets and plain blue-grey round shields, pack mules and a few small North African war elephants with large ears, carrying only one driver, no towers climbs a narrow rocky path along a steep mountain side, huge peaks behind, deep valley on the right. No text, no symbols, no emblems, no flags, no modern objects, no roads, no stirrups, no towers on elephants, no rectangular shields, no plate-band armour, every body separate.",
+   "hareket": "The column climbs slowly, light snow falls, clouds drift between the peaks. The camera flies slowly forward. One continuous shot, natural real-time speed, nobody touches or passes through anybody. Sound: mountain wind, distant steps, no music, no speech."
+  },
+  {
+   "id": "kaya_duser",
+   "sure": 5,
+   "deneme": 1,
+   "ref": "-",
+   "kare": "Live-action historical epic film frame, 16:9, photographic, natural slightly faded colours, plain worn clothes, unposed, 3rd century BC. A narrow Alpine gorge seen from below, tribesmen in fur cloaks as small figures on the cliff edge high above, a few large rocks tumbling down the slope far in front of a stopped column. No text, no symbols, no emblems, no flags, no modern objects, no roads, no stirrups, no towers on elephants, no rectangular shields, no plate-band armour, every body separate.",
+   "hareket": "Rocks tumble and bounce down the slope and stop in dust, the soldiers raise their shields and stand still. The camera shakes slightly. One continuous shot, natural real-time speed, nobody touches or passes through anybody. Sound: falling rocks, echo, no music, no speech."
+  },
+  {
+   "id": "urken_at",
+   "sure": 5,
+   "deneme": 1,
+   "ref": "-",
+   "kare": "Live-action historical epic film frame, 16:9, photographic, natural slightly faded colours, plain worn clothes, unposed, 3rd century BC. Narrow snowy mountain ledge, one loaded pack horse rears back in fear, its handler two steps away holds the rope, cliff drop beside them, snow. No text, no symbols, no emblems, no flags, no modern objects, no roads, no stirrups, no towers on elephants, no rectangular shields, no plate-band armour, every body separate.",
+   "hareket": "The horse rears once and steps back onto the path, the man pulls the rope, stones fall over the edge. The camera is handheld. One continuous shot, natural real-time speed, nobody touches or passes through anybody. Sound: a frightened horse, falling stones, no music, no speech."
+  },
+  {
+   "id": "kar_zirve",
+   "sure": 5,
+   "deneme": 1,
+   "ref": "-",
+   "kare": "Live-action historical epic film frame, 16:9, photographic, natural slightly faded colours, plain worn clothes, unposed, 3rd century BC. A high windy mountain pass in snowfall, hundreds of exhausted soldiers in wool cloaks sit and stand in small groups around tiny fires between rocks, grey light. No text, no symbols, no emblems, no flags, no modern objects, no roads, no stirrups, no towers on elephants, no rectangular shields, no plate-band armour, every body separate.",
+   "hareket": "Snow blows sideways, small fires flicker, a few men walk slowly. The camera moves slowly sideways. One continuous shot, natural real-time speed, nobody touches or passes through anybody. Sound: strong wind, small fires, no music, no speech."
+  },
+  {
+   "id": "yol_acan",
+   "sure": 5,
+   "deneme": 1,
+   "ref": "-",
+   "kare": "Live-action historical epic film frame, 16:9, photographic, natural slightly faded colours, plain worn clothes, unposed, 3rd century BC. Soldiers with iron picks and wooden levers, spread apart, break a rock wall beside a collapsed mountain path, a fire burning against the rock, steam. No text, no symbols, no emblems, no flags, no modern objects, no roads, no stirrups, no towers on elephants, no rectangular shields, no plate-band armour, every body separate.",
+   "hareket": "Two men swing picks, rock pieces break off, steam rises from the hot stone. The camera glides slowly sideways. One continuous shot, natural real-time speed, nobody touches or passes through anybody. Sound: picks on stone, a fire, no music, no speech."
+  },
+  {
+   "id": "hannibal_kar",
+   "sure": 5,
+   "deneme": 1,
+   "ref": "H",
+   "kare": "Live-action historical epic film frame, 16:9, photographic, natural slightly faded colours, plain worn clothes, unposed, 3rd century BC. Use exactly the same man from the reference image: same face, same short dark curly beard, both eyes healthy, same dark blue-grey wool cloak over a bronze muscle cuirass. He stands on a snowy rocky pass, waist up, snow on his cloak and beard, looking down into a far sunny green plain. One single man, one single picture. No text, no symbols, no emblems, no flags, no modern objects, no roads, no stirrups, no towers on elephants, no rectangular shields, no plate-band armour, every body separate.",
+   "hareket": "He looks down at the plain and breathes out steam. His face stays visible to the camera, he does not turn away, his mouth stays closed. Snow blows past. The camera moves very slowly closer. One continuous shot, natural real-time speed, nobody touches or passes through anybody. Sound: mountain wind, no music, no speech."
+  },
+  {
+   "id": "po_ovasi",
+   "sure": 5,
+   "deneme": 1,
+   "ref": "-",
+   "kare": "Live-action historical epic film frame, 16:9, photographic, natural slightly faded colours, plain worn clothes, unposed, 3rd century BC. High view from the last mountain slope down to a huge flat green Italian plain in golden light, a thin line of tiny soldiers walking down. No text, no symbols, no emblems, no flags, no modern objects, no roads, no stirrups, no towers on elephants, no rectangular shields, no plate-band armour, every body separate.",
+   "hareket": "The thin line of soldiers walks down slowly, cloud shadows move over the plain. The camera flies slowly forward. One continuous shot, natural real-time speed, nobody touches or passes through anybody. Sound: soft wind, birds, no music, no speech."
+  },
+  {
+   "id": "yorgun_asker",
+   "sure": 5,
+   "deneme": 1,
+   "ref": "-",
+   "kare": "Live-action historical epic film frame, 16:9, photographic, natural slightly faded colours, plain worn clothes, unposed, 3rd century BC. Close view of three exhausted Carthaginian soldiers with frost-bitten cheeks and torn wool cloaks sitting apart on the grass, one drinks from a wooden bowl. No text, no symbols, no emblems, no flags, no modern objects, no roads, no stirrups, no towers on elephants, no rectangular shields, no plate-band armour, every body separate.",
+   "hareket": "One man slowly lowers the bowl and breathes, the others look ahead, mouths closed. The camera moves very slowly closer. One continuous shot, natural real-time speed, nobody touches or passes through anybody. Sound: quiet wind, water, no music, no speech."
+  },
+  {
+   "id": "fil_ova",
+   "sure": 5,
+   "deneme": 1,
+   "ref": "-",
+   "kare": "Live-action historical epic film frame, 16:9, photographic, natural slightly faded colours, plain worn clothes, unposed, 3rd century BC. Two thin small North African war elephants with large ears, carrying only one driver, no towers stand in a green meadow at the foot of snowy mountains, drivers beside them at a distance, soft evening light. No text, no symbols, no emblems, no flags, no modern objects, no roads, no stirrups, no towers on elephants, no rectangular shields, no plate-band armour, every body separate.",
+   "hareket": "One elephant pulls grass with its trunk, ears move. The camera glides slowly sideways. One continuous shot, natural real-time speed, nobody touches or passes through anybody. Sound: an elephant breathing, birds, no music, no speech."
+  },
+  {
+   "id": "trebia_nehir",
+   "sure": 5,
+   "deneme": 1,
+   "ref": "-",
+   "kare": "Live-action historical epic film frame, 16:9, photographic, natural slightly faded colours, plain worn clothes, unposed, 3rd century BC. Winter dawn, snowfall, wide view of Roman legionaries of 216 BC in bronze helmets with short feathers, chainmail or a small square bronze chest plate, plain dark red tunics and tall oval shields with plain dark red faces wading waist-deep through an icy grey river in loose ranks, mist, bare trees. No text, no symbols, no emblems, no flags, no modern objects, no roads, no stirrups, no towers on elephants, no rectangular shields, no plate-band armour, every body separate.",
+   "hareket": "The men wade slowly through the current, breath steams, snow falls. The camera moves slowly sideways. One continuous shot, natural real-time speed, nobody touches or passes through anybody. Sound: icy water, heavy breathing, no music, no speech."
+  },
+  {
+   "id": "trasimene_sis",
+   "sure": 5,
+   "deneme": 1,
+   "ref": "-",
+   "kare": "Live-action historical epic film frame, 16:9, photographic, natural slightly faded colours, plain worn clothes, unposed, 3rd century BC. Dawn, thick fog over a lake shore, a long Roman column walks along the water as dim shapes, on the misty hillside above dark silhouettes of waiting warriors. No text, no symbols, no emblems, no flags, no modern objects, no roads, no stirrups, no towers on elephants, no rectangular shields, no plate-band armour, every body separate.",
+   "hareket": "Fog drifts, the column walks on, the silhouettes above stand still. The camera moves slowly sideways. One continuous shot, natural real-time speed, nobody touches or passes through anybody. Sound: muffled steps, lake water, no music, no speech."
+  },
+  {
+   "id": "bataklik",
+   "sure": 5,
+   "deneme": 1,
+   "ref": "-",
+   "kare": "Live-action historical epic film frame, 16:9, photographic, natural slightly faded colours, plain worn clothes, unposed, 3rd century BC. Wide view of a flooded grey marsh, exhausted soldiers and mules wade in a long loose line through shallow water and reeds, dim light. No text, no symbols, no emblems, no flags, no modern objects, no roads, no stirrups, no towers on elephants, no rectangular shields, no plate-band armour, every body separate.",
+   "hareket": "The line wades slowly forward, reeds bend, water ripples. The camera flies slowly beside them. One continuous shot, natural real-time speed, nobody touches or passes through anybody. Sound: wading in water, frogs, no music, no speech."
+  },
+  {
+   "id": "hannibal_hasta",
+   "sure": 5,
+   "deneme": 1,
+   "ref": "G",
+   "kare": "Live-action historical epic film frame, 16:9, photographic, natural slightly faded colours, plain worn clothes, unposed, 3rd century BC. Use exactly the same man from the reference image: same face, same short dark curly beard, his right eye blind and pale, same dark blue-grey wool cloak over a bronze muscle cuirass. He rides on the back of a small grey elephant through a misty marsh, waist up, wrapped in his cloak, tired, a linen bandage over his right eye. One single man, one single picture. No text, no symbols, no emblems, no flags, no modern objects, no roads, no stirrups, no towers on elephants, no rectangular shields, no plate-band armour, every body separate.",
+   "hareket": "He sways with the slow steps and looks ahead with his left eye. His face stays visible to the camera, he does not turn away, his mouth stays closed. Mist drifts. The camera moves slowly beside him. One continuous shot, natural real-time speed, nobody touches or passes through anybody. Sound: slow heavy steps in water, no music, no speech."
+  },
+  {
+   "id": "yalniz_fil",
+   "sure": 5,
+   "deneme": 1,
+   "ref": "-",
+   "kare": "Live-action historical epic film frame, 16:9, photographic, natural slightly faded colours, plain worn clothes, unposed, 3rd century BC. One single small grey elephant stands alone in a snowy winter field, a driver sits far away by a small fire. No text, no symbols, no emblems, no flags, no modern objects, no roads, no stirrups, no towers on elephants, no rectangular shields, no plate-band armour, every body separate.",
+   "hareket": "Snow falls, the elephant shifts its weight and moves its ears. The camera moves slowly backward. One continuous shot, natural real-time speed, nobody touches or passes through anybody. Sound: snow silence, wind, no music, no speech."
+  },
+  {
+   "id": "roma_forum",
+   "sure": 5,
+   "deneme": 1,
+   "ref": "-",
+   "kare": "Live-action historical epic film frame, 16:9, photographic, natural slightly faded colours, plain worn clothes, unposed, 3rd century BC. Daylight, wide high view of the early Roman Forum of 217 BC, simple brick, tufa and wooden temples with terracotta roofs, no marble, citizens in plain togas and tunics far apart. No text, no symbols, no emblems, no flags, no modern objects, no roads, no stirrups, no towers on elephants, no rectangular shields, no plate-band armour, every body separate.",
+   "hareket": "People walk slowly in different directions, smoke rises from an altar. The camera flies slowly forward. One continuous shot, natural real-time speed, nobody touches or passes through anybody. Sound: a town square, footsteps, no music, no speech."
+  },
+  {
+   "id": "fabius_tepe",
+   "sure": 5,
+   "deneme": 1,
+   "ref": "-",
+   "kare": "Live-action historical epic film frame, 16:9, photographic, natural slightly faded colours, plain worn clothes, unposed, 3rd century BC. An old Roman commander with white hair in a dark red cloak stands on a green hill with a few officers behind him, watching a tiny distant marching army in the valley. No text, no symbols, no emblems, no flags, no modern objects, no roads, no stirrups, no towers on elephants, no rectangular shields, no plate-band armour, every body separate.",
+   "hareket": "He stands still and watches, the cloaks move, the distant army moves on. The camera moves slowly sideways behind them. One continuous shot, natural real-time speed, nobody touches or passes through anybody. Sound: wind on a hill, no music, no speech."
+  },
+  {
+   "id": "roma_halk",
+   "sure": 5,
+   "deneme": 1,
+   "ref": "-",
+   "kare": "Live-action historical epic film frame, 16:9, photographic, natural slightly faded colours, plain worn clothes, unposed, 3rd century BC. A crowded Roman street of 217 BC with brick and wood houses, men in plain tunics argue in a loose circle, one points toward the city gate, impatient faces. No text, no symbols, no emblems, no flags, no modern objects, no roads, no stirrups, no towers on elephants, no rectangular shields, no plate-band armour, every body separate.",
+   "hareket": "One man points, others gesture with their hands, people pass behind. The camera glides slowly sideways. One continuous shot, natural real-time speed, nobody touches or passes through anybody. Sound: a restless crowd murmur, no music, no speech."
+  },
+  {
+   "id": "vadi_gece",
+   "sure": 5,
+   "deneme": 1,
+   "ref": "-",
+   "kare": "Live-action historical epic film frame, 16:9, photographic, natural slightly faded colours, plain worn clothes, unposed, 3rd century BC. Dusk, high view of a wide valley closed in by hills, a big camp of small fires in the middle, on the ridges around it many smaller fires. No text, no symbols, no emblems, no flags, no modern objects, no roads, no stirrups, no towers on elephants, no rectangular shields, no plate-band armour, every body separate.",
+   "hareket": "Fires flicker, smoke drifts, the light fades. The camera flies slowly forward. One continuous shot, natural real-time speed, nobody touches or passes through anybody. Sound: night insects, distant voices, no music, no speech."
+  },
+  {
+   "id": "cira_isik",
+   "sure": 5,
+   "deneme": 1,
+   "ref": "-",
+   "kare": "Live-action historical epic film frame, 16:9, photographic, natural slightly faded colours, plain worn clothes, unposed, 3rd century BC. Night close view of a dry bundle of brushwood being lit by a torch in a soldier's hand, dark shapes of cattle out of focus far behind. No text, no symbols, no emblems, no flags, no modern objects, no roads, no stirrups, no towers on elephants, no rectangular shields, no plate-band armour, every body separate.",
+   "hareket": "The brushwood catches fire and glows, sparks rise. The camera is almost still. One continuous shot, natural real-time speed, nobody touches or passes through anybody. Sound: crackling fire, no music, no speech."
+  },
+  {
+   "id": "isik_yamac",
+   "sure": 5,
+   "deneme": 1,
+   "ref": "-",
+   "kare": "Live-action historical epic film frame, 16:9, photographic, natural slightly faded colours, plain worn clothes, unposed, 3rd century BC. Night, very wide view of a dark mountain slope covered with hundreds of small moving points of fire climbing upward, stars above. No text, no symbols, no emblems, no flags, no modern objects, no roads, no stirrups, no towers on elephants, no rectangular shields, no plate-band armour, every body separate.",
+   "hareket": "The points of light move slowly up the slope and spread out. The camera is almost still. One continuous shot, natural real-time speed, nobody touches or passes through anybody. Sound: distant cattle, night wind, no music, no speech."
+  },
+  {
+   "id": "nobetci_kosar",
+   "sure": 5,
+   "deneme": 1,
+   "ref": "-",
+   "kare": "Live-action historical epic film frame, 16:9, photographic, natural slightly faded colours, plain worn clothes, unposed, 3rd century BC. Night, a rocky pass lit by moonlight, five Roman legionaries of 216 BC with spears leave their post and hurry uphill, spread apart, looking at far lights. No text, no symbols, no emblems, no flags, no modern objects, no roads, no stirrups, no towers on elephants, no rectangular shields, no plate-band armour, every body separate.",
+   "hareket": "The soldiers hurry uphill away from the pass, their cloaks move. The camera follows slowly behind. One continuous shot, natural real-time speed, nobody touches or passes through anybody. Sound: quick steps on stones, no music, no speech."
+  },
+  {
+   "id": "gecit_bos",
+   "sure": 5,
+   "deneme": 1,
+   "ref": "-",
+   "kare": "Live-action historical epic film frame, 16:9, photographic, natural slightly faded colours, plain worn clothes, unposed, 3rd century BC. Night, a narrow moonlit mountain pass, a long silent column of dark soldiers and mules walks through it, no torches. No text, no symbols, no emblems, no flags, no modern objects, no roads, no stirrups, no towers on elephants, no rectangular shields, no plate-band armour, every body separate.",
+   "hareket": "The column walks silently through the pass, mist drifts. The camera glides slowly beside it. One continuous shot, natural real-time speed, nobody touches or passes through anybody. Sound: soft steps, night, no music, no speech."
+  },
+  {
+   "id": "lejyon_toplanir",
+   "sure": 5,
+   "deneme": 1,
+   "ref": "-",
+   "kare": "Live-action historical epic film frame, 16:9, photographic, natural slightly faded colours, plain worn clothes, unposed, 3rd century BC. Spring morning, wide high view of a green field outside an early brick city wall, thousands of Roman legionaries of 216 BC in bronze helmets with short feathers, chainmail or a small square bronze chest plate, plain dark red tunics and tall oval shields with plain dark red faces standing in many separate square blocks. No text, no symbols, no emblems, no flags, no modern objects, no roads, no stirrups, no towers on elephants, no rectangular shields, no plate-band armour, every body separate.",
+   "hareket": "The blocks stand, one block starts to march, dust rises. The camera flies slowly over them. One continuous shot, natural real-time speed, nobody touches or passes through anybody. Sound: drums far away, marching, no music, no speech."
+  },
+  {
+   "id": "erzak_depo",
+   "sure": 5,
+   "deneme": 1,
+   "ref": "-",
+   "kare": "Live-action historical epic film frame, 16:9, photographic, natural slightly faded colours, plain worn clothes, unposed, 3rd century BC. Inside a large stone granary, piles of grain sacks and clay jars, three Carthaginian soldiers carry sacks far apart, dust in a beam of light. No text, no symbols, no emblems, no flags, no modern objects, no roads, no stirrups, no towers on elephants, no rectangular shields, no plate-band armour, every body separate.",
+   "hareket": "Men lift and carry sacks, grain dust drifts in the light. The camera glides slowly sideways. One continuous shot, natural real-time speed, nobody touches or passes through anybody. Sound: sacks, footsteps, grain, no music, no speech."
+  },
+  {
+   "id": "cannae_tepe",
+   "sure": 5,
+   "deneme": 1,
+   "ref": "-",
+   "kare": "Live-action historical epic film frame, 16:9, photographic, natural slightly faded colours, plain worn clothes, unposed, 3rd century BC. High aerial view of a small ruined hill village above a wide dry plain with a shallow winding river, summer heat, a military camp on the slope. No text, no symbols, no emblems, no flags, no modern objects, no roads, no stirrups, no towers on elephants, no rectangular shields, no plate-band armour, every body separate.",
+   "hareket": "Heat shimmers, smoke rises from the camp, the river glitters. The camera circles slowly. One continuous shot, natural real-time speed, nobody touches or passes through anybody. Sound: cicadas, hot wind, no music, no speech."
+  },
+  {
+   "id": "paullus",
+   "sure": 5,
+   "deneme": 1,
+   "ref": "P",
+   "kare": "Live-action historical epic film frame, 16:9, photographic, natural slightly faded colours, plain worn clothes, unposed, 3rd century BC. Use exactly the same man from the reference image: same face, short grey hair, clean-shaven, same dark red cloak over a plain bronze cuirass. Waist up in front of a plain leather tent, serious and thoughtful, looking toward the plain, morning light. One single man, one single picture. No text, no symbols, no emblems, no flags, no modern objects, no roads, no stirrups, no towers on elephants, no rectangular shields, no plate-band armour, every body separate.",
+   "hareket": "He looks toward the plain and slowly breathes out. His face stays visible to the camera, he does not turn away, his mouth stays closed. The cloak moves. The camera moves very slowly closer. One continuous shot, natural real-time speed, nobody touches or passes through anybody. Sound: camp morning, wind, no music, no speech."
+  },
+  {
+   "id": "varro",
+   "sure": 5,
+   "deneme": 1,
+   "ref": "V",
+   "kare": "Live-action historical epic film frame, 16:9, photographic, natural slightly faded colours, plain worn clothes, unposed, 3rd century BC. Use exactly the same man from the reference image: same face, short dark hair, heavy jaw, clean-shaven, same dark red cloak over chainmail. On a brown horse, waist up, confident, looking ahead, blurred ranks of dark red shields far behind. One single man, one single picture. No text, no symbols, no emblems, no flags, no modern objects, no roads, no stirrups, no towers on elephants, no rectangular shields, no plate-band armour, every body separate.",
+   "hareket": "He looks ahead and lifts his chin slightly. His face stays visible to the camera, he does not turn away, his mouth stays closed. The horse shifts its weight. The camera moves very slowly closer. One continuous shot, natural real-time speed, nobody touches or passes through anybody. Sound: a horse, distant ranks, no music, no speech."
+  },
+  {
+   "id": "komuta_cadir",
+   "sure": 5,
+   "deneme": 1,
+   "ref": "-",
+   "kare": "Live-action historical epic film frame, 16:9, photographic, natural slightly faded colours, plain worn clothes, unposed, 3rd century BC. Inside a large plain leather tent, two Roman commanders in dark red cloaks stand on opposite sides of a wooden table with a blank old map, officers behind them apart. No text, no symbols, no emblems, no flags, no modern objects, no roads, no stirrups, no towers on elephants, no rectangular shields, no plate-band armour, every body separate.",
+   "hareket": "One man lays his hand on the map, the other slowly shakes his head, lamp flickers. The camera moves very slowly closer. One continuous shot, natural real-time speed, nobody touches or passes through anybody. Sound: a lamp, a quiet tent, no music, no speech."
+  },
+  {
+   "id": "lejyon_derin",
+   "sure": 5,
+   "deneme": 1,
+   "ref": "-",
+   "kare": "Live-action historical epic film frame, 16:9, photographic, natural slightly faded colours, plain worn clothes, unposed, 3rd century BC. Very high aerial view of a very deep and narrow block formation of thousands of Roman legionaries of 216 BC in bronze helmets with short feathers, chainmail or a small square bronze chest plate, plain dark red tunics and tall oval shields with plain dark red faces on a dry plain, smaller cavalry groups on both far sides, a river on the left. No text, no symbols, no emblems, no flags, no modern objects, no roads, no stirrups, no towers on elephants, no rectangular shields, no plate-band armour, every body separate.",
+   "hareket": "The huge block closes its ranks and stands, dust drifts. The camera slowly rises. One continuous shot, natural real-time speed, nobody touches or passes through anybody. Sound: thousands of men, shields, no music, no speech."
+  },
+  {
+   "id": "kocbasi",
+   "sure": 5,
+   "deneme": 1,
+   "ref": "-",
+   "kare": "Live-action historical epic film frame, 16:9, photographic, natural slightly faded colours, plain worn clothes, unposed, 3rd century BC. Front view from slightly above, a deep mass of Roman legionaries of 216 BC in bronze helmets with short feathers, chainmail or a small square bronze chest plate, plain dark red tunics and tall oval shields with plain dark red faces walks straight toward the camera on dry ground, dust behind. No text, no symbols, no emblems, no flags, no modern objects, no roads, no stirrups, no towers on elephants, no rectangular shields, no plate-band armour, every body separate.",
+   "hareket": "The mass walks forward at a steady pace and stops with shields up. The camera moves slowly backward. One continuous shot, natural real-time speed, nobody touches or passes through anybody. Sound: heavy marching feet, no music, no speech."
+  },
+  {
+   "id": "varro_isaret",
+   "sure": 5,
+   "deneme": 1,
+   "ref": "V",
+   "kare": "Live-action historical epic film frame, 16:9, photographic, natural slightly faded colours, plain worn clothes, unposed, 3rd century BC. Use exactly the same man from the reference image: same face, short dark hair, heavy jaw, clean-shaven, same dark red cloak over chainmail. On a brown horse in front of the ranks, waist up, he raises one arm forward. One single man, one single picture. No text, no symbols, no emblems, no flags, no modern objects, no roads, no stirrups, no towers on elephants, no rectangular shields, no plate-band armour, every body separate.",
+   "hareket": "He lowers his raised arm forward once. His face stays visible to the camera, he does not turn away, his mouth stays closed. Dust drifts behind him. The camera is almost still. One continuous shot, natural real-time speed, nobody touches or passes through anybody. Sound: a horn, distant shields, no music, no speech."
+  },
+  {
+   "id": "galyali_hat",
+   "sure": 5,
+   "deneme": 1,
+   "ref": "-",
+   "kare": "Live-action historical epic film frame, 16:9, photographic, natural slightly faded colours, plain worn clothes, unposed, 3rd century BC. Side view of a loose line of Gallic and Iberian infantry, Gauls bare-chested with long hair and long oval plain shields, Iberians in short white linen tunics with a thin purple edge, standing two steps apart, long swords and shields, dry plain. No text, no symbols, no emblems, no flags, no modern objects, no roads, no stirrups, no towers on elephants, no rectangular shields, no plate-band armour, every body separate.",
+   "hareket": "The men stand ready, raise their shields, hair moves in the wind. The camera glides slowly along the line. One continuous shot, natural real-time speed, nobody touches or passes through anybody. Sound: low war cries, wind, no music, no speech."
+  },
+  {
+   "id": "kavis_kus",
+   "sure": 5,
+   "deneme": 1,
+   "ref": "-",
+   "kare": "Live-action historical epic film frame, 16:9, photographic, natural slightly faded colours, plain worn clothes, unposed, 3rd century BC. Top-down aerial view of a long line of pale and blue-grey shielded infantry bent forward in a clear crescent toward a deep dark red block far away, a wide empty strip between them, a river on the left. No text, no symbols, no emblems, no flags, no modern objects, no roads, no stirrups, no towers on elephants, no rectangular shields, no plate-band armour, every body separate.",
+   "hareket": "The centre of the crescent walks slowly forward, the ends stay back, dust drifts. The camera slowly rises. One continuous shot, natural real-time speed, nobody touches or passes through anybody. Sound: distant marching, wind, no music, no speech."
+  },
+  {
+   "id": "yem_yakin",
+   "sure": 5,
+   "deneme": 1,
+   "ref": "-",
+   "kare": "Live-action historical epic film frame, 16:9, photographic, natural slightly faded colours, plain worn clothes, unposed, 3rd century BC. Front view of a Gallic warrior about thirty, long hair, moustache, bare chest, long plain shield, tense eyes, others apart behind him out of focus. No text, no symbols, no emblems, no flags, no modern objects, no roads, no stirrups, no towers on elephants, no rectangular shields, no plate-band armour, every body separate.",
+   "hareket": "He tightens his grip on the shield and breathes heavily, mouth closed. The camera moves very slowly closer. One continuous shot, natural real-time speed, nobody touches or passes through anybody. Sound: breathing, wind, no music, no speech."
+  },
+  {
+   "id": "afrikali_bekler",
+   "sure": 5,
+   "deneme": 1,
+   "ref": "-",
+   "kare": "Live-action historical epic film frame, 16:9, photographic, natural slightly faded colours, plain worn clothes, unposed, 3rd century BC. Side view of a deep silent block of Libyan infantry in captured chainmail and bronze helmets with plain blue-grey oval shields and spears standing still behind a low dusty rise, far from the front line. No text, no symbols, no emblems, no flags, no modern objects, no roads, no stirrups, no towers on elephants, no rectangular shields, no plate-band armour, every body separate.",
+   "hareket": "They stand still, spears upright, dust drifts past them. The camera glides slowly along the rank. One continuous shot, natural real-time speed, nobody touches or passes through anybody. Sound: quiet wind, spear shafts, no music, no speech."
+  },
+  {
+   "id": "afrikali_zirh",
+   "sure": 5,
+   "deneme": 1,
+   "ref": "-",
+   "kare": "Live-action historical epic film frame, 16:9, photographic, natural slightly faded colours, plain worn clothes, unposed, 3rd century BC. Close view of a dark-skinned Libyan veteran about forty in a captured Roman chainmail and bronze helmet, plain blue-grey shield, calm eyes. No text, no symbols, no emblems, no flags, no modern objects, no roads, no stirrups, no towers on elephants, no rectangular shields, no plate-band armour, every body separate.",
+   "hareket": "He looks ahead and blinks slowly, his mouth stays closed. The camera moves very slowly closer. One continuous shot, natural real-time speed, nobody touches or passes through anybody. Sound: mail, wind, no music, no speech."
+  },
+  {
+   "id": "hannibal_merkez",
+   "sure": 5,
+   "deneme": 1,
+   "ref": "G",
+   "kare": "Live-action historical epic film frame, 16:9, photographic, natural slightly faded colours, plain worn clothes, unposed, 3rd century BC. Use exactly the same man from the reference image: same face, same short dark curly beard, his right eye blind and pale, same dark blue-grey wool cloak over a bronze muscle cuirass. On foot in the middle of the battle line, waist up, sword sheathed, soldiers standing apart behind him, dusty morning light. One single man, one single picture. No text, no symbols, no emblems, no flags, no modern objects, no roads, no stirrups, no towers on elephants, no rectangular shields, no plate-band armour, every body separate.",
+   "hareket": "He looks along the line and stands firm. His face stays visible to the camera, he does not turn away, his mouth stays closed. Dust drifts. The camera moves very slowly closer. One continuous shot, natural real-time speed, nobody touches or passes through anybody. Sound: a waiting army, no music, no speech."
+  },
+  {
+   "id": "subay_bakar",
+   "sure": 5,
+   "deneme": 1,
+   "ref": "-",
+   "kare": "Live-action historical epic film frame, 16:9, photographic, natural slightly faded colours, plain worn clothes, unposed, 3rd century BC. A Carthaginian officer about fifty with a grey beard and blue-grey cloak on a horse on a low hill, waist up, looks worried at a huge army of dark red blocks far below. No text, no symbols, no emblems, no flags, no modern objects, no roads, no stirrups, no towers on elephants, no rectangular shields, no plate-band armour, every body separate.",
+   "hareket": "He looks at the far army and swallows, the horse shifts. The camera moves very slowly closer. One continuous shot, natural real-time speed, nobody touches or passes through anybody. Sound: wind, a horse, no music, no speech."
+  },
+  {
+   "id": "hannibal_doner",
+   "sure": 5,
+   "deneme": 1,
+   "ref": "G",
+   "kare": "Live-action historical epic film frame, 16:9, photographic, natural slightly faded colours, plain worn clothes, unposed, 3rd century BC. Use exactly the same man from the reference image: same face, same short dark curly beard, his right eye blind and pale, same dark blue-grey wool cloak over a bronze muscle cuirass. On a dark horse on a low hill, waist up, he looks sideways with a slight smile, morning light. One single man, one single picture. No text, no symbols, no emblems, no flags, no modern objects, no roads, no stirrups, no towers on elephants, no rectangular shields, no plate-band armour, every body separate.",
+   "hareket": "He turns only his eyes to the side and smiles slightly. His face stays visible to the camera, he does not turn away, his mouth stays closed. The camera is almost still. One continuous shot, natural real-time speed, nobody touches or passes through anybody. Sound: wind, a horse, no music, no speech."
+  },
+  {
+   "id": "subay_guler",
+   "sure": 5,
+   "deneme": 1,
+   "ref": "-",
+   "kare": "Live-action historical epic film frame, 16:9, photographic, natural slightly faded colours, plain worn clothes, unposed, 3rd century BC. Four Carthaginian officers on horses standing apart on a low hill laugh warmly together, morning light. No text, no symbols, no emblems, no flags, no modern objects, no roads, no stirrups, no towers on elephants, no rectangular shields, no plate-band armour, every body separate.",
+   "hareket": "The officers laugh, one shakes his head, horses shift their weight. The camera glides slowly sideways. One continuous shot, natural real-time speed, nobody touches or passes through anybody. Sound: men laughing, horses, no music, no speech."
+  },
+  {
+   "id": "hat_guler",
+   "sure": 5,
+   "deneme": 1,
+   "ref": "-",
+   "kare": "Live-action historical epic film frame, 16:9, photographic, natural slightly faded colours, plain worn clothes, unposed, 3rd century BC. Front view of a loose line of Carthaginian soldiers in worn wool cloaks, simple bronze helmets and plain blue-grey round shields, two steps apart, several men smile and look relieved. No text, no symbols, no emblems, no flags, no modern objects, no roads, no stirrups, no towers on elephants, no rectangular shields, no plate-band armour, every body separate.",
+   "hareket": "The men smile at each other and straighten up, shields rise. The camera glides slowly along the line. One continuous shot, natural real-time speed, nobody touches or passes through anybody. Sound: relieved voices, wind, no music, no speech."
+  },
+  {
+   "id": "atli_nehir",
+   "sure": 5,
+   "deneme": 1,
+   "ref": "-",
+   "kare": "Live-action historical epic film frame, 16:9, photographic, natural slightly faded colours, plain worn clothes, unposed, 3rd century BC. Low side view, about thirty Iberian and Gallic riders without stirrups on small horses gallop fast along a narrow strip beside a shallow river from left to right, dust, wide gaps. No text, no symbols, no emblems, no flags, no modern objects, no roads, no stirrups, no towers on elephants, no rectangular shields, no plate-band armour, every body separate.",
+   "hareket": "The riders gallop at full real speed, water and dust fly. The camera flies beside them. One continuous shot, natural real-time speed, nobody touches or passes through anybody. Sound: galloping horses, splashing, no music, no speech."
+  },
+  {
+   "id": "teke_atli",
+   "sure": 5,
+   "deneme": 1,
+   "ref": "-",
+   "kare": "Live-action historical epic film frame, 16:9, photographic, natural slightly faded colours, plain worn clothes, unposed, 3rd century BC. Beside a shallow river. Exactly two men on foot two steps apart in fighting stance, full bodies visible from the side, their horses far behind: on the left a Gallic horseman in chainmail with a long sword and oval shield, on the right a Roman horseman in a bronze helmet with a short sword and small round shield. Empty ground around them. No text, no symbols, no emblems, no flags, no modern objects, no roads, no stirrups, no towers on elephants, no rectangular shields, no plate-band armour, every body separate.",
+   "hareket": "The two men fight. The Gaul swings, the Roman blocks and thrusts back, both circle quickly. Real-time full speed, fast sharp footwork, quick parry and counter, blades meet once or twice, abrupt weight shifts, handheld camera, short shutter, crisp motion, no slow motion, no floating movement, no blood, the two stay separate and nobody falls. Sound: sword on shield, quick steps, no music, no speech."
+  },
+  {
+   "id": "roma_atli_kacar",
+   "sure": 5,
+   "deneme": 1,
+   "ref": "-",
+   "kare": "Live-action historical epic film frame, 16:9, photographic, natural slightly faded colours, plain worn clothes, unposed, 3rd century BC. High wide view of scattered Roman riders without stirrups on small horses in dark red cloaks riding away along a river, far behind them a dust cloud. No text, no symbols, no emblems, no flags, no modern objects, no roads, no stirrups, no towers on elephants, no rectangular shields, no plate-band armour, every body separate.",
+   "hareket": "The riders gallop away from left to right with wide gaps, dust trails behind. The camera flies slowly after them. One continuous shot, natural real-time speed, nobody touches or passes through anybody. Sound: fleeing hooves, no music, no speech."
+  },
+  {
+   "id": "lejyon_yurur",
+   "sure": 5,
+   "deneme": 1,
+   "ref": "-",
+   "kare": "Live-action historical epic film frame, 16:9, photographic, natural slightly faded colours, plain worn clothes, unposed, 3rd century BC. Front three-quarter high view of many ranks of Roman legionaries of 216 BC in bronze helmets with short feathers, chainmail or a small square bronze chest plate, plain dark red tunics and tall oval shields with plain dark red faces advancing over a dry plain, wide open ground ahead, dust. No text, no symbols, no emblems, no flags, no modern objects, no roads, no stirrups, no towers on elephants, no rectangular shields, no plate-band armour, every body separate.",
+   "hareket": "The ranks advance at a steady pace like a wall. The camera moves slowly backward in front of them. One continuous shot, natural real-time speed, nobody touches or passes through anybody. Sound: thousands of marching feet, no music, no speech."
+  },
+  {
+   "id": "adimlar",
+   "sure": 5,
+   "deneme": 1,
+   "ref": "-",
+   "kare": "Live-action historical epic film frame, 16:9, photographic, natural slightly faded colours, plain worn clothes, unposed, 3rd century BC. Ground level close view of many leather sandals marching over dry cracked earth, dust, lower edges of oval shields. No text, no symbols, no emblems, no flags, no modern objects, no roads, no stirrups, no towers on elephants, no rectangular shields, no plate-band armour, every body separate.",
+   "hareket": "The feet march past in rhythm, dust puffs up. The camera is still. One continuous shot, natural real-time speed, nobody touches or passes through anybody. Sound: marching feet, close, no music, no speech."
+  },
+  {
+   "id": "iki_kilic",
+   "sure": 5,
+   "deneme": 1,
+   "ref": "-",
+   "kare": "Live-action historical epic film frame, 16:9, photographic, natural slightly faded colours, plain worn clothes, unposed, 3rd century BC. Straight top-down view of two real ancient swords lying side by side on a worn dark wooden table, horizontal, handles on the left: above a short broad steel gladius with a wooden grip, below a much longer straight Gallic iron sword with a rounded tip, soft side light. No text, no symbols, no emblems, no flags, no modern objects, no roads, no stirrups, no towers on elephants, no rectangular shields, no plate-band armour, every body separate.",
+   "hareket": "Light slowly moves over the two blades, dust drifts. The camera glides very slowly sideways. One continuous shot, natural real-time speed, nobody touches or passes through anybody. Sound: quiet room, no music, no speech."
+  },
+  {
+   "id": "hat_carpisma",
+   "sure": 5,
+   "deneme": 1,
+   "ref": "-",
+   "kare": "Live-action historical epic film frame, 16:9, photographic, natural slightly faded colours, plain worn clothes, unposed, 3rd century BC. Side view from slightly above of two shield lines facing each other with one step of empty ground between them: left Gallic and Iberian infantry, Gauls bare-chested with long hair and long oval plain shields, Iberians in short white linen tunics with a thin purple edge, right Roman legionaries of 216 BC in bronze helmets with short feathers, chainmail or a small square bronze chest plate, plain dark red tunics and tall oval shields with plain dark red faces, dust, spears raised. No text, no symbols, no emblems, no flags, no modern objects, no roads, no stirrups, no towers on elephants, no rectangular shields, no plate-band armour, every body separate.",
+   "hareket": "Both lines push their shields forward and step back, dust rises between them, nobody passes the gap. The camera glides slowly sideways. One continuous shot, natural real-time speed, nobody touches or passes through anybody. Sound: shields, shouting far away, no music, no speech."
+  },
+  {
+   "id": "geri_cekilis",
+   "sure": 5,
+   "deneme": 1,
+   "ref": "-",
+   "kare": "Live-action historical epic film frame, 16:9, photographic, natural slightly faded colours, plain worn clothes, unposed, 3rd century BC. High side view of a line of Gallic and Iberian infantry, Gauls bare-chested with long hair and long oval plain shields, Iberians in short white linen tunics with a thin purple edge walking slowly backward with raised shields, a dark red Roman mass following several steps behind, dry plain. No text, no symbols, no emblems, no flags, no modern objects, no roads, no stirrups, no towers on elephants, no rectangular shields, no plate-band armour, every body separate.",
+   "hareket": "The pale line walks backward step by step, the red mass follows, the gap stays open. The camera flies slowly beside them. One continuous shot, natural real-time speed, nobody touches or passes through anybody. Sound: shields, heavy steps, no music, no speech."
+  },
+  {
+   "id": "roma_yuklenir",
+   "sure": 5,
+   "deneme": 1,
+   "ref": "-",
+   "kare": "Live-action historical epic film frame, 16:9, photographic, natural slightly faded colours, plain worn clothes, unposed, 3rd century BC. Low front view of the first rank of Roman legionaries of 216 BC in bronze helmets with short feathers, chainmail or a small square bronze chest plate, plain dark red tunics and tall oval shields with plain dark red faces leaning into a run, shields up, shouting faces, open ground ahead, dust. No text, no symbols, no emblems, no flags, no modern objects, no roads, no stirrups, no towers on elephants, no rectangular shields, no plate-band armour, every body separate.",
+   "hareket": "They run forward toward the camera and pass on both sides with wide gaps. The camera moves slowly backward. One continuous shot, natural real-time speed, nobody touches or passes through anybody. Sound: running feet, a roar, no music, no speech."
+  },
+  {
+   "id": "cuval_kus",
+   "sure": 5,
+   "deneme": 1,
+   "ref": "-",
+   "kare": "Live-action historical epic film frame, 16:9, photographic, natural slightly faded colours, plain worn clothes, unposed, 3rd century BC. Straight top-down aerial view: a deep dark red mass of infantry has pushed into a hollow U shape formed by a thinner pale and blue-grey line, open ground on both flanks, dust. No text, no symbols, no emblems, no flags, no modern objects, no roads, no stirrups, no towers on elephants, no rectangular shields, no plate-band armour, every body separate.",
+   "hareket": "The red mass moves slowly deeper into the U, the pale line bends back, dust drifts. The camera slowly descends. One continuous shot, natural real-time speed, nobody touches or passes through anybody. Sound: a far roar, no music, no speech."
+  },
+  {
+   "id": "afrikali_doner",
+   "sure": 5,
+   "deneme": 1,
+   "ref": "-",
+   "kare": "Live-action historical epic film frame, 16:9, photographic, natural slightly faded colours, plain worn clothes, unposed, 3rd century BC. High side view of a deep block of Libyan infantry in captured chainmail and bronze helmets with plain blue-grey oval shields and spears turning in ordered ranks to face right, dust, open ground ahead of them. No text, no symbols, no emblems, no flags, no modern objects, no roads, no stirrups, no towers on elephants, no rectangular shields, no plate-band armour, every body separate.",
+   "hareket": "The whole block turns in place and starts to march to the right, spears lower together. The camera flies slowly beside them. One continuous shot, natural real-time speed, nobody touches or passes through anybody. Sound: a sharp command horn, spears, steps, no music, no speech."
+  },
+  {
+   "id": "yan_hucum",
+   "sure": 5,
+   "deneme": 1,
+   "ref": "-",
+   "kare": "Live-action historical epic film frame, 16:9, photographic, natural slightly faded colours, plain worn clothes, unposed, 3rd century BC. Front three-quarter view of Libyan infantry in captured chainmail and bronze helmets with plain blue-grey oval shields and spears advancing in a tight ordered rank with lowered spears, wide gaps to the camera, dust. No text, no symbols, no emblems, no flags, no modern objects, no roads, no stirrups, no towers on elephants, no rectangular shields, no plate-band armour, every body separate.",
+   "hareket": "The rank advances fast toward the camera and stops, shields lock. The camera moves slowly backward. One continuous shot, natural real-time speed, nobody touches or passes through anybody. Sound: marching, shields locking, no music, no speech."
+  },
+  {
+   "id": "hasdrubal_atli",
+   "sure": 5,
+   "deneme": 1,
+   "ref": "-",
+   "kare": "Live-action historical epic film frame, 16:9, photographic, natural slightly faded colours, plain worn clothes, unposed, 3rd century BC. A Carthaginian cavalry commander about forty with a black beard, bronze helmet and blue-grey cloak rides at the head of a loose group of riders without stirrups on small horses, waist up, dust. No text, no symbols, no emblems, no flags, no modern objects, no roads, no stirrups, no towers on elephants, no rectangular shields, no plate-band armour, every body separate.",
+   "hareket": "He rides at a canter toward the camera and looks ahead, the riders keep their distance. The camera moves backward in front of him. One continuous shot, natural real-time speed, nobody touches or passes through anybody. Sound: cantering horses, no music, no speech."
+  },
+  {
+   "id": "ova_dortnal",
+   "sure": 5,
+   "deneme": 1,
+   "ref": "-",
+   "kare": "Live-action historical epic film frame, 16:9, photographic, natural slightly faded colours, plain worn clothes, unposed, 3rd century BC. High aerial view of a large loose wedge of about a hundred riders without stirrups on small horses galloping across an empty dry plain, long dust trail. No text, no symbols, no emblems, no flags, no modern objects, no roads, no stirrups, no towers on elephants, no rectangular shields, no plate-band armour, every body separate.",
+   "hareket": "The riders gallop at full real speed across the plain. The camera flies beside them. One continuous shot, natural real-time speed, nobody touches or passes through anybody. Sound: many galloping horses, no music, no speech."
+  },
+  {
+   "id": "arka_hucum",
+   "sure": 5,
+   "deneme": 1,
+   "ref": "-",
+   "kare": "Live-action historical epic film frame, 16:9, photographic, natural slightly faded colours, plain worn clothes, unposed, 3rd century BC. High view from behind of a wide loose line of about sixty riders without stirrups on small horses riding toward the rear of a distant dense dark red infantry mass, wide empty ground between them. No text, no symbols, no emblems, no flags, no modern objects, no roads, no stirrups, no towers on elephants, no rectangular shields, no plate-band armour, every body separate.",
+   "hareket": "The riders gallop toward the distant mass and slow down before it, dust rises. The camera follows from above. One continuous shot, natural real-time speed, nobody touches or passes through anybody. Sound: galloping, a distant roar, no music, no speech."
+  },
+  {
+   "id": "cember_kapandi",
+   "sure": 5,
+   "deneme": 1,
+   "ref": "-",
+   "kare": "Live-action historical epic film frame, 16:9, photographic, natural slightly faded colours, plain worn clothes, unposed, 3rd century BC. Very high straight top-down view of a dark red dense mass fully enclosed by a closed thin ring of pale and blue-grey infantry and cavalry, dust all around, empty plain outside. No text, no symbols, no emblems, no flags, no modern objects, no roads, no stirrups, no towers on elephants, no rectangular shields, no plate-band armour, every body separate.",
+   "hareket": "The ring stands closed, dust swirls slowly around it. The camera rises slowly. One continuous shot, natural real-time speed, nobody touches or passes through anybody. Sound: a deep distant roar fading to wind, no music, no speech."
+  },
+  {
+   "id": "sikisan_lejyon",
+   "sure": 5,
+   "deneme": 1,
+   "ref": "-",
+   "kare": "Live-action historical epic film frame, 16:9, photographic, natural slightly faded colours, plain worn clothes, unposed, 3rd century BC. High view of very densely packed Roman legionaries of 216 BC in bronze helmets with short feathers, chainmail or a small square bronze chest plate, plain dark red tunics and tall oval shields with plain dark red faces standing shoulder to shoulder, shields raised, dust and heat, tense faces looking in different directions. No text, no symbols, no emblems, no flags, no modern objects, no roads, no stirrups, no towers on elephants, no rectangular shields, no plate-band armour, every body separate.",
+   "hareket": "The crowd sways slightly, helmets turn, dust drifts over them. The camera moves slowly above them. One continuous shot, natural real-time speed, nobody touches or passes through anybody. Sound: muffled crowd, shields creaking, no music, no speech."
+  },
+  {
+   "id": "paullus_yarali",
+   "sure": 5,
+   "deneme": 1,
+   "ref": "P",
+   "kare": "Live-action historical epic film frame, 16:9, photographic, natural slightly faded colours, plain worn clothes, unposed, 3rd century BC. Use exactly the same man from the reference image: same face, short grey hair, clean-shaven, same dark red cloak over a plain bronze cuirass. He sits on a stone on a dusty plain, waist up, tired, dust on his face and torn cloak, no wounds visible, helmet beside him. One single man, one single picture. No text, no symbols, no emblems, no flags, no modern objects, no roads, no stirrups, no towers on elephants, no rectangular shields, no plate-band armour, every body separate.",
+   "hareket": "He looks ahead, breathes out slowly and lowers his eyes. His face stays visible to the camera, he does not turn away, his mouth stays closed. Dust drifts past. The camera moves very slowly closer. One continuous shot, natural real-time speed, nobody touches or passes through anybody. Sound: low wind, a distant roar, no music, no speech."
+  },
+  {
+   "id": "varro_kacis",
+   "sure": 5,
+   "deneme": 1,
+   "ref": "V",
+   "kare": "Live-action historical epic film frame, 16:9, photographic, natural slightly faded colours, plain worn clothes, unposed, 3rd century BC. Use exactly the same man from the reference image: same face, short dark hair, heavy jaw, clean-shaven, same dark red cloak over chainmail. Seen from the front three-quarter, he gallops on a brown horse, waist up, dust, a few riders far behind him. One single man, one single picture. No text, no symbols, no emblems, no flags, no modern objects, no roads, no stirrups, no towers on elephants, no rectangular shields, no plate-band armour, every body separate.",
+   "hareket": "He gallops at full real speed and looks ahead. His face stays visible to the camera, he does not turn away, his mouth stays closed. The riders keep their distance. The camera moves backward in front of him. One continuous shot, natural real-time speed, nobody touches or passes through anybody. Sound: galloping horses, no music, no speech."
+  },
+  {
+   "id": "bos_kalkanlar",
+   "sure": 5,
+   "deneme": 1,
+   "ref": "-",
+   "kare": "Live-action historical epic film frame, 16:9, photographic, natural slightly faded colours, plain worn clothes, unposed, 3rd century BC. Evening, low view over a dry plain covered with many abandoned oval dark red shields and helmets, no bodies, crows, orange light. No text, no symbols, no emblems, no flags, no modern objects, no roads, no stirrups, no towers on elephants, no rectangular shields, no plate-band armour, every body separate.",
+   "hareket": "Dust drifts, a crow lands on a shield, grass moves. The camera moves very slowly forward. One continuous shot, natural real-time speed, nobody touches or passes through anybody. Sound: crows, low wind, no music, no speech."
+  },
+  {
+   "id": "maharbal",
+   "sure": 5,
+   "deneme": 1,
+   "ref": "-",
+   "kare": "Live-action historical epic film frame, 16:9, photographic, natural slightly faded colours, plain worn clothes, unposed, 3rd century BC. A lean Numidian-looking cavalry commander about forty with a short beard and plain ochre cloak on a small horse at sunset, waist up, urgent expression, looking to the side. No text, no symbols, no emblems, no flags, no modern objects, no roads, no stirrups, no towers on elephants, no rectangular shields, no plate-band armour, every body separate.",
+   "hareket": "He looks to the side and points ahead with one hand, mouth closed, the horse shifts. The camera moves very slowly closer. One continuous shot, natural real-time speed, nobody touches or passes through anybody. Sound: a horse, evening wind, no music, no speech."
+  },
+  {
+   "id": "hannibal_aksam",
+   "sure": 5,
+   "deneme": 1,
+   "ref": "G",
+   "kare": "Live-action historical epic film frame, 16:9, photographic, natural slightly faded colours, plain worn clothes, unposed, 3rd century BC. Use exactly the same man from the reference image: same face, same short dark curly beard, his right eye blind and pale, same dark blue-grey wool cloak over a bronze muscle cuirass. Sunset, he stands alone on a hill, waist up, looking toward the far horizon, thoughtful. One single man, one single picture. No text, no symbols, no emblems, no flags, no modern objects, no roads, no stirrups, no towers on elephants, no rectangular shields, no plate-band armour, every body separate.",
+   "hareket": "He looks at the horizon and slowly breathes in. His face stays visible to the camera, he does not turn away, his mouth stays closed. The cloak moves. The camera moves very slowly closer. One continuous shot, natural real-time speed, nobody touches or passes through anybody. Sound: evening wind, no music, no speech."
+  },
+  {
+   "id": "iki_komutan",
+   "sure": 5,
+   "deneme": 1,
+   "ref": "-",
+   "kare": "Live-action historical epic film frame, 16:9, photographic, natural slightly faded colours, plain worn clothes, unposed, 3rd century BC. Silhouettes of two men in cloaks standing two steps apart on a hill against a red evening sky, one with his arm stretched toward the horizon. No text, no symbols, no emblems, no flags, no modern objects, no roads, no stirrups, no towers on elephants, no rectangular shields, no plate-band armour, every body separate.",
+   "hareket": "The one man lowers his arm, the other stands still, cloaks move in the wind. The camera is almost still. One continuous shot, natural real-time speed, nobody touches or passes through anybody. Sound: evening wind, no music, no speech."
+  },
+  {
+   "id": "mago_yol",
+   "sure": 5,
+   "deneme": 1,
+   "ref": "M",
+   "kare": "Live-action historical epic film frame, 16:9, photographic, natural slightly faded colours, plain worn clothes, unposed, 3rd century BC. Use exactly the same man from the reference image: same face, short black beard, same blue-grey cloak. He stands at the bow of a wooden oared ship, waist up, open blue sea behind, a leather bag in his hands. One single man, one single picture. No text, no symbols, no emblems, no flags, no modern objects, no roads, no stirrups, no towers on elephants, no rectangular shields, no plate-band armour, every body separate.",
+   "hareket": "He looks ahead over the sea. His face stays visible to the camera, he does not turn away, his mouth stays closed. The cloak moves in the wind. The camera moves very slowly closer. One continuous shot, natural real-time speed, nobody touches or passes through anybody. Sound: oars, sea wind, no music, no speech."
+  },
+  {
+   "id": "yuzuk_dokulur",
+   "sure": 5,
+   "deneme": 1,
+   "ref": "-",
+   "kare": "Live-action historical epic film frame, 16:9, photographic, natural slightly faded colours, plain worn clothes, unposed, 3rd century BC. Close view of a leather bag being emptied, many plain gold rings pouring onto a dark stone floor in a dim hall. No text, no symbols, no emblems, no flags, no modern objects, no roads, no stirrups, no towers on elephants, no rectangular shields, no plate-band armour, every body separate.",
+   "hareket": "The gold rings pour out and roll over the stone floor. The camera is almost still. One continuous shot, natural real-time speed, nobody touches or passes through anybody. Sound: many small metal rings on stone, no music, no speech."
+  },
+  {
+   "id": "meclis_susar",
+   "sure": 5,
+   "deneme": 1,
+   "ref": "-",
+   "kare": "Live-action historical epic film frame, 16:9, photographic, natural slightly faded colours, plain worn clothes, unposed, 3rd century BC. Wide view of a dim columned hall, bearded Carthaginian elders in long plain robes sit apart on stone steps and stare silently at a small heap of gold rings in the centre. No text, no symbols, no emblems, no flags, no modern objects, no roads, no stirrups, no towers on elephants, no rectangular shields, no plate-band armour, every body separate.",
+   "hareket": "The elders lean forward and look at the rings, one covers his mouth with his hand. The camera moves very slowly closer. One continuous shot, natural real-time speed, nobody touches or passes through anybody. Sound: a silent stone hall, no music, no speech."
+  },
+  {
+   "id": "roma_sur",
+   "sure": 5,
+   "deneme": 1,
+   "ref": "-",
+   "kare": "Live-action historical epic film frame, 16:9, photographic, natural slightly faded colours, plain worn clothes, unposed, 3rd century BC. Daylight, wide view of the massive early Roman city wall of large tufa blocks with a closed wooden gate, a ditch in front, a few guards on top. No text, no symbols, no emblems, no flags, no modern objects, no roads, no stirrups, no towers on elephants, no rectangular shields, no plate-band armour, every body separate.",
+   "hareket": "Guards walk slowly on the wall, clouds move. The camera glides slowly along the wall. One continuous shot, natural real-time speed, nobody touches or passes through anybody. Sound: wind, distant footsteps, no music, no speech."
+  },
+  {
+   "id": "sur_nobet",
+   "sure": 5,
+   "deneme": 1,
+   "ref": "-",
+   "kare": "Live-action historical epic film frame, 16:9, photographic, natural slightly faded colours, plain worn clothes, unposed, 3rd century BC. Night, two Roman legionaries of 216 BC stand far apart on top of a tufa wall beside a torch and look out into the dark plain. No text, no symbols, no emblems, no flags, no modern objects, no roads, no stirrups, no towers on elephants, no rectangular shields, no plate-band armour, every body separate.",
+   "hareket": "The torch flickers, one guard slowly turns his head to the dark. The camera moves very slowly sideways. One continuous shot, natural real-time speed, nobody touches or passes through anybody. Sound: a torch, night wind, no music, no speech."
+  },
+  {
+   "id": "elci_bekler",
+   "sure": 5,
+   "deneme": 1,
+   "ref": "-",
+   "kare": "Live-action historical epic film frame, 16:9, photographic, natural slightly faded colours, plain worn clothes, unposed, 3rd century BC. A lone Carthaginian envoy in a blue-grey cloak on a horse waits in front of a closed huge wooden city gate, seen from behind at a distance. No text, no symbols, no emblems, no flags, no modern objects, no roads, no stirrups, no towers on elephants, no rectangular shields, no plate-band armour, every body separate.",
+   "hareket": "The horse shifts its weight, the gate stays closed, dust drifts. The camera moves slowly backward. One continuous shot, natural real-time speed, nobody touches or passes through anybody. Sound: wind, a horse, no music, no speech."
+  },
+  {
+   "id": "yeni_lejyon",
+   "sure": 5,
+   "deneme": 1,
+   "ref": "-",
+   "kare": "Live-action historical epic film frame, 16:9, photographic, natural slightly faded colours, plain worn clothes, unposed, 3rd century BC. Very young men and older men in simple tunics receive oval dark red shields and spears in a town yard, standing in a loose row, serious faces. No text, no symbols, no emblems, no flags, no modern objects, no roads, no stirrups, no towers on elephants, no rectangular shields, no plate-band armour, every body separate.",
+   "hareket": "One man after another takes a shield and stands straight. The camera glides slowly along the row. One continuous shot, natural real-time speed, nobody touches or passes through anybody. Sound: shields, a quiet yard, no music, no speech."
+  },
+  {
+   "id": "demirci",
+   "sure": 5,
+   "deneme": 1,
+   "ref": "-",
+   "kare": "Live-action historical epic film frame, 16:9, photographic, natural slightly faded colours, plain worn clothes, unposed, 3rd century BC. A dim smithy, two smiths two steps apart hammer a glowing sword blade on an anvil, sparks, a row of finished plain helmets behind. No text, no symbols, no emblems, no flags, no modern objects, no roads, no stirrups, no towers on elephants, no rectangular shields, no plate-band armour, every body separate.",
+   "hareket": "The hammer strikes twice, sparks fly, bellows glow. The camera moves very slowly closer. One continuous shot, natural real-time speed, nobody touches or passes through anybody. Sound: hammer on anvil, fire, no music, no speech."
+  },
+  {
+   "id": "guney_italya",
+   "sure": 5,
+   "deneme": 1,
+   "ref": "-",
+   "kare": "Live-action historical epic film frame, 16:9, photographic, natural slightly faded colours, plain worn clothes, unposed, 3rd century BC. High aerial view of a green southern Italian coast with olive groves, hills and a small military camp, late sun. No text, no symbols, no emblems, no flags, no modern objects, no roads, no stirrups, no towers on elephants, no rectangular shields, no plate-band armour, every body separate.",
+   "hareket": "Smoke rises from the camp, waves reach the shore. The camera flies slowly forward. One continuous shot, natural real-time speed, nobody touches or passes through anybody. Sound: sea, birds, no music, no speech."
+  },
+  {
+   "id": "hannibal_yasli",
+   "sure": 5,
+   "deneme": 1,
+   "ref": "G",
+   "kare": "Live-action historical epic film frame, 16:9, photographic, natural slightly faded colours, plain worn clothes, unposed, 3rd century BC. Use exactly the same man from the reference image: same face, same short dark curly beard, his right eye blind and pale, same dark blue-grey wool cloak over a bronze muscle cuirass. Fifteen years older, grey in his beard, he stands on a sea cliff, waist up, looking at the sea. One single man, one single picture. No text, no symbols, no emblems, no flags, no modern objects, no roads, no stirrups, no towers on elephants, no rectangular shields, no plate-band armour, every body separate.",
+   "hareket": "He looks at the sea and blinks once. His face stays visible to the camera, he does not turn away, his mouth stays closed. The cloak moves. The camera moves very slowly closer. One continuous shot, natural real-time speed, nobody touches or passes through anybody. Sound: sea wind, no music, no speech."
+  },
+  {
+   "id": "skipio_genc",
+   "sure": 5,
+   "deneme": 1,
+   "ref": "S",
+   "kare": "Live-action historical epic film frame, 16:9, photographic, natural slightly faded colours, plain worn clothes, unposed, 3rd century BC. Use exactly the same young man from the reference image: same face, short light brown hair, clean-shaven, same plain dark red tunic and chainmail. About twenty, dusty and tired but determined, standing in the evening light, waist up, blurred camp fires behind. One single man, one single picture. No text, no symbols, no emblems, no flags, no modern objects, no roads, no stirrups, no towers on elephants, no rectangular shields, no plate-band armour, every body separate.",
+   "hareket": "He looks ahead and slowly clenches his jaw. His face stays visible to the camera, he does not turn away, his mouth stays closed. The camera moves very slowly closer. One continuous shot, natural real-time speed, nobody touches or passes through anybody. Sound: camp fires, wind, no music, no speech."
+  },
+  {
+   "id": "zama",
+   "sure": 5,
+   "deneme": 1,
+   "ref": "-",
+   "kare": "Live-action historical epic film frame, 16:9, photographic, natural slightly faded colours, plain worn clothes, unposed, 3rd century BC. High aerial view of a dry North African plain, two large armies in separated blocks facing each other with wide empty ground between, dark red on one side, blue-grey on the other. No text, no symbols, no emblems, no flags, no modern objects, no roads, no stirrups, no towers on elephants, no rectangular shields, no plate-band armour, every body separate.",
+   "hareket": "The armies stand, dust drifts across the empty ground. The camera flies slowly forward. One continuous shot, natural real-time speed, nobody touches or passes through anybody. Sound: hot wind, a distant horn, no music, no speech."
+  },
+  {
+   "id": "zama_atli",
+   "sure": 5,
+   "deneme": 1,
+   "ref": "-",
+   "kare": "Live-action historical epic film frame, 16:9, photographic, natural slightly faded colours, plain worn clothes, unposed, 3rd century BC. Side view of a loose group of about forty riders without stirrups on small horses in ochre and dark red cloaks galloping from left to right over a dry plain, dust. No text, no symbols, no emblems, no flags, no modern objects, no roads, no stirrups, no towers on elephants, no rectangular shields, no plate-band armour, every body separate.",
+   "hareket": "The riders gallop at full real speed with wide gaps. The camera flies beside them. One continuous shot, natural real-time speed, nobody touches or passes through anybody. Sound: galloping horses, no music, no speech."
+  },
+  {
+   "id": "cannae_bugun",
+   "sure": 5,
+   "deneme": 1,
+   "ref": "-",
+   "kare": "Live-action historical epic film frame, 16:9, photographic, natural slightly faded colours, plain worn clothes, unposed, 3rd century BC. Soft morning light over a peaceful empty plain with golden wheat and a shallow winding river, a single old broken stone column on a low hill, nobody. No text, no symbols, no emblems, no flags, no modern objects, no roads, no stirrups, no towers on elephants, no rectangular shields, no plate-band armour, every body separate.",
+   "hareket": "Wheat moves in the wind, birds cross the sky. The camera flies slowly forward. One continuous shot, natural real-time speed, nobody touches or passes through anybody. Sound: wind in wheat, birds, no music, no speech."
+  },
+  {
+   "id": "hannibal_son",
+   "sure": 5,
+   "deneme": 1,
+   "ref": "G",
+   "kare": "Live-action historical epic film frame, 16:9, photographic, natural slightly faded colours, plain worn clothes, unposed, 3rd century BC. Use exactly the same man from the reference image: same face, same short dark curly beard, his right eye blind and pale, same dark blue-grey wool cloak over a bronze muscle cuirass. Sunset, he sits on a dark horse seen from the front three-quarter, waist up, long shadows, empty plain behind him. One single man, one single picture. No text, no symbols, no emblems, no flags, no modern objects, no roads, no stirrups, no towers on elephants, no rectangular shields, no plate-band armour, every body separate.",
+   "hareket": "He looks ahead, calm. His face stays visible to the camera, he does not turn away, his mouth stays closed. The mane and cloak move in the wind. The camera moves slowly backward. One continuous shot, natural real-time speed, nobody touches or passes through anybody. Sound: evening wind, no music, no speech."
+  }
+ ]
+}
