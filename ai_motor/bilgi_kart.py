@@ -300,7 +300,7 @@ def k_taktik(cr, t, S, q):
 
 def k_serit(cr, t, S, q):
     """Üstte ince akış şeridi: savaşın evreleri, şimdiki evre parlak. simdi: evre no, once: önceki evre (değişim canlandırılır)."""
-    n = len(S['evre']); en = 1240; x = (W - en) / 2; y = 74; u = S['once'] + (S['simdi'] - S['once']) * yum((t - .3) / 1.) if S.get('once') is not None else S['simdi']; X = lambda i: x + en * i / (n - 1)
+    n = len(S['evre']); en = 1240; x = (W - en) / 2; y = 74; u = S['once'] + (S['simdi'] - S['once']) * yum((t - S.get('an', 0) - .3) / 1.) if S.get('once') is not None else S['simdi']; X = lambda i: x + en * i / (n - 1)
     cr.save(); cr.rectangle(x - 110, 34, en + 220, 104); cr.clip()
     if CAM[0] is not None: cr.save(); cr.identity_matrix(); cr.scale(4, 4); cr.set_source_surface(CAM[0], 0, 0); cr.paint_with_alpha(q); cr.restore()
     cr.set_source_rgba(.030, .036, .045, .66 * q); cr.paint(); cr.restore(); cr.new_path(); cr.rectangle(x - 109.5, 34.5, en + 219, 103); cr.set_source_rgba(1, .95, .85, .17 * q); cr.set_line_width(1); cr.stroke()
@@ -338,7 +338,16 @@ PANELLI = {'serit', 'canli', 'isaret', 'zincir', 'saat', 'ordu', 'sayac', 'kesit
 ORTEN = {'sayi', 'liste', 'durum', 'cizelge', 'duzen'}     # tam ekran kartlar: arkadaki klip kararır ve buğulanır
 
 
+EKLE = dict(ofs=0., top=None, serit=None)            # ofs/top: kart birkaç klip boyunca kesilmeden sürer · serit: üstte ikinci katman
+
+
 def ciz(kare, t, S, sure):
+    """Kart (sürüyorsa kaldığı andan) + istenirse üstte akış şeridi."""
+    k = _ciz(kare, t + EKLE['ofs'], S, EKLE['top'] or sure); e = EKLE['serit']
+    return _ciz(k, t + e['ofs'], dict(e, tur='serit'), e['top']) if e else k
+
+
+def _ciz(kare, t, S, sure):
     q = yum(t / .35) * yum((sure - t) / .5)        # giriş ve çıkış
     if S['tur'] in ORTEN and q > 0:
         k = cv2.GaussianBlur(cv2.resize(kare, (W // 4, H // 4), interpolation=cv2.INTER_AREA), (0, 0), 3.2)
@@ -357,6 +366,7 @@ def ciz(kare, t, S, sure):
 def main():
     a = sys.argv; S = json.load(open(a[1], encoding='utf-8'))[a[2]]; arka, cikti, sure = a[3], a[4], float(a[5]); yazitiplerini_kur()
     bas = float(a[a.index('--bas') + 1]) if '--bas' in a else 0.
+    if '--ekle' in a: EKLE.update(json.loads(a[a.index('--ekle') + 1]))
     if '--kare' in a:
         u = float(a[a.index('--kare') + 1]); t = u * sure
         ham = subprocess.run(['ffmpeg', '-v', 'error', '-ss', str(bas + min(t, 4)), '-i', arka, '-frames:v', '1', '-vf', f'scale={W}:{H}:flags=lanczos', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-'], capture_output=True).stdout

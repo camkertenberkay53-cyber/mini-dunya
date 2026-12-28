@@ -15,7 +15,7 @@ c1|c:fil_kolu+fil c:alp_patika+kesit1
 c2|c:kaya_duser+kabile c:urken_at+patika
 c3|c:kar_zirve+kesit2 c:yol_acan+yolac c:hannibal_kar+ovayi
 c4|c:po_ovasi+kalan c:yorgun_asker,fil_ova+kalan2
-d1|c:trebia_nehir+trebia c:trasimene_sis+trasimene H:italya_sefer:8
+d1|c:trebia_nehir+trebia c:trasimene_sis+trasimene H:italya_sefer:7.4
 d2|c:bataklik,hannibal_hasta+goz c:yalniz_fil+filsiz
 d4|c:fabius_tepe+fabius c:vadi_gece+vadi c:cira_isik,isik_yamac+okuz c:nobetci_kosar+nobetci c:gecit_bos+gecit
 d3|c:roma_forum,roma_halk+secim
@@ -33,7 +33,7 @@ g4|c:cuval_kus+cuval
 h1|c:afrikali_doner+taktik5 c:yan_hucum+iki
 h2|c:hasdrubal_atli,ova_dortnal+hasdrubal c:arka_hucum+taktik6
 h3|c:cember_kapandi+kapandi
-h4|c:sikisan_lejyon+sikis K:cember_kesit:9
+h4|c:sikisan_lejyon+sikis K:cember_kesit:8
 h5|c:paullus_yarali+paullus2 c:varro_kacis+varro2
 i1|c:bos_kalkanlar+kayip0 K:kayip:9.5
 i2|c:maharbal+maharbal c:hannibal_aksam+roma_yol c:iki_komutan+soz

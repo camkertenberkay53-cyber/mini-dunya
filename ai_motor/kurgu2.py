@@ -6,7 +6,7 @@ import json, math, os, subprocess, sys
 import numpy as np
 BUR = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, BUR)
 DUZ = os.path.join(BUR, "kutuphane", "duzenler"); D = os.environ.get("AI_DRIVE", "/content/drive/MyDrive/ai_video_motoru")
-KLIP = os.environ.get("KLIP_DIR", D + "/cikti/prova/izle"); AD = os.environ.get("FILM", "ankara"); IS = os.environ.get("IS_DIR", D + "/isler/" + dict(ankara="ankara_1402", drakula="drakula_1462").get(AD, AD)); G = os.environ.get("GECICI", "/content/k2")
+KLIP = os.environ.get("KLIP_DIR", D + "/cikti/prova/izle"); AD = os.environ.get("FILM", "ankara"); IS = os.environ.get("IS_DIR", D + "/isler/" + dict(ankara="ankara_1402", drakula="drakula_1462", hannibal="hannibal_cannae").get(AD, AD)); G = os.environ.get("GECICI", "/content/k2")
 FPS, W, H, BAS, SON = 24, 1920, 1080, 1.5, 4.0
 oku = lambda y: json.load(open(y, encoding="utf-8"))
 
@@ -23,7 +23,8 @@ def klip(ad):
 
 
 MUZIK = dict(ankara="epic cinematic orchestral documentary score, Ottoman and Central Asian colours, ney, kopuz, deep frame drums, low strings, tension and grief, instrumental",
-             drakula="dark cinematic orchestral documentary score, night raid suspense, Ottoman ney and low strings, solo cello, quiet deep frame drums, Balkan colours, slow tension building to a battle, instrumental")
+             drakula="dark cinematic orchestral documentary score, night raid suspense, Ottoman ney and low strings, solo cello, quiet deep frame drums, Balkan colours, slow tension building to a battle, instrumental",
+             hannibal="epic cinematic orchestral documentary score, ancient Mediterranean colours, deep war drums, low brass, frame drums, solo aulos-like woodwind, cold strings for the Alps, relentless rhythm building to a huge battle, then a quiet lonely ending, instrumental")
 _s = {}
 def sure(y):
     if y not in _s: _s[y] = float(kos(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", y]).strip())
@@ -36,7 +37,7 @@ def oge(m, HR):
     kart = None
     if "+" in m: m, kart = m.split("+")
     ad, _, ar = m.partition(":"); a, b = map(float, ar.split("-")) if ar else (0., 0.); y = klip(ad); d = sure(y) - .06 if y else (5. if AD == "ankara" else 121 / 24 - .06)      # LTX 121 kare: klip gelmeden de süre aynı, önceden kurulan parça boşa gitmez
-    return dict(tur="klip", ad=ad, a=a, en=(min(b, d) if b else d) - a, az=min(3.6, (min(b, d) if b else d) - a) if kart else 1.8, kart=kart, yol=y)
+    return dict(tur="klip", ad=ad, a=a, en=(min(b, d) if b else d) - a, az=min(3.1 if AD == "hannibal" else 3.6, (min(b, d) if b else d) - a) if kart else 1.8, kart=kart, yol=y)
 
 
 def zamanla():
@@ -49,6 +50,14 @@ def zamanla():
         else: f = (ih - az) / (en - az); q = [min(o["az"], o["en"]) + f * (o["en"] - min(o["az"], o["en"])) for o in L]
         for o, s in zip(L, q): n = round((z + s) * FPS) - round(z * FPS); out.append(dict(o, parca=k, bas=z, sn=n / FPS, kare=n)); z += s
         if abs(z - t[i + 1]) > 1.6: uyari.append(f"{k}: görüntü anlatımdan {z - t[i + 1]:+.1f} sn kayık")
+    for o in out:                                               # aynı kart art arda kliplerde: tek parça sürer
+        if o.get("kart"): g = [p for p in out if p["parca"] == o["parca"] and p.get("kart") == o["kart"]]; o["ekle"] = dict(ofs=round(o["bas"] - g[0]["bas"], 4), top=round(sum(p["sn"] for p in g), 4))
+    y = DUZ + "/" + AD + "_serit.json"
+    if os.path.exists(y):                                       # savaş boyunca üstte akış şeridi
+        E = oku(y); g = [o for o in out if o["parca"] in E["paragraf"] and o.get("kart")]; b0, b1 = g[0]["bas"], g[-1]["bas"] + g[-1]["sn"]
+        for o in g:
+            n = E["paragraf"][o["parca"]]; ilk = next(p for p in g if E["paragraf"][p["parca"]] == n); u = o["bas"] - ilk["bas"]
+            o["ekle"]["serit"] = dict(evre=E["evre"], simdi=n, once=(n - 1 if n and u < 2 else None), ofs=round(o["bas"] - b0, 4), an=round(ilk["bas"] - b0, 4), top=round(b1 - b0, 4))
     return out, t[-1], uyari, S
 
 
@@ -69,7 +78,7 @@ def parca(i, o, ilk, son):
         src = None
     else:
         src = o["yol"]
-        if o.get("kart"): src = f"{G}/kart_{o['ad']}.mp4"; kos([sys.executable, BUR + "/bilgi_kart.py", DUZ + "/" + AD + "_kartlar.json", o["kart"], o["yol"], src, f"{o['sn']:.4f}", "--bas", str(o["a"])]); bas = 0
+        if o.get("kart"): src = f"{G}/kart_{o['ad']}.mp4"; kos([sys.executable, BUR + "/bilgi_kart.py", DUZ + "/" + AD + "_kartlar.json", o["kart"], o["yol"], src, f"{o['sn']:.4f}", "--bas", str(o["a"]), "--ekle", json.dumps(o.get("ekle", {}))]); bas = 0
     if src: gir = ["-ss", f"{bas:.3f}", "-i", src]; vf = [f"scale={W}:{H}:flags=lanczos,fps={FPS},setsar=1", "tpad=stop_mode=clone:stop_duration=0.2"] + ([GOR] if o["tur"] != "harita" else [])
     else: gir = ["-f", "lavfi", "-i", f"color=c=0x20180f:s={W}x{H}:r={FPS}"]; vf = [f"drawtext=text='{o['ad']}':fontsize=70:fontcolor=white:x=(w-tw)/2:y=(h-th)/2"]
     kos(["ffmpeg", "-v", "error", "-y", *gir, "-vf", ",".join(vf + ek), "-frames:v", str(o["kare"]), *VENC, g]); os.replace(g, c); return c
