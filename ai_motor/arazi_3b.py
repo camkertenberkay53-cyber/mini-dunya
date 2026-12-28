@@ -106,12 +106,14 @@ def mozaik(url, z, x0, y0, x1, y1, kanal=3):
 
     def al(xy):
         x, y = xy
-        try:
-            r = urllib.request.Request(url.format(z=z, x=x, y=y), headers={"User-Agent": "TarihSahnesiBelgesel/1.0"})
-            a = np.asarray(Image.open(io.BytesIO(urllib.request.urlopen(r, timeout=40).read())).convert("RGB"))
-            buyuk[(y - ty0) * 256:(y - ty0 + 1) * 256, (x - tx0) * 256:(x - tx0 + 1) * 256] = a
-        except Exception:
-            hata[0] += 1
+        for d in range(5):                                      # düşen karo haritada koyu kare bırakıyordu: 5 kez denenir
+            try:
+                r = urllib.request.Request(url.format(z=z, x=x, y=y), headers={"User-Agent": "TarihSahnesiBelgesel/1.0"})
+                a = np.asarray(Image.open(io.BytesIO(urllib.request.urlopen(r, timeout=40).read())).convert("RGB"))
+                buyuk[(y - ty0) * 256:(y - ty0 + 1) * 256, (x - tx0) * 256:(x - tx0 + 1) * 256] = a; return
+            except Exception:
+                import time; time.sleep(.6 * (d + 1))
+        hata[0] += 1; print("KARO YOK", z, x, y, flush=True)
     isler = [(x, y) for y in range(ty0, ty1 + 1) for x in range(tx0, tx1 + 1)]
     with ThreadPoolExecutor(12) as ex:
         list(ex.map(al, isler))

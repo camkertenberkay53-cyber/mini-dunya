@@ -9,7 +9,7 @@ SAR = [[41.2, 9.2], [40.0, 9.75], [39.1, 9.5], [38.95, 8.7], [39.9, 8.4], [40.9,
 AFR = [[37.3, 9.8], [36.95, 11.0], [35.8, 10.65], [34.3, 10.1], [33.6, 10.6], [33.0, 11.6], [32.7, 13.2], [31.9, 12.6], [32.6, 10.2], [34.4, 8.6], [35.8, 7.4], [36.95, 7.3]]
 ISP = [[40.7, 0.85], [39.5, -0.25], [38.75, 0.2], [37.6, -0.8], [36.75, -2.2], [36.7, -4.4], [36.05, -5.5], [36.9, -6.4], [38.2, -5.6], [39.4, -3.2], [40.6, -1.6]]
 H = dict(
- akdeniz=dict(sure=10, olcek="sefer", stil="atlas", konum=dict(lat=40.2, lon=6.6, yari_km=1700), abarti=5, baslik="Neden denizden değil?", alt="MÖ 218 · Batı Akdeniz", kamera=kam([38.9, 6.2], [40.2, 5.8], 2900, 2600),
+ akdeniz=dict(sure=10, olcek="sefer", stil="atlas", konum=dict(lat=41.0, lon=6.4, yari_km=2100), abarti=5, baslik="Neden denizden değil?", alt="MÖ 218 · Batı Akdeniz", kamera=kam([37.9, 6.2], [38.9, 5.8], 2750, 2550),
   alanlar=[dict(taraf=0, ac=.5, kose=k) for k in (ITA, SIC, SAR)] + [dict(taraf=1, ac=1.4, kose=k) for k in (AFR, ISP)],
   yollar=[dict(taraf=0, ac=2.6, sur=1.8, en=10, yol=[[41.6, 12.0], [40.2, 11.4], [38.7, 11.2], [37.7, 10.9]]), dict(taraf=1, ac=5.0, sur=4.0, en=13, yol=[YENI, [39.4, -0.5], [41.3, 1.4], EMP, [43.4, 3.6], RHO, [44.9, 5.6], [45.2, 6.8], TOR])],
   yerler=[yer("Roma", ROMA, .7, ofs=[16, 0], punto=36), yer("Kartaca", KART, 1.6, ofs=[18, 24], punto=36), yer("Yeni Kartaca", YENI, 4.8, ofs=[18, 26])],
