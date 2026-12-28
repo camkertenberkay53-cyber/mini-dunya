@@ -91,3 +91,17 @@ Sahneler yapay zekâ ile üretilmiş temsilî canlandırmalardır.
 
 
 **28 Aralık 11:22-11:45 kullanıcı kararı:** Drakula (Eflak Seferi) salı 29 Aralık 19:00'da. Hasan filmi bekliyor. Sıradaki film **Hannibal ve Cannae** (7-9 dk), cumartesi akşamı ya da pazar 3 Ocak. Çarşamba 30 Aralık'ta film yok.
+
+## Drakula Shorts'ları (28-29 Aralık)
+| Dosya | Yayın | TR başlık | EN başlık |
+|---|---|---|---|
+| DRAKULA_SHORT_ad | 28 Aralık 15:00 | Drakula ne demek? Fatih'in en azılı düşmanının gerçek adı | What Does "Dracula" Really Mean? |
+| DRAKULA_SHORT_kale | 28 Aralık 21:00 | Drakula, Osmanlı Kalesini Merdiven Dayamadan Nasıl Aldı? | How Dracula Took an Ottoman Fortress Without a Fight |
+| DRAKULA_SHORT_radu | 29 Aralık 12:30 | Drakula'yı Öz Kardeşi Devirdi: Fatih'in Hamlesi | Dracula Was Brought Down by His Own Brother |
+
+**TR açıklama (ad):** Drakula bir vampir adı değildi. Eflak voyvodası Vlad'ın adının nereden geldiği ve Osmanlı'da geçen rehin yılları.
+**TR açıklama (kale):** Kış 1462. Kazıklı Voyvoda, Osmanlı'nın Yergöğü Kalesi'ne Osmanlı kıyafetiyle geldi. Bunu kendi mektubundan biliyoruz.
+**TR açıklama (radu):** Gece baskınından sonra Fatih Sultan Mehmed kılıcı değil, Drakula'nın kardeşi Radu'yu öne sürdü.
+Hepsinin altı: 🎬 Filmin tamamı: Fatih Sultan Mehmet'in Eflak Seferi, Harp Sineması kanalında. · Sahneler yapay zekâ ile üretilmiş temsilî canlandırmalardır. · #fatihsultanmehmet #drakula #osmanlı #tarih #shorts
+**EN description:** The true story behind the name Dracula and Sultan Mehmed II's Wallachia campaign of 1462. Full film on Harp Sineması. Scenes are AI-generated reconstructions.
+İlgili video: 9ihlxyEQK2M (film herkese açık olunca bağlanır; planlıyken bağlanmazsa salı 19:00'dan sonra).
