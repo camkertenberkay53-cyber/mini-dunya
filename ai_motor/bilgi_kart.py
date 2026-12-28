@@ -188,7 +188,7 @@ def k_ordu(cr, t, S, q):
 
 def k_sayac(cr, t, S, q):
     """Sıfırdan akan büyük sayı + açıklama (yan panel)."""
-    u = cik((t - .3) / 1.6); s = f"{int(round(S['say'] * u)):,}".replace(",", "."); g = 150 + 62 * len(str(S['say'])); x, y = panel(cr, S, q, t, g + 620, 212)
+    u = cik((t - .3) / 1.6); s = f"{int(round(S['say'] * u)):,}".replace(",", "" if S.get('yil') else "."); g = 150 + 62 * len(str(S['say'])); x, y = panel(cr, S, q, t, g + 620, 212)
     golge_metin(cr, s, x, y + 172, 112, font=B, renk=KREM, alfa=q * gir(t, .25), kalin=True); cizgi(cr, x + g - 46, y + 82, x + g - 46, y + 186, cik((t - .5) / .7), ALTIN, 2.5, q)
     for j, m in enumerate(S['satir']): golge_metin(cr, m, x + g - 14, y + 122 + j * 48, 38 if j == 0 else 33, font=M, renk=KREM if j == 0 else SOLUK, alfa=q * gir(t, .6 + .35 * j), en_cok=570)
 

@@ -296,8 +296,8 @@
   "son": "top_ates",
   "kart": {
    "tur": "canli",
-   "ad": "Toplar",
-   "alt": "Eflak atlılarını kıyıdan uzaklaştırdı"
+   "ad": "Osmanlı topçusu",
+   "alt": "Dokuz yıl önce İstanbul surlarını dövmüştü"
   }
  },
  {
@@ -328,24 +328,14 @@
   "sahne": "yanik_tarla",
   "son": "yanik_tarla",
   "kart": {
-   "tur": "zincir",
-   "ad": "Yanık toprak",
-   "adim": [
-    [
-     "Köyler",
-     "boşaltıldı"
-    ],
-    [
-     "Tarlalar",
-     "yakıldı"
-    ],
-    [
-     "Kuyular",
-     "zehirlendi"
-    ]
+   "tur": "sayac",
+   "ad": "Aynı taktik",
+   "say": 1812,
+   "satir": [
+    "yılında Ruslar da kullandı",
+    "Napolyon'un ordusuna karşı"
    ],
-   "hiz": 1.9,
-   "en": 1100
+   "yil": true
   }
  },
  {
@@ -474,7 +464,7 @@
   "kart": {
    "tur": "canli",
    "ad": "Otağ-ı hümayun",
-   "alt": "Çevresindeki halka kırılmadı"
+   "alt": "Padişahın sefer çadırı, ordugâhın kalbi"
   }
  },
  {
@@ -559,33 +549,17 @@
   "son": "hamza_sancak",
   "kart": {
    "tur": "canli",
-   "ad": "Hamza Bey",
-   "alt": "Görüşmeye gitmişti, geri dönemedi"
+   "ad": "Sancak beyi",
+   "alt": "Bir sancağın hem yöneticisi hem komutanı"
   }
  },
  {
   "sahne": "kaftan",
   "son": "kaftan",
   "kart": {
-   "tur": "zincir",
-   "ad": "İkinci yol",
-   "adim": [
-    [
-     "Kılıç",
-     "yıpratır"
-    ],
-    [
-     "Barış",
-     "teklif edilir"
-    ],
-    [
-     "Radu",
-     "yeni voyvoda"
-    ]
-   ],
-   "vurgu": 2,
-   "hiz": 2.0,
-   "en": 1100
+   "tur": "canli",
+   "ad": "Kaftan geleneği",
+   "alt": "Padişah, göreve getirdiği beye kaftan giydirirdi"
   }
  },
  {
@@ -606,8 +580,8 @@
   "son": "vlad_dag",
   "kart": {
    "tur": "canli",
-   "ad": "Yalnız voyvoda",
-   "alt": "Boyarlar birer birer Radu'ya geçti"
+   "ad": "Voyvoda ne demek?",
+   "alt": "Eflak ve Boğdan beylerinin unvanı"
   }
  },
  {
