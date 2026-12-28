@@ -1,0 +1,659 @@
+[
+ {
+  "sahne": "sonen_ates",
+  "son": "sonen_ates",
+  "kart": {
+   "tur": "saat",
+   "ad": "Gecenin saati",
+   "bas": 0,
+   "an": 0.4,
+   "satir": [
+    "Güneş batalı üç saat",
+    "Yılın en kısa geceleri"
+   ]
+  }
+ },
+ {
+  "sahne": "orman_atli",
+  "son": "orman_atli",
+  "kart": {
+   "tur": "zincir",
+   "ad": "Vlad'ın planı",
+   "adim": [
+    [
+     "Orman",
+     "sessizce bekle"
+    ],
+    [
+     "Ordugâh",
+     "karanlıkta gir"
+    ],
+    [
+     "Otağ",
+     "padişaha ulaş"
+    ]
+   ],
+   "vurgu": 2,
+   "en": 1150
+  }
+ },
+ {
+  "sahne": "nefes_buhari",
+  "son": "nefes_buhari",
+  "kart": {
+   "tur": "ordu",
+   "ad": "Güçler",
+   "ordular": [
+    [
+     "Eflak atlıları",
+     "7 - 10 bin",
+     7,
+     10,
+     1
+    ],
+    [
+     "Osmanlı ordusu",
+     "40 - 150 bin",
+     40,
+     150,
+     0
+    ]
+   ]
+  }
+ },
+ {
+  "sahne": "vlad_siluet",
+  "son": "pelerin",
+  "kart": {
+   "tur": "zincir",
+   "ad": "Drakula adı nereden geliyor?",
+   "adim": [
+    [
+     "Dracul",
+     "babasının lakabı: Ejderha"
+    ],
+    [
+     "Drăculea",
+     "Ejderha'nın oğlu"
+    ],
+    [
+     "Dracula",
+     "1897'de roman kahramanı"
+    ]
+   ],
+   "hiz": 2.6
+  }
+ },
+ {
+  "sahne": "edirne_saray",
+  "son": "edirne_saray",
+  "kart": {
+   "tur": "canli",
+   "ad": "Edirne Sarayı",
+   "alt": "İstanbul'un fethine kadar Osmanlı'nın başkenti"
+  }
+ },
+ {
+  "sahne": "saray_avlu",
+  "son": "saray_avlu",
+  "kart": {
+   "tur": "canli",
+   "ad": "Rehin prensler",
+   "alt": "Sarayda eğitim gördükleri anlatılır"
+  }
+ },
+ {
+  "sahne": "vlad_ayrilis",
+  "son": "iki_yol",
+  "kart": {
+   "tur": "zincir",
+   "ad": "Vlad'ın yolu",
+   "adim": [
+    [
+     "1442",
+     "rehin verildi"
+    ],
+    [
+     "1448",
+     "ilk kez tahtta, iki ay"
+    ],
+    [
+     "1456",
+     "yeniden voyvoda"
+    ]
+   ],
+   "hiz": 2.6,
+   "en": 1350
+  }
+ },
+ {
+  "sahne": "sinir_koy",
+  "son": "sinir_koy",
+  "kart": {
+   "tur": "sayac",
+   "ad": "Tuna",
+   "say": 2850,
+   "satir": [
+    "kilometreye yakın uzunluk",
+    "Avrupa'nın en uzun ikinci nehri"
+   ]
+  }
+ },
+ {
+  "sahne": "ulak",
+  "son": "ulak",
+  "kart": {
+   "tur": "zincir",
+   "ad": "Cevapsız çağrı",
+   "adim": [
+    [
+     "İstanbul",
+     "kuş uçuşu 500 km kadar"
+    ],
+    [
+     "Tuna",
+     "sınır"
+    ],
+    [
+     "Târgovişte",
+     "Eflak'ın başkenti"
+    ]
+   ],
+   "hiz": 2.2,
+   "en": 1250
+  }
+ },
+ {
+  "sahne": "kale_kapi",
+  "son": "kale_kapi",
+  "kart": {
+   "tur": "canli",
+   "ad": "Yergöğü",
+   "alt": "Bugün Romanya'da: Giurgiu"
+  }
+ },
+ {
+  "sahne": "buz_atli",
+  "son": "buz_atli",
+  "kart": {
+   "tur": "canli",
+   "ad": "Buzdan yol",
+   "alt": "Donan nehirde gemiye gerek yok"
+  }
+ },
+ {
+  "sahne": "mektup_yaz",
+  "son": "mektup_yaz",
+  "kart": {
+   "tur": "canli",
+   "ad": "11 Şubat 1462",
+   "alt": "Yergöğü'nden Macar kralına yazılan mektup"
+  }
+ },
+ {
+  "sahne": "divan",
+  "son": "divan",
+  "kart": {
+   "tur": "zincir",
+   "ad": "Savaşa giden yol",
+   "adim": [
+    [
+     "Haraç",
+     "kesildi"
+    ],
+    [
+     "Elçiler",
+     "dönmedi"
+    ],
+    [
+     "Köyler",
+     "yakıldı"
+    ],
+    [
+     "Sefer",
+     "kararı"
+    ]
+   ],
+   "vurgu": 3,
+   "hiz": 2.4
+  }
+ },
+ {
+  "sahne": "ordu_kol",
+  "son": "ordu_genis",
+  "kart": {
+   "tur": "zincir",
+   "ad": "Yürüyen ordu",
+   "adim": [
+    [
+     "Yeniçeri",
+     "yaya, tüfek ve ok"
+    ],
+    [
+     "Sipahi",
+     "tımarlı atlı"
+    ],
+    [
+     "Akıncı",
+     "öncü atlı"
+    ],
+    [
+     "Topçu",
+     "ağır silahlar"
+    ]
+   ],
+   "hiz": 3.0
+  }
+ },
+ {
+  "sahne": "eflak_koylu",
+  "son": "coban",
+  "kart": {
+   "tur": "zincir",
+   "ad": "Vlad'ın askerleri",
+   "adim": [
+    [
+     "Köylü",
+     "tarlasından geldi"
+    ],
+    [
+     "Çoban",
+     "sürüsünü bıraktı"
+    ],
+    [
+     "Boyar",
+     "atlı soylu"
+    ]
+   ],
+   "hiz": 2.6,
+   "en": 1150
+  }
+ },
+ {
+  "sahne": "siper_kaz",
+  "son": "siper_kaz",
+  "kart": {
+   "tur": "canli",
+   "ad": "Kıyı başı",
+   "alt": "Önce hendek, sonra kalkan ve mızrak"
+  }
+ },
+ {
+  "sahne": "eflak_hucum",
+  "son": "eflak_hucum",
+  "kart": {
+   "tur": "sayac",
+   "ad": "Kıyıdaki kayıp",
+   "say": 250,
+   "satir": [
+    "yeniçeri düştü",
+    "Orada savaşan Mihailović'in anlatımı"
+   ]
+  }
+ },
+ {
+  "sahne": "top_ates",
+  "son": "top_ates",
+  "kart": {
+   "tur": "canli",
+   "ad": "Toplar",
+   "alt": "Eflak atlılarını kıyıdan uzaklaştırdı"
+  }
+ },
+ {
+  "sahne": "bos_yol",
+  "son": "bos_yol",
+  "kart": {
+   "tur": "zincir",
+   "ad": "Başkente yürüyüş",
+   "adim": [
+    [
+     "Tuna",
+     "geçildi"
+    ],
+    [
+     "Boş köyler",
+     "kimse yok"
+    ],
+    [
+     "Târgovişte",
+     "kuş uçuşu 140 km kadar"
+    ]
+   ],
+   "hiz": 2.2,
+   "en": 1250
+  }
+ },
+ {
+  "sahne": "yanik_tarla",
+  "son": "yanik_tarla",
+  "kart": {
+   "tur": "zincir",
+   "ad": "Yanık toprak",
+   "adim": [
+    [
+     "Köyler",
+     "boşaltıldı"
+    ],
+    [
+     "Tarlalar",
+     "yakıldı"
+    ],
+    [
+     "Kuyular",
+     "zehirlendi"
+    ]
+   ],
+   "hiz": 1.9,
+   "en": 1100
+  }
+ },
+ {
+  "sahne": "sicak_yuruyus",
+  "son": "sicak_yuruyus",
+  "kart": {
+   "tur": "canli",
+   "ad": "Haziran sıcağı",
+   "alt": "Zırhın altında, susuz günler"
+  }
+ },
+ {
+  "sahne": "hendek_kazik",
+  "son": "ota_kurulus",
+  "kart": {
+   "tur": "zincir",
+   "ad": "Ordugâh kuruluyor",
+   "adim": [
+    [
+     "Hendek",
+     "çepeçevre"
+    ],
+    [
+     "Kazık",
+     "atlıya karşı"
+    ],
+    [
+     "Develer",
+     "canlı duvar"
+    ],
+    [
+     "Otağ",
+     "tam ortada"
+    ]
+   ],
+   "vurgu": 3,
+   "hiz": 2.8
+  }
+ },
+ {
+  "sahne": "kilik",
+  "son": "kilik",
+  "kart": {
+   "tur": "canli",
+   "ad": "Vlad Türkçe biliyordu",
+   "alt": "Rehin yıllarından kalan bir silah"
+  }
+ },
+ {
+  "sahne": "golge_yuruyus",
+  "son": "vlad_bakar",
+  "kart": {
+   "tur": "zincir",
+   "ad": "Casus mu, efsane mi?",
+   "adim": [
+    [
+     "Kılık",
+     "Osmanlı kıyafeti"
+    ],
+    [
+     "Ordugâh",
+     "gündüz gözüyle"
+    ],
+    [
+     "Otağ",
+     "yerini öğrenmek"
+    ]
+   ],
+   "hiz": 2.6,
+   "en": 1200
+  }
+ },
+ {
+  "sahne": "yeniceri_nobet",
+  "son": "yeniceri_nobet",
+  "kart": {
+   "tur": "canli",
+   "ad": "Kapıkulu",
+   "alt": "Doğrudan padişaha bağlı askerler"
+  }
+ },
+ {
+  "sahne": "cadir_arasi",
+  "son": "cadir_arasi",
+  "kart": {
+   "tur": "saat",
+   "ad": "Baskın",
+   "bas": 0.15,
+   "an": 0.4,
+   "satir": [
+    "Gün batımından üç saat sonra",
+    "Şafağa daha saatler var"
+   ]
+  }
+ },
+ {
+  "sahne": "uyanan_asker",
+  "son": "uyanan_asker",
+  "kart": {
+   "tur": "canli",
+   "ad": "İlk dakikalar",
+   "alt": "Karanlık, boru sesi, kargaşa"
+  }
+ },
+ {
+  "sahne": "buyuk_cadir",
+  "son": "buyuk_cadir",
+  "kart": {
+   "tur": "canli",
+   "ad": "Büyük çadır",
+   "alt": "Önünde nöbetçiler var. Peki kimin?"
+  }
+ },
+ {
+  "sahne": "vlad_saskin",
+  "son": "vlad_saskin",
+  "kart": {
+   "tur": "canli",
+   "ad": "Kaybedilen dakikalar",
+   "alt": "Yeniçeriler toparlanıyor"
+  }
+ },
+ {
+  "sahne": "ota_koruma",
+  "son": "ota_koruma",
+  "kart": {
+   "tur": "canli",
+   "ad": "Otağ-ı hümayun",
+   "alt": "Çevresindeki halka kırılmadı"
+  }
+ },
+ {
+  "sahne": "ikinci_kol",
+  "son": "ikinci_kol",
+  "kart": {
+   "tur": "canli",
+   "ad": "İkinci kol",
+   "alt": "Plana göre öbür yandan vuracaktı"
+  }
+ },
+ {
+  "sahne": "vlad_bakis",
+  "son": "vlad_bakis",
+  "kart": {
+   "tur": "canli",
+   "ad": "Yeni hedef",
+   "alt": "Ordugâhtan çıkabilmek"
+  }
+ },
+ {
+  "sahne": "ormana_cekilis",
+  "son": "ormana_cekilis",
+  "kart": {
+   "tur": "saat",
+   "ad": "Gecenin sonu",
+   "bas": 0.4,
+   "an": 1.0,
+   "satir": [
+    "Çarpışma sabaha kadar sürdü",
+    "Vlad ormana çekildi"
+   ]
+  }
+ },
+ {
+  "sahne": "fatih_safak",
+  "son": "fatih_safak",
+  "kart": {
+   "tur": "canli",
+   "ad": "Fatih Sultan Mehmed",
+   "alt": "Hayatta ve ordusunun başında"
+  }
+ },
+ {
+  "sahne": "sabah_ordugah",
+  "son": "yeniceri_yuz",
+  "kart": {
+   "tur": "zincir",
+   "ad": "Ordu neden dağılmadı?",
+   "adim": [
+    [
+     "Yasak",
+     "çadırdan çıkılmayacak"
+    ],
+    [
+     "Saf",
+     "otağın çevresinde"
+    ],
+    [
+     "Sabır",
+     "gün ağarana kadar"
+    ]
+   ],
+   "hiz": 2.6
+  }
+ },
+ {
+  "sahne": "sisli_yol",
+  "son": "sisli_yol",
+  "kart": {
+   "tur": "sayac",
+   "ad": "Kurbanlar",
+   "say": 20000,
+   "satir": [
+    "Halkokondil'in verdiği sayı",
+    "Abartılı olabilir"
+   ]
+  }
+ },
+ {
+  "sahne": "hamza_sancak",
+  "son": "hamza_sancak",
+  "kart": {
+   "tur": "canli",
+   "ad": "Hamza Bey",
+   "alt": "Görüşmeye gitmişti, geri dönemedi"
+  }
+ },
+ {
+  "sahne": "kaftan",
+  "son": "kaftan",
+  "kart": {
+   "tur": "zincir",
+   "ad": "İkinci yol",
+   "adim": [
+    [
+     "Kılıç",
+     "yıpratır"
+    ],
+    [
+     "Barış",
+     "teklif edilir"
+    ],
+    [
+     "Radu",
+     "yeni voyvoda"
+    ]
+   ],
+   "vurgu": 2,
+   "hiz": 2.0,
+   "en": 1100
+  }
+ },
+ {
+  "sahne": "radu_yakin",
+  "son": "radu_yakin",
+  "kart": {
+   "tur": "sayac",
+   "ad": "Radu",
+   "say": 20,
+   "satir": [
+    "yıla yakın Osmanlı'nın yanında",
+    "Şimdi sıra onda"
+   ]
+  }
+ },
+ {
+  "sahne": "vlad_dag",
+  "son": "vlad_dag",
+  "kart": {
+   "tur": "canli",
+   "ad": "Yalnız voyvoda",
+   "alt": "Boyarlar birer birer Radu'ya geçti"
+  }
+ },
+ {
+  "sahne": "bos_kale",
+  "son": "bos_kale",
+  "kart": {
+   "tur": "canli",
+   "ad": "Efsane",
+   "alt": "Vampir hikâyesi tarihten değil, romandan gelir"
+  }
+ },
+ {
+  "sahne": "gece_son",
+  "son": "gece_son",
+  "kart": {
+   "tur": "zincir",
+   "ad": "Bir gecenin özeti",
+   "adim": [
+    [
+     "Yanlış çadır",
+     "hedef şaştı"
+    ],
+    [
+     "Dakikalar",
+     "saf kuruldu"
+    ],
+    [
+     "Şafak",
+     "baskın bitti"
+    ]
+   ],
+   "hiz": 2.2,
+   "en": 1200
+  }
+ },
+ {
+  "sahne": "otag_isik",
+  "son": "otag_isik",
+  "kart": {
+   "tur": "sayac",
+   "ad": "Fatih Sultan Mehmed",
+   "say": 19,
+   "satir": [
+    "yıl daha hüküm sürdü",
+    "1462 - 1481"
+   ]
+  }
+ }
+]

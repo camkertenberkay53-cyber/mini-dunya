@@ -140,7 +140,60 @@ def k_duzen(cr, t, S, q):
         golge_metin(cr, h, xx, yy + 13, 42, font=M, renk=KREM, alfa=q * gir(t, z + .4))
 
 
-TUR = dict(canli=k_canli, duzen=k_duzen, isim=k_isim, tarih=k_tarih, sayi=k_sayi, liste=k_liste, durum=k_durum, cizelge=k_cizelge, tek=k_tek)
+def panel(cr, S, q, t, en, boy):
+    """Yan/alt bilgi paneli: görüntü açık kalır, yalnız panelin arkası kararır. Sol üst köşesini verir."""
+    x = W - 110 - en if S.get('sag') else 110; y = H - 90 - boy; s = cik(t / .6); m = x + en / 2
+    cr.save(); cr.rectangle(x, y, en * s, boy); cr.clip(); g = cairo.LinearGradient(x, 0, x + en, 0)
+    for p, u in ((0, .74), (.8, .66), (1, .5)): g.add_color_stop_rgba(p, .035, .03, .025, u * q)
+    cr.set_source(g); cr.paint(); cr.restore()
+    cizgi(cr, x, y, x, y + boy, s, ALTIN, 5, q); golge_metin(cr, buyuk(S['ad']), x + 32, y + 50, 32, font=B, renk=ALTIN, alfa=q * gir(t, .2, .5), kalin=True, aralik=2)
+    return x + 32, y
+
+
+def nokta(cr, x, y, r, renk, a):
+    cr.new_path(); cr.set_source_rgba(*renk, a); cr.arc(x, y, max(r, .01), 0, 7); cr.fill()
+
+
+def k_zincir(cr, t, S, q):
+    """Birbirine bağlanan adımlar: çizgi ilerler, her durakta bilgi açılır. adim: [[ad, açıklama], ...]"""
+    n = len(S['adim']); ad = S.get('en', 1500) / n; x, y = panel(cr, S, q, t, S.get('en', 1500) + 40, 212); T = max(1.6, min(S.get('hiz', 3.2), 1. * n))
+    u = min(1., max(0., (t - .4) / T)); X = lambda i: x + 14 + ad * i; cizgi(cr, X(0), y + 92, X(n - 1), y + 92, 1, SOLUK, 2, q * .25); cizgi(cr, X(0), y + 92, X(n - 1), y + 92, u, ALTIN, 3, q)
+    if 0 < u < 1: nokta(cr, X((n - 1) * u), y + 92, 15, ALTIN, q * .25); nokta(cr, X((n - 1) * u), y + 92, 6, KREM, q)
+    for i, m in enumerate(S['adim']):
+        z = .4 + T * i / max(1, n - 1); a = q * gir(t, z, .45); r = KIRMIZI if i == S.get('vurgu', -1) else ALTIN; nokta(cr, X(i), y + 92, 11 * cik((t - z) / .4), r, a)
+        golge_metin(cr, m[0], X(i) - 12, y + 146, 36, font=B, renk=KREM, alfa=a, kalin=True, en_cok=ad - 24)
+        if len(m) > 1: golge_metin(cr, m[1], X(i) - 12, y + 188, 32, font=M, renk=SOLUK, alfa=q * gir(t, z + .2, .45), en_cok=ad - 24)
+
+
+def k_saat(cr, t, S, q):
+    """Gece kadranı: gün batımından şafağa ilerleyen ışık. an: 0-1 (gecenin neresi), bas: ibrenin başladığı yer"""
+    import math
+    x, y = panel(cr, S, q, t, 760, 250); cx, cy, R = x + 158, y + 206, 112; u = S.get('bas', 0.) + (S['an'] - S.get('bas', 0.)) * cik((t - .4) / 2.); aci = lambda v: math.pi * (1 + v)
+    cr.new_path(); cr.set_source_rgba(*SOLUK, q * .3); cr.set_line_width(3); cr.arc(cx, cy, R, aci(0), aci(1)); cr.stroke(); cr.new_path(); cr.set_source_rgba(*ALTIN, q); cr.set_line_width(5); cr.arc(cx, cy, R, aci(0), aci(max(u, .001))); cr.stroke()
+    for i in range(9): v = aci(i / 8); cizgi(cr, cx + math.cos(v) * (R - 14), cy + math.sin(v) * (R - 14), cx + math.cos(v) * (R - 4), cy + math.sin(v) * (R - 4), 1, SOLUK, 2, q * .6 * gir(t, .2 + i * .05, .3))
+    v = aci(u); nokta(cr, cx + math.cos(v) * R, cy + math.sin(v) * R, 20, KREM, q * .22); nokta(cr, cx + math.cos(v) * R, cy + math.sin(v) * R, 11, KREM, q); cizgi(cr, cx - R - 16, cy, cx + R + 16, cy, 1, SOLUK, 2, q * .5)
+    golge_metin(cr, "gün batımı", cx - R, cy + 32, 24, font=M, renk=SOLUK, alfa=q * gir(t, .5), hiza="orta"); golge_metin(cr, "şafak", cx + R, cy + 32, 24, font=M, renk=SOLUK, alfa=q * gir(t, .5), hiza="orta")
+    for j, s in enumerate(S['satir']): golge_metin(cr, s, x + 326, y + 124 + j * 50, 42 if j == 0 else 34, font=M, renk=KREM if j == 0 else SOLUK, alfa=q * gir(t, .8 + .35 * j), en_cok=390)
+
+
+def k_ordu(cr, t, S, q):
+    """Nokta nokta ordu karşılaştırması (bir nokta = 1.000 kişi). ordular: [[ad, aralık, en az, en çok, taraf], ...] (bin kişi)"""
+    x, y = panel(cr, S, q, t, 1180, 330); yy = y + 82
+    for i, (ad, ar, az, cok, tr) in enumerate(S['ordular']):
+        r = TARAF[tr]; z = .5 + i * .7; a = q * gir(t, z); golge_metin(cr, ad, x, yy + 26, 32, font=B, renk=KREM, alfa=a, kalin=True); golge_metin(cr, ar, x, yy + 66, 32, font=M, renk=r, alfa=a)
+        for j in range(cok): b = q * gir(t, z + .1 + j * 1.5 / cok, .3); nokta(cr, x + 330 + (j % 50) * 16, yy + 16 + (j // 50) * 20, 5.6, r, b * (1 if j < az else .32))
+        yy += 100
+    golge_metin(cr, S.get('not', "Bir nokta 1.000 kişi · soluk noktalar: üst tahmin"), x, y + 306, 27, font=M, renk=SOLUK, alfa=q * gir(t, 1.6))
+
+
+def k_sayac(cr, t, S, q):
+    """Sıfırdan akan büyük sayı + açıklama (yan panel)."""
+    u = cik((t - .3) / 1.6); s = f"{int(round(S['say'] * u)):,}".replace(",", "."); g = 150 + 62 * len(str(S['say'])); x, y = panel(cr, S, q, t, g + 620, 212)
+    golge_metin(cr, s, x, y + 172, 112, font=B, renk=KREM, alfa=q * gir(t, .25), kalin=True); cizgi(cr, x + g - 46, y + 82, x + g - 46, y + 186, cik((t - .5) / .7), ALTIN, 2.5, q)
+    for j, m in enumerate(S['satir']): golge_metin(cr, m, x + g - 14, y + 122 + j * 48, 38 if j == 0 else 33, font=M, renk=KREM if j == 0 else SOLUK, alfa=q * gir(t, .6 + .35 * j), en_cok=570)
+
+
+TUR = dict(zincir=k_zincir, saat=k_saat, ordu=k_ordu, sayac=k_sayac, canli=k_canli, duzen=k_duzen, isim=k_isim, tarih=k_tarih, sayi=k_sayi, liste=k_liste, durum=k_durum, cizelge=k_cizelge, tek=k_tek)
 ORTEN = {'sayi', 'liste', 'durum', 'cizelge', 'duzen'}     # tam ekran kartlar: arkadaki klip kararır ve buğulanır
 
 
