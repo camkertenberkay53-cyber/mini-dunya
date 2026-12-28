@@ -1,0 +1,914 @@
+{
+ "yer": {
+  "tur": "tarih",
+  "ad": "Cannae",
+  "alt": "2 Ağustos MÖ 216 · Güney İtalya"
+ },
+ "hannibal": {
+  "tur": "isim",
+  "taraf": 1,
+  "ad": "Hannibal Barka",
+  "satir": [
+   "Kartaca ordusunun komutanı",
+   "MÖ 247 doğumlu, otuz yaşlarında"
+  ],
+  "sag": true
+ },
+ "hamilkar": {
+  "tur": "isim",
+  "taraf": 1,
+  "ad": "Hamilkar Barka",
+  "satir": [
+   "Hannibal'ın babası",
+   "Lakabı Barka: Şimşek"
+  ],
+  "sag": true
+ },
+ "paullus": {
+  "tur": "isim",
+  "taraf": 0,
+  "ad": "Aemilius Paullus",
+  "satir": [
+   "Konsül",
+   "Temkinli olan"
+  ]
+ },
+ "varro": {
+  "tur": "isim",
+  "taraf": 0,
+  "ad": "Terentius Varro",
+  "satir": [
+   "Konsül",
+   "Saldırmak isteyen"
+  ]
+ },
+ "maharbal": {
+  "tur": "isim",
+  "taraf": 1,
+  "ad": "Maharbal",
+  "satir": [
+   "Hannibal'ın süvari komutanı",
+   "Hemen Roma'ya yürümek istedi"
+  ],
+  "sag": true
+ },
+ "skipio": {
+  "tur": "isim",
+  "taraf": 0,
+  "ad": "Cornelius Skipio",
+  "satir": [
+   "Cannae'den kurtulan genç subay",
+   "Sonraki adı: Africanus"
+  ]
+ },
+ "hasdrubal": {
+  "tur": "isim",
+  "taraf": 1,
+  "ad": "Hasdrubal",
+  "satir": [
+   "Sol kanattaki ağır süvarinin başında",
+   "Hannibal'ın kardeşi değil, aynı adlı subay"
+  ],
+  "sag": true
+ },
+ "trebia": {
+  "tur": "tarih",
+  "ad": "Trebia",
+  "alt": "Aralık MÖ 218 · Roma ordusu nehre çekildi"
+ },
+ "trasimene": {
+  "tur": "tarih",
+  "ad": "Trasimene Gölü",
+  "alt": "Haziran MÖ 217 · sisin içinde pusu"
+ },
+ "sira": {
+  "tur": "tek",
+  "ad": "Bir gün sen, bir gün ben",
+  "satir": [
+   "Komuta her sabah",
+   "el değiştiriyordu"
+  ]
+ },
+ "zama": {
+  "tur": "tarih",
+  "ad": "Zama",
+  "alt": "MÖ 202 · Kuzey Afrika"
+ },
+ "soz": {
+  "tur": "tek",
+  "ad": "Maharbal'ın sözü",
+  "satir": [
+   "Livius'un aktardığı cümle",
+   "Söylendiği kesin değil"
+  ]
+ },
+ "filsiz": {
+  "tur": "tek",
+  "ad": "Cannae'deki fil",
+  "satir": [
+   "Neredeyse hepsi",
+   "ilk kışta öldü"
+  ],
+  "buyuk": "0"
+ },
+ "iki": {
+  "tur": "tek",
+  "ad": "Yön, aynı anda",
+  "satir": [
+   "Sağdan ve soldan",
+   "taze birlikler"
+  ],
+  "buyuk": "2"
+ },
+ "saguntum": {
+  "tur": "tarih",
+  "ad": "Saguntum",
+  "alt": "MÖ 219 · sekiz aylık kuşatma"
+ },
+ "elci": {
+  "tur": "canli",
+  "ad": "Roma elçileri",
+  "alt": "Tek soru: bu saldırı Kartaca'nın kararı mı?",
+  "olcek": 1.18
+ },
+ "secin": {
+  "tur": "tek",
+  "ad": "Savaş mı, barış mı?",
+  "satir": [
+   "İkisi de elçinin",
+   "cübbesinin kıvrımında"
+  ]
+ },
+ "savas": {
+  "tur": "tarih",
+  "ad": "İkinci Pön Savaşı",
+  "alt": "MÖ 218 - 201 · on yedi yıl"
+ },
+ "rhone": {
+  "tur": "canli",
+  "ad": "Rhône Nehri",
+  "alt": "Fransa'nın en büyük nehirlerinden biri",
+  "olcek": 1.18
+ },
+ "vadi": {
+  "tur": "tarih",
+  "ad": "Campania",
+  "alt": "MÖ 217 · Fabius geçitleri tuttu"
+ },
+ "nobetci": {
+  "tur": "canli",
+  "ad": "Romalı nöbetçiler",
+  "alt": "Işıkları kaçan ordu sandılar",
+  "olcek": 1.18
+ },
+ "gecit": {
+  "tur": "canli",
+  "ad": "Boş kalan geçit",
+  "alt": "Ordu sessizce çıktı",
+  "olcek": 1.18
+ },
+ "gisgo": {
+  "tur": "isim",
+  "taraf": 1,
+  "ad": "Gisgo",
+  "satir": [
+   "Hannibal'ın subaylarından",
+   "Plutarkhos'un anlattığı hikâye"
+  ],
+  "sag": true
+ },
+ "gisgo2": {
+  "tur": "canli",
+  "ad": "Hannibal'ın cevabı",
+  "alt": "O kalabalıkta senin adında kimse yok",
+  "olcek": 1.18
+ },
+ "gulus": {
+  "tur": "canli",
+  "ad": "Bir şakanın gücü",
+  "alt": "Kaygı yerini güvene bıraktı",
+  "olcek": 1.18
+ },
+ "moral": {
+  "tur": "canli",
+  "ad": "Hattın önünde",
+  "alt": "Bire karşı neredeyse iki",
+  "olcek": 1.18
+ },
+ "mago": {
+  "tur": "isim",
+  "taraf": 1,
+  "ad": "Mago Barka",
+  "satir": [
+   "Hannibal'ın küçük kardeşi",
+   "Zaferi Kartaca'ya bildirdi"
+  ],
+  "sag": true
+ },
+ "ders": {
+  "tur": "canli",
+  "ad": "İki bin yıllık ders",
+  "alt": "Bugün hâlâ harp okullarında anlatılıyor",
+  "olcek": 1.18
+ },
+ "soru1": {
+  "tur": "canli",
+  "ad": "Birinci soru",
+  "alt": "Az olan, çok olanı nasıl çembere aldı?",
+  "olcek": 1.18
+ },
+ "soru2": {
+  "tur": "canli",
+  "ad": "İkinci soru",
+  "alt": "Kazanan neden savaşı kaybetti?",
+  "olcek": 1.18
+ },
+ "yemin": {
+  "tur": "canli",
+  "ad": "Hannibal'ın yemini",
+  "alt": "Yıllar sonra kendisinin anlattığı aktarılır",
+  "olcek": 1.18
+ },
+ "alp": {
+  "tur": "canli",
+  "ad": "Alpler",
+  "alt": "Zirveleri dört bin metreyi aşan bir duvar",
+  "olcek": 1.18
+ },
+ "kabile": {
+  "tur": "canli",
+  "ad": "Dağ kabileleri",
+  "alt": "Dar geçitte yukarıdan saldırdılar",
+  "olcek": 1.18
+ },
+ "patika": {
+  "tur": "canli",
+  "ad": "En büyük tehlike",
+  "alt": "Kılıç değil, yol",
+  "olcek": 1.18
+ },
+ "yolac": {
+  "tur": "canli",
+  "ad": "Filler için yol",
+  "alt": "Kayanın içinden günlerce açıldı",
+  "olcek": 1.18
+ },
+ "ovayi": {
+  "tur": "canli",
+  "ad": "Zirvede",
+  "alt": "Askerlerine aşağıdaki İtalya'yı gösterdiği anlatılır",
+  "olcek": 1.18
+ },
+ "goz": {
+  "tur": "canli",
+  "ad": "Arno bataklıkları",
+  "alt": "Dört gün, üç gece neredeyse uykusuz",
+  "olcek": 1.18
+ },
+ "secim": {
+  "tur": "canli",
+  "ad": "Halkın isteği",
+  "alt": "Beklemek değil, savaşmak",
+  "olcek": 1.18
+ },
+ "depo": {
+  "tur": "canli",
+  "ad": "Erzak deposu",
+  "alt": "Roma ordusunun tahılı artık Hannibal'da",
+  "olcek": 1.18
+ },
+ "cannae": {
+  "tur": "canli",
+  "ad": "Aufidus Nehri",
+  "alt": "Bugünkü adı Ofanto",
+  "olcek": 1.18
+ },
+ "dar": {
+  "tur": "canli",
+  "ad": "Dar alan",
+  "alt": "Bir yanda nehir, öbür yanda piyade",
+  "olcek": 1.18
+ },
+ "duvar": {
+  "tur": "canli",
+  "ad": "Lejyonlar",
+  "alt": "Kalkan kalkana, omuz omuza",
+  "olcek": 1.18
+ },
+ "sandi": {
+  "tur": "canli",
+  "ad": "Romalıların gördüğü",
+  "alt": "Kaçan bir merkez. Gerçekte bir tuzak",
+  "olcek": 1.18
+ },
+ "cuval": {
+  "tur": "canli",
+  "ad": "Çuval",
+  "alt": "İlerledikçe yanlar açıkta kalıyor",
+  "olcek": 1.18
+ },
+ "kapandi": {
+  "tur": "canli",
+  "ad": "Çember kapandı",
+  "alt": "Önde piyade, yanlarda Afrikalılar, arkada atlılar",
+  "olcek": 1.18
+ },
+ "sikis": {
+  "tur": "canli",
+  "ad": "Kalabalığın bedeli",
+  "alt": "Kılıç sallayacak yer kalmadı",
+  "olcek": 1.18
+ },
+ "paullus2": {
+  "tur": "canli",
+  "ad": "Paullus",
+  "alt": "Polibios: savaşın ortasında, yara içinde düştü",
+  "olcek": 1.18
+ },
+ "kayip0": {
+  "tur": "canli",
+  "ad": "Savaştan sonra",
+  "alt": "Dönemin kaynakları bile sayıda anlaşamıyor",
+  "olcek": 1.18
+ },
+ "sur": {
+  "tur": "canli",
+  "ad": "Roma surları",
+  "alt": "Yaklaşık on bir kilometre taş duvar",
+  "olcek": 1.18
+ },
+ "bekledi": {
+  "tur": "canli",
+  "ad": "Hannibal'ın hesabı",
+  "alt": "Roma barış isteyecek",
+  "olcek": 1.18
+ },
+ "merkez": {
+  "tur": "canli",
+  "ad": "Hannibal'ın yeri",
+  "alt": "Kardeşi Mago ile birlikte merkezde",
+  "olcek": 1.18
+ },
+ "abone": {
+  "tur": "canli",
+  "ad": "Abone ol",
+  "alt": "Her hafta iki yeni savaş filmi",
+  "olcek": 1.18
+ },
+ "enbuyuk": {
+  "tur": "sayac",
+  "ad": "Roma'nın en büyük ordusu",
+  "say": 8,
+  "satir": [
+   "lejyon aynı anda",
+   "Alışılan sayı: dört"
+  ],
+  "olcek": 1.18
+ },
+ "guc": {
+  "tur": "ordu",
+  "ad": "İki ordu",
+  "ordular": [
+   [
+    "Roma",
+    "50 - 86 bin",
+    50,
+    86,
+    0
+   ],
+   [
+    "Kartaca",
+    "50 bin kadar",
+    50,
+    50,
+    1
+   ]
+  ],
+  "olcek": 1.18
+ },
+ "gun": {
+  "tur": "saat",
+  "ad": "Tek bir gün",
+  "bas": 0,
+  "an": 1.0,
+  "uc": [
+   "şafak",
+   "gün batımı"
+  ],
+  "satir": [
+   "Sabah başladı",
+   "Akşam her şey bitmişti"
+  ],
+  "olcek": 1.18
+ },
+ "kartaca": {
+  "tur": "zincir",
+  "ad": "Kartaca",
+  "adim": [
+   [
+    "Bugün",
+    "Tunus kıyısı"
+   ],
+   [
+    "Gücü",
+    "ticaret ve gemiler"
+   ],
+   [
+    "Rakibi",
+    "Roma"
+   ]
+  ],
+  "hiz": 2.4,
+  "en": 1150,
+  "olcek": 1.18
+ },
+ "yol": {
+  "tur": "zincir",
+  "ad": "Hannibal'ın yolu",
+  "adim": [
+   [
+    "İspanya",
+    "yola çıkış, ilkbahar"
+   ],
+   [
+    "Pireneler",
+    "Galya'ya geçiş"
+   ],
+   [
+    "Rhône",
+    "filler sallarla karşıya"
+   ],
+   [
+    "Alpler",
+    "sonbahar"
+   ]
+  ],
+  "vurgu": 3,
+  "hiz": 4.0,
+  "olcek": 1.18
+ },
+ "fil": {
+  "tur": "sayac",
+  "ad": "Savaş fili",
+  "say": 37,
+  "satir": [
+   "fil dağa doğru yürüdü",
+   "Çoğunun Kuzey Afrika fili olduğu düşünülür"
+  ],
+  "olcek": 1.18
+ },
+ "kesit1": {
+  "tur": "kesit",
+  "ad": "Alplere tırmanış",
+  "bas": 0.0,
+  "son": 0.42,
+  "satir": [
+   "9 günde zirve"
+  ],
+  "olcek": 1.18
+ },
+ "kesit2": {
+  "tur": "kesit",
+  "ad": "Zirve ve iniş",
+  "bas": 0.42,
+  "son": 0.86,
+  "satir": [
+   "Yaklaşık 15 günlük geçiş"
+  ],
+  "olcek": 1.18
+ },
+ "kalan": {
+  "tur": "kalan",
+  "ad": "Alplerin bedeli",
+  "bas": 46,
+  "son": 26,
+  "taraf": 1,
+  "satir": [
+   "46 binden 26 bine",
+   "Polibios'un sayıları · bir nokta 1.000 kişi"
+  ],
+  "olcek": 1.18
+ },
+ "kalan2": {
+  "tur": "sayac",
+  "ad": "Geçiş",
+  "say": 15,
+  "satir": [
+   "gün kadar sürdü",
+   "Hangi geçitten geçtiği hâlâ tartışılıyor"
+  ],
+  "olcek": 1.18
+ },
+ "fabius": {
+  "tur": "zincir",
+  "ad": "Fabius'un yolu",
+  "adim": [
+   [
+    "İzle",
+    "yaklaşma"
+   ],
+   [
+    "Yor",
+    "yalnız bırak"
+   ],
+   [
+    "Bekle",
+    "erzağı bitsin"
+   ]
+  ],
+  "hiz": 2.4,
+  "en": 1100,
+  "olcek": 1.18
+ },
+ "lejyon": {
+  "tur": "zincir",
+  "ad": "Bir lejyon",
+  "adim": [
+   [
+    "5.000",
+    "yaya kadar"
+   ],
+   [
+    "300",
+    "atlı"
+   ],
+   [
+    "3 sıra",
+    "genç, usta, tecrübeli"
+   ]
+  ],
+  "hiz": 2.4,
+  "en": 1150,
+  "olcek": 1.18
+ },
+ "taktik1": {
+  "tur": "taktik",
+  "ad": "Roma'nın dizilişi",
+  "bas": "roma",
+  "son": "roma",
+  "satir": [
+   "Dar ve derin",
+   "Atlılar iki uçta"
+  ],
+  "sag": true
+ },
+ "taktik2": {
+  "tur": "taktik",
+  "ad": "Hannibal'ın yemi",
+  "bas": "duz",
+  "son": "kavis",
+  "satir": [
+   "Merkez öne çıkar",
+   "Afrikalılar geride"
+  ],
+  "sag": true
+ },
+ "derin": {
+  "tur": "zincir",
+  "ad": "Varro'nun hesabı",
+  "adim": [
+   [
+    "Yığ",
+    "her zamankinden derin"
+   ],
+   [
+    "Yüklen",
+    "ortadan bastır"
+   ],
+   [
+    "Del",
+    "hattı ikiye böl"
+   ]
+  ],
+  "vurgu": 2,
+  "hiz": 2.4,
+  "en": 1150,
+  "olcek": 1.18
+ },
+ "sal": {
+  "tur": "zincir",
+  "ad": "Filler nasıl geçti?",
+  "adim": [
+   [
+    "Sal",
+    "dev kütüklerden"
+   ],
+   [
+    "Toprak",
+    "üstüne serildi"
+   ],
+   [
+    "Çeki",
+    "kayıklar götürdü"
+   ]
+  ],
+  "hiz": 2.8,
+  "en": 1100,
+  "olcek": 1.18
+ },
+ "okuz": {
+  "tur": "sayac",
+  "ad": "Gece hilesi",
+  "say": 2000,
+  "satir": [
+   "öküz, boynuzlarında çıra",
+   "Polibios ve Livius anlatır"
+  ],
+  "olcek": 1.18
+ },
+ "yuzuk": {
+  "tur": "zincir",
+  "ad": "Altın yüzük",
+  "adim": [
+   [
+    "Kim takardı?",
+    "Romalı soylular"
+   ],
+   [
+    "Kaç tane?",
+    "en az bir ölçek dolusu"
+   ],
+   [
+    "Anlamı",
+    "yönetici sınıfın kaybı"
+   ]
+  ],
+  "hiz": 2.8,
+  "en": 1300,
+  "olcek": 1.18
+ },
+ "galyali": {
+  "tur": "sayac",
+  "ad": "Merkez",
+  "say": 24000,
+  "satir": [
+   "kadar Galyalı ve İber",
+   "Modern tahmin"
+  ],
+  "olcek": 1.18
+ },
+ "afrikali": {
+  "tur": "sayac",
+  "ad": "Afrikalı piyade",
+  "say": 10000,
+  "satir": [
+   "kadar tecrübeli asker",
+   "Roma zırhı kuşanmış"
+  ],
+  "olcek": 1.18
+ },
+ "suvari": {
+  "tur": "ordu",
+  "ad": "Atlılar",
+  "ordular": [
+   [
+    "Kartaca",
+    "10 bin",
+    10,
+    10,
+    1
+   ],
+   [
+    "Roma",
+    "6 bin",
+    6,
+    6,
+    0
+   ]
+  ],
+  "not": "Hannibal'ın asıl üstünlüğü",
+  "olcek": 1.18
+ },
+ "taktik3": {
+  "tur": "taktik",
+  "ad": "Nehir kıyısı",
+  "bas": "kavis",
+  "son": "nehir",
+  "satir": [
+   "Roma süvarisi dağıldı",
+   "Sağ kanat açık"
+  ],
+  "sag": true
+ },
+ "taktik4": {
+  "tur": "taktik",
+  "ad": "Merkez çekiliyor",
+  "bas": "nehir",
+  "son": "cokus",
+  "satir": [
+   "Kavis düzleşti,",
+   "sonra içe çöktü"
+  ],
+  "sag": true
+ },
+ "taktik5": {
+  "tur": "taktik",
+  "ad": "Kapan",
+  "bas": "cokus",
+  "son": "kanca",
+  "satir": [
+   "Afrikalılar iki yandan",
+   "içeri dönüyor"
+  ],
+  "sag": true
+ },
+ "taktik6": {
+  "tur": "taktik",
+  "ad": "Son hamle",
+  "bas": "kanca",
+  "son": "cember",
+  "satir": [
+   "Atlılar arkadan geldi",
+   "Çıkış yok"
+  ],
+  "sag": true
+ },
+ "kiyas": {
+  "tur": "kiyas",
+  "ad": "İki kılıç",
+  "silah": [
+   [
+    "Gladius",
+    "kısa: hem saplar hem keser",
+    0
+   ],
+   [
+    "Galya kılıcı",
+    "uzun: savurmak için yer ister",
+    1
+   ]
+  ],
+  "olcek": 1.18
+ },
+ "varro2": {
+  "tur": "sayac",
+  "ad": "Varro ile kaçan",
+  "say": 70,
+  "satir": [
+   "atlı",
+   "Polibios'un verdiği sayı"
+  ],
+  "olcek": 1.18
+ },
+ "roma_yol": {
+  "tur": "sayac",
+  "ad": "Cannae'den Roma'ya",
+  "say": 400,
+  "satir": [
+   "kilometre kadar",
+   "Ordu için haftalar süren yol"
+  ],
+  "olcek": 1.18
+ },
+ "direnis": {
+  "tur": "sayac",
+  "ad": "Silahlandırılan köleler",
+  "say": 8000,
+  "satir": [
+   "gönüllü köle",
+   "Livius'un verdiği sayı"
+  ],
+  "olcek": 1.18
+ },
+ "yenilejyon": {
+  "tur": "zincir",
+  "ad": "Roma'nın cevabı",
+  "adim": [
+   [
+    "Barış yok",
+    "elçi geri çevrildi"
+   ],
+   [
+    "Fidye yok",
+    "esirler alınmadı"
+   ],
+   [
+    "Yeni ordu",
+    "köleler ve gençler"
+   ]
+  ],
+  "vurgu": 2,
+  "hiz": 2.6,
+  "en": 1250,
+  "olcek": 1.18
+ },
+ "onuc": {
+  "tur": "sayac",
+  "ad": "İtalya'da",
+  "say": 15,
+  "satir": [
+   "yıl kaldı",
+   "MÖ 218 - 203"
+  ],
+  "olcek": 1.18
+ },
+ "miras": {
+  "tur": "zincir",
+  "ad": "Cannae'den sonra",
+  "adim": [
+   [
+    "MÖ 216",
+    "Cannae"
+   ],
+   [
+    "MÖ 203",
+    "İtalya'dan dönüş"
+   ],
+   [
+    "MÖ 202",
+    "Zama yenilgisi"
+   ]
+  ],
+  "hiz": 2.6,
+  "en": 1200,
+  "olcek": 1.18
+ },
+ "K_ordular": {
+  "tur": "sayi",
+  "baslik": "Kim, kaç kişiyle geldi?",
+  "alt": "Polibios'un sayıları",
+  "ordular": [
+   {
+    "taraf": 0,
+    "ad": "Roma",
+    "sayi": 86000,
+    "satir": [
+     "80.000 yaya",
+     "6.000 atlı"
+    ]
+   },
+   {
+    "taraf": 1,
+    "ad": "Kartaca",
+    "sayi": 50000,
+    "satir": [
+     "40.000 yaya",
+     "10.000 atlı"
+    ]
+   }
+  ],
+  "not": "Bazı tarihçiler Roma ordusunu 50.000 civarında düşünür"
+ },
+ "K_cember_kesit": {
+  "tur": "liste",
+  "baslik": "Tuzak nasıl kapandı?",
+  "alt": "Dört yön, dört ayrı birlik",
+  "madde": [
+   {
+    "ad": "Ön",
+    "satir": [
+     "Galyalılar, İberler",
+     "geri çekildi, kopmadı"
+    ],
+    "ac": 0.9
+   },
+   {
+    "ad": "İki yan",
+    "satir": [
+     "Afrikalı piyade",
+     "içeri döndü"
+    ],
+    "ac": 2.4
+   },
+   {
+    "ad": "Arka",
+    "satir": [
+     "Hasdrubal'ın atlıları",
+     "yolu kapattı"
+    ],
+    "ac": 3.9
+   }
+  ]
+ },
+ "K_kayip": {
+  "tur": "liste",
+  "baslik": "Roma kaç kişi kaybetti?",
+  "alt": "Kaynaklar anlaşamıyor",
+  "madde": [
+   {
+    "ad": "Polibios",
+    "satir": [
+     "70.000",
+     "savaştan 60-70 yıl sonra"
+    ],
+    "ac": 0.9
+   },
+   {
+    "ad": "Livius",
+    "satir": [
+     "48.200",
+     "yaklaşık 200 yıl sonra"
+    ],
+    "ac": 2.6
+   },
+   {
+    "ad": "Bugün",
+    "satir": [
+     "30.000'e inen",
+     "tahminler var"
+    ],
+    "ac": 4.3
+   }
+  ]
+ }
+}
