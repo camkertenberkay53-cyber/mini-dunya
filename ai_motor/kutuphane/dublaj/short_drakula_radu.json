@@ -1,0 +1,329 @@
+{
+ "muzik_bas": 510,
+ "hiz": 1.12,
+ "satir": [
+  {
+   "id": "h1",
+   "ton": "merak",
+   "gec": 0.05,
+   "tr": "Drakula'yı bir ordu değil, öz kardeşi devirdi.",
+   "en": "Dracula was not brought down by an army, but by his brother.",
+   "yazi": [
+    [
+     "Drakula'yı bir ordu değil,",
+     "Dracula was not brought down"
+    ],
+    [
+     "öz kardeşi devirdi.",
+     "by an army, but by his brother."
+    ]
+   ],
+   "klip": [
+    {
+     "ad": "vlad_dag",
+     "bas": 0.4,
+     "x": 0.5,
+     "pay": 1,
+     "ses": 0.35
+    },
+    {
+     "ad": "radu_yakin",
+     "bas": 0.4,
+     "x": 0.5,
+     "pay": 1,
+     "ses": 0.35
+    }
+   ],
+   "pay": 0.2,
+   "efekt": [
+    [
+     "motor/studyo/sfx_kutuphanesi/impact_deep_down.wav",
+     0,
+     0.6
+    ]
+   ]
+  },
+  {
+   "id": "h2",
+   "ton": "sakin",
+   "gec": 0.1,
+   "tr": "İki kardeş, çocukken Osmanlı'ya rehin verilmişti: Vlad ve Radu.",
+   "en": "Two brothers, given to the Ottomans as hostages: Vlad and Radu.",
+   "yazi": [
+    [
+     "İki kardeş, çocukken",
+     "Two brothers, given"
+    ],
+    [
+     "Osmanlı'ya rehin verilmişti:",
+     "to the Ottomans as hostages:"
+    ],
+    [
+     "Vlad ve Radu.",
+     "Vlad and Radu."
+    ]
+   ],
+   "klip": [
+    {
+     "ad": "iki_cocuk",
+     "bas": 1.6,
+     "x": 0.5,
+     "pay": 1,
+     "ses": 0.35
+    }
+   ],
+   "pay": 0.2,
+   "efekt": [
+    [
+     "motor/studyo/sfx_kutuphanesi/impact_deep_down.wav",
+     0,
+     0.6
+    ]
+   ]
+  },
+  {
+   "id": "h3",
+   "ton": "gergin",
+   "gec": 0.1,
+   "tr": "Vlad öfkeyle ayrıldı. Radu kaldı.",
+   "en": "Vlad left in anger. Radu stayed.",
+   "yazi": [
+    [
+     "Vlad öfkeyle ayrıldı.",
+     "Vlad left in anger."
+    ],
+    [
+     "Radu kaldı.",
+     "Radu stayed."
+    ]
+   ],
+   "klip": [
+    {
+     "ad": "iki_yol",
+     "bas": 0.4,
+     "x": 0.5,
+     "pay": 1,
+     "ses": 0.35
+    },
+    {
+     "ad": "radu_genc",
+     "bas": 0.4,
+     "x": 0.5,
+     "pay": 1,
+     "ses": 0.35
+    }
+   ],
+   "pay": 0.2
+  },
+  {
+   "id": "h4",
+   "ton": "destansi",
+   "gec": 0.1,
+   "tr": "Bin dört yüz altmış ikide Fatih, Eflak'a yürüdü.",
+   "en": "In fourteen sixty-two, Sultan Mehmed marched in.",
+   "yazi": [
+    [
+     "1462'de",
+     "In 1462,"
+    ],
+    [
+     "Fatih, Eflak'a yürüdü.",
+     "Sultan Mehmed marched in."
+    ]
+   ],
+   "klip": [
+    {
+     "ad": "ordu_genis",
+     "bas": 0.4,
+     "x": 0.5,
+     "pay": 1,
+     "ses": 0.35
+    }
+   ],
+   "pay": 0.2,
+   "dev": [
+    "1462",
+    0.1
+   ]
+  },
+  {
+   "id": "h5",
+   "ton": "gergin",
+   "gec": 0.1,
+   "tr": "Drakula'nın gece baskını başarısız oldu. Ama kendisi hâlâ serbestti.",
+   "en": "Dracula's night raid failed. But he was still free.",
+   "yazi": [
+    [
+     "Drakula'nın gece baskını",
+     "Dracula's night raid failed."
+    ],
+    [
+     "başarısız oldu.",
+     "But he was"
+    ],
+    [
+     "Ama kendisi hâlâ serbestti.",
+     "still free."
+    ]
+   ],
+   "klip": [
+    {
+     "ad": "cadir_arasi",
+     "bas": 0.4,
+     "x": 0.5,
+     "pay": 1,
+     "ses": 0.35
+    },
+    {
+     "ad": "ormana_cekilis",
+     "bas": 0.4,
+     "x": 0.5,
+     "pay": 1,
+     "ses": 0.35
+    }
+   ],
+   "pay": 0.2
+  },
+  {
+   "id": "h6",
+   "ton": "merak",
+   "gec": 0.1,
+   "tr": "Fatih bu kez kılıcı değil, Radu'yu öne sürdü.",
+   "en": "This time Mehmed did not send the sword. He sent Radu.",
+   "yazi": [
+    [
+     "Fatih bu kez",
+     "This time Mehmed"
+    ],
+    [
+     "kılıcı değil,",
+     "did not send the sword."
+    ],
+    [
+     "Radu'yu öne sürdü.",
+     "He sent Radu."
+    ]
+   ],
+   "klip": [
+    {
+     "ad": "fatih_dusunce",
+     "bas": 0.4,
+     "x": 0.5,
+     "pay": 1,
+     "ses": 0.35
+    },
+    {
+     "ad": "radu_atli",
+     "bas": 0.4,
+     "x": 0.5,
+     "pay": 1,
+     "ses": 0.35
+    }
+   ],
+   "pay": 0.2
+  },
+  {
+   "id": "h7",
+   "ton": "sakin",
+   "gec": 0.1,
+   "tr": "Radu, yorgun soylulara tek bir şey söyledi: Barış.",
+   "en": "To the weary nobles Radu offered one thing: Peace.",
+   "yazi": [
+    [
+     "Radu, yorgun soylulara",
+     "To the weary nobles"
+    ],
+    [
+     "tek bir şey söyledi:",
+     "Radu offered one thing:"
+    ],
+    [
+     "Barış.",
+     "Peace."
+    ]
+   ],
+   "klip": [
+    {
+     "ad": "boyar_toplanti",
+     "bas": 0.4,
+     "x": 0.5,
+     "pay": 1,
+     "ses": 0.35
+    },
+    {
+     "ad": "radu_boyar",
+     "bas": 0.4,
+     "x": 0.5,
+     "pay": 1,
+     "ses": 0.35
+    }
+   ],
+   "pay": 0.2
+  },
+  {
+   "id": "h8",
+   "ton": "gergin",
+   "gec": 0.1,
+   "tr": "Birer birer ona geçtiler. Drakula, kendi ülkesinde yalnız kaldı.",
+   "en": "One by one, they joined him. Dracula was alone in his own land.",
+   "yazi": [
+    [
+     "Birer birer ona geçtiler.",
+     "One by one, they joined him."
+    ],
+    [
+     "Drakula, kendi ülkesinde",
+     "Dracula was alone"
+    ],
+    [
+     "yalnız kaldı.",
+     "in his own land."
+    ]
+   ],
+   "klip": [
+    {
+     "ad": "karpat",
+     "bas": 0.4,
+     "x": 0.5,
+     "pay": 1,
+     "ses": 0.35
+    },
+    {
+     "ad": "tutuklama",
+     "bas": 0.4,
+     "x": 0.5,
+     "pay": 1,
+     "ses": 0.35
+    }
+   ],
+   "pay": 0.2
+  },
+  {
+   "id": "h9",
+   "ton": "merak",
+   "gec": 0.1,
+   "tr": "Hikâyenin tamamı, Harp Sineması'nda.",
+   "en": "The whole story is on Harp Sineması.",
+   "yazi": [
+    [
+     "Hikâyenin tamamı,",
+     "The whole story"
+    ],
+    [
+     "Harp Sineması'nda.",
+     "is on Harp Sineması."
+    ]
+   ],
+   "klip": [
+    {
+     "ad": "kule",
+     "bas": 0.4,
+     "x": 0.5,
+     "pay": 1,
+     "ses": 0.35
+    }
+   ],
+   "pay": 0.2
+  }
+ ]
+}

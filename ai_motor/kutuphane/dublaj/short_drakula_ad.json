@@ -1,0 +1,298 @@
+{
+ "muzik_bas": 330,
+ "hiz": 1.12,
+ "satir": [
+  {
+   "id": "h1",
+   "ton": "merak",
+   "gec": 0.05,
+   "tr": "Drakula ne demek, biliyor musun?",
+   "en": "Do you know what Dracula means?",
+   "yazi": [
+    [
+     "Drakula ne demek,",
+     "Do you know"
+    ],
+    [
+     "biliyor musun?",
+     "what Dracula means?"
+    ]
+   ],
+   "klip": [
+    {
+     "ad": "vlad_siluet",
+     "bas": 0.3,
+     "x": 0.5,
+     "pay": 1,
+     "ses": 0.35
+    },
+    {
+     "ad": "vlad_yuz",
+     "bas": 0.4,
+     "x": 0.5,
+     "pay": 1,
+     "ses": 0.35
+    }
+   ],
+   "pay": 0.2,
+   "efekt": [
+    [
+     "motor/studyo/sfx_kutuphanesi/impact_deep_down.wav",
+     0,
+     0.6
+    ]
+   ]
+  },
+  {
+   "id": "h2",
+   "ton": "destansi",
+   "gec": 0.1,
+   "tr": "Vampir değil. Ejderhanın oğlu.",
+   "en": "Not a vampire. Son of the Dragon.",
+   "yazi": [
+    [
+     "Vampir değil.",
+     "Not a vampire."
+    ],
+    [
+     "Ejderhanın oğlu.",
+     "Son of the Dragon."
+    ]
+   ],
+   "klip": [
+    {
+     "ad": "vlad_atli",
+     "bas": 0.4,
+     "x": 0.5,
+     "pay": 1,
+     "ses": 0.35
+    }
+   ],
+   "pay": 0.2,
+   "dev": [
+    "EJDERHA",
+    0.1
+   ],
+   "efekt": [
+    [
+     "motor/studyo/sfx_kutuphanesi/impact_deep_down.wav",
+     0,
+     0.6
+    ]
+   ]
+  },
+  {
+   "id": "h3",
+   "ton": "sakin",
+   "gec": 0.1,
+   "tr": "Babası, Ejderha Tarikatı'na girmişti. Eflaklılar ona bu yüzden Dracul dedi.",
+   "en": "His father had joined the Order of the Dragon, so they called him Dracul.",
+   "yazi": [
+    [
+     "Babası, Ejderha Tarikatı'na girmişti.",
+     "His father had joined"
+    ],
+    [
+     "Eflaklılar ona bu yüzden",
+     "the Order of the Dragon,"
+    ],
+    [
+     "Dracul dedi.",
+     "so they called him Dracul."
+    ]
+   ],
+   "klip": [
+    {
+     "ad": "vlad_taht",
+     "bas": 0.3,
+     "x": 0.5,
+     "pay": 1,
+     "ses": 0.35
+    },
+    {
+     "ad": "eski_kitap",
+     "bas": 0.6,
+     "x": 0.5,
+     "pay": 1,
+     "ses": 0.35
+    }
+   ],
+   "pay": 0.2
+  },
+  {
+   "id": "h4",
+   "ton": "merak",
+   "gec": 0.1,
+   "tr": "Oğluna da Drakula: Dracul'un oğlu.",
+   "en": "And his son: Dracula, son of Dracul.",
+   "yazi": [
+    [
+     "Oğluna da",
+     "And his son:"
+    ],
+    [
+     "Drakula: Dracul'un oğlu.",
+     "Dracula, son of Dracul."
+    ]
+   ],
+   "klip": [
+    {
+     "ad": "iki_cocuk",
+     "bas": 0.4,
+     "x": 0.5,
+     "pay": 1,
+     "ses": 0.35
+    }
+   ],
+   "pay": 0.2
+  },
+  {
+   "id": "h5",
+   "ton": "gergin",
+   "gec": 0.1,
+   "tr": "Ama bu çocuk, yıllarını Osmanlı'da rehin geçirdi.",
+   "en": "But the boy spent years as a hostage of the Ottomans.",
+   "yazi": [
+    [
+     "Ama bu çocuk,",
+     "But the boy spent years"
+    ],
+    [
+     "yıllarını Osmanlı'da",
+     "as a hostage"
+    ],
+    [
+     "rehin geçirdi.",
+     "of the Ottomans."
+    ]
+   ],
+   "klip": [
+    {
+     "ad": "edirne_saray",
+     "bas": 0.4,
+     "x": 0.5,
+     "pay": 1,
+     "ses": 0.35
+    },
+    {
+     "ad": "saray_avlu",
+     "bas": 0.4,
+     "x": 0.5,
+     "pay": 1,
+     "ses": 0.35
+    }
+   ],
+   "pay": 0.2
+  },
+  {
+   "id": "h6",
+   "ton": "gergin",
+   "gec": 0.1,
+   "tr": "Sonra geri döndü. Bu kez, düşman olarak.",
+   "en": "Then he came back. This time, as an enemy.",
+   "yazi": [
+    [
+     "Sonra geri döndü.",
+     "Then he came back."
+    ],
+    [
+     "Bu kez, düşman olarak.",
+     "This time, as an enemy."
+    ]
+   ],
+   "klip": [
+    {
+     "ad": "vlad_ayrilis",
+     "bas": 0.4,
+     "x": 0.5,
+     "pay": 1,
+     "ses": 0.35
+    },
+    {
+     "ad": "buz_atli",
+     "bas": 0.4,
+     "x": 0.5,
+     "pay": 1,
+     "ses": 0.35
+    }
+   ],
+   "pay": 0.2
+  },
+  {
+   "id": "h7",
+   "ton": "destansi",
+   "gec": 0.1,
+   "tr": "Ve tarih ona ikinci bir ad verdi: Kazıklı Voyvoda.",
+   "en": "And history gave him a second name: Vlad the Impaler.",
+   "yazi": [
+    [
+     "Ve tarih ona",
+     "And history gave him"
+    ],
+    [
+     "ikinci bir ad verdi:",
+     "a second name:"
+    ],
+    [
+     "Kazıklı Voyvoda.",
+     "Vlad the Impaler."
+    ]
+   ],
+   "klip": [
+    {
+     "ad": "gece_akin",
+     "bas": 0.5,
+     "x": 0.5,
+     "pay": 1,
+     "ses": 0.35
+    },
+    {
+     "ad": "vlad_saskin",
+     "bas": 0.4,
+     "x": 0.5,
+     "pay": 1,
+     "ses": 0.35
+    }
+   ],
+   "pay": 0.2
+  },
+  {
+   "id": "h8",
+   "ton": "merak",
+   "gec": 0.1,
+   "tr": "Fatih Sultan Mehmed'le karşılaştığı gecenin filmi, Harp Sineması'nda.",
+   "en": "The night he came for Sultan Mehmed: the film is on Harp Sineması.",
+   "yazi": [
+    [
+     "Fatih Sultan Mehmed'le",
+     "The night he came for"
+    ],
+    [
+     "karşılaştığı gecenin filmi,",
+     "Sultan Mehmed: the film"
+    ],
+    [
+     "Harp Sineması'nda.",
+     "is on Harp Sineması."
+    ]
+   ],
+   "klip": [
+    {
+     "ad": "mesale_yan",
+     "bas": 0.3,
+     "x": 0.5,
+     "pay": 1,
+     "ses": 0.35
+    },
+    {
+     "ad": "fatih_ordu",
+     "bas": 0.4,
+     "x": 0.5,
+     "pay": 1,
+     "ses": 0.35
+    }
+   ],
+   "pay": 0.2
+  }
+ ]
+}

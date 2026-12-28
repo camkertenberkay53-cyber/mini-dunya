@@ -1,0 +1,318 @@
+{
+ "muzik_bas": 420,
+ "hiz": 1.12,
+ "satir": [
+  {
+   "id": "h1",
+   "ton": "merak",
+   "gec": 0.05,
+   "tr": "Drakula bu kaleyi tek bir merdiven bile dayamadan aldı.",
+   "en": "Dracula took this fortress without raising a single ladder.",
+   "yazi": [
+    [
+     "Drakula bu kaleyi",
+     "Dracula took this fortress"
+    ],
+    [
+     "tek bir merdiven bile",
+     "without raising"
+    ],
+    [
+     "dayamadan aldı.",
+     "a single ladder."
+    ]
+   ],
+   "klip": [
+    {
+     "ad": "kale_kapi",
+     "bas": 0.3,
+     "x": 0.5,
+     "pay": 1,
+     "ses": 0.35
+    }
+   ],
+   "pay": 0.2,
+   "efekt": [
+    [
+     "motor/studyo/sfx_kutuphanesi/impact_deep_down.wav",
+     0,
+     0.6
+    ]
+   ]
+  },
+  {
+   "id": "h2",
+   "ton": "gergin",
+   "gec": 0.1,
+   "tr": "Bin dört yüz altmış ikinin kışı. Tuna baştan başa donmuş.",
+   "en": "Winter, fourteen sixty-two. The Danube is frozen solid.",
+   "yazi": [
+    [
+     "1462 kışı.",
+     "Winter 1462."
+    ],
+    [
+     "Tuna baştan başa donmuş.",
+     "The Danube is frozen solid."
+    ]
+   ],
+   "klip": [
+    {
+     "ad": "buz_tuna",
+     "bas": 0.4,
+     "x": 0.5,
+     "pay": 1,
+     "ses": 0.35
+    },
+    {
+     "ad": "buz_atli",
+     "bas": 2.2,
+     "x": 0.5,
+     "pay": 1,
+     "ses": 0.35
+    }
+   ],
+   "pay": 0.2,
+   "dev": [
+    "1462",
+    0.1
+   ],
+   "efekt": [
+    [
+     "motor/studyo/sfx_kutuphanesi/impact_deep_down.wav",
+     0,
+     0.6
+    ]
+   ]
+  },
+  {
+   "id": "h3",
+   "ton": "sakin",
+   "gec": 0.1,
+   "tr": "Kazıklı Voyvoda, Osmanlı'nın Yergöğü Kalesi'ne doğru yaklaşıyor.",
+   "en": "Vlad the Impaler closes in on the Ottoman fort of Giurgiu.",
+   "yazi": [
+    [
+     "Kazıklı Voyvoda,",
+     "Vlad the Impaler"
+    ],
+    [
+     "Osmanlı'nın Yergöğü Kalesi'ne",
+     "closes in on"
+    ],
+    [
+     "doğru yaklaşıyor.",
+     "the Ottoman fort of Giurgiu."
+    ]
+   ],
+   "klip": [
+    {
+     "ad": "orman_atli",
+     "bas": 0.4,
+     "x": 0.5,
+     "pay": 1,
+     "ses": 0.35
+    },
+    {
+     "ad": "pusu_genis",
+     "bas": 0.4,
+     "x": 0.5,
+     "pay": 1,
+     "ses": 0.35
+    }
+   ],
+   "pay": 0.2
+  },
+  {
+   "id": "h4",
+   "ton": "merak",
+   "gec": 0.1,
+   "tr": "Ama ordusunu saldırtmıyor. Osmanlı kıyafeti giydiriyor.",
+   "en": "But he does not attack. He dresses his men as Ottomans.",
+   "yazi": [
+    [
+     "Ama ordusunu saldırtmıyor.",
+     "But he does not attack."
+    ],
+    [
+     "Osmanlı kıyafeti",
+     "He dresses his men"
+    ],
+    [
+     "giydiriyor.",
+     "as Ottomans."
+    ]
+   ],
+   "klip": [
+    {
+     "ad": "kilik",
+     "bas": 0.4,
+     "x": 0.5,
+     "pay": 1,
+     "ses": 0.35
+    }
+   ],
+   "pay": 0.2
+  },
+  {
+   "id": "h5",
+   "ton": "gergin",
+   "gec": 0.1,
+   "tr": "Yıllarca rehin kaldığı için Türkçe de biliyor. Kapının açılmasını emrediyor.",
+   "en": "A hostage for years, he speaks Turkish. He orders the gate opened.",
+   "yazi": [
+    [
+     "Yıllarca rehin kaldığı için",
+     "A hostage for years,"
+    ],
+    [
+     "Türkçe de biliyor.",
+     "he speaks Turkish."
+    ],
+    [
+     "Kapının açılmasını emrediyor.",
+     "He orders the gate opened."
+    ]
+   ],
+   "klip": [
+    {
+     "ad": "golge_yuruyus",
+     "bas": 0.4,
+     "x": 0.5,
+     "pay": 1,
+     "ses": 0.35
+    },
+    {
+     "ad": "vlad_bakar",
+     "bas": 0.4,
+     "x": 0.5,
+     "pay": 1,
+     "ses": 0.35
+    }
+   ],
+   "pay": 0.2
+  },
+  {
+   "id": "h6",
+   "ton": "destansi",
+   "gec": 0.1,
+   "tr": "Ve kapı açılıyor.",
+   "en": "And the gate opens.",
+   "yazi": [
+    [
+     "Ve kapı açılıyor.",
+     "And the gate opens."
+    ]
+   ],
+   "klip": [
+    {
+     "ad": "kapi_acilir",
+     "bas": 0.4,
+     "x": 0.5,
+     "pay": 1,
+     "ses": 0.35
+    }
+   ],
+   "pay": 0.2
+  },
+  {
+   "id": "h7",
+   "ton": "sakin",
+   "gec": 0.1,
+   "tr": "Bunu bir efsaneden değil, kendi mektubundan biliyoruz.",
+   "en": "We know this not from legend, but from his own letter.",
+   "yazi": [
+    [
+     "Bunu bir efsaneden değil,",
+     "We know this not from legend,"
+    ],
+    [
+     "kendi mektubundan biliyoruz.",
+     "but from his own letter."
+    ]
+   ],
+   "klip": [
+    {
+     "ad": "mektup_yaz",
+     "bas": 0.4,
+     "x": 0.5,
+     "pay": 1,
+     "ses": 0.35
+    },
+    {
+     "ad": "macar_elci",
+     "bas": 0.4,
+     "x": 0.5,
+     "pay": 1,
+     "ses": 0.35
+    }
+   ],
+   "pay": 0.2
+  },
+  {
+   "id": "h8",
+   "ton": "destansi",
+   "gec": 0.1,
+   "tr": "Fatih'in cevabı gecikmedi. Bütün ordusuyla Eflak'a yürüdü.",
+   "en": "Sultan Mehmed's answer came fast: he marched with his whole army.",
+   "yazi": [
+    [
+     "Fatih'in cevabı",
+     "Sultan Mehmed's answer"
+    ],
+    [
+     "gecikmedi. Bütün ordusuyla",
+     "came fast: he marched"
+    ],
+    [
+     "Eflak'a yürüdü.",
+     "with his whole army."
+    ]
+   ],
+   "klip": [
+    {
+     "ad": "ordu_toplanma",
+     "bas": 0.4,
+     "x": 0.5,
+     "pay": 1,
+     "ses": 0.35
+    },
+    {
+     "ad": "top_ates",
+     "bas": 0.4,
+     "x": 0.5,
+     "pay": 1,
+     "ses": 0.35
+    }
+   ],
+   "pay": 0.2
+  },
+  {
+   "id": "h9",
+   "ton": "merak",
+   "gec": 0.1,
+   "tr": "Bu seferin filmi, Harp Sineması'nda.",
+   "en": "The full film is on Harp Sineması.",
+   "yazi": [
+    [
+     "Bu seferin filmi,",
+     "The full film"
+    ],
+    [
+     "Harp Sineması'nda.",
+     "is on Harp Sineması."
+    ]
+   ],
+   "klip": [
+    {
+     "ad": "fatih_otag",
+     "bas": 0.4,
+     "x": 0.5,
+     "pay": 1,
+     "ses": 0.35
+    }
+   ],
+   "pay": 0.2
+  }
+ ]
+}
