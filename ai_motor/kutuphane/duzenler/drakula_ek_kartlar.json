@@ -194,28 +194,9 @@
   "sahne": "divan",
   "son": "divan",
   "kart": {
-   "tur": "zincir",
-   "ad": "Savaşa giden yol",
-   "adim": [
-    [
-     "Haraç",
-     "kesildi"
-    ],
-    [
-     "Elçiler",
-     "dönmedi"
-    ],
-    [
-     "Köyler",
-     "yakıldı"
-    ],
-    [
-     "Sefer",
-     "kararı"
-    ]
-   ],
-   "vurgu": 3,
-   "hiz": 2.4
+   "tur": "canli",
+   "ad": "Dîvân-ı Hümâyun",
+   "alt": "Devletin en yüksek kurulu"
   }
  },
  {
@@ -271,15 +252,6 @@
  },
  {
   "sahne": "siper_kaz",
-  "son": "siper_kaz",
-  "kart": {
-   "tur": "canli",
-   "ad": "Kıyı başı",
-   "alt": "Önce hendek, sonra kalkan ve mızrak"
-  }
- },
- {
-  "sahne": "eflak_hucum",
   "son": "eflak_hucum",
   "kart": {
    "tur": "sayac",
@@ -304,24 +276,13 @@
   "sahne": "bos_yol",
   "son": "bos_yol",
   "kart": {
-   "tur": "zincir",
-   "ad": "Başkente yürüyüş",
-   "adim": [
-    [
-     "Tuna",
-     "geçildi"
-    ],
-    [
-     "Boş köyler",
-     "kimse yok"
-    ],
-    [
-     "Târgovişte",
-     "kuş uçuşu 140 km kadar"
-    ]
-   ],
-   "hiz": 2.2,
-   "en": 1250
+   "tur": "sayac",
+   "ad": "Başkente yol",
+   "say": 140,
+   "satir": [
+    "kilometre kadar, kuş uçuşu",
+    "Tuna'dan Târgovişte'ye"
+   ]
   }
  },
  {
@@ -332,8 +293,7 @@
    "ad": "Aynı taktik",
    "say": 1812,
    "satir": [
-    "yılında Ruslar da kullandı",
-    "Napolyon'un ordusuna karşı"
+    "Ruslar, Napolyon'a karşı"
    ],
    "yil": true
   }
@@ -459,7 +419,7 @@
   }
  },
  {
-  "sahne": "ota_koruma",
+  "sahne": "teke_yeniceri",
   "son": "ota_koruma",
   "kart": {
    "tur": "canli",

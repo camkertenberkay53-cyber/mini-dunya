@@ -204,6 +204,7 @@ def ciz(kare, t, S, sure):
         k = cv2.convertScaleAbs(cv2.resize(k, (W, H), interpolation=cv2.INTER_CUBIC), alpha=.34)
         kare = cv2.addWeighted(kare, 1 - q, k, q, 0)
     b = cv2.cvtColor(kare, cv2.COLOR_RGB2BGRA); y = cairo.ImageSurface.create_for_data(memoryview(b), cairo.FORMAT_ARGB32, W, H)
+    if S['tur'] in ('zincir', 'saat', 'ordu', 'sayac') and sure < 3.8: t *= 3.8 / sure        # kısa sahnede animasyon hızlanır, okumaya süre kalır
     TUR[S['tur']](cairo.Context(y), t, S, q); y.flush()
     return cv2.cvtColor(b, cv2.COLOR_BGRA2RGB)
 
