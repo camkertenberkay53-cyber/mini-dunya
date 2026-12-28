@@ -1,4 +1,4 @@
-# Abone Dönüşüm Raporu — 2026-12-21
+# Abone Dönüşüm Raporu — 2026-12-28
 
 - Ölçülen video: 13 | toplam izlenme 14,831 | kazanılan abone 7
 - **1.000 izlenmede abone: 0.47** (medyan video: 0.0)
@@ -72,13 +72,13 @@
 - Henüz yeterli yönetmen puanlı video yok (en az 5 gerekli).
 
 ## Bu haftanın trend fırsatları (puana göre)
-- [10] Eşya/Buton Merakı (Basma/Dokunma Gerilimi) → Pire, üçlü prizin kırmızı ışıklı anahtarını trambolin sanıp zıplamak ister; ekip onu durdurmaya çalışırken düğme kapanır ve tüm oda kararır. (risk: yok)
-- [9] İki Seçenekli Tehlike İkilemi ve Geri Sayım → Dev bir ayağın yaklaştığını gören haritacılar: 'Toz yumağının arkasına mı saklanırsın, açık prize doğru mu koşarsın?' ikilemiyle karşı karşıya kalır. (risk: yok)
-- [9] Absürt Fizik / Slapstick Düşüş ve Başarısızlık → Tuna cetvelle fırlatma mekanizması kurup Benek'i tezgaha fırlatmayı hedefler, ancak kendisi tavandaki sineklik bandına yapışır. (risk: yok)
-- [9] Ev İçi Tehlike ve Hayatta Kalma Refleksi → Banyoda devrilen şampuan şişesinden akan köpük tsunamisinden kaçmak için diş fırçasını sörf tahtası gibi kullanırlar. (risk: yok)
-- [9] Zamana Karşı Yarış / Kurtarma Operasyonu → Ekmek kızartma makinesinin kolu inmiştir ve 20 saniye içinde ısınmadan önce içindeki harita parçasını çekip almaları gerekir. (risk: yok)
-- [9] Görünmez Tehdit / Dev Yaratık Gerilimi → Evin kedisi masanın üzerine zıplar; haritacılar bir bardağın arkasında kımıldamadan 'heykel' taklidi yaparak nefeslerini tutar. (risk: yok)
-- [8] Gerçek Dost vs Sahte Dost / Dayanışma Testi → Yere damlayan reçel gölüne saplanan Nil'e, Bulut tüm harita kâğıtlarını feda ederek ip uzatır ve gerçek dostluğunu kanıtlar. (risk: yok)
-- [8] Relatable / Günlük Hayatın Küçük Çileleri → Yere düşen tek bir ekmek kırıntısını taşımaya çalışan ekibin, tam varış noktasında tüy yumağına takılıp her şeyi başa sarması. (risk: yok)
-- [8] Küçük Bir İyilik Dünyayı Değiştirir (Wholesome Karma) → Ters dönmüş bir hamam böceğine yardım eden Tuna, daha sonra yüksek bir kitaplıktan düşerken onun sırtına inerek kurtulur. (risk: yok)
-- [3] Popüler Dizi/Oyun Formatı Parodisi (Kırmızı Işık Yeşil Işık) → Robot süpürge arkasını döndüğünde hareket edip sensörü yandığında dondukları bir oda geçme oyunu kurarlar. (risk: Squid Game konsept benzerliği telif veya içerik politikası riski taşıyabilir, tamamen orijinal robot dinamiğine çevrilmeli)
+- [10] Kitleyi takip etmeyip kendi farkındalığıyla kurtulan karakter → Ekip mutfaktaki tatlı kırıntılarına doğru koşarken Tuna yerdeki titreşimlerden yaklaşan dev terliği fark edip ekibi son anda durdurur. (risk: yok)
+- [10] Birbirini taklit eden kardeş/arkadaş dinamiğinin altındaki duygusal bağ → Pire'nin sürekli Tuna'nın her hareketini taklit edip harita çizmeye çalışması başta Tuna'yı sinirlendirir; ancak Tuna haritayı düşürdüğünde Pire'nin taklit ettiği çizim sayesinde yollarını bulurlar. (risk: yok)
+- [10] Küçük bir iyiliğin zincirleme büyük bir kurtuluşa dönüşmesi → Pire'nin yerdeki tek bir iplik parçasını çöpe atmayıp cebine koyması, biraz sonra balkondan düşmek üzere olan Benek'i yukarı çekmek için hayat kurtaran bir halata dönüşür. (risk: yok)
+- [9] Devasa tehlike karşısında kısıtlı araçla hayatta kalma/bulmaca çözme → Nil, devrilen bir su bardağından akan sele karşı sadece 3 adet kürdan ve bir lastik toka ile baraj kurmaya çalışır. (risk: yok)
+- [9] Görünmez/sessiz kalma zorunluluğu ve uyuyan dev gerilimi → Kedinin uyuduğu koltuğun üzerinden düşen pusulayı geri almak zorunda kalan Pire, Benek'in kanat sesini bile bastırmak için akıl almaz akrobatik manevralar yapar. (risk: yok)
+- [9] Büyük ikilem: İki tehlikeli seçenek arasında acil karar verme → Bulut, kırık bir elektrik kablosunun kıvılcımları ile hemen arkalarından gelen robot süpürge arasında kalır; hangi yöne atlayacağını son salisede seçer. (risk: yok)
+- [9] İmkansız kaçış / En zeki karakterin felaketten kurtulma planı → Çalışan bir saç kurutma makinesinin yarattığı hortumdan kaçamayan Tuna, Benek'in üzerine bir kumaş mendil bağlayarak minyatür bir paraşütle hava akımını kaçış gücüne çevirir. (risk: yok)
+- [9] Devasa bir canavarı tek bir zayıf noktayla ehlileştirme/durdurma → Evin köpeği süpürgeliği koklayarak ekibi sıkıştırdığında, Bulut devasa burnun tam önüne bir karabiber tanesi fırlatarak dev canavarı hapşırtıp kaçış yolu açar. (risk: yok)
+- [8] Döngüsel adalet / Zorbalık veya kibri tersine çevirme → Kendisini küçük görüp yük taşımayan kibirli bir hamam böceğini, Bulut kendi kurduğu makaralı sistemle fark ettirmeden tüm ekibin erzağını taşıtmak için kullanır. (risk: yok)
+- [8] Bilinmeyen tuhaf bir kural veya mistik/bilimsel gizem → Nil ekibi uyarır: 'Saat tam 12'de fırının camına sakın yaklaşmayın!' Çünkü fırın ışığı yandığında arkasında beliren dev böcek silueti aslında yalnızca bir gölge oyunudur. (risk: yok)
