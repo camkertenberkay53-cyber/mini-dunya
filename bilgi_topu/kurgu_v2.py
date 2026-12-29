@@ -7,7 +7,7 @@ from PIL import Image, ImageDraw
 G = K.G; W, H, FPS = K.W, K.H, K.FPS; SR = 48000; KOK = K.BU
 # (klip, süre) · "ad*4": ad1..ad4 kesintisiz · "k_x+": k_x + k_x_b · "ad@4": klibin 4. saniyesinden başlar · t: ters
 B = [
- ("", "", [("102", 4.8), ("103", 4.8), ("104", 4), ("o_mutfak*4", 39.8), ("105", 4.5), ("106", 4.8), ("n_isik", 10), ("d_dam*3", 27.5), ("k_istiklal+", 19.5), ("n_kopru", 9.8), ("k_kopru_b@4.5", 5.3)]),
+ ("", "", [("102", 4.8), ("103", 4.8), ("104", 4), ("o_mutfak*4", 38.8), ("105", 4.5), ("106", 4.8), ("n_isik", 10), ("d_dam*3", 27.5), ("k_istiklal+", 19.5), ("n_kopru", 9.8), ("k_kopru_b@4.5", 5.3)]),
  ("1. SAAT", "", [("201", 4.5), ("u_uzay", 7.8), ("k_iskele+", 19.5), ("n_market", 7.8), ("205", 4.5, "t"), ("208", 4.5), ("n_isi", 9.8), ("n_radyo", 7.8)]),
  ("1. GÜN", "İSTANBUL  4 / 5 °C", [("304", 4.8), ("301", 4.6), ("302", 4.6), ("n_yaprak", 7.8), ("u_303", 7), ("305", 4.5), ("306", 4.8), ("u_309", 7.8), ("u_308", 7.8)]),
  ("7. GÜN", "İSTANBUL  −6 / −1 °C", [("kar", 8), ("u_411", 7.8), ("u_402", 7.8), ("u_410@0", 5), ("d_vapur*3", 25.5), ("k_cati+", 19.5), ("k_kamyon+", 19.5)]),
@@ -21,7 +21,7 @@ B = [
 ]
 
 
-AD = {f"o_mutfak{i}": f"o_pencere{i}" for i in (2, 3, 4)}; ilktek = K.tek
+AD = {"o_mutfak2": "o_pencere2"}; ilktek = K.tek
 K.tek = lambda k: ilktek(AD.get(k, k))
 
 
@@ -38,6 +38,9 @@ def zincir(ad, n):
 eski = K.bul
 def bul(k):
     m = re.fullmatch(r"(.+)\*(\d)", k)
+    if m and m[1] == "o_mutfak":      # içerisi (2 klip) + dışarısı (2 klip): pencere çerçevesi üstünden 0,9 sn erime
+        a, b, o = zincir("o_mutfak", 2), zincir("o_gece", 4), f"{G}/z_oda.mp4"; u = K.uz(a)
+        subprocess.run(["ffmpeg", "-nostdin", "-v", "error", "-y", "-i", a, "-i", b, "-filter_complex", f"[0:v]fps=24,settb=1/24,format=yuv420p[p];[1:v]fps=24,settb=1/24,format=yuv420p[q];[p][q]xfade=duration=0.9:offset={u - .95:.3f}[v];[0:a][1:a]acrossfade=d=0.9[s]", "-map", "[v]", "-map", "[s]", "-c:v", "libx264", "-preset", "ultrafast", "-crf", "12", "-c:a", "aac", "-b:a", "256k", o], check=True); return o
     if m: return zincir(m[1], int(m[2]))
     if "@" in k:
         a, b = k.split("@"); f = K.tek(a) or eski(a); o = f"{G}/b_{a}.mp4"
