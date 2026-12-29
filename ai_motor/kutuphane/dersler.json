@@ -1,6 +1,6 @@
 {
  "_aciklama": "Harp Sineması'nın hata defteri. yonetmen.py her senaryo isteminin sonuna ekler; film_denetim.py kodla zorlar. Yeni hata → buraya satır.",
- "surum": "2026-12-28",
+ "surum": "2026-12-29",
  "metin": [
   "Film 7-9 dakika; 9 dakikayı geçmez. İlk 30 saniyede iki taraf ve ne kaybedilebileceği belli olur.",
   "Tartışmalı bilgi 'anlatılır, kaynağa göre' diye söylenir; sayılar kaynak adıyla ya da aralıkla verilir.",
@@ -14,7 +14,10 @@
   "Her bilgi en az iki katmanlı: ana bilgi ve altında bir ayrıntı. Aynı kart iki kez kullanılmaz.",
   "Manevralar canlı savaş krokisiyle, gerçek arazi dokusu ve ışıklı birliklerle anlatılır.",
   "Büyük harfler Türkçe olur (İ noktalı). Yazı ekrandan taşmaz, önemli yüzü ve olayı kapatmaz.",
-  "Ekran gerçek sahne üstünde denenir; boş zeminde kaliteye karar verilmez."
+  "Ekran gerçek sahne üstünde denenir; boş zeminde kaliteye karar verilmez.",
+  "Panel saydamdır ve kısa kalır: arkadaki klip her an görünür, plan bitmeden yaklaşık bir saniye önce çekilir. Sayıları azaltılmaz.",
+  "Kartın içinde konuyla ilgili ölçülü bir çizim olur (kalkan, sur, sal, zırh gibi), yanında kaynaklı kısa bilgi.",
+  "Kart süresi arkasındaki klibin süresini geçemez; geçerse kurgu durur."
  ],
  "goruntu": [
   "Kötü kareden iyi klip çıkmaz: kare tam boyda elenir (yapışık beden, fazla bacak, modern nesne, uydurma amblem, yazı).",
@@ -26,7 +29,8 @@
   "Bir klip filmde bir kez görünür. Resim kaydırma ve dondurma yok.",
   "Döneme uymayan şey olmaz: Cannae'de fil yok, fil sırtında kule yok, üzengi yok (MÖ 3. yüzyıl).",
   "Önemli her kişinin tek yüz seti vardır; yüzünün göründüğü her kare o setten referansla çizilir, sete uymayan kare klibe gitmez. Yaş ya da yara değişimi yeni kişi değil, aynı setin referanslı değişimidir.",
-  "Film ağır ağır gitmez: ortalama plan 4 saniyenin altında, savaş bölümlerinde 2,5-3,5 saniye; her planda belirgin hareket vardır, uzun tutulan durgun plan olmaz."
+  "Film ağır ağır gitmez: ortalama plan 4 saniyenin altında, savaş bölümlerinde 2,5-3,5 saniye; her planda belirgin hareket vardır, uzun tutulan durgun plan olmaz.",
+  "Kalabalık klipler film kurulmadan önce en az beş kareyle denetlenir; üç kare, birbirine karışan kalkanları kaçırdı."
  ],
  "uretim": [
   "Kart açmadan önce bütün kareler, ses, haritalar ve bilgi ekranları hazır olur; kiralık kartta yalnız klip çekilir.",
@@ -37,6 +41,13 @@
  "yayin": [
   "Yüklemeden önce kartlardaki her yazı okunur (Drakula v2, içinde gün ve saat yazdığı için yeniden yüklendi).",
   "Art arda iki film aynı kapak kalıbını kullanmaz. Kapak, konuyu en çok arayan izleyiciye göre çizilir.",
-  "Başlık en çok aranan isimle başlar ve savaşın ya da seferin adını taşır."
+  "Başlık en çok aranan isimle başlar ve savaşın ya da seferin adını taşır.",
+  "Kiralık ya da 8 çekirdekli makinede parçalar yan yana kurulur, mühür parçanın içinde basılır: film 2 saat yerine yarım saatte çıkar.",
+  "Yayın saati kanalın 'izleyici ne zaman aktif' tablosuna göre seçilir (akşam 19-22). Filme bağlantı veren Shorts filmden sonra çıkar."
+ ],
+ "ses": [
+  "Paragraf hızı ölçülür: 13,2 harf/saniyeyi geçen paragraf yavaşlatılır, hiçbir paragraf hızlandırılmaz.",
+  "Sonu kesik biten paragraf yeniden okutulur; paragraf arası en az 0,6 saniyedir.",
+  "Ses süresi değişince klip planı yeniden dağıtılır; görüntü anlatımdan 3 saniyeden fazla kaymaz."
  ]
 }
