@@ -127,7 +127,7 @@ def main():
         import marka; ks = marka.SON_KART_SN; kf = G + "/son_kart.mp4"; kos(["ffmpeg", "-v", "error", "-y", "-loop", "1", "-framerate", str(FPS), "-i", marka.KART, "-vf", f"scale={W}:{H}:flags=lanczos,setsar=1,fade=t=in:st=0:d=0.8,fade=t=out:st={ks - 1}:d=1", "-frames:v", str(round(ks * FPS)), *VENC, kf]); fs.append(kf)
     open(G + "/liste.txt", "w").write("".join(f"file '{f}'\n" for f in fs)); v = G + "/goruntu.mp4"; kos(["ffmpeg", "-v", "error", "-y", "-f", "concat", "-safe", "0", "-i", G + "/liste.txt", "-c", "copy", v])
     s = G + "/son_ses.wav"; ses(top, L, S, s); bas = SEC[0]["bas"]; sn = sum(o["sn"] for o in SEC)
-    kos(["ffmpeg", "-v", "error", "-y", "-i", v, "-ss", f"{bas:.3f}", "-t", f"{sn:.3f}", "-i", s, "-map", "0:v", "-map", "1:a", "-af", f"apad=pad_dur={ks}", "-c:v", "copy", "-c:a", "aac", "-b:a", "256k", "-movflags", "+faststart", cikti]); print("KURGU_TAMAM", cikti, round(sure(cikti), 2))
+    kos(["ffmpeg", "-v", "error", "-y", "-i", v, "-ss", f"{bas:.3f}", "-t", f"{sn + ks:.3f}", "-i", s, "-map", "0:v", "-map", "1:a", "-af", f"apad=pad_dur={ks}", "-c:v", "copy", "-c:a", "aac", "-b:a", "256k", "-movflags", "+faststart", cikti]); print("KURGU_TAMAM", cikti, round(sure(cikti), 2))
 
 
 if __name__ == "__main__": main()
