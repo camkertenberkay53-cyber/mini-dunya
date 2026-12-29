@@ -7,17 +7,17 @@ from PIL import Image, ImageDraw
 G = K.G; W, H, FPS = K.W, K.H, K.FPS; SR = 48000; KOK = K.BU
 # (klip, süre) · "ad*4": ad1..ad4 kesintisiz · "k_x+": k_x + k_x_b · "ad@4": klibin 4. saniyesinden başlar · t: ters
 B = [
- ("", "", [("102", 4.8), ("103", 4.8), ("104", 4), ("o_mutfak*4", 38.8), ("105", 4.5), ("106", 4.8), ("n_isik", 10), ("d_dam*3", 27.5), ("k_istiklal+", 19.5), ("n_kopru", 9.8)]),
- ("1. SAAT", "", [("201", 4.5), ("u_uzay", 7.8), ("k_iskele+", 19.5), ("n_market", 7.8), ("205", 4.5, "t"), ("208", 4.5), ("n_isi", 9.8), ("n_radyo", 7.8)]),
- ("1. GÜN", "İSTANBUL  4 / 5 °C", [("304", 4.8), ("301", 4.6), ("302", 4.6), ("n_yaprak", 7.8), ("u_303", 7), ("305", 4.5), ("306", 4.8), ("u_309", 7.8), ("u_308", 7.8)]),
- ("7. GÜN", "İSTANBUL  −6 / −1 °C", [("kar", 8), ("u_411", 7.8), ("u_402", 7.8), ("u_410@0", 5), ("d_vapur*3", 25.5), ("n_cati", 9.8), ("n_kuyruk", 9.8)]),
- ("7. GÜN", "İÇ ANADOLU  −13 / −9 °C", [("n_otoyol", 9.8), ("k_otoyol_b@5", 4.8), ("u_tren", 7.8), ("u_404", 6), ("u_406", 7.8), ("u_405", 6), ("u_408", 7.8)]),
- ("14. GÜN", "İSTANBUL  −16 / −7 °C", [("buz", 8), ("u_501", 6), ("u_503", 7.8), ("u_halic", 9.5), ("k_buz+", 19.5), ("o_yuruyus*4", 37.8), ("u_504", 7.8), ("u_505", 7.8), ("u_510", 7.8)]),
- ("14. GÜN", "SAHRA  −9 / −1 °C", [("u_sahra", 9.5), ("u_506", 7)]),
- ("21. GÜN", "AMAZON  −12 / 0 °C", [("u_amazon", 9.5), ("u_609", 7.8), ("u_608", 7.8)]),
- ("21. GÜN", "ELEKTRİK KESİNTİSİ", [("n_kontrol", 7.8), ("n_sehir", 9.8), ("n_trafo", 7.8), ("u_602", 7.8), ("u_611", 7.8), ("k_metro+", 19.5), ("u_606", 7), ("d_mum*3", 28.7), ("u_612", 7.8)]),
- ("30. GÜN", "İSTANBUL  −34 / −16 °C", [("u_701", 7.8), ("u_702", 7.8), ("u_703", 7), ("o_buz*4", 37.8), ("n_deniz", 9.8), ("u_705", 9.5), ("u_707", 7)]),
- ("31. GÜN", "", [("d_safak*2", 19.8), ("u_802", 7.8), ("u_803", 7.8), ("n_sokak", 9.8), ("u_805", 7), ("u_gun31", 9.5), ("u_807", 7.8), ("u_806", 7.8), ("u_808", 9.8)]),
+ ("", "", [("102", 4.8), ("103", 4.8), ("104", 3.6), ("o_mutfak*4", 38.8), ("105", 4.5), ("n_martilar", 7.6), ("n_istiklal*2", 19.6), ("106", 4.6), ("n_isik", 10), ("d_dam*3", 27.5), ("n_kopru", 9.8)]),
+ ("1. SAAT", "", [("201", 4.5), ("n_rasat", 7.8), ("u_uzay", 7.8), ("n_iskele", 9.8), ("n_market", 7.8), ("205", 4.5, "t"), ("208", 4), ("n_uydu", 7.8), ("n_isi", 9.8), ("n_radyo", 7.8)]),
+ ("1. GÜN", "İSTANBUL  4 / 5 °C", [("304", 4.6), ("301", 4.6), ("302", 4.6), ("n_yaprak", 7.8), ("u_303@0", 5), ("305", 3), ("306", 4.6), ("u_309@0", 5), ("u_308", 7.8)]),
+ ("7. GÜN", "İSTANBUL  −6 / −1 °C", [("kar", 8), ("u_411", 7.8), ("u_402@0", 6), ("u_410@0", 3.8), ("d_vapur*3", 25.5), ("n_cati", 9.8), ("n_kuyruk", 9.8)]),
+ ("7. GÜN", "İÇ ANADOLU  −13 / −9 °C", [("n_otoyol", 9.8), ("k_otoyol_b@5", 4.8), ("u_tren", 7.8), ("u_404@0", 5), ("u_406@0", 6), ("u_405@0", 5), ("u_408", 7.8)]),
+ ("14. GÜN", "İSTANBUL  −16 / −7 °C", [("buz", 8), ("u_501@0", 5), ("u_503@0", 4), ("u_halic", 9), ("n_catlak", 9.8), ("o_yuruyus*4", 37.8), ("u_504", 7.8), ("u_505@0", 6), ("u_510@0", 6)]),
+ ("14. GÜN", "SAHRA  −9 / −1 °C", [("u_sahra", 9.5), ("u_506@0", 6)]),
+ ("21. GÜN", "AMAZON  −12 / 0 °C", [("u_amazon@0", 5.5), ("u_609@0", 5), ("u_608", 7)]),
+ ("21. GÜN", "ELEKTRİK KESİNTİSİ", [("n_kontrol", 7.8), ("n_sehir", 9.8), ("n_trafo", 7.8), ("u_602", 7.8), ("u_611", 7), ("n_corba", 9.8), ("u_606@0", 5), ("d_mum*3", 28.7), ("u_612", 7), ("n_mumlar", 9.8)]),
+ ("30. GÜN", "İSTANBUL  −34 / −16 °C", [("u_701", 7.8), ("u_702", 7.8), ("u_703@0", 6), ("o_buz*4", 37.8), ("n_deniz", 9.8)]),
+ ("31. GÜN", "", [("d_safak*2", 19.8), ("u_802@0", 5.4), ("u_803", 7.8), ("n_sokak", 9.8), ("u_805@0", 6), ("u_807", 9.4), ("u_806", 7.8), ("u_808", 9.8), ("n_son*2", 19.8, "f")]),
 ]
 
 
@@ -106,6 +106,7 @@ if __name__ == "__main__":
         a = max(0, int(bas[y0] * SR) - (g // 2 if q else 0)); b = min(N, (int(bas[BM[q + 1][1]] * SR) if q + 1 < len(BM) else N) + g // 2); x = oku(f); x = x / (np.sqrt((x ** 2).mean()) + 1e-6) * .075
         while len(x) < b - a: k2 = int(4 * SR); f2 = np.linspace(0, 1, k2, dtype=np.float32)[:, None]; x = np.concatenate([x[:-k2], x[-k2:] * (1 - f2) + x[:k2] * f2, x[k2:]])
         x = x[:b - a].copy(); r = np.linspace(0, 1, g, dtype=np.float32)[:, None]; x[:g] *= r; x[-g:] *= r[::-1]; muz[a:b] += x
+    if "n_son" in bas: kes = int((bas["n_son"] + next(u for _, k, u in hr if k.startswith("n_son")) - .9) * SR); muz[kes:] = 0; ort[kes:] = 0      # final: güneş yine söner, her şey bir anda susar
     s0, s1 = int(bas["o_mutfak"] * SR), int((bas["o_mutfak"] + 8) * SR); muz[s0:s1] *= np.interp(np.arange(s1 - s0), [0, SR, (s1 - s0) - 2 * SR, s1 - s0], [1, .0, .0, .7])[:, None].astype(np.float32)      # güneş sönerken müzik susar
     son = ses * 1.25 + ort * .8 * (1 - .68 * z) + muz * (1 - .55 * z); sf.write(f"{G}/son.wav", son / max(1, np.abs(son).max() / .95), SR)
     subprocess.run(["ffmpeg", "-nostdin", "-v", "error", "-y", "-i", f"{G}/ham.mp4", "-i", f"{G}/son.wav", "-map", "0:v", "-map", "1:a", "-c:v", "copy", "-af", "loudnorm=I=-14:TP=-1.2:LRA=11", "-ar", "48000", "-c:a", "aac", "-b:a", "256k", "-movflags", "+faststart", CIK], check=True)
