@@ -27,6 +27,8 @@ class S(BaseHTTPRequestHandler):
 
     def do_PUT(self):
         p, _ = self.yol()
+        if p and len(p) == 2 and p[0] == "klip" and re.fullmatch(r"muzik_\w+_1\.mp4", p[1]):      # başka makinede bestelenen müzik
+            b = self.govde(); g = f"{YER['klip']}/.{p[1]}"; open(g, "wb").write(b); os.replace(g, f"{YER['klip']}/{p[1]}"); return self.ver(200, json.dumps({"boyut": len(b)}).encode())
         if not p or len(p) != 2 or p[0] != "kare" or not re.fullmatch(r"[\w-]+", p[1]): return self.ver(404)
         b = self.govde(); g = f"{YER['kare']}/.{p[1]}"; open(g, "wb").write(b); os.replace(g, f"{YER['kare']}/{p[1]}"); self.ver(200, json.dumps({"boyut": len(b)}).encode())
 
@@ -39,7 +41,7 @@ class S(BaseHTTPRequestHandler):
         if p == ["iptal"]:      # sıradaki planları durdurur, biten klipler kalır
             for f in os.listdir(K + "/is"):
                 if f.endswith(".json"): os.replace(f"{K}/is/{f}", f"{K}/is/{f}.iptal")
-            subprocess.run(["pkill", "-f", "ltx_surekli|ltx_parti|ltx_pipelines"]); return self.ver(200, b'{"tamam":1}')
+            subprocess.run(["pkill", "-f", "ltx_surekli|ltx_parti|ltx_pipelines|muzik_uret|acestep|_film_muzik|ACE-Step"]); return self.ver(200, b'{"tamam":1}')
         if p == ["guncelle"]:      # depodaki yeni işçi ve sunucu
             self.ver(200, b'{"tamam":1}'); subprocess.run("cd /content/bt2 && git fetch -q --depth 1 origin bilgi-topu && git reset -q --hard FETCH_HEAD; pkill -f bilgi_topu/isci.py; sleep 1", shell=True); os._exit(0)
         if p == ["sil"]: open(K + "/bitis", "w").write("0"); return self.ver(200, b'{"tamam":1}')
