@@ -58,3 +58,4 @@ Ayrım kuralları: `bilgi_topu/AYRIM.md`. Tam metin ve sahneler: Claude doküman
 - Kurgu `kurgu_v2.py` (anlatıcı+diyalog+müzik+ortam), gözetimsiz bitiriş `hucre_v2.py` (Colab Untitled4). Sesler Drive `01_GUNES_30_GUN/sesler`. Yazıya dökme denetimi: 45 replikten 43'ü birebir, `d3a` "uyut" duyuldu, `n17` yalnız rakam farkı.
 - Filmden çıkan: `u_204`, `k_kopru` ilk 4,5 sn, `k_market`, `k_otoyol` ilk yarı, `101`, `107`, `u_401`, `u_601`, `u_604`, `u_708`, `u_804`, `u_metro`, `u_pencere`, `109`.
 - 30 Aralık 00:28 kullanıcı: `k_kamyon` (adamlar garip düşüyor, eller hızlı) ve `k_cati` (koşarken aniden duruyorlar) kötü → çıkarıldı, `k_trafo` da; yerlerine sabit kameralı `n_kuyruk`, `n_cati`, `n_trafo`. Arabanın içinden geçilen sahne: 1:08 `u_204` ve 1:15 `k_kopru`, çıkarıldı.
+- 30 Aralık 00:40 kullanıcı 1:21 karesiyle doğruladı: arabanın içinden geçilen sahne `k_kopru`. `k_kopru_b` de tamamen çıkarıldı.
