@@ -7,11 +7,11 @@ from PIL import Image, ImageDraw
 G = K.G; W, H, FPS = K.W, K.H, K.FPS; SR = 48000; KOK = K.BU
 # (klip, süre) · "ad*4": ad1..ad4 kesintisiz · "k_x+": k_x + k_x_b · "ad@4": klibin 4. saniyesinden başlar · t: ters
 B = [
- ("", "", [("102", 4.8), ("103", 4.8), ("104", 3.6), ("o_mutfak*4", 38.8), ("105", 4.5), ("n_martilar", 7.6), ("n_istiklal*2", 19.6), ("106", 4.6), ("n_isik", 10), ("d_dam*3", 27.5), ("n_kopru", 9.8)]),
+ ("", "", [("n_acilis", 9.5), ("103", 4.8), ("104", 3.6), ("o_mutfak*4", 38.8), ("105", 4.5), ("n_martilar", 7.6), ("n_istiklal*2", 19.6), ("106", 4.6), ("n_isik", 10), ("d_dam*3", 27.5), ("n_kopru", 9.8)]),
  ("1. SAAT", "", [("201", 4.5), ("n_rasat", 7.8), ("u_uzay", 7.8), ("n_iskele", 9.8), ("n_market", 7.8), ("205", 4.5, "t"), ("208", 4), ("n_uydu", 7.8), ("n_isi", 9.8), ("n_radyo", 7.8)]),
  ("1. GÜN", "İSTANBUL  4 / 5 °C", [("304", 4.6), ("301", 4.6), ("302", 4.6), ("n_yaprak", 7.8), ("u_303@0", 5), ("305", 3), ("306", 4.6), ("u_309@0", 5), ("u_308", 7.8)]),
  ("7. GÜN", "İSTANBUL  −6 / −1 °C", [("kar", 8), ("u_411", 7.8), ("u_402@0", 6), ("u_410@0", 3.8), ("d_vapur*3", 25.5), ("n_cati2", 8.8), ("n_kuyruk2", 9.8)]),
- ("7. GÜN", "İÇ ANADOLU  −13 / −9 °C", [("n_otoyol", 9.8), ("k_otoyol_b@5", 4.8), ("u_tren", 7.8), ("u_404@0", 5), ("u_406@0", 6), ("u_405@0", 5), ("u_408", 7.8)]),
+ ("7. GÜN", "İÇ ANADOLU  −13 / −9 °C", [("n_otoyol", 9.8), ("k_otoyol_b@5", 4.8), ("u_tren@0", 6), ("u_404@0", 5), ("u_406@0", 6), ("u_405@0", 5), ("u_408", 7.8)]),
  ("14. GÜN", "İSTANBUL  −16 / −7 °C", [("buz", 8), ("u_501@0", 5), ("u_503@0", 4), ("u_halic", 9), ("n_catlak@0", 5.8), ("o_yuruyus*4", 37.8), ("u_504", 7.8), ("u_505@0", 6), ("u_510@0", 6)]),
  ("14. GÜN", "SAHRA  −9 / −1 °C", [("u_sahra", 9.5), ("u_506@0", 6)]),
  ("21. GÜN", "AMAZON  −12 / 0 °C", [("u_amazon@0", 5.5), ("u_609@0", 5), ("u_608", 7)]),
@@ -99,7 +99,7 @@ if __name__ == "__main__":
         if x["yer"].startswith("d_mum"): r = np.zeros_like(y); g1 = int(.031 * SR); g2 = int(.067 * SR); r[g1:] += .16 * y[:-g1]; r[g2:] += .10 * y[:-g2]; y = y + r
         p = {"elif": (1.06, .94), "kemal": (.94, 1.06)}.get(x["kim"], (1., 1.)); ses[b:b + len(y)] += np.stack([y * p[0], y * p[1]], 1); imlec = a + len(y) / SR; rap.append(f"{x['id']} {int(a // 60)}:{a % 60:04.1f}-{imlec % 60:04.1f}")
     print("SES YERI", " | ".join(rap), flush=True); z = zarf(ses.max(1)); muz = np.zeros((N, 2), np.float32)
-    BM = [("m1", "102"), ("m2", "105"), ("m3", "304"), ("m4", "kar"), ("m5", "buz"), ("m6", "n_kontrol"), ("m7", "u_701"), ("m8", "d_safak")]; g = int(3 * SR)
+    BM = [("m1", "n_acilis"), ("m2", "105"), ("m3", "304"), ("m4", "kar"), ("m5", "buz"), ("m6", "n_kontrol"), ("m7", "u_701"), ("m8", "d_safak")]; g = int(3 * SR)
     for q, (m, y0) in enumerate(BM):
         f = next((f"{MUZ}/{a}" for a in (f"muzik_{m}_1.mp4", f"BT_GUNES_muzik_{m}_1.mp4") if os.path.exists(f"{MUZ}/{a}")), None)
         if not f: print("MUZIK YOK", m); continue
