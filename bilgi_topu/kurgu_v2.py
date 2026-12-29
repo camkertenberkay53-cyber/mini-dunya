@@ -12,7 +12,7 @@ B = [
  ("1. GÜN", "İSTANBUL  4 / 5 °C", [("304", 4.8), ("301", 4.6), ("302", 4.6), ("n_yaprak", 7.8), ("u_303", 7), ("305", 4.5), ("306", 4.8), ("u_309", 7.8), ("u_308", 7.8)]),
  ("7. GÜN", "İSTANBUL  −6 / −1 °C", [("kar", 8), ("u_411", 7.8), ("u_402", 7.8), ("u_410@0", 5), ("d_vapur*3", 25.5), ("k_cati+", 19.5), ("k_kamyon+", 19.5)]),
  ("7. GÜN", "İÇ ANADOLU  −13 / −9 °C", [("n_otoyol", 9.8), ("k_otoyol_b@5", 4.8), ("u_tren", 7.8), ("u_404", 6), ("u_406", 7.8), ("u_405", 6), ("u_408", 7.8)]),
- ("14. GÜN", "İSTANBUL  −16 / −7 °C", [("buz", 8), ("u_501", 6), ("u_503", 7.8), ("u_halic", 9.5), ("k_buz+", 19.5), ("o_yuruyus*4", 39.8), ("u_504", 7.8), ("u_505", 7.8), ("u_510", 7.8)]),
+ ("14. GÜN", "İSTANBUL  −16 / −7 °C", [("buz", 8), ("u_501", 6), ("u_503", 7.8), ("u_halic", 9.5), ("k_buz+", 19.5), ("o_yuruyus*4", 37.8), ("u_504", 7.8), ("u_505", 7.8), ("u_510", 7.8)]),
  ("14. GÜN", "SAHRA  −9 / −1 °C", [("u_sahra", 9.5), ("u_506", 7)]),
  ("21. GÜN", "AMAZON  −12 / 0 °C", [("u_amazon", 9.5), ("u_609", 7.8), ("u_608", 7.8)]),
  ("21. GÜN", "ELEKTRİK KESİNTİSİ", [("n_kontrol", 7.8), ("n_sehir", 9.8), ("k_trafo+", 19.5), ("u_602", 7.8), ("u_611", 7.8), ("k_metro+", 19.5), ("u_606", 7), ("d_mum*3", 29.7), ("u_612", 7.8)]),
@@ -35,12 +35,21 @@ def zincir(ad, n):
     return o
 
 
+def erit(l, ad, d=.9):      # benzer kadrajlı parçalar 0,9 sn erimeyle tek sahne olur
+    l = [x for x in l if x]
+    if len(l) < 2: return l[0] if l else None
+    v = "".join(f"[{i}:v]fps=24,settb=1/24,format=yuv420p[p{i}];" for i in range(len(l))); a = ""; t = 0.; vs, as_ = "[p0]", "[0:a]"
+    for i in range(1, len(l)): t += K.uz(l[i - 1]) - d; v += f"{vs}[p{i}]xfade=duration={d}:offset={t - .05:.3f}[x{i}];"; a += f"{as_}[{i}:a]acrossfade=d={d}[s{i}];"; vs, as_ = f"[x{i}]", f"[s{i}]"
+    o = f"{G}/e_{ad}.mp4"; r = subprocess.run(["ffmpeg", "-nostdin", "-v", "error", "-y", *sum((["-i", x] for x in l), []), "-filter_complex", (v + a)[:-1], "-map", vs, "-map", as_, "-c:v", "libx264", "-preset", "ultrafast", "-crf", "12", "-c:a", "aac", "-b:a", "256k", o], capture_output=True, text=True)
+    if r.returncode: print("ERIME", ad, r.stderr[-300:], flush=True); return l[0]
+    return o
+
+
 eski = K.bul
 def bul(k):
     m = re.fullmatch(r"(.+)\*(\d)", k)
-    if m and m[1] == "o_mutfak":      # içerisi (2 klip) + dışarısı (2 klip): pencere çerçevesi üstünden 0,9 sn erime
-        a, b, o = zincir("o_mutfak", 2), zincir("o_gece", 4), f"{G}/z_oda.mp4"; u = K.uz(a)
-        subprocess.run(["ffmpeg", "-nostdin", "-v", "error", "-y", "-i", a, "-i", b, "-filter_complex", f"[0:v]fps=24,settb=1/24,format=yuv420p[p];[1:v]fps=24,settb=1/24,format=yuv420p[q];[p][q]xfade=duration=0.9:offset={u - .95:.3f}[v];[0:a][1:a]acrossfade=d=0.9[s]", "-map", "[v]", "-map", "[s]", "-c:v", "libx264", "-preset", "ultrafast", "-crf", "12", "-c:a", "aac", "-b:a", "256k", o], check=True); return o
+    if m and m[1] == "o_mutfak": return erit([zincir("o_mutfak", 2), zincir("o_gece", 4)], "oda")      # pencere çerçevesi üstünden geçiş
+    if m and m[1] == "o_yuruyus": return erit([zincir("o_yuruyus", 2), K.tek("o_metro3"), K.tek("o_metro4")], "yuru")      # ilk denemede merdiven yukarı çıkıyordu
     if m: return zincir(m[1], int(m[2]))
     if "@" in k:
         a, b = k.split("@"); f = K.tek(a) or eski(a); o = f"{G}/b_{a}.mp4"
