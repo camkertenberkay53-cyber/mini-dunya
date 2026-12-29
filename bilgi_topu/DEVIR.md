@@ -59,3 +59,11 @@ Ayrım kuralları: `bilgi_topu/AYRIM.md`. Tam metin ve sahneler: Claude doküman
 - Filmden çıkan: `u_204`, `k_kopru` ilk 4,5 sn, `k_market`, `k_otoyol` ilk yarı, `101`, `107`, `u_401`, `u_601`, `u_604`, `u_708`, `u_804`, `u_metro`, `u_pencere`, `109`.
 - 30 Aralık 00:28 kullanıcı: `k_kamyon` (adamlar garip düşüyor, eller hızlı) ve `k_cati` (koşarken aniden duruyorlar) kötü → çıkarıldı, `k_trafo` da; yerlerine sabit kameralı `n_kuyruk`, `n_cati`, `n_trafo`. Arabanın içinden geçilen sahne: 1:08 `u_204` ve 1:15 `k_kopru`, çıkarıldı.
 - 30 Aralık 00:40 kullanıcı 1:21 karesiyle doğruladı: arabanın içinden geçilen sahne `k_kopru`. `k_kopru_b` de tamamen çıkarıldı.
+
+## 30 Aralık 02:07: sürüm 2 kurguda
+- 00:42 kullanıcı: bu gece onay sorma, sabaha film bitsin, her sahneyi denetle, gerekirse yeniden çek, RunPod bakiyesi bitene kadar serbest, topluma ders veren akıcı bilim kurgu.
+- Gece eklenen 7 cümle (n22, n27, n25, n28, n23, n24, n26) bu izinle seslendirildi; kullanıcı henüz okumadı.
+- Çekilen her klip kare şeridinden denetlendi. Yeniden çekilen: `n_cati` (bina siste yok oluyordu) → `n_cati2`; `n_kuyruk` (herkes aynı anda adım atıyordu) → `n_kuyruk2`. Açılış `102` (kalabalık meydan) → `n_acilis` (güneşli Boğaz). Kısaltılan: `n_catlak`, `n_trafo`, `u_tren`.
+- Final: aile kahvaltısı (`n_son`), güneş titreyip söner, ses kesilir, "Sırada ne değişsin?".
+- Makine `bilgi-topu-3` silindi. Bakiye 0,61 $.
+- Hiçbir şey yayınlanmadı; yayın kullanıcı "tamam" demeden olmaz.
