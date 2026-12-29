@@ -1,5 +1,5 @@
 # Colab'da: kiralık karttan gelen ham klipleri netleştirir (SeedVR2 → ara kare → renk) ve izle/ klasörüne koyar. Klip varken Colab'ın kendi sırası bekler (/content/DUR).
-I=/content/drive/MyDrive/ai_video_motoru/cikti/prova/izle; G=/content/podgelen; cd /content/md2; D=/content/dv; mkdir -p $D
+I=/content/drive/MyDrive/BILGI_TOPU/motor/cikti/prova/izle; G=/content/podgelen; cd /content/bt2; D=/content/dv; mkdir -p $D
 while :; do
   s=""; for f in $(ls -tr $G/sv/*.mp4 $G/dv/*.mp4 2>/dev/null); do b=$(basename $f .mp4); [ -s $I/drone_$b.mp4 ] || [ -e $G/hata_$b ] || { [ ! -s $G/sv/$b.mp4 ] && grep -qx "$b" /content/pod_payi 2>/dev/null; } || { s=$b; break; }; done
   if [ -z "$s" ]; then rm -f /content/DUR; sleep 20; continue; fi

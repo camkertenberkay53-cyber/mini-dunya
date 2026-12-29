@@ -1,8 +1,8 @@
 #!/bin/bash
 # Drakula'nın üç Shorts'u: filmin klipleriyle dikey video, TR + EN ses, altyazılar. GPU kullanmaz. bash colab/short_drakula_uc.sh [ad ...]
-cd "$(dirname "$0")/.."; D=/content/drive/MyDrive/FILMLER/5_DRAKULA_1462; KL=/content/ko; O=/content/ds; C=$D/8_SHORTS; mkdir -p $KL $O $C
+cd "$(dirname "$0")/.."; D=/content/drive/MyDrive/BILGI_TOPU/5_DRAKULA_1462; KL=/content/ko; O=/content/ds; C=$D/8_SHORTS; mkdir -p $KL $O $C
 [ -s /root/.gemini_anahtar ] || { echo ANAHTAR_YOK; exit 1; }
-MZ=/content/mz.wav; [ -s $MZ ] || cp /content/drive/MyDrive/ai_video_motoru/cikti/otlukbeli_savasi/_kurgu_otlukbeli_savasi/muzik.wav $MZ
+MZ=/content/mz.wav; [ -s $MZ ] || cp /content/drive/MyDrive/BILGI_TOPU/motor/cikti/otlukbeli_savasi/_kurgu_otlukbeli_savasi/muzik.wav $MZ
 for a in ${@:-ad kale radu}; do
   J=ai_motor/kutuphane/dublaj/short_drakula_$a.json
   python3 - $J $KL "$D/2_KLIPLER" <<'P' || { echo "EKSIK_KLIP $a"; continue; }

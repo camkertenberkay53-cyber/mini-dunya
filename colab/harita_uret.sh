@@ -1,7 +1,7 @@
 #!/bin/bash
 # Ankara haritaları. Kare denemesi: bash colab/harita_uret.sh kare [ad…]   Tam üretim: bash colab/harita_uret.sh video [ad…]
-cd /content/md2; J=ai_motor/kutuphane/duzenler/ankara_haritalar.json; PY=/content/ltx_env/bin/python; export ARAZI_N=6144
-I=/content/drive/MyDrive/ai_video_motoru/cikti/prova/izle; K=/content/drive/MyDrive/ai_video_motoru/isler/ankara_1402/harita; mkdir -p /content/hr $K
+cd /content/bt2; J=ai_motor/kutuphane/duzenler/ankara_haritalar.json; PY=/content/ltx_env/bin/python; export ARAZI_N=6144
+I=/content/drive/MyDrive/BILGI_TOPU/motor/cikti/prova/izle; K=/content/drive/MyDrive/BILGI_TOPU/motor/isler/ankara_1402/harita; mkdir -p /content/hr $K
 $PY -c 'import cairo' 2>/dev/null || { apt-get -qq install -y libcairo2-dev pkg-config >/dev/null 2>&1; $PY -m pip -q install pycairo 2>&1 | tail -1; }
 kip=$1; shift; adlar=${@:-$(python3 -c "import json;print(*json.load(open('$J')))")}
 for a in $adlar; do

@@ -1,7 +1,8 @@
-"""Drive'ı film film düzenler: kökteki dağınık dosyaları FILMLER altına TAŞIR, motorun klasöründeki hazır işleri oraya KOPYALAR.
-Motorun kendi klasörüne (ai_video_motoru) ve tanımadığı kişisel dosyalara dokunmaz, hiçbir şey silmez.   python3 colab/drive_duzen.py [kuru]"""
+"""Drive'ı film film düzenler: kökteki dağınık dosyaları BILGI_TOPU altına TAŞIR, motorun klasöründeki hazır işleri oraya KOPYALAR.
+Motorun kendi klasörüne (BILGI_TOPU/motor) ve tanımadığı kişisel dosyalara dokunmaz, hiçbir şey silmez.   python3 colab/drive_duzen.py [kuru]"""
+import sys; sys.exit("Bilgi Topu dalında kapalı: bu betik Harp Sineması dosyalarını taşır.")
 import glob, json, os, re, shutil, sys, time
-KURU = "kuru" in sys.argv; M = os.environ.get("KOK", "/content/drive/MyDrive"); A = M + "/ai_video_motoru"; F = M + "/FILMLER"; I = A + "/cikti/prova/izle"
+KURU = "kuru" in sys.argv; M = os.environ.get("KOK", "/content/drive/MyDrive"); A = M + "/BILGI_TOPU/motor"; F = M + "/BILGI_TOPU"; I = A + "/cikti/prova/izle"
 O, N = F + "/1_OTLUKBELI_1473", F + "/2_ANKARA_1402"; DUZ = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "ai_motor", "kutuphane", "duzenler"); say = {}
 
 

@@ -2,7 +2,7 @@
 import glob, os, subprocess, sys
 from concurrent.futures import ThreadPoolExecutor
 from PIL import Image, ImageDraw
-C = sys.argv[1]; os.makedirs(C, exist_ok=True); sys.path.insert(0, "/content/md2/ai_motor"); os.chdir("/content/md2"); import kurgu2 as K
+C = sys.argv[1]; os.makedirs(C, exist_ok=True); sys.path.insert(0, "/content/bt2/ai_motor"); os.chdir("/content/bt2"); import kurgu2 as K
 P = [f"{K.G}/{i:03d}_{o['ad']}_{o['kare']}{'_' + o['kart'] if o.get('kart') else ''}.mp4" for i, o in enumerate(K.zamanla()[0])]; print("YOK", [os.path.basename(x) for x in P if not os.path.exists(x)]); P = [x for x in P if os.path.exists(x)]      # yalnız filme girecek parçalar
 W, H, KOL, SAT = 400, 225, 2, 9
 def al(y):

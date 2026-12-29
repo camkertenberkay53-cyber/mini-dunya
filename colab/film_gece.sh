@@ -2,7 +2,7 @@
 # Colab'da arka planda: motorun ürettiği klipleri sesli, kurgulanmış filme çevirir
 # (Real-ESRGAN 1080p + ara kare + renk, Edge/Gemini anlatım, ACE-Step 1.5 müzik, bilgi ekranları, -14 LUFS).
 # Kullanım: cd /content; IS=malazgirt_v4 PLAN=malazgirt_acilis setsid nohup bash /tmp/film.sh > /dev/null 2>&1 < /dev/null &
-K=/content/drive/MyDrive/ai_video_motoru
+K=/content/drive/MyDrive/BILGI_TOPU/motor
 IS=${IS:-malazgirt_v4}; PLAN=${PLAN:-malazgirt_acilis}
 C=$K/cikti/$IS
 exec >> $K/cikti/film.log 2>&1

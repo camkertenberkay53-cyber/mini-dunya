@@ -1,6 +1,6 @@
 #!/bin/bash
 # Gece sırası (son hâl): /content/secim.txt satır satır; /content/DUR varken bekler. PLAN'lar tek listede birleşir.
-I=/content/drive/MyDrive/ai_video_motoru/cikti/prova/izle; cd /content/md2
+I=/content/drive/MyDrive/BILGI_TOPU/motor/cikti/prova/izle; cd /content/bt2
 sed 's/; \[ "\$1" = kur \] || sleep 5400//' colab/drone_film_gece.sh > /content/d6_film_gece.sh
 for n in $(seq 1 4000); do
   while [ -f /content/DUR ]; do sleep 3; done

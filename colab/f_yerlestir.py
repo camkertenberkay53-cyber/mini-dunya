@@ -1,12 +1,12 @@
 """Flow'dan inen 1K kareleri (Drive kökü) başlıklarından tanır, iş klasörüne <id>_0.jpg olarak koyar, kontrol sayfası çıkarır ve sırayı kurar.
 python3 colab/f_yerlestir.py        (asıl dosyalara dokunmaz; aynı başlıktan birden çoksa en yenisi)"""
 import glob, os, subprocess, json, re
-M = "/content/drive/MyDrive"; K = M + "/ai_video_motoru/isler/ankara_1402/drone"; I = M + "/ai_video_motoru/cikti/prova/izle"
+M = "/content/drive/MyDrive"; K = M + "/BILGI_TOPU/motor/isler/ankara_1402/drone"; I = M + "/BILGI_TOPU/motor/cikti/prova/izle"
 B = {"g1": "ottoman army waiting on", "g2": "timur army waiting", "g3": "cavalry charging on dry", "g4": "ottoman horsemen on dry", "F01": "ottoman ruler observing", "F02": "ruler on horse", "F03": "messenger arriving",
      "F04": "anatolian lords", "F06": "ottoman soldiers at dried", "F07": "ottoman line and", "F08": "ottoman janissaries hammering", "F09": "ottoman cavalry waiting", "F10": "horsemen waiting on rocky", "F11": "horsemen waiting behind",
      "F12": "ottoman column stopped", "F13": "horsemen advancing", "F14": "ottoman cavalry chasing", "F17": "cavalry archers attacking", "F18": "ottoman horsemen riding in", "F20": "man walking toward", "F21": "horses grazing on empty",
      "F22": "guards at seljuk", "F23": "ottoman army marching toward", "F24": "ruler riding through"}
-D = [(re.sub(r"[^a-z0-9]+", " ", os.path.basename(f).lower()).strip(), f) for f in [f for d in (M, M + "/FILMLER/2_ANKARA_1402/4_GORSELLER/Flow_resimleri") for e in ("jp*g", "png") for f in glob.glob(f"{d}/*.{e}")]]; yok, var = [], []
+D = [(re.sub(r"[^a-z0-9]+", " ", os.path.basename(f).lower()).strip(), f) for f in [f for d in (M, M + "/BILGI_TOPU/2_ANKARA_1402/4_GORSELLER/Flow_resimleri") for e in ("jp*g", "png") for f in glob.glob(f"{d}/*.{e}")]]; yok, var = [], []
 os.makedirs("/tmp/fk", exist_ok=True); [os.remove(f) for f in glob.glob("/tmp/fk/*")]
 for i, b in B.items():
     A = sorted((f for a, f in D if a.startswith(b)), key=os.path.getmtime)

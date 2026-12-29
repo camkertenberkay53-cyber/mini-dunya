@@ -40,7 +40,7 @@ def diyaloglari_uret():
     """Zincirde ön çekimden hemen sonra (GPU boşken) filmin diyalog çekimlerini üretir; motor hazır dosyayı görüp atlar.
     Böylece konuşma sorunu sabahki kurguda değil akşamdan görünür. Ayrıntı: Drive cikti/konusma.log"""
     ad = os.environ.get("IS")
-    K = "/content/drive/MyDrive/ai_video_motoru/cikti"
+    K = "/content/drive/MyDrive/BILGI_TOPU/motor/cikti"
     isy = f"{KOK}/md/ai_motor/isler/{ad}.json"
     if not ad or not os.path.exists(isy) or subprocess.run(["pgrep", "-f", r"on_kare\.py"], capture_output=True).returncode == 0:
         return

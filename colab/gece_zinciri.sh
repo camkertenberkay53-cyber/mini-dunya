@@ -1,7 +1,7 @@
 #!/bin/bash
 # GECE ZİNCİRİ (gözetimsiz): Malazgirt filmi bitene kadar bekler → 480p hız testi → Otlukbeli tam filmi (otonom).
 # Her adım bir öncekinin bitmesini bekler (GPU çakışması olmaz). Durum: $K/cikti/gece.log
-K=/content/drive/MyDrive/ai_video_motoru
+K=/content/drive/MyDrive/BILGI_TOPU/motor
 exec >> $K/cikti/gece.log 2>&1
 mesgul() { pgrep -f "v4.sh|v3_gece|film_gece|motor.py|film_kurgu|wan14_uret|kare_uret|muzik_uret|iyilestir|otonom.sh" >/dev/null; }
 echo "ZINCIR_BASLA $(date)"

@@ -1,6 +1,6 @@
 #!/bin/bash
 # Temiz biten kliplerin SON karesinden devam çekimi: kareyi çıkarır, sırayı kurar (kesintisiz sahne; Flow gerekmez).
-M=/content/drive/MyDrive/ai_video_motoru; K=$M/isler/ankara_1402/drone; I=$M/cikti/prova/izle
+M=/content/drive/MyDrive/BILGI_TOPU/motor; K=$M/isler/ankara_1402/drone; I=$M/cikti/prova/izle
 L="29 09 41 31 34 04 20 43 11 18 17 38 42 07 12 08 14 21 32"
 for n in $L; do [ -s $K/nb${n}u_0.jpg ] || ffmpeg -nostdin -v error -y -sseof -0.12 -i $I/drone_nb${n}_0.mp4 -update 1 -q:v 1 $K/nb${n}u_0.jpg; done
 ls $K/nb*u_0.jpg | wc -l

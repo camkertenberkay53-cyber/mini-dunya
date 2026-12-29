@@ -13,7 +13,7 @@ echo "31eb3cad89b9e54e99dd3baf286f70825ac4f6c660a70d9184d895be76d7bff4  $M/$T" |
 # ekran kartı sırası: /content/ekran.kilit (FlashVSR denemesi de aynı kilidi bekler)
 istem() { python3 - "$1" <<'P'
 import glob, json, sys
-for f in glob.glob("/content/md2/ai_motor/kutuphane/duzenler/ankara_ana*.json"):
+for f in glob.glob("/content/bt2/ai_motor/kutuphane/duzenler/ankara_ana*.json"):
     for x in json.load(open(f)):
         if x["id"] == sys.argv[1]: print(x["k"].replace("devam: ", "") + ". " + x["h"] + " Real footage, live-action historical epic film. Sound: horses, wind, distant army, no music, no speech."); sys.exit()
 P
@@ -27,5 +27,5 @@ uret() { # klip G H ek
 O=""; for k in "$@"; do uret $k 1280 704 "$O" || { O="--offload cpu"; uret $k 1280 704 "$O"; }; done
 for k in "$@"; do [ -s $C/${k}_704.mp4 ] && cp $C/${k}_704.mp4 /content/dv/ltx_$k.mp4; done
 for k in "$@"; do uret $k 1920 1088 "$O" || uret $k 1920 1088 "--offload cpu"; done
-/content/fvsr_env/bin/python /content/md2/colab/flashvsr_dene.py $(for k in "$@"; do echo ltx_$k; done) > /content/fvsr_ltx.log 2>&1; grep -E "FLASHVSR|OLMADI" /content/fvsr_ltx.log | cut -c1-250
+/content/fvsr_env/bin/python /content/bt2/colab/flashvsr_dene.py $(for k in "$@"; do echo ltx_$k; done) > /content/fvsr_ltx.log 2>&1; grep -E "FLASHVSR|OLMADI" /content/fvsr_ltx.log | cut -c1-250
 echo "LTX_HEPSI_BITTI $(date +%T)"

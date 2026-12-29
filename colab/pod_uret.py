@@ -1,7 +1,7 @@
 """Kiralık kartta klipleri toplu üretir: tek yüklemeyle bütün üretim → toplu netleştirme → ara kare. Devam çekimleri (…u_0) kendi asılları bitince ikinci turda.
 python3 colab/pod_uret.py KLIP…      girdi: /content/kare/<klip>.jpg   çıktı: /content/cikti/drone_<klip>.mp4   (biten atlanır, yarıda kesilirse aynı komutla sürer)"""
 import glob, json, os, re, subprocess, sys, time
-K, D, S, C = "/content/kare", "/content/dv", "/content/sv", "/content/cikti"; [os.makedirs(x, exist_ok=True) for x in (K, D, S, C)]; os.chdir("/content/md2")
+K, D, S, C = "/content/kare", "/content/dv", "/content/sv", "/content/cikti"; [os.makedirs(x, exist_ok=True) for x in (K, D, S, C)]; os.chdir("/content/bt2")
 T = {}
 for f in sorted(glob.glob("ai_motor/kutuphane/duzenler/ankara_film.json") + glob.glob("ai_motor/kutuphane/duzenler/ankara_ana*.json")): [T.setdefault(x["id"], x["h"]) for x in json.load(open(f))]      # ilk eşleşen: Colab'daki sırayla aynı
 NEG = re.search(r'NEG="([^"]+)"', open("colab/drone_film_gece.sh").read())[1]; SON = ", real footage, natural speed, realistic motion, steady smooth aerial shot, live-action fifteenth-century Ottoman and Timurid historical epic film"

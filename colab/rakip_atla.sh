@@ -3,7 +3,7 @@
 # çalıştırılır (bitmiş kareler Drive'da, atlanır), bitince ne olursa olsun zincir kaldığı yerden sürer.
 # Kullanım: setsid nohup bash rakip_atla.sh > /content/rakip_atla.log 2>&1 < /dev/null &
 Z=$(pgrep -of 'colab_is/v3_gece\.sh'); O=$(pgrep -of 'on_kare\.py ')
-LOG=/content/drive/MyDrive/ai_video_motoru/cikti/v3.log
+LOG=/content/drive/MyDrive/BILGI_TOPU/motor/cikti/v3.log
 [ -n "$Z" ] && [ -n "$O" ] || { echo "zincir/on_kare yok: Z=$Z O=$O"; exit 1; }
 mapfile -d '' -t KOMUT < /proc/$O/cmdline; mapfile -d '' -t ORT < /proc/$O/environ; YER=$(readlink /proc/$O/cwd)
 echo "zincir=$Z on_kare=$O yer=$YER komut=${KOMUT[*]}"

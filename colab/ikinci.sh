@@ -1,6 +1,6 @@
 #!/bin/bash
 # İKİNCİ makine: filmin eksik savaş kliplerini SONDAN başa üretir (birinci makine baştan gelir). Kare/konuşma/kurgu yapmaz.
-K=/content/drive/MyDrive/ai_video_motoru; C=$K/cikti/$IS
+K=/content/drive/MyDrive/BILGI_TOPU/motor; C=$K/cikti/$IS
 exec >> $K/cikti/v3_b.log 2>&1
 echo "BASLA_B $(date)"
 cd /content && rm -rf /content/md && git clone -q --depth 1 -b kaggle-gpu-test https://github.com/camkertenberkay53-cyber/mini-dunya /content/md

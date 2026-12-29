@@ -1,6 +1,6 @@
 #!/bin/bash
 # Kurgu bitince: HS mührü + kapanış kartı → ölçüm → Drive. bash colab/film_drakula.sh [SURUM]     (on_kurgu.py çıktısı /content/drakula_v1.mp4)
-V=${1:-v1}; F=/content/drive/MyDrive/FILMLER/5_DRAKULA_1462/5_FILM; X=/content/drakula_$V.mp4; mkdir -p $F; export MARKA=1
+V=${1:-v1}; F=/content/drive/MyDrive/BILGI_TOPU/5_DRAKULA_1462/5_FILM; X=/content/drakula_$V.mp4; mkdir -p $F; export MARKA=1
 until grep -q "KURGU_TAMAM $X" /content/kur.log; do sleep 5; done; echo "kurgu hazir $(date +%T)"
 python3 -c "import sys;sys.path.insert(0,'ai_motor');import marka;print('marka', marka.markala_film('$X',24))"; echo "marka $(date +%T)"
 cp $X $F/.gecici && mv $F/.gecici $F/DRAKULA_1462_$V.mp4; echo "FILM_HAZIR $(date +%T)"

@@ -1,7 +1,7 @@
 #!/bin/bash
 # Colab terminalinden arka planda: Wan 14B (4 adım) kurulumu + tek test klibi. Tarayıcı kopsa da sürer (oturum yaşadıkça).
 # Kullanım: setsid nohup bash /tmp/g.sh > /dev/null 2>&1 < /dev/null &
-D=/content/drive/MyDrive/ai_video_motoru/cikti
+D=/content/drive/MyDrive/BILGI_TOPU/motor/cikti
 mkdir -p $D
 L=$D/wan14_test.log
 exec > >(tee -a $L) 2>&1

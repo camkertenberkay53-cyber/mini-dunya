@@ -4,10 +4,10 @@ from google.colab import drive, userdata
 drive.mount("/content/drive")
 if not os.path.exists("/root/.gemini_anahtar"):
     with open(os.open("/root/.gemini_anahtar", os.O_WRONLY | os.O_CREAT | os.O_TRUNC, 0o600), "w") as f: f.write(userdata.get("GEMINI_API_KEY").strip())
-R = "/content/md3"; M = "/content/drive/MyDrive/"; Y = M + "FILMLER/2_ANKARA_1402/"; C = Y + "6_INGILIZCE"; os.makedirs(C, exist_ok=True)
-if not os.path.isdir(R): subprocess.run(["git", "clone", "-q", "--depth", "1", "-b", "film2", "https://github.com/camkertenberkay53-cyber/mini-dunya", R], check=True)
-subprocess.run("git fetch -q --depth 1 origin film2 && git reset -q --hard origin/film2; pip -q install demucs soundfile 2>&1 | tail -1", shell=True, cwd=R)
-S = json.load(open(M + "ai_video_motoru/isler/ankara_1402/anlatim_sure.json")); E = json.load(open(R + "/ai_motor/kutuphane/dublaj/ankara_anlatim_en.json")); T = {x["id"]: x["metin"] for x in json.load(open(R + "/ai_motor/kutuphane/duzenler/ankara_anlatim.json"))}
+R = "/content/bt3"; M = "/content/drive/MyDrive/"; Y = M + "BILGI_TOPU/2_ANKARA_1402/"; C = Y + "6_INGILIZCE"; os.makedirs(C, exist_ok=True)
+if not os.path.isdir(R): subprocess.run(["git", "clone", "-q", "--depth", "1", "-b", "bilgi-topu", "https://github.com/camkertenberkay53-cyber/mini-dunya", R], check=True)
+subprocess.run("git fetch -q --depth 1 origin bilgi-topu && git reset -q --hard origin/bilgi-topu; pip -q install demucs soundfile 2>&1 | tail -1", shell=True, cwd=R)
+S = json.load(open(M + "BILGI_TOPU/motor/isler/ankara_1402/anlatim_sure.json")); E = json.load(open(R + "/ai_motor/kutuphane/dublaj/ankara_anlatim_en.json")); T = {x["id"]: x["metin"] for x in json.load(open(R + "/ai_motor/kutuphane/duzenler/ankara_anlatim.json"))}
 assert [x["id"] for x in S] == [x["id"] for x in E]; b = [x["bas"] + 1.5 for x in S] + [S[-1]["bas"] + S[-1]["sure"] + 3.5]
 D = dict(film="ankara_1402", sure=667.4, dil="en", konusma=[], satir=[dict(bas=round(b[i], 2), son=round(b[i + 1], 2), ton=x["ton"], metin=x["metin"]) for i, x in enumerate(E)]); json.dump(D, open(R + "/ankara_en.json", "w"), ensure_ascii=False, indent=1); shutil.copy(R + "/ankara_en.json", C)
 F = "/content/ankara_v3.mp4"; os.path.exists(F) or shutil.copy(Y + "5_FILM/ANKARA_1402_v3_HAFIF_1080p.mp4", F)

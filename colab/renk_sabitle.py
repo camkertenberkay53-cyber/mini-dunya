@@ -2,7 +2,7 @@
 Kontrast ve renk tam, parlaklık yarım düzeltilir (toz/ışık değişimi doğal kalsın). Klasör: KLASOR ortam değişkeni.
 python3 colab/renk_sabitle.py olc | duzelt KLIP… | duzelt hepsi | kare ASIL.mp4 KARE.jpg      örn. duzelt g6u nb34u  (eskisi dv_eski/RENK_…; ikinci kez çalışırsa eskiden başlar)"""
 import cv2, glob, numpy as np, os, shutil, subprocess, sys
-I = os.environ.get("KLASOR", "/content/drive/MyDrive/ai_video_motoru/cikti/prova/izle"); E = "/content/dv_eski"; os.makedirs(E, exist_ok=True); X = np.arange(256, dtype=np.float32)
+I = os.environ.get("KLASOR", "/content/drive/MyDrive/BILGI_TOPU/motor/cikti/prova/izle"); E = "/content/dv_eski"; os.makedirs(E, exist_ok=True); X = np.arange(256, dtype=np.float32)
 
 
 def olc(kare): x = cv2.cvtColor(cv2.resize(kare, (320, 180), interpolation=cv2.INTER_AREA), cv2.COLOR_BGR2LAB).reshape(-1, 3).astype(np.float32); return np.concatenate([x.mean(0), x.std(0)])

@@ -1,8 +1,8 @@
 """Ankara filminin anlatımı: her cümle öbeği kendi duygusuyla okunur (Gemini TTS, Otlukbeli'nin anlatıcısı). Yedek sese DÜŞMEZ.
-Kullanım (Colab, film2 klonu): python3 colab/ses_ankara.py → Drive/isler/ankara_1402/_ses + birleşik dinleme dosyası"""
+Kullanım (Colab, bilgi-topu klonu): python3 colab/ses_ankara.py → Drive/isler/ankara_1402/_ses + birleşik dinleme dosyası"""
 import json, os, subprocess, sys
 sys.path[:0] = ["ai_motor", "."]
-D = "/content/drive/MyDrive/ai_video_motoru"; K = f"{D}/isler/ankara_1402"; os.makedirs(f"{K}/_ses", exist_ok=True); os.environ["SES_ONBELLEK"] = f"{K}/_ses"
+D = "/content/drive/MyDrive/BILGI_TOPU/motor"; K = f"{D}/isler/ankara_1402"; os.makedirs(f"{K}/_ses", exist_ok=True); os.environ["SES_ONBELLEK"] = f"{K}/_ses"
 os.environ["GEMINI_API_KEY"] = open("/root/.gemini_anahtar").read().strip(); os.environ["MOTOR_TTS"] = "gemini"
 import film_kurgu as fk, numpy as np, soundfile as sf
 from motor.uretim import seslendirme

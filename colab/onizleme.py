@@ -1,6 +1,6 @@
 """Temiz klipleri savaş sırasıyla kısa önizlemeye birleştirir (sessiz, 1080p 24 fps, yumuşak geçiş). onizleme.py CIKTI ad[:hız] ..."""
 import os, subprocess, sys
-I = "/content/drive/MyDrive/ai_video_motoru/cikti/prova/izle"; G = .5; L = []
+I = "/content/drive/MyDrive/BILGI_TOPU/motor/cikti/prova/izle"; G = .5; L = []
 for a in sys.argv[2:]:
     ad, _, h = a.partition(":"); y = f"{I}/{ad}.mp4"
     if not os.path.exists(y): y = f"{I}/drone_{ad}.mp4"

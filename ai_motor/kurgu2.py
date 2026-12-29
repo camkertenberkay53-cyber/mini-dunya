@@ -5,7 +5,7 @@ python kurgu2.py kur CIKTI.mp4 [a1 g8]    → filmi (ya da parça aralığını)
 import json, math, os, subprocess, sys
 import numpy as np
 BUR = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, BUR)
-DUZ = os.path.join(BUR, "kutuphane", "duzenler"); D = os.environ.get("AI_DRIVE", "/content/drive/MyDrive/ai_video_motoru")
+DUZ = os.path.join(BUR, "kutuphane", "duzenler"); D = os.environ.get("AI_DRIVE", "/content/drive/MyDrive/BILGI_TOPU/motor")
 KLIP = os.environ.get("KLIP_DIR", D + "/cikti/prova/izle"); AD = os.environ.get("FILM", "ankara"); IS = os.environ.get("IS_DIR", D + "/isler/" + dict(ankara="ankara_1402", drakula="drakula_1462", hannibal="hannibal_cannae").get(AD, AD)); G = os.environ.get("GECICI", "/content/k2")
 FPS, W, H, BAS, SON = 24, 1920, 1080, 1.5, 4.0
 oku = lambda y: json.load(open(y, encoding="utf-8"))

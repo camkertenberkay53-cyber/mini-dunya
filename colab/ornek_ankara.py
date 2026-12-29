@@ -1,7 +1,7 @@
 """Kısa örnek: seçilen drone klipleri + belgesel katmanı + anlatım + müzik. python ornek_ankara.py CIKTI kare:ses_id ..."""
 import json, os, subprocess, sys
 sys.path[:0] = ["ai_motor", "."]; import numpy as np, soundfile as sf
-D = "/content/drive/MyDrive/ai_video_motoru"; I = f"{D}/cikti/prova/izle"; T = "/content/orn"; os.makedirs(T, exist_ok=True)
+D = "/content/drive/MyDrive/BILGI_TOPU/motor"; I = f"{D}/cikti/prova/izle"; T = "/content/orn"; os.makedirs(T, exist_ok=True)
 k = lambda *a: subprocess.run([str(x) for x in a], check=True); S = {s["id"]: s for s in json.load(open(f"{D}/isler/ankara_1402/anlatim_sure.json"))}; A, sr = sf.read("/content/anlatim.wav"); V, ses, t = [], [], 0.0
 for q in sys.argv[2:]:
     kr, sid = q.split(":"); ad = kr.split("_")[0]; s = S[sid]; h, y, c = f"{T}/{kr}_30.mp4", f"{T}/{ad}_y.mp4", f"{T}/{ad}_c.mp4"

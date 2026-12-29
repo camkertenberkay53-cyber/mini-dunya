@@ -1,6 +1,6 @@
 """Colab'da: filmde eksik kliplerin karelerini tek pakete koyar, listesini yazar. python3 colab/pod_paket.py [ek klip…] → /content/pod_kare.tar, /content/pod_liste.txt"""
 import json, os, re, subprocess, sys
-A = "/content/drive/MyDrive/ai_video_motoru"; I = A + "/cikti/prova/izle"; K = A + "/isler/ankara_1402/drone"; Z = "/content/md2/ai_motor/kutuphane/duzenler/"; L = []
+A = "/content/drive/MyDrive/BILGI_TOPU/motor"; I = A + "/cikti/prova/izle"; K = A + "/isler/ankara_1402/drone"; Z = "/content/bt2/ai_motor/kutuphane/duzenler/"; L = []
 for v in json.load(open(Z + "ankara_kurgu2.json")).values():
     for m in v.split():
         if m[:2] == "H:": continue

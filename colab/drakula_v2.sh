@@ -1,6 +1,6 @@
 #!/bin/bash
 # Drakula v2: v1 filmine ek bilgi animasyonlarını basar (Colab, ücretsiz işlemci). bash colab/drakula_v2.sh [kareler]
-cd "$(dirname "$0")/.."; D=/content/drive/MyDrive/FILMLER/5_DRAKULA_1462; export FILM=drakula GECICI=/content/ku; O=/content/dv2; mkdir -p $O
+cd "$(dirname "$0")/.."; D=/content/drive/MyDrive/BILGI_TOPU/5_DRAKULA_1462; export FILM=drakula GECICI=/content/ku; O=/content/dv2; mkdir -p $O
 python3 -c "import cairo" 2>/dev/null || { apt-get -qq install -y libcairo2-dev pkg-config >/dev/null 2>&1; pip -q install pycairo; }
 [ -s $O/v1.mp4 ] || cp "$D/5_FILM/DRAKULA_1462_v1.mp4" $O/v1.mp4
 python3 colab/kart_ustu.py liste | tee $O/liste.txt

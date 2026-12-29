@@ -3,10 +3,10 @@ import glob, os, shutil, subprocess
 from google.colab import drive, userdata
 drive.mount("/content/drive")
 with open(os.open("/root/.gemini_anahtar", os.O_WRONLY | os.O_CREAT | os.O_TRUNC, 0o600), "w") as f: f.write(userdata.get("GEMINI_API_KEY").strip())
-R = "/content/md3"; M = "/content/drive/MyDrive/"; S = M + "FILMLER/4_DRAKULA_SHORT/"; V = S + "2_VIDEO/"
-if not os.path.isdir(R): subprocess.run(["git", "clone", "-q", "--depth", "1", "-b", "film2", "https://github.com/camkertenberkay53-cyber/mini-dunya", R], check=True)
-subprocess.run("git fetch -q --depth 1 origin film2 && git reset -q --hard origin/film2", shell=True, cwd=R, check=True)
-mz = subprocess.run(["find", M + "ai_video_motoru", M + "FILMLER", "-iname", "*muzik*.wav", "-size", "+5M"], capture_output=True, text=True).stdout.split("\n")[:-1]; print("MUZIK", *mz, sep="\n  ", flush=True)
+R = "/content/bt3"; M = "/content/drive/MyDrive/"; S = M + "BILGI_TOPU/4_DRAKULA_SHORT/"; V = S + "2_VIDEO/"
+if not os.path.isdir(R): subprocess.run(["git", "clone", "-q", "--depth", "1", "-b", "bilgi-topu", "https://github.com/camkertenberkay53-cyber/mini-dunya", R], check=True)
+subprocess.run("git fetch -q --depth 1 origin bilgi-topu && git reset -q --hard origin/bilgi-topu", shell=True, cwd=R, check=True)
+mz = subprocess.run(["find", M + "BILGI_TOPU/motor", M + "BILGI_TOPU", "-iname", "*muzik*.wav", "-size", "+5M"], capture_output=True, text=True).stdout.split("\n")[:-1]; print("MUZIK", *mz, sep="\n  ", flush=True)
 if not mz: raise SystemExit("MUZIK_YOK")
 MZ = next((x for x in mz if "ankara" in x.lower()), mz[0]); K = "/content/dk"; O = "/content/so"; os.makedirs(K, exist_ok=True); os.makedirs(O, exist_ok=True)
 for x in glob.glob(S + "3_KLIPLER/*.mp4"): os.path.exists(K + "/" + os.path.basename(x)) or shutil.copy(x, K)

@@ -1,6 +1,6 @@
 #!/bin/bash
 # 33 karelik (16 fps) kısa klip çizer, ayrı rötuş güçlerini yan yana koyar. bash rotus_dene.sh PLAN "GUCLER" ORNEK
-cd /content/md2; P=${1:-ankara_karsilasma}; J=ai_motor/kutuphane/duzenler/$P.json; I=/content/drive/MyDrive/ai_video_motoru/cikti/prova/izle; D=/content/rd; rm -rf $D; mkdir -p $D/s
+cd /content/bt2; P=${1:-ankara_karsilasma}; J=ai_motor/kutuphane/duzenler/$P.json; I=/content/drive/MyDrive/BILGI_TOPU/motor/cikti/prova/izle; D=/content/rd; rm -rf $D; mkdir -p $D/s
 /content/b3/bin/python -W ignore ai_motor/ordu3b.py $J $D/k --kare $(seq -s, 24 56) --boy 1280x720 --ornek ${3:-32} --gpu 2>&1 | grep -E 'GOK|Error|TAMAM|line '
 ffmpeg -nostdin -v error -y -framerate 16 -start_number 24 -i $D/k/k%04d.png -c:v libx264 -crf 8 -pix_fmt yuv420p $D/ham.mp4; IS=$(python3 -c "import json;print(json.load(open('$J'))['rotus'])")
 ffmpeg -nostdin -v error -y -ss 1 -i $D/ham.mp4 -frames:v 1 $D/s/a.png

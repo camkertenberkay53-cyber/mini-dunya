@@ -1,6 +1,6 @@
 #!/bin/bash
 # Drakula v3: v2'de yalnız "Abone ol" sahnesini (sisli_ova) yeni yazıyla yeniden kurar; gerisi yeniden kodlanmaz (dilimler /content/ku). bash colab/drakula_v3.sh KLIP_KLASORU
-cd "$(dirname "$0")/.."; D=/content/drive/MyDrive/FILMLER/5_DRAKULA_1462; export FILM=drakula GECICI=/content/k2v3 KLIP_DIR=$1; rm -rf $GECICI; mkdir -p $GECICI
+cd "$(dirname "$0")/.."; D=/content/drive/MyDrive/BILGI_TOPU/5_DRAKULA_1462; export FILM=drakula GECICI=/content/k2v3 KLIP_DIR=$1; rm -rf $GECICI; mkdir -p $GECICI
 python3 - <<'P'
 import sys, os, subprocess, json; sys.path.insert(0, "ai_motor"); import kurgu2 as K, marka
 L, top, _, _ = K.zamanla(); i = next(i for i, o in enumerate(L) if o["ad"] == "sisli_ova"); o = L[i]; print(o); assert o["yol"], "klip yok"

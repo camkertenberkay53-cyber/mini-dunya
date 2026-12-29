@@ -1,6 +1,6 @@
 #!/bin/bash
 # Bir savaş haritasını yeni Flow karesiyle yeniler: bash colab/harita_yenile2.sh KLIP HARITA "Kare_adi_basi"  (kare Drive köküne gelince başlar)
-G=$1; H=$2; Y=$3; cd /content/md2; M=/content/drive/MyDrive; A=$M/ai_video_motoru; K=$A/isler/ankara_1402/drone; I=$A/cikti/prova/izle; R=$M/FILMLER/2_ANKARA_1402/4_GORSELLER/Flow_resimleri
+G=$1; H=$2; Y=$3; cd /content/bt2; M=/content/drive/MyDrive; A=$M/BILGI_TOPU/motor; K=$A/isler/ankara_1402/drone; I=$A/cikti/prova/izle; R=$M/BILGI_TOPU/2_ANKARA_1402/4_GORSELLER/Flow_resimleri
 one(){ grep -qx "$1" /content/secim.txt || { (head -1 /content/secim.txt; echo "$1"; tail -n +2 /content/secim.txt) > /content/sg_$G.txt && mv /content/sg_$G.txt /content/secim.txt && cp /content/secim.txt $K/secim_yedek.txt; echo "SIRADA $1 $(date +%T)"; }; }
 if [ ! -s $K/${G}_0.jpg ]; then
   while :; do f=$(ls -t $M/${Y}*.* $R/${Y}*.* 2>/dev/null | head -1); [ -n "$f" ] && [ $(( $(date +%s) - $(stat -c %Y "$f") )) -ge 0 ] && [ "$(stat -c %s "$f")" -gt 100000 ] && break; sleep 10; done; sleep 5

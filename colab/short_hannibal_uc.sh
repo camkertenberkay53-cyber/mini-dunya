@@ -1,6 +1,6 @@
 #!/bin/bash
 # Hannibal'ın üç Shorts'u: filmin klipleriyle dikey video, TR + EN ses, altyazılar. GPU kullanmaz. bash colab/short_hannibal_uc.sh [ad ...]
-cd "$(dirname "$0")/.."; D=/content/drive/MyDrive/FILMLER/7_HANNIBAL; KL=/content/hdv; O=/content/hds; C=$D/8_SHORTS; mkdir -p $KL $O $C
+cd "$(dirname "$0")/.."; D=/content/drive/MyDrive/BILGI_TOPU/7_HANNIBAL; KL=/content/hdv; O=/content/hds; C=$D/8_SHORTS; mkdir -p $KL $O $C
 [ -s /root/.gemini_anahtar ] || { echo ANAHTAR_YOK; exit 1; }
 MZ=/content/kh/muzik.wav; [ -s $MZ ] || { echo MUZIK_YOK; exit 1; }
 for a in ${@:-fil okuz tuzak}; do

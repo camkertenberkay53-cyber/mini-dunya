@@ -236,7 +236,7 @@ for i, c in SIRA:
         rapor["cekimler"].append({"ad": c["ad"], "hata": hatalar}); onceki = onceki; continue
     rapor["cekimler"].append({"ad": c["ad"], "model": model, "sn": sn, "dosya": cikti,
                               "adaylar": {m_: v[2] for m_, v in adaylar.items()}}); onceki = cikti
-    try:                                             # üretim kayıt defteri (film2): ayarlar + puan; üretimi asla durdurmaz
+    try:                                             # üretim kayıt defteri (bilgi-topu): ayarlar + puan; üretimi asla durdurmaz
         sys.path.insert(0, os.path.join(DEPO, "ai_motor")); import manifesto
         manifesto.kaydet(CIKTI, c["ad"], olay="video çekildi", yeni_cekim=True, video_durum="hazir", model=model, tohum=c.get("tohum", 42),
                          istem=c["istem"], cozunurluk=j.get("cozunurluk"), adim=os.environ.get("WAN14_ADIM", "4"), model_surum=os.environ.get("WAN14_SURUM", "720p_260412"),

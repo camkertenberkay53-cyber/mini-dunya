@@ -1,6 +1,6 @@
 #!/bin/bash
 # Konuşan karakter motorunu gerçek portre + gerçek diyalog sesiyle dener (kare üretimi bu sırada duraklatılır, sonra sürer).
-IS=${IS:-otlukbeli_savasi}; C=/content/drive/MyDrive/ai_video_motoru/cikti/$IS
+IS=${IS:-otlukbeli_savasi}; C=/content/drive/MyDrive/BILGI_TOPU/motor/cikti/$IS
 while [ ! -f /content/it_hazir ]; do pgrep -f konusma_kur.py > /dev/null || { echo "KURULUM_YOK"; tail -5 /content/kk.log; exit 1; }; sleep 5; done
 OK=$(pgrep -f 'on_kare\.py' | head -1)
 surdur() { [ -n "$OK" ] && kill -CONT $OK 2>/dev/null; }

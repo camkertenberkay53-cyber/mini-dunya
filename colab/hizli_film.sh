@@ -3,7 +3,7 @@
 # Video klip sayısı KLIP (vars. 30), hakem yeniden çekimi en çok 3, konuşan karakter motoru yok (diyalog kare + ses),
 # büyütme Real-ESRGAN. Kurgu + Shorts + kapak + eleştirmen her zamanki gibi.
 # Kullanım (Colab): AD=otlukbeli_savasi setsid nohup bash /tmp/hizli.sh > /dev/null 2>&1 < /dev/null &
-K=/content/drive/MyDrive/ai_video_motoru
+K=/content/drive/MyDrive/BILGI_TOPU/motor
 AD=${AD:?AD gerekli}; D=$K/isler/$AD; C=$K/cikti/$AD
 exec >> $K/cikti/hizli.log 2>&1
 echo "HIZLI_BASLA $(date) $AD klip=${KLIP:-30}"

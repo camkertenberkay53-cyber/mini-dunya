@@ -1,6 +1,6 @@
 #!/bin/bash
 # Tam sahne: 3B çizim → yapay zekâ rötuşu → bilgi kutuları. bash sahne_film_gece.sh PLAN GUC ORNEK
-cd /content/md2; exec > /content/sahne.log 2>&1; P=$1; G=${2:-0.38}; OR=${3:-28}; J=ai_motor/kutuphane/duzenler/$P.json; D=/content/s_$P; I=/content/drive/MyDrive/ai_video_motoru/cikti/prova/izle; [ -z "$SON" ] && rm -rf $D; mkdir -p $D
+cd /content/bt2; exec > /content/sahne.log 2>&1; P=$1; G=${2:-0.38}; OR=${3:-28}; J=ai_motor/kutuphane/duzenler/$P.json; D=/content/s_$P; I=/content/drive/MyDrive/BILGI_TOPU/motor/cikti/prova/izle; [ -z "$SON" ] && rm -rf $D; mkdir -p $D
 if [ -z "$SON" ]; then uv pip install -q --python /content/b3/bin/python scipy; time /content/b3/bin/python -W ignore ai_motor/ordu3b.py $J $D/k --boy ${BOY:-1600x900} --ornek $OR --gpu 2>&1 | grep -E 'GOK|Error|TAMAM|CATISMA|line '
 FPS=$(python3 -c "import json;print(json.load(open('$J')).get('fps',24))"); ffmpeg -nostdin -v error -y -framerate $FPS -i $D/k/k%04d.png -c:v libx264 -crf 8 -pix_fmt yuv420p $D/ham.mp4
 IS=$(python3 -c "import json;print(json.load(open('$J'))['rotus'])"); python3 ai_motor/rotus_uret.py $D/ham.mp4 $D/r.mp4 "$IS" $G 1280 720 81 0 2>&1 | tail -4 | cut -c1-900

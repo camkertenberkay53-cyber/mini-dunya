@@ -75,7 +75,7 @@ class Harita(O.Sahne):
         for y in s.yol: n = y.get("asker", 260); y["_s"] = np.stack([r.uniform(0, 1, n) ** .8, r.normal(0, .33, n), r.uniform(.6, 1.25, n)], 1)
         s.pen = None; P = S.get("pencere")
         if P:                                                   # köşede filmden canlı görüntü
-            yol = P["klip"] if os.path.exists(P["klip"]) else os.path.join(os.environ.get("KLIP_DIR", "/content/drive/MyDrive/ai_video_motoru/cikti/prova/izle"), "drone_" + P["klip"] + ".mp4")
+            yol = P["klip"] if os.path.exists(P["klip"]) else os.path.join(os.environ.get("KLIP_DIR", "/content/drive/MyDrive/BILGI_TOPU/motor/cikti/prova/izle"), "drone_" + P["klip"] + ".mp4")
             if not os.path.exists(yol): yol = yol.replace("drone_", "")
             q = subprocess.run(["ffmpeg", "-v", "error", "-ss", str(P.get("bas", 0)), "-i", yol, "-vf", f"scale=528:297:flags=lanczos,fps={FPS}", "-pix_fmt", "bgra", "-f", "rawvideo", "-"], capture_output=True).stdout
             if len(q) < 528 * 297 * 4: print("PENCERE_YOK", yol, flush=True)
@@ -239,7 +239,7 @@ class Plaka(Harita):
 
     def ciz(s, cikti, kareler=None):
         import cv2
-        yazitiplerini_kur(); n = int(round(s.sure * FPS)); kok = os.environ.get("KLIP_DIR", "/content/drive/MyDrive/ai_video_motoru/cikti/prova/izle"); ist = {int(u * (n - 1)): u for u in kareler} if kareler else None
+        yazitiplerini_kur(); n = int(round(s.sure * FPS)); kok = os.environ.get("KLIP_DIR", "/content/drive/MyDrive/BILGI_TOPU/motor/cikti/prova/izle"); ist = {int(u * (n - 1)): u for u in kareler} if kareler else None
         def kaynak():
             for k in s.S["klip"]:
                 y = next((z for z in (k, f"{kok}/drone_{k}.mp4", f"{kok}/{k}_2.mp4", f"{kok}/{k}_1.mp4") if os.path.exists(z)), k); p = subprocess.Popen(["ffmpeg", "-v", "error", "-i", y, "-vf", f"scale={W}:{H}:flags=lanczos,fps={FPS}", "-f", "rawvideo", "-pix_fmt", "bgr24", "-"], stdout=subprocess.PIPE)

@@ -5,7 +5,7 @@ python ses_katman.py PLAN.json SURE.json CIKTI.wav [bas son]"""
 import json, math, os, sys
 import numpy as np, soundfile as sf
 from scipy.signal import butter, resample_poly, sosfilt
-SR = 48000; KAYNAK = os.environ.get("SES_KAYNAK", "/content/drive/MyDrive/ai_video_motoru/cikti/otlukbeli_savasi")
+SR = 48000; KAYNAK = os.environ.get("SES_KAYNAK", "/content/drive/MyDrive/BILGI_TOPU/motor/cikti/otlukbeli_savasi")
 suz = lambda x, a, b, d=2: sosfilt(butter(d, [a, b], "band", fs=SR, output="sos"), x).astype(np.float32)
 
 

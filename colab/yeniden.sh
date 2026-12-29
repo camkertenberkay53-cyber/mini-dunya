@@ -1,7 +1,7 @@
 #!/bin/bash
 # Gözle kontrolde kusurlu bulunan çekimleri düzeltilmiş istemle yeniden üretir (klipler bitince, modeller hazırken).
 # Kullanım: IS=otlukbeli_savasi bash yeniden.sh DUZELT.json     DUZELT: {"s028": {"kare_istem": "...", "istem": "..."}, ...}
-K=/content/drive/MyDrive/ai_video_motoru; C=$K/cikti/$IS; D=$1
+K=/content/drive/MyDrive/BILGI_TOPU/motor; C=$K/cikti/$IS; D=$1
 exec >> $K/cikti/v3.log 2>&1
 echo "YENIDEN_BASLA $(date)"
 rm -rf /content/md_y && git clone -q --depth 1 -b kaggle-gpu-test https://github.com/camkertenberkay53-cyber/mini-dunya /content/md_y && cd /content/md_y

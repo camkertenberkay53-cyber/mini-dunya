@@ -2,7 +2,7 @@
 # LTX-2.5 (22B damıtılmış) denemesi: aynı ilk kareden Wan ile yan yana. Klip sırası BİTİNCE çalıştır (ekran kartının tamamını ister).
 # Şart: Hugging Face'te Lightricks/LTX-2.5 koşullarını kullanıcı kabul etmiş ve HF_TOKEN Colab Secrets'ta olmalı (/root/.cache/huggingface/token dosyasını hücre yazar).
 # bash colab/ltx25_dene.sh kur | uret [kare ...]
-D=/content/ltx25; A=/content/drive/MyDrive/ai_video_motoru; K=$A/isler/ankara_1402/drone; I=$A/cikti/prova/izle; C=/content/drive/MyDrive/FILMLER/3_DENEMELER/LTX25; export PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True
+D=/content/ltx25; A=/content/drive/MyDrive/BILGI_TOPU/motor; K=$A/isler/ankara_1402/drone; I=$A/cikti/prova/izle; C=/content/drive/MyDrive/BILGI_TOPU/3_DENEMELER/LTX25; export PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True
 if [ "$1" = kur ]; then
   [ -s /root/.cache/huggingface/token ] || { echo "HF_TOKEN YOK"; exit 1; }
   [ "$(df -BG --output=avail /content | tail -1 | tr -dc 0-9)" -ge 85 ] || { echo "DISK DAR: $(df -h /content | tail -1)"; exit 1; }
@@ -13,7 +13,7 @@ shift; mkdir -p $C; cd $D || exit 1; M=models/ltx-2.5; [ $# -gt 0 ] || set -- F1
 for k in "$@"; do
   p=$(python3 - "$k" <<'P'
 import glob, json, sys
-for f in glob.glob("/content/md2/ai_motor/kutuphane/duzenler/ankara_ana*.json"):
+for f in glob.glob("/content/bt2/ai_motor/kutuphane/duzenler/ankara_ana*.json"):
     for x in json.load(open(f)):
         if x["id"] == sys.argv[1]: print(x["k"] + ". " + x["h"] + " Real footage, live-action historical epic film. Sound: horses, wind, distant army, no music, no speech."); sys.exit()
 P

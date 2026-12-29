@@ -1,6 +1,6 @@
 """Kurgudaki her klibin KULLANILAN saniyelerinden 4 kare (son kare dahil) → 7_KONTROL/DENETIM_n.jpg. python3 colab/klip_denetle.py [klip ...]"""
 import glob, json, os, re, subprocess, sys
-D = os.path.dirname(os.path.abspath(__file__)) + "/../ai_motor/kutuphane/duzenler/"; I = "/content/drive/MyDrive/ai_video_motoru/cikti/prova/izle"; Z = "/content/drive/MyDrive/FILMLER/2_ANKARA_1402/7_KONTROL"; T = "/tmp/dn"
+D = os.path.dirname(os.path.abspath(__file__)) + "/../ai_motor/kutuphane/duzenler/"; I = "/content/drive/MyDrive/BILGI_TOPU/motor/cikti/prova/izle"; Z = "/content/drive/MyDrive/BILGI_TOPU/2_ANKARA_1402/7_KONTROL"; T = "/tmp/dn"
 S = []
 for p, v in json.load(open(D + "ankara_kurgu2.json")).items():
     for m in v.split():

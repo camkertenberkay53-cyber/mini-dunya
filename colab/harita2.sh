@@ -1,6 +1,6 @@
 #!/bin/bash
 # Film haritaları (CPU yeter). bash colab/harita2.sh FILM kare|video [ad…]   kare → /content/s1.jpg (sayfa), video → Drive/isler/<film>/harita
-F=$1; kip=$2; shift 2; J=ai_motor/kutuphane/duzenler/${F}_haritalar.json; export ARAZI_N=${ARAZI_N:-6144}; K=${IS_DIR:-/content/drive/MyDrive/ai_video_motoru/isler/drakula_1462}/harita; mkdir -p /content/hr $K
+F=$1; kip=$2; shift 2; J=ai_motor/kutuphane/duzenler/${F}_haritalar.json; export ARAZI_N=${ARAZI_N:-6144}; K=${IS_DIR:-/content/drive/MyDrive/BILGI_TOPU/motor/isler/drakula_1462}/harita; mkdir -p /content/hr $K
 python3 -c 'import cairo' 2>/dev/null || { apt-get -qq update; apt-get -qq install -y libcairo2-dev pkg-config > /dev/null 2>&1; pip -q install pycairo 2>&1 | tail -1; }
 adlar=${@:-$(python3 -c "import json;print(*json.load(open('$J')))")}; l=()
 for a in $adlar; do s=$(python3 -c "import json;print(json.load(open('$J'))['$a']['sure'])")

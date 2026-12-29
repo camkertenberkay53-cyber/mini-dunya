@@ -1,6 +1,6 @@
 #!/bin/bash
 # Ankara drone planları (Otlukbeli yöntemi): gerçekçi kare → Wan 2.2 I2V. ASAMA=kur|kare|video
-cd /content/md2; exec >> /content/drone.log 2>&1; I=/content/drive/MyDrive/ai_video_motoru/cikti/prova/izle; J=${PLAN:-ai_motor/kutuphane/duzenler/ankara_film.json}; K=/content/drive/MyDrive/ai_video_motoru/isler/ankara_1402/drone; mkdir -p $K; export HF_HUB_ENABLE_HF_TRANSFER=0 MPLBACKEND=Agg PYTHONUNBUFFERED=1
+cd /content/bt2; exec >> /content/drone.log 2>&1; I=/content/drive/MyDrive/BILGI_TOPU/motor/cikti/prova/izle; J=${PLAN:-ai_motor/kutuphane/duzenler/ankara_film.json}; K=/content/drive/MyDrive/BILGI_TOPU/motor/isler/ankara_1402/drone; mkdir -p $K; export HF_HUB_ENABLE_HF_TRANSFER=0 MPLBACKEND=Agg PYTHONUNBUFFERED=1
 echo "DRONE_BASLA $1 $(date)"
 if [ "$1" = kur ]; then
   [ -x /content/ltx_env/bin/python ] || { pip -q install virtualenv; python -m virtualenv -q --system-site-packages /content/ltx_env; /content/ltx_env/bin/pip -q install -U diffusers transformers accelerate huggingface_hub google-genai 2>&1 | tail -2; }

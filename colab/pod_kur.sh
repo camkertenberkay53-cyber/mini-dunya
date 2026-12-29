@@ -3,7 +3,7 @@
 mkdir -p /content && cd /content && exec > >(tee -a /content/kur.log) 2>&1; T0=$(date +%s); export HF_HUB_DISABLE_PROGRESS_BARS=1 HAREKET_LORA=1 DEBIAN_FRONTEND=noninteractive PIP_ROOT_USER_ACTION=ignore PIP_BREAK_SYSTEM_PACKAGES=1
 nvidia-smi --query-gpu=name,memory.total --format=csv,noheader; python3 -c "import torch;print('torch',torch.__version__,torch.cuda.is_available(),torch.zeros(1).cuda().device)"; df -h / | tail -1; free -g | sed -n 2p
 (apt-get -qq update; apt-get -qq install -y ffmpeg git tmux wget >/dev/null) 2>&1 | tail -2
-[ -d md2 ] || git clone -q --depth 1 -b film2 https://github.com/camkertenberkay53-cyber/mini-dunya md2; cd md2; pip -q install -U huggingface_hub virtualenv 2>&1 | tail -1
+[ -d bt2 ] || git clone -q --depth 1 -b bilgi-topu https://github.com/camkertenberkay53-cyber/mini-dunya bt2; cd bt2; pip -q install -U huggingface_hub virtualenv 2>&1 | tail -1
 ln -sf "$(command -v python3)" /usr/local/bin/python 2>/dev/null
 [ "$SADECE_NETLE" = 1 ] && { echo "yalnız netleştirme" > /content/kur_wan.log; sleep 0 & W=$!; } || { python3 ai_motor/wan14_kur.py /content > /content/kur_wan.log 2>&1 & W=$!; }
 # netleştirme ve ara kare, küçük bir deneme klibiyle önceden kurulur

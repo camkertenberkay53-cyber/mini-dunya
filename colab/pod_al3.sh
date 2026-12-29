@@ -1,5 +1,5 @@
 # Alıcı (genel): gelen paketi açar; dv/ → HEDEF/dv, cikti/drone_X → izle/ (Colab'da). bash colab/pod_al3.sh KOD AD
-KOD=$1; W=/content/al_$2; I=/content/drive/MyDrive/ai_video_motoru/cikti/prova/izle; mkdir -p $W /content/dv /content/cikti; cd $W
+KOD=$1; W=/content/al_$2; I=/content/drive/MyDrive/BILGI_TOPU/motor/cikti/prova/izle; mkdir -p $W /content/dv /content/cikti; cd $W
 while :; do
   for i in $(cat sira 2>/dev/null) $(seq 0 24); do
     timeout 600 runpodctl receive $KOD-$i > son.log 2>&1 < /dev/null; T=$(ls *.tar 2>/dev/null | head -1); [ -n "$T" ] || continue

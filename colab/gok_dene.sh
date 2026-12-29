@@ -1,6 +1,6 @@
 #!/bin/bash
 # Aynı kareyi birkaç gerçek gökyüzüyle çizer, yan yana koyar.
-cd /content/md2; P=${1:-ankara_karsilasma}; K=${2:-60}; I=/content/drive/MyDrive/ai_video_motoru/cikti/prova/izle; mkdir -p /content/gd; rm -f /content/gd/*.png
+cd /content/bt2; P=${1:-ankara_karsilasma}; K=${2:-60}; I=/content/drive/MyDrive/BILGI_TOPU/motor/cikti/prova/izle; mkdir -p /content/gd; rm -f /content/gd/*.png
 for g in ${3:-qwantani_puresky kloofendal_48d_partly_cloudy_puresky wasteland_clouds_puresky belfast_sunset_puresky}; do
 python3 -c "import json;j=json.load(open('ai_motor/kutuphane/duzenler/$P.json'));j['gokyuzu']='$g';json.dump(j,open('/content/gd/p.json','w'))"
 /content/b3/bin/python -W ignore ai_motor/ordu3b.py /content/gd/p.json /content/gd/$g --kare $K --boy 1280x720 --ornek 48 --gpu 2>&1 | grep -E 'GOK|Error|TAMAM'; cp /content/gd/$g/k*.png /content/gd/$g.png; done

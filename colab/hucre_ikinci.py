@@ -4,7 +4,7 @@ import os, shutil, subprocess, time
 from google.colab import drive, runtime, userdata
 
 AD = globals().get("FILM_ADI", "otlukbeli_savasi")
-K = "/content/drive/MyDrive/ai_video_motoru"; LOG = K + "/cikti/v3_b.log"
+K = "/content/drive/MyDrive/BILGI_TOPU/motor"; LOG = K + "/cikti/v3_b.log"
 print(subprocess.run(["nvidia-smi", "--query-gpu=name,memory.total", "--format=csv,noheader"], capture_output=True, text=True).stdout.strip() or "GPU YOK")
 drive.mount("/content/drive")
 try:

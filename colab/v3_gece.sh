@@ -1,7 +1,7 @@
 #!/bin/bash
 # Colab terminalinden arka planda: Malazgirt v3 (FLUX başlangıç kareleri + Wan 14B 4 adım), tarayıcıdan bağımsız.
 # Kullanım: cd /content; setsid nohup bash /tmp/v3.sh > /dev/null 2>&1 < /dev/null &
-K=/content/drive/MyDrive/ai_video_motoru
+K=/content/drive/MyDrive/BILGI_TOPU/motor
 IS=${IS:-malazgirt_v3}
 C=$K/cikti/$IS; mkdir -p $C
 exec >> ${LOG:-$K/cikti/v3.log} 2>&1

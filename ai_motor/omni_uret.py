@@ -16,7 +16,7 @@ USD_SN = float(os.environ.get("OMNI_USD_SN", "0.07"))
 KUR = float(os.environ.get("DOLAR_TL", "51.5"))
 TAVAN = float(os.environ.get("OMNI_HAFTALIK_TL", "500"))
 FILM_TAVAN = float(os.environ.get("OMNI_FILM_TL", str(TAVAN / 2)))   # haftada 2 film → film başına yarısı
-DEFTER = os.environ.get("OMNI_DEFTER", "/content/drive/MyDrive/ai_video_motoru/butce_omni.json")
+DEFTER = os.environ.get("OMNI_DEFTER", "/content/drive/MyDrive/BILGI_TOPU/motor/butce_omni.json")
 MODEL = os.environ.get("OMNI_MODEL", "gemini-omni-1.1-flash")
 
 

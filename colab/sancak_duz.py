@@ -2,7 +2,7 @@
 python3 colab/sancak_duz.py KLIP…      asıl kopya /content/dv_eski/SANCAK_<ad>; önce/sonra sayfası /content/sancak/<ad>.jpg"""
 import os, shutil, subprocess, sys
 import cv2, numpy as np
-os.chdir("/content/md2"); sys.path.insert(0, "ai_motor"); import kurgu2 as K
+os.chdir("/content/bt2"); sys.path.insert(0, "ai_motor"); import kurgu2 as K
 E, C = "/content/dv_eski", "/content/sancak"; os.makedirs(E, exist_ok=True); os.makedirs(C, exist_ok=True); AR = 8
 
 

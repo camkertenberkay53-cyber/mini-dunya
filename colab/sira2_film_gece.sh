@@ -1,6 +1,6 @@
 #!/bin/bash
 # Sıra: a03 videosu biter → kalan bütün sahnelerin kareleri → bekleyen videolar. python hakem yok; kareyi patron seçer.
-I=/content/drive/MyDrive/ai_video_motoru/cikti/prova/izle; cd /content/md2
+I=/content/drive/MyDrive/BILGI_TOPU/motor/cikti/prova/izle; cd /content/bt2
 until [ -f $I/drone_a02_1.jpg ]; do sleep 5; done
 pkill -f d3_film_gece.sh; pkill -f "/content/sira_film_gece.sh"; pkill -f "[w]an14_uret.py"; sleep 6
 sed 's/; \[ "\$1" = kur \] || sleep 5400//; s/ANKARA_FILM_KARELER/ANKARA_YENI_KARELER/' colab/drone_film_gece.sh > /content/d4_film_gece.sh

@@ -1,6 +1,6 @@
 """Plan değişince /content/k2'deki hazır parçaları yeni sıra numarasına taşır (boşuna yeniden çizilmesin). python3 colab/k2_tasi.py   (KURMA açıkken)"""
 import os, re, sys
-sys.path.insert(0, "/content/md2/ai_motor"); os.chdir("/content/md2"); import kurgu2 as K
+sys.path.insert(0, "/content/bt2/ai_motor"); os.chdir("/content/bt2"); import kurgu2 as K
 L = K.zamanla()[0]; E = {}
 for f in sorted(os.listdir(K.G)):
     m = re.match(r"(\d{3})_(.+\.mp4)$", f)

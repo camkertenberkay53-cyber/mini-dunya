@@ -1,6 +1,6 @@
 #!/bin/bash
 # Ankara v3: düzeltmeler + yeniden çekilen sahneler hazır olunca → savaş haritaları → film → HS mührü + kapanış kartı → ölçüm → Drive. bash colab/film_v3.sh
-cd /content/md2; I=/content/drive/MyDrive/ai_video_motoru/cikti/prova/izle; F=/content/drive/MyDrive/FILMLER/2_ANKARA_1402/5_FILM; export MARKA=1
+cd /content/bt2; I=/content/drive/MyDrive/BILGI_TOPU/motor/cikti/prova/izle; F=/content/drive/MyDrive/BILGI_TOPU/2_ANKARA_1402/5_FILM; export MARKA=1
 if [ "$1" != yeniden ]; then                          # "yeniden": yalnız değişen parçalar (önce /content/k2 içinden silinir)
 until grep -q DUZELT_BITTI /content/duzelt.log; do sleep 10; done; echo "duzeltme tamam $(date +%T)"
 for a in F23v nb16v F22v kle7v kle5v kv06v; do until [ -s /content/dv/${a}_1.mp4 ]; do sleep 10; done; cp /content/dv/${a}_1.mp4 $I/drone_${a}_1.mp4; rm -f $I/${a}_1.mp4; done

@@ -2,7 +2,7 @@
 python3 colab/film_denetle.py FILM.mp4 CIKTI_KLASORU"""
 import base64, json, os, subprocess, sys, urllib.request
 from concurrent.futures import ThreadPoolExecutor as T
-os.chdir("/content/md2"); sys.path.insert(0, "ai_motor"); import kurgu2 as K
+os.chdir("/content/bt2"); sys.path.insert(0, "ai_motor"); import kurgu2 as K
 from hakem import _anahtar, MODELLER
 F, C = sys.argv[1:3]; os.makedirs(C, exist_ok=True); L = K.zamanla()[0]; a = _anahtar(); G = "/content/fd"; os.makedirs(G, exist_ok=True)
 S = ["Any flag, banner, shield, cloth or tent showing a crescent, star, cross, letter or any other emblem? (plain coloured cloth is fine; ignore the thin gold/blue/red map outlines and text cards drawn on top)",

@@ -3,7 +3,7 @@ Kullanım: python3 colab/ankara_fragman.py [ses|kur]   (ses: yalnız seslendir) 
 import json, os, subprocess, sys, tempfile, time
 import numpy as np, soundfile as sf
 sys.path[:0] = ["ai_motor", "."]
-D = "/content/drive/MyDrive/ai_video_motoru"; I = f"{D}/cikti/prova/izle"; TEST = os.environ.get("TEST"); FPS, SR = 24, 48000
+D = "/content/drive/MyDrive/BILGI_TOPU/motor"; I = f"{D}/cikti/prova/izle"; TEST = os.environ.get("TEST"); FPS, SR = 24, 48000
 if TEST: I = "/tmp/frag"; os.makedirs(I, exist_ok=True)
 F = [("f1", "sakin", "Bin dört yüz iki. Çubuk Ovası."), ("f2", "destansi", "Bir yanda, Haçlı ordusunu Niğbolu'da dağıtan padişah: Yıldırım Bayezid."),
      ("f3", "destansi", "Karşısında, Delhi'den Şam'a uzanan bir hükümdar: Timur."), ("f4", "gergin", "Zırhlı filler."), ("f5", "gergin", "Ok yağmuru."),

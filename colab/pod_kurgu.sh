@@ -4,7 +4,7 @@
 PK=$1; KK=$2; DK=${3:-120}; cd /content; touch BEKLE; [ "$(pgrep -fc 'bash -c sleep')" -gt 0 ] && pkill -f 'bash -c sleep'
 (sleep $((DK * 60)); while :; do runpodctl remove pod $RUNPOD_POD_ID; sleep 20; done) &
 export PIP_BREAK_SYSTEM_PACKAGES=1 PIP_ROOT_USER_ACTION=ignore FILM=drakula KLIP_DIR=/content/dv GECICI=/content/kd IS_DIR=/content/is SES_KAYNAK=/content/foley PARALEL=10 MARKA=1; mkdir -p dv kd is paket
-rm -rf mdk; git clone -q --depth 1 -b film2 https://github.com/camkertenberkay53-cyber/mini-dunya mdk
+rm -rf mdk; git clone -q --depth 1 -b bilgi-topu https://github.com/camkertenberkay53-cyber/mini-dunya mdk
 apt-get -qq install -y libcairo2-dev pkg-config gcc python3-dev python3-venv fontconfig > /dev/null 2>&1; python3 -m venv /content/kv; /content/kv/bin/pip -q install pycairo numpy opencv-python-headless pillow scipy soundfile 2>&1 | tail -2; PY=/content/kv/bin/python; echo "kurulum $(date +%T)"
 nohup bash mdk/colab/pod_al3.sh $KK kart2 > alk.log 2>&1 &
 cd paket; until ls *.tar > /dev/null 2>&1 && tar -tf *.tar > /dev/null 2>&1; do for i in $(seq 0 24); do timeout 1500 runpodctl receive $PK-$i < /dev/null > ../paket.log 2>&1; ls *.tar > /dev/null 2>&1 && break; done; sleep 3; done; tar -xf *.tar; cp -n dv/* /content/dv/; cp -r is/* /content/is/; mv foley /content/foley; mv muzik.wav /content/kd/; cd ..; echo "PAKET $(ls dv | wc -l) klip $(date +%T)"

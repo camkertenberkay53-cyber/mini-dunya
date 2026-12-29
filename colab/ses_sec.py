@@ -1,7 +1,7 @@
 """Otlukbeli'nin görüntüden üretilmiş sahne seslerini istem ve ölçümle listeler (hangisi sürekli nal, hangisi kalabalık)."""
 import glob, json, os, re, subprocess
 import numpy as np, soundfile as sf
-A = "/content/drive/MyDrive/ai_video_motoru"; C = A + "/cikti/otlukbeli_savasi"; T = {}
+A = "/content/drive/MyDrive/BILGI_TOPU/motor"; C = A + "/cikti/otlukbeli_savasi"; T = {}
 for f in glob.glob(A + "/isler/otlukbeli_savasi/is*.json"):
     try: [T.setdefault(c["ad"], c.get("istem", "")) for c in json.load(open(f)).get("cekimler", [])]
     except Exception as e: print(type(e).__name__, os.path.basename(f))

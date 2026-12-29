@@ -1,7 +1,7 @@
 #!/bin/bash
 # Dört yolu aynı ekranda kıyaslar. bash colab/dort_yol.sh KLASOR KLIP…   KLASOR: karttan gelen ltx/ ve fvsr/
 # Her sahne: 5 sn tam kare 2x2, sonra 5 sn ortadan gerçek boy (1:1) kesit 2x2
-S=$1; shift; I=/content/drive/MyDrive/ai_video_motoru/cikti/prova/izle; C=/content/drive/MyDrive/FILMLER/3_DENEMELER/DORT_YOL; mkdir -p $C /content/dy; L=""
+S=$1; shift; I=/content/drive/MyDrive/BILGI_TOPU/motor/cikti/prova/izle; C=/content/drive/MyDrive/BILGI_TOPU/3_DENEMELER/DORT_YOL; mkdir -p $C /content/dy; L=""
 Y="fontsize=26:fontcolor=white:box=1:boxcolor=black@0.6:boxborderw=8:x=12:y=12"
 for k in "$@"; do
   A=("$I/drone_$k.mp4" "$S/fvsr/$k.mp4" "$S/fvsr/ltx_$k.mp4" "$S/ltx/${k}_1088.mp4"); N=("1  Wan + SeedVR2 (simdiki)" "2  Wan + FlashVSR" "3  LTX + FlashVSR" "4  LTX tek basina 1080p")

@@ -5,7 +5,7 @@ Aslı /content/dv_eski/NOKTA_<ad> olarak kalır."""
 import os, shutil, subprocess, sys
 import cv2, numpy as np
 E = "/content/dv_eski"
-sys.path.insert(0, "/content/md2/ai_motor"); os.chdir("/content/md2")
+sys.path.insert(0, "/content/bt2/ai_motor"); os.chdir("/content/bt2")
 import kurgu2 as K; I = K.KLIP
 
 

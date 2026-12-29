@@ -7,7 +7,7 @@ import os, shutil, subprocess, time
 from google.colab import drive, userdata
 
 AD = globals().get("FILM_ADI", "otlukbeli_savasi")
-K = "/content/drive/MyDrive/ai_video_motoru"
+K = "/content/drive/MyDrive/BILGI_TOPU/motor"
 LOG = K + "/cikti/v3.log"
 drive.mount("/content/drive")
 with open(os.open("/root/.gemini_anahtar", os.O_WRONLY | os.O_CREAT | os.O_TRUNC, 0o600), "w") as f:

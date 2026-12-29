@@ -3,7 +3,7 @@
 cd /content/ltx25; M=models; C=/content/ltx; k=$1; export PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True
 P=$(python3 - "${k%_*}" <<'Q'
 import glob, json, sys
-for f in glob.glob("/content/md2/ai_motor/kutuphane/duzenler/ankara_ana*.json"):
+for f in glob.glob("/content/bt2/ai_motor/kutuphane/duzenler/ankara_ana*.json"):
     for x in json.load(open(f)):
         if x["id"] == sys.argv[1]: print(x["k"].replace("devam: ", "") + ". " + x["h"] + " Real footage, live-action historical epic film. Sound: horses, wind, distant army, no music, no speech."); sys.exit()
 Q

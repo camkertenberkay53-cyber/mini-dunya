@@ -1,6 +1,6 @@
 #!/bin/bash
 # Nano Banana karelerini Drive kökünden iş klasörüne koyar (dosya adındaki son 8 hane → sahne no), kontrol sayfası çıkarır.
-M=/content/drive/MyDrive; K=$M/ai_video_motoru/isler/ankara_1402/drone; I=$M/ai_video_motoru/cikti/prova/izle
+M=/content/drive/MyDrive; K=$M/BILGI_TOPU/motor/isler/ankara_1402/drone; I=$M/BILGI_TOPU/motor/cikti/prova/izle
 F="scale=1920:1088:force_original_aspect_ratio=increase:flags=lanczos,crop=1920:1088,eq=saturation=0.9:contrast=0.97"
 # gece ve fil çiftlerinde önce devam çekimi, sonra ana kare indirildi: zamana göre sırala
 set -- $(find $M -maxdepth 1 \( -name '*5352ff75.jpg' -o -name '*f5ba4632.jpg' \) -printf '%T@ %f\n' | sort -n | sed 's/.*_//;s/.jpg//'); G1=$1; G2=$2

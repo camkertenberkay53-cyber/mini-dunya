@@ -2,7 +2,7 @@
 # KURGU PROVASI: klipler daha üretilirken gerçek kareler + gerçek anlatım + yer tutucu kliplerle filmin tamamını kurar.
 # Amaç: kurgu hatası sabaha kalmasın; anlatım sesleri şimdiden Drive'da (_ses) hazır olsun. GPU kullanmaz, düşük öncelik.
 # Kullanım: IS=otlukbeli_savasi setsid nohup bash colab/prova.sh > /content/prova.log 2>&1 < /dev/null &
-IS=${IS:-otlukbeli_savasi}; K=/content/drive/MyDrive/ai_video_motoru; C=$K/cikti/$IS; P=/content/prova/$IS
+IS=${IS:-otlukbeli_savasi}; K=/content/drive/MyDrive/BILGI_TOPU/motor; C=$K/cikti/$IS; P=/content/prova/$IS
 echo "PROVA_BASLA $(date)"
 rm -rf /content/md_prova $P; mkdir -p $P
 git clone -q --depth 1 -b kaggle-gpu-test https://github.com/camkertenberkay53-cyber/mini-dunya /content/md_prova && cd /content/md_prova || exit 1

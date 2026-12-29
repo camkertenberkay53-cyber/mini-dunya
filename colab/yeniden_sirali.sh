@@ -1,7 +1,7 @@
 #!/bin/bash
 # KLIPLER_TAMAM bekleyip yeniden çekim listelerini önem sırasıyla işler (1: düello+toplar, 2: çarpışma, 3: diğer).
 # Makine 24 saatte kapanır → 22,9. saatte durur; yarım kalan klip eski haliyle geri gelir.
-export IS=${IS:-otlukbeli_savasi}; K=/content/drive/MyDrive/ai_video_motoru; L=$K/cikti/v3.log; C=$K/cikti/$IS; B=$(cd "$(dirname "$0")" && pwd)
+export IS=${IS:-otlukbeli_savasi}; K=/content/drive/MyDrive/BILGI_TOPU/motor; L=$K/cikti/v3.log; C=$K/cikti/$IS; B=$(cd "$(dirname "$0")" && pwd)
 S0=$(stat -c %s $L)
 until tail -c +$S0 $L | grep -q KLIPLER_TAMAM; do sleep 20; done
 for n in 1 2 3; do

@@ -2,9 +2,9 @@
 # A/B KALİTE TESTİ (Otlukbeli bittikten sonra, aynı GPU'da): aynı başlangıç kareleri ve istemlerle 3 ayar karşılaştırılır
 #   A = şu anki motor (eski 4 adımlı FP8)        B = 720p'ye özel yeni damıtma (260412)
 #   C = B + hareket düzeltme LoRA'sı (ağır çekim etkisine karşı)
-# Çıktı: Drive ai_video_motoru/cikti/ab_testi/karsilastirma.mp4 (yan yana, etiketli) + her klip ayrı + hakem puanları
+# Çıktı: Drive BILGI_TOPU/motor/cikti/ab_testi/karsilastirma.mp4 (yan yana, etiketli) + her klip ayrı + hakem puanları
 # Kullanım: cd /content; IS=otlukbeli_savasi setsid nohup bash /tmp/ab.sh > /dev/null 2>&1 < /dev/null &
-K=/content/drive/MyDrive/ai_video_motoru
+K=/content/drive/MyDrive/BILGI_TOPU/motor
 IS=${IS:-otlukbeli_savasi}; KAYNAK=$K/cikti/$IS; C=$K/cikti/ab_testi; mkdir -p $C
 exec >> $K/cikti/ab_testi.log 2>&1
 echo "AB_BASLA $(date)"
@@ -16,7 +16,7 @@ WAN14_SURUM=720p_260412 HAREKET_LORA=1 python ai_motor/wan14_kur.py /content 2>&
 PY=/content/lx_env/bin/python
 python - <<'PY' > /tmp/ab_secim.txt
 import json, os
-K = "/content/drive/MyDrive/ai_video_motoru"; IS = os.environ.get("IS", "otlukbeli_savasi")
+K = "/content/drive/MyDrive/BILGI_TOPU/motor"; IS = os.environ.get("IS", "otlukbeli_savasi")
 j = json.load(open(f"{K}/isler/{IS}/is.json")); n = 0
 for i, c in enumerate(j["cekimler"]):          # hareketli çatışma/orta planlardan ilk 3'ü (başlangıç karesi hazır olanlar)
     kare = f"{K}/cikti/{IS}/{i:02d}_kare.jpg"

@@ -3,7 +3,7 @@
 # Kullanım (Colab, anahtar dosyası /root/.gemini_anahtar hazırken):
 #   cd /content; KONU="Otlukbeli Savaşı" COZUNURLUK=832*480 OMNI=0 setsid nohup bash /tmp/otonom.sh > /dev/null 2>&1 < /dev/null &
 # KONU boşsa konu havuzundan seçilir. COZUNURLUK=832*480 → hızlı üretim + Real-ESRGAN ile 1080p.
-K=/content/drive/MyDrive/ai_video_motoru
+K=/content/drive/MyDrive/BILGI_TOPU/motor
 exec >> $K/cikti/otonom.log 2>&1
 # Kalite önceliği (kullanıcı kararı 21 Ara): 480p istenmişse bile tam 720p üret; hızlı mod yalnız HIZLI=1 ile.
 [ "${HIZLI:-0}" != "1" ] && export COZUNURLUK="1280*704"

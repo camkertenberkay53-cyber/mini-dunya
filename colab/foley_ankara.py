@@ -1,7 +1,7 @@
 """Ankara kurgusundaki her klip için görüntüye uyan sahne sesi (HunyuanVideo-Foley) → isler/ankara_1402/foley/<klip>.wav. Ekran kartı ister: klipler BİTİNCE çalıştır.
 python3 colab/foley_ankara.py [say]"""
 import glob, json, os, re, subprocess, sys
-A = "/content/drive/MyDrive/ai_video_motoru"; I = A + "/cikti/prova/izle"; C = A + "/isler/ankara_1402/foley"; D = os.path.dirname(os.path.abspath(__file__)) + "/../ai_motor"; Z = D + "/kutuphane/duzenler/"
+A = "/content/drive/MyDrive/BILGI_TOPU/motor"; I = A + "/cikti/prova/izle"; C = A + "/isler/ankara_1402/foley"; D = os.path.dirname(os.path.abspath(__file__)) + "/../ai_motor"; Z = D + "/kutuphane/duzenler/"
 oku = lambda y: json.load(open(y, encoding="utf-8")); T = {}
 for f in sorted(glob.glob(Z + "ankara_film*.json") + glob.glob(Z + "ankara_ana*.json") + [Z + "ankara_drone.json"]):
     for x in oku(f): T[x["id"]] = (x.get("k", "") + ". " + x.get("h", "")).replace("devam: ", "")

@@ -3,7 +3,7 @@
 # (yeni çekimler iş dosyasının sonuna eklenir). Sonra uzun üretim her zamanki gibi devam ettirilir.
 # Kullanım (Colab, /root/.gemini_anahtar hazırken):
 #   AD=otlukbeli_savasi bash /tmp/zengin_ekle.sh
-K=/content/drive/MyDrive/ai_video_motoru
+K=/content/drive/MyDrive/BILGI_TOPU/motor
 AD=${AD:?AD gerekli}; D=$K/isler/$AD
 exec >> $K/cikti/zengin.log 2>&1
 echo "ZENGIN_EKLE_BASLA $(date) $AD"

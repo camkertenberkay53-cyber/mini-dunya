@@ -4,10 +4,10 @@ from google.colab import drive, userdata
 drive.mount("/content/drive")
 if not os.path.exists("/root/.gemini_anahtar"):
     with open(os.open("/root/.gemini_anahtar", os.O_WRONLY | os.O_CREAT | os.O_TRUNC, 0o600), "w") as f: f.write(userdata.get("GEMINI_API_KEY").strip())
-R = "/content/md3"; M = "/content/drive/MyDrive/"; I = M + "ai_video_motoru/cikti/prova/izle/"; C = M + "FILMLER/2_ANKARA_1402/8_SHORTS/"; K = "/content/ak"; O = "/content/ao"; [os.makedirs(x, exist_ok=True) for x in (C, K, O)]
-if not os.path.isdir(R): subprocess.run(["git", "clone", "-q", "--depth", "1", "-b", "film2", "https://github.com/camkertenberkay53-cyber/mini-dunya", R], check=True)
-subprocess.run("git fetch -q --depth 1 origin film2 && git reset -q --hard origin/film2", shell=True, cwd=R, check=True)
-MZ = "/content/mz.wav"; os.path.exists(MZ) or shutil.copy(M + "ai_video_motoru/cikti/otlukbeli_savasi/_kurgu_otlukbeli_savasi/muzik.wav", MZ)
+R = "/content/bt3"; M = "/content/drive/MyDrive/"; I = M + "BILGI_TOPU/motor/cikti/prova/izle/"; C = M + "BILGI_TOPU/2_ANKARA_1402/8_SHORTS/"; K = "/content/ak"; O = "/content/ao"; [os.makedirs(x, exist_ok=True) for x in (C, K, O)]
+if not os.path.isdir(R): subprocess.run(["git", "clone", "-q", "--depth", "1", "-b", "bilgi-topu", "https://github.com/camkertenberkay53-cyber/mini-dunya", R], check=True)
+subprocess.run("git fetch -q --depth 1 origin bilgi-topu && git reset -q --hard origin/bilgi-topu", shell=True, cwd=R, check=True)
+MZ = "/content/mz.wav"; os.path.exists(MZ) or shutil.copy(M + "BILGI_TOPU/motor/cikti/otlukbeli_savasi/_kurgu_otlukbeli_savasi/muzik.wav", MZ)
 for n in (1, 2, 3, 4):
     j = f"{R}/ai_motor/kutuphane/dublaj/short_ankara_{n}.json"; o = f"{O}/ANKARA_SHORT_{n}"; eks = []
     for s in json.load(open(j))["satir"]:
