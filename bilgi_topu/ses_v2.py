@@ -28,10 +28,10 @@ with ThreadPoolExecutor(3) as h:
 def sn(f): return float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", f], capture_output=True, text=True).stdout or 0)
 print("SURELER", " ".join(f"{x['id']}:{sn(C + '/' + x['id'] + '.wav'):.1f}" for x in M if os.path.exists(f"{C}/{x['id']}.wav")), flush=True)
 try:      # kulak yerine geçen denetim: ses yazıya dökülür, metinle karşılaştırılır
-    subprocess.run([sys.executable, "-m", "pip", "-q", "install", "faster-whisper"], check=True); from faster_whisper import WhisperModel; import difflib, re
+    subprocess.run([sys.executable, "-m", "pip", "-q", "install", "faster-whisper"], check=True); from faster_whisper import WhisperModel; import difflib, re, numpy as np
     W = WhisperModel("small", device="cpu", compute_type="int8"); n = lambda s: re.sub(r"[^a-zçğıöşü ]", "", s.replace("İ", "i").replace("I", "ı").lower().replace("â", "a"))
     for x in M:
-        t = " ".join(s.text for s in W.transcribe(f"{C}/{x['id']}.wav", language="tr")[0]); o = difflib.SequenceMatcher(None, n(x["metin"]), n(t)).ratio()
+        t = " ".join(s.text for s in W.transcribe(np.frombuffer(subprocess.run(["ffmpeg", "-nostdin", "-v", "error", "-i", f"{C}/{x['id']}.wav", "-ar", "16000", "-ac", "1", "-f", "f32le", "-"], capture_output=True).stdout, np.float32), language="tr")[0]); o = difflib.SequenceMatcher(None, n(x["metin"]), n(t)).ratio()
         if o < .85: print(f"BAK {x['id']} {o:.2f} | {x['metin']} | {t}", flush=True)
     print("DINLEME TAMAM", flush=True)
 except Exception as e: print("dinleme yapılamadı", str(e)[:200])

@@ -7,10 +7,10 @@ from PIL import Image, ImageDraw
 G = K.G; W, H, FPS = K.W, K.H, K.FPS; SR = 48000; KOK = K.BU
 # (klip, süre) · "ad*4": ad1..ad4 kesintisiz · "k_x+": k_x + k_x_b · "ad@4": klibin 4. saniyesinden başlar · t: ters
 B = [
- ("", "", [("102", 4.8), ("103", 4.8), ("104", 4), ("o_mutfak*4", 39.8), ("105", 4.5), ("106", 4.8), ("n_isik", 10), ("d_dam*2", 19.8), ("k_istiklal+", 19.5), ("n_kopru", 9.8), ("k_kopru_b@4.5", 5.3)]),
+ ("", "", [("102", 4.8), ("103", 4.8), ("104", 4), ("o_mutfak*4", 39.8), ("105", 4.5), ("106", 4.8), ("n_isik", 10), ("d_dam*3", 27.5), ("k_istiklal+", 19.5), ("n_kopru", 9.8), ("k_kopru_b@4.5", 5.3)]),
  ("1. SAAT", "", [("201", 4.5), ("u_uzay", 7.8), ("k_iskele+", 19.5), ("n_market", 7.8), ("205", 4.5, "t"), ("208", 4.5), ("n_isi", 9.8), ("n_radyo", 7.8)]),
  ("1. GÜN", "İSTANBUL  4 / 5 °C", [("304", 4.8), ("301", 4.6), ("302", 4.6), ("n_yaprak", 7.8), ("u_303", 7), ("305", 4.5), ("306", 4.8), ("u_309", 7.8), ("u_308", 7.8)]),
- ("7. GÜN", "İSTANBUL  −6 / −1 °C", [("kar", 8), ("u_411", 7.8), ("u_402", 7.8), ("u_410@0", 5), ("d_vapur*2", 19.8), ("k_cati+", 19.5), ("k_kamyon+", 19.5)]),
+ ("7. GÜN", "İSTANBUL  −6 / −1 °C", [("kar", 8), ("u_411", 7.8), ("u_402", 7.8), ("u_410@0", 5), ("d_vapur*3", 25.5), ("k_cati+", 19.5), ("k_kamyon+", 19.5)]),
  ("7. GÜN", "İÇ ANADOLU  −13 / −9 °C", [("n_otoyol", 9.8), ("k_otoyol_b@5", 4.8), ("u_tren", 7.8), ("u_404", 6), ("u_406", 7.8), ("u_405", 6), ("u_408", 7.8)]),
  ("14. GÜN", "İSTANBUL  −16 / −7 °C", [("buz", 8), ("u_501", 6), ("u_503", 7.8), ("u_halic", 9.5), ("k_buz+", 19.5), ("o_yuruyus*4", 39.8), ("u_504", 7.8), ("u_505", 7.8), ("u_510", 7.8)]),
  ("14. GÜN", "SAHRA  −9 / −1 °C", [("u_sahra", 9.5), ("u_506", 7)]),
@@ -80,7 +80,7 @@ if __name__ == "__main__":
         if z not in bas: print("YER YOK", x["id"], z); continue
         n = int(re.search(r"\d+$", x["yer"])[0]) if x["yer"][:2] in ("o_", "d_") else 1
         a = bas[z] + (n - 1) * 10 + (1.2 if x["yer"][:2] == "d_" else .8)
-        if x["id"] in ARA: a = max(imlec + ARA[x["id"]], a if x["id"] in ("d4c", "d3g") else 0)
+        if x["id"] in ARA: a = max(imlec + ARA[x["id"]], a if x["id"] in ("d4c", "d3g", "d2d", "d1d") else 0)
         a = max(a, imlec + .5 if x["id"] not in ARA else a); b = int(a * SR); y = y[:max(0, N - b)]
         if x["yer"].startswith("d_mum"): r = np.zeros_like(y); g1 = int(.031 * SR); g2 = int(.067 * SR); r[g1:] += .16 * y[:-g1]; r[g2:] += .10 * y[:-g2]; y = y + r
         p = {"elif": (1.06, .94), "kemal": (.94, 1.06)}.get(x["kim"], (1., 1.)); ses[b:b + len(y)] += np.stack([y * p[0], y * p[1]], 1); imlec = a + len(y) / SR; rap.append(f"{x['id']} {int(a // 60)}:{a % 60:04.1f}-{imlec % 60:04.1f}")
