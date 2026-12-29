@@ -27,7 +27,8 @@ def bekci(saat):      # çekim bu saate sığmazsa durur, film eldekilerle kurul
 
 
 def film():      # kurgu, klip klasörüne konur; Drive taşıyıcısı oradan alır, alınca makine silinir
-    open(K + "/bitis", "w").write(str(max(int(open(K + "/bitis").read()), 1798569000)))
+    eski = int(open(K + "/bitis").read() or 0)      # önce oku, sonra yaz: 29 Aralık'ta "w" dosyayı boşalttı, makine kurgudan önce silindi
+    open(K + "/bitis.g", "w").write(str(max(eski, int(time.time()) + 7200))); os.replace(K + "/bitis.g", K + "/bitis")
     print("FILM BASLA", time.strftime("%T"), flush=True); f = "/content/film.mp4"
     for n in range(2):
         r = subprocess.run(["python3", R + "/bilgi_topu/kurgu.py", C, f], env=dict(os.environ, PARALEL="5"))
@@ -36,7 +37,7 @@ def film():      # kurgu, klip klasörüne konur; Drive taşıyıcısı oradan a
     subprocess.run(["ffmpeg", "-nostdin", "-v", "error", "-y", "-i", f, "-vf", "scale=1280:-2", "-c:v", "libx264", "-preset", "fast", "-crf", "24", "-c:a", "copy", "-movflags", "+faststart", "/content/kucuk.mp4"])
     for a, o in (("/content/kucuk.mp4", "FILM_v1_720p"), (f, "FILM_v1_1080p")):
         if os.path.exists(a): subprocess.run(["cp", a, f"{C}/.{o}"]); os.replace(f"{C}/.{o}", f"{C}/{o}_1.mp4")
-    print("FILM HAZIR", time.strftime("%T"), flush=True); en_gec = 1798569000      # 29 Aralık 21:30: teslim alınmadan silinmez
+    print("FILM HAZIR", time.strftime("%T"), flush=True); en_gec = int(time.time()) + 7200      # teslim alınmadan silinmez, en çok 2 saat bekler
     if time.time() < en_gec: open(K + "/bitis", "w").write(str(en_gec))
     while time.time() < en_gec and not all(os.path.exists(f"{K}/verildi_{o}_1.mp4") for o in ("FILM_v1_720p", "FILM_v1_1080p")): time.sleep(5)
     time.sleep(240); open(K + "/bitis", "w").write("0")

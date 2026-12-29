@@ -40,7 +40,7 @@ def yazi(g, s, buyuk, alt, yol):
 def birlestir(k):      # zincir: ikinci klibin ilk karesi birincinin son karesidir, atılır; ses 0,25 sn çapraz geçer
     a, b = tek(k), tek(k + "_b"); o = f"{G}/z_{k}.mp4"
     if not (a and b): return a or b
-    r = subprocess.run(["ffmpeg", "-nostdin", "-v", "error", "-y", "-i", a, "-i", b, "-filter_complex", "[1:v]trim=start_frame=1,setpts=PTS-STARTPTS[b];[0:v][b]concat=n=2:v=1[v];[0:a][1:a]acrossfade=d=0.25[s]", "-map", "[v]", "-map", "[s]", "-c:v", "libx264", "-preset", "fast", "-crf", "13", "-c:a", "aac", "-b:a", "256k", o], capture_output=True, text=True)
+    r = subprocess.run(["ffmpeg", "-nostdin", "-v", "error", "-y", "-i", a, "-i", b, "-filter_complex", "[1:v]trim=start_frame=1,setpts=PTS-STARTPTS[b];[0:v][b]concat=n=2:v=1[v];[0:a][1:a]acrossfade=d=0.25[s]", "-map", "[v]", "-map", "[s]", "-c:v", "libx264", "-preset", "ultrafast", "-crf", "12", "-c:a", "aac", "-b:a", "256k", o], capture_output=True, text=True)
     if r.returncode: print("ZINCIR", k, r.stderr[-200:], flush=True); return a
     return o
 
@@ -70,7 +70,7 @@ def parca(p):
     if bas: v += ",fade=in:st=0:d=0.6"
     son = f",fade=out:st={s - .7}:d=0.7" if bit else ""; sol = f"fade=in:st=0.4:d=0.5:alpha=1,"
     fl = f"[0:v]{v},trim=duration={s},setpts=PTS-STARTPTS[a];[1:v]{sol}format=rgba[y];[a][y]overlay=shortest=1{son},format=yuv420p[v];[{'0' if ses else '2'}:a]" + ("areverse," if "t" in sec and ses else "") + f"atrim=duration={s},asetpts=PTS-STARTPTS,aresample=48000,aformat=channel_layouts=stereo,loudnorm=I=-24:TP=-3,afade=in:d=0.12,afade=out:st={s - .2}:d=0.2,apad=whole_dur={s}[s]"
-    r = subprocess.run(["ffmpeg", "-nostdin", "-v", "error", "-y", *gir, "-filter_complex", fl, "-map", "[v]", "-map", "[s]", "-t", str(s), "-r", str(FPS), "-c:v", "libx264", "-preset", "medium", "-crf", "18", "-maxrate", "14M", "-bufsize", "28M", "-c:a", "aac", "-ar", "48000", "-b:a", "192k", c], capture_output=True, text=True)
+    r = subprocess.run(["ffmpeg", "-nostdin", "-v", "error", "-y", *gir, "-filter_complex", fl, "-map", "[v]", "-map", "[s]", "-t", str(s), "-r", str(FPS), "-c:v", "libx264", "-preset", os.environ.get("ONAYAR", "medium"), "-crf", "18", "-maxrate", "14M", "-bufsize", "28M", "-c:a", "aac", "-ar", "48000", "-b:a", "192k", c], capture_output=True, text=True)
     if r.returncode: print("HATA", k, r.stderr[-300:], flush=True); return None
     return c
 
@@ -82,7 +82,11 @@ if __name__ == "__main__":
             png = f"{G}/y{i}.png"; yazi(g, s, m == 0, x[3] if len(x) > 3 else "", png); P.append((i, x[0], x[1], x[2] if len(x) > 2 else "", png, m == 0, m == len(l) - 1)); i += 1
     with ThreadPoolExecutor(int(os.environ.get("PARALEL", 4))) as h: C = [c for c in h.map(parca, P) if c]
     son = Image.new("RGB", (W, H), "black"); d = ImageDraw.Draw(son); d.text((W / 2, H / 2), "Sırada ne değişsin?", font=font("Inter-Bold", 84), fill="white", anchor="mm"); son.save(f"{G}/son.png")
-    subprocess.run(["ffmpeg", "-nostdin", "-v", "error", "-y", "-loop", "1", "-t", "4", "-i", f"{G}/son.png", "-f", "lavfi", "-t", "4", "-i", "anullsrc=r=48000:cl=stereo", "-vf", "format=yuv420p,fade=in:d=0.6,fade=out:st=3.2:d=0.8", "-r", str(FPS), "-c:v", "libx264", "-preset", "medium", "-crf", "18", "-c:a", "aac", "-ar", "48000", "-b:a", "192k", f"{G}/son.mp4"]); C.append(f"{G}/son.mp4")
+    subprocess.run(["ffmpeg", "-nostdin", "-v", "error", "-y", "-loop", "1", "-t", "4", "-i", f"{G}/son.png", "-f", "lavfi", "-t", "4", "-i", "anullsrc=r=48000:cl=stereo", "-vf", "format=yuv420p,fade=in:d=0.6,fade=out:st=3.2:d=0.8", "-r", str(FPS), "-c:v", "libx264", "-preset", os.environ.get("ONAYAR", "medium"), "-crf", "18", "-c:a", "aac", "-ar", "48000", "-b:a", "192k", f"{G}/son.mp4"]); C.append(f"{G}/son.mp4")
     open(f"{G}/l.txt", "w").write("".join(f"file '{c}'\n" for c in C))
     subprocess.run(["ffmpeg", "-nostdin", "-v", "error", "-y", "-f", "concat", "-safe", "0", "-i", f"{G}/l.txt", "-c", "copy", "-movflags", "+faststart", CIK], check=True)
+    t = 0.0; harita = []
+    ad = {f"{G}/{p[0]:03d}.mp4": p[1] for p in P}
+    for c in C: harita.append(f"{int(t // 60)}:{t % 60:04.1f} {ad.get(c, 'son')}"); t += uz(c)
+    open(CIK[:-4] + "_harita.txt", "w").write("\n".join(harita))
     print("KURGU TAMAM", len(C), "/", len(P), "plan", subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", CIK], capture_output=True, text=True).stdout.strip(), "sn")
