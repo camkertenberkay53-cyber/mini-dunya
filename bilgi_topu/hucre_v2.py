@@ -5,13 +5,13 @@ D = os.path.dirname(os.path.dirname(H)); KL = "/content/kl"; son = time.time(); 
 if not os.path.exists("/content/dinlendi"):
     r = subprocess.run([sys.executable, "/content/bt/bilgi_topu/ses_v2.py", SD], capture_output=True, text=True); print(*[s for s in r.stdout.split("\n") if s.startswith(("BAK", "DINLEME", "SURELER", "dinleme"))], sep="\n", flush=True); open("/content/dinlendi", "w").write("1")
 while True:
-    subprocess.run("cd /content/bt && git pull -q", shell=True); g = json.load(open("/content/bt/bilgi_topu/gerekli.json")); eksik = [x for x in g if not os.path.exists(f"{H}{x}_1.mp4")]
+    subprocess.run("cd /content/bt && git fetch -q --depth 1 origin bilgi-topu && git reset -q --hard FETCH_HEAD", shell=True); g = json.load(open("/content/bt/bilgi_topu/gerekli.json")); eksik = [x for x in g if not os.path.exists(f"{H}{x}_1.mp4")]
     try: u.urlopen(u.Request(U + "/durum", headers={"User-Agent": "Mozilla/5.0"}), timeout=60).read(); son = time.time()
     except Exception: pass
     if len(eksik) != once: once = len(eksik); print(time.strftime("%T"), "kalan", once, eksik[:4], flush=True)
-    if not eksik or time.time() - son > 600: break
+    if not eksik or time.time() - son > 600 or time.time() > 1798588800: break      # en geç 03:00
     time.sleep(30)
-if not eksik:
+if [x for x in eksik if not x.startswith("BEKLE")] == [] or time.time() > 1798588800:
     try: print("makine sil", u.urlopen(u.Request(U + "/sil", data=b"", method="POST", headers={"User-Agent": "Mozilla/5.0"}), timeout=60).status, flush=True)
     except Exception as e: print("sil", e, flush=True)
 for f in glob.glob(H + "*.mp4"):
