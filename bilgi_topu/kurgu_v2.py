@@ -61,6 +61,17 @@ def bul(k):
 K.bul = bul
 
 
+import hashlib, shutil      # değişmeyen planlar yeniden kodlanmaz
+DEPO = os.environ.get("DEPO", ""); ilkparca = K.parca
+def anahtar(x, g, s, m, son): return f"{DEPO}/" + hashlib.md5(repr((x, g if m == 0 else "", s if m == 0 else "", m == 0, son)).encode()).hexdigest() + ".mp4"
+def parca(p):
+    c = f"{G}/{p[0]:03d}.mp4"; a = ANA[p[0]] if DEPO else ""
+    if a and os.path.exists(a): shutil.copy(a, c); return c
+    r = ilkparca(p)
+    if a and r: shutil.copy(r, a)
+    return r
+
+
 def oku(f):
     w = f"{G}/o.wav"; subprocess.run(["ffmpeg", "-nostdin", "-v", "error", "-y", "-i", f, "-vn", "-ac", "2", "-ar", str(SR), w], check=True); return sf.read(w, dtype="float32", always_2d=True)[0]
 
@@ -73,11 +84,14 @@ def zarf(x, on=.25, arka=.6):      # konuşma varken 1, yokken 0; yumuşak iner 
 
 
 if __name__ == "__main__":
-    P, i = [], 0
+    P, i = [], 0; ANA = {}; DEPO and os.makedirs(DEPO, exist_ok=True)
     for g, s, l in B:
         for m, x in enumerate(l):
-            png = f"{G}/y{i}.png"; K.yazi(g, s, m == 0, "", png); P.append((i, x[0], x[1], x[2] if len(x) > 2 else "", png, m == 0, m == len(l) - 1)); i += 1
-    with ThreadPoolExecutor(int(os.environ.get("PARALEL", 4))) as h: S = list(h.map(K.parca, P))
+            ANA[i] = anahtar(x, g, s, m, m == len(l) - 1); png = f"{G}/y{i}.png"; K.yazi(g, s, m == 0, "", png); P.append((i, x[0], x[1], x[2] if len(x) > 2 else "", png, m == 0, m == len(l) - 1)); i += 1
+    if os.environ.get("TOHUM"):
+        for j, a in ANA.items(): os.path.exists(f"{G}/{j:03d}.mp4") and shutil.copy(f"{G}/{j:03d}.mp4", a)
+        print("TOHUM", len(os.listdir(DEPO))); sys.exit()
+    with ThreadPoolExecutor(int(os.environ.get("PARALEL", 4))) as h: S = list(h.map(parca, P))
     son = Image.new("RGB", (W, H), "black"); d = ImageDraw.Draw(son); d.text((W / 2, H / 2), "Sırada ne değişsin?", font=K.font("Inter-Bold", 84), fill="white", anchor="mm"); son.save(f"{G}/son.png")
     subprocess.run(["ffmpeg", "-nostdin", "-v", "error", "-y", "-loop", "1", "-t", "5", "-i", f"{G}/son.png", "-f", "lavfi", "-t", "5", "-i", "anullsrc=r=48000:cl=stereo", "-vf", "format=yuv420p,fade=in:d=0.8,fade=out:st=4:d=1", "-r", str(FPS), "-c:v", "libx264", "-preset", "medium", "-crf", "18", "-c:a", "aac", "-ar", "48000", "-b:a", "192k", f"{G}/son.mp4"], check=True)
     C = [(p[1], c) for p, c in zip(P, S) if c] + [("son", f"{G}/son.mp4")]; bas, t, hr = {}, 0., []

@@ -18,7 +18,7 @@ for f in glob.glob(H + "*.mp4"):
     y = KL + "/" + os.path.basename(f)
     if not os.path.exists(y) or os.path.getsize(y) != os.path.getsize(f): shutil.copy(f, y)
 n = 2 + len(glob.glob(D + "/BT_GUNES_FILM_v2*_1080p.mp4")); ad = "BT_GUNES_FILM_v2" + ("" if n == 2 else f"_{n - 1}"); shutil.rmtree("/tmp/kurgu", ignore_errors=True); os.makedirs("/tmp/kurgu")
-p = subprocess.Popen([sys.executable, "/content/bt/bilgi_topu/kurgu_v2.py", KL, "/content/film2.mp4", SD, KL], stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, env=dict(os.environ, ONAYAR="veryfast", PARALEL=str(max(2, os.cpu_count() // 2))))
+p = subprocess.Popen([sys.executable, "/content/bt/bilgi_topu/kurgu_v2.py", KL, "/content/film2.mp4", SD, KL], stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, env=dict(os.environ, ONAYAR="veryfast", DEPO="/content/depo", PARALEL=str(max(2, os.cpu_count() // 2))))
 for s in p.stdout: print(s.rstrip()[:900], flush=True)
 p.wait(); shutil.copy("/content/film2.mp4", f"{D}/{ad}_1080p.mp4"); shutil.copy("/content/film2_harita.txt", f"{D}/{ad}_harita.txt"); print("DRIVE 1080", time.strftime("%T"), flush=True)
 subprocess.run(["ffmpeg", "-nostdin", "-v", "error", "-y", "-i", "/content/film2.mp4", "-vf", "scale=1280:-2", "-c:v", "libx264", "-preset", "veryfast", "-crf", "24", "-c:a", "copy", "-movflags", "+faststart", "/content/f720.mp4"]); shutil.copy("/content/f720.mp4", f"{D}/{ad}_720p.mp4"); shutil.copy("/content/film2_harita.txt", "/content/film_harita.txt"); print("HEPSI TAMAM", ad, round((time.time() - t0) / 60), "dk", flush=True)

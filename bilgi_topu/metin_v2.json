@@ -196,18 +196,18 @@
 "metin": "Ama buz her yerde aynı kalınlıkta değil. Alttan akan su onu sessizce inceltiyor."
 },
 {
-"id": "n13",
-"kim": "anlatici",
-"yer": "u_sahra",
-"ton": "şaşkın, kısa",
-"metin": "Sahra'da don var."
-},
-{
 "id": "n14",
 "kim": "anlatici",
 "yer": "o_yuruyus2",
 "ton": "alçak, yakın",
 "metin": "Soğuktan kaçmanın tek yönü kaldı. Aşağısı. Birkaç metre derinde toprak hâlâ yazı hatırlıyor."
+},
+{
+"id": "n13",
+"kim": "anlatici",
+"yer": "u_sahra",
+"ton": "şaşkın, kısa",
+"metin": "Sahra'da don var."
 },
 {
 "id": "n15",
