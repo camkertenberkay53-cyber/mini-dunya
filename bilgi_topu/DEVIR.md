@@ -46,3 +46,8 @@ Ayrım kuralları: `bilgi_topu/AYRIM.md`. Tam metin ve sahneler: Claude doküman
 - Colab hücresi klipleri ve `BT_GUNES_FILM_v1_*.mp4` dosyalarını Drive `BILGI_TOPU/01_GUNES_30_GUN/klipler` içine taşır. Film alınınca makine silinir, en geç 21:30.
 - Filmde seslendirme ve müzik YOK: metin onayı yok, cümleler ekran yazısı. Klip sesi LTX üretimi, gerçek kayıt değil.
 - Sorun notu: `u_istiklal` sonunda uydurma tabela.
+
+## 29 Aralık 21:15: ilk kurgu hazır
+- Film Drive `BILGI_TOPU/01_GUNES_30_GUN/BT_GUNES_FILM_v1_1080p.mp4` (11:56, 82 plan), 720p kopyası ve `_harita.txt` (dakika → plan). 112 klip `klipler/` içinde.
+- Kontrolde bulunan: `u_601` (8:18) ışıklar sönmüyor, `u_804` (11:02) sonunda ışık artacağına kararıyor, `u_401` (3:44) kar yoğunlaşmıyor, güneş resmi pencereden pencereye değişiyor (`u_708` yüzlü). Sessiz yer: 0:17, 3:37, 4:40.
+- Eksik: seslendirme (metin onayı), müzik. Makine kurgudan önce silindi, neden `isci.py` `bitis` hatası, düzeltildi. Kurgu Colab'da `hucre_film.py`, kontrol `hucre_sayfa.py`; 2 işlemcide 36 dk.
