@@ -26,6 +26,13 @@ def bekci(saat):      # çekim bu saate sığmazsa durur, film eldekilerle kurul
     time.sleep(max(0, saat - time.time())); open(K + "/kes", "w").write("1"); subprocess.run(["pkill", "-f", "ltx_surekli|ltx_parti|ltx_pipelines"])
 
 
+def muzik(l):      # [[ad, saniye, istem]] → klip klasörüne muzik_ad_1.mp4 (ACE-Step 1.5, MIT)
+    for ad, sn, ist in l:
+        w = f"/content/mz_{ad}.wav"; r = subprocess.run(["python3", R + "/ai_motor/muzik_uret.py", w, str(sn), ist])
+        if not os.path.exists(w): print("MUZIK OLMADI", ad, r.returncode, flush=True); continue
+        subprocess.run(["ffmpeg", "-nostdin", "-v", "error", "-y", "-f", "lavfi", "-i", "color=s=64x64:r=24", "-i", w, "-shortest", "-c:v", "libx264", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "320k", f"{C}/.mz_{ad}.mp4"]); os.replace(f"{C}/.mz_{ad}.mp4", f"{C}/muzik_{ad}_1.mp4"); print("MUZIK TAMAM", ad, flush=True)
+
+
 def film():      # kurgu, klip klasörüne konur; Drive taşıyıcısı oradan alır, alınca makine silinir
     eski = int(open(K + "/bitis").read() or 0)      # önce oku, sonra yaz: 29 Aralık'ta "w" dosyayı boşalttı, makine kurgudan önce silindi
     open(K + "/bitis.g", "w").write(str(max(eski, int(time.time()) + 7200))); os.replace(K + "/bitis.g", K + "/bitis")
@@ -59,5 +66,6 @@ if __name__ == "__main__":
             r = subprocess.run(["/content/ltx25/.venv/bin/python", R + "/colab/ltx_surekli.py", p, KR, C], env=e)
             if r.returncode and os.path.exists(p) and not os.path.exists(K + "/kes"): subprocess.run(["python3", R + "/colab/ltx_parti.py", p, KR, C], env=e)
             os.path.exists(p) and os.replace(p, p + ".bitti"); print("PLAN BITTI", time.strftime("%T"), flush=True)
+            if j.get("muzik"): muzik(j["muzik"])
             if j.get("film"): film()
         time.sleep(3)
