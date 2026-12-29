@@ -25,9 +25,16 @@
    "klip": [
     {
      "ad": "sal_nehir",
-     "bas": 0.4,
+     "bas": 0,
      "x": 0.5,
      "pay": 1,
+     "ses": 0.35
+    },
+    {
+     "ad": "hannibal_yuz",
+     "bas": 0.4,
+     "x": 0.5,
+     "pay": 1.7,
      "ses": 0.35
     }
    ],
@@ -155,7 +162,7 @@
    "klip": [
     {
      "ad": "sal_nehir",
-     "bas": 2.2,
+     "bas": 1.95,
      "x": 0.5,
      "pay": 1,
      "ses": 0.35
