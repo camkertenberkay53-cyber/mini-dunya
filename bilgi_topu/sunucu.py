@@ -36,6 +36,12 @@ class S(BaseHTTPRequestHandler):
             j = json.loads(self.govde()); f = f"{K}/is/{int(time.time() * 1000)}.json"; open(f + ".g", "w").write(json.dumps(j)); os.replace(f + ".g", f); return self.ver(200, b'{"tamam":1}')
         if p == ["sure"]:
             open(K + "/bitis", "w").write(str(int(time.time() + min(180, int(q["dk"][0])) * 60))); return self.ver(200, b'{"tamam":1}')
+        if p == ["iptal"]:      # sıradaki planları durdurur, biten klipler kalır
+            for f in os.listdir(K + "/is"):
+                if f.endswith(".json"): os.replace(f"{K}/is/{f}", f"{K}/is/{f}.iptal")
+            subprocess.run(["pkill", "-f", "ltx_surekli|ltx_parti|ltx_pipelines"]); return self.ver(200, b'{"tamam":1}')
+        if p == ["guncelle"]:      # depodaki yeni işçi ve sunucu
+            self.ver(200, b'{"tamam":1}'); subprocess.run("cd /content/bt2 && git fetch -q --depth 1 origin bilgi-topu && git reset -q --hard FETCH_HEAD; pkill -f bilgi_topu/isci.py; sleep 1", shell=True); os._exit(0)
         if p == ["sil"]: open(K + "/bitis", "w").write("0"); return self.ver(200, b'{"tamam":1}')
         self.ver(404)
 
