@@ -81,7 +81,9 @@ def parca(i, o, ilk, son):
         if o.get("kart"): src = f"{G}/kart_{o['ad']}.mp4"; kos([sys.executable, BUR + "/bilgi_kart.py", DUZ + "/" + AD + "_kartlar.json", o["kart"], o["yol"], src, f"{o['sn']:.4f}", "--bas", str(o["a"]), "--ekle", json.dumps(o.get("ekle", {}))]); bas = 0
     if src: gir = ["-ss", f"{bas:.3f}", "-i", src]; vf = [f"scale={W}:{H}:flags=lanczos,fps={FPS},setsar=1", "tpad=stop_mode=clone:stop_duration=0.2"] + ([GOR] if o["tur"] != "harita" else [])
     else: gir = ["-f", "lavfi", "-i", f"color=c=0x20180f:s={W}x{H}:r={FPS}"]; vf = [f"drawtext=text='{o['ad']}':fontsize=70:fontcolor=white:x=(w-tw)/2:y=(h-th)/2"]
-    kos(["ffmpeg", "-v", "error", "-y", *gir, "-vf", ",".join(vf + ek), "-frames:v", str(o["kare"]), *VENC, g]); os.replace(g, c); return c
+    zn = ",".join(vf + ek)
+    if os.environ.get("LOGO_ICTE"): import marka; zn += f"[pv];movie={marka.LOGO},scale=91:91:flags=lanczos,format=rgba,colorchannelmixer=aa={marka.SAYDAM}[pl];[pv][pl]overlay=37:37:format=auto,format=yuv420p"      # mühür burada basılır: film sonunda ikinci kodlama (bir saat) gerekmez
+    kos(["ffmpeg", "-v", "error", "-y", *gir, "-vf", zn, "-frames:v", str(o["kare"]), *VENC, g]); os.replace(g, c); return c
 
 
 def ses(toplam, L, S, cikti):
@@ -120,9 +122,12 @@ def main():
     fs = []
     for i, o in enumerate(L):
         if o in SEC: fs.append(parca(i, o, i == 0, i == len(L) - 1)); print(f"[{i + 1}/{len(L)}] {o['parca']} {o['ad']} {o['sn']:.2f}", flush=True)
+    ks = 0.
+    if os.environ.get("LOGO_ICTE") and SEC is L:                  # kapanış kartı
+        import marka; ks = marka.SON_KART_SN; kf = G + "/son_kart.mp4"; kos(["ffmpeg", "-v", "error", "-y", "-loop", "1", "-framerate", str(FPS), "-i", marka.KART, "-vf", f"scale={W}:{H}:flags=lanczos,setsar=1,fade=t=in:st=0:d=0.8,fade=t=out:st={ks - 1}:d=1", "-frames:v", str(round(ks * FPS)), *VENC, kf]); fs.append(kf)
     open(G + "/liste.txt", "w").write("".join(f"file '{f}'\n" for f in fs)); v = G + "/goruntu.mp4"; kos(["ffmpeg", "-v", "error", "-y", "-f", "concat", "-safe", "0", "-i", G + "/liste.txt", "-c", "copy", v])
     s = G + "/son_ses.wav"; ses(top, L, S, s); bas = SEC[0]["bas"]; sn = sum(o["sn"] for o in SEC)
-    kos(["ffmpeg", "-v", "error", "-y", "-i", v, "-ss", f"{bas:.3f}", "-t", f"{sn:.3f}", "-i", s, "-map", "0:v", "-map", "1:a", "-c:v", "copy", "-c:a", "aac", "-b:a", "256k", "-movflags", "+faststart", cikti]); print("KURGU_TAMAM", cikti, round(sure(cikti), 2))
+    kos(["ffmpeg", "-v", "error", "-y", "-i", v, "-ss", f"{bas:.3f}", "-t", f"{sn:.3f}", "-i", s, "-map", "0:v", "-map", "1:a", "-af", f"apad=pad_dur={ks}", "-c:v", "copy", "-c:a", "aac", "-b:a", "256k", "-movflags", "+faststart", cikti]); print("KURGU_TAMAM", cikti, round(sure(cikti), 2))
 
 
 if __name__ == "__main__": main()
