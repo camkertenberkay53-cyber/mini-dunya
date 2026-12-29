@@ -12,5 +12,5 @@ nvidia-smi --query-gpu=name,memory.total --format=csv,noheader; free -g | sed -n
 (apt-get -qq update; apt-get -qq install -y aria2 ffmpeg git > /dev/null) 2>&1 | tail -1; command -v uv || pip -q install uv 2>&1 | tail -1; pip -q install pillow 2>&1 | tail -1
 timeout 25 aria2c -q -x16 -s16 -k8M --file-allocation=none --allow-overwrite=true -d /tmp -o hiz.bin https://huggingface.co/comfyicu/LTX-2.5/resolve/main/text_encoders/gemma4-12b-with-proj-ltx-2.5-bf16.safetensors; HIZ=$(( $(du -sm /tmp/hiz.bin | cut -f1) / 25 )); rm -f /tmp/hiz.bin*; echo "HIZ $HIZ MB/sn"
 [ "${HIZ:-0}" -ge 100 ] || { echo "YAVAS INTERNET, siliniyor"; sleep 30; sil; }
-sed '/^# ekran kartı sırası/,$d' bt2/colab/ltx_kart.sh > ltx_kur.sh; bash ltx_kur.sh; echo "KURULDU $(date +%T)"
+sed '/^# ekran kartı sırası/,$d' bt2/colab/ltx_kart.sh > ltx_kur.sh; bash ltx_kur.sh; bash bt2/bilgi_topu/onar.sh; echo "KURULDU $(date +%T)"
 while :; do python3 bt2/bilgi_topu/isci.py; sleep 3; done
