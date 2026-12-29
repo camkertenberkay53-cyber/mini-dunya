@@ -22,11 +22,30 @@ def sayfala():
         time.sleep(4)
 
 
+def bekci(saat):      # çekim bu saate sığmazsa durur, film eldekilerle kurulur
+    time.sleep(max(0, saat - time.time())); open(K + "/kes", "w").write("1"); subprocess.run(["pkill", "-f", "ltx_surekli|ltx_parti|ltx_pipelines"])
+
+
+def film():      # kurgu, klip klasörüne konur; Drive taşıyıcısı oradan alır, alınca makine silinir
+    print("FILM BASLA", time.strftime("%T"), flush=True); f = "/content/film.mp4"
+    for n in range(2):
+        r = subprocess.run(["python3", R + "/bilgi_topu/kurgu.py", C, f], env=dict(os.environ, PARALEL="5"))
+        if r.returncode == 0 and os.path.exists(f): break
+    if not os.path.exists(f): return print("FILM OLMADI", flush=True)
+    subprocess.run(["ffmpeg", "-nostdin", "-v", "error", "-y", "-i", f, "-vf", "scale=1280:-2", "-c:v", "libx264", "-preset", "fast", "-crf", "24", "-c:a", "copy", "-movflags", "+faststart", "/content/kucuk.mp4"])
+    for a, o in (("/content/kucuk.mp4", "FILM_v1_720p"), (f, "FILM_v1_1080p")):
+        if os.path.exists(a): subprocess.run(["cp", a, f"{C}/.{o}"]); os.replace(f"{C}/.{o}", f"{C}/{o}_1.mp4")
+    print("FILM HAZIR", time.strftime("%T"), flush=True); t = time.time()
+    while time.time() - t < 2400 and not all(os.path.exists(f"{K}/verildi_{o}_1.mp4") for o in ("FILM_v1_720p", "FILM_v1_1080p")): time.sleep(5)
+    time.sleep(240); open(K + "/bitis", "w").write("0")
+
+
 if __name__ == "__main__":
     threading.Thread(target=sayfala, daemon=True).start(); print("ISCI HAZIR", flush=True)
     while True:
         for p in sorted(glob.glob(K + "/is/*.json")):
             j = json.load(open(p))
+            if j.get("son_saat"): threading.Thread(target=bekci, args=(j["son_saat"],), daemon=True).start()
             for x in j["cekim"]:
                 for ad, kay in ((x["id"], x.get("kaynak", x["id"])), (x["id"] + "_son", x.get("son_kaynak", x["id"] + "_son"))):      # kaynak: aynı kareden başka adla (uzun) klip
                     if os.path.exists(f"{K}/ham/{kay}"): hazirla(ad, kay)
@@ -35,6 +54,7 @@ if __name__ == "__main__":
                         if os.path.exists(f): os.replace(f, f + ".eski")
             e = dict(os.environ, HD="1")
             r = subprocess.run(["/content/ltx25/.venv/bin/python", R + "/colab/ltx_surekli.py", p, KR, C], env=e)
-            if r.returncode and os.path.exists(p): subprocess.run(["python3", R + "/colab/ltx_parti.py", p, KR, C], env=e)
+            if r.returncode and os.path.exists(p) and not os.path.exists(K + "/kes"): subprocess.run(["python3", R + "/colab/ltx_parti.py", p, KR, C], env=e)
             os.path.exists(p) and os.replace(p, p + ".bitti"); print("PLAN BITTI", time.strftime("%T"), flush=True)
+            if j.get("film"): film()
         time.sleep(3)

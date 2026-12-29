@@ -54,7 +54,9 @@ class S(BaseHTTPRequestHandler):
         if p and len(p) == 2 and p[0] in ("klip", "sayfa") and re.fullmatch(r"[\w-]+\.(mp4|jpg|tar)", p[1]) and os.path.exists(f"{YER[p[0]]}/{p[1]}"):
             f = f"{YER[p[0]]}/{p[1]}"; b = open(f, "rb").read(); r = re.match(r"bytes=(\d+)-(\d*)", self.headers.get("Range", "")); t = TUR[p[1].rsplit(".", 1)[1]]
             if r: a = int(r[1]); s = int(r[2] or len(b) - 1); return self.ver(206, b[a:s + 1], t, (("Content-Range", f"bytes {a}-{s}/{len(b)}"), ("Accept-Ranges", "bytes")))
-            return self.ver(200, b, t, (("Accept-Ranges", "bytes"),))
+            self.ver(200, b, t, (("Accept-Ranges", "bytes"),))
+            if p[1].startswith("FILM"): open(f"{K}/verildi_{p[1]}", "w").write("1")
+            return
         self.ver(404)
 
 
