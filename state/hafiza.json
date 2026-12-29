@@ -801,6 +801,9 @@
   ],
   "2026-12-28": [
    "fikir"
+  ],
+  "2026-12-29": [
+   "fikir"
   ]
  },
  "en_bolumler": [
@@ -956,79 +959,9 @@
  "oynatma_en": {
   "Mini World · Season 1": "PLIvGBQws7jrw"
  },
- "_gun": 12,
+ "_gun": 13,
  "fikir_havuzu": {
   "tr": {
-   "2026-12-27": {
-    "sabah": {
-     "slot": "sabah",
-     "ad": "Kürdan Kazıkları",
-     "ana_karakter": "bulut",
-     "mekan": "zemin",
-     "nesne": "kürdan",
-     "tehlike": "rüzgâr/vantilatör",
-     "mekanizma": "yeni icat",
-     "ilk_saniye": "Vantilatörün aniden dönmesiyle mini haritacıların pelerinleri havalanır, kâğıt tozları savrulur.",
-     "problem": "Şiddetli rüzgâr tırmanış yapan ekibi kitap sırtından zemine savurmak üzeredir.",
-     "surpriz": "Kürdanların ucu cilt bezinin gözeneklerine tam oturarak tırmanma kazması işlevi görür.",
-     "cozum": "Bulut kürdanlardan yaptığı çiftli kazmaları yaldızlı harflerin arasına saplayarak ekibi sabitler.",
-     "final": "Rüzgâr diner, ekip sağlam kazıklar sayesinde uçurumun kenarında dimdik durur.",
-     "final_turu": "tatmin",
-     "yenilik_puani": 8,
-     "izlenme_potansiyeli": 9
-    },
-    "oglen": {
-     "slot": "oglen",
-     "ad": "Gizli Dikiş Geçidi",
-     "ana_karakter": "nil",
-     "mekan": "lonca",
-     "nesne": "yapışkan not",
-     "tehlike": "ışığın kapanması",
-     "mekanizma": "gizli bölge",
-     "ilk_saniye": "Nil yapışkan notun sarı yansımasını atlasın sırt dikişindeki dar aralığa tutar.",
-     "problem": "Cildin bez şeridinin arkasında karanlık ve dar bir geçit vardır, harita yolu içeride kaybolur.",
-     "surpriz": "Yapışkan notun parlak yüzeyi dışarıdaki ışığı tünelin derinliklerine yansıtır.",
-     "cozum": "Nil açılı yerleştirdiği notlarla geçidi aydınlatıp bez şeridin bağlandığı gizli lonca cebini bulur.",
-     "final": "Cepte eski haritacıların bıraktığı minik bir işaret pini keşfedilir.",
-     "final_turu": "tatmin",
-     "yenilik_puani": 9,
-     "izlenme_potansiyeli": 9
-    },
-    "aksam": {
-     "slot": "aksam",
-     "ad": "Zirve Kayması",
-     "ana_karakter": "tuna",
-     "mekan": "zemin",
-     "nesne": "lastik bant",
-     "tehlike": "kaygan yüzey",
-     "mekanizma": "yarış",
-     "ilk_saniye": "Tuna zirveye ilk varan olmak için fırlarken kuşe sayfaların cilalı kenarında ayağı kayar.",
-     "problem": "Tuna hızla açılan sayfaların arasındaki derin yarığa doğru düşmektedir.",
-     "surpriz": "Ekibin gerdiği lastik bant Tuna'yı belinden yakalayıp sayfaların arasına gömülmekten kurtarır.",
-     "cozum": "Nil ve Bulut lastik bandın iki ucunu sımsıkı tutup Tuna'yı yukarı çeker; Tuna tek başına değil ekiple kazanacağını anlar.",
-     "final": "Tuna mahcupça gülümser, ekip zirveye hep birlikte kol kola basar.",
-     "final_turu": "tatmin",
-     "yenilik_puani": 8,
-     "izlenme_potansiyeli": 9
-    },
-    "gece": {
-     "slot": "gece",
-     "ad": "Gece Devriyesi",
-     "ana_karakter": "pire",
-     "mekan": "zemin",
-     "nesne": "pil",
-     "tehlike": "evcil hayvanın yaklaşması",
-     "mekanizma": "ters köşe",
-     "ilk_saniye": "Karanlık koridorda parlayan iki yeşil kedi gözü ansiklopedilerin yırtığına doğru yaklaşır.",
-     "problem": "Evcil kedi yırtığı koklamaya başlar, minik bir pati darbesi sığınağı çökertebilir.",
-     "surpriz": "Kedi yırtığın önüne konulan parlak pilin metal parıltısına patisiyle dokunup onunla oynamaya başlar.",
-     "cozum": "Pire pili hafifçe yuvarlayarak kedinin dikkatini yırtıktan uzağa, koridora çeker.",
-     "final": "Kedi pilin peşinden koşup uzaklaşır; haritacılar sessizce kıkırdayıp uykuya dalar.",
-     "final_turu": "merak",
-     "yenilik_puani": 9,
-     "izlenme_potansiyeli": 10
-    }
-   },
    "2026-12-28": {
     "sabah": {
      "slot": "sabah",
@@ -1167,6 +1100,76 @@
      "final_turu": "tatmin",
      "yenilik_puani": 9,
      "izlenme_potansiyeli": 9
+    }
+   },
+   "2026-12-30": {
+    "sabah": {
+     "slot": "sabah",
+     "ad": "İplikli Emniyet Kemeri",
+     "ana_karakter": "pire",
+     "mekan": "tezgah",
+     "nesne": "iplik makarası",
+     "tehlike": "kaygan yüzey",
+     "mekanizma": "kurtarma",
+     "ilk_saniye": "Pire'nin cebinden çıkardığı sarı ipliğin hızla açılıp boşluğa doğru süzülmesi.",
+     "problem": "Lambadan kayarken Benek'in ayakları pirinç yüzeyde tutunamaz ve kaidenin kenarından düşmeye başlar.",
+     "surpriz": "Pire'nin daha önce bulup cebine tıkıştırdığı tek parça iplik Benek'in sırtındaki kabuğa takılır.",
+     "cozum": "Pire ipliği kaidenin pirinç cıvatasına dolayarak Benek'i düşmekten son salisede kurtarır.",
+     "final": "Benek minnetle kanat çırpar ve Bulut'a sarkaç telinin bağlandığı düğümü gösterir.",
+     "final_turu": "tatmin",
+     "yenilik_puani": 9,
+     "izlenme_potansiyeli": 9
+    },
+    "oglen": {
+     "slot": "oglen",
+     "ad": "Su Damlası Terazisi",
+     "ana_karakter": "nil",
+     "mekan": "tezgah",
+     "nesne": "su damlası",
+     "tehlike": "kaygan yüzey",
+     "mekanizma": "yeni icat",
+     "ilk_saniye": "Nil'in kürdan ucundaki tek bir su damlasını pirinç kaidenin sırtına dikkatle kondurması.",
+     "problem": "Döner aksamın milimetrik eğikliğini ölçecek hassas bir su terazisi yoktur.",
+     "surpriz": "Pirinç yüzeydeki parlak cila su damlasının küresel kalmasını sağlar.",
+     "cozum": "Nil su damlasının oymalar arasındaki kayma yönünü izleyerek kaidenin hangi yöne eğri olduğunu tam bulur.",
+     "final": "Tuna gösterilen yöne ağırlık koyarak kaideyi milimetrik olarak dengeler.",
+     "final_turu": "tatmin",
+     "yenilik_puani": 10,
+     "izlenme_potansiyeli": 9
+    },
+    "aksam": {
+     "slot": "aksam",
+     "ad": "Klik Sesiyle Gelen Boşluk",
+     "ana_karakter": "bulut",
+     "mekan": "tezgah",
+     "nesne": "ataş",
+     "tehlike": "ışığın kapanması",
+     "mekanizma": "zamanla yarış",
+     "ilk_saniye": "Odanın ışığının kapanmasıyla ortalığın kararması ve yalnızca dişlilerin parıltısının kalması.",
+     "problem": "Üçüncü dişliyi yerine takarken ışık söner, Bulut yuvanın pimini göremez.",
+     "surpriz": "Benek sırtındaki fosforlu yansımayla tam yuvayı aydınlatır.",
+     "cozum": "Bulut ataşın ucuyla pimi hissedip dişliyi yuvasına oturtur; mekanizma klik sesiyle yerine geçer.",
+     "final": "Kürenin kilidi açılırken karanlıkta altın sarısı bir aralık belirir.",
+     "final_turu": "sasirtici",
+     "yenilik_puani": 9,
+     "izlenme_potansiyeli": 9
+    },
+    "gece": {
+     "slot": "gece",
+     "ad": "Pirinç Kubbenin Yankısı",
+     "ana_karakter": "tuna",
+     "mekan": "tezgah",
+     "nesne": "ekmek kırıntısı",
+     "tehlike": "evcil hayvanın yaklaşması",
+     "mekanizma": "hayatta kalma",
+     "ilk_saniye": "Kaidenin pirinç tavanında yankılanan devasa bir pati sesi ve Tuna'nın kılıcını çekmesi.",
+     "problem": "Evcil hayvan kürenin etrafında koklayarak dolaşırken kaideyi hafifçe sallar.",
+     "surpriz": "Kaidenin dışındaki küçük boşluğa atılan ekmek kırıntısı hayvanın dikkatini başka yöne çeker.",
+     "cozum": "Tuna kırıntıyı dışarı fırlatarak hayvanın uzaklaşmasını sağlar ve gizli boşluğun kapağını sürgüler.",
+     "final": "Ekip sessizliğe gömülüp yarınki büyük küre tırmanışının rotasını netleştirir.",
+     "final_turu": "tatmin",
+     "yenilik_puani": 9,
+     "izlenme_potansiyeli": 10
     }
    }
   },
