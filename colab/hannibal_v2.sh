@@ -8,4 +8,5 @@ cp -n $S/ANLATIM.mp3 $S/ANLATIM_v1.mp3; cp -n $S/anlatim_sure.json $S/anlatim_su
 rm -rf /content/his; FILM=hannibal KLIP_DIR=/content/hdv python3 ai_motor/kurgu2.py say | tee $D/v2/plan.txt
 cd /content/hdv; set -- lejyon_akar adimlar kalkan_yakin lejyon_toplanir lejyon_derin kocbasi afrikali_bekler lejyon_yurur hat_carpisma geri_cekilis roma_yuklenir cuval_kus afrikali_doner yan_hucum ova_dortnal arka_hucum cember_kapandi sikisan_lejyon hat_guler yem_yakin kavis_kus teke_atli roma_atli_kacar zama zama_atli trebia_nehir yeni_lejyon atli_nehir hasdrubal_atli roma_halk; n=1
 while [ $# -gt 0 ]; do python3 /content/md3/colab/sayfa.py $D/v2/hareket$n.jpg 5 $(printf '%s_1.mp4 ' "${@:1:6}"); n=$((n+1)); [ $# -gt 6 ] && shift 6 || shift $#; done; cd /content/md3; echo "KONTROL_SAYFALARI $(date +%T)"
+until git pull -q && [ -e colab/TASARIM_HAZIR ]; do sleep 15; done      # tasarım son hâlini bekler
 [ "$1" = dur ] && exit; bash colab/film_hannibal.sh v2 2>&1 | tee /content/film.log
