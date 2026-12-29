@@ -8,16 +8,17 @@ import numpy as np
 BUR = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, BUR)
 from bilgi_ekrani import metin, buyuk, sar, yazitiplerini_kur, BASLIK_FONT as B, METIN_FONT as M, KREM, ALTIN
 W, H, FPS = 1920, 1080, 24
-KIRMIZI, MAVI, SOLUK = (.86, .20, .14), (.33, .55, .86), (.78, .74, .66)
+KIRMIZI, MAVI, SOLUK = (.86, .20, .14), (.33, .55, .86), (.92, .89, .82)
 TARAF = {0: KIRMIZI, 1: MAVI, 2: ALTIN}
 yum = lambda x: (lambda q: q * q * (3 - 2 * q))(min(1., max(0., x)))
 cik = lambda x: 1 - (1 - min(1., max(0., x))) ** 3
 gir = lambda t, a, s=.7: yum((t - a) / s)
+SAYDAM, KUCUK = .50, .80                   # kutu koyuluğu ve boyu çarpanı (kullanıcı kararı 29 Aralık: kutu kalsın ama arkadaki klibi kapatmasın)
 
 
 def perde(cr, x0, y0, x1, y1, duraklar):
     g = cairo.LinearGradient(x0, y0, x1, y1)
-    for p, a in duraklar: g.add_color_stop_rgba(p, .035, .03, .025, a)
+    for p, a in duraklar: g.add_color_stop_rgba(p, .035, .03, .025, a * .5)
     cr.set_source(g); cr.paint()
 
 
@@ -29,7 +30,8 @@ def cizgi(cr, x0, y0, x1, y1, q, renk=ALTIN, en=2.5, a=1.):
 
 def golge_metin(cr, s, x, y, boy, **k):
     a = k.get('alfa', 1.); g = dict(k, renk=(0, 0, 0), alfa=a * .55)
-    metin(cr, s, x + 2, y + 3, boy, **g); metin(cr, s, x, y, boy, **k)
+    for dx, dy, f in ((0, 0, .30), (-2, 0, .30), (2, 0, .30), (0, 2, .45), (2, 3, .55)): metin(cr, s, x + dx, y + dy, boy, **dict(g, alfa=a * f))      # kutu saydam: okunurluğu yazının kendi gölgesi taşır
+    metin(cr, s, x, y, boy, **k)
 
 
 def ust(cr, t, S, q):
@@ -125,7 +127,7 @@ def k_canli(cr, t, S, q):
         cr.select_font_face(f, cairo.FONT_SLANT_NORMAL, cairo.FONT_WEIGHT_BOLD if k else cairo.FONT_WEIGHT_NORMAL); cr.set_font_size(boy); en = max(en, cr.text_extents(m).width + (2.2 * len(m) if k else 0))
     en += 76; s = cik(t / .6); cr.save(); cr.rectangle(x - 24, y - 58, en * s, 116); cr.clip()
     g = cairo.LinearGradient(x - 24, 0, x - 24 + en, 0)
-    for p, u in ((0, .66), (.75, .5), (1, 0)): g.add_color_stop_rgba(p, .035, .03, .025, u * a)
+    for p, u in ((0, .66), (.75, .5), (1, 0)): g.add_color_stop_rgba(p, .035, .03, .025, u * a * .55)
     cr.set_source(g); cr.paint(); cr.restore()
     cizgi(cr, x - 24, y - 58, x - 24, y + 58, s, TARAF[S.get('taraf', 2)], 5, a)
     golge_metin(cr, buyuk(S['ad']), x, y - 12, 32, font=B, renk=ALTIN, alfa=a * gir(t, .25, .5), kalin=True, aralik=2)
@@ -147,9 +149,9 @@ def panel(cr, S, q, t, en, boy):
     """Buzlu cam bilgi paneli: arkadaki sahne bulanık ve koyu görünür, kenarda ince ışık, köşelerde nişan çizgileri, girişte tek ışık süpürmesi. İç köşesini verir."""
     x = W - 110 - en if S.get('sag') else 110; y = H - 90 - boy; s = cik(t / .7); ek = en * s
     cr.save(); cr.rectangle(x, y, ek, boy); cr.clip()
-    if CAM[0] is not None: cr.save(); cr.identity_matrix(); cr.scale(4, 4); cr.set_source_surface(CAM[0], 0, 0); cr.get_source().set_filter(cairo.FILTER_BILINEAR); cr.paint_with_alpha(q); cr.restore()
+    if CAM[0] is not None: cr.save(); cr.identity_matrix(); cr.scale(4, 4); cr.set_source_surface(CAM[0], 0, 0); cr.get_source().set_filter(cairo.FILTER_BILINEAR); cr.paint_with_alpha(q * .22); cr.restore()
     g = cairo.LinearGradient(x, y, x + en, y + boy)
-    for p, u in ((0, .74), (.6, .66), (1, .56)): g.add_color_stop_rgba(p, .030, .036, .045, u * q)
+    for p, u in ((0, .80), (.6, .66), (1, .46)): g.add_color_stop_rgba(p, .030, .036, .045, u * q * SAYDAM)
     cr.set_source(g); cr.paint(); g = cairo.LinearGradient(0, y, 0, y + boy); g.add_color_stop_rgba(0, 1, 1, 1, .085 * q); g.add_color_stop_rgba(.22, 1, 1, 1, 0); cr.set_source(g); cr.paint()
     v = (t - .25) / 1.1
     if 0 < v < 1: m = x - 260 + (en + 520) * yum(v); g = cairo.LinearGradient(m - 200, y, m + 200, y + 70); g.add_color_stop_rgba(0, 1, .93, .78, 0); g.add_color_stop_rgba(.5, 1, .93, .78, .15 * q); g.add_color_stop_rgba(1, 1, .93, .78, 0); cr.set_source(g); cr.paint()
@@ -196,8 +198,8 @@ def k_ordu(cr, t, S, q):
     """Nokta nokta ordu karşılaştırması (bir nokta = 1.000 kişi). ordular: [[ad, aralık, en az, en çok, taraf], ...] (bin kişi)"""
     x, y = panel(cr, S, q, t, 1180, 330); yy = y + 82
     for i, (ad, ar, az, cok, tr) in enumerate(S['ordular']):
-        r = TARAF[tr]; z = .5 + i * .7; a = q * gir(t, z); golge_metin(cr, buyuk(ad), x, yy + 26, 28, font=B, renk=KREM, alfa=a, kalin=True); golge_metin(cr, ar, x, yy + 66, 32, font=M, renk=r, alfa=a)
-        for j in range(cok): b = q * gir(t, z + .1 + j * 1.5 / cok, .3); nokta(cr, x + 330 + (j % 50) * 16, yy + 16 + (j // 50) * 20, 5.6, r, b * (1 if j < az else .32))
+        r = TARAF[tr]; z = .5 + i * .7; a = q * gir(t, z); golge_metin(cr, buyuk(ad), x, yy + 26, 28, font=B, renk=KREM, alfa=a, kalin=True); golge_metin(cr, ar, x, yy + 66, 34, font=M, renk=tuple(.55 * k + .45 for k in r), alfa=a)
+        for j in range(cok): b = q * gir(t, z + .1 + j * 1.5 / cok, .3); nokta(cr, x + 330 + (j % 50) * 16, yy + 16 + (j // 50) * 20, 5.6, r, b * (1 if j < az else .6))
         yy += 100
     golge_metin(cr, S.get('not', "Bir nokta 1.000 kişi · soluk noktalar: üst tahmin"), x, y + 306, 27, font=M, renk=SOLUK, alfa=q * gir(t, 1.6))
 
@@ -279,7 +281,7 @@ def k_taktik(cr, t, S, q):
     if len(ZEM) < 2:
         _zemin(); f = ZEM[0][1]; yy, xx = np.mgrid[0:510, 0:756].astype(np.float32); V = yy / 510; v = (-.80 + np.sqrt(.64 + .8 * V)) / .4; w = .74 + .26 * v; U = .5 + (xx / 756 - .5) / w
         g = cv2.remap(f, 220 + U * 720, v * 520, cv2.INTER_LINEAR, borderMode=cv2.BORDER_REFLECT); pus = (np.clip(1.15 - v * 2.2, 0, 1) * .42)[..., None]; g = (g * (1 - pus) + np.array([70, 62, 56, 255]) * pus).astype(np.uint8); g[..., 3] = 255; g = np.ascontiguousarray(g); ZEM.append((cairo.ImageSurface.create_for_data(memoryview(g), cairo.FORMAT_ARGB32, 756, 510), g))
-    cr.save(); cr.rectangle(x0, y0, G, boy); cr.clip(); cr.set_source_surface(ZEM[1][0], x0, y0); cr.paint_with_alpha(.96 * q * gir(t, .15)); X_ = lambda uu, vv: (lambda m: (x0 + 30 + (G - 60) * m[0], y0 + 8 + (boy - 16) * m[1], m[2]))(_masa(uu, vv))
+    cr.save(); cr.rectangle(x0, y0, G, boy); cr.clip(); cr.set_source_surface(ZEM[1][0], x0, y0); cr.paint_with_alpha(.58 * q * gir(t, .15)); X_ = lambda uu, vv: (lambda m: (x0 + 30 + (G - 60) * m[0], y0 + 8 + (boy - 16) * m[1], m[2]))(_masa(uu, vv))
     for i in range(0, 9): p, r = X_(i / 8, 0), X_(i / 8, 1); cizgi(cr, p[0], p[1], r[0], r[1], cik((t - .3) / 1.), KREM, 1, a * .07)
     for i in range(0, 7): p, r = X_(-.1, i / 6), X_(1.1, i / 6); cizgi(cr, p[0], p[1], r[0], r[1], cik((t - .3) / 1.), KREM, 1, a * .07)
     B_ = []
@@ -300,10 +302,10 @@ def k_taktik(cr, t, S, q):
 
 def k_serit(cr, t, S, q):
     """Üstte ince akış şeridi: savaşın evreleri, şimdiki evre parlak. simdi: evre no, once: önceki evre (değişim canlandırılır)."""
-    n = len(S['evre']); en = 1240; x = (W - en) / 2; y = 74; u = S['once'] + (S['simdi'] - S['once']) * yum((t - S.get('an', 0) - .3) / 1.) if S.get('once') is not None else S['simdi']; X = lambda i: x + en * i / (n - 1)
+    cr.translate(W / 2, 20); cr.scale(.78, .78); cr.translate(-W / 2, -20); n = len(S['evre']); en = 1240; x = (W - en) / 2; y = 74; u = S['once'] + (S['simdi'] - S['once']) * yum((t - S.get('an', 0) - .3) / 1.) if S.get('once') is not None else S['simdi']; X = lambda i: x + en * i / (n - 1)
     cr.save(); cr.rectangle(x - 110, 34, en + 220, 104); cr.clip()
-    if CAM[0] is not None: cr.save(); cr.identity_matrix(); cr.scale(4, 4); cr.set_source_surface(CAM[0], 0, 0); cr.paint_with_alpha(q); cr.restore()
-    cr.set_source_rgba(.030, .036, .045, .66 * q); cr.paint(); cr.restore(); cr.new_path(); cr.rectangle(x - 109.5, 34.5, en + 219, 103); cr.set_source_rgba(1, .95, .85, .17 * q); cr.set_line_width(1); cr.stroke()
+    if CAM[0] is not None: cr.save(); cr.identity_matrix(); cr.scale(4, 4); cr.set_source_surface(CAM[0], 0, 0); cr.paint_with_alpha(q * .15); cr.restore()
+    cr.set_source_rgba(.030, .036, .045, .24 * q); cr.paint(); cr.restore(); cr.new_path(); cr.rectangle(x - 109.5, 34.5, en + 219, 103); cr.set_source_rgba(1, .95, .85, .10 * q); cr.set_line_width(1); cr.stroke()
     cizgi(cr, x, y, x + en, y, 1, SOLUK, 2, q * .4); cizgi(cr, x, y, X(u), y, 1, ALTIN, 3, q); isik(cr, X(u), y, 26, (1., .86, .55), q * .75)
     for i, ad in enumerate(S['evre']): k = max(0., 1 - abs(i - u)); gecti = i <= u + .02; nokta(cr, X(i), y, 6 + 3 * k, ALTIN if gecti else SOLUK, q * (1 if gecti else .55)); golge_metin(cr, ad, X(i), y + 44, 30 + 4 * k, font=M, renk=KREM if k > .5 else SOLUK, alfa=q * (.8 + .2 * k), hiza="orta")
 
@@ -318,6 +320,63 @@ def k_kiyas(cr, t, S, q):
         golge_metin(cr, buyuk(ad), x + 600, Y - 4, 34, font=B, renk=r, alfa=a, kalin=True); golge_metin(cr, ac, x + 600, Y + 40, 34, font=M, renk=KREM, alfa=q * gir(t, z + .4), en_cok=590)
 
 
+def _yol(cr, P, kapa=False):
+    cr.new_path(); cr.move_to(*P[0]); [cr.line_to(*p) for p in P[1:]]; kapa and cr.close_path()
+
+
+def _oval(cr, x, y, a, b):
+    cr.new_path(); cr.save(); cr.translate(x, y); cr.scale(a, b); cr.arc(0, 0, 1, 0, 6.2832); cr.restore()
+
+
+def _bas(cr, renk, q, dolgu=.16, en=3.2):
+    cr.set_source_rgba(*renk, q * dolgu); cr.fill_preserve(); cr.set_source_rgba(0, 0, 0, q * .45); cr.set_line_width(en + 3); cr.stroke_preserve(); cr.set_source_rgba(*renk, q); cr.set_line_width(en); cr.stroke()
+
+
+def _insan(cr, x, y, h, renk, q):
+    """Ölçek için sade insan işareti: ayak (x, y), boy h."""
+    nokta(cr, x, y - h * .90, h * .095, renk, q); cr.new_path(); cr.set_line_cap(cairo.LINE_CAP_ROUND); cr.set_source_rgba(*renk, q); cr.set_line_width(h * .17); cr.move_to(x, y - h * .70); cr.line_to(x, y - h * .42); cr.stroke(); cr.set_line_width(h * .075)
+    for d in (-1, 1): cr.move_to(x + d * h * .045, y - h * .42); cr.line_to(x + d * h * .06, y - 2); cr.stroke(); cr.move_to(x + d * h * .09, y - h * .72); cr.line_to(x + d * h * .13, y - h * .44); cr.stroke()
+
+
+def _olcu(cr, x, y0, y1, yazi, q, u):
+    cizgi(cr, x, y1, x, y1 + (y0 - y1) * 1., u, ALTIN, 2, q); [cizgi(cr, x - 8, y, x + 8, y, 1, ALTIN, 2, q * u) for y in (y0, y1)]; golge_metin(cr, yazi, x + 16, (y0 + y1) / 2 + 9, 28, font=M, renk=ALTIN, alfa=q * u)
+
+
+def k_cizim(cr, t, S, q):
+    """Tarihî çizim + iki satır bilgi. cizim: lejyon | kalkan | galya | sal | sapan | sur | zirh | yuzuk | ordek (taraf rengi ince çizgi; gerçek ölçüler yazılır)."""
+    c = S['cizim']; gen = dict(lejyon=470, kalkan=350, galya=410, sal=440, sapan=320, sur=490, zirh=300, yuzuk=250)[c]; x, y = panel(cr, S, q, t, gen + 560, 330); X, Y = x, y + 80; a = q * gir(t, .35); u = cik((t - .4) / 1.3); r = TARAF[S.get('taraf', 0)]; ac = tuple(.45 * k + .55 * m for k, m in zip(r, KREM))
+    if c == 'lejyon':                                   # üç hat, dama düzeni (üstten)
+        for i, (ad, w, n) in enumerate((("hastati · genç", 30, 10), ("principes · usta", 30, 10), ("triarii · tecrübeli", 18, 10))):
+            for j in range(n):
+                z = q * gir(t, .4 + i * .45 + j * .03, .35); cr.new_path(); cr.rectangle(X + j * 42 + (21 if i % 2 else 0) - (0 if i % 2 else 0), Y + i * 76, 28, w); _bas(cr, ac, z, .35, 2)
+            golge_metin(cr, ad, X, Y + i * 76 + 58, 25, font=M, renk=KREM, alfa=q * gir(t, .7 + i * .45))
+    elif c == 'kalkan':                                 # scutum
+        cr.new_path(); w, h = 118, 214; x0, y0 = X + 60, Y + 4; cr.move_to(x0 + 22, y0); cr.curve_to(x0 + 45, y0 - 12, x0 + w - 45, y0 - 12, x0 + w - 22, y0); cr.curve_to(x0 + w + 8, y0 + 50, x0 + w + 8, y0 + h - 50, x0 + w - 22, y0 + h); cr.curve_to(x0 + w - 45, y0 + h + 12, x0 + 45, y0 + h + 12, x0 + 22, y0 + h); cr.curve_to(x0 - 8, y0 + h - 50, x0 - 8, y0 + 50, x0 + 22, y0); cr.close_path(); _bas(cr, r, a, .30)
+        cizgi(cr, x0 + w / 2, y0 + 8, x0 + w / 2, y0 + h - 8, u, KREM, 5, a); _oval(cr, x0 + w / 2, y0 + h / 2, 15, 34); _bas(cr, KREM, a, .5, 2.5); _olcu(cr, x0 + w + 34, y0 - 6, y0 + h + 6, "1,2 m", a, u)
+    elif c == 'galya':                                  # uzun Galya kalkanı + yuvarlak İber kalkanı
+        _oval(cr, X + 70, Y + 108, 54, 112); _bas(cr, ac, a, .25); cizgi(cr, X + 70, Y + 6, X + 70, Y + 210, u, KREM, 4, a); _oval(cr, X + 70, Y + 108, 13, 30); _bas(cr, KREM, a, .5, 2.5); golge_metin(cr, "Galya", X + 136, Y + 40, 28, font=M, renk=ALTIN, alfa=a * u)
+        z = q * gir(t, .9); _oval(cr, X + 262, Y + 142, 56, 56); _bas(cr, ac, z, .25); _oval(cr, X + 262, Y + 142, 17, 17); _bas(cr, KREM, z, .5, 2.5); golge_metin(cr, "İber", X + 330, Y + 190, 28, font=M, renk=ALTIN, alfa=z)
+    elif c == 'sal':                                    # üstten: yan yana kütükler, toprak, kıyı
+        for i in range(9): cr.new_path(); cr.rectangle(X + 40, Y + 6 + i * 15, 330 * cik((t - .4 - i * .06) / .7), 12); cr.set_source_rgba(.60, .42, .25, a * .85); cr.fill()
+        z = q * gir(t, 1.2); cr.new_path(); cr.rectangle(X + 40, Y + 22, 330, 104); cr.set_source_rgba(.50, .42, .28, z * .75); cr.fill(); golge_metin(cr, "toprak örtü", X + 205, Y + 84, 28, font=M, renk=KREM, alfa=z, hiza="orta"); cizgi(cr, X + 12, Y - 6, X + 12, Y + 150, u, ALTIN, 4, a); golge_metin(cr, "kıyı", X - 4, Y + 178, 24, font=M, renk=SOLUK, alfa=a)
+        cizgi(cr, X + 40, Y + 164, X + 370, Y + 164, u, ALTIN, 2, a); golge_metin(cr, "iskele boyu 60 m kadar", X + 205, Y + 204, 28, font=M, renk=ALTIN, alfa=a * u, hiza="orta")
+    elif c == 'sapan':                                  # dönen sapan ve kurşun mermi
+        w = t * 7.; cx, cy = X + 120, Y + 118; ux, uy = cx + 92 * np.cos(w), cy + 92 * np.sin(w) * .82; cr.new_path(); cr.save(); cr.translate(cx, cy); cr.scale(92, 75); cr.arc(0, 0, 1, w - 2.2, w); cr.restore(); cr.set_source_rgba(*KREM, a * .30); cr.set_line_width(3); cr.stroke(); cizgi(cr, cx - 3, cy, ux, uy, 1, KREM, 2.4, a); cizgi(cr, cx + 3, cy, ux, uy, 1, KREM, 2.4, a); _oval(cr, ux, uy, 12, 8); _bas(cr, ALTIN, a, .9, 2); nokta(cr, cx, cy, 6, ac, a)
+        golge_metin(cr, "taş ya da kurşun", cx, Y + 226, 26, font=M, renk=ALTIN, alfa=a * u, hiza="orta")
+    elif c == 'sur':                                    # Servius Suru kesiti + insan ölçeği
+        for i in range(7):
+            for j in range(4): k = q * gir(t, .35 + (6 - i) * .12, .3); cr.new_path(); cr.rectangle(X + 20 + j * 56 + (28 if i % 2 else 0), Y + i * 29, 53, 26); cr.set_source_rgba(.74, .66, .50, k * .42); cr.fill_preserve(); cr.set_source_rgba(*KREM, k * .8); cr.set_line_width(1.6); cr.stroke()
+        _insan(cr, X + 306, Y + 203, 36, KREM, a); _olcu(cr, X + 344, Y, Y + 203, "10 m", a, u); cizgi(cr, X, Y + 205, X + 380, Y + 205, 1, SOLUK, 2, a)
+    elif c == 'zirh':                                   # halka zırh örgüsü
+        cr.save(); cr.rectangle(X + 10, Y, 240, 210); cr.clip()
+        for i in range(8):
+            for j in range(10): _oval(cr, X + 10 + j * 28 + (14 if i % 2 else 0), Y + 12 + i * 27, 16, 16); cr.set_source_rgba(0, 0, 0, a * .4); cr.set_line_width(6); cr.stroke_preserve(); cr.set_source_rgba(.80, .83, .87, q * gir(t, .35 + i * .08, .3)); cr.set_line_width(3); cr.stroke()
+        cr.restore()
+    else:                                               # yuzuk: altın mühür yüzüğü
+        cx, cy = X + 110, Y + 130; _oval(cr, cx, cy, 78, 78); cr.set_source_rgba(0, 0, 0, a * .45); cr.set_line_width(21); cr.stroke_preserve(); cr.set_source_rgba(.93, .72, .28, a); cr.set_line_width(15); cr.stroke(); _oval(cr, cx, cy - 84, 42, 24); _bas(cr, (.96, .80, .38), a, .85, 3); isik(cr, cx - 18 + 40 * ((t * .5) % 1), cy - 90, 34, (1., .95, .8), a * .55)
+    tx = x + gen; [golge_metin(cr, m, tx, y + 128 + j * 52, 38 if j == 0 else 32, font=M, renk=KREM if j == 0 else SOLUK, alfa=q * gir(t, .6 + .3 * j), en_cok=520) for j, m in enumerate(S['satir'])]
+
+
 def k_isaret(cr, t, S, q):
     """Sahnenin içini gösteren işaretler: noktadan çıkan ince çizgi ve etiket. nokta: [[x, y, dx, dy, ad, açıklama, taraf], ...] (x, y 0-1 ekran). iz verilirse nokta kareyle birlikte kayar."""
     for i, (nx, ny, dx, dy, ad, ac, tr) in enumerate(S['nokta']):
@@ -328,13 +387,13 @@ def k_isaret(cr, t, S, q):
         cr.select_font_face(B, cairo.FONT_SLANT_NORMAL, cairo.FONT_WEIGHT_BOLD); cr.set_font_size(36); en = cr.text_extents(buyuk(ad)).width + 2 * len(ad); cr.select_font_face(M, cairo.FONT_SLANT_NORMAL, cairo.FONT_WEIGHT_NORMAL); cr.set_font_size(35); en = max(en, cr.text_extents(ac).width) + 44; EX = min(EX, W - 70 - en) if d > 0 else max(EX, 70 + en); EY = min(max(EY, 120), H - 130); x0 = EX if d > 0 else EX - en; boyu = max(1., ((EX - X) ** 2 + (EY - Y) ** 2) ** .5); cizgi(cr, X + (EX - X) * 15 / boyu, Y + (EY - Y) * 15 / boyu, EX, EY, u, KREM, 2.2, a)
         if v > 0:
             cr.save(); cr.rectangle(x0 if d > 0 else EX - en * v, EY - 54, en * v, 112); cr.clip()
-            if CAM[0] is not None: cr.save(); cr.identity_matrix(); cr.scale(4, 4); cr.set_source_surface(CAM[0], 0, 0); cr.paint_with_alpha(a); cr.restore()
-            cr.set_source_rgba(.030, .036, .045, .58 * a); cr.paint(); cr.restore(); cizgi(cr, EX, EY - 54, EX, EY + 58, v, TARAF[tr], 5, a)
+            if CAM[0] is not None: cr.save(); cr.identity_matrix(); cr.scale(4, 4); cr.set_source_surface(CAM[0], 0, 0); cr.paint_with_alpha(a * .2); cr.restore()
+            cr.set_source_rgba(.030, .036, .045, .30 * a); cr.paint(); cr.restore(); cizgi(cr, EX, EY - 54, EX, EY + 58, v, TARAF[tr], 5, a)
             golge_metin(cr, buyuk(ad), x0 + 22, EY - 8, 36, font=B, renk=KREM, alfa=a * gir(t, z + .5, .4), kalin=True, aralik=2); golge_metin(cr, ac, x0 + 22, EY + 38, 35, font=M, renk=ALTIN, alfa=a * gir(t, z + .7, .4))
 
 
-TUR = dict(serit=k_serit, isaret=k_isaret, kesit=k_kesit, kalan=k_kalan, taktik=k_taktik, kiyas=k_kiyas, zincir=k_zincir, saat=k_saat, ordu=k_ordu, sayac=k_sayac, canli=k_canli, duzen=k_duzen, isim=k_isim, tarih=k_tarih, sayi=k_sayi, liste=k_liste, durum=k_durum, cizelge=k_cizelge, tek=k_tek)
-PANELLI = {'serit', 'canli', 'isaret', 'zincir', 'saat', 'ordu', 'sayac', 'kesit', 'kalan', 'taktik', 'kiyas'}
+TUR = dict(cizim=k_cizim, serit=k_serit, isaret=k_isaret, kesit=k_kesit, kalan=k_kalan, taktik=k_taktik, kiyas=k_kiyas, zincir=k_zincir, saat=k_saat, ordu=k_ordu, sayac=k_sayac, canli=k_canli, duzen=k_duzen, isim=k_isim, tarih=k_tarih, sayi=k_sayi, liste=k_liste, durum=k_durum, cizelge=k_cizelge, tek=k_tek)
+PANELLI = {'cizim', 'serit', 'canli', 'isaret', 'zincir', 'saat', 'ordu', 'sayac', 'kesit', 'kalan', 'taktik', 'kiyas'}
 ORTEN = {'sayi', 'liste', 'durum', 'cizelge', 'duzen'}     # tam ekran kartlar: arkadaki klip kararır ve buğulanır
 
 
@@ -348,17 +407,18 @@ def ciz(kare, t, S, sure):
 
 
 def _ciz(kare, t, S, sure):
+    if S['tur'] not in ORTEN and S['tur'] != 'serit' and sure > 4.6 and not EKLE['top']: sure = max(4., sure - 1.)      # uzun sahnede kart önce çıkar, son saniye tertemiz
     q = yum(t / .35) * yum((sure - t) / .5)        # giriş ve çıkış
     if S['tur'] in ORTEN and q > 0:
-        k = cv2.GaussianBlur(cv2.resize(kare, (W // 4, H // 4), interpolation=cv2.INTER_AREA), (0, 0), 3.2)
-        k = cv2.convertScaleAbs(cv2.resize(k, (W, H), interpolation=cv2.INTER_CUBIC), alpha=.34)
+        k = cv2.GaussianBlur(cv2.resize(kare, (W // 4, H // 4), interpolation=cv2.INTER_AREA), (0, 0), 1.1)
+        k = cv2.convertScaleAbs(cv2.resize(k, (W, H), interpolation=cv2.INTER_CUBIC), alpha=.56)
         kare = cv2.addWeighted(kare, 1 - q, k, q, 0)
     if S['tur'] in PANELLI:                      # buzlu cam için sahnenin bulanık hâli (çeyrek boy)
         bz = cv2.cvtColor(cv2.GaussianBlur(cv2.resize(kare, (W // 4, H // 4), interpolation=cv2.INTER_AREA), (0, 0), 5), cv2.COLOR_RGB2BGRA); CAM[0] = cairo.ImageSurface.create_for_data(memoryview(bz), cairo.FORMAT_ARGB32, W // 4, H // 4)
     b = cv2.cvtColor(kare, cv2.COLOR_RGB2BGRA); y = cairo.ImageSurface.create_for_data(memoryview(b), cairo.FORMAT_ARGB32, W, H)
-    if S['tur'] in ('zincir', 'saat', 'ordu', 'sayac', 'kesit', 'kalan', 'taktik', 'kiyas') and sure < 3.8: t *= 3.8 / sure        # kısa sahnede animasyon hızlanır, okumaya süre kalır
-    c = cairo.Context(y); o = S.get('olcek', 1.)
-    if o != 1: c.translate(96, H - 72); c.scale(o, o); c.translate(-96, -(H - 72))      # sol alt köşe sabit, kart büyür (telefonda okunsun)
+    if S['tur'] in ('zincir', 'saat', 'cizim', 'ordu', 'sayac', 'kesit', 'kalan', 'taktik', 'kiyas') and sure < 3.8: t *= 3.8 / sure        # kısa sahnede animasyon hızlanır, okumaya süre kalır
+    c = cairo.Context(y); o = S.get('olcek', 1.) * (KUCUK if S['tur'] in PANELLI and S['tur'] not in ('serit', 'isaret') or S['tur'] in ('isim', 'tarih', 'tek') else 1.)
+    if o != 1: ax = W - 96 if S.get('sag') else 96; c.translate(ax, H - 72); c.scale(o, o); c.translate(-ax, -(H - 72))      # alt köşe sabit; perdeler paint ile bütün ekrana yayılır
     TUR[S['tur']](c, t, S, q); y.flush()
     return cv2.cvtColor(b, cv2.COLOR_BGRA2RGB)
 

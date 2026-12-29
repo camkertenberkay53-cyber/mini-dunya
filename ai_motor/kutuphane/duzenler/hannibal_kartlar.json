@@ -183,23 +183,27 @@
  },
  "gisgo2": {
   "tur": "canli",
-  "ad": "Hannibal'ın cevabı",
-  "alt": "O kalabalıkta senin adında kimse yok",
-  "ek": "Plutarkhos bu sözü Fabius'un hayatında aktarır",
+  "ad": "Kaynağı kim?",
+  "alt": "Bu konuşmayı Plutarkhos aktarır",
+  "ek": "Fabius'un hayatını anlatırken",
   "olcek": 1.18
  },
  "gulus": {
   "tur": "canli",
-  "ad": "Bir şakanın gücü",
-  "alt": "Kaygı yerini güvene bıraktı",
-  "ek": "Askerler, komutanlarının rahatlığını gördü",
+  "ad": "Gisgo adı",
+  "alt": "Kartaca'da çok yaygın bir addı",
+  "ek": "Şaka bu yüzden tuttu: düşmanda bir tane bile yok",
   "olcek": 1.18
  },
  "moral": {
-  "tur": "canli",
-  "ad": "Hattın önünde",
-  "alt": "Bire karşı neredeyse iki",
-  "ek": "Hafif birlikler ve sapancılar en önde",
+  "tur": "cizim",
+  "cizim": "sapan",
+  "ad": "Balear sapancıları",
+  "taraf": 1,
+  "satir": [
+   "Hannibal'ın en öndeki hafif birliği",
+   "Ünleri bütün Akdeniz'e yayılmıştı"
+  ],
   "olcek": 1.18
  },
  "mago": {
@@ -214,30 +218,30 @@
  },
  "ders": {
   "tur": "canli",
-  "ad": "İki bin yıllık ders",
-  "alt": "Bugün hâlâ harp okullarında anlatılıyor",
-  "ek": "Askerî dildeki adı: çift taraflı kuşatma",
+  "ad": "Çift taraflı kuşatma",
+  "alt": "Cannae'nin askerî dildeki adı",
+  "ek": "Harp okullarında hâlâ ders olarak işlenir",
   "olcek": 1.18
  },
  "soru1": {
   "tur": "canli",
-  "ad": "Birinci soru",
-  "alt": "Az olan, çok olanı nasıl çembere aldı?",
-  "ek": "Yaklaşık 50 bin kişi, 80 binden fazlasına karşı",
+  "ad": "Sayıca az olan kazandı",
+  "alt": "Yaklaşık 50 bin kişi, 80 binden fazlasını sardı",
+  "ek": "Polibios'un verdiği sayılar",
   "olcek": 1.18
  },
  "soru2": {
   "tur": "canli",
-  "ad": "İkinci soru",
-  "alt": "Kazanan neden savaşı kaybetti?",
-  "ek": "Cannae'den sonra savaş 14 yıl daha sürdü",
+  "ad": "Savaş 14 yıl daha sürdü",
+  "alt": "Cannae MÖ 216, son çarpışma Zama MÖ 202",
+  "ek": "Kazanılan büyük meydan savaşı barışı getirmedi",
   "olcek": 1.18
  },
  "yemin": {
   "tur": "canli",
   "ad": "Hannibal'ın yemini",
-  "alt": "Yıllar sonra kendisinin anlattığı aktarılır",
-  "ek": "Polibios: Suriye kralı Antiokhos'a anlatmış",
+  "alt": "Yıllar sonra kral Antiokhos'a kendisi anlatmış",
+  "ek": "Kaynak: Polibios, 3. kitap",
   "olcek": 1.18
  },
  "alp": {
@@ -249,16 +253,16 @@
  },
  "kabile": {
   "tur": "canli",
-  "ad": "Dağ kabileleri",
-  "alt": "Dar geçitte yukarıdan saldırdılar",
-  "ek": "Kaynaklar en ağır kayıpların burada verildiğini yazar",
+  "ad": "Allobroglar",
+  "alt": "Dar geçitte yukarıdan saldıran dağ halkı",
+  "ek": "En ağır kayıplardan biri burada verildi",
   "olcek": 1.18
  },
  "patika": {
   "tur": "canli",
-  "ad": "En büyük tehlike",
-  "alt": "Kılıç değil, yol",
-  "ek": "Ürken yük hayvanları kolu uçuruma sürüklüyordu",
+  "ad": "Kaybın büyüğü yolda verildi",
+  "alt": "Ürken yük hayvanları kolu uçuruma sürükledi",
+  "ek": "Kaynak: Polibios, 3. kitap",
   "olcek": 1.18
  },
  "yolac": {
@@ -311,31 +315,35 @@
   "olcek": 1.18
  },
  "duvar": {
-  "tur": "canli",
-  "ad": "Lejyonlar",
-  "alt": "Kalkan kalkana, omuz omuza",
-  "ek": "Bölükler her zamankinden sıkışık dizildi",
+  "tur": "cizim",
+  "cizim": "kalkan",
+  "ad": "Scutum",
+  "taraf": 0,
+  "satir": [
+   "Lejyonerin uzun kalkanı",
+   "Ahşap ve deri, 10 kiloya yakın"
+  ],
   "olcek": 1.18
  },
  "direndi": {
   "tur": "canli",
-  "ad": "Merkez direniyor",
-  "alt": "Galyalılar ve İberler ilk darbeyi karşıladı",
-  "ek": "Hannibal ve Mago da bu hattaydı",
+  "ad": "İlk darbe",
+  "alt": "Galyalılar ve İberler karşıladı",
+  "ek": "Livius: Galyalılar belden yukarısı çıplak savaştı",
   "olcek": 1.18
  },
  "sandi": {
   "tur": "canli",
-  "ad": "Romalıların gördüğü",
-  "alt": "Kaçan bir merkez. Gerçekte bir tuzak",
-  "ek": "Trebia'da merkezi gerçekten yarmışlardı",
+  "ad": "Romalılar neden inandı?",
+  "alt": "Trebia'da merkezi gerçekten yarmışlardı",
+  "ek": "10 bin asker o gün çemberden çıkmıştı",
   "olcek": 1.18
  },
  "cuval": {
   "tur": "canli",
-  "ad": "Çuval",
-  "alt": "İlerledikçe yanlar açıkta kalıyor",
-  "ek": "Arkadakiler öndekileri içeri itiyordu",
+  "ad": "Derin diziliş tersine döndü",
+  "alt": "Arkadakiler öndekileri içeri itti",
+  "ek": "Yanlar açıkta kaldı",
   "olcek": 1.18
  },
  "kapandi": {
@@ -361,16 +369,20 @@
  },
  "kayip0": {
   "tur": "canli",
-  "ad": "Savaştan sonra",
-  "alt": "Dönemin kaynakları bile sayıda anlaşamıyor",
-  "ek": "Yazdıkları sayılar arasında 20 binden fazla fark var",
+  "ad": "Kaynaklar uzlaşmıyor",
+  "alt": "Polibios ile Livius arasında 20 binden fazla fark var",
+  "ek": "İkisi de savaştan sonra yazdı",
   "olcek": 1.18
  },
  "sur": {
-  "tur": "canli",
-  "ad": "Roma surları",
-  "alt": "Yaklaşık on bir kilometre taş duvar",
-  "ek": "Kuşatma için makine, zaman ve erzak gerekirdi",
+  "tur": "cizim",
+  "cizim": "sur",
+  "ad": "Servius Suru",
+  "taraf": 0,
+  "satir": [
+   "Roma'yı saran 11 km'lik taş duvar",
+   "Hannibal'ın kuşatma makinesi yoktu"
+  ],
   "olcek": 1.18
  },
  "bekledi": {
@@ -382,9 +394,9 @@
  },
  "merkez": {
   "tur": "canli",
-  "ad": "Hannibal'ın yeri",
-  "alt": "Kardeşi Mago ile birlikte merkezde",
-  "ek": "Geri çekilen hattın dağılmaması ona bağlıydı",
+  "ad": "Komutan ateş hattında",
+  "alt": "Hannibal ve kardeşi Mago merkezde durdu",
+  "ek": "Geri çekilen hat dağılmasın diye",
   "olcek": 1.18
  },
  "karar": {
@@ -567,24 +579,14 @@
   "olcek": 1.18
  },
  "lejyon": {
-  "tur": "zincir",
-  "ad": "Bir lejyon",
-  "adim": [
-   [
-    "5.000",
-    "yaya kadar"
-   ],
-   [
-    "300",
-    "atlı"
-   ],
-   [
-    "3 sıra",
-    "genç, usta, tecrübeli"
-   ]
+  "tur": "cizim",
+  "cizim": "lejyon",
+  "ad": "Bir lejyonun üç hattı",
+  "taraf": 0,
+  "satir": [
+   "4 - 5 bin yaya, 300 atlı",
+   "Her hat öndekinin boşluğunu kapatır"
   ],
-  "hiz": 2.4,
-  "en": 1150,
   "olcek": 1.18
  },
  "taktik1": {
@@ -632,24 +634,15 @@
   "olcek": 1.18
  },
  "sal": {
-  "tur": "zincir",
-  "ad": "Filler nasıl geçti?",
-  "adim": [
-   [
-    "Sal",
-    "dev kütüklerden"
-   ],
-   [
-    "Toprak",
-    "üstüne serildi"
-   ],
-   [
-    "Çeki",
-    "kayıklar götürdü"
-   ]
+  "tur": "cizim",
+  "cizim": "sal",
+  "ad": "Fil salı",
+  "taraf": 1,
+  "satir": [
+   "Yan yana bağlanmış kütükler",
+   "Kıyıya bağlandı, üstü toprakla örtüldü",
+   "Kaynak: Polibios"
   ],
-  "hiz": 2.8,
-  "en": 1100,
   "olcek": 1.18
  },
  "okuz": {
@@ -663,43 +656,35 @@
   "olcek": 1.18
  },
  "yuzuk": {
-  "tur": "zincir",
+  "tur": "cizim",
+  "cizim": "yuzuk",
   "ad": "Altın yüzük",
-  "adim": [
-   [
-    "Kim takardı?",
-    "Romalı soylular"
-   ],
-   [
-    "Kaç tane?",
-    "en az bir ölçek dolusu"
-   ],
-   [
-    "Anlamı",
-    "yönetici sınıfın kaybı"
-   ]
+  "taraf": 0,
+  "satir": [
+   "Senatörlerin ve soyluların işareti",
+   "Livius: en az bir ölçek dolusu"
   ],
-  "hiz": 2.8,
-  "en": 1300,
   "olcek": 1.18
  },
  "galyali": {
-  "tur": "sayac",
-  "ad": "Merkez",
-  "say": 24000,
+  "tur": "cizim",
+  "cizim": "galya",
+  "ad": "Merkezdeki kalkanlar",
+  "taraf": 1,
   "satir": [
-   "kadar Galyalı ve İber",
-   "Modern tahmin"
+   "24 bin kadar Galyalı ve İber",
+   "Bölükler yan yana, karışık dizildi"
   ],
   "olcek": 1.18
  },
  "afrikali": {
-  "tur": "sayac",
-  "ad": "Afrikalı piyade",
-  "say": 10000,
+  "tur": "cizim",
+  "cizim": "zirh",
+  "ad": "Halka zırh",
+  "taraf": 1,
   "satir": [
-   "kadar tecrübeli asker",
-   "Roma zırhı kuşanmış"
+   "10 bin kadar Afrikalı piyade",
+   "Önceki savaşlarda alınan Roma zırhları"
   ],
   "olcek": 1.18
  },
