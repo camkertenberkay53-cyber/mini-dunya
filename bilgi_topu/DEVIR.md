@@ -39,3 +39,10 @@ Ayrım kuralları: `bilgi_topu/AYRIM.md`. Tam metin ve sahneler: Claude doküman
 11. Işık, ısı, su. Hepsi aynı kabloya bağlı.
 12. Bir tek deniz direniyor. İçinde hâlâ eski Güneş'in ısısı var.
 13. Işık geri geldi. Sıcak gelmedi. Kar, ışığın çoğunu uzaya geri gönderiyor.
+
+## 29 Aralık akşam durumu
+- Kullanıcı: belgesel değil felaket filmi; kesintisiz 15–20 sn sahneler, kaçan insanlar, kaos. PC kapalıyken üretim durmaz.
+- Makine `bilgi-topu-2` (RTX 5090, 1,41 $/saat) `gece_plan_v2.json` ile çekiyor: ışığın sönmesi/kar/buz (ilk+son kare), 10 kaos sahnesi (2x10 sn zincir, `onceki`), 50 uzun plan. 19:20'de çekim biter, `kurgu.py` filmi kurar.
+- Colab hücresi klipleri ve `BT_GUNES_FILM_v1_*.mp4` dosyalarını Drive `BILGI_TOPU/01_GUNES_30_GUN/klipler` içine taşır. Film alınınca makine silinir, en geç 21:30.
+- Filmde seslendirme ve müzik YOK: metin onayı yok, cümleler ekran yazısı. Klip sesi LTX üretimi, gerçek kayıt değil.
+- Sorun notu: `u_istiklal` sonunda uydurma tabela.
