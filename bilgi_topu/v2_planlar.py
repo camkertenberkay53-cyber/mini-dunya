@@ -5,8 +5,8 @@ BAS = "Prestige feature film scene, live action, natural human movement, real we
 SON = " One continuous take with no cuts. People stay whole, separate and solid, hands are still and relaxed, nobody passes through anything, no new people appear. Sound: only natural room and outdoor ambience, no music, no speech."
 Z = {   # zincirler: ilk eleman kaynak kare
  "o_mutfak": ["A boy stands still at the kitchen window looking out over sunny rooftops. After two seconds the daylight itself dies: the sun patch on the table fades, colours drain, the sky outside turns black within a few seconds and stars appear. The boy does not move. The camera is locked.",
-   "The kitchen is dark, only stars outside. A warm ceiling bulb flickers on. The boy slowly turns his head toward the table with the yellow sun drawing, then looks out again. The camera glides very slowly past the table toward the window.",
-   "The camera glides out through the open window into the dark street high above the ground. Street lamps switch on one after another far below, a few neighbours stand quietly on their balconies and look up. The camera keeps gliding forward in empty air.",
+   "The dark kitchen. The boy stays at the window with his back to the camera and does not turn around, he only raises his head a little toward the sky. The camera moves slowly straight ahead toward the window beside him, until the window with the black starry sky and the dark rooftops fills the whole frame.",
+   "Through the window the dark city: the camera keeps moving forward out into the open night air high above a dark street. Street lamps switch on one after another far below, a few neighbours stand quietly on their balconies and look up. The camera keeps gliding forward in empty air.",
    "The camera rises slowly above the rooftops in empty air. The whole dark city opens up below with its lights coming on district by district, and the black sky above fills with stars."],
  "o_yuruyus": ["A woman with a lantern and an old man walk side by side away from the camera down the empty middle of a snowbound street in heavy snowfall. The camera follows them slowly from behind at the same distance.",
    "They keep walking at the same pace through the falling snow, the snow covered red tram comes closer and stays on the left side, they walk past it on the right. The camera follows from behind at the same distance.",
@@ -54,4 +54,9 @@ for z in ("o_mutfak", "o_yuruyus", "o_buz"): ekle(z)
 for a in ("v_kopru", "v_sehir", "v_isik"): tek(a)
 for z in ("d_dam", "d_vapur", "d_mum", "d_safak"): ekle(z)
 for a in ("v_market", "v_otoyol", "v_sokak", "v_isi", "v_deniz", "v_kontrol", "v_yaprak", "v_radyo"): tek(a)
-json.dump(dict(cekim=C), open(os.path.dirname(os.path.abspath(__file__)) + "/v2_planlar.json", "w"), ensure_ascii=False, indent=0); print(len(C), sum(c["sure"] for c in C), "sn")
+AD = {"o_mutfak2": "o_pencere2", "o_mutfak3": "o_pencere3", "o_mutfak4": "o_pencere4"}      # 29 Aralık: ilk denemede çocuk pencereyi kapattı, yeni adla çekildi
+for c in C:
+    c["id"] = AD.get(c["id"], c["id"]); c["onceki"] = AD.get(c.get("onceki"), c.get("onceki"))
+    if not c["onceki"]: del c["onceki"]
+C = [c for c in C if c["id"] != "o_mutfak1"]
+json.dump(dict(cekim=C), open(os.path.dirname(os.path.abspath(__file__)) + "/v2b_planlar.json", "w"), ensure_ascii=False, indent=0); print(len(C), sum(c["sure"] for c in C), "sn")

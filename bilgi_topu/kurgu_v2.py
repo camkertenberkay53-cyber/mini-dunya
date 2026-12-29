@@ -21,6 +21,10 @@ B = [
 ]
 
 
+AD = {f"o_mutfak{i}": f"o_pencere{i}" for i in (2, 3, 4)}; ilktek = K.tek
+K.tek = lambda k: ilktek(AD.get(k, k))
+
+
 def zincir(ad, n):
     f = [K.tek(f"{ad}{i + 1}") for i in range(n)]; f = [x for x in f if x]; o = f"{G}/z_{ad}.mp4"
     if len(f) < 2: return f[0] if f else None
