@@ -15,7 +15,7 @@ B = [
  ("14. GÜN", "İSTANBUL  −16 / −7 °C", [("buz", 8), ("u_501", 6), ("u_503", 7.8), ("u_halic", 9.5), ("k_buz+", 19.5), ("o_yuruyus*4", 37.8), ("u_504", 7.8), ("u_505", 7.8), ("u_510", 7.8)]),
  ("14. GÜN", "SAHRA  −9 / −1 °C", [("u_sahra", 9.5), ("u_506", 7)]),
  ("21. GÜN", "AMAZON  −12 / 0 °C", [("u_amazon", 9.5), ("u_609", 7.8), ("u_608", 7.8)]),
- ("21. GÜN", "ELEKTRİK KESİNTİSİ", [("n_kontrol", 7.8), ("n_sehir", 9.8), ("k_trafo+", 19.5), ("u_602", 7.8), ("u_611", 7.8), ("k_metro+", 19.5), ("u_606", 7), ("d_mum*3", 29.7), ("u_612", 7.8)]),
+ ("21. GÜN", "ELEKTRİK KESİNTİSİ", [("n_kontrol", 7.8), ("n_sehir", 9.8), ("k_trafo+", 19.5), ("u_602", 7.8), ("u_611", 7.8), ("k_metro+", 19.5), ("u_606", 7), ("d_mum*3", 28.7), ("u_612", 7.8)]),
  ("30. GÜN", "İSTANBUL  −34 / −16 °C", [("u_701", 7.8), ("u_702", 7.8), ("u_703", 7), ("o_buz*4", 37.8), ("n_deniz", 9.8), ("u_705", 9.5), ("u_707", 7)]),
  ("31. GÜN", "", [("d_safak*2", 19.8), ("u_802", 7.8), ("u_803", 7.8), ("n_sokak", 9.8), ("u_805", 7), ("u_gun31", 9.5), ("u_807", 7.8), ("u_806", 7.8), ("u_808", 9.8)]),
 ]
@@ -50,6 +50,7 @@ def bul(k):
     m = re.fullmatch(r"(.+)\*(\d)", k)
     if m and m[1] == "o_mutfak": return erit([zincir("o_mutfak", 2), zincir("o_gece", 4)], "oda")      # pencere çerçevesi üstünden geçiş
     if m and m[1] == "o_yuruyus": return erit([zincir("o_yuruyus", 2), K.tek("o_metro3"), K.tek("o_metro4")], "yuru")      # ilk denemede merdiven yukarı çıkıyordu
+    if m and m[1] == "d_mum": return erit([zincir("d_mum", 2), K.tek("d_duvar3")], "mum")
     if m and m[1] == "o_buz": return erit([zincir("o_buz", 2), K.tek("o_ucus3"), K.tek("o_ucus4")], "buz")
     if m: return zincir(m[1], int(m[2]))
     if "@" in k:
