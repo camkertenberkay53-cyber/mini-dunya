@@ -1,0 +1,41 @@
+# Bilgi Topu 1. bölüm devir dosyası (29 Aralık 2026)
+
+Bölüm: "Güneş 30 gün doğmadı". Hedef 7 dakika, yaklaşık 100 plan. Kanal adı önerisi Sıfır Saniye (kullanıcı henüz onaylamadı).
+Ayrım kuralları: `bilgi_topu/AYRIM.md`. Tam metin ve sahneler: Claude dokümanı "Yeni kanal: kimlik ve ilk bölüm" (https://claude.ai/artifact/7qkAX3Uq9aFBWSp3BCttA6).
+
+## Kullanıcının kuralları
+- "Olsaydı" denmez, olay yaşanıyormuş gibi gösterilir. Sesi kapalıyken anlaşılmalı.
+- Kalite baştan sona en üstte. Kayık ve köprü manzarası ağırlıkta olmaz.
+- Boş üretim yok; Claude kullanım hakkı az, az ekran görüntüsü ve toplu iş.
+- Kare üretiminde 1K ya da 2K, hangisinde hak varsa.
+
+## Biten
+- Flow projesi "BILGI TOPU - 01 Gunes 30 gun" (951a6442-3d9f-44fe-9f2e-d5cd9a09d6a1). En yeni üstte, gönderim sırasının tersi.
+- `gunes_kareler.json`: 85 karenin istemi ve klip hareketi. 101-609 2K, 610-808 1K.
+- Düzeltilmiş hâli kullanılacaklar (eskisi kullanılmaz): 212, 303, 307, 308, 403, 412, 602, 603, 707, 708, 802, 806. En yeni sürüm geçerli.
+- Fazlalık: 411, 606, 607 iki kez var; 2K olanı kullanılır.
+- On büyük kare: uzay, İstiklal, tren, sera, Sahra kervanı, Amazon, metro, pencere, donmuş Haliç, 31. gün.
+- Üç hazır klip (Veo 3.1 Lite, 720p, 8 sn): ışığın sönmesi (tamamı), kar (ilk 4,5 sn), buzun kapanması (yeni olanı; dikenli olan kullanılmaz). 11 Flow kredisi kaldı.
+
+## Sıradaki
+1. Kareler Flow'dan indirilir, Drive `BILGI_TOPU/01_GUNES_30_GUN` içine konur (köke değil). Ad: `BT_GUNES_<kimlik>.jpg`.
+2. Ses: aşağıdaki metin, sonra süre ölçümü.
+3. Kullanıcı RunPod'a bakiye yükler (öneri 15 dolar; 29 Aralık'ta 1,32 dolardı).
+4. Makine adı `bilgi-topu-1`. Önce üç deneme: İstiklal, Haliç yürüyüşü, tren. LTX-2.5, 1920x1088, 121 kare, `colab/ltx_kart.sh` kurulumu. Son kare için ikinci `--image yol 120 1.0` denenir (doğrulanmadı).
+5. İyiyse kalanı toplu; `hareket` alanı istemdir, başına "Locked-off or very slow camera, real footage." eklenir. Beş kareyle denetim. Makine silinir.
+6. Bilgi ekranı, sayaç, gerçek ses kayıtları, kurgu, izleme onayı.
+
+## Anlatım metni
+1. Güneş söndü.
+2. Aslında sekiz dakika önce sönmüştü. Son ışığı yeni bitti.
+3. Şu parlak nokta Venüs. Kendi ışığı yok. Üç dakika sonra o da sönecek.
+4. Hava hemen soğumadı. Toprak, beton ve deniz dünün sıcağını geri veriyor.
+5. Bitkiler artık oksijen üretmiyor. Ama havadaki oksijen binlerce yıl yeter. Tehlike nefes değil, soğuk.
+6. Kıyıda sıfırın altı. İç bölgelerde fark daha büyük. Onları ısıtacak deniz yok.
+7. Bazı bitkiler uykuya geçti. Haftalarca, belki aylarca dayanabilirler.
+8. Haliç sığ. Isısı çabuk bitti. Boğaz ise derin. Ve hiç durmuyor.
+9. Sahra'da don var.
+10. Amazon'un ağaçları dona dayanıklı değil.
+11. Işık, ısı, su. Hepsi aynı kabloya bağlı.
+12. Bir tek deniz direniyor. İçinde hâlâ eski Güneş'in ısısı var.
+13. Işık geri geldi. Sıcak gelmedi. Kar, ışığın çoğunu uzaya geri gönderiyor.
