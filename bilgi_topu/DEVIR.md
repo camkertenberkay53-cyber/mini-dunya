@@ -51,3 +51,9 @@ Ayrım kuralları: `bilgi_topu/AYRIM.md`. Tam metin ve sahneler: Claude doküman
 - Film Drive `BILGI_TOPU/01_GUNES_30_GUN/BT_GUNES_FILM_v1_1080p.mp4` (11:56, 82 plan), 720p kopyası ve `_harita.txt` (dakika → plan). 112 klip `klipler/` içinde.
 - Kontrolde bulunan: `u_601` (8:18) ışıklar sönmüyor, `u_804` (11:02) sonunda ışık artacağına kararıyor, `u_401` (3:44) kar yoğunlaşmıyor, güneş resmi pencereden pencereye değişiyor (`u_708` yüzlü). Sessiz yer: 0:17, 3:37, 4:40.
 - Eksik: seslendirme (metin onayı), müzik. Makine kurgudan önce silindi, neden `isci.py` `bitis` hatası, düzeltildi. Kurgu Colab'da `hucre_film.py`, kontrol `hucre_sayfa.py`; 2 işlemcide 36 dk.
+
+## 29 Aralık 23:00: sürüm 2 çekiliyor
+- Kullanıcı isteği: iç içe geçen insan/araç ve titreyen el yok, daha uzun film, en az 3 adet 30–40 sn kesintisiz sahne, iki kişilik diyalog, seslendirme, daha bilimsel, merak. Metin 22:14'te onaylandı (`metin_v2.json`), değiştirilmez.
+- Makine `bilgi-topu-3` (L40S, 1,11 $/saat). Planlar: `v2b_planlar.json`, `ek_plan`, `ek2_plan`, `ek3_plan`, `muzik_plan`. Bitiş listesi `gerekli.json`.
+- Kurgu `kurgu_v2.py` (anlatıcı+diyalog+müzik+ortam), gözetimsiz bitiriş `hucre_v2.py` (Colab Untitled4). Sesler Drive `01_GUNES_30_GUN/sesler`. Yazıya dökme denetimi: 45 replikten 43'ü birebir, `d3a` "uyut" duyuldu, `n17` yalnız rakam farkı.
+- Filmden çıkan: `u_204`, `k_kopru` ilk 4,5 sn, `k_market`, `k_otoyol` ilk yarı, `101`, `107`, `u_401`, `u_601`, `u_604`, `u_708`, `u_804`, `u_metro`, `u_pencere`, `109`.
