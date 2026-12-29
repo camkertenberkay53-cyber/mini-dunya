@@ -1,0 +1,230 @@
+{
+"cekim": [
+{
+"id": "o_mutfak1",
+"sure": 10,
+"deneme": 1,
+"hareket": "Prestige feature film scene, live action, natural human movement, real weight. A boy stands still at the kitchen window looking out over sunny rooftops. After two seconds the daylight itself dies: the sun patch on the table fades, colours drain, the sky outside turns black within a few seconds and stars appear. The boy does not move. The camera is locked. One continuous take with no cuts. People stay whole, separate and solid, hands are still and relaxed, nobody passes through anything, no new people appear. Sound: only natural room and outdoor ambience, no music, no speech.",
+"kaynak": "v_mutfak",
+"son_kaynak": "v_mutfak_son"
+},
+{
+"id": "o_mutfak2",
+"sure": 10,
+"deneme": 1,
+"hareket": "Prestige feature film scene, live action, natural human movement, real weight. The kitchen is dark, only stars outside. A warm ceiling bulb flickers on. The boy slowly turns his head toward the table with the yellow sun drawing, then looks out again. The camera glides very slowly past the table toward the window. One continuous take with no cuts. People stay whole, separate and solid, hands are still and relaxed, nobody passes through anything, no new people appear. Sound: only natural room and outdoor ambience, no music, no speech.",
+"onceki": "o_mutfak1"
+},
+{
+"id": "o_mutfak3",
+"sure": 10,
+"deneme": 1,
+"hareket": "Prestige feature film scene, live action, natural human movement, real weight. The camera glides out through the open window into the dark street high above the ground. Street lamps switch on one after another far below, a few neighbours stand quietly on their balconies and look up. The camera keeps gliding forward in empty air. One continuous take with no cuts. People stay whole, separate and solid, hands are still and relaxed, nobody passes through anything, no new people appear. Sound: only natural room and outdoor ambience, no music, no speech.",
+"onceki": "o_mutfak2"
+},
+{
+"id": "o_mutfak4",
+"sure": 10,
+"deneme": 1,
+"hareket": "Prestige feature film scene, live action, natural human movement, real weight. The camera rises slowly above the rooftops in empty air. The whole dark city opens up below with its lights coming on district by district, and the black sky above fills with stars. One continuous take with no cuts. People stay whole, separate and solid, hands are still and relaxed, nobody passes through anything, no new people appear. Sound: only natural room and outdoor ambience, no music, no speech.",
+"onceki": "o_mutfak3"
+},
+{
+"id": "o_yuruyus1",
+"sure": 10,
+"deneme": 1,
+"hareket": "Prestige feature film scene, live action, natural human movement, real weight. A woman with a lantern and an old man walk side by side away from the camera down the empty middle of a snowbound street in heavy snowfall. The camera follows them slowly from behind at the same distance. One continuous take with no cuts. People stay whole, separate and solid, hands are still and relaxed, nobody passes through anything, no new people appear. Sound: only natural room and outdoor ambience, no music, no speech.",
+"kaynak": "v_kar_yol"
+},
+{
+"id": "o_yuruyus2",
+"sure": 10,
+"deneme": 1,
+"hareket": "Prestige feature film scene, live action, natural human movement, real weight. They keep walking at the same pace through the falling snow, the snow covered red tram comes closer and stays on the left side, they walk past it on the right. The camera follows from behind at the same distance. One continuous take with no cuts. People stay whole, separate and solid, hands are still and relaxed, nobody passes through anything, no new people appear. Sound: only natural room and outdoor ambience, no music, no speech.",
+"onceki": "o_yuruyus1"
+},
+{
+"id": "o_yuruyus3",
+"sure": 10,
+"deneme": 1,
+"hareket": "Prestige feature film scene, live action, natural human movement, real weight. They reach a lit metro entrance and walk down the wide empty stairs, warm light comes up from below, the snowfall stays behind. The camera follows them down slowly from behind. One continuous take with no cuts. People stay whole, separate and solid, hands are still and relaxed, nobody passes through anything, no new people appear. Sound: only natural room and outdoor ambience, no music, no speech.",
+"onceki": "o_yuruyus2"
+},
+{
+"id": "o_yuruyus4",
+"sure": 10,
+"deneme": 1,
+"hareket": "Prestige feature film scene, live action, natural human movement, real weight. They step into a wide warm metro hall. Families sit in groups on blankets along both walls, small candles burn, the middle of the hall is empty. The two walk slowly along the empty middle. The camera follows and then stops while they walk on. One continuous take with no cuts. People stay whole, separate and solid, hands are still and relaxed, nobody passes through anything, no new people appear. Sound: only natural room and outdoor ambience, no music, no speech.",
+"onceki": "o_yuruyus3"
+},
+{
+"id": "o_buz1",
+"sure": 10,
+"deneme": 1,
+"hareket": "Prestige feature film scene, live action, natural human movement, real weight. Inside a frozen abandoned ferry wheelhouse. The hanging lantern sways a little, frost glitters on the wheel. The camera glides slowly past the wheel toward the broken front window. One continuous take with no cuts. People stay whole, separate and solid, hands are still and relaxed, nobody passes through anything, no new people appear. Sound: only natural room and outdoor ambience, no music, no speech.",
+"kaynak": "v_buzgemi"
+},
+{
+"id": "o_buz2",
+"sure": 10,
+"deneme": 1,
+"hareket": "Prestige feature film scene, live action, natural human movement, real weight. The camera glides out through the broken window over the icy bow and out over the frozen dark harbour. Snow blows low over the ice. Nobody is there. One continuous take with no cuts. People stay whole, separate and solid, hands are still and relaxed, nobody passes through anything, no new people appear. Sound: only natural room and outdoor ambience, no music, no speech.",
+"onceki": "o_buz1"
+},
+{
+"id": "o_buz3",
+"sure": 10,
+"deneme": 1,
+"hareket": "Prestige feature film scene, live action, natural human movement, real weight. The camera flies low and slowly over black open water between two white ice shelves, thick sea smoke rises and parts in front of the camera, a dark snowy city on a hill comes closer. One continuous take with no cuts. People stay whole, separate and solid, hands are still and relaxed, nobody passes through anything, no new people appear. Sound: only natural room and outdoor ambience, no music, no speech.",
+"onceki": "o_buz2"
+},
+{
+"id": "o_buz4",
+"sure": 10,
+"deneme": 1,
+"hareket": "Prestige feature film scene, live action, natural human movement, real weight. The camera rises slowly over the dark snow covered rooftops of the dead city and moves toward one single small window with warm candle light, the only light in the whole city. One continuous take with no cuts. People stay whole, separate and solid, hands are still and relaxed, nobody passes through anything, no new people appear. Sound: only natural room and outdoor ambience, no music, no speech.",
+"onceki": "o_buz3"
+},
+{
+"id": "n_kopru",
+"kaynak": "v_kopru",
+"sure": 10,
+"deneme": 1,
+"hareket": "Prestige feature film scene, live action, natural human movement, real weight. A few people run away from the camera along the empty right lanes of the bridge with clear space between them. The stopped cars in the left lanes stay still behind the rail, their hazard lights blink. The camera is locked. One continuous take with no cuts. People stay whole, separate and solid, hands are still and relaxed, nobody passes through anything, no new people appear. Sound: only natural room and outdoor ambience, no music, no speech."
+},
+{
+"id": "n_sehir",
+"kaynak": "v_sehir",
+"sure": 10,
+"deneme": 1,
+"hareket": "Prestige feature film scene, live action, natural human movement, real weight. High aerial of a snowy city at night. District after district the lights go out, one block at a time, until everything is black. The camera is locked. One continuous take with no cuts. People stay whole, separate and solid, hands are still and relaxed, nobody passes through anything, no new people appear. Sound: only natural room and outdoor ambience, no music, no speech.",
+"son_kaynak": "v_sehir_son"
+},
+{
+"id": "n_isik",
+"kaynak": "v_isik",
+"sure": 10,
+"deneme": 1,
+"hareket": "Prestige feature film scene, live action, natural human movement, real weight. The glowing shell of last sunlight expands slowly and evenly outward through space, everything inside it is black. It passes a small planet, which goes dark. Far ahead the small blue Earth is still lit. The camera drifts slowly. One continuous take with no cuts. People stay whole, separate and solid, hands are still and relaxed, nobody passes through anything, no new people appear. Sound: only natural room and outdoor ambience, no music, no speech."
+},
+{
+"id": "d_dam1",
+"sure": 10,
+"deneme": 1,
+"hareket": "Prestige feature film scene, live action, natural human movement, real weight. A woman and an old man stand at a rooftop railing at noon in total darkness, seen from behind. She raises her head to the stars, he turns his head slowly to her. Their breath steams. City lights glimmer below. The camera is locked. One continuous take with no cuts. People stay whole, separate and solid, hands are still and relaxed, nobody passes through anything, no new people appear. Sound: only natural room and outdoor ambience, no music, no speech.",
+"kaynak": "v_dam"
+},
+{
+"id": "d_dam2",
+"sure": 10,
+"deneme": 1,
+"hareket": "Prestige feature film scene, live action, natural human movement, real weight. She lowers her head, he moves half a step closer and looks out over the city, both stand still side by side. A dog barks far away. The camera pushes in extremely slowly. One continuous take with no cuts. People stay whole, separate and solid, hands are still and relaxed, nobody passes through anything, no new people appear. Sound: only natural room and outdoor ambience, no music, no speech.",
+"onceki": "d_dam1"
+},
+{
+"id": "d_vapur1",
+"sure": 10,
+"deneme": 1,
+"hareket": "Prestige feature film scene, live action, natural human movement, real weight. Two people stand behind the wheel of an old ferry at night, seen from behind. Heavy snow falls outside the windows. The old man rests one hand on the wheel and turns his head to the woman. The ship rolls gently. The camera is locked. One continuous take with no cuts. People stay whole, separate and solid, hands are still and relaxed, nobody passes through anything, no new people appear. Sound: only natural room and outdoor ambience, no music, no speech.",
+"kaynak": "v_kopruustu"
+},
+{
+"id": "d_vapur2",
+"sure": 10,
+"deneme": 1,
+"hareket": "Prestige feature film scene, live action, natural human movement, real weight. She looks at the brass thermometer on the wall, then back to the window. The wipers push snow aside, the light of the bow lamp fades into the snow. The camera pushes in extremely slowly. One continuous take with no cuts. People stay whole, separate and solid, hands are still and relaxed, nobody passes through anything, no new people appear. Sound: only natural room and outdoor ambience, no music, no speech.",
+"onceki": "d_vapur1"
+},
+{
+"id": "d_mum1",
+"sure": 10,
+"deneme": 1,
+"hareket": "Prestige feature film scene, live action, natural human movement, real weight. A woman and an old man sit against a tiled wall by a candle, a boy sleeps on her lap. The candle flame moves, the boy breathes calmly. The adults look at the flame. The camera moves very slowly down and in toward the candle. One continuous take with no cuts. People stay whole, separate and solid, hands are still and relaxed, nobody passes through anything, no new people appear. Sound: only natural room and outdoor ambience, no music, no speech.",
+"kaynak": "v_mum"
+},
+{
+"id": "d_mum2",
+"sure": 10,
+"deneme": 1,
+"hareket": "Prestige feature film scene, live action, natural human movement, real weight. The camera moves very slowly closer to the candle flame and the sleeping boy's blanket, the adults stay above the frame. Wax runs down, warm light breathes on the tiles. One continuous take with no cuts. People stay whole, separate and solid, hands are still and relaxed, nobody passes through anything, no new people appear. Sound: only natural room and outdoor ambience, no music, no speech.",
+"onceki": "d_mum1"
+},
+{
+"id": "d_mum3",
+"sure": 10,
+"deneme": 1,
+"hareket": "Prestige feature film scene, live action, natural human movement, real weight. The camera rises very slowly from the candle up the tiled wall to the taped crayon drawing of a yellow sun. The candle light flickers on the paper. One continuous take with no cuts. People stay whole, separate and solid, hands are still and relaxed, nobody passes through anything, no new people appear. Sound: only natural room and outdoor ambience, no music, no speech.",
+"onceki": "d_mum2"
+},
+{
+"id": "d_safak1",
+"sure": 10,
+"deneme": 1,
+"hareket": "Prestige feature film scene, live action, natural human movement, real weight. A woman, a boy and an old man stand on a snowy shore seen from behind, looking at a frozen sea. The thin orange line on the horizon slowly grows brighter. Wind moves the yellow scarf. The camera is locked. One continuous take with no cuts. People stay whole, separate and solid, hands are still and relaxed, nobody passes through anything, no new people appear. Sound: only natural room and outdoor ambience, no music, no speech.",
+"kaynak": "v_safak"
+},
+{
+"id": "d_safak2",
+"sure": 10,
+"deneme": 1,
+"hareket": "Prestige feature film scene, live action, natural human movement, real weight. The first edge of the sun rises over the ice, golden light runs across the snow toward them and long shadows appear behind them. The boy takes one step forward. The camera is locked. One continuous take with no cuts. People stay whole, separate and solid, hands are still and relaxed, nobody passes through anything, no new people appear. Sound: only natural room and outdoor ambience, no music, no speech.",
+"onceki": "d_safak1"
+},
+{
+"id": "n_market",
+"kaynak": "v_market",
+"sure": 8,
+"deneme": 1,
+"hareket": "Prestige feature film scene, live action, natural human movement, real weight. Seen from above, a few people hurry along separate empty aisles, each in their own aisle, pick up the last cans and walk on. A light tube flickers. The camera is locked high above. One continuous take with no cuts. People stay whole, separate and solid, hands are still and relaxed, nobody passes through anything, no new people appear. Sound: only natural room and outdoor ambience, no music, no speech."
+},
+{
+"id": "n_otoyol",
+"kaynak": "v_otoyol",
+"sure": 10,
+"deneme": 1,
+"hareket": "Prestige feature film scene, live action, natural human movement, real weight. A single file of people with suitcases walks from left to right through a blizzard, keeping their distance. The parked cars behind them stay still, their dim lights fade in the snow. The camera is locked. One continuous take with no cuts. People stay whole, separate and solid, hands are still and relaxed, nobody passes through anything, no new people appear. Sound: only natural room and outdoor ambience, no music, no speech."
+},
+{
+"id": "n_sokak",
+"kaynak": "v_sokak",
+"sure": 10,
+"deneme": 1,
+"hareket": "Prestige feature film scene, live action, natural human movement, real weight. The first golden sunlight enters the street from the far end and slowly climbs over the coloured houses and the snow, the whole street becomes brighter and warmer. The people stand still and raise their heads. The camera is locked. One continuous take with no cuts. People stay whole, separate and solid, hands are still and relaxed, nobody passes through anything, no new people appear. Sound: only natural room and outdoor ambience, no music, no speech."
+},
+{
+"id": "n_isi",
+"kaynak": "v_isi",
+"sure": 10,
+"deneme": 1,
+"hareket": "Prestige feature film scene, live action, natural human movement, real weight. The Earth rotates slowly in infrared. The continents turn from violet to black, the oceans keep glowing orange but slowly dim at the edges, faint heat streams rise into space. The camera is locked. One continuous take with no cuts. People stay whole, separate and solid, hands are still and relaxed, nobody passes through anything, no new people appear. Sound: only natural room and outdoor ambience, no music, no speech."
+},
+{
+"id": "n_deniz",
+"kaynak": "v_deniz",
+"sure": 10,
+"deneme": 1,
+"hareket": "Prestige feature film scene, live action, natural human movement, real weight. Above the ice the snowstorm blows and the lantern flickers. Below the ice everything is calm, a fish shoal turns slowly, light sways in the water. The camera sinks slowly from the ice down into the calm deep water. One continuous take with no cuts. People stay whole, separate and solid, hands are still and relaxed, nobody passes through anything, no new people appear. Sound: only natural room and outdoor ambience, no music, no speech."
+},
+{
+"id": "n_kontrol",
+"kaynak": "v_kontrol",
+"sure": 8,
+"deneme": 1,
+"hareket": "Prestige feature film scene, live action, natural human movement, real weight. On the huge wall map section after section of glowing lines goes dark from right to left. The operators sit still and look up. Red lamps pulse slowly. The camera is locked. One continuous take with no cuts. People stay whole, separate and solid, hands are still and relaxed, nobody passes through anything, no new people appear. Sound: only natural room and outdoor ambience, no music, no speech."
+},
+{
+"id": "n_yaprak",
+"kaynak": "v_yaprak",
+"sure": 8,
+"deneme": 1,
+"hareket": "Prestige feature film scene, live action, natural human movement, real weight. The tiny pores of the leaf close slowly one after another and ice needles grow between the cells. The camera pushes in extremely slowly. One continuous take with no cuts. People stay whole, separate and solid, hands are still and relaxed, nobody passes through anything, no new people appear. Sound: only natural room and outdoor ambience, no music, no speech."
+},
+{
+"id": "n_radyo",
+"kaynak": "v_radyo",
+"sure": 8,
+"deneme": 1,
+"hareket": "Prestige feature film scene, live action, natural human movement, real weight. The candle flame moves, the dial of the old radio glows and flickers, frost grows on the window. The camera pushes in extremely slowly toward the radio. One continuous take with no cuts. People stay whole, separate and solid, hands are still and relaxed, nobody passes through anything, no new people appear. Sound: only natural room and outdoor ambience, no music, no speech."
+}
+]
+}
