@@ -67,7 +67,7 @@ def parca(p):
     v = f"scale={W}:{H}:force_original_aspect_ratio=increase:flags=lanczos,crop={W}:{H},fps={FPS}" + (",reverse" if "t" in sec else "")
     ses = subprocess.run(["ffprobe", "-v", "error", "-select_streams", "a", "-show_entries", "stream=index", "-of", "csv=p=0", f], capture_output=True, text=True).stdout.strip()
     gir = ["-i", f, "-loop", "1", "-t", str(s), "-i", png] + ([] if ses else ["-f", "lavfi", "-t", str(s), "-i", "anullsrc=r=48000:cl=stereo"])
-    if "f" in sec: v += f",trim=duration={s},setpts=PTS-STARTPTS,eq=brightness=-0.8:contrast=0.35:enable='between(t,{s - 2.3:.2f},{s - 2.15:.2f})+between(t,{s - 1.6:.2f},{s - 1.3:.2f})+gte(t,{s - .9:.2f})'"      # güneş titrer ve söner
+    if "f" in sec: v += f",trim=duration={s},setpts=PTS-STARTPTS,fade=out:st={s - 3.4:.2f}:d=2.6"      # güneş tek seferde, yavaşça söner
     if bas: v += ",fade=in:st=0:d=0.6"
     son = f",fade=out:st={s - .7}:d=0.7" if bit else ""; sol = f"fade=in:st=0.4:d=0.5:alpha=1,"
     fl = f"[0:v]{v},trim=duration={s},setpts=PTS-STARTPTS[a];[1:v]{sol}format=rgba[y];[a][y]overlay=shortest=1{son},format=yuv420p[v];[{'0' if ses else '2'}:a]" + ("areverse," if "t" in sec and ses else "") + f"atrim=duration={s},asetpts=PTS-STARTPTS,aresample=48000,aformat=channel_layouts=stereo,loudnorm=I=-24:TP=-3,afade=in:d=0.12,afade=out:st={s - .2}:d=0.2,apad=whole_dur={s}[s]"

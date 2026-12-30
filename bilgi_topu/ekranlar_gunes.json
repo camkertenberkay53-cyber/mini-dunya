@@ -1,0 +1,123 @@
+[
+ {
+  "id": "e_yol",
+  "klip": "n_isik",
+  "bas": 1.0,
+  "tur": "yol",
+  "yer": "sol",
+  "sure": 7.5,
+  "y": 820,
+  "baslik": "SON IŞIĞIN VARIŞI",
+  "nokta": [
+   [
+    "Merkür",
+    3.2
+   ],
+   [
+    "Venüs",
+    6.0
+   ],
+   [
+    "Dünya",
+    8.3
+   ]
+  ]
+ },
+ {
+  "id": "e_isi",
+  "klip": "n_isi",
+  "bas": 1.0,
+  "tur": "sayi",
+  "yer": "sag",
+  "sure": 6,
+  "baslik": "GÜNEŞ'TEN ALINAN ISI",
+  "deger": 240,
+  "yazi": "240 W/m²",
+  "alt": "Yerkürenin ortalaması. Şimdi sıfır.",
+  "birim": " W/m²",
+  "y": 690
+ },
+ {
+  "id": "e_oksijen",
+  "klip": "n_yaprak",
+  "bas": 0.8,
+  "tur": "sayi",
+  "yer": "sag",
+  "sure": 5.5,
+  "baslik": "HAVADAKİ OKSİJEN",
+  "deger": 20.9,
+  "ondalik": 1,
+  "yazi": "%20,9",
+  "alt": "Bir haftada ölçülecek kadar azalmaz.",
+  "y": 690
+ },
+ {
+  "id": "e_hafta",
+  "klip": "kar",
+  "bas": 1.2,
+  "tur": "sayi",
+  "yer": "sag",
+  "sure": 5.5,
+  "baslik": "YERYÜZÜ ORTALAMASI",
+  "yazi": "−18 °C altı",
+  "alt": "İlk haftanın sonu, tahmin",
+  "kaynak": "Popular Science, 2008",
+  "y": 690
+ },
+ {
+  "id": "e_ic",
+  "klip": "o_buz*4",
+  "bas": 12,
+  "tur": "kiyas",
+  "yer": "sag",
+  "sure": 7,
+  "baslik": "METREKAREYE GELEN ISI",
+  "cubuk": [
+   [
+    "Güneş varken",
+    240,
+    "240 W"
+   ],
+   [
+    "Dünya'nın içinden",
+    0.087,
+    "0,087 W"
+   ]
+  ],
+  "y": 690
+ },
+ {
+  "id": "e_deniz",
+  "klip": "n_deniz",
+  "bas": 0.8,
+  "tur": "sayi",
+  "yer": "sag",
+  "sure": 6,
+  "baslik": "DENİZ SUYU DONAR",
+  "yazi": "−1,9 °C",
+  "alt": "Tuz donmayı geciktirir.",
+  "y": 690
+ },
+ {
+  "id": "e_kar",
+  "klip": "u_807",
+  "bas": 1.0,
+  "tur": "kiyas",
+  "yer": "sol",
+  "sure": 6.5,
+  "baslik": "GELEN IŞIĞI GERİ YANSITIR",
+  "cubuk": [
+   [
+    "Taze kar",
+    85,
+    "%80-90"
+   ],
+   [
+    "Açık deniz",
+    6,
+    "%6"
+   ]
+  ],
+  "y": 690
+ }
+]

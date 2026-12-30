@@ -73,3 +73,8 @@ Ayrım kuralları: `bilgi_topu/AYRIM.md`. Tam metin ve sahneler: Claude doküman
 - `v2` ve `v2_2` ara sürüm, kullanılmaz: `v2`'de metro cümlesi (n14) Sahra'ya kaymıştı, ikisinde de ortam sesi sona doğru 2,5 sn geriden geliyordu.
 - Kodlanmış parçalar Drive `parcalar/` içinde; `/content/depo`'ya kopyalanırsa kurgu 3 dakikada biter (yalnız değişen plan yeniden kodlanır).
 - Sıradaki: kullanıcı izler. Tamam derse başlık, kapak, kanal adı. Yayın onaysız yapılmaz.
+
+## 30 Aralık 09:30: sürüm 3 hazırlığı (kullanıcı v2_3'ü izledi, "onun dışında güzel")
+- Düzeltilecek: final titremesi (kodda düzeldi, tek yavaş sönme), 4 diyalogda dudak (`d_dam`, `d_vapur`, `d_mum`, `d_safak` yeniden), balkon korkuluğu, `o_yuruyus` tramvayı (6:58), ara sıra saydam bilgi ekranı (`ekranlar_gunes.json`, 7 ekran), 45–60 sn sahneler.
+- Yeni kareler Flow'da (en üst beş): sokak (tramvaysız), şafak, metro, vapur, balkon. Yüzler aynı, ağızlar açıkta.
+- Motor: GitHub `ortak-motor` dalı. Kartta sınanmadı; Colab GPU hakkı dolu, RunPod bakiyesi 0,61 $. Kullanıcı tutarı onaylamadan kart açılmaz.

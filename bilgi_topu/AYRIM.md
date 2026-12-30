@@ -5,7 +5,8 @@ Bu dal (`bilgi-topu`) yalnız Bilgi Topu kanalı içindir. Harp Sineması `film2
 | Yer | Bilgi Topu | Harp Sineması (dokunulmaz) |
 |---|---|---|
 | GitHub | `bilgi-topu` dalı | `film2` dalı |
-| Drive | `BILGI_TOPU` | `FILMLER`, `ai_video_motoru` |
+| Drive | `BILGI_TOPU` | `HARP_SINEMASI` (içinde `FILMLER`, `ai_video_motoru`; kökte aynı adla kısayolları) |
+| Ortak | GitHub `ortak-motor` dalı: dudak eşleme, uzun sahne, bilgi ekranı, `DERSLER.json` | aynı dal |
 | Flow | adı "BILGI TOPU" ile başlayan projeler | diğer projeler |
 | Colab | adı `BILGI_TOPU_` ile başlayan ayrı not defteri ve ayrı makine; klon `/content/bt2`, `/content/bt3` | `/content/md2`, `/content/md3` |
 | RunPod | adı `bilgi-topu-` ile başlayan ayrı makine, iş bitince silinir | diğer makineler |
