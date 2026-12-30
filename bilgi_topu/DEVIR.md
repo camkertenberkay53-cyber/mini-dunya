@@ -67,3 +67,9 @@ Ayrım kuralları: `bilgi_topu/AYRIM.md`. Tam metin ve sahneler: Claude doküman
 - Final: aile kahvaltısı (`n_son`), güneş titreyip söner, ses kesilir, "Sırada ne değişsin?".
 - Makine `bilgi-topu-3` silindi. Bakiye 0,61 $.
 - Hiçbir şey yayınlanmadı; yayın kullanıcı "tamam" demeden olmaz.
+
+## 30 Aralık 04:05: sürüm 2 bitti
+- İzlenecek film: Drive `BILGI_TOPU/01_GUNES_30_GUN/BT_GUNES_FILM_v2_3_1080p.mp4` (12:38, 82 plan, −15,2 LUFS). `_720p` kopyası ve `_harita.txt` (dakika → plan) yanında.
+- `v2` ve `v2_2` ara sürüm, kullanılmaz: `v2`'de metro cümlesi (n14) Sahra'ya kaymıştı, ikisinde de ortam sesi sona doğru 2,5 sn geriden geliyordu.
+- Kodlanmış parçalar Drive `parcalar/` içinde; `/content/depo`'ya kopyalanırsa kurgu 3 dakikada biter (yalnız değişen plan yeniden kodlanır).
+- Sıradaki: kullanıcı izler. Tamam derse başlık, kapak, kanal adı. Yayın onaysız yapılmaz.
