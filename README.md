@@ -1,0 +1,10 @@
+# Ortak motor (Harp Sineması + Bilgi Topu)
+
+İki kanal da bu dalı okur: `git clone -b ortak-motor <depo> /content/ortak`. Kanala ait film, klip, metin buraya konmaz.
+
+| Dosya | İş |
+|---|---|
+| `sahne_sesi.py` | Replik seslerinden tek sahne sesi + kim ne zaman konuşuyor çizelgesi |
+| `konusma.py` | Dudağı sese uyan diyalog ve 60 saniyeye kadar kesintisiz sahne (LTX-2.5 ses→video) |
+| `dudak_denetim.py` | Konuşanın ağzı oynuyor mu, dinleyeninki kapalı mı: ölçer, geçmeyeni eler |
+| `DERSLER.json` | İki kanalın hata ve çözüm defteri |
