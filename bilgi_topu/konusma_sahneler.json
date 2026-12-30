@@ -1,0 +1,234 @@
+[
+ {
+  "id": "k_dam",
+  "kaynak": "k_balkon",
+  "kisi": {
+   "elif": "the woman in the green parka and mustard scarf on the left",
+   "kemal": "the old man with the grey beard and navy coat on the right"
+  },
+  "bas": 1.2,
+  "son": 2.2,
+  "pencere": 241,
+  "tasima": 49,
+  "ara": [
+   [
+    "k_balkon",
+    14,
+    0.35
+   ]
+  ],
+  "istem": "Live action feature film scene, medium two shot at eye level, locked camera with a barely noticeable slow push in. The woman and the old man stand side by side on a rooftop terrace at night in front of an iron railing, the dark city glitters far behind them. They stay standing on the same spot for the whole scene and never walk. Their breath steams in the cold air. They talk quietly like a real father and daughter, frightened but calm, with real eyes and small honest reactions.",
+  "replik": [
+   [
+    "d1a",
+    "kemal",
+    0,
+    "with a low worried voice, looking at her"
+   ],
+   [
+    "d1b",
+    "elif",
+    0.5,
+    "quietly, holding her breath"
+   ],
+   [
+    "d1c",
+    "kemal",
+    0.7,
+    "anxious, leaning slightly toward her"
+   ],
+   [
+    "d1d",
+    "elif",
+    0.9,
+    "looking up at the sky, then falling silent"
+   ],
+   [
+    "d1e",
+    "kemal",
+    1.1,
+    "very low and frightened"
+   ],
+   [
+    "d1f",
+    "elif",
+    0.9,
+    "turning to look at him, accepting it"
+   ]
+  ]
+ },
+ {
+  "id": "k_vapur1",
+  "kaynak": "k_vapur",
+  "kisi": {
+   "elif": "the woman in the green parka and mustard scarf on the left",
+   "kemal": "the old man with the grey beard and navy coat on the right"
+  },
+  "bas": 1.0,
+  "son": 2.0,
+  "pencere": 241,
+  "tasima": 49,
+  "ara": [
+   [
+    "k_vapur",
+    13,
+    0.35
+   ]
+  ],
+  "istem": "Live action feature film scene, medium two shot at eye level inside the wooden wheelhouse of an old ferry on a snowy night, locked camera, the cabin rocks very gently. The old man keeps both gloved hands still on the wheel, the woman stands beside him. Warm instrument light on their faces, snow falls behind the frosted windows. Tired, warm everyday talk between father and daughter.",
+  "replik": [
+   [
+    "d2a",
+    "elif",
+    0,
+    "tired and casual"
+   ],
+   [
+    "d2b",
+    "kemal",
+    0.5,
+    "fatherly, acting strong, then glancing at her"
+   ],
+   [
+    "d2c",
+    "elif",
+    0.6,
+    "thoughtful, looking ahead"
+   ],
+   [
+    "d2d",
+    "elif",
+    0.7,
+    "as if talking to herself"
+   ],
+   [
+    "d2e",
+    "kemal",
+    0.8,
+    "with a faint smile that fades"
+   ],
+   [
+    "d2f",
+    "elif",
+    0.7,
+    "low, with pain in her eyes"
+   ]
+  ]
+ },
+ {
+  "id": "k_metro1",
+  "kaynak": "k_metro",
+  "kisi": {
+   "elif": "the woman in the green parka and mustard scarf on the left",
+   "kemal": "the old man with the grey beard and navy coat on the right"
+  },
+  "bas": 1.0,
+  "son": 2.4,
+  "pencere": 241,
+  "tasima": 49,
+  "ara": [
+   [
+    "k_metro",
+    14,
+    0.35
+   ]
+  ],
+  "istem": "Live action feature film scene, medium two shot at eye level, locked camera. The woman and the old man sit side by side on a metro station floor against pale tiles, the small boy sleeps motionless with closed eyes and closed mouth in her lap, one candle flickers. They whisper so the child does not wake, tender and exhausted, long looks between the words.",
+  "replik": [
+   [
+    "d3a",
+    "elif",
+    0,
+    "whispering, looking down at the boy"
+   ],
+   [
+    "d3b",
+    "kemal",
+    1.0,
+    "whispering tenderly"
+   ],
+   [
+    "d3c",
+    "elif",
+    1.1,
+    "whispering with a lump in her throat"
+   ],
+   [
+    "d3d",
+    "kemal",
+    0.8,
+    "whispering"
+   ],
+   [
+    "d3e",
+    "elif",
+    0.9,
+    "whispering, trying to smile"
+   ],
+   [
+    "d3f",
+    "kemal",
+    2.2,
+    "fragile, after a long silence"
+   ],
+   [
+    "d3g",
+    "elif",
+    1.6,
+    "very low and helpless"
+   ]
+  ]
+ },
+ {
+  "id": "k_safak1",
+  "kaynak": "k_safak",
+  "kisi": {
+   "elif": "the woman in the green parka and mustard scarf on the left",
+   "kemal": "the old man with the grey beard and navy coat on the right"
+  },
+  "bas": 1.0,
+  "son": 2.4,
+  "pencere": 241,
+  "tasima": 49,
+  "ara": [
+   [
+    "k_safak",
+    11,
+    0.35
+   ]
+  ],
+  "istem": "Live action feature film scene, medium two shot at eye level on a snowy seaside promenade at the first sunrise after a month of darkness, locked camera with a barely noticeable slow push in. Golden light slowly grows warmer on their faces. They stay standing on the same spot. Overwhelmed, wet eyes, relief, breath steaming in the cold.",
+  "replik": [
+   [
+    "d4a",
+    "kemal",
+    0,
+    "breathless, not believing it"
+   ],
+   [
+    "d4b",
+    "elif",
+    0.8,
+    "near tears, joyful"
+   ],
+   [
+    "d4c",
+    "kemal",
+    1.4,
+    "low, turning to her"
+   ],
+   [
+    "d4d",
+    "elif",
+    0.7,
+    "soft and honest"
+   ],
+   [
+    "d4e",
+    "kemal",
+    1.0,
+    "at peace, smiling at her"
+   ]
+  ]
+ }
+]

@@ -18,7 +18,7 @@ def sayfala():
     while True:
         for f in glob.glob(C + "/*_1.mp4"):
             o = f"{SY}/{os.path.basename(f)[:-6]}.jpg"
-            if not os.path.exists(o): subprocess.run(["ffmpeg", "-nostdin", "-v", "error", "-y", "-i", f, "-vf", f"fps=5/{sure(f)},scale=480:-1,tile=5x1", "-frames:v", "1", o])
+            if not os.path.exists(o): subprocess.run(["ffmpeg", "-nostdin", "-v", "error", "-y", "-i", f, "-vf", f"fps=10/{sure(f)},scale=480:-1,tile=5x2", "-frames:v", "1", o])
         time.sleep(4)
 
 
@@ -56,12 +56,15 @@ if __name__ == "__main__":
         for p in sorted(glob.glob(K + "/is/*.json")):
             j = json.load(open(p))
             if j.get("son_saat"): threading.Thread(target=bekci, args=(j["son_saat"],), daemon=True).start()
-            for x in j["cekim"]:
+            for x in ([] if j.get("konusma") else j["cekim"]):
                 for ad, kay in ((x["id"], x.get("kaynak", x["id"])), (x["id"] + "_son", x.get("son_kaynak", x["id"] + "_son"))):      # kaynak: aynı kareden başka adla (uzun) klip
                     if os.path.exists(f"{K}/ham/{kay}"): hazirla(ad, kay)
                 if x.get("yenile"):
                     for f in (f"{C}/{x['id']}_1.mp4", f"{SY}/{x['id']}.jpg"):
                         if os.path.exists(f): os.replace(f, f + ".eski")
+            if j.get("konusma"):      # dudağı sese uyan sahneler: ortak motor
+                for ad in {a for x in j["cekim"] for a in [x["kaynak"], *(y[0] for y in x.get("ara", []))]}: hazirla(ad)
+                subprocess.run(["/content/ltx25/.venv/bin/python", "/content/ortak/konusma.py", p, KR, K + "/ses", C]); os.path.exists(p) and os.replace(p, p + ".bitti"); print("KONUSMA BITTI", time.strftime("%T"), flush=True); continue
             e = dict(os.environ, HD="1")
             r = subprocess.run(["/content/ltx25/.venv/bin/python", R + "/colab/ltx_surekli.py", p, KR, C], env=e)
             if r.returncode and os.path.exists(p) and not os.path.exists(K + "/kes"): subprocess.run(["python3", R + "/colab/ltx_parti.py", p, KR, C], env=e)

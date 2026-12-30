@@ -7,6 +7,7 @@ sil() { while :; do runpodctl remove pod $RUNPOD_POD_ID; sleep 20; done; }
 export DEBIAN_FRONTEND=noninteractive PIP_ROOT_USER_ACTION=ignore PIP_BREAK_SYSTEM_PACKAGES=1
 command -v runpodctl || { wget -q https://github.com/runpod/runpodctl/releases/latest/download/runpodctl-linux-amd64 -O /usr/local/bin/runpodctl && chmod +x /usr/local/bin/runpodctl; }
 [ -d bt2 ] || git clone -q --depth 1 -b bilgi-topu https://github.com/camkertenberkay53-cyber/mini-dunya bt2
+[ -d ortak ] || git clone -q --depth 1 -b ortak-motor https://github.com/camkertenberkay53-cyber/mini-dunya ortak
 (while :; do python3 bt2/bilgi_topu/sunucu.py; sleep 2; done) &
 nvidia-smi --query-gpu=name,memory.total --format=csv,noheader; free -g | sed -n 2p
 # Kart sınavı (29 Aralık: Community A100 SXM, CUDA hata 802, kart hiç açılmadı): açılmazsa indirme yapmadan silinir
