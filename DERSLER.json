@@ -1,0 +1,167 @@
+{
+ "_aciklama": "İki kanalın ortak hata ve çözüm defteri. Yeni hata ya da yeni teknik önce buraya yazılır. durum: denendi = filmde kullanıldı, kuruldu = kod hazır ama kartta sınanmadı.",
+ "surum": "2026-12-30",
+ "konusma_ve_dudak": [
+  {
+   "hata": "İnsanlar konuşuyor, dudakları oynamıyor (Güneş v2: 1:43, 4:44, 9:04)",
+   "neden": "Klip önce sessiz çekildi, ses sonradan üstüne kondu",
+   "cozum": "Önce ses hazırlanır (sahne_sesi.py), video o sesten üretilir (konusma.py). Ses modele donmuş girer.",
+   "durum": "kuruldu"
+  },
+  {
+   "kural": "Konuşulan sahnede yüzler kameraya dönük ya da dörtte üç açıdadır; ağız atkı, el ya da kadrajla kapanmaz. Sırttan çekimde konuşma olmaz.",
+   "durum": "kuruldu"
+  },
+  {
+   "kural": "Aynı anda bir kişi konuşur, öteki kapalı ağızla dinler. Kim ne zaman konuşuyor çizelgesi isteme zaman sırasıyla yazılır.",
+   "durum": "kuruldu"
+  },
+  {
+   "kural": "Modele giden ses yalnız temiz konuşmadır; müzik ve ortam kurguda eklenir.",
+   "durum": "kuruldu"
+  },
+  {
+   "kural": "dudak_denetim.py'den KALDI alan klip filme girmez; geçen klip bir de gözle izlenir.",
+   "durum": "kuruldu"
+  }
+ ],
+ "uzun_sahne": [
+  {
+   "hata": "Son kareden zincirleme: yüz ve mekân değişiyor, hareket ek yerinde takılıyor",
+   "cozum": "Tek üretimde pencere pencere: her pencere öncekinin son 2 saniyelik hareketini alır (tasima=49 kare), ek yerleri erir. 45-60 sn bu yolla çekilir.",
+   "durum": "kuruldu"
+  },
+  {
+   "kural": "Yüz kaymasın diye 15-20 sn'de bir aynı kişilerin referans karesi 'ara' olarak verilir.",
+   "durum": "kuruldu"
+  }
+ ],
+ "mekan_mantigi": [
+  {
+   "hata": "Balkonda duran iki kişi bir sonraki klipte yürüyor, korkuluğun içinden geçmiş gibi (1:43)",
+   "cozum": "Diyalog tek mekânda, tek kadrajda ve ayakta durarak biter. Önünde engel olan kişi yürütülmez.",
+   "durum": "denendi"
+  },
+  {
+   "hata": "Yürüyen iki kişinin dibinde duran tramvay üstlerine geliyor gibi (6:58)",
+   "cozum": "Yürüyüşün iki yanında geniş boşluk olur; kamera ilerlerken yolun yanında büyük araç durmaz.",
+   "durum": "denendi"
+  },
+  {
+   "hata": "İnsan arabanın içinden geçti (v1, 1:21)",
+   "cozum": "Kamera kalabalığın ve araçların içinden geçmez: sabit kamera, boş şerit ya da yukarıdan.",
+   "durum": "denendi"
+  },
+  {
+   "hata": "Çatı çökmesi, düşen insan, koşan sık kalabalık bozuluyor",
+   "cozum": "Çöküş yerine sonucu gösterilir; az ve ayrı duran insan, eller aşağıda ya da eldivenli.",
+   "durum": "denendi"
+  },
+  {
+   "hata": "Kuyruktaki herkes aynı anda adım atıyor",
+   "cozum": "Kuyruk tamamen durur; yalnız nefes, kumaş ve ateş oynar.",
+   "durum": "denendi"
+  }
+ ],
+ "kurgu_ve_ses": [
+  {
+   "hata": "Finalde ekran birkaç kez gidip geliyor, oynatıcı bozuk sanılıyor",
+   "cozum": "Işık tek seferde, 2-3 saniyede yavaşça söner. Titreme efekti kullanılmaz.",
+   "durum": "denendi"
+  },
+  {
+   "hata": "Ortam sesi film sonuna doğru 2,5 sn geride kaldı",
+   "neden": "AAC parçaları art arda eklenince her parçada ~30 ms dolgu birikir",
+   "cozum": "Her sahnenin sesi kendi başlangıç saniyesine konur, birleşik izden okunmaz.",
+   "durum": "denendi"
+  },
+  {
+   "hata": "Metro cümlesi Sahra sahnesine kaydı",
+   "cozum": "Metin satırları film sırasıyla dizilir; kurgu sonrası her cümlenin yeri haritayla karşılaştırılır.",
+   "durum": "denendi"
+  },
+  {
+   "kural": "Bitmiş film yazıya dökülür: her cümle müziğin altında anlaşılıyor mu bakılır. Hedef -14/-15 LUFS.",
+   "durum": "denendi"
+  },
+  {
+   "kural": "Kodlanan parçalar saklanır (parça deposu); değişmeyen plan yeniden kodlanmaz, düzeltme 45 yerine 3 dakika sürer.",
+   "durum": "denendi"
+  }
+ ],
+ "bilgi_ekrani": [
+  {
+   "kural": "Bilgi Topu: kutusuz ve saydam (saydam_bilgi.py), her sahnede değil, en çok 3 satır, kaynağı belli veri; tahmin olan 'tahmin' diye yazılır.",
+   "durum": "kuruldu"
+  },
+  {
+   "kural": "Harp Sineması: kendi cam paneli sürer (bilgi_kart.py), kuralları aşağıdaki bölümde."
+  }
+ ],
+ "makine": [
+  {
+   "kural": "Community kartta önce CUDA sınavı ve internet hızı ölçülür, geçmeyen makine silinir. Ses, kare, metin hazır olmadan kart açılmaz.",
+   "durum": "denendi"
+  },
+  {
+   "kural": "L40S'te 10 sn 1080p klip ~3 dk 45 sn (1,11 $/saat).",
+   "durum": "denendi"
+  },
+  {
+   "hata": "Müzik modeli indirmesi kartı 15 dk bekletti",
+   "cozum": "Müzik Colab T4'te üretilir.",
+   "durum": "denendi"
+  }
+ ],
+ "harp_sinemasi_29_aralik": {
+  "metin": [
+   "Film 7-9 dakika; 9 dakikayı geçmez. İlk 30 saniyede iki taraf ve ne kaybedilebileceği belli olur.",
+   "Tartışmalı bilgi 'anlatılır, kaynağa göre' diye söylenir; sayılar kaynak adıyla ya da aralıkla verilir.",
+   "Gün ve saat söylenmez ('her çarşamba' yok). En çok 'haftada iki yeni savaş filmi'.",
+   "Metin kısa kalırsa boş söz değil, kaynaklı gerçek bir olay eklenir (Rhône'da filler, Gisgo şakası gibi).",
+   "Film bir çelişkiyle açılır (tarih ve yer sonra gelir). Bölüm sonu merak bırakır, film izleyiciye bir soruyla biter."
+  ],
+  "bilgi_ekrani": [
+   "HER klipte bilgi ekranı vardır; yazısız klip filme girmez.",
+   "Görünüş gerçek belgesel ve teknolojik: buzlu cam panel, ince ışık çizgisi, köşe nişanları, sahne içindeki şeyi gösteren işaret. Düz renkli kutu, çizgi film ve oyun havası yasak.",
+   "Her bilgi en az iki katmanlı: ana bilgi ve altında bir ayrıntı. Aynı kart iki kez kullanılmaz.",
+   "Manevralar canlı savaş krokisiyle, gerçek arazi dokusu ve ışıklı birliklerle anlatılır.",
+   "Büyük harfler Türkçe olur (İ noktalı). Yazı ekrandan taşmaz, önemli yüzü ve olayı kapatmaz.",
+   "Ekran gerçek sahne üstünde denenir; boş zeminde kaliteye karar verilmez.",
+   "Panel saydamdır ve kısa kalır: arkadaki klip her an görünür, plan bitmeden yaklaşık bir saniye önce çekilir. Sayıları azaltılmaz.",
+   "Kartın içinde konuyla ilgili ölçülü bir çizim olur (kalkan, sur, sal, zırh gibi), yanında kaynaklı kısa bilgi.",
+   "Kart süresi arkasındaki klibin süresini geçemez; geçerse kurgu durur."
+  ],
+  "goruntu": [
+   "Kötü kareden iyi klip çıkmaz: kare tam boyda elenir (yapışık beden, fazla bacak, modern nesne, uydurma amblem, yazı).",
+   "Klip hareketi sık karelerle izlenerek denetlenir; seyrek duran karelere bakıp 'akıyor' denmez.",
+   "Son kareden zincirleme uzun çekim yapılmaz: yüz değişir, bedenler birbirine geçer.",
+   "İki taraf arasında geniş boşluk bırakılır; göğüs göğüse kalabalık yerine ilerleyen saf, geri çekilen hat ve kuş bakışı.",
+   "Birebir dövüş gerçek hızda, 1,5-2,5 saniye; ağır çekim, uzatma, kan yok.",
+   "Yakın yüzde 'yüzü kameraya görünür kalır, dönmez, ağzı kapalı' yazılır.",
+   "Bir klip filmde bir kez görünür. Resim kaydırma ve dondurma yok.",
+   "Döneme uymayan şey olmaz: Cannae'de fil yok, fil sırtında kule yok, üzengi yok (MÖ 3. yüzyıl).",
+   "Önemli her kişinin tek yüz seti vardır; yüzünün göründüğü her kare o setten referansla çizilir, sete uymayan kare klibe gitmez. Yaş ya da yara değişimi yeni kişi değil, aynı setin referanslı değişimidir.",
+   "Film ağır ağır gitmez: ortalama plan 4 saniyenin altında, savaş bölümlerinde 2,5-3,5 saniye; her planda belirgin hareket vardır, uzun tutulan durgun plan olmaz.",
+   "Kalabalık klipler film kurulmadan önce en az beş kareyle denetlenir; üç kare, birbirine karışan kalkanları kaçırdı."
+  ],
+  "uretim": [
+   "Kart açmadan önce bütün kareler, ses, haritalar ve bilgi ekranları hazır olur; kiralık kartta yalnız klip çekilir.",
+   "Önce 10 kliplik parti: gerçek süre ve gerçek maliyet ölçülür, kalan bakiyeyle kıyaslanır, sonra devam edilir.",
+   "İkinci deneme yalnız bozuk klibe; iki bozuk denemeden sonra istem değil sahne değişir.",
+   "İş bitince kart hemen silinir ve harcanan yazılır."
+  ],
+  "yayin": [
+   "Yüklemeden önce kartlardaki her yazı okunur (Drakula v2, içinde gün ve saat yazdığı için yeniden yüklendi).",
+   "Art arda iki film aynı kapak kalıbını kullanmaz. Kapak, konuyu en çok arayan izleyiciye göre çizilir.",
+   "Başlık en çok aranan isimle başlar ve savaşın ya da seferin adını taşır.",
+   "Kiralık ya da 8 çekirdekli makinede parçalar yan yana kurulur, mühür parçanın içinde basılır: film 2 saat yerine yarım saatte çıkar.",
+   "Yayın saati kanalın 'izleyici ne zaman aktif' tablosuna göre seçilir (akşam 19-22). Filme bağlantı veren Shorts filmden sonra çıkar."
+  ],
+  "ses": [
+   "Paragraf hızı ölçülür: 13,2 harf/saniyeyi geçen paragraf yavaşlatılır, hiçbir paragraf hızlandırılmaz.",
+   "Sonu kesik biten paragraf yeniden okutulur; paragraf arası en az 0,6 saniyedir.",
+   "Ses süresi değişince klip planı yeniden dağıtılır; görüntü anlatımdan 3 saniyeden fazla kaymaz."
+  ]
+ }
+}
