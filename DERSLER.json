@@ -1,5 +1,5 @@
 {
- "_aciklama": "İki kanalın ortak hata ve çözüm defteri. Yeni hata ya da yeni teknik önce buraya yazılır. durum: denendi = filmde kullanıldı, kuruldu = kod hazır ama kartta sınanmadı.",
+ "_aciklama": "İki kanalın ortak hata ve çözüm defteri. Yeni hata ya da yeni teknik önce buraya yazılır. durum: denendi = filmde kullanıldı, kuruldu = kod ya da çözüm hazır, filmde henüz sınanmadı.",
  "surum": "2026-12-30",
  "konusma_ve_dudak": [
   {
@@ -40,12 +40,12 @@
   {
    "hata": "Balkonda duran iki kişi bir sonraki klipte yürüyor, korkuluğun içinden geçmiş gibi (1:43)",
    "cozum": "Diyalog tek mekânda, tek kadrajda ve ayakta durarak biter. Önünde engel olan kişi yürütülmez.",
-   "durum": "denendi"
+   "durum": "kuruldu"
   },
   {
    "hata": "Yürüyen iki kişinin dibinde duran tramvay üstlerine geliyor gibi (6:58)",
    "cozum": "Yürüyüşün iki yanında geniş boşluk olur; kamera ilerlerken yolun yanında büyük araç durmaz.",
-   "durum": "denendi"
+   "durum": "kuruldu"
   },
   {
    "hata": "İnsan arabanın içinden geçti (v1, 1:21)",
@@ -67,7 +67,7 @@
   {
    "hata": "Finalde ekran birkaç kez gidip geliyor, oynatıcı bozuk sanılıyor",
    "cozum": "Işık tek seferde, 2-3 saniyede yavaşça söner. Titreme efekti kullanılmaz.",
-   "durum": "denendi"
+   "durum": "kuruldu"
   },
   {
    "hata": "Ortam sesi film sonuna doğru 2,5 sn geride kaldı",
