@@ -76,6 +76,9 @@ def oku(f):
     w = f"{G}/o.wav"; subprocess.run(["ffmpeg", "-nostdin", "-v", "error", "-y", "-i", f, "-vn", "-ac", "2", "-ar", str(SR), w], check=True); return sf.read(w, dtype="float32", always_2d=True)[0]
 
 
+def sure(f): return float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", f], capture_output=True, text=True).stdout)
+
+
 def zarf(x, on=.25, arka=.6):      # konuşma varken 1, yokken 0; yumuşak iner çıkar
     h = SR // 100; e = np.abs(x[:len(x) // h * h]).reshape(-1, h).max(1) > .004; y = np.zeros(len(e)); d = 0.
     ileri = np.convolve(e, np.ones(int(on * 100) * 2 + 1), "same") > 0
@@ -95,10 +98,12 @@ if __name__ == "__main__":
     son = Image.new("RGB", (W, H), "black"); d = ImageDraw.Draw(son); d.text((W / 2, H / 2), "Sırada ne değişsin?", font=K.font("Inter-Bold", 84), fill="white", anchor="mm"); son.save(f"{G}/son.png")
     subprocess.run(["ffmpeg", "-nostdin", "-v", "error", "-y", "-loop", "1", "-t", "5", "-i", f"{G}/son.png", "-f", "lavfi", "-t", "5", "-i", "anullsrc=r=48000:cl=stereo", "-vf", "format=yuv420p,fade=in:d=0.8,fade=out:st=4:d=1", "-r", str(FPS), "-c:v", "libx264", "-preset", "medium", "-crf", "18", "-c:a", "aac", "-ar", "48000", "-b:a", "192k", f"{G}/son.mp4"], check=True)
     C = [(p[1], c) for p, c in zip(P, S) if c] + [("son", f"{G}/son.mp4")]; bas, t, hr = {}, 0., []
-    for k, c in C: bas[re.sub(r"[+*@].*", "", k)] = t; hr.append((t, k, K.uz(c))); t += K.uz(c)
+    for k, c in C: bas[re.sub(r"[+*@].*", "", k)] = t; hr.append((t, k, K.uz(c))); t += sure(c)
     open(f"{G}/l.txt", "w").write("".join(f"file '{c}'\n" for _, c in C)); subprocess.run(["ffmpeg", "-nostdin", "-v", "error", "-y", "-f", "concat", "-safe", "0", "-i", f"{G}/l.txt", "-c", "copy", f"{G}/ham.mp4"], check=True)
     open(CIK[:-4] + "_harita.txt", "w").write("\n".join(f"{int(a // 60)}:{a % 60:04.1f} {k}" for a, k, _ in hr))
-    ort = oku(f"{G}/ham.mp4"); N = len(ort); ses = np.zeros((N, 2), np.float32); M = json.load(open(KOK + "/metin_v2.json"))
+    N = int(t * SR); ort = np.zeros((N, 2), np.float32)
+    for (a, _, _), (_, c) in zip(hr, C): y = oku(c); b = int(a * SR); y = y[:max(0, min(int(sure(c) * SR), N - b))]; ort[b:b + len(y)] = y      # her sahnenin sesi kendi başlangıcına konur; birleşik izden okununca sona doğru 2,5 sn kayıyordu
+    ses = np.zeros((N, 2), np.float32); M = json.load(open(KOK + "/metin_v2.json"))
     # yerleşim: anlatıcı klip başından 0,8 sn sonra; diyalog zinciri baştan sona doğal aralıkla
     ARA = {"d1b": .5, "d1c": .7, "d1d": .9, "d1e": 1.1, "d1f": .9, "d2b": .5, "d2c": .6, "d2d": .5, "d2e": .8, "d2f": .7, "d3b": 1.0, "d3c": 1.1, "d3d": .8, "d3e": .9, "d3f": 2.2, "d3g": 1.6, "d4b": .8, "d4c": 1.4, "d4d": .7, "d4e": 1.0}; imlec = 0.; rap = []
     for x in M:
