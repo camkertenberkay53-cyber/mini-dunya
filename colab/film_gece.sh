@@ -42,7 +42,45 @@ else
 fi
 # Kapak görseli + başlık önerileri, ardından yapay zekâ eleştirmen (filmi izler, bozuk çekimleri işaretler)
 [ "${DIKEY:-0}" = "1" ] || python ai_motor/kapak.py ai_motor/isler/film/$PLAN.json $C $C/kapak
+# Eski raporun yanlışlıkla tekrar kullanılmasını önle.
+rm -f "$L/_kurgu_$PLAN/yeniden.json"
 python ai_motor/elestirmen.py $L/${PLAN}.mp4 $L/_kurgu_${PLAN} || echo "eleştirmen çalışmadı"
+
+# Eleştirmenin işaretlediği klipleri motorun yerleşik YENIDEN_LISTE desteğiyle
+# yalnızca bir tur yeniden üret. Ana üretim ve Drive dosyaları korunur; motor
+# yalnızca seçilen kliplerin üzerine yeni tohumlu çıktıyı yazar.
+TAMIR_LISTE="$L/_kurgu_$PLAN/yeniden.json"
+if python - "$TAMIR_LISTE" <<'PY'
+import json, sys
+try:
+    x = json.load(open(sys.argv[1], encoding="utf-8"))
+    raise SystemExit(0 if isinstance(x, list) and len(x) > 0 else 1)
+except (OSError, ValueError):
+    raise SystemExit(1)
+PY
+then
+  echo "OTOMATIK_TAMIR: eleştirmen $(python -c 'import json,sys; print(len(json.load(open(sys.argv[1]))))' "$TAMIR_LISTE") klip işaretledi"
+  export LTX_PY=${LTX_PY:-/content/ltx_env/bin/python}
+  export WAN14_PY=${WAN14_PY:-/content/lx_env/bin/python}
+  if YENIDEN_LISTE="$TAMIR_LISTE" python ai_motor/motor.py ai_motor/isler/$PLAN.json /content/Wan2.2 /content/Wan2.2-TI2V-5B $C; then
+    echo "OTOMATIK_TAMIR: klipler yenilendi, film yeniden kurgulanıyor"
+    if python ai_motor/film_kurgu.py ai_motor/isler/film/$PLAN.json $C $L/${PLAN}.mp4; then
+      if [ "${DIKEY:-0}" = "1" ]; then
+        TAM=1 python ai_motor/shorts_kes.py $L/${PLAN}.mp4 $L/_kurgu_${PLAN} $C/shorts 1 "${SHORTS_BASLIK:-}"
+      else
+        python ai_motor/shorts_kes.py $L/${PLAN}.mp4 $L/_kurgu_${PLAN} $C/shorts 4 "${SHORTS_BASLIK:-}"
+      fi
+      rm -f "$TAMIR_LISTE"
+      python ai_motor/elestirmen.py $L/${PLAN}.mp4 $L/_kurgu_${PLAN} || echo "ikinci eleştiri çalışmadı"
+    else
+      echo "OTOMATIK_TAMIR_UYARI: yeniden kurgu başarısız; önceki film dosyası korunmalı"
+    fi
+  else
+    echo "OTOMATIK_TAMIR_UYARI: klip yeniden üretimi başarısız; mevcut film korunuyor"
+  fi
+else
+  echo "OTOMATIK_TAMIR: yeniden üretilecek klip yok"
+fi
 cp $L/${PLAN}*.srt $L/*bolumler* $C/ 2>/dev/null
 ffmpeg -nostdin -v error -y -i $L/${PLAN}.mp4 -vf scale=1280:-2 -c:v h264_nvenc -preset p4 -b:v 3500k -c:a aac -b:a 192k -movflags +faststart $L/onizleme.mp4 && cp $L/onizleme.mp4 $K/cikti/prova/izle/${PLAN}_onizleme_$(date +%H%M).mp4
 echo "FILM_BITTI $(date)"; ls -la $L/${PLAN}*
