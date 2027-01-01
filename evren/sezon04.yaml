@@ -1,0 +1,210 @@
+sezon: 4
+ad: Büyük Salon ve Kadife Dağları
+ana_hikaye: Mutfak sınırlarını aşan Haritacılar Loncası, devasa ahşap kapı eşiğini
+  geçerek Büyük Ev'in en uçsuz bucaksız bölgesi olan Salon'a adım atar. Amaçları;
+  dantel vadilerini, yün halı bozkırlarını ve devasa koltuk dağlarını aşarak salonun
+  zirvesi sayılan heybetli Guguklu Saat Kulesi'ne ulaşıp bölgeyi Büyük Harita'ya eksiksiz
+  işlemektir.
+gizem: Geceleri salonun yükseklerinden yankılanan ritmik mekanik tıkırtılar kime ait
+  ve yerdeki ahşap parkelere minik pirinç dişli izlerini kim bırakıyor?
+gizem_cozumu: Tıkırtıların kaynağı, İlk Haritacı'nın yıllar önce guguklu saatin arkasındaki
+  oyuğa yerleştirdiği 'Zaman Çarkı' adlı mekanik pirinç harita küresidir. Bu küre,
+  saatin 12 vuruşunda açılarak evin dışına, yani rüzgârlı Balkon ve Bahçe kapısına
+  giden gizli hava kanalının haritasını ortaya çıkarır.
+karakter_yolculugu:
+  tuna: Liderliğin tek başına önden atılmak değil, arkasındakilerin hızına uyum sağlamak
+    olduğunu anlayıp sabırlı bir öncüye dönüşür.
+  nil: Her durumun cetvelle ve katı planlarla çözülemeyeceğini, bazen beklenmedik
+    rüzgârların haritaya rehberlik etmesine izin vermek gerektiğini kavrar.
+  bulut: İcatlarının kusursuz olmasından ziyade duruma uyum sağlamasının önemini keşfeder;
+    en sade malzemenin en büyük çözümü sunduğunu öğrenir.
+  pire: Merakının bir zayıflık değil, en gizli patikaları ortaya çıkaran eşsiz bir
+    keşif yeteneği olduğunu fark ederek kendine güven kazanır.
+gunler:
+- gun: 1
+  bolge: Kapı Eşiği Kanyonu
+  odak: tuna
+  sabah: Haritacılar mutfak kapısının altındaki dev ahşap eşiği tırmanarak devasa
+    salon parkelerine ilk adımı atar.
+  oglen: Pire parke yarıklarında kaybolan nazar boncuğu pulunu ararken dev bir hava
+    akımıyla karşılaşır.
+  aksam: Tuna kancalı ipiyle rüzgâr tüneline dönen eşik altını emniyete alır ve ilk
+    salon kampını kurarlar.
+  gece: Süpürgelik dibinde dinlenirken uzaktan ilk kez duyulan ritmik metalik bir
+    tıkırtı ekibi uyandırır.
+  ipucu: Eşik tahtasının altına kazınmış minik bir çark sembolü ve pusula oku.
+- gun: 2
+  bolge: Sehpa Çölü ve Dantel Vadisi
+  odak: nil
+  sabah: Ekip, üzerinde dev bir cam tepsi bulunan ahşap orta sehpanın dantel örtüsüne
+    tırmanmaya başlar.
+  oglen: Bulut dantel deliklerine takılan botunu kurtarmak için ataştan yay mekanizması
+    geliştirir.
+  aksam: Nil dantel motiflerinin koordinatlarını çıkarırken çay bardağı altlığının
+    altına gizlenmiş eski bir iz keşfeder.
+  gece: Sehpa ayağının arkasında dantel gölgeleri altında harita çizimlerini tamamlarlar.
+  ipucu: Dantel ipliklerine sarılmış, üzerinde eski lonca damgası bulunan paslanmaz
+    minyatür bir pirinç yay.
+- gun: 3
+  bolge: Yün Halı Bozkırı
+  odak: pire
+  sabah: Kırmızı yün ipliklerden oluşan devasa halı ormanında yürüyüş başlar; zemin
+    her adımda yaylanır.
+  oglen: Benek, halı püsküllerinin arasına sıkışan minik bir yün yumağını kurtarmak
+    için antenleriyle sinyal verir.
+  aksam: Pire halının renk geçişlerini takip ederek ekibi devasa sehpa gölgesinden
+    güvenli bölgeye çıkarır.
+  gece: Yün liflerinden yaptıkları yumuşak çadırlarda dinlenirken yerin altından gelen
+    mekanik tıkırtıyı dinlerler.
+  ipucu: İki yün düğümü arasına sıkıştırılmış, üzerinde saat yelkovanı gravürü olan
+    minik bakır plaka.
+- gun: 4
+  bolge: Kadife Koltuk Etekleri
+  odak: bulut
+  sabah: Yeşil kadife koltuğun devasa kumaş kıvrımlarına tırmanmak için Bulut cırt
+    cırtlı tırmanma eldivenleri üretir.
+  oglen: Tuna kadife tüylerinin kayganlığı yüzünden geriye kaysa da Nil'in cetvel
+    desteğiyle dengede kalır.
+  aksam: Koltuk kolçağının düzlüğüne ulaşan ekip, buradan bütün salonun nefes kesici
+    kuşbakışı manzarasını haritalar.
+  gece: Kumaş kıvrımında rüzgârsız bir kovuk bulup sıcak bir mola verirler.
+  ipucu: Koltuk dikişinin arasına gizlenmiş, 'Yüksekliğe ayarlı 12 vuruş' yazılı eski
+    bir perşömen parçası.
+- gun: 5
+  bolge: Minder Tepeleri ve Tüy Geçidi
+  odak: tuna
+  sabah: Koltuk sırtındaki kabarık tüy yastıkların üzerinden atlayarak zirveye doğru
+    yol alırlar.
+  oglen: Pire bir kuş tüyünün üzerine atlayıp havalanınca Benek peşinden uçup onu
+    nazikçe yakalar.
+  aksam: Tuna aceleciliğini dizginleyip ekibin halatlarla birbirine bağlandığı güvenli
+    bir hat kurar.
+  gece: Yastık düğmesinin arkasında Paşa'nın derin horultularını dinleyerek nöbet
+    tutarlar.
+  ipucu: Minder düğmesinin altına kazınmış, doğrudan guguklu saati işaret eden minik
+    bir yıldız haritası.
+- gun: 6
+  bolge: Koltuk Altı Mağaraları
+  odak: nil
+  sabah: Rüzgârdan kaçmak ve kestirme bir yol bulmak için koltuğun altındaki karanlık
+    ve gizemli bölgeye inerler.
+  oglen: Bulut fosforlu bir düğmeyle fener yapar; toz yumaklarının arasından kayıp
+    bir madeni para kalesi bulurlar.
+  aksam: Nil adımları sayarak koltuk altı labirentinin kusursuz bir krokisini çizer
+    ve çıkış yolunu belirler.
+  gece: Kayıp bir televizyon kumandasının yumuşak tuşları üzerinde kamp yapıp tıkırtıların
+    yönünü ölçerler.
+  ipucu: Kumanda pil kapağının içine çizilmiş, guguklu saatin iç mekanizma dişli oranlarını
+    veren şema.
+- gun: 7
+  bolge: Dev Saksı Ormanı
+  odak: pire
+  sabah: Salon köşesindeki dev Paşa Kılıcı bitkisinin saksısına tırmanıp nemli toprak
+    hattını keşfederler.
+  oglen: Pire geniş yaprakların üzerinde kaydırak yaparak yaprak damarlarından alternatif
+    yollar haritalar.
+  aksam: Toprağa dökülen su damlalarını şişe kapaklarına depolayarak lonca için temiz
+    su kaynağı kaydederler.
+  gece: Kocaman yeşil bir yaprağın koruyucu kubbesi altında çiğ damlalarının sesini
+    dinlerler.
+  ipucu: Saksı tabağının kenarına preslenmiş pirinç bir anahtar dişi.
+- gun: 8
+  bolge: Televizyon Ünitesi Geçidi
+  odak: bulut
+  sabah: Siyah kabloların sarmaşık gibi indiği ahşap TV konsoluna kablo köprüleri
+    kurarak geçerler.
+  oglen: Bulut kullanılmayan bir kulaklık kablosundan teleferik hattı kurarak ekibi
+    hızla karşı rafa taşır.
+  aksam: Dev ekranın parlak yansımasını kullanarak salonun karanlık köşelerini aydınlatıp
+    haritaya işlerler.
+  gece: Konsolun ılık hava menfezi önünde sıcak bir mola verip ertesi günkü tırmanış
+    planını yaparlar.
+  ipucu: Konsolun arkasındaki etiketin altına yapıştırılmış yarım bir metal mühür
+    parçası.
+- gun: 9
+  bolge: Nazar Boncuğu Duvarı
+  odak: tuna
+  sabah: Duvarda asılı büyük mavi cam nazar boncuğunun hasır ipine tırmanarak dikey
+    yükselişe geçerler.
+  oglen: Nil camın pürüzsüz yüzeyinden gelen güneş yansımalarını kullanarak açı ölçümleri
+    yapar.
+  aksam: Tuna kancasını duvardaki çerçeve çivisine fırlatarak ekibin üst kota güvenle
+    geçmesini sağlar.
+  gece: Ahşap bir tablonun üst çerçevesinde yıldızları andıran tavan avizesi ışığında
+    konaklarlar.
+  ipucu: Nazar boncuğunun hasır ipine düğümlenmiş minyatür bir dişli mili.
+- gun: 10
+  bolge: Gazetelik Boğazı
+  odak: nil
+  sabah: Konsol kenarındaki dergi ve gazetelerin oluşturduğu kâğıt kanyonların arasından
+    geçerler.
+  oglen: Pire sararmış kâğıtların arasından eski bir evin krokisini bulup Nil'in haritasıyla
+    karşılaştırır.
+  aksam: Nil kâğıt katmanlarının arasındaki gizli hava akımını ölçerek saatin çıkardığı
+    sesin rezonansını yakalar.
+  gece: Kıvrık bir dergi kapağının altında tıkırtı seslerinin yaklaşan ritmini dinleyerek
+    uyurlar.
+  ipucu: 'Eski bir bulmaca kâğıdının kenarına kırmızı mürekkeple düşülmüş not: ''Kuşun
+    yuvasında zaman döner''.'
+- gun: 11
+  bolge: Kitaplık Merdiveni
+  odak: pire
+  sabah: Devasa ciltli ansiklopedilerin sırtlarını basamak olarak kullanarak duvar
+    boyunca tırmanırlar.
+  oglen: Pire iki kitap arasına sıkışan eski bir kitap ayracını salıncak gibi kullanarak
+    karşı rafa atlar.
+  aksam: Bulut raptiyelerden tutamak noktaları yaparak ekibin ağır harita çantalarını
+    yukarı taşır.
+  gece: Deri ciltli büyük bir sözlüğün üzerinde kamp kurup zirveye kalan mesafeyi
+    hesaplarlar.
+  ipucu: Kitap ayracının püskülüne bağlı diğer yarım metal mühür parçası (mühür tamamlanır).
+- gun: 12
+  bolge: Vitrin Kalesi ve Porselen Sırrı
+  odak: bulut
+  sabah: Cam kapaklı vitrinin aralık kenarından süzülüp porselen fincanların sergilendiği
+    rafa ulaşırlar.
+  oglen: Tuna parıldayan fincan kulplarından emniyet hatları kurarak cam tabakların
+    üzerinden yürür.
+  aksam: Bulut porselen bir çay tabağının kenarındaki altın yaldızlı süslemelerin
+    arkasında bir oyuk fark eder.
+  gece: Fincanın korunaklı gölgesinde saatin tok sesinin duvarı titrettiğini hissederek
+    sabaha hazırlanırlar.
+  ipucu: Porselen tabak arkasında saklı, saatin gizli arka kapak kilidini açacak küçük
+    bir tırnak anahtar.
+- gun: 13
+  bolge: Guguklu Saat Zincirleri
+  odak: tuna
+  sabah: Duvar saatinden aşağı sarkan dev metal zincirlere ve çam kozalağı ağırlıklara
+    ulaşırlar.
+  oglen: Ekip zincir baklalarını merdiven gibi tırmanırken sarkaç devasa bir kılıç
+    gibi yanlarından sallanır.
+  aksam: Tuna sarkacın ritmini çözerek ekibi tam zamanında saatin ahşap gövdesindeki
+    oyuğa zıplatır.
+  gece: Saatin mekanizma odasının hemen girişinde, dönen pirinç çarkların huzurlu
+    tıkırtısında dinlenirler.
+  ipucu: 'Mekanizma girişindeki kilit yuvası: Toplanan mühür, dişli mili ve tırnak
+    anahtarın birleştiği nokta.'
+- gun: 14
+  bolge: Guguklu Saat Zirvesi ve Zaman Haritası
+  odak: nil
+  sabah: Haritacılar saatin ahşap gövdesindeki gizli odaya girip tıkırtıların kalbine
+    ulaşır.
+  oglen: Bulut toplanan parçaları kilit mekanizmasına yerleştirir; dönen çarklar kilitli
+    bölmeyi açar.
+  aksam: Saat tam 12'yi vururken ahşap guguk kuşu fırlar; arkasında İlk Haritacı'nın
+    'Zaman Çarkı' küresi açılır ve Balkon'a açılan hava menfezini aydınlatır.
+  gece: Tuna yeni bölgeyi Büyük Harita'ya işler; ekip saatin zirvesinden salonun eşsiz
+    ışıklarına gururla bakar.
+  ipucu: 'Zaman Çarkı''nın içine kazınmış bir sonraki rota: ''Rüzgârın estiği yere,
+    Dış Dünya''nın eşiğine: Balkon Kapısı''.'
+uzun:
+  hafta1_pazar: 'Koltuk Dağında Büyük Kurtarma: Kapı eşiğinden başlayan serüven kadife
+    koltuk yamaçlarında dev bir fırtınaya dönüşür. Paşa''nın mindere zıplamasıyla
+    sallanan tüy tepelerinden kayan Benek ve Nil''i kurtarmak için Tuna ve Bulut''un
+    dantel iplerinden kurduğu acil kurtarma halatı devreye girer; haritacılar birliği
+    sayesinde koltuk altı mağarasına güvenli bir iniş yapılır.'
+  hafta2_pazar: 'Guguklu Saatin Zirvesine Tırmanış: Kitaplık uçurumlarından vitrin
+    kalesine, oradan da sallanan sarkaç zincirlerine uzanan soluksuz tırmanış. Ela''nın
+    odaya girip masaya bıraktığı renkli kurdeleyle son teleferiği kuran haritacılar,
+    saatin zirvesine ulaşıp 14 günlük mekanizma gizemini çözer ve evin dışına giden
+    gizli hava menfezini keşfeder.'
