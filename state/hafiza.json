@@ -813,6 +813,9 @@
   ],
   "2027-01-01": [
    "fikir"
+  ],
+  "2027-01-02": [
+   "fikir"
   ]
  },
  "en_bolumler": [
@@ -968,79 +971,9 @@
  "oynatma_en": {
   "Mini World · Season 1": "PLIvGBQws7jrw"
  },
- "_gun": 2,
+ "_gun": 3,
  "fikir_havuzu": {
   "tr": {
-   "2026-12-31": {
-    "sabah": {
-     "slot": "sabah",
-     "ad": "Mıknatıslı Patika",
-     "ana_karakter": "bulut",
-     "mekan": "tezgah",
-     "nesne": "mıknatıs",
-     "tehlike": "kaygan yüzey",
-     "mekanizma": "yeni icat",
-     "ilk_saniye": "Bulut'un ayakkabısının altındaki minik mıknatıs 'şak' diye metal küre gövdesine yapışır.",
-     "problem": "Kabartma yüzeydeki cilalı metal kayganlaşmıştır ve haritacıların botları okyanus düzlüklerinde tutunamaz.",
-     "surpriz": "Kürenin pirinç alaşımındaki gizli demir damarları mıknatısın güçlü bir şekilde yüzeye tutunmasını sağlar.",
-     "cozum": "Bulut, mıknatıs parçalarını ayakkabı tabanlarına bağlayarak ekibe dikey yüzeyde yürüyebilecekleri adımlar üretir.",
-     "final": "Ekip dik okyanus yamacını yerçekimine meydan okurcasına düz bir yol gibi aşarak yukarı tırmanır.",
-     "final_turu": "tatmin",
-     "yenilik_puani": 9,
-     "izlenme_potansiyeli": 9
-    },
-    "oglen": {
-     "slot": "oglen",
-     "ad": "Bal Damlası Freni",
-     "ana_karakter": "pire",
-     "mekan": "tezgah",
-     "nesne": "bal",
-     "tehlike": "yapışkan bir sıvı",
-     "mekanizma": "yanlış anlaşılma",
-     "ilk_saniye": "Meridyen halkasının tepesindeki altın vidanın kenarında kurumuş minik bir bal damlası parıldar.",
-     "problem": "Pire hızla yukarı çekilirken durma noktasını ıskalayıp kürenin öteki yamacına düşmek üzeredir.",
-     "surpriz": "Yapışkan bal damlası Pire'nin ayağını tam kutup noktasında emniyetle durduran bir frene dönüşür.",
-     "cozum": "Nil ve Bulut çekme ipini gevşetir, Benek balın kenarına konarak Pire'yi dengeye getirir.",
-     "final": "Dört haritacı da altın vidanın etrafında eksiksiz toplanır.",
-     "final_turu": "komik",
-     "yenilik_puani": 9,
-     "izlenme_potansiyeli": 9
-    },
-    "aksam": {
-     "slot": "aksam",
-     "ad": "Büyük Bahçe Rotası",
-     "ana_karakter": "nil",
-     "mekan": "tezgah",
-     "nesne": "yapışkan not",
-     "tehlike": "ani su akışı",
-     "mekanizma": "gizli bölge",
-     "ilk_saniye": "Tezgâhın kenarındaki musluktan bir damla su fışkırıp kürenin pirinç kapağının dibine sıçrar.",
-     "problem": "Kapak açıldığında çıkan kadim parşömen, sıçrayan su damlasıyla ıslanıp silinme tehlikesiyle karşı karşıya kalır.",
-     "surpriz": "Yapışkan notun mumlu sırtı suyu iterek kapağın üzerini su geçirmez bir şemsiye gibi örter.",
-     "cozum": "Nil yapışkan notu parşömenin üzerine siper ederken Tuna ruloyu kuru bir şekilde yuvadan çıkarır.",
-     "final": "Parşömen açılır; Sezon 4'te keşfedilecek olan 'Büyük Bahçe Geçidi'nin çizgileri net bir şekilde parıldar.",
-     "final_turu": "tatmin",
-     "yenilik_puani": 9,
-     "izlenme_potansiyeli": 9
-    },
-    "gece": {
-     "slot": "gece",
-     "ad": "Yıldızların Altında Lonca Planı",
-     "ana_karakter": "tuna",
-     "mekan": "tezgah",
-     "nesne": "bozuk para",
-     "tehlike": "büyük bir titreşim",
-     "mekanizma": "keşif",
-     "ilk_saniye": "Menfezden içeri sızan ay ışığı kürenin altın tepesini gümüşi bir renge boyar.",
-     "problem": "Lonca'ya dönüş rotasında tezgâh ile zemin arasındaki devasa uçurumu güvenle inmek için son kontrol yapılmalıdır.",
-     "surpriz": "Bozuk paranın parlak kenarı ay ışığını tezgâhın iniş çatlağına yansıtarak aydınlık bir iniş koridoru çizer.",
-     "cozum": "Tuna haritaya bu ışıklı iniş yolunu işler; ekip mühürlü haritayı çantaya yerleştirip dönüşe hazır hale gelir.",
-     "final": "Dört haritacı yeni ufuklara göz kırparak Lonca'ya doğru dönüş yürüyüşüne ilk adımı atar.",
-     "final_turu": "merak",
-     "yenilik_puani": 8,
-     "izlenme_potansiyeli": 9
-    }
-   },
    "2027-01-01": {
     "sabah": {
      "slot": "sabah",
@@ -1177,6 +1110,76 @@
      "cozum": "Pire kürdanla iki kâğıdı sehpa ayağının çatlağına sabitleyerek yeni birleşik haritayı ortaya çıkarır.",
      "final": "Nil şaşkınlıkla Pire'ye sarılır; harita artık Lonca standartlarında kusursuzdur.",
      "final_turu": "sasirtici",
+     "yenilik_puani": 9,
+     "izlenme_potansiyeli": 9
+    }
+   },
+   "2027-01-03": {
+    "sabah": {
+     "slot": "sabah",
+     "ad": "Lif Tarak Gemisi",
+     "ana_karakter": "bulut",
+     "mekan": "zemin",
+     "nesne": "fırça",
+     "tehlike": "kaygan yüzey",
+     "mekanizma": "yeni icat",
+     "ilk_saniye": "Fırça kıllarının kırmızı yün düğümlerine takılıp geri tepmesiyle fırlayan toz zerrecikleri.",
+     "problem": "Halı zeminindeki sık dokuma yürümeyi imkânsız kılacak kadar sertleşir ve adımlar sıkışır.",
+     "surpriz": "Küçük bir temizleme fırçası ters çevrildiğinde yün lifleri üzerinde kızak gibi kayabilmektedir.",
+     "cozum": "Bulut fırçanın sapına yönlendirici bir iplik mekanizması ekleyerek halı üzerinde kayan bir kara kızağı yapar.",
+     "final": "Kızak liflerin üzerinden yağ gibi kayarak ekibi yorulmadan vadinin girişine taşır.",
+     "final_turu": "tatmin",
+     "yenilik_puani": 9,
+     "izlenme_potansiyeli": 9
+    },
+    "oglen": {
+     "slot": "oglen",
+     "ad": "Benek'in Sessiz Çağrısı",
+     "ana_karakter": "tuna",
+     "mekan": "zemin",
+     "nesne": "çay kaşığı",
+     "tehlike": "evcil hayvanın yaklaşması",
+     "mekanizma": "zamanla yarış",
+     "ilk_saniye": "Benek'in kırmızı kanatlarındaki siyah noktaların hızla titreşerek yön göstermesi.",
+     "problem": "Kedinin pati sesleri yaklaşırken saçaklara dolanan yumağı kurtarmak için sadece saniyeler vardır.",
+     "surpriz": "Çay kaşığının metalik yüzeyi hem kedinin yansımasını görerek erken uyarı sağlar hem de lifleri iter.",
+     "cozum": "Tuna kaşığı saçakların altına kaydırıp manivela kuvvetiyle yumağı tek hamlede yukarı fırlatır.",
+     "final": "Pati tam halı kenarına basmadan hemen önce ekip ve yumak püsküllerin güvenli içine çekilir.",
+     "final_turu": "sasirtici",
+     "yenilik_puani": 9,
+     "izlenme_potansiyeli": 9
+    },
+    "aksam": {
+     "slot": "aksam",
+     "ad": "Bilye Feneri",
+     "ana_karakter": "pire",
+     "mekan": "zemin",
+     "nesne": "oyuncak bilye",
+     "tehlike": "ışığın kapanması",
+     "mekanizma": "ters köşe",
+     "ilk_saniye": "Oda lambasının kapanmasıyla sehpa altının zifiri karanlığa bürünmesi.",
+     "problem": "Karanlık çökünce halının renk desenleri tamamen görünmez olur.",
+     "surpriz": "Pire'nin yanında sürüklediği şeffaf bilye uzaktaki televizyonun mavi ışığını toplayıp zemine odaklar.",
+     "cozum": "Bilyenin odakladığı ışık halıdaki kırmızı-sarı geçiş çizgilerini neon gibi parlatır.",
+     "final": "Pire parlayan çizgileri takip ederek ekibi kestirmeden açık alana çıkarır.",
+     "final_turu": "sasirtici",
+     "yenilik_puani": 9,
+     "izlenme_potansiyeli": 9
+    },
+    "gece": {
+     "slot": "gece",
+     "ad": "Yün Çadırların Fısıltısı",
+     "ana_karakter": "nil",
+     "mekan": "zemin",
+     "nesne": "kibrit kutusu",
+     "tehlike": "büyük bir titreşim",
+     "mekanizma": "gizli bölge",
+     "ilk_saniye": "Yumuşak kırmızı liflerden örülmüş minik kubbe çadırın içinin sıcacık parlaması.",
+     "problem": "Çadırlarda uykuya dalarken yerin altından gelen mekanik tıkırtılar lifleri titreterek kampı sarsar.",
+     "surpriz": "Kibrit kutusunun kapağı stetoskop gibi yere dayandığında tıkırtıların düzenli bir ritme sahip olduğu anlaşılır.",
+     "cozum": "Nil titreşimlerin haritadaki süpürgelik arkası saat mekanizmasıyla eşleştiğini çözüp ekibi sakinleştirir.",
+     "final": "Tıkırtı korkutucu bir tehlike değil, ekibin yerini teyit eden bir gece ninnisine dönüşür.",
+     "final_turu": "tatmin",
      "yenilik_puani": 9,
      "izlenme_potansiyeli": 9
     }
